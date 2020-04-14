@@ -2,58 +2,65 @@ node {
 
   ansiColor('xterm') {
 
-    try {
+    withCredentials([usernamePassword(
+      credentialsId: 'HerokuCredentials',
+      usernameVariable: 'HEROKU_USERNAME',
+      passwordVariable: 'HEROKU_PASSWORD'
+    )]) {
 
-      // deploying from feature to staging
-      if (env.ghprbSourceBranch != 'staging') {
+      try {
 
-        stage('Starting staging environment deployment') {}
+        // deploying from feature to staging
+        if (env.ghprbSourceBranch != 'staging') {
 
-        stage('Checking out a branch') {
-          dir(pwd() + '@script') {
-            sh('git checkout $ghprbSourceBranch')
+          stage('Starting staging environment deployment') {}
+
+          stage('Checking out a branch') {
+            dir(pwd() + '@script') {
+              sh('git checkout $ghprbSourceBranch')
+            }
+          }
+
+          stage('Building on Heroku') {
+            dir(pwd() + '@script') {
+              sh('git push -f https://$HEROKU_USERNAME:$HEROKU_PASSWORD@git.heroku.com/staging-ask-the-world-fe.git $ghprbSourceBranch:master')
+            }
+          }
+
+          stage('Testing') {
+            sh('heroku run "CI=true npm test" -a staging-ask-the-world-fe --exit-code')
+          }
+
+        // deploying from staging to master
+        } else if (env.ghprbSourceBranch == 'staging') {
+
+          stage('Starting production environment deployment') {}
+
+          stage('Checking out a branch') {
+            dir(pwd() + '@script') {
+              sh('git checkout staging')
+            }
+          }
+
+          stage('Building on Heroku') {
+            dir(pwd() + '@script') {
+              sh('git push -f https://$HEROKU_USERNAME:$HEROKU_PASSWORD@git.heroku.com/ask-the-world-fe.git staging:master')
+            }
           }
         }
 
-        stage('Building on Heroku') {
-          dir(pwd() + '@script') {
-            sh('git push -f https://git.heroku.com/staging-ask-the-world-fe.git $ghprbSourceBranch:master')
-          }
+      } catch(ex) {
+
+        throw ex
+
+      } finally {
+
+        stage('Cleaning up directories') {
+          dir(pwd()) { deleteDir() }
+          dir(pwd() + '@tmp') { deleteDir() }
+          dir(pwd() + '@script') { deleteDir() }
+          dir(pwd() + '@script@tmp') { deleteDir() }
         }
-
-        stage('Testing') {
-          sh('heroku run "CI=true npm test" -a staging-ask-the-world-fe --exit-code')
-        }
-
-      // deploying from staging to master
-      } else if (env.ghprbSourceBranch == 'staging') {
-
-        stage('Starting production environment deployment') {}
-
-        stage('Checking out a branch') {
-          dir(pwd() + '@script') {
-            sh('git checkout staging')
-          }
-        }
-
-        stage('Building on Heroku') {
-          dir(pwd() + '@script') {
-            sh('git push -f https://git.heroku.com/ask-the-world-fe.git staging:master')
-          }
-        }
-      }
-
-    } catch(ex) {
-
-      throw ex
-
-    } finally {
-
-      stage('Cleaning up directories') {
-        dir(pwd()) { deleteDir() }
-        dir(pwd() + '@tmp') { deleteDir() }
-        dir(pwd() + '@script') { deleteDir() }
-        dir(pwd() + '@script@tmp') { deleteDir() }
       }
     }
   }
