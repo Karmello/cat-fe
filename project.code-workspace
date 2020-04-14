@@ -1,7 +1,16 @@
 {
 	"folders": [
 		{
+			"name": "ask-the-world-fe",
 			"path": "."
+		},
+		{
+			"name": "config",
+			"path": "config"
+		},
+		{
+			"name": "components",
+			"path": "src\\client\\components"
 		}
 	]
 }
