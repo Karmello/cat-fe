@@ -23,12 +23,12 @@ node {
 
           stage('Building on Heroku') {
             dir(pwd() + '@script') {
-              sh('git push -f https://$HEROKU_USERNAME:$HEROKU_PASSWORD@git.heroku.com/staging-ask-the-world-fe.git $ghprbSourceBranch:master')
+              sh('git push -f https://$HEROKU_USERNAME:$HEROKU_PASSWORD@git.heroku.com/ask-the-world-dev.git $ghprbSourceBranch:master')
             }
           }
 
           stage('Testing') {
-            sh('heroku run "CI=true npm test" -a staging-ask-the-world-fe --exit-code')
+            sh('heroku run "CI=true npm test" -a ask-the-world-dev --exit-code')
           }
 
         // deploying from staging to master
@@ -44,7 +44,7 @@ node {
 
           stage('Building on Heroku') {
             dir(pwd() + '@script') {
-              sh('git push -f https://$HEROKU_USERNAME:$HEROKU_PASSWORD@git.heroku.com/ask-the-world-fe.git staging:master')
+              sh('git push -f https://$HEROKU_USERNAME:$HEROKU_PASSWORD@git.heroku.com/ask-the-world-app.git staging:master')
             }
           }
         }
