@@ -23,7 +23,7 @@ node {
 
           stage('Building on Heroku') {
             dir(pwd() + '@script') {
-              sh('git push -f https://$HEROKU_USERNAME:$HEROKU_PASSWORD@git.heroku.com/staging-ask-the-world-fe.git $ghprbSourceBranch:master')
+              sh('git push -f https://git.heroku.com/staging-ask-the-world-fe.git $ghprbSourceBranch:master')
             }
           }
 
@@ -44,7 +44,7 @@ node {
 
           stage('Building on Heroku') {
             dir(pwd() + '@script') {
-              sh('git push -f https://$HEROKU_USERNAME:$HEROKU_PASSWORD@git.heroku.com/ask-the-world-fe.git staging:master')
+              sh('git push -f https://git.heroku.com/ask-the-world-fe.git staging:master')
             }
           }
         }
