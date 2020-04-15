@@ -10,7 +10,7 @@ module.exports = function (api) {
       'module-resolver',
       {
         alias: {
-          '^(client)(.+)': './src/\\1/\\2',
+          '^(client|server|utils)(.+)': './src/\\1/\\2',
         },
       },
     ],

@@ -1,16 +1,32 @@
 {
-	"folders": [
-		{
-			"name": "ask-the-world-fe",
-			"path": "."
-		},
-		{
-			"name": "config",
-			"path": "config"
-		},
-		{
-			"name": "components",
-			"path": "src\\client\\components"
-		}
-	]
+  "folders": [
+    {
+      "name": "ask-the-world-fe",
+      "path": "."
+    },
+    {
+      "name": "config",
+      "path": "config"
+    },
+    {
+      "name": "src",
+      "path": "src"
+    },
+    {
+      "name": "utils",
+      "path": "src\\utils"
+    },
+    {
+      "name": "client",
+      "path": "src\\client"
+    },
+    {
+      "name": "components",
+      "path": "src\\client\\components"
+    },
+    {
+      "name": "store",
+      "path": "src\\client\\store"
+    }
+  ]
 }

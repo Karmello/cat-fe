@@ -1,0 +1,30 @@
+import { createStore, applyMiddleware } from 'redux'
+import { composeWithDevTools } from 'redux-devtools-extension'
+import thunk from 'redux-thunk'
+import { createLogger } from 'redux-logger'
+
+import reducer from 'client/store/reducers'
+import { getInitialState } from 'client/helpers'
+import { APP_NAME, T_Store, Env } from 'utils/index'
+
+const composeEnhancers = composeWithDevTools({
+  name: APP_NAME,
+})
+
+export default (state: T_Store) => {
+  const { NODE_ENV, REACT_APP_ENV } = process.env
+  const initialState = getInitialState(state)
+  let store
+
+  if (NODE_ENV === Env.Test || REACT_APP_ENV === Env.RemoteProd) {
+    store = createStore(reducer, initialState, applyMiddleware(thunk))
+  } else {
+    store = createStore(
+      reducer,
+      initialState,
+      composeEnhancers(applyMiddleware(thunk, createLogger({ collapsed: true })))
+    )
+  }
+
+  return store
+}
