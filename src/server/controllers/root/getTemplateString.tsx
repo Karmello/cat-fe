@@ -1,14 +1,12 @@
 import React from 'react'
+import ReactDOMServer from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { Provider } from 'react-redux'
 import axios from 'axios'
+import fs from 'fs'
 
 import { App } from 'client/components/index'
 import { ROOT_TEMPLATE_PATH } from 'utils/index'
-
-import ReactDOMServer = require('react-dom/server')
-
-const fs = require('fs')
 
 const getFinalString = (store, data) => {
   const html = ReactDOMServer.renderToString(

@@ -1,12 +1,11 @@
-import { RootController } from 'server/controllers'
+import express from 'express'
+import path from 'path'
 
-import express = require('express')
-import path = require('path')
+import { RootController } from 'server/controllers'
 
 require('../../config/env')
 
 const { NODE_ENV, NODE_PORT, REACT_APP_ENV, PUBLIC_URL } = process.env
-
 const app = express()
 
 app.get('^/$', RootController)
