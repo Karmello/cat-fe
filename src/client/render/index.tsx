@@ -15,11 +15,15 @@ export default () => {
   // SSR on
   if (initialState) {
     store = createStore(initialState)
-    ReactDOM.hydrate(getRootComponent(history, store), rootElement)
+    ReactDOM.render(getRootComponent(history, store), rootElement)
   } else {
     // SSR off
     history = createBrowserHistory()
-    store = createStore({})
+    store = createStore({
+      configuration: {
+        serverSideRendered: false,
+      },
+    })
     ReactDOM.render(getRootComponent(history, store), rootElement)
   }
 }

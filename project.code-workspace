@@ -17,6 +17,10 @@
       "path": "src\\utils"
     },
     {
+      "name": "server",
+      "path": "src\\server"
+    },
+    {
       "name": "client",
       "path": "src\\client"
     },
