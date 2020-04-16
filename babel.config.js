@@ -1,5 +1,3 @@
-// const path = require('path')
-
 module.exports = function (api) {
   api.cache(true)
 
@@ -10,6 +8,7 @@ module.exports = function (api) {
       'module-resolver',
       {
         alias: {
+          '^src(.+)': './src/\\1',
           '^(client|server|utils)(.+)': './src/\\1/\\2',
         },
       },

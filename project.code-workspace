@@ -5,6 +5,10 @@
       "path": "."
     },
     {
+      "name": "env",
+      "path": "env"
+    },
+    {
       "name": "config",
       "path": "config"
     },
@@ -15,6 +19,10 @@
     {
       "name": "utils",
       "path": "src\\utils"
+    },
+    {
+      "name": "server",
+      "path": "src\\server"
     },
     {
       "name": "client",

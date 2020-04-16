@@ -3,4 +3,12 @@ export type T_Action = {
   payload: any
 }
 
-export type T_Store = {}
+export type T_Store = {
+  environment?: {
+    NODE_ENV: string
+    REACT_APP_ENV: string
+  }
+  configuration: {
+    serverSideRendered: boolean
+  }
+}
