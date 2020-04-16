@@ -5,6 +5,10 @@
       "path": "."
     },
     {
+      "name": "env",
+      "path": "env"
+    },
+    {
       "name": "config",
       "path": "config"
     },

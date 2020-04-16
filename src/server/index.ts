@@ -2,10 +2,13 @@ import express from 'express'
 import path from 'path'
 
 import { RootController } from 'server/controllers'
+import { Env } from 'utils/index'
 
 require('../../config/env')
 
 const { NODE_ENV, NODE_PORT, REACT_APP_ENV, PUBLIC_URL } = process.env
+
+const PORT = REACT_APP_ENV !== Env.Local ? process.env.PORT : NODE_PORT
 const app = express()
 
 app.get('^/$', RootController)
@@ -13,13 +16,9 @@ app.get('^/$', RootController)
 app.use(express.static(path.resolve('build/client')))
 
 if (NODE_ENV !== 'test') {
-  app.listen(NODE_PORT, err => {
+  app.listen(PORT, err => {
     if (err) return console.log(err)
-    console.log(
-      `Server listening on port ${NODE_PORT}`,
-      { NODE_ENV, REACT_APP_ENV, PUBLIC_URL },
-      '\n'
-    )
+    console.log(`Server listening on port ${PORT}`, { NODE_ENV, REACT_APP_ENV, PUBLIC_URL }, '\n')
   })
 }
 
