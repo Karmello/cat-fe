@@ -2,8 +2,14 @@
 
 exports[`App component should shallow render 1`] = `
 <div
-  className="App"
+  id="App"
+  style={Object {}}
 >
-  app
+  <WithStyles(CssBaseline) />
+  <WithStyles(ForwardRef(Container))
+    maxWidth="md"
+  >
+    <Question />
+  </WithStyles(ForwardRef(Container))>
 </div>
 `;
