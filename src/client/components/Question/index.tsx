@@ -21,8 +21,7 @@ const useStyles = makeStyles(theme => ({
     flexWrap: 'wrap',
     '& > *': {
       margin: theme.spacing(1),
-      width: theme.spacing(100),
-      height: theme.spacing(50),
+      width: theme.spacing(60),
     },
   },
 }))
@@ -40,12 +39,6 @@ const Question = () => {
           <FormControlLabel value="female" control={<Radio />} label="Female" />
           <FormControlLabel value="male" control={<Radio />} label="Male" />
           <FormControlLabel value="other" control={<Radio />} label="Other" />
-          <FormControlLabel
-            value="disabled"
-            disabled
-            control={<Radio />}
-            label="(Disabled option)"
-          />
         </RadioGroup>
         <Divider />
         <ButtonGroup color="primary">
