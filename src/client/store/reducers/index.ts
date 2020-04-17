@@ -1,8 +1,11 @@
-import { T_Action, T_Store } from 'utils/index'
+import { combineReducers } from 'redux'
+import { reducer as formReducer } from 'redux-form'
 
-export default (state: T_Store, action: T_Action) => {
-  switch (action.type) {
-    default:
-      return state
-  }
-}
+import environment from './environment'
+import configuration from './configuration'
+
+export default combineReducers({
+  environment,
+  configuration,
+  form: formReducer,
+})

@@ -1,7 +1,7 @@
 import React from 'react'
 import { CssBaseline, Container, ThemeProvider, createMuiTheme } from '@material-ui/core'
 
-import { Question } from 'client/components'
+import { NewQuestion } from 'client/components'
 import { Env } from 'utils/index'
 
 const { REACT_APP_ENV } = process.env
@@ -18,7 +18,7 @@ const App = () => {
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <Container maxWidth="md">
-          <Question />
+          <NewQuestion />
         </Container>
       </ThemeProvider>
     </div>

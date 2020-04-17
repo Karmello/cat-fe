@@ -1,11 +1,11 @@
 import React from 'react'
 import { shallow } from 'enzyme'
 
-import Question from './index'
+import AskQuestion from './index'
 
-describe('Question component', () => {
+describe('AskQuestion component', () => {
   it('should shallow render', () => {
-    const wrapper = shallow(<Question />)
+    const wrapper = shallow(<AskQuestion />)
     expect(wrapper).toMatchSnapshot()
   })
 })

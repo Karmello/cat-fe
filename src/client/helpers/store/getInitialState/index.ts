@@ -12,4 +12,5 @@ export default (state: T_Store) => ({
   configuration: {
     ...state.configuration,
   },
+  form: {},
 })

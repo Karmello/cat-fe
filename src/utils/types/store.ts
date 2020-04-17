@@ -11,4 +11,5 @@ export type T_Store = {
   configuration: {
     serverSideRendered: boolean
   }
+  form?: {}
 }
