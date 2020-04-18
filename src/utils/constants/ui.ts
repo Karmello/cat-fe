@@ -1,0 +1,1 @@
+export const NEW_QUESTION_PAPER_ELEVATION = 2

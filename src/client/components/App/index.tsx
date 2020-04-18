@@ -1,18 +1,24 @@
 import React from 'react'
+import { CssBaseline, Container, ThemeProvider, Theme } from '@material-ui/core'
 
+import { NewQuestion } from 'client/components'
 import { Env } from 'utils/index'
-import styles from './styles.module.css'
 
 const { REACT_APP_ENV } = process.env
 
-const App = () => {
+type T_Props = {
+  theme: Theme
+}
+
+const App = ({ theme }: T_Props) => {
   return (
-    <div
-      id="App"
-      style={REACT_APP_ENV === Env.Local ? { visibility: 'hidden' } : {}}
-      className={styles.App}
-    >
-      app
+    <div id="App" style={REACT_APP_ENV === Env.Local ? { visibility: 'hidden' } : {}}>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <Container maxWidth="md">
+          <NewQuestion />
+        </Container>
+      </ThemeProvider>
     </div>
   )
 }
