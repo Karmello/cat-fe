@@ -1,4 +1,5 @@
-export type T_CreateQuestionFormValues = {
+export type T_QuestionModel = {
+  id?: string
   question: string
   answers: {
     answer1: string

@@ -11,7 +11,7 @@ import {
   Paper,
 } from '@material-ui/core'
 
-import { T_CreateQuestionFormValues, NEW_QUESTION_PAPER_ELEVATION } from 'utils/index'
+import { T_QuestionModel, NEW_QUESTION_PAPER_ELEVATION } from 'utils/index'
 import Header from './../../components/Header'
 import SingleChoiceAnswers from './../../components/SingleChoiceAnswers'
 import MultipleChoiceAnswers from './../../components/MultipleChoiceAnswers'
@@ -20,14 +20,14 @@ import dict from './../../dictionary'
 
 type T_Props = {
   onBackButtonClick: () => void
-  onSubmitButtonClick: (formValues: T_CreateQuestionFormValues) => () => void
-  formValues: T_CreateQuestionFormValues
+  onCreateButtonClick: (formValues: T_QuestionModel) => () => void
+  formValues: T_QuestionModel
   currentNumOfAnswers: number
 }
 
 const PreviewQuestionView = ({
   onBackButtonClick,
-  onSubmitButtonClick,
+  onCreateButtonClick,
   formValues,
   currentNumOfAnswers,
 }: T_Props) => {
@@ -37,7 +37,10 @@ const PreviewQuestionView = ({
   return (
     <div className={classes.root}>
       <Card>
-        <Header preview />
+        <Header
+          title={dict.header.title.previewQuestion}
+          subheader={dict.header.subheader.previewQuestion}
+        />
         <CardContent>
           <Grid container direction="column" justify="flex-start" alignItems="stretch">
             <Grid item>
@@ -65,10 +68,10 @@ const PreviewQuestionView = ({
         <CardActions>
           <ButtonGroup color="primary" fullWidth>
             <Button onClick={onBackButtonClick} variant="outlined">
-              {dict.buttonGroup.back}
+              {dict.actions.back}
             </Button>
-            <Button onClick={onSubmitButtonClick(formValues)} variant="contained">
-              {dict.buttonGroup.submit}
+            <Button onClick={onCreateButtonClick(formValues)} variant="contained">
+              {dict.actions.create}
             </Button>
           </ButtonGroup>
         </CardActions>

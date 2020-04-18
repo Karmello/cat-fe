@@ -2,18 +2,25 @@ export default {
   header: {
     avatar: 'Q',
     title: {
-      standard: 'New question',
-      preview: 'New question (preview)',
+      createQuestion: 'New question',
+      previewQuestion: 'New question (preview)',
+      answerQuestion: (id: string) => `Question #${id}`,
     },
-    subheader: 'Ask the World anything you want !',
+    subheader: {
+      createQuestion: 'Ask the World anything you want !',
+      previewQuestion: 'Ask the World anything you want !',
+      answerQuestion: 'Contribute to the question',
+    },
   },
   question: {
     label: 'Your question',
   },
   answers: {
     label: 'Answer',
-    add: 'Add',
-    remove: 'Remove',
+    buttons: {
+      add: 'Add',
+      remove: 'Remove',
+    },
   },
   options: {
     choiceMode: {
@@ -21,11 +28,12 @@ export default {
       multiple: 'Multiple choice mode',
     },
   },
-  buttonGroup: {
+  actions: {
     preview: 'Preview',
     reset: 'Reset',
     back: 'Back',
-    submit: 'Create',
+    create: 'Create',
+    answer: 'Answer',
   },
   errorMsgs: {
     required: 'Required',

@@ -6,10 +6,11 @@ import dict from './../dictionary'
 import useStyles from './../styles'
 
 type T_Props = {
-  preview?: boolean
+  title: string
+  subheader: string
 }
 
-const Header = ({ preview }: T_Props) => {
+const Header = ({ title, subheader }: T_Props) => {
   //
   const classes = useStyles()
 
@@ -20,10 +21,8 @@ const Header = ({ preview }: T_Props) => {
           {dict.header.avatar}
         </Avatar>
       }
-      title={
-        <Typography variant="h5">{dict.header.title[preview ? 'preview' : 'standard']}</Typography>
-      }
-      subheader={dict.header.subheader}
+      title={<Typography variant="h5">{title}</Typography>}
+      subheader={subheader}
     />
   )
 }

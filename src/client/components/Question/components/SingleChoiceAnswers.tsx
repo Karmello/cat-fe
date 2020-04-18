@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import { FormControlLabel, RadioGroup, Radio } from '@material-ui/core'
 
-import { T_CreateQuestionFormValues } from 'utils/index'
+import { T_QuestionModel } from 'utils/index'
 
 type T_Props = {
-  formValues: T_CreateQuestionFormValues
+  formValues: T_QuestionModel
   currentNumOfAnswers: number
 }
 

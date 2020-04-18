@@ -12,10 +12,10 @@ import {
 } from '@material-ui/core'
 
 import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, NEW_QUESTION_PAPER_ELEVATION } from 'utils/index'
-import { onAddAnswerClick, onRemoveAnswerClick } from './../variants/CreateQuestion/onHandlers'
-import Header from './Header'
-import useStyles from './../styles'
-import dict from './../dictionary'
+import { onAddAnswerClick, onRemoveAnswerClick } from './../../variants/CreateQuestion/onHandlers'
+import Header from './../../components/Header'
+import useStyles from './../../styles'
+import dict from './../../dictionary'
 
 type T_Props = {
   children: any
@@ -41,7 +41,10 @@ const FormLayout = (props: T_Props) => {
   return (
     <div className={classes.root}>
       <Card>
-        <Header />
+        <Header
+          title={dict.header.title.createQuestion}
+          subheader={dict.header.subheader.createQuestion}
+        />
         <CardContent>
           <Grid container direction="column" justify="flex-start" alignItems="stretch">
             <Grid item>
@@ -59,14 +62,14 @@ const FormLayout = (props: T_Props) => {
                     onClick={() => onRemoveAnswerClick(currentNumOfAnswers, setCurrentNumOfAnswers)}
                     variant="outlined"
                   >
-                    {dict.answers.remove}
+                    {dict.answers.buttons.remove}
                   </Button>
                   <Button
                     disabled={currentNumOfAnswers === MAX_NUM_OF_ANSWERS}
                     onClick={() => onAddAnswerClick(currentNumOfAnswers, setCurrentNumOfAnswers)}
                     variant="outlined"
                   >
-                    {dict.answers.add}
+                    {dict.answers.buttons.add}
                   </Button>
                 </ButtonGroup>
               </Paper>
@@ -81,10 +84,10 @@ const FormLayout = (props: T_Props) => {
         <CardActions>
           <ButtonGroup color="primary" fullWidth>
             <Button disabled={disableResetButton} onClick={onResetButtonClick} variant="outlined">
-              {dict.buttonGroup.reset}
+              {dict.actions.reset}
             </Button>
             <Button onClick={onPreviewButtonClick} variant="contained">
-              {dict.buttonGroup.preview}
+              {dict.actions.preview}
             </Button>
           </ButtonGroup>
         </CardActions>

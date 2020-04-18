@@ -2,19 +2,24 @@ import React from 'react'
 import { reduxForm, InjectedFormProps } from 'redux-form'
 import { connect } from 'react-redux'
 
-import { FormName, T_Store, T_CreateQuestionFormValues } from 'utils/index'
+import { FormName, T_Store, T_QuestionModel } from 'utils/index'
+
+import AnswerQuestionView from './../../views/AnswerQuestionView'
 import initialValues from './initialValues'
 
 type T_StateProps = {
-  formValues: T_CreateQuestionFormValues
+  formValues: T_QuestionModel
 }
 
-const CreateQuestion = (props: InjectedFormProps & T_StateProps) => {
-  //
-  return <div>AnswerQuestion component</div>
+type T_Props = {
+  inputData: T_QuestionModel
 }
 
-export default reduxForm({
+const CreateQuestion = ({ inputData }: InjectedFormProps & T_StateProps & T_Props) => (
+  <AnswerQuestionView inputData={inputData} />
+)
+
+export default reduxForm<T_QuestionModel, T_Props>({
   form: FormName.AnswerQuestionForm,
   initialValues,
 })(

@@ -17,6 +17,10 @@
       "path": "src"
     },
     {
+      "name": "mocks",
+      "path": "src\\mocks"
+    },
+    {
       "name": "utils",
       "path": "src\\utils"
     },
@@ -29,12 +33,12 @@
       "path": "src\\client"
     },
     {
-      "name": "components",
-      "path": "src\\client\\components"
-    },
-    {
       "name": "store",
       "path": "src\\client\\store"
+    },
+    {
+      "name": "components",
+      "path": "src\\client\\components"
     }
   ]
 }

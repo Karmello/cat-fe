@@ -2,14 +2,14 @@ import React, { useState } from 'react'
 import { reduxForm, InjectedFormProps } from 'redux-form'
 import { connect } from 'react-redux'
 
-import { FormName, T_Store, T_CreateQuestionFormValues } from 'utils/index'
+import { FormName, T_Store, T_QuestionModel } from 'utils/index'
 import DesignQuestionView from './../../views/DesignQuestionView'
 import PreviewQuestionView from './../../views/PreviewQuestionView'
-import { onValidationSuccess, onBackButtonClick, onSubmitButtonClick } from './onHandlers'
+import { onValidationSuccess, onBackButtonClick, onCreateButtonClick } from './onHandlers'
 import initialValues from './initialValues'
 
 type T_StateProps = {
-  formValues: T_CreateQuestionFormValues
+  formValues: T_QuestionModel
 }
 
 const CreateQuestion = (props: InjectedFormProps & T_StateProps) => {
@@ -34,7 +34,7 @@ const CreateQuestion = (props: InjectedFormProps & T_StateProps) => {
       return (
         <PreviewQuestionView
           onBackButtonClick={onBackButtonClick(setCurrentViewNum)}
-          onSubmitButtonClick={onSubmitButtonClick}
+          onCreateButtonClick={onCreateButtonClick}
           formValues={formValues}
           currentNumOfAnswers={currentNumOfAnswers}
         />
@@ -42,7 +42,7 @@ const CreateQuestion = (props: InjectedFormProps & T_StateProps) => {
   }
 }
 
-export default reduxForm({
+export default reduxForm<T_QuestionModel>({
   form: FormName.CreateQuestionForm,
   initialValues,
 })(

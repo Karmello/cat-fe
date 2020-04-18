@@ -4,7 +4,7 @@ import { Field, InjectedFormProps } from 'redux-form'
 import { QUESTION_MAX_LENGTH } from 'utils/index'
 import { renderTextField, renderSwitch } from './../../helpers/render'
 import { checkPresence, checkMaxLength } from './../../helpers/validation'
-import DesignQuestionLayout from './../../components/DesignQuestionLayout'
+import DesignQuestionLayout from './layout'
 import dict from './../../dictionary'
 
 import {

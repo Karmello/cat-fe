@@ -1,5 +1,5 @@
 import { MIN_NUM_OF_ANSWERS } from 'utils/index'
-import initialValues from 'mocks/newQuestionInitialValues'
+import initialValues from 'mocks/questions'
 
 const values = {
   question: '',
