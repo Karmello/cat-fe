@@ -6,8 +6,7 @@ import { FormName, T_Store, T_NewQuestionFormValues } from 'utils/index'
 import { onValidationSuccess, onBackButtonClick, onSubmitButtonClick } from './helpers/onHandlers'
 import Form from './components/Form'
 import Preview from './components/Preview'
-//import initialValues from './initialValues'
-import initialValues from 'src/mocks/newQuestionInitialValues'
+import initialValues from './initialValues'
 
 type T_StateProps = {
   formValues: T_NewQuestionFormValues

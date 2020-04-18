@@ -1,7 +1,6 @@
 import React from 'react'
 
-import { Typography, CardHeader, Avatar, IconButton } from '@material-ui/core'
-import MoreVertIcon from '@material-ui/icons/MoreVert'
+import { Typography, CardHeader, Avatar } from '@material-ui/core'
 
 import dict from './../dictionary'
 import useStyles from './../styles'
@@ -20,11 +19,6 @@ const Header = ({ preview }: T_Props) => {
         <Avatar aria-label="recipe" className={classes.avatar}>
           {dict.header.avatar}
         </Avatar>
-      }
-      action={
-        <IconButton aria-label="settings">
-          <MoreVertIcon />
-        </IconButton>
       }
       title={
         <Typography variant="h5">{dict.header.title[preview ? 'preview' : 'standard']}</Typography>

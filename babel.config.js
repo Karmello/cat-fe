@@ -9,7 +9,7 @@ module.exports = function (api) {
       {
         alias: {
           '^src(.+)': './src/\\1',
-          '^(client|server|utils)(.+)': './src/\\1/\\2',
+          '^(client|server|utils|mocks)(.+)': './src/\\1/\\2',
         },
       },
     ],

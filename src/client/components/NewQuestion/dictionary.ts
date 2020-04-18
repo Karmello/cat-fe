@@ -25,7 +25,7 @@ export default {
     preview: 'Preview',
     reset: 'Reset',
     back: 'Back',
-    submit: 'Submit',
+    submit: 'Create',
   },
   errorMsgs: {
     required: 'Required',

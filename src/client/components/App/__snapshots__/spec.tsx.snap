@@ -301,7 +301,38 @@ exports[`App component should shallow render 1`] = `
     <WithStyles(ForwardRef(Container))
       maxWidth="md"
     >
-      <NewQuestion />
+      <ReduxForm
+        destroyOnUnmount={true}
+        enableReinitialize={false}
+        forceUnregisterOnUnmount={false}
+        form="new-question-form"
+        getFormState={[Function]}
+        initialValues={
+          Object {
+            "answers": Object {
+              "answer1": "Water",
+              "answer2": "Tea",
+              "answer3": "Coffee",
+              "answer4": "Beer",
+            },
+            "options": Object {
+              "multipleChoice": false,
+            },
+            "question": "What's your favourite drink ?",
+          }
+        }
+        keepDirtyOnReinitialize={false}
+        persistentSubmitErrors={false}
+        pure={true}
+        shouldAsyncValidate={[Function]}
+        shouldError={[Function]}
+        shouldValidate={[Function]}
+        shouldWarn={[Function]}
+        submitAsSideEffect={false}
+        touchOnBlur={true}
+        touchOnChange={false}
+        updateUnregisteredFields={false}
+      />
     </WithStyles(ForwardRef(Container))>
   </ThemeProvider>
 </div>

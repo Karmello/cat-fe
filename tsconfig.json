@@ -21,7 +21,8 @@
     "paths": {
       "client/*": ["src/client/*"],
       "server/*": ["src/server/*"],
-      "utils/*": ["src/utils/*"]
+      "utils/*": ["src/utils/*"],
+      "mocks/*": ["src/mocks/*"]
     }
   },
   "include": ["src/**/*"],

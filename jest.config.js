@@ -22,7 +22,7 @@ module.exports = {
   moduleNameMapper: {
     '^react-native$': 'react-native-web',
     '^.+\\.module\\.(css|sass|scss)$': 'identity-obj-proxy',
-    '^(client|server|utils)(.*)$': '<rootDir>/src/$1/$2',
+    '^(client|server|utils|mocks)(.*)$': '<rootDir>/src/$1/$2',
   },
   moduleFileExtensions: [
     'web.js',
