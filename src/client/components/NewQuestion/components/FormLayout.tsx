@@ -1,5 +1,4 @@
 import React from 'react'
-import { SubmitHandler } from 'redux-form'
 
 import {
   Button,
@@ -12,20 +11,18 @@ import {
   Box,
 } from '@material-ui/core'
 
-import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'utils/index'
-import { onAddAnswerClick, onRemoveAnswerClick } from './../helpers/state'
+import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, NEW_QUESTION_PAPER_ELEVATION } from 'utils/index'
+import { onAddAnswerClick, onRemoveAnswerClick } from './../helpers/onHandlers'
 import useStyles from './../styles'
 import dict from './../dictionary'
 import Header from './Header'
-
-const elevation = 2
 
 type T_Props = {
   children: any
   currentNumOfAnswers: number
   setCurrentNumOfAnswers: (currentNumOfAnswers: number) => void
-  reset: () => void
-  validateForm: SubmitHandler
+  onResetButtonClick: () => void
+  onPreviewButtonClick: () => void
   disableResetButton: boolean
 }
 
@@ -34,8 +31,8 @@ const FormLayout = (props: T_Props) => {
   const {
     currentNumOfAnswers,
     setCurrentNumOfAnswers,
-    reset,
-    validateForm,
+    onResetButtonClick,
+    onPreviewButtonClick,
     disableResetButton,
   } = props
 
@@ -48,12 +45,12 @@ const FormLayout = (props: T_Props) => {
         <CardContent>
           <Grid container direction="column" justify="flex-start" alignItems="stretch">
             <Grid item>
-              <Paper className={classes.paper} elevation={elevation}>
+              <Paper className={classes.paper} elevation={NEW_QUESTION_PAPER_ELEVATION}>
                 {props.children.props.children[0]}
               </Paper>
             </Grid>
             <Grid item>
-              <Paper className={classes.paper} elevation={elevation}>
+              <Paper className={classes.paper} elevation={NEW_QUESTION_PAPER_ELEVATION}>
                 {props.children.props.children[1]}
                 <Box component="span" display="block" p={1} />
                 <ButtonGroup className={classes.buttonGroupRightAligned} color="primary">
@@ -75,7 +72,7 @@ const FormLayout = (props: T_Props) => {
               </Paper>
             </Grid>
             <Grid item>
-              <Paper className={classes.paper} elevation={elevation}>
+              <Paper className={classes.paper} elevation={NEW_QUESTION_PAPER_ELEVATION}>
                 {props.children.props.children[2]}
               </Paper>
             </Grid>
@@ -83,11 +80,11 @@ const FormLayout = (props: T_Props) => {
         </CardContent>
         <CardActions>
           <ButtonGroup color="primary" fullWidth>
-            <Button disabled={disableResetButton} onClick={reset} variant="outlined">
+            <Button disabled={disableResetButton} onClick={onResetButtonClick} variant="outlined">
               {dict.buttonGroup.reset}
             </Button>
-            <Button onClick={validateForm} variant="contained">
-              {dict.buttonGroup.validate}
+            <Button onClick={onPreviewButtonClick} variant="contained">
+              {dict.buttonGroup.preview}
             </Button>
           </ButtonGroup>
         </CardActions>

@@ -1,36 +1,38 @@
-import React, { useState } from 'react'
-import { Field, SubmitHandler } from 'redux-form'
+import React from 'react'
+import { Field, InjectedFormProps } from 'redux-form'
 
-import { MIN_NUM_OF_ANSWERS, QUESTION_MAX_LENGTH, T_NewQuestionFormValues } from 'utils/index'
+import { QUESTION_MAX_LENGTH } from 'utils/index'
 import { renderTextField, renderSwitch } from './../helpers/render'
 import { checkPresence, checkMaxLength } from './../helpers/validation'
+import { onResetButtonClick, onPreviewButtonClick } from './../helpers/onHandlers'
 import dict from './../dictionary'
 import FormLayout from './FormLayout'
 
 const checkQuestionkMaxLength = checkMaxLength(QUESTION_MAX_LENGTH)
 
 type T_Props = {
-  reset: () => void
-  handleSubmit: SubmitHandler
-  pristine: boolean
-  submitting: boolean
+  currentNumOfAnswers: number
+  setCurrentNumOfAnswers: (newNumOfAnswers: number) => void
   onValidationSuccess: () => void
 }
 
-const Form = (props: T_Props) => {
+const Form = (props: InjectedFormProps & T_Props) => {
   //
-  const { reset, handleSubmit, pristine, submitting, onValidationSuccess } = props
-  const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState(MIN_NUM_OF_ANSWERS)
-
+  const {
+    reset,
+    handleSubmit,
+    pristine,
+    submitting,
+    onValidationSuccess,
+    currentNumOfAnswers,
+    setCurrentNumOfAnswers,
+  } = props
   return (
     <FormLayout
       currentNumOfAnswers={currentNumOfAnswers}
       setCurrentNumOfAnswers={setCurrentNumOfAnswers}
-      reset={() => {
-        setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
-        reset()
-      }}
-      validateForm={handleSubmit((values: T_NewQuestionFormValues) => onValidationSuccess())}
+      onResetButtonClick={onResetButtonClick(setCurrentNumOfAnswers, reset)}
+      onPreviewButtonClick={onPreviewButtonClick(handleSubmit, onValidationSuccess)}
       disableResetButton={pristine || submitting}
     >
       <form>

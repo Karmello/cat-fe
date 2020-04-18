@@ -1,18 +1,16 @@
 import React from 'react'
-import { CssBaseline, Container, ThemeProvider, createMuiTheme } from '@material-ui/core'
+import { CssBaseline, Container, ThemeProvider, Theme } from '@material-ui/core'
 
 import { NewQuestion } from 'client/components'
 import { Env } from 'utils/index'
 
 const { REACT_APP_ENV } = process.env
 
-const theme = createMuiTheme({
-  typography: {
-    fontSize: 13,
-  },
-})
+type T_Props = {
+  theme: Theme
+}
 
-const App = () => {
+const App = ({ theme }: T_Props) => {
   return (
     <div id="App" style={REACT_APP_ENV === Env.Local ? { visibility: 'hidden' } : {}}>
       <ThemeProvider theme={theme}>

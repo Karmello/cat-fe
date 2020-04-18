@@ -1,55 +1,29 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Question component should shallow render 1`] = `
-<div
-  className="makeStyles-root-1"
->
-  <WithStyles(ForwardRef(Paper))
-    elevation={3}
-  >
-    <WithStyles(ForwardRef(TextField))
-      id="outlined-basic"
-      label="Question"
-      variant="outlined"
-    />
-    <WithStyles(ForwardRef(Divider)) />
-    <ForwardRef(RadioGroup)
-      aria-label="gender"
-      name="gender1"
-      onChange={[Function]}
-      value={1}
-    >
-      <WithStyles(ForwardRef(FormControlLabel))
-        control={<WithStyles(ForwardRef(Radio)) />}
-        label="Female"
-        value="female"
-      />
-      <WithStyles(ForwardRef(FormControlLabel))
-        control={<WithStyles(ForwardRef(Radio)) />}
-        label="Male"
-        value="male"
-      />
-      <WithStyles(ForwardRef(FormControlLabel))
-        control={<WithStyles(ForwardRef(Radio)) />}
-        label="Other"
-        value="other"
-      />
-    </ForwardRef(RadioGroup)>
-    <WithStyles(ForwardRef(Divider)) />
-    <WithStyles(ForwardRef(ButtonGroup))
-      color="primary"
-    >
-      <WithStyles(ForwardRef(Button))
-        variant="outlined"
-      >
-        Clear
-      </WithStyles(ForwardRef(Button))>
-      <WithStyles(ForwardRef(Button))
-        variant="contained"
-      >
-        Ask
-      </WithStyles(ForwardRef(Button))>
-    </WithStyles(ForwardRef(ButtonGroup))>
-  </WithStyles(ForwardRef(Paper))>
-</div>
+exports[`AskQuestion component should shallow render 1`] = `
+<ReduxForm
+  destroyOnUnmount={true}
+  enableReinitialize={false}
+  forceUnregisterOnUnmount={false}
+  form="askQuestionForm"
+  getFormState={[Function]}
+  initialValues={
+    Object {
+      "options": Object {
+        "multipleChoice": false,
+      },
+    }
+  }
+  keepDirtyOnReinitialize={false}
+  persistentSubmitErrors={false}
+  pure={true}
+  shouldAsyncValidate={[Function]}
+  shouldError={[Function]}
+  shouldValidate={[Function]}
+  shouldWarn={[Function]}
+  submitAsSideEffect={false}
+  touchOnBlur={true}
+  touchOnChange={false}
+  updateUnregisteredFields={false}
+/>
 `;

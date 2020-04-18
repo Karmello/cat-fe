@@ -27,9 +27,9 @@ const Header = ({ preview }: T_Props) => {
         </IconButton>
       }
       title={
-        <Typography variant="h4">{dict.header.title[preview ? 'preview' : 'standard']}</Typography>
+        <Typography variant="h5">{dict.header.title[preview ? 'preview' : 'standard']}</Typography>
       }
-      subheader={<Typography variant="subtitle1">{dict.header.subheader}</Typography>}
+      subheader={dict.header.subheader}
     />
   )
 }

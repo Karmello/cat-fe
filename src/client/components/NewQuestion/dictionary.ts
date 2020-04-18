@@ -22,10 +22,10 @@ export default {
     },
   },
   buttonGroup: {
-    validate: 'Preview',
+    preview: 'Preview',
     reset: 'Reset',
     back: 'Back',
-    submit: 'Send',
+    submit: 'Submit',
   },
   errorMsgs: {
     required: 'Required',

@@ -6,13 +6,14 @@ import axios from 'axios'
 import fs from 'fs'
 
 import { App } from 'client/components/index'
+import theme from 'client/render/theme'
 import { ROOT_TEMPLATE_PATH } from 'utils/index'
 
 const getFinalString = (store, data) => {
   const html = ReactDOMServer.renderToString(
     <Provider store={store}>
       <StaticRouter>
-        <App />
+        <App theme={theme} />
       </StaticRouter>
     </Provider>
   )
