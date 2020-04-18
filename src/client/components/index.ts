@@ -1,3 +1,3 @@
 export { default as App } from './App'
 
-export { default as NewQuestion } from './NewQuestion'
+export { default as Question } from './Question'

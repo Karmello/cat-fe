@@ -2,17 +2,17 @@ import React, { useState } from 'react'
 import { reduxForm, InjectedFormProps } from 'redux-form'
 import { connect } from 'react-redux'
 
-import { FormName, T_Store, T_NewQuestionFormValues } from 'utils/index'
-import { onValidationSuccess, onBackButtonClick, onSubmitButtonClick } from './helpers/onHandlers'
-import Form from './components/Form'
-import Preview from './components/Preview'
+import { FormName, T_Store, T_CreateQuestionFormValues } from 'utils/index'
+import DesignQuestionView from './../../views/DesignQuestionView'
+import PreviewQuestionView from './../../views/PreviewQuestionView'
+import { onValidationSuccess, onBackButtonClick, onSubmitButtonClick } from './onHandlers'
 import initialValues from './initialValues'
 
 type T_StateProps = {
-  formValues: T_NewQuestionFormValues
+  formValues: T_CreateQuestionFormValues
 }
 
-const NewQuestion = (props: InjectedFormProps & T_StateProps) => {
+const CreateQuestion = (props: InjectedFormProps & T_StateProps) => {
   //
   const { formValues } = props
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
@@ -23,7 +23,7 @@ const NewQuestion = (props: InjectedFormProps & T_StateProps) => {
   switch (currentViewNum) {
     case 1:
       return (
-        <Form
+        <DesignQuestionView
           onValidationSuccess={onValidationSuccess(setCurrentViewNum)}
           currentNumOfAnswers={currentNumOfAnswers}
           setCurrentNumOfAnswers={setCurrentNumOfAnswers}
@@ -32,7 +32,7 @@ const NewQuestion = (props: InjectedFormProps & T_StateProps) => {
       )
     case 2:
       return (
-        <Preview
+        <PreviewQuestionView
           onBackButtonClick={onBackButtonClick(setCurrentViewNum)}
           onSubmitButtonClick={onSubmitButtonClick}
           formValues={formValues}
@@ -43,10 +43,10 @@ const NewQuestion = (props: InjectedFormProps & T_StateProps) => {
 }
 
 export default reduxForm({
-  form: FormName.NewQuestionForm,
+  form: FormName.CreateQuestionForm,
   initialValues,
 })(
   connect((store: T_Store) => ({
-    formValues: store.form[FormName.NewQuestionForm].values,
-  }))(NewQuestion)
+    formValues: store.form[FormName.CreateQuestionForm].values,
+  }))(CreateQuestion)
 )

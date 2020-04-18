@@ -11,21 +11,21 @@ import {
   Paper,
 } from '@material-ui/core'
 
-import { T_NewQuestionFormValues, NEW_QUESTION_PAPER_ELEVATION } from 'utils/index'
-import dict from './../dictionary'
-import useStyles from './../styles'
-import Header from './Header'
-import SingleChoiceAnswers from './SingleChoiceAnswers'
-import MultipleChoiceAnswers from './MultipleChoiceAnswers'
+import { T_CreateQuestionFormValues, NEW_QUESTION_PAPER_ELEVATION } from 'utils/index'
+import Header from './../../components/Header'
+import SingleChoiceAnswers from './../../components/SingleChoiceAnswers'
+import MultipleChoiceAnswers from './../../components/MultipleChoiceAnswers'
+import useStyles from './../../styles'
+import dict from './../../dictionary'
 
 type T_Props = {
   onBackButtonClick: () => void
-  onSubmitButtonClick: (formValues: T_NewQuestionFormValues) => () => void
-  formValues: T_NewQuestionFormValues
+  onSubmitButtonClick: (formValues: T_CreateQuestionFormValues) => () => void
+  formValues: T_CreateQuestionFormValues
   currentNumOfAnswers: number
 }
 
-const Preview = ({
+const PreviewQuestionView = ({
   onBackButtonClick,
   onSubmitButtonClick,
   formValues,
@@ -77,4 +77,4 @@ const Preview = ({
   )
 }
 
-export default Preview
+export default PreviewQuestionView

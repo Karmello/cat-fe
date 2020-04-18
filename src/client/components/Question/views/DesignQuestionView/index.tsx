@@ -2,11 +2,15 @@ import React from 'react'
 import { Field, InjectedFormProps } from 'redux-form'
 
 import { QUESTION_MAX_LENGTH } from 'utils/index'
-import { renderTextField, renderSwitch } from './../helpers/render'
-import { checkPresence, checkMaxLength } from './../helpers/validation'
-import { onResetButtonClick, onPreviewButtonClick } from './../helpers/onHandlers'
-import dict from './../dictionary'
-import FormLayout from './FormLayout'
+import { renderTextField, renderSwitch } from './../../helpers/render'
+import { checkPresence, checkMaxLength } from './../../helpers/validation'
+import DesignQuestionLayout from './../../components/DesignQuestionLayout'
+import dict from './../../dictionary'
+
+import {
+  onResetButtonClick,
+  onPreviewButtonClick,
+} from './../../variants/CreateQuestion/onHandlers'
 
 const checkQuestionkMaxLength = checkMaxLength(QUESTION_MAX_LENGTH)
 
@@ -16,7 +20,7 @@ type T_Props = {
   onValidationSuccess: () => void
 }
 
-const Form = (props: InjectedFormProps & T_Props) => {
+const DesignQuestionView = (props: InjectedFormProps & T_Props) => {
   //
   const {
     reset,
@@ -28,7 +32,7 @@ const Form = (props: InjectedFormProps & T_Props) => {
     setCurrentNumOfAnswers,
   } = props
   return (
-    <FormLayout
+    <DesignQuestionLayout
       currentNumOfAnswers={currentNumOfAnswers}
       setCurrentNumOfAnswers={setCurrentNumOfAnswers}
       onResetButtonClick={onResetButtonClick(setCurrentNumOfAnswers, reset)}
@@ -64,8 +68,8 @@ const Form = (props: InjectedFormProps & T_Props) => {
           ></Field>
         </div>
       </form>
-    </FormLayout>
+    </DesignQuestionLayout>
   )
 }
 
-export default Form
+export default DesignQuestionView

@@ -12,10 +12,10 @@ import {
 } from '@material-ui/core'
 
 import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, NEW_QUESTION_PAPER_ELEVATION } from 'utils/index'
-import { onAddAnswerClick, onRemoveAnswerClick } from './../helpers/onHandlers'
+import { onAddAnswerClick, onRemoveAnswerClick } from './../variants/CreateQuestion/onHandlers'
+import Header from './Header'
 import useStyles from './../styles'
 import dict from './../dictionary'
-import Header from './Header'
 
 type T_Props = {
   children: any

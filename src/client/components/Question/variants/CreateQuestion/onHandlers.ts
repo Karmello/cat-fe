@@ -1,5 +1,5 @@
-import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, T_NewQuestionFormValues } from 'utils/index'
-import initialValues from './../initialValues'
+import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, T_CreateQuestionFormValues } from 'utils/index'
+import initialValues from './initialValues'
 
 export const onAddAnswerClick = (currentNumOfAnswers: number, setCurrentNumOfAnswers) => {
   if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) {
@@ -29,6 +29,6 @@ export const onBackButtonClick = setCurrentViewNum => () => {
   setCurrentViewNum(1)
 }
 
-export const onSubmitButtonClick = (formValues: T_NewQuestionFormValues) => () => {
+export const onSubmitButtonClick = (formValues: T_CreateQuestionFormValues) => () => {
   alert(JSON.stringify(formValues))
 }

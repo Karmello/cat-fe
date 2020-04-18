@@ -1,4 +1,4 @@
-export type T_NewQuestionFormValues = {
+export type T_CreateQuestionFormValues = {
   question: string
   answers: {
     answer1: string
