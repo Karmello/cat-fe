@@ -2,7 +2,7 @@ import dict from './../dictionary'
 
 const { required, wrongLength } = dict.errorMsgs
 
-export const checkPresence = value => {
+export const checkPresence = (value?: any) => {
   if (!value) return required
 }
 

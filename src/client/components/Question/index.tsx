@@ -3,7 +3,7 @@ import React from 'react'
 import CreateQuestion from './variants/CreateQuestion'
 import AnswerQuestion from './variants/AnswerQuestion'
 
-import { existingQuestionMock } from 'mocks/questions'
+import { existingQuestionMock } from 'mocks/index'
 
 type T_Props = {
   create?: boolean

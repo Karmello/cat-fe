@@ -3,7 +3,7 @@ import { FormControl } from '@material-ui/core'
 import values from 'lodash/values'
 
 import { T_QuestionModel } from 'utils/index'
-import { renderCheckbox, renderRadioGroup } from './../helpers/index'
+import { CheckboxAtom, RadioGroupAtom } from './../../atoms/index'
 
 type T_Props = {
   inputData: T_QuestionModel
@@ -14,12 +14,14 @@ const DrySelectableAnswers = ({ inputData }: T_Props) => {
     return (
       <FormControl>
         {values(inputData.answers).map((v, i) => (
-          <div key={i}>{renderCheckbox({ label: v, input: { value: '' } })}</div>
+          <div key={i}>
+            <CheckboxAtom label={v} input={{ value: '' }} />
+          </div>
         ))}
       </FormControl>
     )
   } else {
-    return renderRadioGroup({ items: inputData.answers })
+    return <RadioGroupAtom items={inputData.answers} />
   }
 }
 

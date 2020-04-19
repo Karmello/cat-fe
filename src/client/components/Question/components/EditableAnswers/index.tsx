@@ -2,16 +2,11 @@ import React from 'react'
 import { Field } from 'redux-form'
 import { ButtonGroup, Button, Box } from '@material-ui/core'
 
-import {
-  renderTextField,
-  checkPresence,
-  onRemoveAnswerClick,
-  onAddAnswerClick,
-} from './../helpers/index'
-
+import { checkPresence } from './../../validation/index'
+import { TextFieldAtom } from './../../atoms/index'
 import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'utils/index'
-import dict from './../dictionary'
-import useStyles from './../styles'
+import dict from './../../dictionary'
+import useStyles from './../../styles'
 
 type T_Props = {
   currentNumOfAnswers: number
@@ -22,12 +17,20 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Prop
   //
   const classes = useStyles()
 
+  const onAddAnswerClick = () => {
+    if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) setCurrentNumOfAnswers(currentNumOfAnswers + 1)
+  }
+
+  const onRemoveAnswerClick = () => {
+    if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) setCurrentNumOfAnswers(currentNumOfAnswers - 1)
+  }
+
   return (
     <div>
       {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => (
         <Field
           name={`answers.answer${n}`}
-          component={renderTextField}
+          component={TextFieldAtom}
           label={`${dict.answers.label} ${n}`}
           margin="dense"
           key={n}
@@ -38,14 +41,14 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Prop
       <ButtonGroup className={classes.buttonGroupRightAligned} color="primary">
         <Button
           disabled={currentNumOfAnswers === MIN_NUM_OF_ANSWERS}
-          onClick={onRemoveAnswerClick(currentNumOfAnswers, setCurrentNumOfAnswers)}
+          onClick={onRemoveAnswerClick}
           variant="outlined"
         >
           {dict.answers.buttons.remove}
         </Button>
         <Button
           disabled={currentNumOfAnswers === MAX_NUM_OF_ANSWERS}
-          onClick={onAddAnswerClick(currentNumOfAnswers, setCurrentNumOfAnswers)}
+          onClick={onAddAnswerClick}
           variant="outlined"
         >
           {dict.answers.buttons.add}

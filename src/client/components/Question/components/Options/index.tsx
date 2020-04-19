@@ -1,14 +1,14 @@
 import React from 'react'
 import { Field } from 'redux-form'
 
-import { renderSwitch } from './../helpers/index'
+import { SwitchAtom } from './../../atoms/index'
 
-import dict from './../dictionary'
+import dict from './../../dictionary'
 
 const Options = () => (
   <Field
     name="options.multipleChoice"
-    component={renderSwitch}
+    component={SwitchAtom}
     label={[dict.options.choiceMode.single, dict.options.choiceMode.multiple]}
   ></Field>
 )

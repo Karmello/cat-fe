@@ -3,8 +3,9 @@ import { Field } from 'redux-form'
 import { Typography } from '@material-ui/core'
 
 import { QUESTION_MAX_LENGTH, T_QuestionModel } from 'utils/index'
-import { renderTextField, checkPresence, checkMaxLength } from './../helpers/index'
-import dict from './../dictionary'
+import { checkPresence, checkMaxLength } from './../../validation/index'
+import { TextFieldAtom } from './../../atoms/index'
+import dict from './../../dictionary'
 
 const checkQuestionkMaxLength = checkMaxLength(QUESTION_MAX_LENGTH)
 
@@ -18,7 +19,7 @@ const QuestionField = ({ editable, inputData }: T_Props) => {
     return (
       <Field
         name="question"
-        component={renderTextField}
+        component={TextFieldAtom}
         label={dict.question.label}
         validate={[checkPresence, checkQuestionkMaxLength]}
       />

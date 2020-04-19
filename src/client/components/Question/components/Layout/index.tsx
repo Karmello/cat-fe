@@ -12,8 +12,8 @@ import {
 } from '@material-ui/core'
 
 import { NEW_QUESTION_PAPER_ELEVATION } from 'utils/index'
-import useStyles from './../styles'
-import dict from './../dictionary'
+import useStyles from './../../styles'
+import dict from './../../dictionary'
 
 type T_Props = {
   children: ReactNode

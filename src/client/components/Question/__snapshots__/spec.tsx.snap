@@ -1,0 +1,73 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Question component should shallow render 1`] = `
+<ReduxForm
+  destroyOnUnmount={true}
+  enableReinitialize={false}
+  forceUnregisterOnUnmount={false}
+  form="answer-question-form"
+  getFormState={[Function]}
+  initialValues={Object {}}
+  inputData={
+    Object {
+      "answers": Object {
+        "answer1": "Water",
+        "answer2": "Tea",
+        "answer3": "Coffee",
+        "answer4": "Beer",
+      },
+      "id": "5555",
+      "options": Object {
+        "multipleChoice": true,
+      },
+      "question": "What's your favourite drink ?",
+    }
+  }
+  keepDirtyOnReinitialize={false}
+  persistentSubmitErrors={false}
+  pure={true}
+  shouldAsyncValidate={[Function]}
+  shouldError={[Function]}
+  shouldValidate={[Function]}
+  shouldWarn={[Function]}
+  submitAsSideEffect={false}
+  touchOnBlur={true}
+  touchOnChange={false}
+  updateUnregisteredFields={false}
+/>
+`;
+
+exports[`Question component should shallow render when create flag provided 1`] = `
+<ReduxForm
+  destroyOnUnmount={true}
+  enableReinitialize={false}
+  forceUnregisterOnUnmount={false}
+  form="create-question-form"
+  getFormState={[Function]}
+  initialValues={
+    Object {
+      "answers": Object {
+        "answer1": "Water",
+        "answer2": "Tea",
+        "answer3": "Coffee",
+        "answer4": "Beer",
+      },
+      "options": Object {
+        "multipleChoice": false,
+      },
+      "question": "What's your favourite drink ?",
+    }
+  }
+  keepDirtyOnReinitialize={false}
+  persistentSubmitErrors={false}
+  pure={true}
+  shouldAsyncValidate={[Function]}
+  shouldError={[Function]}
+  shouldValidate={[Function]}
+  shouldWarn={[Function]}
+  submitAsSideEffect={false}
+  touchOnBlur={true}
+  touchOnChange={false}
+  updateUnregisteredFields={false}
+/>
+`;

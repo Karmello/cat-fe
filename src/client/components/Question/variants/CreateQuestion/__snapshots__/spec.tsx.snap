@@ -1,0 +1,23 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CreateQuestion variant should shallow render 1`] = `
+<DesignQuestionView
+  currentNumOfAnswers={4}
+  formValues={
+    Object {
+      "answers": Object {
+        "answer1": "Water",
+        "answer2": "Tea",
+        "answer3": "Coffee",
+        "answer4": "Beer",
+      },
+      "options": Object {
+        "multipleChoice": false,
+      },
+      "question": "What's your favourite drink ?",
+    }
+  }
+  onValidationSuccess={[Function]}
+  setCurrentNumOfAnswers={[Function]}
+/>
+`;

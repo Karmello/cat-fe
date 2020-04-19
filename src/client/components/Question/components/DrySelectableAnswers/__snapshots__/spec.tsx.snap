@@ -1,0 +1,67 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`DrySelectableAnswer component should shallow render when multiple choice mode on 1`] = `
+<WithStyles(ForwardRef(FormControl))>
+  <div
+    key="0"
+  >
+    <Component
+      input={
+        Object {
+          "value": "",
+        }
+      }
+      label="Water"
+    />
+  </div>
+  <div
+    key="1"
+  >
+    <Component
+      input={
+        Object {
+          "value": "",
+        }
+      }
+      label="Tea"
+    />
+  </div>
+  <div
+    key="2"
+  >
+    <Component
+      input={
+        Object {
+          "value": "",
+        }
+      }
+      label="Coffee"
+    />
+  </div>
+  <div
+    key="3"
+  >
+    <Component
+      input={
+        Object {
+          "value": "",
+        }
+      }
+      label="Beer"
+    />
+  </div>
+</WithStyles(ForwardRef(FormControl))>
+`;
+
+exports[`DrySelectableAnswer component should shallow render when single choice mode on 1`] = `
+<Component
+  items={
+    Object {
+      "answer1": "Water",
+      "answer2": "Tea",
+      "answer3": "Coffee",
+      "answer4": "Beer",
+    }
+  }
+/>
+`;

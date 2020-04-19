@@ -1,0 +1,45 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SelectableAnswer component should shallow render when multiple choice mode on 1`] = `
+<WithStyles(ForwardRef(FormControl))>
+  <Field
+    component={[Function]}
+    key="1"
+    label="Answer 1"
+    name="answer1"
+  />
+  <Field
+    component={[Function]}
+    key="2"
+    label="Answer 2"
+    name="answer2"
+  />
+  <Field
+    component={[Function]}
+    key="3"
+    label="Answer 3"
+    name="answer3"
+  />
+  <Field
+    component={[Function]}
+    key="4"
+    label="Answer 4"
+    name="answer4"
+  />
+</WithStyles(ForwardRef(FormControl))>
+`;
+
+exports[`SelectableAnswer component should shallow render when single choice mode on 1`] = `
+<Field
+  component={[Function]}
+  items={
+    Object {
+      "answer1": "Water",
+      "answer2": "Tea",
+      "answer3": "Coffee",
+      "answer4": "Beer",
+    }
+  }
+  name="answer"
+/>
+`;

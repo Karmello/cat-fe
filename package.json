@@ -12,7 +12,7 @@
     "start-client": "node scripts/start-client.js",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "test": "node scripts/test.js",
-    "coverage": "CI=true node scripts/test.js --coverage"
+    "coverage": "set CI=true && node scripts/test.js --coverage"
   },
   "dependencies": {
     "@material-ui/core": "^4.9.10",

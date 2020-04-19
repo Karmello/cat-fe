@@ -7,7 +7,7 @@ import dict from './../../dictionary'
 
 type T_Props = {
   onBackButtonClick: () => void
-  onCreateButtonClick: (formValues: T_QuestionModel) => () => void
+  onCreateButtonClick: () => void
   formValues: T_QuestionModel
 }
 
@@ -23,7 +23,7 @@ const PreviewQuestionView = ({ onBackButtonClick, onCreateButtonClick, formValue
           <Button onClick={onBackButtonClick} variant="outlined">
             {dict.actions.back}
           </Button>
-          <Button onClick={onCreateButtonClick(formValues)} variant="contained">
+          <Button onClick={onCreateButtonClick} variant="contained">
             {dict.actions.create}
           </Button>
         </ButtonGroup>

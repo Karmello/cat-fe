@@ -1,10 +1,10 @@
 import React from 'react'
-import { InjectedFormProps, SubmitHandler } from 'redux-form'
+import { SubmitHandler } from 'redux-form'
 import { ButtonGroup, Button } from '@material-ui/core'
 
 import { T_QuestionModel } from 'utils/index'
 import { Layout, EditableAnswers, QuestionField, Options } from './../../components/index'
-import { onResetButtonClick, onPreviewButtonClick } from './../../helpers/index'
+import initialValues from './../../variants/CreateQuestion/initialValues'
 import dict from './../../dictionary'
 
 type T_Props = {
@@ -18,7 +18,7 @@ type T_Props = {
   formValues: T_QuestionModel
 }
 
-const DesignQuestionView = (props: InjectedFormProps & T_Props) => {
+const DesignQuestionView = (props: T_Props) => {
   //
   const {
     currentNumOfAnswers,
@@ -30,6 +30,13 @@ const DesignQuestionView = (props: InjectedFormProps & T_Props) => {
     onValidationSuccess,
     formValues,
   } = props
+
+  const onResetButtonClick = () => {
+    setCurrentNumOfAnswers(Object.keys(initialValues.answers).length)
+    reset()
+  }
+
+  const onPreviewButtonClick = handleSubmit(() => onValidationSuccess())
 
   return (
     <Layout title={dict.header.title.new} subheader={dict.header.subheader.desing}>
@@ -43,17 +50,10 @@ const DesignQuestionView = (props: InjectedFormProps & T_Props) => {
       </div>
       <div>
         <ButtonGroup color="primary" fullWidth>
-          <Button
-            disabled={pristine || submitting}
-            onClick={onResetButtonClick(setCurrentNumOfAnswers, reset)}
-            variant="outlined"
-          >
+          <Button disabled={pristine || submitting} onClick={onResetButtonClick} variant="outlined">
             {dict.actions.reset}
           </Button>
-          <Button
-            onClick={onPreviewButtonClick(handleSubmit, onValidationSuccess)}
-            variant="contained"
-          >
+          <Button onClick={onPreviewButtonClick} variant="contained">
             {dict.actions.preview}
           </Button>
         </ButtonGroup>
