@@ -41,13 +41,13 @@
     "jest-watch-typeahead": "0.4.2",
     "enzyme-to-json": "^3.4.4",
     "babel-plugin-module-resolver": "^4.0.0",
-    "@babel/plugin-proposal-class-properties": "^7.8.3"
+    "@babel/plugin-proposal-class-properties": "^7.8.3",
+    "@babel/preset-env": "^7.9.5",
+    "@babel/preset-react": "^7.9.4",
+    "@babel/preset-typescript": "^7.9.0"
   },
   "devDependencies": {
     "@babel/core": "7.9.0",
-    "@babel/preset-env": "^7.9.5",
-    "@babel/preset-react": "^7.9.4",
-    "@babel/preset-typescript": "^7.9.0",
     "@babel/register": "^7.9.0",
     "@svgr/webpack": "4.3.3",
     "@testing-library/jest-dom": "^4.2.4",
