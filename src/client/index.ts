@@ -1,3 +1,5 @@
+/* istanbul ignore file */
+
 import 'core-js/stable'
 
 import { unregister } from './../serviceWorker'
