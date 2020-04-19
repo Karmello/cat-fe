@@ -1,5 +1,6 @@
 enum FormName {
-  NewQuestionForm = 'new-question-form',
+  CreateQuestionForm = 'create-question-form',
+  AnswerQuestionForm = 'answer-question-form',
 }
 
 export default FormName

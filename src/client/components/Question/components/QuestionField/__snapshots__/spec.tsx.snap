@@ -1,0 +1,23 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`QuestionField component should shallow render when editable 1`] = `
+<Field
+  component={[Function]}
+  label="Your question"
+  name="question"
+  validate={
+    Array [
+      [Function],
+      [Function],
+    ]
+  }
+/>
+`;
+
+exports[`QuestionField component should shallow render when not editable 1`] = `
+<WithStyles(ForwardRef(Typography))
+  variant="h5"
+>
+  What's your favourite drink ?
+</WithStyles(ForwardRef(Typography))>
+`;
