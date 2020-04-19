@@ -1,5 +1,6 @@
 import React from 'react'
 import { shallow } from 'enzyme'
+import values from 'lodash/values'
 
 import RadioGroupAtom from './index'
 import { newQuestionMock } from 'mocks/index'
@@ -7,7 +8,7 @@ import { newQuestionMock } from 'mocks/index'
 describe('RadioGroupAtom component', () => {
   //
   it('should shallow render', () => {
-    const wrapper = shallow(<RadioGroupAtom items={newQuestionMock.answers} />)
+    const wrapper = shallow(<RadioGroupAtom items={values(newQuestionMock.answers)} />)
     expect(wrapper).toMatchSnapshot()
   })
 })
