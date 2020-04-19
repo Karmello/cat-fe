@@ -27,10 +27,6 @@ node {
             }
           }
 
-          stage('Testing') {
-            sh('HEROKU_API_KEY=$HEROKU_PASSWORD heroku run "CI=true npm test" -a ask-the-world-dev --exit-code')
-          }
-
         // deploying from staging to master
         } else if (env.ghprbSourceBranch == 'staging') {
 
