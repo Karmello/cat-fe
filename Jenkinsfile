@@ -27,6 +27,10 @@ node {
             }
           }
 
+          stage('Testing') {
+            sh('heroku run "CI=true npm test" -a ask-the-world-dev --exit-code')
+          }
+
         // deploying from staging to master
         } else if (env.ghprbSourceBranch == 'staging') {
 
