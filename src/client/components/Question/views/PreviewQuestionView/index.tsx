@@ -13,10 +13,7 @@ type T_Props = {
 
 const PreviewQuestionView = ({ onBackButtonClick, onCreateButtonClick, formValues }: T_Props) => {
   return (
-    <Layout
-      title={dict.header.title.previewQuestion}
-      subheader={dict.header.subheader.previewQuestion}
-    >
+    <Layout title={dict.header.title.new} subheader={dict.header.subheader.preview}>
       <div>
         <QuestionField inputData={formValues} />
         <DrySelectableAnswers inputData={formValues} />

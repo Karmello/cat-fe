@@ -14,8 +14,8 @@ type T_Props = {
 const AnswerQuestionView = ({ inputData, outputData }: T_Props) => {
   return (
     <Layout
-      title={dict.header.title.answerQuestion(inputData.id)}
-      subheader={dict.header.subheader.answerQuestion}
+      title={dict.header.title.existing}
+      subheader={dict.header.subheader.existing(inputData.id)}
     >
       <div>
         <QuestionField inputData={inputData} />

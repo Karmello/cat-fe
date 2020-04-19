@@ -2,14 +2,13 @@ export default {
   header: {
     avatar: 'Q',
     title: {
-      createQuestion: 'New question',
-      previewQuestion: 'New question (preview)',
-      answerQuestion: (id: string) => `Question #${id}`,
+      new: 'New question',
+      existing: 'Question',
     },
     subheader: {
-      createQuestion: 'Ask the World anything you want !',
-      previewQuestion: 'Ask the World anything you want !',
-      answerQuestion: 'Contribute to the question',
+      desing: 'Design',
+      preview: 'Preview',
+      existing: (id: string) => `#${id}`,
     },
   },
   question: {

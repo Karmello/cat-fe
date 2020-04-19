@@ -32,10 +32,7 @@ const DesignQuestionView = (props: InjectedFormProps & T_Props) => {
   } = props
 
   return (
-    <Layout
-      title={dict.header.title.createQuestion}
-      subheader={dict.header.subheader.createQuestion}
-    >
+    <Layout title={dict.header.title.new} subheader={dict.header.subheader.desing}>
       <div>
         <QuestionField editable inputData={formValues} />
         <EditableAnswers
