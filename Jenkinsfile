@@ -4,6 +4,7 @@ node {
 
     withCredentials([usernamePassword(
       credentialsId: 'HerokuCredentials',
+      usernameVariable: 'HEROKU_USERNAME',
       passwordVariable: 'HEROKU_PASSWORD'
     )]) {
 
