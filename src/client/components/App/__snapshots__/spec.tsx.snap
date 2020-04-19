@@ -298,12 +298,23 @@ exports[`App component should shallow render 1`] = `
     }
   >
     <WithStyles(CssBaseline) />
-    <WithStyles(ForwardRef(Container))
-      maxWidth="md"
-    >
-      <Question
-        create={true}
-      />
+    <WithStyles(ForwardRef(Container))>
+      <WithStyles(ForwardRef(Grid))
+        container={true}
+        direction="row"
+        justify="center"
+      >
+        <WithStyles(ForwardRef(Grid))
+          item={true}
+        >
+          <Question
+            create={true}
+          />
+        </WithStyles(ForwardRef(Grid))>
+        <WithStyles(ForwardRef(Grid))>
+          <Question />
+        </WithStyles(ForwardRef(Grid))>
+      </WithStyles(ForwardRef(Grid))>
     </WithStyles(ForwardRef(Container))>
   </ThemeProvider>
 </div>

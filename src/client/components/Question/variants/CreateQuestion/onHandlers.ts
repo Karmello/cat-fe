@@ -1,13 +1,13 @@
 import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, T_QuestionModel } from 'utils/index'
 import initialValues from './initialValues'
 
-export const onAddAnswerClick = (currentNumOfAnswers: number, setCurrentNumOfAnswers) => {
+export const onAddAnswerClick = (currentNumOfAnswers: number, setCurrentNumOfAnswers) => () => {
   if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) {
     setCurrentNumOfAnswers(currentNumOfAnswers + 1)
   }
 }
 
-export const onRemoveAnswerClick = (currentNumOfAnswers: number, setCurrentNumOfAnswers) => {
+export const onRemoveAnswerClick = (currentNumOfAnswers: number, setCurrentNumOfAnswers) => () => {
   if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) {
     setCurrentNumOfAnswers(currentNumOfAnswers - 1)
   }
