@@ -3,12 +3,12 @@
 exports[`RadioGroupAtom component should shallow render 1`] = `
 <ForwardRef(RadioGroup)
   items={
-    Object {
-      "answer1": "Water",
-      "answer2": "Tea",
-      "answer3": "Coffee",
-      "answer4": "Beer",
-    }
+    Array [
+      "Water",
+      "Tea",
+      "Coffee",
+      "Beer",
+    ]
   }
 >
   <WithStyles(ForwardRef(FormControlLabel))
