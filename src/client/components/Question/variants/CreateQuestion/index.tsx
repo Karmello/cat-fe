@@ -42,6 +42,7 @@ export const CreateQuestion = (props: T_StateProps) => {
           onBackButtonClick={onBackButtonClick}
           onCreateButtonClick={onCreateButtonClick}
           formValues={formValues}
+          currentNumOfAnswers={currentNumOfAnswers}
         />
       )
   }

@@ -8,5 +8,5 @@ export type T_AtomProps = {
     invalid: boolean
     error: string
   }
-  items?: {}
+  items?: string[]
 }

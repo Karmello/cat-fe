@@ -2,66 +2,44 @@
 
 exports[`DrySelectableAnswer component should shallow render when multiple choice mode on 1`] = `
 <WithStyles(ForwardRef(FormControl))>
-  <div
+  <Component
+    input={
+      Object {
+        "value": "",
+      }
+    }
     key="0"
-  >
-    <Component
-      input={
-        Object {
-          "value": "",
-        }
+    label="Water"
+  />
+  <Component
+    input={
+      Object {
+        "value": "",
       }
-      label="Water"
-    />
-  </div>
-  <div
+    }
     key="1"
-  >
-    <Component
-      input={
-        Object {
-          "value": "",
-        }
+    label="Tea"
+  />
+  <Component
+    input={
+      Object {
+        "value": "",
       }
-      label="Tea"
-    />
-  </div>
-  <div
+    }
     key="2"
-  >
-    <Component
-      input={
-        Object {
-          "value": "",
-        }
-      }
-      label="Coffee"
-    />
-  </div>
-  <div
-    key="3"
-  >
-    <Component
-      input={
-        Object {
-          "value": "",
-        }
-      }
-      label="Beer"
-    />
-  </div>
+    label="Coffee"
+  />
 </WithStyles(ForwardRef(FormControl))>
 `;
 
 exports[`DrySelectableAnswer component should shallow render when single choice mode on 1`] = `
 <Component
   items={
-    Object {
-      "answer1": "Water",
-      "answer2": "Tea",
-      "answer3": "Coffee",
-      "answer4": "Beer",
-    }
+    Array [
+      "Water",
+      "Tea",
+      "Coffee",
+    ]
   }
 />
 `;

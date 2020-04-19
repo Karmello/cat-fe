@@ -12,13 +12,17 @@ describe('DrySelectableAnswer component', () => {
 
   it('should shallow render when single choice mode on', () => {
     newQuestionMock.options.multipleChoice = false
-    const wrapper = shallow(<DrySelectableAnswer inputData={newQuestionMock} />)
+    const wrapper = shallow(
+      <DrySelectableAnswer inputData={newQuestionMock} currentNumOfAnswers={3} />
+    )
     expect(wrapper).toMatchSnapshot()
   })
 
   it('should shallow render when multiple choice mode on', () => {
     newQuestionMock.options.multipleChoice = true
-    const wrapper = shallow(<DrySelectableAnswer inputData={newQuestionMock} />)
+    const wrapper = shallow(
+      <DrySelectableAnswer inputData={newQuestionMock} currentNumOfAnswers={3} />
+    )
     expect(wrapper).toMatchSnapshot()
   })
 })

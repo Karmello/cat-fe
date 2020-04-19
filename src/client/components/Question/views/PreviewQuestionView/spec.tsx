@@ -13,7 +13,7 @@ describe('PreviewQuestionView', () => {
   }
 
   it('should shallow render', () => {
-    const wrapper = shallow(<PreviewQuestionView {...props} />)
+    const wrapper = shallow(<PreviewQuestionView {...props} currentNumOfAnswers={3} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

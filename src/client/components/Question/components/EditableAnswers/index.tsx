@@ -2,9 +2,9 @@ import React from 'react'
 import { Field } from 'redux-form'
 import { ButtonGroup, Button, Box } from '@material-ui/core'
 
-import { checkPresence } from './../../validation/index'
+import { checkPresence, checkMaxLength } from './../../validation/index'
 import { TextFieldAtom } from './../../atoms/index'
-import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'utils/index'
+import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, ANSWER_MAX_LENGTH } from 'utils/index'
 import dict from './../../dictionary'
 import useStyles from './../../styles'
 
@@ -12,6 +12,8 @@ type T_Props = {
   currentNumOfAnswers: number
   setCurrentNumOfAnswers: (no: number) => void
 }
+
+const checkAnswerMaxLength = checkMaxLength(ANSWER_MAX_LENGTH)
 
 const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Props) => {
   //
@@ -34,7 +36,7 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Prop
           label={`${dict.answers.label} ${n}`}
           margin="dense"
           key={n}
-          validate={[checkPresence]}
+          validate={[checkPresence, checkAnswerMaxLength]}
         />
       ))}
       <Box component="span" display="block" p={1} />

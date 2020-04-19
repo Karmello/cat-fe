@@ -47,15 +47,13 @@ exports[`Question component should shallow render when create flag provided 1`] 
   initialValues={
     Object {
       "answers": Object {
-        "answer1": "Water",
-        "answer2": "Tea",
-        "answer3": "Coffee",
-        "answer4": "Beer",
+        "answer1": "",
+        "answer2": "",
       },
       "options": Object {
         "multipleChoice": false,
       },
-      "question": "What's your favourite drink ?",
+      "question": "",
     }
   }
   keepDirtyOnReinitialize={false}

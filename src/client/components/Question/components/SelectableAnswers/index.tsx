@@ -1,31 +1,27 @@
 import React from 'react'
 import { Field } from 'redux-form'
+import values from 'lodash/values'
 import { FormControl } from '@material-ui/core'
 
 import { T_QuestionModel } from 'utils/index'
 import { CheckboxAtom, RadioGroupAtom } from './../../atoms/index'
-import dict from './../../dictionary'
 
 type T_Props = {
   inputData: T_QuestionModel
 }
 
 const SelectableAnswers = ({ inputData }: T_Props) => {
+  const answers = values(inputData.answers)
   if (inputData.options.multipleChoice) {
     return (
       <FormControl>
-        {Array.from({ length: Object.keys(inputData.answers).length }, (v, i) => i + 1).map(n => (
-          <Field
-            name={`answer${n}`}
-            component={CheckboxAtom}
-            label={`${dict.answers.label} ${n}`}
-            key={n}
-          />
+        {answers.map((answer, i) => (
+          <Field name={`answer${i + 1}`} component={CheckboxAtom} label={answer} key={i} />
         ))}
       </FormControl>
     )
   } else {
-    return <Field name="answer" component={RadioGroupAtom} items={inputData.answers} />
+    return <Field name="answer" component={RadioGroupAtom} items={answers} />
   }
 }
 

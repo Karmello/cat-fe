@@ -23,6 +23,7 @@ exports[`PreviewQuestionView should shallow render 1`] = `
       }
     />
     <DrySelectableAnswers
+      currentNumOfAnswers={3}
       inputData={
         Object {
           "answers": Object {
