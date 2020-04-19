@@ -15,11 +15,11 @@ node {
           }
         }
 
-        // stage('Building on Heroku') {
-        //   dir(pwd() + '@script') {
-        //     sh('git push -f https://$HEROKU_USERNAME:$HEROKU_PASSWORD@git.heroku.com/ask-the-world-dev.git $ghprbSourceBranch:master')
-        //   }
-        // }
+        stage('Building on Heroku') {
+          dir(pwd() + '@script') {
+            sh('git push -f https://git.heroku.com/ask-the-world-dev.git $ghprbSourceBranch:master')
+          }
+        }
 
         // stage('Testing') {
         //   sh('heroku run "CI=true npm test" -a ask-the-world-dev --exit-code')
