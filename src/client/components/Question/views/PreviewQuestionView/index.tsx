@@ -1,47 +1,25 @@
 import React from 'react'
-import { ButtonGroup, Button, Typography } from '@material-ui/core'
+import { ButtonGroup, Button } from '@material-ui/core'
 
 import { T_QuestionModel } from 'utils/index'
-import SingleChoiceAnswers from './../../components/SingleChoiceAnswers'
-import MultipleChoiceAnswers from './../../components/MultipleChoiceAnswers'
-import Layout from './../../components/Layout'
+import { Layout, DrySelectableAnswers, QuestionField } from './../../components/index'
 import dict from './../../dictionary'
 
 type T_Props = {
   onBackButtonClick: () => void
   onCreateButtonClick: (formValues: T_QuestionModel) => () => void
   formValues: T_QuestionModel
-  currentNumOfAnswers: number
 }
 
-const PreviewQuestionView = ({
-  onBackButtonClick,
-  onCreateButtonClick,
-  formValues,
-  currentNumOfAnswers,
-}: T_Props) => {
+const PreviewQuestionView = ({ onBackButtonClick, onCreateButtonClick, formValues }: T_Props) => {
   return (
     <Layout
       title={dict.header.title.previewQuestion}
       subheader={dict.header.subheader.previewQuestion}
     >
       <div>
-        <div>
-          <Typography variant="h5">{formValues.question}</Typography>
-        </div>
-        <div>
-          {formValues.options.multipleChoice ? (
-            <MultipleChoiceAnswers
-              formValues={formValues}
-              currentNumOfAnswers={currentNumOfAnswers}
-            />
-          ) : (
-            <SingleChoiceAnswers
-              formValues={formValues}
-              currentNumOfAnswers={currentNumOfAnswers}
-            />
-          )}
-        </div>
+        <QuestionField inputData={formValues} />
+        <DrySelectableAnswers inputData={formValues} />
       </div>
       <div>
         <ButtonGroup color="primary" fullWidth>

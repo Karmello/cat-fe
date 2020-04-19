@@ -1,8 +1,8 @@
 import React from 'react'
-import { Typography, ButtonGroup, Button } from '@material-ui/core'
+import { ButtonGroup, Button } from '@material-ui/core'
 
 import { T_QuestionModel } from 'utils/index'
-import Layout from './../../components/Layout'
+import { Layout, SelectableAnswers, QuestionField } from './../../components/index'
 import dict from '../../dictionary'
 
 type T_Props = {
@@ -10,17 +10,14 @@ type T_Props = {
 }
 
 const AnswerQuestionView = ({ inputData }: T_Props) => {
-  //
   return (
     <Layout
       title={dict.header.title.answerQuestion(inputData.id)}
       subheader={dict.header.subheader.answerQuestion}
     >
       <div>
-        <div>
-          <Typography variant="h5">{inputData.question}</Typography>
-        </div>
-        <div></div>
+        <QuestionField inputData={inputData} />
+        <SelectableAnswers inputData={inputData} />
       </div>
       <div>
         <ButtonGroup color="primary" fullWidth>

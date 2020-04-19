@@ -27,6 +27,7 @@ const CreateQuestion = (props: InjectedFormProps & T_StateProps) => {
           onValidationSuccess={onValidationSuccess(setCurrentViewNum)}
           currentNumOfAnswers={currentNumOfAnswers}
           setCurrentNumOfAnswers={setCurrentNumOfAnswers}
+          formValues={formValues}
           {...props}
         />
       )
@@ -36,7 +37,6 @@ const CreateQuestion = (props: InjectedFormProps & T_StateProps) => {
           onBackButtonClick={onBackButtonClick(setCurrentViewNum)}
           onCreateButtonClick={onCreateButtonClick}
           formValues={formValues}
-          currentNumOfAnswers={currentNumOfAnswers}
         />
       )
   }
