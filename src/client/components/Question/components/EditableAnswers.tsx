@@ -2,10 +2,14 @@ import React from 'react'
 import { Field } from 'redux-form'
 import { ButtonGroup, Button, Box } from '@material-ui/core'
 
-import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'utils/index'
-import { onRemoveAnswerClick, onAddAnswerClick } from './../variants/CreateQuestion/onHandlers'
+import {
+  renderTextField,
+  checkPresence,
+  onRemoveAnswerClick,
+  onAddAnswerClick,
+} from './../helpers/index'
 
-import { renderTextField, checkPresence } from './../helpers/index'
+import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'utils/index'
 import dict from './../dictionary'
 import useStyles from './../styles'
 

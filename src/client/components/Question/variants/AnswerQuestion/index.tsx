@@ -15,8 +15,8 @@ type T_Props = {
   inputData: T_QuestionModel
 }
 
-const CreateQuestion = ({ inputData }: InjectedFormProps & T_StateProps & T_Props) => (
-  <AnswerQuestionView inputData={inputData} />
+const CreateQuestion = ({ inputData, formValues }: InjectedFormProps & T_StateProps & T_Props) => (
+  <AnswerQuestionView inputData={inputData} outputData={formValues} />
 )
 
 export default reduxForm<T_QuestionModel, T_Props>({

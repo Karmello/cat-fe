@@ -3,7 +3,7 @@ import React from 'react'
 import CreateQuestion from './variants/CreateQuestion'
 import AnswerQuestion from './variants/AnswerQuestion'
 
-import questionMock from 'mocks/questions'
+import { existingQuestionMock } from 'mocks/questions'
 
 type T_Props = {
   create?: boolean
@@ -14,7 +14,7 @@ const Question = ({ create }: T_Props) => {
   if (create) {
     return <CreateQuestion />
   } else {
-    return <AnswerQuestion inputData={questionMock} />
+    return <AnswerQuestion inputData={existingQuestionMock} />
   }
 }
 

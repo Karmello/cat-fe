@@ -3,13 +3,15 @@ import { ButtonGroup, Button } from '@material-ui/core'
 
 import { T_QuestionModel } from 'utils/index'
 import { Layout, SelectableAnswers, QuestionField } from './../../components/index'
+import { onAnswerButtonClick } from './../../helpers/index'
 import dict from '../../dictionary'
 
 type T_Props = {
   inputData: T_QuestionModel
+  outputData: T_QuestionModel
 }
 
-const AnswerQuestionView = ({ inputData }: T_Props) => {
+const AnswerQuestionView = ({ inputData, outputData }: T_Props) => {
   return (
     <Layout
       title={dict.header.title.answerQuestion(inputData.id)}
@@ -21,7 +23,9 @@ const AnswerQuestionView = ({ inputData }: T_Props) => {
       </div>
       <div>
         <ButtonGroup color="primary" fullWidth>
-          <Button variant="contained">{dict.actions.answer}</Button>
+          <Button onClick={onAnswerButtonClick(outputData)} variant="contained">
+            {dict.actions.answer}
+          </Button>
         </ButtonGroup>
       </div>
     </Layout>

@@ -4,12 +4,8 @@ import { ButtonGroup, Button } from '@material-ui/core'
 
 import { T_QuestionModel } from 'utils/index'
 import { Layout, EditableAnswers, QuestionField, Options } from './../../components/index'
+import { onResetButtonClick, onPreviewButtonClick } from './../../helpers/index'
 import dict from './../../dictionary'
-
-import {
-  onResetButtonClick,
-  onPreviewButtonClick,
-} from './../../variants/CreateQuestion/onHandlers'
 
 type T_Props = {
   currentNumOfAnswers: number

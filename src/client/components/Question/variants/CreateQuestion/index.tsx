@@ -5,7 +5,7 @@ import { connect } from 'react-redux'
 import { FormName, T_Store, T_QuestionModel } from 'utils/index'
 import DesignQuestionView from './../../views/DesignQuestionView'
 import PreviewQuestionView from './../../views/PreviewQuestionView'
-import { onValidationSuccess, onBackButtonClick, onCreateButtonClick } from './onHandlers'
+import { onValidationSuccess, onBackButtonClick, onCreateButtonClick } from './../../helpers/index'
 import initialValues from './initialValues'
 
 type T_StateProps = {
