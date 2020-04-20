@@ -11,6 +11,12 @@ type T_Props = {
 }
 
 const App = ({ theme }: T_Props) => {
+  //
+  React.useEffect(() => {
+    const jssStyles = document.querySelector('#jss-server-side')
+    if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
+  }, [])
+
   return (
     <div id="App" style={REACT_APP_ENV === Env.Local ? { visibility: 'hidden' } : {}}>
       <ThemeProvider theme={theme}>
