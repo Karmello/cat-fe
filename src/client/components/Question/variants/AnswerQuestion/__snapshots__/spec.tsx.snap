@@ -1,0 +1,28 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AnswerQuestion variant should shallow render 1`] = `
+<AnswerQuestionView
+  inputData={
+    Object {
+      "answers": Object {
+        "answer1": "Water",
+        "answer2": "Tea",
+        "answer3": "Coffee",
+        "answer4": "Beer",
+      },
+      "options": Object {
+        "multipleChoice": false,
+      },
+      "question": "What's your favourite drink ?",
+    }
+  }
+  outputData={
+    Object {
+      "answer1": "Water",
+      "answer2": "Tea",
+      "answer3": "Coffee",
+      "answer4": "Beer",
+    }
+  }
+/>
+`;

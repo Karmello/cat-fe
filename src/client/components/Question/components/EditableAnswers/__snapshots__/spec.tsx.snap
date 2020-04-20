@@ -1,0 +1,69 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EditableAnswer component should shallow render 1`] = `
+<div>
+  <Field
+    component={[Function]}
+    key="1"
+    label="Answer 1"
+    margin="dense"
+    name="answers.answer1"
+    validate={
+      Array [
+        [Function],
+        [Function],
+      ]
+    }
+  />
+  <Field
+    component={[Function]}
+    key="2"
+    label="Answer 2"
+    margin="dense"
+    name="answers.answer2"
+    validate={
+      Array [
+        [Function],
+        [Function],
+      ]
+    }
+  />
+  <Field
+    component={[Function]}
+    key="3"
+    label="Answer 3"
+    margin="dense"
+    name="answers.answer3"
+    validate={
+      Array [
+        [Function],
+        [Function],
+      ]
+    }
+  />
+  <Styled(MuiBox)
+    component="span"
+    display="block"
+    p={1}
+  />
+  <WithStyles(ForwardRef(ButtonGroup))
+    className="makeStyles-buttonGroupRightAligned-4"
+    color="primary"
+  >
+    <WithStyles(ForwardRef(Button))
+      disabled={false}
+      onClick={[Function]}
+      variant="outlined"
+    >
+      Remove
+    </WithStyles(ForwardRef(Button))>
+    <WithStyles(ForwardRef(Button))
+      disabled={false}
+      onClick={[Function]}
+      variant="outlined"
+    >
+      Add
+    </WithStyles(ForwardRef(Button))>
+  </WithStyles(ForwardRef(ButtonGroup))>
+</div>
+`;

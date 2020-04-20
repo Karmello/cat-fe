@@ -1,0 +1,63 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`PreviewQuestionView should shallow render 1`] = `
+<Layout
+  subheader="Preview"
+  title="New question"
+>
+  <div>
+    <QuestionField
+      inputData={
+        Object {
+          "answers": Object {
+            "answer1": "Water",
+            "answer2": "Tea",
+            "answer3": "Coffee",
+            "answer4": "Beer",
+          },
+          "options": Object {
+            "multipleChoice": false,
+          },
+          "question": "What's your favourite drink ?",
+        }
+      }
+    />
+    <DrySelectableAnswers
+      currentNumOfAnswers={3}
+      inputData={
+        Object {
+          "answers": Object {
+            "answer1": "Water",
+            "answer2": "Tea",
+            "answer3": "Coffee",
+            "answer4": "Beer",
+          },
+          "options": Object {
+            "multipleChoice": false,
+          },
+          "question": "What's your favourite drink ?",
+        }
+      }
+    />
+  </div>
+  <div>
+    <WithStyles(ForwardRef(ButtonGroup))
+      color="primary"
+      fullWidth={true}
+    >
+      <WithStyles(ForwardRef(Button))
+        onClick={[Function]}
+        variant="outlined"
+      >
+        Back
+      </WithStyles(ForwardRef(Button))>
+      <WithStyles(ForwardRef(Button))
+        onClick={[Function]}
+        variant="contained"
+      >
+        Create
+      </WithStyles(ForwardRef(Button))>
+    </WithStyles(ForwardRef(ButtonGroup))>
+  </div>
+</Layout>
+`;

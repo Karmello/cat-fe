@@ -1,0 +1,58 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AnswerQuestionView should shallow render 1`] = `
+<Layout
+  subheader="#5555"
+  title="Question"
+>
+  <div>
+    <QuestionField
+      inputData={
+        Object {
+          "answers": Object {
+            "answer1": "Water",
+            "answer2": "Tea",
+            "answer3": "Coffee",
+            "answer4": "Beer",
+          },
+          "id": "5555",
+          "options": Object {
+            "multipleChoice": true,
+          },
+          "question": "What's your favourite drink ?",
+        }
+      }
+    />
+    <SelectableAnswers
+      inputData={
+        Object {
+          "answers": Object {
+            "answer1": "Water",
+            "answer2": "Tea",
+            "answer3": "Coffee",
+            "answer4": "Beer",
+          },
+          "id": "5555",
+          "options": Object {
+            "multipleChoice": true,
+          },
+          "question": "What's your favourite drink ?",
+        }
+      }
+    />
+  </div>
+  <div>
+    <WithStyles(ForwardRef(ButtonGroup))
+      color="primary"
+      fullWidth={true}
+    >
+      <WithStyles(ForwardRef(Button))
+        onClick={[Function]}
+        variant="contained"
+      >
+        Answer
+      </WithStyles(ForwardRef(Button))>
+    </WithStyles(ForwardRef(ButtonGroup))>
+  </div>
+</Layout>
+`;

@@ -1,0 +1,15 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SwitchAtom component should shallow render 1`] = `
+<WithStyles(ForwardRef(FormControlLabel))
+  control={
+    <WithStyles(ForwardRef(Switch))
+      checked={false}
+      color="default"
+    />
+  }
+  label="label1"
+  labelPlacement="start"
+  value=""
+/>
+`;

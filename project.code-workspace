@@ -1,0 +1,44 @@
+{
+  "folders": [
+    {
+      "name": "ask-the-world-fe",
+      "path": "."
+    },
+    {
+      "name": "env",
+      "path": "env"
+    },
+    {
+      "name": "config",
+      "path": "config"
+    },
+    {
+      "name": "src",
+      "path": "src"
+    },
+    {
+      "name": "mocks",
+      "path": "src\\mocks"
+    },
+    {
+      "name": "utils",
+      "path": "src\\utils"
+    },
+    {
+      "name": "server",
+      "path": "src\\server"
+    },
+    {
+      "name": "client",
+      "path": "src\\client"
+    },
+    {
+      "name": "store",
+      "path": "src\\client\\store"
+    },
+    {
+      "name": "components",
+      "path": "src\\client\\components"
+    }
+  ]
+}
