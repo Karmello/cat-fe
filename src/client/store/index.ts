@@ -7,10 +7,6 @@ import reducer from 'client/store/reducers'
 import { getInitialState } from 'client/helpers'
 import { APP_NAME, T_Store, Env } from 'utils/index'
 
-const composeEnhancers = composeWithDevTools({
-  name: APP_NAME,
-})
-
 export default (state: T_Store) => {
   const { NODE_ENV, REACT_APP_ENV } = process.env
   const initialState = getInitialState(state)
@@ -19,6 +15,7 @@ export default (state: T_Store) => {
   if (NODE_ENV === Env.Test || REACT_APP_ENV === Env.RemoteProd) {
     store = createStore(reducer, initialState, applyMiddleware(thunk))
   } else {
+    const composeEnhancers = composeWithDevTools({ name: APP_NAME })
     store = createStore(
       reducer,
       initialState,

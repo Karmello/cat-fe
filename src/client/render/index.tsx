@@ -6,6 +6,7 @@ import { parseDomInitState } from 'client/helpers'
 import getRootComponent from './getRootComponent'
 
 export default () => {
+  //
   const rootElement = document.getElementById('root')
   const initialState = parseDomInitState()
 

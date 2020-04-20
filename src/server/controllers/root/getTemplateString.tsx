@@ -4,29 +4,39 @@ import { StaticRouter } from 'react-router-dom'
 import { Provider } from 'react-redux'
 import axios from 'axios'
 import fs from 'fs'
+import { ServerStyleSheets } from '@material-ui/core/styles'
 
 import { App } from 'client/components/index'
 import theme from 'client/render/theme'
 import { ROOT_TEMPLATE_PATH } from 'utils/index'
 
 const getFinalString = (store, data) => {
+  //
+  const sheets = new ServerStyleSheets()
+
   const html = ReactDOMServer.renderToString(
-    <Provider store={store}>
-      <StaticRouter>
-        <App theme={theme} />
-      </StaticRouter>
-    </Provider>
+    sheets.collect(
+      <Provider store={store}>
+        <StaticRouter>
+          <App theme={theme} />
+        </StaticRouter>
+      </Provider>
+    )
   )
 
-  return data.replace(
-    '<div id="root"></div>',
-    `
+  const css = sheets.toString()
+
+  return data
+    .replace('<style id="jss-server-side"></style>', `<style id="jss-server-side">${css}</style>`)
+    .replace(
+      '<div id="root"></div>',
+      `
       <div id="root">${html}</div>
       <div id="initialState" style="display:none">
         ${encodeURIComponent(JSON.stringify(store.getState()))}
       </div>
     `
-  )
+    )
 }
 
 export default store => {
