@@ -6,12 +6,13 @@ import { FormName, T_Store, T_QuestionModel } from 'utils/index'
 import DesignQuestionView from './../../views/DesignQuestionView'
 import PreviewQuestionView from './../../views/PreviewQuestionView'
 import initialValues from './initialValues'
+import { createQuestionRequest } from 'client/http'
 
 type T_StateProps = {
   formValues: T_QuestionModel
 }
 
-export const CreateQuestion = (props: T_StateProps) => {
+export const CreateQuestion = (props: T_StateProps & InjectedFormProps) => {
   //
   const { formValues } = props
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
@@ -19,11 +20,9 @@ export const CreateQuestion = (props: T_StateProps) => {
     Object.keys(formValues.answers).length
   )
 
-  const _props = props as InjectedFormProps & T_StateProps
-
   const onValidationSuccess = () => setCurrentViewNum(2)
   const onBackButtonClick = () => setCurrentViewNum(1)
-  const onCreateButtonClick = () => alert(JSON.stringify(formValues, null, '  '))
+  const onCreateButtonClick = () => createQuestionRequest(formValues)
 
   switch (currentViewNum) {
     case 1:
@@ -33,7 +32,7 @@ export const CreateQuestion = (props: T_StateProps) => {
           currentNumOfAnswers={currentNumOfAnswers}
           setCurrentNumOfAnswers={setCurrentNumOfAnswers}
           formValues={formValues}
-          {..._props}
+          {...props}
         />
       )
     case 2:

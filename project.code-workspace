@@ -33,6 +33,10 @@
       "path": "src\\client"
     },
     {
+      "name": "http",
+      "path": "src\\client\\http"
+    },
+    {
       "name": "store",
       "path": "src\\client\\store"
     },

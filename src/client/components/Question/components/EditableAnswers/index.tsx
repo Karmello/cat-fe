@@ -29,17 +29,6 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Prop
 
   return (
     <div>
-      {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => (
-        <Field
-          name={`answers.answer${n}`}
-          component={TextFieldAtom}
-          label={`${dict.answers.label} ${n}`}
-          margin="dense"
-          key={n}
-          validate={[checkPresence, checkAnswerMaxLength]}
-        />
-      ))}
-      <Box component="span" display="block" p={1} />
       <ButtonGroup className={classes.buttonGroupRightAligned} color="primary">
         <Button
           disabled={currentNumOfAnswers === MIN_NUM_OF_ANSWERS}
@@ -56,6 +45,17 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Prop
           {dict.answers.buttons.add}
         </Button>
       </ButtonGroup>
+      {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => (
+        <Field
+          name={`answers.answer${n}`}
+          component={TextFieldAtom}
+          label={`${dict.answers.label} ${n}`}
+          margin="dense"
+          key={n}
+          validate={[checkPresence, checkAnswerMaxLength]}
+        />
+      ))}
+      <Box component="span" display="block" p={1} />
     </div>
   )
 }
