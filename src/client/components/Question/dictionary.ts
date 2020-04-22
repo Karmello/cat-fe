@@ -35,7 +35,7 @@ export default {
     answer: 'Answer',
   },
   errorMsgs: {
-    required: 'Required',
+    required: 'Required field',
     wrongLength: (max: number) => `Must be ${max} characters or less`,
   },
 }

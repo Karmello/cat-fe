@@ -1,7 +1,7 @@
 import React from 'react'
 import { CssBaseline, Container, ThemeProvider, Theme, Grid } from '@material-ui/core'
 
-import { Question } from 'client/components'
+import { AppBar, Question } from 'client/components'
 import { Env } from 'utils/index'
 
 const { REACT_APP_ENV } = process.env
@@ -21,6 +21,7 @@ const App = ({ theme }: T_Props) => {
     <div id="App" style={REACT_APP_ENV === Env.Local ? { visibility: 'hidden' } : {}}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
+        <AppBar />
         <Container>
           <Grid container direction="row" justify="center">
             <Grid item>

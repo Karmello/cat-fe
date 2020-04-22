@@ -46,13 +46,12 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Prop
         </Button>
       </ButtonGroup>
       {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => (
-        <Grow in={true} timeout={250}>
+        <Grow key={n} in={true} timeout={250}>
           <Field
             name={`answers.answer${n}`}
             component={TextFieldAtom}
             label={`${dict.answers.label} ${n}`}
             margin="dense"
-            key={n}
             validate={[checkPresence, checkAnswerMaxLength]}
           />
         </Grow>
