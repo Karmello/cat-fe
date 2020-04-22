@@ -1,6 +1,6 @@
 import React from 'react'
 import { Field } from 'redux-form'
-import { ButtonGroup, Button, Box } from '@material-ui/core'
+import { ButtonGroup, Button, Box, Grow } from '@material-ui/core'
 
 import { checkPresence, checkMaxLength } from './../../validation/index'
 import { TextFieldAtom } from './../../atoms/index'
@@ -46,14 +46,16 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Prop
         </Button>
       </ButtonGroup>
       {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => (
-        <Field
-          name={`answers.answer${n}`}
-          component={TextFieldAtom}
-          label={`${dict.answers.label} ${n}`}
-          margin="dense"
-          key={n}
-          validate={[checkPresence, checkAnswerMaxLength]}
-        />
+        <Grow in={true} timeout={250}>
+          <Field
+            name={`answers.answer${n}`}
+            component={TextFieldAtom}
+            label={`${dict.answers.label} ${n}`}
+            margin="dense"
+            key={n}
+            validate={[checkPresence, checkAnswerMaxLength]}
+          />
+        </Grow>
       ))}
       <Box component="span" display="block" p={1} />
     </div>

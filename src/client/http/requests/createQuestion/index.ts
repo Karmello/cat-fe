@@ -1,5 +1,5 @@
 import axios from 'client/http'
 
-import { T_QuestionModel } from 'utils/index'
+import { T_QuestionModel, ApiUrlPath } from 'utils/index'
 
-export default (body: T_QuestionModel) => axios.post('/question', body)
+export default (body: T_QuestionModel) => axios.post(ApiUrlPath.CreateQuestion, body)

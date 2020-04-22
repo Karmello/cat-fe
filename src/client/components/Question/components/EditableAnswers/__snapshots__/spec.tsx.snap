@@ -21,45 +21,60 @@ exports[`EditableAnswer component should shallow render 1`] = `
       Add
     </WithStyles(ForwardRef(Button))>
   </WithStyles(ForwardRef(ButtonGroup))>
-  <Field
-    component={[Function]}
-    key="1"
-    label="Answer 1"
-    margin="dense"
-    name="answers.answer1"
-    validate={
-      Array [
-        [Function],
-        [Function],
-      ]
-    }
-  />
-  <Field
-    component={[Function]}
-    key="2"
-    label="Answer 2"
-    margin="dense"
-    name="answers.answer2"
-    validate={
-      Array [
-        [Function],
-        [Function],
-      ]
-    }
-  />
-  <Field
-    component={[Function]}
-    key="3"
-    label="Answer 3"
-    margin="dense"
-    name="answers.answer3"
-    validate={
-      Array [
-        [Function],
-        [Function],
-      ]
-    }
-  />
+  <ForwardRef(Grow)
+    in={true}
+    timeout={250}
+  >
+    <Field
+      component={[Function]}
+      key="1"
+      label="Answer 1"
+      margin="dense"
+      name="answers.answer1"
+      validate={
+        Array [
+          [Function],
+          [Function],
+        ]
+      }
+    />
+  </ForwardRef(Grow)>
+  <ForwardRef(Grow)
+    in={true}
+    timeout={250}
+  >
+    <Field
+      component={[Function]}
+      key="2"
+      label="Answer 2"
+      margin="dense"
+      name="answers.answer2"
+      validate={
+        Array [
+          [Function],
+          [Function],
+        ]
+      }
+    />
+  </ForwardRef(Grow)>
+  <ForwardRef(Grow)
+    in={true}
+    timeout={250}
+  >
+    <Field
+      component={[Function]}
+      key="3"
+      label="Answer 3"
+      margin="dense"
+      name="answers.answer3"
+      validate={
+        Array [
+          [Function],
+          [Function],
+        ]
+      }
+    />
+  </ForwardRef(Grow)>
   <Styled(MuiBox)
     component="span"
     display="block"

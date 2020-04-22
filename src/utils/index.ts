@@ -3,6 +3,7 @@ export * from './constants/paths'
 export * from './constants/ui'
 
 export { default as ActionName } from './enums/ActionName'
+export { default as ApiUrlPath } from './enums/ApiUrlPath'
 export { default as Env } from './enums/Env'
 export { default as FormName } from './enums/FormName'
 

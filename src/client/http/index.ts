@@ -1,7 +1,13 @@
 import axios from 'axios'
 
 import { getStore } from 'client/store'
-import { httpRequest, httpResponse } from 'client/store/actions'
+
+import {
+  httpRequest,
+  httpResponse,
+  httpRequestError,
+  httpResponseError,
+} from 'client/store/actions'
 
 const instance = axios.create({
   baseURL: process.env.API_URL,
@@ -14,6 +20,7 @@ instance.interceptors.request.use(
     return config
   },
   err => {
+    getStore().dispatch(httpRequestError(err))
     return Promise.reject(err)
   }
 )
@@ -24,6 +31,7 @@ instance.interceptors.response.use(
     return res
   },
   err => {
+    getStore().dispatch(httpResponseError(err))
     return Promise.reject(err)
   }
 )
