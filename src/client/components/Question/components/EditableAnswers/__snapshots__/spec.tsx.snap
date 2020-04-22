@@ -2,6 +2,25 @@
 
 exports[`EditableAnswer component should shallow render 1`] = `
 <div>
+  <WithStyles(ForwardRef(ButtonGroup))
+    className="makeStyles-buttonGroupRightAligned-4"
+    color="primary"
+  >
+    <WithStyles(ForwardRef(Button))
+      disabled={false}
+      onClick={[Function]}
+      variant="outlined"
+    >
+      Remove
+    </WithStyles(ForwardRef(Button))>
+    <WithStyles(ForwardRef(Button))
+      disabled={false}
+      onClick={[Function]}
+      variant="outlined"
+    >
+      Add
+    </WithStyles(ForwardRef(Button))>
+  </WithStyles(ForwardRef(ButtonGroup))>
   <Field
     component={[Function]}
     key="1"
@@ -46,24 +65,5 @@ exports[`EditableAnswer component should shallow render 1`] = `
     display="block"
     p={1}
   />
-  <WithStyles(ForwardRef(ButtonGroup))
-    className="makeStyles-buttonGroupRightAligned-4"
-    color="primary"
-  >
-    <WithStyles(ForwardRef(Button))
-      disabled={false}
-      onClick={[Function]}
-      variant="outlined"
-    >
-      Remove
-    </WithStyles(ForwardRef(Button))>
-    <WithStyles(ForwardRef(Button))
-      disabled={false}
-      onClick={[Function]}
-      variant="outlined"
-    >
-      Add
-    </WithStyles(ForwardRef(Button))>
-  </WithStyles(ForwardRef(ButtonGroup))>
 </div>
 `;

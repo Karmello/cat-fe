@@ -5,6 +5,6 @@ export default createMuiTheme({
     type: 'light',
   },
   typography: {
-    fontSize: 13,
+    fontSize: 12,
   },
 })

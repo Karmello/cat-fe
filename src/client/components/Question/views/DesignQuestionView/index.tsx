@@ -1,24 +1,19 @@
 import React from 'react'
-import { SubmitHandler } from 'redux-form'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { T_QuestionModel } from 'utils/index'
+import { T_QuestionModel, T_FormProps } from 'utils/index'
 import { Layout, EditableAnswers, QuestionField, Options } from './../../components/index'
 import initialValues from './../../variants/CreateQuestion/initialValues'
 import dict from './../../dictionary'
 
 type T_Props = {
+  onValidationSuccess: () => void
   currentNumOfAnswers: number
   setCurrentNumOfAnswers: (newNumOfAnswers: number) => void
-  onValidationSuccess: () => void
-  pristine: boolean
-  submitting: boolean
-  reset: () => void
-  handleSubmit: SubmitHandler
   formValues: T_QuestionModel
 }
 
-const DesignQuestionView = (props: T_Props) => {
+const DesignQuestionView = (props: T_Props & T_FormProps) => {
   //
   const {
     currentNumOfAnswers,

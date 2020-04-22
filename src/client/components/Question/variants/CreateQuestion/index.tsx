@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
-import { reduxForm, InjectedFormProps } from 'redux-form'
+import { reduxForm } from 'redux-form'
 import { connect } from 'react-redux'
 
-import { FormName, T_Store, T_QuestionModel } from 'utils/index'
+import { FormName, T_Store, T_QuestionModel, T_FormProps } from 'utils/index'
 import DesignQuestionView from './../../views/DesignQuestionView'
 import PreviewQuestionView from './../../views/PreviewQuestionView'
 import initialValues from './initialValues'
@@ -12,9 +12,9 @@ type T_StateProps = {
   formValues: T_QuestionModel
 }
 
-export const CreateQuestion = (props: T_StateProps & InjectedFormProps) => {
+export const CreateQuestion = (props: T_StateProps & T_FormProps) => {
   //
-  const { formValues } = props
+  const { formValues, reset, handleSubmit, pristine, submitting } = props
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
   const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(
     Object.keys(formValues.answers).length
@@ -32,7 +32,10 @@ export const CreateQuestion = (props: T_StateProps & InjectedFormProps) => {
           currentNumOfAnswers={currentNumOfAnswers}
           setCurrentNumOfAnswers={setCurrentNumOfAnswers}
           formValues={formValues}
-          {...props}
+          pristine={pristine}
+          submitting={submitting}
+          reset={reset}
+          handleSubmit={handleSubmit}
         />
       )
     case 2:

@@ -17,7 +17,11 @@ exports[`CreateQuestion variant should shallow render 1`] = `
       "question": "What's your favourite drink ?",
     }
   }
+  handleSubmit={[Function]}
   onValidationSuccess={[Function]}
+  pristine={true}
+  reset={[Function]}
   setCurrentNumOfAnswers={[Function]}
+  submitting={true}
 />
 `;
