@@ -1,5 +1,5 @@
 enum PageKey {
-  RootPage = 'root-page',
+  RootPage = 'ROOT_PAGE',
 }
 
 export default PageKey

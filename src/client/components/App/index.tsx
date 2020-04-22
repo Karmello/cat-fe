@@ -1,8 +1,11 @@
 import React from 'react'
-import { CssBaseline, Container, ThemeProvider, Theme, Grid } from '@material-ui/core'
+import { Switch, Route } from 'react-router-dom'
+import { CssBaseline, Container, ThemeProvider, Theme } from '@material-ui/core'
+import values from 'lodash/values'
 
-import { AppBar, Question } from 'client/components'
-import { Env } from 'utils/index'
+import pageConfig from 'client/pages'
+import { AppBar } from 'client/components'
+import { Env, T_Page } from 'utils/index'
 
 const { REACT_APP_ENV } = process.env
 
@@ -23,14 +26,11 @@ const App = ({ theme }: T_Props) => {
         <CssBaseline />
         <AppBar />
         <Container>
-          <Grid container direction="row" justify="center">
-            <Grid item>
-              <Question create />
-            </Grid>
-            <Grid>
-              <Question />
-            </Grid>
-          </Grid>
+          <Switch>
+            {values(pageConfig).map((page: T_Page, i) => (
+              <Route key={i} path={page.path} render={() => <page.Component />} />
+            ))}
+          </Switch>
         </Container>
       </ThemeProvider>
     </div>
