@@ -24,10 +24,8 @@ const AnswerQuestionView = ({ inputData, outputData }: T_Props) => {
         <SelectableAnswers inputData={inputData} />
       </div>
       <div>
-        <ButtonGroup color="primary" fullWidth>
-          <Button onClick={onAnswerButtonClick} variant="contained">
-            {dict.actions.answer}
-          </Button>
+        <ButtonGroup variant="contained" color="secondary" fullWidth>
+          <Button onClick={onAnswerButtonClick}>{dict.actions.answer}</Button>
         </ButtonGroup>
       </div>
     </Layout>

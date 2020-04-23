@@ -64,7 +64,7 @@ exports[`Question component should shallow render when create flag provided 1`] 
   shouldValidate={[Function]}
   shouldWarn={[Function]}
   submitAsSideEffect={false}
-  touchOnBlur={true}
+  touchOnBlur={false}
   touchOnChange={false}
   updateUnregisteredFields={false}
 />

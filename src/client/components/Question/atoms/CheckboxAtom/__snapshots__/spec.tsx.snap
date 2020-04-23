@@ -2,7 +2,11 @@
 
 exports[`CheckboxAtom component should shallow render 1`] = `
 <WithStyles(ForwardRef(FormControlLabel))
-  control={<WithStyles(ForwardRef(Checkbox)) />}
+  control={
+    <WithStyles(ForwardRef(Checkbox))
+      color="primary"
+    />
+  }
   value=""
 />
 `;

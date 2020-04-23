@@ -42,18 +42,17 @@ exports[`PreviewQuestionView should shallow render 1`] = `
   </div>
   <div>
     <WithStyles(ForwardRef(ButtonGroup))
-      color="primary"
+      color="secondary"
       fullWidth={true}
+      variant="contained"
     >
       <WithStyles(ForwardRef(Button))
         onClick={[Function]}
-        variant="outlined"
       >
         Back
       </WithStyles(ForwardRef(Button))>
       <WithStyles(ForwardRef(Button))
         onClick={[Function]}
-        variant="contained"
       >
         Create
       </WithStyles(ForwardRef(Button))>

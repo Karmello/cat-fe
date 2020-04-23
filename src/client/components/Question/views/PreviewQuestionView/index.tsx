@@ -24,13 +24,9 @@ const PreviewQuestionView = ({
       <DrySelectableAnswers inputData={formValues} currentNumOfAnswers={currentNumOfAnswers} />
     </div>
     <div>
-      <ButtonGroup color="primary" fullWidth>
-        <Button onClick={onBackButtonClick} variant="outlined">
-          {dict.actions.back}
-        </Button>
-        <Button onClick={onCreateButtonClick} variant="contained">
-          {dict.actions.create}
-        </Button>
+      <ButtonGroup variant="contained" color="secondary" fullWidth>
+        <Button onClick={onBackButtonClick}>{dict.actions.back}</Button>
+        <Button onClick={onCreateButtonClick}>{dict.actions.create}</Button>
       </ButtonGroup>
     </div>
   </Layout>

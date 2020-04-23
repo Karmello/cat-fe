@@ -44,13 +44,11 @@ const DesignQuestionView = (props: T_Props & T_FormProps) => {
         <Options />
       </div>
       <div>
-        <ButtonGroup color="primary" fullWidth>
-          <Button disabled={pristine || submitting} onClick={onResetButtonClick} variant="outlined">
+        <ButtonGroup variant="contained" fullWidth color="secondary">
+          <Button onClick={() => !pristine && !submitting && onResetButtonClick()}>
             {dict.actions.reset}
           </Button>
-          <Button onClick={onPreviewButtonClick} variant="contained">
-            {dict.actions.preview}
-          </Button>
+          <Button onClick={onPreviewButtonClick}>{dict.actions.preview}</Button>
         </ButtonGroup>
       </div>
     </Layout>

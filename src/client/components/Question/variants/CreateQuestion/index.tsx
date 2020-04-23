@@ -53,6 +53,7 @@ export const CreateQuestion = (props: T_StateProps & T_FormProps) => {
 export default reduxForm<T_QuestionModel>({
   form: FormName.CreateQuestionForm,
   initialValues,
+  touchOnBlur: false,
 })(
   connect(
     /* istanbul ignore next */

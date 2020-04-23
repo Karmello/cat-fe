@@ -1,4 +1,4 @@
-import { green } from '@material-ui/core/colors'
+import { red } from '@material-ui/core/colors'
 import { makeStyles, Theme } from '@material-ui/core/styles'
 
 const useStyles = makeStyles((theme: Theme) => ({
@@ -16,7 +16,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     padding: theme.spacing(2),
   },
   avatar: {
-    backgroundColor: green[500],
+    backgroundColor: red[700],
   },
   buttonGroupRightAligned: {
     display: 'flex',

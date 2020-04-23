@@ -6,7 +6,7 @@ export default ({ label, input, ...custom }: T_AtomProps) => (
   <FormControlLabel
     label={label}
     value={input.value}
-    control={<Checkbox />}
+    control={<Checkbox color="primary" />}
     {...input}
     {...custom}
   />

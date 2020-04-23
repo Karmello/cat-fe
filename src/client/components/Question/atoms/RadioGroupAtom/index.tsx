@@ -10,7 +10,7 @@ export default ({ input, ...custom }: T_AtomProps) => {
         <FormControlLabel
           key={i}
           value={String(i)}
-          control={<Radio />}
+          control={<Radio color="primary" />}
           label={custom.items[keys[i]]}
         />
       ))}

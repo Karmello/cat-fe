@@ -4,30 +4,33 @@ exports[`EditableAnswer component should shallow render 1`] = `
 <div>
   <WithStyles(ForwardRef(ButtonGroup))
     className="makeStyles-buttonGroupRightAligned-4"
-    color="primary"
+    color="secondary"
   >
     <WithStyles(ForwardRef(Button))
-      disabled={false}
       onClick={[Function]}
-      variant="outlined"
+      variant="contained"
     >
       Remove
     </WithStyles(ForwardRef(Button))>
     <WithStyles(ForwardRef(Button))
-      disabled={false}
       onClick={[Function]}
-      variant="outlined"
+      variant="contained"
     >
       Add
     </WithStyles(ForwardRef(Button))>
   </WithStyles(ForwardRef(ButtonGroup))>
+  <Styled(MuiBox)
+    component="span"
+    display="block"
+    p={1}
+  />
   <ForwardRef(Grow)
     in={true}
+    key="1"
     timeout={250}
   >
     <Field
       component={[Function]}
-      key="1"
       label="Answer 1"
       margin="dense"
       name="answers.answer1"
@@ -41,11 +44,11 @@ exports[`EditableAnswer component should shallow render 1`] = `
   </ForwardRef(Grow)>
   <ForwardRef(Grow)
     in={true}
+    key="2"
     timeout={250}
   >
     <Field
       component={[Function]}
-      key="2"
       label="Answer 2"
       margin="dense"
       name="answers.answer2"
@@ -59,11 +62,11 @@ exports[`EditableAnswer component should shallow render 1`] = `
   </ForwardRef(Grow)>
   <ForwardRef(Grow)
     in={true}
+    key="3"
     timeout={250}
   >
     <Field
       component={[Function]}
-      key="3"
       label="Answer 3"
       margin="dense"
       name="answers.answer3"

@@ -29,22 +29,21 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Prop
 
   return (
     <div>
-      <ButtonGroup className={classes.buttonGroupRightAligned} color="primary">
+      <ButtonGroup className={classes.buttonGroupRightAligned} color="secondary">
         <Button
-          disabled={currentNumOfAnswers === MIN_NUM_OF_ANSWERS}
-          onClick={onRemoveAnswerClick}
-          variant="outlined"
+          onClick={() => currentNumOfAnswers > MIN_NUM_OF_ANSWERS && onRemoveAnswerClick()}
+          variant="contained"
         >
           {dict.answers.buttons.remove}
         </Button>
         <Button
-          disabled={currentNumOfAnswers === MAX_NUM_OF_ANSWERS}
-          onClick={onAddAnswerClick}
-          variant="outlined"
+          onClick={() => currentNumOfAnswers < MAX_NUM_OF_ANSWERS && onAddAnswerClick()}
+          variant="contained"
         >
           {dict.answers.buttons.add}
         </Button>
       </ButtonGroup>
+      <Box component="span" display="block" p={1} />
       {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => (
         <Grow key={n} in={true} timeout={250}>
           <Field
