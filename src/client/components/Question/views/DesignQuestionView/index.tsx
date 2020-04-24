@@ -5,6 +5,7 @@ import { T_QuestionModel, T_FormProps } from 'utils/index'
 import { Layout, EditableAnswers, QuestionField, Options } from './../../components/index'
 import initialValues from './../../variants/CreateQuestion/initialValues'
 import dict from './../../dictionary'
+import useStyles from './../../styles'
 
 type T_Props = {
   onValidationSuccess: () => void
@@ -33,6 +34,8 @@ const DesignQuestionView = (props: T_Props & T_FormProps) => {
 
   const onPreviewButtonClick = handleSubmit(() => onValidationSuccess())
 
+  const classes = useStyles()
+
   return (
     <Layout title={dict.header.title.new} subheader={dict.header.subheader.desing}>
       <div>
@@ -44,12 +47,14 @@ const DesignQuestionView = (props: T_Props & T_FormProps) => {
         <Options />
       </div>
       <div>
-        <ButtonGroup variant="contained" fullWidth color="secondary">
-          <Button onClick={() => !pristine && !submitting && onResetButtonClick()}>
-            {dict.actions.reset}
-          </Button>
-          <Button onClick={onPreviewButtonClick}>{dict.actions.preview}</Button>
-        </ButtonGroup>
+        <div className={classes.buttonGroupRightAlign}>
+          <ButtonGroup variant="contained" color="secondary">
+            <Button onClick={() => !pristine && !submitting && onResetButtonClick()}>
+              {dict.actions.reset}
+            </Button>
+            <Button onClick={onPreviewButtonClick}>{dict.actions.preview}</Button>
+          </ButtonGroup>
+        </div>
       </div>
     </Layout>
   )

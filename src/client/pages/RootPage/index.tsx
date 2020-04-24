@@ -1,5 +1,12 @@
 import React, { FunctionComponent } from 'react'
+import { Typography } from '@material-ui/core'
 
-const RootPage: FunctionComponent = () => <div></div>
+import dict from './dictionary'
+
+const RootPage: FunctionComponent = () => (
+  <>
+    <Typography>{dict.introduction}</Typography>
+  </>
+)
 
 export default RootPage

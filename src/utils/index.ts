@@ -1,4 +1,5 @@
 export * from './constants/app'
+export * from './constants/colors'
 export * from './constants/paths'
 export * from './constants/ui'
 

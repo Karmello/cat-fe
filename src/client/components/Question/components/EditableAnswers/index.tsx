@@ -4,21 +4,18 @@ import { ButtonGroup, Button, Box, Grow } from '@material-ui/core'
 
 import { checkPresence, checkMaxLength } from './../../validation/index'
 import { TextFieldAtom } from './../../atoms/index'
-import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, ANSWER_MAX_LENGTH } from 'utils/index'
+import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, QUESTION_FORM_INPUT_MAX_LENGTH } from 'utils/index'
 import dict from './../../dictionary'
-import useStyles from './../../styles'
 
 type T_Props = {
   currentNumOfAnswers: number
   setCurrentNumOfAnswers: (no: number) => void
 }
 
-const checkAnswerMaxLength = checkMaxLength(ANSWER_MAX_LENGTH)
+const checkAnswerMaxLength = checkMaxLength(QUESTION_FORM_INPUT_MAX_LENGTH)
 
 const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Props) => {
   //
-  const classes = useStyles()
-
   const onAddAnswerClick = () => {
     if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) setCurrentNumOfAnswers(currentNumOfAnswers + 1)
   }
@@ -29,7 +26,7 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Prop
 
   return (
     <div>
-      <ButtonGroup className={classes.buttonGroupRightAligned} color="secondary">
+      <ButtonGroup color="secondary">
         <Button
           onClick={() => currentNumOfAnswers > MIN_NUM_OF_ANSWERS && onRemoveAnswerClick()}
           variant="contained"
@@ -49,7 +46,7 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Prop
           <Field
             name={`answers.answer${n}`}
             component={TextFieldAtom}
-            label={`${dict.answers.label} ${n}`}
+            label={dict.answers.getLabel(n)}
             margin="dense"
             validate={[checkPresence, checkAnswerMaxLength]}
           />

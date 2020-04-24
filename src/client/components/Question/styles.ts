@@ -5,10 +5,9 @@ const useStyles = makeStyles((theme: Theme) => ({
   root: {
     display: 'flex',
     flexWrap: 'wrap',
-    justifyContent: 'center',
     '& > *': {
       margin: theme.spacing(1),
-      width: theme.spacing(60),
+      width: theme.spacing(100),
     },
   },
   paper: {
@@ -18,7 +17,8 @@ const useStyles = makeStyles((theme: Theme) => ({
   avatar: {
     backgroundColor: red[700],
   },
-  buttonGroupRightAligned: {
+  buttonGroupRightAlign: {
+    width: '100%',
     display: 'flex',
     justifyContent: 'flex-end',
   },
