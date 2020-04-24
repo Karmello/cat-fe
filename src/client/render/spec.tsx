@@ -1,5 +1,12 @@
 import render from './index'
 
+jest.mock('react-router-dom', () => ({
+  ...jest.requireActual('react-router-dom'),
+  useHistory: () => ({
+    push: jest.fn(),
+  }),
+}))
+
 describe('render method', () => {
   //
   beforeAll(() => {
@@ -7,6 +14,8 @@ describe('render method', () => {
     rootDiv.setAttribute('id', 'root')
     document.body.appendChild(rootDiv)
   })
+
+  afterAll(() => jest.clearAllMocks())
 
   it('should run when no state provided', () => {
     render()

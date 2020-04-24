@@ -603,13 +603,7 @@ exports[`App component should shallow render 1`] = `
         className="makeStyles-drawerHeader-6"
       />
       <WithStyles(ForwardRef(Container))>
-        <Switch>
-          <Route
-            key="0"
-            path="/"
-            render={[Function]}
-          />
-        </Switch>
+        <RootPage />
       </WithStyles(ForwardRef(Container))>
     </main>
   </ThemeProvider>

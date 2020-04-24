@@ -1,14 +1,12 @@
 import React from 'react'
-import { Switch, Route } from 'react-router-dom'
-import values from 'lodash/values'
+import { useLocation } from 'react-router-dom'
 import clsx from 'clsx'
 
 import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
 import { Theme } from '@material-ui/core/styles'
 
 import { AppBar, AppDrawer } from 'client/components'
-import pageConfig from 'client/pages'
-import { T_Page } from 'utils/index'
+import { getPageByPath } from 'client/helpers'
 import useStyles from './styles'
 
 type T_Props = {
@@ -22,16 +20,14 @@ const App = ({ theme }: T_Props) => {
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
   }, [])
 
+  const { pathname } = useLocation()
   const classes = useStyles()
   const [open, setOpen] = React.useState(true)
 
-  const handleDrawerOpen = () => {
-    setOpen(true)
-  }
+  const handleDrawerOpen = () => setOpen(true)
+  const handleDrawerClose = () => setOpen(false)
 
-  const handleDrawerClose = () => {
-    setOpen(false)
-  }
+  const Page = getPageByPath(pathname).Component
 
   return (
     <div id="App" className={classes.root}>
@@ -46,11 +42,7 @@ const App = ({ theme }: T_Props) => {
         >
           <div className={classes.drawerHeader} />
           <Container>
-            <Switch>
-              {values(pageConfig).map((page: T_Page, i) => (
-                <Route key={i} path={page.path} render={() => <page.Component />} />
-              ))}
-            </Switch>
+            <Page />
           </Container>
         </main>
       </ThemeProvider>

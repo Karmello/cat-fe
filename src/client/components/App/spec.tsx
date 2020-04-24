@@ -3,8 +3,19 @@ import { shallow } from 'enzyme'
 
 import App from './index'
 import theme from 'client/render/theme'
+import pageConfig from 'client/pages'
+import { PageKey } from 'utils/index'
+
+jest.mock('react-router-dom', () => ({
+  useLocation: () => ({
+    pathname: pageConfig[PageKey.RootPage].path,
+  }),
+}))
 
 describe('App component', () => {
+  //
+  afterAll(() => jest.clearAllMocks())
+
   it('should shallow render', () => {
     const wrapper = shallow(<App theme={theme} />)
     expect(wrapper).toMatchSnapshot()

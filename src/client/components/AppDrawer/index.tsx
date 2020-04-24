@@ -1,4 +1,5 @@
 import React from 'react'
+import { useHistory, useLocation } from 'react-router-dom'
 
 import {
   Drawer,
@@ -10,13 +11,18 @@ import {
   ListItemText,
 } from '@material-ui/core'
 
-import { ChevronLeft, ChevronRight, MoveToInbox, Mail } from '@material-ui/icons'
+import { ChevronLeft, ChevronRight, Home, AddBox, Search } from '@material-ui/icons'
 
+import pageConfig from 'client/pages'
+import { PageKey } from 'utils/index'
 import useStyles from './styles'
+import dict from './dictionary'
 
 const AppDrawer = ({ theme, open, handleDrawerClose }) => {
   //
   const classes = useStyles()
+  const { push } = useHistory()
+  const { pathname } = useLocation()
 
   return (
     <Drawer
@@ -35,21 +41,30 @@ const AppDrawer = ({ theme, open, handleDrawerClose }) => {
       </div>
       <Divider />
       <List>
-        {['Inbox', 'Starred', 'Send email', 'Drafts'].map((text, index) => (
-          <ListItem button key={text}>
-            <ListItemIcon>{index % 2 === 0 ? <MoveToInbox /> : <Mail />}</ListItemIcon>
-            <ListItemText primary={text} />
-          </ListItem>
-        ))}
-      </List>
-      <Divider />
-      <List>
-        {['All mail', 'Trash', 'Spam'].map((text, index) => (
-          <ListItem button key={text}>
-            <ListItemIcon>{index % 2 === 0 ? <MoveToInbox /> : <Mail />}</ListItemIcon>
-            <ListItemText primary={text} />
-          </ListItem>
-        ))}
+        <ListItem
+          button
+          selected={pathname === pageConfig[PageKey.RootPage].path}
+          onClick={() => push(pageConfig[PageKey.RootPage].path)}
+        >
+          <ListItemIcon>{<Home />}</ListItemIcon>
+          <ListItemText primary={dict.navigation.home} />
+        </ListItem>
+        <ListItem
+          button
+          selected={pathname === pageConfig[PageKey.CreateQuestionPage].path}
+          onClick={() => push(pageConfig[PageKey.CreateQuestionPage].path)}
+        >
+          <ListItemIcon>{<AddBox />}</ListItemIcon>
+          <ListItemText primary={dict.navigation.ask} />
+        </ListItem>
+        <ListItem
+          button
+          selected={pathname === pageConfig[PageKey.BrowseQuestionsPage].path}
+          onClick={() => push(pageConfig[PageKey.BrowseQuestionsPage].path)}
+        >
+          <ListItemIcon>{<Search />}</ListItemIcon>
+          <ListItemText primary={dict.navigation.answer} />
+        </ListItem>
       </List>
     </Drawer>
   )
