@@ -1,43 +1,64 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import { connect, useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import clsx from 'clsx'
 
-import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
+import {
+  Container,
+  ThemeProvider,
+  CssBaseline,
+  Backdrop,
+  CircularProgress,
+} from '@material-ui/core'
+
 import { Theme } from '@material-ui/core/styles'
 
 import { AppBar, AppDrawer } from 'client/components'
-import { getPageByPath } from 'client/helpers'
+import { getPageComponentByPath, getPageKeyByPath } from 'client/helpers'
+import { switchPage, toggleLoading } from 'client/store/actions'
+import { T_Store } from 'utils/index'
 import useStyles from './styles'
 
 type T_Props = {
   theme: Theme
+  isLoading: boolean
 }
 
-const App = ({ theme }: T_Props) => {
+const App = ({ theme, isLoading }: T_Props) => {
   //
-  React.useEffect(() => {
+  useEffect(() => {
     const jssStyles = document.querySelector('#jss-server-side')
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
   }, [])
 
+  const [showAppDrawer, toggleAppDrawer] = useState(true)
   const { pathname } = useLocation()
   const classes = useStyles()
-  const [open, setOpen] = React.useState(true)
+  const dispatch = useDispatch()
 
-  const handleDrawerOpen = () => setOpen(true)
-  const handleDrawerClose = () => setOpen(false)
+  const handleAppDrawerOpen = () => toggleAppDrawer(true)
+  const handleAppDrawerClose = () => toggleAppDrawer(false)
+  const handleLoadingOff = () => dispatch(toggleLoading(false))
 
-  const Page = getPageByPath(pathname).Component
+  const Page = getPageComponentByPath(pathname)
+  dispatch(switchPage(getPageKeyByPath(pathname)))
 
   return (
     <div id="App" className={classes.root}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <AppBar open={open} handleDrawerOpen={handleDrawerOpen} />
-        <AppDrawer theme={theme} open={open} handleDrawerClose={handleDrawerClose} />
+        <Backdrop className={classes.backdrop} open={isLoading} onClick={handleLoadingOff}>
+          <CircularProgress color="inherit" />
+        </Backdrop>
+        <AppBar showAppDrawer={showAppDrawer} handleAppDrawerOpen={handleAppDrawerOpen} />
+        <AppDrawer
+          theme={theme}
+          showAppDrawer={showAppDrawer}
+          handleAppDrawerClose={handleAppDrawerClose}
+        />
         <main
           className={clsx(classes.content, {
-            [classes.contentShift]: open,
+            [classes.contentShift]: showAppDrawer,
           })}
         >
           <div className={classes.drawerHeader} />
@@ -50,4 +71,6 @@ const App = ({ theme }: T_Props) => {
   )
 }
 
-export default App
+export default connect((store: T_Store) => ({
+  isLoading: store.app.isLoading,
+}))(App)

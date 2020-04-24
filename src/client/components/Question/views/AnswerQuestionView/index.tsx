@@ -9,17 +9,17 @@ import useStyles from './../../styles'
 type T_Props = {
   inputData: T_QuestionModel
   outputData: T_AnswerModel
+  onAnswerButtonClick: () => void
 }
 
-const AnswerQuestionView = ({ inputData, outputData }: T_Props) => {
+const AnswerQuestionView = ({ inputData, outputData, onAnswerButtonClick }: T_Props) => {
   //
-  const onAnswerButtonClick = () => alert(JSON.stringify(outputData, null, '  '))
   const classes = useStyles()
 
   return (
     <Layout
       title={dict.header.title.existing}
-      subheader={dict.header.subheader.existing(inputData.id)}
+      subheader={dict.header.subheader.existing(inputData._id)}
     >
       <div>
         <QuestionField inputData={inputData} />

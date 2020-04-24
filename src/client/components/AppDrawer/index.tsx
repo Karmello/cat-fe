@@ -18,7 +18,7 @@ import { PageKey } from 'utils/index'
 import useStyles from './styles'
 import dict from './dictionary'
 
-const AppDrawer = ({ theme, open, handleDrawerClose }) => {
+const AppDrawer = ({ theme, showAppDrawer, handleAppDrawerClose }) => {
   //
   const classes = useStyles()
   const { push } = useHistory()
@@ -29,13 +29,13 @@ const AppDrawer = ({ theme, open, handleDrawerClose }) => {
       className={classes.drawer}
       variant="persistent"
       anchor="left"
-      open={open}
+      open={showAppDrawer}
       classes={{
         paper: classes.drawerPaper,
       }}
     >
       <div className={classes.drawerHeader}>
-        <IconButton onClick={handleDrawerClose}>
+        <IconButton onClick={handleAppDrawerClose}>
           {theme.direction === 'ltr' ? <ChevronLeft /> : <ChevronRight />}
         </IconButton>
       </div>

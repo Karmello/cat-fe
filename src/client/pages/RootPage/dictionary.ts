@@ -1,3 +1,3 @@
 export default {
-  introduction: 'The Ask The World App is ...',
+  introduction: 'Ask The World App is ...',
 }

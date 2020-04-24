@@ -3,6 +3,7 @@ import axios from 'axios'
 import { getStore } from 'client/store'
 
 import {
+  toggleLoading,
   httpRequest,
   httpResponse,
   httpRequestError,
@@ -16,22 +17,30 @@ const instance = axios.create({
 
 instance.interceptors.request.use(
   config => {
-    getStore().dispatch(httpRequest(config))
+    const { dispatch } = getStore()
+    dispatch(toggleLoading(true))
+    dispatch(httpRequest(config))
     return config
   },
   err => {
-    getStore().dispatch(httpRequestError(err))
+    const { dispatch } = getStore()
+    dispatch(httpRequestError(err))
+    dispatch(toggleLoading(false))
     return Promise.reject(err)
   }
 )
 
 instance.interceptors.response.use(
   res => {
-    getStore().dispatch(httpResponse(res))
+    const { dispatch } = getStore()
+    dispatch(httpResponse(res))
+    dispatch(toggleLoading(false))
     return res
   },
   err => {
-    getStore().dispatch(httpResponseError(err))
+    const { dispatch } = getStore()
+    dispatch(httpResponseError(err))
+    dispatch(toggleLoading(false))
     return Promise.reject(err)
   }
 )
@@ -39,3 +48,4 @@ instance.interceptors.response.use(
 export default instance
 
 export { default as createQuestionRequest } from './requests/createQuestion'
+export { default as createAnswerRequest } from './requests/createAnswer'

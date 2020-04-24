@@ -1,5 +1,5 @@
 export type T_QuestionModel = {
-  id?: string
+  _id?: string
   question: string
   answers: {
     answer1: string

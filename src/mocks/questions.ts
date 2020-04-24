@@ -12,7 +12,7 @@ export const newQuestionMock = {
 }
 
 export const existingQuestionMock = {
-  id: '5555',
+  _id: '5555',
   question: "What's your favourite drink ?",
   answers: {
     answer1: 'Water',
