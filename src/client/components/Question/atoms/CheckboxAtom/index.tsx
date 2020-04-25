@@ -1,8 +1,8 @@
 import React from 'react'
 import { FormControlLabel, Checkbox } from '@material-ui/core'
-import { T_AtomProps } from 'utils/index'
+import { TAtomProps } from 'utils/index'
 
-export default ({ label, input, ...custom }: T_AtomProps) => (
+export default ({ label, input, ...custom }: TAtomProps) => (
   <FormControlLabel
     label={label}
     value={input.value}

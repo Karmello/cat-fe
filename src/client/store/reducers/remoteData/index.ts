@@ -1,6 +1,6 @@
-import { T_Action, ActionName } from 'utils/index'
+import { TAction, ActionName } from 'utils/index'
 
-export default (state = {}, action: T_Action) => {
+export default (state = {}, action: TAction) => {
   switch (action.type) {
     //
     case ActionName.StoreQuestion:

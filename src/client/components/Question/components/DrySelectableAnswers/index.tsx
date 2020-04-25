@@ -3,15 +3,15 @@ import { FormControl } from '@material-ui/core'
 import times from 'lodash/times'
 import values from 'lodash/values'
 
-import { T_QuestionModel } from 'utils/index'
+import { TCreateQuestionFormValues } from 'utils/index'
 import { CheckboxAtom, RadioGroupAtom } from './../../atoms/index'
 
-type T_Props = {
-  inputData: T_QuestionModel
+type TProps = {
+  inputData: TCreateQuestionFormValues
   currentNumOfAnswers: number
 }
 
-const DrySelectableAnswers = ({ inputData, currentNumOfAnswers }: T_Props) => {
+const DrySelectableAnswers = ({ inputData, currentNumOfAnswers }: TProps) => {
   const answers = values(inputData.answers)
   if (inputData.options.multipleChoice) {
     return (

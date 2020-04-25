@@ -1,8 +1,8 @@
 import React from 'react'
 import { FormControlLabel, Radio, RadioGroup } from '@material-ui/core'
-import { T_AtomProps } from 'utils/index'
+import { TAtomProps } from 'utils/index'
 
-export default ({ input, ...custom }: T_AtomProps) => {
+export default ({ input, ...custom }: TAtomProps) => {
   const keys = Object.keys(custom.items)
   return (
     <RadioGroup {...input} {...custom}>

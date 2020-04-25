@@ -10,6 +10,7 @@ export { default as FormName } from './enums/FormName'
 export { default as PageKey } from './enums/PageKey'
 
 export * from './types/app'
+export * from './types/form'
 export * from './types/models'
 export * from './types/props'
 export * from './types/store'

@@ -16,15 +16,15 @@ import { Theme } from '@material-ui/core/styles'
 import { AppBar, AppDrawer } from 'client/components'
 import { getPageComponentByPath, getPageKeyByPath } from 'client/helpers'
 import { switchPage, toggleLoading } from 'client/store/actions'
-import { T_Store } from 'utils/index'
+import { TStore } from 'utils/index'
 import useStyles from './styles'
 
-type T_Props = {
+type TProps = {
   theme: Theme
   isLoading: boolean
 }
 
-const App = ({ theme, isLoading }: T_Props) => {
+const App = ({ theme, isLoading }: TProps) => {
   //
   useEffect(() => {
     const jssStyles = document.querySelector('#jss-server-side')
@@ -71,6 +71,6 @@ const App = ({ theme, isLoading }: T_Props) => {
   )
 }
 
-export default connect((store: T_Store) => ({
+export default connect((store: TStore) => ({
   isLoading: store.app.isLoading,
 }))(App)

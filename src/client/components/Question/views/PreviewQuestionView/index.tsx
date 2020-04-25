@@ -1,15 +1,15 @@
 import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { T_QuestionModel } from 'utils/index'
+import { TCreateQuestionFormValues } from 'utils/index'
 import { Layout, DrySelectableAnswers, QuestionField } from './../../components/index'
 import dict from './../../dictionary'
 import useStyles from './../../styles'
 
-type T_Props = {
+type TProps = {
   onBackButtonClick: () => void
   onCreateButtonClick: () => void
-  formValues: T_QuestionModel
+  formValues: TCreateQuestionFormValues
   currentNumOfAnswers: number
 }
 
@@ -18,14 +18,14 @@ const PreviewQuestionView = ({
   onCreateButtonClick,
   formValues,
   currentNumOfAnswers,
-}: T_Props) => {
+}: TProps) => {
   //
   const classes = useStyles()
 
   return (
     <Layout title={dict.header.title.new} subheader={dict.header.subheader.preview}>
       <div>
-        <QuestionField inputData={formValues} />
+        <QuestionField text={formValues.text} />
         <DrySelectableAnswers inputData={formValues} currentNumOfAnswers={currentNumOfAnswers} />
       </div>
       <div>

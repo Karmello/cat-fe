@@ -15,13 +15,13 @@ import { NEW_QUESTION_PAPER_ELEVATION } from 'utils/index'
 import useStyles from './../../styles'
 import dict from './../../dictionary'
 
-type T_Props = {
+type TProps = {
   children: ReactNode
   title: string
   subheader: string
 }
 
-const Layout = ({ children, title, subheader }: T_Props) => {
+const Layout = ({ children, title, subheader }: TProps) => {
   //
   const classes = useStyles()
 

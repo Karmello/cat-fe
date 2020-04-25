@@ -1,20 +1,20 @@
 import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { T_QuestionModel, T_FormProps } from 'utils/index'
+import { TCreateQuestionFormValues, TFormProps } from 'utils/index'
 import { Layout, EditableAnswers, QuestionField, Options } from './../../components/index'
 import initialValues from './../../variants/CreateQuestion/initialValues'
 import dict from './../../dictionary'
 import useStyles from './../../styles'
 
-type T_Props = {
+type TProps = {
   onValidationSuccess: () => void
   currentNumOfAnswers: number
   setCurrentNumOfAnswers: (newNumOfAnswers: number) => void
-  formValues: T_QuestionModel
+  formValues: TCreateQuestionFormValues
 }
 
-const DesignQuestionView = (props: T_Props & T_FormProps) => {
+const DesignQuestionView = (props: TProps & TFormProps) => {
   //
   const {
     currentNumOfAnswers,
@@ -39,7 +39,7 @@ const DesignQuestionView = (props: T_Props & T_FormProps) => {
   return (
     <Layout title={dict.header.title.new} subheader={dict.header.subheader.desing}>
       <div>
-        <QuestionField editable inputData={formValues} />
+        <QuestionField editable text={formValues.text} />
         <EditableAnswers
           currentNumOfAnswers={currentNumOfAnswers}
           setCurrentNumOfAnswers={setCurrentNumOfAnswers}

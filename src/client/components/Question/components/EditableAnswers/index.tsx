@@ -7,14 +7,14 @@ import { TextFieldAtom } from './../../atoms/index'
 import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, QUESTION_FORM_INPUT_MAX_LENGTH } from 'utils/index'
 import dict from './../../dictionary'
 
-type T_Props = {
+type TProps = {
   currentNumOfAnswers: number
   setCurrentNumOfAnswers: (no: number) => void
 }
 
 const checkAnswerMaxLength = checkMaxLength(QUESTION_FORM_INPUT_MAX_LENGTH)
 
-const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Props) => {
+const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: TProps) => {
   //
   const onAddAnswerClick = () => {
     if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) setCurrentNumOfAnswers(currentNumOfAnswers + 1)
@@ -44,7 +44,7 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Prop
       {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => (
         <Grow key={n} in={true} timeout={250}>
           <Field
-            name={`answers.answer${n}.text`}
+            name={`answers[${n - 1}].text`}
             component={TextFieldAtom}
             label={dict.answers.getLabel(n)}
             margin="dense"

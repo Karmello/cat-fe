@@ -1,6 +1,6 @@
 import { FunctionComponent } from 'react'
 
-export type T_Page = {
+export type TPage = {
   path: string
   component: FunctionComponent
 }

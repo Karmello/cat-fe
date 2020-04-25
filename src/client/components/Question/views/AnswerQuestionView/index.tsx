@@ -1,17 +1,17 @@
 import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { T_QuestionModel } from 'utils/index'
+import { TQuestionModel } from 'utils/index'
 import { Layout, SelectableAnswers, QuestionField } from './../../components/index'
 import dict from '../../dictionary'
 import useStyles from './../../styles'
 
-type T_Props = {
-  inputData: T_QuestionModel
+type TProps = {
+  inputData: TQuestionModel
   onAnswerButtonClick: () => void
 }
 
-const AnswerQuestionView = ({ inputData, onAnswerButtonClick }: T_Props) => {
+const AnswerQuestionView = ({ inputData, onAnswerButtonClick }: TProps) => {
   //
   const classes = useStyles()
 
@@ -21,7 +21,7 @@ const AnswerQuestionView = ({ inputData, onAnswerButtonClick }: T_Props) => {
       subheader={dict.header.subheader.existing(inputData._id)}
     >
       <div>
-        <QuestionField inputData={inputData} />
+        <QuestionField text={inputData.text} />
         <SelectableAnswers inputData={inputData} />
       </div>
       <div>

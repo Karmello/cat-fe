@@ -2,19 +2,19 @@ import React from 'react'
 import { Field } from 'redux-form'
 import { Typography } from '@material-ui/core'
 
-import { QUESTION_FORM_INPUT_MAX_LENGTH, T_QuestionModel } from 'utils/index'
+import { QUESTION_FORM_INPUT_MAX_LENGTH } from 'utils/index'
 import { checkPresence, checkMaxLength } from './../../validation/index'
 import { TextFieldAtom } from './../../atoms/index'
 import dict from './../../dictionary'
 
 const checkQuestionkMaxLength = checkMaxLength(QUESTION_FORM_INPUT_MAX_LENGTH)
 
-type T_Props = {
+type TProps = {
   editable?: boolean
-  inputData: T_QuestionModel
+  text?: string
 }
 
-const QuestionField = ({ editable, inputData }: T_Props) => {
+const QuestionField = ({ editable, text }: TProps) => {
   if (editable) {
     return (
       <Field
@@ -25,7 +25,7 @@ const QuestionField = ({ editable, inputData }: T_Props) => {
       />
     )
   } else {
-    return <Typography variant="body1">{inputData.text}</Typography>
+    return <Typography variant="body1">{text}</Typography>
   }
 }
 

@@ -3,14 +3,14 @@ import React from 'react'
 import CreateQuestion from './variants/CreateQuestion'
 import AnswerQuestion from './variants/AnswerQuestion'
 
-import { T_QuestionModel } from 'utils/index'
+import { TQuestionModel } from 'utils/index'
 
-type T_Props = {
+type TProps = {
   create?: boolean
-  inputData?: T_QuestionModel
+  inputData?: TQuestionModel
 }
 
-const Question = ({ create, inputData }: T_Props) => {
+const Question = ({ create, inputData }: TProps) => {
   //
   if (create) {
     return <CreateQuestion />

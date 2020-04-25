@@ -1,11 +1,11 @@
-import { T_Page, T_QuestionModel } from 'utils/index'
+import { TPage, TQuestionModel } from 'utils/index'
 
-export type T_Action = {
+export type TAction = {
   type: string
   payload: any
 }
 
-export type T_Store = {
+export type TStore = {
   environment?: {
     NODE_ENV: string
     REACT_APP_ENV: string
@@ -14,11 +14,11 @@ export type T_Store = {
     serverSideRendered: boolean
   }
   app?: {
-    currentPageKey: T_Page
+    currentPageKey: TPage
     isLoading: boolean
   }
   form?: {}
   remoteData?: {
-    question?: T_QuestionModel
+    question?: TQuestionModel
   }
 }

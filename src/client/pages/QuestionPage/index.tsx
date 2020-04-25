@@ -2,16 +2,16 @@ import React, { FunctionComponent } from 'react'
 import { connect } from 'react-redux'
 
 import { Question } from 'client/components'
-import { T_Store, T_QuestionModel } from 'utils/index'
+import { TStore, TQuestionModel } from 'utils/index'
 
-type T_Props = {
-  questionData: T_QuestionModel
+type TProps = {
+  questionData: TQuestionModel
 }
 
-const QuestionPage: FunctionComponent<T_Props> = ({ questionData }) => (
+const QuestionPage: FunctionComponent<TProps> = ({ questionData }) => (
   <Question inputData={questionData} />
 )
 
-export default connect((store: T_Store) => ({
+export default connect((store: TStore) => ({
   questionData: store.remoteData.question,
 }))(QuestionPage)

@@ -4,17 +4,25 @@ import { connect } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import { AxiosResponse } from 'axios'
 
+import {
+  FormName,
+  TStore,
+  TQuestionModel,
+  TCreateQuestionFormValues,
+  TFormProps,
+  PageKey,
+} from 'utils/index'
+
 import { createQuestionRequest } from 'client/http'
 import { getPageConfigByKey } from 'client/helpers'
-import { FormName, T_Store, T_QuestionModel, T_FormProps, PageKey } from 'utils/index'
 import { DesignQuestionView, PreviewQuestionView } from './../../views'
 import initialValues from './initialValues'
 
-type T_StateProps = {
-  formValues: T_QuestionModel
+type TStateProps = {
+  formValues: TCreateQuestionFormValues
 }
 
-export const CreateQuestion = (props: T_StateProps & T_FormProps) => {
+export const CreateQuestion = (props: TStateProps & TFormProps) => {
   //
   const { formValues, reset, handleSubmit, pristine, submitting } = props
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
@@ -26,7 +34,7 @@ export const CreateQuestion = (props: T_StateProps & T_FormProps) => {
   const onValidationSuccess = () => setCurrentViewNum(2)
   const onBackButtonClick = () => setCurrentViewNum(1)
   const onCreateButtonClick = () =>
-    createQuestionRequest(formValues).then((res: AxiosResponse<T_QuestionModel>) =>
+    createQuestionRequest(formValues).then((res: AxiosResponse<TQuestionModel>) =>
       push(getPageConfigByKey(PageKey.QuestionPage).path + `?id=${res.data._id}`)
     )
 
@@ -56,14 +64,14 @@ export const CreateQuestion = (props: T_StateProps & T_FormProps) => {
   }
 }
 
-export default reduxForm<T_QuestionModel>({
+export default reduxForm<TCreateQuestionFormValues>({
   form: FormName.CreateQuestionForm,
   initialValues,
   touchOnBlur: false,
 })(
   connect(
     /* istanbul ignore next */
-    (store: T_Store) => ({
+    (store: TStore) => ({
       formValues: store.form[FormName.CreateQuestionForm].values,
     })
   )(CreateQuestion)

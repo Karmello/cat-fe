@@ -1,32 +1,45 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { reduxForm } from 'redux-form'
 import { connect } from 'react-redux'
+import { AxiosResponse } from 'axios'
 
-import { FormName, T_Store, T_QuestionModel } from 'utils/index'
-import AnswerQuestionView from './../../views/AnswerQuestionView'
-import initialValues from './initialValues'
 import { updateQuestionRequest } from 'client/http'
+import { FormName, TStore, TQuestionModel, TAnswerQuestionFormValues } from 'utils/index'
+import { AnswerQuestionView, QuestionStatsView } from './../../views'
+import initialValues from './initialValues'
 
-type T_Props = {
-  inputData: T_QuestionModel
+type TProps = {
+  inputData: TQuestionModel
 }
 
-type T_StateProps = {
-  formValues: T_QuestionModel
+type TStateProps = {
+  formValues: TAnswerQuestionFormValues
 }
 
-export const AnswerQuestion = ({ inputData, formValues }: T_Props & T_StateProps) => {
-  const onAnswerButtonClick = () => updateQuestionRequest(formValues)
-  return <AnswerQuestionView inputData={inputData} onAnswerButtonClick={onAnswerButtonClick} />
+export const AnswerQuestion = ({ inputData, formValues }: TProps & TStateProps) => {
+  //
+  const [currentViewNum, setCurrentViewNum] = useState<number>(1)
+
+  const onAnswerButtonClick = () =>
+    updateQuestionRequest(inputData._id, formValues).then((res: AxiosResponse<TQuestionModel>) => {
+      setCurrentViewNum(2)
+    })
+
+  switch (currentViewNum) {
+    case 1:
+      return <AnswerQuestionView inputData={inputData} onAnswerButtonClick={onAnswerButtonClick} />
+    case 2:
+      return <QuestionStatsView inputData={inputData} />
+  }
 }
 
-export default reduxForm<T_QuestionModel, T_Props>({
+export default reduxForm<TQuestionModel, TProps>({
   form: FormName.AnswerQuestionForm,
   initialValues,
 })(
   connect(
     /* istanbul ignore next */
-    (store: T_Store) => ({
+    (store: TStore) => ({
       formValues: store.form[FormName.AnswerQuestionForm].values,
     })
   )(AnswerQuestion)

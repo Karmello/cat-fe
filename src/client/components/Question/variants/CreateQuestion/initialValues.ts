@@ -2,16 +2,7 @@
 
 const values = {
   text: '',
-  answers: {
-    answer1: {
-      text: '',
-      votes: 0,
-    },
-    answer2: {
-      text: '',
-      votes: 0,
-    },
-  },
+  answers: [{ text: '' }, { text: '' }],
   options: {
     multipleChoice: false,
   },
