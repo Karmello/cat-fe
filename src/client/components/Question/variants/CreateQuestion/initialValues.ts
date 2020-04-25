@@ -1,10 +1,16 @@
 // import { newQuestionMock } from 'mocks/questions'
 
 const values = {
-  question: '',
+  text: '',
   answers: {
-    answer1: '',
-    answer2: '',
+    answer1: {
+      text: '',
+      votes: 0,
+    },
+    answer2: {
+      text: '',
+      votes: 0,
+    },
   },
   options: {
     multipleChoice: false,

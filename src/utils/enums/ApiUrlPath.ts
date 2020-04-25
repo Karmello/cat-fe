@@ -1,6 +1,6 @@
 enum ApiUrlPath {
   CreateQuestion = '/create-question',
-  CreateAnswer = '/create-answer',
+  UpdateQuestion = '/update-question',
 }
 
 export default ApiUrlPath

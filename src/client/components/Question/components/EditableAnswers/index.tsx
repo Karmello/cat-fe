@@ -44,7 +44,7 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: T_Prop
       {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => (
         <Grow key={n} in={true} timeout={250}>
           <Field
-            name={`answers.answer${n}`}
+            name={`answers.answer${n}.text`}
             component={TextFieldAtom}
             label={dict.answers.getLabel(n)}
             margin="dense"

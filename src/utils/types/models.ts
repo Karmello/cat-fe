@@ -1,22 +1,19 @@
+type T_AnswerModel = {
+  text: string
+  votes: number
+}
+
 export type T_QuestionModel = {
   _id?: string
-  question: string
+  text: string
   answers: {
-    answer1: string
-    answer2: string
-    answer3?: string
-    answer4?: string
-    answer5?: string
+    answer1: T_AnswerModel
+    answer2: T_AnswerModel
+    answer3?: T_AnswerModel
+    answer4?: T_AnswerModel
+    answer5?: T_AnswerModel
   }
   options: {
     multipleChoice: boolean
   }
-}
-
-export type T_AnswerModel = {
-  answer1: string
-  answer2: string
-  answer3?: string
-  answer4?: string
-  answer5?: string
 }

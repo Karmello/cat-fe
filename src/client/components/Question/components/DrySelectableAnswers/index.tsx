@@ -17,12 +17,12 @@ const DrySelectableAnswers = ({ inputData, currentNumOfAnswers }: T_Props) => {
     return (
       <FormControl>
         {times(currentNumOfAnswers, Number).map(i => (
-          <CheckboxAtom key={i} label={answers[i]} input={{ value: '' }} />
+          <CheckboxAtom key={i} label={answers[i].text} input={{ value: '' }} />
         ))}
       </FormControl>
     )
   } else {
-    return <RadioGroupAtom items={answers.slice(0, currentNumOfAnswers)} />
+    return <RadioGroupAtom items={answers.slice(0, currentNumOfAnswers).map(item => item.text)} />
   }
 }
 

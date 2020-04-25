@@ -18,14 +18,14 @@ const QuestionField = ({ editable, inputData }: T_Props) => {
   if (editable) {
     return (
       <Field
-        name="question"
+        name="text"
         component={TextFieldAtom}
         label={dict.question.label}
         validate={[checkPresence, checkQuestionkMaxLength]}
       />
     )
   } else {
-    return <Typography variant="body1">{inputData.question}</Typography>
+    return <Typography variant="body1">{inputData.text}</Typography>
   }
 }
 

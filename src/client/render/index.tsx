@@ -1,6 +1,6 @@
 import ReactDOM from 'react-dom'
-import { createBrowserHistory } from 'history'
 
+import { getHistory } from 'client/pages'
 import createStore from 'client/store'
 import { parseDomInitState } from 'client/helpers'
 import getRootComponent from './getRootComponent'
@@ -9,8 +9,7 @@ export default () => {
   //
   const rootElement = document.getElementById('root')
   const initialState = parseDomInitState()
-
-  let history
+  const history = getHistory()
   let store
 
   // SSR on
@@ -19,7 +18,6 @@ export default () => {
     ReactDOM.render(getRootComponent(history, store), rootElement)
   } else {
     // SSR off
-    history = createBrowserHistory()
     store = createStore({
       configuration: {
         serverSideRendered: false,

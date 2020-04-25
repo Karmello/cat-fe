@@ -22,7 +22,7 @@ export default ({ label, input, ...custom }: T_AtomProps) => (
   <FormControlLabel
     control={<StyledSwitch checked={Boolean(input.value)} />}
     label={input.value ? label[1] : label[0]}
-    labelPlacement="start"
+    labelPlacement="end"
     {...input}
     {...custom}
   />

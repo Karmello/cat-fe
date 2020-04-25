@@ -16,7 +16,7 @@ const SelectableAnswers = ({ inputData }: T_Props) => {
     return (
       <FormControl>
         {answers.map((answer, i) => (
-          <Field name={`answer${i + 1}`} component={CheckboxAtom} label={answer} key={i} />
+          <Field name={`answer${i + 1}`} component={CheckboxAtom} label={answer.text} key={i} />
         ))}
       </FormControl>
     )
