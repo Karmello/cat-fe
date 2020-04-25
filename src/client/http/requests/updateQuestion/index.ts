@@ -4,9 +4,9 @@ import sortBy from 'lodash/sortBy'
 import fromPairs from 'lodash/fromPairs'
 
 import axios from 'client/http'
-import { ApiUrlPath, MIN_LOAD_TIME, TAnswerQuestionFormValues } from 'utils/index'
+import { ApiUrlPath, MIN_LOAD_TIME, TExistingQuestionFormValues } from 'utils/index'
 
-export default async (questionId: string, answers: TAnswerQuestionFormValues): Promise<any> => {
+export default async (questionId: string, answers: TExistingQuestionFormValues): Promise<any> => {
   //
   const selected = values(fromPairs(sortBy(toPairs(answers), 0)))
     .map((v, i) => (v ? i : null))

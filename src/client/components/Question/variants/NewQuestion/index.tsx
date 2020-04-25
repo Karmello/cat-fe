@@ -8,7 +8,7 @@ import {
   FormName,
   TStore,
   TQuestionModel,
-  TCreateQuestionFormValues,
+  TNewQuestionFormValues,
   TFormProps,
   PageKey,
 } from 'utils/index'
@@ -19,10 +19,10 @@ import { DesignQuestionView, PreviewQuestionView } from './../../views'
 import initialValues from './initialValues'
 
 type TStateProps = {
-  formValues: TCreateQuestionFormValues
+  formValues: TNewQuestionFormValues
 }
 
-export const CreateQuestion = (props: TStateProps & TFormProps) => {
+export const NewQuestion = (props: TStateProps & TFormProps) => {
   //
   const { formValues, reset, handleSubmit, pristine, submitting } = props
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
@@ -64,15 +64,15 @@ export const CreateQuestion = (props: TStateProps & TFormProps) => {
   }
 }
 
-export default reduxForm<TCreateQuestionFormValues>({
-  form: FormName.CreateQuestionForm,
+export default reduxForm<TNewQuestionFormValues>({
+  form: FormName.NewQuestionForm,
   initialValues,
   touchOnBlur: false,
 })(
   connect(
     /* istanbul ignore next */
     (store: TStore) => ({
-      formValues: store.form[FormName.CreateQuestionForm].values,
+      formValues: store.form[FormName.NewQuestionForm].values,
     })
-  )(CreateQuestion)
+  )(NewQuestion)
 )

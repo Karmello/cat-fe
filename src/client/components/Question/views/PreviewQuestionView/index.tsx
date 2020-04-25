@@ -1,7 +1,7 @@
 import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { TCreateQuestionFormValues } from 'utils/index'
+import { TNewQuestionFormValues } from 'utils/index'
 import { Layout, DrySelectableAnswers, QuestionField } from './../../components/index'
 import dict from './../../dictionary'
 import useStyles from './../../styles'
@@ -9,7 +9,7 @@ import useStyles from './../../styles'
 type TProps = {
   onBackButtonClick: () => void
   onCreateButtonClick: () => void
-  formValues: TCreateQuestionFormValues
+  formValues: TNewQuestionFormValues
   currentNumOfAnswers: number
 }
 

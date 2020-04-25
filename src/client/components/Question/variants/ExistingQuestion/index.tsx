@@ -4,7 +4,7 @@ import { connect } from 'react-redux'
 import { AxiosResponse } from 'axios'
 
 import { updateQuestionRequest } from 'client/http'
-import { FormName, TStore, TQuestionModel, TAnswerQuestionFormValues } from 'utils/index'
+import { FormName, TStore, TQuestionModel, TExistingQuestionFormValues } from 'utils/index'
 import { AnswerQuestionView, QuestionStatsView } from './../../views'
 import initialValues from './initialValues'
 
@@ -13,10 +13,10 @@ type TProps = {
 }
 
 type TStateProps = {
-  formValues: TAnswerQuestionFormValues
+  formValues: TExistingQuestionFormValues
 }
 
-export const AnswerQuestion = ({ inputData, formValues }: TProps & TStateProps) => {
+export const ExistingQuestion = ({ inputData, formValues }: TProps & TStateProps) => {
   //
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
 
@@ -34,13 +34,13 @@ export const AnswerQuestion = ({ inputData, formValues }: TProps & TStateProps) 
 }
 
 export default reduxForm<TQuestionModel, TProps>({
-  form: FormName.AnswerQuestionForm,
+  form: FormName.ExistingQuestionForm,
   initialValues,
 })(
   connect(
     /* istanbul ignore next */
     (store: TStore) => ({
-      formValues: store.form[FormName.AnswerQuestionForm].values,
+      formValues: store.form[FormName.ExistingQuestionForm].values,
     })
-  )(AnswerQuestion)
+  )(ExistingQuestion)
 )

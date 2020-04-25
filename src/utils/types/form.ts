@@ -1,4 +1,4 @@
-export type TCreateQuestionFormValues = {
+export type TNewQuestionFormValues = {
   text: string
   answers: Array<{
     text: string
@@ -8,7 +8,7 @@ export type TCreateQuestionFormValues = {
   }
 }
 
-export type TAnswerQuestionFormValues = {
+export type TExistingQuestionFormValues = {
   answers: {
     answer1: boolean
     answer2: boolean

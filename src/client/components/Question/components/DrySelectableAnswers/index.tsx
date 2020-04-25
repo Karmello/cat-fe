@@ -3,11 +3,11 @@ import { FormControl } from '@material-ui/core'
 import times from 'lodash/times'
 import values from 'lodash/values'
 
-import { TCreateQuestionFormValues } from 'utils/index'
+import { TNewQuestionFormValues } from 'utils/index'
 import { CheckboxAtom, RadioGroupAtom } from './../../atoms/index'
 
 type TProps = {
-  inputData: TCreateQuestionFormValues
+  inputData: TNewQuestionFormValues
   currentNumOfAnswers: number
 }
 

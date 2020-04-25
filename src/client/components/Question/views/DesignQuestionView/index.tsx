@@ -1,9 +1,9 @@
 import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { TCreateQuestionFormValues, TFormProps } from 'utils/index'
+import { TNewQuestionFormValues, TFormProps } from 'utils/index'
 import { Layout, EditableAnswers, QuestionField, Options } from './../../components/index'
-import initialValues from './../../variants/CreateQuestion/initialValues'
+import initialValues from './../../variants/NewQuestion/initialValues'
 import dict from './../../dictionary'
 import useStyles from './../../styles'
 
@@ -11,7 +11,7 @@ type TProps = {
   onValidationSuccess: () => void
   currentNumOfAnswers: number
   setCurrentNumOfAnswers: (newNumOfAnswers: number) => void
-  formValues: TCreateQuestionFormValues
+  formValues: TNewQuestionFormValues
 }
 
 const DesignQuestionView = (props: TProps & TFormProps) => {

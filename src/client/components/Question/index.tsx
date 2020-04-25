@@ -1,7 +1,7 @@
 import React from 'react'
 
-import CreateQuestion from './variants/CreateQuestion'
-import AnswerQuestion from './variants/AnswerQuestion'
+import NewQuestion from './variants/NewQuestion'
+import ExistingQuestion from './variants/ExistingQuestion'
 
 import { TQuestionModel } from 'utils/index'
 
@@ -13,9 +13,9 @@ type TProps = {
 const Question = ({ create, inputData }: TProps) => {
   //
   if (create) {
-    return <CreateQuestion />
+    return <NewQuestion />
   } else {
-    return <AnswerQuestion inputData={inputData} />
+    return <ExistingQuestion inputData={inputData} />
   }
 }
 
