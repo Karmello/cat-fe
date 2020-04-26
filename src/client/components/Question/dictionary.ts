@@ -6,11 +6,12 @@ export default {
     title: {
       new: 'Create new question',
       existing: 'Answer the question',
+      answered: 'Question stats',
     },
     subheader: {
       desing: `You can add up to ${MAX_NUM_OF_ANSWERS} answers. Each field can have up to ${QUESTION_FORM_INPUT_MAX_LENGTH} characters.`,
       preview: 'Preview',
-      existing: (id: string) => `#${id}`,
+      existing: (_id: string) => `#${_id}`,
     },
   },
   question: {

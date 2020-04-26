@@ -12,12 +12,16 @@ const QuestionStatsView = ({ inputData }: TProps) => {
   //
   return (
     <Layout
-      title={dict.header.title.existing}
+      title={dict.header.title.answered}
       subheader={dict.header.subheader.existing(inputData._id)}
     >
       <div>
         <QuestionField text={inputData.text} />
-        <div>stats ...</div>
+        {inputData.answers.map((item, i) => (
+          <div key={i}>
+            {item.text} - {item.votes.length}
+          </div>
+        ))}
       </div>
       <div></div>
     </Layout>

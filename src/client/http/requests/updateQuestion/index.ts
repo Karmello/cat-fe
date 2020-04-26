@@ -1,24 +1,26 @@
-import values from 'lodash/values'
-import toPairs from 'lodash/toPairs'
-import sortBy from 'lodash/sortBy'
-import fromPairs from 'lodash/fromPairs'
-
 import axios from 'client/http'
-import { ApiUrlPath, MIN_LOAD_TIME, TExistingQuestionFormValues } from 'utils/index'
+import { ApiUrlPath, MIN_LOAD_TIME, TExistingQuestionFormValues, TQuestionModel } from 'utils/index'
 
-export default async (questionId: string, answers: TExistingQuestionFormValues): Promise<any> => {
+export default async (
+  inputData: TQuestionModel,
+  formValues: TExistingQuestionFormValues
+): Promise<any> => {
   //
-  const selected = values(fromPairs(sortBy(toPairs(answers), 0)))
-    .map((v, i) => (v ? i : null))
-    .filter(v => v !== null)
+  const selectedIndexes = []
 
-  const body = {
-    _id: questionId,
-    selected,
+  if (inputData.options.multipleChoice) {
+    formValues.answers.forEach((answer, i) => answer.selected && selectedIndexes.push(i))
+  } else {
+    selectedIndexes.push(Number(formValues.answer))
   }
 
   const res = await Promise.all([
-    axios.put(ApiUrlPath.UpdateQuestion, body),
+    axios.put(ApiUrlPath.UpdateQuestion, selectedIndexes, {
+      params: {
+        userId: '123412341234123412341234',
+        questionId: inputData._id,
+      },
+    }),
     new Promise(resolve => setTimeout(resolve, MIN_LOAD_TIME)),
   ])
 

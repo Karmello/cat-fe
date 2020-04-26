@@ -11,7 +11,7 @@ import {
   Typography,
 } from '@material-ui/core'
 
-import { NEW_QUESTION_PAPER_ELEVATION } from 'utils/index'
+import { QUESTION_PAPER_ELEVATION } from 'utils/index'
 import useStyles from './../../styles'
 import dict from './../../dictionary'
 
@@ -44,7 +44,7 @@ const Layout = ({ children, title, subheader }: TProps) => {
           <Grid container direction="column" justify="flex-start" alignItems="stretch">
             {cardContent.map((child, i) => (
               <Grid item key={i}>
-                <Paper className={classes.paper} elevation={NEW_QUESTION_PAPER_ELEVATION}>
+                <Paper className={classes.paper} elevation={QUESTION_PAPER_ELEVATION}>
                   {child}
                 </Paper>
               </Grid>

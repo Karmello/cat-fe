@@ -20,4 +20,6 @@ instance.interceptors.response.use(responseInterceptor, responseErrorInterceptor
 export default instance
 
 export { default as createQuestionRequest } from './requests/createQuestion'
+export { default as readQuestionsRequest } from './requests/readQuestions'
+export { default as readQuestionRequest } from './requests/readQuestion'
 export { default as updateQuestionRequest } from './requests/updateQuestion'

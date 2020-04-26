@@ -1,7 +1,6 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { reduxForm } from 'redux-form'
 import { connect } from 'react-redux'
-import { AxiosResponse } from 'axios'
 
 import { updateQuestionRequest } from 'client/http'
 import { FormName, TStore, TQuestionModel, TExistingQuestionFormValues } from 'utils/index'
@@ -18,22 +17,21 @@ type TStateProps = {
 
 export const ExistingQuestion = ({ inputData, formValues }: TProps & TStateProps) => {
   //
-  const [currentViewNum, setCurrentViewNum] = useState<number>(1)
+  const didVote = inputData.answers.some(answer =>
+    answer.votes.includes('123412341234123412341234')
+  )
 
-  const onAnswerButtonClick = () =>
-    updateQuestionRequest(inputData._id, formValues).then((res: AxiosResponse<TQuestionModel>) => {
-      setCurrentViewNum(2)
-    })
+  const onAnswerButtonClick = () => updateQuestionRequest(inputData, formValues)
 
-  switch (currentViewNum) {
-    case 1:
+  switch (didVote) {
+    case false:
       return <AnswerQuestionView inputData={inputData} onAnswerButtonClick={onAnswerButtonClick} />
-    case 2:
+    case true:
       return <QuestionStatsView inputData={inputData} />
   }
 }
 
-export default reduxForm<TQuestionModel, TProps>({
+export default reduxForm<TExistingQuestionFormValues, TProps>({
   form: FormName.ExistingQuestionForm,
   initialValues,
 })(

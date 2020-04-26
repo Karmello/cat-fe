@@ -4,7 +4,7 @@ export type TQuestionModel = {
   answers: Array<{
     _id: string
     text: string
-    votes: number
+    votes: Array<string>
   }>
   options: {
     multipleChoice: boolean

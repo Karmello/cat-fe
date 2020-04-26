@@ -6,4 +6,5 @@ export { default as httpResponseError } from './http/httpResponseError'
 export { default as switchPage } from './app/switchPage'
 export { default as toggleLoading } from './app/toggleLoading'
 
-export { default as storeQuestion } from './remoteData/storeQuestion'
+export { default as storeFreshQuestion } from './remoteData/storeFreshQuestion'
+export { default as storeQuestions } from './remoteData/storeQuestions'

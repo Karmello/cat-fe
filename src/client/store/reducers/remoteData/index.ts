@@ -3,10 +3,16 @@ import { TAction, ActionName } from 'utils/index'
 export default (state = {}, action: TAction) => {
   switch (action.type) {
     //
-    case ActionName.StoreQuestion:
+    case ActionName.storeFreshQuestion:
       return {
         ...state,
-        question: action.payload,
+        freshQuestion: action.payload,
+      }
+    //
+    case ActionName.StoreQuestions:
+      return {
+        ...state,
+        questions: action.payload,
       }
     //
     default:

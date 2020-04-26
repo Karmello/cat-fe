@@ -1,7 +1,6 @@
 export const APP_NAME = 'Ask The World'
-export const APP_DRAWER_WIDTH = 240
 
-export const MIN_LOAD_TIME = 500
+export const MIN_LOAD_TIME = 200
 export const REQUEST_TIMEOUT = 1000
 
 export const MIN_NUM_OF_ANSWERS = 2

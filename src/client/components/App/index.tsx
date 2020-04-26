@@ -16,7 +16,7 @@ import { Theme } from '@material-ui/core/styles'
 import { AppBar, AppDrawer } from 'client/components'
 import { getPageComponentByPath, getPageKeyByPath } from 'client/helpers'
 import { switchPage, toggleLoading } from 'client/store/actions'
-import { TStore } from 'utils/index'
+import { TStore, BACKDROP_TRANSITION_DURATION } from 'utils/index'
 import useStyles from './styles'
 
 type TProps = {
@@ -47,7 +47,13 @@ const App = ({ theme, isLoading }: TProps) => {
     <div id="App" className={classes.root}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <Backdrop className={classes.backdrop} open={isLoading} onClick={handleLoadingOff}>
+        <Backdrop
+          className={classes.backdrop}
+          open={isLoading}
+          onClick={handleLoadingOff}
+          transitionDuration={BACKDROP_TRANSITION_DURATION}
+          invisible
+        >
           <CircularProgress color="inherit" />
         </Backdrop>
         <AppBar showAppDrawer={showAppDrawer} handleAppDrawerOpen={handleAppDrawerOpen} />

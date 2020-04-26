@@ -35,7 +35,7 @@ export const NewQuestion = (props: TStateProps & TFormProps) => {
   const onBackButtonClick = () => setCurrentViewNum(1)
   const onCreateButtonClick = () =>
     createQuestionRequest(formValues).then((res: AxiosResponse<TQuestionModel>) =>
-      push(getPageConfigByKey(PageKey.QuestionPage).path + `?id=${res.data._id}`)
+      push(getPageConfigByKey(PageKey.QuestionPage).path + `?_id=${res.data._id}`)
     )
 
   switch (currentViewNum) {

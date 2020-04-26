@@ -5,7 +5,8 @@ enum ActionName {
   HttpResponseError = 'HTTP_RESPONSE_ERROR',
   ToggleLoading = 'TOGGLE_LOADING',
   SwitchPage = 'SWITCH_PAGE',
-  StoreQuestion = 'STORE_QUESTION',
+  storeFreshQuestion = 'STORE_FRESH_QUESTION',
+  StoreQuestions = 'STORE_QUESTIONS',
 }
 
 export default ActionName

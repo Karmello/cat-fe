@@ -9,11 +9,8 @@ export type TNewQuestionFormValues = {
 }
 
 export type TExistingQuestionFormValues = {
-  answers: {
-    answer1: boolean
-    answer2: boolean
-    answer3?: boolean
-    answer4?: boolean
-    answer5?: boolean
-  }
+  answers: Array<{
+    selected: boolean
+  }>
+  answer: string
 }
