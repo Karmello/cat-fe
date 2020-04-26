@@ -4,7 +4,6 @@ import { ButtonGroup, Button } from '@material-ui/core'
 import { TNewQuestionFormValues } from 'utils/index'
 import { Layout, DrySelectableAnswers, QuestionField } from './../../components/index'
 import dict from './../../dictionary'
-import useStyles from './../../styles'
 import useGlobalStyles from 'client/styles'
 
 type TProps = {
@@ -22,7 +21,6 @@ const PreviewQuestionView = ({
 }: TProps) => {
   //
   const globalClasses = useGlobalStyles()
-  const classes = useStyles()
 
   return (
     <Layout title={dict.header.title.new} subheader={dict.header.subheader.preview}>
