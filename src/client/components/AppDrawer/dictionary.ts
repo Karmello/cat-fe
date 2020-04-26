@@ -1,7 +1,7 @@
 export default {
   navigation: {
     home: 'Home',
-    ask: 'Ask',
-    answer: 'Answer',
+    create: 'Create',
+    browse: 'Browse',
   },
 }

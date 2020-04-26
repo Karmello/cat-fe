@@ -2,57 +2,63 @@
 
 exports[`AnswerQuestionView should shallow render 1`] = `
 <Layout
-  subheader="#5555"
-  title="Question"
+  subheader="#99"
+  title="Answer the question"
 >
   <div>
     <QuestionField
-      inputData={
-        Object {
-          "answers": Object {
-            "answer1": "Water",
-            "answer2": "Tea",
-            "answer3": "Coffee",
-            "answer4": "Beer",
-          },
-          "id": "5555",
-          "options": Object {
-            "multipleChoice": true,
-          },
-          "question": "What's your favourite drink ?",
-        }
-      }
+      text="What's your favourite drink ?"
     />
     <SelectableAnswers
       inputData={
         Object {
-          "answers": Object {
-            "answer1": "Water",
-            "answer2": "Tea",
-            "answer3": "Coffee",
-            "answer4": "Beer",
-          },
-          "id": "5555",
+          "_id": "123412341234123412341234",
+          "answers": Array [
+            Object {
+              "_id": "5386",
+              "text": "Water",
+              "votes": Array [],
+            },
+            Object {
+              "_id": "2865",
+              "text": "Tea",
+              "votes": Array [],
+            },
+            Object {
+              "_id": "4874",
+              "text": "Coffee",
+              "votes": Array [],
+            },
+            Object {
+              "_id": "2648",
+              "text": "Beer",
+              "votes": Array [],
+            },
+          ],
+          "no": 99,
           "options": Object {
             "multipleChoice": true,
           },
-          "question": "What's your favourite drink ?",
+          "text": "What's your favourite drink ?",
         }
       }
     />
   </div>
   <div>
-    <WithStyles(ForwardRef(ButtonGroup))
-      color="secondary"
-      fullWidth={true}
-      variant="contained"
+    <div
+      className="makeStyles-rightAligned-1"
     >
-      <WithStyles(ForwardRef(Button))
-        onClick={[Function]}
+      <WithStyles(ForwardRef(ButtonGroup))
+        color="secondary"
+        variant="contained"
       >
-        Answer
-      </WithStyles(ForwardRef(Button))>
-    </WithStyles(ForwardRef(ButtonGroup))>
+        <WithStyles(ForwardRef(Button))
+          onClick={[MockFunction]}
+        >
+          Submit your answer
+        </WithStyles(ForwardRef(Button))>
+      </WithStyles(ForwardRef(ButtonGroup))>
+    </div>
   </div>
 </Layout>
 `;

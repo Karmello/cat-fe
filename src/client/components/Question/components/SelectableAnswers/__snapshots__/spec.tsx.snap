@@ -6,25 +6,25 @@ exports[`SelectableAnswer component should shallow render when multiple choice m
     component={[Function]}
     key="0"
     label="Water"
-    name="answer1"
+    name="answers[0].selected"
   />
   <Field
     component={[Function]}
     key="1"
     label="Tea"
-    name="answer2"
+    name="answers[1].selected"
   />
   <Field
     component={[Function]}
     key="2"
     label="Coffee"
-    name="answer3"
+    name="answers[2].selected"
   />
   <Field
     component={[Function]}
     key="3"
     label="Beer"
-    name="answer4"
+    name="answers[3].selected"
   />
 </WithStyles(ForwardRef(FormControl))>
 `;

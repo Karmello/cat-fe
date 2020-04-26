@@ -13,7 +13,7 @@ const QuestionStatsView = ({ inputData }: TProps) => {
   return (
     <Layout
       title={dict.header.title.answered}
-      subheader={dict.header.subheader.existing(inputData._id)}
+      subheader={dict.header.subheader.existing(inputData.no)}
     >
       <div>
         <QuestionField text={inputData.text} />

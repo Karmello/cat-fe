@@ -5,22 +5,28 @@ exports[`Question component should shallow render 1`] = `
   destroyOnUnmount={true}
   enableReinitialize={false}
   forceUnregisterOnUnmount={false}
-  form="answer-question-form"
+  form="existing-question-form"
   getFormState={[Function]}
-  initialValues={Object {}}
-  inputData={
+  initialValues={
     Object {
-      "answers": Object {
-        "answer1": "Water",
-        "answer2": "Tea",
-        "answer3": "Coffee",
-        "answer4": "Beer",
-      },
-      "id": "5555",
-      "options": Object {
-        "multipleChoice": true,
-      },
-      "question": "What's your favourite drink ?",
+      "answer": "",
+      "answers": Array [
+        Object {
+          "selected": false,
+        },
+        Object {
+          "selected": false,
+        },
+        Object {
+          "selected": false,
+        },
+        Object {
+          "selected": false,
+        },
+        Object {
+          "selected": false,
+        },
+      ],
     }
   }
   keepDirtyOnReinitialize={false}
@@ -42,18 +48,22 @@ exports[`Question component should shallow render when create flag provided 1`] 
   destroyOnUnmount={true}
   enableReinitialize={false}
   forceUnregisterOnUnmount={false}
-  form="create-question-form"
+  form="new-question-form"
   getFormState={[Function]}
   initialValues={
     Object {
-      "answers": Object {
-        "answer1": "",
-        "answer2": "",
-      },
+      "answers": Array [
+        Object {
+          "text": "",
+        },
+        Object {
+          "text": "",
+        },
+      ],
       "options": Object {
         "multipleChoice": false,
       },
-      "question": "",
+      "text": "",
     }
   }
   keepDirtyOnReinitialize={false}

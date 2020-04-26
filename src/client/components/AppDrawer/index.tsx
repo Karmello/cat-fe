@@ -55,7 +55,7 @@ const AppDrawer = ({ theme, showAppDrawer, handleAppDrawerClose }) => {
           onClick={() => push(pageConfig[PageKey.CreateQuestionPage].path)}
         >
           <ListItemIcon>{<AddBox />}</ListItemIcon>
-          <ListItemText primary={dict.navigation.ask} />
+          <ListItemText primary={dict.navigation.create} />
         </ListItem>
         <ListItem
           button
@@ -63,7 +63,7 @@ const AppDrawer = ({ theme, showAppDrawer, handleAppDrawerClose }) => {
           onClick={() => push(pageConfig[PageKey.BrowseQuestionsPage].path)}
         >
           <ListItemIcon>{<Search />}</ListItemIcon>
-          <ListItemText primary={dict.navigation.answer} />
+          <ListItemText primary={dict.navigation.browse} />
         </ListItem>
       </List>
     </Drawer>

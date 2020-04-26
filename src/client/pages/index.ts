@@ -1,14 +1,10 @@
-import { createBrowserHistory } from 'history'
-
-import { PageKey } from 'utils/index'
-
 import RootPage from './RootPage/index'
 import CreateQuestionPage from './CreateQuestionPage/index'
 import BrowseQuestionsPage from './BrowseQuestionsPage/index'
 import QuestionPage from './QuestionPage/index'
 import ErrorPage from './ErrorPage/index'
 
-const history = createBrowserHistory()
+import { PageKey } from 'utils/index'
 
 const config = {
   [PageKey.RootPage]: {
@@ -16,11 +12,11 @@ const config = {
     component: RootPage,
   },
   [PageKey.CreateQuestionPage]: {
-    path: '/ask',
+    path: '/create',
     component: CreateQuestionPage,
   },
   [PageKey.BrowseQuestionsPage]: {
-    path: '/answer',
+    path: '/browse',
     component: BrowseQuestionsPage,
   },
   [PageKey.QuestionPage]: {
@@ -34,5 +30,3 @@ const config = {
 }
 
 export default config
-
-export const getHistory = () => history

@@ -298,13 +298,24 @@ exports[`App component should shallow render 1`] = `
     }
   >
     <WithStyles(CssBaseline) />
+    <WithStyles(ForwardRef(Backdrop))
+      className="makeStyles-backdrop-9"
+      invisible={true}
+      onClick={[Function]}
+      open={false}
+      transitionDuration={0}
+    >
+      <WithStyles(ForwardRef(CircularProgress))
+        color="inherit"
+      />
+    </WithStyles(ForwardRef(Backdrop))>
     <AppBar
-      handleDrawerOpen={[Function]}
-      open={true}
+      handleAppDrawerOpen={[Function]}
+      showAppDrawer={true}
     />
     <AppDrawer
-      handleDrawerClose={[Function]}
-      open={true}
+      handleAppDrawerClose={[Function]}
+      showAppDrawer={true}
       theme={
         Object {
           "breakpoints": Object {

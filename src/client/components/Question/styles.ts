@@ -17,11 +17,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   avatar: {
     backgroundColor: red[700],
   },
-  buttonGroupRightAlign: {
-    width: '100%',
-    display: 'flex',
-    justifyContent: 'flex-end',
-  },
 }))
 
 export default useStyles

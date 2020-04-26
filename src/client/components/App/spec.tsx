@@ -12,12 +12,17 @@ jest.mock('react-router-dom', () => ({
   }),
 }))
 
+jest.mock('react-redux', () => ({
+  ...jest.requireActual('react-redux'),
+  useDispatch: () => jest.fn(),
+}))
+
 describe('App component', () => {
   //
   afterAll(() => jest.clearAllMocks())
 
   it('should shallow render', () => {
-    const wrapper = shallow(<App theme={theme} />)
+    const wrapper = shallow(<App.WrappedComponent theme={theme} isLoading={false} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

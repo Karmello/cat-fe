@@ -5,7 +5,7 @@ import { TNewQuestionFormValues, TFormProps } from 'utils/index'
 import { Layout, EditableAnswers, QuestionField, Options } from './../../components/index'
 import initialValues from './../../variants/NewQuestion/initialValues'
 import dict from './../../dictionary'
-import useStyles from './../../styles'
+import useGlobalStyles from 'client/styles'
 
 type TProps = {
   onValidationSuccess: () => void
@@ -34,7 +34,7 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
 
   const onPreviewButtonClick = handleSubmit(() => onValidationSuccess())
 
-  const classes = useStyles()
+  const globalClasses = useGlobalStyles()
 
   return (
     <Layout title={dict.header.title.new} subheader={dict.header.subheader.desing}>
@@ -47,7 +47,7 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
         <Options />
       </div>
       <div>
-        <div className={classes.buttonGroupRightAlign}>
+        <div className={globalClasses.rightAligned}>
           <ButtonGroup variant="contained" color="secondary">
             <Button onClick={() => !pristine && !submitting && onResetButtonClick()}>
               {dict.actions.reset}

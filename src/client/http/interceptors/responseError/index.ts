@@ -1,7 +1,7 @@
 import { getStore } from 'client/store'
 import { toggleLoading, httpResponseError } from 'client/store/actions'
 import { getPageConfigByKey } from 'client/helpers'
-import { getHistory } from 'client/pages'
+import { getHistory } from 'client/render'
 import { PageKey } from 'utils/index'
 
 export default err => {

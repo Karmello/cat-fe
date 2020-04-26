@@ -1,4 +1,4 @@
-// import { newQuestionMock } from 'mocks/questions'
+// import { answerMock } from 'mocks/questions'
 
 const values = {
   text: '',
@@ -8,5 +8,5 @@ const values = {
   },
 }
 
-// export default newQuestionMock
+// export default answerMock
 export default values

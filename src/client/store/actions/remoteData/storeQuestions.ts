@@ -1,6 +1,11 @@
 import { ActionName, TQuestionModel } from 'utils/index'
 
-export default (data: Array<TQuestionModel>) => ({
+type TRes = {
+  count: number
+  data: Array<TQuestionModel>
+}
+
+export default (res: TRes) => ({
   type: ActionName.StoreQuestions,
-  payload: data,
+  payload: res,
 })

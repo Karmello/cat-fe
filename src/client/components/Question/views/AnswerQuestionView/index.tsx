@@ -4,7 +4,7 @@ import { ButtonGroup, Button } from '@material-ui/core'
 import { TQuestionModel } from 'utils/index'
 import { Layout, SelectableAnswers, QuestionField } from './../../components/index'
 import dict from '../../dictionary'
-import useStyles from './../../styles'
+import useGlobalStyles from 'client/styles'
 
 type TProps = {
   inputData: TQuestionModel
@@ -13,19 +13,19 @@ type TProps = {
 
 const AnswerQuestionView = ({ inputData, onAnswerButtonClick }: TProps) => {
   //
-  const classes = useStyles()
+  const globalClasses = useGlobalStyles()
 
   return (
     <Layout
       title={dict.header.title.existing}
-      subheader={dict.header.subheader.existing(inputData._id)}
+      subheader={dict.header.subheader.existing(inputData.no)}
     >
       <div>
         <QuestionField text={inputData.text} />
         <SelectableAnswers inputData={inputData} />
       </div>
       <div>
-        <div className={classes.buttonGroupRightAlign}>
+        <div className={globalClasses.rightAligned}>
           <ButtonGroup variant="contained" color="secondary">
             <Button onClick={onAnswerButtonClick}>{dict.actions.answer}</Button>
           </ButtonGroup>

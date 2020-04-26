@@ -5,6 +5,7 @@ import { TNewQuestionFormValues } from 'utils/index'
 import { Layout, DrySelectableAnswers, QuestionField } from './../../components/index'
 import dict from './../../dictionary'
 import useStyles from './../../styles'
+import useGlobalStyles from 'client/styles'
 
 type TProps = {
   onBackButtonClick: () => void
@@ -20,6 +21,7 @@ const PreviewQuestionView = ({
   currentNumOfAnswers,
 }: TProps) => {
   //
+  const globalClasses = useGlobalStyles()
   const classes = useStyles()
 
   return (
@@ -29,7 +31,7 @@ const PreviewQuestionView = ({
         <DrySelectableAnswers inputData={formValues} currentNumOfAnswers={currentNumOfAnswers} />
       </div>
       <div>
-        <div className={classes.buttonGroupRightAlign}>
+        <div className={globalClasses.rightAligned}>
           <ButtonGroup variant="contained" color="secondary">
             <Button onClick={onBackButtonClick}>{dict.actions.back}</Button>
             <Button onClick={onCreateButtonClick}>{dict.actions.create}</Button>

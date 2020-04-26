@@ -4,7 +4,7 @@ exports[`QuestionField component should shallow render when editable 1`] = `
 <Field
   component={[Function]}
   label="Your question"
-  name="question"
+  name="text"
   validate={
     Array [
       [Function],
@@ -16,7 +16,7 @@ exports[`QuestionField component should shallow render when editable 1`] = `
 
 exports[`QuestionField component should shallow render when not editable 1`] = `
 <WithStyles(ForwardRef(Typography))
-  variant="h5"
+  variant="body1"
 >
   What's your favourite drink ?
 </WithStyles(ForwardRef(Typography))>

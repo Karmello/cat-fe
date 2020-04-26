@@ -1,20 +1,28 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`CreateQuestion variant should shallow render 1`] = `
+exports[`NewQuestion variant should shallow render 1`] = `
 <DesignQuestionView
   currentNumOfAnswers={4}
   formValues={
     Object {
-      "answers": Object {
-        "answer1": "Water",
-        "answer2": "Tea",
-        "answer3": "Coffee",
-        "answer4": "Beer",
-      },
+      "answers": Array [
+        Object {
+          "text": "Water",
+        },
+        Object {
+          "text": "Tea",
+        },
+        Object {
+          "text": "Coffee",
+        },
+        Object {
+          "text": "Beer",
+        },
+      ],
       "options": Object {
-        "multipleChoice": false,
+        "multipleChoice": true,
       },
-      "question": "What's your favourite drink ?",
+      "text": "What's your favourite drink ?",
     }
   }
   handleSubmit={[Function]}

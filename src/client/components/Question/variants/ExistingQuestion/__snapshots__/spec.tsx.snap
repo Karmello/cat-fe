@@ -1,28 +1,39 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`AnswerQuestion variant should shallow render 1`] = `
+exports[`ExistingQuestion variant should shallow render 1`] = `
 <AnswerQuestionView
   inputData={
     Object {
-      "answers": Object {
-        "answer1": "Water",
-        "answer2": "Tea",
-        "answer3": "Coffee",
-        "answer4": "Beer",
-      },
+      "_id": "123412341234123412341234",
+      "answers": Array [
+        Object {
+          "_id": "5386",
+          "text": "Water",
+          "votes": Array [],
+        },
+        Object {
+          "_id": "2865",
+          "text": "Tea",
+          "votes": Array [],
+        },
+        Object {
+          "_id": "4874",
+          "text": "Coffee",
+          "votes": Array [],
+        },
+        Object {
+          "_id": "2648",
+          "text": "Beer",
+          "votes": Array [],
+        },
+      ],
+      "no": 99,
       "options": Object {
-        "multipleChoice": false,
+        "multipleChoice": true,
       },
-      "question": "What's your favourite drink ?",
+      "text": "What's your favourite drink ?",
     }
   }
-  outputData={
-    Object {
-      "answer1": "Water",
-      "answer2": "Tea",
-      "answer3": "Coffee",
-      "answer4": "Beer",
-    }
-  }
+  onAnswerButtonClick={[Function]}
 />
 `;

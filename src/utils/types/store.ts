@@ -20,6 +20,9 @@ export type TStore = {
   form?: {}
   remoteData?: {
     freshQuestion?: TQuestionModel
-    questions: Array<TQuestionModel>
+    questions: {
+      count: number
+      data: Array<TQuestionModel>
+    }
   }
 }

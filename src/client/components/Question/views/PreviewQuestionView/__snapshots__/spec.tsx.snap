@@ -3,60 +3,58 @@
 exports[`PreviewQuestionView should shallow render 1`] = `
 <Layout
   subheader="Preview"
-  title="New question"
+  title="Create new question"
 >
   <div>
     <QuestionField
-      inputData={
-        Object {
-          "answers": Object {
-            "answer1": "Water",
-            "answer2": "Tea",
-            "answer3": "Coffee",
-            "answer4": "Beer",
-          },
-          "options": Object {
-            "multipleChoice": false,
-          },
-          "question": "What's your favourite drink ?",
-        }
-      }
+      text="What's your favourite drink ?"
     />
     <DrySelectableAnswers
       currentNumOfAnswers={3}
       inputData={
         Object {
-          "answers": Object {
-            "answer1": "Water",
-            "answer2": "Tea",
-            "answer3": "Coffee",
-            "answer4": "Beer",
-          },
+          "answers": Array [
+            Object {
+              "text": "Water",
+            },
+            Object {
+              "text": "Tea",
+            },
+            Object {
+              "text": "Coffee",
+            },
+            Object {
+              "text": "Beer",
+            },
+          ],
           "options": Object {
-            "multipleChoice": false,
+            "multipleChoice": true,
           },
-          "question": "What's your favourite drink ?",
+          "text": "What's your favourite drink ?",
         }
       }
     />
   </div>
   <div>
-    <WithStyles(ForwardRef(ButtonGroup))
-      color="secondary"
-      fullWidth={true}
-      variant="contained"
+    <div
+      className="makeStyles-rightAligned-1"
     >
-      <WithStyles(ForwardRef(Button))
-        onClick={[Function]}
+      <WithStyles(ForwardRef(ButtonGroup))
+        color="secondary"
+        variant="contained"
       >
-        Back
-      </WithStyles(ForwardRef(Button))>
-      <WithStyles(ForwardRef(Button))
-        onClick={[Function]}
-      >
-        Create
-      </WithStyles(ForwardRef(Button))>
-    </WithStyles(ForwardRef(ButtonGroup))>
+        <WithStyles(ForwardRef(Button))
+          onClick={[Function]}
+        >
+          Back
+        </WithStyles(ForwardRef(Button))>
+        <WithStyles(ForwardRef(Button))
+          onClick={[Function]}
+        >
+          Create
+        </WithStyles(ForwardRef(Button))>
+      </WithStyles(ForwardRef(ButtonGroup))>
+    </div>
   </div>
 </Layout>
 `;

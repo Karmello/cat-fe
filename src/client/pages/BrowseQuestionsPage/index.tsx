@@ -11,13 +11,16 @@ import {
   TableRow,
   Paper,
   Link,
+  Box,
 } from '@material-ui/core'
 
 import { readQuestionsRequest } from 'client/http'
 import { getPageConfigByKey } from 'client/helpers'
 import { storeFreshQuestion } from 'client/store/actions'
-import { TStore, PageKey } from 'utils/index'
+import { TStore, PageKey, TQuestionModel, READ_QUESTIONS_MAX } from 'utils/index'
+import useGlobalStyles from 'client/styles'
 import useStyles from './styles'
+import Pagination from './Pagination'
 
 type TProps = {
   isLoading: boolean
@@ -25,43 +28,82 @@ type TProps = {
 
 const BrowseQuestionsPage = ({ isLoading }: TProps) => {
   //
+  const globalClasses = useGlobalStyles()
   const classes = useStyles()
   const { push } = useHistory()
   const dispatch = useDispatch()
-  const [data, setData] = useState([])
+  const [currentPageNum, setCurrentPageNum] = useState(1)
+
+  const [questions, setQuestions] = useState<{ count: number; data: Array<TQuestionModel> }>({
+    count: 0,
+    data: [],
+  })
 
   useEffect(() => {
     dispatch(storeFreshQuestion(null))
-    readQuestionsRequest().then(res => setData(res.data))
+    readQuestionsRequest().then(res => setQuestions(res.data))
   }, [dispatch])
 
-  if (isLoading || data.length === 0) return null
+  const onPageChange = (pageNo: number) => {
+    setCurrentPageNum(pageNo)
+    readQuestionsRequest(pageNo).then(res => setQuestions(res.data))
+  }
 
   const onItemClick = (_id: string) => () =>
     push(`${getPageConfigByKey(PageKey.QuestionPage).path}?_id=${_id}`)
 
-  return (
-    <TableContainer component={Paper}>
-      <Table className={classes.table} size="small" aria-label="a dense table">
-        <TableHead>
-          <TableRow>
-            <TableCell>Question</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {data.map((item, i) => (
-            <TableRow key={i}>
-              <TableCell>
-                <Link component="button" onClick={onItemClick(item._id)}>
-                  {item.text}
-                </Link>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
-  )
+  const numOfPages = Math.ceil(questions.count / READ_QUESTIONS_MAX)
+
+  if (isLoading) {
+    return (
+      <div className={globalClasses.rightAligned}>
+        <Pagination
+          numOfPages={numOfPages}
+          currentPageNum={currentPageNum}
+          onPageChange={onPageChange}
+        />
+      </div>
+    )
+  } else {
+    return (
+      <>
+        <div className={globalClasses.rightAligned}>
+          <Pagination
+            numOfPages={numOfPages}
+            currentPageNum={currentPageNum}
+            onPageChange={onPageChange}
+          />
+        </div>
+        <Box component="span" display="block" p={1} />
+        <TableContainer component={Paper}>
+          <Table className={classes.table} aria-label="a table">
+            <TableHead>
+              <TableRow>
+                <TableCell>No.</TableCell>
+                <TableCell>Question</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {questions.data.map((item, i) => (
+                <TableRow key={i}>
+                  <TableCell>#{item.no}</TableCell>
+                  <TableCell>
+                    <Link
+                      component="button"
+                      onClick={onItemClick(item._id)}
+                      style={{ textAlign: 'left' }}
+                    >
+                      {item.text}
+                    </Link>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </>
+    )
+  }
 }
 
 export default connect((store: TStore) => ({
