@@ -7,7 +7,6 @@ const useStyles = makeStyles((theme: Theme) => ({
     flexWrap: 'wrap',
     '& > *': {
       margin: theme.spacing(1),
-      width: theme.spacing(100),
     },
   },
   paper: {

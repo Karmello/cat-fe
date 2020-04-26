@@ -3,8 +3,8 @@ import { getStore } from 'client/store'
 import {
   toggleLoading,
   httpResponse,
-  storeFreshQuestion,
-  storeQuestions,
+  storeFreshQuestionData,
+  storeQuestionsData,
 } from 'client/store/actions'
 
 import { ApiUrlPath } from 'utils/index'
@@ -17,9 +17,9 @@ export default res => {
 
   dispatch(toggleLoading(false)).then(() => {
     if ([ApiUrlPath.CreateQuestion, ApiUrlPath.UpdateQuestion].includes(res.config.url)) {
-      dispatch(storeFreshQuestion(res.data))
+      dispatch(storeFreshQuestionData(res.data))
     } else if (res.config.url === ApiUrlPath.ReadQuestions) {
-      dispatch(storeQuestions(res.data))
+      dispatch(storeQuestionsData(res.data))
     }
   })
 

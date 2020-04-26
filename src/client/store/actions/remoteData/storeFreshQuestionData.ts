@@ -1,6 +1,6 @@
 import { ActionName, TQuestionModel } from 'utils/index'
 
 export default (data: TQuestionModel) => ({
-  type: ActionName.storeFreshQuestion,
+  type: ActionName.storeFreshQuestionData,
   payload: data,
 })

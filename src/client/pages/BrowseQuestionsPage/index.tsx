@@ -1,26 +1,15 @@
 import React, { useState, useEffect } from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { useHistory } from 'react-router-dom'
+import { Box } from '@material-ui/core'
 
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
-  Link,
-  Box,
-} from '@material-ui/core'
-
+import { storeFreshQuestionData, resetQuestionsData } from 'client/store/actions'
 import { readQuestionsRequest } from 'client/http'
-import { getPageConfigByKey } from 'client/helpers'
-import { storeFreshQuestion } from 'client/store/actions'
-import { TStore, PageKey, TQuestionModel, READ_QUESTIONS_MAX } from 'utils/index'
+import { Question } from 'client/components'
+import { TStore, TQuestionModel, READ_QUESTIONS_MAX } from 'utils/index'
 import useGlobalStyles from 'client/styles'
-import useStyles from './styles'
 import Pagination from './Pagination'
+import Table from './Table'
+import Modal from './Modal'
 
 type TProps = {
   isLoading: boolean
@@ -29,10 +18,10 @@ type TProps = {
 const BrowseQuestionsPage = ({ isLoading }: TProps) => {
   //
   const globalClasses = useGlobalStyles()
-  const classes = useStyles()
-  const { push } = useHistory()
   const dispatch = useDispatch()
   const [currentPageNum, setCurrentPageNum] = useState(1)
+  const [isModalOpen, toggleModalOpen] = useState(false)
+  const [currentItemId, setCurrentItemId] = useState('')
 
   const [questions, setQuestions] = useState<{ count: number; data: Array<TQuestionModel> }>({
     count: 0,
@@ -40,8 +29,9 @@ const BrowseQuestionsPage = ({ isLoading }: TProps) => {
   })
 
   useEffect(() => {
-    dispatch(storeFreshQuestion(null))
+    dispatch(storeFreshQuestionData(null))
     readQuestionsRequest().then(res => setQuestions(res.data))
+    return () => dispatch(resetQuestionsData())
   }, [dispatch])
 
   const onPageChange = (pageNo: number) => {
@@ -49,13 +39,15 @@ const BrowseQuestionsPage = ({ isLoading }: TProps) => {
     readQuestionsRequest(pageNo).then(res => setQuestions(res.data))
   }
 
-  const onItemClick = (_id: string) => () =>
-    push(`${getPageConfigByKey(PageKey.QuestionPage).path}?_id=${_id}`)
+  const onItemClick = (_id: string) => () => {
+    setCurrentItemId(_id)
+    toggleModalOpen(true)
+  }
 
   const numOfPages = Math.ceil(questions.count / READ_QUESTIONS_MAX)
 
-  if (isLoading) {
-    return (
+  return (
+    <>
       <div className={globalClasses.rightAligned}>
         <Pagination
           numOfPages={numOfPages}
@@ -63,47 +55,17 @@ const BrowseQuestionsPage = ({ isLoading }: TProps) => {
           onPageChange={onPageChange}
         />
       </div>
-    )
-  } else {
-    return (
-      <>
-        <div className={globalClasses.rightAligned}>
-          <Pagination
-            numOfPages={numOfPages}
-            currentPageNum={currentPageNum}
-            onPageChange={onPageChange}
-          />
-        </div>
-        <Box component="span" display="block" p={1} />
-        <TableContainer component={Paper}>
-          <Table className={classes.table} aria-label="a table">
-            <TableHead>
-              <TableRow>
-                <TableCell>No.</TableCell>
-                <TableCell>Question</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {questions.data.map((item, i) => (
-                <TableRow key={i}>
-                  <TableCell>#{item.no}</TableCell>
-                  <TableCell>
-                    <Link
-                      component="button"
-                      onClick={onItemClick(item._id)}
-                      style={{ textAlign: 'left' }}
-                    >
-                      {item.text}
-                    </Link>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-      </>
-    )
-  }
+      {!isLoading && (
+        <>
+          <Modal isOpen={isModalOpen} onClose={() => toggleModalOpen(false)}>
+            <Question inputData={questions.data.find(item => item._id === currentItemId)} />
+          </Modal>
+          <Box component="span" display="block" p={1} />
+          {questions.data.length > 0 && <Table data={questions.data} onItemClick={onItemClick} />}
+        </>
+      )}
+    </>
+  )
 }
 
 export default connect((store: TStore) => ({

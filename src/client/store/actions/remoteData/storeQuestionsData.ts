@@ -6,6 +6,6 @@ type TRes = {
 }
 
 export default (res: TRes) => ({
-  type: ActionName.StoreQuestions,
+  type: ActionName.StoreQuestionsData,
   payload: res,
 })
