@@ -11,6 +11,7 @@ export type TAtomProps = {
     error: string
   }
   items?: string[]
+  disabled?: boolean
 }
 
 export type TFormProps = {

@@ -1,26 +1,52 @@
-import { TAction, ActionName } from 'utils/index'
+import { TAction, ActionName, TRemoteData } from 'utils/index'
 
-export default (state = {}, action: TAction) => {
+const {
+  StoreFreshQuestionData,
+  StoreQuestionsData,
+  ResetQuestionsData,
+  StoreUpdatedQuestion,
+} = ActionName
+
+const initialState = {
+  questions: {
+    count: 0,
+    data: [],
+  },
+}
+
+export default (state: TRemoteData = initialState, action: TAction) => {
+  //
+  const { payload } = action
+
   switch (action.type) {
     //
-    case ActionName.StoreFreshQuestionData:
+    case StoreFreshQuestionData:
       return {
         ...state,
-        freshQuestion: action.payload,
+        freshQuestion: payload,
       }
     //
-    case ActionName.StoreQuestionsData:
+    case StoreQuestionsData:
       return {
         ...state,
-        questions: action.payload,
+        questions: payload,
       }
     //
-    case ActionName.ResetQuestionsData:
+    case ResetQuestionsData:
       return {
         ...state,
         questions: {
           count: 0,
           data: [],
+        },
+      }
+    //
+    case StoreUpdatedQuestion:
+      return {
+        ...state,
+        questions: {
+          ...state.questions,
+          data: state.questions.data.map((item, i) => (item._id === payload._id ? payload : item)),
         },
       }
     //

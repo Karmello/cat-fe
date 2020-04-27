@@ -12,6 +12,7 @@ export default ({ input, ...custom }: TAtomProps) => {
           value={String(i)}
           control={<Radio color="primary" />}
           label={custom.items[keys[i]]}
+          disabled={custom.disabled}
         />
       ))}
     </RadioGroup>

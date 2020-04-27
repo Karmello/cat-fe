@@ -7,11 +7,12 @@ import dict from '../../dictionary'
 import useGlobalStyles from 'client/styles'
 
 type TProps = {
+  isLoading: boolean
   inputData: TQuestionModel
   onAnswerButtonClick: () => void
 }
 
-const AnswerQuestionView = ({ inputData, onAnswerButtonClick }: TProps) => {
+const AnswerQuestionView = ({ isLoading, inputData, onAnswerButtonClick }: TProps) => {
   //
   const globalClasses = useGlobalStyles()
 
@@ -22,11 +23,11 @@ const AnswerQuestionView = ({ inputData, onAnswerButtonClick }: TProps) => {
     >
       <div>
         <QuestionField text={inputData.text} />
-        <SelectableAnswers inputData={inputData} />
+        <SelectableAnswers inputData={inputData} disabled={isLoading} />
       </div>
       <div>
         <div className={globalClasses.centered}>
-          <ButtonGroup variant="contained" color="secondary">
+          <ButtonGroup variant="contained" color="secondary" disabled={isLoading}>
             <Button onClick={onAnswerButtonClick}>{dict.actions.answer}</Button>
           </ButtonGroup>
         </div>

@@ -9,6 +9,7 @@ enum ActionName {
   StoreQuestionsData = 'STORE_QUESTIONS_DATA',
   ResetQuestionsData = 'RESET_QUESTIONS_DATA',
   SetAppModalQuestionId = 'SET_APP_MODAL_QUESTION_ID',
+  StoreUpdatedQuestion = 'STORE_UPDATED_QUESTION',
 }
 
 export default ActionName

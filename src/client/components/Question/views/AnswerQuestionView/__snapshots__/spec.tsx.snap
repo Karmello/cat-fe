@@ -10,6 +10,7 @@ exports[`AnswerQuestionView should shallow render 1`] = `
       text="What's your favourite drink ?"
     />
     <SelectableAnswers
+      disabled={false}
       inputData={
         Object {
           "_id": "123412341234123412341234",
@@ -46,10 +47,11 @@ exports[`AnswerQuestionView should shallow render 1`] = `
   </div>
   <div>
     <div
-      className="makeStyles-rightAligned-1"
+      className="makeStyles-centered-2"
     >
       <WithStyles(ForwardRef(ButtonGroup))
         color="secondary"
+        disabled={false}
         variant="contained"
       >
         <WithStyles(ForwardRef(Button))

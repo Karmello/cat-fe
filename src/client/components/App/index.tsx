@@ -37,6 +37,7 @@ const App = ({ theme }: TProps) => {
     <div id="App" className={classes.root}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
+        <AppLoader />
         <AppModal />
         <AppBar showAppDrawer={showAppDrawer} handleAppDrawerOpen={handleAppDrawerOpen} />
         <AppDrawer
@@ -54,7 +55,6 @@ const App = ({ theme }: TProps) => {
             <Page />
           </Container>
         </main>
-        <AppLoader />
       </ThemeProvider>
     </div>
   )

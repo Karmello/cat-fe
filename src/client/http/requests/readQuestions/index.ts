@@ -1,9 +1,15 @@
+import { AxiosResponse } from 'axios'
+
 import axios from 'client/http'
 import { ApiUrlPath } from 'utils/index'
 import { getDelayReqPromise } from 'client/helpers'
+import { getStore } from 'client/store'
+import { storeQuestionsData } from 'client/store/actions'
 
 export default async (pageNo?: number): Promise<any> => {
   //
+  const { dispatch } = getStore()
+
   const res = await Promise.all([
     axios.get(ApiUrlPath.ReadQuestions, {
       params: {
@@ -12,6 +18,8 @@ export default async (pageNo?: number): Promise<any> => {
     }),
     getDelayReqPromise(),
   ])
+
+  dispatch(storeQuestionsData((res[0] as AxiosResponse).data))
 
   return res[0]
 }

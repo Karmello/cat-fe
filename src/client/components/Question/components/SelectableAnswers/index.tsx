@@ -7,12 +7,13 @@ import { CheckboxAtom, RadioGroupAtom } from './../../atoms/index'
 
 type TProps = {
   inputData: TQuestionModel
+  disabled: boolean
 }
 
-const SelectableAnswers = ({ inputData }: TProps) => {
+const SelectableAnswers = ({ inputData, disabled }: TProps) => {
   if (inputData.options.multipleChoice) {
     return (
-      <FormControl>
+      <FormControl disabled={disabled}>
         {inputData.answers.map((answer, i) => (
           <Field
             name={`answers[${i}].selected`}
@@ -29,6 +30,7 @@ const SelectableAnswers = ({ inputData }: TProps) => {
         name="answer"
         component={RadioGroupAtom}
         items={inputData.answers.map(item => item.text)}
+        disabled={disabled}
       />
     )
   }

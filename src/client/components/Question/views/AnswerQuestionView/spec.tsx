@@ -8,7 +8,11 @@ describe('AnswerQuestionView', () => {
   //
   it('should shallow render', () => {
     const wrapper = shallow(
-      <AnswerQuestionView inputData={dbQuestionMock} onAnswerButtonClick={jest.fn()} />
+      <AnswerQuestionView
+        isLoading={false}
+        inputData={dbQuestionMock}
+        onAnswerButtonClick={jest.fn()}
+      />
     )
     expect(wrapper).toMatchSnapshot()
   })

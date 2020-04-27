@@ -1,12 +1,17 @@
+import { AxiosResponse } from 'axios'
+
 import axios from 'client/http'
-import { ApiUrlPath, TExistingQuestionFormValues, TQuestionModel } from 'utils/index'
 import { getDelayReqPromise } from 'client/helpers'
+import { getStore } from 'client/store'
+import { storeFreshQuestionData } from 'client/store/actions'
+import { ApiUrlPath, TExistingQuestionFormValues, TQuestionModel } from 'utils/index'
 
 export default async (
   inputData: TQuestionModel,
   formValues: TExistingQuestionFormValues
 ): Promise<any> => {
   //
+  const { dispatch } = getStore()
   const selectedIndexes = []
 
   if (inputData.options.multipleChoice) {
@@ -24,6 +29,8 @@ export default async (
     }),
     getDelayReqPromise(),
   ])
+
+  dispatch(storeFreshQuestionData((res[0] as AxiosResponse).data))
 
   return res[0]
 }

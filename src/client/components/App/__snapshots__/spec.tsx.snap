@@ -298,17 +298,8 @@ exports[`App component should shallow render 1`] = `
     }
   >
     <WithStyles(CssBaseline) />
-    <WithStyles(ForwardRef(Backdrop))
-      className="makeStyles-backdrop-9"
-      invisible={true}
-      onClick={[Function]}
-      open={false}
-      transitionDuration={0}
-    >
-      <WithStyles(ForwardRef(CircularProgress))
-        color="inherit"
-      />
-    </WithStyles(ForwardRef(Backdrop))>
+    <Connect(AppLoader) />
+    <Connect(AppModal) />
     <AppBar
       handleAppDrawerOpen={[Function]}
       showAppDrawer={true}
