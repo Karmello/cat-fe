@@ -5,6 +5,14 @@ export type TAction = {
   payload: any
 }
 
+export type TRemoteData = {
+  freshQuestion?: TQuestionModel
+  questions: {
+    count: number
+    data: Array<TQuestionModel>
+  }
+}
+
 export type TStore = {
   environment?: {
     NODE_ENV: string
@@ -16,13 +24,8 @@ export type TStore = {
   app?: {
     currentPageKey: TPage
     isLoading: boolean
+    appModalQuestionId: string
   }
   form?: {}
-  remoteData?: {
-    freshQuestion?: TQuestionModel
-    questions: {
-      count: number
-      data: Array<TQuestionModel>
-    }
-  }
+  remoteData?: TRemoteData
 }

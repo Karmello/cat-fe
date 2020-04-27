@@ -6,6 +6,11 @@ const useStyles = makeStyles((theme: Theme) => ({
     display: 'flex',
     justifyContent: 'flex-end',
   },
+  centered: {
+    width: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+  },
 }))
 
 export default useStyles

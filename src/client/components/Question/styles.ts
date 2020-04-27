@@ -7,11 +7,8 @@ const useStyles = makeStyles((theme: Theme) => ({
     flexWrap: 'wrap',
     '& > *': {
       margin: theme.spacing(1),
+      width: theme.spacing(75),
     },
-  },
-  paper: {
-    margin: `${theme.spacing(1)}px auto`,
-    padding: theme.spacing(2),
   },
   avatar: {
     backgroundColor: red[700],

@@ -5,9 +5,10 @@ enum ActionName {
   HttpResponseError = 'HTTP_RESPONSE_ERROR',
   ToggleLoading = 'TOGGLE_LOADING',
   SwitchPage = 'SWITCH_PAGE',
-  storeFreshQuestionData = 'STORE_FRESH_QUESTION_DATA',
+  StoreFreshQuestionData = 'STORE_FRESH_QUESTION_DATA',
   StoreQuestionsData = 'STORE_QUESTIONS_DATA',
   ResetQuestionsData = 'RESET_QUESTIONS_DATA',
+  SetAppModalQuestionId = 'SET_APP_MODAL_QUESTION_ID',
 }
 
 export default ActionName

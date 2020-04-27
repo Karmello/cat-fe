@@ -5,6 +5,7 @@ export { default as httpResponseError } from './http/httpResponseError'
 
 export { default as switchPage } from './app/switchPage'
 export { default as toggleLoading } from './app/toggleLoading'
+export { default as setAppModalQuestionId } from './app/setAppModalQuestionId'
 
 export { default as storeFreshQuestionData } from './remoteData/storeFreshQuestionData'
 export { default as storeQuestionsData } from './remoteData/storeQuestionsData'

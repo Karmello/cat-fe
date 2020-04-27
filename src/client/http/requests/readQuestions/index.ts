@@ -1,5 +1,6 @@
 import axios from 'client/http'
-import { ApiUrlPath, MIN_LOAD_TIME } from 'utils/index'
+import { ApiUrlPath } from 'utils/index'
+import { getDelayReqPromise } from 'client/helpers'
 
 export default async (pageNo?: number): Promise<any> => {
   //
@@ -9,7 +10,7 @@ export default async (pageNo?: number): Promise<any> => {
         pageNo,
       },
     }),
-    new Promise(resolve => setTimeout(resolve, MIN_LOAD_TIME)),
+    getDelayReqPromise(),
   ])
 
   return res[0]

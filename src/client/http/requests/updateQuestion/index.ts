@@ -1,5 +1,6 @@
 import axios from 'client/http'
-import { ApiUrlPath, MIN_LOAD_TIME, TExistingQuestionFormValues, TQuestionModel } from 'utils/index'
+import { ApiUrlPath, TExistingQuestionFormValues, TQuestionModel } from 'utils/index'
+import { getDelayReqPromise } from 'client/helpers'
 
 export default async (
   inputData: TQuestionModel,
@@ -21,7 +22,7 @@ export default async (
         questionId: inputData._id,
       },
     }),
-    new Promise(resolve => setTimeout(resolve, MIN_LOAD_TIME)),
+    getDelayReqPromise(),
   ])
 
   return res[0]

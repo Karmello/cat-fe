@@ -25,7 +25,7 @@ const AnswerQuestionView = ({ inputData, onAnswerButtonClick }: TProps) => {
         <SelectableAnswers inputData={inputData} />
       </div>
       <div>
-        <div className={globalClasses.rightAligned}>
+        <div className={globalClasses.centered}>
           <ButtonGroup variant="contained" color="secondary">
             <Button onClick={onAnswerButtonClick}>{dict.actions.answer}</Button>
           </ButtonGroup>

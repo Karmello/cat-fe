@@ -1,7 +1,6 @@
 import React, { ReactNode } from 'react'
 
 import {
-  Paper,
   Grid,
   Card,
   CardHeader,
@@ -9,9 +8,10 @@ import {
   CardActions,
   Avatar,
   Typography,
+  Box,
+  Divider,
 } from '@material-ui/core'
 
-import { QUESTION_PAPER_ELEVATION } from 'utils/index'
 import useStyles from './../../styles'
 import dict from './../../dictionary'
 
@@ -30,7 +30,7 @@ const Layout = ({ children, title, subheader }: TProps) => {
 
   return (
     <div className={classes.root}>
-      <Card>
+      <Card elevation={0}>
         <CardHeader
           avatar={
             <Avatar aria-label="recipe" className={classes.avatar}>
@@ -40,17 +40,19 @@ const Layout = ({ children, title, subheader }: TProps) => {
           title={<Typography variant="h5">{title}</Typography>}
           subheader={subheader}
         />
+        <Divider />
         <CardContent>
           <Grid container direction="column" justify="flex-start" alignItems="stretch">
             {cardContent.map((child, i) => (
-              <Grid item key={i}>
-                <Paper className={classes.paper} elevation={QUESTION_PAPER_ELEVATION}>
-                  {child}
-                </Paper>
-              </Grid>
+              <div key={i}>
+                <Grid item>{child}</Grid>
+                <Box component="span" display="block" p={2} />
+              </div>
             ))}
           </Grid>
         </CardContent>
+        <Divider />
+        <Box component="span" display="block" p={1} />
         <CardActions>{cardActions}</CardActions>
       </Card>
     </div>

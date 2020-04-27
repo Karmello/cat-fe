@@ -1,3 +1,2 @@
-export const QUESTION_PAPER_ELEVATION = 2
 export const APP_DRAWER_WIDTH = 240
 export const BACKDROP_TRANSITION_DURATION = 0

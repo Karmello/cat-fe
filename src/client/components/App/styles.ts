@@ -43,10 +43,6 @@ const useStyles = makeStyles((theme: Theme) =>
       }),
       marginLeft: 0,
     },
-    backdrop: {
-      zIndex: theme.zIndex.drawer + 1,
-      color: '#000',
-    },
   })
 )
 

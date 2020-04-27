@@ -1,11 +1,12 @@
 import React from 'react'
 import { Field } from 'redux-form'
-import { ButtonGroup, Button, Box } from '@material-ui/core'
+import { ButtonGroup, Button } from '@material-ui/core'
 
 import { checkPresence, checkMaxLength } from './../../validation/index'
 import { TextFieldAtom } from './../../atoms/index'
 import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, QUESTION_FORM_INPUT_MAX_LENGTH } from 'utils/index'
 import dict from './../../dictionary'
+import useGlobalStyles from 'client/styles'
 
 type TProps = {
   currentNumOfAnswers: number
@@ -24,23 +25,26 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: TProps
     if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) setCurrentNumOfAnswers(currentNumOfAnswers - 1)
   }
 
+  const globalClasses = useGlobalStyles()
+
   return (
     <div>
-      <ButtonGroup color="secondary">
-        <Button
-          onClick={() => currentNumOfAnswers > MIN_NUM_OF_ANSWERS && onRemoveAnswerClick()}
-          variant="contained"
-        >
-          {dict.answers.buttons.remove}
-        </Button>
-        <Button
-          onClick={() => currentNumOfAnswers < MAX_NUM_OF_ANSWERS && onAddAnswerClick()}
-          variant="contained"
-        >
-          {dict.answers.buttons.add}
-        </Button>
-      </ButtonGroup>
-      <Box component="span" display="block" p={1} />
+      <div className={globalClasses.rightAligned}>
+        <ButtonGroup color="secondary">
+          <Button
+            onClick={() => currentNumOfAnswers > MIN_NUM_OF_ANSWERS && onRemoveAnswerClick()}
+            variant="contained"
+          >
+            {dict.answers.buttons.remove}
+          </Button>
+          <Button
+            onClick={() => currentNumOfAnswers < MAX_NUM_OF_ANSWERS && onAddAnswerClick()}
+            variant="contained"
+          >
+            {dict.answers.buttons.add}
+          </Button>
+        </ButtonGroup>
+      </div>
       {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => (
         <Field
           key={n}
@@ -51,7 +55,6 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: TProps
           validate={[checkPresence, checkAnswerMaxLength]}
         />
       ))}
-      <Box component="span" display="block" p={1} />
     </div>
   )
 }

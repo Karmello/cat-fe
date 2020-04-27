@@ -1,20 +1,12 @@
 import React, { useState } from 'react'
 import { reduxForm } from 'redux-form'
-import { connect } from 'react-redux'
-import { useHistory } from 'react-router-dom'
+import { connect, useDispatch } from 'react-redux'
 import { AxiosResponse } from 'axios'
 
-import {
-  FormName,
-  TStore,
-  TQuestionModel,
-  TNewQuestionFormValues,
-  TFormProps,
-  PageKey,
-} from 'utils/index'
+import { FormName, TStore, TQuestionModel, TNewQuestionFormValues, TFormProps } from 'utils/index'
 
+import { setAppModalQuestionId } from 'client/store/actions'
 import { createQuestionRequest } from 'client/http'
-import { getPageConfigByKey } from 'client/helpers'
 import { DesignQuestionView, PreviewQuestionView } from './../../views'
 import initialValues from './initialValues'
 
@@ -25,18 +17,20 @@ type TStateProps = {
 export const NewQuestion = (props: TStateProps & TFormProps) => {
   //
   const { formValues, reset, handleSubmit, pristine, submitting } = props
+  const dispatch = useDispatch()
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
   const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(
     Object.keys(formValues.answers).length
   )
-  const { push } = useHistory()
 
   const onValidationSuccess = () => setCurrentViewNum(2)
   const onBackButtonClick = () => setCurrentViewNum(1)
   const onCreateButtonClick = () =>
-    createQuestionRequest(formValues).then((res: AxiosResponse<TQuestionModel>) =>
-      push(getPageConfigByKey(PageKey.QuestionPage).path + `?_id=${res.data._id}`)
-    )
+    createQuestionRequest(formValues).then((res: AxiosResponse<TQuestionModel>) => {
+      reset()
+      setCurrentViewNum(1)
+      setTimeout(() => dispatch(setAppModalQuestionId(res.data._id)))
+    })
 
   switch (currentViewNum) {
     case 1:

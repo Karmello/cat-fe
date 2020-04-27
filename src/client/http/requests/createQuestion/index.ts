@@ -1,11 +1,12 @@
 import axios from 'client/http'
-import { TNewQuestionFormValues, ApiUrlPath, MIN_LOAD_TIME } from 'utils/index'
+import { TNewQuestionFormValues, ApiUrlPath } from 'utils/index'
+import { getDelayReqPromise } from 'client/helpers'
 
 export default async (formValues: TNewQuestionFormValues): Promise<any> => {
   //
   const res = await Promise.all([
     axios.post(ApiUrlPath.CreateQuestion, formValues),
-    new Promise(resolve => setTimeout(resolve, MIN_LOAD_TIME)),
+    getDelayReqPromise(),
   ])
 
   return res[0]

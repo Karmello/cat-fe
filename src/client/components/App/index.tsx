@@ -1,30 +1,21 @@
 import React, { useEffect, useState } from 'react'
-import { connect, useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import clsx from 'clsx'
 
-import {
-  Container,
-  ThemeProvider,
-  CssBaseline,
-  Backdrop,
-  CircularProgress,
-} from '@material-ui/core'
-
+import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
 import { Theme } from '@material-ui/core/styles'
 
-import { AppBar, AppDrawer } from 'client/components'
+import { AppBar, AppDrawer, AppModal, AppLoader } from 'client/components'
 import { getPageComponentByPath, getPageKeyByPath } from 'client/helpers'
-import { switchPage, toggleLoading } from 'client/store/actions'
-import { TStore, BACKDROP_TRANSITION_DURATION } from 'utils/index'
+import { switchPage } from 'client/store/actions'
 import useStyles from './styles'
 
 type TProps = {
   theme: Theme
-  isLoading: boolean
 }
 
-const App = ({ theme, isLoading }: TProps) => {
+const App = ({ theme }: TProps) => {
   //
   useEffect(() => {
     const jssStyles = document.querySelector('#jss-server-side')
@@ -38,7 +29,6 @@ const App = ({ theme, isLoading }: TProps) => {
 
   const handleAppDrawerOpen = () => toggleAppDrawer(true)
   const handleAppDrawerClose = () => toggleAppDrawer(false)
-  const handleLoadingOff = () => dispatch(toggleLoading(false))
 
   const Page = getPageComponentByPath(pathname)
   dispatch(switchPage(getPageKeyByPath(pathname)))
@@ -47,15 +37,7 @@ const App = ({ theme, isLoading }: TProps) => {
     <div id="App" className={classes.root}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <Backdrop
-          className={classes.backdrop}
-          open={isLoading}
-          onClick={handleLoadingOff}
-          transitionDuration={BACKDROP_TRANSITION_DURATION}
-          invisible
-        >
-          <CircularProgress color="inherit" />
-        </Backdrop>
+        <AppModal />
         <AppBar showAppDrawer={showAppDrawer} handleAppDrawerOpen={handleAppDrawerOpen} />
         <AppDrawer
           theme={theme}
@@ -72,11 +54,10 @@ const App = ({ theme, isLoading }: TProps) => {
             <Page />
           </Container>
         </main>
+        <AppLoader />
       </ThemeProvider>
     </div>
   )
 }
 
-export default connect((store: TStore) => ({
-  isLoading: store.app.isLoading,
-}))(App)
+export default App

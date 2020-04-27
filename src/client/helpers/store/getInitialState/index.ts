@@ -15,10 +15,14 @@ export default (state: TStore) => ({
   app: {
     currentPageKey: PageKey.RootPage,
     isLoading: false,
+    appModalQuestionId: null,
   },
   form: {},
   remoteData: {
     freshQuestion: null,
-    questions: [],
+    questions: {
+      data: [],
+      count: 0,
+    },
   },
 })
