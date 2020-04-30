@@ -3,9 +3,10 @@ import { reduxForm } from 'redux-form'
 import { connect, useDispatch } from 'react-redux'
 import { AxiosResponse } from 'axios'
 
-import { FormName, TStore, TQuestionModel, TNewQuestionFormValues, TFormProps } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
+import { FormName, TStore, TNewQuestionFormValues, TFormProps } from 'utils/index'
 
-import { setAppModalQuestionId } from 'client/store/actions'
+import { setAppModalQuestionId, toggleLoading } from 'client/store/actions'
 import { createQuestionRequest } from 'client/http'
 import { DesignQuestionView, PreviewQuestionView } from './../../views'
 import initialValues from './initialValues'
@@ -26,9 +27,10 @@ export const NewQuestion = (props: TStateProps & TFormProps) => {
   const onValidationSuccess = () => setCurrentViewNum(2)
   const onBackButtonClick = () => setCurrentViewNum(1)
   const onCreateButtonClick = () =>
-    createQuestionRequest(formValues).then((res: AxiosResponse<TQuestionModel>) => {
+    createQuestionRequest(formValues).then((res: AxiosResponse<IQuestion>) => {
       reset()
       setCurrentViewNum(1)
+      dispatch(toggleLoading(false))
       setTimeout(() => dispatch(setAppModalQuestionId(res.data._id)))
     })
 

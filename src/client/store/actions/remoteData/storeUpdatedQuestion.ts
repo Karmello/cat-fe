@@ -1,6 +1,7 @@
-import { ActionName, TQuestionModel } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
+import { ActionName } from 'utils/index'
 
-export default (data: TQuestionModel) => ({
+export default (data: IQuestion) => ({
   type: ActionName.StoreUpdatedQuestion,
   payload: data,
 })

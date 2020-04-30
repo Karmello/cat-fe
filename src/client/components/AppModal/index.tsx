@@ -6,7 +6,8 @@ import { TransitionProps } from '@material-ui/core/transitions'
 
 import { Question } from 'client/components'
 import { setAppModalQuestionId } from 'client/store/actions'
-import { TStore, TQuestionModel } from 'utils/index'
+import { TStore } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
 
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & { children?: React.ReactElement },
@@ -17,8 +18,8 @@ const Transition = React.forwardRef(function Transition(
 
 type TProps = {
   appModalQuestionId: string
-  questions: { data: Array<TQuestionModel> }
-  freshQuestion: TQuestionModel
+  questions: { data: Array<IQuestion> }
+  freshQuestion: IQuestion
 }
 
 const AppModal = ({ appModalQuestionId, questions, freshQuestion }: TProps) => {

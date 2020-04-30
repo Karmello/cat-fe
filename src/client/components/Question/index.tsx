@@ -3,11 +3,11 @@ import React from 'react'
 import NewQuestion from './variants/NewQuestion'
 import ExistingQuestion from './variants/ExistingQuestion'
 
-import { TQuestionModel } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
 
 type TProps = {
   create?: boolean
-  inputData?: TQuestionModel
+  inputData?: IQuestion
 }
 
 const Question = ({ create, inputData }: TProps) => {

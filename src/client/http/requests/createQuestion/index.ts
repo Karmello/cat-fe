@@ -1,7 +1,8 @@
 import { AxiosResponse } from 'axios'
 
+import { ApiUrlPath } from 'shared/utils/index'
 import axios from 'client/http'
-import { TNewQuestionFormValues, ApiUrlPath } from 'utils/index'
+import { TNewQuestionFormValues } from 'utils/index'
 import { getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
 import { storeFreshQuestionData } from 'client/store/actions'

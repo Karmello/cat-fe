@@ -1,7 +1,7 @@
 import { AxiosResponse } from 'axios'
 
+import { ApiUrlPath } from 'shared/utils/index'
 import axios from 'client/http'
-import { ApiUrlPath } from 'utils/index'
 import { getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
 import { storeQuestionsData } from 'client/store/actions'

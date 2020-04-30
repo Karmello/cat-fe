@@ -1,8 +1,9 @@
-import { ActionName, TQuestionModel } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
+import { ActionName } from 'utils/index'
 
 type TRes = {
   count: number
-  data: Array<TQuestionModel>
+  data: Array<IQuestion>
 }
 
 export default (res: TRes) => ({

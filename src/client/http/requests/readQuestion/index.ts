@@ -1,5 +1,5 @@
 import axios from 'client/http'
-import { ApiUrlPath } from 'utils/index'
+import { ApiUrlPath } from 'shared/utils/index'
 import { getDelayReqPromise } from 'client/helpers'
 
 export default async (_id: string): Promise<any> => {

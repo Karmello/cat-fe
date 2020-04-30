@@ -4,7 +4,7 @@ import 'core-js/stable'
 
 import { unregister } from './../serviceWorker'
 import render from 'client/render'
-import { Env } from 'utils/index'
+import { Env } from 'shared/utils/index'
 
 import './index.css'
 

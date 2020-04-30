@@ -2,11 +2,11 @@ import React from 'react'
 import { Field } from 'redux-form'
 import { FormControl } from '@material-ui/core'
 
-import { TQuestionModel } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
 import { CheckboxAtom, RadioGroupAtom } from './../../atoms/index'
 
 type TProps = {
-  inputData: TQuestionModel
+  inputData: IQuestion
   disabled?: boolean
 }
 

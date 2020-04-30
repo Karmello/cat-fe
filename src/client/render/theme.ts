@@ -1,17 +1,17 @@
 import { createMuiTheme } from '@material-ui/core'
 
-import { HAWKES_BLUE } from 'utils/index'
+import { BAHAMA_BLUE, HAWKES_BLUE, RED } from 'utils/index'
 
 export default createMuiTheme({
   palette: {
     primary: {
-      main: '#01579b',
+      main: BAHAMA_BLUE,
     },
     secondary: {
       main: HAWKES_BLUE,
     },
     error: {
-      main: '#f57c00',
+      main: RED,
     },
   },
   typography: {

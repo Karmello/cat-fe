@@ -5,7 +5,8 @@ import { createLogger } from 'redux-logger'
 
 import reducer from 'client/store/reducers'
 import { getInitialState } from 'client/helpers'
-import { APP_NAME, TStore, Env } from 'utils/index'
+import { Env } from 'shared/utils/index'
+import { APP_NAME, TStore } from 'utils/index'
 
 let store
 

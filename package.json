@@ -12,7 +12,9 @@
     "start-client": "node scripts/start-client.js",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "test": "node scripts/test.js",
-    "coverage": "node scripts/test.js --coverage"
+    "coverage": "node scripts/test.js --coverage",
+    "pull-shared": "git submodule update --recursive --remote",
+    "reset-shared": "git submodule update -f --recursive"
   },
   "dependencies": {
     "@babel/core": "7.9.0",

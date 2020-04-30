@@ -1,16 +1,17 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 
 import { Typography, Avatar } from '@material-ui/core'
-import { CheckCircleOutlineRounded } from '@material-ui/icons'
 import { makeStyles, createStyles, Theme } from '@material-ui/core/styles'
 
-import { TQuestionModel, BLACK } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
+import { BLACK, LIGHT_GRAY, CYAN } from 'utils/index'
 import { Layout, QuestionField, ColumnChart } from './../../components/index'
 import dict from '../../dictionary'
 
 type TProps = {
-  inputData: TQuestionModel
+  inputData: IQuestion
   closeAppModal: () => void
+  hideAppLoader: () => void
 }
 
 const useStyles = makeStyles((theme: Theme) =>
@@ -22,9 +23,13 @@ const useStyles = makeStyles((theme: Theme) =>
   })
 )
 
-const QuestionStatsView = ({ inputData, closeAppModal }: TProps) => {
+const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) => {
   //
   const classes = useStyles()
+
+  useEffect(() => {
+    hideAppLoader()
+  }, [hideAppLoader])
 
   return (
     <Layout
@@ -37,28 +42,23 @@ const QuestionStatsView = ({ inputData, closeAppModal }: TProps) => {
         <div>
           {inputData.answers.map((item, i) => (
             <div key={i} style={{ display: 'flex' }}>
-              <Avatar className={classes.small}>
+              <Avatar
+                className={classes.small}
+                style={{
+                  backgroundColor: item.votes.includes('123412341234123412341234')
+                    ? CYAN
+                    : LIGHT_GRAY,
+                }}
+              >
                 <Typography
                   variant="caption"
                   style={{ color: BLACK, marginTop: '1px', textAlign: 'center' }}
                 >
-                  <b>{i + 1}</b>
+                  <b>A{i + 1}</b>
                 </Typography>
               </Avatar>
               <Typography style={{ marginLeft: '10px' }} paragraph>
                 <i>{item.text}</i>
-                {item.votes.includes('123412341234123412341234') && (
-                  <span
-                    style={{
-                      display: 'inline-flex',
-                      verticalAlign: 'top',
-                      width: '26px',
-                      marginLeft: '5px',
-                    }}
-                  >
-                    <CheckCircleOutlineRounded />
-                  </span>
-                )}
               </Typography>
             </div>
           ))}

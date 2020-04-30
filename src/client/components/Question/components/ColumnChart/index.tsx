@@ -3,12 +3,13 @@ import { VictoryChart, VictoryBar, VictoryLabel, VictoryTheme } from 'victory'
 import { Typography } from '@material-ui/core'
 import { fade } from '@material-ui/core/styles/colorManipulator'
 
-import { TQuestionModel, BLACK, BAHAMA_BLUE } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
+import { BLACK, DARK_BROWN } from 'utils/index'
 import { getTotalVotesNum, transformData, getColumnsLabels } from './helpers'
 import dict from './../../dictionary'
 
 type TProps = {
-  inputData: TQuestionModel
+  inputData: IQuestion
 }
 
 const ColumnChart = ({ inputData }: TProps) => {
@@ -18,7 +19,7 @@ const ColumnChart = ({ inputData }: TProps) => {
   const columnLabels = getColumnsLabels(transformedData)
 
   const getColumnColor = ({ index }: any) =>
-    fade(BAHAMA_BLUE, Number(transformedData[index].y) / totalVotesNum)
+    fade(DARK_BROWN, Number(transformedData[index].y) / totalVotesNum)
 
   return (
     <>

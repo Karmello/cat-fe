@@ -1,14 +1,14 @@
 import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { TQuestionModel } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
 import { Layout, SelectableAnswers, QuestionField } from './../../components/index'
 import dict from '../../dictionary'
 import useGlobalStyles from 'client/styles'
 
 type TProps = {
   isLoading: boolean
-  inputData: TQuestionModel
+  inputData: IQuestion
   onAnswerButtonClick: () => void
   closeAppModal?: () => void
 }

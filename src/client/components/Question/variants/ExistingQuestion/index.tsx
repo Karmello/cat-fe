@@ -3,14 +3,15 @@ import { reduxForm } from 'redux-form'
 import { connect, useDispatch } from 'react-redux'
 import { Zoom } from '@material-ui/core'
 
+import { IQuestion } from 'shared/utils/index'
 import { updateQuestionRequest } from 'client/http'
-import { storeUpdatedQuestion, setAppModalQuestionId } from 'client/store/actions'
-import { FormName, TStore, TQuestionModel, TExistingQuestionFormValues } from 'utils/index'
+import { storeUpdatedQuestion, setAppModalQuestionId, toggleLoading } from 'client/store/actions'
+import { FormName, TStore, TExistingQuestionFormValues } from 'utils/index'
 import { AnswerQuestionView, QuestionStatsView } from './../../views'
 import initialValues from './initialValues'
 
 type TProps = {
-  inputData: TQuestionModel
+  inputData: IQuestion
 }
 
 type TStateProps = {
@@ -38,6 +39,7 @@ export const ExistingQuestion = ({ isLoading, inputData, formValues }: TProps & 
     <QuestionStatsView
       inputData={inputData}
       closeAppModal={() => dispatch(setAppModalQuestionId(null))}
+      hideAppLoader={() => dispatch(toggleLoading(false))}
     />
   )
 

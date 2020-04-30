@@ -2,7 +2,7 @@ import express from 'express'
 import path from 'path'
 
 import { RootController } from 'server/controllers'
-import { Env } from 'utils/index'
+import { Env } from 'shared/utils/index'
 
 require('../../config/env')
 

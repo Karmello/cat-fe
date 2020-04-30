@@ -6,6 +6,7 @@ import {
   storeFreshQuestionData,
   resetQuestionsData,
   setAppModalQuestionId,
+  toggleLoading,
 } from 'client/store/actions'
 
 import { readQuestionsRequest } from 'client/http'
@@ -28,13 +29,13 @@ const BrowseQuestionsPage = ({ isLoading, remoteData }: TProps) => {
 
   useEffect(() => {
     dispatch(storeFreshQuestionData(null))
-    readQuestionsRequest()
+    readQuestionsRequest().then(() => dispatch(toggleLoading(false)))
     return () => dispatch(resetQuestionsData())
   }, [dispatch])
 
   const onPageChange = (pageNo: number) => {
     setCurrentPageNum(pageNo)
-    readQuestionsRequest(pageNo)
+    readQuestionsRequest(pageNo).then(() => dispatch(toggleLoading(false)))
   }
 
   const onItemClick = (_id: string) => () => {

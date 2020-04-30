@@ -1,4 +1,5 @@
-import { TPage, TQuestionModel } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
+import { TPage } from 'utils/index'
 
 export type TAction = {
   type: string
@@ -6,10 +7,10 @@ export type TAction = {
 }
 
 export type TRemoteData = {
-  freshQuestion?: TQuestionModel
+  freshQuestion?: IQuestion
   questions: {
     count: number
-    data: Array<TQuestionModel>
+    data: Array<IQuestion>
   }
 }
 

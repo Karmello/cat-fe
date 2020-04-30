@@ -1,8 +1,9 @@
 import times from 'lodash/times'
 
-import { TQuestionModel } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
+import dict from './../../dictionary'
 
-export const getTotalVotesNum = (inputData: TQuestionModel) => {
+export const getTotalVotesNum = (inputData: IQuestion) => {
   let totalVotes = 0
   inputData.answers.forEach(item => {
     totalVotes += item.votes.length
@@ -10,11 +11,11 @@ export const getTotalVotesNum = (inputData: TQuestionModel) => {
   return totalVotes
 }
 
-export const transformData = (inputData: TQuestionModel, totalVotesNum: number) => {
+export const transformData = (inputData: IQuestion, totalVotesNum: number) => {
   const data = inputData.answers.map((item, i) => {
     if (item.votes.length > 0) {
       return {
-        x: String(i + 1),
+        x: dict.stats.getAnswerLabel(i),
         y: String(item.votes.length),
         label: Number(((item.votes.length / totalVotesNum) * 100).toFixed(1)) + '%',
       }
@@ -25,7 +26,7 @@ export const transformData = (inputData: TQuestionModel, totalVotesNum: number) 
 }
 
 export const getColumnsLabels = transformedData => ({
-  x: times(transformedData.length, i => String(i + 1)),
+  x: times(transformedData.length, i => dict.stats.getAnswerLabel(i)),
   y: transformedData
     .map(item => item.y)
     .sort((a, b) => Number(a) - Number(b))

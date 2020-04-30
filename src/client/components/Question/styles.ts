@@ -1,5 +1,5 @@
-import { red } from '@material-ui/core/colors'
 import { makeStyles, Theme } from '@material-ui/core/styles'
+import { LIGHT_GREEN } from 'utils/index'
 
 const useStyles = makeStyles((theme: Theme) => ({
   root: {
@@ -11,7 +11,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     },
   },
   avatar: {
-    backgroundColor: red[700],
+    backgroundColor: LIGHT_GREEN,
   },
 }))
 
