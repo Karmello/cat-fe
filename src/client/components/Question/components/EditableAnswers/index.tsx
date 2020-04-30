@@ -4,7 +4,13 @@ import { ButtonGroup, Button } from '@material-ui/core'
 
 import { checkPresence, checkMaxLength } from './../../validation/index'
 import { TextFieldAtom } from './../../atoms/index'
-import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, QUESTION_FORM_INPUT_MAX_LENGTH } from 'utils/index'
+
+import {
+  MIN_NUM_OF_ANSWERS,
+  MAX_NUM_OF_ANSWERS,
+  QUESTION_FORM_INPUT_MAX_LENGTH,
+} from 'shared/utils/index'
+
 import dict from './../../dictionary'
 import useGlobalStyles from 'client/styles'
 

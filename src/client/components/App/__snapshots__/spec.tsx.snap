@@ -107,7 +107,7 @@ exports[`App component should shallow render 1`] = `
             "contrastText": "rgba(0, 0, 0, 0.87)",
             "dark": "rgb(158, 169, 177)",
             "light": "rgb(232, 244, 253)",
-            "main": "#e3f2fd",
+            "main": "#E3F2FD",
           },
           "success": Object {
             "contrastText": "rgba(0, 0, 0, 0.87)",
@@ -408,7 +408,7 @@ exports[`App component should shallow render 1`] = `
               "contrastText": "rgba(0, 0, 0, 0.87)",
               "dark": "rgb(158, 169, 177)",
               "light": "rgb(232, 244, 253)",
-              "main": "#e3f2fd",
+              "main": "#E3F2FD",
             },
             "success": Object {
               "contrastText": "rgba(0, 0, 0, 0.87)",

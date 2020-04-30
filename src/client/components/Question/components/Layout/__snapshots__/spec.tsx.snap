@@ -18,11 +18,28 @@ exports[`Layout component should shallow render 1`] = `
       }
       subheader="subheader"
       title={
-        <WithStyles(ForwardRef(Typography))
-          variant="h5"
+        <div
+          style={
+            Object {
+              "alignItems": "center",
+              "display": "flex",
+            }
+          }
         >
-          title
-        </WithStyles(ForwardRef(Typography))>
+          <div
+            style={
+              Object {
+                "flex": 1,
+              }
+            }
+          >
+            <WithStyles(ForwardRef(Typography))
+              variant="h5"
+            >
+              title
+            </WithStyles(ForwardRef(Typography))>
+          </div>
+        </div>
       }
     />
     <WithStyles(ForwardRef(Divider)) />

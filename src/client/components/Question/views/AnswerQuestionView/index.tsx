@@ -10,7 +10,7 @@ type TProps = {
   isLoading: boolean
   inputData: TQuestionModel
   onAnswerButtonClick: () => void
-  closeAppModal: () => void
+  closeAppModal?: () => void
 }
 
 const AnswerQuestionView = ({
@@ -33,7 +33,7 @@ const AnswerQuestionView = ({
         <SelectableAnswers inputData={inputData} disabled={isLoading} />
       </div>
       <div>
-        <div className={globalClasses.centered}>
+        <div className={globalClasses.centered} style={{ marginBottom: '100px' }}>
           <ButtonGroup variant="contained" color="secondary" disabled={isLoading}>
             <Button onClick={onAnswerButtonClick}>{dict.actions.answer}</Button>
           </ButtonGroup>

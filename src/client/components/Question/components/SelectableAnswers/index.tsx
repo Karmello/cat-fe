@@ -7,7 +7,7 @@ import { CheckboxAtom, RadioGroupAtom } from './../../atoms/index'
 
 type TProps = {
   inputData: TQuestionModel
-  disabled: boolean
+  disabled?: boolean
 }
 
 const SelectableAnswers = ({ inputData, disabled }: TProps) => {

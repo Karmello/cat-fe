@@ -22,6 +22,7 @@ module.exports = {
   moduleNameMapper: {
     '^react-native$': 'react-native-web',
     '^.+\\.module\\.(css|sass|scss)$': 'identity-obj-proxy',
+    '^shared(.*)$': '<rootDir>/src/lib/ask-the-world-shared/$1',
     '^(client|server|utils|mocks)(.*)$': '<rootDir>/src/$1/$2',
   },
   moduleFileExtensions: [

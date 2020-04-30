@@ -17,6 +17,10 @@
       "path": "src"
     },
     {
+      "name": "lib",
+      "path": "src\\lib"
+    },
+    {
       "name": "mocks",
       "path": "src\\mocks"
     },

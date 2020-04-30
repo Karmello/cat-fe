@@ -1,4 +1,4 @@
-import { QUESTION_FORM_INPUT_MAX_LENGTH, MAX_NUM_OF_ANSWERS } from 'utils/index'
+import { QUESTION_FORM_INPUT_MAX_LENGTH, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
 
 export default {
   header: {

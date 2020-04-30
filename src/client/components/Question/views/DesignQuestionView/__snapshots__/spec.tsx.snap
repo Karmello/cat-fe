@@ -2,7 +2,7 @@
 
 exports[`DesignQuestionView should shallow render 1`] = `
 <Layout
-  subheader="You can add up to 5 answers. Each field can have up to 50 characters."
+  subheader="You can add up to 10 answers. Each field can have up to 50 characters."
   title="Create new question"
 >
   <div>

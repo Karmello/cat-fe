@@ -39,6 +39,7 @@ const ColumnChart = ({ inputData }: TProps) => {
             },
             labels: {
               fill: BLACK,
+              fontSize: '10px',
             },
           }}
           data={transformedData}

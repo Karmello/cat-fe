@@ -18,6 +18,8 @@ exports[`QuestionField component should shallow render when not editable 1`] = `
 <WithStyles(ForwardRef(Typography))
   variant="h6"
 >
-  What's your favourite drink ?
+  <i>
+    What's your favourite drink ?
+  </i>
 </WithStyles(ForwardRef(Typography))>
 `;

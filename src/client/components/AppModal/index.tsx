@@ -1,26 +1,12 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
 
-import { Dialog, Slide } from '@material-ui/core'
-import { createStyles, makeStyles, Theme } from '@material-ui/core/styles'
+import { Dialog, DialogContent, Slide } from '@material-ui/core'
 import { TransitionProps } from '@material-ui/core/transitions'
 
 import { Question } from 'client/components'
 import { setAppModalQuestionId } from 'client/store/actions'
 import { TStore, TQuestionModel } from 'utils/index'
-
-const useStyles = makeStyles((theme: Theme) =>
-  createStyles({
-    root: {},
-    paper: {
-      overflowY: 'scroll',
-    },
-    title: {
-      marginLeft: theme.spacing(2),
-      flex: 1,
-    },
-  })
-)
 
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & { children?: React.ReactElement },
@@ -37,7 +23,6 @@ type TProps = {
 
 const AppModal = ({ appModalQuestionId, questions, freshQuestion }: TProps) => {
   //
-  const classes = useStyles()
   const dispatch = useDispatch()
 
   const onClose = () => dispatch(setAppModalQuestionId(null))
@@ -54,20 +39,19 @@ const AppModal = ({ appModalQuestionId, questions, freshQuestion }: TProps) => {
 
   return (
     <Dialog
-      className={classes.root}
-      PaperProps={{
-        classes: {
-          root: classes.paper,
-        },
-      }}
       open={Boolean(appModalQuestionId)}
       onClose={onClose}
       TransitionComponent={Transition}
       fullScreen
     >
-      <div style={{ width: '500px', maxWidth: '100%' }}>
-        <Question inputData={inputData} />
-      </div>
+      <DialogContent
+        ref={(ref: HTMLElement) => ref && ref.scrollTo(0, 0)}
+        style={{ overflowY: 'scroll' }}
+      >
+        <div style={{ width: '500px', maxWidth: '100%' }}>
+          <Question inputData={inputData} />
+        </div>
+      </DialogContent>
     </Dialog>
   )
 }

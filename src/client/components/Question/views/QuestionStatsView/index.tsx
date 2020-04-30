@@ -1,4 +1,5 @@
 import React from 'react'
+
 import { Typography, Avatar } from '@material-ui/core'
 import { CheckCircleOutlineRounded } from '@material-ui/icons'
 import { makeStyles, createStyles, Theme } from '@material-ui/core/styles'

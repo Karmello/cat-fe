@@ -2,7 +2,7 @@ import React from 'react'
 import { Field } from 'redux-form'
 import { Typography } from '@material-ui/core'
 
-import { QUESTION_FORM_INPUT_MAX_LENGTH } from 'utils/index'
+import { QUESTION_FORM_INPUT_MAX_LENGTH } from 'shared/utils/index'
 import { checkPresence, checkMaxLength } from './../../validation/index'
 import { TextFieldAtom } from './../../atoms/index'
 import dict from './../../dictionary'

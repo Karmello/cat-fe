@@ -9,12 +9,8 @@ import {
 } from 'client/store/actions'
 
 import { readQuestionsRequest } from 'client/http'
-import {
-  TStore,
-  TRemoteData,
-  READ_QUESTIONS_MAX,
-  TABLE_BOTTOM_PAGINATION_MIN_PAGES,
-} from 'utils/index'
+import { TStore, TRemoteData, TABLE_BOTTOM_PAGINATION_MIN_PAGES } from 'utils/index'
+import { READ_QUESTIONS_MAX } from 'shared/utils/index'
 import useGlobalStyles from 'client/styles'
 import Pagination from './Pagination'
 import Table from './Table'
