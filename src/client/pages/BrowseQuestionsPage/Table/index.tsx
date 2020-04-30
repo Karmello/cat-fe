@@ -23,7 +23,7 @@ const Table = ({ data, onItemClick }) => {
         <TableHead>
           <TableRow>
             <TableCell>No.</TableCell>
-            <TableCell>Question</TableCell>
+            <TableCell style={{ width: '100%' }}>Question</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>

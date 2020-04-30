@@ -1,10 +1,9 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
 
-import { Dialog, Toolbar, IconButton, Typography, Slide } from '@material-ui/core'
+import { Dialog, Slide } from '@material-ui/core'
 import { createStyles, makeStyles, Theme } from '@material-ui/core/styles'
 import { TransitionProps } from '@material-ui/core/transitions'
-import CloseIcon from '@material-ui/icons/Close'
 
 import { Question } from 'client/components'
 import { setAppModalQuestionId } from 'client/store/actions'
@@ -12,8 +11,9 @@ import { TStore, TQuestionModel } from 'utils/index'
 
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
-    root: {
-      maxWidth: '500px',
+    root: {},
+    paper: {
+      overflowY: 'scroll',
     },
     title: {
       marginLeft: theme.spacing(2),
@@ -31,11 +31,11 @@ const Transition = React.forwardRef(function Transition(
 
 type TProps = {
   appModalQuestionId: string
-  questions: Array<TQuestionModel>
+  questions: { data: Array<TQuestionModel> }
   freshQuestion: TQuestionModel
 }
 
-const AppModal = ({ appModalQuestionId, questions, freshQuestion }) => {
+const AppModal = ({ appModalQuestionId, questions, freshQuestion }: TProps) => {
   //
   const classes = useStyles()
   const dispatch = useDispatch()
@@ -53,23 +53,22 @@ const AppModal = ({ appModalQuestionId, questions, freshQuestion }) => {
   if (!inputData) return null
 
   return (
-    <div>
-      <Dialog
-        className={classes.root}
-        open={Boolean(appModalQuestionId)}
-        onClose={onClose}
-        TransitionComponent={Transition}
-        fullScreen
-      >
-        <Toolbar>
-          <Typography variant="h6" className={classes.title} />
-          <IconButton edge="start" color="inherit" onClick={onClose} aria-label="close">
-            <CloseIcon />
-          </IconButton>
-        </Toolbar>
+    <Dialog
+      className={classes.root}
+      PaperProps={{
+        classes: {
+          root: classes.paper,
+        },
+      }}
+      open={Boolean(appModalQuestionId)}
+      onClose={onClose}
+      TransitionComponent={Transition}
+      fullScreen
+    >
+      <div style={{ width: '500px', maxWidth: '100%' }}>
         <Question inputData={inputData} />
-      </Dialog>
-    </div>
+      </div>
+    </Dialog>
   )
 }
 

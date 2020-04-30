@@ -25,7 +25,11 @@ const QuestionField = ({ editable, text }: TProps) => {
       />
     )
   } else {
-    return <Typography variant="h6">{text}</Typography>
+    return (
+      <Typography variant="h6">
+        <i>{text}</i>
+      </Typography>
+    )
   }
 }
 

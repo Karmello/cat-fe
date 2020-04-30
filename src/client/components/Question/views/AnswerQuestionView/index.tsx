@@ -10,9 +10,15 @@ type TProps = {
   isLoading: boolean
   inputData: TQuestionModel
   onAnswerButtonClick: () => void
+  closeAppModal: () => void
 }
 
-const AnswerQuestionView = ({ isLoading, inputData, onAnswerButtonClick }: TProps) => {
+const AnswerQuestionView = ({
+  isLoading,
+  inputData,
+  onAnswerButtonClick,
+  closeAppModal,
+}: TProps) => {
   //
   const globalClasses = useGlobalStyles()
 
@@ -20,6 +26,7 @@ const AnswerQuestionView = ({ isLoading, inputData, onAnswerButtonClick }: TProp
     <Layout
       title={dict.header.title.existing}
       subheader={dict.header.subheader.existing(inputData.no)}
+      closeAppModal={closeAppModal}
     >
       <div>
         <QuestionField text={inputData.text} />

@@ -10,7 +10,8 @@ export default err => {
   const { push } = getHistory()
 
   dispatch(httpResponseError(err))
-  dispatch(toggleLoading(false)).then(() => push(getPageConfigByKey(PageKey.ErrorPage).path))
+  dispatch(toggleLoading(false))
+  push(getPageConfigByKey(PageKey.ErrorPage).path)
 
   return Promise.reject(err)
 }

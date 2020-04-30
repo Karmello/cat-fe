@@ -37,6 +37,9 @@ export default {
     create: 'Create',
     answer: 'Submit your answer',
   },
+  stats: {
+    getTotalVotesText: (total: number) => `vote${total > 1 ? 's' : ''} in total`,
+  },
   errorMsgs: {
     required: 'Required field',
     wrongLength: (max: number) => `Must be ${max} characters or less`,

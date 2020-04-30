@@ -1,4 +1,5 @@
 import React, { ReactNode } from 'react'
+import CloseIcon from '@material-ui/icons/Close'
 
 import {
   Grid,
@@ -7,9 +8,10 @@ import {
   CardContent,
   CardActions,
   Avatar,
-  Typography,
   Box,
   Divider,
+  IconButton,
+  Typography,
 } from '@material-ui/core'
 
 import useStyles from './../../styles'
@@ -19,9 +21,10 @@ type TProps = {
   children: ReactNode
   title: string
   subheader: string
+  closeAppModal?: () => void
 }
 
-const Layout = ({ children, title, subheader }: TProps) => {
+const Layout = ({ children, title, subheader, closeAppModal }: TProps) => {
   //
   const classes = useStyles()
 
@@ -37,7 +40,25 @@ const Layout = ({ children, title, subheader }: TProps) => {
               {dict.header.avatar}
             </Avatar>
           }
-          title={<Typography variant="h5">{title}</Typography>}
+          title={
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <div style={{ flex: 1 }}>
+                <Typography variant="h5">{title}</Typography>
+              </div>
+              {closeAppModal && (
+                <div>
+                  <IconButton
+                    edge="start"
+                    color="inherit"
+                    onClick={closeAppModal}
+                    aria-label="close"
+                  >
+                    <CloseIcon />
+                  </IconButton>
+                </div>
+              )}
+            </div>
+          }
           subheader={subheader}
         />
         <Divider />

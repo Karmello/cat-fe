@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { reduxForm } from 'redux-form'
 import { connect, useDispatch } from 'react-redux'
+import { Zoom } from '@material-ui/core'
 
 import { updateQuestionRequest } from 'client/http'
-import { storeUpdatedQuestion } from 'client/store/actions'
+import { storeUpdatedQuestion, setAppModalQuestionId } from 'client/store/actions'
 import { FormName, TStore, TQuestionModel, TExistingQuestionFormValues } from 'utils/index'
 import { AnswerQuestionView, QuestionStatsView } from './../../views'
 import initialValues from './initialValues'
@@ -25,23 +26,39 @@ export const ExistingQuestion = ({ isLoading, inputData, formValues }: TProps & 
     answer.votes.includes('123412341234123412341234')
   )
 
+  const [zoomIn, setZoomIn] = useState(false)
+
   const onAnswerButtonClick = () =>
     updateQuestionRequest(inputData, formValues).then(res => {
       dispatch(storeUpdatedQuestion(res.data))
+      setZoomIn(true)
     })
 
-  switch (didVote) {
-    case false:
-      return (
+  const renderQuestionStatsView = () => (
+    <QuestionStatsView
+      inputData={inputData}
+      closeAppModal={() => dispatch(setAppModalQuestionId(null))}
+    />
+  )
+
+  return (
+    <>
+      {!didVote ? (
         <AnswerQuestionView
           isLoading={isLoading}
           inputData={inputData}
           onAnswerButtonClick={onAnswerButtonClick}
+          closeAppModal={() => dispatch(setAppModalQuestionId(null))}
         />
-      )
-    case true:
-      return <QuestionStatsView inputData={inputData} />
-  }
+      ) : zoomIn ? (
+        <Zoom in={zoomIn}>
+          <div>{renderQuestionStatsView()}</div>
+        </Zoom>
+      ) : (
+        renderQuestionStatsView()
+      )}
+    </>
+  )
 }
 
 export default reduxForm<TExistingQuestionFormValues, TProps>({
