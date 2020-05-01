@@ -22,7 +22,7 @@ describe('App component', () => {
   afterAll(() => jest.clearAllMocks())
 
   it('should shallow render', () => {
-    const wrapper = shallow(<App theme={theme} />)
+    const wrapper = shallow(<App.WrappedComponent theme={theme} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

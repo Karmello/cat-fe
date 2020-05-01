@@ -16,10 +16,10 @@ export const dbQuestionMock = {
   no: 99,
   text: "What's your favourite drink ?",
   answers: [
-    { _id: '5386', text: 'Water', votes: [] },
-    { _id: '2865', text: 'Tea', votes: [] },
-    { _id: '4874', text: 'Coffee', votes: [] },
-    { _id: '2648', text: 'Beer', votes: [] },
+    { text: 'Water', votesInfo: { length: 200, didVote: true }, votes: [] },
+    { text: 'Tea', votesInfo: { length: 99, didVote: false }, votes: [] },
+    { text: 'Coffee', votesInfo: { length: 50, didVote: true }, votes: [] },
+    { text: 'Beer', votesInfo: { length: 37, didVote: true }, votes: [] },
   ],
   options: {
     multipleChoice: true,

@@ -69,10 +69,10 @@ exports[`App component should shallow render 1`] = `
           "contrastThreshold": 3,
           "divider": "rgba(0, 0, 0, 0.12)",
           "error": Object {
-            "contrastText": "rgba(0, 0, 0, 0.87)",
-            "dark": "rgb(171, 86, 0)",
-            "light": "rgb(247, 150, 51)",
-            "main": "#f57c00",
+            "contrastText": "#fff",
+            "dark": "rgb(178, 0, 0)",
+            "light": "rgb(255, 51, 51)",
+            "main": "#FF0000",
           },
           "getContrastText": [Function],
           "grey": Object {
@@ -101,7 +101,7 @@ exports[`App component should shallow render 1`] = `
             "contrastText": "#fff",
             "dark": "rgb(0, 60, 108)",
             "light": "rgb(51, 120, 175)",
-            "main": "#01579b",
+            "main": "#01579B",
           },
           "secondary": Object {
             "contrastText": "rgba(0, 0, 0, 0.87)",
@@ -370,10 +370,10 @@ exports[`App component should shallow render 1`] = `
             "contrastThreshold": 3,
             "divider": "rgba(0, 0, 0, 0.12)",
             "error": Object {
-              "contrastText": "rgba(0, 0, 0, 0.87)",
-              "dark": "rgb(171, 86, 0)",
-              "light": "rgb(247, 150, 51)",
-              "main": "#f57c00",
+              "contrastText": "#fff",
+              "dark": "rgb(178, 0, 0)",
+              "light": "rgb(255, 51, 51)",
+              "main": "#FF0000",
             },
             "getContrastText": [Function],
             "grey": Object {
@@ -402,7 +402,7 @@ exports[`App component should shallow render 1`] = `
               "contrastText": "#fff",
               "dark": "rgb(0, 60, 108)",
               "light": "rgb(51, 120, 175)",
-              "main": "#01579b",
+              "main": "#01579B",
             },
             "secondary": Object {
               "contrastText": "rgba(0, 0, 0, 0.87)",
