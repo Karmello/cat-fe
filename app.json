@@ -1,0 +1,15 @@
+{
+  "environments": {
+    "review": {
+      "env": {
+        "NODE_ENV": "production",
+        "REACT_APP_ENV": "remote-dev"
+      }
+    },
+    "test": {
+      "env": {
+        "NODE_ENV": "test"
+      }
+    }
+  }
+}

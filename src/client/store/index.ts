@@ -18,11 +18,16 @@ export default (state: TStore) => {
     store = createStore(reducer, initialState, applyMiddleware(thunk))
   } else {
     const composeEnhancers = composeWithDevTools({ name: APP_NAME })
-    store = createStore(
-      reducer,
-      initialState,
-      composeEnhancers(applyMiddleware(thunk, createLogger({ collapsed: true })))
-    )
+
+    if (!initialState.configuration.serverSideRendered) {
+      store = createStore(
+        reducer,
+        initialState,
+        composeEnhancers(applyMiddleware(thunk, createLogger({ collapsed: true })))
+      )
+    } else {
+      store = createStore(reducer, initialState, composeEnhancers(applyMiddleware(thunk)))
+    }
   }
 
   return store
