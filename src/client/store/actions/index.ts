@@ -4,6 +4,7 @@ export { default as httpRequestError } from './http/httpRequestError'
 export { default as httpResponseError } from './http/httpResponseError'
 
 export { default as switchPage } from './app/switchPage'
+export { default as setError } from './app/setError'
 export { default as toggleLoading } from './app/toggleLoading'
 export { default as setAppModalQuestionId } from './app/setAppModalQuestionId'
 

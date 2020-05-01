@@ -26,6 +26,7 @@ export type TStore = {
     currentPageKey: TPage
     isLoading: boolean
     appModalQuestionId: string
+    error: boolean
   }
   form?: {}
   remoteData?: TRemoteData

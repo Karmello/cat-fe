@@ -45,7 +45,7 @@ const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) 
               <Avatar
                 className={classes.small}
                 style={{
-                  backgroundColor: item.votes.didVote ? CYAN : LIGHT_GRAY,
+                  backgroundColor: item.votesInfo.didVote ? CYAN : LIGHT_GRAY,
                 }}
               >
                 <Typography

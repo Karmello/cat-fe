@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { connect, useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import clsx from 'clsx'
 
@@ -7,15 +7,17 @@ import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
 import { Theme } from '@material-ui/core/styles'
 
 import { AppBar, AppDrawer, AppModal, AppLoader } from 'client/components'
-import { getPageComponentByPath, getPageKeyByPath } from 'client/helpers'
+import { getPageConfigByKey, getPageConfigByPath } from 'client/helpers'
 import { switchPage } from 'client/store/actions'
+import { TStore, PageKey } from 'utils/index'
 import useStyles from './styles'
 
 type TProps = {
   theme: Theme
+  error?: boolean
 }
 
-const App = ({ theme }: TProps) => {
+const App = ({ theme, error }: TProps) => {
   //
   useEffect(() => {
     const jssStyles = document.querySelector('#jss-server-side')
@@ -30,8 +32,9 @@ const App = ({ theme }: TProps) => {
   const handleAppDrawerOpen = () => toggleAppDrawer(true)
   const handleAppDrawerClose = () => toggleAppDrawer(false)
 
-  const Page = getPageComponentByPath(pathname)
-  dispatch(switchPage(getPageKeyByPath(pathname)))
+  const pageConfig = error ? getPageConfigByKey(PageKey.ErrorPage) : getPageConfigByPath(pathname)
+  const Page = pageConfig.component
+  dispatch(switchPage(pageConfig.key))
 
   return (
     <div id="App" className={classes.root}>
@@ -44,6 +47,7 @@ const App = ({ theme }: TProps) => {
           theme={theme}
           showAppDrawer={showAppDrawer}
           handleAppDrawerClose={handleAppDrawerClose}
+          error={error}
         />
         <main
           className={clsx(classes.content, {
@@ -60,4 +64,6 @@ const App = ({ theme }: TProps) => {
   )
 }
 
-export default App
+export default connect<any>((store: TStore) => ({
+  error: store.app.error,
+}))(App)

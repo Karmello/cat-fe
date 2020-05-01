@@ -21,6 +21,12 @@ export default (state = {}, action: TAction) => {
         appModalQuestionId: action.payload,
       }
     //
+    case ActionName.SetError:
+      return {
+        ...state,
+        error: true,
+      }
+    //
     default:
       return state
   }

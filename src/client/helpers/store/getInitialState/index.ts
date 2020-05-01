@@ -16,6 +16,7 @@ export default (state: TStore) => ({
     currentPageKey: PageKey.RootPage,
     isLoading: false,
     appModalQuestionId: null,
+    error: false,
   },
   form: {},
   remoteData: {

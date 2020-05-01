@@ -6,18 +6,18 @@ import dict from './../../dictionary'
 export const getTotalVotesNum = (inputData: IQuestion) => {
   let totalVotes = 0
   inputData.answers.forEach(item => {
-    totalVotes += item.votes.length
+    totalVotes += item.votesInfo.length
   })
   return totalVotes
 }
 
 export const transformData = (inputData: IQuestion, totalVotesNum: number) => {
   const data = inputData.answers.map((item, i) => {
-    if (item.votes.length > 0) {
+    if (item.votesInfo.length > 0) {
       return {
         x: dict.stats.getAnswerLabel(i),
-        y: String(item.votes.length),
-        label: Number(((item.votes.length / totalVotesNum) * 100).toFixed(1)) + '%',
+        y: String(item.votesInfo.length),
+        label: Number(((item.votesInfo.length / totalVotesNum) * 100).toFixed(1)) + '%',
       }
     } else return null
   })

@@ -3,7 +3,7 @@ import { reduxForm } from 'redux-form'
 import { connect, useDispatch } from 'react-redux'
 import { Zoom } from '@material-ui/core'
 
-import { IQuestion, IAnswer, IVote } from 'shared/utils/index'
+import { IQuestion } from 'shared/utils/index'
 import { updateQuestionRequest } from 'client/http'
 import { storeUpdatedQuestion, setAppModalQuestionId, toggleLoading } from 'client/store/actions'
 import { FormName, TStore, TExistingQuestionFormValues } from 'utils/index'
@@ -23,10 +23,7 @@ export const ExistingQuestion = ({ isLoading, inputData, formValues }: TProps & 
   //
   const dispatch = useDispatch()
 
-  const didVote = inputData.answers.some((answer: IAnswer) => {
-    const vote = answer.votes as IVote
-    return vote.didVote
-  })
+  const didVote = inputData.answers.some(answer => answer.votesInfo.didVote)
 
   const [zoomIn, setZoomIn] = useState(false)
 
