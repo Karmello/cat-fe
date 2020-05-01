@@ -10,6 +10,7 @@ module.exports = {
     path: path.resolve(__dirname, './../build/server'),
     filename: 'index.js',
   },
+  devtool: 'source-map',
   resolve: {
     extensions: ['.ts', '.tsx', '.js'],
   },
