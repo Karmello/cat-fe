@@ -5,13 +5,16 @@ import createStore from 'client/store'
 import { parseDomInitState } from 'client/helpers'
 import getRootComponent from './getRootComponent'
 
-const history = createBrowserHistory()
+let history
 
 export default () => {
   //
-  let store
   const rootElement = document.getElementById('root')
   const initialState = parseDomInitState()
+
+  let store
+
+  if (!history) history = createBrowserHistory()
 
   // SSR on
   if (initialState) {
