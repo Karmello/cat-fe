@@ -1,18 +1,16 @@
 const path = require('path')
 const paths = require('./paths')
 
-const { NODE_ENV = 'development' } = process.env
-
 module.exports = {
   name: 'server',
   target: 'node',
-  mode: NODE_ENV,
+  mode: 'production',
   entry: './src/server/index.ts',
   output: {
     path: path.resolve(__dirname, './../build/server'),
     filename: 'index.js',
   },
-  devtool: NODE_ENV !== 'development' ? 'source-map' : 'none',
+  devtool: 'source-map',
   resolve: {
     extensions: ['.ts', '.tsx', '.js'],
   },
