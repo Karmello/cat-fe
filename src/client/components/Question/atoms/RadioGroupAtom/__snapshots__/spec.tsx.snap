@@ -11,29 +11,81 @@ exports[`RadioGroupAtom component should shallow render 1`] = `
     ]
   }
 >
-  <WithStyles(ForwardRef(FormControlLabel))
-    control={<WithStyles(ForwardRef(Radio)) />}
+  <WithStyles(ForwardRef(Typography))
+    gutterBottom={true}
     key="0"
-    label="Water"
-    value="0"
-  />
-  <WithStyles(ForwardRef(FormControlLabel))
-    control={<WithStyles(ForwardRef(Radio)) />}
+    style={
+      Object {
+        "fontStyle": "italic",
+      }
+    }
+  >
+    <WithStyles(ForwardRef(FormControlLabel))
+      control={
+        <WithStyles(ForwardRef(Radio))
+          color="primary"
+        />
+      }
+      label="Water"
+      value="0"
+    />
+  </WithStyles(ForwardRef(Typography))>
+  <WithStyles(ForwardRef(Typography))
+    gutterBottom={true}
     key="1"
-    label="Tea"
-    value="1"
-  />
-  <WithStyles(ForwardRef(FormControlLabel))
-    control={<WithStyles(ForwardRef(Radio)) />}
+    style={
+      Object {
+        "fontStyle": "italic",
+      }
+    }
+  >
+    <WithStyles(ForwardRef(FormControlLabel))
+      control={
+        <WithStyles(ForwardRef(Radio))
+          color="primary"
+        />
+      }
+      label="Tea"
+      value="1"
+    />
+  </WithStyles(ForwardRef(Typography))>
+  <WithStyles(ForwardRef(Typography))
+    gutterBottom={true}
     key="2"
-    label="Coffee"
-    value="2"
-  />
-  <WithStyles(ForwardRef(FormControlLabel))
-    control={<WithStyles(ForwardRef(Radio)) />}
+    style={
+      Object {
+        "fontStyle": "italic",
+      }
+    }
+  >
+    <WithStyles(ForwardRef(FormControlLabel))
+      control={
+        <WithStyles(ForwardRef(Radio))
+          color="primary"
+        />
+      }
+      label="Coffee"
+      value="2"
+    />
+  </WithStyles(ForwardRef(Typography))>
+  <WithStyles(ForwardRef(Typography))
+    gutterBottom={true}
     key="3"
-    label="Beer"
-    value="3"
-  />
+    style={
+      Object {
+        "fontStyle": "italic",
+      }
+    }
+  >
+    <WithStyles(ForwardRef(FormControlLabel))
+      control={
+        <WithStyles(ForwardRef(Radio))
+          color="primary"
+        />
+      }
+      label="Beer"
+      value="3"
+    />
+  </WithStyles(ForwardRef(Typography))>
 </ForwardRef(RadioGroup)>
 `;

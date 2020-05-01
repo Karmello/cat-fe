@@ -1,14 +1,15 @@
 import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { T_QuestionModel } from 'utils/index'
+import { TNewQuestionFormValues } from 'utils/index'
 import { Layout, DrySelectableAnswers, QuestionField } from './../../components/index'
 import dict from './../../dictionary'
+import useGlobalStyles from 'client/styles'
 
-type T_Props = {
+type TProps = {
   onBackButtonClick: () => void
   onCreateButtonClick: () => void
-  formValues: T_QuestionModel
+  formValues: TNewQuestionFormValues
   currentNumOfAnswers: number
 }
 
@@ -17,23 +18,26 @@ const PreviewQuestionView = ({
   onCreateButtonClick,
   formValues,
   currentNumOfAnswers,
-}: T_Props) => (
-  <Layout title={dict.header.title.new} subheader={dict.header.subheader.preview}>
-    <div>
-      <QuestionField inputData={formValues} />
-      <DrySelectableAnswers inputData={formValues} currentNumOfAnswers={currentNumOfAnswers} />
-    </div>
-    <div>
-      <ButtonGroup color="primary" fullWidth>
-        <Button onClick={onBackButtonClick} variant="outlined">
-          {dict.actions.back}
-        </Button>
-        <Button onClick={onCreateButtonClick} variant="contained">
-          {dict.actions.create}
-        </Button>
-      </ButtonGroup>
-    </div>
-  </Layout>
-)
+}: TProps) => {
+  //
+  const globalClasses = useGlobalStyles()
+
+  return (
+    <Layout title={dict.header.title.new} subheader={dict.header.subheader.preview}>
+      <div>
+        <QuestionField text={formValues.text} />
+        <DrySelectableAnswers inputData={formValues} currentNumOfAnswers={currentNumOfAnswers} />
+      </div>
+      <div>
+        <div className={globalClasses.rightAligned}>
+          <ButtonGroup variant="contained" color="secondary">
+            <Button onClick={onBackButtonClick}>{dict.actions.back}</Button>
+            <Button onClick={onCreateButtonClick}>{dict.actions.create}</Button>
+          </ButtonGroup>
+        </div>
+      </div>
+    </Layout>
+  )
+}
 
 export default PreviewQuestionView

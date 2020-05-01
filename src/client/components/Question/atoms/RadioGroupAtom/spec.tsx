@@ -8,7 +8,9 @@ import { newQuestionMock } from 'mocks/index'
 describe('RadioGroupAtom component', () => {
   //
   it('should shallow render', () => {
-    const wrapper = shallow(<RadioGroupAtom items={values(newQuestionMock.answers)} />)
+    const wrapper = shallow(
+      <RadioGroupAtom items={values(newQuestionMock.answers).map(item => item.text)} />
+    )
     expect(wrapper).toMatchSnapshot()
   })
 })

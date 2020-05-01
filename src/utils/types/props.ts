@@ -1,4 +1,6 @@
-export type T_AtomProps = {
+import { SubmitHandler } from 'redux-form'
+
+export type TAtomProps = {
   label?: string | string[]
   input?: {
     value: any
@@ -9,4 +11,12 @@ export type T_AtomProps = {
     error: string
   }
   items?: string[]
+  disabled?: boolean
+}
+
+export type TFormProps = {
+  pristine: boolean
+  submitting: boolean
+  reset: () => void
+  handleSubmit: SubmitHandler
 }

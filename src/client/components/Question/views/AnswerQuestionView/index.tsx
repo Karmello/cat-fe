@@ -1,34 +1,43 @@
 import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { T_QuestionModel, T_AnswerModel } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
 import { Layout, SelectableAnswers, QuestionField } from './../../components/index'
 import dict from '../../dictionary'
+import useGlobalStyles from 'client/styles'
 
-type T_Props = {
-  inputData: T_QuestionModel
-  outputData: T_AnswerModel
+type TProps = {
+  isLoading: boolean
+  inputData: IQuestion
+  onAnswerButtonClick: () => void
+  closeAppModal?: () => void
 }
 
-const AnswerQuestionView = ({ inputData, outputData }: T_Props) => {
+const AnswerQuestionView = ({
+  isLoading,
+  inputData,
+  onAnswerButtonClick,
+  closeAppModal,
+}: TProps) => {
   //
-  const onAnswerButtonClick = () => alert(JSON.stringify(outputData, null, '  '))
+  const globalClasses = useGlobalStyles()
 
   return (
     <Layout
       title={dict.header.title.existing}
-      subheader={dict.header.subheader.existing(inputData.id)}
+      subheader={dict.header.subheader.existing(inputData.no)}
+      closeAppModal={closeAppModal}
     >
       <div>
-        <QuestionField inputData={inputData} />
-        <SelectableAnswers inputData={inputData} />
+        <QuestionField text={inputData.text} />
+        <SelectableAnswers inputData={inputData} disabled={isLoading} />
       </div>
       <div>
-        <ButtonGroup color="primary" fullWidth>
-          <Button onClick={onAnswerButtonClick} variant="contained">
-            {dict.actions.answer}
-          </Button>
-        </ButtonGroup>
+        <div className={globalClasses.centered} style={{ marginBottom: '100px' }}>
+          <ButtonGroup variant="contained" color="secondary" disabled={isLoading}>
+            <Button onClick={onAnswerButtonClick}>{dict.actions.answer}</Button>
+          </ButtonGroup>
+        </div>
       </div>
     </Layout>
   )

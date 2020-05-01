@@ -1,27 +1,38 @@
 import React from 'react'
 import { Field } from 'redux-form'
-import values from 'lodash/values'
 import { FormControl } from '@material-ui/core'
 
-import { T_QuestionModel } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
 import { CheckboxAtom, RadioGroupAtom } from './../../atoms/index'
 
-type T_Props = {
-  inputData: T_QuestionModel
+type TProps = {
+  inputData: IQuestion
+  disabled?: boolean
 }
 
-const SelectableAnswers = ({ inputData }: T_Props) => {
-  const answers = values(inputData.answers)
+const SelectableAnswers = ({ inputData, disabled }: TProps) => {
   if (inputData.options.multipleChoice) {
     return (
-      <FormControl>
-        {answers.map((answer, i) => (
-          <Field name={`answer${i + 1}`} component={CheckboxAtom} label={answer} key={i} />
+      <FormControl disabled={disabled}>
+        {inputData.answers.map((answer, i) => (
+          <Field
+            name={`answers[${i}].selected`}
+            component={CheckboxAtom}
+            label={answer.text}
+            key={i}
+          />
         ))}
       </FormControl>
     )
   } else {
-    return <Field name="answer" component={RadioGroupAtom} items={answers} />
+    return (
+      <Field
+        name="answer"
+        component={RadioGroupAtom}
+        items={inputData.answers.map(item => item.text)}
+        disabled={disabled}
+      />
+    )
   }
 }
 

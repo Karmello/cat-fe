@@ -19,6 +19,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "paths": {
+      "shared/*": ["src/lib/ask-the-world-shared/*"],
       "client/*": ["src/client/*"],
       "server/*": ["src/server/*"],
       "utils/*": ["src/utils/*"],

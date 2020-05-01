@@ -1,39 +1,69 @@
-import React from 'react'
-import { CssBaseline, Container, ThemeProvider, Theme, Grid } from '@material-ui/core'
+import React, { useEffect, useState } from 'react'
+import { connect, useDispatch } from 'react-redux'
+import { useLocation } from 'react-router-dom'
+import clsx from 'clsx'
 
-import { Question } from 'client/components'
-import { Env } from 'utils/index'
+import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
+import { Theme } from '@material-ui/core/styles'
 
-const { REACT_APP_ENV } = process.env
+import { AppBar, AppDrawer, AppModal, AppLoader } from 'client/components'
+import { getPageConfigByKey, getPageConfigByPath } from 'client/helpers'
+import { switchPage } from 'client/store/actions'
+import { TStore, PageKey } from 'utils/index'
+import useStyles from './styles'
 
-type T_Props = {
+type TProps = {
   theme: Theme
+  error?: boolean
 }
 
-const App = ({ theme }: T_Props) => {
+const App = ({ theme, error }: TProps) => {
   //
-  React.useEffect(() => {
+  useEffect(() => {
     const jssStyles = document.querySelector('#jss-server-side')
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
   }, [])
 
+  const [showAppDrawer, toggleAppDrawer] = useState(true)
+  const { pathname } = useLocation()
+  const classes = useStyles()
+  const dispatch = useDispatch()
+
+  const handleAppDrawerOpen = () => toggleAppDrawer(true)
+  const handleAppDrawerClose = () => toggleAppDrawer(false)
+
+  const pageConfig = error ? getPageConfigByKey(PageKey.ErrorPage) : getPageConfigByPath(pathname)
+  const Page = pageConfig.component
+  dispatch(switchPage(pageConfig.key))
+
   return (
-    <div id="App" style={REACT_APP_ENV === Env.Local ? { visibility: 'hidden' } : {}}>
+    <div id="App" className={classes.root}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <Container>
-          <Grid container direction="row" justify="center">
-            <Grid item>
-              <Question create />
-            </Grid>
-            <Grid>
-              <Question />
-            </Grid>
-          </Grid>
-        </Container>
+        <AppLoader />
+        <AppModal />
+        <AppBar showAppDrawer={showAppDrawer} handleAppDrawerOpen={handleAppDrawerOpen} />
+        <AppDrawer
+          theme={theme}
+          showAppDrawer={showAppDrawer}
+          handleAppDrawerClose={handleAppDrawerClose}
+          error={error}
+        />
+        <main
+          className={clsx(classes.content, {
+            [classes.contentShift]: showAppDrawer,
+          })}
+        >
+          <div className={classes.drawerHeader} />
+          <Container>
+            <Page />
+          </Container>
+        </main>
       </ThemeProvider>
     </div>
   )
 }
 
-export default App
+export default connect<any>((store: TStore) => ({
+  error: store.app.error,
+}))(App)

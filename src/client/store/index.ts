@@ -5,12 +5,14 @@ import { createLogger } from 'redux-logger'
 
 import reducer from 'client/store/reducers'
 import { getInitialState } from 'client/helpers'
-import { APP_NAME, T_Store, Env } from 'utils/index'
+import { Env } from 'shared/utils/index'
+import { APP_NAME, TStore } from 'utils/index'
 
-export default (state: T_Store) => {
+let store
+
+export default (state: TStore) => {
   const { NODE_ENV, REACT_APP_ENV } = process.env
   const initialState = getInitialState(state)
-  let store
 
   if (NODE_ENV === Env.Test || REACT_APP_ENV === Env.RemoteProd) {
     store = createStore(reducer, initialState, applyMiddleware(thunk))
@@ -25,3 +27,5 @@ export default (state: T_Store) => {
 
   return store
 }
+
+export const getStore = () => store

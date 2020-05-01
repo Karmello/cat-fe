@@ -1,24 +1,20 @@
 import React from 'react'
-import { SubmitHandler } from 'redux-form'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { T_QuestionModel } from 'utils/index'
+import { TNewQuestionFormValues, TFormProps } from 'utils/index'
 import { Layout, EditableAnswers, QuestionField, Options } from './../../components/index'
-import initialValues from './../../variants/CreateQuestion/initialValues'
+import initialValues from './../../variants/NewQuestion/initialValues'
 import dict from './../../dictionary'
+import useGlobalStyles from 'client/styles'
 
-type T_Props = {
+type TProps = {
+  onValidationSuccess: () => void
   currentNumOfAnswers: number
   setCurrentNumOfAnswers: (newNumOfAnswers: number) => void
-  onValidationSuccess: () => void
-  pristine: boolean
-  submitting: boolean
-  reset: () => void
-  handleSubmit: SubmitHandler
-  formValues: T_QuestionModel
+  formValues: TNewQuestionFormValues
 }
 
-const DesignQuestionView = (props: T_Props) => {
+const DesignQuestionView = (props: TProps & TFormProps) => {
   //
   const {
     currentNumOfAnswers,
@@ -38,10 +34,12 @@ const DesignQuestionView = (props: T_Props) => {
 
   const onPreviewButtonClick = handleSubmit(() => onValidationSuccess())
 
+  const globalClasses = useGlobalStyles()
+
   return (
     <Layout title={dict.header.title.new} subheader={dict.header.subheader.desing}>
       <div>
-        <QuestionField editable inputData={formValues} />
+        <QuestionField editable text={formValues.text} />
         <EditableAnswers
           currentNumOfAnswers={currentNumOfAnswers}
           setCurrentNumOfAnswers={setCurrentNumOfAnswers}
@@ -49,14 +47,14 @@ const DesignQuestionView = (props: T_Props) => {
         <Options />
       </div>
       <div>
-        <ButtonGroup color="primary" fullWidth>
-          <Button disabled={pristine || submitting} onClick={onResetButtonClick} variant="outlined">
-            {dict.actions.reset}
-          </Button>
-          <Button onClick={onPreviewButtonClick} variant="contained">
-            {dict.actions.preview}
-          </Button>
-        </ButtonGroup>
+        <div className={globalClasses.rightAligned}>
+          <ButtonGroup variant="contained" color="secondary">
+            <Button onClick={() => !pristine && !submitting && onResetButtonClick()}>
+              {dict.actions.reset}
+            </Button>
+            <Button onClick={onPreviewButtonClick}>{dict.actions.preview}</Button>
+          </ButtonGroup>
+        </div>
       </div>
     </Layout>
   )

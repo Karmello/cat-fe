@@ -4,25 +4,45 @@ exports[`Layout component should shallow render 1`] = `
 <div
   className="makeStyles-root-1"
 >
-  <WithStyles(ForwardRef(Card))>
+  <WithStyles(ForwardRef(Card))
+    elevation={0}
+  >
     <WithStyles(ForwardRef(CardHeader))
       avatar={
         <WithStyles(ForwardRef(Avatar))
           aria-label="recipe"
-          className="makeStyles-avatar-3"
+          className="makeStyles-avatar-2"
         >
           Q
         </WithStyles(ForwardRef(Avatar))>
       }
       subheader="subheader"
       title={
-        <WithStyles(ForwardRef(Typography))
-          variant="h5"
+        <div
+          style={
+            Object {
+              "alignItems": "center",
+              "display": "flex",
+            }
+          }
         >
-          title
-        </WithStyles(ForwardRef(Typography))>
+          <div
+            style={
+              Object {
+                "flex": 1,
+              }
+            }
+          >
+            <WithStyles(ForwardRef(Typography))
+              variant="h5"
+            >
+              title
+            </WithStyles(ForwardRef(Typography))>
+          </div>
+        </div>
       }
     />
+    <WithStyles(ForwardRef(Divider)) />
     <WithStyles(ForwardRef(CardContent))>
       <WithStyles(ForwardRef(Grid))
         alignItems="stretch"
@@ -30,30 +50,42 @@ exports[`Layout component should shallow render 1`] = `
         direction="column"
         justify="flex-start"
       >
-        <WithStyles(ForwardRef(Grid))
-          item={true}
+        <div
           key="0"
         >
-          <WithStyles(ForwardRef(Paper))
-            className="makeStyles-paper-2"
-            elevation={2}
+          <WithStyles(ForwardRef(Grid))
+            item={true}
           >
             <div />
-          </WithStyles(ForwardRef(Paper))>
-        </WithStyles(ForwardRef(Grid))>
-        <WithStyles(ForwardRef(Grid))
-          item={true}
+          </WithStyles(ForwardRef(Grid))>
+          <Styled(MuiBox)
+            component="span"
+            display="block"
+            p={2}
+          />
+        </div>
+        <div
           key="1"
         >
-          <WithStyles(ForwardRef(Paper))
-            className="makeStyles-paper-2"
-            elevation={2}
+          <WithStyles(ForwardRef(Grid))
+            item={true}
           >
             <div />
-          </WithStyles(ForwardRef(Paper))>
-        </WithStyles(ForwardRef(Grid))>
+          </WithStyles(ForwardRef(Grid))>
+          <Styled(MuiBox)
+            component="span"
+            display="block"
+            p={2}
+          />
+        </div>
       </WithStyles(ForwardRef(Grid))>
     </WithStyles(ForwardRef(CardContent))>
+    <WithStyles(ForwardRef(Divider)) />
+    <Styled(MuiBox)
+      component="span"
+      display="block"
+      p={1}
+    />
     <WithStyles(ForwardRef(CardActions)) />
   </WithStyles(ForwardRef(Card))>
 </div>

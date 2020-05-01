@@ -1,12 +1,28 @@
 import React from 'react'
 import { Switch, FormControlLabel } from '@material-ui/core'
-import { T_AtomProps } from 'utils/index'
+import { withStyles } from '@material-ui/core/styles'
 
-export default ({ label, input, ...custom }: T_AtomProps) => (
+import { TAtomProps, HAWKES_BLUE, BLACK } from 'utils/index'
+
+const StyledSwitch = withStyles({
+  switchBase: {
+    color: HAWKES_BLUE,
+    '&$checked': {
+      color: HAWKES_BLUE,
+    },
+    '&$checked + $track': {
+      backgroundColor: BLACK,
+    },
+  },
+  checked: {},
+  track: {},
+})(Switch)
+
+export default ({ label, input, ...custom }: TAtomProps) => (
   <FormControlLabel
-    control={<Switch color="default" checked={Boolean(input.value)} />}
+    control={<StyledSwitch checked={Boolean(input.value)} />}
     label={input.value ? label[1] : label[0]}
-    labelPlacement="start"
+    labelPlacement="end"
     {...input}
     {...custom}
   />

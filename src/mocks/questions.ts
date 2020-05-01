@@ -1,25 +1,26 @@
+export const answerMock = {
+  answers: [{ selected: false }, { selected: false }, { selected: false }, { selected: false }],
+  answer: '',
+}
+
 export const newQuestionMock = {
-  question: "What's your favourite drink ?",
-  answers: {
-    answer1: 'Water',
-    answer2: 'Tea',
-    answer3: 'Coffee',
-    answer4: 'Beer',
-  },
+  text: "What's your favourite drink ?",
+  answers: [{ text: 'Water' }, { text: 'Tea' }, { text: 'Coffee' }, { text: 'Beer' }],
   options: {
-    multipleChoice: false,
+    multipleChoice: true,
   },
 }
 
-export const existingQuestionMock = {
-  id: '5555',
-  question: "What's your favourite drink ?",
-  answers: {
-    answer1: 'Water',
-    answer2: 'Tea',
-    answer3: 'Coffee',
-    answer4: 'Beer',
-  },
+export const dbQuestionMock = {
+  _id: '123412341234123412341234',
+  no: 99,
+  text: "What's your favourite drink ?",
+  answers: [
+    { text: 'Water', votesInfo: { length: 200, didVote: true }, votes: [] },
+    { text: 'Tea', votesInfo: { length: 99, didVote: false }, votes: [] },
+    { text: 'Coffee', votesInfo: { length: 50, didVote: true }, votes: [] },
+    { text: 'Beer', votesInfo: { length: 37, didVote: true }, votes: [] },
+  ],
   options: {
     multipleChoice: true,
   },

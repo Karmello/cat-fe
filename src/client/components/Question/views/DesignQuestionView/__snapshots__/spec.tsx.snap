@@ -2,26 +2,13 @@
 
 exports[`DesignQuestionView should shallow render 1`] = `
 <Layout
-  subheader="Design"
-  title="New question"
+  subheader="You can add up to 10 answers. Each field can have up to 50 characters."
+  title="Create new question"
 >
   <div>
     <QuestionField
       editable={true}
-      inputData={
-        Object {
-          "answers": Object {
-            "answer1": "Water",
-            "answer2": "Tea",
-            "answer3": "Coffee",
-            "answer4": "Beer",
-          },
-          "options": Object {
-            "multipleChoice": false,
-          },
-          "question": "What's your favourite drink ?",
-        }
-      }
+      text="What's your favourite drink ?"
     />
     <EditableAnswers
       currentNumOfAnswers={3}
@@ -30,24 +17,25 @@ exports[`DesignQuestionView should shallow render 1`] = `
     <Options />
   </div>
   <div>
-    <WithStyles(ForwardRef(ButtonGroup))
-      color="primary"
-      fullWidth={true}
+    <div
+      className="makeStyles-rightAligned-1"
     >
-      <WithStyles(ForwardRef(Button))
-        disabled={false}
-        onClick={[Function]}
-        variant="outlined"
-      >
-        Reset
-      </WithStyles(ForwardRef(Button))>
-      <WithStyles(ForwardRef(Button))
-        onClick={null}
+      <WithStyles(ForwardRef(ButtonGroup))
+        color="secondary"
         variant="contained"
       >
-        Preview
-      </WithStyles(ForwardRef(Button))>
-    </WithStyles(ForwardRef(ButtonGroup))>
+        <WithStyles(ForwardRef(Button))
+          onClick={[Function]}
+        >
+          Reset form
+        </WithStyles(ForwardRef(Button))>
+        <WithStyles(ForwardRef(Button))
+          onClick={null}
+        >
+          Question preview
+        </WithStyles(ForwardRef(Button))>
+      </WithStyles(ForwardRef(ButtonGroup))>
+    </div>
   </div>
 </Layout>
 `;

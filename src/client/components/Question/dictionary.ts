@@ -1,24 +1,27 @@
+import { QUESTION_FORM_INPUT_MAX_LENGTH, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
+
 export default {
   header: {
     avatar: 'Q',
     title: {
-      new: 'New question',
-      existing: 'Question',
+      new: 'Create new question',
+      existing: 'Answer the question',
+      answered: 'Question stats',
     },
     subheader: {
-      desing: 'Design',
+      desing: `You can add up to ${MAX_NUM_OF_ANSWERS} answers. Each field can have up to ${QUESTION_FORM_INPUT_MAX_LENGTH} characters.`,
       preview: 'Preview',
-      existing: (id: string) => `#${id}`,
+      existing: (no: number) => `#${no}`,
     },
   },
   question: {
     label: 'Your question',
   },
   answers: {
-    label: 'Answer',
+    getLabel: (no: number): string => `Answer ${no}`,
     buttons: {
-      add: 'Add',
-      remove: 'Remove',
+      add: '+',
+      remove: '-',
     },
   },
   options: {
@@ -28,14 +31,18 @@ export default {
     },
   },
   actions: {
-    preview: 'Preview',
-    reset: 'Reset',
+    preview: 'Question preview',
+    reset: 'Reset form',
     back: 'Back',
     create: 'Create',
-    answer: 'Answer',
+    answer: 'Submit your answer',
+  },
+  stats: {
+    getTotalVotesText: (total: number) => `vote${total > 1 ? 's' : ''} in total`,
+    getAnswerLabel: (i: number) => `A${i + 1}`,
   },
   errorMsgs: {
-    required: 'Required',
+    required: 'Required field',
     wrongLength: (max: number) => `Must be ${max} characters or less`,
   },
 }

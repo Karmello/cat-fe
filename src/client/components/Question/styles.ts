@@ -1,26 +1,17 @@
-import { green } from '@material-ui/core/colors'
-import { makeStyles } from '@material-ui/core/styles'
+import { makeStyles, Theme } from '@material-ui/core/styles'
+import { LIGHT_GREEN } from 'utils/index'
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme: Theme) => ({
   root: {
     display: 'flex',
     flexWrap: 'wrap',
-    justifyContent: 'center',
     '& > *': {
       margin: theme.spacing(1),
-      width: theme.spacing(60),
+      width: theme.spacing(75),
     },
   },
-  paper: {
-    margin: `${theme.spacing(1)}px auto`,
-    padding: theme.spacing(2),
-  },
   avatar: {
-    backgroundColor: green[500],
-  },
-  buttonGroupRightAligned: {
-    display: 'flex',
-    justifyContent: 'flex-end',
+    backgroundColor: LIGHT_GREEN,
   },
 }))
 

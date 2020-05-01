@@ -1,6 +1,6 @@
-import { T_Action } from 'utils/index'
+import { TAction } from 'utils/index'
 
-export default (state = {}, action: T_Action) => {
+export default (state = {}, action: TAction) => {
   switch (action.type) {
     default:
       return state

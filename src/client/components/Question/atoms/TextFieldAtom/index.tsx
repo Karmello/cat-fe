@@ -1,8 +1,8 @@
 import React from 'react'
 import { TextField } from '@material-ui/core'
-import { T_AtomProps } from 'utils/index'
+import { TAtomProps } from 'utils/index'
 
-export default ({ label, input, meta: { touched, invalid, error }, ...custom }: T_AtomProps) => (
+export default ({ label, input, meta: { touched, invalid, error }, ...custom }: TAtomProps) => (
   <TextField
     label={label}
     error={touched && invalid}

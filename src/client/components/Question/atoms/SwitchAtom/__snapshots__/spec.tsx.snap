@@ -3,13 +3,12 @@
 exports[`SwitchAtom component should shallow render 1`] = `
 <WithStyles(ForwardRef(FormControlLabel))
   control={
-    <WithStyles(ForwardRef(Switch))
+    <WithStyles(WithStyles(ForwardRef(Switch)))
       checked={false}
-      color="default"
     />
   }
   label="label1"
-  labelPlacement="start"
+  labelPlacement="end"
   value=""
 />
 `;

@@ -1,8 +1,8 @@
-import { T_Store } from 'utils/index'
+import { TStore, PageKey } from 'utils/index'
 
 const { NODE_ENV, REACT_APP_ENV, PUBLIC_URL } = process.env
 
-export default (state: T_Store) => ({
+export default (state: TStore) => ({
   environment: {
     NODE_ENV,
     REACT_APP_ENV,
@@ -12,5 +12,18 @@ export default (state: T_Store) => ({
   configuration: {
     ...state.configuration,
   },
+  app: {
+    currentPageKey: PageKey.RootPage,
+    isLoading: false,
+    appModalQuestionId: null,
+    error: false,
+  },
   form: {},
+  remoteData: {
+    freshQuestion: null,
+    questions: {
+      data: [],
+      count: 0,
+    },
+  },
 })

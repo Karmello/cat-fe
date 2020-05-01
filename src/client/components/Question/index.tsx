@@ -1,20 +1,21 @@
 import React from 'react'
 
-import CreateQuestion from './variants/CreateQuestion'
-import AnswerQuestion from './variants/AnswerQuestion'
+import NewQuestion from './variants/NewQuestion'
+import ExistingQuestion from './variants/ExistingQuestion'
 
-import { existingQuestionMock } from 'mocks/index'
+import { IQuestion } from 'shared/utils/index'
 
-type T_Props = {
+type TProps = {
   create?: boolean
+  inputData?: IQuestion
 }
 
-const Question = ({ create }: T_Props) => {
+const Question = ({ create, inputData }: TProps) => {
   //
   if (create) {
-    return <CreateQuestion />
+    return <NewQuestion />
   } else {
-    return <AnswerQuestion inputData={existingQuestionMock} />
+    return <ExistingQuestion inputData={inputData} />
   }
 }
 
