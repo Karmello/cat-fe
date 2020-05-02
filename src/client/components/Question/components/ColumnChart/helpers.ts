@@ -3,14 +3,6 @@ import times from 'lodash/times'
 import { IQuestion } from 'shared/utils/index'
 import dict from './../../dictionary'
 
-export const getTotalVotesNum = (inputData: IQuestion) => {
-  let totalVotes = 0
-  inputData.answers.forEach(item => {
-    totalVotes += item.votesInfo.length
-  })
-  return totalVotes
-}
-
 export const transformData = (inputData: IQuestion, totalVotesNum: number) => {
   const data = inputData.answers.map((item, i) => {
     if (item.votesInfo.length > 0) {

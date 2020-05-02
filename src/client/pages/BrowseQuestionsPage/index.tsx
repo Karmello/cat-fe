@@ -27,13 +27,13 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
 
   useEffect(() => {
     dispatch(storeFreshQuestionData(null))
-    readQuestionsRequest(currentTablePageNum).then(() => dispatch(toggleLoading(false)))
-  }, [dispatch, currentTablePageNum])
+    readQuestionsRequest(1).then(() => dispatch(toggleLoading(false)))
+  }, [dispatch])
 
   const onTabChange = (event: ChangeEvent<{}>, index: number) => {
     setCurrentTabNum(index + 1)
     if (index === 0) {
-      readQuestionsRequest().then(() => {
+      readQuestionsRequest(1).then(() => {
         dispatch(toggleLoading(false))
         setHiddenColumns([0, 3])
       })
@@ -48,7 +48,7 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
   const onPageChange = (pageNo: number) => {
     setCurrentTablePageNum(pageNo)
     if (currentTabNum === 1) {
-      readQuestionsRequest().then(() => dispatch(toggleLoading(false)))
+      readQuestionsRequest(pageNo).then(() => dispatch(toggleLoading(false)))
     } else if (currentTabNum === 2) {
       readTopQuestionsRequest().then(() => dispatch(toggleLoading(false)))
     }

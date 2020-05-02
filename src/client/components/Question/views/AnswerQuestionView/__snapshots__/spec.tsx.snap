@@ -54,6 +54,7 @@ exports[`AnswerQuestionView should shallow render 1`] = `
           },
           "text": "What's your favourite drink ?",
           "timestamp": 1566462725620,
+          "totalVotes": 191,
         }
       }
     />

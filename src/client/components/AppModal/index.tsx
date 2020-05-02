@@ -30,10 +30,10 @@ const AppModal = ({ appModalQuestionId, questions, freshQuestion }: TProps) => {
 
   let inputData
 
-  if (questions?.data?.length > 0) {
-    inputData = questions.data.find(item => item._id === appModalQuestionId)
-  } else if (freshQuestion && freshQuestion._id === appModalQuestionId) {
+  if (freshQuestion && freshQuestion._id === appModalQuestionId) {
     inputData = freshQuestion
+  } else if (questions?.data?.length > 0) {
+    inputData = questions.data.find(item => item._id === appModalQuestionId)
   }
 
   if (!inputData) return null
