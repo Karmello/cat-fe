@@ -7,8 +7,8 @@ import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
 import { Theme } from '@material-ui/core/styles'
 
 import { AppBar, AppDrawer, AppModal, AppLoader } from 'client/components'
-import { getPageConfigByKey, getPageConfigByPath } from 'client/helpers'
 import { switchPage } from 'client/store/actions'
+import { getPageConfigByKey, getPageConfigByPath } from 'client/helpers'
 import { TStore, PageKey } from 'utils/index'
 import useStyles from './styles'
 
@@ -33,6 +33,10 @@ const App = ({ theme, error }: TProps) => {
   const handleAppDrawerClose = () => toggleAppDrawer(false)
 
   const pageConfig = error ? getPageConfigByKey(PageKey.ErrorPage) : getPageConfigByPath(pathname)
+  if (!pageConfig) {
+    window.location.assign(getPageConfigByKey(PageKey.RootPage).path)
+    return null
+  }
   const Page = pageConfig.component
   dispatch(switchPage(pageConfig.key))
 
