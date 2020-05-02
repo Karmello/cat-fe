@@ -39,6 +39,7 @@ const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) 
     >
       <div>
         <QuestionField text={inputData.text} />
+        <div>{inputData.timestamp}</div>
         <div>
           {inputData.answers.map((item, i) => (
             <div key={i} style={{ display: 'flex' }}>
