@@ -3,5 +3,6 @@ export default {
     home: 'Home',
     create: 'Create',
     browse: 'Browse',
+    top: 'Top',
   },
 }

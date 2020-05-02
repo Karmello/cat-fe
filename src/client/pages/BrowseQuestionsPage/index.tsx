@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, ChangeEvent } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { Box } from '@material-ui/core'
 
@@ -13,19 +13,21 @@ import { readQuestionsRequest } from 'client/http'
 import { TStore, TRemoteData, TABLE_BOTTOM_PAGINATION_MIN_PAGES } from 'utils/index'
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
 import useGlobalStyles from 'client/styles'
-import Pagination from './Pagination'
+import Tabs from './Tabs'
 import Table from './Table'
+import Pagination from './Pagination'
 
 type TProps = {
-  isLoading: boolean
   remoteData: TRemoteData
 }
 
-const BrowseQuestionsPage = ({ isLoading, remoteData }: TProps) => {
+const BrowseQuestionsPage = ({ remoteData }: TProps) => {
   //
   const globalClasses = useGlobalStyles()
   const dispatch = useDispatch()
-  const [currentPageNum, setCurrentPageNum] = useState(1)
+
+  const [currentTabNum, setCurrentTabNum] = useState(1)
+  const [currentTablePageNum, setCurrentTablePageNum] = useState(1)
 
   useEffect(() => {
     dispatch(storeFreshQuestionData(null))
@@ -33,8 +35,13 @@ const BrowseQuestionsPage = ({ isLoading, remoteData }: TProps) => {
     return () => dispatch(resetQuestionsData())
   }, [dispatch])
 
+  const onTabChange = (event: ChangeEvent<{}>, index: number) => {
+    console.log('sdfsdfsf')
+    setCurrentTabNum(index + 1)
+  }
+
   const onPageChange = (pageNo: number) => {
-    setCurrentPageNum(pageNo)
+    setCurrentTablePageNum(pageNo)
     readQuestionsRequest(pageNo).then(() => dispatch(toggleLoading(false)))
   }
 
@@ -48,30 +55,34 @@ const BrowseQuestionsPage = ({ isLoading, remoteData }: TProps) => {
 
   return (
     <>
-      <div className={globalClasses.rightAligned}>
-        <Pagination
-          numOfPages={numOfPages}
-          currentPageNum={currentPageNum}
-          onPageChange={onPageChange}
-        />
-      </div>
-      <Box component="span" display="block" p={1} />
-      <Table data={remoteData.questions.data} onItemClick={onItemClick} />
-      <Box component="span" display="block" p={1} />
-      {numOfPages >= TABLE_BOTTOM_PAGINATION_MIN_PAGES && (
-        <div className={globalClasses.rightAligned}>
-          <Pagination
-            numOfPages={numOfPages}
-            currentPageNum={currentPageNum}
-            onPageChange={onPageChange}
-          />
+      <Tabs currentTabNum={currentTabNum} onChange={onTabChange}>
+        <div>
+          <div className={globalClasses.rightAligned}>
+            <Pagination
+              numOfPages={numOfPages}
+              currentPageNum={currentTablePageNum}
+              onPageChange={onPageChange}
+            />
+          </div>
+          <Box component="span" display="block" p={1} />
+          <Table data={remoteData.questions.data} onItemClick={onItemClick} />
+          <Box component="span" display="block" p={1} />
+          {numOfPages >= TABLE_BOTTOM_PAGINATION_MIN_PAGES && (
+            <div className={globalClasses.rightAligned}>
+              <Pagination
+                numOfPages={numOfPages}
+                currentPageNum={currentTablePageNum}
+                onPageChange={onPageChange}
+              />
+            </div>
+          )}
         </div>
-      )}
+        <div></div>
+      </Tabs>
     </>
   )
 }
 
 export default connect((store: TStore) => ({
-  isLoading: store.app.isLoading,
   remoteData: store.remoteData,
 }))(BrowseQuestionsPage)

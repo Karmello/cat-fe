@@ -1,8 +1,8 @@
 enum PageKey {
-  RootPage = 'ROOT_PAGE',
-  CreateQuestionPage = 'CREATE_QUESTION_PAGE',
   BrowseQuestionsPage = 'BROWSE_QUESTIONS_PAGE',
+  CreateQuestionPage = 'CREATE_QUESTION_PAGE',
   ErrorPage = 'ERROR_PAGE',
+  RootPage = 'ROOT_PAGE',
 }
 
 export default PageKey
