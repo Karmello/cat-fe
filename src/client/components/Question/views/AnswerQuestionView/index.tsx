@@ -25,7 +25,7 @@ const AnswerQuestionView = ({
   return (
     <Layout
       title={dict.header.title.existing}
-      subheader={dict.header.subheader.existing(inputData.no)}
+      subheader={dict.header.subheader.existing(inputData)}
       closeAppModal={closeAppModal}
     >
       <div>

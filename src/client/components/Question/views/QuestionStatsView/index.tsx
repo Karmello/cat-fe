@@ -34,12 +34,11 @@ const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) 
   return (
     <Layout
       title={dict.header.title.answered}
-      subheader={dict.header.subheader.existing(inputData.no)}
+      subheader={dict.header.subheader.existing(inputData)}
       closeAppModal={closeAppModal}
     >
       <div>
         <QuestionField text={inputData.text} />
-        <div>{inputData.timestamp}</div>
         <div>
           {inputData.answers.map((item, i) => (
             <div key={i} style={{ display: 'flex' }}>
