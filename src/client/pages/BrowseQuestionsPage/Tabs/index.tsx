@@ -19,11 +19,11 @@ export default ({ currentTabNum, onChange, children }: TProps) => {
   return (
     <div className={classes.root}>
       <AntTabs value={currentTabNum - 1} onChange={onChange} aria-label="ant example">
-        {dict.tabs.map(label => (
-          <AntTab label={label} />
+        {dict.tabs.map((label, i) => (
+          <AntTab key={i} label={label} />
         ))}
       </AntTabs>
-      {children.map((child, i) => currentTabNum - 1 === i && <div>{child}</div>)}
+      {children.map((child, i) => currentTabNum - 1 === i && <div key={i}>{child}</div>)}
     </div>
   )
 }

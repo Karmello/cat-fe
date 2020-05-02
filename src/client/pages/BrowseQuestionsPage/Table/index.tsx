@@ -21,6 +21,7 @@ const Table = ({ data, onItemClick }) => (
         <TableRow>
           <TableCell>{dict.table.createdAtColLabel}</TableCell>
           <TableCell>{dict.table.questionColLabel}</TableCell>
+          <TableCell>Votes</TableCell>
         </TableRow>
       </TableHead>
       <TableBody>
@@ -35,6 +36,9 @@ const Table = ({ data, onItemClick }) => (
               >
                 {item.text}
               </Link>
+            </TableCell>
+            <TableCell>
+              {item.answers.reduce((acc, current) => (acc += current.votesInfo.length), 0)}
             </TableCell>
           </TableRow>
         ))}
