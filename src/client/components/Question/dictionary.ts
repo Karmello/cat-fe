@@ -43,8 +43,4 @@ export default {
     getTotalVotesText: (total: number) => `vote${total > 1 ? 's' : ''} in total`,
     getAnswerLabel: (i: number) => `A${i + 1}`,
   },
-  errorMsgs: {
-    required: 'Required field',
-    wrongLength: (max: number) => `Must be ${max} characters or less`,
-  },
 }

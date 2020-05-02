@@ -1,14 +1,12 @@
 import { checkPresence, checkMaxLength } from './index'
-import dict from './../dictionary'
-
-const { required, wrongLength } = dict.errorMsgs
+import dict from './dictionary'
 
 describe('validation', () => {
   //
   describe('checkPresence', () => {
     //
     it('should return required message', () => {
-      expect(checkPresence()).toEqual(required)
+      expect(checkPresence()).toEqual(dict.requiredMsg)
     })
 
     it('should return undefined', () => {
@@ -20,7 +18,7 @@ describe('validation', () => {
     //
     it('should return required message', () => {
       const max = 5
-      expect(checkMaxLength(max)('too long string')).toEqual(wrongLength(max))
+      expect(checkMaxLength(max)('too long string')).toEqual(dict.getWrongLengthMsg(max))
     })
 
     it('should return undefined', () => {

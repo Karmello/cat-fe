@@ -2,7 +2,7 @@ import React from 'react'
 import { Field } from 'redux-form'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { checkPresence, checkMaxLength } from './../../validation/index'
+import { checkPresence, checkMaxLength } from 'client/validation/index'
 import { TextFieldAtom } from './../../atoms/index'
 
 import {
@@ -11,8 +11,8 @@ import {
   QUESTION_FORM_INPUT_MAX_LENGTH,
 } from 'shared/utils/index'
 
-import dict from './../../dictionary'
 import useGlobalStyles from 'client/styles'
+import dict from './../../dictionary'
 
 type TProps = {
   currentNumOfAnswers: number
