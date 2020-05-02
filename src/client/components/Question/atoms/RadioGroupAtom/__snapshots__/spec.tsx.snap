@@ -11,81 +11,89 @@ exports[`RadioGroupAtom component should shallow render 1`] = `
     ]
   }
 >
-  <WithStyles(ForwardRef(Typography))
-    gutterBottom={true}
+  <WithStyles(ForwardRef(FormControlLabel))
+    control={
+      <WithStyles(ForwardRef(Radio))
+        color="primary"
+      />
+    }
     key="0"
-    style={
-      Object {
-        "fontStyle": "italic",
-      }
+    label={
+      <WithStyles(ForwardRef(Typography))
+        gutterBottom={true}
+        style={
+          Object {
+            "fontStyle": "italic",
+          }
+        }
+      >
+        Water
+      </WithStyles(ForwardRef(Typography))>
     }
-  >
-    <WithStyles(ForwardRef(FormControlLabel))
-      control={
-        <WithStyles(ForwardRef(Radio))
-          color="primary"
-        />
-      }
-      label="Water"
-      value="0"
-    />
-  </WithStyles(ForwardRef(Typography))>
-  <WithStyles(ForwardRef(Typography))
-    gutterBottom={true}
+    value="0"
+  />
+  <WithStyles(ForwardRef(FormControlLabel))
+    control={
+      <WithStyles(ForwardRef(Radio))
+        color="primary"
+      />
+    }
     key="1"
-    style={
-      Object {
-        "fontStyle": "italic",
-      }
+    label={
+      <WithStyles(ForwardRef(Typography))
+        gutterBottom={true}
+        style={
+          Object {
+            "fontStyle": "italic",
+          }
+        }
+      >
+        Tea
+      </WithStyles(ForwardRef(Typography))>
     }
-  >
-    <WithStyles(ForwardRef(FormControlLabel))
-      control={
-        <WithStyles(ForwardRef(Radio))
-          color="primary"
-        />
-      }
-      label="Tea"
-      value="1"
-    />
-  </WithStyles(ForwardRef(Typography))>
-  <WithStyles(ForwardRef(Typography))
-    gutterBottom={true}
+    value="1"
+  />
+  <WithStyles(ForwardRef(FormControlLabel))
+    control={
+      <WithStyles(ForwardRef(Radio))
+        color="primary"
+      />
+    }
     key="2"
-    style={
-      Object {
-        "fontStyle": "italic",
-      }
+    label={
+      <WithStyles(ForwardRef(Typography))
+        gutterBottom={true}
+        style={
+          Object {
+            "fontStyle": "italic",
+          }
+        }
+      >
+        Coffee
+      </WithStyles(ForwardRef(Typography))>
     }
-  >
-    <WithStyles(ForwardRef(FormControlLabel))
-      control={
-        <WithStyles(ForwardRef(Radio))
-          color="primary"
-        />
-      }
-      label="Coffee"
-      value="2"
-    />
-  </WithStyles(ForwardRef(Typography))>
-  <WithStyles(ForwardRef(Typography))
-    gutterBottom={true}
+    value="2"
+  />
+  <WithStyles(ForwardRef(FormControlLabel))
+    control={
+      <WithStyles(ForwardRef(Radio))
+        color="primary"
+      />
+    }
     key="3"
-    style={
-      Object {
-        "fontStyle": "italic",
-      }
+    label={
+      <WithStyles(ForwardRef(Typography))
+        gutterBottom={true}
+        style={
+          Object {
+            "fontStyle": "italic",
+          }
+        }
+      >
+        Beer
+      </WithStyles(ForwardRef(Typography))>
     }
-  >
-    <WithStyles(ForwardRef(FormControlLabel))
-      control={
-        <WithStyles(ForwardRef(Radio))
-          color="primary"
-        />
-      }
-      label="Beer"
-      value="3"
-    />
-  </WithStyles(ForwardRef(Typography))>
+    value="3"
+  />
 </ForwardRef(RadioGroup)>
 `;

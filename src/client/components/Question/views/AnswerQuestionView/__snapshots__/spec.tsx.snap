@@ -2,7 +2,7 @@
 
 exports[`AnswerQuestionView should shallow render 1`] = `
 <Layout
-  subheader="#99"
+  subheader="#99, created on 2019-08-22"
   title="Answer the question"
 >
   <div>
@@ -53,6 +53,7 @@ exports[`AnswerQuestionView should shallow render 1`] = `
             "multipleChoice": true,
           },
           "text": "What's your favourite drink ?",
+          "timestamp": 1566462725620,
         }
       }
     />
