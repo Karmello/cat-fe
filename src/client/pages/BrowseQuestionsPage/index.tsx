@@ -74,7 +74,7 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
         <div key={i}>
           {renderPagination()}
           <Box component="span" display="block" p={1} />
-          <Table data={remoteData.questions.data} onItemClick={onItemClick} />
+          <Table data={remoteData.questions.data} onItemClick={onItemClick} showNoCol={i === 1} />
           <Box component="span" display="block" p={1} />
           {renderPagination()}
         </div>
