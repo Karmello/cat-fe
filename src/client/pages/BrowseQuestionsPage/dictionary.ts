@@ -6,5 +6,6 @@ export default {
     noColLabel: 'No.',
     createdAtColLabel: 'Created at',
     questionColLabel: 'Question',
+    votesColLabel: 'Votes',
   },
 }

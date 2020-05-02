@@ -23,6 +23,7 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
 
   const [currentTabNum, setCurrentTabNum] = useState(1)
   const [currentTablePageNum, setCurrentTablePageNum] = useState(1)
+  const [hiddenColumns, setHiddenColumns] = useState([0, 3])
 
   useEffect(() => {
     dispatch(storeFreshQuestionData(null))
@@ -32,9 +33,15 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
   const onTabChange = (event: ChangeEvent<{}>, index: number) => {
     setCurrentTabNum(index + 1)
     if (index === 0) {
-      readQuestionsRequest().then(() => dispatch(toggleLoading(false)))
+      readQuestionsRequest().then(() => {
+        dispatch(toggleLoading(false))
+        setHiddenColumns([0, 3])
+      })
     } else if (index === 1) {
-      readTopQuestionsRequest().then(() => dispatch(toggleLoading(false)))
+      readTopQuestionsRequest().then(() => {
+        dispatch(toggleLoading(false))
+        setHiddenColumns([1])
+      })
     }
   }
 
@@ -74,7 +81,11 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
         <div key={i}>
           {renderPagination()}
           <Box component="span" display="block" p={1} />
-          <Table data={remoteData.questions.data} onItemClick={onItemClick} showNoCol={i === 1} />
+          <Table
+            data={remoteData.questions.data}
+            onItemClick={onItemClick}
+            hiddenColumns={hiddenColumns}
+          />
           <Box component="span" display="block" p={1} />
           {renderPagination()}
         </div>
