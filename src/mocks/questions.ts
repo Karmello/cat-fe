@@ -22,10 +22,8 @@ export const dbQuestionMock = {
     { text: 'Coffee', votesInfo: { length: 50, didVote: true }, votes: [] },
     { text: 'Beer', votesInfo: { length: 37, didVote: true }, votes: [] },
   ],
+  answeredTimes: 300,
   options: {
     multipleChoice: true,
-  },
-  meta: {
-    totalVotes: 386,
   },
 }

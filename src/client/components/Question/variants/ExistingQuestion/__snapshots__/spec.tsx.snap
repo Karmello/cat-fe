@@ -8,6 +8,7 @@ exports[`ExistingQuestion variant should shallow render 1`] = `
     inputData={
       Object {
         "_id": "123412341234123412341234",
+        "answeredTimes": 300,
         "answers": Array [
           Object {
             "text": "Water",
@@ -48,7 +49,6 @@ exports[`ExistingQuestion variant should shallow render 1`] = `
         },
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
-        "totalVotes": 191,
       }
     }
   />

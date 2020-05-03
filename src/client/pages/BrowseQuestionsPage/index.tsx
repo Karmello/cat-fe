@@ -15,9 +15,10 @@ import dict from './dictionary'
 type TProps = {
   remoteData: TRemoteData
   isLoading: boolean
+  appModalQuestionId: string
 }
 
-const BrowseQuestionsPage = ({ remoteData, isLoading }: TProps) => {
+const BrowseQuestionsPage = ({ remoteData, isLoading, appModalQuestionId }: TProps) => {
   //
   const globalClasses = useGlobalStyles()
   const dispatch = useDispatch()
@@ -32,7 +33,6 @@ const BrowseQuestionsPage = ({ remoteData, isLoading }: TProps) => {
   }, [dispatch])
 
   const onTabChange = (event: ChangeEvent<{}>, index: number) => {
-    //dispatch(resetQuestionsData())
     setCurrentTabNum(index + 1)
     if (index === 0) {
       setCurrentTablePageNum(1)
@@ -47,7 +47,6 @@ const BrowseQuestionsPage = ({ remoteData, isLoading }: TProps) => {
   }
 
   const onPageChange = (pageNo: number) => {
-    //dispatch(resetQuestionsData())
     setCurrentTablePageNum(pageNo)
     if (currentTabNum === 1) {
       readQuestionsRequest(pageNo).then(() => dispatch(toggleLoading(false)))
@@ -73,8 +72,6 @@ const BrowseQuestionsPage = ({ remoteData, isLoading }: TProps) => {
     )
   }
 
-  //if (remoteData.questions.data.length === 0) return null
-
   const numOfPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
 
   return (
@@ -82,7 +79,7 @@ const BrowseQuestionsPage = ({ remoteData, isLoading }: TProps) => {
       {Object.keys(dict.tabs).map((key, i) => (
         <div key={i}>
           {currentTabNum === 1 && renderPagination()}
-          {!isLoading && (
+          {(!isLoading || appModalQuestionId) && (
             <>
               <Box component="span" display="block" p={1} />
               <Table data={remoteData.questions.data} onItemClick={onItemClick} />
@@ -99,4 +96,5 @@ const BrowseQuestionsPage = ({ remoteData, isLoading }: TProps) => {
 export default connect((store: TStore) => ({
   remoteData: store.remoteData,
   isLoading: store.app.isLoading,
+  appModalQuestionId: store.app.appModalQuestionId,
 }))(BrowseQuestionsPage)

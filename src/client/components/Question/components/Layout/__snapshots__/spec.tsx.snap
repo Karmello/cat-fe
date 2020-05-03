@@ -8,14 +8,7 @@ exports[`Layout component should shallow render 1`] = `
     elevation={0}
   >
     <WithStyles(ForwardRef(CardHeader))
-      avatar={
-        <WithStyles(ForwardRef(Avatar))
-          aria-label="recipe"
-          className="makeStyles-avatar-2"
-        >
-          Q
-        </WithStyles(ForwardRef(Avatar))>
-      }
+      avatar={<QuestionAvatar />}
       subheader="subheader"
       title={
         <div
