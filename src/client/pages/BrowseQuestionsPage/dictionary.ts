@@ -1,11 +1,19 @@
 import { NUM_OF_TOP_QUESTIONS } from 'shared/utils/index'
+import { humanizeDateTime } from 'client/helpers'
 
 export default {
-  tabs: ['All', `Top ${NUM_OF_TOP_QUESTIONS}`],
+  tabs: {
+    all: 'All',
+    top: `Top ${NUM_OF_TOP_QUESTIONS}`,
+  },
   table: {
-    noColLabel: 'No.',
-    createdAtColLabel: 'Created at',
-    questionColLabel: 'Question',
-    votesColLabel: 'Votes',
+    columns: {
+      no: 'No.',
+      content: 'Question',
+    },
+    content: {
+      getCreationDateInfo: (timestamp: number) => `Created ${humanizeDateTime(timestamp)}`,
+      getNumOfVotesInfo: (votes: number) => `Votes: ${votes}`,
+    },
   },
 }

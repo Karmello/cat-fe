@@ -9,16 +9,15 @@ import { setAppModalQuestionId } from 'client/store/actions'
 import { TStore } from 'utils/index'
 import { IQuestion } from 'shared/utils/index'
 
-const Transition = React.forwardRef(function Transition(
-  props: TransitionProps & { children?: React.ReactElement },
-  ref: React.Ref<unknown>
-) {
-  return <Slide direction="left" style={{ position: 'fixed', right: 0 }} ref={ref} {...props} />
-})
+const Transition = React.forwardRef(
+  (props: TransitionProps & { children?: React.ReactElement }, ref: React.Ref<unknown>) => {
+    return <Slide direction="left" style={{ position: 'fixed', right: 0 }} ref={ref} {...props} />
+  }
+)
 
 type TProps = {
   appModalQuestionId: string
-  questions: { data: Array<IQuestion> }
+  questions: { data: IQuestion[] }
   freshQuestion: IQuestion
 }
 
