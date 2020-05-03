@@ -3,7 +3,7 @@ import { connect, useDispatch } from 'react-redux'
 import { Box } from '@material-ui/core'
 
 import { setAppModalQuestionId, toggleLoading, resetQuestionsData } from 'client/store/actions'
-import { readQuestionsRequest, readTopQuestionsRequest } from 'client/http'
+import { readQuestionsRequest, readTopQuestionsRequest, readOwnQuestionsRequest } from 'client/http'
 import { TStore, TRemoteData, TABLE_PAGINATION_MIN_PAGES } from 'utils/index'
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
 import useGlobalStyles from 'client/styles'
@@ -36,13 +36,11 @@ const BrowseQuestionsPage = ({ remoteData, isLoading, appModalQuestionId }: TPro
     setCurrentTabNum(index + 1)
     if (index === 0) {
       setCurrentTablePageNum(1)
-      readQuestionsRequest(1).then(() => {
-        dispatch(toggleLoading(false))
-      })
+      readQuestionsRequest(1).then(() => dispatch(toggleLoading(false)))
     } else if (index === 1) {
-      readTopQuestionsRequest().then(() => {
-        dispatch(toggleLoading(false))
-      })
+      readTopQuestionsRequest().then(() => dispatch(toggleLoading(false)))
+    } else if (index === 2) {
+      readOwnQuestionsRequest().then(() => dispatch(toggleLoading(false)))
     }
   }
 
@@ -52,6 +50,8 @@ const BrowseQuestionsPage = ({ remoteData, isLoading, appModalQuestionId }: TPro
       readQuestionsRequest(pageNo).then(() => dispatch(toggleLoading(false)))
     } else if (currentTabNum === 2) {
       readTopQuestionsRequest().then(() => dispatch(toggleLoading(false)))
+    } else if (currentTabNum === 3) {
+      readOwnQuestionsRequest().then(() => dispatch(toggleLoading(false)))
     }
   }
 

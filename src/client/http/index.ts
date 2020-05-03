@@ -22,5 +22,6 @@ export default instance
 export { default as createQuestionRequest } from './requests/createQuestion'
 export { default as readQuestionsRequest } from './requests/readQuestions'
 export { default as readTopQuestionsRequest } from './requests/readTopQuestions'
+export { default as readOwnQuestionsRequest } from './requests/readOwnQuestions'
 export { default as readQuestionRequest } from './requests/readQuestion'
 export { default as updateQuestionRequest } from './requests/updateQuestion'
