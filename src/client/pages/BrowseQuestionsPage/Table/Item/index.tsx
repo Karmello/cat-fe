@@ -14,7 +14,9 @@ type TProps = {
 const Item = ({ index, data, onClick }: TProps) => (
   <TableRow>
     <TableCell>
-      <QuestionAvatar no={index + 1} />
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
+        <QuestionAvatar no={index + 1} />
+      </div>
     </TableCell>
     <TableCell>
       <Link
@@ -30,15 +32,17 @@ const Item = ({ index, data, onClick }: TProps) => (
           </Typography>
         </div>
         <div>
-          <Typography variant="subtitle2">#{data.no}</Typography>
+          <Typography color="textSecondary" variant="subtitle2">
+            #{data.no}
+          </Typography>
         </div>
         <div>
-          <Typography variant="subtitle2">
+          <Typography color="textSecondary" variant="subtitle2">
             {dict.table.content.getCreationDateInfo(data.timestamp)}
           </Typography>
         </div>
         <div>
-          <Typography variant="subtitle2">
+          <Typography color="textSecondary" variant="subtitle2">
             {dict.table.content.getNumOfVotesInfo(data.answeredTimes)}
           </Typography>
         </div>
