@@ -1,6 +1,7 @@
-import { QUESTION_FORM_INPUT_MAX_LENGTH, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
+import { QUESTION_FORM_INPUT_MAX_LENGTH, MAX_NUM_OF_ANSWERS, IQuestion } from 'shared/utils/index'
+import { timestampToDate } from 'client/helpers'
 
-export default {
+const dict = {
   header: {
     avatar: 'Q',
     title: {
@@ -11,7 +12,8 @@ export default {
     subheader: {
       desing: `You can add up to ${MAX_NUM_OF_ANSWERS} answers. Each field can have up to ${QUESTION_FORM_INPUT_MAX_LENGTH} characters.`,
       preview: 'Preview',
-      existing: (no: number) => `#${no}`,
+      existing: (inputData: IQuestion) =>
+        `#${inputData.no}, created on ${timestampToDate(inputData.timestamp)}`,
     },
   },
   question: {
@@ -41,8 +43,6 @@ export default {
     getTotalVotesText: (total: number) => `vote${total > 1 ? 's' : ''} in total`,
     getAnswerLabel: (i: number) => `A${i + 1}`,
   },
-  errorMsgs: {
-    required: 'Required field',
-    wrongLength: (max: number) => `Must be ${max} characters or less`,
-  },
 }
+
+export default dict

@@ -7,14 +7,17 @@ export default ({ input, ...custom }: TAtomProps) => {
   return (
     <RadioGroup {...input} {...custom}>
       {Array.from({ length: keys.length }, (v, i) => i).map(i => (
-        <Typography key={i} style={{ fontStyle: 'italic' }} gutterBottom>
-          <FormControlLabel
-            value={String(i)}
-            control={<Radio color="primary" />}
-            label={custom.items[keys[i]]}
-            disabled={custom.disabled}
-          />
-        </Typography>
+        <FormControlLabel
+          key={i}
+          value={String(i)}
+          control={<Radio color="primary" />}
+          label={
+            <Typography style={{ fontStyle: 'italic' }} gutterBottom>
+              {custom.items[keys[i]]}
+            </Typography>
+          }
+          disabled={custom.disabled}
+        />
       ))}
     </RadioGroup>
   )

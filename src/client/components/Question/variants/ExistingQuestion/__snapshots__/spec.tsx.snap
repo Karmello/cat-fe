@@ -47,6 +47,8 @@ exports[`ExistingQuestion variant should shallow render 1`] = `
           "multipleChoice": true,
         },
         "text": "What's your favourite drink ?",
+        "timestamp": 1566462725620,
+        "totalVotes": 191,
       }
     }
   />

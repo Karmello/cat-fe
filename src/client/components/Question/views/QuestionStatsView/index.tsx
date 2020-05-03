@@ -34,7 +34,7 @@ const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) 
   return (
     <Layout
       title={dict.header.title.answered}
-      subheader={dict.header.subheader.existing(inputData.no)}
+      subheader={dict.header.subheader.existing(inputData)}
       closeAppModal={closeAppModal}
     >
       <div>

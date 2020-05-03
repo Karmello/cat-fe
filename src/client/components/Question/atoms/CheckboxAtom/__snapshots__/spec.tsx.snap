@@ -1,21 +1,22 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`CheckboxAtom component should shallow render 1`] = `
-<WithStyles(ForwardRef(Typography))
-  gutterBottom={true}
-  style={
-    Object {
-      "fontStyle": "italic",
-    }
+<WithStyles(ForwardRef(FormControlLabel))
+  control={
+    <WithStyles(ForwardRef(Checkbox))
+      color="primary"
+    />
   }
->
-  <WithStyles(ForwardRef(FormControlLabel))
-    control={
-      <WithStyles(ForwardRef(Checkbox))
-        color="primary"
-      />
-    }
-    value=""
-  />
-</WithStyles(ForwardRef(Typography))>
+  label={
+    <WithStyles(ForwardRef(Typography))
+      gutterBottom={true}
+      style={
+        Object {
+          "fontStyle": "italic",
+        }
+      }
+    />
+  }
+  value=""
+/>
 `;

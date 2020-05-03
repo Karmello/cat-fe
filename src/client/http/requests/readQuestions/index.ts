@@ -6,7 +6,7 @@ import { getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
 import { storeQuestionsData } from 'client/store/actions'
 
-export default async (pageNo?: number): Promise<any> => {
+export default async (pageNo: number): Promise<any> => {
   //
   const { dispatch } = getStore()
 

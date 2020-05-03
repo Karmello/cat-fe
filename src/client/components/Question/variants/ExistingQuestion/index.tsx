@@ -22,10 +22,9 @@ type TStateProps = {
 export const ExistingQuestion = ({ isLoading, inputData, formValues }: TProps & TStateProps) => {
   //
   const dispatch = useDispatch()
+  const [zoomIn, setZoomIn] = useState(false)
 
   const didVote = inputData.answers.some(answer => answer.votesInfo.didVote)
-
-  const [zoomIn, setZoomIn] = useState(false)
 
   const onAnswerButtonClick = () =>
     updateQuestionRequest(inputData, formValues).then(res => {
