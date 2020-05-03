@@ -1,7 +1,7 @@
 import { QUESTION_FORM_INPUT_MAX_LENGTH, MAX_NUM_OF_ANSWERS, IQuestion } from 'shared/utils/index'
 import { timestampToDate } from 'client/helpers'
 
-export default {
+const dict = {
   header: {
     avatar: 'Q',
     title: {
@@ -44,3 +44,5 @@ export default {
     getAnswerLabel: (i: number) => `A${i + 1}`,
   },
 }
+
+export default dict
