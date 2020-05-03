@@ -1,9 +1,8 @@
 import { QUESTION_FORM_INPUT_MAX_LENGTH, MAX_NUM_OF_ANSWERS, IQuestion } from 'shared/utils/index'
-import { timestampToDateTime } from 'client/helpers'
+import { timestampToDate } from 'client/helpers'
 
 const dict = {
   header: {
-    avatar: 'Q',
     title: {
       new: 'Create new question',
       existing: 'Answer the question',
@@ -13,7 +12,7 @@ const dict = {
       desing: `You can add up to ${MAX_NUM_OF_ANSWERS} answers. Each field can have up to ${QUESTION_FORM_INPUT_MAX_LENGTH} characters.`,
       preview: 'Preview',
       existing: (inputData: IQuestion) =>
-        `#${inputData.no}, created on ${timestampToDateTime(inputData.timestamp)}`,
+        `#${inputData.no}, created on ${timestampToDate(inputData.timestamp)}`,
     },
   },
   question: {

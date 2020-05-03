@@ -1,5 +1,4 @@
 import { makeStyles, Theme } from '@material-ui/core/styles'
-import { LIGHT_GREEN } from 'utils/index'
 
 const useStyles = makeStyles((theme: Theme) => ({
   root: {
@@ -9,9 +8,6 @@ const useStyles = makeStyles((theme: Theme) => ({
       margin: theme.spacing(1),
       width: theme.spacing(75),
     },
-  },
-  avatar: {
-    backgroundColor: LIGHT_GREEN,
   },
 }))
 

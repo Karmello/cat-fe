@@ -7,15 +7,14 @@ import {
   CardHeader,
   CardContent,
   CardActions,
-  Avatar,
   Box,
   Divider,
   IconButton,
   Typography,
 } from '@material-ui/core'
 
+import { QuestionAvatar } from 'client/components'
 import useStyles from './../../styles'
-import dict from './../../dictionary'
 
 type TProps = {
   children: ReactNode
@@ -35,11 +34,7 @@ const Layout = ({ children, title, subheader, closeAppModal }: TProps) => {
     <div className={classes.root}>
       <Card elevation={0}>
         <CardHeader
-          avatar={
-            <Avatar aria-label="recipe" className={classes.avatar}>
-              {dict.header.avatar}
-            </Avatar>
-          }
+          avatar={<QuestionAvatar />}
           title={
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <div style={{ flex: 1 }}>

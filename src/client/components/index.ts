@@ -5,3 +5,4 @@ export { default as AppLoader } from './AppLoader'
 export { default as AppModal } from './AppModal'
 
 export { default as Question } from './Question'
+export { default as QuestionAvatar } from './QuestionAvatar'

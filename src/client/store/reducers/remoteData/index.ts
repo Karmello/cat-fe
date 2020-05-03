@@ -35,6 +35,7 @@ export default (state: TRemoteData = initialState, action: TAction) => {
     case ResetQuestionsData:
       return {
         ...state,
+        freshQuestion: null,
         questions: {
           count: 0,
           data: [],

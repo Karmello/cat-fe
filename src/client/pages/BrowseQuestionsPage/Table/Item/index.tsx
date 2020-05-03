@@ -2,6 +2,7 @@ import React from 'react'
 import { TableCell, TableRow, Link, Typography } from '@material-ui/core'
 
 import { IQuestion } from 'shared/utils/index'
+import { QuestionAvatar } from 'client/components'
 import dict from './../../dictionary'
 
 type TProps = {
@@ -12,24 +13,36 @@ type TProps = {
 
 const Item = ({ index, data, onClick }: TProps) => (
   <TableRow>
-    <TableCell>{index + 1}</TableCell>
     <TableCell>
-      <Link component="button" onClick={onClick(data._id)} style={{ textAlign: 'left' }}>
-        <b>{data.text}</b>
+      <QuestionAvatar no={index + 1} />
+    </TableCell>
+    <TableCell>
+      <Link
+        underline="none"
+        onClick={onClick(data._id)}
+        style={{ textAlign: 'left', cursor: 'pointer' }}
+      >
+        <div>
+          <Typography>
+            <b>
+              <i>{data.text}</i>
+            </b>
+          </Typography>
+        </div>
+        <div>
+          <Typography variant="subtitle2">#{data.no}</Typography>
+        </div>
+        <div>
+          <Typography variant="subtitle2">
+            {dict.table.content.getCreationDateInfo(data.timestamp)}
+          </Typography>
+        </div>
+        <div>
+          <Typography variant="subtitle2">
+            {dict.table.content.getNumOfVotesInfo(data.answeredTimes)}
+          </Typography>
+        </div>
       </Link>
-      <div>
-        <Typography variant="caption">#{data.no}</Typography>
-      </div>
-      <div>
-        <Typography variant="caption">
-          {dict.table.content.getCreationDateInfo(data.timestamp)}
-        </Typography>
-      </div>
-      <div>
-        <Typography variant="caption">
-          {dict.table.content.getNumOfVotesInfo(data.meta.totalVotes)}
-        </Typography>
-      </div>
     </TableCell>
   </TableRow>
 )

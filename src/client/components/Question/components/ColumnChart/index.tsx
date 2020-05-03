@@ -5,6 +5,7 @@ import { fade } from '@material-ui/core/styles/colorManipulator'
 
 import { IQuestion } from 'shared/utils/index'
 import { BLACK, DARK_BROWN } from 'utils/index'
+import { getTotalVotes } from 'client/helpers'
 import { transformData, getColumnsLabels } from './helpers'
 import dict from './../../dictionary'
 
@@ -14,16 +15,17 @@ type TProps = {
 
 const ColumnChart = ({ inputData }: TProps) => {
   //
-  const transformedData = transformData(inputData, inputData.meta.totalVotes)
+  const totalVotes = getTotalVotes(inputData)
+  const transformedData = transformData(inputData, totalVotes)
   const columnLabels = getColumnsLabels(transformedData)
 
   const getColumnColor = ({ index }: any) =>
-    fade(DARK_BROWN, Number(transformedData[index].y) / inputData.meta.totalVotes)
+    fade(DARK_BROWN, Number(transformedData[index].y) / totalVotes)
 
   return (
     <>
       <Typography>
-        <b>{inputData.meta.totalVotes}</b> {dict.stats.getTotalVotesText(inputData.meta.totalVotes)}
+        <b>{totalVotes}</b> {dict.stats.getTotalVotesText(totalVotes)}
       </Typography>
       <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }}>
         <VictoryBar

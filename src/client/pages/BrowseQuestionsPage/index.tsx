@@ -2,7 +2,7 @@ import React, { useState, useEffect, ChangeEvent } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { Box } from '@material-ui/core'
 
-import { storeFreshQuestionData, setAppModalQuestionId, toggleLoading } from 'client/store/actions'
+import { setAppModalQuestionId, toggleLoading, resetQuestionsData } from 'client/store/actions'
 import { readQuestionsRequest, readTopQuestionsRequest } from 'client/http'
 import { TStore, TRemoteData, TABLE_PAGINATION_MIN_PAGES } from 'utils/index'
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
@@ -14,9 +14,10 @@ import dict from './dictionary'
 
 type TProps = {
   remoteData: TRemoteData
+  isLoading: boolean
 }
 
-const BrowseQuestionsPage = ({ remoteData }: TProps) => {
+const BrowseQuestionsPage = ({ remoteData, isLoading }: TProps) => {
   //
   const globalClasses = useGlobalStyles()
   const dispatch = useDispatch()
@@ -25,13 +26,16 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
   const [currentTablePageNum, setCurrentTablePageNum] = useState(1)
 
   useEffect(() => {
-    dispatch(storeFreshQuestionData(null))
+    dispatch(resetQuestionsData())
     readQuestionsRequest(1).then(() => dispatch(toggleLoading(false)))
+    return () => dispatch(resetQuestionsData())
   }, [dispatch])
 
   const onTabChange = (event: ChangeEvent<{}>, index: number) => {
+    //dispatch(resetQuestionsData())
     setCurrentTabNum(index + 1)
     if (index === 0) {
+      setCurrentTablePageNum(1)
       readQuestionsRequest(1).then(() => {
         dispatch(toggleLoading(false))
       })
@@ -43,6 +47,7 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
   }
 
   const onPageChange = (pageNo: number) => {
+    //dispatch(resetQuestionsData())
     setCurrentTablePageNum(pageNo)
     if (currentTabNum === 1) {
       readQuestionsRequest(pageNo).then(() => dispatch(toggleLoading(false)))
@@ -68,7 +73,7 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
     )
   }
 
-  if (remoteData.questions.data.length === 0) return null
+  //if (remoteData.questions.data.length === 0) return null
 
   const numOfPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
 
@@ -76,11 +81,15 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
     <Tabs currentTabNum={currentTabNum} onChange={onTabChange}>
       {Object.keys(dict.tabs).map((key, i) => (
         <div key={i}>
-          {renderPagination()}
-          <Box component="span" display="block" p={1} />
-          <Table data={remoteData.questions.data} onItemClick={onItemClick} />
-          <Box component="span" display="block" p={1} />
-          {renderPagination()}
+          {currentTabNum === 1 && renderPagination()}
+          {!isLoading && (
+            <>
+              <Box component="span" display="block" p={1} />
+              <Table data={remoteData.questions.data} onItemClick={onItemClick} />
+              <Box component="span" display="block" p={1} />
+              {renderPagination()}
+            </>
+          )}
         </div>
       ))}
     </Tabs>
@@ -89,4 +98,5 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
 
 export default connect((store: TStore) => ({
   remoteData: store.remoteData,
+  isLoading: store.app.isLoading,
 }))(BrowseQuestionsPage)
