@@ -27,7 +27,7 @@ const Item = ({ index, data, onClick }: TProps) => (
       </div>
       <div>
         <Typography variant="caption">
-          {dict.table.content.getNumOfVotesInfo(data.totalVotes)}
+          {dict.table.content.getNumOfVotesInfo(data.meta.totalVotes)}
         </Typography>
       </div>
     </TableCell>

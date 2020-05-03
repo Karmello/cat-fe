@@ -14,16 +14,16 @@ type TProps = {
 
 const ColumnChart = ({ inputData }: TProps) => {
   //
-  const transformedData = transformData(inputData, inputData.totalVotes)
+  const transformedData = transformData(inputData, inputData.meta.totalVotes)
   const columnLabels = getColumnsLabels(transformedData)
 
   const getColumnColor = ({ index }: any) =>
-    fade(DARK_BROWN, Number(transformedData[index].y) / inputData.totalVotes)
+    fade(DARK_BROWN, Number(transformedData[index].y) / inputData.meta.totalVotes)
 
   return (
     <>
       <Typography>
-        <b>{inputData.totalVotes}</b> {dict.stats.getTotalVotesText(inputData.totalVotes)}
+        <b>{inputData.meta.totalVotes}</b> {dict.stats.getTotalVotesText(inputData.meta.totalVotes)}
       </Typography>
       <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }}>
         <VictoryBar
