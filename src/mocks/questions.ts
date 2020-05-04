@@ -13,6 +13,7 @@ export const newQuestionMock = {
 
 export const dbQuestionMock = {
   _id: '123412341234123412341234',
+  userId: '123412341234123412341234',
   no: 99,
   timestamp: 1566462725620,
   text: "What's your favourite drink ?",
