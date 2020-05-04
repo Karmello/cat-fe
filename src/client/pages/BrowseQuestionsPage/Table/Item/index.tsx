@@ -1,5 +1,5 @@
 import React from 'react'
-import { TableCell, TableRow, Link, Typography } from '@material-ui/core'
+import { TableCell, TableRow, Link, Typography, Avatar } from '@material-ui/core'
 
 import { IQuestion } from 'shared/utils/index'
 import dict from './../../dictionary'
@@ -12,6 +12,9 @@ type TProps = {
 
 const Item = ({ index, data, onClick }: TProps) => (
   <TableRow>
+    <TableCell align="center">
+      <Avatar />
+    </TableCell>
     <TableCell>
       <Link
         underline="none"

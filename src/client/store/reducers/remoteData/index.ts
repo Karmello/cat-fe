@@ -1,6 +1,7 @@
 import { TAction, ActionName, TRemoteData } from 'utils/index'
 
 const {
+  StoreUser,
   StoreFreshQuestionData,
   StoreQuestionsData,
   ResetQuestionsData,
@@ -19,6 +20,12 @@ export default (state: TRemoteData = initialState, action: TAction) => {
   const { payload } = action
 
   switch (action.type) {
+    //
+    case StoreUser:
+      return {
+        ...state,
+        user: payload,
+      }
     //
     case StoreFreshQuestionData:
       return {

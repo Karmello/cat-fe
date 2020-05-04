@@ -5,14 +5,19 @@ import { Backdrop, CircularProgress } from '@material-ui/core'
 import { TStore, BACKDROP_TRANSITION_DURATION } from 'utils/index'
 import useStyles from './styles'
 
-const AppLoader = ({ isLoading }) => {
+type TProps = {
+  isLoading: boolean
+  appModalQuestionId: string
+}
+
+const AppLoader = ({ isLoading, appModalQuestionId }: TProps) => {
   //
   const classes = useStyles()
 
   return (
     <Backdrop
       className={classes.root}
-      open={isLoading}
+      open={isLoading && !appModalQuestionId}
       transitionDuration={BACKDROP_TRANSITION_DURATION}
       invisible
     >
@@ -23,4 +28,5 @@ const AppLoader = ({ isLoading }) => {
 
 export default connect((store: TStore) => ({
   isLoading: store.app.isLoading,
+  appModalQuestionId: store.app.appModalQuestionId,
 }))(AppLoader)
