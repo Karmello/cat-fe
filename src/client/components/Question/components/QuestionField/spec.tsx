@@ -4,7 +4,7 @@ import { shallow } from 'enzyme'
 import QuestionField from './index'
 import { dbQuestionMock } from 'mocks/questions'
 
-xdescribe('QuestionField component', () => {
+describe('QuestionField component', () => {
   //
   it('should shallow render when not editable', () => {
     const wrapper = shallow(<QuestionField text={dbQuestionMock.text} />)
