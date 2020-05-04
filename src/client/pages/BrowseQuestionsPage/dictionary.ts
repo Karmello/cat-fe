@@ -15,7 +15,7 @@ export default {
     },
     content: {
       getCreationDateInfo: (timestamp: number) => `Created ${humanizeDateTime(timestamp)}`,
-      getNumOfVotesInfo: (votes: number) => `Votes: ${votes}`,
+      getAnsweredTimesInfo: (votes: number) => `Answered ${votes} time${votes !== 1 ? 's' : ''}`,
     },
   },
 }
