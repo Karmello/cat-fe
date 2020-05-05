@@ -2,8 +2,14 @@ import React, { useState, useEffect, ChangeEvent } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { Box } from '@material-ui/core'
 
+import {
+  readQuestionsRequest,
+  readTopQuestionsRequest,
+  readOwnQuestionsRequest,
+  readOwnAnsweredQuestionsRequest,
+} from 'client/http'
+
 import { setAppModalQuestionId, toggleLoading, resetQuestionsData } from 'client/store/actions'
-import { readQuestionsRequest, readTopQuestionsRequest, readOwnQuestionsRequest } from 'client/http'
 import { TStore, TRemoteData, TABLE_PAGINATION_MIN_PAGES } from 'utils/index'
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
 import useGlobalStyles from 'client/styles'
@@ -41,6 +47,8 @@ const BrowseQuestionsPage = ({ remoteData, isLoading, appModalQuestionId }: TPro
       readTopQuestionsRequest().then(() => dispatch(toggleLoading(false)))
     } else if (index === 2) {
       readOwnQuestionsRequest().then(() => dispatch(toggleLoading(false)))
+    } else if (index === 3) {
+      readOwnAnsweredQuestionsRequest(1).then(() => dispatch(toggleLoading(false)))
     }
   }
 
@@ -78,7 +86,7 @@ const BrowseQuestionsPage = ({ remoteData, isLoading, appModalQuestionId }: TPro
     <Tabs currentTabNum={currentTabNum} onChange={onTabChange}>
       {Object.keys(dict.tabs).map((key, i) => (
         <div key={i}>
-          {currentTabNum === 1 && renderPagination()}
+          {[1, 4].includes(currentTabNum) && renderPagination()}
           {(!isLoading || appModalQuestionId) && (
             <>
               <Box component="span" display="block" p={1} />
