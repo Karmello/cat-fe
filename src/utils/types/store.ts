@@ -10,7 +10,7 @@ export type TRemoteData = {
   freshQuestion?: IQuestion
   questions: {
     count: number
-    data: Array<IQuestion>
+    data: IQuestion[]
   }
 }
 

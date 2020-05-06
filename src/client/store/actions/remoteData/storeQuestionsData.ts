@@ -3,7 +3,7 @@ import { ActionName } from 'utils/index'
 
 type TRes = {
   count: number
-  data: Array<IQuestion>
+  data: IQuestion[]
 }
 
 export default (res: TRes) => ({

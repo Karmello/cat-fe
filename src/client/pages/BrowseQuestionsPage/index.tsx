@@ -2,8 +2,14 @@ import React, { useState, useEffect, ChangeEvent } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { Box } from '@material-ui/core'
 
-import { storeFreshQuestionData, setAppModalQuestionId, toggleLoading } from 'client/store/actions'
-import { readQuestionsRequest, readTopQuestionsRequest } from 'client/http'
+import {
+  readQuestionsRequest,
+  readTopQuestionsRequest,
+  readOwnQuestionsRequest,
+  readOwnAnsweredQuestionsRequest,
+} from 'client/http'
+
+import { setAppModalQuestionId, toggleLoading, resetQuestionsData } from 'client/store/actions'
 import { TStore, TRemoteData, TABLE_PAGINATION_MIN_PAGES } from 'utils/index'
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
 import useGlobalStyles from 'client/styles'
@@ -14,49 +20,55 @@ import dict from './dictionary'
 
 type TProps = {
   remoteData: TRemoteData
+  isLoading: boolean
+  appModalQuestionId: string
 }
 
-const BrowseQuestionsPage = ({ remoteData }: TProps) => {
+const requestMethods = [
+  readQuestionsRequest,
+  readTopQuestionsRequest,
+  readOwnQuestionsRequest,
+  readOwnAnsweredQuestionsRequest,
+]
+
+let numOfPages = 0
+
+const onRequestDone = (dispatch, setShowTopPagination, res) => {
+  numOfPages = Math.ceil(res.data.count / READ_QUESTIONS_MAX)
+  if (numOfPages > 1) setShowTopPagination(true)
+  dispatch(toggleLoading(false))
+}
+
+const BrowseQuestionsPage = ({ remoteData, isLoading, appModalQuestionId }: TProps) => {
   //
   const globalClasses = useGlobalStyles()
   const dispatch = useDispatch()
 
   const [currentTabNum, setCurrentTabNum] = useState(1)
   const [currentTablePageNum, setCurrentTablePageNum] = useState(1)
-  const [hiddenColumns, setHiddenColumns] = useState([0, 3])
+  const [showTopPagination, setShowTopPagination] = useState(false)
 
   useEffect(() => {
-    dispatch(storeFreshQuestionData(null))
-    readQuestionsRequest(1).then(() => dispatch(toggleLoading(false)))
+    dispatch(resetQuestionsData())
+    requestMethods[0](1).then(res => onRequestDone(dispatch, setShowTopPagination, res))
+    return () => dispatch(resetQuestionsData())
   }, [dispatch])
 
-  const onTabChange = (event: ChangeEvent<{}>, index: number) => {
-    setCurrentTabNum(index + 1)
-    if (index === 0) {
-      readQuestionsRequest(1).then(() => {
-        dispatch(toggleLoading(false))
-        setHiddenColumns([0, 3])
-      })
-    } else if (index === 1) {
-      readTopQuestionsRequest().then(() => {
-        dispatch(toggleLoading(false))
-        setHiddenColumns([1])
-      })
-    }
+  const onTabChange = (event: ChangeEvent<{}>, tabIndex: number) => {
+    setShowTopPagination(false)
+    setCurrentTabNum(tabIndex + 1)
+    setCurrentTablePageNum(1)
+    requestMethods[tabIndex](1).then(res => onRequestDone(dispatch, setShowTopPagination, res))
   }
 
   const onPageChange = (pageNo: number) => {
     setCurrentTablePageNum(pageNo)
-    if (currentTabNum === 1) {
-      readQuestionsRequest(pageNo).then(() => dispatch(toggleLoading(false)))
-    } else if (currentTabNum === 2) {
-      readTopQuestionsRequest().then(() => dispatch(toggleLoading(false)))
-    }
+    requestMethods[currentTabNum - 1](pageNo).then(res =>
+      onRequestDone(dispatch, setShowTopPagination, res)
+    )
   }
 
-  const onItemClick = (_id: string) => () => {
-    dispatch(setAppModalQuestionId(_id))
-  }
+  const onItemClick = (index: number, _id: string) => dispatch(setAppModalQuestionId(_id))
 
   const renderPagination = () => {
     if (numOfPages < TABLE_PAGINATION_MIN_PAGES) return null
@@ -71,23 +83,19 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
     )
   }
 
-  if (remoteData.questions.data.length === 0) return null
-
-  const numOfPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
-
   return (
     <Tabs currentTabNum={currentTabNum} onChange={onTabChange}>
-      {dict.tabs.map((label, i) => (
+      {Object.keys(dict.tabs).map((key, i) => (
         <div key={i}>
-          {renderPagination()}
-          <Box component="span" display="block" p={1} />
-          <Table
-            data={remoteData.questions.data}
-            onItemClick={onItemClick}
-            hiddenColumns={hiddenColumns}
-          />
-          <Box component="span" display="block" p={1} />
-          {renderPagination()}
+          {showTopPagination && renderPagination()}
+          {(!isLoading || appModalQuestionId) && (
+            <>
+              <Box component="span" display="block" p={1} />
+              <Table data={remoteData.questions.data} onItemClick={onItemClick} />
+              <Box component="span" display="block" p={1} />
+              {renderPagination()}
+            </>
+          )}
         </div>
       ))}
     </Tabs>
@@ -96,4 +104,6 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
 
 export default connect((store: TStore) => ({
   remoteData: store.remoteData,
+  isLoading: store.app.isLoading,
+  appModalQuestionId: store.app.appModalQuestionId,
 }))(BrowseQuestionsPage)

@@ -13,6 +13,7 @@ export const newQuestionMock = {
 
 export const dbQuestionMock = {
   _id: '123412341234123412341234',
+  userId: '123412341234123412341234',
   no: 99,
   timestamp: 1566462725620,
   text: "What's your favourite drink ?",
@@ -22,7 +23,7 @@ export const dbQuestionMock = {
     { text: 'Coffee', votesInfo: { length: 50, didVote: true }, votes: [] },
     { text: 'Beer', votesInfo: { length: 37, didVote: true }, votes: [] },
   ],
-  totalVotes: 191,
+  answeredTimes: 300,
   options: {
     multipleChoice: true,
   },

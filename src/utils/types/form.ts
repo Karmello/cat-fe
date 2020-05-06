@@ -1,16 +1,12 @@
 export type TNewQuestionFormValues = {
   text: string
-  answers: Array<{
-    text: string
-  }>
+  answers: { text: string }[]
   options: {
     multipleChoice: boolean
   }
 }
 
 export type TExistingQuestionFormValues = {
-  answers: Array<{
-    selected: boolean
-  }>
+  answers: { selected: boolean }[]
   answer: string
 }

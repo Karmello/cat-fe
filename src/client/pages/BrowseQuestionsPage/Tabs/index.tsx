@@ -9,7 +9,7 @@ import useStyles from './styles'
 type TProps = {
   currentTabNum: number
   onChange: (event: ChangeEvent<{}>, index: number) => void
-  children: Array<ReactChild>
+  children: ReactChild[]
 }
 
 export default ({ currentTabNum, onChange, children }: TProps) => {
@@ -19,8 +19,8 @@ export default ({ currentTabNum, onChange, children }: TProps) => {
   return (
     <div className={classes.root}>
       <AntTabs value={currentTabNum - 1} onChange={onChange} aria-label="ant example">
-        {dict.tabs.map((label, i) => (
-          <AntTab key={i} label={label} />
+        {Object.keys(dict.tabs).map((key, i) => (
+          <AntTab key={i} label={dict.tabs[key]} />
         ))}
       </AntTabs>
       {children.map((child, i) => currentTabNum - 1 === i && <div key={i}>{child}</div>)}
