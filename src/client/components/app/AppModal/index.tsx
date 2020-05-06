@@ -4,6 +4,7 @@ import { connect, useDispatch } from 'react-redux'
 import { Dialog, DialogContent, Grow } from '@material-ui/core'
 import { TransitionProps } from '@material-ui/core/transitions'
 
+import { didVote } from 'client/helpers'
 import { Question } from 'client/components'
 import { setAppModalQuestionId } from 'client/store/actions'
 import { TStore, MODAL_TRANSITION_DURATION } from 'utils/index'
@@ -30,7 +31,7 @@ const AppModal = ({ isLoading, appModalQuestionId, questions, freshQuestion }: T
 
   const onClose = () => dispatch(setAppModalQuestionId(null))
 
-  let inputData
+  let inputData: IQuestion
 
   if (freshQuestion && freshQuestion._id === appModalQuestionId) {
     inputData = freshQuestion
@@ -48,7 +49,7 @@ const AppModal = ({ isLoading, appModalQuestionId, questions, freshQuestion }: T
       TransitionComponent={Transition}
       transitionDuration={MODAL_TRANSITION_DURATION}
       fullWidth={true}
-      maxWidth="lg"
+      maxWidth={didVote(inputData) ? 'lg' : 'md'}
     >
       <DialogContent
         ref={(_ref: HTMLElement) => {

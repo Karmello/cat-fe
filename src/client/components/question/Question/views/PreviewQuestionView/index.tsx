@@ -23,20 +23,22 @@ const PreviewQuestionView = ({
   const globalClasses = useGlobalStyles()
 
   return (
-    <Layout title={dict.header.title.new} subheader={dict.header.subheader.preview}>
-      <div>
-        <QuestionField text={formValues.text} />
-        <DrySelectableAnswers inputData={formValues} currentNumOfAnswers={currentNumOfAnswers} />
-      </div>
-      <div>
-        <div className={globalClasses.rightAligned}>
-          <ButtonGroup variant="contained" color="secondary">
-            <Button onClick={onBackButtonClick}>{dict.actions.back}</Button>
-            <Button onClick={onCreateButtonClick}>{dict.actions.create}</Button>
-          </ButtonGroup>
+    <div style={{ width: '700px', maxWidth: '100%' }}>
+      <Layout title={dict.header.title.new} subheader={dict.header.subheader.preview} stretch>
+        <div>
+          <QuestionField text={formValues.text} />
+          <DrySelectableAnswers inputData={formValues} currentNumOfAnswers={currentNumOfAnswers} />
         </div>
-      </div>
-    </Layout>
+        <div>
+          <div className={globalClasses.rightAligned}>
+            <ButtonGroup variant="contained" color="secondary">
+              <Button onClick={onBackButtonClick}>{dict.actions.back}</Button>
+              <Button onClick={onCreateButtonClick}>{dict.actions.create}</Button>
+            </ButtonGroup>
+          </div>
+        </div>
+      </Layout>
+    </div>
   )
 }
 

@@ -37,26 +37,28 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
   const globalClasses = useGlobalStyles()
 
   return (
-    <Layout title={dict.header.title.new} subheader={dict.header.subheader.desing}>
-      <div>
-        <QuestionField editable text={formValues.text} />
-        <EditableAnswers
-          currentNumOfAnswers={currentNumOfAnswers}
-          setCurrentNumOfAnswers={setCurrentNumOfAnswers}
-        />
-        <Options />
-      </div>
-      <div>
-        <div className={globalClasses.rightAligned}>
-          <ButtonGroup variant="contained" color="secondary">
-            <Button onClick={() => !pristine && !submitting && onResetButtonClick()}>
-              {dict.actions.reset}
-            </Button>
-            <Button onClick={onPreviewButtonClick}>{dict.actions.preview}</Button>
-          </ButtonGroup>
+    <div style={{ width: '700px', maxWidth: '100%' }}>
+      <Layout title={dict.header.title.new} subheader={dict.header.subheader.desing} stretch>
+        <div>
+          <QuestionField editable text={formValues.text} />
+          <EditableAnswers
+            currentNumOfAnswers={currentNumOfAnswers}
+            setCurrentNumOfAnswers={setCurrentNumOfAnswers}
+          />
+          <Options />
         </div>
-      </div>
-    </Layout>
+        <div>
+          <div className={globalClasses.rightAligned}>
+            <ButtonGroup variant="contained" color="secondary">
+              <Button onClick={() => !pristine && !submitting && onResetButtonClick()}>
+                {dict.actions.reset}
+              </Button>
+              <Button onClick={onPreviewButtonClick}>{dict.actions.preview}</Button>
+            </ButtonGroup>
+          </div>
+        </div>
+      </Layout>
+    </div>
   )
 }
 

@@ -65,23 +65,22 @@ exports[`AnswerQuestionView should shallow render 1`] = `
     <div>
       <div
         className="makeStyles-centered-2"
-        style={
-          Object {
-            "marginBottom": "100px",
-          }
-        }
       >
-        <WithStyles(ForwardRef(ButtonGroup))
-          color="secondary"
-          disabled={false}
-          variant="contained"
+        <Styled(MuiBox)
+          mb={5}
         >
-          <WithStyles(ForwardRef(Button))
-            onClick={[MockFunction]}
+          <WithStyles(ForwardRef(ButtonGroup))
+            color="secondary"
+            disabled={false}
+            variant="contained"
           >
-            Submit your answer
-          </WithStyles(ForwardRef(Button))>
-        </WithStyles(ForwardRef(ButtonGroup))>
+            <WithStyles(ForwardRef(Button))
+              onClick={[MockFunction]}
+            >
+              Submit your answer
+            </WithStyles(ForwardRef(Button))>
+          </WithStyles(ForwardRef(ButtonGroup))>
+        </Styled(MuiBox)>
       </div>
     </div>
   </Layout>

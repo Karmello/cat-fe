@@ -1,17 +1,5 @@
 import React, { ReactNode } from 'react'
-import CloseIcon from '@material-ui/icons/Close'
-
-import {
-  Grid,
-  Card,
-  CardHeader,
-  CardContent,
-  CardActions,
-  Box,
-  Divider,
-  IconButton,
-  Typography,
-} from '@material-ui/core'
+import { Card, CardHeader, CardContent, CardActions, Box, Divider } from '@material-ui/core'
 
 import { QuestionAvatar } from 'client/components'
 import Title from './Title'
