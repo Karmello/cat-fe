@@ -1,19 +1,26 @@
 import React, { ReactNode } from 'react'
 import { Card, CardHeader, CardContent, CardActions, Box, Divider } from '@material-ui/core'
 
-import { QuestionAvatar } from 'client/components'
 import Title from './Title'
-import useStyles from './../../styles'
+import useStyles from './styles'
 
 type TProps = {
   children: ReactNode
+  AvatarComponent?: ReactNode
   title: string
   subheader: string
   closeAppModal?: () => void
   stretch?: boolean
 }
 
-const Layout = ({ children, title, subheader, closeAppModal, stretch }: TProps) => {
+const CardLayout = ({
+  children,
+  AvatarComponent,
+  title,
+  subheader,
+  closeAppModal,
+  stretch,
+}: TProps) => {
   //
   const classes = useStyles()
 
@@ -24,7 +31,7 @@ const Layout = ({ children, title, subheader, closeAppModal, stretch }: TProps) 
     <div className={classes.root}>
       <Card elevation={0} style={{ width: stretch ? '100%' : 'initial' }}>
         <CardHeader
-          avatar={<QuestionAvatar />}
+          avatar={AvatarComponent}
           title={<Title title={title} closeAppModal={closeAppModal} />}
           subheader={subheader}
         />
@@ -38,4 +45,4 @@ const Layout = ({ children, title, subheader, closeAppModal, stretch }: TProps) 
   )
 }
 
-export default Layout
+export default CardLayout

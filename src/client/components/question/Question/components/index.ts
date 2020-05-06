@@ -1,7 +1,6 @@
 export { default as ColumnChart } from './ColumnChart'
 export { default as DrySelectableAnswers } from './DrySelectableAnswers'
 export { default as EditableAnswers } from './EditableAnswers'
-export { default as Layout } from './Layout'
 export { default as Options } from './Options'
 export { default as QuestionField } from './QuestionField'
 export { default as SelectableAnswers } from './SelectableAnswers'

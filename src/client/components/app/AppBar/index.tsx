@@ -1,4 +1,5 @@
 import React from 'react'
+import { useHistory } from 'react-router-dom'
 import clsx from 'clsx'
 import { Menu as MenuIcon, Search, AccountCircle } from '@material-ui/icons'
 
@@ -12,12 +13,14 @@ import {
   MenuItem,
 } from '@material-ui/core'
 
-import { APP_NAME } from 'utils/index'
+import pageConfig from 'client/pages'
+import { APP_NAME, PageKey } from 'utils/index'
 import dict from './dictionary'
 import useStyles from './styles'
 
 const AppBar = ({ showAppDrawer, handleAppDrawerOpen }) => {
   //
+  const { push } = useHistory()
   const classes = useStyles()
   const [anchorEl, setAnchorEl] = React.useState(null)
 
@@ -77,8 +80,16 @@ const AppBar = ({ showAppDrawer, handleAppDrawerOpen }) => {
           keepMounted
           disableScrollLock
         >
-          {dict.userMenu.labels.map(label => (
-            <MenuItem onClick={handleClose}>{label}</MenuItem>
+          {dict.userMenu.labels.map((label, i) => (
+            <MenuItem
+              key={i}
+              onClick={() => {
+                handleClose()
+                push(pageConfig[PageKey.ProfilePage].path)
+              }}
+            >
+              {label}
+            </MenuItem>
           ))}
         </Menu>
       </Toolbar>

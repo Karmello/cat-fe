@@ -2,7 +2,8 @@ import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
 import { TNewQuestionFormValues, TFormProps } from 'utils/index'
-import { Layout, EditableAnswers, QuestionField, Options } from './../../components/index'
+import { CardLayout, QuestionAvatar } from 'client/components/index'
+import { EditableAnswers, QuestionField, Options } from './../../components/index'
 import initialValues from './../../variants/NewQuestion/initialValues'
 import dict from './../../dictionary'
 import useGlobalStyles from 'client/styles'
@@ -38,7 +39,12 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
 
   return (
     <div style={{ width: '700px', maxWidth: '100%' }}>
-      <Layout title={dict.header.title.new} subheader={dict.header.subheader.desing} stretch>
+      <CardLayout
+        AvatarComponent={<QuestionAvatar />}
+        title={dict.header.title.new}
+        subheader={dict.header.subheader.desing}
+        stretch
+      >
         <div>
           <QuestionField editable text={formValues.text} />
           <EditableAnswers
@@ -57,7 +63,7 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
             </ButtonGroup>
           </div>
         </div>
-      </Layout>
+      </CardLayout>
     </div>
   )
 }

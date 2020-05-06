@@ -13,7 +13,6 @@ exports[`Layout component should shallow render 1`] = `
     }
   >
     <WithStyles(ForwardRef(CardHeader))
-      avatar={<QuestionAvatar />}
       subheader="subheader"
       title={
         <Title

@@ -1,7 +1,10 @@
 export default {
-  introduction: 'Ask The World App is ...',
-  buttons: {
-    register: 'Register',
-    logIn: 'Log in',
+  form: {
+    title: 'Authentication',
+    subheader: 'We need to know who you are.',
+    buttons: {
+      logIn: 'Log in',
+      register: 'Register',
+    },
   },
 }

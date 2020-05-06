@@ -9,7 +9,8 @@ exports[`DesignQuestionView should shallow render 1`] = `
     }
   }
 >
-  <Layout
+  <CardLayout
+    AvatarComponent={<QuestionAvatar />}
     stretch={true}
     subheader="You can add up to 10 answers. Each field can have up to 50 characters."
     title="Create new question"
@@ -46,6 +47,6 @@ exports[`DesignQuestionView should shallow render 1`] = `
         </WithStyles(ForwardRef(ButtonGroup))>
       </div>
     </div>
-  </Layout>
+  </CardLayout>
 </div>
 `;

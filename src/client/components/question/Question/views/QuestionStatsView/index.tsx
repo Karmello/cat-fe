@@ -5,7 +5,8 @@ import { makeStyles, createStyles, Theme } from '@material-ui/core/styles'
 
 import { IQuestion } from 'shared/utils/index'
 import { BLACK, LIGHT_GRAY, CYAN } from 'utils/index'
-import { Layout, QuestionField, ColumnChart } from './../../components/index'
+import { CardLayout, QuestionAvatar } from 'client/components/index'
+import { QuestionField, ColumnChart } from './../../components/index'
 import dict from '../../dictionary'
 
 type TProps = {
@@ -32,7 +33,8 @@ const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) 
   }, [hideAppLoader])
 
   return (
-    <Layout
+    <CardLayout
+      AvatarComponent={<QuestionAvatar />}
       title={dict.header.title.answered}
       subheader={dict.header.subheader.existing(inputData)}
       closeAppModal={closeAppModal}
@@ -66,7 +68,7 @@ const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) 
             </div>
           </Grid>
           <Grid item>
-            <div style={{ width: '400px' }}>
+            <div style={{ width: '450px' }}>
               <ColumnChart inputData={inputData} />
             </div>
           </Grid>
@@ -75,7 +77,7 @@ const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) 
       <div>
         <div></div>
       </div>
-    </Layout>
+    </CardLayout>
   )
 }
 

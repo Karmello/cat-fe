@@ -2,7 +2,8 @@
 
 exports[`AnswerQuestionView should shallow render 1`] = `
 <Fragment>
-  <Layout
+  <CardLayout
+    AvatarComponent={<QuestionAvatar />}
     stretch={true}
     subheader="#99"
     title="Answer the question"
@@ -83,6 +84,6 @@ exports[`AnswerQuestionView should shallow render 1`] = `
         </Styled(MuiBox)>
       </div>
     </div>
-  </Layout>
+  </CardLayout>
 </Fragment>
 `;
