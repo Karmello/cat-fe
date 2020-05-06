@@ -1,6 +1,6 @@
 import { createStyles, fade, Theme, makeStyles } from '@material-ui/core/styles'
 
-const drawerWidth = 240
+import { APP_DRAWER_WIDTH } from 'utils/index'
 
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
@@ -14,8 +14,8 @@ const useStyles = makeStyles((theme: Theme) =>
       }),
     },
     appBarShift: {
-      width: `calc(100% - ${drawerWidth}px)`,
-      marginLeft: drawerWidth,
+      width: `calc(100% - ${APP_DRAWER_WIDTH}px)`,
+      marginLeft: APP_DRAWER_WIDTH,
       transition: theme.transitions.create(['margin', 'width'], {
         easing: theme.transitions.easing.easeOut,
         duration: theme.transitions.duration.enteringScreen,
@@ -25,11 +25,14 @@ const useStyles = makeStyles((theme: Theme) =>
       marginRight: theme.spacing(2),
     },
     title: {
-      flexGrow: 1,
       display: 'none',
       [theme.breakpoints.up('sm')]: {
         display: 'block',
       },
+    },
+    searchContainer: {
+      display: 'flex',
+      flex: 1,
     },
     search: {
       position: 'relative',
@@ -38,11 +41,10 @@ const useStyles = makeStyles((theme: Theme) =>
       '&:hover': {
         backgroundColor: fade(theme.palette.common.white, 0.25),
       },
-      marginLeft: 0,
       width: '100%',
       [theme.breakpoints.up('sm')]: {
-        marginLeft: theme.spacing(1),
         width: 'auto',
+        marginLeft: theme.spacing(3),
       },
     },
     searchIcon: {

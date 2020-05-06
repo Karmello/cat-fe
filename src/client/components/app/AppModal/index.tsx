@@ -48,8 +48,9 @@ const AppModal = ({ isLoading, appModalQuestionId, questions, freshQuestion }: T
       onClose={onClose}
       TransitionComponent={Transition}
       transitionDuration={MODAL_TRANSITION_DURATION}
-      fullWidth={true}
       maxWidth={didVote(inputData) ? 'lg' : 'md'}
+      fullWidth
+      disableScrollLock
     >
       <DialogContent
         ref={(_ref: HTMLElement) => {

@@ -29,7 +29,6 @@ const ColumnChart = ({ inputData }: TProps) => {
       </Typography>
       <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }}>
         <VictoryBar
-          animate={true}
           barWidth={23}
           categories={columnLabels}
           labelComponent={<VictoryLabel />}

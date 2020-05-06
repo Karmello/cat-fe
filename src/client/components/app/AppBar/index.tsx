@@ -1,5 +1,6 @@
 import React from 'react'
 import clsx from 'clsx'
+import { Menu as MenuIcon, Search, AccountCircle } from '@material-ui/icons'
 
 import {
   AppBar as MaterialAppBar,
@@ -7,16 +8,21 @@ import {
   IconButton,
   Typography,
   InputBase,
+  Menu,
+  MenuItem,
 } from '@material-ui/core'
 
-import MenuIcon from '@material-ui/icons/Menu'
-import SearchIcon from '@material-ui/icons/Search'
-
 import { APP_NAME } from 'utils/index'
+import dict from './dictionary'
 import useStyles from './styles'
 
 const AppBar = ({ showAppDrawer, handleAppDrawerOpen }) => {
+  //
   const classes = useStyles()
+  const [anchorEl, setAnchorEl] = React.useState(null)
+
+  const handleClick = event => setAnchorEl(event.currentTarget)
+  const handleClose = () => setAnchorEl(null)
 
   return (
     <MaterialAppBar
@@ -38,19 +44,43 @@ const AppBar = ({ showAppDrawer, handleAppDrawerOpen }) => {
         <Typography className={classes.title} variant="h6" noWrap>
           {APP_NAME}
         </Typography>
-        <div className={classes.search}>
-          <div className={classes.searchIcon}>
-            <SearchIcon />
+        <div className={classes.searchContainer}>
+          <div className={classes.search}>
+            <div className={classes.searchIcon}>
+              <Search />
+            </div>
+            <InputBase
+              placeholder={dict.search.placeholder}
+              classes={{
+                root: classes.inputRoot,
+                input: classes.inputInput,
+              }}
+              inputProps={{ 'aria-label': 'search' }}
+            />
           </div>
-          <InputBase
-            placeholder="Search…"
-            classes={{
-              root: classes.inputRoot,
-              input: classes.inputInput,
-            }}
-            inputProps={{ 'aria-label': 'search' }}
-          />
         </div>
+        <IconButton onClick={handleClick} color="secondary">
+          <AccountCircle />
+        </IconButton>
+        <Menu
+          anchorEl={anchorEl}
+          anchorOrigin={{
+            vertical: 'top',
+            horizontal: 'right',
+          }}
+          transformOrigin={{
+            vertical: 'top',
+            horizontal: 'right',
+          }}
+          open={Boolean(anchorEl)}
+          onClose={handleClose}
+          keepMounted
+          disableScrollLock
+        >
+          {dict.userMenu.labels.map(label => (
+            <MenuItem onClick={handleClose}>{label}</MenuItem>
+          ))}
+        </Menu>
       </Toolbar>
     </MaterialAppBar>
   )
