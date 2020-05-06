@@ -7,7 +7,7 @@ import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
 import { Theme } from '@material-ui/core/styles'
 
 import { AppBar, AppDrawer, AppModal, AppLoader } from 'client/components'
-import { switchPage } from 'client/store/actions'
+import { switchPage, setAppModalQuestionId } from 'client/store/actions'
 import { getPageConfigByKey, getPageConfigByPath } from 'client/helpers'
 import { TStore, PageKey } from 'utils/index'
 import useStyles from './styles'
@@ -19,15 +19,17 @@ type TProps = {
 
 const App = ({ theme, error }: TProps) => {
   //
-  useEffect(() => {
-    const jssStyles = document.querySelector('#jss-server-side')
-    if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
-  }, [])
-
   const [showAppDrawer, toggleAppDrawer] = useState(true)
   const { pathname } = useLocation()
   const classes = useStyles()
   const dispatch = useDispatch()
+
+  useEffect(() => {
+    const jssStyles = document.querySelector('#jss-server-side')
+    if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
+    window.addEventListener('popstate', () => dispatch(setAppModalQuestionId(null)))
+    return window.removeEventListener('popstate', () => dispatch(setAppModalQuestionId(null)))
+  }, [dispatch])
 
   const handleAppDrawerOpen = () => toggleAppDrawer(true)
   const handleAppDrawerClose = () => toggleAppDrawer(false)

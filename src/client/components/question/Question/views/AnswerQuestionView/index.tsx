@@ -29,6 +29,7 @@ const AnswerQuestionView = ({
         title={dict.header.title.existing}
         subheader={dict.header.subheader.existing(inputData)}
         closeAppModal={closeAppModal}
+        stretch
       >
         <div>
           <QuestionField text={inputData.text} />

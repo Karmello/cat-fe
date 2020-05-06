@@ -1,7 +1,9 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`EditableAnswer component should shallow render 1`] = `
-<div>
+<Styled(MuiBox)
+  mb={3}
+>
   <div
     className="makeStyles-rightAligned-1"
   >
@@ -61,5 +63,5 @@ exports[`EditableAnswer component should shallow render 1`] = `
       ]
     }
   />
-</div>
+</Styled(MuiBox)>
 `;

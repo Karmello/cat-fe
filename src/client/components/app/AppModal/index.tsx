@@ -1,7 +1,7 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
 
-import { Dialog, DialogContent, Slide } from '@material-ui/core'
+import { Dialog, DialogContent, Grow } from '@material-ui/core'
 import { TransitionProps } from '@material-ui/core/transitions'
 
 import { Question } from 'client/components'
@@ -11,7 +11,7 @@ import { IQuestion } from 'shared/utils/index'
 
 const Transition = React.forwardRef(
   (props: TransitionProps & { children?: React.ReactElement }, ref: React.Ref<unknown>) => {
-    return <Slide direction="left" style={{ position: 'fixed', right: 0 }} ref={ref} {...props} />
+    return <Grow ref={ref} {...props} />
   }
 )
 
@@ -47,7 +47,8 @@ const AppModal = ({ isLoading, appModalQuestionId, questions, freshQuestion }: T
       onClose={onClose}
       TransitionComponent={Transition}
       transitionDuration={MODAL_TRANSITION_DURATION}
-      fullScreen
+      fullWidth={true}
+      maxWidth="lg"
     >
       <DialogContent
         ref={(_ref: HTMLElement) => {
@@ -56,7 +57,7 @@ const AppModal = ({ isLoading, appModalQuestionId, questions, freshQuestion }: T
         }}
         style={{ overflowY: 'scroll' }}
       >
-        <div style={{ width: '500px', maxWidth: '100%' }}>
+        <div>
           <Question inputData={inputData} />
         </div>
       </DialogContent>

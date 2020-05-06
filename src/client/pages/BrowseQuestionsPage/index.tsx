@@ -24,6 +24,21 @@ type TProps = {
   appModalQuestionId: string
 }
 
+const requestMethods = [
+  readQuestionsRequest,
+  readTopQuestionsRequest,
+  readOwnQuestionsRequest,
+  readOwnAnsweredQuestionsRequest,
+]
+
+let numOfPages = 0
+
+const onRequestDone = (dispatch, setShowTopPagination, res) => {
+  numOfPages = Math.ceil(res.data.count / READ_QUESTIONS_MAX)
+  if (numOfPages > 1) setShowTopPagination(true)
+  dispatch(toggleLoading(false))
+}
+
 const BrowseQuestionsPage = ({ remoteData, isLoading, appModalQuestionId }: TProps) => {
   //
   const globalClasses = useGlobalStyles()
@@ -31,41 +46,29 @@ const BrowseQuestionsPage = ({ remoteData, isLoading, appModalQuestionId }: TPro
 
   const [currentTabNum, setCurrentTabNum] = useState(1)
   const [currentTablePageNum, setCurrentTablePageNum] = useState(1)
+  const [showTopPagination, setShowTopPagination] = useState(false)
 
   useEffect(() => {
     dispatch(resetQuestionsData())
-    readQuestionsRequest(1).then(() => dispatch(toggleLoading(false)))
+    requestMethods[0](1).then(res => onRequestDone(dispatch, setShowTopPagination, res))
     return () => dispatch(resetQuestionsData())
   }, [dispatch])
 
-  const onTabChange = (event: ChangeEvent<{}>, index: number) => {
-    setCurrentTabNum(index + 1)
-    if (index === 0) {
-      setCurrentTablePageNum(1)
-      readQuestionsRequest(1).then(() => dispatch(toggleLoading(false)))
-    } else if (index === 1) {
-      readTopQuestionsRequest().then(() => dispatch(toggleLoading(false)))
-    } else if (index === 2) {
-      readOwnQuestionsRequest().then(() => dispatch(toggleLoading(false)))
-    } else if (index === 3) {
-      readOwnAnsweredQuestionsRequest(1).then(() => dispatch(toggleLoading(false)))
-    }
+  const onTabChange = (event: ChangeEvent<{}>, tabIndex: number) => {
+    setShowTopPagination(false)
+    setCurrentTabNum(tabIndex + 1)
+    setCurrentTablePageNum(1)
+    requestMethods[tabIndex](1).then(res => onRequestDone(dispatch, setShowTopPagination, res))
   }
 
   const onPageChange = (pageNo: number) => {
     setCurrentTablePageNum(pageNo)
-    if (currentTabNum === 1) {
-      readQuestionsRequest(pageNo).then(() => dispatch(toggleLoading(false)))
-    } else if (currentTabNum === 2) {
-      readTopQuestionsRequest().then(() => dispatch(toggleLoading(false)))
-    } else if (currentTabNum === 3) {
-      readOwnQuestionsRequest().then(() => dispatch(toggleLoading(false)))
-    }
+    requestMethods[currentTabNum - 1](pageNo).then(res =>
+      onRequestDone(dispatch, setShowTopPagination, res)
+    )
   }
 
-  const onItemClick = (_id: string) => () => {
-    dispatch(setAppModalQuestionId(_id))
-  }
+  const onItemClick = (index: number, _id: string) => dispatch(setAppModalQuestionId(_id))
 
   const renderPagination = () => {
     if (numOfPages < TABLE_PAGINATION_MIN_PAGES) return null
@@ -80,13 +83,11 @@ const BrowseQuestionsPage = ({ remoteData, isLoading, appModalQuestionId }: TPro
     )
   }
 
-  const numOfPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
-
   return (
     <Tabs currentTabNum={currentTabNum} onChange={onTabChange}>
       {Object.keys(dict.tabs).map((key, i) => (
         <div key={i}>
-          {[1, 4].includes(currentTabNum) && renderPagination()}
+          {showTopPagination && renderPagination()}
           {(!isLoading || appModalQuestionId) && (
             <>
               <Box component="span" display="block" p={1} />

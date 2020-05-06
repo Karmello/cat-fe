@@ -1,6 +1,6 @@
 import React from 'react'
 import { Field } from 'redux-form'
-import { Typography } from '@material-ui/core'
+import { Typography, Box } from '@material-ui/core'
 
 import { QUESTION_FORM_INPUT_MAX_LENGTH } from 'shared/utils/index'
 import { checkPresence, checkMaxLength } from 'client/validation'
@@ -17,18 +17,22 @@ type TProps = {
 const QuestionField = ({ editable, text }: TProps) => {
   if (editable) {
     return (
-      <Field
-        name="text"
-        component={TextFieldAtom}
-        label={dict.question.label}
-        validate={[checkPresence, checkQuestionkMaxLength]}
-      />
+      <Box mb={3}>
+        <Field
+          name="text"
+          component={TextFieldAtom}
+          label={dict.question.label}
+          validate={[checkPresence, checkQuestionkMaxLength]}
+        />
+      </Box>
     )
   } else {
     return (
-      <Typography variant="h6">
-        <i>{text}</i>
-      </Typography>
+      <Box mb={5}>
+        <Typography variant="h6">
+          <i>{text}</i>
+        </Typography>
+      </Box>
     )
   }
 }

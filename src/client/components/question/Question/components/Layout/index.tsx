@@ -14,6 +14,7 @@ import {
 } from '@material-ui/core'
 
 import { QuestionAvatar } from 'client/components'
+import Title from './Title'
 import useStyles from './../../styles'
 
 type TProps = {
@@ -21,9 +22,10 @@ type TProps = {
   title: string
   subheader: string
   closeAppModal?: () => void
+  stretch?: boolean
 }
 
-const Layout = ({ children, title, subheader, closeAppModal }: TProps) => {
+const Layout = ({ children, title, subheader, closeAppModal, stretch }: TProps) => {
   //
   const classes = useStyles()
 
@@ -32,41 +34,14 @@ const Layout = ({ children, title, subheader, closeAppModal }: TProps) => {
 
   return (
     <div className={classes.root}>
-      <Card elevation={0}>
+      <Card elevation={0} style={{ width: stretch ? '100%' : 'initial' }}>
         <CardHeader
           avatar={<QuestionAvatar />}
-          title={
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              <div style={{ flex: 1 }}>
-                <Typography variant="h5">{title}</Typography>
-              </div>
-              {closeAppModal && (
-                <div>
-                  <IconButton
-                    edge="start"
-                    color="inherit"
-                    onClick={closeAppModal}
-                    aria-label="close"
-                  >
-                    <CloseIcon />
-                  </IconButton>
-                </div>
-              )}
-            </div>
-          }
+          title={<Title title={title} closeAppModal={closeAppModal} />}
           subheader={subheader}
         />
         <Divider />
-        <CardContent>
-          <Grid container direction="column" justify="flex-start" alignItems="stretch">
-            {cardContent.map((child, i) => (
-              <div key={i}>
-                <Grid item>{child}</Grid>
-                <Box component="span" display="block" p={2} />
-              </div>
-            ))}
-          </Grid>
-        </CardContent>
+        <CardContent>{cardContent}</CardContent>
         <Divider />
         <Box component="span" display="block" p={1} />
         <CardActions>{cardActions}</CardActions>

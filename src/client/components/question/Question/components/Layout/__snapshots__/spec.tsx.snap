@@ -6,72 +6,25 @@ exports[`Layout component should shallow render 1`] = `
 >
   <WithStyles(ForwardRef(Card))
     elevation={0}
+    style={
+      Object {
+        "width": "initial",
+      }
+    }
   >
     <WithStyles(ForwardRef(CardHeader))
       avatar={<QuestionAvatar />}
       subheader="subheader"
       title={
-        <div
-          style={
-            Object {
-              "alignItems": "center",
-              "display": "flex",
-            }
-          }
-        >
-          <div
-            style={
-              Object {
-                "flex": 1,
-              }
-            }
-          >
-            <WithStyles(ForwardRef(Typography))
-              variant="h5"
-            >
-              title
-            </WithStyles(ForwardRef(Typography))>
-          </div>
-        </div>
+        <Title
+          title="title"
+        />
       }
     />
     <WithStyles(ForwardRef(Divider)) />
     <WithStyles(ForwardRef(CardContent))>
-      <WithStyles(ForwardRef(Grid))
-        alignItems="stretch"
-        container={true}
-        direction="column"
-        justify="flex-start"
-      >
-        <div
-          key="0"
-        >
-          <WithStyles(ForwardRef(Grid))
-            item={true}
-          >
-            <div />
-          </WithStyles(ForwardRef(Grid))>
-          <Styled(MuiBox)
-            component="span"
-            display="block"
-            p={2}
-          />
-        </div>
-        <div
-          key="1"
-        >
-          <WithStyles(ForwardRef(Grid))
-            item={true}
-          >
-            <div />
-          </WithStyles(ForwardRef(Grid))>
-          <Styled(MuiBox)
-            component="span"
-            display="block"
-            p={2}
-          />
-        </div>
-      </WithStyles(ForwardRef(Grid))>
+      <div />
+      <div />
     </WithStyles(ForwardRef(CardContent))>
     <WithStyles(ForwardRef(Divider)) />
     <Styled(MuiBox)

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Field } from 'redux-form'
-import { ButtonGroup, Button } from '@material-ui/core'
+import { ButtonGroup, Button, Box } from '@material-ui/core'
 
 import { checkPresence, checkMaxLength } from 'client/validation/index'
 import { TextFieldAtom } from './../../atoms/index'
@@ -34,7 +34,7 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: TProps
   const globalClasses = useGlobalStyles()
 
   return (
-    <div>
+    <Box mb={3}>
       <div className={globalClasses.rightAligned}>
         <ButtonGroup color="secondary">
           <Button
@@ -61,7 +61,7 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: TProps
           validate={[checkPresence, checkAnswerMaxLength]}
         />
       ))}
-    </div>
+    </Box>
   )
 }
 

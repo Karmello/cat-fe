@@ -5,8 +5,8 @@ export default {
   tabs: {
     all: 'All',
     top: `Top ${NUM_OF_TOP_QUESTIONS}`,
-    yourQuestions: 'Your questions',
-    yourVotes: 'Your votes',
+    yourQuestions: 'You created',
+    yourVotes: 'You answered',
   },
   table: {
     columns: {
