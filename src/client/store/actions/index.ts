@@ -7,6 +7,7 @@ export { default as switchPage } from './app/switchPage'
 export { default as setError } from './app/setError'
 export { default as toggleLoading } from './app/toggleLoading'
 export { default as setAppModalQuestionId } from './app/setAppModalQuestionId'
+export { default as toggleNoAccessModal } from './app/toggleNoAccessModal'
 
 export { default as storeUser } from './remoteData/storeUser'
 export { default as storeFreshQuestionData } from './remoteData/storeFreshQuestionData'

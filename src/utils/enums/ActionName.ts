@@ -12,6 +12,7 @@ enum ActionName {
   StoreUser = 'STORE_USER',
   SwitchPage = 'SWITCH_PAGE',
   ToggleLoading = 'TOGGLE_LOADING',
+  ToggleNoAccessModal = 'TOGGLE_NO_ACCESS_MODAL',
 }
 
 export default ActionName

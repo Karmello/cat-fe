@@ -3,9 +3,15 @@ import { reduxForm } from 'redux-form'
 import { connect, useDispatch } from 'react-redux'
 import { Zoom } from '@material-ui/core'
 
-import { IQuestion } from 'shared/utils/index'
+import {
+  storeUpdatedQuestion,
+  setAppModalQuestionId,
+  toggleLoading,
+  toggleNoAccessModal,
+} from 'client/store/actions'
+
+import { IQuestion, IUser } from 'shared/utils/index'
 import { updateQuestionRequest } from 'client/http'
-import { storeUpdatedQuestion, setAppModalQuestionId, toggleLoading } from 'client/store/actions'
 import { FormName, TStore, TExistingQuestionFormValues } from 'utils/index'
 import { AnswerQuestionView, QuestionStatsView } from './../../views'
 import initialValues from './initialValues'
@@ -17,20 +23,28 @@ type TProps = {
 type TStateProps = {
   isLoading: boolean
   formValues: TExistingQuestionFormValues
+  userData: IUser
 }
 
-export const ExistingQuestion = ({ isLoading, inputData, formValues }: TProps & TStateProps) => {
+export const ExistingQuestion = ({
+  isLoading,
+  inputData,
+  formValues,
+  userData,
+}: TProps & TStateProps) => {
   //
   const dispatch = useDispatch()
   const [zoomIn, setZoomIn] = useState(false)
 
   const didVote = inputData.answers.some(answer => answer.votesInfo.didVote)
 
-  const onAnswerButtonClick = () =>
-    updateQuestionRequest(inputData, formValues).then(res => {
+  const onAnswerButtonClick = () => {
+    if (!userData) return dispatch(toggleNoAccessModal(true))
+    return updateQuestionRequest(inputData, formValues).then(res => {
       dispatch(storeUpdatedQuestion(res.data))
       setZoomIn(true)
     })
+  }
 
   const renderQuestionStatsView = () => (
     <QuestionStatsView
@@ -69,6 +83,7 @@ export default reduxForm<TExistingQuestionFormValues, TProps>({
     (store: TStore) => ({
       isLoading: store.app.isLoading,
       formValues: store.form[FormName.ExistingQuestionForm].values,
+      userData: store.remoteData.user,
     })
   )(ExistingQuestion)
 )

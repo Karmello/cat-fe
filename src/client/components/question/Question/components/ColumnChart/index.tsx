@@ -24,7 +24,7 @@ const ColumnChart = ({ inputData }: TProps) => {
 
   return (
     <>
-      <Typography>
+      <Typography align="right">
         <b>{totalVotes}</b> {dict.stats.getTotalVotesText(totalVotes)}
       </Typography>
       <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }}>

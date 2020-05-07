@@ -3,21 +3,22 @@ import { reduxForm } from 'redux-form'
 import { connect, useDispatch } from 'react-redux'
 import { AxiosResponse } from 'axios'
 
-import { IQuestion } from 'shared/utils/index'
+import { IQuestion, IUser } from 'shared/utils/index'
 import { FormName, TStore, TNewQuestionFormValues, TFormProps } from 'utils/index'
 
-import { setAppModalQuestionId, toggleLoading } from 'client/store/actions'
+import { setAppModalQuestionId, toggleLoading, toggleNoAccessModal } from 'client/store/actions'
 import { createQuestionRequest } from 'client/http'
 import { DesignQuestionView, PreviewQuestionView } from './../../views'
 import initialValues from './initialValues'
 
 type TStateProps = {
   formValues: TNewQuestionFormValues
+  userData: IUser
 }
 
 export const NewQuestion = (props: TStateProps & TFormProps) => {
   //
-  const { formValues, reset, handleSubmit, pristine, submitting } = props
+  const { formValues, userData, reset, handleSubmit, pristine, submitting } = props
   const dispatch = useDispatch()
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
   const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(
@@ -26,13 +27,15 @@ export const NewQuestion = (props: TStateProps & TFormProps) => {
 
   const onValidationSuccess = () => setCurrentViewNum(2)
   const onBackButtonClick = () => setCurrentViewNum(1)
-  const onCreateButtonClick = () =>
-    createQuestionRequest(formValues).then((res: AxiosResponse<IQuestion>) => {
+  const onCreateButtonClick = () => {
+    if (!userData) return dispatch(toggleNoAccessModal(true))
+    return createQuestionRequest(formValues).then((res: AxiosResponse<IQuestion>) => {
       reset()
       setCurrentViewNum(1)
       dispatch(toggleLoading(false))
       setTimeout(() => dispatch(setAppModalQuestionId(res.data._id)))
     })
+  }
 
   switch (currentViewNum) {
     case 1:
@@ -69,6 +72,7 @@ export default reduxForm<TNewQuestionFormValues>({
     /* istanbul ignore next */
     (store: TStore) => ({
       formValues: store.form[FormName.NewQuestionForm].values,
+      userData: store.remoteData.user,
     })
   )(NewQuestion)
 )

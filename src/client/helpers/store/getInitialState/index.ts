@@ -16,6 +16,7 @@ export default (state: TStore) => ({
     currentPageKey: PageKey.RootPage,
     isLoading: false,
     appModalQuestionId: null,
+    showNoAccessModal: false,
     error: false,
   },
   form: {},

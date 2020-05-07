@@ -1,7 +1,6 @@
 import React from 'react'
-import { useHistory } from 'react-router-dom'
 import clsx from 'clsx'
-import { Menu as MenuIcon, Search, AccountCircle } from '@material-ui/icons'
+import { Menu as MenuIcon, Search } from '@material-ui/icons'
 
 import {
   AppBar as MaterialAppBar,
@@ -9,23 +8,16 @@ import {
   IconButton,
   Typography,
   InputBase,
-  Menu,
-  MenuItem,
 } from '@material-ui/core'
 
-import pageConfig from 'client/pages'
-import { APP_NAME, PageKey } from 'utils/index'
+import { APP_NAME } from 'utils/index'
 import dict from './dictionary'
 import useStyles from './styles'
+import UserMenu from './UserMenu'
 
-const AppBar = ({ showAppDrawer, handleAppDrawerOpen }) => {
+const AppBar = ({ userData, showAppDrawer, handleAppDrawerOpen }) => {
   //
-  const { push } = useHistory()
   const classes = useStyles()
-  const [anchorEl, setAnchorEl] = React.useState(null)
-
-  const handleClick = event => setAnchorEl(event.currentTarget)
-  const handleClose = () => setAnchorEl(null)
 
   return (
     <MaterialAppBar
@@ -62,36 +54,7 @@ const AppBar = ({ showAppDrawer, handleAppDrawerOpen }) => {
             />
           </div>
         </div>
-        <IconButton onClick={handleClick} color="secondary">
-          <AccountCircle />
-        </IconButton>
-        <Menu
-          anchorEl={anchorEl}
-          anchorOrigin={{
-            vertical: 'top',
-            horizontal: 'right',
-          }}
-          transformOrigin={{
-            vertical: 'top',
-            horizontal: 'right',
-          }}
-          open={Boolean(anchorEl)}
-          onClose={handleClose}
-          keepMounted
-          disableScrollLock
-        >
-          {dict.userMenu.labels.map((label, i) => (
-            <MenuItem
-              key={i}
-              onClick={() => {
-                handleClose()
-                push(pageConfig[PageKey.ProfilePage].path)
-              }}
-            >
-              {label}
-            </MenuItem>
-          ))}
-        </Menu>
+        {userData && <UserMenu />}
       </Toolbar>
     </MaterialAppBar>
   )

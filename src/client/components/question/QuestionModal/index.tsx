@@ -3,11 +3,11 @@ import { connect, useDispatch } from 'react-redux'
 
 import { Dialog, DialogContent, Grow } from '@material-ui/core'
 import { TransitionProps } from '@material-ui/core/transitions'
+import { fade } from '@material-ui/core/styles/colorManipulator'
 
-import { didVote } from 'client/helpers'
 import { Question } from 'client/components'
 import { setAppModalQuestionId } from 'client/store/actions'
-import { TStore, MODAL_TRANSITION_DURATION } from 'utils/index'
+import { TStore, MODAL_TRANSITION_DURATION, WHITE } from 'utils/index'
 import { IQuestion } from 'shared/utils/index'
 
 const Transition = React.forwardRef(
@@ -25,7 +25,7 @@ type TProps = {
 
 let ref
 
-const AppModal = ({ isLoading, appModalQuestionId, questions, freshQuestion }: TProps) => {
+const QuestionModal = ({ isLoading, appModalQuestionId, questions, freshQuestion }: TProps) => {
   //
   const dispatch = useDispatch()
 
@@ -48,9 +48,14 @@ const AppModal = ({ isLoading, appModalQuestionId, questions, freshQuestion }: T
       onClose={onClose}
       TransitionComponent={Transition}
       transitionDuration={MODAL_TRANSITION_DURATION}
-      maxWidth={didVote(inputData) ? 'lg' : 'md'}
+      maxWidth="md"
       fullWidth
       disableScrollLock
+      PaperProps={{
+        style: {
+          backgroundColor: fade(WHITE, 0.9),
+        },
+      }}
     >
       <DialogContent
         ref={(_ref: HTMLElement) => {
@@ -72,4 +77,4 @@ export default connect((store: TStore) => ({
   appModalQuestionId: store.app.appModalQuestionId,
   questions: store.remoteData.questions,
   freshQuestion: store.remoteData.freshQuestion,
-}))(AppModal)
+}))(QuestionModal)

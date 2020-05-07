@@ -1,4 +1,4 @@
-import { IQuestion } from 'shared/utils/index'
+import { IQuestion, IUser } from 'shared/utils/index'
 import { TPage } from 'utils/index'
 
 export type TAction = {
@@ -7,6 +7,7 @@ export type TAction = {
 }
 
 export type TRemoteData = {
+  user?: IUser
   freshQuestion?: IQuestion
   questions: {
     count: number
@@ -21,11 +22,13 @@ export type TStore = {
   }
   configuration: {
     serverSideRendered: boolean
+    authToken?: string
   }
   app?: {
     currentPageKey: TPage
     isLoading: boolean
     appModalQuestionId: string
+    showNoAccessModal: boolean
     error: boolean
   }
   form?: {}

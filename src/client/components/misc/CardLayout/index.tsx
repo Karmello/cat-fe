@@ -29,7 +29,10 @@ const CardLayout = ({
 
   return (
     <div className={classes.root}>
-      <Card elevation={0} style={{ width: stretch ? '100%' : 'initial' }}>
+      <Card
+        elevation={0}
+        style={{ width: stretch ? '100%' : 'initial', backgroundColor: 'transparent' }}
+      >
         <CardHeader
           avatar={AvatarComponent}
           title={<Title title={title} closeAppModal={closeAppModal} />}

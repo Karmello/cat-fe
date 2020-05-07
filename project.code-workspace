@@ -59,10 +59,6 @@
     {
       "name": "components",
       "path": "src\\client\\components"
-    },
-    {
-      "name": "Question",
-      "path": "src\\client\\components\\Question"
     }
   ]
 }

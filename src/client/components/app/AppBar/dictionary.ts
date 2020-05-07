@@ -3,6 +3,6 @@ export default {
     placeholder: 'Search ...',
   },
   userMenu: {
-    labels: ['Profile'],
+    labels: ['Profile', 'Logout'],
   },
 }

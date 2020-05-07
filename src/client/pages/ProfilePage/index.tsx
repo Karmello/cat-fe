@@ -1,5 +1,15 @@
 import React from 'react'
+import { connect } from 'react-redux'
 
-const ProfilePage = () => <>Profile page</>
+import { IUser } from 'shared/utils/index'
+import { TStore } from 'utils/index'
 
-export default ProfilePage
+type TProps = {
+  userData: IUser
+}
+
+const ProfilePage = ({ userData }: TProps) => <>{JSON.stringify(userData)}</>
+
+export default connect((store: TStore) => ({
+  userData: store.remoteData.user,
+}))(ProfilePage)

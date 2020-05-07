@@ -6,18 +6,21 @@ import clsx from 'clsx'
 import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
 import { Theme } from '@material-ui/core/styles'
 
-import { AppBar, AppDrawer, AppModal, AppLoader } from 'client/components'
-import { switchPage, setAppModalQuestionId } from 'client/store/actions'
+import { IUser } from 'shared/utils/index'
+import { AppBar, AppDrawer, AppLoader, QuestionModal, NoAccessModal } from 'client/components'
+import { switchPage, setAppModalQuestionId, toggleNoAccessModal } from 'client/store/actions'
 import { getPageConfigByKey, getPageConfigByPath } from 'client/helpers'
 import { TStore, PageKey } from 'utils/index'
 import useStyles from './styles'
 
 type TProps = {
   theme: Theme
+  showNoAccessModal?: boolean
   error?: boolean
+  userData?: IUser
 }
 
-const App = ({ theme, error }: TProps) => {
+const App = ({ theme, showNoAccessModal, error, userData }: TProps) => {
   //
   const [showAppDrawer, toggleAppDrawer] = useState(true)
   const { pathname } = useLocation()
@@ -33,6 +36,7 @@ const App = ({ theme, error }: TProps) => {
 
   const handleAppDrawerOpen = () => toggleAppDrawer(true)
   const handleAppDrawerClose = () => toggleAppDrawer(false)
+  const handleNoAccessModalClose = () => dispatch(toggleNoAccessModal(false))
 
   const pageConfig = error ? getPageConfigByKey(PageKey.ErrorPage) : getPageConfigByPath(pathname)
   if (!pageConfig) {
@@ -47,8 +51,13 @@ const App = ({ theme, error }: TProps) => {
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <AppLoader />
-        <AppModal />
-        <AppBar showAppDrawer={showAppDrawer} handleAppDrawerOpen={handleAppDrawerOpen} />
+        <NoAccessModal isOpen={showNoAccessModal} doClose={handleNoAccessModalClose} />
+        <QuestionModal />
+        <AppBar
+          userData={userData}
+          showAppDrawer={showAppDrawer}
+          handleAppDrawerOpen={handleAppDrawerOpen}
+        />
         <AppDrawer
           theme={theme}
           showAppDrawer={showAppDrawer}
@@ -71,5 +80,7 @@ const App = ({ theme, error }: TProps) => {
 }
 
 export default connect<any>((store: TStore) => ({
+  showNoAccessModal: store.app.showNoAccessModal,
   error: store.app.error,
+  userData: store.remoteData.user,
 }))(App)
