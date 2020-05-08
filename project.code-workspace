@@ -55,6 +55,12 @@
     {
       "name": "components",
       "path": "src\\client\\components"
+    },
+    {
+      "path": "src\\client\\components\\organisms"
+    },
+    {
+      "path": "src\\client\\components\\pages"
     }
   ]
 }
