@@ -53,10 +53,6 @@
       "path": "src\\client\\store"
     },
     {
-      "name": "pages",
-      "path": "src\\client\\pages"
-    },
-    {
       "name": "components",
       "path": "src\\client\\components"
     }
