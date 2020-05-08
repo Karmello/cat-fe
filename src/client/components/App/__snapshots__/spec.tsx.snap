@@ -299,7 +299,10 @@ exports[`App component should shallow render 1`] = `
   >
     <WithStyles(CssBaseline) />
     <Connect(AppLoader) />
-    <Connect(AppModal) />
+    <NoAccessModal
+      doClose={[Function]}
+    />
+    <Connect(QuestionModal) />
     <AppBar
       handleAppDrawerOpen={[Function]}
       showAppDrawer={true}

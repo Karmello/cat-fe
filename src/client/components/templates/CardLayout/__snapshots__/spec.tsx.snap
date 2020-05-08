@@ -8,6 +8,7 @@ exports[`Layout component should shallow render 1`] = `
     elevation={0}
     style={
       Object {
+        "backgroundColor": "transparent",
         "width": "initial",
       }
     }

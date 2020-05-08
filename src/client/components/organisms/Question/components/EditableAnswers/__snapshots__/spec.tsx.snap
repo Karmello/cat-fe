@@ -24,44 +24,23 @@ exports[`EditableAnswer component should shallow render 1`] = `
       </WithStyles(ForwardRef(Button))>
     </WithStyles(ForwardRef(ButtonGroup))>
   </div>
-  <Field
-    component={[Function]}
+  <Memo()
     key="1"
     label="Answer 1"
-    margin="dense"
+    maxLength={50}
     name="answers[0].text"
-    validate={
-      Array [
-        [Function],
-        [Function],
-      ]
-    }
   />
-  <Field
-    component={[Function]}
+  <Memo()
     key="2"
     label="Answer 2"
-    margin="dense"
+    maxLength={50}
     name="answers[1].text"
-    validate={
-      Array [
-        [Function],
-        [Function],
-      ]
-    }
   />
-  <Field
-    component={[Function]}
+  <Memo()
     key="3"
     label="Answer 3"
-    margin="dense"
+    maxLength={50}
     name="answers[2].text"
-    validate={
-      Array [
-        [Function],
-        [Function],
-      ]
-    }
   />
 </Styled(MuiBox)>
 `;

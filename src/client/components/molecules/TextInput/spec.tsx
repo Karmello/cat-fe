@@ -12,7 +12,7 @@ describe('TextInput component', () => {
   })
 
   it('should shallow render when editable', () => {
-    const wrapper = shallow(<TextInput editable />)
+    const wrapper = shallow(<TextInput name="name" label="label" maxLength={50} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

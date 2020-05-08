@@ -9,7 +9,7 @@ exports[`AnswerQuestionView should shallow render 1`] = `
     title="Answer the question"
   >
     <div>
-      <QuestionField
+      <Memo()
         text="What's your favourite drink ?"
       />
       <SelectableAnswers

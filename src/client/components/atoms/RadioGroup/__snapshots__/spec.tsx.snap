@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`RadioGroupAtom component should shallow render 1`] = `
+exports[`RadioGroup component should shallow render 1`] = `
 <ForwardRef(RadioGroup)
   items={
     Array [

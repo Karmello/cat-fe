@@ -2,7 +2,7 @@ import React from 'react'
 import { shallow } from 'enzyme'
 
 import { NewQuestion } from './index'
-import { newQuestionMock } from 'mocks/questions'
+import { newQuestionMock, dbUserMock } from 'mocks/index'
 
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
@@ -22,6 +22,7 @@ describe('NewQuestion variant', () => {
 
   const props = {
     formValues: newQuestionMock,
+    userData: dbUserMock,
     reset: () => null,
     handleSubmit: () => null,
     pristine: true,

@@ -1,13 +1,13 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`QuestionField component should shallow render when editable 1`] = `
+exports[`TextInput component should shallow render when editable 1`] = `
 <Styled(MuiBox)
   mb={3}
 >
   <Field
     component={[Function]}
-    label="Your question"
-    name="text"
+    label="label"
+    name="name"
     validate={
       Array [
         [Function],
@@ -18,7 +18,7 @@ exports[`QuestionField component should shallow render when editable 1`] = `
 </Styled(MuiBox)>
 `;
 
-exports[`QuestionField component should shallow render when not editable 1`] = `
+exports[`TextInput component should shallow render when not editable 1`] = `
 <Styled(MuiBox)
   mb={5}
 >

@@ -16,7 +16,7 @@ exports[`PreviewQuestionView should shallow render 1`] = `
     title="Create new question"
   >
     <div>
-      <QuestionField
+      <Memo()
         text="What's your favourite drink ?"
       />
       <DrySelectableAnswers

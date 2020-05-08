@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`CheckboxAtom component should shallow render 1`] = `
+exports[`Checkbox component should shallow render 1`] = `
 <WithStyles(ForwardRef(FormControlLabel))
   control={
     <WithStyles(ForwardRef(Checkbox))

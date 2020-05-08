@@ -16,9 +16,10 @@ exports[`DesignQuestionView should shallow render 1`] = `
     title="Create new question"
   >
     <div>
-      <QuestionField
-        editable={true}
-        text="What's your favourite drink ?"
+      <Memo()
+        label="Your question"
+        maxLength={50}
+        name="text"
       />
       <EditableAnswers
         currentNumOfAnswers={3}
