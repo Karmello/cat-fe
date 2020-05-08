@@ -3,8 +3,8 @@ import { ButtonGroup, Button } from '@material-ui/core'
 
 import { QUESTION_FORM_INPUT_MAX_LENGTH } from 'shared/utils/index'
 import { TNewQuestionFormValues, TFormProps } from 'utils/index'
-import { CardLayout, QuestionAvatar, TextInput } from 'client/components/index'
-import { EditableAnswers, Options } from './../../components/index'
+import { CardLayout, QuestionAvatar, TextInput, SwitchControl } from 'client/components/index'
+import { EditableAnswers } from './../../components/index'
 import initialValues from './../../variants/NewQuestion/initialValues'
 import dict from './../../dictionary'
 import useGlobalStyles from 'client/styles'
@@ -55,7 +55,11 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
             currentNumOfAnswers={currentNumOfAnswers}
             setCurrentNumOfAnswers={setCurrentNumOfAnswers}
           />
-          <Options />
+          <SwitchControl
+            name="options.multipleChoice"
+            labels={[dict.options.choiceMode.single, dict.options.choiceMode.multiple]}
+            labelPlacement="end"
+          />
         </div>
         <div>
           <div className={globalClasses.rightAligned}>
