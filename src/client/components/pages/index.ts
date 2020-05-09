@@ -1,5 +1,6 @@
 import RootPage from './RootPage/index'
 import AuthPage from './AuthPage/index'
+import HomePage from './HomePage/index'
 import ProfilePage from './ProfilePage/index'
 import CreateQuestionPage from './CreateQuestionPage/index'
 import BrowseQuestionsPage from './BrowseQuestionsPage/index'
@@ -17,7 +18,11 @@ const config = {
     key: PageKey.AuthPage,
     path: '/auth',
     component: AuthPage,
-    disableDirectEnter: true,
+  },
+  [PageKey.HomePage]: {
+    key: PageKey.HomePage,
+    path: '/home',
+    component: HomePage,
   },
   [PageKey.ProfilePage]: {
     key: PageKey.ProfilePage,
@@ -38,7 +43,7 @@ const config = {
     key: PageKey.ErrorPage,
     path: '/error',
     component: ErrorPage,
-    disableDirectEnter: true,
+    disableInitialLoadEnter: true,
   },
 }
 

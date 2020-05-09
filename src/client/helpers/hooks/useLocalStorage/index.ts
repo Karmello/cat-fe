@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 export default (key: string) => {
   //
-  const [value, setValue] = useState<string>(() => {
+  const [value, setValue] = useState(() => {
     const item = window.localStorage.getItem(key)
     return item
   })
@@ -12,5 +12,5 @@ export default (key: string) => {
     window.localStorage.setItem(key, value)
   }
 
-  return [value, setItem]
+  return [value, setItem] as const
 }

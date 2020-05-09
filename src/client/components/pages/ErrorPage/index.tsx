@@ -2,16 +2,16 @@ import React, { useEffect } from 'react'
 import { Typography } from '@material-ui/core'
 import { ErrorRounded } from '@material-ui/icons'
 
-import { PageKey } from 'utils/index'
-import pageConfig from 'client/components/pages/index'
+import { PageKey, ERROR_PAGE_RELOAD_DELAY } from 'utils/index'
+import { getPageByKey } from 'client/helpers'
 import dict from './dictionary'
 
 const ErrorPage = () => {
   //
   useEffect(() => {
     setTimeout(() => {
-      window.location.assign(pageConfig[PageKey.RootPage].path)
-    }, 5000)
+      window.location.assign(getPageByKey(PageKey.RootPage).path)
+    }, ERROR_PAGE_RELOAD_DELAY)
   }, [])
 
   return (

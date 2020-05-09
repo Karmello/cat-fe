@@ -43,8 +43,8 @@ const AppDrawer = ({ theme, showAppDrawer, handleAppDrawerClose }) => {
       <List>
         <ListItem
           button
-          selected={pathname === pageConfig[PageKey.RootPage].path}
-          onClick={() => push(pageConfig[PageKey.RootPage].path)}
+          selected={pathname === pageConfig[PageKey.HomePage].path}
+          onClick={() => push(pageConfig[PageKey.HomePage].path)}
         >
           <ListItemIcon>{<Home />}</ListItemIcon>
           <ListItemText primary={dict.navigation.home} />
