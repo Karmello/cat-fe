@@ -11,13 +11,13 @@ export default (state: TStore) => ({
   },
   configuration: {
     ...state.configuration,
+    authToken: null,
   },
   app: {
     currentPageKey: PageKey.RootPage,
     isLoading: false,
     appModalQuestionId: null,
     showNoAccessModal: false,
-    error: false,
   },
   form: {},
   remoteData: {

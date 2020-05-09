@@ -29,7 +29,6 @@ export type TStore = {
     isLoading: boolean
     appModalQuestionId: string
     showNoAccessModal: boolean
-    error: boolean
   }
   form?: {}
   remoteData?: TRemoteData

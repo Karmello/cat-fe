@@ -8,7 +8,7 @@ import pageConfig from 'client/components/pages'
 import { PageKey } from 'utils/index'
 import dict from './../dictionary'
 
-const UserMenu = () => {
+const UserMenu = ({ onLogoutClick }) => {
   //
   const { push } = useHistory()
   const [anchorEl, setAnchorEl] = React.useState(null)
@@ -16,7 +16,7 @@ const UserMenu = () => {
   const handleClick = event => setAnchorEl(event.currentTarget)
   const handleClose = () => setAnchorEl(null)
 
-  const onClicks = [() => push(pageConfig[PageKey.ProfilePage].path)]
+  const onClicks = [() => push(pageConfig[PageKey.ProfilePage].path), () => onLogoutClick()]
 
   return (
     <>

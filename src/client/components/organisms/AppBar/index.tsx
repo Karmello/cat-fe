@@ -15,7 +15,7 @@ import dict from './dictionary'
 import useStyles from './styles'
 import UserMenu from './UserMenu'
 
-const AppBar = ({ userData, showAppDrawer, handleAppDrawerOpen }) => {
+const AppBar = ({ userData, showAppDrawer, handleAppDrawerOpen, handleLogout }) => {
   //
   const classes = useStyles()
 
@@ -54,7 +54,7 @@ const AppBar = ({ userData, showAppDrawer, handleAppDrawerOpen }) => {
             />
           </div>
         </div>
-        {userData && <UserMenu />}
+        {userData && <UserMenu onLogoutClick={handleLogout} />}
       </Toolbar>
     </MaterialAppBar>
   )

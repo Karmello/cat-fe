@@ -18,7 +18,7 @@ import { PageKey } from 'utils/index'
 import useStyles from './styles'
 import dict from './dictionary'
 
-const AppDrawer = ({ theme, showAppDrawer, handleAppDrawerClose, error }) => {
+const AppDrawer = ({ theme, showAppDrawer, handleAppDrawerClose }) => {
   //
   const classes = useStyles()
   const { push } = useHistory()
@@ -43,7 +43,7 @@ const AppDrawer = ({ theme, showAppDrawer, handleAppDrawerClose, error }) => {
       <List>
         <ListItem
           button
-          selected={!error && pathname === pageConfig[PageKey.RootPage].path}
+          selected={pathname === pageConfig[PageKey.RootPage].path}
           onClick={() => push(pageConfig[PageKey.RootPage].path)}
         >
           <ListItemIcon>{<Home />}</ListItemIcon>

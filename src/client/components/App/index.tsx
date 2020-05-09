@@ -6,26 +6,35 @@ import clsx from 'clsx'
 import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
 import { Theme } from '@material-ui/core/styles'
 
+import {
+  switchPage,
+  setAppModalQuestionId,
+  toggleNoAccessModal,
+  storeUser,
+} from 'client/store/actions'
+
+import { useLocalStorage } from 'client/helpers'
 import { IUser } from 'shared/utils/index'
 import { AppBar, AppDrawer, AppLoader, QuestionModal, NoAccessModal } from 'client/components'
-import { switchPage, setAppModalQuestionId, toggleNoAccessModal } from 'client/store/actions'
-import { getPageConfigByKey, getPageConfigByPath } from 'client/helpers'
-import { TStore, PageKey } from 'utils/index'
+import { TStore } from 'utils/index'
 import useStyles from './styles'
+import { getPageConfig } from './helpers'
 
 type TProps = {
   theme: Theme
   showNoAccessModal?: boolean
-  error?: boolean
   userData?: IUser
 }
 
-const App = ({ theme, showNoAccessModal, error, userData }: TProps) => {
+const App = ({ theme, showNoAccessModal, userData }: TProps) => {
   //
   const [showAppDrawer, toggleAppDrawer] = useState(true)
   const { pathname } = useLocation()
   const classes = useStyles()
   const dispatch = useDispatch()
+  const [authToken, setAuthToken] = useLocalStorage('authToken')
+
+  console.log(authToken)
 
   useEffect(() => {
     const jssStyles = document.querySelector('#jss-server-side')
@@ -37,14 +46,17 @@ const App = ({ theme, showNoAccessModal, error, userData }: TProps) => {
   const handleAppDrawerOpen = () => toggleAppDrawer(true)
   const handleAppDrawerClose = () => toggleAppDrawer(false)
   const handleNoAccessModalClose = () => dispatch(toggleNoAccessModal(false))
+  const handleLogout = () => dispatch(storeUser(null))
 
-  const pageConfig = error ? getPageConfigByKey(PageKey.ErrorPage) : getPageConfigByPath(pathname)
-  if (!pageConfig) {
-    window.location.assign(getPageConfigByKey(PageKey.RootPage).path)
+  const pageConfig = getPageConfig(pathname)
+  let Page
+
+  if (pageConfig) {
+    Page = pageConfig.component
+    dispatch(switchPage(pageConfig.key))
+  } else {
     return null
   }
-  const Page = pageConfig.component
-  dispatch(switchPage(pageConfig.key))
 
   return (
     <div id="App" className={classes.root}>
@@ -57,12 +69,12 @@ const App = ({ theme, showNoAccessModal, error, userData }: TProps) => {
           userData={userData}
           showAppDrawer={showAppDrawer}
           handleAppDrawerOpen={handleAppDrawerOpen}
+          handleLogout={handleLogout}
         />
         <AppDrawer
           theme={theme}
           showAppDrawer={showAppDrawer}
           handleAppDrawerClose={handleAppDrawerClose}
-          error={error}
         />
         <main
           className={clsx(classes.content, {
@@ -81,6 +93,5 @@ const App = ({ theme, showNoAccessModal, error, userData }: TProps) => {
 
 export default connect<any>((store: TStore) => ({
   showNoAccessModal: store.app.showNoAccessModal,
-  error: store.app.error,
   userData: store.remoteData.user,
 }))(App)

@@ -1,6 +1,6 @@
 import { AxiosError } from 'axios'
 import { getStore } from 'client/store'
-import { toggleLoading, httpRequestError, setError } from 'client/store/actions'
+import { toggleLoading, httpRequestError } from 'client/store/actions'
 import { getPageConfigByKey } from 'client/helpers'
 import { getHistory } from 'client/render'
 import { PageKey, REQUEST_DELAY } from 'utils/index'
@@ -13,7 +13,6 @@ export default (err: AxiosError) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       dispatch(httpRequestError(err))
-      dispatch(setError())
       dispatch(toggleLoading(false))
       push(getPageConfigByKey(PageKey.ErrorPage).path)
       reject(err)
