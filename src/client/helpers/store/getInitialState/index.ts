@@ -11,7 +11,6 @@ export default (state: TStore) => ({
   },
   configuration: {
     ...state.configuration,
-    authToken: null,
   },
   app: {
     currentPageKey: PageKey.RootPage,

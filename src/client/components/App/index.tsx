@@ -1,51 +1,46 @@
 import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { useLocation, useHistory } from 'react-router-dom'
+import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
 import clsx from 'clsx'
 
-import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
-
-import {
-  switchPage,
-  setAppModalQuestionId,
-  toggleNoAccessModal,
-  storeUser,
-} from 'client/store/actions'
-
+import { setAppModalQuestionId, toggleNoAccessModal, storeUser } from 'client/store/actions'
 import { useLocalStorage } from 'client/helpers'
 import { AppBar, AppDrawer, AppLoader, QuestionModal, NoAccessModal } from 'client/components'
 import { TStore } from 'utils/index'
 import useStyles from './styles'
-import { determinePage, removeJssStyles } from './helpers'
 import TProps from './TProps'
+import RootPage from 'client/components/pages/RootPage/index'
 
 const App = ({ theme, showNoAccessModal, userData }: TProps) => {
   //
   const [authToken, setAuthToken] = useLocalStorage('authToken')
   const [showAppDrawer, toggleAppDrawer] = useState(true)
-  const { push } = useHistory()
-  const { pathname } = useLocation()
-  const classes = useStyles()
   const dispatch = useDispatch()
+  const classes = useStyles()
 
   const handleAppDrawerOpen = () => toggleAppDrawer(true)
   const handleAppDrawerClose = () => toggleAppDrawer(false)
   const handleNoAccessModalClose = () => dispatch(toggleNoAccessModal(false))
 
   const handleLogout = () => {
-    setAuthToken(null)
     dispatch(storeUser(null))
+    setAuthToken(null)
   }
 
   useEffect(() => {
-    removeJssStyles()
+    const jssStyles = document.querySelector('#jss-server-side')
+    if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
     window.addEventListener('popstate', () => dispatch(setAppModalQuestionId(null)))
     return window.removeEventListener('popstate', () => dispatch(setAppModalQuestionId(null)))
   }, [dispatch])
 
-  const page = determinePage(authToken, pathname, push)
-  const Page = page.component
-  dispatch(switchPage(page.key))
+  if (authToken && !userData) {
+    return (
+      <div id="App">
+        <RootPage />
+      </div>
+    )
+  }
 
   return (
     <div id="App" className={classes.root}>
@@ -55,7 +50,7 @@ const App = ({ theme, showNoAccessModal, userData }: TProps) => {
         <NoAccessModal isOpen={showNoAccessModal} doClose={handleNoAccessModalClose} />
         <QuestionModal />
         <AppBar
-          userData={userData}
+          loggedIn={authToken && userData}
           showAppDrawer={showAppDrawer}
           handleAppDrawerOpen={handleAppDrawerOpen}
           handleLogout={handleLogout}
@@ -72,7 +67,7 @@ const App = ({ theme, showNoAccessModal, userData }: TProps) => {
         >
           <div className={classes.drawerHeader} />
           <Container>
-            <Page />
+            <RootPage />
           </Container>
         </main>
       </ThemeProvider>

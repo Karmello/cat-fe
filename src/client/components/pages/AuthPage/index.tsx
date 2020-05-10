@@ -1,12 +1,14 @@
 import React, { FunctionComponent, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
+import { useHistory } from 'react-router-dom'
 
 import { IUser } from 'shared/utils/index'
 import { registerUserRequest, authenticateUserRequest } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
+import { getPageByKey, useLocalStorage } from 'client/helpers/index'
 import { newUserMock, dbUserMock } from 'mocks/index'
 import { AuthenticationForm, RegistrationForm, SwitchControl } from 'client/components/index'
-import { TStore } from 'utils/index'
+import { TStore, PageKey } from 'utils/index'
 
 import useGlobalStyles from 'client/styles'
 import dict from './dictionary'
@@ -17,21 +19,29 @@ type TProps = {
 
 const AuthPage: FunctionComponent<TProps> = ({ userData }: TProps) => {
   //
-  const globalClasses = useGlobalStyles()
-  const dispatch = useDispatch()
+  const [authToken, setAuthToken] = useLocalStorage('authToken')
   const [activeFormIndex, setActiveFormIndex] = useState(0)
+  const dispatch = useDispatch()
+  const { push } = useHistory()
+  const globalClasses = useGlobalStyles()
 
   const onLoginButtonClick = () => {
-    authenticateUserRequest(dbUserMock).then(() => dispatch(toggleLoading(false)))
+    authenticateUserRequest(dbUserMock).then(() => handleReqEnd())
   }
 
   const onRegisterButtonClick = () => {
-    registerUserRequest(newUserMock).then(() => dispatch(toggleLoading(false)))
+    registerUserRequest(newUserMock).then(() => handleReqEnd())
+  }
+
+  const handleReqEnd = () => {
+    dispatch(toggleLoading(false))
+    setAuthToken('1234')
+    push(getPageByKey(PageKey.HomePage).path)
   }
 
   const handleFormSwitch = (checked: boolean) => setActiveFormIndex(Number(checked))
 
-  if (userData) {
+  if (authToken && userData) {
     if (activeFormIndex === 1) setActiveFormIndex(0)
     return null
   }
