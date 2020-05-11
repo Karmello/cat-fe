@@ -5,17 +5,16 @@ import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
 import clsx from 'clsx'
 
 import { Env } from 'shared/utils/index'
+import RootPage from 'client/components/pages/RootPage/index'
 import { setAppModalQuestionId, toggleNoAccessModal, storeUser } from 'client/store/actions'
 import { AppBar, AppDrawer, AppLoader, QuestionModal, NoAccessModal } from 'client/components'
-import { useLocalStorage, getPageByKey } from 'client/helpers'
+import { getPageByKey, getAuthToken, removeAuthToken } from 'client/helpers'
 import { TStore, PageKey } from 'utils/index'
 import useStyles from './styles'
 import TProps from './TProps'
-import RootPage from 'client/components/pages/RootPage/index'
 
 const App = ({ theme, showNoAccessModal, userData }: TProps) => {
   //
-  const [authToken, setAuthToken] = useLocalStorage('authToken')
   const [showAppDrawer, toggleAppDrawer] = useState(true)
   const dispatch = useDispatch()
   const { push } = useHistory()
@@ -26,10 +25,12 @@ const App = ({ theme, showNoAccessModal, userData }: TProps) => {
   const handleNoAccessModalClose = () => dispatch(toggleNoAccessModal(false))
 
   const handleLogout = () => {
+    removeAuthToken()
     dispatch(storeUser(null))
-    setAuthToken(null)
     push(getPageByKey(PageKey.HomePage).path)
   }
+
+  const authToken = getAuthToken()
 
   useEffect(() => {
     const jssStyles = document.querySelector('#jss-server-side')
@@ -43,7 +44,7 @@ const App = ({ theme, showNoAccessModal, userData }: TProps) => {
   if (authToken && !userData) {
     return (
       <div id="App">
-        <RootPage authToken={authToken} />
+        <RootPage />
       </div>
     )
   }
@@ -56,7 +57,7 @@ const App = ({ theme, showNoAccessModal, userData }: TProps) => {
         <NoAccessModal isOpen={showNoAccessModal} doClose={handleNoAccessModalClose} />
         <QuestionModal />
         <AppBar
-          loggedIn={authToken && userData}
+          loggedIn={Boolean(authToken) && Boolean(userData)}
           showAppDrawer={showAppDrawer}
           handleAppDrawerOpen={handleAppDrawerOpen}
           handleLogout={handleLogout}

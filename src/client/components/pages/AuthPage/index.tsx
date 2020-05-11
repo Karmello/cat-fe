@@ -5,7 +5,7 @@ import { useHistory } from 'react-router-dom'
 import { IUser } from 'shared/utils/index'
 import { registerUserRequest, authenticateUserRequest } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
-import { getPageByKey, useLocalStorage } from 'client/helpers/index'
+import { getPageByKey, getAuthToken, setAuthToken } from 'client/helpers/index'
 import { newUserMock, dbUserMock } from 'mocks/index'
 import { AuthenticationForm, RegistrationForm, SwitchControl } from 'client/components/index'
 import { TStore, PageKey } from 'utils/index'
@@ -19,7 +19,6 @@ type TProps = {
 
 const AuthPage: FunctionComponent<TProps> = ({ userData }: TProps) => {
   //
-  const [authToken, setAuthToken] = useLocalStorage('authToken')
   const [activeFormIndex, setActiveFormIndex] = useState(0)
   const dispatch = useDispatch()
   const { push } = useHistory()
@@ -34,14 +33,14 @@ const AuthPage: FunctionComponent<TProps> = ({ userData }: TProps) => {
   }
 
   const handleReqEnd = () => {
-    dispatch(toggleLoading(false))
     setAuthToken('1234')
+    dispatch(toggleLoading(false))
     push(getPageByKey(PageKey.HomePage).path)
   }
 
   const handleFormSwitch = (checked: boolean) => setActiveFormIndex(Number(checked))
 
-  if (authToken && userData) {
+  if (getAuthToken() && userData) {
     if (activeFormIndex === 1) setActiveFormIndex(0)
     return null
   }

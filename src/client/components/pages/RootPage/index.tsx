@@ -3,7 +3,7 @@ import { connect, useDispatch } from 'react-redux'
 import { useLocation, useHistory } from 'react-router-dom'
 
 import { IUser } from 'shared/utils/index'
-import { getPageByPath, getPageByKey } from 'client/helpers'
+import { getPageByPath, getPageByKey, getAuthToken } from 'client/helpers/index'
 import { switchPage, toggleLoading } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/requests/index'
 import { AppLoader } from 'client/components/organisms/index'
@@ -21,7 +21,7 @@ type TStateProps = {
   userData: IUser
 }
 
-const RootPage = ({ authToken, currentPageKey, userData }: TProps & TStateProps) => {
+const RootPage = ({ currentPageKey, userData }: TProps & TStateProps) => {
   //
   const { pathname } = useLocation()
   const { push } = useHistory()
@@ -31,6 +31,8 @@ const RootPage = ({ authToken, currentPageKey, userData }: TProps & TStateProps)
     if (page.path !== pathname) push(page.path)
     if (page.key !== currentPageKey) dispatch(switchPage(page.key))
   }
+
+  const authToken = getAuthToken()
 
   useEffect(() => {
     if (initialLoad) {
