@@ -6,7 +6,7 @@ import Switch from './index'
 describe('Switch component', () => {
   //
   it('should shallow render', () => {
-    const wrapper = shallow(<Switch input={{ value: '' }} label={['label1', 'label2']} />)
+    const wrapper = shallow(<Switch />)
     expect(wrapper).toMatchSnapshot()
   })
 })

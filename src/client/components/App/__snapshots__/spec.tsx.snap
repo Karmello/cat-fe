@@ -305,6 +305,8 @@ exports[`App component should shallow render 1`] = `
     <Connect(QuestionModal) />
     <AppBar
       handleAppDrawerOpen={[Function]}
+      handleLogout={[Function]}
+      loggedIn={null}
       showAppDrawer={true}
     />
     <AppDrawer
@@ -608,7 +610,9 @@ exports[`App component should shallow render 1`] = `
         className="makeStyles-drawerHeader-6"
       />
       <WithStyles(ForwardRef(Container))>
-        <Connect(RootPage) />
+        <Connect(RootPage)
+          authToken={null}
+        />
       </WithStyles(ForwardRef(Container))>
     </main>
   </ThemeProvider>

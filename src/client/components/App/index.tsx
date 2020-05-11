@@ -4,6 +4,7 @@ import { useHistory } from 'react-router-dom'
 import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
 import clsx from 'clsx'
 
+import { Env } from 'shared/utils/index'
 import { setAppModalQuestionId, toggleNoAccessModal, storeUser } from 'client/store/actions'
 import { AppBar, AppDrawer, AppLoader, QuestionModal, NoAccessModal } from 'client/components'
 import { useLocalStorage, getPageByKey } from 'client/helpers'
@@ -37,6 +38,8 @@ const App = ({ theme, showNoAccessModal, userData }: TProps) => {
     return window.removeEventListener('popstate', () => dispatch(setAppModalQuestionId(null)))
   }, [dispatch])
 
+  if (process.env.NODE_ENV === Env.Test) return null
+
   if (authToken && !userData) {
     return (
       <div id="App">
@@ -53,7 +56,7 @@ const App = ({ theme, showNoAccessModal, userData }: TProps) => {
         <NoAccessModal isOpen={showNoAccessModal} doClose={handleNoAccessModalClose} />
         <QuestionModal />
         <AppBar
-          loggedIn={userData}
+          loggedIn={authToken && userData}
           showAppDrawer={showAppDrawer}
           handleAppDrawerOpen={handleAppDrawerOpen}
           handleLogout={handleLogout}

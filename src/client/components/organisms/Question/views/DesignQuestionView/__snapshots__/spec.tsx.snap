@@ -25,7 +25,16 @@ exports[`DesignQuestionView should shallow render 1`] = `
         currentNumOfAnswers={3}
         setCurrentNumOfAnswers={[Function]}
       />
-      <Options />
+      <SwitchControl
+        labelPlacement="end"
+        labels={
+          Array [
+            "Single choice mode",
+            "Multiple choice mode",
+          ]
+        }
+        name="options.multipleChoice"
+      />
     </div>
     <div>
       <div
