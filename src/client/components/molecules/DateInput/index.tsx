@@ -1,32 +1,32 @@
-import React, { useState } from 'react'
-import { Field } from 'redux-form'
+import React, { useEffect, useState } from 'react'
 import { KeyboardDatePicker } from '@material-ui/pickers'
 
-const DateInput = ({ placeholder }) => {
+const inputFormat = 'DD / MM / YYYY'
+const dataFormat = 'DD-MM-YYYY'
+
+const DateInput = ({ name, label, change, formValues }) => {
   //
-  const [selectedDate, handleDateChange] = useState(null)
+  const [value, setValue] = useState(null)
+
+  useEffect(() => {
+    if (!formValues[name]) setValue(null)
+  }, [formValues, name])
 
   return (
-    <Field
-      name="dateOfBirth"
-      component={() => (
-        <KeyboardDatePicker
-          autoOk
-          clearable
-          orientation="landscape"
-          inputVariant="outlined"
-          value={selectedDate}
-          placeholder={placeholder}
-          maxDate={new Date()}
-          onChange={(date: any) => {
-            if (date._isValid) {
-              console.log(date.toString())
-            }
-            handleDateChange(date)
-          }}
-          format="DD / MM / YYYY"
-        />
-      )}
+    <KeyboardDatePicker
+      autoOk
+      clearable
+      orientation="landscape"
+      inputVariant="outlined"
+      helperText={label}
+      placeholder={inputFormat}
+      format={inputFormat}
+      maxDate={new Date()}
+      value={value}
+      onChange={(date: any) => {
+        change(name, date ? date.format(dataFormat) : null)
+        setValue(date)
+      }}
     />
   )
 }

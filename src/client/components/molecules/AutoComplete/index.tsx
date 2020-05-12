@@ -4,6 +4,7 @@ import { Autocomplete } from '@material-ui/lab'
 import { TextField } from '@material-ui/core'
 
 import { TAtomProps } from 'utils/index'
+import dict from './dictionary'
 
 type TProps = {
   name: string
@@ -20,8 +21,7 @@ const AutoComplete = ({ name, label, data, change }: TProps) => {
       component={({ input }: TAtomProps) => (
         <Autocomplete
           options={data}
-          disablePortal
-          value={data.find(item => item.value === input.value)}
+          value={data.find(item => item.value === input.value) || null}
           autoHighlight
           blurOnSelect
           onChange={(e, value) => change(name, value ? value.value : '')}
@@ -32,7 +32,8 @@ const AutoComplete = ({ name, label, data, change }: TProps) => {
             <TextField
               {...params}
               variant="outlined"
-              label={label}
+              helperText={label}
+              placeholder={dict.placeholder}
               fullWidth
               inputProps={{
                 ...params.inputProps,

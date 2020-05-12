@@ -4,6 +4,7 @@ export type TAtomProps = {
   label?: string | string[]
   input?: {
     value: any
+    onChange?: any
   }
   meta?: {
     touched: boolean
