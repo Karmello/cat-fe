@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import { Container, ThemeProvider, CssBaseline } from '@material-ui/core'
+import { MuiPickersUtilsProvider } from '@material-ui/pickers'
+import MomentUtils from '@date-io/moment'
 import clsx from 'clsx'
 
 import { Env } from 'shared/utils/index'
@@ -51,33 +53,35 @@ const App = ({ theme, showNoAccessModal, userData }: TProps) => {
 
   return (
     <div id="App" className={classes.root}>
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
-        <AppLoader />
-        <NoAccessModal isOpen={showNoAccessModal} doClose={handleNoAccessModalClose} />
-        <QuestionModal />
-        <AppBar
-          loggedIn={Boolean(authToken) && Boolean(userData)}
-          showAppDrawer={showAppDrawer}
-          handleAppDrawerOpen={handleAppDrawerOpen}
-          handleLogout={handleLogout}
-        />
-        <AppDrawer
-          theme={theme}
-          showAppDrawer={showAppDrawer}
-          handleAppDrawerClose={handleAppDrawerClose}
-        />
-        <main
-          className={clsx(classes.content, {
-            [classes.contentShift]: showAppDrawer,
-          })}
-        >
-          <div className={classes.drawerHeader} />
-          <Container>
-            <RootPage authToken={authToken} />
-          </Container>
-        </main>
-      </ThemeProvider>
+      <MuiPickersUtilsProvider utils={MomentUtils}>
+        <ThemeProvider theme={theme}>
+          <CssBaseline />
+          <AppLoader />
+          <NoAccessModal isOpen={showNoAccessModal} doClose={handleNoAccessModalClose} />
+          <QuestionModal />
+          <AppBar
+            loggedIn={Boolean(authToken) && Boolean(userData)}
+            showAppDrawer={showAppDrawer}
+            handleAppDrawerOpen={handleAppDrawerOpen}
+            handleLogout={handleLogout}
+          />
+          <AppDrawer
+            theme={theme}
+            showAppDrawer={showAppDrawer}
+            handleAppDrawerClose={handleAppDrawerClose}
+          />
+          <main
+            className={clsx(classes.content, {
+              [classes.contentShift]: showAppDrawer,
+            })}
+          >
+            <div className={classes.drawerHeader} />
+            <Container>
+              <RootPage authToken={authToken} />
+            </Container>
+          </main>
+        </ThemeProvider>
+      </MuiPickersUtilsProvider>
     </div>
   )
 }

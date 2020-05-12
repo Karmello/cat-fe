@@ -10,12 +10,13 @@ import initialValues from './initialValues'
 import dict from './dictionary'
 
 type TProps = {
-  onSubmit: () => void
+  onValidationSuccess: () => void
 }
 
-const AuthenticationForm = ({ onSubmit, reset }: TProps & TFormProps) => {
+const AuthenticationForm = ({ onValidationSuccess, reset, handleSubmit }: TProps & TFormProps) => {
   //
   const globalClasses = useGlobalStyles()
+  const onSubmit = handleSubmit(() => onValidationSuccess())
 
   return (
     <CardLayout
@@ -25,8 +26,10 @@ const AuthenticationForm = ({ onSubmit, reset }: TProps & TFormProps) => {
       stretch
     >
       <div>
-        <TextInput name="username" label={dict.form.username.label} />
-        <TextInput name="password" label={dict.form.password.label} />
+        <form>
+          <TextInput name="username" label={dict.form.username.label} />
+          <TextInput name="password" label={dict.form.password.label} type="password" />
+        </form>
       </div>
       <div>
         <div className={globalClasses.rightAligned}>

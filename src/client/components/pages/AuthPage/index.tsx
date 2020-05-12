@@ -54,8 +54,8 @@ const AuthPage: FunctionComponent<TProps> = ({ userData }: TProps) => {
           labelPlacement="start"
         />
       </div>
-      {activeFormIndex === 0 && <AuthenticationForm onSubmit={onLoginButtonClick} />}
-      {activeFormIndex === 1 && <RegistrationForm onSubmit={onRegisterButtonClick} />}
+      {activeFormIndex === 0 && <AuthenticationForm onValidationSuccess={onLoginButtonClick} />}
+      {activeFormIndex === 1 && <RegistrationForm onValidationSuccess={onRegisterButtonClick} />}
     </div>
   )
 }

@@ -3,7 +3,7 @@ export const newUserMock = {
   username: 'Guest1',
   password: 'password',
   dateOfBirth: '05-05-1990',
-  country: 'PL',
+  country: 'Poland',
 }
 
 export const dbUserMock = {

@@ -7,7 +7,6 @@ export default ({ label, input, meta: { touched, invalid, error }, ...custom }: 
     label={label}
     error={touched && invalid}
     helperText={touched && error}
-    autoComplete="off"
     fullWidth
     {...input}
     {...custom}

@@ -1,4 +1,6 @@
+export { default as AutoComplete } from './AutoComplete/index'
 export { default as ColumnChart } from './ColumnChart/index'
+export { default as DateInput } from './DateInput/index'
 export { default as QuestionAvatar } from './QuestionAvatar/index'
 export { default as SwitchControl } from './SwitchControl/index'
 export { default as TextInput } from './TextInput/index'

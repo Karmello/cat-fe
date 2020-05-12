@@ -19,4 +19,5 @@ export type TFormProps = {
   submitting: boolean
   reset: () => void
   handleSubmit: SubmitHandler
+  change?: (field: string, value: any) => void
 }

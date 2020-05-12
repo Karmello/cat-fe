@@ -1,45 +1,63 @@
 import React from 'react'
 import { reduxForm } from 'redux-form'
+import { ButtonGroup, Button, Box } from '@material-ui/core'
 
-import { ButtonGroup, Button } from '@material-ui/core'
-import { CardLayout, UserAvatar, TextInput } from 'client/components'
-import { FormName, TRegistrationFormValues, TFormProps } from 'utils/index'
+import { CardLayout, UserAvatar, TextInput, AutoComplete, DateInput } from 'client/components'
+import { FormName, TRegistrationFormValues, TFormProps, COUNTRIES } from 'utils/index'
 import useGlobalStyles from 'client/styles'
-
 import initialValues from './initialValues'
 import dict from './dictionary'
 
 type TProps = {
-  onSubmit: () => void
+  onValidationSuccess: () => void
 }
 
-const RegistrationForm = ({ onSubmit, reset }: TProps & TFormProps) => {
+const RegistrationForm = ({
+  onValidationSuccess,
+  reset,
+  handleSubmit,
+  change,
+}: TProps & TFormProps) => {
   //
   const globalClasses = useGlobalStyles()
+  const onSubmit = handleSubmit(() => onValidationSuccess())
 
   return (
-    <CardLayout
-      AvatarComponent={<UserAvatar />}
-      title={dict.title}
-      subheader={dict.subheader}
-      stretch
-    >
-      <div>
-        <TextInput name="email" label={dict.form.email.label} />
-        <TextInput name="username" label={dict.form.username.label} />
-        <TextInput name="password" label={dict.form.password.label} />
-        <TextInput name="dateOfBirth" label={dict.form.dateOfBirth.label} />
-        <TextInput name="country" label={dict.form.country.label} />
-      </div>
-      <div>
-        <div className={globalClasses.rightAligned}>
-          <ButtonGroup variant="contained" color="secondary">
-            <Button onClick={reset}>{dict.buttons.reset}</Button>
-            <Button onClick={onSubmit}>{dict.buttons.register}</Button>
-          </ButtonGroup>
+    <Box mb={25}>
+      <CardLayout
+        AvatarComponent={<UserAvatar />}
+        title={dict.title}
+        subheader={dict.subheader}
+        stretch
+      >
+        <div>
+          <form>
+            <TextInput name="email" label={dict.form.email.label} />
+            <TextInput name="username" label={dict.form.username.label} />
+            <TextInput name="password" label={dict.form.password.label} type="password" />
+            <Box mt={6} mb={3}>
+              <DateInput placeholder={dict.form.dateOfBirth.label} />
+            </Box>
+            <Box mb={5}>
+              <AutoComplete
+                name="country"
+                label={dict.form.country.label}
+                data={COUNTRIES}
+                change={change}
+              />
+            </Box>
+          </form>
         </div>
-      </div>
-    </CardLayout>
+        <div>
+          <div className={globalClasses.rightAligned}>
+            <ButtonGroup variant="contained" color="secondary">
+              <Button onClick={reset}>{dict.buttons.reset}</Button>
+              <Button onClick={onSubmit}>{dict.buttons.register}</Button>
+            </ButtonGroup>
+          </div>
+        </div>
+      </CardLayout>
+    </Box>
   )
 }
 

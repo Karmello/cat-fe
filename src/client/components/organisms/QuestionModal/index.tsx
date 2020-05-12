@@ -35,7 +35,7 @@ const QuestionModal = ({ isLoading, appModalQuestionId, questions, freshQuestion
 
   if (freshQuestion && freshQuestion._id === appModalQuestionId) {
     inputData = freshQuestion
-  } else if (questions?.data?.length > 0) {
+  } else if (questions.data.length > 0) {
     inputData = questions.data.find(item => item._id === appModalQuestionId)
   }
 

@@ -10,9 +10,10 @@ type TProps = {
   label?: string
   text?: string
   maxLength?: number
+  type?: string
 }
 
-const TextInput = memo(({ name, label, text, maxLength }: TProps) => {
+const TextInput = memo(({ name, label, text, maxLength, type }: TProps) => {
   //
   if (name) {
     return (
@@ -22,6 +23,8 @@ const TextInput = memo(({ name, label, text, maxLength }: TProps) => {
           component={TextField}
           label={label}
           validate={[checkPresence, checkMaxLength(maxLength)]}
+          type={type}
+          autoComplete="new-password"
         />
       </Box>
     )
