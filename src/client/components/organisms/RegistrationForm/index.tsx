@@ -26,46 +26,42 @@ const RegistrationForm = ({
   const onSubmit = handleSubmit(() => onValidationSuccess())
 
   return (
-    <Box mb={25}>
-      <CardLayout
-        AvatarComponent={<UserAvatar />}
-        title={dict.title}
-        subheader={dict.subheader}
-        stretch
-      >
-        <div>
-          <form>
-            <TextInput name="email" label={dict.form.email.label} />
-            <TextInput name="username" label={dict.form.username.label} />
-            <TextInput name="password" label={dict.form.password.label} type="password" />
-            <Box mt={6} mb={3}>
-              <DateInput
-                name="dateOfBirth"
-                label={dict.form.dateOfBirth.label}
-                change={change}
-                formValues={formValues}
-              />
-            </Box>
-            <Box mb={5}>
-              <AutoComplete
-                name="country"
-                label={dict.form.country.label}
-                data={COUNTRIES}
-                change={change}
-              />
-            </Box>
-          </form>
+    <CardLayout
+      AvatarComponent={<UserAvatar />}
+      title={dict.title}
+      subheader={dict.subheader}
+      stretch
+    >
+      <div>
+        <form style={{ paddingBottom: '50px' }}>
+          <TextInput name="email" label={dict.form.email.label} />
+          <TextInput name="username" label={dict.form.username.label} />
+          <TextInput name="password" label={dict.form.password.label} type="password" />
+          <Box mt={6} mb={3}>
+            <DateInput
+              name="dateOfBirth"
+              label={dict.form.dateOfBirth.label}
+              change={change}
+              formValues={formValues}
+            />
+          </Box>
+          <AutoComplete
+            name="country"
+            label={dict.form.country.label}
+            data={COUNTRIES}
+            change={change}
+          />
+        </form>
+      </div>
+      <div>
+        <div className={globalClasses.rightAligned}>
+          <ButtonGroup variant="contained" color="secondary">
+            <Button onClick={reset}>{dict.buttons.reset}</Button>
+            <Button onClick={onSubmit}>{dict.buttons.register}</Button>
+          </ButtonGroup>
         </div>
-        <div>
-          <div className={globalClasses.rightAligned}>
-            <ButtonGroup variant="contained" color="secondary">
-              <Button onClick={reset}>{dict.buttons.reset}</Button>
-              <Button onClick={onSubmit}>{dict.buttons.register}</Button>
-            </ButtonGroup>
-          </div>
-        </div>
-      </CardLayout>
-    </Box>
+      </div>
+    </CardLayout>
   )
 }
 

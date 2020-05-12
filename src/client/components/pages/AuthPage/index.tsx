@@ -1,6 +1,7 @@
 import React, { FunctionComponent, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { useHistory } from 'react-router-dom'
+import { Paper } from '@material-ui/core'
 
 import { IUser } from 'shared/utils/index'
 import { registerUserRequest, authenticateUserRequest } from 'client/http/index'
@@ -47,15 +48,20 @@ const AuthPage: FunctionComponent<TProps> = ({ userData }: TProps) => {
 
   return (
     <div style={{ width: '700px', maxWidth: '100%' }}>
-      <div className={globalClasses.rightAligned}>
-        <SwitchControl
-          labels={[dict.switch.off, dict.switch.on]}
-          onChange={handleFormSwitch}
-          labelPlacement="start"
-        />
-      </div>
-      {activeFormIndex === 0 && <AuthenticationForm onValidationSuccess={onLoginButtonClick} />}
-      {activeFormIndex === 1 && <RegistrationForm onValidationSuccess={onRegisterButtonClick} />}
+      <Paper>
+        <div
+          className={globalClasses.rightAligned}
+          style={{ paddingTop: '10px', paddingRight: '25px' }}
+        >
+          <SwitchControl
+            labels={[dict.switch.off, dict.switch.on]}
+            onChange={handleFormSwitch}
+            labelPlacement="start"
+          />
+        </div>
+        {activeFormIndex === 0 && <AuthenticationForm onValidationSuccess={onLoginButtonClick} />}
+        {activeFormIndex === 1 && <RegistrationForm onValidationSuccess={onRegisterButtonClick} />}
+      </Paper>
     </div>
   )
 }

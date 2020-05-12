@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { reduxForm } from 'redux-form'
 import { connect, useDispatch } from 'react-redux'
 import { AxiosResponse } from 'axios'
+import { Paper } from '@material-ui/core'
 
 import { IQuestion, IUser } from 'shared/utils/index'
 import { FormName, TStore, TNewQuestionFormValues, TFormProps } from 'utils/index'
@@ -37,30 +38,32 @@ export const NewQuestion = (props: TStateProps & TFormProps) => {
     })
   }
 
-  switch (currentViewNum) {
-    case 1:
-      return (
-        <DesignQuestionView
-          onValidationSuccess={onValidationSuccess}
-          currentNumOfAnswers={currentNumOfAnswers}
-          setCurrentNumOfAnswers={setCurrentNumOfAnswers}
-          formValues={formValues}
-          pristine={pristine}
-          submitting={submitting}
-          reset={reset}
-          handleSubmit={handleSubmit}
-        />
-      )
-    case 2:
-      return (
-        <PreviewQuestionView
-          onBackButtonClick={onBackButtonClick}
-          onCreateButtonClick={onCreateButtonClick}
-          formValues={formValues}
-          currentNumOfAnswers={currentNumOfAnswers}
-        />
-      )
-  }
+  return (
+    <div style={{ width: '700px', maxWidth: '100%' }}>
+      <Paper>
+        {currentViewNum === 1 && (
+          <DesignQuestionView
+            onValidationSuccess={onValidationSuccess}
+            currentNumOfAnswers={currentNumOfAnswers}
+            setCurrentNumOfAnswers={setCurrentNumOfAnswers}
+            formValues={formValues}
+            pristine={pristine}
+            submitting={submitting}
+            reset={reset}
+            handleSubmit={handleSubmit}
+          />
+        )}
+        {currentViewNum === 2 && (
+          <PreviewQuestionView
+            onBackButtonClick={onBackButtonClick}
+            onCreateButtonClick={onCreateButtonClick}
+            formValues={formValues}
+            currentNumOfAnswers={currentNumOfAnswers}
+          />
+        )}
+      </Paper>
+    </div>
+  )
 }
 
 export default reduxForm<TNewQuestionFormValues>({
