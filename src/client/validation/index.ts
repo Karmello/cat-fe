@@ -13,6 +13,6 @@ export const checkMaxLength = (max: number) => (value: string): string => {
 }
 
 export const checkCharacters = (value: string): string => {
-  const regexp = new RegExp(/^.*?(?=[\^#%&$\*:<>\?/\{\|\}]).*$/)
+  const regexp = new RegExp(/^.*?(?=[`~^@#%&$*,.:;'"<>\-_=+!?\\/({[|\]})]).*$/)
   if (regexp.test(value)) return dict.wrongCharMsg
 }

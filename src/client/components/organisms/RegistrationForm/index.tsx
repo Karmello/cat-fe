@@ -2,6 +2,7 @@ import React from 'react'
 import { reduxForm } from 'redux-form'
 import { ButtonGroup, Button, Box } from '@material-ui/core'
 
+import { USERNAME_MIN_LENGTH, USERNAME_MAX_LENGTH } from 'shared/utils/index'
 import { CardLayout, UserAvatar, TextInput, AutoComplete, DateInput } from 'client/components'
 import { FormName, TRegistrationFormValues, TFormProps, COUNTRIES } from 'utils/index'
 import useGlobalStyles from 'client/styles'
@@ -10,7 +11,6 @@ import dict from './dictionary'
 
 type TProps = {
   onValidationSuccess: () => void
-  formState: {}
 }
 
 const RegistrationForm = ({
@@ -18,7 +18,6 @@ const RegistrationForm = ({
   reset,
   handleSubmit,
   change,
-  formState,
 }: TProps & TFormProps) => {
   //
   const globalClasses = useGlobalStyles()
@@ -37,8 +36,8 @@ const RegistrationForm = ({
           <TextInput
             name="username"
             label={dict.form.username.label}
-            minLength={3}
-            maxLength={25}
+            minLength={USERNAME_MIN_LENGTH}
+            maxLength={USERNAME_MAX_LENGTH}
           />
           <TextInput name="password" label={dict.form.password.label} type="password" />
           <Box mt={6} mb={3}>

@@ -1,7 +1,8 @@
 import React from 'react'
 import { reduxForm } from 'redux-form'
-
 import { ButtonGroup, Button } from '@material-ui/core'
+
+import { USERNAME_MIN_LENGTH, USERNAME_MAX_LENGTH } from 'shared/utils/index'
 import { CardLayout, UserAvatar, TextInput } from 'client/components'
 import { FormName, TAuthenticationFormValues, TFormProps } from 'utils/index'
 import useGlobalStyles from 'client/styles'
@@ -30,8 +31,8 @@ const AuthenticationForm = ({ onValidationSuccess, reset, handleSubmit }: TProps
           <TextInput
             name="username"
             label={dict.form.username.label}
-            minLength={3}
-            maxLength={25}
+            minLength={USERNAME_MIN_LENGTH}
+            maxLength={USERNAME_MAX_LENGTH}
           />
           <TextInput name="password" label={dict.form.password.label} type="password" />
         </form>
