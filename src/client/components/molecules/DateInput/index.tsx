@@ -3,8 +3,7 @@ import { Field } from 'redux-form'
 import { KeyboardDatePicker } from '@material-ui/pickers'
 
 import { checkPresence, checkDate } from 'client/validation/index'
-
-const pattern = 'YYYY-MM-DD'
+import { DATE_FORMAT_PATTERN } from 'utils/index'
 
 const InnerComponent = ({ label, input, meta: { touched, invalid, error }, ...custom }) => {
   //
@@ -25,8 +24,8 @@ const InnerComponent = ({ label, input, meta: { touched, invalid, error }, ...cu
       name={input.name}
       label={label}
       value={value}
-      placeholder={pattern}
-      format={pattern}
+      placeholder={DATE_FORMAT_PATTERN}
+      format={DATE_FORMAT_PATTERN}
       error={touched && Boolean(error)}
       helperText={touched && error}
       maxDate={new Date()}
@@ -35,7 +34,11 @@ const InnerComponent = ({ label, input, meta: { touched, invalid, error }, ...cu
           setValue(date)
           custom.change(
             input.name,
-            date ? (date.isValid() ? date.format(pattern) : date._locale._invalidDate) : ''
+            date
+              ? date.isValid()
+                ? date.format(DATE_FORMAT_PATTERN)
+                : date._locale._invalidDate
+              : ''
           )
         })
       }}
@@ -43,11 +46,11 @@ const InnerComponent = ({ label, input, meta: { touched, invalid, error }, ...cu
   )
 }
 
-const DateInput = ({ name, label, change }) => (
+const DateInput = ({ name, label, change, maxDate }) => (
   <Field
     name={name}
     label={label}
-    validate={[checkPresence, checkDate(false)]}
+    validate={[checkPresence, checkDate(maxDate)]}
     component={InnerComponent}
     change={change}
   />

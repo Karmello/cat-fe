@@ -17,6 +17,7 @@ export const checkAlphaChars = (isPassword?: boolean) => (value: string): string
 export const checkEmail = (value: string): string =>
   !new RegExp(/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/).test(value) && dict.invalidFormatMsg
 
-export const checkDate = (allowFuture?: boolean) => (value: string): string => {
-  return !allowFuture && moment(value).isAfter(moment()) && dict.invalidMsg
+export const checkDate = (maxDate: string) => (value: string): string => {
+  console.log({ maxDate, value })
+  return moment(value).isAfter(maxDate) && dict.invalidMsg
 }

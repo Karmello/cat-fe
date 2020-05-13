@@ -1,5 +1,6 @@
 import React from 'react'
 import { reduxForm } from 'redux-form'
+import moment from 'moment/moment'
 import { ButtonGroup, Button, Box } from '@material-ui/core'
 
 import {
@@ -9,8 +10,16 @@ import {
   PASSWORD_MAX_LENGTH,
 } from 'shared/utils/index'
 
+import {
+  FormName,
+  TRegistrationFormValues,
+  TFormProps,
+  COUNTRIES,
+  DATE_FORMAT_PATTERN,
+  USER_MIN_AGE,
+} from 'utils/index'
+
 import { CardLayout, UserAvatar, TextInput, AutoComplete, DateInput } from 'client/components'
-import { FormName, TRegistrationFormValues, TFormProps, COUNTRIES } from 'utils/index'
 import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
 import dict from './dictionary'
@@ -53,7 +62,12 @@ const RegistrationForm = ({
             maxLength={PASSWORD_MAX_LENGTH}
           />
           <Box mt={3} mb={3}>
-            <DateInput name="dateOfBirth" label={dict.form.dateOfBirth.label} change={change} />
+            <DateInput
+              name="dateOfBirth"
+              label={dict.form.dateOfBirth.label}
+              change={change}
+              maxDate={moment().add(-USER_MIN_AGE).format(DATE_FORMAT_PATTERN)}
+            />
           </Box>
           <AutoComplete
             name="country"
