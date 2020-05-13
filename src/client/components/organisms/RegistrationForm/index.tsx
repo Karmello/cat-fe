@@ -1,17 +1,16 @@
 import React from 'react'
-import { connect } from 'react-redux'
 import { reduxForm } from 'redux-form'
 import { ButtonGroup, Button, Box } from '@material-ui/core'
 
 import { CardLayout, UserAvatar, TextInput, AutoComplete, DateInput } from 'client/components'
-import { FormName, TRegistrationFormValues, TFormProps, TStore, COUNTRIES } from 'utils/index'
+import { FormName, TRegistrationFormValues, TFormProps, COUNTRIES } from 'utils/index'
 import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
 import dict from './dictionary'
 
 type TProps = {
   onValidationSuccess: () => void
-  formValues: {}
+  formState: {}
 }
 
 const RegistrationForm = ({
@@ -19,7 +18,7 @@ const RegistrationForm = ({
   reset,
   handleSubmit,
   change,
-  formValues,
+  formState,
 }: TProps & TFormProps) => {
   //
   const globalClasses = useGlobalStyles()
@@ -38,12 +37,7 @@ const RegistrationForm = ({
           <TextInput name="username" label={dict.form.username.label} />
           <TextInput name="password" label={dict.form.password.label} type="password" />
           <Box mt={6} mb={3}>
-            <DateInput
-              name="dateOfBirth"
-              label={dict.form.dateOfBirth.label}
-              change={change}
-              formValues={formValues}
-            />
+            <DateInput name="dateOfBirth" label={dict.form.dateOfBirth.label} change={change} />
           </Box>
           <AutoComplete
             name="country"
@@ -69,8 +63,4 @@ export default reduxForm<TRegistrationFormValues, any, any>({
   form: FormName.RegistrationForm,
   initialValues,
   touchOnBlur: false,
-})(
-  connect((store: TStore) => ({
-    formValues: store.form[FormName.RegistrationForm].values,
-  }))(RegistrationForm)
-)
+})(RegistrationForm)

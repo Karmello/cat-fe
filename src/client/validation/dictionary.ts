@@ -1,4 +1,4 @@
 export default {
-  requiredMsg: 'Required field',
+  requiredMsg: 'is required',
   getWrongLengthMsg: (max: number) => `Must be ${max} characters or less`,
 }
