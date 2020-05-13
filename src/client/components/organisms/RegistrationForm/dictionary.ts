@@ -1,6 +1,8 @@
+import { USER_MIN_AGE } from 'shared/utils/index'
+
 export default {
   title: 'Registration',
-  subheader: 'Create your profile.',
+  subheader: `Create your profile. You have to be at least ${USER_MIN_AGE} years old.`,
   form: {
     email: {
       label: 'Email',

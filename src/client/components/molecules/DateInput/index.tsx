@@ -28,7 +28,7 @@ const InnerComponent = ({ label, input, meta: { touched, invalid, error }, ...cu
       format={DATE_FORMAT_PATTERN}
       error={touched && Boolean(error)}
       helperText={touched && error}
-      maxDate={new Date()}
+      maxDate={custom.maxDate}
       onChange={(date: any) => {
         setTimeout(() => {
           setValue(date)
@@ -53,6 +53,7 @@ const DateInput = ({ name, label, change, maxDate }) => (
     validate={[checkPresence, checkDate(maxDate)]}
     component={InnerComponent}
     change={change}
+    maxDate={maxDate}
   />
 )
 

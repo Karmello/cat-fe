@@ -8,6 +8,7 @@ import {
   USERNAME_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,
+  USER_MIN_AGE,
 } from 'shared/utils/index'
 
 import {
@@ -16,7 +17,6 @@ import {
   TFormProps,
   COUNTRIES,
   DATE_FORMAT_PATTERN,
-  USER_MIN_AGE,
 } from 'utils/index'
 
 import { CardLayout, UserAvatar, TextInput, AutoComplete, DateInput } from 'client/components'
@@ -66,7 +66,7 @@ const RegistrationForm = ({
               name="dateOfBirth"
               label={dict.form.dateOfBirth.label}
               change={change}
-              maxDate={moment().add(-USER_MIN_AGE).format(DATE_FORMAT_PATTERN)}
+              maxDate={moment().add(-USER_MIN_AGE, 'years').format(DATE_FORMAT_PATTERN)}
             />
           </Box>
           <AutoComplete
