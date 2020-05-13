@@ -2,7 +2,13 @@ import React from 'react'
 import { reduxForm } from 'redux-form'
 import { ButtonGroup, Button, Box } from '@material-ui/core'
 
-import { USERNAME_MIN_LENGTH, USERNAME_MAX_LENGTH } from 'shared/utils/index'
+import {
+  USERNAME_MIN_LENGTH,
+  USERNAME_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+  PASSWORD_MAX_LENGTH,
+} from 'shared/utils/index'
+
 import { CardLayout, UserAvatar, TextInput, AutoComplete, DateInput } from 'client/components'
 import { FormName, TRegistrationFormValues, TFormProps, COUNTRIES } from 'utils/index'
 import useGlobalStyles from 'client/styles'
@@ -31,7 +37,7 @@ const RegistrationForm = ({
       stretch
     >
       <div>
-        <form style={{ paddingBottom: '50px' }}>
+        <form style={{ paddingTop: '25px', paddingBottom: '50px' }}>
           <TextInput name="email" type="email" label={dict.form.email.label} />
           <TextInput
             name="username"
@@ -39,7 +45,13 @@ const RegistrationForm = ({
             minLength={USERNAME_MIN_LENGTH}
             maxLength={USERNAME_MAX_LENGTH}
           />
-          <TextInput name="password" label={dict.form.password.label} type="password" />
+          <TextInput
+            name="password"
+            label={dict.form.password.label}
+            type="password"
+            minLength={PASSWORD_MIN_LENGTH}
+            maxLength={PASSWORD_MAX_LENGTH}
+          />
           <Box mt={3} mb={3}>
             <DateInput name="dateOfBirth" label={dict.form.dateOfBirth.label} change={change} />
           </Box>

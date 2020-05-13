@@ -30,7 +30,7 @@ const TextInput = memo(({ name, type, label, text, minLength, maxLength }: TProp
     if (type === 'email') {
       validation.push(checkEmail)
     } else {
-      validation.push(checkAlphaChars)
+      validation.push(checkAlphaChars(type === 'password'))
       minLength && validation.push(checkMinLength(minLength))
       maxLength && validation.push(checkMaxLength(maxLength))
     }
