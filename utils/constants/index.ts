@@ -5,3 +5,6 @@ export const MIN_NUM_OF_ANSWERS = 2
 export const MAX_NUM_OF_ANSWERS = 10
 
 export const QUESTION_FORM_INPUT_MAX_LENGTH = 50
+
+export const USERNAME_MIN_LENGTH = 3
+export const USERNAME_MAX_LENGTH = 25
