@@ -21,6 +21,7 @@ const InnerComponent = ({ label, input, meta: { touched, invalid, error }, ...cu
       disableFuture
       orientation="landscape"
       inputVariant="outlined"
+      autoComplete="off"
       name={input.name}
       label={label}
       value={value}

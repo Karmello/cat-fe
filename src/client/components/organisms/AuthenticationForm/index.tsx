@@ -27,7 +27,12 @@ const AuthenticationForm = ({ onValidationSuccess, reset, handleSubmit }: TProps
     >
       <div>
         <form style={{ paddingBottom: '50px' }}>
-          <TextInput name="username" label={dict.form.username.label} />
+          <TextInput
+            name="username"
+            label={dict.form.username.label}
+            minLength={3}
+            maxLength={25}
+          />
           <TextInput name="password" label={dict.form.password.label} type="password" />
         </form>
       </div>

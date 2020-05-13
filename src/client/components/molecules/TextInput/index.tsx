@@ -2,30 +2,35 @@ import React, { memo } from 'react'
 import { Field } from 'redux-form'
 import { Typography, Box } from '@material-ui/core'
 
-import { checkPresence, checkMaxLength } from 'client/validation/index'
+import {
+  checkPresence,
+  checkMinLength,
+  checkMaxLength,
+  checkCharacters,
+} from 'client/validation/index'
+
 import { TextField } from 'client/components/atoms/index'
 
 type TProps = {
   name?: string
+  type?: string
   label?: string
   text?: string
+  minLength?: number
   maxLength?: number
-  type?: string
 }
 
-const TextInput = memo(({ name, label, text, maxLength, type }: TProps) => {
+const TextInput = memo(({ name, type, label, text, minLength, maxLength }: TProps) => {
   //
   if (name) {
+    //
+    const validation = [checkPresence, checkCharacters]
+    minLength && validation.push(checkMinLength(minLength))
+    maxLength && validation.push(checkMaxLength(maxLength))
+
     return (
       <Box mb={3}>
-        <Field
-          name={name}
-          component={TextField}
-          label={label}
-          validate={[checkPresence, checkMaxLength(maxLength)]}
-          type={type}
-          autoComplete="new-password"
-        />
+        <Field component={TextField} name={name} type={type} label={label} validate={validation} />
       </Box>
     )
   } else {
