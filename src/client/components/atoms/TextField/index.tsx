@@ -9,6 +9,9 @@ export default ({ label, input, meta: { touched, invalid, error }, ...custom }: 
     helperText={touched && error}
     fullWidth
     autoComplete="new-password"
+    autoCorrect="off"
+    spellCheck={false}
+    variant="outlined"
     {...input}
     {...custom}
   />

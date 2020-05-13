@@ -6,7 +6,8 @@ import {
   checkPresence,
   checkMinLength,
   checkMaxLength,
-  checkCharacters,
+  checkAlphaChars,
+  checkEmail,
 } from 'client/validation/index'
 
 import { TextField } from 'client/components/atoms/index'
@@ -24,9 +25,15 @@ const TextInput = memo(({ name, type, label, text, minLength, maxLength }: TProp
   //
   if (name) {
     //
-    const validation = [checkPresence, checkCharacters]
-    minLength && validation.push(checkMinLength(minLength))
-    maxLength && validation.push(checkMaxLength(maxLength))
+    const validation = [checkPresence]
+
+    if (type === 'email') {
+      validation.push(checkEmail)
+    } else {
+      validation.push(checkAlphaChars)
+      minLength && validation.push(checkMinLength(minLength))
+      maxLength && validation.push(checkMaxLength(maxLength))
+    }
 
     return (
       <Box mb={3}>

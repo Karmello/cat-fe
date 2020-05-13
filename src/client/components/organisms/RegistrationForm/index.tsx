@@ -32,7 +32,7 @@ const RegistrationForm = ({
     >
       <div>
         <form style={{ paddingBottom: '50px' }}>
-          <TextInput name="email" label={dict.form.email.label} type="email" />
+          <TextInput name="email" type="email" label={dict.form.email.label} />
           <TextInput
             name="username"
             label={dict.form.username.label}
@@ -40,7 +40,7 @@ const RegistrationForm = ({
             maxLength={USERNAME_MAX_LENGTH}
           />
           <TextInput name="password" label={dict.form.password.label} type="password" />
-          <Box mt={6} mb={3}>
+          <Box mt={3} mb={3}>
             <DateInput name="dateOfBirth" label={dict.form.dateOfBirth.label} change={change} />
           </Box>
           <AutoComplete

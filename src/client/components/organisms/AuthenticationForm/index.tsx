@@ -27,7 +27,7 @@ const AuthenticationForm = ({ onValidationSuccess, reset, handleSubmit }: TProps
       stretch
     >
       <div>
-        <form style={{ paddingBottom: '50px' }}>
+        <form style={{ paddingTop: '25px', paddingBottom: '25px' }}>
           <TextInput
             name="username"
             label={dict.form.username.label}

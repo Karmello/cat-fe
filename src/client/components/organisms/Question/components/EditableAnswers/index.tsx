@@ -31,7 +31,7 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: TProps
 
   return (
     <Box mb={3}>
-      <div className={globalClasses.rightAligned}>
+      <div className={globalClasses.rightAligned} style={{ marginBottom: '25px' }}>
         <ButtonGroup color="secondary">
           <Button
             onClick={() => currentNumOfAnswers > MIN_NUM_OF_ANSWERS && onRemoveAnswerClick()}

@@ -12,7 +12,12 @@ export const checkMaxLength = (max: number) => (value: string): string => {
   if (value && value.length > max) return dict.getMaxLengthMsg(max)
 }
 
-export const checkCharacters = (value: string): string => {
-  const regexp = new RegExp(/^.*?(?=[`~^@#%&$*,.:;'"<>\-_=+!?\\/({[|\]})]).*$/)
-  if (regexp.test(value)) return dict.wrongCharMsg
+export const checkAlphaChars = (value: string): string => {
+  const regexp = new RegExp(/^([a-zA-Z0-9_]+)$/)
+  if (!regexp.test(value)) return dict.invalidCharMsg
+}
+
+export const checkEmail = (value: string): string => {
+  const regexp = new RegExp(/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/)
+  if (!regexp.test(value)) return dict.invalidFormatMsg
 }
