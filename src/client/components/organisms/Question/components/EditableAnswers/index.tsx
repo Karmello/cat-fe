@@ -3,12 +3,7 @@ import { ButtonGroup, Button, Box } from '@material-ui/core'
 
 import { TextInput } from 'client/components/index'
 
-import {
-  MIN_NUM_OF_ANSWERS,
-  MAX_NUM_OF_ANSWERS,
-  QUESTION_INPUT_MAX_LENGTH,
-} from 'shared/utils/index'
-
+import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, ANSWER_INPUT_MAX_LENGTH } from 'shared/utils/index'
 import useGlobalStyles from 'client/styles'
 import dict from './../../dictionary'
 
@@ -52,7 +47,7 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: TProps
           key={n}
           name={`answers[${n - 1}].text`}
           label={dict.answers.getLabel(n)}
-          maxLength={QUESTION_FORM_INPUT_MAX_LENGTH}
+          maxLength={ANSWER_INPUT_MAX_LENGTH}
         />
       ))}
     </Box>

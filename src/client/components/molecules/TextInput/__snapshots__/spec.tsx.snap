@@ -8,7 +8,7 @@ exports[`TextInput component should shallow render when editable 1`] = `
     component={[Function]}
     label="label"
     name="name"
-    placeholder=""
+    placeholder="50 chars at maximum"
     validate={
       Array [
         [Function],

@@ -6,6 +6,7 @@ import { TextField } from '@material-ui/core'
 import { checkPresence } from 'client/validation/index'
 import { TAtomProps } from 'utils/index'
 import dict from './dictionary'
+import useStyles from './styles'
 
 type TProps = {
   name: string
@@ -16,6 +17,7 @@ type TProps = {
 
 const AutoComplete = ({ name, label, data, change }: TProps) => {
   //
+  const classes = useStyles()
   return (
     <Field
       name={name}
@@ -25,6 +27,9 @@ const AutoComplete = ({ name, label, data, change }: TProps) => {
         //
         return (
           <Autocomplete
+            classes={{
+              popupIndicator: classes.popupIndicator,
+            }}
             options={data}
             value={data.find(item => item.value === input.value) || null}
             autoHighlight

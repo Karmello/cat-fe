@@ -5,7 +5,7 @@ import { KeyboardDatePicker } from '@material-ui/pickers'
 import { checkPresence, checkDate } from 'client/validation/index'
 import { DATE_FORMAT_PATTERN } from 'utils/index'
 
-const InnerComponent = ({ label, input, meta: { touched, invalid, error }, ...custom }) => {
+const InnerComponent = ({ label, input, meta: { touched, error }, ...custom }) => {
   //
   const [value, setValue] = useState(null)
 
@@ -15,6 +15,8 @@ const InnerComponent = ({ label, input, meta: { touched, invalid, error }, ...cu
 
   return (
     <KeyboardDatePicker
+      fullWidth
+      KeyboardButtonProps={{ style: { position: 'relative', left: '10px' } }}
       autoOk
       clearable
       disableFuture

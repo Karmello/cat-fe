@@ -1,4 +1,4 @@
-import { QUESTION_FORM_INPUT_MAX_LENGTH, MAX_NUM_OF_ANSWERS, IQuestion } from 'shared/utils/index'
+import { MAX_NUM_OF_ANSWERS, IQuestion } from 'shared/utils/index'
 
 const dict = {
   header: {
@@ -8,7 +8,7 @@ const dict = {
       answered: 'Question stats',
     },
     subheader: {
-      desing: `You can add up to ${MAX_NUM_OF_ANSWERS} answers. Each field can have up to ${QUESTION_FORM_INPUT_MAX_LENGTH} characters.`,
+      desing: `You can add up to ${MAX_NUM_OF_ANSWERS} answers.`,
       preview: 'Preview',
       existing: (inputData: IQuestion) => `#${inputData.no}`,
     },

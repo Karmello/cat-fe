@@ -12,13 +12,15 @@ exports[`DesignQuestionView should shallow render 1`] = `
   <CardLayout
     AvatarComponent={<QuestionAvatar />}
     stretch={true}
-    subheader="You can add up to 10 answers. Each field can have up to 50 characters."
+    subheader="You can add up to 10 answers."
     title="Create new question"
   >
     <div>
       <Memo()
+        allowSpecialChars={true}
         label="Your question"
-        maxLength={50}
+        maxLength={100}
+        minLength={50}
         name="text"
       />
       <EditableAnswers
