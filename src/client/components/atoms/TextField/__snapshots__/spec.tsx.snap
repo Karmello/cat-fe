@@ -2,8 +2,12 @@
 
 exports[`TextField component should shallow render 1`] = `
 <WithStyles(ForwardRef(TextField))
+  autoComplete="new-password"
+  autoCorrect="off"
   error={false}
   fullWidth={true}
   helperText={false}
+  spellCheck={false}
+  variant="outlined"
 />
 `;

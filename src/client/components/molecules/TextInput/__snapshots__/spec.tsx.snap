@@ -5,12 +5,13 @@ exports[`TextInput component should shallow render when editable 1`] = `
   mb={3}
 >
   <Field
-    autoComplete="new-password"
     component={[Function]}
     label="label"
     name="name"
+    placeholder=""
     validate={
       Array [
+        [Function],
         [Function],
         [Function],
       ]

@@ -11,6 +11,7 @@ import {
 } from 'client/validation/index'
 
 import { TextField } from 'client/components/atoms/index'
+import dict from './dictionary'
 
 type TProps = {
   name?: string
@@ -37,7 +38,16 @@ const TextInput = memo(({ name, type, label, text, minLength, maxLength }: TProp
 
     return (
       <Box mb={3}>
-        <Field component={TextField} name={name} type={type} label={label} validate={validation} />
+        <Field
+          component={TextField}
+          name={name}
+          type={type}
+          label={label}
+          validate={validation}
+          placeholder={
+            type === 'email' ? dict.emailPlaceholder : dict.getTextPlaceholder(minLength, maxLength)
+          }
+        />
       </Box>
     )
   } else {

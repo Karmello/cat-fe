@@ -1,5 +1,13 @@
+import {
+  TPage,
+  TAuthenticationFormValues,
+  TRegistrationFormValues,
+  TNewQuestionFormValues,
+  TExistingQuestionFormValues,
+  FormName,
+} from 'utils/index'
+
 import { IQuestion, IUser } from 'shared/utils/index'
-import { TPage } from 'utils/index'
 
 export type TAction = {
   type: string
@@ -12,6 +20,21 @@ export type TRemoteData = {
   questions: {
     count: number
     data: IQuestion[]
+  }
+}
+
+export type TForm = {
+  [FormName.AuthenticationForm]?: {
+    values: TAuthenticationFormValues
+  }
+  [FormName.RegistrationForm]?: {
+    values: TRegistrationFormValues
+  }
+  [FormName.NewQuestionForm]?: {
+    values: TNewQuestionFormValues
+  }
+  [FormName.ExistingQuestionForm]?: {
+    values: TExistingQuestionFormValues
   }
 }
 
@@ -30,6 +53,6 @@ export type TStore = {
     appModalQuestionId: string
     showNoAccessModal: boolean
   }
-  form?: {}
+  form?: TForm
   remoteData?: TRemoteData
 }

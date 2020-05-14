@@ -6,6 +6,11 @@ exports[`EditableAnswer component should shallow render 1`] = `
 >
   <div
     className="makeStyles-rightAligned-1"
+    style={
+      Object {
+        "marginBottom": "25px",
+      }
+    }
   >
     <WithStyles(ForwardRef(ButtonGroup))
       color="secondary"

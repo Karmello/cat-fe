@@ -7,18 +7,18 @@ import { IUser } from 'shared/utils/index'
 import { registerUserRequest, authenticateUserRequest } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
 import { getPageByKey, getAuthToken, setAuthToken } from 'client/helpers/index'
-import { newUserMock, dbUserMock } from 'mocks/index'
 import { AuthenticationForm, RegistrationForm, SwitchControl } from 'client/components/index'
-import { TStore, PageKey } from 'utils/index'
+import { TStore, TForm, PageKey, FormName } from 'utils/index'
 
 import useGlobalStyles from 'client/styles'
 import dict from './dictionary'
 
 type TProps = {
+  form: TForm
   userData: IUser
 }
 
-const AuthPage: FunctionComponent<TProps> = ({ userData }: TProps) => {
+const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
   //
   const [activeFormIndex, setActiveFormIndex] = useState(0)
   const dispatch = useDispatch()
@@ -26,11 +26,13 @@ const AuthPage: FunctionComponent<TProps> = ({ userData }: TProps) => {
   const globalClasses = useGlobalStyles()
 
   const onLoginButtonClick = () => {
-    authenticateUserRequest(dbUserMock).then(() => handleReqEnd())
+    const payload = form[FormName.AuthenticationForm].values
+    authenticateUserRequest(payload).then(() => handleReqEnd())
   }
 
   const onRegisterButtonClick = () => {
-    registerUserRequest(newUserMock).then(() => handleReqEnd())
+    const payload = form[FormName.RegistrationForm].values
+    registerUserRequest(payload).then(() => handleReqEnd())
   }
 
   const handleReqEnd = () => {
@@ -67,5 +69,6 @@ const AuthPage: FunctionComponent<TProps> = ({ userData }: TProps) => {
 }
 
 export default connect((store: TStore) => ({
+  form: store.form,
   userData: store.remoteData.user,
 }))(AuthPage)

@@ -60,7 +60,7 @@ const App = ({ theme, showNoAccessModal, userData }: TProps) => {
           <NoAccessModal isOpen={showNoAccessModal} doClose={handleNoAccessModalClose} />
           <QuestionModal />
           <AppBar
-            loggedIn={Boolean(authToken) && Boolean(userData)}
+            loggedIn={Boolean(userData)}
             showAppDrawer={showAppDrawer}
             handleAppDrawerOpen={handleAppDrawerOpen}
             handleLogout={handleLogout}
