@@ -20,45 +20,50 @@ type TProps = {
   text?: string
   minLength?: number
   maxLength?: number
+  allowSpecialChars?: boolean
 }
 
-const TextInput = memo(({ name, type, label, text, minLength, maxLength }: TProps) => {
-  //
-  if (name) {
+const TextInput = memo(
+  ({ name, type, label, text, minLength, maxLength, allowSpecialChars }: TProps) => {
     //
-    const validation = [checkPresence]
+    if (name) {
+      //
+      const validation = [checkPresence]
 
-    if (type === 'email') {
-      validation.push(checkEmail)
+      if (type === 'email') {
+        validation.push(checkEmail)
+      } else {
+        !allowSpecialChars && validation.push(checkAlphaChars(type === 'password'))
+        minLength && validation.push(checkMinLength(minLength))
+        maxLength && validation.push(checkMaxLength(maxLength))
+      }
+
+      return (
+        <Box mb={3}>
+          <Field
+            component={TextField}
+            name={name}
+            type={type}
+            label={label}
+            validate={validation}
+            placeholder={
+              type === 'email'
+                ? dict.emailPlaceholder
+                : dict.getTextPlaceholder(minLength, maxLength)
+            }
+          />
+        </Box>
+      )
     } else {
-      validation.push(checkAlphaChars(type === 'password'))
-      minLength && validation.push(checkMinLength(minLength))
-      maxLength && validation.push(checkMaxLength(maxLength))
+      return (
+        <Box mb={5}>
+          <Typography variant="h6">
+            <i>{text}</i>
+          </Typography>
+        </Box>
+      )
     }
-
-    return (
-      <Box mb={3}>
-        <Field
-          component={TextField}
-          name={name}
-          type={type}
-          label={label}
-          validate={validation}
-          placeholder={
-            type === 'email' ? dict.emailPlaceholder : dict.getTextPlaceholder(minLength, maxLength)
-          }
-        />
-      </Box>
-    )
-  } else {
-    return (
-      <Box mb={5}>
-        <Typography variant="h6">
-          <i>{text}</i>
-        </Typography>
-      </Box>
-    )
   }
-})
+)
 
 export default TextInput

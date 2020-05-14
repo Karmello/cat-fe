@@ -50,6 +50,7 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
             name="text"
             label={dict.question.label}
             maxLength={QUESTION_FORM_INPUT_MAX_LENGTH}
+            allowSpecialChars={true}
           />
           <EditableAnswers
             currentNumOfAnswers={currentNumOfAnswers}
