@@ -6,7 +6,7 @@ import { TextInput } from 'client/components/index'
 import {
   MIN_NUM_OF_ANSWERS,
   MAX_NUM_OF_ANSWERS,
-  QUESTION_FORM_INPUT_MAX_LENGTH,
+  QUESTION_INPUT_MAX_LENGTH,
 } from 'shared/utils/index'
 
 import useGlobalStyles from 'client/styles'

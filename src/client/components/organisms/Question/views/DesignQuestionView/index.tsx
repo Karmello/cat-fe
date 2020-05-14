@@ -1,7 +1,7 @@
 import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { QUESTION_FORM_INPUT_MIN_LENGTH, QUESTION_FORM_INPUT_MAX_LENGTH } from 'shared/utils/index'
+import { QUESTION_INPUT_MIN_LENGTH, QUESTION_INPUT_MAX_LENGTH } from 'shared/utils/index'
 import { TNewQuestionFormValues, TFormProps } from 'utils/index'
 import { CardLayout, QuestionAvatar, TextInput, SwitchControl } from 'client/components/index'
 import { EditableAnswers } from './../../components/index'
@@ -49,8 +49,8 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
           <TextInput
             name="text"
             label={dict.question.label}
-            minLength={QUESTION_FORM_INPUT_MIN_LENGTH}
-            maxLength={QUESTION_FORM_INPUT_MAX_LENGTH}
+            minLength={QUESTION_INPUT_MIN_LENGTH}
+            maxLength={QUESTION_INPUT_MAX_LENGTH}
             allowSpecialChars={true}
           />
           <EditableAnswers
