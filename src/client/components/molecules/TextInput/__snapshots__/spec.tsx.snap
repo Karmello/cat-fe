@@ -1,0 +1,35 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`TextInput component should shallow render when editable 1`] = `
+<Styled(MuiBox)
+  mb={3}
+>
+  <Field
+    component={[Function]}
+    label="label"
+    name="name"
+    placeholder="50 chars at maximum"
+    validate={
+      Array [
+        [Function],
+        [Function],
+        [Function],
+      ]
+    }
+  />
+</Styled(MuiBox)>
+`;
+
+exports[`TextInput component should shallow render when not editable 1`] = `
+<Styled(MuiBox)
+  mb={5}
+>
+  <WithStyles(ForwardRef(Typography))
+    variant="h6"
+  >
+    <i>
+      What's your favourite drink ?
+    </i>
+  </WithStyles(ForwardRef(Typography))>
+</Styled(MuiBox)>
+`;

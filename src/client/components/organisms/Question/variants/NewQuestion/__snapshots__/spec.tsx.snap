@@ -1,0 +1,46 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`NewQuestion variant should shallow render 1`] = `
+<div
+  style={
+    Object {
+      "maxWidth": "100%",
+      "width": "700px",
+    }
+  }
+>
+  <WithStyles(ForwardRef(Paper))>
+    <DesignQuestionView
+      currentNumOfAnswers={4}
+      formValues={
+        Object {
+          "answers": Array [
+            Object {
+              "text": "Water",
+            },
+            Object {
+              "text": "Tea",
+            },
+            Object {
+              "text": "Coffee",
+            },
+            Object {
+              "text": "Beer",
+            },
+          ],
+          "options": Object {
+            "multipleChoice": true,
+          },
+          "text": "What's your favourite drink ?",
+        }
+      }
+      handleSubmit={[Function]}
+      onValidationSuccess={[Function]}
+      pristine={true}
+      reset={[Function]}
+      setCurrentNumOfAnswers={[Function]}
+      submitting={true}
+    />
+  </WithStyles(ForwardRef(Paper))>
+</div>
+`;

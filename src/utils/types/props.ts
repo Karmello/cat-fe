@@ -4,6 +4,7 @@ export type TAtomProps = {
   label?: string | string[]
   input?: {
     value: any
+    onChange?: any
   }
   meta?: {
     touched: boolean
@@ -19,4 +20,5 @@ export type TFormProps = {
   submitting: boolean
   reset: () => void
   handleSubmit: SubmitHandler
+  change?: (field: string, value: any) => void
 }

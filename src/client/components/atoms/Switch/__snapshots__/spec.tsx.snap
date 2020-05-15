@@ -1,0 +1,13 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Switch component should shallow render 1`] = `
+<WithStyles(ForwardRef(Switch))
+  classes={
+    Object {
+      "checked": "WithStyles(ForwardRef(Switch))-checked-2",
+      "switchBase": "WithStyles(ForwardRef(Switch))-switchBase-1",
+      "track": "WithStyles(ForwardRef(Switch))-track-3",
+    }
+  }
+/>
+`;

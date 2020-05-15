@@ -1,0 +1,64 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`DesignQuestionView should shallow render 1`] = `
+<div
+  style={
+    Object {
+      "maxWidth": "100%",
+      "width": "700px",
+    }
+  }
+>
+  <CardLayout
+    AvatarComponent={<QuestionAvatar />}
+    stretch={true}
+    subheader="You can add up to 10 answers."
+    title="Create new question"
+  >
+    <div>
+      <Memo()
+        allowSpecialChars={true}
+        label="Your question"
+        maxLength={100}
+        minLength={30}
+        name="text"
+      />
+      <EditableAnswers
+        currentNumOfAnswers={3}
+        setCurrentNumOfAnswers={[Function]}
+      />
+      <SwitchControl
+        labelPlacement="end"
+        labels={
+          Array [
+            "Single choice mode",
+            "Multiple choice mode",
+          ]
+        }
+        name="options.multipleChoice"
+      />
+    </div>
+    <div>
+      <div
+        className="makeStyles-rightAligned-1"
+      >
+        <WithStyles(ForwardRef(ButtonGroup))
+          color="secondary"
+          variant="contained"
+        >
+          <WithStyles(ForwardRef(Button))
+            onClick={[Function]}
+          >
+            Reset form
+          </WithStyles(ForwardRef(Button))>
+          <WithStyles(ForwardRef(Button))
+            onClick={null}
+          >
+            Question preview
+          </WithStyles(ForwardRef(Button))>
+        </WithStyles(ForwardRef(ButtonGroup))>
+      </div>
+    </div>
+  </CardLayout>
+</div>
+`;

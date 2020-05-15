@@ -31,6 +31,11 @@ module.exports = {
         include: paths.appSrc,
         loader: 'ignore-loader',
       },
+      {
+        test: /\.(png|jpe?g|gif)$/i,
+        include: paths.appSrc,
+        loader: 'file-loader',
+      },
     ],
   },
 }

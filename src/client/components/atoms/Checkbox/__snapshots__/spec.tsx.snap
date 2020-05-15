@@ -1,0 +1,22 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Checkbox component should shallow render 1`] = `
+<WithStyles(ForwardRef(FormControlLabel))
+  control={
+    <WithStyles(ForwardRef(Checkbox))
+      color="primary"
+    />
+  }
+  label={
+    <WithStyles(ForwardRef(Typography))
+      gutterBottom={true}
+      style={
+        Object {
+          "fontStyle": "italic",
+        }
+      }
+    />
+  }
+  value=""
+/>
+`;

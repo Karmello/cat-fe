@@ -1,0 +1,71 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`PreviewQuestionView should shallow render 1`] = `
+<div
+  style={
+    Object {
+      "maxWidth": "100%",
+      "width": "700px",
+    }
+  }
+>
+  <CardLayout
+    AvatarComponent={<QuestionAvatar />}
+    stretch={true}
+    subheader="Preview"
+    title="Create new question"
+  >
+    <div>
+      <Memo()
+        text="What's your favourite drink ?"
+      />
+      <DrySelectableAnswers
+        currentNumOfAnswers={3}
+        inputData={
+          Object {
+            "answers": Array [
+              Object {
+                "text": "Water",
+              },
+              Object {
+                "text": "Tea",
+              },
+              Object {
+                "text": "Coffee",
+              },
+              Object {
+                "text": "Beer",
+              },
+            ],
+            "options": Object {
+              "multipleChoice": true,
+            },
+            "text": "What's your favourite drink ?",
+          }
+        }
+      />
+    </div>
+    <div>
+      <div
+        className="makeStyles-rightAligned-1"
+      >
+        <WithStyles(ForwardRef(ButtonGroup))
+          color="secondary"
+          variant="contained"
+        >
+          <WithStyles(ForwardRef(Button))
+            onClick={[Function]}
+          >
+            Back
+          </WithStyles(ForwardRef(Button))>
+          <WithStyles(ForwardRef(Button))
+            onClick={[Function]}
+          >
+            Create
+          </WithStyles(ForwardRef(Button))>
+        </WithStyles(ForwardRef(ButtonGroup))>
+      </div>
+    </div>
+  </CardLayout>
+</div>
+`;

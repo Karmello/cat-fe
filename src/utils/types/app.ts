@@ -6,4 +6,5 @@ export type TPage = {
   key: PageKey
   path: string
   component: FunctionComponent
+  disableInitialLoadEnter?: boolean
 }

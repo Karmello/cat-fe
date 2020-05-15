@@ -15,16 +15,16 @@ export default (state = {}, action: TAction) => {
         isLoading: action.payload,
       }
     //
+    case ActionName.ToggleNoAccessModal:
+      return {
+        ...state,
+        showNoAccessModal: action.payload,
+      }
+    //
     case ActionName.SetAppModalQuestionId:
       return {
         ...state,
         appModalQuestionId: action.payload,
-      }
-    //
-    case ActionName.SetError:
-      return {
-        ...state,
-        error: true,
       }
     //
     default:

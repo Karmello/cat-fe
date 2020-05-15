@@ -53,16 +53,24 @@
       "path": "src\\client\\store"
     },
     {
-      "name": "pages",
-      "path": "src\\client\\pages"
-    },
-    {
       "name": "components",
       "path": "src\\client\\components"
     },
     {
-      "name": "Question",
-      "path": "src\\client\\components\\Question"
+      "name": "atoms",
+      "path": "src\\client\\components\\atoms"
+    },
+    {
+      "name": "molecules",
+      "path": "src\\client\\components\\molecules"
+    },
+    {
+      "name": "organisms",
+      "path": "src\\client\\components\\organisms"
+    },
+    {
+      "name": "pages",
+      "path": "src\\client\\components\\pages"
     }
   ]
 }
