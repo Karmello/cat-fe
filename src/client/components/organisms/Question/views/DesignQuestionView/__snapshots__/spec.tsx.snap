@@ -20,7 +20,7 @@ exports[`DesignQuestionView should shallow render 1`] = `
         allowSpecialChars={true}
         label="Your question"
         maxLength={100}
-        minLength={50}
+        minLength={30}
         name="text"
       />
       <EditableAnswers
