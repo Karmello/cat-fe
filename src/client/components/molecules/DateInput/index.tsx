@@ -18,7 +18,6 @@ const InnerComponent = ({ label, input, meta: { touched, error }, ...custom }) =
       fullWidth
       KeyboardButtonProps={{ style: { position: 'relative', left: '10px' } }}
       autoOk
-      clearable
       disableFuture
       orientation="landscape"
       inputVariant="outlined"

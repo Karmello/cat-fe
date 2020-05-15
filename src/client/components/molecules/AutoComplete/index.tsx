@@ -29,6 +29,7 @@ const AutoComplete = ({ name, label, data, change }: TProps) => {
           <Autocomplete
             classes={{
               popupIndicator: classes.popupIndicator,
+              clearIndicator: classes.clearIndicator,
             }}
             options={data}
             value={data.find(item => item.value === input.value) || null}
