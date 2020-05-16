@@ -1,21 +1,26 @@
-import moment from 'moment/moment'
 import dict from './dictionary'
 
-export const checkPresence = (value?: string): string => !value && dict.requiredMsg
+import {
+  isDefined,
+  isNotTooShort,
+  isNotTooLong,
+  doesNotContainAlphaChars,
+  isValidEmail,
+  isBeforeMaxDate,
+} from 'shared/validation/index'
+
+export const checkPresence = (value?: string): string => !isDefined(value) && dict.requiredMsg
 
 export const checkMinLength = (min: number) => (value: string): string =>
-  value && value.length < min && dict.getMinLengthMsg(min)
+  !isNotTooShort(value, min) && dict.getMinLengthMsg(min)
 
 export const checkMaxLength = (max: number) => (value: string): string =>
-  value && value.length > max && dict.getMaxLengthMsg(max)
+  !isNotTooLong(value, max) && dict.getMaxLengthMsg(max)
 
 export const checkAlphaChars = (isPassword?: boolean) => (value: string): string =>
-  ((!isPassword && !new RegExp(/^([a-zA-Z0-9_]+)$/).test(value)) ||
-    !new RegExp(/^([a-zA-Z0-9_!@#$%-+=?]+)$/).test(value)) &&
-  dict.invalidCharMsg
+  !doesNotContainAlphaChars(value, isPassword) && dict.invalidCharMsg
 
-export const checkEmail = (value: string): string =>
-  !new RegExp(/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/).test(value) && dict.invalidMsg
+export const checkEmail = (value: string): string => !isValidEmail(value) && dict.invalidMsg
 
 export const checkDate = (maxDate: string) => (value: string): string =>
-  moment(value).isAfter(maxDate) && dict.incorrectMsg
+  !isBeforeMaxDate(value, maxDate) && dict.incorrectMsg
