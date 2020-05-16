@@ -2,7 +2,7 @@ import React from 'react'
 import { ButtonGroup, Button, LinearProgress, Box } from '@material-ui/core'
 
 import { IQuestion } from 'shared/utils/index'
-import { CardLayout, QuestionAvatar, TextInput } from 'client/components/index'
+import { FormLayout, QuestionAvatar, TextInput } from 'client/components/index'
 import { SelectableAnswers } from './../../components/index'
 import dict from '../../dictionary'
 import useGlobalStyles from 'client/styles'
@@ -26,7 +26,7 @@ const AnswerQuestionView = ({
   return (
     <>
       {isLoading && <LinearProgress />}
-      <CardLayout
+      <FormLayout
         AvatarComponent={<QuestionAvatar />}
         title={dict.header.title.existing}
         subheader={dict.header.subheader.existing(inputData)}
@@ -46,7 +46,7 @@ const AnswerQuestionView = ({
             </Box>
           </div>
         </div>
-      </CardLayout>
+      </FormLayout>
     </>
   )
 }

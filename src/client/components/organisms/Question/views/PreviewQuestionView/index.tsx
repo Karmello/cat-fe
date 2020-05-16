@@ -2,7 +2,7 @@ import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
 import { TNewQuestionFormValues } from 'utils/index'
-import { CardLayout, QuestionAvatar, TextInput } from 'client/components/index'
+import { FormLayout, QuestionAvatar, TextInput } from 'client/components/index'
 import useGlobalStyles from 'client/styles'
 import { DrySelectableAnswers } from './../../components/index'
 import dict from './../../dictionary'
@@ -25,7 +25,7 @@ const PreviewQuestionView = ({
 
   return (
     <div style={{ width: '700px', maxWidth: '100%' }}>
-      <CardLayout
+      <FormLayout
         AvatarComponent={<QuestionAvatar />}
         title={dict.header.title.new}
         subheader={dict.header.subheader.preview}
@@ -43,7 +43,7 @@ const PreviewQuestionView = ({
             </ButtonGroup>
           </div>
         </div>
-      </CardLayout>
+      </FormLayout>
     </div>
   )
 }

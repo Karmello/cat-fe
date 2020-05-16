@@ -9,7 +9,7 @@ exports[`PreviewQuestionView should shallow render 1`] = `
     }
   }
 >
-  <CardLayout
+  <FormLayout
     AvatarComponent={<QuestionAvatar />}
     stretch={true}
     subheader="Preview"
@@ -66,6 +66,6 @@ exports[`PreviewQuestionView should shallow render 1`] = `
         </WithStyles(ForwardRef(ButtonGroup))>
       </div>
     </div>
-  </CardLayout>
+  </FormLayout>
 </div>
 `;

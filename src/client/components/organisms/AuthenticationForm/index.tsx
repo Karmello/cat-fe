@@ -9,7 +9,7 @@ import {
   PASSWORD_MAX_LENGTH,
 } from 'shared/utils/index'
 
-import { CardLayout, UserAvatar, TextInput } from 'client/components'
+import { FormLayout, UserAvatar, TextInput } from 'client/components'
 import { FormName, TAuthenticationFormValues, TFormProps } from 'utils/index'
 import useGlobalStyles from 'client/styles'
 
@@ -20,20 +20,24 @@ type TProps = {
   onValidationSuccess: () => void
 }
 
-const AuthenticationForm = ({ onValidationSuccess, reset, handleSubmit }: TProps & TFormProps) => {
+const AuthenticationForm = ({
+  onValidationSuccess,
+  initialize,
+  handleSubmit,
+}: TProps & TFormProps) => {
   //
   const globalClasses = useGlobalStyles()
   const onSubmit = handleSubmit(() => onValidationSuccess())
 
   return (
-    <CardLayout
+    <FormLayout
       AvatarComponent={<UserAvatar />}
       title={dict.title}
       subheader={dict.subheader}
       stretch
     >
       <div>
-        <form style={{ paddingTop: '25px', paddingBottom: '25px' }}>
+        <form>
           <TextInput
             name="username"
             label={dict.form.username.label}
@@ -52,12 +56,12 @@ const AuthenticationForm = ({ onValidationSuccess, reset, handleSubmit }: TProps
       <div>
         <div className={globalClasses.rightAligned}>
           <ButtonGroup variant="contained" color="secondary">
-            <Button onClick={reset}>{dict.buttons.reset}</Button>
+            <Button onClick={() => initialize(initialValues)}>{dict.buttons.reset}</Button>
             <Button onClick={onSubmit}>{dict.buttons.login}</Button>
           </ButtonGroup>
         </div>
       </div>
-    </CardLayout>
+    </FormLayout>
   )
 }
 

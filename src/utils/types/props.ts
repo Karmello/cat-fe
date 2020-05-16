@@ -16,9 +16,7 @@ export type TAtomProps = {
 }
 
 export type TFormProps = {
-  pristine: boolean
-  submitting: boolean
-  reset: () => void
   handleSubmit: SubmitHandler
+  initialize: (initialValues: {}) => void
   change?: (field: string, value: any) => void
 }
