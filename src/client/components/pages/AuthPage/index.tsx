@@ -1,12 +1,13 @@
 import React, { FunctionComponent, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { useHistory } from 'react-router-dom'
+import { AxiosResponse } from 'axios'
 import { Paper } from '@material-ui/core'
 
 import { IUser } from 'shared/utils/index'
 import { registerUserRequest, authenticateUserRequest } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
-import { getPageByKey, getAuthToken, setAuthToken } from 'client/helpers/index'
+import { getPageByKey, getAuthToken } from 'client/helpers/index'
 import { AuthenticationForm, RegistrationForm, SwitchControl } from 'client/components/index'
 import { TStore, TForm, PageKey, FormName } from 'utils/index'
 
@@ -27,16 +28,15 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
 
   const onLoginButtonClick = () => {
     const payload = form[FormName.AuthenticationForm].values
-    authenticateUserRequest(payload).then(() => handleReqSuccess())
+    authenticateUserRequest(payload).then((res: AxiosResponse) => handleReqSuccess(res))
   }
 
   const onRegisterButtonClick = () => {
     const payload = form[FormName.RegistrationForm].values
-    registerUserRequest(payload).then(() => handleReqSuccess())
+    registerUserRequest(payload).then((res: AxiosResponse) => handleReqSuccess(res))
   }
 
-  const handleReqSuccess = () => {
-    setAuthToken('1234')
+  const handleReqSuccess = (res: AxiosResponse) => {
     dispatch(toggleLoading(false))
     push(getPageByKey(PageKey.HomePage).path)
   }

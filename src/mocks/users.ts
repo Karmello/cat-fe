@@ -1,13 +1,16 @@
 export const newUserMock = {
-  email: 'email@gmail.com',
-  username: 'Guest1',
-  password: 'password',
-  dateOfBirth: '05-05-1990',
-  country: 'Poland',
+  email: 'nogakamil@gmail.com',
+  username: 'Karmello',
+  password: 'thisismysuperstrongpassword',
+  dateOfBirth: '1984-09-24',
+  country: 'PL',
 }
 
 export const dbUserMock = {
   _id: '123412341234123412341234',
-  username: 'Guest1',
-  password: 'password',
+  email: 'nogakamil@gmail.com',
+  username: 'Karmello',
+  password: 'thisismysuperstrongpassword',
+  dateOfBirth: '1984-09-24',
+  country: 'PL',
 }

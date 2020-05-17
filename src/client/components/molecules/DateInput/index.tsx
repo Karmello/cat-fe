@@ -8,10 +8,7 @@ import { DOB_FORMAT_PATTERN } from 'shared/utils/index'
 const InnerComponent = ({ label, input, meta: { touched, error }, ...custom }) => {
   //
   const [value, setValue] = useState(null)
-
-  useEffect(() => {
-    if (!input.value) setValue(null)
-  }, [input.value])
+  useEffect(() => setValue(input.value || null), [input.value])
 
   return (
     <KeyboardDatePicker
