@@ -10,9 +10,10 @@ import {
   PASSWORD_MAX_LENGTH,
   USER_MIN_AGE,
   DOB_FORMAT_PATTERN,
+  COUNTRIES,
 } from 'shared/utils/index'
 
-import { FormName, TRegistrationFormValues, TFormProps, COUNTRIES } from 'utils/index'
+import { FormName, TRegistrationFormValues, TFormProps } from 'utils/index'
 
 import { FormLayout, UserAvatar, TextInput, AutoComplete, DateInput } from 'client/components'
 import useGlobalStyles from 'client/styles'

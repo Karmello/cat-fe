@@ -3,8 +3,6 @@ export * from './constants/colors'
 export * from './constants/paths'
 export * from './constants/ui'
 
-export { default as COUNTRIES } from './constants/countries'
-
 export { default as ActionName } from './enums/ActionName'
 export { default as FormName } from './enums/FormName'
 export { default as PageKey } from './enums/PageKey'
