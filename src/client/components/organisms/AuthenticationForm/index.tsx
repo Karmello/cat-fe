@@ -2,13 +2,6 @@ import React from 'react'
 import { reduxForm } from 'redux-form'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import {
-  USERNAME_MIN_LENGTH,
-  USERNAME_MAX_LENGTH,
-  PASSWORD_MIN_LENGTH,
-  PASSWORD_MAX_LENGTH,
-} from 'shared/utils/index'
-
 import { FormLayout, UserAvatar, TextInput } from 'client/components'
 import { FormName, TAuthenticationFormValues, TFormProps } from 'utils/index'
 import useGlobalStyles from 'client/styles'

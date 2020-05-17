@@ -3,7 +3,7 @@ import { Field } from 'redux-form'
 import { KeyboardDatePicker } from '@material-ui/pickers'
 
 import { checkPresence, checkPastDate } from 'client/validation/index'
-import { DATE_FORMAT_PATTERN } from 'utils/index'
+import { DOB_FORMAT_PATTERN } from 'shared/utils/index'
 
 const InnerComponent = ({ label, input, meta: { touched, error }, ...custom }) => {
   //
@@ -25,8 +25,8 @@ const InnerComponent = ({ label, input, meta: { touched, error }, ...custom }) =
       name={input.name}
       label={label}
       value={value}
-      placeholder={DATE_FORMAT_PATTERN}
-      format={DATE_FORMAT_PATTERN}
+      placeholder={DOB_FORMAT_PATTERN}
+      format={DOB_FORMAT_PATTERN}
       error={touched && Boolean(error)}
       helperText={touched && error}
       maxDate={custom.maxDate}
@@ -37,7 +37,7 @@ const InnerComponent = ({ label, input, meta: { touched, error }, ...custom }) =
             input.name,
             date
               ? date.isValid()
-                ? date.format(DATE_FORMAT_PATTERN)
+                ? date.format(DOB_FORMAT_PATTERN)
                 : date._locale._invalidDate
               : ''
           )
