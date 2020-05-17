@@ -27,15 +27,15 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
 
   const onLoginButtonClick = () => {
     const payload = form[FormName.AuthenticationForm].values
-    authenticateUserRequest(payload).then(() => handleReqEnd())
+    authenticateUserRequest(payload).then(() => handleReqSuccess())
   }
 
   const onRegisterButtonClick = () => {
     const payload = form[FormName.RegistrationForm].values
-    registerUserRequest(payload).then(() => handleReqEnd())
+    registerUserRequest(payload).then(() => handleReqSuccess())
   }
 
-  const handleReqEnd = () => {
+  const handleReqSuccess = () => {
     setAuthToken('1234')
     dispatch(toggleLoading(false))
     push(getPageByKey(PageKey.HomePage).path)

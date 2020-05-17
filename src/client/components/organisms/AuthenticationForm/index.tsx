@@ -38,19 +38,8 @@ const AuthenticationForm = ({
     >
       <div>
         <form>
-          <TextInput
-            name="username"
-            label={dict.form.username.label}
-            minLength={USERNAME_MIN_LENGTH}
-            maxLength={USERNAME_MAX_LENGTH}
-          />
-          <TextInput
-            name="password"
-            label={dict.form.password.label}
-            type="password"
-            minLength={PASSWORD_MIN_LENGTH}
-            maxLength={PASSWORD_MAX_LENGTH}
-          />
+          <TextInput name="username" label={dict.form.username.label} />
+          <TextInput name="password" label={dict.form.password.label} type="password" />
         </form>
       </div>
       <div>

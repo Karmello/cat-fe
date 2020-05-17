@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react'
 import { Field } from 'redux-form'
 import { KeyboardDatePicker } from '@material-ui/pickers'
 
-import { checkPresence, checkDate } from 'client/validation/index'
+import { checkPresence, checkPastDate } from 'client/validation/index'
 import { DATE_FORMAT_PATTERN } from 'utils/index'
 
 const InnerComponent = ({ label, input, meta: { touched, error }, ...custom }) => {
@@ -56,13 +56,13 @@ type TProps = {
 
 const DateInput = ({ name, label, change, maxDate }: TProps) => {
   //
-  const _checkDate = useCallback(checkDate(maxDate), [maxDate])
+  const _checkPastDate = useCallback(checkPastDate(maxDate), [maxDate])
 
   return (
     <Field
       name={name}
       label={label}
-      validate={[checkPresence, _checkDate]}
+      validate={[checkPresence, _checkPastDate]}
       component={InnerComponent}
       change={change}
       maxDate={maxDate}

@@ -1,4 +1,4 @@
-import dict from './dictionary'
+import dict from 'shared/validation/dictionary'
 
 import {
   isDefined,
@@ -22,5 +22,5 @@ export const checkAlphaChars = (isPassword?: boolean) => (value: string): string
 
 export const checkEmail = (value: string): string => !isValidEmail(value) && dict.invalidMsg
 
-export const checkDate = (maxDate: string) => (value: string): string =>
+export const checkPastDate = (maxDate: string) => (value: string): string =>
   !isBeforeMaxDate(value, maxDate) && dict.incorrectMsg
