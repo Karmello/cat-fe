@@ -28,7 +28,9 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
 
   const onLoginButtonClick = () => {
     const payload = form[FormName.AuthenticationForm].values
-    authenticateUserRequest(payload).then((res: AxiosResponse) => handleReqSuccess(res))
+    authenticateUserRequest(payload)
+      .then((res: AxiosResponse) => handleReqSuccess(res))
+      .catch(err => console.log(err.response))
   }
 
   const onRegisterButtonClick = () => {
