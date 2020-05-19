@@ -19,7 +19,7 @@ type TStateProps = {
 
 export const NewQuestion = (props: TStateProps & TFormProps) => {
   //
-  const { formValues, userData, reset, handleSubmit, pristine, submitting } = props
+  const { formValues, userData, initialize, handleSubmit } = props
   const dispatch = useDispatch()
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
   const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(
@@ -31,7 +31,7 @@ export const NewQuestion = (props: TStateProps & TFormProps) => {
   const onCreateButtonClick = () => {
     if (!userData) return dispatch(toggleNoAccessModal(true))
     return createQuestionRequest(formValues).then((res: AxiosResponse<IQuestion>) => {
-      reset()
+      initialize(initialValues)
       setCurrentViewNum(1)
       dispatch(toggleLoading(false))
       setTimeout(() => dispatch(setAppModalQuestionId(res.data._id)))
@@ -47,9 +47,7 @@ export const NewQuestion = (props: TStateProps & TFormProps) => {
             currentNumOfAnswers={currentNumOfAnswers}
             setCurrentNumOfAnswers={setCurrentNumOfAnswers}
             formValues={formValues}
-            pristine={pristine}
-            submitting={submitting}
-            reset={reset}
+            initialize={() => initialize(initialValues)}
             handleSubmit={handleSubmit}
           />
         )}

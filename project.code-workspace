@@ -69,6 +69,10 @@
       "path": "src\\client\\components\\organisms"
     },
     {
+      "name": "templates",
+      "path": "src\\client\\components\\templates"
+    },
+    {
       "name": "pages",
       "path": "src\\client\\components\\pages"
     }

@@ -1,5 +1,5 @@
+import dict from 'shared/validation/dictionary'
 import { checkPresence, checkMaxLength } from './index'
-import dict from './dictionary'
 
 describe('validation', () => {
   //

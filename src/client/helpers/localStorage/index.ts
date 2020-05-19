@@ -1,5 +1,5 @@
-const AUTH_TOKEN = 'auth_token'
+import { X_AUTH_TOKEN } from 'shared/utils/index'
 
-export const getAuthToken = () => window.localStorage.getItem(AUTH_TOKEN)
-export const setAuthToken = (value: string) => window.localStorage.setItem(AUTH_TOKEN, value)
-export const removeAuthToken = () => window.localStorage.removeItem(AUTH_TOKEN)
+export const getAuthToken = () => window.localStorage.getItem(X_AUTH_TOKEN)
+export const setAuthToken = (value: string) => window.localStorage.setItem(X_AUTH_TOKEN, value)
+export const removeAuthToken = () => window.localStorage.removeItem(X_AUTH_TOKEN)

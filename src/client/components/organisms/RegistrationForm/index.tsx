@@ -9,17 +9,13 @@ import {
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,
   USER_MIN_AGE,
+  DOB_FORMAT_PATTERN,
+  COUNTRIES,
 } from 'shared/utils/index'
 
-import {
-  FormName,
-  TRegistrationFormValues,
-  TFormProps,
-  COUNTRIES,
-  DATE_FORMAT_PATTERN,
-} from 'utils/index'
+import { FormName, TRegistrationFormValues, TFormProps } from 'utils/index'
 
-import { CardLayout, UserAvatar, TextInput, AutoComplete, DateInput } from 'client/components'
+import { FormLayout, UserAvatar, TextInput, AutoComplete, DateInput } from 'client/components'
 import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
 import dict from './dictionary'
@@ -30,7 +26,7 @@ type TProps = {
 
 const RegistrationForm = ({
   onValidationSuccess,
-  reset,
+  initialize,
   handleSubmit,
   change,
 }: TProps & TFormProps) => {
@@ -39,14 +35,14 @@ const RegistrationForm = ({
   const onSubmit = handleSubmit(() => onValidationSuccess())
 
   return (
-    <CardLayout
+    <FormLayout
       AvatarComponent={<UserAvatar />}
       title={dict.title}
       subheader={dict.subheader}
       stretch
     >
       <div>
-        <form style={{ paddingTop: '25px', paddingBottom: '50px' }}>
+        <form>
           <TextInput name="email" type="email" label={dict.form.email.label} />
           <TextInput
             name="username"
@@ -66,7 +62,7 @@ const RegistrationForm = ({
               name="dateOfBirth"
               label={dict.form.dateOfBirth.label}
               change={change}
-              maxDate={moment().add(-USER_MIN_AGE, 'years').format(DATE_FORMAT_PATTERN)}
+              maxDate={moment().add(-USER_MIN_AGE, 'years').format(DOB_FORMAT_PATTERN)}
             />
           </Box>
           <AutoComplete
@@ -80,12 +76,12 @@ const RegistrationForm = ({
       <div>
         <div className={globalClasses.rightAligned}>
           <ButtonGroup variant="contained" color="secondary">
-            <Button onClick={reset}>{dict.buttons.reset}</Button>
+            <Button onClick={() => initialize(initialValues)}>{dict.buttons.reset}</Button>
             <Button onClick={onSubmit}>{dict.buttons.register}</Button>
           </ButtonGroup>
         </div>
       </div>
-    </CardLayout>
+    </FormLayout>
   )
 }
 

@@ -7,6 +7,7 @@ const useStyles = makeStyles((theme: Theme) => ({
       margin: theme.spacing(1),
       width: theme.spacing(75),
     },
+    marginBottom: '100px',
   },
 }))
 

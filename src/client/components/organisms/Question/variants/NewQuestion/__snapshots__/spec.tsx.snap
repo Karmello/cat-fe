@@ -35,11 +35,9 @@ exports[`NewQuestion variant should shallow render 1`] = `
         }
       }
       handleSubmit={[Function]}
+      initialize={[Function]}
       onValidationSuccess={[Function]}
-      pristine={true}
-      reset={[Function]}
       setCurrentNumOfAnswers={[Function]}
-      submitting={true}
     />
   </WithStyles(ForwardRef(Paper))>
 </div>

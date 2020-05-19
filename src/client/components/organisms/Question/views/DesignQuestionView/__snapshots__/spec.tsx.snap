@@ -9,7 +9,7 @@ exports[`DesignQuestionView should shallow render 1`] = `
     }
   }
 >
-  <CardLayout
+  <FormLayout
     AvatarComponent={<QuestionAvatar />}
     stretch={true}
     subheader="You can add up to 10 answers."
@@ -59,6 +59,6 @@ exports[`DesignQuestionView should shallow render 1`] = `
         </WithStyles(ForwardRef(ButtonGroup))>
       </div>
     </div>
-  </CardLayout>
+  </FormLayout>
 </div>
 `;

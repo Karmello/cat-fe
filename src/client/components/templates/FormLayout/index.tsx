@@ -13,7 +13,7 @@ type TProps = {
   stretch?: boolean
 }
 
-const CardLayout = ({
+const FormLayout = ({
   children,
   AvatarComponent,
   title,
@@ -39,7 +39,9 @@ const CardLayout = ({
           subheader={subheader}
         />
         <Divider />
+        <Box component="span" display="block" p={1} />
         <CardContent>{cardContent}</CardContent>
+        <Box component="span" display="block" p={2} />
         <Divider />
         <Box component="span" display="block" p={1} />
         <CardActions>{cardActions}</CardActions>
@@ -48,4 +50,4 @@ const CardLayout = ({
   )
 }
 
-export default CardLayout
+export default FormLayout

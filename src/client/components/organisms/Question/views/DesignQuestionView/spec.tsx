@@ -8,12 +8,10 @@ describe('DesignQuestionView', () => {
   //
   const props = {
     currentNumOfAnswers: 3,
-    pristine: false,
-    submitting: false,
     setCurrentNumOfAnswers: () => null,
     onValidationSuccess: () => null,
     handleSubmit: () => null,
-    reset: () => null,
+    initialize: () => null,
     formValues: newQuestionMock,
   }
 
