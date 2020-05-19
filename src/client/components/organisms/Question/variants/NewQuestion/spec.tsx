@@ -23,10 +23,8 @@ describe('NewQuestion variant', () => {
   const props = {
     formValues: newQuestionMock,
     userData: dbUserMock,
-    reset: () => null,
+    initialize: () => null,
     handleSubmit: () => null,
-    pristine: true,
-    submitting: true,
   }
 
   it('should shallow render', () => {
