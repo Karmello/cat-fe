@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useState } from 'react'
+import React, { FunctionComponent, useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import { AxiosResponse } from 'axios'
@@ -22,15 +22,18 @@ type TProps = {
 const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
   //
   const [activeFormIndex, setActiveFormIndex] = useState(0)
+  const [authFormErrMsg, setAuthFormErrMsg] = useState('')
   const dispatch = useDispatch()
   const { push } = useHistory()
   const globalClasses = useGlobalStyles()
+
+  useEffect(() => setAuthFormErrMsg(''), [activeFormIndex])
 
   const onLoginButtonClick = () => {
     const payload = form[FormName.AuthenticationForm].values
     authenticateUserRequest(payload)
       .then((res: AxiosResponse) => handleReqSuccess(res))
-      .catch(err => console.log(err.response))
+      .catch(err => setAuthFormErrMsg(err.response.data))
   }
 
   const onRegisterButtonClick = () => {
@@ -44,6 +47,7 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
   }
 
   const handleFormSwitch = (checked: boolean) => setActiveFormIndex(Number(checked))
+  const handleClearErrMsg = () => setAuthFormErrMsg('')
 
   if (getAuthToken() && userData) {
     if (activeFormIndex === 1) setActiveFormIndex(0)
@@ -63,7 +67,13 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
             labelPlacement="start"
           />
         </div>
-        {activeFormIndex === 0 && <AuthenticationForm onValidationSuccess={onLoginButtonClick} />}
+        {activeFormIndex === 0 && (
+          <AuthenticationForm
+            onValidationSuccess={onLoginButtonClick}
+            errMsg={authFormErrMsg}
+            clearErrMsg={handleClearErrMsg}
+          />
+        )}
         {activeFormIndex === 1 && <RegistrationForm onValidationSuccess={onRegisterButtonClick} />}
       </Paper>
     </div>

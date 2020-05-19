@@ -2,7 +2,7 @@ import React from 'react'
 import { reduxForm } from 'redux-form'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { FormLayout, UserAvatar, TextInput } from 'client/components'
+import { FormLayout, UserAvatar, TextInput, IconParagraph } from 'client/components'
 import { FormName, TAuthenticationFormValues, TFormProps } from 'utils/index'
 import useGlobalStyles from 'client/styles'
 
@@ -11,16 +11,24 @@ import dict from './dictionary'
 
 type TProps = {
   onValidationSuccess: () => void
+  errMsg: string
+  clearErrMsg: () => void
 }
 
 const AuthenticationForm = ({
   onValidationSuccess,
+  errMsg,
+  clearErrMsg,
   initialize,
   handleSubmit,
 }: TProps & TFormProps) => {
   //
   const globalClasses = useGlobalStyles()
   const onSubmit = handleSubmit(() => onValidationSuccess())
+  const onReset = () => {
+    clearErrMsg()
+    initialize(initialValues)
+  }
 
   return (
     <FormLayout
@@ -33,12 +41,13 @@ const AuthenticationForm = ({
         <form>
           <TextInput name="username" label={dict.form.username.label} />
           <TextInput name="password" label={dict.form.password.label} type="password" />
+          {errMsg && <IconParagraph text={errMsg} />}
         </form>
       </div>
       <div>
         <div className={globalClasses.rightAligned}>
           <ButtonGroup variant="contained" color="secondary">
-            <Button onClick={() => initialize(initialValues)}>{dict.buttons.reset}</Button>
+            <Button onClick={onReset}>{dict.buttons.reset}</Button>
             <Button onClick={onSubmit}>{dict.buttons.login}</Button>
           </ButtonGroup>
         </div>
