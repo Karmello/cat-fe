@@ -1,13 +1,10 @@
 module.exports = {
   roots: ['<rootDir>/src'],
-  collectCoverageFrom: ['src/**/*.{js,jsx,ts,tsx}', '!src/**/*.d.ts'],
+  testEnvironment: 'jest-environment-jsdom-fourteen',
+  testMatch: ['<rootDir>/src/**/*spec.{ts,tsx}'],
+  collectCoverageFrom: ['src/**/*.{js,jsx,ts,tsx}'],
   setupFiles: ['react-app-polyfill/jsdom'],
   setupFilesAfterEnv: ['<rootDir>/config/jest/setupTests.js'],
-  testMatch: [
-    '<rootDir>/src/**/__tests__/**/*.{js,jsx,ts,tsx}',
-    '<rootDir>/src/**/*{spec,test}.{js,jsx,ts,tsx}',
-  ],
-  testEnvironment: 'jest-environment-jsdom-fourteen',
   transform: {
     '^.+\\.(ts|tsx)$': 'ts-jest',
     '^.+\\.(js|jsx)$': '<rootDir>/node_modules/babel-jest',
