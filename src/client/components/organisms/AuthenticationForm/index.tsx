@@ -10,13 +10,13 @@ import initialValues from './initialValues'
 import dict from './dictionary'
 
 type TProps = {
-  onValidationSuccess: () => void
+  onSyncValidationSuccess: () => void
   errMsg: string
   clearErrMsg: () => void
 }
 
 const AuthenticationForm = ({
-  onValidationSuccess,
+  onSyncValidationSuccess,
   errMsg,
   clearErrMsg,
   initialize,
@@ -24,7 +24,7 @@ const AuthenticationForm = ({
 }: TProps & TFormProps) => {
   //
   const globalClasses = useGlobalStyles()
-  const onSubmit = handleSubmit(() => onValidationSuccess())
+  const onSubmit = handleSubmit(() => onSyncValidationSuccess())
   const onReset = () => {
     clearErrMsg()
     initialize(initialValues)

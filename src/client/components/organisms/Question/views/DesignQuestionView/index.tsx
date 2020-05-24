@@ -10,7 +10,7 @@ import dict from './../../dictionary'
 import useGlobalStyles from 'client/styles'
 
 type TProps = {
-  onValidationSuccess: () => void
+  onSyncValidationSuccess: () => void
   currentNumOfAnswers: number
   setCurrentNumOfAnswers: (newNumOfAnswers: number) => void
   formValues: TNewQuestionFormValues
@@ -24,7 +24,7 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
     setCurrentNumOfAnswers,
     initialize,
     handleSubmit,
-    onValidationSuccess,
+    onSyncValidationSuccess,
   } = props
 
   const onResetButtonClick = () => {
@@ -32,7 +32,7 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
     initialize()
   }
 
-  const onPreviewButtonClick = handleSubmit(() => onValidationSuccess())
+  const onPreviewButtonClick = handleSubmit(() => onSyncValidationSuccess())
 
   const globalClasses = useGlobalStyles()
 

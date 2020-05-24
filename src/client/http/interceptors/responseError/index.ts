@@ -26,8 +26,13 @@ export default (err: AxiosError) => {
       dispatch(httpResponseError(err))
       dispatch(toggleLoading(false))
 
-      if (errJson.config.url !== ApiUrlPath.AuthenticateUser)
+      if (
+        ![ApiUrlPath.AuthenticateUser, ApiUrlPath.RegisterUser].includes(
+          errJson.config.url as ApiUrlPath
+        )
+      ) {
         push(getPageByKey(PageKey.ErrorPage).path)
+      }
 
       reject(err)
       //

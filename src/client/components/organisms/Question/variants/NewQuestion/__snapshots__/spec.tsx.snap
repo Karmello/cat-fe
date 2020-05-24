@@ -36,7 +36,7 @@ exports[`NewQuestion variant should shallow render 1`] = `
       }
       handleSubmit={[Function]}
       initialize={[Function]}
-      onValidationSuccess={[Function]}
+      onSyncValidationSuccess={[Function]}
       setCurrentNumOfAnswers={[Function]}
     />
   </WithStyles(ForwardRef(Paper))>
