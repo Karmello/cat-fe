@@ -1,0 +1,3162 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ColumnChart component should shallow render 1`] = `
+<Fragment>
+  <WithStyles(ForwardRef(Typography))
+    align="right"
+  >
+    <b>
+      100
+    </b>
+     
+    votes in total
+  </WithStyles(ForwardRef(Typography))>
+  <VictoryChart
+    containerComponent={
+      <VictoryContainer
+        className="VictoryContainer"
+        portalComponent={<Portal />}
+        portalZIndex={99}
+        responsive={true}
+      />
+    }
+    defaultAxes={
+      Object {
+        "dependent": <VictoryAxis
+          axisComponent={
+            <LineSegment
+              lineComponent={<Line />}
+              role="presentation"
+              shapeRendering="auto"
+              type="axis"
+            />
+          }
+          axisLabelComponent={
+            <VictoryLabel
+              capHeight={0.71}
+              direction="inherit"
+              lineHeight={1}
+              textComponent={<Text />}
+              tspanComponent={<TSpan />}
+            />
+          }
+          containerComponent={
+            <VictoryContainer
+              className="VictoryContainer"
+              portalComponent={<Portal />}
+              portalZIndex={99}
+              responsive={true}
+            />
+          }
+          dependentAxis={true}
+          fixLabelOverlap={false}
+          gridComponent={
+            <LineSegment
+              lineComponent={<Line />}
+              role="presentation"
+              shapeRendering="auto"
+              type="grid"
+            />
+          }
+          groupComponent={
+            <g
+              role="presentation"
+            />
+          }
+          standalone={true}
+          theme={
+            Object {
+              "area": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "#252525",
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "axis": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "axis": Object {
+                    "fill": "transparent",
+                    "stroke": "#252525",
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round",
+                    "strokeWidth": 1,
+                  },
+                  "axisLabel": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 25,
+                    "stroke": "transparent",
+                    "textAnchor": "middle",
+                  },
+                  "grid": Object {
+                    "fill": "none",
+                    "pointerEvents": "painted",
+                    "stroke": "none",
+                  },
+                  "tickLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "ticks": Object {
+                    "fill": "transparent",
+                    "size": 1,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "bar": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "#252525",
+                    "padding": 8,
+                    "strokeWidth": 0,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "boxplot": Object {
+                "boxWidth": 20,
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "max": Object {
+                    "padding": 8,
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "maxLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "median": Object {
+                    "padding": 8,
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "medianLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "min": Object {
+                    "padding": 8,
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "minLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "q1": Object {
+                    "fill": "#969696",
+                    "padding": 8,
+                  },
+                  "q1Labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "q3": Object {
+                    "fill": "#969696",
+                    "padding": 8,
+                  },
+                  "q3Labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "candlestick": Object {
+                "candleColors": Object {
+                  "negative": "#252525",
+                  "positive": "#ffffff",
+                },
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "chart": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "width": 450,
+              },
+              "errorbar": Object {
+                "borderWidth": 8,
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "transparent",
+                    "stroke": "#252525",
+                    "strokeWidth": 2,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "group": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "width": 450,
+              },
+              "legend": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "gutter": 10,
+                "orientation": "vertical",
+                "style": Object {
+                  "data": Object {
+                    "type": "circle",
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "title": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 5,
+                    "stroke": "transparent",
+                  },
+                },
+                "titleOrientation": "top",
+              },
+              "line": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "transparent",
+                    "stroke": "#252525",
+                    "strokeWidth": 2,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "pie": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 400,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "padding": 10,
+                    "stroke": "transparent",
+                    "strokeWidth": 1,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 20,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 400,
+              },
+              "scatter": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "#252525",
+                    "stroke": "transparent",
+                    "strokeWidth": 0,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "stack": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "width": 450,
+              },
+              "tooltip": Object {
+                "cornerRadius": 5,
+                "flyoutStyle": Object {
+                  "fill": "#f0f0f0",
+                  "pointerEvents": "none",
+                  "stroke": "#252525",
+                  "strokeWidth": 1,
+                },
+                "pointerLength": 10,
+                "style": Object {
+                  "fill": "#252525",
+                  "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                  "fontSize": 14,
+                  "letterSpacing": "normal",
+                  "padding": 5,
+                  "pointerEvents": "none",
+                  "stroke": "transparent",
+                },
+              },
+              "voronoi": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "transparent",
+                    "stroke": "transparent",
+                    "strokeWidth": 0,
+                  },
+                  "flyout": Object {
+                    "fill": "#f0f0f0",
+                    "pointerEvents": "none",
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 5,
+                    "pointerEvents": "none",
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+            }
+          }
+          tickComponent={
+            <LineSegment
+              lineComponent={<Line />}
+              role="presentation"
+              shapeRendering="auto"
+              type="tick"
+            />
+          }
+          tickLabelComponent={
+            <VictoryLabel
+              capHeight={0.71}
+              direction="inherit"
+              lineHeight={1}
+              textComponent={<Text />}
+              tspanComponent={<TSpan />}
+            />
+          }
+        />,
+        "independent": <VictoryAxis
+          axisComponent={
+            <LineSegment
+              lineComponent={<Line />}
+              role="presentation"
+              shapeRendering="auto"
+              type="axis"
+            />
+          }
+          axisLabelComponent={
+            <VictoryLabel
+              capHeight={0.71}
+              direction="inherit"
+              lineHeight={1}
+              textComponent={<Text />}
+              tspanComponent={<TSpan />}
+            />
+          }
+          containerComponent={
+            <VictoryContainer
+              className="VictoryContainer"
+              portalComponent={<Portal />}
+              portalZIndex={99}
+              responsive={true}
+            />
+          }
+          fixLabelOverlap={false}
+          gridComponent={
+            <LineSegment
+              lineComponent={<Line />}
+              role="presentation"
+              shapeRendering="auto"
+              type="grid"
+            />
+          }
+          groupComponent={
+            <g
+              role="presentation"
+            />
+          }
+          standalone={true}
+          theme={
+            Object {
+              "area": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "#252525",
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "axis": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "axis": Object {
+                    "fill": "transparent",
+                    "stroke": "#252525",
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round",
+                    "strokeWidth": 1,
+                  },
+                  "axisLabel": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 25,
+                    "stroke": "transparent",
+                    "textAnchor": "middle",
+                  },
+                  "grid": Object {
+                    "fill": "none",
+                    "pointerEvents": "painted",
+                    "stroke": "none",
+                  },
+                  "tickLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "ticks": Object {
+                    "fill": "transparent",
+                    "size": 1,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "bar": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "#252525",
+                    "padding": 8,
+                    "strokeWidth": 0,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "boxplot": Object {
+                "boxWidth": 20,
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "max": Object {
+                    "padding": 8,
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "maxLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "median": Object {
+                    "padding": 8,
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "medianLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "min": Object {
+                    "padding": 8,
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "minLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "q1": Object {
+                    "fill": "#969696",
+                    "padding": 8,
+                  },
+                  "q1Labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "q3": Object {
+                    "fill": "#969696",
+                    "padding": 8,
+                  },
+                  "q3Labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "candlestick": Object {
+                "candleColors": Object {
+                  "negative": "#252525",
+                  "positive": "#ffffff",
+                },
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "chart": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "width": 450,
+              },
+              "errorbar": Object {
+                "borderWidth": 8,
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "transparent",
+                    "stroke": "#252525",
+                    "strokeWidth": 2,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "group": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "width": 450,
+              },
+              "legend": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "gutter": 10,
+                "orientation": "vertical",
+                "style": Object {
+                  "data": Object {
+                    "type": "circle",
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "title": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 5,
+                    "stroke": "transparent",
+                  },
+                },
+                "titleOrientation": "top",
+              },
+              "line": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "transparent",
+                    "stroke": "#252525",
+                    "strokeWidth": 2,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "pie": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 400,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "padding": 10,
+                    "stroke": "transparent",
+                    "strokeWidth": 1,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 20,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 400,
+              },
+              "scatter": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "#252525",
+                    "stroke": "transparent",
+                    "strokeWidth": 0,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "stack": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "width": 450,
+              },
+              "tooltip": Object {
+                "cornerRadius": 5,
+                "flyoutStyle": Object {
+                  "fill": "#f0f0f0",
+                  "pointerEvents": "none",
+                  "stroke": "#252525",
+                  "strokeWidth": 1,
+                },
+                "pointerLength": 10,
+                "style": Object {
+                  "fill": "#252525",
+                  "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                  "fontSize": 14,
+                  "letterSpacing": "normal",
+                  "padding": 5,
+                  "pointerEvents": "none",
+                  "stroke": "transparent",
+                },
+              },
+              "voronoi": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "transparent",
+                    "stroke": "transparent",
+                    "strokeWidth": 0,
+                  },
+                  "flyout": Object {
+                    "fill": "#f0f0f0",
+                    "pointerEvents": "none",
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 5,
+                    "pointerEvents": "none",
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+            }
+          }
+          tickComponent={
+            <LineSegment
+              lineComponent={<Line />}
+              role="presentation"
+              shapeRendering="auto"
+              type="tick"
+            />
+          }
+          tickLabelComponent={
+            <VictoryLabel
+              capHeight={0.71}
+              direction="inherit"
+              lineHeight={1}
+              textComponent={<Text />}
+              tspanComponent={<TSpan />}
+            />
+          }
+        />,
+      }
+    }
+    defaultPolarAxes={
+      Object {
+        "dependent": <VictoryAxis
+          axisComponent={
+            <LineSegment
+              lineComponent={<Line />}
+              role="presentation"
+              shapeRendering="auto"
+              type="axis"
+            />
+          }
+          axisLabelComponent={
+            <VictoryLabel
+              capHeight={0.71}
+              direction="inherit"
+              lineHeight={1}
+              textComponent={<Text />}
+              tspanComponent={<TSpan />}
+            />
+          }
+          circularAxisComponent={
+            <Arc
+              pathComponent={<Path />}
+              role="presentation"
+              shapeRendering="auto"
+              type="axis"
+            />
+          }
+          circularGridComponent={
+            <Arc
+              pathComponent={<Path />}
+              role="presentation"
+              shapeRendering="auto"
+              type="grid"
+            />
+          }
+          containerComponent={
+            <VictoryContainer
+              className="VictoryContainer"
+              portalComponent={<Portal />}
+              portalZIndex={99}
+              responsive={true}
+            />
+          }
+          dependentAxis={true}
+          endAngle={360}
+          gridComponent={
+            <LineSegment
+              lineComponent={<Line />}
+              role="presentation"
+              shapeRendering="auto"
+              type="grid"
+            />
+          }
+          groupComponent={
+            <g
+              role="presentation"
+            />
+          }
+          labelPlacement="parallel"
+          standalone={true}
+          startAngle={0}
+          theme={
+            Object {
+              "area": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "#252525",
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "axis": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "axis": Object {
+                    "fill": "transparent",
+                    "stroke": "#252525",
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round",
+                    "strokeWidth": 1,
+                  },
+                  "axisLabel": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 25,
+                    "stroke": "transparent",
+                    "textAnchor": "middle",
+                  },
+                  "grid": Object {
+                    "fill": "none",
+                    "pointerEvents": "painted",
+                    "stroke": "none",
+                  },
+                  "tickLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "ticks": Object {
+                    "fill": "transparent",
+                    "size": 1,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "bar": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "#252525",
+                    "padding": 8,
+                    "strokeWidth": 0,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "boxplot": Object {
+                "boxWidth": 20,
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "max": Object {
+                    "padding": 8,
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "maxLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "median": Object {
+                    "padding": 8,
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "medianLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "min": Object {
+                    "padding": 8,
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "minLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "q1": Object {
+                    "fill": "#969696",
+                    "padding": 8,
+                  },
+                  "q1Labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "q3": Object {
+                    "fill": "#969696",
+                    "padding": 8,
+                  },
+                  "q3Labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "candlestick": Object {
+                "candleColors": Object {
+                  "negative": "#252525",
+                  "positive": "#ffffff",
+                },
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "chart": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "width": 450,
+              },
+              "errorbar": Object {
+                "borderWidth": 8,
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "transparent",
+                    "stroke": "#252525",
+                    "strokeWidth": 2,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "group": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "width": 450,
+              },
+              "legend": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "gutter": 10,
+                "orientation": "vertical",
+                "style": Object {
+                  "data": Object {
+                    "type": "circle",
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "title": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 5,
+                    "stroke": "transparent",
+                  },
+                },
+                "titleOrientation": "top",
+              },
+              "line": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "transparent",
+                    "stroke": "#252525",
+                    "strokeWidth": 2,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "pie": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 400,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "padding": 10,
+                    "stroke": "transparent",
+                    "strokeWidth": 1,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 20,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 400,
+              },
+              "scatter": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "#252525",
+                    "stroke": "transparent",
+                    "strokeWidth": 0,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "stack": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "width": 450,
+              },
+              "tooltip": Object {
+                "cornerRadius": 5,
+                "flyoutStyle": Object {
+                  "fill": "#f0f0f0",
+                  "pointerEvents": "none",
+                  "stroke": "#252525",
+                  "strokeWidth": 1,
+                },
+                "pointerLength": 10,
+                "style": Object {
+                  "fill": "#252525",
+                  "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                  "fontSize": 14,
+                  "letterSpacing": "normal",
+                  "padding": 5,
+                  "pointerEvents": "none",
+                  "stroke": "transparent",
+                },
+              },
+              "voronoi": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "transparent",
+                    "stroke": "transparent",
+                    "strokeWidth": 0,
+                  },
+                  "flyout": Object {
+                    "fill": "#f0f0f0",
+                    "pointerEvents": "none",
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 5,
+                    "pointerEvents": "none",
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+            }
+          }
+          tickComponent={
+            <LineSegment
+              lineComponent={<Line />}
+              role="presentation"
+              shapeRendering="auto"
+              type="tick"
+            />
+          }
+          tickLabelComponent={
+            <VictoryLabel
+              capHeight={0.71}
+              direction="inherit"
+              lineHeight={1}
+              textComponent={<Text />}
+              tspanComponent={<TSpan />}
+            />
+          }
+        />,
+        "independent": <VictoryAxis
+          axisComponent={
+            <LineSegment
+              lineComponent={<Line />}
+              role="presentation"
+              shapeRendering="auto"
+              type="axis"
+            />
+          }
+          axisLabelComponent={
+            <VictoryLabel
+              capHeight={0.71}
+              direction="inherit"
+              lineHeight={1}
+              textComponent={<Text />}
+              tspanComponent={<TSpan />}
+            />
+          }
+          circularAxisComponent={
+            <Arc
+              pathComponent={<Path />}
+              role="presentation"
+              shapeRendering="auto"
+              type="axis"
+            />
+          }
+          circularGridComponent={
+            <Arc
+              pathComponent={<Path />}
+              role="presentation"
+              shapeRendering="auto"
+              type="grid"
+            />
+          }
+          containerComponent={
+            <VictoryContainer
+              className="VictoryContainer"
+              portalComponent={<Portal />}
+              portalZIndex={99}
+              responsive={true}
+            />
+          }
+          endAngle={360}
+          gridComponent={
+            <LineSegment
+              lineComponent={<Line />}
+              role="presentation"
+              shapeRendering="auto"
+              type="grid"
+            />
+          }
+          groupComponent={
+            <g
+              role="presentation"
+            />
+          }
+          labelPlacement="parallel"
+          standalone={true}
+          startAngle={0}
+          theme={
+            Object {
+              "area": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "#252525",
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "axis": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "axis": Object {
+                    "fill": "transparent",
+                    "stroke": "#252525",
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round",
+                    "strokeWidth": 1,
+                  },
+                  "axisLabel": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 25,
+                    "stroke": "transparent",
+                    "textAnchor": "middle",
+                  },
+                  "grid": Object {
+                    "fill": "none",
+                    "pointerEvents": "painted",
+                    "stroke": "none",
+                  },
+                  "tickLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "ticks": Object {
+                    "fill": "transparent",
+                    "size": 1,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "bar": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "#252525",
+                    "padding": 8,
+                    "strokeWidth": 0,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "boxplot": Object {
+                "boxWidth": 20,
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "max": Object {
+                    "padding": 8,
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "maxLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "median": Object {
+                    "padding": 8,
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "medianLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "min": Object {
+                    "padding": 8,
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "minLabels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "q1": Object {
+                    "fill": "#969696",
+                    "padding": 8,
+                  },
+                  "q1Labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "q3": Object {
+                    "fill": "#969696",
+                    "padding": 8,
+                  },
+                  "q3Labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "candlestick": Object {
+                "candleColors": Object {
+                  "negative": "#252525",
+                  "positive": "#ffffff",
+                },
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "chart": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "width": 450,
+              },
+              "errorbar": Object {
+                "borderWidth": 8,
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "transparent",
+                    "stroke": "#252525",
+                    "strokeWidth": 2,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "group": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "width": 450,
+              },
+              "legend": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "gutter": 10,
+                "orientation": "vertical",
+                "style": Object {
+                  "data": Object {
+                    "type": "circle",
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                  "title": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 5,
+                    "stroke": "transparent",
+                  },
+                },
+                "titleOrientation": "top",
+              },
+              "line": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "transparent",
+                    "stroke": "#252525",
+                    "strokeWidth": 2,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "pie": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 400,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "padding": 10,
+                    "stroke": "transparent",
+                    "strokeWidth": 1,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 20,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 400,
+              },
+              "scatter": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "#252525",
+                    "stroke": "transparent",
+                    "strokeWidth": 0,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 10,
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+              "stack": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "width": 450,
+              },
+              "tooltip": Object {
+                "cornerRadius": 5,
+                "flyoutStyle": Object {
+                  "fill": "#f0f0f0",
+                  "pointerEvents": "none",
+                  "stroke": "#252525",
+                  "strokeWidth": 1,
+                },
+                "pointerLength": 10,
+                "style": Object {
+                  "fill": "#252525",
+                  "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                  "fontSize": 14,
+                  "letterSpacing": "normal",
+                  "padding": 5,
+                  "pointerEvents": "none",
+                  "stroke": "transparent",
+                },
+              },
+              "voronoi": Object {
+                "colorScale": Array [
+                  "#252525",
+                  "#525252",
+                  "#737373",
+                  "#969696",
+                  "#bdbdbd",
+                  "#d9d9d9",
+                  "#f0f0f0",
+                ],
+                "height": 300,
+                "padding": 50,
+                "style": Object {
+                  "data": Object {
+                    "fill": "transparent",
+                    "stroke": "transparent",
+                    "strokeWidth": 0,
+                  },
+                  "flyout": Object {
+                    "fill": "#f0f0f0",
+                    "pointerEvents": "none",
+                    "stroke": "#252525",
+                    "strokeWidth": 1,
+                  },
+                  "labels": Object {
+                    "fill": "#252525",
+                    "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                    "fontSize": 14,
+                    "letterSpacing": "normal",
+                    "padding": 5,
+                    "pointerEvents": "none",
+                    "stroke": "transparent",
+                  },
+                },
+                "width": 450,
+              },
+            }
+          }
+          tickComponent={
+            <LineSegment
+              lineComponent={<Line />}
+              role="presentation"
+              shapeRendering="auto"
+              type="tick"
+            />
+          }
+          tickLabelComponent={
+            <VictoryLabel
+              capHeight={0.71}
+              direction="inherit"
+              lineHeight={1}
+              textComponent={<Text />}
+              tspanComponent={<TSpan />}
+            />
+          }
+        />,
+      }
+    }
+    domainPadding={
+      Object {
+        "x": 25,
+      }
+    }
+    groupComponent={<g />}
+    standalone={true}
+    theme={
+      Object {
+        "area": Object {
+          "height": 350,
+          "padding": 50,
+          "style": Object {
+            "data": Object {
+              "fill": "#212121",
+            },
+            "labels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+          },
+          "width": 350,
+        },
+        "axis": Object {
+          "height": 350,
+          "padding": 50,
+          "style": Object {
+            "axis": Object {
+              "fill": "transparent",
+              "stroke": "#90A4AE",
+              "strokeLinecap": "round",
+              "strokeLinejoin": "round",
+              "strokeWidth": 2,
+            },
+            "axisLabel": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+              "textAnchor": "middle",
+            },
+            "grid": Object {
+              "fill": "none",
+              "pointerEvents": "painted",
+              "stroke": "#ECEFF1",
+              "strokeDasharray": "10, 5",
+              "strokeLinecap": "round",
+              "strokeLinejoin": "round",
+            },
+            "tickLabels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+            "ticks": Object {
+              "fill": "transparent",
+              "size": 5,
+              "stroke": "#90A4AE",
+              "strokeLinecap": "round",
+              "strokeLinejoin": "round",
+              "strokeWidth": 1,
+            },
+          },
+          "width": 350,
+        },
+        "bar": Object {
+          "height": 350,
+          "padding": 50,
+          "style": Object {
+            "data": Object {
+              "fill": "#455A64",
+              "padding": 8,
+              "strokeWidth": 0,
+            },
+            "labels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+          },
+          "width": 350,
+        },
+        "boxplot": Object {
+          "boxWidth": 20,
+          "height": 350,
+          "padding": 50,
+          "style": Object {
+            "max": Object {
+              "padding": 8,
+              "stroke": "#455A64",
+              "strokeWidth": 1,
+            },
+            "maxLabels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+            "median": Object {
+              "padding": 8,
+              "stroke": "#455A64",
+              "strokeWidth": 1,
+            },
+            "medianLabels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+            "min": Object {
+              "padding": 8,
+              "stroke": "#455A64",
+              "strokeWidth": 1,
+            },
+            "minLabels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+            "q1": Object {
+              "fill": "#455A64",
+              "padding": 8,
+            },
+            "q1Labels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+            "q3": Object {
+              "fill": "#455A64",
+              "padding": 8,
+            },
+            "q3Labels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+          },
+          "width": 350,
+        },
+        "candlestick": Object {
+          "candleColors": Object {
+            "negative": "#455A64",
+            "positive": "#ffffff",
+          },
+          "height": 350,
+          "padding": 50,
+          "style": Object {
+            "data": Object {
+              "stroke": "#455A64",
+            },
+            "labels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+          },
+          "width": 350,
+        },
+        "chart": Object {
+          "height": 350,
+          "padding": 50,
+          "width": 350,
+        },
+        "errorbar": Object {
+          "borderWidth": 8,
+          "height": 350,
+          "padding": 50,
+          "style": Object {
+            "data": Object {
+              "fill": "transparent",
+              "opacity": 1,
+              "stroke": "#455A64",
+              "strokeWidth": 2,
+            },
+            "labels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+          },
+          "width": 350,
+        },
+        "group": Object {
+          "colorScale": Array [
+            "#F4511E",
+            "#FFF59D",
+            "#DCE775",
+            "#8BC34A",
+            "#00796B",
+            "#006064",
+          ],
+          "height": 350,
+          "padding": 50,
+          "width": 350,
+        },
+        "legend": Object {
+          "colorScale": Array [
+            "#F4511E",
+            "#FFF59D",
+            "#DCE775",
+            "#8BC34A",
+            "#00796B",
+            "#006064",
+          ],
+          "gutter": 10,
+          "orientation": "vertical",
+          "style": Object {
+            "data": Object {
+              "type": "circle",
+            },
+            "labels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+            "title": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 5,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+          },
+          "titleOrientation": "top",
+        },
+        "line": Object {
+          "height": 350,
+          "padding": 50,
+          "style": Object {
+            "data": Object {
+              "fill": "transparent",
+              "opacity": 1,
+              "stroke": "#455A64",
+              "strokeWidth": 2,
+            },
+            "labels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+          },
+          "width": 350,
+        },
+        "pie": Object {
+          "colorScale": Array [
+            "#F4511E",
+            "#FFF59D",
+            "#DCE775",
+            "#8BC34A",
+            "#00796B",
+            "#006064",
+          ],
+          "height": 350,
+          "padding": 50,
+          "style": Object {
+            "data": Object {
+              "padding": 8,
+              "stroke": "#ECEFF1",
+              "strokeWidth": 1,
+            },
+            "labels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 20,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+          },
+          "width": 350,
+        },
+        "scatter": Object {
+          "height": 350,
+          "padding": 50,
+          "style": Object {
+            "data": Object {
+              "fill": "#455A64",
+              "opacity": 1,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+            "labels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 8,
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+          },
+          "width": 350,
+        },
+        "stack": Object {
+          "colorScale": Array [
+            "#F4511E",
+            "#FFF59D",
+            "#DCE775",
+            "#8BC34A",
+            "#00796B",
+            "#006064",
+          ],
+          "height": 350,
+          "padding": 50,
+          "width": 350,
+        },
+        "tooltip": Object {
+          "cornerRadius": 5,
+          "flyoutStyle": Object {
+            "fill": "#f0f0f0",
+            "pointerEvents": "none",
+            "stroke": "#212121",
+            "strokeWidth": 1,
+          },
+          "pointerLength": 10,
+          "style": Object {
+            "fill": "#455A64",
+            "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+            "fontSize": 12,
+            "letterSpacing": "normal",
+            "padding": 5,
+            "pointerEvents": "none",
+            "stroke": "transparent",
+            "strokeWidth": 0,
+          },
+        },
+        "voronoi": Object {
+          "height": 350,
+          "padding": 50,
+          "style": Object {
+            "data": Object {
+              "fill": "transparent",
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+            "flyout": Object {
+              "fill": "#f0f0f0",
+              "pointerEvents": "none",
+              "stroke": "#212121",
+              "strokeWidth": 1,
+            },
+            "labels": Object {
+              "fill": "#455A64",
+              "fontFamily": "'Roboto', 'Helvetica Neue', Helvetica, sans-serif",
+              "fontSize": 12,
+              "letterSpacing": "normal",
+              "padding": 5,
+              "pointerEvents": "none",
+              "stroke": "transparent",
+              "strokeWidth": 0,
+            },
+          },
+          "width": 350,
+        },
+      }
+    }
+  >
+    <VictoryBar
+      barWidth={23}
+      categories={
+        Object {
+          "x": Array [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+          ],
+          "y": Array [
+            "37",
+            "50",
+            "99",
+            "200",
+          ],
+        }
+      }
+      containerComponent={
+        <VictoryContainer
+          className="VictoryContainer"
+          portalComponent={<Portal />}
+          portalZIndex={99}
+          responsive={true}
+        />
+      }
+      data={
+        Array [
+          Object {
+            "label": "200%",
+            "x": "A1",
+            "y": "200",
+          },
+          Object {
+            "label": "99%",
+            "x": "A2",
+            "y": "99",
+          },
+          Object {
+            "label": "50%",
+            "x": "A3",
+            "y": "50",
+          },
+          Object {
+            "label": "37%",
+            "x": "A4",
+            "y": "37",
+          },
+        ]
+      }
+      dataComponent={
+        <Bar
+          defaultBarWidth={8}
+          pathComponent={<Path />}
+          role="presentation"
+          shapeRendering="auto"
+        />
+      }
+      groupComponent={
+        <g
+          role="presentation"
+        />
+      }
+      labelComponent={
+        <VictoryLabel
+          capHeight={0.71}
+          direction="inherit"
+          lineHeight={1}
+          textComponent={<Text />}
+          tspanComponent={<TSpan />}
+        />
+      }
+      samples={50}
+      sortOrder="ascending"
+      standalone={true}
+      style={
+        Object {
+          "data": Object {
+            "fill": [Function],
+            "fillOpacity": 1,
+            "stroke": "#000000",
+          },
+          "labels": Object {
+            "fill": "#000000",
+            "fontSize": "10px",
+          },
+        }
+      }
+      theme={
+        Object {
+          "area": Object {
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "height": 300,
+            "padding": 50,
+            "style": Object {
+              "data": Object {
+                "fill": "#252525",
+              },
+              "labels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 10,
+                "stroke": "transparent",
+              },
+            },
+            "width": 450,
+          },
+          "axis": Object {
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "height": 300,
+            "padding": 50,
+            "style": Object {
+              "axis": Object {
+                "fill": "transparent",
+                "stroke": "#252525",
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round",
+                "strokeWidth": 1,
+              },
+              "axisLabel": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 25,
+                "stroke": "transparent",
+                "textAnchor": "middle",
+              },
+              "grid": Object {
+                "fill": "none",
+                "pointerEvents": "painted",
+                "stroke": "none",
+              },
+              "tickLabels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 10,
+                "stroke": "transparent",
+              },
+              "ticks": Object {
+                "fill": "transparent",
+                "size": 1,
+                "stroke": "transparent",
+              },
+            },
+            "width": 450,
+          },
+          "bar": Object {
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "height": 300,
+            "padding": 50,
+            "style": Object {
+              "data": Object {
+                "fill": "#252525",
+                "padding": 8,
+                "strokeWidth": 0,
+              },
+              "labels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 10,
+                "stroke": "transparent",
+              },
+            },
+            "width": 450,
+          },
+          "boxplot": Object {
+            "boxWidth": 20,
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "height": 300,
+            "padding": 50,
+            "style": Object {
+              "max": Object {
+                "padding": 8,
+                "stroke": "#252525",
+                "strokeWidth": 1,
+              },
+              "maxLabels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 10,
+                "stroke": "transparent",
+              },
+              "median": Object {
+                "padding": 8,
+                "stroke": "#252525",
+                "strokeWidth": 1,
+              },
+              "medianLabels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 10,
+                "stroke": "transparent",
+              },
+              "min": Object {
+                "padding": 8,
+                "stroke": "#252525",
+                "strokeWidth": 1,
+              },
+              "minLabels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 10,
+                "stroke": "transparent",
+              },
+              "q1": Object {
+                "fill": "#969696",
+                "padding": 8,
+              },
+              "q1Labels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 10,
+                "stroke": "transparent",
+              },
+              "q3": Object {
+                "fill": "#969696",
+                "padding": 8,
+              },
+              "q3Labels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 10,
+                "stroke": "transparent",
+              },
+            },
+            "width": 450,
+          },
+          "candlestick": Object {
+            "candleColors": Object {
+              "negative": "#252525",
+              "positive": "#ffffff",
+            },
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "height": 300,
+            "padding": 50,
+            "style": Object {
+              "data": Object {
+                "stroke": "#252525",
+                "strokeWidth": 1,
+              },
+              "labels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 10,
+                "stroke": "transparent",
+              },
+            },
+            "width": 450,
+          },
+          "chart": Object {
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "height": 300,
+            "padding": 50,
+            "width": 450,
+          },
+          "errorbar": Object {
+            "borderWidth": 8,
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "height": 300,
+            "padding": 50,
+            "style": Object {
+              "data": Object {
+                "fill": "transparent",
+                "stroke": "#252525",
+                "strokeWidth": 2,
+              },
+              "labels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 10,
+                "stroke": "transparent",
+              },
+            },
+            "width": 450,
+          },
+          "group": Object {
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "height": 300,
+            "padding": 50,
+            "width": 450,
+          },
+          "legend": Object {
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "gutter": 10,
+            "orientation": "vertical",
+            "style": Object {
+              "data": Object {
+                "type": "circle",
+              },
+              "labels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 10,
+                "stroke": "transparent",
+              },
+              "title": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 5,
+                "stroke": "transparent",
+              },
+            },
+            "titleOrientation": "top",
+          },
+          "line": Object {
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "height": 300,
+            "padding": 50,
+            "style": Object {
+              "data": Object {
+                "fill": "transparent",
+                "stroke": "#252525",
+                "strokeWidth": 2,
+              },
+              "labels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 10,
+                "stroke": "transparent",
+              },
+            },
+            "width": 450,
+          },
+          "pie": Object {
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "height": 400,
+            "padding": 50,
+            "style": Object {
+              "data": Object {
+                "padding": 10,
+                "stroke": "transparent",
+                "strokeWidth": 1,
+              },
+              "labels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 20,
+                "stroke": "transparent",
+              },
+            },
+            "width": 400,
+          },
+          "scatter": Object {
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "height": 300,
+            "padding": 50,
+            "style": Object {
+              "data": Object {
+                "fill": "#252525",
+                "stroke": "transparent",
+                "strokeWidth": 0,
+              },
+              "labels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 10,
+                "stroke": "transparent",
+              },
+            },
+            "width": 450,
+          },
+          "stack": Object {
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "height": 300,
+            "padding": 50,
+            "width": 450,
+          },
+          "tooltip": Object {
+            "cornerRadius": 5,
+            "flyoutStyle": Object {
+              "fill": "#f0f0f0",
+              "pointerEvents": "none",
+              "stroke": "#252525",
+              "strokeWidth": 1,
+            },
+            "pointerLength": 10,
+            "style": Object {
+              "fill": "#252525",
+              "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+              "fontSize": 14,
+              "letterSpacing": "normal",
+              "padding": 5,
+              "pointerEvents": "none",
+              "stroke": "transparent",
+            },
+          },
+          "voronoi": Object {
+            "colorScale": Array [
+              "#252525",
+              "#525252",
+              "#737373",
+              "#969696",
+              "#bdbdbd",
+              "#d9d9d9",
+              "#f0f0f0",
+            ],
+            "height": 300,
+            "padding": 50,
+            "style": Object {
+              "data": Object {
+                "fill": "transparent",
+                "stroke": "transparent",
+                "strokeWidth": 0,
+              },
+              "flyout": Object {
+                "fill": "#f0f0f0",
+                "pointerEvents": "none",
+                "stroke": "#252525",
+                "strokeWidth": 1,
+              },
+              "labels": Object {
+                "fill": "#252525",
+                "fontFamily": "'Gill Sans', 'Gill Sans MT', 'Seravek', 'Trebuchet MS', sans-serif",
+                "fontSize": 14,
+                "letterSpacing": "normal",
+                "padding": 5,
+                "pointerEvents": "none",
+                "stroke": "transparent",
+              },
+            },
+            "width": 450,
+          },
+        }
+      }
+    />
+  </VictoryChart>
+</Fragment>
+`;

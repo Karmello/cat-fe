@@ -1,0 +1,18 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`QuestionAvatar component should shallow render 1`] = `
+<WithStyles(ForwardRef(Avatar))
+  style={
+    Object {
+      "backgroundColor": "#90EE90",
+      "color": "#000000",
+      "fontSize": "14px",
+    }
+  }
+>
+  <b>
+    Q
+    100
+  </b>
+</WithStyles(ForwardRef(Avatar))>
+`;

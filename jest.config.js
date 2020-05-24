@@ -2,7 +2,7 @@ module.exports = {
   roots: ['<rootDir>/src'],
   testEnvironment: 'jest-environment-jsdom-fourteen',
   testMatch: ['<rootDir>/src/**/*spec.{ts,tsx}'],
-  collectCoverageFrom: ['src/**/*.{js,jsx,ts,tsx}'],
+  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/lib/**/*', '!src/**/*.d.ts'],
   setupFiles: ['react-app-polyfill/jsdom'],
   setupFilesAfterEnv: ['<rootDir>/config/jest/setupTests.js'],
   transform: {

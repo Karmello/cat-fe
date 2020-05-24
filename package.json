@@ -13,7 +13,7 @@
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "tslint": "tslint src/**/*.{ts,tsx}",
     "test": "node scripts/test.js",
-    "coverage": "node scripts/test.js --coverage",
+    "coverage": "node scripts/test.js --coverage --watchAll=false",
     "pull-shared": "git subtree pull --prefix src/lib/ask-the-world-shared https://github.com/Karmello/ask-the-world-shared.git master --squash"
   },
   "dependencies": {
@@ -79,7 +79,7 @@
     "identity-obj-proxy": "3.0.0",
     "ignore-loader": "^0.1.2",
     "ignore-styles": "^5.0.1",
-    "jest": "^26.0.1",
+    "jest": "25.3.0",
     "jest-environment-jsdom-fourteen": "1.0.1",
     "jest-resolve": "24.9.0",
     "jest-watch-typeahead": "0.4.2",
