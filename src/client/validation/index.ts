@@ -6,7 +6,7 @@ import {
   isNotTooLong,
   doesNotContainAlphaChars,
   isValidEmail,
-  isBeforeMaxDate,
+  isSameOrBefore,
 } from 'shared/validation/index'
 
 export const checkPresence = (value?: string): string => !isDefined(value) && dict.requiredMsg
@@ -23,6 +23,5 @@ export const checkAlphaChars = (isPassword?: boolean) => (value: string): string
 export const checkEmail = (value: string): string => !isValidEmail(value) && dict.invalidMsg
 
 export const checkDate = (maxDate: string) => (value: string): string => {
-  console.log(maxDate, value)
-  return !isBeforeMaxDate(value, maxDate) && dict.incorrectMsg
+  return !isSameOrBefore(value, maxDate) && dict.incorrectMsg
 }
