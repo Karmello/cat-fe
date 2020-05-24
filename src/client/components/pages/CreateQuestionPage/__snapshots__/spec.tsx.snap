@@ -1,0 +1,7 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CreateQuestionPage component should shallow render 1`] = `
+<Question
+  create={true}
+/>
+`;

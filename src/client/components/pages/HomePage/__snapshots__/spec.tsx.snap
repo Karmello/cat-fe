@@ -1,0 +1,40 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`HomePage component should shallow render 1`] = `
+<WithStyles(ForwardRef(Grid))
+  alignItems="stretch"
+  container={true}
+  direction="row"
+  justify="center"
+  spacing={5}
+>
+  <WithStyles(ForwardRef(Grid))
+    item={true}
+    style={
+      Object {
+        "flex": 1,
+      }
+    }
+  >
+    <WithStyles(ForwardRef(Typography))>
+      Ask the World app is ...
+    </WithStyles(ForwardRef(Typography))>
+  </WithStyles(ForwardRef(Grid))>
+  <WithStyles(ForwardRef(Grid))
+    item={true}
+  >
+    <div
+      style={
+        Object {
+          "textAlign": "right",
+        }
+      }
+    >
+      <img
+        alt=""
+        src=""
+      />
+    </div>
+  </WithStyles(ForwardRef(Grid))>
+</WithStyles(ForwardRef(Grid))>
+`;

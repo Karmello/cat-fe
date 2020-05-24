@@ -1,0 +1,54 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AppBar component should shallow render 1`] = `
+<WithStyles(ForwardRef(AppBar))
+  className="makeStyles-appBar-2"
+  position="fixed"
+>
+  <WithStyles(ForwardRef(Toolbar))>
+    <WithStyles(ForwardRef(IconButton))
+      aria-label="open drawer"
+      className="makeStyles-menuButton-4"
+      color="inherit"
+      edge="start"
+      onClick={[Function]}
+    >
+      <MenuIcon />
+    </WithStyles(ForwardRef(IconButton))>
+    <WithStyles(ForwardRef(Typography))
+      className="makeStyles-title-5"
+      noWrap={true}
+      variant="h6"
+    >
+      Ask The World
+    </WithStyles(ForwardRef(Typography))>
+    <div
+      className="makeStyles-searchContainer-6"
+    >
+      <div
+        className="makeStyles-search-7"
+      >
+        <div
+          className="makeStyles-searchIcon-8"
+        >
+          <SearchIcon />
+        </div>
+        <WithStyles(ForwardRef(InputBase))
+          classes={
+            Object {
+              "input": "makeStyles-inputInput-10",
+              "root": "makeStyles-inputRoot-9",
+            }
+          }
+          inputProps={
+            Object {
+              "aria-label": "search",
+            }
+          }
+          placeholder="Search ..."
+        />
+      </div>
+    </div>
+  </WithStyles(ForwardRef(Toolbar))>
+</WithStyles(ForwardRef(AppBar))>
+`;

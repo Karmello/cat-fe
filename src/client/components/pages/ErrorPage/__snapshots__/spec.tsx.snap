@@ -1,0 +1,30 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ErrorPage component should shallow render 1`] = `
+<div
+  style={
+    Object {
+      "alignItems": "center",
+      "display": "flex",
+    }
+  }
+>
+  <div>
+    <ErrorRoundedIcon
+      color="error"
+      fontSize="large"
+    />
+  </div>
+  <div
+    style={
+      Object {
+        "paddingLeft": "10px",
+      }
+    }
+  >
+    <WithStyles(ForwardRef(Typography))>
+      Looks like something went wrong. The app will reload now ...
+    </WithStyles(ForwardRef(Typography))>
+  </div>
+</div>
+`;
