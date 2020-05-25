@@ -1,27 +1,6 @@
-import dict from 'shared/validation/dictionary'
-
-import {
-  isDefined,
-  isNotTooShort,
-  isNotTooLong,
-  doesNotContainAlphaChars,
-  isValidEmail,
-  isSameOrBefore,
-} from 'shared/validation/index'
-
-export const checkPresence = (value?: string): string => !isDefined(value) && dict.requiredMsg
-
-export const checkMinLength = (min: number) => (value: string): string =>
-  !isNotTooShort(value, min) && dict.getMinLengthMsg(min)
-
-export const checkMaxLength = (max: number) => (value: string): string =>
-  !isNotTooLong(value, max) && dict.getMaxLengthMsg(max)
-
-export const checkAlphaChars = (isPassword?: boolean) => (value: string): string =>
-  !doesNotContainAlphaChars(value, isPassword) && dict.invalidCharMsg
-
-export const checkEmail = (value: string): string => !isValidEmail(value) && dict.invalidMsg
-
-export const checkDate = (maxDate: string) => (value: string): string => {
-  return !isSameOrBefore(value, maxDate) && dict.incorrectMsg
-}
+export { default as checkAlphaChars } from './checkAlphaChars/index'
+export { default as checkDate } from './checkDate/index'
+export { default as checkEmail } from './checkEmail/index'
+export { default as checkMaxLength } from './checkMaxLength/index'
+export { default as checkMinLength } from './checkMinLength/index'
+export { default as checkPresence } from './checkPresence/index'

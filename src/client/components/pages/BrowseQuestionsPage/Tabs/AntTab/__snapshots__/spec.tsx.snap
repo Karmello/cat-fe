@@ -1,0 +1,13 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AntTab component should shallow render 1`] = `
+<Component
+  classes={
+    Object {
+      "root": "Component-root-1",
+      "selected": "Component-selected-2",
+    }
+  }
+  label="label"
+/>
+`;
