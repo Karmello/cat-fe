@@ -35,7 +35,7 @@ exports[`DesignQuestionView should shallow render 1`] = `
             "Multiple choice mode",
           ]
         }
-        name="options.multipleChoice"
+        onChange={[Function]}
       />
     </div>
     <div>

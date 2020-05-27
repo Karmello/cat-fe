@@ -25,6 +25,7 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
     initialize,
     handleSubmit,
     onSyncValidationSuccess,
+    change,
   } = props
 
   const onResetButtonClick = () => {
@@ -57,9 +58,9 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
             setCurrentNumOfAnswers={setCurrentNumOfAnswers}
           />
           <SwitchControl
-            name="options.multipleChoice"
             labels={[dict.options.choiceMode.single, dict.options.choiceMode.multiple]}
             labelPlacement="end"
+            onChange={value => change('options.multipleChoice', value)}
           />
         </div>
         <div>

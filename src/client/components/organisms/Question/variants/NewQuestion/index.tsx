@@ -19,7 +19,7 @@ type TStateProps = {
 
 export const NewQuestion = (props: TStateProps & TFormProps) => {
   //
-  const { formValues, userData, initialize, handleSubmit } = props
+  const { formValues, userData, initialize, handleSubmit, change } = props
   const dispatch = useDispatch()
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
   const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(
@@ -50,6 +50,7 @@ export const NewQuestion = (props: TStateProps & TFormProps) => {
             formValues={formValues}
             initialize={() => initialize(initialValues)}
             handleSubmit={handleSubmit}
+            change={change}
           />
         )}
         {currentViewNum === 2 && (

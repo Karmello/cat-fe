@@ -41,7 +41,7 @@ export const ExistingQuestion = ({
   const onAnswerButtonClick = () => {
     if (!userData) return dispatch(toggleNoAccessModal(true))
     if (!formValues.answer && !formValues.answers.some(item => item.selected)) return
-    return updateQuestionRequest(inputData, formValues).then(res => {
+    return updateQuestionRequest(userData, inputData, formValues).then(res => {
       dispatch(storeUpdatedQuestion(res.data))
       setZoomIn(true)
     })

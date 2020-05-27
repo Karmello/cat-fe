@@ -48,6 +48,7 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: TProps
           name={`answers[${n - 1}].text`}
           label={dict.answers.getLabel(n)}
           maxLength={ANSWER_INPUT_MAX_LENGTH}
+          allowSpecialChars={true}
         />
       ))}
     </Box>

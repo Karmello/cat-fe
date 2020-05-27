@@ -15,7 +15,6 @@ exports[`NoAccessModal component should shallow render 1`] = `
       "render": [Function],
     }
   }
-  disableScrollLock={true}
   maxWidth="lg"
   onClose={[Function]}
   open={false}

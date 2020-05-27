@@ -1,3 +1,14 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`SwitchControl component should shallow render 1`] = `""`;
+exports[`SwitchControl component should shallow render 1`] = `
+<WithStyles(ForwardRef(FormControlLabel))
+  control={
+    <WithStyles(WithStyles(ForwardRef(Switch)))
+      checked={false}
+      onChange={[Function]}
+    />
+  }
+  label="label1"
+  labelPlacement="start"
+/>
+`;

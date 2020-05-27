@@ -73,8 +73,8 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
         >
           <SwitchControl
             labels={[dict.switch.off, dict.switch.on]}
-            onChange={handleFormSwitch}
             labelPlacement="start"
+            onChange={handleFormSwitch}
           />
         </div>
         {activeFormIndex === 0 && (
