@@ -54,7 +54,7 @@ const AppBar = ({ loggedIn, showAppDrawer, handleAppDrawerOpen, handleLogout }) 
             />
           </div>
         </div>
-        {loggedIn && <UserMenu onLogoutClick={handleLogout} />}
+        <UserMenu loggedIn={loggedIn} onLogoutClick={handleLogout} />
       </Toolbar>
     </MaterialAppBar>
   )

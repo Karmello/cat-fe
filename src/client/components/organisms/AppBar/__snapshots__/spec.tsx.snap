@@ -49,6 +49,10 @@ exports[`AppBar component should shallow render 1`] = `
         />
       </div>
     </div>
+    <UserMenu
+      loggedIn={false}
+      onLogoutClick={[Function]}
+    />
   </WithStyles(ForwardRef(Toolbar))>
 </WithStyles(ForwardRef(AppBar))>
 `;
