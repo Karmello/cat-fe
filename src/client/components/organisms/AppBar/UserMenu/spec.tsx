@@ -13,7 +13,7 @@ jest.mock('react-router-dom', () => ({
 describe('UserMenu component', () => {
   //
   it('should shallow render', () => {
-    const wrapper = shallow(<UserMenu onLogoutClick={() => null} />)
+    const wrapper = shallow(<UserMenu loggedIn={false} onLogoutClick={() => null} />)
     expect(wrapper).toMatchSnapshot()
   })
 })
