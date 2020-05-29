@@ -11,7 +11,7 @@ const { NODE_ENV, REACT_APP_ENV, PUBLIC_URL } = process.env
 const PORT = REACT_APP_ENV && REACT_APP_ENV !== Env.Local ? process.env.PORT : 8000
 const app = express()
 
-app.get('^/$', RootController)
+app.get('*', RootController)
 
 app.use(express.static(path.resolve('build/client')))
 

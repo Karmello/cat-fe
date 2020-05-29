@@ -27,11 +27,13 @@ exports[`UserMenu component should shallow render 1`] = `
       }
     }
   >
-    <WithStyles(ForwardRef(MenuItem))
-      onClick={[Function]}
-    >
-      Login
-    </WithStyles(ForwardRef(MenuItem))>
+    <div>
+      <WithStyles(ForwardRef(MenuItem))
+        onClick={[Function]}
+      >
+        Login
+      </WithStyles(ForwardRef(MenuItem))>
+    </div>
   </WithStyles(ForwardRef(Menu))>
 </Fragment>
 `;

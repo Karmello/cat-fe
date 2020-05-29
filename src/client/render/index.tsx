@@ -19,7 +19,6 @@ export default () => {
   // SSR on
   if (initialState) {
     store = createStore(initialState)
-    ReactDOM.render(getRootComponent(history, store), rootElement)
   } else {
     // SSR off
     store = createStore({
@@ -27,8 +26,9 @@ export default () => {
         serverSideRendered: false,
       },
     })
-    ReactDOM.render(getRootComponent(history, store), rootElement)
   }
+
+  ReactDOM.render(getRootComponent(history, store), rootElement)
 }
 
 export const getHistory = () => history

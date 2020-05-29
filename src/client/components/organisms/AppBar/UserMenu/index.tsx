@@ -37,7 +37,7 @@ const UserMenu = ({ loggedIn, onLogoutClick }) => {
         disableScrollLock
       >
         {loggedIn && (
-          <>
+          <div>
             <MenuItem
               onClick={() => {
                 handleClose()
@@ -54,10 +54,10 @@ const UserMenu = ({ loggedIn, onLogoutClick }) => {
             >
               {dict.userMenu.logout}
             </MenuItem>
-          </>
+          </div>
         )}
         {!loggedIn && (
-          <>
+          <div>
             <MenuItem
               onClick={() => {
                 handleClose()
@@ -66,7 +66,7 @@ const UserMenu = ({ loggedIn, onLogoutClick }) => {
             >
               {dict.userMenu.login}
             </MenuItem>
-          </>
+          </div>
         )}
       </Menu>
     </>
