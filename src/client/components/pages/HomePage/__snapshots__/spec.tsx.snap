@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`HomePage component should shallow render 1`] = `
+<Fragment>
+  <WithStyles(ForwardRef(Typography))>
+    Ask the World app is ...
+  </WithStyles(ForwardRef(Typography))>
+</Fragment>
+`;

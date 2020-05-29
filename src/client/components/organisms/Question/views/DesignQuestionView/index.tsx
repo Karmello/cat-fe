@@ -10,7 +10,7 @@ import dict from './../../dictionary'
 import useGlobalStyles from 'client/styles'
 
 type TProps = {
-  onValidationSuccess: () => void
+  onSyncValidationSuccess: () => void
   currentNumOfAnswers: number
   setCurrentNumOfAnswers: (newNumOfAnswers: number) => void
   formValues: TNewQuestionFormValues
@@ -24,7 +24,8 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
     setCurrentNumOfAnswers,
     initialize,
     handleSubmit,
-    onValidationSuccess,
+    onSyncValidationSuccess,
+    change,
   } = props
 
   const onResetButtonClick = () => {
@@ -32,7 +33,7 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
     initialize()
   }
 
-  const onPreviewButtonClick = handleSubmit(() => onValidationSuccess())
+  const onPreviewButtonClick = handleSubmit(() => onSyncValidationSuccess())
 
   const globalClasses = useGlobalStyles()
 
@@ -57,9 +58,9 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
             setCurrentNumOfAnswers={setCurrentNumOfAnswers}
           />
           <SwitchControl
-            name="options.multipleChoice"
             labels={[dict.options.choiceMode.single, dict.options.choiceMode.multiple]}
             labelPlacement="end"
+            onChange={value => change('options.multipleChoice', value)}
           />
         </div>
         <div>

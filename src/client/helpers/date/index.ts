@@ -1,8 +1,3 @@
-import moment from 'moment/moment'
-
-export const timestampToDate = (timestamp: number) => moment(timestamp).format('YYYY-MM-DD')
-
-export const timestampToDateTime = (timestamp: number) =>
-  moment(timestamp).format('YYYY-MM-DD hh:mm:ss')
-
-export const humanizeDateTime = (timestamp: number) => moment.utc(moment(timestamp)).fromNow()
+export { default as humanizeDateTime } from './humanizeDateTime/index'
+export { default as timestampToDate } from './timestampToDate/index'
+export { default as timestampToDateTime } from './timestampToDateTime/index'

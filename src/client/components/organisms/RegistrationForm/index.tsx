@@ -21,18 +21,22 @@ import initialValues from './initialValues'
 import dict from './dictionary'
 
 type TProps = {
-  onValidationSuccess: () => void
+  onSyncValidationSuccess: (stopSubmit: (errors: {}) => void) => void
+  errMsgs: {}
 }
 
 const RegistrationForm = ({
-  onValidationSuccess,
+  onSyncValidationSuccess,
   initialize,
   handleSubmit,
   change,
 }: TProps & TFormProps) => {
   //
   const globalClasses = useGlobalStyles()
-  const onSubmit = handleSubmit(() => onValidationSuccess())
+
+  const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) =>
+    onSyncValidationSuccess(stopSubmit)
+  )
 
   return (
     <FormLayout

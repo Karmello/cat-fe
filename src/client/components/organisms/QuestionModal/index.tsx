@@ -50,7 +50,6 @@ const QuestionModal = ({ isLoading, appModalQuestionId, questions, freshQuestion
       transitionDuration={MODAL_TRANSITION_DURATION}
       maxWidth="md"
       fullWidth
-      disableScrollLock
       PaperProps={{
         style: {
           backgroundColor: fade(WHITE, 0.9),

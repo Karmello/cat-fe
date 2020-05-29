@@ -11,7 +11,7 @@ import { IQuestion, IUser } from 'shared/utils/index'
 
 export type TAction = {
   type: string
-  payload: any
+  payload?: any
 }
 
 export type TRemoteData = {

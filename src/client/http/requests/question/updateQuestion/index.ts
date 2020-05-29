@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios'
 
-import { IQuestion, ApiUrlPath } from 'shared/utils/index'
+import { IUser, IQuestion, ApiUrlPath } from 'shared/utils/index'
 import axios from 'client/http'
 import { getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
@@ -8,6 +8,7 @@ import { storeFreshQuestionData } from 'client/store/actions'
 import { TExistingQuestionFormValues } from 'utils/index'
 
 export default async (
+  userData: IUser,
   inputData: IQuestion,
   formValues: TExistingQuestionFormValues
 ): Promise<any> => {
@@ -24,7 +25,7 @@ export default async (
   const res = await Promise.all([
     axios.put(ApiUrlPath.UpdateQuestion, selectedIndexes, {
       params: {
-        userId: '123412341234123412341234',
+        userId: userData._id,
         questionId: inputData._id,
       },
     }),

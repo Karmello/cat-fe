@@ -8,15 +8,13 @@ import pageConfig from 'client/components/pages'
 import { PageKey } from 'utils/index'
 import dict from './../dictionary'
 
-const UserMenu = ({ onLogoutClick }) => {
+const UserMenu = ({ loggedIn, onLogoutClick }) => {
   //
   const { push } = useHistory()
   const [anchorEl, setAnchorEl] = React.useState(null)
 
   const handleClick = event => setAnchorEl(event.currentTarget)
   const handleClose = () => setAnchorEl(null)
-
-  const onClicks = [() => push(pageConfig[PageKey.ProfilePage].path), () => onLogoutClick()]
 
   return (
     <>
@@ -38,17 +36,38 @@ const UserMenu = ({ onLogoutClick }) => {
         keepMounted
         disableScrollLock
       >
-        {dict.userMenu.labels.map((label, i) => (
-          <MenuItem
-            key={i}
-            onClick={() => {
-              handleClose()
-              if (onClicks[i]) onClicks[i]()
-            }}
-          >
-            {label}
-          </MenuItem>
-        ))}
+        {loggedIn && (
+          <div>
+            <MenuItem
+              onClick={() => {
+                handleClose()
+                push(pageConfig[PageKey.ProfilePage].path)
+              }}
+            >
+              {dict.userMenu.profile}
+            </MenuItem>
+            <MenuItem
+              onClick={() => {
+                handleClose()
+                onLogoutClick()
+              }}
+            >
+              {dict.userMenu.logout}
+            </MenuItem>
+          </div>
+        )}
+        {!loggedIn && (
+          <div>
+            <MenuItem
+              onClick={() => {
+                handleClose()
+                push(pageConfig[PageKey.AuthPage].path)
+              }}
+            >
+              {dict.userMenu.login}
+            </MenuItem>
+          </div>
+        )}
       </Menu>
     </>
   )

@@ -7,7 +7,7 @@ import { getPageByPath, getPageByKey, getAuthToken } from 'client/helpers/index'
 import { switchPage, toggleLoading } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/requests/index'
 import { AppLoader } from 'client/components/organisms/index'
-import { PageKey, TStore, TPage } from 'utils/index'
+import { PageKey, TStore, TPage, REQUEST_DELAY } from 'utils/index'
 import { dbUserMock } from 'mocks/index'
 
 let initialLoad = true
@@ -37,8 +37,12 @@ const RootPage = ({ currentPageKey, userData }: TProps & TStateProps) => {
   useEffect(() => {
     if (initialLoad) {
       if (!authToken) {
-        const page = getPageByKey(PageKey.AuthPage)
-        navigateTo(page)
+        dispatch(toggleLoading(true))
+        setTimeout(() => {
+          const page = getPageByKey(PageKey.AuthPage)
+          navigateTo(page)
+          dispatch(toggleLoading(false))
+        }, REQUEST_DELAY)
       } else {
         if (!userData) {
           authenticateUserRequest(dbUserMock).then(() => {

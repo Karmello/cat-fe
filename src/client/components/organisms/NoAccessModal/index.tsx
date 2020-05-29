@@ -20,7 +20,6 @@ const NoAccessModal = ({ isOpen, doClose }) => (
     TransitionComponent={Transition}
     transitionDuration={MODAL_TRANSITION_DURATION}
     maxWidth="lg"
-    disableScrollLock
     PaperProps={{
       style: {
         backgroundColor: fade(WHITE, 0.9),

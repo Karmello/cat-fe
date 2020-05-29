@@ -6,6 +6,7 @@ const useStyles = makeStyles((theme: Theme) =>
   createStyles({
     root: {
       display: 'flex',
+      marginBottom: '100px',
     },
     menuButton: {
       marginRight: theme.spacing(2),

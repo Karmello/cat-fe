@@ -1,0 +1,40 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AuthPage component should shallow render 1`] = `
+<div
+  style={
+    Object {
+      "maxWidth": "100%",
+      "width": "450px",
+    }
+  }
+>
+  <WithStyles(ForwardRef(Paper))>
+    <div
+      className="makeStyles-rightAligned-1"
+      style={
+        Object {
+          "paddingRight": "25px",
+          "paddingTop": "10px",
+        }
+      }
+    >
+      <SwitchControl
+        labelPlacement="start"
+        labels={
+          Array [
+            "Existing user",
+            "New user",
+          ]
+        }
+        onChange={[Function]}
+      />
+    </div>
+    <Component
+      clearErrMsg={[Function]}
+      errMsg=""
+      onSyncValidationSuccess={[Function]}
+    />
+  </WithStyles(ForwardRef(Paper))>
+</div>
+`;

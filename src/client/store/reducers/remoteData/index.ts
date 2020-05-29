@@ -8,7 +8,9 @@ const {
   StoreUpdatedQuestion,
 } = ActionName
 
-const initialState = {
+export const initialState = {
+  user: null,
+  freshQuestion: null,
   questions: {
     count: 0,
     data: [],

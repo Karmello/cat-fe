@@ -19,15 +19,16 @@ type TStateProps = {
 
 export const NewQuestion = (props: TStateProps & TFormProps) => {
   //
-  const { formValues, userData, initialize, handleSubmit } = props
+  const { formValues, userData, initialize, handleSubmit, change } = props
   const dispatch = useDispatch()
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
   const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(
     Object.keys(formValues.answers).length
   )
 
-  const onValidationSuccess = () => setCurrentViewNum(2)
+  const onSyncValidationSuccess = () => setCurrentViewNum(2)
   const onBackButtonClick = () => setCurrentViewNum(1)
+
   const onCreateButtonClick = () => {
     if (!userData) return dispatch(toggleNoAccessModal(true))
     return createQuestionRequest(formValues).then((res: AxiosResponse<IQuestion>) => {
@@ -43,12 +44,13 @@ export const NewQuestion = (props: TStateProps & TFormProps) => {
       <Paper>
         {currentViewNum === 1 && (
           <DesignQuestionView
-            onValidationSuccess={onValidationSuccess}
+            onSyncValidationSuccess={onSyncValidationSuccess}
             currentNumOfAnswers={currentNumOfAnswers}
             setCurrentNumOfAnswers={setCurrentNumOfAnswers}
             formValues={formValues}
             initialize={() => initialize(initialValues)}
             handleSubmit={handleSubmit}
+            change={change}
           />
         )}
         {currentViewNum === 2 && (

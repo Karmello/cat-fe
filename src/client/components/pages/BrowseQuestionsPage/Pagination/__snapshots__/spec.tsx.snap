@@ -1,0 +1,10 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Pagination component should shallow render 1`] = `
+<WithStyles(ForwardRef(Pagination))
+  count={5}
+  onChange={[Function]}
+  page={1}
+  size="large"
+/>
+`;
