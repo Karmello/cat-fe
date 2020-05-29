@@ -61,7 +61,6 @@ const RootPage = ({ currentPageKey, userData }: TProps & TStateProps) => {
           })
         }
       }
-      initialLoad = false
     } else {
       let page = getPageByPath(pathname)
       if (!page) page = getPageByKey(PageKey.HomePage)
@@ -71,12 +70,17 @@ const RootPage = ({ currentPageKey, userData }: TProps & TStateProps) => {
 
   if (!userData && authToken) {
     return <AppLoader />
-  } else if (currentPageKey !== PageKey.RootPage) {
+  } else if (currentPageKey === PageKey.RootPage) {
+    return null
+  } else {
     const page = getPageByKey(currentPageKey)
     const CurrentPage = page.component
-    return !page.disableInitialLoadEnter ? <CurrentPage /> : null
-  } else {
-    return null
+    if (initialLoad && page.disableInitialLoadEnter) {
+      return null
+    } else {
+      initialLoad = false
+      return <CurrentPage />
+    }
   }
 }
 
