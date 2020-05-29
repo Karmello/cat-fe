@@ -12,8 +12,8 @@
     "start-client": "node scripts/start-client.js",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "tslint": "tslint src/**/*.{ts,tsx}",
-    "test": "node scripts/test.js",
-    "coverage": "node scripts/test.js --coverage --watchAll=false",
+    "test": "node scripts/test.js --watchAll=false --silent",
+    "coverage": "node scripts/test.js --coverage",
     "pull-shared": "git subtree pull --prefix src/lib/ask-the-world-shared https://github.com/Karmello/ask-the-world-shared.git master --squash"
   },
   "dependencies": {
