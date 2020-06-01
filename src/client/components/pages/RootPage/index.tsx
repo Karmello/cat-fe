@@ -3,7 +3,7 @@ import { connect, useDispatch } from 'react-redux'
 import { useLocation, useHistory } from 'react-router-dom'
 
 import { IUser } from 'shared/utils/index'
-import { getPageByPath, getPageByKey, getAuthToken } from 'client/helpers/index'
+import { getPageByPath, getPageByKey, getAuthToken, removeAuthToken } from 'client/helpers/index'
 import { switchPage, toggleLoading } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/requests/index'
 import { AppLoader } from 'client/components/organisms/index'
@@ -39,26 +39,30 @@ const RootPage = ({ currentPageKey, userData }: TProps & TStateProps) => {
       if (!authToken) {
         dispatch(toggleLoading(true))
         setTimeout(() => {
-          const page = getPageByKey(PageKey.AuthPage)
-          navigateTo(page)
+          navigateTo(getPageByKey(PageKey.AuthPage))
           dispatch(toggleLoading(false))
         }, REQUEST_DELAY)
       } else {
         if (!userData) {
-          authenticateUserRequest(dbUserMock).then(() => {
-            dispatch(toggleLoading(false))
-            let page = getPageByPath(pathname)
-            if (
-              !page ||
-              page.disableInitialLoadEnter ||
-              [PageKey.RootPage, PageKey.AuthPage].includes(page.key)
-            ) {
-              page = getPageByKey(PageKey.HomePage)
-            } else {
-              page = getPageByPath(pathname)
-            }
-            navigateTo(page)
-          })
+          authenticateUserRequest(dbUserMock)
+            .then(() => {
+              dispatch(toggleLoading(false))
+              let page = getPageByPath(pathname)
+              if (
+                !page ||
+                page.disableInitialLoadEnter ||
+                [PageKey.RootPage, PageKey.AuthPage].includes(page.key)
+              ) {
+                page = getPageByKey(PageKey.HomePage)
+              } else {
+                page = getPageByPath(pathname)
+              }
+              navigateTo(page)
+            })
+            .catch(() => {
+              removeAuthToken()
+              window.location.assign(getPageByKey(PageKey.RootPage).path)
+            })
         }
       }
     } else {
