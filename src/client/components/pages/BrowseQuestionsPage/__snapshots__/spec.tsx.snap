@@ -3,6 +3,7 @@
 exports[`BrowseQuestionsPage component should shallow render 1`] = `
 <Component
   currentTabNum={1}
+  loggedIn={false}
   onChange={[Function]}
 >
   <div

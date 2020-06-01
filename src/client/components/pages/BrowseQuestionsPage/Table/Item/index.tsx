@@ -29,7 +29,7 @@ const Item = ({ index, selected, data, onClick }: TProps) => {
       </TableCell>
       <TableCell padding="none">
         <Link underline="none" onClick={_onClick} style={{ textAlign: 'left', cursor: 'pointer' }}>
-          <div style={{ padding: '15px 0 15px 0' }}>
+          <div style={{ padding: '15px 15px 15px 0' }}>
             <div>
               <Typography color="textSecondary" variant="subtitle2">
                 #{data.no} | {dict.table.content.getCreationDateInfo(data.timestamp)} |{' '}

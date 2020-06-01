@@ -44,7 +44,7 @@ exports[`Item component should shallow render 1`] = `
       <div
         style={
           Object {
-            "padding": "15px 0 15px 0",
+            "padding": "15px 15px 15px 0",
           }
         }
       >
