@@ -61,6 +61,7 @@ exports[`Question component should shallow render when create flag provided 1`] 
         },
       ],
       "options": Object {
+        "maxSelectable": "",
         "multipleChoice": false,
       },
       "text": "",

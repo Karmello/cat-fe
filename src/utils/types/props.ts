@@ -2,6 +2,7 @@ import { SubmitHandler } from 'redux-form'
 
 export type TAtomProps = {
   label?: string | string[]
+  fullWidth?: boolean
   input?: {
     value: any
     onChange?: any
@@ -13,6 +14,7 @@ export type TAtomProps = {
   }
   items?: string[]
   disabled?: boolean
+  options?: { value: string; label: string }[]
 }
 
 export type TFormProps = {

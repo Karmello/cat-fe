@@ -28,6 +28,7 @@ const dict = {
       single: 'Single choice mode',
       multiple: 'Multiple choice mode',
     },
+    maxSelectable: 'Max selectable',
   },
   actions: {
     preview: 'Question preview',
