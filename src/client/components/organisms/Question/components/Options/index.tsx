@@ -13,6 +13,8 @@ const Options = ({ currentNumOfAnswers, formValues, change }) => {
       Number(formValues.options.maxSelectable) > currentNumOfAnswers
     ) {
       change('options.maxSelectable', String(currentNumOfAnswers))
+    } else if (currentNumOfAnswers <= MIN_NUM_OF_ANSWERS) {
+      change('options.maxSelectable', !formValues.options.multipleChoice ? '1' : '2')
     }
   }, [
     change,
@@ -34,15 +36,16 @@ const Options = ({ currentNumOfAnswers, formValues, change }) => {
           initialValue={formValues.options.multipleChoice}
         />
       </Grid>
-      <Grid item>
-        <NumberInput
-          name="options.maxSelectable"
-          label={dict.options.maxSelectable}
-          min={MIN_NUM_OF_ANSWERS}
-          max={currentNumOfAnswers}
-          disabled={!formValues.options.multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS}
-        />
-      </Grid>
+      {formValues.options.multipleChoice && currentNumOfAnswers > MIN_NUM_OF_ANSWERS && (
+        <Grid item>
+          <NumberInput
+            name="options.maxSelectable"
+            label={dict.options.maxSelectable}
+            min={MIN_NUM_OF_ANSWERS}
+            max={currentNumOfAnswers}
+          />
+        </Grid>
+      )}
     </Grid>
   )
 }

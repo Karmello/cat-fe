@@ -13,6 +13,11 @@ exports[`Options component should shallow render 1`] = `
 >
   <WithStyles(ForwardRef(Grid))
     item={true}
+    style={
+      Object {
+        "width": "180px",
+      }
+    }
   >
     <SwitchControl
       labelPlacement="end"
@@ -25,8 +30,5 @@ exports[`Options component should shallow render 1`] = `
       onChange={[Function]}
     />
   </WithStyles(ForwardRef(Grid))>
-  <WithStyles(ForwardRef(Grid))
-    item={true}
-  />
 </WithStyles(ForwardRef(Grid))>
 `;
