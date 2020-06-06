@@ -2,6 +2,7 @@ import React from 'react'
 import { Field } from 'redux-form'
 
 import { TextField } from 'client/components/atoms/index'
+import { checkPresence } from 'client/validation/index'
 
 type TProps = {
   name: string
@@ -13,14 +14,15 @@ type TProps = {
 
 const NumberInput = ({ name, label, min, max, disabled }: TProps) => (
   <Field
-    type="number"
     style={{ width: '160px' }}
+    type="number"
     name={name}
     label={label}
     fullWidth={false}
     disabled={disabled}
     component={TextField}
-    InputProps={{ inputProps: { min, max } }}
+    inputProps={{ min, max, style: { textAlign: 'center' } }}
+    validate={[checkPresence]}
   />
 )
 

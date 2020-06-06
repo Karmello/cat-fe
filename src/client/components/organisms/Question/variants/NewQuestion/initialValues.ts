@@ -6,7 +6,7 @@ const values = {
   answers: [],
   options: {
     multipleChoice: false,
-    maxSelectable: '',
+    maxSelectable: '1',
   },
 }
 
