@@ -17,6 +17,14 @@ exports[`Tabs component should shallow render 1`] = `
       key="1"
       label="Top 25"
     />
+    <WithStyles(Component)
+      key="2"
+      label="You created"
+    />
+    <WithStyles(Component)
+      key="3"
+      label="You answered"
+    />
   </WithStyles(WithStyles(ForwardRef(Tabs)))>
   <div
     key="0"

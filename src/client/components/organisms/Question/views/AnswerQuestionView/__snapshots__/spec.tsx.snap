@@ -54,7 +54,7 @@ exports[`AnswerQuestionView should shallow render 1`] = `
             ],
             "no": 99,
             "options": Object {
-              "maxSelectable": "3",
+              "maxSelectable": 3,
               "multipleChoice": true,
             },
             "text": "What's your favourite drink ?",

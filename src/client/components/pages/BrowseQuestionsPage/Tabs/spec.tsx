@@ -7,7 +7,7 @@ describe('Tabs component', () => {
   //
   it('should shallow render', () => {
     const wrapper = shallow(
-      <Tabs currentTabNum={1} onChange={() => null}>
+      <Tabs loggedIn={true} currentTabNum={1} onChange={() => null}>
         <div></div>
         <div></div>
       </Tabs>

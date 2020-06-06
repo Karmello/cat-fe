@@ -10,7 +10,7 @@ const Options = ({ currentNumOfAnswers, formValues, change }) => {
   useEffect(() => {
     if (
       formValues.options.multipleChoice &&
-      Number(formValues.options.maxSelectable) > currentNumOfAnswers
+      formValues.options.maxSelectable > currentNumOfAnswers
     ) {
       change('options.maxSelectable', String(currentNumOfAnswers))
     } else if (currentNumOfAnswers <= MIN_NUM_OF_ANSWERS) {
