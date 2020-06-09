@@ -1,6 +1,7 @@
 import React from 'react'
-import { ButtonGroup, Button } from '@material-ui/core'
+import { ButtonGroup, Button, Typography, Box } from '@material-ui/core'
 
+import { MIN_NUM_OF_ANSWERS } from 'shared/utils/index'
 import { TNewQuestionFormValues } from 'utils/index'
 import { FormLayout, QuestionAvatar, TextInput } from 'client/components/index'
 import useGlobalStyles from 'client/styles'
@@ -23,6 +24,8 @@ const PreviewQuestionView = ({
   //
   const globalClasses = useGlobalStyles()
 
+  const { multipleChoice, maxSelectable } = formValues.options
+
   return (
     <div style={{ width: '700px', maxWidth: '100%' }}>
       <FormLayout
@@ -34,6 +37,13 @@ const PreviewQuestionView = ({
         <div>
           <TextInput text={formValues.text} />
           <DrySelectableAnswers inputData={formValues} currentNumOfAnswers={currentNumOfAnswers} />
+          {multipleChoice && currentNumOfAnswers > MIN_NUM_OF_ANSWERS && (
+            <Box mt={3}>
+              <Typography>
+                {dict.options.maxSelectable}: <b>{maxSelectable}</b>
+              </Typography>
+            </Box>
+          )}
         </div>
         <div>
           <div className={globalClasses.rightAligned}>

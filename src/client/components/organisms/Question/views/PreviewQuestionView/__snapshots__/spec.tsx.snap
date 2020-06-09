@@ -45,6 +45,17 @@ exports[`PreviewQuestionView should shallow render 1`] = `
           }
         }
       />
+      <Styled(MuiBox)
+        mt={3}
+      >
+        <WithStyles(ForwardRef(Typography))>
+          Max selectable
+          : 
+          <b>
+            3
+          </b>
+        </WithStyles(ForwardRef(Typography))>
+      </Styled(MuiBox)>
     </div>
     <div>
       <div

@@ -12,9 +12,9 @@ const Options = ({ currentNumOfAnswers, formValues, change }) => {
       formValues.options.multipleChoice &&
       formValues.options.maxSelectable > currentNumOfAnswers
     ) {
-      change('options.maxSelectable', String(currentNumOfAnswers))
+      change('options.maxSelectable', currentNumOfAnswers)
     } else if (currentNumOfAnswers <= MIN_NUM_OF_ANSWERS) {
-      change('options.maxSelectable', !formValues.options.multipleChoice ? '1' : '2')
+      change('options.maxSelectable', !formValues.options.multipleChoice ? 1 : 2)
     }
   }, [
     change,
@@ -31,7 +31,7 @@ const Options = ({ currentNumOfAnswers, formValues, change }) => {
           labelPlacement="end"
           onChange={value => {
             change('options.multipleChoice', value)
-            change('options.maxSelectable', value ? String(currentNumOfAnswers) : '1')
+            change('options.maxSelectable', value ? currentNumOfAnswers : 1)
           }}
           initialValue={formValues.options.multipleChoice}
         />
