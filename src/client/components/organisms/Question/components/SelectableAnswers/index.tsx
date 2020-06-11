@@ -3,19 +3,37 @@ import { Field } from 'redux-form'
 import { FormControl } from '@material-ui/core'
 
 import { IQuestion } from 'shared/utils/index'
+import { TExistingQuestionFormValues, TFormProps } from 'utils/index'
 import { Checkbox, RadioGroup } from 'client/components/atoms/index'
 
 type TProps = {
-  inputData: IQuestion
   disabled?: boolean
+  inputData: IQuestion
+  formValues: TExistingQuestionFormValues
 }
 
-const SelectableAnswers = ({ inputData, disabled }: TProps) => {
+const SelectableAnswers = ({ inputData, disabled, formValues, change }: TProps & TFormProps) => {
+  //
   if (inputData.options.multipleChoice) {
     return (
       <FormControl disabled={disabled}>
         {inputData.answers.map((answer, i) => (
-          <Field name={`answers[${i}].selected`} component={Checkbox} label={answer.text} key={i} />
+          <Field
+            key={i}
+            name={`answers[${i}].selected`}
+            label={answer.text}
+            component={Checkbox}
+            input={{
+              onChange: (e, value) => {
+                const numOfSelected = formValues.answers.filter(item => item.selected).length
+                change(
+                  `answers[${i}].selected`,
+                  numOfSelected < inputData.options.maxSelectable ? value : false
+                )
+              },
+            }}
+            checked={formValues.answers[i] ? formValues.answers[i].selected : false}
+          />
         ))}
       </FormControl>
     )

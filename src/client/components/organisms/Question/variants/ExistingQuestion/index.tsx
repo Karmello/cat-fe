@@ -12,7 +12,7 @@ import {
 
 import { IQuestion, IUser } from 'shared/utils/index'
 import { updateQuestionRequest } from 'client/http'
-import { FormName, TStore, TExistingQuestionFormValues } from 'utils/index'
+import { FormName, TStore, TExistingQuestionFormValues, TFormProps } from 'utils/index'
 import { AnswerQuestionView, QuestionStatsView } from './../../views'
 import initialValues from './initialValues'
 
@@ -31,7 +31,8 @@ export const ExistingQuestion = ({
   inputData,
   formValues,
   userData,
-}: TProps & TStateProps) => {
+  change,
+}: TProps & TStateProps & TFormProps) => {
   //
   const dispatch = useDispatch()
   const [zoomIn, setZoomIn] = useState(false)
@@ -61,8 +62,10 @@ export const ExistingQuestion = ({
         <AnswerQuestionView
           isLoading={isLoading}
           inputData={inputData}
+          formValues={formValues}
           onAnswerButtonClick={onAnswerButtonClick}
           closeAppModal={() => dispatch(setAppModalQuestionId(null))}
+          change={change}
         />
       ) : zoomIn ? (
         <Zoom in={zoomIn}>

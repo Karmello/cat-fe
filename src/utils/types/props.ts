@@ -14,11 +14,12 @@ export type TAtomProps = {
   }
   items?: string[]
   disabled?: boolean
+  checked?: boolean
   options?: { value: string; label: string }[]
 }
 
 export type TFormProps = {
-  handleSubmit: SubmitHandler
-  initialize: (initialValues: {}) => void
+  handleSubmit?: SubmitHandler
+  initialize?: (initialValues: {}) => void
   change?: (field: string, value: any) => void
 }
