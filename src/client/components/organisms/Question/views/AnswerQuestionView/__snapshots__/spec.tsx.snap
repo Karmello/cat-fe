@@ -14,6 +14,25 @@ exports[`AnswerQuestionView should shallow render 1`] = `
       />
       <SelectableAnswers
         disabled={false}
+        formValues={
+          Object {
+            "answer": "",
+            "answers": Array [
+              Object {
+                "selected": false,
+              },
+              Object {
+                "selected": false,
+              },
+              Object {
+                "selected": false,
+              },
+              Object {
+                "selected": false,
+              },
+            ],
+          }
+        }
         inputData={
           Object {
             "_id": "123412341234123412341234",

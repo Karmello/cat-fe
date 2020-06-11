@@ -2,7 +2,7 @@ import React from 'react'
 import { shallow } from 'enzyme'
 
 import AnswerQuestionView from './index'
-import { dbQuestionMock } from 'mocks/index'
+import { dbQuestionMock, answerMock } from 'mocks/index'
 
 describe('AnswerQuestionView', () => {
   //
@@ -11,6 +11,7 @@ describe('AnswerQuestionView', () => {
       <AnswerQuestionView
         isLoading={false}
         inputData={dbQuestionMock}
+        formValues={answerMock}
         onAnswerButtonClick={jest.fn()}
       />
     )
