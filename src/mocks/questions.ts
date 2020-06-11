@@ -8,6 +8,7 @@ export const newQuestionMock = {
   answers: [{ text: 'Water' }, { text: 'Tea' }, { text: 'Coffee' }, { text: 'Beer' }],
   options: {
     multipleChoice: true,
+    maxSelectable: 3,
   },
 }
 
@@ -26,5 +27,6 @@ export const dbQuestionMock = {
   answeredTimes: 300,
   options: {
     multipleChoice: true,
+    maxSelectable: 3,
   },
 }

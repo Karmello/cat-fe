@@ -14,6 +14,25 @@ exports[`AnswerQuestionView should shallow render 1`] = `
       />
       <SelectableAnswers
         disabled={false}
+        formValues={
+          Object {
+            "answer": "",
+            "answers": Array [
+              Object {
+                "selected": false,
+              },
+              Object {
+                "selected": false,
+              },
+              Object {
+                "selected": false,
+              },
+              Object {
+                "selected": false,
+              },
+            ],
+          }
+        }
         inputData={
           Object {
             "_id": "123412341234123412341234",
@@ -54,6 +73,7 @@ exports[`AnswerQuestionView should shallow render 1`] = `
             ],
             "no": 99,
             "options": Object {
+              "maxSelectable": 3,
               "multipleChoice": true,
             },
             "text": "What's your favourite drink ?",
@@ -61,6 +81,11 @@ exports[`AnswerQuestionView should shallow render 1`] = `
             "userId": "123412341234123412341234",
           }
         }
+      />
+      <MaxSelectableInfo
+        maxSelectable={3}
+        multipleChoice={true}
+        numOfAnswers={4}
       />
     </div>
     <div>

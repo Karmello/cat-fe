@@ -1,11 +1,15 @@
 import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { QUESTION_INPUT_MIN_LENGTH, QUESTION_INPUT_MAX_LENGTH } from 'shared/utils/index'
+import {
+  QUESTION_INPUT_MIN_LENGTH,
+  QUESTION_INPUT_MAX_LENGTH,
+  MIN_NUM_OF_ANSWERS,
+} from 'shared/utils/index'
+
+import { FormLayout, QuestionAvatar, TextInput } from 'client/components/index'
 import { TNewQuestionFormValues, TFormProps } from 'utils/index'
-import { FormLayout, QuestionAvatar, TextInput, SwitchControl } from 'client/components/index'
-import { EditableAnswers } from './../../components/index'
-import initialValues from './../../variants/NewQuestion/initialValues'
+import { EditableAnswers, Options } from './../../components/index'
 import dict from './../../dictionary'
 import useGlobalStyles from 'client/styles'
 
@@ -26,10 +30,11 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
     handleSubmit,
     onSyncValidationSuccess,
     change,
+    formValues,
   } = props
 
   const onResetButtonClick = () => {
-    setCurrentNumOfAnswers(Object.keys(initialValues.answers).length)
+    setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
     initialize()
   }
 
@@ -57,10 +62,10 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
             currentNumOfAnswers={currentNumOfAnswers}
             setCurrentNumOfAnswers={setCurrentNumOfAnswers}
           />
-          <SwitchControl
-            labels={[dict.options.choiceMode.single, dict.options.choiceMode.multiple]}
-            labelPlacement="end"
-            onChange={value => change('options.multipleChoice', value)}
+          <Options
+            currentNumOfAnswers={currentNumOfAnswers}
+            formValues={formValues}
+            change={change}
           />
         </div>
         <div>

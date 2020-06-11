@@ -29,6 +29,7 @@ exports[`NewQuestion variant should shallow render 1`] = `
             },
           ],
           "options": Object {
+            "maxSelectable": 3,
             "multipleChoice": true,
           },
           "text": "What's your favourite drink ?",

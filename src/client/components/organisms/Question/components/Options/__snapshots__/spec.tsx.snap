@@ -1,0 +1,34 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Options component should shallow render 1`] = `
+<WithStyles(ForwardRef(Grid))
+  alignItems="flex-start"
+  container={true}
+  direction="row"
+  style={
+    Object {
+      "minHeight": "75px",
+    }
+  }
+>
+  <WithStyles(ForwardRef(Grid))
+    item={true}
+    style={
+      Object {
+        "width": "180px",
+      }
+    }
+  >
+    <SwitchControl
+      labelPlacement="end"
+      labels={
+        Array [
+          "Single choice mode",
+          "Multiple choice mode",
+        ]
+      }
+      onChange={[Function]}
+    />
+  </WithStyles(ForwardRef(Grid))>
+</WithStyles(ForwardRef(Grid))>
+`;

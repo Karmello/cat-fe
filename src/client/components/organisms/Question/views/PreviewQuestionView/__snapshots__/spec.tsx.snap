@@ -38,11 +38,17 @@ exports[`PreviewQuestionView should shallow render 1`] = `
               },
             ],
             "options": Object {
+              "maxSelectable": 3,
               "multipleChoice": true,
             },
             "text": "What's your favourite drink ?",
           }
         }
+      />
+      <MaxSelectableInfo
+        maxSelectable={3}
+        multipleChoice={true}
+        numOfAnswers={3}
       />
     </div>
     <div>

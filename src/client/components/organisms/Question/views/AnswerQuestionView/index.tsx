@@ -2,14 +2,16 @@ import React from 'react'
 import { ButtonGroup, Button, LinearProgress, Box } from '@material-ui/core'
 
 import { IQuestion } from 'shared/utils/index'
+import { TExistingQuestionFormValues, TFormProps } from 'utils/index'
 import { FormLayout, QuestionAvatar, TextInput } from 'client/components/index'
-import { SelectableAnswers } from './../../components/index'
+import { SelectableAnswers, MaxSelectableInfo } from './../../components/index'
 import dict from '../../dictionary'
 import useGlobalStyles from 'client/styles'
 
 type TProps = {
   isLoading: boolean
   inputData: IQuestion
+  formValues: TExistingQuestionFormValues
   onAnswerButtonClick: () => void
   closeAppModal?: () => void
 }
@@ -17,9 +19,11 @@ type TProps = {
 const AnswerQuestionView = ({
   isLoading,
   inputData,
+  formValues,
   onAnswerButtonClick,
   closeAppModal,
-}: TProps) => {
+  change,
+}: TProps & TFormProps) => {
   //
   const globalClasses = useGlobalStyles()
 
@@ -35,7 +39,17 @@ const AnswerQuestionView = ({
       >
         <div>
           <TextInput text={inputData.text} />
-          <SelectableAnswers inputData={inputData} disabled={isLoading} />
+          <SelectableAnswers
+            disabled={isLoading}
+            inputData={inputData}
+            formValues={formValues}
+            change={change}
+          />
+          <MaxSelectableInfo
+            numOfAnswers={inputData.answers.length}
+            multipleChoice={inputData.options.multipleChoice}
+            maxSelectable={inputData.options.maxSelectable}
+          />
         </div>
         <div>
           <div className={globalClasses.centered}>

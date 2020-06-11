@@ -16,6 +16,7 @@ export type TNewQuestionFormValues = {
   answers: { text: string }[]
   options: {
     multipleChoice: boolean
+    maxSelectable: number
   }
 }
 

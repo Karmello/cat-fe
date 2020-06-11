@@ -84,7 +84,7 @@ const BrowseQuestionsPage = ({ remoteData, isLoading, appModalQuestionId }: TPro
   }
 
   return (
-    <Tabs currentTabNum={currentTabNum} onChange={onTabChange}>
+    <Tabs loggedIn={Boolean(remoteData.user)} currentTabNum={currentTabNum} onChange={onTabChange}>
       {Object.keys(dict.tabs).map((key, i) => (
         <div key={i}>
           {showTopPagination && renderPagination()}

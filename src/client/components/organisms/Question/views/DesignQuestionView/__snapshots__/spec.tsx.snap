@@ -27,15 +27,31 @@ exports[`DesignQuestionView should shallow render 1`] = `
         currentNumOfAnswers={3}
         setCurrentNumOfAnswers={[Function]}
       />
-      <SwitchControl
-        labelPlacement="end"
-        labels={
-          Array [
-            "Single choice mode",
-            "Multiple choice mode",
-          ]
+      <Options
+        currentNumOfAnswers={3}
+        formValues={
+          Object {
+            "answers": Array [
+              Object {
+                "text": "Water",
+              },
+              Object {
+                "text": "Tea",
+              },
+              Object {
+                "text": "Coffee",
+              },
+              Object {
+                "text": "Beer",
+              },
+            ],
+            "options": Object {
+              "maxSelectable": 3,
+              "multipleChoice": true,
+            },
+            "text": "What's your favourite drink ?",
+          }
         }
-        onChange={[Function]}
       />
     </div>
     <div>
