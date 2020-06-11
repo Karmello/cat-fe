@@ -3,8 +3,10 @@
 exports[`DrySelectableAnswer component should shallow render when multiple choice mode on 1`] = `
 <WithStyles(ForwardRef(FormControl))>
   <Component
+    checked={false}
     input={
       Object {
+        "onChange": [Function],
         "value": "",
       }
     }
@@ -12,8 +14,10 @@ exports[`DrySelectableAnswer component should shallow render when multiple choic
     label="Water"
   />
   <Component
+    checked={false}
     input={
       Object {
+        "onChange": [Function],
         "value": "",
       }
     }
@@ -21,8 +25,10 @@ exports[`DrySelectableAnswer component should shallow render when multiple choic
     label="Tea"
   />
   <Component
+    checked={false}
     input={
       Object {
+        "onChange": [Function],
         "value": "",
       }
     }

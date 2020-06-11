@@ -63,6 +63,11 @@ exports[`AnswerQuestionView should shallow render 1`] = `
           }
         }
       />
+      <MaxSelectableInfo
+        maxSelectable={3}
+        multipleChoice={true}
+        numOfAnswers={4}
+      />
     </div>
     <div>
       <div

@@ -3,25 +3,49 @@
 exports[`SelectableAnswer component should shallow render when multiple choice mode on 1`] = `
 <WithStyles(ForwardRef(FormControl))>
   <Field
+    checked={false}
     component={[Function]}
+    input={
+      Object {
+        "onChange": [Function],
+      }
+    }
     key="0"
     label="Water"
     name="answers[0].selected"
   />
   <Field
+    checked={false}
     component={[Function]}
+    input={
+      Object {
+        "onChange": [Function],
+      }
+    }
     key="1"
     label="Tea"
     name="answers[1].selected"
   />
   <Field
+    checked={false}
     component={[Function]}
+    input={
+      Object {
+        "onChange": [Function],
+      }
+    }
     key="2"
     label="Coffee"
     name="answers[2].selected"
   />
   <Field
+    checked={false}
     component={[Function]}
+    input={
+      Object {
+        "onChange": [Function],
+      }
+    }
     key="3"
     label="Beer"
     name="answers[3].selected"

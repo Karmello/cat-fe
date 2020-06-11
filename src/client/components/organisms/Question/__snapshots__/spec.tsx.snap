@@ -17,15 +17,6 @@ exports[`Question component should shallow render 1`] = `
         Object {
           "selected": false,
         },
-        Object {
-          "selected": false,
-        },
-        Object {
-          "selected": false,
-        },
-        Object {
-          "selected": false,
-        },
       ],
     }
   }
