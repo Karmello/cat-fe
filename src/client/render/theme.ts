@@ -15,6 +15,6 @@ export default createMuiTheme({
     },
   },
   typography: {
-    fontSize: 14,
+    fontSize: 13,
   },
 })

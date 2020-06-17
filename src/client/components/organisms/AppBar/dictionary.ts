@@ -4,6 +4,7 @@ export default {
   },
   userMenu: {
     profile: 'Profile',
+    settings: 'Settings',
     logout: 'Logout',
     login: 'Login',
   },

@@ -4,7 +4,6 @@ exports[`AuthPage component should shallow render 1`] = `
 <div
   style={
     Object {
-      "marginTop": "25px",
       "maxWidth": "100%",
       "width": "450px",
     }

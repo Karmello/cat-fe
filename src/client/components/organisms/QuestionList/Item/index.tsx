@@ -1,14 +1,15 @@
 import React from 'react'
-import { TableCell, TableRow, Link, Typography, Avatar } from '@material-ui/core'
+import { TableCell, TableRow, Link, Typography } from '@material-ui/core'
 
-import { IQuestion } from 'shared/utils/index'
+import { ImageLoader } from 'client/components/index'
+import { getUserAvatarUrl } from 'client/helpers/index'
 import { LIGHT_GRAY } from 'utils/index'
-import dict from './../../dictionary'
+import dict from './../dictionary'
 
 type TProps = {
   index: number
   selected: boolean
-  data: IQuestion
+  data: any
   onClick: (index: number, _id: string) => void
 }
 
@@ -24,7 +25,7 @@ const Item = ({ index, selected, data, onClick }: TProps) => {
     >
       <TableCell padding="none" style={{ width: '40px' }}>
         <div style={{ padding: '0 15px 0 15px' }}>
-          <Avatar />
+          <ImageLoader size="S" src={getUserAvatarUrl(data.userId)} />
         </div>
       </TableCell>
       <TableCell padding="none">

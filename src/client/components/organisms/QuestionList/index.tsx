@@ -1,16 +1,15 @@
 import React, { useState } from 'react'
-
 import { Table as MaterialTable, TableBody, TableContainer, Paper } from '@material-ui/core'
 
-import { IQuestion } from 'shared/utils/index'
+import { TRemoteData } from 'utils/index'
 import Item from './Item'
 
 type TProps = {
-  data: IQuestion[]
+  remoteData: TRemoteData
   onItemClick: (index: number, _id: string) => void
 }
 
-const Table = ({ data, onItemClick }: TProps) => {
+const QuestionList = ({ remoteData, onItemClick }: TProps) => {
   //
   const [selectedItemIndex, setSelectedItemIndex] = useState(-1)
 
@@ -18,7 +17,7 @@ const Table = ({ data, onItemClick }: TProps) => {
     <TableContainer component={Paper}>
       <MaterialTable aria-label="a table">
         <TableBody>
-          {data.map((item, i) => (
+          {remoteData.questions.data.map((item, i) => (
             <Item
               key={i}
               index={i}
@@ -36,4 +35,4 @@ const Table = ({ data, onItemClick }: TProps) => {
   )
 }
 
-export default Table
+export default QuestionList

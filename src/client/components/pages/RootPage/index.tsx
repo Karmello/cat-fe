@@ -83,7 +83,11 @@ const RootPage = ({ currentPageKey, userData }: TProps & TStateProps) => {
       return null
     } else {
       initialLoad = false
-      return <CurrentPage />
+      return (
+        <div style={{ marginTop: '25px' }}>
+          <CurrentPage />
+        </div>
+      )
     }
   }
 }

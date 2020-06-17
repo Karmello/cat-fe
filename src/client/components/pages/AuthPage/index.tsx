@@ -65,7 +65,7 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
   }
 
   return (
-    <div style={{ width: '450px', maxWidth: '100%', marginTop: '25px' }}>
+    <div style={{ width: '450px', maxWidth: '100%' }}>
       <Paper>
         <div
           className={globalClasses.rightAligned}

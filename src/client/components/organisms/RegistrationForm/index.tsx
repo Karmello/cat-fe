@@ -1,7 +1,7 @@
 import React from 'react'
 import { reduxForm } from 'redux-form'
 import moment from 'moment/moment'
-import { ButtonGroup, Button, Box } from '@material-ui/core'
+import { Avatar, ButtonGroup, Button, Box } from '@material-ui/core'
 
 import {
   USERNAME_MIN_LENGTH,
@@ -15,7 +15,7 @@ import {
 
 import { FormName, TRegistrationFormValues, TFormProps } from 'utils/index'
 
-import { FormLayout, UserAvatar, TextInput, AutoComplete, DateInput } from 'client/components'
+import { FormLayout, TextInput, AutoComplete, DateInput } from 'client/components'
 import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
 import dict from './dictionary'
@@ -39,12 +39,7 @@ const RegistrationForm = ({
   )
 
   return (
-    <FormLayout
-      AvatarComponent={<UserAvatar />}
-      title={dict.title}
-      subheader={dict.subheader}
-      stretch
-    >
+    <FormLayout AvatarComponent={<Avatar />} title={dict.title} subheader={dict.subheader} stretch>
       <div>
         <form>
           <TextInput name="email" type="email" label={dict.form.email.label} />

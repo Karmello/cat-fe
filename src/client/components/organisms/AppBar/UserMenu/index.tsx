@@ -49,6 +49,14 @@ const UserMenu = ({ loggedIn, onLogoutClick }) => {
             <MenuItem
               onClick={() => {
                 handleClose()
+                push(pageConfig[PageKey.SettingsPage].path)
+              }}
+            >
+              {dict.userMenu.settings}
+            </MenuItem>
+            <MenuItem
+              onClick={() => {
+                handleClose()
                 onLogoutClick()
               }}
             >

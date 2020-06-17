@@ -25,7 +25,10 @@ exports[`Item component should shallow render 1`] = `
         }
       }
     >
-      <WithStyles(ForwardRef(Avatar)) />
+      <ImageLoader
+        size="S"
+        src=""
+      />
     </div>
   </WithStyles(ForwardRef(TableCell))>
   <WithStyles(ForwardRef(TableCell))

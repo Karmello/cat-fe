@@ -1,12 +1,12 @@
 import React from 'react'
 import { shallow } from 'enzyme'
 
-import UserAvatar from './index'
+import ImageLoader from './index'
 
-describe('UserAvatar component', () => {
+describe('ImageLoader component', () => {
   //
   it('should shallow render', () => {
-    const wrapper = shallow(<UserAvatar />)
+    const wrapper = shallow(<ImageLoader src="" />)
     expect(wrapper).toMatchSnapshot()
   })
 })
