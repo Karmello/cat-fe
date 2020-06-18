@@ -25,7 +25,11 @@ const Item = ({ index, selected, data, onClick }: TProps) => {
     >
       <TableCell padding="none" style={{ width: '40px' }}>
         <div style={{ padding: '0 15px 0 15px' }}>
-          <ImageLoader size="S" src={getUserAvatarUrl(data.userId)} />
+          <ImageLoader
+            size="S"
+            src={getUserAvatarUrl(data.userId)}
+            onClick={() => console.log('!!!')}
+          />
         </div>
       </TableCell>
       <TableCell padding="none">

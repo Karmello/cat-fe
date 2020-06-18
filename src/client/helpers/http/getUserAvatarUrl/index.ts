@@ -5,7 +5,7 @@ export default (userId: string) => {
   const store = getStore()
   if (store) {
     const state = store.getState()
-    return `${state.environment.S3_URL}/${userId}/avatar.jpg`
+    return `${state.environment.S3_URL}/${userId}/avatar.png`
   }
 
   return ''
