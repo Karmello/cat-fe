@@ -1,8 +1,10 @@
 import { USER_MIN_AGE } from 'shared/utils/index'
 
-export default {
-  title: 'Registration',
-  subheader: `You have to be at least ${USER_MIN_AGE} years old to create a profile.`,
+export default (isNewUser: boolean) => ({
+  title: isNewUser ? 'Registration' : 'Update your details',
+  subheader: isNewUser
+    ? `You have to be at least ${USER_MIN_AGE} years old to create a profile.`
+    : '',
   form: {
     email: {
       label: 'Email',
@@ -22,7 +24,6 @@ export default {
   },
   buttons: {
     reset: 'Reset Form',
-    login: 'Existing user ?',
-    register: 'Register',
+    submit: isNewUser ? 'Register' : 'Save',
   },
-}
+})

@@ -3,7 +3,7 @@ export type TAuthenticationFormValues = {
   password: string
 }
 
-export type TRegistrationFormValues = {
+export type TSaveUserFormValues = {
   email: string
   username: string
   password: string

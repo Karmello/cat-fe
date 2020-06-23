@@ -1,5 +1,6 @@
 export { default as authenticateUserRequest } from './user/authenticateUser'
 export { default as registerUserRequest } from './user/registerUser'
+export { default as readUser } from './user/readUser'
 
 export { default as createQuestionRequest } from './question/createQuestion'
 export { default as readQuestionsRequest } from './question/readQuestions'

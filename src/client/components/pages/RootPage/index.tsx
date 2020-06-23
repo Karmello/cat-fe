@@ -8,7 +8,6 @@ import { switchPage, toggleLoading } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/requests/index'
 import { AppLoader } from 'client/components/organisms/index'
 import { PageKey, TStore, TPage, REQUEST_DELAY } from 'utils/index'
-import { dbUserMock } from 'mocks/index'
 
 let initialLoad = true
 
@@ -44,7 +43,7 @@ const RootPage = ({ currentPageKey, userData }: TProps & TStateProps) => {
         }, REQUEST_DELAY)
       } else {
         if (!userData) {
-          authenticateUserRequest(dbUserMock)
+          authenticateUserRequest()
             .then(() => {
               dispatch(toggleLoading(false))
               let page = getPageByPath(pathname)

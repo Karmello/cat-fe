@@ -1,13 +1,13 @@
 import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath } from 'shared/utils/index'
-import { TRegistrationFormValues } from 'utils/index'
+import { TSaveUserFormValues } from 'utils/index'
 import axios from 'client/http'
 import { getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
 import { storeUser } from 'client/store/actions'
 
-export default async (formValues: TRegistrationFormValues): Promise<any> => {
+export default async (formValues: TSaveUserFormValues): Promise<any> => {
   //
   const { dispatch } = getStore()
 

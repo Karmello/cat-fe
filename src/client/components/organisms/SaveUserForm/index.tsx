@@ -11,27 +11,34 @@ import {
   USER_MIN_AGE,
   DOB_FORMAT_PATTERN,
   COUNTRIES,
+  IUser,
 } from 'shared/utils/index'
 
-import { FormName, TRegistrationFormValues, TFormProps } from 'utils/index'
+import { FormName, TSaveUserFormValues, TFormProps } from 'utils/index'
 
-import { FormLayout, TextInput, AutoComplete, DateInput } from 'client/components'
+import { FormLayout, TextInput, AutoComplete, DateInput, ImageLoader } from 'client/components'
+import { getUserAvatarUrl } from 'client/helpers'
 import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
-import dict from './dictionary'
+import getDict from './dictionary'
 
 type TProps = {
+  isNew: boolean
+  initialValues?: IUser
   onSyncValidationSuccess: (stopSubmit: (errors: {}) => void) => void
   errMsgs: {}
 }
 
-const RegistrationForm = ({
+const SaveUserForm = ({
+  isNew,
+  initialValues,
   onSyncValidationSuccess,
   initialize,
   handleSubmit,
   change,
 }: TProps & TFormProps) => {
   //
+  const dict = getDict(isNew)
   const globalClasses = useGlobalStyles()
 
   const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) =>
@@ -39,7 +46,14 @@ const RegistrationForm = ({
   )
 
   return (
-    <FormLayout AvatarComponent={<Avatar />} title={dict.title} subheader={dict.subheader} stretch>
+    <FormLayout
+      AvatarComponent={
+        isNew ? <Avatar /> : <ImageLoader size="S" src={getUserAvatarUrl(initialValues._id)} />
+      }
+      title={dict.title}
+      subheader={dict.subheader}
+      stretch
+    >
       <div>
         <form>
           <TextInput name="email" type="email" label={dict.form.email.label} />
@@ -49,13 +63,15 @@ const RegistrationForm = ({
             minLength={USERNAME_MIN_LENGTH}
             maxLength={USERNAME_MAX_LENGTH}
           />
-          <TextInput
-            name="password"
-            label={dict.form.password.label}
-            type="password"
-            minLength={PASSWORD_MIN_LENGTH}
-            maxLength={PASSWORD_MAX_LENGTH}
-          />
+          {isNew && (
+            <TextInput
+              name="password"
+              label={dict.form.password.label}
+              type="password"
+              minLength={PASSWORD_MIN_LENGTH}
+              maxLength={PASSWORD_MAX_LENGTH}
+            />
+          )}
           <Box mt={3} mb={3}>
             <DateInput
               name="dateOfBirth"
@@ -76,7 +92,7 @@ const RegistrationForm = ({
         <div className={globalClasses.rightAligned}>
           <ButtonGroup variant="contained" color="secondary">
             <Button onClick={() => initialize(initialValues)}>{dict.buttons.reset}</Button>
-            <Button onClick={onSubmit}>{dict.buttons.register}</Button>
+            <Button onClick={onSubmit}>{dict.buttons.submit}</Button>
           </ButtonGroup>
         </div>
       </div>
@@ -84,8 +100,8 @@ const RegistrationForm = ({
   )
 }
 
-export default reduxForm<TRegistrationFormValues, any, any>({
-  form: FormName.RegistrationForm,
+export default reduxForm<TSaveUserFormValues, any, any>({
+  form: FormName.SaveUserForm,
   initialValues,
   touchOnBlur: false,
-})(RegistrationForm)
+})(SaveUserForm)

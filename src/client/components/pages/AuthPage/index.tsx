@@ -9,7 +9,7 @@ import { IUser } from 'shared/utils/index'
 import { registerUserRequest, authenticateUserRequest } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
 import { getPageByKey, getAuthToken } from 'client/helpers/index'
-import { AuthenticationForm, RegistrationForm, SwitchControl } from 'client/components/index'
+import { AuthenticationForm, SaveUserForm, SwitchControl } from 'client/components/index'
 import { TStore, TForm, PageKey, FormName } from 'utils/index'
 
 import useGlobalStyles from 'client/styles'
@@ -38,7 +38,7 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
   }
 
   const onRegisterButtonClick = (stopSubmit: (errors: {}) => void) => {
-    registerUserRequest(form[FormName.RegistrationForm].values)
+    registerUserRequest(form[FormName.SaveUserForm].values)
       .then((res: AxiosResponse) => handleReqSuccess(res))
       .catch(err => {
         const errors = {}
@@ -85,7 +85,8 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
           />
         )}
         {activeFormIndex === 1 && (
-          <RegistrationForm
+          <SaveUserForm
+            isNew={true}
             onSyncValidationSuccess={onRegisterButtonClick}
             errMsgs={regFormAsyncErrors}
             clearErrMsg={handleClearErrMsg}

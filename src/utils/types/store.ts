@@ -1,7 +1,7 @@
 import {
   TPage,
   TAuthenticationFormValues,
-  TRegistrationFormValues,
+  TSaveUserFormValues,
   TNewQuestionFormValues,
   TExistingQuestionFormValues,
   FormName,
@@ -16,6 +16,7 @@ export type TAction = {
 
 export type TRemoteData = {
   user?: IUser
+  profileUser?: IUser
   freshQuestion?: IQuestion
   questions: {
     count: number
@@ -27,8 +28,8 @@ export type TForm = {
   [FormName.AuthenticationForm]?: {
     values: TAuthenticationFormValues
   }
-  [FormName.RegistrationForm]?: {
-    values: TRegistrationFormValues
+  [FormName.SaveUserForm]?: {
+    values: TSaveUserFormValues
   }
   [FormName.NewQuestionForm]?: {
     values: TNewQuestionFormValues

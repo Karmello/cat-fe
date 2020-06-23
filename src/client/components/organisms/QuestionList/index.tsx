@@ -23,6 +23,7 @@ const QuestionList = ({ remoteData, onItemClick }: TProps) => {
               index={i}
               selected={selectedItemIndex === i}
               data={item}
+              loggedIn={Boolean(remoteData.user)}
               onClick={(index, _id) => {
                 setSelectedItemIndex(index)
                 onItemClick(index, _id)

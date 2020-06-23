@@ -1,10 +1,8 @@
 export default {
   tabs: {
     personalDetails: 'Personal details',
+    password: 'Password',
     profilePicture: 'Profile picture',
-  },
-  personalDetailsForm: {
-    title: 'Update your details',
-    subheader: '',
+    payment: 'Payment',
   },
 }

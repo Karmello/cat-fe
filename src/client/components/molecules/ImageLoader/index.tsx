@@ -7,6 +7,12 @@ type TProps = {
   onClick?: () => void
 }
 
+type TStyle = {
+  width?: string
+  height?: string
+  cursor?: string
+}
+
 const sizes = {
   S: { width: '40px', height: '40px' },
   M: { width: '100px', height: '100px' },
@@ -15,7 +21,10 @@ const sizes = {
 
 const ImageLoader = ({ src, size, onClick }: TProps) => {
   //
-  const style = size ? sizes[size] : {}
+  let style = {} as TStyle
+  if (size) style = { ...sizes[size] }
+  if (onClick) style.cursor = 'pointer'
+
   const img = new Image()
   img.src = src
 

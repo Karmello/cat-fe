@@ -22,6 +22,7 @@ export default (state: TStore) => ({
   form: {},
   remoteData: {
     user: null,
+    profileUser: null,
     freshQuestion: null,
     questions: {
       data: [],
