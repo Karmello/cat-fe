@@ -6,7 +6,7 @@ import { AxiosResponse } from 'axios'
 import { Paper } from '@material-ui/core'
 
 import { IUser } from 'shared/utils/index'
-import { registerUserRequest, authenticateUserRequest } from 'client/http/index'
+import { saveUserRequest, authenticateUserRequest } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
 import { getPageByKey, getAuthToken } from 'client/helpers/index'
 import { AuthenticationForm, SaveUserForm, SwitchControl } from 'client/components/index'
@@ -38,7 +38,7 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
   }
 
   const onRegisterButtonClick = (stopSubmit: (errors: {}) => void) => {
-    registerUserRequest(form[FormName.SaveUserForm].values)
+    saveUserRequest(form[FormName.SaveUserForm].values, true)
       .then((res: AxiosResponse) => handleReqSuccess(res))
       .catch(err => {
         const errors = {}

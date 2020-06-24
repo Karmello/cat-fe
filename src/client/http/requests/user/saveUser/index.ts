@@ -7,12 +7,15 @@ import { getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
 import { storeUser } from 'client/store/actions'
 
-export default async (formValues: TSaveUserFormValues): Promise<any> => {
+export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Promise<any> => {
   //
   const { dispatch } = getStore()
 
   const res = await Promise.all([
-    axios.post(ApiUrlPath.RegisterUser, formValues),
+    axios[isUserNew ? 'post' : 'put'](
+      isUserNew ? ApiUrlPath.RegisterUser : ApiUrlPath.UpdateUser,
+      formValues
+    ),
     getDelayReqPromise(),
   ])
 
