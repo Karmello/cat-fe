@@ -1,22 +1,19 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { useHistory } from 'react-router-dom'
 import keys from 'lodash/keys'
 import values from 'lodash/values'
 import { AxiosResponse } from 'axios'
 import { Paper } from '@material-ui/core'
 
 import { PageTabs, SaveUserForm } from 'client/components/index'
-import { getPageByKey } from 'client/helpers/index'
 import { toggleLoading } from 'client/store/actions'
 import { saveUserRequest } from 'client/http/index'
-import { TStore, FormName, PageKey } from 'utils/index'
+import { TStore, FormName } from 'utils/index'
 import dict from './dictionary'
 
 const SettingsPage = ({ form, remoteData }) => {
   //
   const dispatch = useDispatch()
-  const { push } = useHistory()
 
   const onSaveButtonClick = (stopSubmit: (errors: {}) => void) => {
     saveUserRequest(form[FormName.SaveUserForm].values, false)
@@ -30,7 +27,6 @@ const SettingsPage = ({ form, remoteData }) => {
 
   const handleReqSuccess = (res: AxiosResponse) => {
     dispatch(toggleLoading(false))
-    push(getPageByKey(PageKey.HomePage).path)
   }
 
   return (
