@@ -47,6 +47,7 @@ const AutoComplete = ({ name, label, data, change, disabled }: TProps) => {
             renderInput={params => (
               <TextField
                 {...params}
+                value={value}
                 variant="outlined"
                 label={label}
                 error={touched && Boolean(error)}

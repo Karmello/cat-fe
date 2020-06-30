@@ -1,6 +1,7 @@
 import React from 'react'
 import { shallow } from 'enzyme'
 
+import { dbUserMock } from 'mocks/index'
 import UserMenu from './index'
 
 jest.mock('react-router-dom', () => ({
@@ -13,7 +14,9 @@ jest.mock('react-router-dom', () => ({
 describe('UserMenu component', () => {
   //
   it('should shallow render', () => {
-    const wrapper = shallow(<UserMenu loggedIn={false} onLogoutClick={() => null} />)
+    const wrapper = shallow(
+      <UserMenu userData={dbUserMock} loggedIn={false} onLogoutClick={() => null} />
+    )
     expect(wrapper).toMatchSnapshot()
   })
 })
