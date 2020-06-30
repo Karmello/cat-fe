@@ -27,7 +27,7 @@ export default (err: AxiosError) => {
       dispatch(toggleLoading(false))
 
       if (
-        ![ApiUrlPath.AuthenticateUser, ApiUrlPath.RegisterUser].includes(
+        ![ApiUrlPath.AuthenticateUser, ApiUrlPath.RegisterUser, ApiUrlPath.UpdateUser].includes(
           errJson.config.url as ApiUrlPath
         )
       ) {

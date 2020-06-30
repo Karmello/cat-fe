@@ -28,7 +28,7 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
   const { push } = useHistory()
   const globalClasses = useGlobalStyles()
 
-  useEffect(() => handleClearErrMsg(), [activeFormIndex])
+  useEffect(() => handleClearAuthErrMsg(), [activeFormIndex])
 
   const onLoginButtonClick = () => {
     authenticateUserRequest(form[FormName.AuthenticationForm].values)
@@ -53,7 +53,7 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
 
   const handleFormSwitch = (checked: boolean) => setActiveFormIndex(Number(checked))
 
-  const handleClearErrMsg = () => setAuthFormAsyncErrMsg('')
+  const handleClearAuthErrMsg = () => setAuthFormAsyncErrMsg('')
 
   if (getAuthToken() && userData) {
     if (activeFormIndex === 1) setActiveFormIndex(0)
@@ -77,14 +77,14 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
           <AuthenticationForm
             onSyncValidationSuccess={onLoginButtonClick}
             errMsg={authFormAsyncErrMsg}
-            clearErrMsg={handleClearErrMsg}
+            clearErrMsg={handleClearAuthErrMsg}
           />
         )}
         {activeFormIndex === 1 && (
           <SaveUserForm
             isNew={true}
             onSyncValidationSuccess={onRegisterButtonClick}
-            clearErrMsg={handleClearErrMsg}
+            clearErrMsg={handleClearAuthErrMsg}
           />
         )}
       </Paper>
