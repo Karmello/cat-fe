@@ -26,13 +26,14 @@ type TProps = {
   isNew: boolean
   initialValues?: IUser
   onSyncValidationSuccess: (stopSubmit: (errors: {}) => void) => void
-  errMsgs: {}
+  isLoading: boolean
 }
 
 const SaveUserForm = ({
   isNew,
   initialValues,
   onSyncValidationSuccess,
+  isLoading,
   initialize,
   handleSubmit,
   change,
@@ -56,12 +57,13 @@ const SaveUserForm = ({
     >
       <div>
         <form>
-          <TextInput name="email" type="email" label={dict.form.email.label} />
+          <TextInput name="email" type="email" label={dict.form.email.label} disabled={isLoading} />
           <TextInput
             name="username"
             label={dict.form.username.label}
             minLength={USERNAME_MIN_LENGTH}
             maxLength={USERNAME_MAX_LENGTH}
+            disabled={isLoading}
           />
           {isNew && (
             <TextInput
@@ -70,6 +72,7 @@ const SaveUserForm = ({
               type="password"
               minLength={PASSWORD_MIN_LENGTH}
               maxLength={PASSWORD_MAX_LENGTH}
+              disabled={isLoading}
             />
           )}
           <Box mt={3} mb={3}>
@@ -78,6 +81,7 @@ const SaveUserForm = ({
               label={dict.form.dateOfBirth.label}
               change={change}
               maxDate={moment().add(-USER_MIN_AGE, 'years').format(DOB_FORMAT_PATTERN)}
+              disabled={isLoading}
             />
           </Box>
           <AutoComplete
@@ -85,6 +89,7 @@ const SaveUserForm = ({
             label={dict.form.country.label}
             data={COUNTRIES}
             change={change}
+            disabled={isLoading}
           />
         </form>
       </div>

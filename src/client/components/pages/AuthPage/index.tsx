@@ -24,7 +24,6 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
   //
   const [activeFormIndex, setActiveFormIndex] = useState(0)
   const [authFormAsyncErrMsg, setAuthFormAsyncErrMsg] = useState('')
-  const [regFormAsyncErrors, setRegFormAsyncErrors] = useState(null)
   const dispatch = useDispatch()
   const { push } = useHistory()
   const globalClasses = useGlobalStyles()
@@ -54,10 +53,7 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
 
   const handleFormSwitch = (checked: boolean) => setActiveFormIndex(Number(checked))
 
-  const handleClearErrMsg = () => {
-    setAuthFormAsyncErrMsg('')
-    setRegFormAsyncErrors(null)
-  }
+  const handleClearErrMsg = () => setAuthFormAsyncErrMsg('')
 
   if (getAuthToken() && userData) {
     if (activeFormIndex === 1) setActiveFormIndex(0)
@@ -88,7 +84,6 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
           <SaveUserForm
             isNew={true}
             onSyncValidationSuccess={onRegisterButtonClick}
-            errMsgs={regFormAsyncErrors}
             clearErrMsg={handleClearErrMsg}
           />
         )}

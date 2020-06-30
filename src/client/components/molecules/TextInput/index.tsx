@@ -21,10 +21,11 @@ type TProps = {
   minLength?: number
   maxLength?: number
   allowSpecialChars?: boolean
+  disabled?: boolean
 }
 
 const TextInput = memo(
-  ({ name, type, label, text, minLength, maxLength, allowSpecialChars }: TProps) => {
+  ({ name, type, label, text, minLength, maxLength, allowSpecialChars, disabled }: TProps) => {
     //
     if (name) {
       //
@@ -46,6 +47,7 @@ const TextInput = memo(
             type={type}
             label={label}
             validate={validation}
+            disabled={disabled}
             placeholder={
               type === 'email'
                 ? dict.emailPlaceholder

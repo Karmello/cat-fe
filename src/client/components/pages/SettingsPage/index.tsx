@@ -11,7 +11,7 @@ import { saveUserRequest } from 'client/http/index'
 import { TStore, FormName } from 'utils/index'
 import dict from './dictionary'
 
-const SettingsPage = ({ form, remoteData }) => {
+const SettingsPage = ({ form, remoteData, isLoading }) => {
   //
   const dispatch = useDispatch()
 
@@ -36,6 +36,7 @@ const SettingsPage = ({ form, remoteData }) => {
           <SaveUserForm
             initialValues={remoteData.user}
             onSyncValidationSuccess={onSaveButtonClick}
+            isLoading={isLoading}
           />
         </Paper>
       </div>
@@ -49,4 +50,5 @@ const SettingsPage = ({ form, remoteData }) => {
 export default connect((store: TStore) => ({
   form: store.form,
   remoteData: store.remoteData,
+  isLoading: store.app.isLoading,
 }))(SettingsPage)

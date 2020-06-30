@@ -16,6 +16,7 @@ const InnerComponent = ({ label, input, meta: { touched, error }, ...custom }) =
       KeyboardButtonProps={{ style: { position: 'relative', left: '10px' } }}
       autoOk
       disableFuture
+      disabled={custom.disabled}
       orientation="landscape"
       inputVariant="outlined"
       autoComplete="off"
@@ -49,9 +50,10 @@ type TProps = {
   label: string
   change: (fieldName: string, value: any) => void
   maxDate: string
+  disabled?: boolean
 }
 
-const DateInput = ({ name, label, change, maxDate }: TProps) => {
+const DateInput = ({ name, label, change, maxDate, disabled }: TProps) => {
   //
   const _checkPastDate = useCallback(checkDate(maxDate), [maxDate])
 
@@ -63,6 +65,7 @@ const DateInput = ({ name, label, change, maxDate }: TProps) => {
       component={InnerComponent}
       change={change}
       maxDate={maxDate}
+      disabled={disabled}
     />
   )
 }
