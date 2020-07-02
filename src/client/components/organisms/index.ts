@@ -1,6 +1,7 @@
 export { default as AppBar } from './AppBar/index'
 export { default as AppDrawer } from './AppDrawer/index'
 export { default as AppLoader } from './AppLoader/index'
+export { default as AppSnackBar } from './AppSnackBar/index'
 export { default as AuthenticationForm } from './AuthenticationForm/index'
 export { default as NoAccessModal } from './NoAccessModal/index'
 export { default as Question } from './Question/index'

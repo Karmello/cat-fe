@@ -5,4 +5,5 @@ export default {
     profilePicture: 'Profile picture',
     payment: 'Payment',
   },
+  savedMsg: 'Saved !',
 }

@@ -5,6 +5,7 @@ import {
   TNewQuestionFormValues,
   TExistingQuestionFormValues,
   FormName,
+  AppSnackBarType,
 } from 'utils/index'
 
 import { IQuestion, IUser } from 'shared/utils/index'
@@ -54,6 +55,10 @@ export type TStore = {
     isLoading: boolean
     appModalQuestionId: string
     showNoAccessModal: boolean
+    snackBar: {
+      type?: AppSnackBarType
+      msg?: string
+    }
   }
   form?: TForm
   remoteData?: TRemoteData

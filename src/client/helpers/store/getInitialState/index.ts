@@ -18,6 +18,10 @@ export default (state: TStore) => ({
     isLoading: false,
     appModalQuestionId: null,
     showNoAccessModal: false,
+    snackBar: {
+      type: null,
+      msg: '',
+    },
   },
   form: {},
   remoteData: {

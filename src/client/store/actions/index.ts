@@ -2,6 +2,7 @@ export { default as setAppModalQuestionId } from './app/setAppModalQuestionId'
 export { default as switchPage } from './app/switchPage'
 export { default as toggleLoading } from './app/toggleLoading'
 export { default as toggleNoAccessModal } from './app/toggleNoAccessModal'
+export { default as toggleSnackBar } from './app/toggleSnackBar'
 
 export { default as httpResponse } from './http/httpResponse'
 export { default as httpResponseError } from './http/httpResponseError'

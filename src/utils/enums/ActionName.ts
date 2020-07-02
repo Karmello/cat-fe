@@ -13,6 +13,7 @@ enum ActionName {
   SwitchPage = 'SWITCH_PAGE',
   ToggleLoading = 'TOGGLE_LOADING',
   ToggleNoAccessModal = 'TOGGLE_NO_ACCESS_MODAL',
+  ToggleSnackBar = 'TOGGLE_SNACK_BAR',
 }
 
 export default ActionName

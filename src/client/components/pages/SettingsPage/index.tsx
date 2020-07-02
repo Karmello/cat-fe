@@ -6,9 +6,9 @@ import { AxiosResponse } from 'axios'
 import { Paper } from '@material-ui/core'
 
 import { PageTabs, SaveUserForm } from 'client/components/index'
-import { toggleLoading } from 'client/store/actions'
+import { toggleLoading, toggleSnackBar } from 'client/store/actions'
 import { saveUserRequest } from 'client/http/index'
-import { TStore, FormName } from 'utils/index'
+import { TStore, FormName, AppSnackBarType } from 'utils/index'
 import dict from './dictionary'
 
 const SettingsPage = ({ form, remoteData, isLoading }) => {
@@ -27,6 +27,7 @@ const SettingsPage = ({ form, remoteData, isLoading }) => {
 
   const handleReqSuccess = (res: AxiosResponse) => {
     dispatch(toggleLoading(false))
+    dispatch(toggleSnackBar(AppSnackBarType.Success, dict.savedMsg))
   }
 
   return (
