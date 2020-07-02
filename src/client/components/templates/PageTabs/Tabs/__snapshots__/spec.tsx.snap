@@ -1,0 +1,18 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tabs component should shallow render 1`] = `
+<div
+  className="makeStyles-root-1"
+>
+  <WithStyles(WithStyles(ForwardRef(Tabs)))
+    aria-label="ant example"
+    onChange={[Function]}
+    value={0}
+  />
+  <div
+    key="0"
+  >
+    <div />
+  </div>
+</div>
+`;

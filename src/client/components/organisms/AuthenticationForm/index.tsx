@@ -1,8 +1,8 @@
 import React from 'react'
 import { reduxForm } from 'redux-form'
-import { ButtonGroup, Button } from '@material-ui/core'
+import { Avatar, ButtonGroup, Button } from '@material-ui/core'
 
-import { FormLayout, UserAvatar, TextInput, IconParagraph } from 'client/components'
+import { FormLayout, TextInput, IconParagraph } from 'client/components'
 import { FormName, TAuthenticationFormValues, TFormProps } from 'utils/index'
 import useGlobalStyles from 'client/styles'
 
@@ -31,12 +31,7 @@ const AuthenticationForm = ({
   }
 
   return (
-    <FormLayout
-      AvatarComponent={<UserAvatar />}
-      title={dict.title}
-      subheader={dict.subheader}
-      stretch
-    >
+    <FormLayout AvatarComponent={<Avatar />} title={dict.title} subheader={dict.subheader} stretch>
       <div>
         <form>
           <TextInput name="username" label={dict.form.username.label} />

@@ -2,6 +2,7 @@ import RootPage from './RootPage/index'
 import AuthPage from './AuthPage/index'
 import HomePage from './HomePage/index'
 import ProfilePage from './ProfilePage/index'
+import SettingsPage from './SettingsPage/index'
 import CreateQuestionPage from './CreateQuestionPage/index'
 import BrowseQuestionsPage from './BrowseQuestionsPage/index'
 import ErrorPage from './ErrorPage/index'
@@ -28,6 +29,11 @@ const config = {
     key: PageKey.ProfilePage,
     path: '/profile',
     component: ProfilePage,
+  },
+  [PageKey.SettingsPage]: {
+    key: PageKey.SettingsPage,
+    path: '/settings',
+    component: SettingsPage,
   },
   [PageKey.CreateQuestionPage]: {
     key: PageKey.CreateQuestionPage,

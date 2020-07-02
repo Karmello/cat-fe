@@ -4,6 +4,7 @@ export * from './constants/paths'
 export * from './constants/ui'
 
 export { default as ActionName } from './enums/ActionName'
+export { default as AppSnackBarType } from './enums/AppSnackBarType'
 export { default as FormName } from './enums/FormName'
 export { default as PageKey } from './enums/PageKey'
 

@@ -6,11 +6,19 @@ import { MuiPickersUtilsProvider } from '@material-ui/pickers'
 import MomentUtils from '@date-io/moment'
 import clsx from 'clsx'
 
-import { Env } from 'shared/utils/index'
+import {
+  AppBar,
+  AppDrawer,
+  AppLoader,
+  AppSnackBar,
+  QuestionModal,
+  NoAccessModal,
+} from 'client/components'
+
 import RootPage from 'client/components/pages/RootPage/index'
 import { setAppModalQuestionId, toggleNoAccessModal, storeUser } from 'client/store/actions'
-import { AppBar, AppDrawer, AppLoader, QuestionModal, NoAccessModal } from 'client/components'
 import { getPageByKey, getAuthToken, removeAuthToken } from 'client/helpers'
+import { Env } from 'shared/utils/index'
 import { TStore, PageKey } from 'utils/index'
 import useStyles from './styles'
 import TProps from './TProps'
@@ -57,9 +65,11 @@ const App = ({ theme, showNoAccessModal, userData }: TProps) => {
         <ThemeProvider theme={theme}>
           <CssBaseline />
           <AppLoader />
+          <AppSnackBar />
           <NoAccessModal isOpen={showNoAccessModal} doClose={handleNoAccessModalClose} />
           <QuestionModal />
           <AppBar
+            userData={userData}
             loggedIn={Boolean(userData)}
             showAppDrawer={showAppDrawer}
             handleAppDrawerOpen={handleAppDrawerOpen}

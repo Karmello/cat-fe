@@ -1,9 +1,3 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`ProfilePage component should shallow render 1`] = `
-<div>
-  <pre>
-    []
-  </pre>
-</div>
-`;
+exports[`ProfilePage component should shallow render 1`] = `""`;

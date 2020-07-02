@@ -7,7 +7,7 @@ import { getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
 import { storeUser } from 'client/store/actions'
 
-export default async (formValues: TAuthenticationFormValues): Promise<any> => {
+export default async (formValues?: TAuthenticationFormValues): Promise<any> => {
   //
   const { dispatch } = getStore()
 

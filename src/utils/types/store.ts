@@ -1,10 +1,11 @@
 import {
   TPage,
   TAuthenticationFormValues,
-  TRegistrationFormValues,
+  TSaveUserFormValues,
   TNewQuestionFormValues,
   TExistingQuestionFormValues,
   FormName,
+  AppSnackBarType,
 } from 'utils/index'
 
 import { IQuestion, IUser } from 'shared/utils/index'
@@ -16,6 +17,7 @@ export type TAction = {
 
 export type TRemoteData = {
   user?: IUser
+  profileUser?: IUser
   freshQuestion?: IQuestion
   questions: {
     count: number
@@ -27,8 +29,8 @@ export type TForm = {
   [FormName.AuthenticationForm]?: {
     values: TAuthenticationFormValues
   }
-  [FormName.RegistrationForm]?: {
-    values: TRegistrationFormValues
+  [FormName.SaveUserForm]?: {
+    values: TSaveUserFormValues
   }
   [FormName.NewQuestionForm]?: {
     values: TNewQuestionFormValues
@@ -42,6 +44,7 @@ export type TStore = {
   environment?: {
     NODE_ENV: string
     REACT_APP_ENV: string
+    S3_URL: string
   }
   configuration: {
     serverSideRendered: boolean
@@ -52,6 +55,10 @@ export type TStore = {
     isLoading: boolean
     appModalQuestionId: string
     showNoAccessModal: boolean
+    snackBar: {
+      type?: AppSnackBarType
+      msg?: string
+    }
   }
   form?: TForm
   remoteData?: TRemoteData

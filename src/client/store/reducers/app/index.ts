@@ -1,30 +1,39 @@
 import { TAction, ActionName } from 'utils/index'
 
 export default (state = {}, action: TAction) => {
-  switch (action.type) {
+  //
+  const { type, payload } = action
+
+  switch (type) {
     //
     case ActionName.SwitchPage:
       return {
         ...state,
-        currentPageKey: action.payload,
+        currentPageKey: payload,
       }
     //
     case ActionName.ToggleLoading:
       return {
         ...state,
-        isLoading: action.payload,
+        isLoading: payload,
       }
     //
     case ActionName.ToggleNoAccessModal:
       return {
         ...state,
-        showNoAccessModal: action.payload,
+        showNoAccessModal: payload,
       }
     //
     case ActionName.SetAppModalQuestionId:
       return {
         ...state,
-        appModalQuestionId: action.payload,
+        appModalQuestionId: payload,
+      }
+    //
+    case ActionName.ToggleSnackBar:
+      return {
+        ...state,
+        snackBar: payload,
       }
     //
     default:

@@ -13,18 +13,23 @@ type TProps = {
   label: string
   data: { value: string; label: string }[]
   change: (field: string, value: any) => void
+  disabled?: boolean
 }
 
-const AutoComplete = ({ name, label, data, change }: TProps) => {
+const AutoComplete = ({ name, label, data, change, disabled }: TProps) => {
   //
   const classes = useStyles()
+
   return (
     <Field
       name={name}
       label={label}
       validate={[checkPresence]}
+      disabled={disabled}
       component={({ input, meta: { touched, error } }: TAtomProps) => {
         //
+        const value = data.find(item => item.value === input.value) || null
+
         return (
           <Autocomplete
             classes={{
@@ -32,8 +37,8 @@ const AutoComplete = ({ name, label, data, change }: TProps) => {
               clearIndicator: classes.clearIndicator,
             }}
             options={data}
-            value={data.find(item => item.value === input.value) || null}
-            autoHighlight
+            value={value}
+            disabled={disabled}
             blurOnSelect
             onChange={(e, value) => change(name, value ? value.value : '')}
             getOptionLabel={option => option.label}
@@ -42,11 +47,13 @@ const AutoComplete = ({ name, label, data, change }: TProps) => {
             renderInput={params => (
               <TextField
                 {...params}
+                value={value}
                 variant="outlined"
                 label={label}
                 error={touched && Boolean(error)}
                 helperText={touched && error}
                 placeholder={dict.placeholder}
+                disabled={disabled}
                 fullWidth
                 inputProps={{
                   ...params.inputProps,

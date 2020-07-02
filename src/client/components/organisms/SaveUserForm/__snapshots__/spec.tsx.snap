@@ -1,0 +1,32 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SaveUserForm component should shallow render 1`] = `
+<Hoc
+  destroyOnUnmount={true}
+  enableReinitialize={false}
+  forceUnregisterOnUnmount={false}
+  form="save-user-form"
+  forwardedRef={null}
+  getFormState={[Function]}
+  initialValues={
+    Object {
+      "country": "",
+      "dateOfBirth": "",
+      "email": "",
+      "password": "",
+      "username": "",
+    }
+  }
+  keepDirtyOnReinitialize={false}
+  persistentSubmitErrors={false}
+  pure={true}
+  shouldAsyncValidate={[Function]}
+  shouldError={[Function]}
+  shouldValidate={[Function]}
+  shouldWarn={[Function]}
+  submitAsSideEffect={false}
+  touchOnBlur={false}
+  touchOnChange={false}
+  updateUnregisteredFields={false}
+/>
+`;

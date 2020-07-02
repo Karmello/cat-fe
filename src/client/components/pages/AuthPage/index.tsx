@@ -6,10 +6,10 @@ import { AxiosResponse } from 'axios'
 import { Paper } from '@material-ui/core'
 
 import { IUser } from 'shared/utils/index'
-import { registerUserRequest, authenticateUserRequest } from 'client/http/index'
+import { saveUserRequest, authenticateUserRequest } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
 import { getPageByKey, getAuthToken } from 'client/helpers/index'
-import { AuthenticationForm, RegistrationForm, SwitchControl } from 'client/components/index'
+import { AuthenticationForm, SaveUserForm, SwitchControl } from 'client/components/index'
 import { TStore, TForm, PageKey, FormName } from 'utils/index'
 
 import useGlobalStyles from 'client/styles'
@@ -24,12 +24,11 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
   //
   const [activeFormIndex, setActiveFormIndex] = useState(0)
   const [authFormAsyncErrMsg, setAuthFormAsyncErrMsg] = useState('')
-  const [regFormAsyncErrors, setRegFormAsyncErrors] = useState(null)
   const dispatch = useDispatch()
   const { push } = useHistory()
   const globalClasses = useGlobalStyles()
 
-  useEffect(() => handleClearErrMsg(), [activeFormIndex])
+  useEffect(() => handleClearAuthErrMsg(), [activeFormIndex])
 
   const onLoginButtonClick = () => {
     authenticateUserRequest(form[FormName.AuthenticationForm].values)
@@ -38,7 +37,7 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
   }
 
   const onRegisterButtonClick = (stopSubmit: (errors: {}) => void) => {
-    registerUserRequest(form[FormName.RegistrationForm].values)
+    saveUserRequest(form[FormName.SaveUserForm].values, true)
       .then((res: AxiosResponse) => handleReqSuccess(res))
       .catch(err => {
         const errors = {}
@@ -54,10 +53,7 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
 
   const handleFormSwitch = (checked: boolean) => setActiveFormIndex(Number(checked))
 
-  const handleClearErrMsg = () => {
-    setAuthFormAsyncErrMsg('')
-    setRegFormAsyncErrors(null)
-  }
+  const handleClearAuthErrMsg = () => setAuthFormAsyncErrMsg('')
 
   if (getAuthToken() && userData) {
     if (activeFormIndex === 1) setActiveFormIndex(0)
@@ -65,7 +61,7 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
   }
 
   return (
-    <div style={{ width: '450px', maxWidth: '100%', marginTop: '25px' }}>
+    <div style={{ width: '450px', maxWidth: '100%' }}>
       <Paper>
         <div
           className={globalClasses.rightAligned}
@@ -81,14 +77,14 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
           <AuthenticationForm
             onSyncValidationSuccess={onLoginButtonClick}
             errMsg={authFormAsyncErrMsg}
-            clearErrMsg={handleClearErrMsg}
+            clearErrMsg={handleClearAuthErrMsg}
           />
         )}
         {activeFormIndex === 1 && (
-          <RegistrationForm
+          <SaveUserForm
+            isNew={true}
             onSyncValidationSuccess={onRegisterButtonClick}
-            errMsgs={regFormAsyncErrors}
-            clearErrMsg={handleClearErrMsg}
+            clearErrMsg={handleClearAuthErrMsg}
           />
         )}
       </Paper>
