@@ -3,8 +3,7 @@ import { useHistory } from 'react-router-dom'
 import { TableCell, TableRow, Link, Typography } from '@material-ui/core'
 
 import { getPageByKey } from 'client/helpers/index'
-import { ImageLoader } from 'client/components/index'
-import { getUserAvatarUrl } from 'client/helpers/index'
+import { CurrentUserAvatar } from 'client/components/index'
 import { LIGHT_GRAY, PageKey } from 'utils/index'
 import dict from './../dictionary'
 
@@ -31,11 +30,7 @@ const Item = ({ index, selected, data, loggedIn, onClick }: TProps) => {
     >
       <TableCell padding="none" style={{ width: '40px' }}>
         <div style={{ padding: '0 15px 0 15px' }}>
-          <ImageLoader
-            size="S"
-            src={getUserAvatarUrl(data.userId)}
-            onClick={loggedIn ? onAvatarClick : undefined}
-          />
+          <CurrentUserAvatar size="S" onClick={loggedIn ? onAvatarClick : undefined} />
         </div>
       </TableCell>
       <TableCell padding="none">

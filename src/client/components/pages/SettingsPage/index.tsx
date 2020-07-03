@@ -5,7 +5,7 @@ import values from 'lodash/values'
 import { AxiosResponse } from 'axios'
 import { Paper } from '@material-ui/core'
 
-import { PageTabs, SaveUserForm } from 'client/components/index'
+import { PageTabs, SaveUserForm, ChangePasswordForm } from 'client/components/index'
 import { toggleLoading, toggleSnackBar } from 'client/store/actions'
 import { saveUserRequest } from 'client/http/index'
 import { TStore, FormName, AppSnackBarType } from 'utils/index'
@@ -15,7 +15,7 @@ const SettingsPage = ({ form, remoteData, isLoading }) => {
   //
   const dispatch = useDispatch()
 
-  const onSaveButtonClick = (stopSubmit: (errors: {}) => void) => {
+  const onUpdatePersonalDetails = (stopSubmit: (errors: {}) => void) => {
     saveUserRequest(form[FormName.SaveUserForm].values, false)
       .then((res: AxiosResponse) => handleReqSuccess(res))
       .catch(err => {
@@ -36,12 +36,16 @@ const SettingsPage = ({ form, remoteData, isLoading }) => {
         <Paper>
           <SaveUserForm
             initialValues={remoteData.user}
-            onSyncValidationSuccess={onSaveButtonClick}
+            onSyncValidationSuccess={onUpdatePersonalDetails}
             isLoading={isLoading}
           />
         </Paper>
       </div>
-      <div></div>
+      <div style={{ width: '450px', maxWidth: '100%' }}>
+        <Paper>
+          <ChangePasswordForm isLoading={isLoading} />
+        </Paper>
+      </div>
       <div></div>
       <div></div>
     </PageTabs>

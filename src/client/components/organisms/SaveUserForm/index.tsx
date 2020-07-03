@@ -16,8 +16,13 @@ import {
 
 import { FormName, TSaveUserFormValues, TFormProps } from 'utils/index'
 
-import { FormLayout, TextInput, AutoComplete, DateInput, ImageLoader } from 'client/components'
-import { getUserAvatarUrl } from 'client/helpers'
+import {
+  FormLayout,
+  TextInput,
+  AutoComplete,
+  DateInput,
+  CurrentUserAvatar,
+} from 'client/components'
 import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
 import getDict from './dictionary'
@@ -48,9 +53,7 @@ const SaveUserForm = ({
 
   return (
     <FormLayout
-      AvatarComponent={
-        isNew ? <Avatar /> : <ImageLoader size="S" src={getUserAvatarUrl(initialValues._id)} />
-      }
+      AvatarComponent={isNew ? <Avatar /> : <CurrentUserAvatar size="S" />}
       title={dict.title}
       subheader={dict.subheader}
       stretch

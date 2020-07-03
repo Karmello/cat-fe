@@ -11,6 +11,11 @@ export type TSaveUserFormValues = {
   country: string
 }
 
+export type TChangePasswordFormValues = {
+  currentPassword: string
+  newPassword: string
+}
+
 export type TNewQuestionFormValues = {
   text: string
   answers: { text: string }[]
