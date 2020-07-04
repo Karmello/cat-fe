@@ -28,7 +28,7 @@ const style = {
 const cropperDefaults = {
   image: '',
   crop: { x: 0, y: 0 },
-  cropSize: { width: 200, height: 200 },
+  //cropSize: { width: 200, height: 200 },
   zoom: 1,
   minZoom: 1,
   maxZoom: 6,
