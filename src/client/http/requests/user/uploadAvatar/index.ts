@@ -1,6 +1,6 @@
-import { getDelayReqPromise } from 'client/helpers'
+import { S3 } from 'aws-sdk'
 
-const S3 = require('aws-sdk/clients/s3')
+import { getDelayReqPromise } from 'client/helpers'
 
 export default async (userId: string, file: string): Promise<any> => {
   //
