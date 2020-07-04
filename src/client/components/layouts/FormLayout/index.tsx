@@ -7,8 +7,8 @@ import useStyles from './styles'
 type TProps = {
   children: ReactNode
   AvatarComponent?: ReactNode
-  title: string
-  subheader: string
+  title?: string
+  subheader?: string
   closeAppModal?: () => void
   stretch?: boolean
 }
@@ -16,8 +16,8 @@ type TProps = {
 const FormLayout = ({
   children,
   AvatarComponent,
-  title,
-  subheader,
+  title = '',
+  subheader = '',
   closeAppModal,
   stretch,
 }: TProps) => {

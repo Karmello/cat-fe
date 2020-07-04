@@ -5,7 +5,13 @@ import values from 'lodash/values'
 import { AxiosResponse } from 'axios'
 import { Paper } from '@material-ui/core'
 
-import { PageTabs, SaveUserForm, ChangePasswordForm, ImageCropper } from 'client/components/index'
+import {
+  PageTabs,
+  SaveUserForm,
+  ChangePasswordForm,
+  UploadAvatarForm,
+} from 'client/components/index'
+
 import { toggleLoading, toggleSnackBar } from 'client/store/actions'
 import { saveUserRequest } from 'client/http/index'
 import { TStore, FormName, AppSnackBarType } from 'utils/index'
@@ -46,8 +52,10 @@ const SettingsPage = ({ form, remoteData, isLoading }) => {
           <ChangePasswordForm isLoading={isLoading} />
         </Paper>
       </div>
-      <div>
-        <ImageCropper />
+      <div style={{ width: '900px', maxWidth: '100%' }}>
+        <Paper>
+          <UploadAvatarForm />
+        </Paper>
       </div>
       <div></div>
     </PageTabs>
