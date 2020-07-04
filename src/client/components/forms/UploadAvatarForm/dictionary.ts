@@ -7,6 +7,6 @@ export default {
   buttons: {
     browse: 'Browse ...',
     upload: 'Upload',
-    reset: 'Clear',
+    reset: 'Reset',
   },
 }

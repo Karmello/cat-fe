@@ -54,7 +54,7 @@ const SettingsPage = ({ form, remoteData, isLoading }) => {
       </div>
       <div style={{ width: '900px', maxWidth: '100%' }}>
         <Paper>
-          <UploadAvatarForm />
+          <UploadAvatarForm userId={remoteData.user._id} />
         </Paper>
       </div>
       <div></div>

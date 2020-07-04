@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { AxiosInstance } from 'axios'
 
 import { REQUEST_TIMEOUT } from 'utils/index'
 
@@ -9,14 +9,20 @@ import {
   responseErrorInterceptor,
 } from 'client/http/interceptors'
 
-const instance = axios.create({
-  baseURL: process.env.API_URL,
-  timeout: REQUEST_TIMEOUT,
-})
+let instance = {} as AxiosInstance
 
-instance.interceptors.request.use(requestInterceptor, requestErrorInterceptor)
-instance.interceptors.response.use(responseInterceptor, responseErrorInterceptor)
+export const configureAxiosInstance = (apiUrl: string) => {
+  Object.assign(
+    instance,
+    axios.create({
+      baseURL: apiUrl,
+      timeout: REQUEST_TIMEOUT,
+    })
+  )
 
-export default instance
+  instance.interceptors.request.use(requestInterceptor, requestErrorInterceptor)
+  instance.interceptors.response.use(responseInterceptor, responseErrorInterceptor)
+}
 
 export * from './requests/index'
+export default instance
