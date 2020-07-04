@@ -10,7 +10,7 @@ import {
   checkEmail,
 } from 'client/validation/index'
 
-import { TextField } from 'client/components/atoms/index'
+import { TextField } from 'client/components/index'
 import dict from './dictionary'
 
 type TProps = {

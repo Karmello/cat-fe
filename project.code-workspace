@@ -59,26 +59,6 @@
     {
       "name": "components",
       "path": "src\\client\\components"
-    },
-    {
-      "name": "atoms",
-      "path": "src\\client\\components\\atoms"
-    },
-    {
-      "name": "molecules",
-      "path": "src\\client\\components\\molecules"
-    },
-    {
-      "name": "organisms",
-      "path": "src\\client\\components\\organisms"
-    },
-    {
-      "name": "templates",
-      "path": "src\\client\\components\\templates"
-    },
-    {
-      "name": "pages",
-      "path": "src\\client\\components\\pages"
     }
   ]
 }

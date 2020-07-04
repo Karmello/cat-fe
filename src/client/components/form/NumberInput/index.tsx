@@ -1,7 +1,7 @@
 import React from 'react'
 import { Field } from 'redux-form'
 
-import { TextField } from 'client/components/atoms/index'
+import { TextField } from 'client/components/index'
 import { checkPresence, checkNumber } from 'client/validation/index'
 
 type TProps = {

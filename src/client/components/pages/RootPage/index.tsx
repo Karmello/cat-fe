@@ -6,7 +6,7 @@ import { IUser } from 'shared/utils/index'
 import { getPageByPath, getPageByKey, getAuthToken, removeAuthToken } from 'client/helpers/index'
 import { switchPage, toggleLoading } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/requests/index'
-import { AppLoader } from 'client/components/organisms/index'
+import { AppLoader } from 'client/components/index'
 import { PageKey, TStore, TPage, REQUEST_DELAY } from 'utils/index'
 
 let initialLoad = true

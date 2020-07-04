@@ -4,7 +4,7 @@ import { FormControl } from '@material-ui/core'
 
 import { IQuestion } from 'shared/utils/index'
 import { TExistingQuestionFormValues, TFormProps } from 'utils/index'
-import { Checkbox, RadioGroup } from 'client/components/atoms/index'
+import { Checkbox, RadioGroup } from 'client/components/index'
 
 type TProps = {
   disabled?: boolean
