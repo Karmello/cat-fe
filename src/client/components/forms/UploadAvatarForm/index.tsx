@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { FormLayout, CurrentUserAvatar } from 'client/components/index'
-import { uploadAvatar } from 'client/http/requests/index'
+import { FormLayout, UserAvatar } from 'client/components/index'
+import { uploadAvatar } from 'client/http/index'
 import useGlobalStyles from 'client/styles'
 
 import { CropperSection, ToolsSection } from './components/index'
@@ -40,7 +40,7 @@ const UploadAvatarForm = ({ userId }: TProps) => {
     if (cropper.image) {
       uploadAvatar(userId, cropper.image).then(
         function (data) {
-          console.log('Successfully uploaded photo.')
+          console.log('Successfully uploaded photo.', data)
         },
         function (err) {
           console.log('There was an error uploading your photo: ', err)
@@ -51,7 +51,7 @@ const UploadAvatarForm = ({ userId }: TProps) => {
 
   return (
     <div>
-      <FormLayout title={dict.title} AvatarComponent={<CurrentUserAvatar size="S" />} stretch>
+      <FormLayout title={dict.title} AvatarComponent={<UserAvatar size="S" />} stretch>
         <div>
           <input
             id={IMAGE_INPUT_ID}

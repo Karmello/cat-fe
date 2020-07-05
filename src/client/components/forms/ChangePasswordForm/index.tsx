@@ -4,7 +4,7 @@ import { ButtonGroup, Button } from '@material-ui/core'
 
 import { IUser } from 'shared/utils/index'
 import { FormName, TChangePasswordFormValues, TFormProps } from 'utils/index'
-import { FormLayout, CurrentUserAvatar, TextInput } from 'client/components/index'
+import { FormLayout, UserAvatar, TextInput } from 'client/components/index'
 import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
 import dict from './dictionary'
@@ -32,7 +32,7 @@ const ChangePasswordForm = ({
 
   return (
     <FormLayout
-      AvatarComponent={<CurrentUserAvatar size="S" />}
+      AvatarComponent={<UserAvatar size="S" />}
       title={dict.title}
       subheader={dict.subheader}
       stretch

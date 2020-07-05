@@ -4,7 +4,6 @@ import { createBrowserHistory } from 'history'
 import { Env } from 'shared/utils/index'
 import createStore from 'client/store'
 import { parseDomInitState } from 'client/helpers'
-import { configureAxiosInstance } from 'client/http/index'
 import getRootComponent from './getRootComponent'
 
 let history
@@ -21,7 +20,6 @@ export default () => {
   // SSR on
   if (initialState) {
     store = createStore(initialState)
-    configureAxiosInstance(initialState.environment.API_URL)
   } else {
     // SSR off
     store = createStore({
@@ -29,7 +27,6 @@ export default () => {
         serverSideRendered: false,
       },
     })
-    configureAxiosInstance(process.env.API_URL)
   }
 
   if (!initialState || initialState.environment.REACT_APP_ENV === Env.Local) {

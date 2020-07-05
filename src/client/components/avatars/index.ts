@@ -1,2 +1,2 @@
-export { default as CurrentUserAvatar } from './CurrentUserAvatar/index'
 export { default as QuestionAvatar } from './QuestionAvatar/index'
+export { default as UserAvatar } from './UserAvatar/index'

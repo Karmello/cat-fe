@@ -4,9 +4,9 @@ import { useHistory } from 'react-router-dom'
 import qs from 'qs'
 import { Grid, Typography } from '@material-ui/core'
 
-import { readUser } from 'client/http/requests/index'
+import { readUser } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
-import { CurrentUserAvatar } from 'client/components/index'
+import { UserAvatar } from 'client/components/index'
 import { TStore } from 'utils/index'
 import { IUser } from 'shared/utils/index'
 
@@ -44,7 +44,7 @@ const ProfilePage = ({ userData }: TProps) => {
   return (
     <Grid container spacing={10}>
       <Grid item>
-        <CurrentUserAvatar size="L" />
+        <UserAvatar customUserId={user._id} size="L" />
       </Grid>
       <Grid item>
         <Typography variant="h4">{user.username}</Typography>

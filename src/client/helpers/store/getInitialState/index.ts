@@ -1,6 +1,15 @@
 import { TStore, PageKey } from 'utils/index'
 
-const { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_URL, S3_URL } = process.env
+const {
+  NODE_ENV,
+  REACT_APP_ENV,
+  PUBLIC_URL,
+  API_URL,
+  S3_URL,
+  AWS_REGION,
+  AWS_ACCESS_KEY_ID,
+  AWS_SECRET_ACCESS_KEY,
+} = process.env
 
 export default (state: TStore) => ({
   environment: {
@@ -9,6 +18,9 @@ export default (state: TStore) => ({
     PUBLIC_URL,
     API_URL,
     S3_URL,
+    AWS_REGION,
+    AWS_ACCESS_KEY_ID,
+    AWS_SECRET_ACCESS_KEY,
     ...state.environment,
   },
   configuration: {

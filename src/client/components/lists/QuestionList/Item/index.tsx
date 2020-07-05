@@ -2,15 +2,16 @@ import React from 'react'
 import { useHistory } from 'react-router-dom'
 import { TableCell, TableRow, Link, Typography } from '@material-ui/core'
 
+import { IQuestion } from 'shared/utils/index'
 import { getPageByKey } from 'client/helpers/index'
-import { CurrentUserAvatar } from 'client/components/index'
+import { UserAvatar } from 'client/components/index'
 import { LIGHT_GRAY, PageKey } from 'utils/index'
 import dict from './../dictionary'
 
 type TProps = {
   index: number
   selected: boolean
-  data: any
+  data: IQuestion
   loggedIn: boolean
   onClick: (index: number, _id: string) => void
 }
@@ -30,7 +31,11 @@ const Item = ({ index, selected, data, loggedIn, onClick }: TProps) => {
     >
       <TableCell padding="none" style={{ width: '40px' }}>
         <div style={{ padding: '0 15px 0 15px' }}>
-          <CurrentUserAvatar size="S" onClick={loggedIn ? onAvatarClick : undefined} />
+          <UserAvatar
+            customUserId={data.userId}
+            size="S"
+            onClick={loggedIn ? onAvatarClick : undefined}
+          />
         </div>
       </TableCell>
       <TableCell padding="none">
