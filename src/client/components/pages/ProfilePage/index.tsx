@@ -7,14 +7,8 @@ import { Grid, Typography } from '@material-ui/core'
 import { readUser } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
 import { UserAvatar } from 'client/components/index'
-import { TStore } from 'utils/index'
-import { IUser } from 'shared/utils/index'
 
-type TProps = {
-  userData: IUser
-}
-
-const ProfilePage = ({ userData }: TProps) => {
+const ProfilePage = () => {
   //
   const dispatch = useDispatch()
   const history = useHistory()
@@ -24,20 +18,16 @@ const ProfilePage = ({ userData }: TProps) => {
     const checkQueryParam = location => {
       const { _id } = qs.parse(location.search.substring(1))
       if (_id) {
-        if (_id === userData._id) {
-          setUser(userData)
-        } else {
-          readUser(_id as string).then(res => {
-            setUser(res.data)
-            dispatch(toggleLoading(false))
-          })
-        }
+        readUser(_id as string).then(res => {
+          setUser(res.data)
+          dispatch(toggleLoading(false))
+        })
       }
     }
     const unsubscribe = history.listen(location => checkQueryParam(location))
     if (!user) checkQueryParam(history.location)
     return () => unsubscribe()
-  }, [dispatch, history, userData, user])
+  }, [dispatch, history, user])
 
   if (!user) return null
 
@@ -54,6 +44,4 @@ const ProfilePage = ({ userData }: TProps) => {
   )
 }
 
-export default connect((store: TStore) => ({
-  userData: store.remoteData.user,
-}))(ProfilePage)
+export default connect()(ProfilePage)

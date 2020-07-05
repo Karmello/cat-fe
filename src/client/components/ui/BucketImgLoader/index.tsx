@@ -21,22 +21,40 @@ const sizes = {
   L: { width: '200px', height: '200px' },
 }
 
+const blobUrls = {}
+
 const BucketImgLoader = ({ src, size, onClick }: TProps) => {
   //
-  const [img, setImg] = useState(null)
+  const [blobUrl, setBlobUrl] = useState(null)
+
+  const loadImg = (blobUrl: string) => {
+    const img = new Image()
+    img.onload = () => setTimeout(() => setBlobUrl(blobUrl), 500)
+    img.src = blobUrl
+  }
 
   useEffect(() => {
-    bucket(src).then(res => {
-      const base64 = `data:image/png;base64,${Buffer.from(res.data, 'binary').toString('base64')}`
-      setImg(base64)
-    })
+    if (!blobUrls[src]) {
+      bucket(src).then(res => {
+        const blob = new Blob([Buffer.from(res.data, 'binary')], { type: 'image/png' })
+        const url = URL.createObjectURL(blob)
+        blobUrls[src] = url
+        loadImg(url)
+      })
+    } else {
+      setBlobUrl(blobUrls[src])
+    }
   }, [src])
 
   let style = {} as TStyle
   if (size) style = { ...sizes[size] }
   if (onClick) style.cursor = 'pointer'
 
-  return img ? <Avatar style={style} src={img} onClick={onClick} /> : <Avatar style={style} />
+  return blobUrl ? (
+    <Avatar style={style} src={blobUrl} onClick={onClick} />
+  ) : (
+    <Avatar style={style} />
+  )
 }
 
 export default BucketImgLoader
