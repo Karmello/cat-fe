@@ -21,22 +21,15 @@ const sizes = {
   L: { width: '200px', height: '200px' },
 }
 
-const imgs = {}
-
 const BucketImgLoader = ({ src, size, onClick }: TProps) => {
   //
   const [img, setImg] = useState(null)
 
   useEffect(() => {
-    if (!imgs[src]) {
-      bucket(src).then(res => {
-        const base64 = `data:image/png;base64,${Buffer.from(res.data, 'binary').toString('base64')}`
-        imgs[src] = base64
-        setImg(base64)
-      })
-    } else {
-      setImg(imgs[src])
-    }
+    bucket(src).then(res => {
+      const base64 = `data:image/png;base64,${Buffer.from(res.data, 'binary').toString('base64')}`
+      setImg(base64)
+    })
   }, [src])
 
   let style = {} as TStyle
