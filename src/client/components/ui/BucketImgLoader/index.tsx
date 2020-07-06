@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Avatar } from '@material-ui/core'
 
 import { readFromBucket } from 'client/http/index'
+import { Imgs } from 'client/helpers/index'
 
 type TProps = {
   src: string
@@ -21,8 +22,6 @@ const sizes = {
   L: { width: '200px', height: '200px' },
 }
 
-const blobUrls = {}
-
 const BucketImgLoader = ({ src, size, onClick }: TProps) => {
   //
   const [blobUrl, setBlobUrl] = useState(null)
@@ -34,15 +33,15 @@ const BucketImgLoader = ({ src, size, onClick }: TProps) => {
   }
 
   useEffect(() => {
-    if (!blobUrls[src]) {
+    if (!Imgs.get(src)) {
       readFromBucket(src).then(res => {
         const blob = new Blob([Buffer.from(res.data, 'binary')], { type: 'image/png' })
         const url = URL.createObjectURL(blob)
-        blobUrls[src] = url
+        Imgs.set(src, url)
         loadImg(url)
       })
     } else {
-      setBlobUrl(blobUrls[src])
+      setBlobUrl(Imgs.get(src))
     }
   }, [src])
 

@@ -4,7 +4,7 @@ import { ButtonGroup, Button } from '@material-ui/core'
 
 import { FormLayout, UserAvatar } from 'client/components/index'
 import { uploadToBucket } from 'client/http/index'
-import { getUserAvatarUrl } from 'client/helpers/index'
+import { getUserAvatarUrl, Imgs } from 'client/helpers/index'
 import { toggleLoading, toggleSnackBar } from 'client/store/actions/index'
 import { REQUEST_DELAY, AppSnackBarType } from 'utils/index'
 import useGlobalStyles from 'client/styles'
@@ -48,8 +48,10 @@ const UploadAvatarForm = ({ userId }: TProps) => {
     if (data) {
       dispatch(toggleLoading(true))
       setTimeout(() => {
-        uploadToBucket(getUserAvatarUrl(userId), data)
+        const url = getUserAvatarUrl(userId)
+        uploadToBucket(url, data)
           .then(() => {
+            Imgs.remove(url)
             dispatch(toggleLoading(false))
             dispatch(toggleSnackBar(AppSnackBarType.Success, dict.msgs.success))
           })

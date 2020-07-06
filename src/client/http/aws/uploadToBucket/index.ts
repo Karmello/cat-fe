@@ -25,5 +25,8 @@ export default async (url: string, data: any): Promise<any> => {
     }
   )
 
+  delete signedRequest.headers['Host']
+  delete signedRequest.headers['Content-Length']
+
   return instance(signedRequest)
 }
