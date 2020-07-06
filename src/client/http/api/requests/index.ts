@@ -1,7 +1,6 @@
 export { default as authenticateUserRequest } from './user/authenticateUser/index'
 export { default as saveUserRequest } from './user/saveUser/index'
 export { default as readUser } from './user/readUser/index'
-export { default as uploadAvatar } from './user/uploadAvatar/index'
 
 export { default as createQuestionRequest } from './question/createQuestion/index'
 export { default as readQuestionsRequest } from './question/readQuestions/index'

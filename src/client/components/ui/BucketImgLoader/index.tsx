@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Avatar } from '@material-ui/core'
 
-import { bucket } from 'client/http/index'
+import { readFromBucket } from 'client/http/index'
 
 type TProps = {
   src: string
@@ -35,7 +35,7 @@ const BucketImgLoader = ({ src, size, onClick }: TProps) => {
 
   useEffect(() => {
     if (!blobUrls[src]) {
-      bucket(src).then(res => {
+      readFromBucket(src).then(res => {
         const blob = new Blob([Buffer.from(res.data, 'binary')], { type: 'image/png' })
         const url = URL.createObjectURL(blob)
         blobUrls[src] = url

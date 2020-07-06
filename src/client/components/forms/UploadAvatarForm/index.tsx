@@ -1,8 +1,12 @@
 import React, { useState } from 'react'
+import { connect, useDispatch } from 'react-redux'
 import { ButtonGroup, Button } from '@material-ui/core'
 
 import { FormLayout, UserAvatar } from 'client/components/index'
-import { uploadAvatar } from 'client/http/index'
+import { uploadToBucket } from 'client/http/index'
+import { getUserAvatarUrl } from 'client/helpers/index'
+import { toggleLoading, toggleSnackBar } from 'client/store/actions/index'
+import { REQUEST_DELAY, AppSnackBarType } from 'utils/index'
 import useGlobalStyles from 'client/styles'
 
 import { CropperSection, ToolsSection } from './components/index'
@@ -18,9 +22,10 @@ type TProps = {
 const UploadAvatarForm = ({ userId }: TProps) => {
   //
   const globalClasses = useGlobalStyles()
-
   const [cropper, setCropper] = useState(cropperDefaults)
   const [isLoading, setLoading] = useState<boolean>(false)
+  const [data, setData] = useState(null)
+  const dispatch = useDispatch()
 
   const onChoose = e => {
     setLoading(true)
@@ -29,23 +34,30 @@ const UploadAvatarForm = ({ userId }: TProps) => {
       setTimeout(() => {
         setCropper({ ...cropperDefaults, image: fileReader.result as any })
         setLoading(false)
-      }, 500)
+      }, REQUEST_DELAY)
     }
-    if (e.target.files[0]) fileReader.readAsDataURL(e.target.files[0])
+    if (e.target.files[0]) {
+      setData(e.target.files[0])
+      fileReader.readAsDataURL(e.target.files[0])
+    }
   }
 
   const onBrowseClick = () => document.getElementById(IMAGE_INPUT_ID).click()
 
   const onUpdateClick = () => {
-    if (cropper.image) {
-      uploadAvatar(userId, cropper.image).then(
-        function (data) {
-          console.log('Successfully uploaded photo.', data)
-        },
-        function (err) {
-          console.log('There was an error uploading your photo: ', err)
-        }
-      )
+    if (data) {
+      dispatch(toggleLoading(true))
+      setTimeout(() => {
+        uploadToBucket(getUserAvatarUrl(userId), data)
+          .then(() => {
+            dispatch(toggleLoading(false))
+            dispatch(toggleSnackBar(AppSnackBarType.Success, dict.msgs.success))
+          })
+          .catch(() => {
+            dispatch(toggleLoading(false))
+            dispatch(toggleSnackBar(AppSnackBarType.Error, dict.msgs.error))
+          })
+      }, REQUEST_DELAY)
     }
   }
 
@@ -76,4 +88,4 @@ const UploadAvatarForm = ({ userId }: TProps) => {
   )
 }
 
-export default UploadAvatarForm
+export default connect()(UploadAvatarForm)

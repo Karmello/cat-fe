@@ -9,4 +9,8 @@ export default {
     upload: 'Upload',
     reset: 'Reset',
   },
+  msgs: {
+    success: 'Uploaded !',
+    error: 'Something went wrong :(',
+  },
 }

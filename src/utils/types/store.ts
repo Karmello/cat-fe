@@ -44,7 +44,7 @@ export type TStore = {
   environment?: {
     NODE_ENV: string
     REACT_APP_ENV: string
-    S3_URL: string
+    AWS_BUCKET_URL: string
   }
   configuration: {
     serverSideRendered: boolean
