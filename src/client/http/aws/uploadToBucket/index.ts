@@ -15,6 +15,7 @@ export default async (url: string, data: any): Promise<any> => {
       path: pathname,
       url,
       headers: {
+        'Content-Type': 'image/png',
         'x-amz-content-sha256': 'UNSIGNED-PAYLOAD',
       },
       data,

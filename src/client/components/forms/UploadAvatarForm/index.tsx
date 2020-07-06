@@ -4,12 +4,13 @@ import { ButtonGroup, Button } from '@material-ui/core'
 
 import { FormLayout, UserAvatar } from 'client/components/index'
 import { uploadToBucket } from 'client/http/index'
-import { getUserAvatarUrl, Imgs } from 'client/helpers/index'
+import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers/index'
 import { toggleLoading, toggleSnackBar } from 'client/store/actions/index'
 import { REQUEST_DELAY, AppSnackBarType } from 'utils/index'
 import useGlobalStyles from 'client/styles'
 
 import { CropperSection, ToolsSection } from './components/index'
+import { getCroppedImg } from './helpers/index'
 import dict from './dictionary'
 import cropperDefaults from './defaults'
 
@@ -23,9 +24,12 @@ const UploadAvatarForm = ({ userId }: TProps) => {
   //
   const globalClasses = useGlobalStyles()
   const [cropper, setCropper] = useState(cropperDefaults)
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState(null)
   const [isLoading, setLoading] = useState<boolean>(false)
   const [data, setData] = useState(null)
   const dispatch = useDispatch()
+
+  const onBrowseClick = () => document.getElementById(IMAGE_INPUT_ID).click()
 
   const onChoose = e => {
     setLoading(true)
@@ -42,23 +46,27 @@ const UploadAvatarForm = ({ userId }: TProps) => {
     }
   }
 
-  const onBrowseClick = () => document.getElementById(IMAGE_INPUT_ID).click()
-
   const onUpdateClick = () => {
     if (data) {
       dispatch(toggleLoading(true))
       setTimeout(() => {
         const url = getUserAvatarUrl(userId)
-        uploadToBucket(url, data)
-          .then(() => {
-            Imgs.remove(url)
-            dispatch(toggleLoading(false))
-            dispatch(toggleSnackBar(AppSnackBarType.Success, dict.msgs.success))
-          })
-          .catch(() => {
-            dispatch(toggleLoading(false))
-            dispatch(toggleSnackBar(AppSnackBarType.Error, dict.msgs.error))
-          })
+        const file = base64ToFile(cropper.image, 'avatar.png')
+        const fileUrl = URL.createObjectURL(file)
+        getCroppedImg(fileUrl, croppedAreaPixels, cropper.rotation).then(croppedBase64 => {
+          const data = base64ToFile(croppedBase64, 'avatar.png')
+          uploadToBucket(url, data)
+            .then(() => {
+              Imgs.remove(url)
+              setCropper(cropperDefaults)
+              dispatch(toggleLoading(false))
+              dispatch(toggleSnackBar(AppSnackBarType.Success, dict.msgs.success))
+            })
+            .catch(() => {
+              dispatch(toggleLoading(false))
+              dispatch(toggleSnackBar(AppSnackBarType.Error, dict.msgs.error))
+            })
+        })
       }, REQUEST_DELAY)
     }
   }
@@ -75,7 +83,12 @@ const UploadAvatarForm = ({ userId }: TProps) => {
             onChange={onChoose}
           />
           <ToolsSection cropper={cropper} setCropper={setCropper} />
-          <CropperSection cropper={cropper} setCropper={setCropper} isLoading={isLoading} />
+          <CropperSection
+            cropper={cropper}
+            setCropper={setCropper}
+            setCroppedAreaPixels={setCroppedAreaPixels}
+            isLoading={isLoading}
+          />
         </div>
         <div>
           <div className={globalClasses.rightAligned}>

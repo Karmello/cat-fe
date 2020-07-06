@@ -4,11 +4,12 @@ import { LinearProgress } from '@material-ui/core'
 
 import styles from './styles'
 
-const CropperSection = ({ cropper, setCropper, isLoading }) => {
+const CropperSection = ({ cropper, setCropper, setCroppedAreaPixels, isLoading }) => {
   //
   const onCropChange = crop => setCropper({ ...cropper, crop })
   const onZoomChange = zoom => setCropper({ ...cropper, zoom })
   const onRotationChange = rotation => setCropper({ ...cropper, rotation })
+  const onCropComplete = (croppedArea, croppedAreaPixels) => setCroppedAreaPixels(croppedAreaPixels)
 
   return (
     <>
@@ -21,6 +22,7 @@ const CropperSection = ({ cropper, setCropper, isLoading }) => {
           onCropChange={onCropChange}
           onZoomChange={onZoomChange}
           onRotationChange={onRotationChange}
+          onCropComplete={onCropComplete}
           {...cropper}
         />
       )}
