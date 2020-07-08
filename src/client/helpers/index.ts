@@ -1,4 +1,6 @@
+export * from './classes'
 export * from './date'
+export * from './data'
 export * from './http'
 export * from './localStorage'
 export * from './page'

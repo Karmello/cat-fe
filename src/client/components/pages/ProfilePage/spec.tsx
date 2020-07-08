@@ -11,7 +11,7 @@ jest.mock('react-redux', () => ({
 
 describe('ProfilePage component', () => {
   it('should shallow render', () => {
-    const wrapper = shallow(<ProfilePage.WrappedComponent userData={dbUserMock} />)
+    const wrapper = shallow(<ProfilePage.WrappedComponent />)
     expect(wrapper).toMatchSnapshot()
   })
 })

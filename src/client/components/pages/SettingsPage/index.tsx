@@ -2,12 +2,18 @@ import React from 'react'
 import { connect, useDispatch } from 'react-redux'
 import keys from 'lodash/keys'
 import values from 'lodash/values'
-import { AxiosResponse } from 'axios'
+import { AxiosResponse, AxiosError } from 'axios'
 import { Paper } from '@material-ui/core'
 
-import { PageTabs, SaveUserForm } from 'client/components/index'
+import {
+  PageTabs,
+  SaveUserForm,
+  UpdatePasswordForm,
+  UploadAvatarForm,
+} from 'client/components/index'
+
 import { toggleLoading, toggleSnackBar } from 'client/store/actions'
-import { saveUserRequest } from 'client/http/index'
+import { saveUserRequest, updatePasswordRequest } from 'client/http/index'
 import { TStore, FormName, AppSnackBarType } from 'utils/index'
 import dict from './dictionary'
 
@@ -15,19 +21,31 @@ const SettingsPage = ({ form, remoteData, isLoading }) => {
   //
   const dispatch = useDispatch()
 
-  const onSaveButtonClick = (stopSubmit: (errors: {}) => void) => {
+  const onUpdatePersonalDetails = stopSubmit => {
     saveUserRequest(form[FormName.SaveUserForm].values, false)
       .then((res: AxiosResponse) => handleReqSuccess(res))
-      .catch(err => {
-        const errors = {}
-        keys(err.response.data).forEach(key => (errors[key] = err.response.data[key].message))
-        stopSubmit(errors)
+      .catch(err => handleReqFailure(err, stopSubmit))
+  }
+
+  const onUpdatePassword = (stopSubmit, initialize) => {
+    const body = { _id: remoteData.user._id, ...form[FormName.UpdatePasswordForm].values }
+    updatePasswordRequest(body)
+      .then((res: AxiosResponse) => {
+        initialize()
+        handleReqSuccess(res)
       })
+      .catch(err => handleReqFailure(err, stopSubmit))
   }
 
   const handleReqSuccess = (res: AxiosResponse) => {
     dispatch(toggleLoading(false))
     dispatch(toggleSnackBar(AppSnackBarType.Success, dict.savedMsg))
+  }
+
+  const handleReqFailure = (err: AxiosError, stopSubmit) => {
+    const errors = {}
+    keys(err.response.data).forEach(key => (errors[key] = err.response.data[key].message))
+    stopSubmit(errors)
   }
 
   return (
@@ -36,13 +54,21 @@ const SettingsPage = ({ form, remoteData, isLoading }) => {
         <Paper>
           <SaveUserForm
             initialValues={remoteData.user}
-            onSyncValidationSuccess={onSaveButtonClick}
+            onSyncValidationSuccess={onUpdatePersonalDetails}
             isLoading={isLoading}
           />
         </Paper>
       </div>
-      <div></div>
-      <div></div>
+      <div style={{ width: '450px', maxWidth: '100%' }}>
+        <Paper>
+          <UpdatePasswordForm onSyncValidationSuccess={onUpdatePassword} isLoading={isLoading} />
+        </Paper>
+      </div>
+      <div style={{ width: '900px', maxWidth: '100%' }}>
+        <Paper>
+          <UploadAvatarForm userId={remoteData.user._id} />
+        </Paper>
+      </div>
       <div></div>
     </PageTabs>
   )

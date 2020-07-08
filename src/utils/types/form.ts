@@ -6,9 +6,13 @@ export type TAuthenticationFormValues = {
 export type TSaveUserFormValues = {
   email: string
   username: string
-  password: string
   dateOfBirth: string
   country: string
+}
+
+export type TUpdatePasswordFormValues = {
+  currentPassword: string
+  newPassword: string
 }
 
 export type TNewQuestionFormValues = {

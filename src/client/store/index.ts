@@ -11,8 +11,8 @@ import { APP_NAME, TStore } from 'utils/index'
 let store
 
 export default (state: TStore) => {
-  const { NODE_ENV, REACT_APP_ENV } = process.env
   const initialState = getInitialState(state)
+  const { NODE_ENV, REACT_APP_ENV } = initialState.environment
 
   if (NODE_ENV === Env.Test || REACT_APP_ENV === Env.RemoteProd) {
     store = createStore(reducer, initialState, applyMiddleware(thunk))

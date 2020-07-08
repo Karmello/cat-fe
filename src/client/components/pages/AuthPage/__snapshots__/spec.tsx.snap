@@ -30,10 +30,32 @@ exports[`AuthPage component should shallow render 1`] = `
         onChange={[Function]}
       />
     </div>
-    <Component
+    <ReduxForm
       clearErrMsg={[Function]}
+      destroyOnUnmount={true}
+      enableReinitialize={false}
       errMsg=""
+      forceUnregisterOnUnmount={false}
+      form="authentication-form"
+      getFormState={[Function]}
+      initialValues={
+        Object {
+          "password": "",
+          "username": "",
+        }
+      }
+      keepDirtyOnReinitialize={false}
       onSyncValidationSuccess={[Function]}
+      persistentSubmitErrors={false}
+      pure={true}
+      shouldAsyncValidate={[Function]}
+      shouldError={[Function]}
+      shouldValidate={[Function]}
+      shouldWarn={[Function]}
+      submitAsSideEffect={false}
+      touchOnBlur={false}
+      touchOnChange={false}
+      updateUnregisteredFields={false}
     />
   </WithStyles(ForwardRef(Paper))>
 </div>

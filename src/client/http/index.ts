@@ -1,22 +1,8 @@
-import axios from 'axios'
+// axios instances
+export { default as api } from './api/index'
+export { default as bucket } from './aws/index'
 
-import { REQUEST_TIMEOUT } from 'utils/index'
-
-import {
-  requestInterceptor,
-  requestErrorInterceptor,
-  responseInterceptor,
-  responseErrorInterceptor,
-} from 'client/http/interceptors'
-
-const instance = axios.create({
-  baseURL: process.env.API_URL,
-  timeout: REQUEST_TIMEOUT,
-})
-
-instance.interceptors.request.use(requestInterceptor, requestErrorInterceptor)
-instance.interceptors.response.use(responseInterceptor, responseErrorInterceptor)
-
-export default instance
-
-export * from './requests/index'
+// http requests
+export * from './api/requests/index'
+export { default as readFromBucket } from './aws/readFromBucket/index'
+export { default as uploadToBucket } from './aws/uploadToBucket/index'
