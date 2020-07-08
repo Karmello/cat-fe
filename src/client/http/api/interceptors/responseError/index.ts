@@ -17,19 +17,24 @@ export default (err: AxiosError) => {
   //
   const { dispatch } = getStore()
   const { push } = getHistory()
-  const errJson = err.toJSON() as TErrJson
 
   return new Promise((resolve, reject) => {
     //
+    const errJson = err.toJSON() as TErrJson
+    const url = new URL(errJson.config.url)
+
     setTimeout(() => {
       //
       dispatch(httpResponseError(err))
       dispatch(toggleLoading(false))
 
       if (
-        ![ApiUrlPath.AuthenticateUser, ApiUrlPath.RegisterUser, ApiUrlPath.UpdateUser].includes(
-          errJson.config.url as ApiUrlPath
-        )
+        ![
+          ApiUrlPath.AuthenticateUser,
+          ApiUrlPath.RegisterUser,
+          ApiUrlPath.UpdateUser,
+          ApiUrlPath.UpdatePassword,
+        ].includes(url.pathname as ApiUrlPath)
       ) {
         push(getPageByKey(PageKey.ErrorPage).path)
       }

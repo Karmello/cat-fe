@@ -34,8 +34,13 @@ const AuthenticationForm = ({
     <FormLayout AvatarComponent={<Avatar />} title={dict.title} subheader={dict.subheader} stretch>
       <div>
         <form>
-          <TextInput name="username" label={dict.form.username.label} />
-          <TextInput name="password" label={dict.form.password.label} type="password" />
+          <TextInput name="username" label={dict.form.username.label} allowSpecialChars />
+          <TextInput
+            name="password"
+            label={dict.form.password.label}
+            type="password"
+            allowSpecialChars
+          />
           {errMsg && <IconParagraph text={errMsg} />}
         </form>
       </div>

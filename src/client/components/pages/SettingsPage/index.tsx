@@ -13,7 +13,7 @@ import {
 } from 'client/components/index'
 
 import { toggleLoading, toggleSnackBar } from 'client/store/actions'
-import { saveUserRequest, changePasswordRequest } from 'client/http/index'
+import { saveUserRequest, updatePasswordRequest } from 'client/http/index'
 import { TStore, FormName, AppSnackBarType } from 'utils/index'
 import dict from './dictionary'
 
@@ -21,16 +21,19 @@ const SettingsPage = ({ form, remoteData, isLoading }) => {
   //
   const dispatch = useDispatch()
 
-  const onUpdatePersonalDetails = (stopSubmit: (errors: {}) => void) => {
+  const onUpdatePersonalDetails = stopSubmit => {
     saveUserRequest(form[FormName.SaveUserForm].values, false)
       .then((res: AxiosResponse) => handleReqSuccess(res))
       .catch(err => handleReqFailure(err, stopSubmit))
   }
 
-  const onUpdatePassword = stopSubmit => {
+  const onUpdatePassword = (stopSubmit, initialize) => {
     const body = { _id: remoteData.user._id, ...form[FormName.UpdatePasswordForm].values }
-    changePasswordRequest(body)
-      .then((res: AxiosResponse) => handleReqSuccess(res))
+    updatePasswordRequest(body)
+      .then((res: AxiosResponse) => {
+        initialize()
+        handleReqSuccess(res)
+      })
       .catch(err => handleReqFailure(err, stopSubmit))
   }
 

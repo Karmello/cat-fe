@@ -2,7 +2,7 @@ import React from 'react'
 import { reduxForm } from 'redux-form'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { IUser } from 'shared/utils/index'
+import { IUser, PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils/index'
 import { FormName, TUpdatePasswordFormValues, TFormProps } from 'utils/index'
 import { FormLayout, UserAvatar, TextInput } from 'client/components/index'
 import useGlobalStyles from 'client/styles'
@@ -11,7 +11,7 @@ import dict from './dictionary'
 
 type TProps = {
   initialValues?: IUser
-  onSyncValidationSuccess: (stopSubmit: (errors: {}) => void) => void
+  onSyncValidationSuccess: (stopSubmit, initialize) => void
   isLoading: boolean
 }
 
@@ -26,7 +26,7 @@ const UpdatePasswordForm = ({
   const globalClasses = useGlobalStyles()
 
   const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) =>
-    onSyncValidationSuccess(stopSubmit)
+    onSyncValidationSuccess(stopSubmit, initialize)
   )
 
   return (
@@ -43,11 +43,14 @@ const UpdatePasswordForm = ({
             label={dict.form.password.current}
             type="password"
             disabled={isLoading}
+            allowSpecialChars
           />
           <TextInput
             name="newPassword"
             label={dict.form.password.new}
             type="password"
+            minLength={PASSWORD_MIN_LENGTH}
+            maxLength={PASSWORD_MAX_LENGTH}
             disabled={isLoading}
           />
         </form>
