@@ -13,7 +13,7 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
     ]
   }
 >
-  <Component
+  <QuestionList
     onItemClick={[Function]}
     remoteData={
       Object {

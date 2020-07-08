@@ -1,8 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`ImageLoader component should shallow render 1`] = `
+exports[`BucketImgLoader component should shallow render 1`] = `
 <WithStyles(ForwardRef(Avatar))
-  src=""
   style={Object {}}
 />
 `;

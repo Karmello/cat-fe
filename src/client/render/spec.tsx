@@ -24,7 +24,7 @@ describe('render method', () => {
   it('should run when state provided', () => {
     const initialStateElement = document.createElement('div')
     initialStateElement.setAttribute('id', 'initialState')
-    initialStateElement.innerHTML = '{"x":"100"}'
+    initialStateElement.innerHTML = '{"environment":{}}'
     const rootDiv = document.getElementById('root')
     rootDiv.appendChild(initialStateElement)
     render()
