@@ -11,6 +11,7 @@ export default {
   },
   msgs: {
     success: 'Uploaded !',
+    warning: "You're supposed to upload an image.",
     error: 'Something went wrong :(',
   },
 }

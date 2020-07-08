@@ -32,6 +32,11 @@ const UploadAvatarForm = ({ userId }: TProps) => {
   const onBrowseClick = () => document.getElementById(IMAGE_INPUT_ID).click()
 
   const onChoose = e => {
+    const filepath = (document.getElementById(IMAGE_INPUT_ID) as HTMLInputElement).value
+    if (!/(\.jpg|\.jpeg|\.png|\.gif)$/i.exec(filepath)) {
+      dispatch(toggleSnackBar(AppSnackBarType.Warning, dict.msgs.warning))
+      return
+    }
     setLoading(true)
     const fileReader = new FileReader()
     fileReader.onloadend = () => {
