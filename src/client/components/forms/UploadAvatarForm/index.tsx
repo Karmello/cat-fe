@@ -33,7 +33,7 @@ const UploadAvatarForm = ({ userId }: TProps) => {
 
   const onChoose = e => {
     const filepath = (document.getElementById(IMAGE_INPUT_ID) as HTMLInputElement).value
-    if (!/(\.jpg|\.jpeg|\.png|\.gif)$/i.exec(filepath)) {
+    if (!/(\.jpg|\.jpeg|\.png)$/i.exec(filepath)) {
       dispatch(toggleSnackBar(AppSnackBarType.Warning, dict.msgs.warning))
       return
     }
@@ -83,7 +83,7 @@ const UploadAvatarForm = ({ userId }: TProps) => {
           <input
             id={IMAGE_INPUT_ID}
             type="file"
-            accept="image/*"
+            accept=".png,.jpg,.jpeg"
             style={{ display: 'none' }}
             onChange={onChoose}
           />
