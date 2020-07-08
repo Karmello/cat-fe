@@ -3,7 +3,7 @@ import { reduxForm } from 'redux-form'
 import { ButtonGroup, Button } from '@material-ui/core'
 
 import { IUser } from 'shared/utils/index'
-import { FormName, TChangePasswordFormValues, TFormProps } from 'utils/index'
+import { FormName, TUpdatePasswordFormValues, TFormProps } from 'utils/index'
 import { FormLayout, UserAvatar, TextInput } from 'client/components/index'
 import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
@@ -15,13 +15,12 @@ type TProps = {
   isLoading: boolean
 }
 
-const ChangePasswordForm = ({
+const UpdatePasswordForm = ({
   initialValues,
   onSyncValidationSuccess,
   isLoading,
   initialize,
   handleSubmit,
-  change,
 }: TProps & TFormProps) => {
   //
   const globalClasses = useGlobalStyles()
@@ -39,8 +38,18 @@ const ChangePasswordForm = ({
     >
       <div>
         <form>
-          <TextInput name="currentPassword" label={dict.form.password.current} type="password" />
-          <TextInput name="newPassword" label={dict.form.password.new} type="password" />
+          <TextInput
+            name="currentPassword"
+            label={dict.form.password.current}
+            type="password"
+            disabled={isLoading}
+          />
+          <TextInput
+            name="newPassword"
+            label={dict.form.password.new}
+            type="password"
+            disabled={isLoading}
+          />
         </form>
       </div>
       <div>
@@ -55,8 +64,8 @@ const ChangePasswordForm = ({
   )
 }
 
-export default reduxForm<TChangePasswordFormValues, any, any>({
-  form: FormName.ChangePasswordForm,
+export default reduxForm<TUpdatePasswordFormValues, any, any>({
+  form: FormName.UpdatePasswordForm,
   initialValues,
   touchOnBlur: false,
-})(ChangePasswordForm)
+})(UpdatePasswordForm)
