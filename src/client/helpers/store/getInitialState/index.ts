@@ -4,7 +4,7 @@ export default (state: TStore) => {
   //
   let environment
 
-  if (state.configuration.serverSideRendered) {
+  if (state?.configuration?.serverSideRendered) {
     environment = state.environment
   } else {
     environment = {
