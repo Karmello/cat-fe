@@ -44,7 +44,13 @@ export type TStore = {
   environment?: {
     NODE_ENV: string
     REACT_APP_ENV: string
+    PUBLIC_URL: string
+    API_URL: string
     AWS_BUCKET_URL: string
+    AWS_REGION: string
+    AWS_BUCKET_NAME: string
+    AWS_ACCESS_KEY_ID: string
+    AWS_SECRET_ACCESS_KEY: string
   }
   configuration: {
     serverSideRendered: boolean

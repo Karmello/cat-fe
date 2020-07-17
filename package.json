@@ -8,6 +8,7 @@
     "build-client": "node scripts/build-client.js",
     "build-server": "webpack --config config/webpack.server.config",
     "start": "cross-env NODE_ENV=production node build/server/index.js",
+    "start-local-prod": "cross-env NODE_ENV=production REACT_APP_ENV=remote-prod PORT=10000 node build/server/index.js",
     "start-server": "cross-env TS_NODE_TRANSPILE_ONLY=true nodemon --watch src/server -e ts,tsx src/server/bootstrap.ts",
     "start-client": "node scripts/start-client.js",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
