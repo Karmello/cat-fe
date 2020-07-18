@@ -9,7 +9,7 @@
     "build-server": "webpack --config config/webpack.server.config",
     "start": "cross-env NODE_ENV=production node build/server/index.js",
     "start-local-prod": "cross-env NODE_ENV=production REACT_APP_ENV=remote-prod PORT=10000 node build/server/index.js",
-    "start-server": "nodemon --watch src/server -e ts,tsx src/server/bootstrap.ts",
+    "start-server": "cross-env NODE_ENV=development REACT_APP_ENV=local PUBLIC_URL=http://localhost:3000 nodemon --watch src/server --exec ts-node -r tsconfig-paths/register src/server/index.ts",
     "start-client": "node scripts/start-client.js",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "tslint": "tslint src/**/*.{ts,tsx}",
