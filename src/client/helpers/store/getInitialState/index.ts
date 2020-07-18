@@ -1,51 +1,50 @@
 import { TStore, PageKey } from 'utils/index'
 
-const {
-  NODE_ENV,
-  REACT_APP_ENV,
-  PUBLIC_URL,
-  API_URL,
-  AWS_BUCKET_URL,
-  AWS_REGION,
-  AWS_BUCKET_NAME,
-  AWS_ACCESS_KEY_ID,
-  AWS_SECRET_ACCESS_KEY,
-} = process.env
+export default (state: TStore) => {
+  //
+  let { configuration } = state
+  let environment
 
-export default (state: TStore) => ({
-  environment: {
-    NODE_ENV,
-    REACT_APP_ENV,
-    PUBLIC_URL,
-    API_URL,
-    AWS_BUCKET_URL,
-    AWS_REGION,
-    AWS_BUCKET_NAME,
-    AWS_ACCESS_KEY_ID,
-    AWS_SECRET_ACCESS_KEY,
-    ...state.environment,
-  },
-  configuration: {
-    ...state.configuration,
-  },
-  app: {
-    currentPageKey: PageKey.RootPage,
-    isLoading: false,
-    appModalQuestionId: null,
-    showNoAccessModal: false,
-    snackBar: {
-      type: null,
-      msg: '',
+  if (configuration && configuration.serverSideRendered) {
+    environment = state.environment
+  } else {
+    environment = {
+      NODE_ENV: process.env.NODE_ENV,
+      REACT_APP_ENV: process.env.REACT_APP_ENV,
+      PUBLIC_URL: process.env.PUBLIC_URL,
+      API_URL: process.env.API_URL,
+      AWS_BUCKET_URL: process.env.AWS_BUCKET_URL,
+      AWS_REGION: process.env.AWS_REGION,
+      AWS_BUCKET_NAME: process.env.AWS_BUCKET_NAME,
+      AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
+      AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
+    }
+  }
+
+  return {
+    environment,
+    configuration: {
+      ...state.configuration,
     },
-  },
-  form: {},
-  remoteData: {
-    user: null,
-    profileUser: null,
-    freshQuestion: null,
-    questions: {
-      data: [],
-      count: 0,
+    app: {
+      currentPageKey: PageKey.RootPage,
+      isLoading: true,
+      appModalQuestionId: null,
+      showNoAccessModal: false,
+      snackBar: {
+        type: null,
+        msg: '',
+      },
     },
-  },
-})
+    form: {},
+    remoteData: {
+      user: null,
+      profileUser: null,
+      freshQuestion: null,
+      questions: {
+        data: [],
+        count: 0,
+      },
+    },
+  }
+}

@@ -24,7 +24,13 @@ jest.mock('react-redux', () => ({
 describe('RootPage component', () => {
   it('should shallow render', () => {
     const wrapper = shallow(
-      <RootPage.WrappedComponent currentPageKey={PageKey.RootPage} userData={dbUserMock} />
+      <RootPage.WrappedComponent
+        authToken="1234"
+        initialLoad={true}
+        setInitialLoad={jest.fn()}
+        currentPageKey={PageKey.RootPage}
+        userData={dbUserMock}
+      />
     )
     expect(wrapper).toMatchSnapshot()
   })

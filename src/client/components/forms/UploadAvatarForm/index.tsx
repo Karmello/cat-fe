@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { ButtonGroup, Button } from '@material-ui/core'
 
@@ -6,7 +6,7 @@ import { FormLayout, UserAvatar } from 'client/components/index'
 import { uploadToBucket } from 'client/http/index'
 import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers/index'
 import { toggleLoading, toggleSnackBar } from 'client/store/actions/index'
-import { REQUEST_DELAY, AppSnackBarType } from 'utils/index'
+import { REQUEST_DELAY, AppSnackBarType, TStore } from 'utils/index'
 import useGlobalStyles from 'client/styles'
 
 import { CropperSection, ToolsSection } from './components/index'
@@ -17,10 +17,13 @@ import cropperDefaults from './defaults'
 const IMAGE_INPUT_ID = 'imageInput'
 
 type TProps = {
+  isAppLoading: boolean
   userId: string
 }
 
-const UploadAvatarForm = ({ userId }: TProps) => {
+let imageInputElem
+
+const UploadAvatarForm = ({ isAppLoading, userId }: TProps) => {
   //
   const globalClasses = useGlobalStyles()
   const [cropper, setCropper] = useState(cropperDefaults)
@@ -29,11 +32,14 @@ const UploadAvatarForm = ({ userId }: TProps) => {
   const [data, setData] = useState(null)
   const dispatch = useDispatch()
 
-  const onBrowseClick = () => document.getElementById(IMAGE_INPUT_ID).click()
+  useEffect(() => {
+    imageInputElem = document.getElementById(IMAGE_INPUT_ID) as HTMLInputElement
+  }, [])
+
+  const onBrowseClick = () => imageInputElem.click()
 
   const onChoose = e => {
-    const filepath = (document.getElementById(IMAGE_INPUT_ID) as HTMLInputElement).value
-    if (!/(\.jpg|\.jpeg|\.png)$/i.exec(filepath)) {
+    if (!/(\.jpg|\.jpeg|\.png)$/i.exec(imageInputElem.value)) {
       dispatch(toggleSnackBar(AppSnackBarType.Warning, dict.msgs.warning))
       return
     }
@@ -66,10 +72,12 @@ const UploadAvatarForm = ({ userId }: TProps) => {
               setCropper(cropperDefaults)
               dispatch(toggleLoading(false))
               dispatch(toggleSnackBar(AppSnackBarType.Success, dict.msgs.success))
+              imageInputElem.value = ''
             })
             .catch(() => {
               dispatch(toggleLoading(false))
               dispatch(toggleSnackBar(AppSnackBarType.Error, dict.msgs.error))
+              imageInputElem.value = ''
             })
         })
       }, REQUEST_DELAY)
@@ -88,12 +96,14 @@ const UploadAvatarForm = ({ userId }: TProps) => {
             onChange={onChoose}
           />
           <ToolsSection cropper={cropper} setCropper={setCropper} />
-          <CropperSection
-            cropper={cropper}
-            setCropper={setCropper}
-            setCroppedAreaPixels={setCroppedAreaPixels}
-            isLoading={isLoading}
-          />
+          <div style={{ visibility: isAppLoading ? 'hidden' : 'visible' }}>
+            <CropperSection
+              cropper={cropper}
+              setCropper={setCropper}
+              setCroppedAreaPixels={setCroppedAreaPixels}
+              isLoading={isLoading}
+            />
+          </div>
         </div>
         <div>
           <div className={globalClasses.rightAligned}>
@@ -108,4 +118,6 @@ const UploadAvatarForm = ({ userId }: TProps) => {
   )
 }
 
-export default connect()(UploadAvatarForm)
+export default connect((store: TStore) => ({
+  isAppLoading: store.app.isLoading,
+}))(UploadAvatarForm)

@@ -3,16 +3,15 @@ import { connect, useDispatch } from 'react-redux'
 import { useLocation, useHistory } from 'react-router-dom'
 
 import { IUser } from 'shared/utils/index'
-import { getPageByPath, getPageByKey, getAuthToken, removeAuthToken } from 'client/helpers/index'
+import { getPageByPath, getPageByKey, removeAuthToken } from 'client/helpers/index'
 import { switchPage, toggleLoading } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/index'
-import { AppLoader } from 'client/components/index'
 import { PageKey, TStore, TPage, REQUEST_DELAY } from 'utils/index'
 
-let initialLoad = true
-
 type TProps = {
-  authToken?: string
+  authToken: string
+  initialLoad: boolean
+  setInitialLoad: (initialLoad: boolean) => void
 }
 
 type TStateProps = {
@@ -20,7 +19,13 @@ type TStateProps = {
   userData: IUser
 }
 
-const RootPage = ({ currentPageKey, userData }: TProps & TStateProps) => {
+const RootPage = ({
+  authToken,
+  initialLoad,
+  setInitialLoad,
+  currentPageKey,
+  userData,
+}: TProps & TStateProps) => {
   //
   const { pathname } = useLocation()
   const { push } = useHistory()
@@ -31,12 +36,9 @@ const RootPage = ({ currentPageKey, userData }: TProps & TStateProps) => {
     if (page.key !== currentPageKey) dispatch(switchPage(page.key))
   }
 
-  const authToken = getAuthToken()
-
   useEffect(() => {
     if (initialLoad) {
       if (!authToken) {
-        dispatch(toggleLoading(true))
         setTimeout(() => {
           navigateTo(getPageByKey(PageKey.AuthPage))
           dispatch(toggleLoading(false))
@@ -71,24 +73,18 @@ const RootPage = ({ currentPageKey, userData }: TProps & TStateProps) => {
     }
   })
 
-  if (!userData && authToken) {
-    return <AppLoader />
-  } else if (currentPageKey === PageKey.RootPage) {
-    return null
-  } else {
-    const page = getPageByKey(currentPageKey)
-    const CurrentPage = page.component
-    if (initialLoad && page.disableInitialLoadEnter) {
-      return null
-    } else {
-      initialLoad = false
-      return (
-        <div style={{ marginTop: '25px' }}>
-          <CurrentPage />
-        </div>
-      )
-    }
-  }
+  if (currentPageKey === PageKey.RootPage) return null
+
+  const page = getPageByKey(currentPageKey)
+  if (initialLoad && page.disableInitialLoadEnter) return null
+
+  setInitialLoad(false)
+
+  return (
+    <div style={{ marginTop: '25px' }}>
+      <page.component />
+    </div>
+  )
 }
 
 export default connect<any, any, any>((store: TStore) => ({

@@ -25,7 +25,8 @@ import TProps from './TProps'
 
 const App = ({ theme, showNoAccessModal, userData }: TProps) => {
   //
-  const [showAppDrawer, toggleAppDrawer] = useState(true)
+  const [initialLoad, setInitialLoad] = useState<boolean>(true)
+  const [showAppDrawer, toggleAppDrawer] = useState<boolean>(true)
   const dispatch = useDispatch()
   const { push } = useHistory()
   const classes = useStyles()
@@ -51,35 +52,31 @@ const App = ({ theme, showNoAccessModal, userData }: TProps) => {
 
   if (process.env.NODE_ENV === Env.Test) return null
 
-  if (authToken && !userData) {
-    return (
-      <div id="App">
-        <RootPage />
-      </div>
-    )
-  }
-
   return (
     <div id="App" className={classes.root}>
       <MuiPickersUtilsProvider utils={MomentUtils}>
         <ThemeProvider theme={theme}>
           <CssBaseline />
           <AppLoader />
-          <AppSnackBar />
-          <NoAccessModal isOpen={showNoAccessModal} doClose={handleNoAccessModalClose} />
-          <QuestionModal />
-          <AppBar
-            userData={userData}
-            loggedIn={Boolean(userData)}
-            showAppDrawer={showAppDrawer}
-            handleAppDrawerOpen={handleAppDrawerOpen}
-            handleLogout={handleLogout}
-          />
-          <AppDrawer
-            theme={theme}
-            showAppDrawer={showAppDrawer}
-            handleAppDrawerClose={handleAppDrawerClose}
-          />
+          {!initialLoad && (
+            <>
+              <AppSnackBar />
+              <NoAccessModal isOpen={showNoAccessModal} doClose={handleNoAccessModalClose} />
+              <QuestionModal />
+              <AppBar
+                userData={userData}
+                loggedIn={Boolean(userData)}
+                showAppDrawer={showAppDrawer}
+                handleAppDrawerOpen={handleAppDrawerOpen}
+                handleLogout={handleLogout}
+              />
+              <AppDrawer
+                theme={theme}
+                showAppDrawer={showAppDrawer}
+                handleAppDrawerClose={handleAppDrawerClose}
+              />
+            </>
+          )}
           <main
             className={clsx(classes.content, {
               [classes.contentShift]: showAppDrawer,
@@ -87,7 +84,11 @@ const App = ({ theme, showNoAccessModal, userData }: TProps) => {
           >
             <div className={classes.drawerHeader} />
             <Container>
-              <RootPage authToken={authToken} />
+              <RootPage
+                authToken={authToken}
+                initialLoad={initialLoad}
+                setInitialLoad={setInitialLoad}
+              />
             </Container>
           </main>
         </ThemeProvider>

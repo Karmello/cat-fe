@@ -1,6 +1,7 @@
 import React from 'react'
 import { shallow } from 'enzyme'
 
+import { dbUserMock } from 'mocks/index'
 import HomePage from './index'
 
 jest.mock('react-router-dom', () => ({
@@ -12,7 +13,7 @@ jest.mock('react-router-dom', () => ({
 
 describe('HomePage component', () => {
   it('should shallow render', () => {
-    const wrapper = shallow(<HomePage.WrappedComponent userData={[]} />)
+    const wrapper = shallow(<HomePage.WrappedComponent user={dbUserMock} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

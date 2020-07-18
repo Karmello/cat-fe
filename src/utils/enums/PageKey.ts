@@ -6,6 +6,7 @@ enum PageKey {
   SettingsPage = 'SETTINGS_PAGE',
   CreateQuestionPage = 'CREATE_QUESTION_PAGE',
   BrowseQuestionsPage = 'BROWSE_QUESTIONS_PAGE',
+  SearchQuestionsPage = 'SEARCH_QUESTIONS_PAGE',
   ErrorPage = 'ERROR_PAGE',
 }
 

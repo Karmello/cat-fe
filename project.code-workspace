@@ -17,6 +17,14 @@
       "path": "config"
     },
     {
+      "name": "scripts",
+      "path": "scripts"
+    },
+    {
+      "name": "public",
+      "path": "public"
+    },
+    {
       "name": "src",
       "path": "src"
     },
@@ -59,6 +67,13 @@
     {
       "name": "components",
       "path": "src\\client\\components"
+    },
+    {
+      "name": "pages",
+      "path": "src\\client\\components\\pages"
     }
-  ]
+  ],
+  "settings": {
+    "editor.fontFamily": "Monaco"
+  }
 }
