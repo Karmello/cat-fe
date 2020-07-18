@@ -19,7 +19,7 @@ const Spinner = ({ visible }: TProps) => {
       transitionDuration={BACKDROP_TRANSITION_DURATION}
       invisible
     >
-      <CircularProgress color="inherit" />
+      <CircularProgress color="primary" />
     </Backdrop>
   )
 }
