@@ -1,7 +1,5 @@
-import React from 'react'
-
 const SearchPage = () => {
-  return <>Search page</>
+  return null
 }
 
 export default SearchPage

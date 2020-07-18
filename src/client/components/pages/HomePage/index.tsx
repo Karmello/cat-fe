@@ -7,7 +7,7 @@ import { getPageByKey } from 'client/helpers/index'
 import { PageKey, TStore } from 'utils/index'
 import dict from './dictionary'
 
-const HomePage = ({ userData }) => {
+const HomePage = ({ user }) => {
   //
   const { push } = useHistory()
 
@@ -15,8 +15,11 @@ const HomePage = ({ userData }) => {
 
   return (
     <>
-      <Typography>{dict.description}</Typography>
-      {!userData && (
+      <Box mb={1}>
+        <Typography variant="h4">{dict.getHeading(user)}</Typography>
+      </Box>
+      <Typography variant="body1">Welcome to the ASK THE WORLD app.</Typography>
+      {!user && (
         <Box mt={5}>
           <ButtonGroup variant="contained" color="secondary">
             <Button onClick={goToAuthPage}>{dict.authButton}</Button>
@@ -28,5 +31,5 @@ const HomePage = ({ userData }) => {
 }
 
 export default connect((store: TStore) => ({
-  userData: store.remoteData.user,
+  user: store.remoteData.user,
 }))(HomePage)

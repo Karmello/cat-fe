@@ -1,4 +1,6 @@
+import { IUser } from 'shared/utils/index'
+
 export default {
-  description: 'Ask the World app is ...',
   authButton: 'Login / Register',
+  getHeading: (user: IUser) => `Hi${user ? ' ' + user.username : ''} !`,
 }
