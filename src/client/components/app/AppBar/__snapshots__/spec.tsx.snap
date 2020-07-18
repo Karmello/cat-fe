@@ -59,6 +59,7 @@ exports[`AppBar component should shallow render 1`] = `
           "dateOfBirth": "1984-09-24",
           "email": "nogakamil@gmail.com",
           "password": "thisismysuperstrongpassword",
+          "timestamp": 1566462725620,
           "username": "Karmello",
         }
       }

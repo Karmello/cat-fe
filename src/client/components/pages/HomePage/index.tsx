@@ -16,7 +16,7 @@ const HomePage = ({ user }) => {
   return (
     <>
       <Box mb={1}>
-        <Typography variant="h4">{dict.getHeading(user)}</Typography>
+        <Typography variant="h5">{dict.getHeading(user)}</Typography>
       </Box>
       <Typography variant="body1">Welcome to the ASK THE WORLD app.</Typography>
       {!user && (

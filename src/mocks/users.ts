@@ -13,4 +13,5 @@ export const dbUserMock = {
   password: 'thisismysuperstrongpassword',
   dateOfBirth: '1984-09-24',
   country: 'PL',
+  timestamp: 1566462725620,
 }

@@ -6,7 +6,7 @@ exports[`HomePage component should shallow render 1`] = `
     mb={1}
   >
     <WithStyles(ForwardRef(Typography))
-      variant="h4"
+      variant="h5"
     >
       Hi !
     </WithStyles(ForwardRef(Typography))>
