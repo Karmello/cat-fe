@@ -48,9 +48,7 @@ export default store => {
     return new Promise((resolve, reject) => {
       axios
         .get(PUBLIC_URL)
-        .then(res => {
-          resolve(getFinalString(store, res.data))
-        })
+        .then(res => resolve(getFinalString(store, res.data)))
         .catch(reject)
     })
   } else {

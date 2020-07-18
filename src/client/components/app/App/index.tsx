@@ -51,7 +51,7 @@ const App = ({ theme, showNoAccessModal, userData }: TProps) => {
 
   if (process.env.NODE_ENV === Env.Test) return null
 
-  if (authToken && !userData) {
+  if (!userData) {
     return (
       <div id="App">
         <RootPage />

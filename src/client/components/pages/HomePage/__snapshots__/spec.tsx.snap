@@ -8,7 +8,9 @@ exports[`HomePage component should shallow render 1`] = `
     <WithStyles(ForwardRef(Typography))
       variant="h5"
     >
-      Hi Karmello !
+      Hi
+       Karmello
+       !
     </WithStyles(ForwardRef(Typography))>
   </Styled(MuiBox)>
   <WithStyles(ForwardRef(Typography))
