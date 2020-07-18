@@ -8,7 +8,7 @@ exports[`HomePage component should shallow render 1`] = `
     <WithStyles(ForwardRef(Typography))
       variant="h5"
     >
-      Hi !
+      Hi Karmello !
     </WithStyles(ForwardRef(Typography))>
   </Styled(MuiBox)>
   <WithStyles(ForwardRef(Typography))
@@ -16,19 +16,5 @@ exports[`HomePage component should shallow render 1`] = `
   >
     Welcome to the ASK THE WORLD app.
   </WithStyles(ForwardRef(Typography))>
-  <Styled(MuiBox)
-    mt={5}
-  >
-    <WithStyles(ForwardRef(ButtonGroup))
-      color="secondary"
-      variant="contained"
-    >
-      <WithStyles(ForwardRef(Button))
-        onClick={[Function]}
-      >
-        Login / Register
-      </WithStyles(ForwardRef(Button))>
-    </WithStyles(ForwardRef(ButtonGroup))>
-  </Styled(MuiBox)>
 </Fragment>
 `;
