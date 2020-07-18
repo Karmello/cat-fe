@@ -72,5 +72,8 @@
       "name": "pages",
       "path": "src\\client\\components\\pages"
     }
-  ]
+  ],
+  "settings": {
+    "editor.fontFamily": "Monaco"
+  }
 }

@@ -1,16 +1,19 @@
 {
+  "ts-node": {
+    "transpileOnly": true
+  },
   "compilerOptions": {
     "baseUrl": ".",
     "outDir": "dist",
     "module": "commonjs",
+    "moduleResolution": "node",
     "target": "es5",
     "esModuleInterop": true,
-    "moduleResolution": "node",
     "lib": ["dom", "esnext", "es6"],
     "sourceMap": true,
+    "jsx": "react",
     "allowJs": true,
     "allowSyntheticDefaultImports": true,
-    "jsx": "react",
     "forceConsistentCasingInFileNames": true,
     "noImplicitReturns": false,
     "noImplicitThis": false,
@@ -27,5 +30,5 @@
     }
   },
   "include": ["src/**/*"],
-  "exclude": ["src/**/*.spec.{ts,tsx}", "node_modules", "build", "coverage", "env"]
+  "exclude": ["src/assets/**/*", "src/**/*spec.{ts,tsx}"]
 }

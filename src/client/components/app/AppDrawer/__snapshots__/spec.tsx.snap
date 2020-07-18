@@ -53,10 +53,22 @@ exports[`AppDrawer component should shallow render 1`] = `
       selected={false}
     >
       <WithStyles(ForwardRef(ListItemIcon))>
-        <SearchIcon />
+        <ViewListIcon />
       </WithStyles(ForwardRef(ListItemIcon))>
       <WithStyles(ForwardRef(ListItemText))
         primary="Browse"
+      />
+    </WithStyles(ForwardRef(ListItem))>
+    <WithStyles(ForwardRef(ListItem))
+      button={true}
+      onClick={[Function]}
+      selected={false}
+    >
+      <WithStyles(ForwardRef(ListItemIcon))>
+        <SearchIcon />
+      </WithStyles(ForwardRef(ListItemIcon))>
+      <WithStyles(ForwardRef(ListItemText))
+        primary="Search"
       />
     </WithStyles(ForwardRef(ListItem))>
   </WithStyles(ForwardRef(List))>

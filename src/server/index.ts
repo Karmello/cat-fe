@@ -7,10 +7,12 @@ require('../../config/env')
 
 const { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_URL } = process.env
 const PORT = REACT_APP_ENV && REACT_APP_ENV !== Env.Local ? process.env.PORT : 8000
+
 const app = express()
 
 app.get('/', RootController)
 app.use(express.static('build/client'))
+
 app.get('*', RootController)
 
 if (NODE_ENV !== 'test') {
