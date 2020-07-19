@@ -56,15 +56,17 @@ const BrowseQuestionsPage = ({ remoteData, isLoading, appModalQuestionId }: TPro
   const onItemClick = (index: number, _id: string) => dispatch(setAppModalQuestionId(_id))
 
   return (
-    <PageTabs
-      tabs={Boolean(remoteData.user) ? values(dict.tabs) : values(dict.tabs).splice(0, 2)}
-      numOfPages={numOfPages}
-      showContent={Boolean(!isLoading || appModalQuestionId)}
-      onTabChangeCb={onTabChange}
-      onPageChangeCb={onPageChange}
-    >
-      <QuestionList remoteData={remoteData} onItemClick={onItemClick} />
-    </PageTabs>
+    <div style={{ maxWidth: '700px' }}>
+      <PageTabs
+        tabs={Boolean(remoteData.user) ? values(dict.tabs) : values(dict.tabs).splice(0, 2)}
+        numOfPages={numOfPages}
+        showContent={Boolean(!isLoading || appModalQuestionId)}
+        onTabChangeCb={onTabChange}
+        onPageChangeCb={onPageChange}
+      >
+        <QuestionList remoteData={remoteData} onItemClick={onItemClick} />
+      </PageTabs>
+    </div>
   )
 }
 
