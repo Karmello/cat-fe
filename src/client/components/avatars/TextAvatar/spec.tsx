@@ -1,12 +1,12 @@
 import React from 'react'
 import { shallow } from 'enzyme'
 
-import QuestionAvatar from './index'
+import TextAvatar from './index'
 
-describe('QuestionAvatar component', () => {
+describe('TextAvatar component', () => {
   //
   it('should shallow render', () => {
-    const wrapper = shallow(<QuestionAvatar no={100} />)
+    const wrapper = shallow(<TextAvatar text="A" bgColor="LIGHT_GREEN" />)
     expect(wrapper).toMatchSnapshot()
   })
 })

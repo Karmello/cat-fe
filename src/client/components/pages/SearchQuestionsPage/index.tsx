@@ -1,5 +1,8 @@
+import React from 'react'
+import { SearchQuestionsForm } from 'client/components/index'
+
 const SearchPage = () => {
-  return null
+  return <SearchQuestionsForm />
 }
 
 export default SearchPage

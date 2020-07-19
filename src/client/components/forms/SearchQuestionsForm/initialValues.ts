@@ -1,3 +1,3 @@
 export default {
-  label: 'Q',
+  keywords: '',
 }

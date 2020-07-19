@@ -4,6 +4,7 @@ enum FormName {
   NewQuestionForm = 'new-question-form',
   PersonalDetailsForm = 'personal-details-form',
   SaveUserForm = 'save-user-form',
+  SearchQuestionsForm = 'search-questions-form',
   UpdatePasswordForm = 'update-password-form',
 }
 

@@ -3,7 +3,7 @@ import { ButtonGroup, Button, LinearProgress, Box } from '@material-ui/core'
 
 import { IQuestion } from 'shared/utils/index'
 import { TExistingQuestionFormValues, TFormProps } from 'utils/index'
-import { FormLayout, QuestionAvatar, TextInput } from 'client/components/index'
+import { FormLayout, TextAvatar, TextInput } from 'client/components/index'
 import { SelectableAnswers, MaxSelectableInfo } from './../../components/index'
 import dict from '../../dictionary'
 import useGlobalStyles from 'client/styles'
@@ -31,7 +31,7 @@ const AnswerQuestionView = ({
     <>
       {isLoading && <LinearProgress />}
       <FormLayout
-        AvatarComponent={<QuestionAvatar />}
+        AvatarComponent={<TextAvatar text="Q" bgColor="LIGHT_GREEN" />}
         title={dict.header.title.existing}
         subheader={dict.header.subheader.existing(inputData)}
         closeAppModal={closeAppModal}

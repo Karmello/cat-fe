@@ -69,6 +69,10 @@
       "path": "src\\client\\components"
     },
     {
+      "name": "forms",
+      "path": "src\\client\\components\\forms"
+    },
+    {
       "name": "pages",
       "path": "src\\client\\components\\pages"
     }

@@ -28,3 +28,7 @@ export type TExistingQuestionFormValues = {
   answers: { selected: boolean }[]
   answer: string
 }
+
+export type TSearchQuestionsFormValues = {
+  keywords: string
+}
