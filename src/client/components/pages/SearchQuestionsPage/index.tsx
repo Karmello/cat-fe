@@ -1,8 +1,28 @@
 import React from 'react'
-import { SearchQuestionsForm } from 'client/components/index'
+import { connect, useDispatch } from 'react-redux'
 
-const SearchPage = () => {
-  return <SearchQuestionsForm />
+import { SearchQuestionsForm, QuestionList } from 'client/components/index'
+import { setAppModalQuestionId } from 'client/store/actions'
+import { TStore, TRemoteData } from 'utils/index'
+
+type TProps = {
+  remoteData: TRemoteData
 }
 
-export default SearchPage
+const SearchQuestionsPage = ({ remoteData }: TProps) => {
+  //
+  const dispatch = useDispatch()
+
+  const onItemClick = (index: number, _id: string) => dispatch(setAppModalQuestionId(_id))
+
+  return (
+    <>
+      <SearchQuestionsForm />
+      <QuestionList remoteData={remoteData} onItemClick={onItemClick} />
+    </>
+  )
+}
+
+export default connect((store: TStore) => ({
+  remoteData: store.remoteData,
+}))(SearchQuestionsPage)

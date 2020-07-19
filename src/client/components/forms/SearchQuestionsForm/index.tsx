@@ -4,6 +4,7 @@ import { ButtonGroup, Button, Paper } from '@material-ui/core'
 
 import { FormName, TSearchQuestionsFormValues, TFormProps } from 'utils/index'
 import { FormLayout, TextInput, TextAvatar } from 'client/components'
+import { searchQuestionsRequest } from 'client/http/index'
 import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
 import dict from './dictionary'
@@ -23,7 +24,13 @@ const SearchQuestionsForm = ({
   const globalClasses = useGlobalStyles()
 
   const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) =>
-    onSyncValidationSuccess(stopSubmit)
+    searchQuestionsRequest(1).then(
+      res => console.log(res),
+      err => {
+        console.log(err)
+        onSyncValidationSuccess(stopSubmit)
+      }
+    )
   )
 
   return (
