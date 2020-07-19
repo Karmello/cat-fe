@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`QuestionAvatar component should shallow render 1`] = `
+exports[`TextAvatar component should shallow render 1`] = `
 <WithStyles(ForwardRef(Avatar))
   style={
     Object {
@@ -11,8 +11,7 @@ exports[`QuestionAvatar component should shallow render 1`] = `
   }
 >
   <b>
-    Q
-    100
+    A
   </b>
 </WithStyles(ForwardRef(Avatar))>
 `;

@@ -41,18 +41,6 @@ exports[`AppDrawer component should shallow render 1`] = `
       selected={false}
     >
       <WithStyles(ForwardRef(ListItemIcon))>
-        <AddBoxIcon />
-      </WithStyles(ForwardRef(ListItemIcon))>
-      <WithStyles(ForwardRef(ListItemText))
-        primary="Create"
-      />
-    </WithStyles(ForwardRef(ListItem))>
-    <WithStyles(ForwardRef(ListItem))
-      button={true}
-      onClick={[Function]}
-      selected={false}
-    >
-      <WithStyles(ForwardRef(ListItemIcon))>
         <ViewListIcon />
       </WithStyles(ForwardRef(ListItemIcon))>
       <WithStyles(ForwardRef(ListItemText))
@@ -69,6 +57,18 @@ exports[`AppDrawer component should shallow render 1`] = `
       </WithStyles(ForwardRef(ListItemIcon))>
       <WithStyles(ForwardRef(ListItemText))
         primary="Search"
+      />
+    </WithStyles(ForwardRef(ListItem))>
+    <WithStyles(ForwardRef(ListItem))
+      button={true}
+      onClick={[Function]}
+      selected={false}
+    >
+      <WithStyles(ForwardRef(ListItemIcon))>
+        <AddBoxIcon />
+      </WithStyles(ForwardRef(ListItemIcon))>
+      <WithStyles(ForwardRef(ListItemText))
+        primary="Create"
       />
     </WithStyles(ForwardRef(ListItem))>
   </WithStyles(ForwardRef(List))>

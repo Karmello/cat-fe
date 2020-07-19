@@ -1,4 +1,4 @@
-import React, { useState, ReactNode } from 'react'
+import React, { useState } from 'react'
 import { Grid, Box } from '@material-ui/core'
 import { Pagination as MaterialPagination } from '@material-ui/lab'
 
@@ -7,8 +7,8 @@ import { TABLE_PAGINATION_MIN_PAGES } from 'utils/index'
 
 type TProps = {
   numOfPages: number
-  children: ReactNode
-  onChange?: (pageNo: number) => Promise<any>
+  children: (pageNumber: number) => any
+  onChange?: (pageNumber: number) => Promise<any>
 }
 
 const Pagination = ({ numOfPages, children, onChange }: TProps) => {
@@ -16,9 +16,9 @@ const Pagination = ({ numOfPages, children, onChange }: TProps) => {
   const [pageNumber, setPageNumber] = useState(1)
   const globalClasses = useGlobalStyles()
 
-  const onPageChange = (pageNo: number) => {
-    setPageNumber(pageNo)
-    if (onChange) return new Promise(resolve => onChange(pageNo).then(resolve))
+  const onPageChange = (pageNumber: number) => {
+    setPageNumber(pageNumber)
+    if (onChange) return new Promise(resolve => onChange(pageNumber).then(resolve))
   }
 
   const renderPagination = () => (
@@ -41,7 +41,7 @@ const Pagination = ({ numOfPages, children, onChange }: TProps) => {
           <Grid item>{renderPagination()}</Grid>
         </Box>
       )}
-      <Grid item>{children}</Grid>
+      <Grid item>{children(pageNumber)}</Grid>
       {showNavigation && (
         <Box mt={2}>
           <Grid item>{renderPagination()}</Grid>

@@ -44,31 +44,37 @@ const SettingsPage = ({ form, remoteData, isLoading }) => {
 
   return (
     <Tabs tabs={values(dict.tabs)}>
-      {() => (
+      {(tabNum: number) => (
         <>
-          <div style={{ width: '450px', maxWidth: '100%' }}>
-            <Paper>
-              <SaveUserForm
-                initialValues={remoteData.user}
-                onSyncValidationSuccess={onUpdatePersonalDetails}
-                isLoading={isLoading}
-              />
-            </Paper>
-          </div>
-          <div style={{ width: '450px', maxWidth: '100%' }}>
-            <Paper>
-              <UpdatePasswordForm
-                onSyncValidationSuccess={onUpdatePassword}
-                isLoading={isLoading}
-              />
-            </Paper>
-          </div>
-          <div style={{ width: '900px', maxWidth: '100%' }}>
-            <Paper>
-              <UploadAvatarForm userId={remoteData.user._id} />
-            </Paper>
-          </div>
-          <div></div>
+          {tabNum === 1 && (
+            <div style={{ width: '450px', maxWidth: '100%' }}>
+              <Paper>
+                <SaveUserForm
+                  initialValues={remoteData.user}
+                  onSyncValidationSuccess={onUpdatePersonalDetails}
+                  isLoading={isLoading}
+                />
+              </Paper>
+            </div>
+          )}
+          {tabNum === 2 && (
+            <div style={{ width: '450px', maxWidth: '100%' }}>
+              <Paper>
+                <UpdatePasswordForm
+                  onSyncValidationSuccess={onUpdatePassword}
+                  isLoading={isLoading}
+                />
+              </Paper>
+            </div>
+          )}
+          {tabNum === 3 && (
+            <div style={{ width: '900px', maxWidth: '100%' }}>
+              <Paper>
+                <UploadAvatarForm userId={remoteData.user._id} />
+              </Paper>
+            </div>
+          )}
+          {tabNum === 4 && <div></div>}
         </>
       )}
     </Tabs>

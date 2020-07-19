@@ -54,7 +54,7 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
             numOfPages={Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)}
             onChange={onPageChange(currentTabNum)}
           >
-            <QuestionList remoteData={remoteData} onItemClick={onItemClick} />
+            {() => <QuestionList remoteData={remoteData} onItemClick={onItemClick} />}
           </Pagination>
         )}
       </Tabs>

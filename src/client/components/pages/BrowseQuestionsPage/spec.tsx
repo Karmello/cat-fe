@@ -19,8 +19,6 @@ describe('BrowseQuestionsPage component', () => {
             data: [dbQuestionMock],
           },
         }}
-        isLoading={false}
-        appModalQuestionId="1234"
       />
     )
     expect(wrapper).toMatchSnapshot()

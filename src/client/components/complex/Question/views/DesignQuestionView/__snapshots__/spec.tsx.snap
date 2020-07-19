@@ -10,7 +10,12 @@ exports[`DesignQuestionView should shallow render 1`] = `
   }
 >
   <FormLayout
-    AvatarComponent={<QuestionAvatar />}
+    AvatarComponent={
+      <TextAvatar
+        bgColor="LIGHT_GREEN"
+        text="C"
+      />
+    }
     stretch={true}
     subheader="You can add up to 10 answers."
     title="Create new question"
