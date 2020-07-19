@@ -9,16 +9,14 @@ import {
   readOwnAnsweredQuestionsRequest,
 } from 'client/http'
 
-import { toggleLoading, resetQuestionsData, setAppModalQuestionId } from 'client/store/actions'
-import { TStore, TRemoteData } from 'utils/index'
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
-import { PageTabs, QuestionList } from 'client/components/index'
+import { TStore, TRemoteData } from 'utils/index'
+import { toggleLoading, resetQuestionsData, setAppModalQuestionId } from 'client/store/actions'
+import { Tabs, Pagination, QuestionList } from 'client/components/index'
 import dict from './dictionary'
 
 type TProps = {
   remoteData: TRemoteData
-  isLoading: boolean
-  appModalQuestionId: string
 }
 
 const requestMethods = [
@@ -28,50 +26,42 @@ const requestMethods = [
   readOwnAnsweredQuestionsRequest,
 ]
 
-let numOfPages = 0
-
-const onRequestDone = (res, dispatch) => {
-  numOfPages = Math.ceil(res.data.count / READ_QUESTIONS_MAX)
-  dispatch(toggleLoading(false))
-}
-
-const BrowseQuestionsPage = ({ remoteData, isLoading, appModalQuestionId }: TProps) => {
+const BrowseQuestionsPage = ({ remoteData }: TProps) => {
   //
   const dispatch = useDispatch()
 
   useEffect(() => {
     dispatch(resetQuestionsData())
-    requestMethods[0](1).then(res => onRequestDone(res, dispatch))
+    requestMethods[0](1).then(res => dispatch(toggleLoading(false)))
     return () => dispatch(resetQuestionsData())
   }, [dispatch])
 
-  const onTabChange = (event: ChangeEvent<{}>, tabIndex: number) => {
-    requestMethods[tabIndex](1).then(res => onRequestDone(res, dispatch))
-  }
+  const onTabChange = (event: ChangeEvent<{}>, tabIndex: number): Promise<any> =>
+    requestMethods[tabIndex](1).then(res => dispatch(toggleLoading(false)))
 
-  const onPageChange = (pageNo: number, currentTabNum: number) => {
-    requestMethods[currentTabNum - 1](pageNo).then(res => onRequestDone(res, dispatch))
-  }
+  const onPageChange = (tabNumber: number) => (pageNo: number): Promise<any> =>
+    requestMethods[tabNumber - 1](pageNo).then(res => dispatch(toggleLoading(false)))
 
   const onItemClick = (index: number, _id: string) => dispatch(setAppModalQuestionId(_id))
 
+  const tabs = Boolean(remoteData.user) ? values(dict.tabs) : values(dict.tabs).splice(0, 2)
+
   return (
     <div style={{ maxWidth: '700px' }}>
-      <PageTabs
-        tabs={Boolean(remoteData.user) ? values(dict.tabs) : values(dict.tabs).splice(0, 2)}
-        numOfPages={numOfPages}
-        showContent={Boolean(!isLoading || appModalQuestionId)}
-        onTabChangeCb={onTabChange}
-        onPageChangeCb={onPageChange}
-      >
-        <QuestionList remoteData={remoteData} onItemClick={onItemClick} />
-      </PageTabs>
+      <Tabs tabs={tabs} onChange={onTabChange}>
+        {currentTabNum => (
+          <Pagination
+            numOfPages={Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)}
+            onChange={onPageChange(currentTabNum)}
+          >
+            <QuestionList remoteData={remoteData} onItemClick={onItemClick} />
+          </Pagination>
+        )}
+      </Tabs>
     </div>
   )
 }
 
 export default connect((store: TStore) => ({
   remoteData: store.remoteData,
-  isLoading: store.app.isLoading,
-  appModalQuestionId: store.app.appModalQuestionId,
 }))(BrowseQuestionsPage)

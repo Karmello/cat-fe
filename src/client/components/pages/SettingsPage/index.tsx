@@ -5,13 +5,7 @@ import values from 'lodash/values'
 import { AxiosResponse, AxiosError } from 'axios'
 import { Paper } from '@material-ui/core'
 
-import {
-  PageTabs,
-  SaveUserForm,
-  UpdatePasswordForm,
-  UploadAvatarForm,
-} from 'client/components/index'
-
+import { Tabs, SaveUserForm, UpdatePasswordForm, UploadAvatarForm } from 'client/components/index'
 import { toggleLoading, toggleSnackBar } from 'client/store/actions'
 import { saveUserRequest, updatePasswordRequest } from 'client/http/index'
 import { TStore, FormName, AppSnackBarType } from 'utils/index'
@@ -49,28 +43,35 @@ const SettingsPage = ({ form, remoteData, isLoading }) => {
   }
 
   return (
-    <PageTabs tabs={values(dict.tabs)} numOfPages={0} showContent={true}>
-      <div style={{ width: '450px', maxWidth: '100%' }}>
-        <Paper>
-          <SaveUserForm
-            initialValues={remoteData.user}
-            onSyncValidationSuccess={onUpdatePersonalDetails}
-            isLoading={isLoading}
-          />
-        </Paper>
-      </div>
-      <div style={{ width: '450px', maxWidth: '100%' }}>
-        <Paper>
-          <UpdatePasswordForm onSyncValidationSuccess={onUpdatePassword} isLoading={isLoading} />
-        </Paper>
-      </div>
-      <div style={{ width: '900px', maxWidth: '100%' }}>
-        <Paper>
-          <UploadAvatarForm userId={remoteData.user._id} />
-        </Paper>
-      </div>
-      <div></div>
-    </PageTabs>
+    <Tabs tabs={values(dict.tabs)}>
+      {() => (
+        <>
+          <div style={{ width: '450px', maxWidth: '100%' }}>
+            <Paper>
+              <SaveUserForm
+                initialValues={remoteData.user}
+                onSyncValidationSuccess={onUpdatePersonalDetails}
+                isLoading={isLoading}
+              />
+            </Paper>
+          </div>
+          <div style={{ width: '450px', maxWidth: '100%' }}>
+            <Paper>
+              <UpdatePasswordForm
+                onSyncValidationSuccess={onUpdatePassword}
+                isLoading={isLoading}
+              />
+            </Paper>
+          </div>
+          <div style={{ width: '900px', maxWidth: '100%' }}>
+            <Paper>
+              <UploadAvatarForm userId={remoteData.user._id} />
+            </Paper>
+          </div>
+          <div></div>
+        </>
+      )}
+    </Tabs>
   )
 }
 

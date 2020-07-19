@@ -1,12 +1,25 @@
-import React from 'react'
-import { withStyles, Theme, createStyles } from '@material-ui/core/styles'
-import Tab from '@material-ui/core/Tab'
+import { makeStyles, withStyles, createStyles, Theme } from '@material-ui/core/styles'
 
-interface StyledTabProps {
-  label: string
-}
+export const useRootStyles = makeStyles((theme: Theme) => ({
+  root: {
+    flexGrow: 1,
+  },
+  padding: {
+    padding: theme.spacing(3),
+  },
+}))
 
-const AntTab = withStyles((theme: Theme) =>
+export const withTabsStyles = withStyles({
+  root: {
+    borderBottom: '1px solid #e8e8e8',
+    marginBottom: '15px',
+  },
+  indicator: {
+    backgroundColor: '#1890ff',
+  },
+})
+
+export const withTabStyles = withStyles((theme: Theme) =>
   createStyles({
     root: {
       textTransform: 'none',
@@ -39,6 +52,4 @@ const AntTab = withStyles((theme: Theme) =>
     },
     selected: {},
   })
-)((props: StyledTabProps) => <Tab disableRipple {...props} />)
-
-export default AntTab
+)
