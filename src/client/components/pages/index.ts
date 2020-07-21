@@ -5,7 +5,6 @@ import ProfilePage from './ProfilePage/index'
 import SettingsPage from './SettingsPage/index'
 import CreateQuestionPage from './CreateQuestionPage/index'
 import BrowseQuestionsPage from './BrowseQuestionsPage/index'
-import SearchQuestionsPage from './SearchQuestionsPage/index'
 import ErrorPage from './ErrorPage/index'
 
 import { PageKey } from 'utils/index'
@@ -45,11 +44,6 @@ const config = {
     key: PageKey.BrowseQuestionsPage,
     path: '/browse',
     component: BrowseQuestionsPage,
-  },
-  [PageKey.SearchQuestionsPage]: {
-    key: PageKey.SearchQuestionsPage,
-    path: '/search',
-    component: SearchQuestionsPage,
   },
   [PageKey.ErrorPage]: {
     key: PageKey.ErrorPage,

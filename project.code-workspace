@@ -61,6 +61,10 @@
       "path": "src\\client\\http"
     },
     {
+      "name": "api",
+      "path": "src\\client\\http\\api"
+    },
+    {
       "name": "store",
       "path": "src\\client\\store"
     },

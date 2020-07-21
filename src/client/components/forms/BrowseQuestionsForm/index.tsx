@@ -7,9 +7,9 @@ import {
   SEARCH_QUESTION_INPUT_MAX_LENGTH,
 } from 'shared/utils/index'
 
-import { FormName, TSearchQuestionsFormValues, TFormProps } from 'utils/index'
+import { FormName, TBrowseQuestionsFormValues, TFormProps } from 'utils/index'
 import { FormLayout, TextInput, TextAvatar } from 'client/components'
-import { searchQuestionsRequest } from 'client/http/index'
+import { readQuestionsRequest } from 'client/http/index'
 import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
 import dict from './dictionary'
@@ -20,7 +20,7 @@ type TProps = {
   onRequestDone: () => void
 }
 
-const SearchQuestionsForm = ({
+const BrowseQuestionsForm = ({
   onSyncValidationSuccess,
   isLoading,
   onRequestDone,
@@ -31,7 +31,7 @@ const SearchQuestionsForm = ({
   const globalClasses = useGlobalStyles()
 
   const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) =>
-    searchQuestionsRequest(1).then(
+    readQuestionsRequest(1).then(
       res => onRequestDone(),
       err => {
         onSyncValidationSuccess(stopSubmit)
@@ -73,8 +73,8 @@ const SearchQuestionsForm = ({
   )
 }
 
-export default reduxForm<TSearchQuestionsFormValues, any, any>({
+export default reduxForm<TBrowseQuestionsFormValues, any, any>({
   form: FormName.SaveUserForm,
   initialValues,
   touchOnBlur: false,
-})(SearchQuestionsForm)
+})(BrowseQuestionsForm)

@@ -43,41 +43,41 @@ const SettingsPage = ({ form, remoteData, isLoading }) => {
   }
 
   return (
-    <Tabs tabs={values(dict.tabs)}>
-      {(tabNum: number) => (
-        <>
-          {tabNum === 1 && (
-            <div style={{ width: '450px', maxWidth: '100%' }}>
-              <Paper>
-                <SaveUserForm
-                  initialValues={remoteData.user}
-                  onSyncValidationSuccess={onUpdatePersonalDetails}
-                  isLoading={isLoading}
-                />
-              </Paper>
+    <div style={{ width: '900px' }}>
+      <Tabs tabs={values(dict.tabs)}>
+        {(tabNum: number) => (
+          <>
+            <div style={{ display: tabNum === 1 ? 'initial' : 'none' }}>
+              <div style={{ width: '450px' }}>
+                <Paper>
+                  <SaveUserForm
+                    initialValues={remoteData.user}
+                    onSyncValidationSuccess={onUpdatePersonalDetails}
+                    isLoading={isLoading}
+                  />
+                </Paper>
+              </div>
             </div>
-          )}
-          {tabNum === 2 && (
-            <div style={{ width: '450px', maxWidth: '100%' }}>
-              <Paper>
-                <UpdatePasswordForm
-                  onSyncValidationSuccess={onUpdatePassword}
-                  isLoading={isLoading}
-                />
-              </Paper>
+            <div style={{ display: tabNum === 2 ? 'initial' : 'none' }}>
+              <div style={{ width: '450px' }}>
+                <Paper>
+                  <UpdatePasswordForm
+                    onSyncValidationSuccess={onUpdatePassword}
+                    isLoading={isLoading}
+                  />
+                </Paper>
+              </div>
             </div>
-          )}
-          {tabNum === 3 && (
-            <div style={{ width: '900px', maxWidth: '100%' }}>
+            <div style={{ display: tabNum === 3 ? 'initial' : 'none' }}>
               <Paper>
                 <UploadAvatarForm userId={remoteData.user._id} />
               </Paper>
             </div>
-          )}
-          {tabNum === 4 && <div></div>}
-        </>
-      )}
-    </Tabs>
+            <div style={{ display: tabNum === 4 ? 'initial' : 'none' }}></div>
+          </>
+        )}
+      </Tabs>
+    </div>
   )
 }
 

@@ -5,7 +5,7 @@ import { useRootStyles, withTabsStyles, withTabStyles } from './styles'
 
 type TProps = {
   tabs: string[]
-  children: (currentTabNum: number) => any
+  children: (currentTabNum: number, setCurrentTabNum: (currentTabNum: number) => void) => any
   onChange?: (event: ChangeEvent<{}>, tabIndex: number) => Promise<any>
 }
 
@@ -13,15 +13,13 @@ interface StyledTabProps {
   label: string
 }
 
+const StyledTabs = withTabsStyles(MaterialTabs)
+const StyledTab = withTabStyles((props: StyledTabProps) => <MaterialTab disableRipple {...props} />)
+
 const Tabs = ({ tabs, children, onChange }: TProps) => {
   //
   const [currentTabNum, setCurrentTabNum] = useState<number>(1)
   const rootClasses = useRootStyles()
-
-  const StyledTabs = withTabsStyles(MaterialTabs)
-  const StyledTab = withTabStyles((props: StyledTabProps) => (
-    <MaterialTab disableRipple {...props} />
-  ))
 
   const onTabChange = (event: ChangeEvent<{}>, tabIndex: number): Promise<any> => {
     setCurrentTabNum(tabIndex + 1)
@@ -35,7 +33,7 @@ const Tabs = ({ tabs, children, onChange }: TProps) => {
           <StyledTab key={i} label={label} />
         ))}
       </StyledTabs>
-      {children(currentTabNum)}
+      {children(currentTabNum, setCurrentTabNum)}
     </div>
   )
 }

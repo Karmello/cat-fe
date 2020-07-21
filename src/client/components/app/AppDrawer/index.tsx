@@ -11,7 +11,7 @@ import {
   ListItemText,
 } from '@material-ui/core'
 
-import { ChevronLeft, ChevronRight, Home, AddBox, Search, ViewList } from '@material-ui/icons'
+import { ChevronLeft, ChevronRight, Home, AddBox, ViewList } from '@material-ui/icons'
 
 import pageConfig from 'client/components/pages'
 import { PageKey } from 'utils/index'
@@ -56,14 +56,6 @@ const AppDrawer = ({ theme, showAppDrawer, handleAppDrawerClose }) => {
         >
           <ListItemIcon>{<ViewList />}</ListItemIcon>
           <ListItemText primary={dict.navigation.browse} />
-        </ListItem>
-        <ListItem
-          button
-          selected={pathname === pageConfig[PageKey.SearchQuestionsPage].path}
-          onClick={() => push(pageConfig[PageKey.SearchQuestionsPage].path)}
-        >
-          <ListItemIcon>{<Search />}</ListItemIcon>
-          <ListItemText primary={dict.navigation.search} />
         </ListItem>
         <ListItem
           button

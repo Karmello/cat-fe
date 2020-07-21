@@ -29,6 +29,6 @@ export type TExistingQuestionFormValues = {
   answer: string
 }
 
-export type TSearchQuestionsFormValues = {
+export type TBrowseQuestionsFormValues = {
   keywords: string
 }
