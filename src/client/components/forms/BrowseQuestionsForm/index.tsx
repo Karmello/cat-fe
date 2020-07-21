@@ -9,36 +9,26 @@ import {
 
 import { FormName, TBrowseQuestionsFormValues, TFormProps } from 'utils/index'
 import { FormLayout, TextInput, TextAvatar } from 'client/components'
-import { readQuestionsRequest } from 'client/http/index'
 import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
 import dict from './dictionary'
 
 type TProps = {
-  onSyncValidationSuccess: (stopSubmit: (errors: {}) => void) => void
+  onSyncValidationSuccess: () => void
+  makeRequest: () => void
   isLoading: boolean
-  onRequestDone: () => void
 }
 
 const BrowseQuestionsForm = ({
-  onSyncValidationSuccess,
-  isLoading,
-  onRequestDone,
   initialize,
   handleSubmit,
-}: TProps & TFormProps) => {
+  onSyncValidationSuccess,
+  isLoading,
+}: TFormProps & TProps) => {
   //
   const globalClasses = useGlobalStyles()
 
-  const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) =>
-    readQuestionsRequest(1).then(
-      res => onRequestDone(),
-      err => {
-        onSyncValidationSuccess(stopSubmit)
-        onRequestDone()
-      }
-    )
-  )
+  const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) => onSyncValidationSuccess())
 
   return (
     <Paper>

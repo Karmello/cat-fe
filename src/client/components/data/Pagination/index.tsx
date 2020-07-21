@@ -7,24 +7,24 @@ import { TABLE_PAGINATION_MIN_PAGES } from 'utils/index'
 
 type TProps = {
   numOfPages: number
-  children: (pageNumber: number) => any
-  onChange?: (pageNumber: number) => Promise<any>
+  children: (pageNo: number, setPageNo: (pageNo: number) => void) => any
+  onChange?: (pageNo: number) => Promise<any>
 }
 
 const Pagination = ({ numOfPages, children, onChange }: TProps) => {
   //
-  const [pageNumber, setPageNumber] = useState(1)
+  const [pageNo, setPageNo] = useState(1)
   const globalClasses = useGlobalStyles()
 
-  const onPageChange = (pageNumber: number) => {
-    setPageNumber(pageNumber)
-    if (onChange) return new Promise(resolve => onChange(pageNumber).then(resolve))
+  const onPageChange = (pageNo: number) => {
+    setPageNo(pageNo)
+    if (onChange) return new Promise(resolve => onChange(pageNo).then(resolve))
   }
 
   const renderPagination = () => (
     <div className={globalClasses.rightAligned}>
       <MaterialPagination
-        page={pageNumber}
+        page={pageNo}
         count={numOfPages}
         size="large"
         onChange={(e, n) => onPageChange(n)}
@@ -41,7 +41,7 @@ const Pagination = ({ numOfPages, children, onChange }: TProps) => {
           <Grid item>{renderPagination()}</Grid>
         </Box>
       )}
-      <Grid item>{children(pageNumber)}</Grid>
+      <Grid item>{children(pageNo, setPageNo)}</Grid>
       {showNavigation && (
         <Box mt={2}>
           <Grid item>{renderPagination()}</Grid>

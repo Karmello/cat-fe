@@ -4,6 +4,7 @@ import { connect, useDispatch } from 'react-redux'
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { BrowseQuestionsForm, QuestionList, Pagination, Tabs } from 'client/components/index'
 import { setAppModalQuestionId, toggleLoading, resetQuestionsData } from 'client/store/actions'
+import { readQuestionsRequest } from 'client/http/index'
 import { TStore, TRemoteData } from 'utils/index'
 import dict from './dictionary'
 
@@ -21,6 +22,7 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
   }, [dispatch])
 
   const onItemClick = (index: number, _id: string) => dispatch(setAppModalQuestionId(_id))
+  let makeRequest
 
   return (
     <div style={{ width: '700px', maxWidth: '100%' }}>
@@ -29,16 +31,23 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
           return (
             <>
               <div style={{ display: tabNum === 1 ? 'initial' : 'none' }}>
-                <BrowseQuestionsForm
-                  onRequestDone={() => {
-                    dispatch(toggleLoading(false))
-                    setTabNum(2)
-                  }}
-                />
+                <BrowseQuestionsForm onSyncValidationSuccess={() => makeRequest(1)} />
               </div>
               <div style={{ display: tabNum === 2 ? 'initial' : 'none' }}>
-                <Pagination numOfPages={Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)}>
-                  {() => <QuestionList remoteData={remoteData} onItemClick={onItemClick} />}
+                <Pagination
+                  numOfPages={Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)}
+                  onChange={pageNo => makeRequest(pageNo)}
+                >
+                  {(pageNo, setPageNo) => {
+                    makeRequest = (pageNo: number) => {
+                      return readQuestionsRequest(pageNo).then(res => {
+                        dispatch(toggleLoading(false))
+                        setPageNo(pageNo)
+                        setTabNum(2)
+                      })
+                    }
+                    return <QuestionList remoteData={remoteData} onItemClick={onItemClick} />
+                  }}
                 </Pagination>
               </div>
             </>
