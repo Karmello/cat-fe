@@ -14,7 +14,7 @@ import initialValues from './initialValues'
 import dict from './dictionary'
 
 type TProps = {
-  onSyncValidationSuccess: () => void
+  onSyncValidationSuccess: (values) => void
   makeRequest: () => void
   isLoading: boolean
 }
@@ -28,7 +28,9 @@ const BrowseQuestionsForm = ({
   //
   const globalClasses = useGlobalStyles()
 
-  const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) => onSyncValidationSuccess())
+  const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) =>
+    onSyncValidationSuccess(values)
+  )
 
   return (
     <Paper>
