@@ -10,10 +10,10 @@ const getRequestParams = (
   pageNo: number,
   { sortBy }: TBrowseQuestionsFormValues
 ): IRequestQuery => ({
-  query: { userId: undefined },
+  userId: undefined,
   skip: (Number(pageNo) - 1) * READ_QUESTIONS_MAX,
   limit: READ_QUESTIONS_MAX,
-  sort: { [sortBy]: -1 },
+  [sortBy]: -1,
 })
 
 export default connect(
