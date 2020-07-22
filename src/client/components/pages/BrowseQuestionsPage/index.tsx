@@ -9,6 +9,7 @@ import dict from './dictionary'
 
 type TProps = {
   remoteData: TRemoteData
+  formValues: TBrowseQuestionsFormValues
   resetQuestionsData: () => void
   onItemClick: (index: number, _id: string) => void
   getMakeReqMethod: (
@@ -19,13 +20,13 @@ type TProps = {
 
 const BrowseQuestionsPage = ({
   remoteData,
+  formValues,
   resetQuestionsData,
   onItemClick,
   getMakeReqMethod,
 }: TProps) => {
   //
   let makeRequest
-  let formValues
 
   useEffect(() => {
     resetQuestionsData()
@@ -38,12 +39,7 @@ const BrowseQuestionsPage = ({
         {(tabNum, setTabNum) => (
           <>
             <div style={{ display: tabNum === 1 ? 'initial' : 'none' }}>
-              <BrowseQuestionsForm
-                onSyncValidationSuccess={(values: TBrowseQuestionsFormValues) => {
-                  formValues = values
-                  makeRequest(1, formValues)
-                }}
-              />
+              <BrowseQuestionsForm onSyncValidationSuccess={() => makeRequest(1, formValues)} />
             </div>
             <div style={{ display: tabNum === 2 ? 'initial' : 'none' }}>
               <Pagination

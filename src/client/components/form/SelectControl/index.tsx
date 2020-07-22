@@ -1,7 +1,7 @@
 import React from 'react'
 import { Field } from 'redux-form'
 
-import { Select } from 'client/components'
+import { Select } from 'client/components/index'
 
 type TProps = {
   name: string

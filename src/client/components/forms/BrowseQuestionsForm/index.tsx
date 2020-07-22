@@ -8,7 +8,7 @@ import {
 } from 'shared/utils/index'
 
 import { FormName, TBrowseQuestionsFormValues, TFormProps } from 'utils/index'
-import { FormLayout, TextInput, TextAvatar } from 'client/components'
+import { FormLayout, TextInput, TextAvatar, SelectControl } from 'client/components/index'
 import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
 import dict from './dictionary'
@@ -45,10 +45,15 @@ const BrowseQuestionsForm = ({
             <TextInput
               name="keywords"
               label={dict.form.keywords.label}
-              minLength={SEARCH_QUESTION_INPUT_MIN_LENGTH}
               maxLength={SEARCH_QUESTION_INPUT_MAX_LENGTH}
+              allowEmpty={true}
               allowSpecialChars={true}
               disabled={isLoading}
+            />
+            <SelectControl
+              name="sortBy"
+              label={dict.form.sortBy.label}
+              options={dict.form.sortBy.options}
             />
           </form>
         </div>

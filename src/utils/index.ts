@@ -7,6 +7,7 @@ export { default as ActionName } from './enums/ActionName'
 export { default as AppSnackBarType } from './enums/AppSnackBarType'
 export { default as FormName } from './enums/FormName'
 export { default as PageKey } from './enums/PageKey'
+export { default as SortBy } from './enums/SortBy'
 
 export * from './types/app'
 export * from './types/form'
