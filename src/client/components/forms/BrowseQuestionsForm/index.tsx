@@ -1,12 +1,8 @@
 import React from 'react'
 import { reduxForm } from 'redux-form'
-import { ButtonGroup, Button, Paper } from '@material-ui/core'
+import { ButtonGroup, Button, Paper, Box } from '@material-ui/core'
 
-import {
-  SEARCH_QUESTION_INPUT_MIN_LENGTH,
-  SEARCH_QUESTION_INPUT_MAX_LENGTH,
-} from 'shared/utils/index'
-
+import { QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
 import { FormName, TBrowseQuestionsFormValues, TFormProps } from 'utils/index'
 import { FormLayout, TextInput, TextAvatar, SelectControl } from 'client/components/index'
 import useGlobalStyles from 'client/styles'
@@ -41,11 +37,17 @@ const BrowseQuestionsForm = ({
         stretch
       >
         <div>
+          <Box mb={3}>
+            <ButtonGroup variant="contained" color="secondary">
+              <Button>{dict.buttons.top25}</Button>
+              <Button>{dict.buttons.onlyYours}</Button>
+            </ButtonGroup>
+          </Box>
           <form>
             <TextInput
               name="keywords"
               label={dict.form.keywords.label}
-              maxLength={SEARCH_QUESTION_INPUT_MAX_LENGTH}
+              maxLength={QUESTION_KEYWORDS_MAX_LENGTH}
               allowEmpty={true}
               allowSpecialChars={true}
               disabled={isLoading}
