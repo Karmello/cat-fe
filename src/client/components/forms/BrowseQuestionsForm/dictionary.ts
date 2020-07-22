@@ -17,7 +17,8 @@ export default {
   },
   buttons: {
     top25: 'Top 25',
-    onlyYours: 'Only yours',
+    youCreated: 'You created',
+    youAnswered: 'You answered',
     reset: 'Reset form',
     submit: 'Search',
   },

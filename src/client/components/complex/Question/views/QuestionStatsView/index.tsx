@@ -59,7 +59,7 @@ const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) 
                       variant="caption"
                       style={{ color: BLACK, marginTop: '1px', textAlign: 'center' }}
                     >
-                      <b>A{i + 1}</b>
+                      <b>{i + 1}</b>
                     </Typography>
                   </Avatar>
                   <Typography style={{ marginLeft: '10px' }} paragraph>

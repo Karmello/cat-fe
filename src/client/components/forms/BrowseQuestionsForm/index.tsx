@@ -40,7 +40,8 @@ const BrowseQuestionsForm = ({
           <Box mb={3}>
             <ButtonGroup variant="contained" color="secondary">
               <Button>{dict.buttons.top25}</Button>
-              <Button>{dict.buttons.onlyYours}</Button>
+              <Button>{dict.buttons.youCreated}</Button>
+              <Button>{dict.buttons.youAnswered}</Button>
             </ButtonGroup>
           </Box>
           <form>
