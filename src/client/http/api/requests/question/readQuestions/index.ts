@@ -6,16 +6,25 @@ import { getStore } from 'client/store'
 import { storeQuestionsData } from 'client/store/actions'
 import { api } from 'client/http/index'
 
-export default async (pageNo: number): Promise<any> => {
+type TReadQuestionsReqParams = {
+  query: {
+    userId: string
+  }
+  skip: number
+  limit: number
+  sort: {}
+}
+
+// offset = (Number(pageNo) - 1) * READ_QUESTIONS_MAX
+
+export default async (params: TReadQuestionsReqParams): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
   const { API_URL } = getState().environment
 
   const res = await Promise.all([
     api.get(API_URL + ApiUrlPath.ReadQuestions, {
-      params: {
-        pageNo,
-      },
+      params,
     }),
     getDelayReqPromise(),
   ])

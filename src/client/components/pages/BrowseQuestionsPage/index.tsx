@@ -40,7 +40,7 @@ const BrowseQuestionsPage = ({ remoteData }: TProps) => {
                 >
                   {(pageNo, setPageNo) => {
                     makeRequest = (pageNo: number) => {
-                      return readQuestionsRequest(pageNo).then(res => {
+                      return readQuestionsRequest(pageNo, '5eeb976152c1dc555c2d676c').then(res => {
                         dispatch(toggleLoading(false))
                         setPageNo(pageNo)
                         setTabNum(2)

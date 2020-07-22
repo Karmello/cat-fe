@@ -64,7 +64,7 @@ const BrowseQuestionsForm = ({
 }
 
 export default reduxForm<TBrowseQuestionsFormValues, any, any>({
-  form: FormName.SaveUserForm,
+  form: FormName.BrowseQuestionsForm,
   initialValues,
   touchOnBlur: false,
 })(BrowseQuestionsForm)
