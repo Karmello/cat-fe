@@ -1,4 +1,4 @@
-import { SortBy } from 'utils/index'
+import { SortBy, Filter } from 'utils/index'
 
 export default {
   title: 'Search',
@@ -6,6 +6,14 @@ export default {
   form: {
     keywords: {
       label: 'Keywords',
+    },
+    filter: {
+      label: 'Filter',
+      options: [
+        { value: Filter.All, label: 'Show all' },
+        { value: Filter.CreatedByYou, label: 'Show yours' },
+        { value: Filter.EditedByYou, label: 'Show answered by you' },
+      ],
     },
     sortBy: {
       label: 'Sort by',

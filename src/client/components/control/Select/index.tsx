@@ -5,7 +5,7 @@ import { TAtomProps } from 'utils/index'
 
 const useStyles = makeStyles((theme: Theme) => ({
   formControl: {
-    minWidth: 120,
+    minWidth: 175,
   },
 }))
 
@@ -18,7 +18,7 @@ export default ({ input, label, options, ...custom }: TAtomProps) => {
       <InputLabel>{label}</InputLabel>
       <Select label={label} MenuProps={{ disableScrollLock: true }} {...input} {...custom}>
         {options.map(({ value, label }, i) => (
-          <MenuItem key={i} value={value}>
+          <MenuItem key={i} value={value} disableGutters style={{ padding: '10px 50px 10px 25px' }}>
             {label}
           </MenuItem>
         ))}

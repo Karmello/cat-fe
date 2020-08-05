@@ -5,6 +5,7 @@ export * from './constants/ui'
 
 export { default as ActionName } from './enums/ActionName'
 export { default as AppSnackBarType } from './enums/AppSnackBarType'
+export { default as Filter } from './enums/Filter'
 export { default as FormName } from './enums/FormName'
 export { default as PageKey } from './enums/PageKey'
 export { default as SortBy } from './enums/SortBy'

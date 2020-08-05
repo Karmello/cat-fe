@@ -37,7 +37,7 @@ const BrowseQuestionsForm = ({
         stretch
       >
         <div>
-          <Box mb={3}>
+          <Box mb={7}>
             <ButtonGroup variant="contained" color="secondary">
               <Button>{dict.buttons.top25}</Button>
               <Button>{dict.buttons.youCreated}</Button>
@@ -52,6 +52,11 @@ const BrowseQuestionsForm = ({
               allowEmpty={true}
               allowSpecialChars={true}
               disabled={isLoading}
+            />
+            <SelectControl
+              name="filter"
+              label={dict.form.filter.label}
+              options={dict.form.filter.options}
             />
             <SelectControl
               name="sortBy"
