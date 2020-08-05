@@ -1,75 +1,62 @@
-import React, { useEffect, ChangeEvent } from 'react'
-import { connect, useDispatch } from 'react-redux'
-import values from 'lodash/values'
+import React, { useEffect } from 'react'
 
-import {
-  readQuestionsRequest,
-  readTopQuestionsRequest,
-  readOwnQuestionsRequest,
-  readOwnAnsweredQuestionsRequest,
-} from 'client/http'
-
-import { toggleLoading, resetQuestionsData, setAppModalQuestionId } from 'client/store/actions'
-import { TStore, TRemoteData } from 'utils/index'
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
-import { PageTabs, QuestionList } from 'client/components/index'
+import { TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
+import { BrowseQuestionsForm, QuestionList, Pagination, Tabs } from 'client/components/index'
+
+import connect from './connect'
 import dict from './dictionary'
 
 type TProps = {
   remoteData: TRemoteData
-  isLoading: boolean
-  appModalQuestionId: string
+  formValues: TBrowseQuestionsFormValues
+  resetQuestionsData: () => void
+  onItemClick: (index: number, _id: string) => void
+  getMakeReqMethod: (
+    setPageNo,
+    setTabNum
+  ) => (pageNo: number, formValues: TBrowseQuestionsFormValues) => void
 }
 
-const requestMethods = [
-  readQuestionsRequest,
-  readTopQuestionsRequest,
-  readOwnQuestionsRequest,
-  readOwnAnsweredQuestionsRequest,
-]
-
-let numOfPages = 0
-
-const onRequestDone = (res, dispatch) => {
-  numOfPages = Math.ceil(res.data.count / READ_QUESTIONS_MAX)
-  dispatch(toggleLoading(false))
-}
-
-const BrowseQuestionsPage = ({ remoteData, isLoading, appModalQuestionId }: TProps) => {
+const BrowseQuestionsPage = ({
+  remoteData,
+  formValues,
+  resetQuestionsData,
+  onItemClick,
+  getMakeReqMethod,
+}: TProps) => {
   //
-  const dispatch = useDispatch()
+  let makeRequest
 
   useEffect(() => {
-    dispatch(resetQuestionsData())
-    requestMethods[0](1).then(res => onRequestDone(res, dispatch))
-    return () => dispatch(resetQuestionsData())
-  }, [dispatch])
-
-  const onTabChange = (event: ChangeEvent<{}>, tabIndex: number) => {
-    requestMethods[tabIndex](1).then(res => onRequestDone(res, dispatch))
-  }
-
-  const onPageChange = (pageNo: number, currentTabNum: number) => {
-    requestMethods[currentTabNum - 1](pageNo).then(res => onRequestDone(res, dispatch))
-  }
-
-  const onItemClick = (index: number, _id: string) => dispatch(setAppModalQuestionId(_id))
+    resetQuestionsData()
+    return () => resetQuestionsData()
+  }, [resetQuestionsData])
 
   return (
-    <PageTabs
-      tabs={Boolean(remoteData.user) ? values(dict.tabs) : values(dict.tabs).splice(0, 2)}
-      numOfPages={numOfPages}
-      showContent={Boolean(!isLoading || appModalQuestionId)}
-      onTabChangeCb={onTabChange}
-      onPageChangeCb={onPageChange}
-    >
-      <QuestionList remoteData={remoteData} onItemClick={onItemClick} />
-    </PageTabs>
+    <div style={{ width: '700px', maxWidth: '100%' }}>
+      <Tabs tabs={dict.tabs}>
+        {(tabNum, setTabNum) => (
+          <>
+            <div style={{ display: tabNum === 1 ? 'initial' : 'none' }}>
+              <BrowseQuestionsForm onSyncValidationSuccess={() => makeRequest(1, formValues)} />
+            </div>
+            <div style={{ display: tabNum === 2 ? 'initial' : 'none' }}>
+              <Pagination
+                numOfPages={Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)}
+                onChange={pageNo => makeRequest(pageNo, formValues)}
+              >
+                {(pageNo, setPageNo) => {
+                  makeRequest = getMakeReqMethod(setPageNo, setTabNum)
+                  return <QuestionList remoteData={remoteData} onItemClick={onItemClick} />
+                }}
+              </Pagination>
+            </div>
+          </>
+        )}
+      </Tabs>
+    </div>
   )
 }
 
-export default connect((store: TStore) => ({
-  remoteData: store.remoteData,
-  isLoading: store.app.isLoading,
-  appModalQuestionId: store.app.appModalQuestionId,
-}))(BrowseQuestionsPage)
+export default connect(BrowseQuestionsPage)

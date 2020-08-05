@@ -34,6 +34,7 @@ const BucketImgLoader = ({ src, size, onClick }: TProps) => {
 
   useEffect(() => {
     if (!Imgs.get(src)) {
+      setBlobUrl(null)
       readFromBucket(src).then(res => {
         const blob = new Blob([Buffer.from(res.data, 'binary')], { type: 'image/png' })
         const url = URL.createObjectURL(blob)

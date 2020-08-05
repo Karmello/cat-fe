@@ -2,7 +2,7 @@ import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
 import { TNewQuestionFormValues } from 'utils/index'
-import { FormLayout, QuestionAvatar, TextInput } from 'client/components/index'
+import { FormLayout, TextAvatar, TextInput } from 'client/components/index'
 import useGlobalStyles from 'client/styles'
 import { DrySelectableAnswers, MaxSelectableInfo } from './../../components/index'
 import dict from './../../dictionary'
@@ -28,7 +28,7 @@ const PreviewQuestionView = ({
   return (
     <div style={{ width: '700px', maxWidth: '100%' }}>
       <FormLayout
-        AvatarComponent={<QuestionAvatar />}
+        AvatarComponent={<TextAvatar text="Q" bgColor="LIGHT_GREEN" />}
         title={dict.header.title.new}
         subheader={dict.header.subheader.preview}
         stretch

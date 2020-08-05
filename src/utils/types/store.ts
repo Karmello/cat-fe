@@ -1,9 +1,11 @@
 import {
   TPage,
   TAuthenticationFormValues,
+  TBrowseQuestionsFormValues,
   TSaveUserFormValues,
   TNewQuestionFormValues,
   TExistingQuestionFormValues,
+  TUpdatePasswordFormValues,
   FormName,
   AppSnackBarType,
 } from 'utils/index'
@@ -29,14 +31,20 @@ export type TForm = {
   [FormName.AuthenticationForm]?: {
     values: TAuthenticationFormValues
   }
-  [FormName.SaveUserForm]?: {
-    values: TSaveUserFormValues
+  [FormName.BrowseQuestionsForm]?: {
+    values: TBrowseQuestionsFormValues
+  }
+  [FormName.ExistingQuestionForm]?: {
+    values: TExistingQuestionFormValues
   }
   [FormName.NewQuestionForm]?: {
     values: TNewQuestionFormValues
   }
-  [FormName.ExistingQuestionForm]?: {
-    values: TExistingQuestionFormValues
+  [FormName.SaveUserForm]?: {
+    values: TSaveUserFormValues
+  }
+  [FormName.UpdatePasswordForm]?: {
+    values: TUpdatePasswordFormValues
   }
 }
 

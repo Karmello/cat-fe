@@ -2602,10 +2602,10 @@ exports[`ColumnChart component should shallow render 1`] = `
       categories={
         Object {
           "x": Array [
-            "A1",
-            "A2",
-            "A3",
-            "A4",
+            "1",
+            "2",
+            "3",
+            "4",
           ],
           "y": Array [
             "37",
@@ -2627,22 +2627,22 @@ exports[`ColumnChart component should shallow render 1`] = `
         Array [
           Object {
             "label": "200%",
-            "x": "A1",
+            "x": "1",
             "y": "200",
           },
           Object {
             "label": "99%",
-            "x": "A2",
+            "x": "2",
             "y": "99",
           },
           Object {
             "label": "50%",
-            "x": "A3",
+            "x": "3",
             "y": "50",
           },
           Object {
             "label": "37%",
-            "x": "A4",
+            "x": "4",
             "y": "37",
           },
         ]

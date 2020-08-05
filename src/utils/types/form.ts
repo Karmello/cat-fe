@@ -1,3 +1,5 @@
+import { SortBy } from 'utils/index'
+
 export type TAuthenticationFormValues = {
   username: string
   password: string
@@ -27,4 +29,9 @@ export type TNewQuestionFormValues = {
 export type TExistingQuestionFormValues = {
   answers: { selected: boolean }[]
   answer: string
+}
+
+export type TBrowseQuestionsFormValues = {
+  keywords: string
+  sortBy: SortBy
 }

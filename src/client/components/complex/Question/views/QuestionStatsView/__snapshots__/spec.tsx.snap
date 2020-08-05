@@ -2,7 +2,12 @@
 
 exports[`QuestionStatsView component should shallow render 1`] = `
 <FormLayout
-  AvatarComponent={<QuestionAvatar />}
+  AvatarComponent={
+    <TextAvatar
+      bgColor="LIGHT_GREEN"
+      text="Q"
+    />
+  }
   closeAppModal={[Function]}
   stretch={true}
   subheader="#99"
@@ -55,7 +60,6 @@ exports[`QuestionStatsView component should shallow render 1`] = `
                 variant="caption"
               >
                 <b>
-                  A
                   1
                 </b>
               </WithStyles(ForwardRef(Typography))>
@@ -100,7 +104,6 @@ exports[`QuestionStatsView component should shallow render 1`] = `
                 variant="caption"
               >
                 <b>
-                  A
                   2
                 </b>
               </WithStyles(ForwardRef(Typography))>
@@ -145,7 +148,6 @@ exports[`QuestionStatsView component should shallow render 1`] = `
                 variant="caption"
               >
                 <b>
-                  A
                   3
                 </b>
               </WithStyles(ForwardRef(Typography))>
@@ -190,7 +192,6 @@ exports[`QuestionStatsView component should shallow render 1`] = `
                 variant="caption"
               >
                 <b>
-                  A
                   4
                 </b>
               </WithStyles(ForwardRef(Typography))>

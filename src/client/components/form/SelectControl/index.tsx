@@ -1,7 +1,8 @@
 import React from 'react'
 import { Field } from 'redux-form'
+import { Box } from '@material-ui/core'
 
-import { Select } from 'client/components'
+import { Select } from 'client/components/index'
 
 type TProps = {
   name: string
@@ -10,7 +11,9 @@ type TProps = {
 }
 
 const SelectControl = ({ name, label, options }: TProps) => (
-  <Field name={name} label={label} component={Select} options={options} />
+  <Box mb={3}>
+    <Field name={name} label={label} component={Select} options={options} />
+  </Box>
 )
 
 export default SelectControl

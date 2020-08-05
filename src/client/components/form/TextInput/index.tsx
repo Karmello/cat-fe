@@ -20,16 +20,28 @@ type TProps = {
   text?: string
   minLength?: number
   maxLength?: number
+  allowEmpty?: boolean
   allowSpecialChars?: boolean
   disabled?: boolean
 }
 
 const TextInput = memo(
-  ({ name, type, label, text, minLength, maxLength, allowSpecialChars, disabled }: TProps) => {
+  ({
+    name,
+    type,
+    label,
+    text,
+    minLength,
+    maxLength,
+    allowEmpty,
+    allowSpecialChars,
+    disabled,
+  }: TProps) => {
     //
     if (name) {
       //
-      const validation = [checkPresence]
+      const validation = []
+      if (!allowEmpty) validation.push(checkPresence)
 
       if (type === 'email') {
         validation.push(checkEmail)

@@ -1,22 +1,18 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath } from 'shared/utils/index'
+import { ApiUrlPath, IRequestQuery } from 'shared/utils/index'
 import { getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
 import { storeQuestionsData } from 'client/store/actions'
 import { api } from 'client/http/index'
 
-export default async (pageNo: number): Promise<any> => {
+export default async (params?: IRequestQuery): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
   const { API_URL } = getState().environment
 
   const res = await Promise.all([
-    api.get(API_URL + ApiUrlPath.ReadQuestions, {
-      params: {
-        pageNo,
-      },
-    }),
+    api.get(API_URL + ApiUrlPath.ReadQuestions, { params }),
     getDelayReqPromise(),
   ])
 

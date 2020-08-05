@@ -7,7 +7,7 @@ import {
   MIN_NUM_OF_ANSWERS,
 } from 'shared/utils/index'
 
-import { FormLayout, QuestionAvatar, TextInput } from 'client/components/index'
+import { FormLayout, TextAvatar, TextInput } from 'client/components/index'
 import { TNewQuestionFormValues, TFormProps } from 'utils/index'
 import { EditableAnswers, Options } from './../../components/index'
 import dict from './../../dictionary'
@@ -45,7 +45,7 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
   return (
     <div style={{ width: '700px', maxWidth: '100%' }}>
       <FormLayout
-        AvatarComponent={<QuestionAvatar />}
+        AvatarComponent={<TextAvatar text="C" bgColor="LIGHT_GREEN" />}
         title={dict.header.title.new}
         subheader={dict.header.subheader.desing}
         stretch

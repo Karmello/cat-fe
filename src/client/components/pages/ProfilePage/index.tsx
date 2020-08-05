@@ -2,13 +2,13 @@ import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import qs from 'qs'
-import { Grid, Typography, Box } from '@material-ui/core'
+import { Grid, Typography, Box, Paper, Divider } from '@material-ui/core'
 
 import { IUser, COUNTRIES } from 'shared/utils/index'
 import { readUser } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
 import { UserAvatar } from 'client/components/index'
-import { dateToAge } from 'client/helpers/index'
+import { COUNTRY_FLAG_SIZE } from 'utils/index'
 
 import dict from './dictionary'
 
@@ -35,28 +35,38 @@ const ProfilePage = () => {
 
   if (!user) return null
 
+  const src = `https://www.countryflags.io/${user.country.toLowerCase()}/shiny/${COUNTRY_FLAG_SIZE}.png`
   const countryLabel = COUNTRIES.find(item => item.value === user.country).label
 
   return (
-    <Grid container spacing={5}>
-      <Grid item>
-        <UserAvatar customUserId={user._id} size="L" />
-      </Grid>
-      <Grid item>
-        <Box mb={2}>
-          <Typography variant="h5">
-            {user.username} ({dateToAge(user.dateOfBirth)})
-          </Typography>
-          <Typography variant="body2">{user.email}</Typography>
-          <img
-            src={`https://www.countryflags.io/${user.country.toLowerCase()}/shiny/48.png`}
-            title={countryLabel}
-            alt={countryLabel}
-          />
-        </Box>
-        <Typography variant="body1">{dict.getUserSinceInfo(user.timestamp)}</Typography>
-      </Grid>
-    </Grid>
+    <div style={{ maxWidth: '550px' }}>
+      <Paper>
+        <div style={{ padding: '25px 50px 25px 50px' }}>
+          <Grid container justify="space-between">
+            <Grid item>
+              <Box mb={2}>
+                <Typography variant="h5">{user.username}</Typography>
+                <Typography variant="caption">{user.email}</Typography>
+                <Box mt={1} mb={2}>
+                  <Divider />
+                </Box>
+                <img
+                  src={src}
+                  title={countryLabel}
+                  alt={countryLabel}
+                  width={COUNTRY_FLAG_SIZE}
+                  height={COUNTRY_FLAG_SIZE}
+                />
+              </Box>
+              <Typography variant="body2">{dict.getUserSinceInfo(user.timestamp)}</Typography>
+            </Grid>
+            <Grid item>
+              <UserAvatar customUserId={user._id} size="L" />
+            </Grid>
+          </Grid>
+        </div>
+      </Paper>
+    </div>
   )
 }
 

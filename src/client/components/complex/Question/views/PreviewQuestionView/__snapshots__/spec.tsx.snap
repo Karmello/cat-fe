@@ -10,7 +10,12 @@ exports[`PreviewQuestionView should shallow render 1`] = `
   }
 >
   <FormLayout
-    AvatarComponent={<QuestionAvatar />}
+    AvatarComponent={
+      <TextAvatar
+        bgColor="LIGHT_GREEN"
+        text="Q"
+      />
+    }
     stretch={true}
     subheader="Preview"
     title="Create new question"

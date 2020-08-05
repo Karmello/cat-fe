@@ -3,7 +3,12 @@
 exports[`AnswerQuestionView should shallow render 1`] = `
 <Fragment>
   <FormLayout
-    AvatarComponent={<QuestionAvatar />}
+    AvatarComponent={
+      <TextAvatar
+        bgColor="LIGHT_GREEN"
+        text="Q"
+      />
+    }
     stretch={true}
     subheader="#99"
     title="Answer the question"

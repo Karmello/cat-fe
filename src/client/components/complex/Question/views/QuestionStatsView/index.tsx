@@ -5,7 +5,7 @@ import { makeStyles, createStyles, Theme } from '@material-ui/core/styles'
 
 import { IQuestion } from 'shared/utils/index'
 import { BLACK, LIGHT_GRAY, CYAN } from 'utils/index'
-import { FormLayout, QuestionAvatar, TextInput, ColumnChart } from 'client/components/index'
+import { FormLayout, TextAvatar, TextInput, ColumnChart } from 'client/components/index'
 import { getTotalVotes } from 'client/helpers'
 import dict from '../../dictionary'
 
@@ -36,7 +36,7 @@ const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) 
 
   return (
     <FormLayout
-      AvatarComponent={<QuestionAvatar />}
+      AvatarComponent={<TextAvatar text="Q" bgColor="LIGHT_GREEN" />}
       title={dict.header.title.answered}
       subheader={dict.header.subheader.existing(inputData)}
       closeAppModal={closeAppModal}
@@ -59,7 +59,7 @@ const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) 
                       variant="caption"
                       style={{ color: BLACK, marginTop: '1px', textAlign: 'center' }}
                     >
-                      <b>A{i + 1}</b>
+                      <b>{i + 1}</b>
                     </Typography>
                   </Avatar>
                   <Typography style={{ marginLeft: '10px' }} paragraph>
