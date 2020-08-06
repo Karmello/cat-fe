@@ -8,6 +8,7 @@ export type TAuthenticationFormValues = {
 export type TSaveUserFormValues = {
   email: string
   username: string
+  password?: string
   dateOfBirth: string
   country: string
 }

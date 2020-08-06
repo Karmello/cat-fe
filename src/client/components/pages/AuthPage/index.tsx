@@ -3,17 +3,14 @@ import { connect, useDispatch } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import keys from 'lodash/keys'
 import { AxiosResponse } from 'axios'
-import { Paper } from '@material-ui/core'
 
 import { IUser } from 'shared/utils/index'
 import { saveUserRequest, authenticateUserRequest } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
-import { getPageByKey, getAuthToken } from 'client/helpers/index'
-import { AuthenticationForm, SaveUserForm, SwitchControl } from 'client/components/index'
-import { TStore, TForm, PageKey, FormName } from 'utils/index'
+import { getPageByKey } from 'client/helpers/index'
+import { TStore, TForm, PageKey, FormName, TAuthenticationFormValues } from 'utils/index'
 
-import useGlobalStyles from 'client/styles'
-import dict from './dictionary'
+import View from './View'
 
 type TProps = {
   form: TForm
@@ -22,16 +19,14 @@ type TProps = {
 
 const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
   //
-  const [activeFormIndex, setActiveFormIndex] = useState(0)
   const [authFormAsyncErrMsg, setAuthFormAsyncErrMsg] = useState('')
   const dispatch = useDispatch()
   const { push } = useHistory()
-  const globalClasses = useGlobalStyles()
 
-  useEffect(() => handleClearAuthErrMsg(), [activeFormIndex])
+  const handleClearAuthErrMsg = () => setAuthFormAsyncErrMsg('')
 
-  const onLoginButtonClick = () => {
-    authenticateUserRequest(form[FormName.AuthenticationForm].values)
+  const onLoginButtonClick = (formValues: TAuthenticationFormValues) => {
+    authenticateUserRequest(formValues)
       .then((res: AxiosResponse) => handleReqSuccess(res))
       .catch(err => setAuthFormAsyncErrMsg(err.response.data))
   }
@@ -51,44 +46,15 @@ const AuthPage: FunctionComponent<TProps> = ({ form, userData }: TProps) => {
     push(getPageByKey(PageKey.HomePage).path)
   }
 
-  const handleFormSwitch = (checked: boolean) => setActiveFormIndex(Number(checked))
-
-  const handleClearAuthErrMsg = () => setAuthFormAsyncErrMsg('')
-
-  if (getAuthToken() && userData) {
-    if (activeFormIndex === 1) setActiveFormIndex(0)
-    return null
-  }
+  useEffect(() => handleClearAuthErrMsg(), [])
 
   return (
-    <div style={{ width: '450px', maxWidth: '100%' }}>
-      <Paper>
-        <div
-          className={globalClasses.rightAligned}
-          style={{ paddingTop: '10px', paddingRight: '25px' }}
-        >
-          <SwitchControl
-            labels={[dict.switch.off, dict.switch.on]}
-            labelPlacement="start"
-            onChange={handleFormSwitch}
-          />
-        </div>
-        {activeFormIndex === 0 && (
-          <AuthenticationForm
-            onSyncValidationSuccess={onLoginButtonClick}
-            errMsg={authFormAsyncErrMsg}
-            clearErrMsg={handleClearAuthErrMsg}
-          />
-        )}
-        {activeFormIndex === 1 && (
-          <SaveUserForm
-            isNew={true}
-            onSyncValidationSuccess={onRegisterButtonClick}
-            clearErrMsg={handleClearAuthErrMsg}
-          />
-        )}
-      </Paper>
-    </div>
+    <View
+      authFormAsyncErrMsg={authFormAsyncErrMsg}
+      onLoginButtonClick={onLoginButtonClick}
+      onRegisterButtonClick={onRegisterButtonClick}
+      handleClearAuthErrMsg={handleClearAuthErrMsg}
+    />
   )
 }
 

@@ -5,7 +5,6 @@ import { ButtonGroup, Button } from '@material-ui/core'
 import { IUser, PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils/index'
 import { FormName, TUpdatePasswordFormValues, TFormProps } from 'utils/index'
 import { FormLayout, UserAvatar, TextInput } from 'client/components/index'
-import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
 import dict from './dictionary'
 
@@ -23,7 +22,6 @@ const UpdatePasswordForm = ({
   handleSubmit,
 }: TProps & TFormProps) => {
   //
-  const globalClasses = useGlobalStyles()
 
   const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) =>
     onSyncValidationSuccess(stopSubmit, initialize)
@@ -56,7 +54,7 @@ const UpdatePasswordForm = ({
         </form>
       </div>
       <div>
-        <div className={globalClasses.rightAligned}>
+        <div>
           <ButtonGroup variant="contained" color="secondary">
             <Button onClick={() => initialize(initialValues)}>{dict.buttons.reset}</Button>
             <Button onClick={onSubmit}>{dict.buttons.submit}</Button>

@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import { Grid, Box } from '@material-ui/core'
 import { Pagination as MaterialPagination } from '@material-ui/lab'
 
-import useGlobalStyles from 'client/styles'
 import { TABLE_PAGINATION_MIN_PAGES } from 'utils/index'
 
 type TProps = {
@@ -14,7 +13,6 @@ type TProps = {
 const Pagination = ({ numOfPages, children, onChange }: TProps) => {
   //
   const [pageNo, setPageNo] = useState(1)
-  const globalClasses = useGlobalStyles()
 
   const onPageChange = (pageNo: number) => {
     setPageNo(pageNo)
@@ -22,7 +20,7 @@ const Pagination = ({ numOfPages, children, onChange }: TProps) => {
   }
 
   const renderPagination = () => (
-    <div className={globalClasses.rightAligned}>
+    <div>
       <MaterialPagination
         page={pageNo}
         count={numOfPages}

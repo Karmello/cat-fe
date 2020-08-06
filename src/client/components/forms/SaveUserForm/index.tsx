@@ -1,109 +1,35 @@
-import React from 'react'
-import { reduxForm } from 'redux-form'
-import moment from 'moment/moment'
-import { Avatar, ButtonGroup, Button, Box } from '@material-ui/core'
+import React, { useState } from 'react'
+import { connect } from 'react-redux'
 
-import {
-  USERNAME_MIN_LENGTH,
-  USERNAME_MAX_LENGTH,
-  PASSWORD_MIN_LENGTH,
-  PASSWORD_MAX_LENGTH,
-  USER_MIN_AGE,
-  DOB_FORMAT_PATTERN,
-  COUNTRIES,
-  IUser,
-} from 'shared/utils/index'
+import { TSaveUserFormValues, TStore } from 'utils/index'
 
-import { FormName, TSaveUserFormValues, TFormProps } from 'utils/index'
+import View from './View'
 
-import { FormLayout, TextInput, AutoComplete, DateInput, UserAvatar } from 'client/components'
-import useGlobalStyles from 'client/styles'
-import initialValues from './initialValues'
-import getDict from './dictionary'
-
-type TProps = {
-  isNew: boolean
-  initialValues?: IUser
-  onSyncValidationSuccess: (stopSubmit: (errors: {}) => void) => void
-  isLoading: boolean
-}
-
-const SaveUserForm = ({
-  isNew,
-  initialValues,
-  onSyncValidationSuccess,
-  isLoading,
-  initialize,
-  handleSubmit,
-  change,
-}: TProps & TFormProps) => {
+const SaveUserForm = props => {
   //
-  const dict = getDict(isNew)
-  const globalClasses = useGlobalStyles()
+  const { onRegisterButtonClick } = props
 
-  const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) =>
-    onSyncValidationSuccess(stopSubmit)
-  )
+  const [formValues, setFormValues] = useState<TSaveUserFormValues>({
+    email: '',
+    username: '',
+    password: '',
+    dateOfBirth: '',
+    country: '',
+  })
+
+  const handleChange = (e, { name, value }) => setFormValues({ ...formValues, [name]: value })
+  const handleSubmit = () => onRegisterButtonClick(formValues)
 
   return (
-    <FormLayout
-      AvatarComponent={isNew ? <Avatar /> : <UserAvatar size="S" />}
-      title={dict.title}
-      subheader={dict.subheader}
-      stretch
-    >
-      <div>
-        <form>
-          <TextInput name="email" type="email" label={dict.form.email.label} disabled={isLoading} />
-          <TextInput
-            name="username"
-            label={dict.form.username.label}
-            minLength={USERNAME_MIN_LENGTH}
-            maxLength={USERNAME_MAX_LENGTH}
-            disabled={isLoading}
-          />
-          {isNew && (
-            <TextInput
-              name="password"
-              label={dict.form.password.label}
-              type="password"
-              minLength={PASSWORD_MIN_LENGTH}
-              maxLength={PASSWORD_MAX_LENGTH}
-              disabled={isLoading}
-            />
-          )}
-          <Box mt={3} mb={3}>
-            <DateInput
-              name="dateOfBirth"
-              label={dict.form.dateOfBirth.label}
-              change={change}
-              maxDate={moment().add(-USER_MIN_AGE, 'years').format(DOB_FORMAT_PATTERN)}
-              disabled={isLoading}
-            />
-          </Box>
-          <AutoComplete
-            name="country"
-            label={dict.form.country.label}
-            data={COUNTRIES}
-            change={change}
-            disabled={isLoading}
-          />
-        </form>
-      </div>
-      <div>
-        <div className={globalClasses.rightAligned}>
-          <ButtonGroup variant="contained" color="secondary">
-            <Button onClick={() => initialize(initialValues)}>{dict.buttons.reset}</Button>
-            <Button onClick={onSubmit}>{dict.buttons.submit}</Button>
-          </ButtonGroup>
-        </div>
-      </div>
-    </FormLayout>
+    <View
+      {...props}
+      formValues={formValues}
+      handleChange={handleChange}
+      handleSubmit={handleSubmit}
+    />
   )
 }
 
-export default reduxForm<TSaveUserFormValues, any, any>({
-  form: FormName.SaveUserForm,
-  initialValues,
-  touchOnBlur: false,
-})(SaveUserForm)
+export default connect((store: TStore) => ({
+  isAppLoading: store.app.isLoading,
+}))(SaveUserForm)

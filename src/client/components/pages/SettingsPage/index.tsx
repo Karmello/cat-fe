@@ -44,7 +44,7 @@ const SettingsPage = ({ form, remoteData, isLoading }) => {
 
   return (
     <div style={{ width: '900px' }}>
-      <Tabs tabs={values(dict.tabs)}>
+      {/* <Tabs tabs={values(dict.tabs)}>
         {(tabNum: number) => (
           <>
             <div style={{ display: tabNum === 1 ? 'initial' : 'none' }}>
@@ -76,7 +76,7 @@ const SettingsPage = ({ form, remoteData, isLoading }) => {
             <div style={{ display: tabNum === 4 ? 'initial' : 'none' }}></div>
           </>
         )}
-      </Tabs>
+      </Tabs> */}
     </div>
   )
 }

@@ -6,7 +6,6 @@ import { TExistingQuestionFormValues, TFormProps } from 'utils/index'
 import { FormLayout, TextAvatar, TextInput } from 'client/components/index'
 import { SelectableAnswers, MaxSelectableInfo } from './../../components/index'
 import dict from '../../dictionary'
-import useGlobalStyles from 'client/styles'
 
 type TProps = {
   isLoading: boolean
@@ -25,8 +24,6 @@ const AnswerQuestionView = ({
   change,
 }: TProps & TFormProps) => {
   //
-  const globalClasses = useGlobalStyles()
-
   return (
     <>
       {isLoading && <LinearProgress />}
@@ -52,7 +49,7 @@ const AnswerQuestionView = ({
           />
         </div>
         <div>
-          <div className={globalClasses.centered}>
+          <div>
             <Box mb={5}>
               <ButtonGroup variant="contained" color="secondary" disabled={isLoading}>
                 <Button onClick={onAnswerButtonClick}>{dict.actions.answer}</Button>

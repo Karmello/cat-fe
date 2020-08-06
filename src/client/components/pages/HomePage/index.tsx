@@ -1,11 +1,11 @@
 import React from 'react'
 import { connect } from 'react-redux'
 import { useHistory } from 'react-router-dom'
-import { Typography, ButtonGroup, Button, Box } from '@material-ui/core'
+import { Header, Button } from 'semantic-ui-react'
 
 import { getPageByKey } from 'client/helpers/index'
+import dict from 'client/components/dictionary'
 import { PageKey, TStore } from 'utils/index'
-import dict from './dictionary'
 
 const HomePage = ({ user }) => {
   //
@@ -15,16 +15,13 @@ const HomePage = ({ user }) => {
 
   return (
     <>
-      <Box mb={1}>
-        <Typography variant="h5">{dict.getHeading(user)}</Typography>
-      </Box>
-      <Typography variant="body1">Welcome to the ASK THE WORLD app.</Typography>
+      <Header as="h1" dividing>
+        {dict.welcomeToTheApp}
+      </Header>
       {!user && (
-        <Box mt={5}>
-          <ButtonGroup variant="contained" color="secondary">
-            <Button onClick={goToAuthPage}>{dict.authButton}</Button>
-          </ButtonGroup>
-        </Box>
+        <Button size="large" floated="right" color="blue" onClick={goToAuthPage}>
+          {dict.loginOrRegister}
+        </Button>
       )}
     </>
   )

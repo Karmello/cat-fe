@@ -6,7 +6,8 @@ import 'regenerator-runtime/runtime.js'
 import { unregister } from './../serviceWorker'
 import render from 'client/render/index'
 
-import './index.css'
+import 'semantic-ui-css/semantic.min.css'
+import './style.css'
 
 unregister()
 render()

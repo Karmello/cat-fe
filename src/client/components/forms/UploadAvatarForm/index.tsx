@@ -7,7 +7,6 @@ import { uploadToBucket } from 'client/http/index'
 import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers/index'
 import { toggleLoading, toggleSnackBar } from 'client/store/actions/index'
 import { REQUEST_DELAY, AppSnackBarType, TStore } from 'utils/index'
-import useGlobalStyles from 'client/styles'
 
 import { CropperSection, ToolsSection } from './components/index'
 import { getCroppedImg } from './helpers/index'
@@ -25,7 +24,6 @@ let imageInputElem
 
 const UploadAvatarForm = ({ isAppLoading, userId }: TProps) => {
   //
-  const globalClasses = useGlobalStyles()
   const [cropper, setCropper] = useState(cropperDefaults)
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null)
   const [isLoading, setLoading] = useState<boolean>(false)
@@ -106,7 +104,7 @@ const UploadAvatarForm = ({ isAppLoading, userId }: TProps) => {
           </div>
         </div>
         <div>
-          <div className={globalClasses.rightAligned}>
+          <div>
             <ButtonGroup variant="contained" color="secondary">
               <Button onClick={onBrowseClick}>{dict.buttons.browse}</Button>
               <Button onClick={onUpdateClick}>{dict.buttons.upload}</Button>

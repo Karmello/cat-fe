@@ -4,7 +4,6 @@ import { ButtonGroup, Button, Box } from '@material-ui/core'
 import { TextInput } from 'client/components/index'
 
 import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, ANSWER_INPUT_MAX_LENGTH } from 'shared/utils/index'
-import useGlobalStyles from 'client/styles'
 import dict from './../../dictionary'
 
 type TProps = {
@@ -22,11 +21,9 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: TProps
     if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) setCurrentNumOfAnswers(currentNumOfAnswers - 1)
   }
 
-  const globalClasses = useGlobalStyles()
-
   return (
     <Box mb={3}>
-      <div className={globalClasses.rightAligned} style={{ marginBottom: '25px' }}>
+      <div style={{ marginBottom: '25px' }}>
         <ButtonGroup color="secondary">
           <Button
             onClick={() => currentNumOfAnswers > MIN_NUM_OF_ANSWERS && onRemoveAnswerClick()}

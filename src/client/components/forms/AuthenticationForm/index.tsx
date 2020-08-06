@@ -1,63 +1,32 @@
-import React from 'react'
-import { reduxForm } from 'redux-form'
-import { Avatar, ButtonGroup, Button } from '@material-ui/core'
+import React, { useState } from 'react'
+import { connect } from 'react-redux'
 
-import { FormLayout, TextInput, IconParagraph } from 'client/components'
-import { FormName, TAuthenticationFormValues, TFormProps } from 'utils/index'
-import useGlobalStyles from 'client/styles'
+import { TStore, TAuthenticationFormValues } from 'utils/index'
 
-import initialValues from './initialValues'
-import dict from './dictionary'
+import View from './View'
 
-type TProps = {
-  onSyncValidationSuccess: () => void
-  errMsg: string
-  clearErrMsg: () => void
-}
-
-const AuthenticationForm = ({
-  onSyncValidationSuccess,
-  errMsg,
-  clearErrMsg,
-  initialize,
-  handleSubmit,
-}: TProps & TFormProps) => {
+const AuthenticationForm = props => {
   //
-  const globalClasses = useGlobalStyles()
-  const onSubmit = handleSubmit(() => onSyncValidationSuccess())
-  const onReset = () => {
-    clearErrMsg()
-    initialize(initialValues)
-  }
+  const { onLoginButtonClick } = props
+
+  const [formValues, setFormValues] = useState<TAuthenticationFormValues>({
+    username: '',
+    password: '',
+  })
+
+  const handleChange = (e, { name, value }) => setFormValues({ ...formValues, [name]: value })
+  const handleSubmit = () => onLoginButtonClick(formValues)
 
   return (
-    <FormLayout AvatarComponent={<Avatar />} title={dict.title} subheader={dict.subheader} stretch>
-      <div>
-        <form>
-          <TextInput name="username" label={dict.form.username.label} allowSpecialChars />
-          <TextInput
-            name="password"
-            label={dict.form.password.label}
-            type="password"
-            allowSpecialChars
-          />
-          {errMsg && <IconParagraph text={errMsg} />}
-        </form>
-      </div>
-      <div>
-        <div className={globalClasses.rightAligned}>
-          <ButtonGroup variant="contained" color="secondary">
-            <Button onClick={onReset}>{dict.buttons.reset}</Button>
-            <Button onClick={onSubmit}>{dict.buttons.login}</Button>
-          </ButtonGroup>
-        </div>
-      </div>
-    </FormLayout>
+    <View
+      {...props}
+      formValues={formValues}
+      handleChange={handleChange}
+      handleSubmit={handleSubmit}
+    />
   )
 }
 
-export default reduxForm<TAuthenticationFormValues, any, any>({
-  form: FormName.AuthenticationForm,
-  initialValues,
-  touchOnBlur: false,
-})(AuthenticationForm)
+export default connect((store: TStore) => ({
+  isAppLoading: store.app.isLoading,
+}))(AuthenticationForm)

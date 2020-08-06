@@ -5,7 +5,6 @@ import { ButtonGroup, Button, Paper, Box } from '@material-ui/core'
 import { QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
 import { FormName, TBrowseQuestionsFormValues, TFormProps } from 'utils/index'
 import { FormLayout, TextInput, TextAvatar, SelectControl } from 'client/components/index'
-import useGlobalStyles from 'client/styles'
 import initialValues from './initialValues'
 import dict from './dictionary'
 
@@ -22,7 +21,6 @@ const BrowseQuestionsForm = ({
   isLoading,
 }: TFormProps & TProps) => {
   //
-  const globalClasses = useGlobalStyles()
 
   const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) =>
     onSyncValidationSuccess(values)
@@ -66,7 +64,7 @@ const BrowseQuestionsForm = ({
           </form>
         </div>
         <div>
-          <div className={globalClasses.rightAligned}>
+          <div>
             <ButtonGroup variant="contained" color="secondary">
               <Button onClick={() => initialize(initialValues)}>{dict.buttons.reset}</Button>
               <Button onClick={onSubmit}>{dict.buttons.submit}</Button>

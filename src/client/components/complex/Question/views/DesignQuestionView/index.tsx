@@ -11,7 +11,6 @@ import { FormLayout, TextAvatar, TextInput } from 'client/components/index'
 import { TNewQuestionFormValues, TFormProps } from 'utils/index'
 import { EditableAnswers, Options } from './../../components/index'
 import dict from './../../dictionary'
-import useGlobalStyles from 'client/styles'
 
 type TProps = {
   onSyncValidationSuccess: () => void
@@ -40,8 +39,6 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
 
   const onPreviewButtonClick = handleSubmit(() => onSyncValidationSuccess())
 
-  const globalClasses = useGlobalStyles()
-
   return (
     <div style={{ width: '700px', maxWidth: '100%' }}>
       <FormLayout
@@ -69,7 +66,7 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
           />
         </div>
         <div>
-          <div className={globalClasses.rightAligned}>
+          <div>
             <ButtonGroup variant="contained" color="secondary">
               <Button onClick={onResetButtonClick}>{dict.actions.reset}</Button>
               <Button onClick={onPreviewButtonClick}>{dict.actions.preview}</Button>

@@ -9,7 +9,6 @@ import axios from 'axios'
 import { ServerStyleSheets } from '@material-ui/core/styles'
 
 import { App } from 'client/components/index'
-import theme from 'client/render/theme'
 import { ROOT_TEMPLATE_PATH } from 'utils/index'
 
 const getFinalString = (store, data) => {
@@ -20,7 +19,7 @@ const getFinalString = (store, data) => {
     sheets.collect(
       <Provider store={store}>
         <StaticRouter>
-          <App theme={theme} />
+          <App />
         </StaticRouter>
       </Provider>
     )

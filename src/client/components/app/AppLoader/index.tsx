@@ -9,9 +9,11 @@ type TProps = {
   appModalQuestionId: string
 }
 
-const AppLoader = ({ isLoading, appModalQuestionId }: TProps) => (
-  <Spinner visible={isLoading && !appModalQuestionId} />
-)
+// const AppLoader = ({ isLoading, appModalQuestionId }: TProps) => (
+//   <Spinner visible={isLoading && !appModalQuestionId} />
+// )
+
+const AppLoader = ({ isLoading, appModalQuestionId }: TProps) => null
 
 export default connect((store: TStore) => ({
   isLoading: store.app.isLoading,

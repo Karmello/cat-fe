@@ -3,7 +3,6 @@ import { ButtonGroup, Button } from '@material-ui/core'
 
 import { TNewQuestionFormValues } from 'utils/index'
 import { FormLayout, TextAvatar, TextInput } from 'client/components/index'
-import useGlobalStyles from 'client/styles'
 import { DrySelectableAnswers, MaxSelectableInfo } from './../../components/index'
 import dict from './../../dictionary'
 
@@ -21,8 +20,6 @@ const PreviewQuestionView = ({
   currentNumOfAnswers,
 }: TProps) => {
   //
-  const globalClasses = useGlobalStyles()
-
   const { multipleChoice, maxSelectable } = formValues.options
 
   return (
@@ -43,7 +40,7 @@ const PreviewQuestionView = ({
           />
         </div>
         <div>
-          <div className={globalClasses.rightAligned}>
+          <div>
             <ButtonGroup variant="contained" color="secondary">
               <Button onClick={onBackButtonClick}>{dict.actions.back}</Button>
               <Button onClick={onCreateButtonClick}>{dict.actions.create}</Button>
