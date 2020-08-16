@@ -1,5 +1,5 @@
 import React from 'react'
-import { Grid, Divider, Header, Icon } from 'semantic-ui-react'
+import { Grid, Divider, Header, Icon, Message } from 'semantic-ui-react'
 
 import { AuthenticationForm, SaveUserForm } from 'client/components/index'
 import dict from 'client/components/dictionary'
@@ -20,6 +20,7 @@ export default ({ onAuthSuccess }) => (
           <Icon name="user plus" size="mini" color="blue" />
           {dict.register}
         </Header>
+        <Message info size="mini" content={dict.minAgeInfo} />
         <Divider />
         <SaveUserForm isNew={true} onAuthSuccess={onAuthSuccess} />
       </Grid.Column>

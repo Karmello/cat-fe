@@ -1,3 +1,5 @@
+import { USER_MIN_AGE } from 'shared/utils/index'
+
 export default {
   browse: 'Browse',
   country: 'Country',
@@ -10,6 +12,7 @@ export default {
   loginOrRegister: 'Login or register',
   login: 'Login',
   logout: 'Logout',
+  minAgeInfo: `You have to be at least ${USER_MIN_AGE} years old to create a profile.`,
   or: 'or',
   password: 'Password',
   profile: 'Profile',
