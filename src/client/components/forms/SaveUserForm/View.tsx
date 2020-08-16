@@ -11,8 +11,13 @@ import {
   PASSWORD_MAX_LENGTH,
 } from 'shared/utils/index'
 
-export default ({ isNew, initialValues, countries, validate, onSubmit }) => (
-  <Formik initialValues={initialValues} validate={validate} onSubmit={onSubmit}>
+export default ({ isNew, initialValues, countries, apiErrors, validate, onSubmit }) => (
+  <Formik
+    initialValues={initialValues}
+    validate={validate}
+    onSubmit={onSubmit}
+    validateOnBlur={false}
+  >
     {({
       values,
       errors,
@@ -24,6 +29,8 @@ export default ({ isNew, initialValues, countries, validate, onSubmit }) => (
       setFieldValue,
     }) => {
       //
+      if (apiErrors) errors = apiErrors
+
       const handleError = (fieldName: string) =>
         submitCount > 0 && errors[fieldName]
           ? { content: errors[fieldName], pointing: 'below' }

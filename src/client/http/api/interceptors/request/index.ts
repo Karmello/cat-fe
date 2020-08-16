@@ -10,7 +10,7 @@ export default (config: AxiosRequestConfig) => {
   const { dispatch, getState } = getStore()
   const { API_URL } = getState().environment
 
-  dispatch(toggleLoading(true))
+  // dispatch(toggleLoading(true))
 
   const token = getAuthToken()
   if (token && config.url.includes(API_URL)) config.headers[X_AUTH_TOKEN] = token

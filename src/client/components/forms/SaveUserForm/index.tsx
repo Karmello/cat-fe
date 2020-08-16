@@ -1,8 +1,9 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { AxiosResponse, AxiosError } from 'axios'
+import keys from 'lodash/keys'
 
 import { saveUserRequest } from 'client/http/index'
-import { TSaveUserFormValues, REQUEST_DELAY } from 'utils/index'
+import { TSaveUserFormValues } from 'utils/index'
 
 import {
   COUNTRIES,
@@ -39,9 +40,12 @@ const initialValues = {
 
 const SaveUserForm = ({ isNew, onAuthSuccess }) => {
   //
-  const validate = (values: TSaveUserFormValues) =>
-    new Promise(resolve => setTimeout(resolve, REQUEST_DELAY)).then(() => {
+  const [apiErrors, setApiErrors] = useState(null)
+
+  const validate = (values: TSaveUserFormValues, props) =>
+    new Promise(resolve => {
       const errors = {} as any
+
       const emailErr = checkPresence(values.email) || checkEmail(values.email)
       const usernameErr =
         checkPresence(values.username) ||
@@ -55,24 +59,35 @@ const SaveUserForm = ({ isNew, onAuthSuccess }) => {
         checkMaxLength(PASSWORD_MAX_LENGTH)(values.password)
       const dateOfBirthErr = checkPresence(values.dateOfBirth)
       const countryErr = checkPresence(values.country)
+
       if (emailErr) errors.email = emailErr
       if (usernameErr) errors.username = usernameErr
       if (passwordErr) errors.password = passwordErr
       if (dateOfBirthErr) errors.dateOfBirth = dateOfBirthErr
       if (countryErr) errors.country = countryErr
-      return errors
+
+      setTimeout(() => resolve(errors))
     })
 
-  const onSubmit = (values: TSaveUserFormValues) =>
-    saveUserRequest({ ...values, dateOfBirth: values.dateOfBirth.substring(0, 10) }, true)
+  const onSubmit = (values: TSaveUserFormValues) => {
+    const dateOfBirth = new Date(values.dateOfBirth).toISOString().substring(0, 10)
+    return saveUserRequest({ ...values, dateOfBirth }, true)
       .then((res: AxiosResponse) => onAuthSuccess(res))
-      .catch((err: AxiosError) => console.log(err.response.data))
+      .catch((err: AxiosError) => {
+        const apiErrors = {}
+        keys(err.response.data).forEach(
+          key => (apiErrors[key] = err.response.data[key].properties.message)
+        )
+        setApiErrors(apiErrors)
+      })
+  }
 
   return (
     <View
       isNew={isNew}
       initialValues={initialValues}
       countries={countries}
+      apiErrors={apiErrors}
       validate={validate}
       onSubmit={onSubmit}
     />

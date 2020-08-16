@@ -25,6 +25,10 @@
       "path": "src\\utils"
     },
     {
+      "name": "http",
+      "path": "src\\client\\http"
+    },
+    {
       "name": "pages",
       "path": "src\\client\\components\\pages"
     },
