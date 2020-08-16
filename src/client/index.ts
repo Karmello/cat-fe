@@ -7,6 +7,7 @@ import { unregister } from './../serviceWorker'
 import render from 'client/render/index'
 
 import 'semantic-ui-css/semantic.min.css'
+import 'react-semantic-ui-datepickers/dist/react-semantic-ui-datepickers.css'
 import './style.css'
 
 unregister()

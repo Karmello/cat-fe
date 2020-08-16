@@ -1,33 +1,42 @@
 import React from 'react'
+import { Formik } from 'formik'
 import { Form, Button, Loader, Message } from 'semantic-ui-react'
 
 import dict from 'client/components/dictionary'
 
-export default ({ formValues, authFormAsyncErrMsg, isAppLoading, handleChange, handleSubmit }) => (
-  <>
-    <Loader indeterminate active={isAppLoading}>
-      {dict.submitting}
-    </Loader>
-    {authFormAsyncErrMsg && <Message error floating size="mini" content={authFormAsyncErrMsg} />}
-    <Form onSubmit={handleSubmit} error={authFormAsyncErrMsg}>
-      <Form.Input
-        name="username"
-        label={dict.username}
-        value={formValues.username}
-        onChange={handleChange}
-        disabled={isAppLoading}
-      />
-      <Form.Input
-        name="password"
-        label={dict.password}
-        value={formValues.password}
-        onChange={handleChange}
-        type="password"
-        disabled={isAppLoading}
-      />
-      <Button type="submit" color="blue" disabled={isAppLoading}>
-        {dict.submit}
-      </Button>
-    </Form>
-  </>
+export default ({ initialValues, onSubmit, authFormAsyncErrMsg }) => (
+  <Formik initialValues={initialValues} onSubmit={onSubmit}>
+    {({ values, isSubmitting, handleSubmit, handleChange, handleBlur }) => (
+      <>
+        <Loader indeterminate active={isSubmitting}>
+          {dict.submitting}
+        </Loader>
+        <Form onSubmit={handleSubmit} error={Boolean(authFormAsyncErrMsg)}>
+          {authFormAsyncErrMsg && <Message error size="small" content={authFormAsyncErrMsg} />}
+          <Form.Input
+            name="username"
+            label={dict.username}
+            value={values.username}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            disabled={isSubmitting}
+            autoComplete="new-password"
+          />
+          <Form.Input
+            name="password"
+            type="password"
+            label={dict.password}
+            value={values.password}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            disabled={isSubmitting}
+            autoComplete="off"
+          />
+          <Button type="submit" floated="right" color="blue" disabled={isSubmitting}>
+            {dict.submit}
+          </Button>
+        </Form>
+      </>
+    )}
+  </Formik>
 )

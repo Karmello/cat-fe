@@ -1,58 +1,118 @@
 import React from 'react'
-import { Form, Button, Loader, Message } from 'semantic-ui-react'
+import { Formik } from 'formik'
+import { Form, Button, Loader } from 'semantic-ui-react'
+import SemanticDatepicker from 'react-semantic-ui-datepickers'
 
+import dict from 'client/components/dictionary'
 import {
   USERNAME_MIN_LENGTH,
   USERNAME_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,
-  USER_MIN_AGE,
-  DOB_FORMAT_PATTERN,
-  COUNTRIES,
-  IUser,
 } from 'shared/utils/index'
 
-import dict from 'client/components/dictionary'
+export default ({ isNew, initialValues, countries, validate, onSubmit }) => (
+  <Formik initialValues={initialValues} validate={validate} onSubmit={onSubmit}>
+    {({
+      values,
+      errors,
+      isSubmitting,
+      handleSubmit,
+      handleChange,
+      handleBlur,
+      submitCount,
+      setFieldValue,
+    }) => {
+      //
+      const handleError = (fieldName: string) =>
+        submitCount > 0 && errors[fieldName]
+          ? { content: errors[fieldName], pointing: 'below' }
+          : undefined
 
-export default ({
-  isNew,
-  formValues,
-  authFormAsyncErrMsg,
-  isAppLoading,
-  handleChange,
-  handleSubmit,
-}) => (
-  <>
-    <Loader indeterminate active={isAppLoading}>
-      {dict.submitting}
-    </Loader>
-    {authFormAsyncErrMsg && <Message error floating size="mini" content={authFormAsyncErrMsg} />}
-    <Form onSubmit={handleSubmit} error={authFormAsyncErrMsg}>
-      <Form.Input
-        name="email"
-        label={dict.email}
-        value={formValues.email}
-        onChange={handleChange}
-        disabled={isAppLoading}
-      />
-      <Form.Input
-        name="username"
-        label={dict.username}
-        value={formValues.username}
-        onChange={handleChange}
-        disabled={isAppLoading}
-      />
-      <Form.Input
-        name="password"
-        label={dict.password}
-        value={formValues.password}
-        onChange={handleChange}
-        type="password"
-        disabled={isAppLoading}
-      />
-      <Button type="submit" color="blue" disabled={isAppLoading}>
-        {dict.submit}
-      </Button>
-    </Form>
-  </>
+      return (
+        <>
+          <Loader indeterminate active={isSubmitting}>
+            {dict.submitting}
+          </Loader>
+          <Form onSubmit={handleSubmit}>
+            <Form.Input
+              name="email"
+              label={dict.email}
+              placeholder={dict.emailExample}
+              value={values.email}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              disabled={isSubmitting}
+              autoComplete="new-password"
+              error={handleError('email')}
+            />
+            <Form.Input
+              name="username"
+              label={dict.username}
+              placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
+              value={values.username}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              disabled={isSubmitting}
+              autoComplete="new-password"
+              error={handleError('username')}
+            />
+            <Form.Input
+              name="password"
+              type="password"
+              label={dict.password}
+              placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
+              value={values.password}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              disabled={isSubmitting}
+              autoComplete="off"
+              error={handleError('password')}
+            />
+            <Form.Field
+              name="dateOfBirth"
+              control={SemanticDatepicker}
+              label={dict.dateOfBirth}
+              placeholder={dict.select}
+              value={values.dateOfBirth}
+              onChange={(e, data) => {
+                if (data.value.getTimezoneOffset) {
+                  data.value.setHours(-data.value.getTimezoneOffset() / 60)
+                  setFieldValue('dateOfBirth', data.value)
+                }
+              }}
+              disabled={isSubmitting}
+              clearable={false}
+              datePickerOnly
+              format={dict.dateOfBirthFormat}
+              icon={false}
+              error={handleError('dateOfBirth')}
+            />
+            <Form.Dropdown
+              name="country"
+              label={dict.country}
+              placeholder={dict.select}
+              value={values.country}
+              options={countries}
+              onChange={(e, data) => {
+                ;(e.target as any).name = 'country'
+                setFieldValue('country', data.value)
+              }}
+              onBlur={e => {
+                ;(e.target as any).name = 'country'
+                handleBlur(e)
+              }}
+              disabled={isSubmitting}
+              search
+              selection
+              error={handleError('country')}
+            />
+            <Button type="submit" floated="right" color="blue" disabled={isSubmitting}>
+              {dict.submit}
+            </Button>
+          </Form>
+        </>
+      )
+    }}
+  </Formik>
 )

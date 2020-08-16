@@ -80,11 +80,11 @@ const RootPage = ({
   const page = getPageByKey(currentPageKey)
   if (initialLoad && page.disableInitialLoadEnter) return null
 
-  setInitialLoad(false)
+  setTimeout(() => setInitialLoad(false))
 
   return (
     <>
-      <div style={{ minHeight: '60em', marginTop: '7em' }}>
+      <div style={{ minHeight: '70em', paddingTop: '7em', paddingBottom: '7em' }}>
         <Container text>
           <page.component />
         </Container>

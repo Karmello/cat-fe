@@ -1,32 +1,33 @@
-import React, { useState } from 'react'
-import { connect } from 'react-redux'
+import React, { useEffect, useState } from 'react'
+import { AxiosResponse } from 'axios'
 
-import { TStore, TAuthenticationFormValues } from 'utils/index'
-
+import { authenticateUserRequest } from 'client/http/index'
+import { TAuthenticationFormValues } from 'utils/index'
 import View from './View'
 
-const AuthenticationForm = props => {
+const initialValues = {
+  username: '',
+  password: '',
+}
+
+const AuthenticationForm = ({ onAuthSuccess }) => {
   //
-  const { onLoginButtonClick } = props
+  const [authFormAsyncErrMsg, setAuthFormAsyncErrMsg] = useState('')
 
-  const [formValues, setFormValues] = useState<TAuthenticationFormValues>({
-    username: '',
-    password: '',
-  })
+  const onSubmit = (values: TAuthenticationFormValues) =>
+    authenticateUserRequest(values)
+      .then((res: AxiosResponse) => onAuthSuccess(res))
+      .catch(err => setAuthFormAsyncErrMsg(err.response.data))
 
-  const handleChange = (e, { name, value }) => setFormValues({ ...formValues, [name]: value })
-  const handleSubmit = () => onLoginButtonClick(formValues)
+  useEffect(() => setAuthFormAsyncErrMsg(''), [])
 
   return (
     <View
-      {...props}
-      formValues={formValues}
-      handleChange={handleChange}
-      handleSubmit={handleSubmit}
+      initialValues={initialValues}
+      onSubmit={onSubmit}
+      authFormAsyncErrMsg={authFormAsyncErrMsg}
     />
   )
 }
 
-export default connect((store: TStore) => ({
-  isAppLoading: store.app.isLoading,
-}))(AuthenticationForm)
+export default AuthenticationForm
