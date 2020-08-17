@@ -8,19 +8,13 @@ export default ({ onAuthSuccess }) => (
   <Grid columns={2} stackable>
     <Grid.Row verticalAlign="top">
       <Grid.Column floated="left" width="7">
-        <Header as="h3">
-          <Icon name="user plus" size="mini" color="blue" />
-          {dict.register}
-        </Header>
+        <Header as="h3" icon={<Icon name="user plus" color="blue" />} content={dict.register} />
         <Message info size="mini" content={dict.minAgeInfo} />
         <Divider />
         <SaveUserForm isNew={true} onAuthSuccess={onAuthSuccess} />
       </Grid.Column>
       <Grid.Column floated="right" width="7">
-        <Header as="h3">
-          <Icon name="user circle" size="mini" color="blue" />
-          {dict.login}
-        </Header>
+        <Header as="h3" icon={<Icon name="user circle" color="blue" />} content={dict.login} />
         <Divider />
         <AuthenticationForm onAuthSuccess={onAuthSuccess} />
       </Grid.Column>

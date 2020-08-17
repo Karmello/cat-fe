@@ -1,6 +1,6 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { Tab, Header, Grid, Divider } from 'semantic-ui-react'
+import { Tab, Header, Grid, Divider, Icon } from 'semantic-ui-react'
 
 import { SaveUserForm, UpdatePasswordForm, UploadAvatarForm } from 'client/components/index'
 import { TStore } from 'utils/index'
@@ -12,9 +12,12 @@ const SettingsPage = ({ remoteData }) => {
 
   return (
     <>
-      <Header as="h3" attached="top">
-        {dict.settings}
-      </Header>
+      <Header
+        as="h3"
+        attached="top"
+        icon={<Icon name="settings" color="blue" />}
+        content={dict.settings}
+      />
       <Tab
         renderActiveOnly={false}
         menu={{ attached: true, pointing: true }}
