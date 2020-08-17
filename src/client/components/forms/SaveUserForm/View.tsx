@@ -23,6 +23,7 @@ import {
 export default ({
   isNew,
   initialValues,
+  initialErrors,
   maxDateOfBirth,
   countries,
   apiErrors,
@@ -31,10 +32,10 @@ export default ({
 }) => (
   <Formik
     initialValues={initialValues}
+    initialErrors={initialErrors}
     onSubmit={onSubmit}
     validateOnChange={false}
     validateOnBlur={false}
-    initialErrors={initialValues}
   >
     {formik => {
       //
@@ -45,6 +46,7 @@ export default ({
         handleSubmit,
         setFieldError,
         setFieldValue,
+        dirty,
         isValid,
       } = formik
 
@@ -93,32 +95,34 @@ export default ({
               autoComplete="new-password"
               error={handleError('username')}
             />
-            <Form.Input
-              name="password"
-              type="password"
-              label={dict.password}
-              placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
-              value={values.password}
-              onChange={(e, { value }) => {
-                setApiErrors(null)
-                const err =
-                  checkPresence(value) ||
-                  checkAlphaChars(true)(value) ||
-                  checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
-                  checkMaxLength(PASSWORD_MAX_LENGTH)(value)
-                setFieldError('password', err || undefined)
-                setFieldValue('password', value)
-              }}
-              disabled={isSubmitting}
-              autoComplete="off"
-              error={handleError('password')}
-            />
+            {isNew && (
+              <Form.Input
+                name="password"
+                type="password"
+                label={dict.password}
+                placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
+                value={values.password}
+                onChange={(e, { value }) => {
+                  setApiErrors(null)
+                  const err =
+                    checkPresence(value) ||
+                    checkAlphaChars(true)(value) ||
+                    checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
+                    checkMaxLength(PASSWORD_MAX_LENGTH)(value)
+                  setFieldError('password', err || undefined)
+                  setFieldValue('password', value)
+                }}
+                disabled={isSubmitting}
+                autoComplete="off"
+                error={handleError('password')}
+              />
+            )}
             <Form.Field
               name="dateOfBirth"
               control={SemanticDatepicker}
               label={dict.dateOfBirth}
               placeholder={dict.select}
-              value={values.dateOfBirth}
+              value={values.dateOfBirth ? new Date(values.dateOfBirth) : ''}
               maxDate={maxDateOfBirth}
               onChange={(e, { value }) => {
                 setApiErrors(null)
@@ -126,7 +130,7 @@ export default ({
                 setFieldError('dateOfBirth', err || undefined)
                 if (value) {
                   value.setHours(-value.getTimezoneOffset() / 60)
-                  setFieldValue('dateOfBirth', value)
+                  setFieldValue('dateOfBirth', value.toISOString().substring(0, 10))
                 }
               }}
               disabled={isSubmitting}
@@ -155,7 +159,12 @@ export default ({
               selection
               error={handleError('country')}
             />
-            <Button type="submit" floated="right" color="blue" disabled={!isValid || isSubmitting}>
+            <Button
+              type="submit"
+              floated="right"
+              color="blue"
+              disabled={!dirty || !isValid || isSubmitting}
+            >
               {dict.submit}
             </Button>
           </Form>

@@ -19,7 +19,7 @@ const HomePage = ({ user }) => {
         {dict.welcomeToTheApp}
       </Header>
       {!user && (
-        <Button size="large" floated="right" color="blue" onClick={goToAuthPage}>
+        <Button floated="right" color="blue" onClick={goToAuthPage}>
           {dict.loginOrRegister}
         </Button>
       )}

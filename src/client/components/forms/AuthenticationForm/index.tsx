@@ -26,6 +26,7 @@ const AuthenticationForm = ({ onAuthSuccess }) => {
       initialValues={initialValues}
       onSubmit={onSubmit}
       authFormAsyncErrMsg={authFormAsyncErrMsg}
+      setAuthFormAsyncErrMsg={setAuthFormAsyncErrMsg}
     />
   )
 }

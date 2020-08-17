@@ -28,32 +28,40 @@ const initialValues = {
   country: '',
 }
 
-const SaveUserForm = ({ isNew, onAuthSuccess }) => {
+const SaveUserForm = props => {
   //
+  const { isNew, onAuthSuccess } = props
   const [apiErrors, setApiErrors] = useState(null)
 
-  const onSubmit = (values: TSaveUserFormValues) => {
-    const dateOfBirth = new Date(values.dateOfBirth).toISOString().substring(0, 10)
-    return saveUserRequest({ ...values, dateOfBirth }, true)
-      .then((res: AxiosResponse) => onAuthSuccess(res))
-      .catch((err: AxiosError) => {
-        const apiErrors = {}
-        keys(err.response.data).forEach(
-          key => (apiErrors[key] = err.response.data[key].properties.message)
-        )
-        setApiErrors(apiErrors)
-      })
+  const handleError = (err: AxiosError) => {
+    const apiErrors = {}
+    console.log(err)
+    keys(err.response.data).forEach(
+      key => (apiErrors[key] = err.response.data[key].properties.message)
+    )
+    setApiErrors(apiErrors)
   }
+
+  const onRegisterNewUser = (values: TSaveUserFormValues) =>
+    saveUserRequest(values, true)
+      .then((res: AxiosResponse) => onAuthSuccess(res))
+      .catch(handleError)
+
+  const onUpdateExistingUser = (values: TSaveUserFormValues) =>
+    saveUserRequest(values, false)
+      .then((res: AxiosResponse) => onAuthSuccess(res))
+      .catch(handleError)
 
   return (
     <View
       isNew={isNew}
-      initialValues={initialValues}
+      initialValues={props.initialValues || initialValues}
+      initialErrors={isNew ? initialValues : {}}
       maxDateOfBirth={maxDateOfBirth}
       countries={countries}
       apiErrors={apiErrors}
       setApiErrors={setApiErrors}
-      onSubmit={onSubmit}
+      onSubmit={isNew ? onRegisterNewUser : onUpdateExistingUser}
     />
   )
 }

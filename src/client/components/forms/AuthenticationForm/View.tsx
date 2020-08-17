@@ -18,7 +18,7 @@ import {
 
 import dict from 'client/components/dictionary'
 
-export default ({ initialValues, onSubmit, authFormAsyncErrMsg }) => (
+export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsyncErrMsg }) => (
   <Formik
     initialValues={initialValues}
     initialErrors={initialValues}
@@ -38,6 +38,7 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg }) => (
             label={dict.username}
             value={values.username}
             onChange={(e, { value }) => {
+              if (authFormAsyncErrMsg) setAuthFormAsyncErrMsg('')
               const err =
                 checkPresence(value) ||
                 checkAlphaChars()(value) ||
@@ -55,6 +56,7 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg }) => (
             label={dict.password}
             value={values.password}
             onChange={(e, { value }) => {
+              if (authFormAsyncErrMsg) setAuthFormAsyncErrMsg('')
               const err =
                 checkPresence(value) ||
                 checkAlphaChars(true)(value) ||
