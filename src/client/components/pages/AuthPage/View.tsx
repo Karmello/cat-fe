@@ -9,20 +9,20 @@ export default ({ onAuthSuccess }) => (
     <Grid.Row verticalAlign="top">
       <Grid.Column floated="left" width="7">
         <Header as="h3">
-          <Icon name="user circle" size="mini" color="blue" />
-          {dict.login}
-        </Header>
-        <Divider />
-        <AuthenticationForm onAuthSuccess={onAuthSuccess} />
-      </Grid.Column>
-      <Grid.Column floated="right" width="7">
-        <Header as="h3">
           <Icon name="user plus" size="mini" color="blue" />
           {dict.register}
         </Header>
         <Message info size="mini" content={dict.minAgeInfo} />
         <Divider />
         <SaveUserForm isNew={true} onAuthSuccess={onAuthSuccess} />
+      </Grid.Column>
+      <Grid.Column floated="right" width="7">
+        <Header as="h3">
+          <Icon name="user circle" size="mini" color="blue" />
+          {dict.login}
+        </Header>
+        <Divider />
+        <AuthenticationForm onAuthSuccess={onAuthSuccess} />
       </Grid.Column>
     </Grid.Row>
   </Grid>

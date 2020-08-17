@@ -11,7 +11,7 @@ export default ({ navigateTo, loggedIn, handleLogout }) => (
         {APP_NAME}
       </Menu.Item>
       <Menu.Item onClick={() => navigateTo(PageKey.HomePage)}>{dict.home}</Menu.Item>
-      <Dropdown item simple text={dict.questions}>
+      <Dropdown item text={dict.questions}>
         <Dropdown.Menu>
           <Dropdown.Item onClick={() => navigateTo(PageKey.BrowseQuestionsPage)}>
             {dict.browse}
@@ -22,7 +22,7 @@ export default ({ navigateTo, loggedIn, handleLogout }) => (
         </Dropdown.Menu>
       </Dropdown>
       {loggedIn && (
-        <Dropdown item simple text={dict.user}>
+        <Dropdown item text={dict.user}>
           <Dropdown.Menu>
             <Dropdown.Item onClick={() => navigateTo(PageKey.ProfilePage)}>
               {dict.profile}

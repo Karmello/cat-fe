@@ -15,12 +15,12 @@ const HomePage = ({ user }) => {
 
   return (
     <>
-      <Header as="h1" dividing>
+      <Header as="h2" dividing>
         {dict.welcomeToTheApp}
       </Header>
       {!user && (
         <Button floated="right" color="blue" onClick={goToAuthPage}>
-          {dict.loginOrRegister}
+          {dict.myAccount}
         </Button>
       )}
     </>

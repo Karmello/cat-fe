@@ -4,7 +4,7 @@ import { useHistory } from 'react-router-dom'
 import { AxiosResponse } from 'axios'
 
 import { getPageByKey } from 'client/helpers/index'
-import { TStore, TForm, PageKey } from 'utils/index'
+import { TStore, PageKey } from 'utils/index'
 
 import View from './View'
 

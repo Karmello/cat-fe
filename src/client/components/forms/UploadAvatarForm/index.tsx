@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { ButtonGroup, Button } from '@material-ui/core'
 
-import { FormLayout, UserAvatar } from 'client/components/index'
+import { FormLayout } from 'client/components/index'
 import { uploadToBucket } from 'client/http/index'
 import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers/index'
 import { toggleLoading, toggleSnackBar } from 'client/store/actions/index'
@@ -84,7 +84,7 @@ const UploadAvatarForm = ({ isAppLoading, userId }: TProps) => {
 
   return (
     <div>
-      <FormLayout title={dict.title} AvatarComponent={<UserAvatar size="S" />} stretch>
+      <FormLayout title={dict.title} stretch>
         <div>
           <input
             id={IMAGE_INPUT_ID}

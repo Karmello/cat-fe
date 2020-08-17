@@ -1,43 +1,76 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { AxiosResponse, AxiosError } from 'axios'
+import { Tab, Header, Grid, Divider } from 'semantic-ui-react'
 
 import { SaveUserForm, UpdatePasswordForm, UploadAvatarForm } from 'client/components/index'
-import { toggleSnackBar } from 'client/store/actions'
-import { updatePasswordRequest } from 'client/http/index'
-import { TStore, FormName, AppSnackBarType } from 'utils/index'
-import dict from './dictionary'
+import { TStore } from 'utils/index'
+import dict from 'client/components/dictionary'
 
-const SettingsPage = ({ form, remoteData, isLoading }) => {
+const SettingsPage = ({ remoteData }) => {
   //
   const dispatch = useDispatch()
 
-  const onUpdatePassword = (stopSubmit, initialize) => {
-    const body = { _id: remoteData.user._id, ...form[FormName.UpdatePasswordForm].values }
-    updatePasswordRequest(body)
-      .then((res: AxiosResponse) => {
-        initialize()
-        handleReqSuccess(res)
-      })
-      .catch(err => {})
-  }
-
-  const handleReqSuccess = (res: AxiosResponse) => {
-    dispatch(toggleSnackBar(AppSnackBarType.Success, dict.savedMsg))
-  }
-
   return (
-    <SaveUserForm initialValues={remoteData.user} onAuthSuccess={handleReqSuccess} />
-    /* <UpdatePasswordForm
-        onSyncValidationSuccess={onUpdatePassword}
-        isLoading={isLoading}
+    <>
+      <Header as="h3" attached="top">
+        {dict.settings}
+      </Header>
+      <Tab
+        renderActiveOnly={false}
+        menu={{ attached: true, pointing: true }}
+        panes={[
+          {
+            menuItem: dict.personalDetails,
+            pane: (
+              <Tab.Pane key={dict.personalDetails} attached="bottom">
+                <Grid stackable centered>
+                  <Grid.Row verticalAlign="top">
+                    <Grid.Column width="7">
+                      <Divider hidden />
+                      <SaveUserForm dispatch={dispatch} initialValues={remoteData.user} />
+                    </Grid.Column>
+                  </Grid.Row>
+                </Grid>
+              </Tab.Pane>
+            ),
+          },
+          {
+            menuItem: dict.password,
+            pane: (
+              <Tab.Pane key={dict.password} attached="bottom">
+                <Grid stackable centered>
+                  <Grid.Row verticalAlign="top">
+                    <Grid.Column width="7">
+                      <Divider hidden />
+                      <UpdatePasswordForm dispatch={dispatch} />
+                    </Grid.Column>
+                  </Grid.Row>
+                </Grid>
+              </Tab.Pane>
+            ),
+          },
+          {
+            menuItem: dict.profilePicture,
+            pane: (
+              <Tab.Pane key={dict.profilePicture} attached="bottom">
+                <UploadAvatarForm userId={remoteData.user._id} />
+              </Tab.Pane>
+            ),
+          },
+          {
+            menuItem: dict.payment,
+            pane: (
+              <Tab.Pane key={dict.payment} attached="bottom">
+                to be done
+              </Tab.Pane>
+            ),
+          },
+        ]}
       />
-     <UploadAvatarForm userId={remoteData.user._id} /> */
+    </>
   )
 }
 
 export default connect((store: TStore) => ({
-  form: store.form,
   remoteData: store.remoteData,
-  isLoading: store.app.isLoading,
 }))(SettingsPage)

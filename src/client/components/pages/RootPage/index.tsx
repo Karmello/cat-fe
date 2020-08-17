@@ -84,7 +84,7 @@ const RootPage = ({
 
   return (
     <>
-      <div style={{ minHeight: '70em', paddingTop: '7em', paddingBottom: '7em' }}>
+      <div style={{ minHeight: '70em', paddingTop: '8em', paddingBottom: '8em' }}>
         <Container text>
           <page.component />
         </Container>
