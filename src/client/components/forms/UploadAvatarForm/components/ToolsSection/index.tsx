@@ -1,51 +1,60 @@
 import React from 'react'
-import { Box, Button, Slider, Typography, Grid } from '@material-ui/core'
+import { Button, Header, Grid } from 'semantic-ui-react'
+import { Slider } from 'rsuite'
 
 import dict from './../../dictionary'
 import cropperDefaults from './../../defaults'
 
-const ToolsSection = ({ cropper, setCropper }) => {
+const ToolsSection = ({ cropper, setCropper, isLoading }) => {
   //
-  const onResetClick = () => setCropper({ ...cropperDefaults, image: cropper.image })
+  const onResetClick = () =>
+    setCropper({
+      ...cropper,
+      zoom: cropperDefaults.zoom,
+      rotation: cropperDefaults.rotation,
+      image: cropper.image,
+    })
 
   const { minZoom, maxZoom } = cropperDefaults
 
   return (
-    <Box mb={2}>
-      <Grid container justify="center" spacing={5}>
-        <Grid item>
-          <div style={{ width: '150px' }}>
-            <Typography>{dict.sliders.zoom}</Typography>
-            <Slider
-              min={minZoom}
-              max={maxZoom}
-              step={0.0001}
-              value={cropper.zoom}
-              disabled={!cropper.image}
-              onChange={(e, value) => setCropper({ ...cropper, zoom: Number(value) })}
-            />
-          </div>
-        </Grid>
-        <Grid item>
-          <div style={{ width: '150px' }}>
-            <Typography>{dict.sliders.rotation}</Typography>
-            <Slider
-              min={0}
-              max={360}
-              step={0.0001}
-              value={cropper.rotation}
-              disabled={!cropper.image}
-              onChange={(e, value) => setCropper({ ...cropper, rotation: Number(value) })}
-            />
-          </div>
-        </Grid>
-        <Grid item>
-          <Button disabled={!cropper.image} onClick={onResetClick}>
+    <Grid stackable centered>
+      <Grid.Row verticalAlign="top">
+        <Grid.Column>
+          <Header as="h5" content={dict.sliders.zoom} />
+          <Slider
+            value={cropper.zoom}
+            min={minZoom}
+            max={maxZoom}
+            step={0.001}
+            tooltip={false}
+            disabled={isLoading || !cropper.image}
+            onChange={value => setCropper({ ...cropper, zoom: Number(value) })}
+          />
+        </Grid.Column>
+      </Grid.Row>
+      <Grid.Row verticalAlign="top">
+        <Grid.Column>
+          <Header as="h5" content={dict.sliders.rotation} />
+          <Slider
+            value={cropper.rotation}
+            min={0}
+            max={360}
+            step={0.001}
+            tooltip={false}
+            disabled={isLoading || !cropper.image}
+            onChange={value => setCropper({ ...cropper, rotation: Number(value) })}
+          />
+        </Grid.Column>
+      </Grid.Row>
+      <Grid.Row verticalAlign="top">
+        <Grid.Column>
+          <Button floated="right" disabled={isLoading || !cropper.image} onClick={onResetClick}>
             {dict.buttons.reset}
           </Button>
-        </Grid>
-      </Grid>
-    </Box>
+        </Grid.Column>
+      </Grid.Row>
+    </Grid>
   )
 }
 

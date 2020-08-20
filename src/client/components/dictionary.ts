@@ -1,6 +1,8 @@
 import { USER_MIN_AGE } from 'shared/utils/index'
+import { AVATAR_SIZE } from 'utils/index'
 
 export default {
+  avatarSizeInfo: `Your avatar will be ${AVATAR_SIZE} x ${AVATAR_SIZE} pixels.`,
   browse: 'Browse',
   country: 'Country',
   create: 'Create',
@@ -28,6 +30,7 @@ export default {
   settings: 'Settings',
   submit: 'Submit',
   submitting: 'Submitting ...',
+  upload: 'Upload',
   user: 'User',
   username: 'Username',
   welcomeToTheApp: 'Welcome to the Ask The World app.',

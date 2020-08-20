@@ -1,6 +1,6 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { Tab, Header, Grid, Divider, Icon } from 'semantic-ui-react'
+import { Tab, Header, Grid, Divider, Icon, Segment } from 'semantic-ui-react'
 
 import { SaveUserForm, UpdatePasswordForm, UploadAvatarForm } from 'client/components/index'
 import { TStore } from 'utils/index'
@@ -56,7 +56,14 @@ const SettingsPage = ({ remoteData }) => {
             menuItem: dict.profilePicture,
             pane: (
               <Tab.Pane key={dict.profilePicture} attached="bottom">
-                <UploadAvatarForm userId={remoteData.user._id} />
+                <Grid stackable centered>
+                  <Grid.Row verticalAlign="top">
+                    <Grid.Column width="16">
+                      <Divider hidden />
+                      <UploadAvatarForm userId={remoteData.user._id} />
+                    </Grid.Column>
+                  </Grid.Row>
+                </Grid>
               </Tab.Pane>
             ),
           },

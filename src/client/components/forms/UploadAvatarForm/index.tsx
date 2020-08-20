@@ -1,17 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { ButtonGroup, Button } from '@material-ui/core'
 
-import { FormLayout } from 'client/components/index'
 import { uploadToBucket } from 'client/http/index'
 import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers/index'
 import { toggleLoading, toggleSnackBar } from 'client/store/actions/index'
 import { REQUEST_DELAY, AppSnackBarType, TStore } from 'utils/index'
 
-import { CropperSection, ToolsSection } from './components/index'
 import { getCroppedImg } from './helpers/index'
 import dict from './dictionary'
 import cropperDefaults from './defaults'
+import View from './View'
 
 const IMAGE_INPUT_ID = 'imageInput'
 
@@ -45,17 +43,21 @@ const UploadAvatarForm = ({ isAppLoading, userId }: TProps) => {
     const fileReader = new FileReader()
     fileReader.onloadend = () => {
       setTimeout(() => {
-        setCropper({ ...cropperDefaults, image: fileReader.result as any })
+        setCropper({
+          ...cropperDefaults,
+          image: fileReader.result as any,
+        })
         setLoading(false)
       }, REQUEST_DELAY)
     }
     if (e.target.files[0]) {
       setData(e.target.files[0])
-      fileReader.readAsDataURL(e.target.files[0])
+      const file = e.target.files[0]
+      setTimeout(() => fileReader.readAsDataURL(file), REQUEST_DELAY)
     }
   }
 
-  const onUpdateClick = () => {
+  const onUploadClick = () => {
     if (data) {
       dispatch(toggleLoading(true))
       setTimeout(() => {
@@ -83,36 +85,15 @@ const UploadAvatarForm = ({ isAppLoading, userId }: TProps) => {
   }
 
   return (
-    <div>
-      <FormLayout title={dict.title} stretch>
-        <div>
-          <input
-            id={IMAGE_INPUT_ID}
-            type="file"
-            accept=".png,.jpg,.jpeg"
-            style={{ display: 'none' }}
-            onChange={onChoose}
-          />
-          <ToolsSection cropper={cropper} setCropper={setCropper} />
-          <div style={{ visibility: isAppLoading ? 'hidden' : 'visible' }}>
-            <CropperSection
-              cropper={cropper}
-              setCropper={setCropper}
-              setCroppedAreaPixels={setCroppedAreaPixels}
-              isLoading={isLoading}
-            />
-          </div>
-        </div>
-        <div>
-          <div>
-            <ButtonGroup variant="contained" color="secondary">
-              <Button onClick={onBrowseClick}>{dict.buttons.browse}</Button>
-              <Button onClick={onUpdateClick}>{dict.buttons.upload}</Button>
-            </ButtonGroup>
-          </div>
-        </div>
-      </FormLayout>
-    </div>
+    <View
+      cropper={cropper}
+      setCropper={setCropper}
+      setCroppedAreaPixels={setCroppedAreaPixels}
+      isLoading={isLoading}
+      onChoose={onChoose}
+      onBrowseClick={onBrowseClick}
+      onUploadClick={onUploadClick}
+    />
   )
 }
 
