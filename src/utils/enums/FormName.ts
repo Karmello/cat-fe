@@ -1,8 +1,8 @@
 enum FormName {
+  AnswerQuestionForm = 'answer-question-form',
   AuthenticationForm = 'authentication-form',
   BrowseQuestionsForm = 'browse-questions-form',
-  ExistingQuestionForm = 'existing-question-form',
-  NewQuestionForm = 'new-question-form',
+  CreateQuestionForm = 'create-question-form',
   SaveUserForm = 'save-user-form',
   UpdatePasswordForm = 'update-password-form',
 }

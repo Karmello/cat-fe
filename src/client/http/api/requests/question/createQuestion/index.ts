@@ -1,13 +1,13 @@
 import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath } from 'shared/utils/index'
-import { TNewQuestionFormValues } from 'utils/index'
+import { TCreateQuestionFormValues } from 'utils/index'
 import { getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
 import { storeFreshQuestionData } from 'client/store/actions'
 import { api } from 'client/http/index'
 
-export default async (formValues: TNewQuestionFormValues): Promise<any> => {
+export default async (formValues: TCreateQuestionFormValues): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
   const { API_URL } = getState().environment

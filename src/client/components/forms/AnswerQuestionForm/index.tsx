@@ -12,7 +12,7 @@ import {
 
 import { IQuestion, IUser } from 'shared/utils/index'
 import { updateQuestionRequest } from 'client/http'
-import { FormName, TStore, TExistingQuestionFormValues, TFormProps } from 'utils/index'
+import { FormName, TStore, TAnswerQuestionFormValues, TFormProps } from 'utils/index'
 
 import AnswerQuestionView from './AnswerQuestionView'
 import QuestionStatsView from './QuestionStatsView'
@@ -24,7 +24,7 @@ type TProps = {
 
 type TStateProps = {
   isLoading: boolean
-  formValues: TExistingQuestionFormValues
+  formValues: TAnswerQuestionFormValues
   userData: IUser
 }
 
@@ -80,15 +80,15 @@ export const ExistingQuestion = ({
   )
 }
 
-export default reduxForm<TExistingQuestionFormValues, TProps>({
-  form: FormName.ExistingQuestionForm,
+export default reduxForm<TAnswerQuestionFormValues, TProps>({
+  form: FormName.AnswerQuestionForm,
   initialValues,
 })(
   connect(
     /* istanbul ignore next */
     (store: TStore) => ({
       isLoading: store.app.isLoading,
-      formValues: store.form[FormName.ExistingQuestionForm].values,
+      formValues: store.form[FormName.AnswerQuestionForm].values,
       userData: store.remoteData.user,
     })
   )(ExistingQuestion)

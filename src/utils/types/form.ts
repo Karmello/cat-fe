@@ -18,7 +18,7 @@ export type TUpdatePasswordFormValues = {
   newPassword: string
 }
 
-export type TNewQuestionFormValues = {
+export type TCreateQuestionFormValues = {
   text: string
   answers: { text: string }[]
   options: {
@@ -27,7 +27,7 @@ export type TNewQuestionFormValues = {
   }
 }
 
-export type TExistingQuestionFormValues = {
+export type TAnswerQuestionFormValues = {
   answers: { selected: boolean }[]
   answer: string
 }

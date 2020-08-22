@@ -3,13 +3,13 @@ import { Field } from 'redux-form'
 import { FormControl } from '@material-ui/core'
 
 import { IQuestion } from 'shared/utils/index'
-import { TExistingQuestionFormValues, TFormProps } from 'utils/index'
+import { TAnswerQuestionFormValues, TFormProps } from 'utils/index'
 import { Checkbox, RadioGroup } from 'client/components/index'
 
 type TProps = {
   disabled?: boolean
   inputData: IQuestion
-  formValues: TExistingQuestionFormValues
+  formValues: TAnswerQuestionFormValues
 }
 
 const SelectableAnswers = ({ inputData, disabled, formValues, change }: TProps & TFormProps) => {

@@ -1,7 +1,7 @@
 import React, { FunctionComponent } from 'react'
 
-import { CreateQuestionForm } from 'client/components'
+import { NewQuestion } from 'client/components'
 
-const CreateQuestionPage: FunctionComponent = () => <CreateQuestionForm />
+const CreateQuestionPage: FunctionComponent = () => <NewQuestion />
 
 export default CreateQuestionPage

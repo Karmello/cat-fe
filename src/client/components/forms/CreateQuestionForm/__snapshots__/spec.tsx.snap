@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`NewQuestion variant should shallow render 1`] = `
+exports[`DesignQuestionView should shallow render 1`] = `
 <div
   style={
     Object {
@@ -9,37 +9,75 @@ exports[`NewQuestion variant should shallow render 1`] = `
     }
   }
 >
-  <WithStyles(ForwardRef(Paper))>
-    <DesignQuestionView
-      currentNumOfAnswers={4}
-      formValues={
-        Object {
-          "answers": Array [
-            Object {
-              "text": "Water",
+  <FormLayout
+    AvatarComponent={
+      <TextAvatar
+        bgColor="LIGHT_GREEN"
+        text="C"
+      />
+    }
+    stretch={true}
+    subheader="You can add up to 10 answers."
+    title="Create new question"
+  >
+    <div>
+      <Memo()
+        allowSpecialChars={true}
+        label="Your question"
+        maxLength={100}
+        minLength={30}
+        name="text"
+      />
+      <EditableAnswers
+        currentNumOfAnswers={3}
+        setCurrentNumOfAnswers={[Function]}
+      />
+      <Options
+        currentNumOfAnswers={3}
+        formValues={
+          Object {
+            "answers": Array [
+              Object {
+                "text": "Water",
+              },
+              Object {
+                "text": "Tea",
+              },
+              Object {
+                "text": "Coffee",
+              },
+              Object {
+                "text": "Beer",
+              },
+            ],
+            "options": Object {
+              "maxSelectable": 3,
+              "multipleChoice": true,
             },
-            Object {
-              "text": "Tea",
-            },
-            Object {
-              "text": "Coffee",
-            },
-            Object {
-              "text": "Beer",
-            },
-          ],
-          "options": Object {
-            "maxSelectable": 3,
-            "multipleChoice": true,
-          },
-          "text": "What's your favourite drink ?",
+            "text": "What's your favourite drink ?",
+          }
         }
-      }
-      handleSubmit={[Function]}
-      initialize={[Function]}
-      onSyncValidationSuccess={[Function]}
-      setCurrentNumOfAnswers={[Function]}
-    />
-  </WithStyles(ForwardRef(Paper))>
+      />
+    </div>
+    <div>
+      <div>
+        <WithStyles(ForwardRef(ButtonGroup))
+          color="secondary"
+          variant="contained"
+        >
+          <WithStyles(ForwardRef(Button))
+            onClick={[Function]}
+          >
+            Reset form
+          </WithStyles(ForwardRef(Button))>
+          <WithStyles(ForwardRef(Button))
+            onClick={null}
+          >
+            Question preview
+          </WithStyles(ForwardRef(Button))>
+        </WithStyles(ForwardRef(ButtonGroup))>
+      </div>
+    </div>
+  </FormLayout>
 </div>
 `;

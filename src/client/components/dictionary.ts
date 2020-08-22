@@ -30,7 +30,6 @@ export default {
   preview: 'Preview',
   profile: 'Profile',
   profilePicture: 'Profile picture',
-  questionPreview: 'Question preview',
   questions: 'Questions',
   questionStats: 'Question stats',
   register: 'Register',

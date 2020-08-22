@@ -1,34 +1,22 @@
 import React from 'react'
 import { shallow } from 'enzyme'
 
-import { NewQuestion } from './index'
-import { newQuestionMock, dbUserMock } from 'mocks/index'
+import DesignQuestionView from './index'
+import { newQuestionMock } from 'mocks/index'
 
-jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('react-router-dom'),
-  useHistory: () => ({
-    push: jest.fn(),
-  }),
-}))
-
-jest.mock('react-redux', () => ({
-  ...jest.requireActual('react-redux'),
-  useDispatch: () => jest.fn(),
-}))
-
-describe('NewQuestion variant', () => {
+describe('DesignQuestionView', () => {
   //
-  afterAll(() => jest.clearAllMocks())
-
   const props = {
-    formValues: newQuestionMock,
-    userData: dbUserMock,
-    initialize: () => null,
+    currentNumOfAnswers: 3,
+    setCurrentNumOfAnswers: () => null,
+    onSyncValidationSuccess: () => null,
     handleSubmit: () => null,
+    initialize: () => null,
+    formValues: newQuestionMock,
   }
 
   it('should shallow render', () => {
-    const wrapper = shallow(<NewQuestion {...props} />)
+    const wrapper = shallow(<DesignQuestionView {...props} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

@@ -11,9 +11,10 @@ type TProps = {
 }
 
 type TStyle = {
-  width?: string
-  height?: string
-  cursor?: string
+  borderRadius: string
+  width: string
+  height: string
+  cursor: string
 }
 
 const sizes = {
@@ -46,13 +47,16 @@ const BucketImgLoader = ({ src, size, onClick }: TProps) => {
     }
   }, [src])
 
-  let style = {} as TStyle
-  if (size) style = { ...sizes[size] }
+  let style = {
+    borderRadius: '50%',
+    ...sizes[size],
+  } as TStyle
+
   if (onClick) style.cursor = 'pointer'
 
   return blobUrl ? (
     <div style={style}>
-      <SemanticImage src={blobUrl} onClick={onClick} />
+      <SemanticImage circular src={blobUrl} onClick={onClick} />
     </div>
   ) : (
     <Placeholder style={style}>

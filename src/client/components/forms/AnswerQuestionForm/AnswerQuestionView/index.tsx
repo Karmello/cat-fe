@@ -2,7 +2,7 @@ import React from 'react'
 import { ButtonGroup, Button, LinearProgress, Box } from '@material-ui/core'
 
 import { IQuestion } from 'shared/utils/index'
-import { TExistingQuestionFormValues, TFormProps } from 'utils/index'
+import { TAnswerQuestionFormValues, TFormProps } from 'utils/index'
 import { FormLayout, TextAvatar, TextInput, MaxSelectableInfo } from 'client/components/index'
 import dict from 'client/components/dictionary'
 
@@ -11,7 +11,7 @@ import SelectableAnswers from './SelectableAnswers'
 type TProps = {
   isLoading: boolean
   inputData: IQuestion
-  formValues: TExistingQuestionFormValues
+  formValues: TAnswerQuestionFormValues
   onAnswerButtonClick: () => void
   closeAppModal?: () => void
 }

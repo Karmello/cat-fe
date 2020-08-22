@@ -1,83 +1,79 @@
-import React, { useState } from 'react'
-import { reduxForm } from 'redux-form'
-import { connect, useDispatch } from 'react-redux'
-import { AxiosResponse } from 'axios'
-import { Paper } from '@material-ui/core'
+import React from 'react'
+import { Formik } from 'formik'
+import { Loader, Form, Button } from 'semantic-ui-react'
 
-import { IQuestion, IUser } from 'shared/utils/index'
-import { FormName, TStore, TNewQuestionFormValues, TFormProps } from 'utils/index'
+import { QUESTION_INPUT_MIN_LENGTH, QUESTION_INPUT_MAX_LENGTH } from 'shared/utils/index'
+import { TextInput, MaxSelectableInfo } from 'client/components/index'
+import dict from 'client/components/dictionary'
 
-import { setAppModalQuestionId, toggleLoading, toggleNoAccessModal } from 'client/store/actions'
-import { createQuestionRequest } from 'client/http'
+import EditableAnswers from './EditableAnswers'
+import Options from './Options'
+import DrySelectableAnswers from './DrySelectableAnswers'
 
-import DesignQuestionView from './DesignQuestionView'
-import PreviewQuestionView from './PreviewQuestionView'
-import initialValues from './initialValues'
-
-type TStateProps = {
-  formValues: TNewQuestionFormValues
-  userData: IUser
-}
-
-export const NewQuestion = (props: TStateProps & TFormProps) => {
-  //
-  const { formValues, userData, initialize, handleSubmit, change } = props
-  const dispatch = useDispatch()
-  const [currentViewNum, setCurrentViewNum] = useState<number>(1)
-  const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(
-    Object.keys(formValues.answers).length
-  )
-
-  const onSyncValidationSuccess = () => setCurrentViewNum(2)
-  const onBackButtonClick = () => setCurrentViewNum(1)
-
-  const onCreateButtonClick = () => {
-    if (!userData) return dispatch(toggleNoAccessModal(true))
-    return createQuestionRequest(formValues).then((res: AxiosResponse<IQuestion>) => {
-      initialize(initialValues)
-      setCurrentViewNum(1)
-      dispatch(toggleLoading(false))
-      setTimeout(() => dispatch(setAppModalQuestionId(res.data._id)))
-    })
-  }
-
-  return (
-    <div style={{ width: '700px', maxWidth: '100%' }}>
-      <Paper>
-        {currentViewNum === 1 && (
-          <DesignQuestionView
-            onSyncValidationSuccess={onSyncValidationSuccess}
-            currentNumOfAnswers={currentNumOfAnswers}
-            setCurrentNumOfAnswers={setCurrentNumOfAnswers}
-            formValues={formValues}
-            initialize={() => initialize(initialValues)}
-            handleSubmit={handleSubmit}
-            change={change}
-          />
-        )}
-        {currentViewNum === 2 && (
-          <PreviewQuestionView
-            onBackButtonClick={onBackButtonClick}
-            onCreateButtonClick={onCreateButtonClick}
-            formValues={formValues}
-            currentNumOfAnswers={currentNumOfAnswers}
-          />
-        )}
-      </Paper>
-    </div>
-  )
-}
-
-export default reduxForm<TNewQuestionFormValues>({
-  form: FormName.NewQuestionForm,
+const CreateQuestionForm = ({
   initialValues,
-  touchOnBlur: false,
-})(
-  connect(
-    /* istanbul ignore next */
-    (store: TStore) => ({
-      formValues: store.form[FormName.NewQuestionForm].values,
-      userData: store.remoteData.user,
-    })
-  )(NewQuestion)
+  onPreview,
+  onGoBack,
+  onSubmit,
+  currentViewNum,
+  currentNumOfAnswers,
+  setCurrentNumOfAnswers,
+}) => (
+  <Formik
+    initialValues={initialValues}
+    initialErrors={initialValues}
+    onSubmit={onSubmit}
+    validateOnChange={false}
+    validateOnBlur={false}
+  >
+    {({ values, isSubmitting, handleSubmit }) => (
+      <>
+        <Loader indeterminate active={isSubmitting}>
+          {dict.submitting}
+        </Loader>
+        <Form onSubmit={handleSubmit}>
+          {currentViewNum === 1 && (
+            <>
+              {/* <TextInput
+                name="text"
+                label={dict.yourQuestion}
+                minLength={QUESTION_INPUT_MIN_LENGTH}
+                maxLength={QUESTION_INPUT_MAX_LENGTH}
+                allowSpecialChars={true}
+              />
+              <EditableAnswers
+                currentNumOfAnswers={currentNumOfAnswers}
+                setCurrentNumOfAnswers={setCurrentNumOfAnswers}
+              />
+              <Options
+                currentNumOfAnswers={currentNumOfAnswers}
+                formValues={values}
+                change={() => null}
+              /> */}
+              <Button.Group color="blue" floated="right">
+                <Button onClick={onPreview}>{dict.preview}</Button>
+              </Button.Group>
+            </>
+          )}
+          {currentViewNum === 2 && (
+            <>
+              {/* <TextInput text={values.text} />
+              <DrySelectableAnswers inputData={values} currentNumOfAnswers={currentNumOfAnswers} />
+              <MaxSelectableInfo
+                numOfAnswers={currentNumOfAnswers}
+                multipleChoice={values.multipleChoice}
+                maxSelectable={values.maxSelectable}
+              /> */}
+              <Button.Group color="blue" floated="right">
+                <Button onClick={onGoBack}>{dict.back}</Button>
+                <Button>{dict.create}</Button>
+              </Button.Group>
+            </>
+          )}
+        </Form>
+      </>
+    )}
+  </Formik>
 )
+
+export default CreateQuestionForm
