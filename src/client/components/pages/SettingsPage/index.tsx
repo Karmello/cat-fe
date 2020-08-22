@@ -1,6 +1,6 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { Tab, Header, Grid, Divider, Icon, Segment } from 'semantic-ui-react'
+import { Tab, Header, Grid, Divider, Icon } from 'semantic-ui-react'
 
 import { SaveUserForm, UpdatePasswordForm, UploadAvatarForm } from 'client/components/index'
 import { TStore } from 'utils/index'
@@ -69,11 +69,7 @@ const SettingsPage = ({ remoteData }) => {
           },
           {
             menuItem: dict.payment,
-            pane: (
-              <Tab.Pane key={dict.payment} attached="bottom">
-                to be done
-              </Tab.Pane>
-            ),
+            pane: <Tab.Pane key={dict.payment} attached="bottom"></Tab.Pane>,
           },
         ]}
       />

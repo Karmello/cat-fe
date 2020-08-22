@@ -47,7 +47,7 @@ const UploadAvatarForm = ({ isAppLoading, userId }: TProps) => {
           ...cropperDefaults,
           image: fileReader.result as any,
         })
-        setLoading(false)
+        setTimeout(() => setLoading(false))
       }, REQUEST_DELAY)
     }
     if (e.target.files[0]) {

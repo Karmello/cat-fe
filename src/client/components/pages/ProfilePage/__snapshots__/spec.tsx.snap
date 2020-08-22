@@ -1,3 +1,58 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`ProfilePage component should shallow render 1`] = `""`;
+exports[`ProfilePage component should shallow render 1`] = `
+<Fragment>
+  <Header
+    as="h3"
+    attached="top"
+    content="Profile"
+    icon={
+      <Icon
+        as="i"
+        color="blue"
+        name="user"
+      />
+    }
+  />
+  <Segment
+    attached={true}
+    padded="very"
+  >
+    <Grid
+      divided={true}
+      stackable={true}
+    >
+      <GridRow
+        columns={2}
+        verticalAlign="top"
+      >
+        <GridColumn>
+          <Connect(UserAvatar)
+            customUserId={null}
+            size="L"
+          />
+        </GridColumn>
+        <GridColumn>
+          <Placeholder>
+            <PlaceholderHeader>
+              <PlaceholderLine />
+            </PlaceholderHeader>
+            <PlaceholderLine />
+            <PlaceholderLine />
+          </Placeholder>
+          <Placeholder
+            style={
+              Object {
+                "height": 34,
+                "width": 48,
+              }
+            }
+          >
+            <PlaceholderImage />
+          </Placeholder>
+        </GridColumn>
+      </GridRow>
+    </Grid>
+  </Segment>
+</Fragment>
+`;

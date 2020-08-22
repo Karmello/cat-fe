@@ -6,7 +6,7 @@ import AuthenticationForm from './index'
 describe('AuthenticationForm component', () => {
   //
   it('should shallow render', () => {
-    const wrapper = shallow(<AuthenticationForm />)
+    const wrapper = shallow(<AuthenticationForm onAuthSuccess={() => null} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AppBar component should shallow render 1`] = `
+<Component
+  handleLogout={[Function]}
+  loggedIn={true}
+  navigateTo={[Function]}
+/>
+`;

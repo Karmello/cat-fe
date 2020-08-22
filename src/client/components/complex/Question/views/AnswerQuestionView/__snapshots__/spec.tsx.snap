@@ -94,9 +94,7 @@ exports[`AnswerQuestionView should shallow render 1`] = `
       />
     </div>
     <div>
-      <div
-        className="makeStyles-centered-2"
-      >
+      <div>
         <Styled(MuiBox)
           mb={5}
         >

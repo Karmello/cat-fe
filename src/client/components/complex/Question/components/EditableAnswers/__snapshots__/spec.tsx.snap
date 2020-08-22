@@ -5,7 +5,6 @@ exports[`EditableAnswer component should shallow render 1`] = `
   mb={3}
 >
   <div
-    className="makeStyles-rightAligned-1"
     style={
       Object {
         "marginBottom": "25px",

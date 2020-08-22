@@ -2,21 +2,17 @@
 
 exports[`HomePage component should shallow render 1`] = `
 <Fragment>
-  <Styled(MuiBox)
-    mb={1}
-  >
-    <WithStyles(ForwardRef(Typography))
-      variant="h5"
-    >
-      Hi
-       Karmello
-       !
-    </WithStyles(ForwardRef(Typography))>
-  </Styled(MuiBox)>
-  <WithStyles(ForwardRef(Typography))
-    variant="body1"
-  >
-    Welcome to the ASK THE WORLD app.
-  </WithStyles(ForwardRef(Typography))>
+  <Header
+    as="h2"
+    content="Welcome to the Ask The World app"
+    dividing={true}
+    icon={
+      <Icon
+        as="i"
+        color="blue"
+        name="handshake outline"
+      />
+    }
+  />
 </Fragment>
 `;

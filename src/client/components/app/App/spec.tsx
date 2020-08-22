@@ -2,7 +2,6 @@ import React from 'react'
 import { shallow } from 'enzyme'
 
 import App from './index'
-import theme from 'client/render/theme'
 import pageConfig from 'client/components/pages'
 import { PageKey } from 'utils/index'
 
@@ -26,7 +25,7 @@ describe('App component', () => {
   afterAll(() => jest.clearAllMocks())
 
   it('should shallow render', () => {
-    const wrapper = shallow(<App.WrappedComponent theme={theme} />)
+    const wrapper = shallow(<App.WrappedComponent />)
     expect(wrapper).toMatchSnapshot()
   })
 })

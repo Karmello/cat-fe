@@ -33,7 +33,12 @@ export default ({
         </Grid.Column>
         <Grid.Column width="10">
           <Segment basic loading={isLoading}>
-            <div style={{ minHeight: AVATAR_SIZE + 'px' }}>
+            <div
+              style={{
+                minHeight: AVATAR_SIZE + 'px',
+                visibility: isLoading ? 'hidden' : 'visible',
+              }}
+            >
               <CropperSection
                 cropper={cropper}
                 setCropper={setCropper}

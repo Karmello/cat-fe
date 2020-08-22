@@ -57,9 +57,7 @@ exports[`PreviewQuestionView should shallow render 1`] = `
       />
     </div>
     <div>
-      <div
-        className="makeStyles-rightAligned-1"
-      >
+      <div>
         <WithStyles(ForwardRef(ButtonGroup))
           color="secondary"
           variant="contained"
