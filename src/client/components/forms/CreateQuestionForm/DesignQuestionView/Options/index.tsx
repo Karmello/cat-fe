@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react'
 import { Grid } from '@material-ui/core'
 
-import { SwitchControl, NumberInput } from 'client/components/index'
 import { MIN_NUM_OF_ANSWERS } from 'shared/utils/index'
-import dict from './../../dictionary'
+import { SwitchControl, NumberInput } from 'client/components/index'
+import dict from 'client/components/dictionary'
 
 const Options = ({ currentNumOfAnswers, formValues, change }) => {
   //
@@ -27,7 +27,7 @@ const Options = ({ currentNumOfAnswers, formValues, change }) => {
     <Grid container direction="row" alignItems="flex-start" style={{ minHeight: '75px' }}>
       <Grid item style={{ width: '180px' }}>
         <SwitchControl
-          labels={[dict.options.choiceMode.single, dict.options.choiceMode.multiple]}
+          labels={[dict.singleChoiceMode, dict.multipleChoiceMode]}
           labelPlacement="end"
           onChange={value => {
             change('options.multipleChoice', value)
@@ -40,7 +40,7 @@ const Options = ({ currentNumOfAnswers, formValues, change }) => {
         <Grid item>
           <NumberInput
             name="options.maxSelectable"
-            label={dict.options.maxSelectable}
+            label={dict.maxSelectable}
             min={MIN_NUM_OF_ANSWERS}
             max={currentNumOfAnswers}
           />

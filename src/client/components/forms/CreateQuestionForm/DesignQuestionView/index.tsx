@@ -7,10 +7,12 @@ import {
   MIN_NUM_OF_ANSWERS,
 } from 'shared/utils/index'
 
-import { FormLayout, TextAvatar, TextInput } from 'client/components/index'
 import { TNewQuestionFormValues, TFormProps } from 'utils/index'
-import { EditableAnswers, Options } from './../../components/index'
-import dict from './../../dictionary'
+import { FormLayout, TextAvatar, TextInput } from 'client/components/index'
+import dict from 'client/components/dictionary'
+
+import EditableAnswers from './EditableAnswers'
+import Options from './Options'
 
 type TProps = {
   onSyncValidationSuccess: () => void
@@ -43,14 +45,14 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
     <div style={{ width: '700px', maxWidth: '100%' }}>
       <FormLayout
         AvatarComponent={<TextAvatar text="C" bgColor="LIGHT_GREEN" />}
-        title={dict.header.title.new}
-        subheader={dict.header.subheader.desing}
+        title={dict.createNewQuestion}
+        subheader={dict.youCanAddUpToNumOfAnswers}
         stretch
       >
         <div>
           <TextInput
             name="text"
-            label={dict.question.label}
+            label={dict.yourQuestion}
             minLength={QUESTION_INPUT_MIN_LENGTH}
             maxLength={QUESTION_INPUT_MAX_LENGTH}
             allowSpecialChars={true}
@@ -68,8 +70,8 @@ const DesignQuestionView = (props: TProps & TFormProps) => {
         <div>
           <div>
             <ButtonGroup variant="contained" color="secondary">
-              <Button onClick={onResetButtonClick}>{dict.actions.reset}</Button>
-              <Button onClick={onPreviewButtonClick}>{dict.actions.preview}</Button>
+              <Button onClick={onResetButtonClick}>{dict.resetForm}</Button>
+              <Button onClick={onPreviewButtonClick}>{dict.questionPreview}</Button>
             </ButtonGroup>
           </div>
         </div>

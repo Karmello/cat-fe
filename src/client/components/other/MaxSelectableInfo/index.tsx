@@ -2,7 +2,7 @@ import React from 'react'
 import { Typography, Box } from '@material-ui/core'
 
 import { MIN_NUM_OF_ANSWERS } from 'shared/utils/index'
-import dict from './../../dictionary'
+import dict from 'client/components/dictionary'
 
 type TProps = {
   numOfAnswers: number
@@ -16,7 +16,7 @@ const MaxSelectableInfo = ({ numOfAnswers, multipleChoice, maxSelectable }: TPro
     return (
       <Box mt={3}>
         <Typography>
-          {dict.options.maxSelectable}: <b>{maxSelectable}</b>
+          {dict.maxSelectable}: <b>{maxSelectable}</b>
         </Typography>
       </Box>
     )

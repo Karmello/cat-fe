@@ -7,7 +7,7 @@ import { IQuestion } from 'shared/utils/index'
 import { BLACK, LIGHT_GRAY, CYAN } from 'utils/index'
 import { FormLayout, TextAvatar, TextInput, ColumnChart } from 'client/components/index'
 import { getTotalVotes } from 'client/helpers'
-import dict from '../../dictionary'
+import dict from 'client/components/dictionary'
 
 type TProps = {
   inputData: IQuestion
@@ -37,8 +37,8 @@ const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) 
   return (
     <FormLayout
       AvatarComponent={<TextAvatar text="Q" bgColor="LIGHT_GREEN" />}
-      title={dict.header.title.answered}
-      subheader={dict.header.subheader.existing(inputData)}
+      title={dict.questionStats}
+      subheader={dict.get.questionNumber(inputData)}
       closeAppModal={closeAppModal}
       stretch
     >

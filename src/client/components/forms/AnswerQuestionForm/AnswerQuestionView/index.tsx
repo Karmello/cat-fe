@@ -3,9 +3,10 @@ import { ButtonGroup, Button, LinearProgress, Box } from '@material-ui/core'
 
 import { IQuestion } from 'shared/utils/index'
 import { TExistingQuestionFormValues, TFormProps } from 'utils/index'
-import { FormLayout, TextAvatar, TextInput } from 'client/components/index'
-import { SelectableAnswers, MaxSelectableInfo } from './../../components/index'
-import dict from '../../dictionary'
+import { FormLayout, TextAvatar, TextInput, MaxSelectableInfo } from 'client/components/index'
+import dict from 'client/components/dictionary'
+
+import SelectableAnswers from './SelectableAnswers'
 
 type TProps = {
   isLoading: boolean
@@ -29,8 +30,8 @@ const AnswerQuestionView = ({
       {isLoading && <LinearProgress />}
       <FormLayout
         AvatarComponent={<TextAvatar text="Q" bgColor="LIGHT_GREEN" />}
-        title={dict.header.title.existing}
-        subheader={dict.header.subheader.existing(inputData)}
+        title={dict.answerTheQuestion}
+        subheader={dict.get.questionNumber(inputData)}
         closeAppModal={closeAppModal}
         stretch
       >
@@ -52,7 +53,7 @@ const AnswerQuestionView = ({
           <div>
             <Box mb={5}>
               <ButtonGroup variant="contained" color="secondary" disabled={isLoading}>
-                <Button onClick={onAnswerButtonClick}>{dict.actions.answer}</Button>
+                <Button onClick={onAnswerButtonClick}>{dict.submitYourAnswer}</Button>
               </ButtonGroup>
             </Box>
           </div>

@@ -1,7 +1,39 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`CreateQuestionPage component should shallow render 1`] = `
-<Question
-  create={true}
+<ReduxForm
+  destroyOnUnmount={true}
+  enableReinitialize={false}
+  forceUnregisterOnUnmount={false}
+  form="new-question-form"
+  getFormState={[Function]}
+  initialValues={
+    Object {
+      "answers": Array [
+        Object {
+          "text": "",
+        },
+        Object {
+          "text": "",
+        },
+      ],
+      "options": Object {
+        "maxSelectable": 1,
+        "multipleChoice": false,
+      },
+      "text": "",
+    }
+  }
+  keepDirtyOnReinitialize={false}
+  persistentSubmitErrors={false}
+  pure={true}
+  shouldAsyncValidate={[Function]}
+  shouldError={[Function]}
+  shouldValidate={[Function]}
+  shouldWarn={[Function]}
+  submitAsSideEffect={false}
+  touchOnBlur={false}
+  touchOnChange={false}
+  updateUnregisteredFields={false}
 />
 `;

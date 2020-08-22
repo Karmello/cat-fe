@@ -13,7 +13,9 @@ import {
 import { IQuestion, IUser } from 'shared/utils/index'
 import { updateQuestionRequest } from 'client/http'
 import { FormName, TStore, TExistingQuestionFormValues, TFormProps } from 'utils/index'
-import { AnswerQuestionView, QuestionStatsView } from './../../views'
+
+import AnswerQuestionView from './AnswerQuestionView'
+import QuestionStatsView from './QuestionStatsView'
 import initialValues from './initialValues'
 
 type TProps = {

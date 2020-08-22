@@ -5,7 +5,7 @@ import { Dialog, DialogContent, Grow } from '@material-ui/core'
 import { TransitionProps } from '@material-ui/core/transitions'
 import { fade } from '@material-ui/core/styles/colorManipulator'
 
-import { Question } from 'client/components'
+import { AnswerQuestionForm } from 'client/components'
 import { setAppModalQuestionId } from 'client/store/actions'
 import { TStore, MODAL_TRANSITION_DURATION, WHITE } from 'utils/index'
 import { IQuestion } from 'shared/utils/index'
@@ -64,7 +64,7 @@ const QuestionModal = ({ isLoading, appModalQuestionId, questions, freshQuestion
         style={{ overflowY: 'scroll' }}
       >
         <div>
-          <Question inputData={inputData} />
+          <AnswerQuestionForm inputData={inputData} />
         </div>
       </DialogContent>
     </Dialog>

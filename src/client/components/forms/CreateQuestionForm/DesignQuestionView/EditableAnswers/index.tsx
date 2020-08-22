@@ -4,7 +4,7 @@ import { ButtonGroup, Button, Box } from '@material-ui/core'
 import { TextInput } from 'client/components/index'
 
 import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS, ANSWER_INPUT_MAX_LENGTH } from 'shared/utils/index'
-import dict from './../../dictionary'
+import dict from 'client/components/dictionary'
 
 type TProps = {
   currentNumOfAnswers: number
@@ -29,13 +29,13 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: TProps
             onClick={() => currentNumOfAnswers > MIN_NUM_OF_ANSWERS && onRemoveAnswerClick()}
             variant="contained"
           >
-            {dict.answers.buttons.remove}
+            {dict.removeChar}
           </Button>
           <Button
             onClick={() => currentNumOfAnswers < MAX_NUM_OF_ANSWERS && onAddAnswerClick()}
             variant="contained"
           >
-            {dict.answers.buttons.add}
+            {dict.addChar}
           </Button>
         </ButtonGroup>
       </div>
@@ -43,7 +43,7 @@ const EditableAnswers = ({ currentNumOfAnswers, setCurrentNumOfAnswers }: TProps
         <TextInput
           key={n}
           name={`answers[${n - 1}].text`}
-          label={dict.answers.getLabel(n)}
+          label={dict.get.answerNumber(n)}
           maxLength={ANSWER_INPUT_MAX_LENGTH}
           allowSpecialChars={true}
         />

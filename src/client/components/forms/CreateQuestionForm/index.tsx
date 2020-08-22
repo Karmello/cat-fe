@@ -9,7 +9,9 @@ import { FormName, TStore, TNewQuestionFormValues, TFormProps } from 'utils/inde
 
 import { setAppModalQuestionId, toggleLoading, toggleNoAccessModal } from 'client/store/actions'
 import { createQuestionRequest } from 'client/http'
-import { DesignQuestionView, PreviewQuestionView } from './../../views'
+
+import DesignQuestionView from './DesignQuestionView'
+import PreviewQuestionView from './PreviewQuestionView'
 import initialValues from './initialValues'
 
 type TStateProps = {

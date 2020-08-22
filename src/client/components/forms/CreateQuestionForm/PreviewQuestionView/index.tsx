@@ -2,9 +2,10 @@ import React from 'react'
 import { ButtonGroup, Button } from '@material-ui/core'
 
 import { TNewQuestionFormValues } from 'utils/index'
-import { FormLayout, TextAvatar, TextInput } from 'client/components/index'
-import { DrySelectableAnswers, MaxSelectableInfo } from './../../components/index'
-import dict from './../../dictionary'
+import { FormLayout, TextAvatar, TextInput, MaxSelectableInfo } from 'client/components/index'
+import dict from 'client/components/dictionary'
+
+import DrySelectableAnswers from './DrySelectableAnswers'
 
 type TProps = {
   onBackButtonClick: () => void
@@ -26,8 +27,8 @@ const PreviewQuestionView = ({
     <div style={{ width: '700px', maxWidth: '100%' }}>
       <FormLayout
         AvatarComponent={<TextAvatar text="Q" bgColor="LIGHT_GREEN" />}
-        title={dict.header.title.new}
-        subheader={dict.header.subheader.preview}
+        title={dict.createNewQuestion}
+        subheader={dict.preview}
         stretch
       >
         <div>
@@ -42,8 +43,8 @@ const PreviewQuestionView = ({
         <div>
           <div>
             <ButtonGroup variant="contained" color="secondary">
-              <Button onClick={onBackButtonClick}>{dict.actions.back}</Button>
-              <Button onClick={onCreateButtonClick}>{dict.actions.create}</Button>
+              <Button onClick={onBackButtonClick}>{dict.back}</Button>
+              <Button onClick={onCreateButtonClick}>{dict.create}</Button>
             </ButtonGroup>
           </div>
         </div>
