@@ -1,12 +1,9 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`BucketImgLoader component should shallow render 1`] = `
-<div
+<Placeholder
   style={Object {}}
 >
-  <Image
-    as="img"
-    ui={true}
-  />
-</div>
+  <PlaceholderImage />
+</Placeholder>
 `;

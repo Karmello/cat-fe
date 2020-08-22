@@ -2,7 +2,7 @@ import { AxiosRequestConfig } from 'axios'
 
 import { X_AUTH_TOKEN } from 'shared/utils/index'
 import { getStore } from 'client/store'
-import { toggleLoading, httpRequest } from 'client/store/actions'
+import { httpRequest } from 'client/store/actions'
 import { getAuthToken } from 'client/helpers/index'
 
 export default (config: AxiosRequestConfig) => {

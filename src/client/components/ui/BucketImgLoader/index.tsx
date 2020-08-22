@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Image as SemanticImage } from 'semantic-ui-react'
+import { Image as SemanticImage, Placeholder } from 'semantic-ui-react'
 
 import { readFromBucket } from 'client/http/index'
 import { Imgs } from 'client/helpers/index'
@@ -50,10 +50,14 @@ const BucketImgLoader = ({ src, size, onClick }: TProps) => {
   if (size) style = { ...sizes[size] }
   if (onClick) style.cursor = 'pointer'
 
-  return (
+  return blobUrl ? (
     <div style={style}>
-      {blobUrl ? <SemanticImage src={blobUrl} onClick={onClick} /> : <SemanticImage />}
+      <SemanticImage src={blobUrl} onClick={onClick} />
     </div>
+  ) : (
+    <Placeholder style={style}>
+      <Placeholder.Image />
+    </Placeholder>
   )
 }
 

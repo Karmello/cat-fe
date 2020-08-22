@@ -1,7 +1,8 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`AppLoader component should shallow render 1`] = `
-<Spinner
-  visible={false}
+<Loader
+  active={false}
+  indeterminate={true}
 />
 `;

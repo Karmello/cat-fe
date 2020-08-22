@@ -32,7 +32,7 @@ const initialValues = {
 
 const SaveUserForm = props => {
   //
-  const { dispatch, isNew, onAuthSuccess } = props
+  const { dispatch, isNew } = props
   const [apiErrors, setApiErrors] = useState(null)
 
   const handleError = (err: AxiosError) => {

@@ -1,7 +1,7 @@
 import React from 'react'
 import { connect } from 'react-redux'
+import { Loader } from 'semantic-ui-react'
 
-import { Spinner } from 'client/components/index'
 import { TStore } from 'utils/index'
 
 type TProps = {
@@ -10,7 +10,7 @@ type TProps = {
 }
 
 const AppLoader = ({ isLoading, appModalQuestionId }: TProps) => (
-  <Spinner visible={isLoading && !appModalQuestionId} />
+  <Loader indeterminate active={isLoading && !appModalQuestionId} />
 )
 
 export default connect((store: TStore) => ({
