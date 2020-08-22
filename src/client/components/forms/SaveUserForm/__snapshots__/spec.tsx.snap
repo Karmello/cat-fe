@@ -1457,7 +1457,7 @@ exports[`SaveUserForm component should shallow render 1`] = `
       "username": "",
     }
   }
-  maxDateOfBirth={2007-08-22T16:19:09.062Z}
+  maxDateOfBirth={1994-08-22T16:58:45.343Z}
   onSubmit={[Function]}
   setApiErrors={[Function]}
 />

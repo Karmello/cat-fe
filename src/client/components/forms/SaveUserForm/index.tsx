@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { AxiosResponse, AxiosError } from 'axios'
 import keys from 'lodash/keys'
 
-import { COUNTRIES } from 'shared/utils/index'
+import { COUNTRIES, USER_MIN_AGE, Env } from 'shared/utils/index'
 import { saveUserRequest } from 'client/http/index'
 import { TSaveUserFormValues, AppSnackBarType } from 'utils/index'
 import { toggleSnackBar } from 'client/store/actions'
@@ -19,8 +19,9 @@ const countries = COUNTRIES.map(c => ({
 
 countries.unshift({ key: '', value: '', flag: '', text: '' })
 
-const maxDateOfBirth = new Date()
-maxDateOfBirth.setFullYear(maxDateOfBirth.getFullYear() - 13)
+let maxDateOfBirth = new Date()
+if (process.env.NODE_ENV === Env.Test) maxDateOfBirth = new Date('2007-08-22T16:58:45.343Z')
+maxDateOfBirth.setFullYear(maxDateOfBirth.getFullYear() - USER_MIN_AGE)
 
 const initialValues = {
   email: '',
