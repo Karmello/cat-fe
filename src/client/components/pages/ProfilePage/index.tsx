@@ -67,7 +67,14 @@ const ProfilePage = () => {
                 </Header>
               )}
               {!src ? (
-                <Placeholder style={{ height: COUNTRY_FLAG_SIZE - 14, width: COUNTRY_FLAG_SIZE }}>
+                <Placeholder
+                  style={{
+                    position: 'relative',
+                    top: '-6px',
+                    width: COUNTRY_FLAG_SIZE,
+                    height: COUNTRY_FLAG_SIZE - 14,
+                  }}
+                >
                   <Placeholder.Image />
                 </Placeholder>
               ) : (
