@@ -1,78 +1,233 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Loader, Form, Button } from 'semantic-ui-react'
+import { Loader, Form, Button, Header, Grid, Message, Checkbox, Divider } from 'semantic-ui-react'
+import times from 'lodash/times'
 
-import { QUESTION_INPUT_MIN_LENGTH, QUESTION_INPUT_MAX_LENGTH } from 'shared/utils/index'
-import { TextInput, MaxSelectableInfo } from 'client/components/index'
+import {
+  MIN_NUM_OF_ANSWERS,
+  MAX_NUM_OF_ANSWERS,
+  QUESTION_INPUT_MIN_LENGTH,
+  QUESTION_INPUT_MAX_LENGTH,
+  ANSWER_INPUT_MAX_LENGTH,
+} from 'shared/utils/index'
+
+import { checkPresence, checkMinLength, checkMaxLength } from 'client/validation/index'
+import { handleError } from 'client/helpers/index'
 import dict from 'client/components/dictionary'
 
-import EditableAnswers from './EditableAnswers'
-import Options from './Options'
-import DrySelectableAnswers from './DrySelectableAnswers'
+import initialValues from './initialValues'
+import initialErrors from './initialErrors'
 
 const CreateQuestionForm = ({
-  initialValues,
   onPreview,
   onGoBack,
   onSubmit,
+  onAddAnswer,
+  onRemoveAnswer,
   currentViewNum,
   currentNumOfAnswers,
-  setCurrentNumOfAnswers,
+  currentPreviewAnswers,
+  setCurrentPreviewAnswers,
 }) => (
   <Formik
     initialValues={initialValues}
-    initialErrors={initialValues}
+    initialErrors={initialErrors}
     onSubmit={onSubmit}
     validateOnChange={false}
     validateOnBlur={false}
   >
-    {({ values, isSubmitting, handleSubmit }) => (
-      <>
-        <Loader indeterminate active={isSubmitting}>
-          {dict.submitting}
-        </Loader>
-        <Form onSubmit={handleSubmit}>
-          {currentViewNum === 1 && (
-            <>
-              {/* <TextInput
-                name="text"
-                label={dict.yourQuestion}
-                minLength={QUESTION_INPUT_MIN_LENGTH}
-                maxLength={QUESTION_INPUT_MAX_LENGTH}
-                allowSpecialChars={true}
-              />
-              <EditableAnswers
-                currentNumOfAnswers={currentNumOfAnswers}
-                setCurrentNumOfAnswers={setCurrentNumOfAnswers}
-              />
-              <Options
-                currentNumOfAnswers={currentNumOfAnswers}
-                formValues={values}
-                change={() => null}
-              /> */}
-              <Button.Group color="blue" floated="right">
-                <Button onClick={onPreview}>{dict.preview}</Button>
-              </Button.Group>
-            </>
-          )}
-          {currentViewNum === 2 && (
-            <>
-              {/* <TextInput text={values.text} />
-              <DrySelectableAnswers inputData={values} currentNumOfAnswers={currentNumOfAnswers} />
-              <MaxSelectableInfo
-                numOfAnswers={currentNumOfAnswers}
-                multipleChoice={values.multipleChoice}
-                maxSelectable={values.maxSelectable}
-              /> */}
-              <Button.Group color="blue" floated="right">
-                <Button onClick={onGoBack}>{dict.back}</Button>
-                <Button>{dict.create}</Button>
-              </Button.Group>
-            </>
-          )}
-        </Form>
-      </>
-    )}
+    {({
+      values,
+      errors,
+      isSubmitting,
+      handleSubmit,
+      setFieldError,
+      setFieldValue,
+      dirty,
+      isValid,
+    }) => {
+      //
+      const { multipleChoice, maxSelectable } = values.options
+
+      return (
+        <>
+          <Loader indeterminate active={isSubmitting}>
+            {dict.submitting}
+          </Loader>
+          <Form>
+            {currentViewNum === 1 && (
+              <Grid stackable>
+                <Grid.Row columns={2}>
+                  <Grid.Column width="5">
+                    <Form.Field
+                      control={Checkbox}
+                      name="options.multipleChoice"
+                      label={dict.multipleChoiceMode}
+                      checked={multipleChoice}
+                      onChange={(e, { checked }) => {
+                        setCurrentPreviewAnswers([])
+                        setFieldValue('options.multipleChoice', checked)
+                        setFieldValue('options.maxSelectable', checked ? MIN_NUM_OF_ANSWERS : 1)
+                      }}
+                      toggle
+                    />
+                  </Grid.Column>
+                  <Grid.Column width="5">
+                    {multipleChoice && currentNumOfAnswers > MIN_NUM_OF_ANSWERS && (
+                      <Form.Dropdown
+                        name="options.maxSelectable"
+                        label={dict.maxSelectableAnswers}
+                        text={String(maxSelectable)}
+                        value={maxSelectable}
+                        options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
+                          value: i + MIN_NUM_OF_ANSWERS,
+                          label: i + MIN_NUM_OF_ANSWERS,
+                        }))}
+                        onChange={(e, { value }) => {
+                          setFieldValue('options.maxSelectable', value)
+                        }}
+                      />
+                    )}
+                  </Grid.Column>
+                </Grid.Row>
+                <Grid.Row>
+                  <Grid.Column>
+                    <Form.Input
+                      name="text"
+                      label={dict.yourQuestion}
+                      value={values.text}
+                      onChange={(e, { value }) => {
+                        const err =
+                          checkPresence(value) ||
+                          checkMinLength(QUESTION_INPUT_MIN_LENGTH)(value) ||
+                          checkMaxLength(QUESTION_INPUT_MAX_LENGTH)(value)
+                        setFieldError('text', err || undefined)
+                        setFieldValue('text', value)
+                      }}
+                      disabled={isSubmitting}
+                      autoComplete="new-password"
+                      error={handleError(errors, 'text')}
+                    />
+                  </Grid.Column>
+                </Grid.Row>
+                <Grid.Row columns={2}>
+                  <Grid.Column>
+                    <Message info content={dict.youCanAddUpToNumOfAnswers} />
+                  </Grid.Column>
+                  <Grid.Column>
+                    <Button.Group floated="right">
+                      <Button
+                        onClick={() => {
+                          if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) {
+                            if (multipleChoice && maxSelectable > MIN_NUM_OF_ANSWERS)
+                              setFieldValue('options.maxSelectable', maxSelectable - 1)
+                            delete errors[`answer${currentNumOfAnswers}`]
+                            onRemoveAnswer()
+                          }
+                        }}
+                      >
+                        {dict.removeChar}
+                      </Button>
+                      <Button
+                        onClick={() => {
+                          if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) {
+                            if (multipleChoice && maxSelectable === 1)
+                              setFieldValue('options.maxSelectable', MIN_NUM_OF_ANSWERS)
+                            errors[`answer${currentNumOfAnswers + 1}`] = ''
+                            onAddAnswer()
+                          }
+                        }}
+                      >
+                        {dict.addChar}
+                      </Button>
+                    </Button.Group>
+                  </Grid.Column>
+                </Grid.Row>
+                <Grid.Row>
+                  <Grid.Column width="8">
+                    {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => {
+                      const name = `answers[${n - 1}].text`
+                      const errorFieldName = `answer${n}`
+                      return (
+                        <Form.Input
+                          key={n}
+                          name={name}
+                          label={dict.get.answerNumber(n)}
+                          value={values.answers[n - 1] && values.answers[n - 1].text}
+                          onChange={(e, { value }) => {
+                            const err =
+                              checkPresence(value) || checkMaxLength(ANSWER_INPUT_MAX_LENGTH)(value)
+                            setFieldError(errorFieldName, err || undefined)
+                            setFieldValue(name, value)
+                          }}
+                          autoComplete="new-password"
+                          error={handleError(errors, errorFieldName)}
+                        />
+                      )
+                    })}
+                  </Grid.Column>
+                </Grid.Row>
+                <Grid.Row>
+                  <Grid.Column>
+                    <Button.Group color="blue" floated="right">
+                      <Button disabled={!dirty || !isValid || isSubmitting} onClick={onPreview}>
+                        {dict.preview}
+                      </Button>
+                    </Button.Group>
+                  </Grid.Column>
+                </Grid.Row>
+              </Grid>
+            )}
+            {currentViewNum === 2 && (
+              <>
+                <Message info content={dict.get.previewQuestionInfo(maxSelectable)} />
+                <Grid stackable centered>
+                  <Grid.Row>
+                    <Grid.Column width="10">
+                      <Divider hidden />
+                      <Header as="h3" content={values.text} />
+                      <Divider hidden />
+                      {values.answers.slice(0, currentNumOfAnswers).map((item, i) => (
+                        <Form.Field
+                          key={i}
+                          control={Checkbox}
+                          label={item.text}
+                          value={i}
+                          checked={currentPreviewAnswers.includes(i)}
+                          onChange={(e, { value }) => {
+                            if (multipleChoice) {
+                              if (currentPreviewAnswers.includes(value)) {
+                                currentPreviewAnswers.splice(
+                                  currentPreviewAnswers.indexOf(value),
+                                  1
+                                )
+                                setCurrentPreviewAnswers([...currentPreviewAnswers])
+                              } else if (currentPreviewAnswers.length < maxSelectable) {
+                                setCurrentPreviewAnswers([...currentPreviewAnswers, value])
+                              }
+                            } else {
+                              setCurrentPreviewAnswers([value])
+                            }
+                          }}
+                          radio={!multipleChoice}
+                        />
+                      ))}
+                      <Divider hidden />
+                      <Button floated="right" color="blue" onClick={() => handleSubmit()}>
+                        {dict.create}
+                      </Button>
+                      <Button floated="right" color="blue" onClick={onGoBack} basic>
+                        {dict.back}
+                      </Button>
+                    </Grid.Column>
+                  </Grid.Row>
+                </Grid>
+              </>
+            )}
+          </Form>
+        </>
+      )
+    }}
   </Formik>
 )
 

@@ -6,7 +6,7 @@ export default {
   answerTheQuestion: 'Answer the question',
   avatarSizeInfo: `Your avatar size will be ${AVATAR_SIZE} x ${AVATAR_SIZE} pixels.`,
   back: 'Back',
-  browse: 'Browse',
+  browse: 'Browse ...',
   country: 'Country',
   create: 'Create',
   createNewQuestion: 'Create new question',
@@ -18,7 +18,7 @@ export default {
   home: 'Home',
   login: 'Login',
   logout: 'Logout',
-  maxSelectable: 'Max selectable',
+  maxSelectableAnswers: 'Max selectable answers',
   minAgeInfo: `You have to be at least ${USER_MIN_AGE} years old to create a profile.`,
   multipleChoiceMode: 'Multiple choice mode',
   myAccount: 'My account',
@@ -38,7 +38,6 @@ export default {
   saved: 'Saved !',
   select: 'Select ...',
   settings: 'Settings',
-  singleChoiceMode: 'Single choice mode',
   submit: 'Submit',
   submitting: 'Submitting ...',
   submitYourAnswer: 'Submit your answer',
@@ -50,6 +49,10 @@ export default {
   yourQuestion: 'Your question',
   get: {
     answerNumber: (no: number): string => `Answer ${no}`,
+    previewQuestionInfo: (maxSelectable: number) =>
+      `This is how your question will look like. It will be possible to select ${maxSelectable} answer${
+        maxSelectable > 1 ? 's.' : '.'
+      }`,
     questionNumber: (inputData: IQuestion) => `#${inputData.no}`,
   },
 }

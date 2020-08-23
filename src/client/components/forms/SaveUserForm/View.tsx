@@ -3,6 +3,7 @@ import { Formik } from 'formik'
 import { Form, Button, Loader } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 
+import { handleError } from 'client/helpers/index'
 import dict from 'client/components/dictionary'
 
 import {
@@ -52,9 +53,6 @@ export default ({
 
       if (apiErrors) errors = apiErrors
 
-      const handleError = (fieldName: string) =>
-        errors[fieldName] ? { content: errors[fieldName], pointing: 'below' } : undefined
-
       return (
         <>
           <Loader indeterminate active={isSubmitting}>
@@ -74,7 +72,7 @@ export default ({
               }}
               disabled={isSubmitting}
               autoComplete="new-password"
-              error={handleError('email')}
+              error={handleError(errors, 'email')}
             />
             <Form.Input
               name="username"
@@ -93,7 +91,7 @@ export default ({
               }}
               disabled={isSubmitting}
               autoComplete="new-password"
-              error={handleError('username')}
+              error={handleError(errors, 'username')}
             />
             {isNew && (
               <Form.Input
@@ -114,7 +112,7 @@ export default ({
                 }}
                 disabled={isSubmitting}
                 autoComplete="off"
-                error={handleError('password')}
+                error={handleError(errors, 'password')}
               />
             )}
             <Form.Field
@@ -139,7 +137,7 @@ export default ({
               datePickerOnly
               format={dict.dateOfBirthFormat}
               icon={false}
-              error={handleError('dateOfBirth')}
+              error={handleError(errors, 'dateOfBirth')}
             />
             <Form.Dropdown
               name="country"
@@ -157,7 +155,7 @@ export default ({
               disabled={isSubmitting}
               search
               selection
-              error={handleError('country')}
+              error={handleError(errors, 'country')}
             />
             <Button
               type="submit"

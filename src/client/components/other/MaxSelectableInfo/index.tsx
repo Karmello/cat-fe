@@ -16,7 +16,7 @@ const MaxSelectableInfo = ({ numOfAnswers, multipleChoice, maxSelectable }: TPro
     return (
       <Box mt={3}>
         <Typography>
-          {dict.maxSelectable}: <b>{maxSelectable}</b>
+          {dict.maxSelectableAnswers}: <b>{maxSelectable}</b>
         </Typography>
       </Box>
     )

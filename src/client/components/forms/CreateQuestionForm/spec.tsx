@@ -1,22 +1,24 @@
 import React from 'react'
 import { shallow } from 'enzyme'
 
-import DesignQuestionView from './index'
-import { newQuestionMock } from 'mocks/index'
+import CreateQuestionForm from './index'
 
-describe('DesignQuestionView', () => {
+describe('CreateQuestionForm', () => {
   //
   const props = {
-    currentNumOfAnswers: 3,
-    setCurrentNumOfAnswers: () => null,
-    onSyncValidationSuccess: () => null,
-    handleSubmit: () => null,
-    initialize: () => null,
-    formValues: newQuestionMock,
+    onPreview: () => null,
+    onGoBack: () => null,
+    onSubmit: () => null,
+    onAddAnswer: () => null,
+    onRemoveAnswer: () => null,
+    currentViewNum: 1,
+    currentNumOfAnswers: 2,
+    currentPreviewAnswers: [],
+    setCurrentPreviewAnswers: () => null,
   }
 
   it('should shallow render', () => {
-    const wrapper = shallow(<DesignQuestionView {...props} />)
+    const wrapper = shallow(<CreateQuestionForm {...props} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

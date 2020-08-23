@@ -1,45 +1,32 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`NewQuestion variant should shallow render 1`] = `
-<div
-  style={
-    Object {
-      "maxWidth": "100%",
-      "width": "700px",
+<Fragment>
+  <Header
+    as="h3"
+    content="Create new question"
+    dividing={true}
+    icon={
+      <Icon
+        as="i"
+        color="blue"
+        name="question circle"
+      />
     }
-  }
->
-  <WithStyles(ForwardRef(Paper))>
-    <DesignQuestionView
-      currentNumOfAnswers={4}
-      formValues={
-        Object {
-          "answers": Array [
-            Object {
-              "text": "Water",
-            },
-            Object {
-              "text": "Tea",
-            },
-            Object {
-              "text": "Coffee",
-            },
-            Object {
-              "text": "Beer",
-            },
-          ],
-          "options": Object {
-            "maxSelectable": 3,
-            "multipleChoice": true,
-          },
-          "text": "What's your favourite drink ?",
-        }
-      }
-      handleSubmit={[Function]}
-      initialize={[Function]}
-      onSyncValidationSuccess={[Function]}
-      setCurrentNumOfAnswers={[Function]}
-    />
-  </WithStyles(ForwardRef(Paper))>
-</div>
+  />
+  <Divider
+    hidden={true}
+  />
+  <CreateQuestionForm
+    currentNumOfAnswers={2}
+    currentPreviewAnswers={Array []}
+    currentViewNum={1}
+    onAddAnswer={[Function]}
+    onGoBack={[Function]}
+    onPreview={[Function]}
+    onRemoveAnswer={[Function]}
+    onSubmit={[Function]}
+    setCurrentPreviewAnswers={[Function]}
+  />
+</Fragment>
 `;

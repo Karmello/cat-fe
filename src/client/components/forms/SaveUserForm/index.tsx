@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
-import { AxiosResponse, AxiosError } from 'axios'
-import keys from 'lodash/keys'
+import { AxiosResponse } from 'axios'
 
 import { COUNTRIES, USER_MIN_AGE, Env } from 'shared/utils/index'
-import { saveUserRequest } from 'client/http/index'
 import { TSaveUserFormValues, AppSnackBarType } from 'utils/index'
+import { saveUserRequest } from 'client/http/index'
 import { toggleSnackBar } from 'client/store/actions'
+import { getHandleApiErrorMethod } from 'client/helpers/index'
 import dict from 'client/components/dictionary'
 
 import View from './View'
@@ -36,23 +36,15 @@ const SaveUserForm = props => {
   const { dispatch, isNew } = props
   const [apiErrors, setApiErrors] = useState(null)
 
-  const handleError = (err: AxiosError) => {
-    const apiErrors = {}
-    keys(err.response.data).forEach(
-      key => (apiErrors[key] = err.response.data[key].properties.message)
-    )
-    setApiErrors(apiErrors)
-  }
-
   const onRegisterNewUser = (values: TSaveUserFormValues) =>
     saveUserRequest(values, true)
       .then((res: AxiosResponse) => dispatch(toggleSnackBar(AppSnackBarType.Success, dict.saved)))
-      .catch(handleError)
+      .catch(getHandleApiErrorMethod(setApiErrors))
 
   const onUpdateExistingUser = (values: TSaveUserFormValues) =>
     saveUserRequest(values, false)
       .then((res: AxiosResponse) => dispatch(toggleSnackBar(AppSnackBarType.Success, dict.saved)))
-      .catch(handleError)
+      .catch(getHandleApiErrorMethod(setApiErrors))
 
   return (
     <View

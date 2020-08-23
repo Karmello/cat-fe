@@ -3,6 +3,7 @@ import { Formik } from 'formik'
 import { Form, Loader, Button } from 'semantic-ui-react'
 
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils/index'
+import { handleError } from 'client/helpers/index'
 import dict from 'client/components/dictionary'
 
 import {
@@ -35,9 +36,6 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
 
       if (apiErrors) errors = apiErrors
 
-      const handleError = (fieldName: string) =>
-        errors[fieldName] ? { content: errors[fieldName], pointing: 'below' } : undefined
-
       return (
         <>
           <Loader indeterminate active={isSubmitting}>
@@ -62,7 +60,7 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
               }}
               disabled={isSubmitting}
               autoComplete="off"
-              error={handleError('currentPassword')}
+              error={handleError(errors, 'currentPassword')}
             />
             <Form.Input
               name="newPassword"
@@ -82,7 +80,7 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
               }}
               disabled={isSubmitting}
               autoComplete="off"
-              error={handleError('newPassword')}
+              error={handleError(errors, 'newPassword')}
             />
             <Button
               type="submit"

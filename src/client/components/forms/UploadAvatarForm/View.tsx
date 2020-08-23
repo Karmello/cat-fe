@@ -50,14 +50,17 @@ export default ({
       </Grid.Row>
       <Grid.Row verticalAlign="top">
         <Grid.Column>
-          <Button.Group color="blue" floated="right">
-            <Button onClick={onBrowseClick} disabled={isLoading}>
-              {dict.browse}
-            </Button>
-            <Button onClick={onUploadClick} disabled={!cropper.image || isLoading}>
-              {dict.upload}
-            </Button>
-          </Button.Group>
+          <Button
+            floated="right"
+            color="blue"
+            onClick={onUploadClick}
+            disabled={!cropper.image || isLoading}
+          >
+            {dict.upload}
+          </Button>
+          <Button floated="right" color="blue" onClick={onBrowseClick} disabled={isLoading} basic>
+            {dict.browse}
+          </Button>
         </Grid.Column>
       </Grid.Row>
     </Grid>
