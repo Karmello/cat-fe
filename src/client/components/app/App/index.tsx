@@ -11,7 +11,7 @@ import {
 
 import { Env } from 'shared/utils/index'
 import { TApp, TRemoteData, TStore } from 'utils/index'
-import { setAppModalQuestionId, toggleNoAccessModal } from 'client/store/actions'
+import { setCurrentQuestionId, toggleNoAccessModal } from 'client/store/actions'
 import { getAuthToken } from 'client/helpers'
 import RootPage from 'client/components/pages/RootPage/index'
 
@@ -32,8 +32,8 @@ const App = ({ app, remoteData }: TProps) => {
   useEffect(() => {
     const jssStyles = document.querySelector('#jss-server-side')
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
-    window.addEventListener('popstate', () => dispatch(setAppModalQuestionId(null)))
-    return window.removeEventListener('popstate', () => dispatch(setAppModalQuestionId(null)))
+    window.addEventListener('popstate', () => dispatch(setCurrentQuestionId(null)))
+    return window.removeEventListener('popstate', () => dispatch(setCurrentQuestionId(null)))
   }, [dispatch])
 
   if (process.env.NODE_ENV === Env.Test) return null
@@ -46,7 +46,7 @@ const App = ({ app, remoteData }: TProps) => {
           <AppSnackBar />
           <NoAccessModal isOpen={app.showNoAccessModal} doClose={handleNoAccessModalClose} />
           <AppBar />
-          <AnswerQuestionForm appModalQuestionId={app.appModalQuestionId} remoteData={remoteData} />
+          <AnswerQuestionForm currentQuestionId={app.currentQuestionId} remoteData={remoteData} />
         </>
       )}
       <RootPage authToken={authToken} initialLoad={initialLoad} setInitialLoad={setInitialLoad} />

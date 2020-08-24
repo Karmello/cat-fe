@@ -29,6 +29,10 @@
       "path": "src\\client\\helpers"
     },
     {
+      "name": "store",
+      "path": "src\\client\\store"
+    },
+    {
       "name": "http",
       "path": "src\\client\\http"
     },

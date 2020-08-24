@@ -7,24 +7,24 @@ import { updateQuestionRequest } from 'client/http/index'
 
 import {
   toggleNoAccessModal,
-  setAppModalQuestionId,
+  setCurrentQuestionId,
   storeUpdatedQuestion,
 } from 'client/store/actions'
 
 import View from './View'
 
 type TProps = {
-  appModalQuestionId: string
+  currentQuestionId: string
   remoteData: TRemoteData
 }
 
-const AnswerQuestionForm = ({ appModalQuestionId, remoteData }: TProps) => {
+const AnswerQuestionForm = ({ currentQuestionId, remoteData }: TProps) => {
   //
   const dispatch = useDispatch()
 
-  if (!appModalQuestionId) return null
+  if (!currentQuestionId) return null
 
-  const onClose = () => dispatch(setAppModalQuestionId(null))
+  const onClose = () => dispatch(setCurrentQuestionId(null))
 
   const { user, freshQuestion, questions } = remoteData
 
@@ -38,10 +38,10 @@ const AnswerQuestionForm = ({ appModalQuestionId, remoteData }: TProps) => {
 
   let inputData: IQuestion
 
-  if (freshQuestion && freshQuestion._id === appModalQuestionId) {
+  if (freshQuestion && freshQuestion._id === currentQuestionId) {
     inputData = freshQuestion
   } else if (questions.data.length > 0) {
-    inputData = questions.data.find(item => item._id === appModalQuestionId)
+    inputData = questions.data.find(item => item._id === currentQuestionId)
   }
 
   if (!inputData) return null
@@ -50,7 +50,7 @@ const AnswerQuestionForm = ({ appModalQuestionId, remoteData }: TProps) => {
 
   return (
     <View
-      appModalQuestionId={appModalQuestionId}
+      currentQuestionId={currentQuestionId}
       inputData={inputData}
       onSubmit={onSubmit}
       closeAppModal={onClose}

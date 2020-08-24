@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import { AxiosResponse } from 'axios'
 
 import { IQuestion, IUser, MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
-import { setAppModalQuestionId, toggleNoAccessModal } from 'client/store/actions'
+import { setCurrentQuestionId, toggleNoAccessModal } from 'client/store/actions'
 import { createQuestionRequest } from 'client/http'
 
 import View from './View'
@@ -37,7 +37,7 @@ export const CreateQuestionPage = (props: TProps) => {
     return createQuestionRequest(values).then((res: AxiosResponse<IQuestion>) => {
       setCurrentViewNum(1)
       // resetForm({ values: '' })
-      dispatch(setAppModalQuestionId(res.data._id))
+      dispatch(setCurrentQuestionId(res.data._id))
     })
   }
 

@@ -6,14 +6,14 @@ import { TStore } from 'utils/index'
 
 type TProps = {
   isLoading: boolean
-  appModalQuestionId: string
+  currentQuestionId: string
 }
 
-const AppLoader = ({ isLoading, appModalQuestionId }: TProps) => (
-  <Loader indeterminate active={isLoading && !appModalQuestionId} />
+const AppLoader = ({ isLoading, currentQuestionId }: TProps) => (
+  <Loader indeterminate active={isLoading && !currentQuestionId} />
 )
 
 export default connect((store: TStore) => ({
   isLoading: store.app.isLoading,
-  appModalQuestionId: store.app.appModalQuestionId,
+  currentQuestionId: store.app.currentQuestionId,
 }))(AppLoader)

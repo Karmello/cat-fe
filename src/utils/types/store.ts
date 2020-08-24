@@ -20,7 +20,7 @@ export type TAction = {
 export type TApp = {
   currentPageKey: TPage
   isLoading: boolean
-  appModalQuestionId: string
+  currentQuestionId: string
   showNoAccessModal: boolean
   snackBar: {
     type?: AppSnackBarType

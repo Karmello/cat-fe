@@ -1,0 +1,34 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CreateQuestionPage variant should shallow render 1`] = `
+<Fragment>
+  <Header
+    as="h3"
+    content="Create new question"
+    dividing={true}
+    icon={
+      <Icon
+        as="i"
+        color="blue"
+        name="question circle"
+      />
+    }
+  />
+  <Divider
+    hidden={true}
+  />
+  <Component
+    userData={
+      Object {
+        "_id": "123412341234123412341234",
+        "country": "PL",
+        "dateOfBirth": "1984-09-24",
+        "email": "nogakamil@gmail.com",
+        "password": "thisismysuperstrongpassword",
+        "timestamp": 1566462725620,
+        "username": "Karmello",
+      }
+    }
+  />
+</Fragment>
+`;

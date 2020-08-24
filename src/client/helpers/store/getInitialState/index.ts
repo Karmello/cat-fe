@@ -29,7 +29,7 @@ export default (state: TStore) => {
     app: {
       currentPageKey: PageKey.RootPage,
       isLoading: true,
-      appModalQuestionId: null,
+      currentQuestionId: null,
       showNoAccessModal: false,
       snackBar: {
         type: null,

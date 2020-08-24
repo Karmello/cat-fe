@@ -1,4 +1,4 @@
-export { default as setAppModalQuestionId } from './app/setAppModalQuestionId'
+export { default as setCurrentQuestionId } from './app/setCurrentQuestionId'
 export { default as switchPage } from './app/switchPage'
 export { default as toggleLoading } from './app/toggleLoading'
 export { default as toggleNoAccessModal } from './app/toggleNoAccessModal'

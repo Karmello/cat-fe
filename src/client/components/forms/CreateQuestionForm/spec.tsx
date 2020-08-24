@@ -1,20 +1,18 @@
 import React from 'react'
 import { shallow } from 'enzyme'
 
+import { dbUserMock } from 'mocks/index'
 import CreateQuestionForm from './index'
+
+jest.mock('react-redux', () => ({
+  ...jest.requireActual('react-redux'),
+  useDispatch: () => jest.fn(),
+}))
 
 describe('CreateQuestionForm', () => {
   //
   const props = {
-    onPreview: () => null,
-    onGoBack: () => null,
-    onSubmit: () => null,
-    onAddAnswer: () => null,
-    onRemoveAnswer: () => null,
-    currentViewNum: 1,
-    currentNumOfAnswers: 2,
-    currentPreviewAnswers: [],
-    setCurrentPreviewAnswers: () => null,
+    userData: dbUserMock,
   }
 
   it('should shallow render', () => {

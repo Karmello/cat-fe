@@ -26,8 +26,8 @@ describe('app reducer', () => {
   })
   //
   it('should properly update state', () => {
-    expect(reducer({}, { type: ActionName.SetAppModalQuestionId, payload: '1234' })).toEqual({
-      appModalQuestionId: '1234',
+    expect(reducer({}, { type: ActionName.SetCurrentQuestionId, payload: '1234' })).toEqual({
+      currentQuestionId: '1234',
     })
   })
 })

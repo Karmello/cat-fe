@@ -9,19 +9,19 @@ import dict from 'client/components/dictionary'
 import initialValues from './initialValues'
 
 type TProps = {
-  appModalQuestionId: string
+  currentQuestionId: string
   inputData: IQuestion
   onSubmit: (values: TAnswerQuestionFormValues) => any
   closeAppModal: () => void
 }
 
-const AnswerQuestionForm = ({ appModalQuestionId, inputData, onSubmit, closeAppModal }: TProps) => (
+const AnswerQuestionForm = ({ currentQuestionId, inputData, onSubmit, closeAppModal }: TProps) => (
   <>
     <Header as="h3">{inputData.text}</Header>
     <Formik initialValues={initialValues} onSubmit={onSubmit}>
       {({ handleSubmit }) => (
         <Form onSubmit={handleSubmit}>
-          <Modal open={Boolean(appModalQuestionId)} onClose={closeAppModal}>
+          <Modal open={Boolean(currentQuestionId)} onClose={closeAppModal}>
             <Modal.Header>{dict.get.questionNumber(inputData)}</Modal.Header>
             <Modal.Content image>
               <Modal.Description></Modal.Description>

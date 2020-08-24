@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`QuestionStatsView component should shallow render 1`] = `
+exports[`QuestionStats component should shallow render 1`] = `
 <FormLayout
   AvatarComponent={
     <TextAvatar
@@ -10,7 +10,7 @@ exports[`QuestionStatsView component should shallow render 1`] = `
   }
   closeAppModal={[Function]}
   stretch={true}
-  subheader="#99"
+  subheader="Question #99"
   title="Question stats"
 >
   <div>

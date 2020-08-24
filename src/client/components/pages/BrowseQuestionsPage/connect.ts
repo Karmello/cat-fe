@@ -3,7 +3,7 @@ import { Dispatch } from 'redux'
 
 import { READ_QUESTIONS_MAX, IRequestQuery } from 'shared/utils/index'
 import { TStore, TBrowseQuestionsFormValues, FormName } from 'utils/index'
-import { resetQuestionsData, setAppModalQuestionId, toggleLoading } from 'client/store/actions'
+import { resetQuestionsData, setCurrentQuestionId, toggleLoading } from 'client/store/actions'
 import { readQuestionsRequest } from 'client/http/index'
 
 const getRequestParams = (
@@ -23,7 +23,7 @@ export default connect(
   }),
   (dispatch: Dispatch) => ({
     resetQuestionsData: () => dispatch(resetQuestionsData()),
-    onItemClick: (index: number, _id: string) => dispatch(setAppModalQuestionId(_id)),
+    onItemClick: (index: number, _id: string) => dispatch(setCurrentQuestionId(_id)),
     getMakeReqMethod: (setPageNo, setTabNum) => (
       pageNo: number,
       formValues: TBrowseQuestionsFormValues

@@ -1,6 +1,6 @@
 import { ActionName } from 'utils/index'
 
 export default (_id: string) => ({
-  type: ActionName.SetAppModalQuestionId,
+  type: ActionName.SetCurrentQuestionId,
   payload: _id,
 })

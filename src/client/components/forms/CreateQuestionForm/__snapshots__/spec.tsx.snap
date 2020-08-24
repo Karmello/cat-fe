@@ -1,35 +1,15 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`CreateQuestionForm should shallow render 1`] = `
-<Formik
-  initialErrors={
-    Object {
-      "answer1": "",
-      "answer2": "",
-      "text": "",
-    }
-  }
-  initialValues={
-    Object {
-      "answers": Array [
-        Object {
-          "text": "",
-        },
-        Object {
-          "text": "",
-        },
-      ],
-      "options": Object {
-        "maxSelectable": 1,
-        "multipleChoice": false,
-      },
-      "text": "",
-    }
-  }
+<CreateQuestionForm
+  currentNumOfAnswers={2}
+  currentPreviewAnswers={Array []}
+  currentViewNum={1}
+  onAddAnswer={[Function]}
+  onGoBack={[Function]}
+  onPreview={[Function]}
+  onRemoveAnswer={[Function]}
   onSubmit={[Function]}
-  validateOnBlur={false}
-  validateOnChange={false}
->
-  <Component />
-</Formik>
+  setCurrentPreviewAnswers={[Function]}
+/>
 `;

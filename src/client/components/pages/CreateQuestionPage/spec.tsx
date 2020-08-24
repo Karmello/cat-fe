@@ -1,8 +1,8 @@
 import React from 'react'
 import { shallow } from 'enzyme'
 
-import { NewQuestion } from './index'
-import { newQuestionMock, dbUserMock } from 'mocks/index'
+import { dbUserMock } from 'mocks/index'
+import CreateQuestionPage from './index'
 
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
@@ -16,19 +16,16 @@ jest.mock('react-redux', () => ({
   useDispatch: () => jest.fn(),
 }))
 
-describe('NewQuestion variant', () => {
+describe('CreateQuestionPage variant', () => {
   //
   afterAll(() => jest.clearAllMocks())
 
   const props = {
-    formValues: newQuestionMock,
     userData: dbUserMock,
-    initialize: () => null,
-    handleSubmit: () => null,
   }
 
   it('should shallow render', () => {
-    const wrapper = shallow(<NewQuestion {...props} />)
+    const wrapper = shallow(<CreateQuestionPage.WrappedComponent {...props} />)
     expect(wrapper).toMatchSnapshot()
   })
 })
