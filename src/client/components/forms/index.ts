@@ -1,4 +1,4 @@
-export { default as AnswerQuestionForm } from './AnswerQuestionForm'
+export { default as AnswerQuestionForm } from './AnswerQuestionForm/index'
 export { default as AuthenticationForm } from './AuthenticationForm/index'
 export { default as BrowseQuestionsForm } from './BrowseQuestionsForm/index'
 export { default as CreateQuestionForm } from './CreateQuestionForm'

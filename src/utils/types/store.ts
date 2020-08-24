@@ -17,6 +17,17 @@ export type TAction = {
   payload?: any
 }
 
+export type TApp = {
+  currentPageKey: TPage
+  isLoading: boolean
+  appModalQuestionId: string
+  showNoAccessModal: boolean
+  snackBar: {
+    type?: AppSnackBarType
+    msg?: string
+  }
+}
+
 export type TRemoteData = {
   user?: IUser
   profileUser?: IUser
@@ -64,16 +75,7 @@ export type TStore = {
     serverSideRendered: boolean
     authToken?: string
   }
-  app?: {
-    currentPageKey: TPage
-    isLoading: boolean
-    appModalQuestionId: string
-    showNoAccessModal: boolean
-    snackBar: {
-      type?: AppSnackBarType
-      msg?: string
-    }
-  }
+  app?: TApp
   form?: TForm
   remoteData?: TRemoteData
 }

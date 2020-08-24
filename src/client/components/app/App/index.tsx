@@ -1,15 +1,26 @@
 import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 
-import { AppBar, AppLoader, AppSnackBar, QuestionModal, NoAccessModal } from 'client/components'
-import RootPage from 'client/components/pages/RootPage/index'
+import {
+  AppBar,
+  AppLoader,
+  AppSnackBar,
+  NoAccessModal,
+  AnswerQuestionForm,
+} from 'client/components'
+
+import { Env } from 'shared/utils/index'
+import { TApp, TRemoteData, TStore } from 'utils/index'
 import { setAppModalQuestionId, toggleNoAccessModal } from 'client/store/actions'
 import { getAuthToken } from 'client/helpers'
-import { Env } from 'shared/utils/index'
-import { TStore } from 'utils/index'
-import TProps from './TProps'
+import RootPage from 'client/components/pages/RootPage/index'
 
-const App = ({ showNoAccessModal }: TProps) => {
+type TProps = {
+  app?: TApp
+  remoteData?: TRemoteData
+}
+
+const App = ({ app, remoteData }: TProps) => {
   //
   const [initialLoad, setInitialLoad] = useState<boolean>(true)
   const dispatch = useDispatch()
@@ -33,9 +44,9 @@ const App = ({ showNoAccessModal }: TProps) => {
       {!initialLoad && (
         <>
           <AppSnackBar />
-          <NoAccessModal isOpen={showNoAccessModal} doClose={handleNoAccessModalClose} />
-          <QuestionModal />
+          <NoAccessModal isOpen={app.showNoAccessModal} doClose={handleNoAccessModalClose} />
           <AppBar />
+          <AnswerQuestionForm appModalQuestionId={app.appModalQuestionId} remoteData={remoteData} />
         </>
       )}
       <RootPage authToken={authToken} initialLoad={initialLoad} setInitialLoad={setInitialLoad} />
@@ -44,5 +55,6 @@ const App = ({ showNoAccessModal }: TProps) => {
 }
 
 export default connect<any>((store: TStore) => ({
-  showNoAccessModal: store.app.showNoAccessModal,
+  app: store.app,
+  remoteData: store.remoteData,
 }))(App)

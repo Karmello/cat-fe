@@ -24,7 +24,7 @@ const useStyles = makeStyles((theme: Theme) =>
   })
 )
 
-const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) => {
+const QuestionStats = ({ inputData, closeAppModal, hideAppLoader }: TProps) => {
   //
   const classes = useStyles()
 
@@ -83,4 +83,4 @@ const QuestionStatsView = ({ inputData, closeAppModal, hideAppLoader }: TProps) 
   )
 }
 
-export default QuestionStatsView
+export default QuestionStats

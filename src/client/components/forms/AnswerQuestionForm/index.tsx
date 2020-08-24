@@ -1,95 +1,61 @@
-import React, { useState } from 'react'
-import { reduxForm } from 'redux-form'
-import { connect, useDispatch } from 'react-redux'
-import { Zoom } from '@material-ui/core'
+import React from 'react'
+import { useDispatch } from 'react-redux'
+
+import { IQuestion } from 'shared/utils/index'
+import { TRemoteData, TAnswerQuestionFormValues } from 'utils/index'
+import { updateQuestionRequest } from 'client/http/index'
 
 import {
-  storeUpdatedQuestion,
-  setAppModalQuestionId,
-  toggleLoading,
   toggleNoAccessModal,
+  setAppModalQuestionId,
+  storeUpdatedQuestion,
 } from 'client/store/actions'
 
-import { IQuestion, IUser } from 'shared/utils/index'
-import { updateQuestionRequest } from 'client/http'
-import { FormName, TStore, TAnswerQuestionFormValues, TFormProps } from 'utils/index'
-
-import AnswerQuestionView from './AnswerQuestionView'
-import QuestionStatsView from './QuestionStatsView'
-import initialValues from './initialValues'
+import View from './View'
 
 type TProps = {
-  inputData: IQuestion
+  appModalQuestionId: string
+  remoteData: TRemoteData
 }
 
-type TStateProps = {
-  isLoading: boolean
-  formValues: TAnswerQuestionFormValues
-  userData: IUser
-}
-
-export const ExistingQuestion = ({
-  isLoading,
-  inputData,
-  formValues,
-  userData,
-  change,
-}: TProps & TStateProps & TFormProps) => {
+const AnswerQuestionForm = ({ appModalQuestionId, remoteData }: TProps) => {
   //
   const dispatch = useDispatch()
-  const [zoomIn, setZoomIn] = useState(false)
 
-  const didVote = inputData.answers.some(answer => answer.votesInfo.didVote)
+  if (!appModalQuestionId) return null
 
-  const onAnswerButtonClick = () => {
-    if (!userData) return dispatch(toggleNoAccessModal(true))
-    if (!formValues.answer && !formValues.answers.some(item => item.selected)) return
-    return updateQuestionRequest(inputData, formValues).then(res => {
+  const onClose = () => dispatch(setAppModalQuestionId(null))
+
+  const { user, freshQuestion, questions } = remoteData
+
+  const onSubmit = (values: TAnswerQuestionFormValues) => {
+    if (!user) return dispatch(toggleNoAccessModal(true))
+    if (!values.answer && !values.answers.some(item => item.selected)) return
+    return updateQuestionRequest(inputData, values).then(res => {
       dispatch(storeUpdatedQuestion(res.data))
-      setZoomIn(true)
     })
   }
 
-  const renderQuestionStatsView = () => (
-    <QuestionStatsView
-      inputData={inputData}
-      closeAppModal={() => dispatch(setAppModalQuestionId(null))}
-      hideAppLoader={() => dispatch(toggleLoading(false))}
-    />
-  )
+  let inputData: IQuestion
+
+  if (freshQuestion && freshQuestion._id === appModalQuestionId) {
+    inputData = freshQuestion
+  } else if (questions.data.length > 0) {
+    inputData = questions.data.find(item => item._id === appModalQuestionId)
+  }
+
+  if (!inputData) return null
+
+  // const didVote = inputData.answers.some(answer => answer.votesInfo.didVote)
 
   return (
-    <>
-      {!didVote ? (
-        <AnswerQuestionView
-          isLoading={isLoading}
-          inputData={inputData}
-          formValues={formValues}
-          onAnswerButtonClick={onAnswerButtonClick}
-          closeAppModal={() => dispatch(setAppModalQuestionId(null))}
-          change={change}
-        />
-      ) : zoomIn ? (
-        <Zoom in={zoomIn}>
-          <div>{renderQuestionStatsView()}</div>
-        </Zoom>
-      ) : (
-        renderQuestionStatsView()
-      )}
-    </>
+    <View
+      appModalQuestionId={appModalQuestionId}
+      inputData={inputData}
+      onSubmit={onSubmit}
+      closeAppModal={onClose}
+    />
   )
 }
 
-export default reduxForm<TAnswerQuestionFormValues, TProps>({
-  form: FormName.AnswerQuestionForm,
-  initialValues,
-})(
-  connect(
-    /* istanbul ignore next */
-    (store: TStore) => ({
-      isLoading: store.app.isLoading,
-      formValues: store.form[FormName.AnswerQuestionForm].values,
-      userData: store.remoteData.user,
-    })
-  )(ExistingQuestion)
-)
+export default AnswerQuestionForm

@@ -6,7 +6,7 @@ export default {
   answerTheQuestion: 'Answer the question',
   avatarSizeInfo: `Your avatar size will be ${AVATAR_SIZE} x ${AVATAR_SIZE} pixels.`,
   back: 'Back',
-  browse: 'Browse ...',
+  browse: 'Browse',
   country: 'Country',
   create: 'Create',
   createNewQuestion: 'Create new question',
@@ -53,6 +53,6 @@ export default {
       `This is how your question will look like. It will be possible to select ${maxSelectable} answer${
         maxSelectable > 1 ? 's.' : '.'
       }`,
-    questionNumber: (inputData: IQuestion) => `#${inputData.no}`,
+    questionNumber: (inputData: IQuestion) => `Question #${inputData.no}`,
   },
 }

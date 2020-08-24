@@ -2,13 +2,13 @@ import React from 'react'
 import { shallow } from 'enzyme'
 
 import { dbQuestionMock } from 'mocks/index'
-import QuestionStatsView from './index'
+import QuestionStats from './index'
 
-describe('QuestionStatsView component', () => {
+describe('QuestionStats component', () => {
   //
   it('should shallow render', () => {
     const wrapper = shallow(
-      <QuestionStatsView
+      <QuestionStats
         inputData={dbQuestionMock}
         closeAppModal={() => null}
         hideAppLoader={() => null}

@@ -33,16 +33,16 @@
       "path": "src\\client\\http"
     },
     {
-      "name": "forms",
-      "path": "src\\client\\components\\forms"
-    },
-    {
       "name": "components",
       "path": "src\\client\\components"
     },
     {
       "name": "pages",
       "path": "src\\client\\components\\pages"
+    },
+    {
+      "name": "forms",
+      "path": "src\\client\\components\\forms"
     }
   ],
   "settings": {
