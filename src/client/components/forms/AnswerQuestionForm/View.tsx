@@ -83,7 +83,7 @@ const AnswerQuestionForm = ({ currentQuestionId, inputData, onSubmit, closeAppMo
                     </Form>
                   </>
                 ) : (
-                  <QuestionStats inputData={inputData} closeAppModal={closeAppModal} />
+                  <QuestionStats inputData={inputData} />
                 )}
               </Modal.Content>
               <Modal.Actions>

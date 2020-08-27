@@ -7,10 +7,9 @@ import { getTotalVotes } from 'client/helpers'
 
 type TProps = {
   inputData: IQuestion
-  closeAppModal: () => void
 }
 
-const QuestionStats = ({ inputData, closeAppModal }: TProps) => (
+const QuestionStats = ({ inputData }: TProps) => (
   <Grid stackable centered>
     <Grid.Row columns={2}>
       <Grid.Column>

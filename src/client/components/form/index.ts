@@ -1,6 +1,0 @@
-export { default as AutoComplete } from './AutoComplete/index'
-export { default as DateInput } from './DateInput/index'
-export { default as NumberInput } from './NumberInput/index'
-export { default as SelectControl } from './SelectControl/index'
-export { default as SwitchControl } from './SwitchControl/index'
-export { default as TextInput } from './TextInput/index'

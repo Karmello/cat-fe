@@ -39,7 +39,7 @@ const BrowseQuestionsPage = ({
         {(tabNum, setTabNum) => (
           <>
             <div style={{ display: tabNum === 1 ? 'initial' : 'none' }}>
-              <BrowseQuestionsForm onSyncValidationSuccess={() => makeRequest(1, formValues)} />
+              {/* <BrowseQuestionsForm onSyncValidationSuccess={() => makeRequest(1, formValues)} /> */}
             </div>
             <div style={{ display: tabNum === 2 ? 'initial' : 'none' }}>
               <Pagination
