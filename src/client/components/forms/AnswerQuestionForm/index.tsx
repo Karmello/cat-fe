@@ -46,8 +46,6 @@ const AnswerQuestionForm = ({ currentQuestionId, remoteData }: TProps) => {
 
   if (!inputData) return null
 
-  // const didVote = inputData.answers.some(answer => answer.votesInfo.didVote)
-
   return (
     <View
       currentQuestionId={currentQuestionId}

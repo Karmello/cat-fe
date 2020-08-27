@@ -12,7 +12,7 @@ type TProps = {
   userData: IUser
 }
 
-export const CreateQuestionPage = (props: TProps) => {
+export const CreateQuestionForm = (props: TProps) => {
   //
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
   const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(MIN_NUM_OF_ANSWERS)
@@ -36,7 +36,7 @@ export const CreateQuestionPage = (props: TProps) => {
     if (!userData) return dispatch(toggleNoAccessModal(true))
     return createQuestionRequest(values).then((res: AxiosResponse<IQuestion>) => {
       setCurrentViewNum(1)
-      // resetForm({ values: '' })
+      resetForm({ values: '' })
       dispatch(setCurrentQuestionId(res.data._id))
     })
   }
@@ -56,4 +56,4 @@ export const CreateQuestionPage = (props: TProps) => {
   )
 }
 
-export default CreateQuestionPage
+export default CreateQuestionForm

@@ -73,21 +73,20 @@ const CreateQuestionForm = ({
                     />
                   </Grid.Column>
                   <Grid.Column width="5">
-                    {multipleChoice && currentNumOfAnswers > MIN_NUM_OF_ANSWERS && (
-                      <Form.Dropdown
-                        name="options.maxSelectable"
-                        label={dict.maxSelectableAnswers}
-                        text={String(maxSelectable)}
-                        value={maxSelectable}
-                        options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
-                          value: i + MIN_NUM_OF_ANSWERS,
-                          label: i + MIN_NUM_OF_ANSWERS,
-                        }))}
-                        onChange={(e, { value }) => {
-                          setFieldValue('options.maxSelectable', value)
-                        }}
-                      />
-                    )}
+                    <Form.Dropdown
+                      name="options.maxSelectable"
+                      label={dict.maxSelectableAnswers}
+                      text={String(maxSelectable)}
+                      value={maxSelectable}
+                      options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
+                        value: i + MIN_NUM_OF_ANSWERS,
+                        label: i + MIN_NUM_OF_ANSWERS,
+                      }))}
+                      onChange={(e, { value }) => {
+                        setFieldValue('options.maxSelectable', value)
+                      }}
+                      disabled={!multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS}
+                    />
                   </Grid.Column>
                 </Grid.Row>
                 <Grid.Row>
@@ -115,32 +114,34 @@ const CreateQuestionForm = ({
                     <Message info content={dict.youCanAddUpToNumOfAnswers} />
                   </Grid.Column>
                   <Grid.Column>
-                    <Button.Group floated="right">
-                      <Button
-                        onClick={() => {
-                          if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) {
-                            if (multipleChoice && maxSelectable > MIN_NUM_OF_ANSWERS)
-                              setFieldValue('options.maxSelectable', maxSelectable - 1)
-                            delete errors[`answer${currentNumOfAnswers}`]
-                            onRemoveAnswer()
-                          }
-                        }}
-                      >
-                        {dict.removeChar}
-                      </Button>
-                      <Button
-                        onClick={() => {
-                          if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) {
-                            if (multipleChoice && maxSelectable === 1)
-                              setFieldValue('options.maxSelectable', MIN_NUM_OF_ANSWERS)
-                            errors[`answer${currentNumOfAnswers + 1}`] = ''
-                            onAddAnswer()
-                          }
-                        }}
-                      >
-                        {dict.addChar}
-                      </Button>
-                    </Button.Group>
+                    <Button
+                      floated="right"
+                      size="tiny"
+                      onClick={() => {
+                        if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) {
+                          if (multipleChoice && maxSelectable === 1)
+                            setFieldValue('options.maxSelectable', MIN_NUM_OF_ANSWERS)
+                          errors[`answer${currentNumOfAnswers + 1}`] = ''
+                          onAddAnswer()
+                        }
+                      }}
+                    >
+                      {dict.addChar}
+                    </Button>
+                    <Button
+                      floated="right"
+                      size="tiny"
+                      onClick={() => {
+                        if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) {
+                          if (multipleChoice && maxSelectable > MIN_NUM_OF_ANSWERS)
+                            setFieldValue('options.maxSelectable', maxSelectable - 1)
+                          delete errors[`answer${currentNumOfAnswers}`]
+                          onRemoveAnswer()
+                        }
+                      }}
+                    >
+                      {dict.removeChar}
+                    </Button>
                   </Grid.Column>
                 </Grid.Row>
                 <Grid.Row>

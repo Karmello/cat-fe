@@ -2,7 +2,7 @@ import { AxiosError } from 'axios'
 
 import { ApiUrlPath } from 'shared/utils/index'
 import { getStore } from 'client/store'
-import { httpResponseError, toggleLoading } from 'client/store/actions'
+import { httpResponseError, toggleLoading, setCurrentQuestionId } from 'client/store/actions'
 import { getPageByKey } from 'client/helpers'
 import { getHistory } from 'client/render'
 import { PageKey, REQUEST_DELAY } from 'utils/index'
@@ -27,6 +27,7 @@ export default (err: AxiosError) => {
       //
       dispatch(httpResponseError(err))
       dispatch(toggleLoading(false))
+      dispatch(setCurrentQuestionId(null))
 
       if (
         ![

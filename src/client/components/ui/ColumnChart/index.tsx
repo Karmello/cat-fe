@@ -1,6 +1,6 @@
 import React from 'react'
+import { Header } from 'semantic-ui-react'
 import { VictoryChart, VictoryBar, VictoryLabel, VictoryTheme } from 'victory'
-import { Typography } from '@material-ui/core'
 import { fade } from '@material-ui/core/styles/colorManipulator'
 
 import { IQuestion } from 'shared/utils/index'
@@ -23,9 +23,7 @@ const ColumnChart = ({ inputData, totalVotes }: TProps) => {
 
   return (
     <>
-      <Typography align="right">
-        <b>{totalVotes}</b> {dict.getTotalVotesText(totalVotes)}
-      </Typography>
+      <Header as="h4" content={totalVotes + ' ' + dict.getTotalVotesText(totalVotes)} />
       <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }}>
         <VictoryBar
           barWidth={23}

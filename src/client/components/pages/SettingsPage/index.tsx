@@ -10,6 +10,8 @@ const SettingsPage = ({ remoteData }) => {
   //
   const dispatch = useDispatch()
 
+  if (!remoteData.user) return null
+
   return (
     <>
       <Header

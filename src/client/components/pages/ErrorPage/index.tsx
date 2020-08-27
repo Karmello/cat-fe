@@ -1,10 +1,9 @@
 import React, { useEffect } from 'react'
-import { Typography } from '@material-ui/core'
-import { ErrorRounded } from '@material-ui/icons'
+import { Message, Icon } from 'semantic-ui-react'
 
 import { PageKey, ERROR_PAGE_RELOAD_DELAY } from 'utils/index'
 import { getPageByKey } from 'client/helpers'
-import dict from './dictionary'
+import dict from 'client/components/dictionary'
 
 const ErrorPage = () => {
   //
@@ -15,14 +14,13 @@ const ErrorPage = () => {
   }, [])
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center' }}>
-      <div>
-        <ErrorRounded fontSize="large" color="error" />
-      </div>
-      <div style={{ paddingLeft: '10px' }}>
-        <Typography>{dict.heading}</Typography>
-      </div>
-    </div>
+    <Message icon error>
+      <Icon name="circle notched" loading />
+      <Message.Content>
+        <Message.Header>{dict.error}</Message.Header>
+        {dict.somethingWentWrong}
+      </Message.Content>
+    </Message>
   )
 }
 
