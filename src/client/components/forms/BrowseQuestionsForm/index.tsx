@@ -4,8 +4,8 @@ import { ButtonGroup, Button, Box } from '@material-ui/core'
 // import { QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
 // import { FormName, TBrowseQuestionsFormValues, TFormProps } from 'utils/index'
 // import { FormLayout, TextAvatar } from 'client/components/index'
+import dict from 'client/components/dictionary'
 // import initialValues from './initialValues'
-import dict from './dictionary'
 
 const BrowseQuestionsForm = () => {
   //
@@ -14,9 +14,9 @@ const BrowseQuestionsForm = () => {
       <div>
         <Box mb={7}>
           <ButtonGroup variant="contained" color="secondary">
-            <Button>{dict.buttons.top25}</Button>
+            {/* <Button>{dict.buttons.top25}</Button>
             <Button>{dict.buttons.youCreated}</Button>
-            <Button>{dict.buttons.youAnswered}</Button>
+            <Button>{dict.buttons.youAnswered}</Button> */}
           </ButtonGroup>
         </Box>
         <form>
@@ -43,8 +43,7 @@ const BrowseQuestionsForm = () => {
       <div>
         <div>
           <ButtonGroup variant="contained" color="secondary">
-            <Button>{dict.buttons.reset}</Button>
-            <Button>{dict.buttons.submit}</Button>
+            <Button>{dict.submit}</Button>
           </ButtonGroup>
         </div>
       </div>

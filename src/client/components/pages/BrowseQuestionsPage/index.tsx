@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react'
+import { Header, Icon, Divider } from 'semantic-ui-react'
 
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
 import { BrowseQuestionsForm, QuestionList, Pagination, Tabs } from 'client/components/index'
+import dict from 'client/components/dictionary'
 
 import connect from './connect'
-import dict from './dictionary'
 
 type TProps = {
   remoteData: TRemoteData
@@ -34,8 +35,15 @@ const BrowseQuestionsPage = ({
   }, [resetQuestionsData])
 
   return (
-    <div style={{ width: '700px', maxWidth: '100%' }}>
-      <Tabs tabs={dict.tabs}>
+    <>
+      <Header
+        as="h3"
+        dividing
+        icon={<Icon name="browser" color="blue" />}
+        content={dict.browseQuestions}
+      />
+      <Divider hidden />
+      <Tabs tabs={[dict.searchCriteria, dict.results]}>
         {(tabNum, setTabNum) => (
           <>
             <div style={{ display: tabNum === 1 ? 'initial' : 'none' }}>
@@ -55,7 +63,7 @@ const BrowseQuestionsPage = ({
           </>
         )}
       </Tabs>
-    </div>
+    </>
   )
 }
 
