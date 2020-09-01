@@ -1,17 +1,21 @@
 import React, { useState } from 'react'
+import { Dispatch } from 'redux'
 import { Table as MaterialTable, TableBody, TableContainer, Paper } from '@material-ui/core'
 
+import { setCurrentQuestionId } from 'client/store/actions'
 import { TRemoteData } from 'utils/index'
 import Item from './Item'
 
 type TProps = {
+  dispatch: Dispatch
   remoteData: TRemoteData
-  onItemClick: (index: number, _id: string) => void
 }
 
-const QuestionList = ({ remoteData, onItemClick }: TProps) => {
+const QuestionList = ({ dispatch, remoteData }: TProps) => {
   //
   const [selectedItemIndex, setSelectedItemIndex] = useState(-1)
+
+  const onItemClick = (index: number, _id: string) => dispatch(setCurrentQuestionId(_id))
 
   return (
     <TableContainer component={Paper}>

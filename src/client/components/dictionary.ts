@@ -18,6 +18,7 @@ export default {
   emailExample: 'email@example.com',
   error: 'Error',
   home: 'Home',
+  keywords: 'Keywords',
   login: 'Login',
   logout: 'Logout',
   maxSelectableAnswers: 'Max selectable answers',
