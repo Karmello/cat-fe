@@ -21,7 +21,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => (
       content={dict.browseQuestions}
     />
     <Divider hidden />
-    <BrowseQuestionsForm dispatch={dispatch} />
+    <BrowseQuestionsForm dispatch={dispatch} remoteData={remoteData} />
     <QuestionList dispatch={dispatch} remoteData={remoteData} />
   </>
 )

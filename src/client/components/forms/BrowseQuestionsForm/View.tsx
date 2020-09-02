@@ -1,7 +1,7 @@
 import React from 'react'
 import { Formik } from 'formik'
 import getValues from 'lodash/values'
-import { Button, Form, Loader, Checkbox, Grid, Divider } from 'semantic-ui-react'
+import { Button, Form, Loader, Divider } from 'semantic-ui-react'
 
 import { QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
 import { Filter, SortBy } from 'utils/index'
@@ -10,7 +10,7 @@ import dict from 'client/components/dictionary'
 
 import initialValues from './initialValues'
 
-export default ({ onSubmit }) => (
+export default ({ onSubmit, remoteData }) => (
   <Formik
     initialValues={initialValues}
     onSubmit={onSubmit}
@@ -29,6 +29,7 @@ export default ({ onSubmit }) => (
               const filterValues = getValues(Filter)
               return (
                 <Form.Radio
+                  key={i}
                   name="filter"
                   label={label}
                   value={filterValues[i]}
@@ -36,7 +37,7 @@ export default ({ onSubmit }) => (
                   onChange={(e, { value }) => {
                     setFieldValue('filter', value)
                   }}
-                  disabled={isSubmitting}
+                  disabled={!remoteData.user || isSubmitting}
                 />
               )
             })}
@@ -48,6 +49,7 @@ export default ({ onSubmit }) => (
               const sortValues = getValues(SortBy)
               return (
                 <Form.Radio
+                  key={i}
                   name="sortBy"
                   label={label}
                   value={sortValues[i]}

@@ -1,4 +1,4 @@
-import { SortBy } from 'utils/index'
+import { Filter, SortBy } from 'utils/index'
 
 export type TAuthenticationFormValues = {
   username: string
@@ -34,5 +34,6 @@ export type TAnswerQuestionFormValues = {
 
 export type TBrowseQuestionsFormValues = {
   keywords: string
+  filter: Filter
   sortBy: SortBy
 }
