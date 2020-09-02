@@ -1,7 +1,7 @@
 import React from 'react'
 import { connect } from 'react-redux'
 import { useHistory } from 'react-router-dom'
-import { Header, Button, Icon } from 'semantic-ui-react'
+import { Header, Button, Icon, Step, Divider } from 'semantic-ui-react'
 
 import { getPageByKey } from 'client/helpers/index'
 import dict from 'client/components/dictionary'
@@ -21,10 +21,38 @@ const HomePage = ({ user }) => {
         icon={<Icon name="handshake outline" color="blue" />}
         content={dict.welcomeToTheApp}
       />
+      <Divider hidden />
+      <Step.Group>
+        <Step>
+          <Icon name="browser" />
+          <Step.Content>
+            <Step.Title>{dict.browse}</Step.Title>
+            <Step.Description></Step.Description>
+          </Step.Content>
+        </Step>
+        <Step>
+          <Icon name="question circle" />
+          <Step.Content>
+            <Step.Title>{dict.create}</Step.Title>
+            <Step.Description></Step.Description>
+          </Step.Content>
+        </Step>
+        <Step>
+          <Icon name="checkmark" />
+          <Step.Content>
+            <Step.Title>{dict.answer}</Step.Title>
+            <Step.Description></Step.Description>
+          </Step.Content>
+        </Step>
+      </Step.Group>
+      <Divider hidden />
       {!user && (
-        <Button floated="right" color="blue" onClick={goToAuthPage}>
-          {dict.myAccount}
-        </Button>
+        <>
+          <Divider hidden />
+          <Button floated="right" color="blue" onClick={goToAuthPage}>
+            {dict.myAccount}
+          </Button>
+        </>
       )}
     </>
   )

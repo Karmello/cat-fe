@@ -1,8 +1,10 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Button, Form, Loader } from 'semantic-ui-react'
+import getValues from 'lodash/values'
+import { Button, Form, Loader, Checkbox, Grid, Divider } from 'semantic-ui-react'
 
 import { QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
+import { Filter, SortBy } from 'utils/index'
 import { checkMaxLength } from 'client/validation/index'
 import dict from 'client/components/dictionary'
 
@@ -15,12 +17,50 @@ export default ({ onSubmit }) => (
     validateOnChange={false}
     validateOnBlur={false}
   >
-    {({ values, handleSubmit, dirty, isValid, isSubmitting, setFieldError, setFieldValue }) => (
+    {({ values, handleSubmit, isSubmitting, setFieldError, setFieldValue }) => (
       <>
         <Loader indeterminate active={isSubmitting}>
           {dict.submitting}
         </Loader>
         <Form onSubmit={handleSubmit}>
+          <Form.Group inline>
+            <label>{dict.filter}</label>
+            {[dict.all, dict.createdByYou, dict.editedByYou].map((label, i) => {
+              const filterValues = getValues(Filter)
+              return (
+                <Form.Radio
+                  name="filter"
+                  label={label}
+                  value={filterValues[i]}
+                  checked={values.filter === filterValues[i]}
+                  onChange={(e, { value }) => {
+                    setFieldValue('filter', value)
+                  }}
+                  disabled={isSubmitting}
+                />
+              )
+            })}
+          </Form.Group>
+          <Divider section />
+          <Form.Group inline>
+            <label>{dict.sortBy}</label>
+            {[dict.dateCreated, dict.usersAnswered].map((label, i) => {
+              const sortValues = getValues(SortBy)
+              return (
+                <Form.Radio
+                  name="sortBy"
+                  label={label}
+                  value={sortValues[i]}
+                  checked={values.sortBy === sortValues[i]}
+                  onChange={(e, { value }) => {
+                    setFieldValue('sortBy', value)
+                  }}
+                  disabled={isSubmitting}
+                />
+              )
+            })}
+          </Form.Group>
+          <Divider section />
           <Form.Input
             name="keywords"
             label={dict.keywords}
@@ -33,23 +73,8 @@ export default ({ onSubmit }) => (
             disabled={isSubmitting}
             autoComplete="new-password"
           />
-          {/* <SelectControl
-          name="filter"
-          label={dict.form.filter.label}
-          options={dict.form.filter.options}
-        />
-        <SelectControl
-          name="sortBy"
-          label={dict.form.sortBy.label}
-          options={dict.form.sortBy.options}
-        /> */}
-          <Button
-            type="submit"
-            floated="right"
-            color="blue"
-            disabled={!dirty || !isValid || isSubmitting}
-          >
-            {dict.submit}
+          <Button type="submit" floated="right" color="blue" disabled={isSubmitting}>
+            {dict.search}
           </Button>
         </Form>
       </>
