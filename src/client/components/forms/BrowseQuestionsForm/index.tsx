@@ -17,7 +17,7 @@ const getRequestParams = (
   skip: (Number(pageNo) - 1) * READ_QUESTIONS_MAX,
   limit: READ_QUESTIONS_MAX,
   [sortBy]: -1,
-  selfAnswered: filter === Filter.EditedByYou,
+  selfAnswered: Number(filter === Filter.EditedByYou),
 })
 
 const BrowseQuestionsForm = ({ dispatch, remoteData }) => {
@@ -28,7 +28,6 @@ const BrowseQuestionsForm = ({ dispatch, remoteData }) => {
   }, [dispatch])
 
   const onSubmit = (values: TBrowseQuestionsFormValues) => {
-    console.log(remoteData)
     const pageNo = 1
     return readQuestionsRequest(
       getRequestParams(pageNo, values, remoteData.user ? remoteData.user._id : undefined)

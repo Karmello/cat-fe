@@ -24,8 +24,8 @@ export default ({ onSubmit, remoteData }) => (
         </Loader>
         <Form onSubmit={handleSubmit}>
           <Form.Group inline>
-            <label>{dict.filter}</label>
-            {[dict.all, dict.createdByYou, dict.editedByYou].map((label, i) => {
+            <label>{dict.show}</label>
+            {[dict.all, dict.createdByYou, dict.answeredByYou].map((label, i) => {
               const filterValues = getValues(Filter)
               return (
                 <Form.Radio
@@ -45,7 +45,7 @@ export default ({ onSubmit, remoteData }) => (
           <Divider section />
           <Form.Group inline>
             <label>{dict.sortBy}</label>
-            {[dict.dateCreated, dict.usersAnswered].map((label, i) => {
+            {[dict.dateCreated, dict.mostPopular].map((label, i) => {
               const sortValues = getValues(SortBy)
               return (
                 <Form.Radio
@@ -75,9 +75,11 @@ export default ({ onSubmit, remoteData }) => (
             disabled={isSubmitting}
             autoComplete="new-password"
           />
-          <Button type="submit" floated="right" color="blue" disabled={isSubmitting}>
-            {dict.search}
-          </Button>
+          <div style={{ height: '100px' }}>
+            <Button type="submit" floated="right" color="blue" disabled={isSubmitting}>
+              {dict.search}
+            </Button>
+          </div>
         </Form>
       </>
     )}
