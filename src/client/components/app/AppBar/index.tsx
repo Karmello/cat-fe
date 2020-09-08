@@ -9,14 +9,14 @@ import { TStore, PageKey } from 'utils/index'
 
 import View from './View'
 
-const AppBar = ({ userData }) => {
+const AppBar = ({ user }) => {
   //
   const dispatch = useDispatch()
   const { push } = useHistory()
 
   const navigateTo = (pageKey: PageKey, userId: string) => {
     let path = pageConfig[pageKey].path
-    if (pageKey === PageKey.ProfilePage) path += `?_id=${userData._id}`
+    if (pageKey === PageKey.ProfilePage) path += `?_id=${user._id}`
     push(path)
   }
 
@@ -26,9 +26,9 @@ const AppBar = ({ userData }) => {
     push(getPageByKey(PageKey.HomePage).path)
   }
 
-  return <View navigateTo={navigateTo} handleLogout={handleLogout} loggedIn={Boolean(userData)} />
+  return <View navigateTo={navigateTo} handleLogout={handleLogout} user={user} />
 }
 
 export default connect((store: TStore) => ({
-  userData: store.remoteData.user,
+  user: store.remoteData.user,
 }))(AppBar)

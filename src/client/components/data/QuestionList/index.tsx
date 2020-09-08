@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Dispatch } from 'redux'
 import { useHistory } from 'react-router-dom'
 import { Grid, Header } from 'semantic-ui-react'
@@ -17,12 +17,9 @@ type TProps = {
 
 const QuestionList = ({ dispatch, remoteData }: TProps) => {
   //
-  const [selectedItemIndex, setSelectedItemIndex] = useState(-1)
-
   const { push } = useHistory()
 
   const onItemClick = (index: number, _id: string) => {
-    setSelectedItemIndex(index)
     dispatch(setCurrentQuestionId(_id))
   }
 

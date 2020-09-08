@@ -22,7 +22,7 @@ const HomePage = ({ user }) => {
         content={dict.welcomeToTheApp}
       />
       <Divider hidden />
-      <Step.Group>
+      <Step.Group fluid>
         <Step>
           <Icon name="browser" />
           <Step.Content>
@@ -31,16 +31,16 @@ const HomePage = ({ user }) => {
           </Step.Content>
         </Step>
         <Step>
-          <Icon name="question circle" />
+          <Icon name="checkmark" />
           <Step.Content>
-            <Step.Title>{dict.create}</Step.Title>
+            <Step.Title>{dict.answer}</Step.Title>
             <Step.Description></Step.Description>
           </Step.Content>
         </Step>
         <Step>
-          <Icon name="checkmark" />
+          <Icon name="question circle" />
           <Step.Content>
-            <Step.Title>{dict.answer}</Step.Title>
+            <Step.Title>{dict.create}</Step.Title>
             <Step.Description></Step.Description>
           </Step.Content>
         </Step>
