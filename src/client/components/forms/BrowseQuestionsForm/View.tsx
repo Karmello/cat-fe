@@ -10,7 +10,7 @@ import dict from 'client/components/dictionary'
 
 import initialValues from './initialValues'
 
-export default ({ onSubmit, remoteData }) => (
+export default ({ onSubmit, remoteData, setActivePage }) => (
   <Formik
     initialValues={initialValues}
     onSubmit={onSubmit}
@@ -36,6 +36,8 @@ export default ({ onSubmit, remoteData }) => (
                   checked={values.filter === filterValues[i]}
                   onChange={(e, { value }) => {
                     setFieldValue('filter', value)
+                    setActivePage(1)
+                    document.getElementById('hiddenSearchQuestionsButton').click()
                   }}
                   disabled={!remoteData.user || isSubmitting}
                 />
@@ -56,6 +58,8 @@ export default ({ onSubmit, remoteData }) => (
                   checked={values.sortBy === sortValues[i]}
                   onChange={(e, { value }) => {
                     setFieldValue('sortBy', value)
+                    setActivePage(1)
+                    document.getElementById('hiddenSearchQuestionsButton').click()
                   }}
                   disabled={isSubmitting}
                 />
@@ -75,8 +79,15 @@ export default ({ onSubmit, remoteData }) => (
             disabled={isSubmitting}
             autoComplete="new-password"
           />
-          <div style={{ height: '100px' }}>
-            <Button type="submit" floated="right" color="blue" disabled={isSubmitting}>
+          <div style={{ height: '50px' }}>
+            <Button id="hiddenSearchQuestionsButton" type="submit" style={{ display: 'none' }} />
+            <Button
+              type="submit"
+              floated="right"
+              color="blue"
+              disabled={isSubmitting}
+              onClick={() => setActivePage(1)}
+            >
               {dict.search}
             </Button>
           </div>

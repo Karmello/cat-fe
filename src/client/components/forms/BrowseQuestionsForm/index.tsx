@@ -21,24 +21,22 @@ const getRequestParams = (
   keywords,
 })
 
-const BrowseQuestionsForm = ({ dispatch, remoteData }) => {
+const BrowseQuestionsForm = ({ dispatch, remoteData, activePage, setActivePage }) => {
   //
   useEffect(() => {
-    dispatch(resetQuestionsData())
     return () => dispatch(resetQuestionsData())
-  }, [dispatch])
+  }, [dispatch, activePage])
 
   const onSubmit = (values: TBrowseQuestionsFormValues) => {
-    const pageNo = 1
     dispatch(resetQuestionsData())
     return readQuestionsRequest(
-      getRequestParams(pageNo, values, remoteData.user ? remoteData.user._id : undefined)
+      getRequestParams(activePage, values, remoteData.user ? remoteData.user._id : undefined)
     ).then(res => {
       dispatch(toggleLoading(false))
     })
   }
 
-  return <View onSubmit={onSubmit} remoteData={remoteData} />
+  return <View onSubmit={onSubmit} remoteData={remoteData} setActivePage={setActivePage} />
 }
 
 export default BrowseQuestionsForm

@@ -29,7 +29,7 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
         const onAvatarClick = () =>
           push(`${getPageByKey(PageKey.ProfilePage).path}?_id=${item.userId}`)
         return (
-          <div>
+          <div key={i}>
             <Grid stackable>
               <Grid.Row columns={2}>
                 <Grid.Column width={3}>
