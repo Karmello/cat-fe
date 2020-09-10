@@ -26,7 +26,7 @@ export default ({ onSubmit, remoteData, setActivePage }) => (
           <Form.Group inline>
             <label>{dict.show}</label>
             {[dict.all, dict.createdByYou, dict.answeredByYou].map((label, i) => {
-              const filterValues = getValues(Filter)
+              const filterValues = getValues([Filter.All, Filter.CreatedByYou, Filter.EditedByYou])
               return (
                 <Form.Radio
                   key={i}

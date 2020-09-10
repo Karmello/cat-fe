@@ -24,6 +24,8 @@ export default {
   emailExample: 'email@example.com',
   error: 'Error',
   home: 'Home',
+  itemFound: 'item found',
+  itemsFound: 'items found',
   keywords: 'Keywords',
   login: 'Login',
   logout: 'Logout',

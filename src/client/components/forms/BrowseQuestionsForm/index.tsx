@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 
-import { READ_QUESTIONS_MAX, IRequestQuery } from 'shared/utils/index'
-import { TBrowseQuestionsFormValues, Filter } from 'utils/index'
+import { READ_QUESTIONS_MAX, IRequestQuery, Filter } from 'shared/utils/index'
+import { TBrowseQuestionsFormValues } from 'utils/index'
 
 import { resetQuestionsData, toggleLoading } from 'client/store/actions'
 import { readQuestionsRequest } from 'client/http/index'
@@ -18,11 +18,17 @@ const getRequestParams = (
   limit: READ_QUESTIONS_MAX,
   [sortBy]: -1,
   selfAnswered: Number(filter === Filter.EditedByYou),
-  keywords,
-  keywordsMode,
+  keywords: keywords ? keywords : undefined,
+  keywordsMode: keywords ? keywordsMode : undefined,
 })
 
-const BrowseQuestionsForm = ({ dispatch, remoteData, activePage, setActivePage }) => {
+const BrowseQuestionsForm = ({
+  dispatch,
+  remoteData,
+  activePage,
+  setActivePage,
+  setItemsFound,
+}) => {
   //
   useEffect(() => {
     return () => dispatch(resetQuestionsData())
@@ -34,6 +40,7 @@ const BrowseQuestionsForm = ({ dispatch, remoteData, activePage, setActivePage }
       getRequestParams(activePage, values, remoteData.user ? remoteData.user._id : undefined)
     ).then(res => {
       dispatch(toggleLoading(false))
+      setItemsFound(res.data.count)
     })
   }
 

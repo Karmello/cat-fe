@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { connect } from 'react-redux'
 import { Dispatch } from 'redux'
-import { Header, Icon, Divider, Pagination, Message } from 'semantic-ui-react'
+import { Header, Icon, Divider, Pagination, Message, Statistic } from 'semantic-ui-react'
 
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { TStore, TRemoteData } from 'utils/index'
@@ -16,6 +16,7 @@ type TProps = {
 const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
   //
   const [activePage, setActivePage] = useState<number>(1)
+  const [itemsFound, setItemsFound] = useState<number>(-1)
 
   const totalPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
 
@@ -34,7 +35,18 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
         remoteData={remoteData}
         activePage={activePage}
         setActivePage={setActivePage}
+        setItemsFound={setItemsFound}
       />
+      {itemsFound > -1 && (
+        <div style={{ height: '50px' }}>
+          <Statistic
+            horizontal
+            size="small"
+            label={itemsFound === 1 ? dict.itemFound : dict.itemsFound}
+            value={itemsFound}
+          />
+        </div>
+      )}
       {totalPages > 1 && (
         <>
           <Pagination
