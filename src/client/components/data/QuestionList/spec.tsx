@@ -1,14 +1,20 @@
 import React from 'react'
 import { shallow } from 'enzyme'
 
-import { dbQuestionMock } from 'mocks/index'
 import QuestionList from './index'
+
+jest.mock('react-router-dom', () => ({
+  ...jest.requireActual('react-router-dom'),
+  useHistory: () => ({
+    push: jest.fn(),
+  }),
+}))
 
 describe('QuestionList component', () => {
   //
   it('should shallow render', () => {
     const wrapper = shallow(
-      <QuestionList remoteData={{ questions: { count: 0, data: [] } }} onItemClick={() => null} />
+      <QuestionList dispatch={jest.fn()} remoteData={{ questions: { count: 0, data: [] } }} />
     )
     expect(wrapper).toMatchSnapshot()
   })

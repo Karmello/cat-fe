@@ -3,7 +3,8 @@ import { CSSProperties } from 'react'
 export default {
   containerStyle: {
     position: 'relative',
-    width: '100%',
-    height: '450px',
+    margin: '0 auto',
+    width: '350px',
+    height: '350px',
   } as CSSProperties,
 }

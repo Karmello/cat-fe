@@ -1,7 +1,6 @@
 import React from 'react'
 import { shallow } from 'enzyme'
 
-import { dbUserMock } from 'mocks/index'
 import AuthPage from './index'
 
 jest.mock('react-router-dom', () => ({
@@ -18,7 +17,7 @@ jest.mock('react-redux', () => ({
 
 describe('AuthPage component', () => {
   it('should shallow render', () => {
-    const wrapper = shallow(<AuthPage.WrappedComponent form={{}} userData={dbUserMock} />)
+    const wrapper = shallow(<AuthPage.WrappedComponent />)
     expect(wrapper).toMatchSnapshot()
   })
 })

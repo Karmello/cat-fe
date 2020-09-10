@@ -3,8 +3,8 @@ import {
   TAuthenticationFormValues,
   TBrowseQuestionsFormValues,
   TSaveUserFormValues,
-  TNewQuestionFormValues,
-  TExistingQuestionFormValues,
+  TCreateQuestionFormValues,
+  TAnswerQuestionFormValues,
   TUpdatePasswordFormValues,
   FormName,
   AppSnackBarType,
@@ -15,6 +15,17 @@ import { IQuestion, IUser } from 'shared/utils/index'
 export type TAction = {
   type: string
   payload?: any
+}
+
+export type TApp = {
+  currentPageKey: TPage
+  isLoading: boolean
+  currentQuestionId: string
+  showNoAccessModal: boolean
+  snackBar: {
+    type?: AppSnackBarType
+    msg?: string
+  }
 }
 
 export type TRemoteData = {
@@ -34,11 +45,11 @@ export type TForm = {
   [FormName.BrowseQuestionsForm]?: {
     values: TBrowseQuestionsFormValues
   }
-  [FormName.ExistingQuestionForm]?: {
-    values: TExistingQuestionFormValues
+  [FormName.AnswerQuestionForm]?: {
+    values: TAnswerQuestionFormValues
   }
-  [FormName.NewQuestionForm]?: {
-    values: TNewQuestionFormValues
+  [FormName.CreateQuestionForm]?: {
+    values: TCreateQuestionFormValues
   }
   [FormName.SaveUserForm]?: {
     values: TSaveUserFormValues
@@ -64,16 +75,7 @@ export type TStore = {
     serverSideRendered: boolean
     authToken?: string
   }
-  app?: {
-    currentPageKey: TPage
-    isLoading: boolean
-    appModalQuestionId: string
-    showNoAccessModal: boolean
-    snackBar: {
-      type?: AppSnackBarType
-      msg?: string
-    }
-  }
+  app?: TApp
   form?: TForm
   remoteData?: TRemoteData
 }

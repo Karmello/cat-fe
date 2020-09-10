@@ -1,85 +1,50 @@
-import React from 'react'
-import { reduxForm } from 'redux-form'
-import { ButtonGroup, Button, Paper, Box } from '@material-ui/core'
+import React, { useEffect } from 'react'
 
-import { QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
-import { FormName, TBrowseQuestionsFormValues, TFormProps } from 'utils/index'
-import { FormLayout, TextInput, TextAvatar, SelectControl } from 'client/components/index'
-import useGlobalStyles from 'client/styles'
-import initialValues from './initialValues'
-import dict from './dictionary'
+import { READ_QUESTIONS_MAX, IRequestQuery, Filter } from 'shared/utils/index'
+import { TBrowseQuestionsFormValues } from 'utils/index'
 
-type TProps = {
-  onSyncValidationSuccess: (values) => void
-  makeRequest: () => void
-  isLoading: boolean
-}
+import { resetQuestionsData, toggleLoading } from 'client/store/actions'
+import { readQuestionsRequest } from 'client/http/index'
+
+import View from './View'
+
+const getRequestParams = (
+  pageNo: number,
+  { keywords, keywordsMode, filter, sortBy }: TBrowseQuestionsFormValues,
+  userId: string
+): IRequestQuery => ({
+  userId: userId && filter === Filter.CreatedByYou ? userId : undefined,
+  skip: (Number(pageNo) - 1) * READ_QUESTIONS_MAX,
+  limit: READ_QUESTIONS_MAX,
+  [sortBy]: -1,
+  selfAnswered: Number(filter === Filter.EditedByYou),
+  keywords: keywords ? keywords : undefined,
+  keywordsMode: keywords ? keywordsMode : undefined,
+})
 
 const BrowseQuestionsForm = ({
-  initialize,
-  handleSubmit,
-  onSyncValidationSuccess,
-  isLoading,
-}: TFormProps & TProps) => {
+  dispatch,
+  remoteData,
+  activePage,
+  setActivePage,
+  setItemsFound,
+}) => {
   //
-  const globalClasses = useGlobalStyles()
+  useEffect(() => {
+    return () => dispatch(resetQuestionsData())
+  }, [dispatch, activePage])
 
-  const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) =>
-    onSyncValidationSuccess(values)
-  )
+  const onSubmit = (values: TBrowseQuestionsFormValues) => {
+    dispatch(resetQuestionsData())
+    return readQuestionsRequest(
+      getRequestParams(activePage, values, remoteData.user ? remoteData.user._id : undefined)
+    ).then(res => {
+      dispatch(toggleLoading(false))
+      setItemsFound(res.data.count)
+    })
+  }
 
-  return (
-    <Paper>
-      <FormLayout
-        AvatarComponent={<TextAvatar text="S" bgColor="LIGHT_GREEN" />}
-        title={dict.title}
-        subheader={dict.subheader}
-        stretch
-      >
-        <div>
-          <Box mb={7}>
-            <ButtonGroup variant="contained" color="secondary">
-              <Button>{dict.buttons.top25}</Button>
-              <Button>{dict.buttons.youCreated}</Button>
-              <Button>{dict.buttons.youAnswered}</Button>
-            </ButtonGroup>
-          </Box>
-          <form>
-            <TextInput
-              name="keywords"
-              label={dict.form.keywords.label}
-              maxLength={QUESTION_KEYWORDS_MAX_LENGTH}
-              allowEmpty={true}
-              allowSpecialChars={true}
-              disabled={isLoading}
-            />
-            <SelectControl
-              name="filter"
-              label={dict.form.filter.label}
-              options={dict.form.filter.options}
-            />
-            <SelectControl
-              name="sortBy"
-              label={dict.form.sortBy.label}
-              options={dict.form.sortBy.options}
-            />
-          </form>
-        </div>
-        <div>
-          <div className={globalClasses.rightAligned}>
-            <ButtonGroup variant="contained" color="secondary">
-              <Button onClick={() => initialize(initialValues)}>{dict.buttons.reset}</Button>
-              <Button onClick={onSubmit}>{dict.buttons.submit}</Button>
-            </ButtonGroup>
-          </div>
-        </div>
-      </FormLayout>
-    </Paper>
-  )
+  return <View onSubmit={onSubmit} remoteData={remoteData} setActivePage={setActivePage} />
 }
 
-export default reduxForm<TBrowseQuestionsFormValues, any, any>({
-  form: FormName.BrowseQuestionsForm,
-  initialValues,
-  touchOnBlur: false,
-})(BrowseQuestionsForm)
+export default BrowseQuestionsForm

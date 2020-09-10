@@ -1,11 +1,13 @@
 import React, { useEffect } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { useLocation, useHistory } from 'react-router-dom'
+import { Container } from 'semantic-ui-react'
 
 import { IUser } from 'shared/utils/index'
 import { getPageByPath, getPageByKey, removeAuthToken } from 'client/helpers/index'
 import { switchPage, toggleLoading } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/index'
+import { AppFooter } from 'client/components/index'
 import { PageKey, TStore, TPage, REQUEST_DELAY } from 'utils/index'
 
 type TProps = {
@@ -78,12 +80,17 @@ const RootPage = ({
   const page = getPageByKey(currentPageKey)
   if (initialLoad && page.disableInitialLoadEnter) return null
 
-  setInitialLoad(false)
+  setTimeout(() => setInitialLoad(false))
 
   return (
-    <div style={{ marginTop: '25px' }}>
-      <page.component />
-    </div>
+    <>
+      <div style={{ minHeight: '70em', paddingTop: '3em', paddingBottom: '8em' }}>
+        <Container text>
+          <page.component />
+        </Container>
+      </div>
+      <AppFooter />
+    </>
   )
 }
 

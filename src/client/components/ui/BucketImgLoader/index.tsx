@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Avatar } from '@material-ui/core'
+import { Image as SemanticImage, Placeholder } from 'semantic-ui-react'
 
 import { readFromBucket } from 'client/http/index'
 import { Imgs } from 'client/helpers/index'
@@ -11,9 +11,10 @@ type TProps = {
 }
 
 type TStyle = {
-  width?: string
-  height?: string
-  cursor?: string
+  borderRadius: string
+  width: string
+  height: string
+  cursor: string
 }
 
 const sizes = {
@@ -46,14 +47,21 @@ const BucketImgLoader = ({ src, size, onClick }: TProps) => {
     }
   }, [src])
 
-  let style = {} as TStyle
-  if (size) style = { ...sizes[size] }
+  let style = {
+    borderRadius: '50%',
+    ...sizes[size],
+  } as TStyle
+
   if (onClick) style.cursor = 'pointer'
 
   return blobUrl ? (
-    <Avatar style={style} src={blobUrl} onClick={onClick} />
+    <div style={style}>
+      <SemanticImage circular src={blobUrl} onClick={onClick} />
+    </div>
   ) : (
-    <Avatar style={style} />
+    <Placeholder style={style}>
+      <Placeholder.Image />
+    </Placeholder>
   )
 }
 

@@ -1,0 +1,16 @@
+body {
+  overflow-y: scroll;
+}
+
+.field {
+  display: block !important;
+}
+
+.hidden {
+  display: block !important;
+}
+
+.reactEasyCrop_CropArea {
+  color: white !important;
+  border: 1px dashed black !important;
+}

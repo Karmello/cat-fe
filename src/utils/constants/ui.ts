@@ -2,5 +2,5 @@ export const APP_DRAWER_WIDTH = 240
 export const BACKDROP_TRANSITION_DURATION = 0
 export const TABLE_PAGINATION_MIN_PAGES = 2
 export const MODAL_TRANSITION_DURATION = 250
-export const AVATAR_SIZE = 200
+export const AVATAR_SIZE = 350
 export const COUNTRY_FLAG_SIZE = 48

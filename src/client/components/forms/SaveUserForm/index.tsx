@@ -1,109 +1,63 @@
-import React from 'react'
-import { reduxForm } from 'redux-form'
-import moment from 'moment/moment'
-import { Avatar, ButtonGroup, Button, Box } from '@material-ui/core'
+import React, { useState } from 'react'
+import { AxiosResponse } from 'axios'
 
-import {
-  USERNAME_MIN_LENGTH,
-  USERNAME_MAX_LENGTH,
-  PASSWORD_MIN_LENGTH,
-  PASSWORD_MAX_LENGTH,
-  USER_MIN_AGE,
-  DOB_FORMAT_PATTERN,
-  COUNTRIES,
-  IUser,
-} from 'shared/utils/index'
+import { COUNTRIES, USER_MIN_AGE, Env } from 'shared/utils/index'
+import { TSaveUserFormValues, AppSnackBarType } from 'utils/index'
+import { saveUserRequest } from 'client/http/index'
+import { toggleSnackBar } from 'client/store/actions'
+import { getHandleApiErrorMethod } from 'client/helpers/index'
+import dict from 'client/components/dictionary'
 
-import { FormName, TSaveUserFormValues, TFormProps } from 'utils/index'
+import View from './View'
 
-import { FormLayout, TextInput, AutoComplete, DateInput, UserAvatar } from 'client/components'
-import useGlobalStyles from 'client/styles'
-import initialValues from './initialValues'
-import getDict from './dictionary'
+const countries = COUNTRIES.map(c => ({
+  key: c.value,
+  value: c.value,
+  flag: c.value.toLowerCase(),
+  text: c.label,
+}))
 
-type TProps = {
-  isNew: boolean
-  initialValues?: IUser
-  onSyncValidationSuccess: (stopSubmit: (errors: {}) => void) => void
-  isLoading: boolean
+countries.unshift({ key: '', value: '', flag: '', text: '' })
+
+let maxDateOfBirth = new Date()
+if (process.env.NODE_ENV === Env.Test) maxDateOfBirth = new Date('2007-08-22T16:58:45.343Z')
+maxDateOfBirth.setFullYear(maxDateOfBirth.getFullYear() - USER_MIN_AGE)
+
+const initialValues = {
+  email: '',
+  username: '',
+  password: '',
+  dateOfBirth: '',
+  country: '',
 }
 
-const SaveUserForm = ({
-  isNew,
-  initialValues,
-  onSyncValidationSuccess,
-  isLoading,
-  initialize,
-  handleSubmit,
-  change,
-}: TProps & TFormProps) => {
+const SaveUserForm = props => {
   //
-  const dict = getDict(isNew)
-  const globalClasses = useGlobalStyles()
+  const { dispatch, isNew } = props
+  const [apiErrors, setApiErrors] = useState(null)
 
-  const onSubmit = handleSubmit((values, dispatch, { stopSubmit }) =>
-    onSyncValidationSuccess(stopSubmit)
-  )
+  const onRegisterNewUser = (values: TSaveUserFormValues) =>
+    saveUserRequest(values, true)
+      .then((res: AxiosResponse) => dispatch(toggleSnackBar(AppSnackBarType.Success, dict.saved)))
+      .catch(getHandleApiErrorMethod(setApiErrors))
+
+  const onUpdateExistingUser = (values: TSaveUserFormValues) =>
+    saveUserRequest(values, false)
+      .then((res: AxiosResponse) => dispatch(toggleSnackBar(AppSnackBarType.Success, dict.saved)))
+      .catch(getHandleApiErrorMethod(setApiErrors))
 
   return (
-    <FormLayout
-      AvatarComponent={isNew ? <Avatar /> : <UserAvatar size="S" />}
-      title={dict.title}
-      subheader={dict.subheader}
-      stretch
-    >
-      <div>
-        <form>
-          <TextInput name="email" type="email" label={dict.form.email.label} disabled={isLoading} />
-          <TextInput
-            name="username"
-            label={dict.form.username.label}
-            minLength={USERNAME_MIN_LENGTH}
-            maxLength={USERNAME_MAX_LENGTH}
-            disabled={isLoading}
-          />
-          {isNew && (
-            <TextInput
-              name="password"
-              label={dict.form.password.label}
-              type="password"
-              minLength={PASSWORD_MIN_LENGTH}
-              maxLength={PASSWORD_MAX_LENGTH}
-              disabled={isLoading}
-            />
-          )}
-          <Box mt={3} mb={3}>
-            <DateInput
-              name="dateOfBirth"
-              label={dict.form.dateOfBirth.label}
-              change={change}
-              maxDate={moment().add(-USER_MIN_AGE, 'years').format(DOB_FORMAT_PATTERN)}
-              disabled={isLoading}
-            />
-          </Box>
-          <AutoComplete
-            name="country"
-            label={dict.form.country.label}
-            data={COUNTRIES}
-            change={change}
-            disabled={isLoading}
-          />
-        </form>
-      </div>
-      <div>
-        <div className={globalClasses.rightAligned}>
-          <ButtonGroup variant="contained" color="secondary">
-            <Button onClick={() => initialize(initialValues)}>{dict.buttons.reset}</Button>
-            <Button onClick={onSubmit}>{dict.buttons.submit}</Button>
-          </ButtonGroup>
-        </div>
-      </div>
-    </FormLayout>
+    <View
+      isNew={isNew}
+      initialValues={props.initialValues || initialValues}
+      initialErrors={isNew ? initialValues : {}}
+      maxDateOfBirth={maxDateOfBirth}
+      countries={countries}
+      apiErrors={apiErrors}
+      setApiErrors={setApiErrors}
+      onSubmit={isNew ? onRegisterNewUser : onUpdateExistingUser}
+    />
   )
 }
 
-export default reduxForm<TSaveUserFormValues, any, any>({
-  form: FormName.SaveUserForm,
-  initialValues,
-  touchOnBlur: false,
-})(SaveUserForm)
+export default SaveUserForm

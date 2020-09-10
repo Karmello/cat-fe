@@ -1,62 +1,71 @@
-import React, { useEffect } from 'react'
+import React, { useState } from 'react'
+import { connect } from 'react-redux'
+import { Dispatch } from 'redux'
+import { Header, Icon, Divider, Pagination, Message, Statistic } from 'semantic-ui-react'
 
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
-import { TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
-import { BrowseQuestionsForm, QuestionList, Pagination, Tabs } from 'client/components/index'
-
-import connect from './connect'
-import dict from './dictionary'
+import { TStore, TRemoteData } from 'utils/index'
+import { BrowseQuestionsForm, QuestionList } from 'client/components/index'
+import dict from 'client/components/dictionary'
 
 type TProps = {
+  dispatch: Dispatch
   remoteData: TRemoteData
-  formValues: TBrowseQuestionsFormValues
-  resetQuestionsData: () => void
-  onItemClick: (index: number, _id: string) => void
-  getMakeReqMethod: (
-    setPageNo,
-    setTabNum
-  ) => (pageNo: number, formValues: TBrowseQuestionsFormValues) => void
 }
 
-const BrowseQuestionsPage = ({
-  remoteData,
-  formValues,
-  resetQuestionsData,
-  onItemClick,
-  getMakeReqMethod,
-}: TProps) => {
+const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
   //
-  let makeRequest
+  const [activePage, setActivePage] = useState<number>(1)
+  const [itemsFound, setItemsFound] = useState<number>(-1)
 
-  useEffect(() => {
-    resetQuestionsData()
-    return () => resetQuestionsData()
-  }, [resetQuestionsData])
+  const totalPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
 
   return (
-    <div style={{ width: '700px', maxWidth: '100%' }}>
-      <Tabs tabs={dict.tabs}>
-        {(tabNum, setTabNum) => (
-          <>
-            <div style={{ display: tabNum === 1 ? 'initial' : 'none' }}>
-              <BrowseQuestionsForm onSyncValidationSuccess={() => makeRequest(1, formValues)} />
-            </div>
-            <div style={{ display: tabNum === 2 ? 'initial' : 'none' }}>
-              <Pagination
-                numOfPages={Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)}
-                onChange={pageNo => makeRequest(pageNo, formValues)}
-              >
-                {(pageNo, setPageNo) => {
-                  makeRequest = getMakeReqMethod(setPageNo, setTabNum)
-                  return <QuestionList remoteData={remoteData} onItemClick={onItemClick} />
-                }}
-              </Pagination>
-            </div>
-          </>
-        )}
-      </Tabs>
-    </div>
+    <>
+      <Header
+        as="h3"
+        dividing
+        icon={<Icon name="browser" color="blue" />}
+        content={dict.browseQuestions}
+      />
+      <Message info size="tiny" content={dict.searchQuestionsInfo} />
+      <Divider hidden />
+      <BrowseQuestionsForm
+        dispatch={dispatch}
+        remoteData={remoteData}
+        activePage={activePage}
+        setActivePage={setActivePage}
+        setItemsFound={setItemsFound}
+      />
+      {itemsFound > -1 && (
+        <div style={{ height: '50px' }}>
+          <Statistic
+            horizontal
+            size="small"
+            label={itemsFound === 1 ? dict.itemFound : dict.itemsFound}
+            value={itemsFound}
+          />
+        </div>
+      )}
+      {totalPages > 1 && (
+        <>
+          <Pagination
+            defaultActivePage={activePage}
+            totalPages={totalPages}
+            onPageChange={(e, data) => {
+              setActivePage(Number(data.activePage))
+              document.getElementById('hiddenSearchQuestionsButton').click()
+            }}
+          />
+          <Divider hidden />
+        </>
+      )}
+      <Divider hidden />
+      <QuestionList dispatch={dispatch} remoteData={remoteData} />
+    </>
   )
 }
 
-export default connect(BrowseQuestionsPage)
+export default connect((store: TStore) => ({
+  remoteData: store.remoteData,
+}))(BrowseQuestionsPage)

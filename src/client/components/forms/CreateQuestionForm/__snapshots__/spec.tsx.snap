@@ -1,0 +1,15 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CreateQuestionForm should shallow render 1`] = `
+<CreateQuestionForm
+  currentNumOfAnswers={2}
+  currentPreviewAnswers={Array []}
+  currentViewNum={1}
+  onAddAnswer={[Function]}
+  onGoBack={[Function]}
+  onPreview={[Function]}
+  onRemoveAnswer={[Function]}
+  onSubmit={[Function]}
+  setCurrentPreviewAnswers={[Function]}
+/>
+`;

@@ -1,3 +1,4 @@
+import { Filter } from 'shared/utils/index'
 import { SortBy } from 'utils/index'
 
 export type TAuthenticationFormValues = {
@@ -8,6 +9,7 @@ export type TAuthenticationFormValues = {
 export type TSaveUserFormValues = {
   email: string
   username: string
+  password?: string
   dateOfBirth: string
   country: string
 }
@@ -17,7 +19,7 @@ export type TUpdatePasswordFormValues = {
   newPassword: string
 }
 
-export type TNewQuestionFormValues = {
+export type TCreateQuestionFormValues = {
   text: string
   answers: { text: string }[]
   options: {
@@ -26,12 +28,14 @@ export type TNewQuestionFormValues = {
   }
 }
 
-export type TExistingQuestionFormValues = {
+export type TAnswerQuestionFormValues = {
   answers: { selected: boolean }[]
   answer: string
 }
 
 export type TBrowseQuestionsFormValues = {
-  keywords: string
+  filter: Filter
   sortBy: SortBy
+  keywords: string
+  keywordsMode: string
 }

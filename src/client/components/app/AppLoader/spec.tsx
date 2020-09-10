@@ -7,7 +7,7 @@ describe('AppLoader component', () => {
   //
   it('should shallow render', () => {
     const wrapper = shallow(
-      <AppLoader.WrappedComponent isLoading={false} appModalQuestionId="1234" />
+      <AppLoader.WrappedComponent isLoading={false} currentQuestionId="1234" />
     )
     expect(wrapper).toMatchSnapshot()
   })

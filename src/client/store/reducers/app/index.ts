@@ -24,10 +24,10 @@ export default (state = {}, action: TAction) => {
         showNoAccessModal: payload,
       }
     //
-    case ActionName.SetAppModalQuestionId:
+    case ActionName.SetCurrentQuestionId:
       return {
         ...state,
-        appModalQuestionId: payload,
+        currentQuestionId: payload,
       }
     //
     case ActionName.ToggleSnackBar:

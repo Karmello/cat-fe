@@ -7,7 +7,7 @@ import CreateQuestionPage from './CreateQuestionPage/index'
 import BrowseQuestionsPage from './BrowseQuestionsPage/index'
 import ErrorPage from './ErrorPage/index'
 
-import { PageKey } from 'utils/index'
+import { PageKey, TPage } from 'utils/index'
 
 const config = {
   [PageKey.RootPage]: {
@@ -53,4 +53,4 @@ const config = {
   },
 }
 
-export default config
+export default config as { [key: string]: TPage }

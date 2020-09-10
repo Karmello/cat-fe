@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import qs from 'qs'
-import { Grid, Typography, Box, Paper, Divider } from '@material-ui/core'
+import { Header, Segment, Icon, Grid, Placeholder } from 'semantic-ui-react'
 
 import { IUser, COUNTRIES } from 'shared/utils/index'
 import { readUser } from 'client/http/index'
@@ -17,6 +17,9 @@ const ProfilePage = () => {
   const dispatch = useDispatch()
   const history = useHistory()
   const [user, setUser] = useState<IUser>(null)
+
+  let src
+  let countryLabel
 
   useEffect(() => {
     const checkQueryParam = location => {
@@ -33,23 +36,48 @@ const ProfilePage = () => {
     return () => unsubscribe()
   }, [dispatch, history, user])
 
-  if (!user) return null
-
-  const src = `https://www.countryflags.io/${user.country.toLowerCase()}/shiny/${COUNTRY_FLAG_SIZE}.png`
-  const countryLabel = COUNTRIES.find(item => item.value === user.country).label
+  if (user) {
+    src = `https://www.countryflags.io/${user.country.toLowerCase()}/shiny/${COUNTRY_FLAG_SIZE}.png`
+    countryLabel = COUNTRIES.find(item => item.value === user.country).label
+  }
 
   return (
-    <div style={{ maxWidth: '550px' }}>
-      <Paper>
-        <div style={{ padding: '25px 50px 25px 50px' }}>
-          <Grid container justify="space-between">
-            <Grid item>
-              <Box mb={2}>
-                <Typography variant="h5">{user.username}</Typography>
-                <Typography variant="caption">{user.email}</Typography>
-                <Box mt={1} mb={2}>
-                  <Divider />
-                </Box>
+    <>
+      <Header as="h3" attached="top" icon={<Icon name="user" color="blue" />} content="Profile" />
+      <Segment attached padded="very">
+        <Grid divided stackable>
+          <Grid.Row columns={2} verticalAlign="top">
+            <Grid.Column>
+              <UserAvatar customUserId={user && user._id} size="L" />
+            </Grid.Column>
+            <Grid.Column>
+              {!user ? (
+                <Placeholder>
+                  <Placeholder.Header>
+                    <Placeholder.Line />
+                  </Placeholder.Header>
+                  <Placeholder.Line />
+                  <Placeholder.Line />
+                </Placeholder>
+              ) : (
+                <Header>
+                  {user.username}
+                  <Header.Subheader>{user.email}</Header.Subheader>
+                  <Header.Subheader>{dict.getUserSinceInfo(user.timestamp)}</Header.Subheader>
+                </Header>
+              )}
+              {!src ? (
+                <Placeholder
+                  style={{
+                    position: 'relative',
+                    top: '-6px',
+                    width: COUNTRY_FLAG_SIZE,
+                    height: COUNTRY_FLAG_SIZE - 14,
+                  }}
+                >
+                  <Placeholder.Image />
+                </Placeholder>
+              ) : (
                 <img
                   src={src}
                   title={countryLabel}
@@ -57,16 +85,12 @@ const ProfilePage = () => {
                   width={COUNTRY_FLAG_SIZE}
                   height={COUNTRY_FLAG_SIZE}
                 />
-              </Box>
-              <Typography variant="body2">{dict.getUserSinceInfo(user.timestamp)}</Typography>
-            </Grid>
-            <Grid item>
-              <UserAvatar customUserId={user._id} size="L" />
-            </Grid>
-          </Grid>
-        </div>
-      </Paper>
-    </div>
+              )}
+            </Grid.Column>
+          </Grid.Row>
+        </Grid>
+      </Segment>
+    </>
   )
 }
 

@@ -1,63 +1,34 @@
-import React from 'react'
-import { reduxForm } from 'redux-form'
-import { Avatar, ButtonGroup, Button } from '@material-ui/core'
+import React, { useEffect, useState } from 'react'
+import { AxiosResponse } from 'axios'
 
-import { FormLayout, TextInput, IconParagraph } from 'client/components'
-import { FormName, TAuthenticationFormValues, TFormProps } from 'utils/index'
-import useGlobalStyles from 'client/styles'
+import { authenticateUserRequest } from 'client/http/index'
+import { TAuthenticationFormValues } from 'utils/index'
+import View from './View'
 
-import initialValues from './initialValues'
-import dict from './dictionary'
-
-type TProps = {
-  onSyncValidationSuccess: () => void
-  errMsg: string
-  clearErrMsg: () => void
+const initialValues = {
+  username: '',
+  password: '',
 }
 
-const AuthenticationForm = ({
-  onSyncValidationSuccess,
-  errMsg,
-  clearErrMsg,
-  initialize,
-  handleSubmit,
-}: TProps & TFormProps) => {
+const AuthenticationForm = ({ onAuthSuccess }) => {
   //
-  const globalClasses = useGlobalStyles()
-  const onSubmit = handleSubmit(() => onSyncValidationSuccess())
-  const onReset = () => {
-    clearErrMsg()
-    initialize(initialValues)
-  }
+  const [authFormAsyncErrMsg, setAuthFormAsyncErrMsg] = useState('')
+
+  const onSubmit = (values: TAuthenticationFormValues) =>
+    authenticateUserRequest(values)
+      .then((res: AxiosResponse) => onAuthSuccess(res))
+      .catch(err => setAuthFormAsyncErrMsg(err.response.data))
+
+  useEffect(() => setAuthFormAsyncErrMsg(''), [])
 
   return (
-    <FormLayout AvatarComponent={<Avatar />} title={dict.title} subheader={dict.subheader} stretch>
-      <div>
-        <form>
-          <TextInput name="username" label={dict.form.username.label} allowSpecialChars />
-          <TextInput
-            name="password"
-            label={dict.form.password.label}
-            type="password"
-            allowSpecialChars
-          />
-          {errMsg && <IconParagraph text={errMsg} />}
-        </form>
-      </div>
-      <div>
-        <div className={globalClasses.rightAligned}>
-          <ButtonGroup variant="contained" color="secondary">
-            <Button onClick={onReset}>{dict.buttons.reset}</Button>
-            <Button onClick={onSubmit}>{dict.buttons.login}</Button>
-          </ButtonGroup>
-        </div>
-      </div>
-    </FormLayout>
+    <View
+      initialValues={initialValues}
+      onSubmit={onSubmit}
+      authFormAsyncErrMsg={authFormAsyncErrMsg}
+      setAuthFormAsyncErrMsg={setAuthFormAsyncErrMsg}
+    />
   )
 }
 
-export default reduxForm<TAuthenticationFormValues, any, any>({
-  form: FormName.AuthenticationForm,
-  initialValues,
-  touchOnBlur: false,
-})(AuthenticationForm)
+export default AuthenticationForm

@@ -2,15 +2,10 @@
 
 exports[`ColumnChart component should shallow render 1`] = `
 <Fragment>
-  <WithStyles(ForwardRef(Typography))
-    align="right"
-  >
-    <b>
-      100
-    </b>
-     
-    votes in total
-  </WithStyles(ForwardRef(Typography))>
+  <Header
+    as="h4"
+    content="100 votes in total"
+  />
   <VictoryChart
     containerComponent={
       <VictoryContainer

@@ -1,6 +1,6 @@
 enum SortBy {
   DateCreated = 'timestamp',
-  UsersAnswered = 'answeredTimes',
+  MostPopular = 'answeredTimes',
 }
 
 export default SortBy

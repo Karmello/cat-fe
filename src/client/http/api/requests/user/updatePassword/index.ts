@@ -7,10 +7,17 @@ import { api } from 'client/http/index'
 export default async (formValues: TUpdatePasswordFormValues): Promise<any> => {
   //
   const { getState } = getStore()
-  const { API_URL } = getState().environment
+
+  const {
+    environment: { API_URL },
+    remoteData: { user },
+  } = getState()
 
   const res = await Promise.all([
-    api.put(API_URL + ApiUrlPath.UpdatePassword, formValues),
+    api.put(API_URL + ApiUrlPath.UpdatePassword, {
+      _id: user._id,
+      ...formValues,
+    }),
     getDelayReqPromise(),
   ])
 

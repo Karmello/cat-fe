@@ -2,21 +2,63 @@
 
 exports[`HomePage component should shallow render 1`] = `
 <Fragment>
-  <Styled(MuiBox)
-    mb={1}
+  <Header
+    as="h2"
+    content="Welcome to the Ask The World app"
+    dividing={true}
+    icon={
+      <Icon
+        as="i"
+        color="blue"
+        name="handshake outline"
+      />
+    }
+  />
+  <Divider
+    hidden={true}
+  />
+  <StepGroup
+    fluid={true}
   >
-    <WithStyles(ForwardRef(Typography))
-      variant="h5"
-    >
-      Hi
-       Karmello
-       !
-    </WithStyles(ForwardRef(Typography))>
-  </Styled(MuiBox)>
-  <WithStyles(ForwardRef(Typography))
-    variant="body1"
-  >
-    Welcome to the ASK THE WORLD app.
-  </WithStyles(ForwardRef(Typography))>
+    <Step>
+      <Icon
+        as="i"
+        name="browser"
+      />
+      <StepContent>
+        <StepTitle>
+          Browse
+        </StepTitle>
+        <StepDescription />
+      </StepContent>
+    </Step>
+    <Step>
+      <Icon
+        as="i"
+        name="checkmark"
+      />
+      <StepContent>
+        <StepTitle>
+          Answer
+        </StepTitle>
+        <StepDescription />
+      </StepContent>
+    </Step>
+    <Step>
+      <Icon
+        as="i"
+        name="question circle"
+      />
+      <StepContent>
+        <StepTitle>
+          Create
+        </StepTitle>
+        <StepDescription />
+      </StepContent>
+    </Step>
+  </StepGroup>
+  <Divider
+    hidden={true}
+  />
 </Fragment>
 `;

@@ -4,12 +4,12 @@ import { IQuestion, ApiUrlPath } from 'shared/utils/index'
 import { getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
 import { storeFreshQuestionData } from 'client/store/actions'
-import { TExistingQuestionFormValues } from 'utils/index'
+import { TAnswerQuestionFormValues } from 'utils/index'
 import { api } from 'client/http/index'
 
 export default async (
   inputData: IQuestion,
-  formValues: TExistingQuestionFormValues
+  formValues: TAnswerQuestionFormValues
 ): Promise<any> => {
   //
   const { dispatch, getState } = getStore()

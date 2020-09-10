@@ -1,11 +1,11 @@
 import React from 'react'
 import { connect } from 'react-redux'
 import { useHistory } from 'react-router-dom'
-import { Typography, ButtonGroup, Button, Box } from '@material-ui/core'
+import { Header, Button, Icon, Step, Divider } from 'semantic-ui-react'
 
 import { getPageByKey } from 'client/helpers/index'
+import dict from 'client/components/dictionary'
 import { PageKey, TStore } from 'utils/index'
-import dict from './dictionary'
 
 const HomePage = ({ user }) => {
   //
@@ -15,16 +15,44 @@ const HomePage = ({ user }) => {
 
   return (
     <>
-      <Box mb={1}>
-        <Typography variant="h5">{dict.getHeading(user)}</Typography>
-      </Box>
-      <Typography variant="body1">Welcome to the ASK THE WORLD app.</Typography>
+      <Header
+        as="h2"
+        dividing
+        icon={<Icon name="handshake outline" color="blue" />}
+        content={dict.welcomeToTheApp}
+      />
+      <Divider hidden />
+      <Step.Group fluid>
+        <Step>
+          <Icon name="browser" />
+          <Step.Content>
+            <Step.Title>{dict.browse}</Step.Title>
+            <Step.Description></Step.Description>
+          </Step.Content>
+        </Step>
+        <Step>
+          <Icon name="checkmark" />
+          <Step.Content>
+            <Step.Title>{dict.answer}</Step.Title>
+            <Step.Description></Step.Description>
+          </Step.Content>
+        </Step>
+        <Step>
+          <Icon name="question circle" />
+          <Step.Content>
+            <Step.Title>{dict.create}</Step.Title>
+            <Step.Description></Step.Description>
+          </Step.Content>
+        </Step>
+      </Step.Group>
+      <Divider hidden />
       {!user && (
-        <Box mt={5}>
-          <ButtonGroup variant="contained" color="secondary">
-            <Button onClick={goToAuthPage}>{dict.authButton}</Button>
-          </ButtonGroup>
-        </Box>
+        <>
+          <Divider hidden />
+          <Button floated="right" color="blue" onClick={goToAuthPage}>
+            {dict.myAccount}
+          </Button>
+        </>
       )}
     </>
   )

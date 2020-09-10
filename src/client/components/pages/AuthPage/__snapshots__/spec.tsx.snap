@@ -1,62 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`AuthPage component should shallow render 1`] = `
-<div
-  style={
-    Object {
-      "maxWidth": "100%",
-      "width": "450px",
-    }
-  }
->
-  <WithStyles(ForwardRef(Paper))>
-    <div
-      className="makeStyles-rightAligned-1"
-      style={
-        Object {
-          "paddingRight": "25px",
-          "paddingTop": "10px",
-        }
-      }
-    >
-      <SwitchControl
-        labelPlacement="start"
-        labels={
-          Array [
-            "Existing user",
-            "New user",
-          ]
-        }
-        onChange={[Function]}
-      />
-    </div>
-    <ReduxForm
-      clearErrMsg={[Function]}
-      destroyOnUnmount={true}
-      enableReinitialize={false}
-      errMsg=""
-      forceUnregisterOnUnmount={false}
-      form="authentication-form"
-      getFormState={[Function]}
-      initialValues={
-        Object {
-          "password": "",
-          "username": "",
-        }
-      }
-      keepDirtyOnReinitialize={false}
-      onSyncValidationSuccess={[Function]}
-      persistentSubmitErrors={false}
-      pure={true}
-      shouldAsyncValidate={[Function]}
-      shouldError={[Function]}
-      shouldValidate={[Function]}
-      shouldWarn={[Function]}
-      submitAsSideEffect={false}
-      touchOnBlur={false}
-      touchOnChange={false}
-      updateUnregisteredFields={false}
-    />
-  </WithStyles(ForwardRef(Paper))>
-</div>
+<Component
+  onAuthSuccess={[Function]}
+/>
 `;

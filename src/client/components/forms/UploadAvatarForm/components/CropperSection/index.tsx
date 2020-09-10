@@ -1,33 +1,21 @@
 import React from 'react'
 import Cropper from 'react-easy-crop'
-import { LinearProgress } from '@material-ui/core'
 
 import styles from './styles'
 
-const CropperSection = ({ cropper, setCropper, setCroppedAreaPixels, isLoading }) => {
+const CropperSection = ({ cropper, setCropper, setCroppedAreaPixels }) => {
   //
-  const onCropChange = crop => setCropper({ ...cropper, crop })
-  const onZoomChange = zoom => setCropper({ ...cropper, zoom })
-  const onRotationChange = rotation => setCropper({ ...cropper, rotation })
+  const onCropChange = ({ x, y }) => setCropper({ ...cropper, crop: { x, y } })
   const onCropComplete = (croppedArea, croppedAreaPixels) => setCroppedAreaPixels(croppedAreaPixels)
 
-  return (
-    <>
-      <div style={{ visibility: isLoading ? 'visible' : 'hidden' }}>
-        <LinearProgress />
-      </div>
-      {cropper.image && (
-        <Cropper
-          style={styles}
-          onCropChange={onCropChange}
-          onZoomChange={onZoomChange}
-          onRotationChange={onRotationChange}
-          onCropComplete={onCropComplete}
-          {...cropper}
-        />
-      )}
-    </>
-  )
+  return cropper.image ? (
+    <Cropper
+      style={styles}
+      onCropChange={onCropChange}
+      onCropComplete={onCropComplete}
+      {...cropper}
+    />
+  ) : null
 }
 
 export default CropperSection

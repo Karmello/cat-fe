@@ -1,5 +1,0 @@
-export { default as Checkbox } from './Checkbox/index'
-export { default as RadioGroup } from './RadioGroup/index'
-export { default as Select } from './Select/index'
-export { default as Switch } from './Switch/index'
-export { default as TextField } from './TextField/index'

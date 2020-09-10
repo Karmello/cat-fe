@@ -5,40 +5,12 @@
       "path": "."
     },
     {
-      "name": "build",
-      "path": "build"
-    },
-    {
-      "name": "env",
-      "path": "env"
-    },
-    {
-      "name": "config",
-      "path": "config"
-    },
-    {
-      "name": "scripts",
-      "path": "scripts"
-    },
-    {
-      "name": "public",
-      "path": "public"
-    },
-    {
       "name": "src",
       "path": "src"
     },
     {
       "name": "lib",
       "path": "src\\lib"
-    },
-    {
-      "name": "mocks",
-      "path": "src\\mocks"
-    },
-    {
-      "name": "utils",
-      "path": "src\\utils"
     },
     {
       "name": "server",
@@ -49,36 +21,32 @@
       "path": "src\\client"
     },
     {
+      "name": "utils",
+      "path": "src\\utils"
+    },
+    {
       "name": "helpers",
       "path": "src\\client\\helpers"
-    },
-    {
-      "name": "validation",
-      "path": "src\\client\\validation"
-    },
-    {
-      "name": "http",
-      "path": "src\\client\\http"
-    },
-    {
-      "name": "api",
-      "path": "src\\client\\http\\api"
     },
     {
       "name": "store",
       "path": "src\\client\\store"
     },
     {
+      "name": "http",
+      "path": "src\\client\\http"
+    },
+    {
       "name": "components",
       "path": "src\\client\\components"
     },
     {
-      "name": "forms",
-      "path": "src\\client\\components\\forms"
-    },
-    {
       "name": "pages",
       "path": "src\\client\\components\\pages"
+    },
+    {
+      "name": "forms",
+      "path": "src\\client\\components\\forms"
     }
   ],
   "settings": {

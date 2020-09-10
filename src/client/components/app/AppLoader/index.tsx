@@ -1,19 +1,18 @@
 import React from 'react'
 import { connect } from 'react-redux'
+import { Loader } from 'semantic-ui-react'
 
-import { Spinner } from 'client/components/index'
 import { TStore } from 'utils/index'
 
 type TProps = {
   isLoading: boolean
-  appModalQuestionId: string
+  currentQuestionId: string
 }
 
-const AppLoader = ({ isLoading, appModalQuestionId }: TProps) => (
-  <Spinner visible={isLoading && !appModalQuestionId} />
-)
+const AppLoader = ({ isLoading, currentQuestionId }: TProps) =>
+  isLoading && !currentQuestionId ? <Loader indeterminate active={true} /> : null
 
 export default connect((store: TStore) => ({
   isLoading: store.app.isLoading,
-  appModalQuestionId: store.app.appModalQuestionId,
+  currentQuestionId: store.app.currentQuestionId,
 }))(AppLoader)
