@@ -33,7 +33,8 @@ export type TAnswerQuestionFormValues = {
 }
 
 export type TBrowseQuestionsFormValues = {
-  keywords: string
   filter: Filter
   sortBy: SortBy
+  keywords: string
+  keywordsMode: string
 }

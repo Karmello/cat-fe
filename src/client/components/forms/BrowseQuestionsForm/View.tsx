@@ -1,10 +1,10 @@
 import React from 'react'
 import { Formik } from 'formik'
 import getValues from 'lodash/values'
-import { Button, Form, Loader, Divider, Message } from 'semantic-ui-react'
+import { Button, Form, Loader, Divider } from 'semantic-ui-react'
 
-import { QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
-import { Filter, SortBy } from 'utils/index'
+import { QUESTION_KEYWORDS_MAX_LENGTH, Filter } from 'shared/utils/index'
+import { SortBy } from 'utils/index'
 import { checkMaxLength } from 'client/validation/index'
 import dict from 'client/components/dictionary'
 
@@ -95,7 +95,7 @@ export default ({ onSubmit, remoteData, setActivePage }) => (
                     setActivePage(1)
                     document.getElementById('hiddenSearchQuestionsButton').click()
                   }}
-                  disabled={!values.keywordsMode || isSubmitting}
+                  disabled={!values.keywords || isSubmitting}
                 />
               )
             })}

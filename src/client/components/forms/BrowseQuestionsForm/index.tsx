@@ -10,7 +10,7 @@ import View from './View'
 
 const getRequestParams = (
   pageNo: number,
-  { filter, sortBy, keywords }: TBrowseQuestionsFormValues,
+  { keywords, keywordsMode, filter, sortBy }: TBrowseQuestionsFormValues,
   userId: string
 ): IRequestQuery => ({
   userId: userId && filter === Filter.CreatedByYou ? userId : undefined,
@@ -19,6 +19,7 @@ const getRequestParams = (
   [sortBy]: -1,
   selfAnswered: Number(filter === Filter.EditedByYou),
   keywords,
+  keywordsMode,
 })
 
 const BrowseQuestionsForm = ({ dispatch, remoteData, activePage, setActivePage }) => {
