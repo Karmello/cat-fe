@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { connect } from 'react-redux'
 import { Dispatch } from 'redux'
-import { Header, Icon, Divider, Pagination } from 'semantic-ui-react'
+import { Header, Icon, Divider, Pagination, Message } from 'semantic-ui-react'
 
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { TStore, TRemoteData } from 'utils/index'
@@ -27,6 +27,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
         icon={<Icon name="browser" color="blue" />}
         content={dict.browseQuestions}
       />
+      <Message info size="tiny" content={dict.searchQuestionsInfo} />
       <Divider hidden />
       <BrowseQuestionsForm
         dispatch={dispatch}

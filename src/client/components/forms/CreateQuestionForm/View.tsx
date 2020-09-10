@@ -109,10 +109,7 @@ const CreateQuestionForm = ({
                     />
                   </Grid.Column>
                 </Grid.Row>
-                <Grid.Row columns={2}>
-                  <Grid.Column>
-                    <Message info content={dict.youCanAddUpToNumOfAnswers} />
-                  </Grid.Column>
+                <Grid.Row columns={1}>
                   <Grid.Column>
                     <Button
                       floated="right"

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Formik } from 'formik'
 import getValues from 'lodash/values'
-import { Button, Form, Loader, Divider } from 'semantic-ui-react'
+import { Button, Form, Loader, Divider, Message } from 'semantic-ui-react'
 
 import { QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
 import { Filter, SortBy } from 'utils/index'
@@ -20,7 +20,7 @@ export default ({ onSubmit, remoteData, setActivePage }) => (
     {({ values, handleSubmit, isSubmitting, setFieldError, setFieldValue }) => (
       <>
         <Loader indeterminate active={isSubmitting}>
-          {dict.submitting}
+          {dict.searching}
         </Loader>
         <Form onSubmit={handleSubmit}>
           <Form.Group inline>
@@ -79,6 +79,27 @@ export default ({ onSubmit, remoteData, setActivePage }) => (
             disabled={isSubmitting}
             autoComplete="new-password"
           />
+          <Form.Group inline>
+            <label>{dict.mustInclude}</label>
+            {[dict.all, dict.any].map((label, i) => {
+              const radioValues = getValues([Filter.All, Filter.Any])
+              return (
+                <Form.Radio
+                  key={i}
+                  name="keywordsMode"
+                  label={label}
+                  value={radioValues[i]}
+                  checked={values.keywordsMode === radioValues[i]}
+                  onChange={(e, { value }) => {
+                    setFieldValue('keywordsMode', value)
+                    setActivePage(1)
+                    document.getElementById('hiddenSearchQuestionsButton').click()
+                  }}
+                  disabled={!values.keywordsMode || isSubmitting}
+                />
+              )
+            })}
+          </Form.Group>
           <div style={{ height: '50px' }}>
             <Button id="hiddenSearchQuestionsButton" type="submit" style={{ display: 'none' }} />
             <Button
