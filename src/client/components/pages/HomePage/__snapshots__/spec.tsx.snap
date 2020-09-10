@@ -14,5 +14,51 @@ exports[`HomePage component should shallow render 1`] = `
       />
     }
   />
+  <Divider
+    hidden={true}
+  />
+  <StepGroup
+    fluid={true}
+  >
+    <Step>
+      <Icon
+        as="i"
+        name="browser"
+      />
+      <StepContent>
+        <StepTitle>
+          Browse
+        </StepTitle>
+        <StepDescription />
+      </StepContent>
+    </Step>
+    <Step>
+      <Icon
+        as="i"
+        name="checkmark"
+      />
+      <StepContent>
+        <StepTitle>
+          Answer
+        </StepTitle>
+        <StepDescription />
+      </StepContent>
+    </Step>
+    <Step>
+      <Icon
+        as="i"
+        name="question circle"
+      />
+      <StepContent>
+        <StepTitle>
+          Create
+        </StepTitle>
+        <StepDescription />
+      </StepContent>
+    </Step>
+  </StepGroup>
+  <Divider
+    hidden={true}
+  />
 </Fragment>
 `;

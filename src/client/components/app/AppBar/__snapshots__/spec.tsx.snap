@@ -3,7 +3,17 @@
 exports[`AppBar component should shallow render 1`] = `
 <Component
   handleLogout={[Function]}
-  loggedIn={true}
   navigateTo={[Function]}
+  user={
+    Object {
+      "_id": "123412341234123412341234",
+      "country": "PL",
+      "dateOfBirth": "1984-09-24",
+      "email": "nogakamil@gmail.com",
+      "password": "thisismysuperstrongpassword",
+      "timestamp": 1566462725620,
+      "username": "Karmello",
+    }
+  }
 />
 `;
