@@ -17,11 +17,9 @@ type TProps = {
 const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
   //
   const browsePageConfig = JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG))
+  const totalPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
 
   const [activePage, setActivePage] = useState<number>(browsePageConfig.activePage || 1)
-  const [itemsFound, setItemsFound] = useState<number>(-1)
-
-  const totalPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
 
   return (
     <>
@@ -38,21 +36,18 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
         remoteData={remoteData}
         activePage={activePage}
         setActivePage={setActivePage}
-        setItemsFound={setItemsFound}
         initialValues={browsePageConfig}
       />
       <div id="questionListSection">
         <Divider hidden />
-        {itemsFound > -1 && (
-          <div style={{ height: '50px' }}>
-            <Statistic
-              horizontal
-              size="small"
-              label={itemsFound === 1 ? dict.itemFound : dict.itemsFound}
-              value={itemsFound}
-            />
-          </div>
-        )}
+        <div style={{ height: '50px' }}>
+          <Statistic
+            horizontal
+            size="small"
+            label={remoteData.questions.count === 1 ? dict.itemFound : dict.itemsFound}
+            value={remoteData.questions.count}
+          />
+        </div>
         {totalPages > 1 && (
           <>
             <Pagination

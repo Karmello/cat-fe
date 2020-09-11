@@ -28,7 +28,6 @@ const BrowseQuestionsForm = ({
   remoteData,
   activePage,
   setActivePage,
-  setItemsFound,
   initialValues,
 }) => {
   //
@@ -36,7 +35,6 @@ const BrowseQuestionsForm = ({
     //
     setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify({ ...values, activePage }))
     window.scrollTo(0, 0)
-    setItemsFound(-1)
     dispatch(resetQuestionsData())
     //
     const params = getRequestParams(
@@ -48,7 +46,6 @@ const BrowseQuestionsForm = ({
     return readQuestionsRequest(params).then(res => {
       document.getElementById('questionListSection').scrollIntoView()
       dispatch(toggleLoading(false))
-      setItemsFound(res.data.count)
     })
   }
 

@@ -88,7 +88,7 @@ const AnswerQuestionForm = ({ currentQuestionId, inputData, onSubmit, closeAppMo
               </Modal.Content>
               <Modal.Actions>
                 <Button.Group>
-                  <Button content="Close" onClick={closeAppModal} />
+                  <Button content={dict.close} onClick={closeAppModal} />
                   {!didVote && (
                     <Button
                       content={dict.answerTheQuestion}

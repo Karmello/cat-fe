@@ -1,20 +1,20 @@
 import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 
-import {
-  AppBar,
-  AppLoader,
-  AppSnackBar,
-  NoAccessModal,
-  AnswerQuestionForm,
-} from 'client/components'
-
 import { Env, X_AUTH_TOKEN } from 'shared/utils/index'
 import { TApp, TRemoteData, TStore, BROWSE_PAGE_CONFIG } from 'utils/index'
 import { setCurrentQuestionId, toggleNoAccessModal } from 'client/store/actions'
-import { getLocalItem, setLocalItem } from 'client/helpers'
+import { getLocalItem, setLocalItem } from 'client/helpers/index'
 import RootPage from 'client/components/pages/RootPage/index'
 import browseQuestionFormInitialValues from 'client/components/forms/BrowseQuestionsForm/initialValues'
+
+import {
+  AppSnackBar,
+  AppBar,
+  AppLoader,
+  NoAccessModal,
+  AnswerQuestionForm,
+} from 'client/components/index'
 
 type TProps = {
   app?: TApp

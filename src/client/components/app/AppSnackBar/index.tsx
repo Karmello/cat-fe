@@ -20,13 +20,13 @@ const AppSnackBar = ({ type, msg }: TProps) => {
 
   return (
     <Snackbar
-      anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+      anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
       autoHideDuration={SNACK_BAR_VISIBLE_FOR}
       open={true}
       onClose={handleClose}
     >
       <Alert elevation={6} severity={type} variant="filled">
-        {msg}
+        <span style={{ fontSize: '15px' }}>{msg}</span>
       </Alert>
     </Snackbar>
   )
