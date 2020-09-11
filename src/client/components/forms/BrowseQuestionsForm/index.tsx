@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 
 import { READ_QUESTIONS_MAX, IRequestQuery, Filter } from 'shared/utils/index'
 import { TBrowseQuestionsFormValues } from 'utils/index'
@@ -29,16 +29,14 @@ const BrowseQuestionsForm = ({
   setActivePage,
   setItemsFound,
 }) => {
-  //
-  useEffect(() => {
-    return () => dispatch(resetQuestionsData())
-  }, [dispatch, activePage])
-
   const onSubmit = (values: TBrowseQuestionsFormValues) => {
+    window.scrollTo(0, 0)
+    setItemsFound(-1)
     dispatch(resetQuestionsData())
     return readQuestionsRequest(
       getRequestParams(activePage, values, remoteData.user ? remoteData.user._id : undefined)
     ).then(res => {
+      document.getElementById('questionListSection').scrollIntoView()
       dispatch(toggleLoading(false))
       setItemsFound(res.data.count)
     })

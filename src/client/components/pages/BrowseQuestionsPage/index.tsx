@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { connect } from 'react-redux'
 import { Dispatch } from 'redux'
-import { Header, Icon, Divider, Pagination, Message, Statistic } from 'semantic-ui-react'
+import { Header, Icon, Divider, Pagination, Message, Statistic, Button } from 'semantic-ui-react'
 
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { TStore, TRemoteData } from 'utils/index'
@@ -37,31 +37,40 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
         setActivePage={setActivePage}
         setItemsFound={setItemsFound}
       />
-      {itemsFound > -1 && (
-        <div style={{ height: '50px' }}>
-          <Statistic
-            horizontal
-            size="small"
-            label={itemsFound === 1 ? dict.itemFound : dict.itemsFound}
-            value={itemsFound}
-          />
-        </div>
-      )}
-      {totalPages > 1 && (
-        <>
-          <Pagination
-            defaultActivePage={activePage}
-            totalPages={totalPages}
-            onPageChange={(e, data) => {
-              setActivePage(Number(data.activePage))
-              document.getElementById('hiddenSearchQuestionsButton').click()
-            }}
-          />
-          <Divider hidden />
-        </>
-      )}
-      <Divider hidden />
-      <QuestionList dispatch={dispatch} remoteData={remoteData} />
+      <div id="questionListSection">
+        <Divider hidden />
+        {itemsFound > -1 && (
+          <div style={{ height: '50px' }}>
+            <Statistic
+              horizontal
+              size="small"
+              label={itemsFound === 1 ? dict.itemFound : dict.itemsFound}
+              value={itemsFound}
+            />
+          </div>
+        )}
+        {totalPages > 1 && (
+          <>
+            <Pagination
+              defaultActivePage={activePage}
+              totalPages={totalPages}
+              onPageChange={(e, data) => {
+                setActivePage(Number(data.activePage))
+                document.getElementById('hiddenSearchQuestionsButton').click()
+              }}
+            />
+            <Divider hidden />
+          </>
+        )}
+        <Divider hidden />
+        <QuestionList dispatch={dispatch} remoteData={remoteData} />
+        {remoteData.questions.count > 0 && (
+          <>
+            <Divider hidden />
+            <Button floated="right" icon="angle double up" onClick={() => window.scrollTo(0, 0)} />
+          </>
+        )}
+      </div>
     </>
   )
 }

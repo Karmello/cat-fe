@@ -54,7 +54,7 @@ export default {
   searchCriteria: 'Search criteria',
   searching: 'Searching ...',
   searchQuestionsInfo:
-    'To make your search more accurate, you can provide comma separated keywords and choose if all of them or any one should be included in question text.',
+    'To make your search more accurate, you can provide space separated keywords and choose to expect either all of them or at least one to be a part of question.',
   select: 'Select ...',
   settings: 'Settings',
   show: 'Show',

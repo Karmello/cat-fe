@@ -9,10 +9,10 @@ import {
   AnswerQuestionForm,
 } from 'client/components'
 
-import { Env } from 'shared/utils/index'
+import { Env, X_AUTH_TOKEN } from 'shared/utils/index'
 import { TApp, TRemoteData, TStore } from 'utils/index'
 import { setCurrentQuestionId, toggleNoAccessModal } from 'client/store/actions'
-import { getAuthToken } from 'client/helpers'
+import { getLocalItem } from 'client/helpers'
 import RootPage from 'client/components/pages/RootPage/index'
 
 type TProps = {
@@ -27,7 +27,7 @@ const App = ({ app, remoteData }: TProps) => {
 
   const handleNoAccessModalClose = () => dispatch(toggleNoAccessModal(false))
 
-  const authToken = getAuthToken()
+  const authToken = getLocalItem(X_AUTH_TOKEN)
 
   useEffect(() => {
     const jssStyles = document.querySelector('#jss-server-side')

@@ -30,20 +30,23 @@ const BucketImgLoader = ({ src, size, onClick }: TProps) => {
   const loadImg = (blobUrl: string) => {
     const img = new Image()
     img.onload = () => setTimeout(() => setBlobUrl(blobUrl), 500)
+    img.onerror = () => setBlobUrl(null)
     img.src = blobUrl
   }
 
   useEffect(() => {
-    if (!Imgs.get(src)) {
-      setBlobUrl(null)
-      readFromBucket(src).then(res => {
-        const blob = new Blob([Buffer.from(res.data, 'binary')], { type: 'image/png' })
-        const url = URL.createObjectURL(blob)
-        Imgs.set(src, url)
-        loadImg(url)
-      })
-    } else {
-      setBlobUrl(Imgs.get(src))
+    if (src) {
+      if (!Imgs.get(src)) {
+        setBlobUrl(null)
+        readFromBucket(src).then(res => {
+          const blob = new Blob([Buffer.from(res.data, 'binary')], { type: 'image/png' })
+          const url = URL.createObjectURL(blob)
+          Imgs.set(src, url)
+          loadImg(url)
+        })
+      } else {
+        setBlobUrl(Imgs.get(src))
+      }
     }
   }, [src])
 
@@ -54,7 +57,7 @@ const BucketImgLoader = ({ src, size, onClick }: TProps) => {
 
   if (onClick) style.cursor = 'pointer'
 
-  return blobUrl ? (
+  return src && blobUrl ? (
     <div style={style}>
       <SemanticImage circular src={blobUrl} onClick={onClick} />
     </div>

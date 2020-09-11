@@ -24,6 +24,7 @@ const ProfilePage = () => {
   useEffect(() => {
     const checkQueryParam = location => {
       const { _id } = qs.parse(location.search.substring(1))
+      setUser(null)
       if (_id) {
         readUser(_id as string).then(res => {
           setUser(res.data)

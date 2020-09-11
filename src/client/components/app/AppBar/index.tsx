@@ -2,7 +2,8 @@ import React from 'react'
 import { useHistory } from 'react-router-dom'
 import { connect, useDispatch } from 'react-redux'
 
-import { getPageByKey, removeAuthToken } from 'client/helpers'
+import { X_AUTH_TOKEN } from 'shared/utils/index'
+import { getPageByKey, removeLocalItem } from 'client/helpers'
 import { storeUser } from 'client/store/actions'
 import pageConfig from 'client/components/pages'
 import { TStore, PageKey } from 'utils/index'
@@ -21,7 +22,7 @@ const AppBar = ({ user }) => {
   }
 
   const handleLogout = () => {
-    removeAuthToken()
+    removeLocalItem(X_AUTH_TOKEN)
     dispatch(storeUser(null))
     push(getPageByKey(PageKey.HomePage).path)
   }

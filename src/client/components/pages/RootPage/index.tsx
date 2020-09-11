@@ -3,8 +3,8 @@ import { connect, useDispatch } from 'react-redux'
 import { useLocation, useHistory } from 'react-router-dom'
 import { Container } from 'semantic-ui-react'
 
-import { IUser } from 'shared/utils/index'
-import { getPageByPath, getPageByKey, removeAuthToken } from 'client/helpers/index'
+import { IUser, X_AUTH_TOKEN } from 'shared/utils/index'
+import { getPageByPath, getPageByKey, removeLocalItem } from 'client/helpers/index'
 import { switchPage, toggleLoading } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/index'
 import { AppFooter } from 'client/components/index'
@@ -63,7 +63,7 @@ const RootPage = ({
               navigateTo(page)
             })
             .catch(() => {
-              removeAuthToken()
+              removeLocalItem(X_AUTH_TOKEN)
               window.location.assign(getPageByKey(PageKey.RootPage).path)
             })
         }
