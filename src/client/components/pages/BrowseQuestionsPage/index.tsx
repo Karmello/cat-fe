@@ -4,8 +4,9 @@ import { Dispatch } from 'redux'
 import { Header, Icon, Divider, Pagination, Message, Statistic, Button } from 'semantic-ui-react'
 
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
-import { TStore, TRemoteData } from 'utils/index'
+import { TStore, TRemoteData, BROWSE_PAGE_CONFIG } from 'utils/index'
 import { BrowseQuestionsForm, QuestionList } from 'client/components/index'
+import { getLocalItem } from 'client/helpers/index'
 import dict from 'client/components/dictionary'
 
 type TProps = {
@@ -15,7 +16,9 @@ type TProps = {
 
 const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
   //
-  const [activePage, setActivePage] = useState<number>(1)
+  const browsePageConfig = JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG))
+
+  const [activePage, setActivePage] = useState<number>(browsePageConfig.activePage || 1)
   const [itemsFound, setItemsFound] = useState<number>(-1)
 
   const totalPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
@@ -36,6 +39,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
         activePage={activePage}
         setActivePage={setActivePage}
         setItemsFound={setItemsFound}
+        initialValues={browsePageConfig}
       />
       <div id="questionListSection">
         <Divider hidden />

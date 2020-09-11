@@ -1,9 +1,10 @@
 import React from 'react'
 
 import { READ_QUESTIONS_MAX, IRequestQuery, Filter } from 'shared/utils/index'
-import { TBrowseQuestionsFormValues } from 'utils/index'
+import { TBrowseQuestionsFormValues, BROWSE_PAGE_CONFIG } from 'utils/index'
 
 import { resetQuestionsData, toggleLoading } from 'client/store/actions'
+import { setLocalItem } from 'client/helpers/index'
 import { readQuestionsRequest } from 'client/http/index'
 
 import View from './View'
@@ -28,21 +29,37 @@ const BrowseQuestionsForm = ({
   activePage,
   setActivePage,
   setItemsFound,
+  initialValues,
 }) => {
+  //
   const onSubmit = (values: TBrowseQuestionsFormValues) => {
+    //
+    setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify({ ...values, activePage }))
     window.scrollTo(0, 0)
     setItemsFound(-1)
     dispatch(resetQuestionsData())
-    return readQuestionsRequest(
-      getRequestParams(activePage, values, remoteData.user ? remoteData.user._id : undefined)
-    ).then(res => {
+    //
+    const params = getRequestParams(
+      activePage,
+      values,
+      remoteData.user ? remoteData.user._id : undefined
+    )
+
+    return readQuestionsRequest(params).then(res => {
       document.getElementById('questionListSection').scrollIntoView()
       dispatch(toggleLoading(false))
       setItemsFound(res.data.count)
     })
   }
 
-  return <View onSubmit={onSubmit} remoteData={remoteData} setActivePage={setActivePage} />
+  return (
+    <View
+      onSubmit={onSubmit}
+      remoteData={remoteData}
+      setActivePage={setActivePage}
+      initialValues={initialValues}
+    />
+  )
 }
 
 export default BrowseQuestionsForm

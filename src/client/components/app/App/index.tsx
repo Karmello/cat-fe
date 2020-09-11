@@ -10,10 +10,11 @@ import {
 } from 'client/components'
 
 import { Env, X_AUTH_TOKEN } from 'shared/utils/index'
-import { TApp, TRemoteData, TStore } from 'utils/index'
+import { TApp, TRemoteData, TStore, BROWSE_PAGE_CONFIG } from 'utils/index'
 import { setCurrentQuestionId, toggleNoAccessModal } from 'client/store/actions'
-import { getLocalItem } from 'client/helpers'
+import { getLocalItem, setLocalItem } from 'client/helpers'
 import RootPage from 'client/components/pages/RootPage/index'
+import browseQuestionFormInitialValues from 'client/components/forms/BrowseQuestionsForm/initialValues'
 
 type TProps = {
   app?: TApp
@@ -30,8 +31,14 @@ const App = ({ app, remoteData }: TProps) => {
   const authToken = getLocalItem(X_AUTH_TOKEN)
 
   useEffect(() => {
+    const browsePageConfig = getLocalItem(BROWSE_PAGE_CONFIG)
+    if (!browsePageConfig) {
+      setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify(browseQuestionFormInitialValues))
+    }
+
     const jssStyles = document.querySelector('#jss-server-side')
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
+
     window.addEventListener('popstate', () => dispatch(setCurrentQuestionId(null)))
     return window.removeEventListener('popstate', () => dispatch(setCurrentQuestionId(null)))
   }, [dispatch])
