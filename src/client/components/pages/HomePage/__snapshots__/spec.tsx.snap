@@ -19,41 +19,51 @@ exports[`HomePage component should shallow render 1`] = `
   />
   <StepGroup
     fluid={true}
+    vertical={true}
   >
     <Step>
       <Icon
         as="i"
+        color="red"
         name="browser"
       />
       <StepContent>
         <StepTitle>
           Browse
         </StepTitle>
-        <StepDescription />
+        <StepDescription>
+          Find some interesting questions other people asked.
+        </StepDescription>
       </StepContent>
     </Step>
     <Step>
       <Icon
         as="i"
+        color="red"
         name="checkmark"
       />
       <StepContent>
         <StepTitle>
           Answer
         </StepTitle>
-        <StepDescription />
+        <StepDescription>
+          State your opinion by answering.
+        </StepDescription>
       </StepContent>
     </Step>
     <Step>
       <Icon
         as="i"
+        color="red"
         name="question circle"
       />
       <StepContent>
         <StepTitle>
           Create
         </StepTitle>
-        <StepDescription />
+        <StepDescription>
+          Create your own question for other people.
+        </StepDescription>
       </StepContent>
     </Step>
   </StepGroup>
