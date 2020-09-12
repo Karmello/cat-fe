@@ -36,6 +36,10 @@ const AnswerQuestionForm = ({ currentQuestionId, remoteData }: TProps) => {
     })
   }
 
+  const onDelete = () => {
+    console.log('!')
+  }
+
   let inputData: IQuestion
 
   if (freshQuestion && freshQuestion._id === currentQuestionId) {
@@ -51,6 +55,7 @@ const AnswerQuestionForm = ({ currentQuestionId, remoteData }: TProps) => {
       currentQuestionId={currentQuestionId}
       inputData={inputData}
       onSubmit={onSubmit}
+      onDelete={onDelete}
       closeAppModal={onClose}
     />
   )

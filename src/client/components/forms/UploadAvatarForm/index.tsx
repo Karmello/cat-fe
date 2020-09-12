@@ -4,7 +4,7 @@ import { connect, useDispatch } from 'react-redux'
 import { uploadToBucket } from 'client/http/index'
 import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers/index'
 import { toggleLoading, toggleSnackBar } from 'client/store/actions/index'
-import { REQUEST_DELAY, AppSnackBarType, TStore } from 'utils/index'
+import { REQUEST_DELAY, AppSnackBarType } from 'utils/index'
 
 import { getCroppedImg } from './helpers/index'
 import dict from './dictionary'
@@ -14,13 +14,12 @@ import View from './View'
 const IMAGE_INPUT_ID = 'imageInput'
 
 type TProps = {
-  isAppLoading: boolean
   userId: string
 }
 
 let imageInputElem
 
-const UploadAvatarForm = ({ isAppLoading, userId }: TProps) => {
+const UploadAvatarForm = ({ userId }: TProps) => {
   //
   const [cropper, setCropper] = useState(cropperDefaults)
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null)
@@ -97,6 +96,4 @@ const UploadAvatarForm = ({ isAppLoading, userId }: TProps) => {
   )
 }
 
-export default connect((store: TStore) => ({
-  isAppLoading: store.app.isLoading,
-}))(UploadAvatarForm)
+export default connect()(UploadAvatarForm)

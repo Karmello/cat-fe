@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { useHistory } from 'react-router-dom'
-import { Header, Button, Icon, Step, Divider, Statistic } from 'semantic-ui-react'
+import { Header, Button, Icon, Step, Divider, Statistic, Message } from 'semantic-ui-react'
 
 import { getPageByKey } from 'client/helpers/index'
 import { readStats } from 'client/http/index'
@@ -23,13 +23,20 @@ const HomePage = ({ user, stats }) => {
   return (
     <>
       <Header
-        as="h2"
-        dividing
+        as="h3"
         icon={<Icon name="handshake outline" color="blue" />}
         content={dict.welcomeToTheApp}
       />
       <Divider hidden />
-      <Statistic.Group size="small">
+      <Message
+        info
+        size="tiny"
+        icon="info circle"
+        header={dict.whatsTheIdeaBehindCreatingIt}
+        content="..."
+      />
+      <Divider hidden />
+      <Statistic.Group size="tiny">
         <Statistic>
           <Statistic.Value>{stats.count.users}</Statistic.Value>
           <Statistic.Label>{dict[stats.count.users === 1 ? 'user' : 'users']}</Statistic.Label>

@@ -13,7 +13,7 @@ const QuestionStats = ({ inputData }: TProps) => (
   <Grid stackable centered>
     <Grid.Row columns={2}>
       <Grid.Column>
-        <Header as="h4" content={inputData.text} dividing />
+        <Header as="h4" content={inputData.text} />
         <Divider hidden />
         {inputData.answers.map((item, i) => (
           <Header key={i} as="h4">

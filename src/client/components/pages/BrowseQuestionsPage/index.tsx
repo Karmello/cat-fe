@@ -23,12 +23,8 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
 
   return (
     <>
-      <Header
-        as="h3"
-        dividing
-        icon={<Icon name="browser" color="blue" />}
-        content={dict.browseQuestions}
-      />
+      <Header as="h3" icon={<Icon name="browser" color="blue" />} content={dict.browseQuestions} />
+      <Divider hidden />
       <Message info size="tiny" content={dict.searchQuestionsInfo} />
       <Divider hidden />
       <BrowseQuestionsForm
@@ -43,7 +39,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
         <div style={{ height: '50px' }}>
           <Statistic
             horizontal
-            size="small"
+            size="tiny"
             label={remoteData.questions.count === 1 ? dict.itemFound : dict.itemsFound}
             value={remoteData.questions.count}
           />

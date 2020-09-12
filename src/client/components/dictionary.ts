@@ -3,6 +3,7 @@ import { AVATAR_SIZE } from 'utils/index'
 
 export default {
   actionNotAllowedInfo: "Sorry, you're not allowed to do this. Please register or log in first.",
+  actions: 'Actions',
   addChar: '+',
   all: 'All',
   answer: 'Answer',
@@ -16,6 +17,7 @@ export default {
   browseFeatureDescription: 'Find some interesting questions other people asked.',
   browseQuestions: 'Browse questions',
   close: 'Close',
+  contact: 'Contact',
   country: 'Country',
   create: 'Create',
   createdByYou: 'Created by you',
@@ -25,6 +27,7 @@ export default {
   dateOfBirth: 'Date of birth',
   dateOfBirthFormat: 'DD-MM-YYYY',
   dateCreated: 'Date created',
+  delete: 'Delete',
   email: 'Email',
   emailExample: 'email@example.com',
   error: 'Error',
@@ -76,6 +79,7 @@ export default {
   username: 'Username',
   users: 'Users',
   welcomeToTheApp: 'Welcome to the Ask The World app',
+  whatsTheIdeaBehindCreatingIt: "What's the idea behind creating it ?",
   youCanAddUpToNumOfAnswers: `You can add up to ${MAX_NUM_OF_ANSWERS} answers.`,
   yourQuestion: 'Your question',
   get: {

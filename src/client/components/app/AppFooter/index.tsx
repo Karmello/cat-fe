@@ -1,18 +1,31 @@
 import React from 'react'
+import { Segment, Container, Grid, Header } from 'semantic-ui-react'
+
+import dict from 'client/components/dictionary'
 
 const AppFooter = () => (
-  <div className="ui inverted vertical footer segment">
-    <div className="ui center aligned container">
-      <div className="ui stackable inverted divided grid">
-        <div className="three wide column"></div>
-        <div className="three wide column"></div>
-        <div className="three wide column"></div>
-        <div className="seven wide column"></div>
-      </div>
-      <div className="ui inverted section divider"></div>
-      <div className="ui horizontal inverted small divided link list"></div>
-    </div>
-  </div>
+  <Segment inverted vertical>
+    <Container>
+      <Grid stackable inverted divided columns={4}>
+        <Grid.Column width={4} textAlign="center">
+          <div style={{ height: '300px' }}>
+            <Header inverted dividing>
+              <Header.Subheader content={dict.contact} />
+            </Header>
+          </div>
+        </Grid.Column>
+        <Grid.Column width={4}>
+          <div style={{ height: '300px' }}></div>
+        </Grid.Column>
+        <Grid.Column width={4}>
+          <div style={{ height: '300px' }}></div>
+        </Grid.Column>
+        <Grid.Column width={4}>
+          <div style={{ height: '300px' }}></div>
+        </Grid.Column>
+      </Grid>
+    </Container>
+  </Segment>
 )
 
 export default AppFooter

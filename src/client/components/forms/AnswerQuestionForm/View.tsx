@@ -1,6 +1,16 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Form, Button, Header, Modal, Icon, Checkbox, Divider } from 'semantic-ui-react'
+import {
+  Form,
+  Button,
+  Header,
+  Modal,
+  Icon,
+  Checkbox,
+  Divider,
+  Dropdown,
+  Grid,
+} from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { TAnswerQuestionFormValues } from 'utils/index'
@@ -13,10 +23,17 @@ type TProps = {
   currentQuestionId: string
   inputData: IQuestion
   onSubmit: (values: TAnswerQuestionFormValues) => any
+  onDelete: () => void
   closeAppModal: () => void
 }
 
-const AnswerQuestionForm = ({ currentQuestionId, inputData, onSubmit, closeAppModal }: TProps) => {
+const AnswerQuestionForm = ({
+  currentQuestionId,
+  inputData,
+  onSubmit,
+  onDelete,
+  closeAppModal,
+}: TProps) => {
   //
   const {
     text,
@@ -37,14 +54,34 @@ const AnswerQuestionForm = ({ currentQuestionId, inputData, onSubmit, closeAppMo
               onClose={closeAppModal}
               size={(didVote ? 'big' : 'small') as any}
             >
-              <Header
-                icon={<Icon name="question circle" color="blue" />}
-                content={dict.get.questionNumber(inputData)}
-              />
+              <Modal.Header>
+                <Grid>
+                  <Grid.Row columns={2}>
+                    <Grid.Column verticalAlign="bottom">
+                      <Header
+                        as="h3"
+                        icon={<Icon name="question circle" color="blue" />}
+                        content={dict.get.questionNumber(inputData)}
+                      />
+                    </Grid.Column>
+                    <Grid.Column verticalAlign="bottom">
+                      <Button.Group floated="right" size="tiny">
+                        <Dropdown button text="..." icon={false}>
+                          <Dropdown.Menu>
+                            <Dropdown.Item onClick={onDelete}>
+                              <b style={{ color: 'red' }}>{dict.delete}</b>
+                            </Dropdown.Item>
+                          </Dropdown.Menu>
+                        </Dropdown>
+                      </Button.Group>
+                    </Grid.Column>
+                  </Grid.Row>
+                </Grid>
+              </Modal.Header>
               <Modal.Content>
                 {!didVote ? (
                   <>
-                    <Header as="h3" content={text} />
+                    <Header as="h4" content={text} />
                     <Divider hidden />
                     <Form loading={isSubmitting}>
                       {answers.map((answer, i) => {
