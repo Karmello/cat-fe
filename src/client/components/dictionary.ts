@@ -49,6 +49,7 @@ export default {
   preview: 'Preview',
   profile: 'Profile',
   profilePicture: 'Profile picture',
+  question: 'Question',
   questions: 'Questions',
   questionStats: 'Question stats',
   register: 'Register',

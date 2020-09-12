@@ -8,6 +8,7 @@ enum ActionName {
   StoreFreshQuestionData = 'STORE_FRESH_QUESTION_DATA',
   StoreProfileUser = 'STORE_PROFILE_USER',
   StoreQuestionsData = 'STORE_QUESTIONS_DATA',
+  StoreStatsData = 'STORE_STATS_DATA',
   StoreUpdatedQuestion = 'STORE_UPDATED_QUESTION',
   StoreUser = 'STORE_USER',
   SwitchPage = 'SWITCH_PAGE',

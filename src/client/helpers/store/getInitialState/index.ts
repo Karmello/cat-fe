@@ -45,6 +45,12 @@ export default (state: TStore) => {
         data: [],
         count: 0,
       },
+      stats: {
+        count: {
+          users: 0,
+          questions: 0,
+        },
+      },
     },
   }
 }

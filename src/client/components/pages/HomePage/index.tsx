@@ -10,7 +10,12 @@ import { PageKey, TStore, TStats } from 'utils/index'
 
 const HomePage = ({ user }) => {
   //
-  const [statsData, setStatsData] = useState<TStats>(null)
+  const [statsData, setStatsData] = useState<TStats>({
+    count: {
+      users: 0,
+      questions: 0,
+    },
+  })
   const { push } = useHistory()
 
   const goToAuthPage = () => push(getPageByKey(PageKey.AuthPage).path)
@@ -28,14 +33,16 @@ const HomePage = ({ user }) => {
         content={dict.welcomeToTheApp}
       />
       <Divider hidden />
-      <Statistic.Group>
+      <Statistic.Group size="small">
         <Statistic>
-          <Statistic.Value>{statsData ? statsData.count.users : 0}</Statistic.Value>
-          <Statistic.Label>{dict.users}</Statistic.Label>
+          <Statistic.Value>{statsData.count.users}</Statistic.Value>
+          <Statistic.Label>{dict[statsData.count.users === 1 ? 'user' : 'users']}</Statistic.Label>
         </Statistic>
         <Statistic>
-          <Statistic.Value>{statsData ? statsData.count.questions : 0}</Statistic.Value>
-          <Statistic.Label>{dict.questions}</Statistic.Label>
+          <Statistic.Value>{statsData.count.questions}</Statistic.Value>
+          <Statistic.Label>
+            {dict[statsData.count.questions === 1 ? 'question' : 'questions']}
+          </Statistic.Label>
         </Statistic>
       </Statistic.Group>
       <Divider hidden />

@@ -36,6 +36,12 @@ export type TRemoteData = {
     count: number
     data: IQuestion[]
   }
+  stats: {
+    count: {
+      users: number
+      questions: number
+    }
+  }
 }
 
 export type TForm = {
