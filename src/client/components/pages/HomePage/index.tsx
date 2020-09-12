@@ -1,28 +1,24 @@
-import React, { useEffect, useState } from 'react'
-import { connect } from 'react-redux'
+import React, { useEffect } from 'react'
+import { connect, useDispatch } from 'react-redux'
 import { useHistory } from 'react-router-dom'
-import { Header, Button, Icon, Step, Divider, Statistic, Placeholder } from 'semantic-ui-react'
+import { Header, Button, Icon, Step, Divider, Statistic } from 'semantic-ui-react'
 
 import { getPageByKey } from 'client/helpers/index'
 import { readStats } from 'client/http/index'
+import { storeStatsData } from 'client/store/actions'
 import dict from 'client/components/dictionary'
-import { PageKey, TStore, TStats } from 'utils/index'
+import { PageKey, TStore } from 'utils/index'
 
-const HomePage = ({ user }) => {
+const HomePage = ({ user, stats }) => {
   //
-  const [statsData, setStatsData] = useState<TStats>({
-    count: {
-      users: 0,
-      questions: 0,
-    },
-  })
   const { push } = useHistory()
+  const dispatch = useDispatch()
 
   const goToAuthPage = () => push(getPageByKey(PageKey.AuthPage).path)
 
   useEffect(() => {
-    readStats().then(res => setStatsData(res.data))
-  }, [])
+    readStats().then(res => dispatch(storeStatsData(res.data)))
+  }, [dispatch])
 
   return (
     <>
@@ -35,13 +31,13 @@ const HomePage = ({ user }) => {
       <Divider hidden />
       <Statistic.Group size="small">
         <Statistic>
-          <Statistic.Value>{statsData.count.users}</Statistic.Value>
-          <Statistic.Label>{dict[statsData.count.users === 1 ? 'user' : 'users']}</Statistic.Label>
+          <Statistic.Value>{stats.count.users}</Statistic.Value>
+          <Statistic.Label>{dict[stats.count.users === 1 ? 'user' : 'users']}</Statistic.Label>
         </Statistic>
         <Statistic>
-          <Statistic.Value>{statsData.count.questions}</Statistic.Value>
+          <Statistic.Value>{stats.count.questions}</Statistic.Value>
           <Statistic.Label>
-            {dict[statsData.count.questions === 1 ? 'question' : 'questions']}
+            {dict[stats.count.questions === 1 ? 'question' : 'questions']}
           </Statistic.Label>
         </Statistic>
       </Statistic.Group>
@@ -84,4 +80,5 @@ const HomePage = ({ user }) => {
 
 export default connect((store: TStore) => ({
   user: store.remoteData.user,
+  stats: store.remoteData.stats,
 }))(HomePage)

@@ -43,6 +43,12 @@ describe('remoteData reducer', () => {
             count: 1,
             data: [dbQuestionMock],
           },
+          stats: {
+            count: {
+              users: 0,
+              questions: 0,
+            },
+          },
         },
         { type: ActionName.ResetQuestionsData }
       )
@@ -57,6 +63,12 @@ describe('remoteData reducer', () => {
             count: 1,
             data: [dbQuestionMock],
           },
+          stats: {
+            count: {
+              users: 0,
+              questions: 0,
+            },
+          },
         },
         {
           type: ActionName.StoreUpdatedQuestion,
@@ -67,6 +79,12 @@ describe('remoteData reducer', () => {
       questions: {
         count: 1,
         data: [{ ...dbQuestionMock, answeredTimes: 1000 }],
+      },
+      stats: {
+        count: {
+          users: 0,
+          questions: 0,
+        },
       },
     })
   })

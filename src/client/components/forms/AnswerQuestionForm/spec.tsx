@@ -17,6 +17,12 @@ describe('AnswerQuestionForm component', () => {
       data: [dbQuestionMock],
     },
     freshQuestion: dbQuestionMock,
+    stats: {
+      count: {
+        users: 0,
+        questions: 0,
+      },
+    },
   }
 
   it('should shallow render', () => {

@@ -17,6 +17,29 @@ exports[`HomePage component should shallow render 1`] = `
   <Divider
     hidden={true}
   />
+  <StatisticGroup
+    size="small"
+  >
+    <Statistic>
+      <StatisticValue>
+        30
+      </StatisticValue>
+      <StatisticLabel>
+        Users
+      </StatisticLabel>
+    </Statistic>
+    <Statistic>
+      <StatisticValue>
+        90
+      </StatisticValue>
+      <StatisticLabel>
+        Questions
+      </StatisticLabel>
+    </Statistic>
+  </StatisticGroup>
+  <Divider
+    hidden={true}
+  />
   <StepGroup
     fluid={true}
     vertical={true}

@@ -5,6 +5,7 @@ const {
   StoreProfileUser,
   StoreFreshQuestionData,
   StoreQuestionsData,
+  StoreStatsData,
   ResetQuestionsData,
   StoreUpdatedQuestion,
 } = ActionName
@@ -15,6 +16,12 @@ export const initialState = {
   questions: {
     count: 0,
     data: [],
+  },
+  stats: {
+    count: {
+      users: 0,
+      questions: 0,
+    },
   },
 }
 
@@ -46,6 +53,12 @@ export default (state: TRemoteData = initialState, action: TAction) => {
       return {
         ...state,
         questions: payload,
+      }
+    //
+    case StoreStatsData:
+      return {
+        ...state,
+        stats: payload,
       }
     //
     case ResetQuestionsData:

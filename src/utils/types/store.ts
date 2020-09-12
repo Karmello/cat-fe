@@ -10,7 +10,7 @@ import {
   AppSnackBarType,
 } from 'utils/index'
 
-import { IQuestion, IUser } from 'shared/utils/index'
+import { IQuestion, IUser, IStats } from 'shared/utils/index'
 
 export type TAction = {
   type: string
@@ -36,12 +36,7 @@ export type TRemoteData = {
     count: number
     data: IQuestion[]
   }
-  stats: {
-    count: {
-      users: number
-      questions: number
-    }
-  }
+  stats: IStats
 }
 
 export type TForm = {
