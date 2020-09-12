@@ -73,6 +73,7 @@ export default {
   upload: 'Upload',
   user: 'User',
   username: 'Username',
+  users: 'Users',
   welcomeToTheApp: 'Welcome to the Ask The World app',
   youCanAddUpToNumOfAnswers: `You can add up to ${MAX_NUM_OF_ANSWERS} answers.`,
   yourQuestion: 'Your question',

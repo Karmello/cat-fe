@@ -1,17 +1,23 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { connect } from 'react-redux'
 import { useHistory } from 'react-router-dom'
-import { Header, Button, Icon, Step, Divider } from 'semantic-ui-react'
+import { Header, Button, Icon, Step, Divider, Statistic, Placeholder } from 'semantic-ui-react'
 
 import { getPageByKey } from 'client/helpers/index'
+import { readStats } from 'client/http/index'
 import dict from 'client/components/dictionary'
-import { PageKey, TStore } from 'utils/index'
+import { PageKey, TStore, TStats } from 'utils/index'
 
 const HomePage = ({ user }) => {
   //
+  const [statsData, setStatsData] = useState<TStats>(null)
   const { push } = useHistory()
 
   const goToAuthPage = () => push(getPageByKey(PageKey.AuthPage).path)
+
+  useEffect(() => {
+    readStats().then(res => setStatsData(res.data))
+  }, [])
 
   return (
     <>
@@ -21,6 +27,17 @@ const HomePage = ({ user }) => {
         icon={<Icon name="handshake outline" color="blue" />}
         content={dict.welcomeToTheApp}
       />
+      <Divider hidden />
+      <Statistic.Group>
+        <Statistic>
+          <Statistic.Value>{statsData ? statsData.count.users : 0}</Statistic.Value>
+          <Statistic.Label>{dict.users}</Statistic.Label>
+        </Statistic>
+        <Statistic>
+          <Statistic.Value>{statsData ? statsData.count.questions : 0}</Statistic.Value>
+          <Statistic.Label>{dict.questions}</Statistic.Label>
+        </Statistic>
+      </Statistic.Group>
       <Divider hidden />
       <Step.Group fluid vertical>
         <Step>

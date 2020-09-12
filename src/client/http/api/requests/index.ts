@@ -1,3 +1,6 @@
+// common
+export { default as readStats } from './common/readStats/index'
+
 // user
 export { default as authenticateUserRequest } from './user/authenticateUser/index'
 export { default as readUser } from './user/readUser/index'

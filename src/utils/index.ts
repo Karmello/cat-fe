@@ -10,6 +10,7 @@ export { default as PageKey } from './enums/PageKey'
 export { default as SortBy } from './enums/SortBy'
 
 export * from './types/app'
+export * from './types/data'
 export * from './types/form'
 export * from './types/props'
 export * from './types/store'
