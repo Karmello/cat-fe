@@ -4,11 +4,12 @@ import { useLocation, useHistory } from 'react-router-dom'
 import { Container } from 'semantic-ui-react'
 
 import { IUser, X_AUTH_TOKEN } from 'shared/utils/index'
-import { getPageByPath, getPageByKey, removeLocalItem } from 'client/helpers/index'
+import { PageKey, TStore, TPage, REQUEST_DELAY, BROWSE_PAGE_CONFIG } from 'utils/index'
+import { getPageByPath, getPageByKey, removeLocalItem, setLocalItem } from 'client/helpers/index'
 import { switchPage, toggleLoading } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/index'
 import { AppFooter } from 'client/components/index'
-import { PageKey, TStore, TPage, REQUEST_DELAY } from 'utils/index'
+import browseQuestionFormInitialValues from 'client/components/forms/BrowseQuestionsForm/initialValues'
 
 type TProps = {
   authToken: string
@@ -64,6 +65,7 @@ const RootPage = ({
             })
             .catch(() => {
               removeLocalItem(X_AUTH_TOKEN)
+              setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify(browseQuestionFormInitialValues))
               window.location.assign(getPageByKey(PageKey.RootPage).path)
             })
         }
