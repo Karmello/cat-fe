@@ -14,3 +14,7 @@ body {
   color: white !important;
   border: 1px dashed black !important;
 }
+
+.ui.menu {
+  margin: 0 !important;
+}

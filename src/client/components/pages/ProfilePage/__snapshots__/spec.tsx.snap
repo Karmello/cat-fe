@@ -27,7 +27,7 @@ exports[`ProfilePage component should shallow render 1`] = `
         verticalAlign="top"
       >
         <GridColumn>
-          <Connect(UserAvatar)
+          <UserAvatar
             customUserId={null}
             size="L"
           />

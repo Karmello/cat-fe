@@ -5,7 +5,6 @@ exports[`CreateQuestionPage variant should shallow render 1`] = `
   <Header
     as="h3"
     content="Create new question"
-    dividing={true}
     icon={
       <Icon
         as="i"
@@ -13,11 +12,6 @@ exports[`CreateQuestionPage variant should shallow render 1`] = `
         name="question circle"
       />
     }
-  />
-  <Message
-    content="You can add up to 10 answers."
-    info={true}
-    size="tiny"
   />
   <Divider
     hidden={true}

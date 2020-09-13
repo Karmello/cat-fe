@@ -1,6 +1,7 @@
 import React from 'react'
 import { shallow } from 'enzyme'
 
+import { TRemoteData } from 'utils/index'
 import QuestionList from './index'
 
 jest.mock('react-router-dom', () => ({
@@ -14,7 +15,10 @@ describe('QuestionList component', () => {
   //
   it('should shallow render', () => {
     const wrapper = shallow(
-      <QuestionList dispatch={jest.fn()} remoteData={{ questions: { count: 0, data: [] } }} />
+      <QuestionList
+        dispatch={jest.fn()}
+        remoteData={{ questions: { count: 0, data: [] } } as TRemoteData}
+      />
     )
     expect(wrapper).toMatchSnapshot()
   })

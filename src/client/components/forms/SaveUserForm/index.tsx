@@ -33,12 +33,12 @@ const initialValues = {
 
 const SaveUserForm = props => {
   //
-  const { dispatch, isNew } = props
+  const { dispatch, isNew, onAuthSuccess } = props
   const [apiErrors, setApiErrors] = useState(null)
 
   const onRegisterNewUser = (values: TSaveUserFormValues) =>
     saveUserRequest(values, true)
-      .then((res: AxiosResponse) => dispatch(toggleSnackBar(AppSnackBarType.Success, dict.saved)))
+      .then((res: AxiosResponse) => onAuthSuccess(res))
       .catch(getHandleApiErrorMethod(setApiErrors))
 
   const onUpdateExistingUser = (values: TSaveUserFormValues) =>

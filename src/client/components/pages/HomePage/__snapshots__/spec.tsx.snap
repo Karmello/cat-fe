@@ -3,9 +3,8 @@
 exports[`HomePage component should shallow render 1`] = `
 <Fragment>
   <Header
-    as="h2"
+    as="h3"
     content="Welcome to the Ask The World app"
-    dividing={true}
     icon={
       <Icon
         as="i"
@@ -19,44 +18,98 @@ exports[`HomePage component should shallow render 1`] = `
   />
   <StepGroup
     fluid={true}
+    widths="3"
   >
     <Step>
-      <Icon
-        as="i"
-        name="browser"
-      />
       <StepContent>
         <StepTitle>
+          <Icon
+            as="i"
+            color="red"
+            name="browser"
+          />
           Browse
         </StepTitle>
-        <StepDescription />
+        <StepDescription>
+          Find some interesting questions other people asked.
+        </StepDescription>
       </StepContent>
     </Step>
     <Step>
-      <Icon
-        as="i"
-        name="checkmark"
-      />
       <StepContent>
         <StepTitle>
+          <Icon
+            as="i"
+            color="red"
+            name="checkmark"
+          />
           Answer
         </StepTitle>
-        <StepDescription />
+        <StepDescription>
+          State your opinion by answering.
+        </StepDescription>
       </StepContent>
     </Step>
     <Step>
-      <Icon
-        as="i"
-        name="question circle"
-      />
       <StepContent>
         <StepTitle>
+          <Icon
+            as="i"
+            color="red"
+            name="question circle"
+          />
           Create
         </StepTitle>
-        <StepDescription />
+        <StepDescription>
+          Create your own question for other people to answer.
+        </StepDescription>
       </StepContent>
     </Step>
   </StepGroup>
+  <Divider
+    hidden={true}
+    section={true}
+  />
+  <StatisticGroup
+    size="tiny"
+    widths="3"
+  >
+    <Statistic>
+      <StatisticValue>
+        30
+      </StatisticValue>
+      <StatisticLabel>
+        Users
+      </StatisticLabel>
+    </Statistic>
+    <Statistic>
+      <StatisticValue>
+        90
+      </StatisticValue>
+      <StatisticLabel>
+        Questions
+      </StatisticLabel>
+    </Statistic>
+    <Statistic>
+      <StatisticValue>
+        150
+      </StatisticValue>
+      <StatisticLabel>
+        Answers
+      </StatisticLabel>
+    </Statistic>
+  </StatisticGroup>
+  <Divider
+    hidden={true}
+    section={true}
+  />
+  <Message
+    content="..."
+    header="What's the idea behind creating it ?"
+    icon="info circle"
+    info={true}
+    size="tiny"
+  />
   <Divider
     hidden={true}
   />

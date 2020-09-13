@@ -2,10 +2,12 @@ import React from 'react'
 import { useHistory } from 'react-router-dom'
 import { connect, useDispatch } from 'react-redux'
 
-import { getPageByKey, removeAuthToken } from 'client/helpers'
-import { storeUser } from 'client/store/actions'
+import { X_AUTH_TOKEN } from 'shared/utils/index'
+import { TStore, PageKey, BROWSE_PAGE_CONFIG } from 'utils/index'
+import { getPageByKey, removeLocalItem, setLocalItem } from 'client/helpers'
+import { storeUser, resetQuestionsData } from 'client/store/actions'
 import pageConfig from 'client/components/pages'
-import { TStore, PageKey } from 'utils/index'
+import browseQuestionFormInitialValues from 'client/components/forms/BrowseQuestionsForm/initialValues'
 
 import View from './View'
 
@@ -21,8 +23,10 @@ const AppBar = ({ user }) => {
   }
 
   const handleLogout = () => {
-    removeAuthToken()
+    removeLocalItem(X_AUTH_TOKEN)
+    setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify(browseQuestionFormInitialValues))
     dispatch(storeUser(null))
+    dispatch(resetQuestionsData())
     push(getPageByKey(PageKey.HomePage).path)
   }
 

@@ -1,14 +1,13 @@
 import React from 'react'
 import { Dispatch } from 'redux'
 import { useHistory } from 'react-router-dom'
-import { Grid, Header } from 'semantic-ui-react'
+import { Grid, Header, Divider } from 'semantic-ui-react'
 
+import { TRemoteData, PageKey } from 'utils/index'
 import { setCurrentQuestionId } from 'client/store/actions'
 import { getPageByKey } from 'client/helpers/index'
 import { UserAvatar } from 'client/components/index'
-import { TRemoteData, PageKey } from 'utils/index'
-
-import dict from './dictionary'
+import dict from 'client/components/dictionary'
 
 type TProps = {
   dispatch: Dispatch
@@ -32,30 +31,29 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
           <div key={i}>
             <Grid stackable>
               <Grid.Row columns={2}>
-                <Grid.Column width={3}>
+                <Grid.Column width={3} verticalAlign="middle">
                   <UserAvatar
                     customUserId={item.userId}
                     size="M"
                     onClick={Boolean(remoteData.user) ? onAvatarClick : undefined}
                   />
                 </Grid.Column>
-                <Grid.Column width={13}>
+                <Grid.Column width={13} verticalAlign="middle">
                   <div style={{ cursor: 'pointer' }} onClick={() => onItemClick(i, item._id)}>
                     <Header as="h4">
-                      <Header as="h4" dividing>
-                        {item.text}
-                      </Header>
+                      <p style={{ marginBottom: '8px' }}>{item.text}</p>
                       <Header.Subheader>
-                        {dict.table.content.getCreationDateInfo(item.timestamp)}
+                        {dict.get.creationDateInfo(item.timestamp)}
                       </Header.Subheader>
                       <Header.Subheader>
-                        {dict.table.content.getAnsweredTimesInfo(item.answeredTimes)}
+                        {dict.get.answeredTimesInfo(item.answeredTimes)}
                       </Header.Subheader>
                     </Header>
                   </div>
                 </Grid.Column>
               </Grid.Row>
             </Grid>
+            {i < remoteData.questions.data.length - 1 && <Divider />}
           </div>
         )
       })}

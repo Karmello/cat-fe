@@ -4,7 +4,8 @@ exports[`ColumnChart component should shallow render 1`] = `
 <Fragment>
   <Header
     as="h4"
-    content="100 votes in total"
+    content="100 in total"
+    floated="right"
   />
   <VictoryChart
     containerComponent={

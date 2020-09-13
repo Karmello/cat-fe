@@ -25,10 +25,6 @@
       "path": "src\\utils"
     },
     {
-      "name": "helpers",
-      "path": "src\\client\\helpers"
-    },
-    {
       "name": "store",
       "path": "src\\client\\store"
     },
@@ -37,16 +33,20 @@
       "path": "src\\client\\http"
     },
     {
+      "name": "helpers",
+      "path": "src\\client\\helpers"
+    },
+    {
       "name": "components",
       "path": "src\\client\\components"
     },
     {
-      "name": "pages",
-      "path": "src\\client\\components\\pages"
-    },
-    {
       "name": "forms",
       "path": "src\\client\\components\\forms"
+    },
+    {
+      "name": "pages",
+      "path": "src\\client\\components\\pages"
     }
   ],
   "settings": {

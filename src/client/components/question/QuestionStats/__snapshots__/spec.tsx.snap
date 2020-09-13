@@ -11,36 +11,75 @@ exports[`QuestionStats component should shallow render 1`] = `
     <GridColumn>
       <Header
         as="h4"
-        content="What's your favourite drink ?"
-        dividing={true}
-      />
-      <Divider
-        hidden={true}
-      />
-      <Message
-        as="h4"
-        color="violet"
-        content="1) Water"
         key="0"
-      />
-      <Message
+      >
+        <HeaderSubheader>
+          1) Water
+          <span
+            style={
+              Object {
+                "marginLeft": "5px",
+              }
+            }
+          >
+            <Icon
+              as="i"
+              color="green"
+              name="check"
+            />
+          </span>
+        </HeaderSubheader>
+      </Header>
+      <Header
         as="h4"
-        color="green"
-        content="2) Tea"
         key="1"
-      />
-      <Message
+      >
+        <HeaderSubheader>
+          2) Tea
+        </HeaderSubheader>
+      </Header>
+      <Header
         as="h4"
-        color="violet"
-        content="3) Coffee"
         key="2"
-      />
-      <Message
+      >
+        <HeaderSubheader>
+          3) Coffee
+          <span
+            style={
+              Object {
+                "marginLeft": "5px",
+              }
+            }
+          >
+            <Icon
+              as="i"
+              color="green"
+              name="check"
+            />
+          </span>
+        </HeaderSubheader>
+      </Header>
+      <Header
         as="h4"
-        color="violet"
-        content="4) Beer"
         key="3"
-      />
+      >
+        <HeaderSubheader>
+          4) Beer
+          <span
+            style={
+              Object {
+                "marginLeft": "5px",
+              }
+            }
+          >
+            <Icon
+              as="i"
+              color="green"
+              name="check"
+            />
+          </span>
+        </HeaderSubheader>
+      </Header>
     </GridColumn>
     <GridColumn>
       <div
@@ -91,7 +130,6 @@ exports[`QuestionStats component should shallow render 1`] = `
                   },
                 },
               ],
-              "no": 99,
               "options": Object {
                 "maxSelectable": 3,
                 "multipleChoice": true,

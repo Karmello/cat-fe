@@ -56,7 +56,7 @@ export default ({
       return (
         <>
           <Loader indeterminate active={isSubmitting}>
-            {dict.submitting}
+            {dict.saving}
           </Loader>
           <Form onSubmit={handleSubmit}>
             <Form.Input

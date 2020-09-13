@@ -1,29 +1,41 @@
-import { USER_MIN_AGE, MAX_NUM_OF_ANSWERS, IQuestion } from 'shared/utils/index'
+import { USER_MIN_AGE, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
 import { AVATAR_SIZE } from 'utils/index'
+import { humanizeDateTime } from 'client/helpers'
 
 export default {
+  actionNotAllowedInfo: "Sorry, you're not allowed to do this. Please register or log in first.",
+  actions: 'Actions',
   addChar: '+',
   all: 'All',
   answer: 'Answer',
   answeredByYou: 'Answered by you',
+  answerFeatureDescription: 'State your opinion by answering.',
+  answers: 'Answers',
   answerTheQuestion: 'Answer the question',
   any: 'Any',
   avatarSizeInfo: `Your avatar size will be ${AVATAR_SIZE} x ${AVATAR_SIZE} pixels.`,
   back: 'Back',
   browse: 'Browse',
+  browseFeatureDescription: 'Find some interesting questions other people asked.',
   browseQuestions: 'Browse questions',
+  close: 'Close',
+  contact: 'Contact',
   country: 'Country',
   create: 'Create',
   createdByYou: 'Created by you',
+  createFeatureDescription: 'Create your own question for other people to answer.',
   createNewQuestion: 'Create new question',
   currentPassword: 'Current password',
   dateOfBirth: 'Date of birth',
   dateOfBirthFormat: 'DD-MM-YYYY',
   dateCreated: 'Date created',
+  delete: 'Delete',
+  deleteQuestionWarning: "You're about to delete your question. Are you sure you wanna do this ?",
   email: 'Email',
   emailExample: 'email@example.com',
   error: 'Error',
   home: 'Home',
+  info: 'Info',
   itemFound: 'item found',
   itemsFound: 'items found',
   keywords: 'Keywords',
@@ -43,6 +55,7 @@ export default {
   preview: 'Preview',
   profile: 'Profile',
   profilePicture: 'Profile picture',
+  question: 'Question',
   questions: 'Questions',
   questionStats: 'Question stats',
   register: 'Register',
@@ -50,11 +63,12 @@ export default {
   resetForm: 'Reset form',
   results: 'Results',
   saved: 'Saved !',
+  saving: 'Saving ...',
   search: 'Search',
   searchCriteria: 'Search criteria',
   searching: 'Searching ...',
   searchQuestionsInfo:
-    'To make your search more accurate, you can provide comma separated keywords and choose if all of them or any one should be included in question text.',
+    'To make your search more accurate, you can provide space separated keywords and choose to expect either all of them or at least one to be a part of question.',
   select: 'Select ...',
   settings: 'Settings',
   show: 'Show',
@@ -66,15 +80,24 @@ export default {
   upload: 'Upload',
   user: 'User',
   username: 'Username',
+  users: 'Users',
+  warning: 'Warning',
   welcomeToTheApp: 'Welcome to the Ask The World app',
+  whatsTheIdeaBehindCreatingIt: "What's the idea behind creating it ?",
   youCanAddUpToNumOfAnswers: `You can add up to ${MAX_NUM_OF_ANSWERS} answers.`,
   yourQuestion: 'Your question',
   get: {
+    answerLabel: (i: number) => `${i + 1}`,
     answerNumber: (no: number): string => `Answer ${no}`,
+    answeredTimesInfo: (votes: number) => {
+      if (votes === 0) return 'Not yet answered'
+      return `Answered ${votes} time${votes !== 1 ? 's' : ''}`
+    },
+    creationDateInfo: (timestamp: number) => `Created ${humanizeDateTime(timestamp)}`,
     previewQuestionInfo: (maxSelectable: number) =>
       `This is how your question will look like. It will be possible to select ${maxSelectable} answer${
         maxSelectable > 1 ? 's.' : '.'
       }`,
-    questionNumber: (inputData: IQuestion) => `Question #${inputData.no}`,
+    totalVotesText: (total: number) => `${total} in total`,
   },
 }

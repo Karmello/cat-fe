@@ -8,9 +8,7 @@ import { SortBy } from 'utils/index'
 import { checkMaxLength } from 'client/validation/index'
 import dict from 'client/components/dictionary'
 
-import initialValues from './initialValues'
-
-export default ({ onSubmit, remoteData, setActivePage }) => (
+export default ({ onSubmit, remoteData, setActivePage, initialValues }) => (
   <Formik
     initialValues={initialValues}
     onSubmit={onSubmit}

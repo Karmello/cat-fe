@@ -1,50 +1,89 @@
-import React from 'react'
-import { connect } from 'react-redux'
+import React, { useEffect } from 'react'
+import { connect, useDispatch } from 'react-redux'
 import { useHistory } from 'react-router-dom'
-import { Header, Button, Icon, Step, Divider } from 'semantic-ui-react'
+import { Header, Button, Icon, Step, Divider, Statistic, Message } from 'semantic-ui-react'
 
-import { getPageByKey } from 'client/helpers/index'
-import dict from 'client/components/dictionary'
 import { PageKey, TStore } from 'utils/index'
+import { getPageByKey, formatNumber } from 'client/helpers/index'
+import { readStats } from 'client/http/index'
+import { storeStatsData } from 'client/store/actions'
+import dict from 'client/components/dictionary'
 
-const HomePage = ({ user }) => {
+const HomePage = ({ user, stats }) => {
   //
   const { push } = useHistory()
+  const dispatch = useDispatch()
 
   const goToAuthPage = () => push(getPageByKey(PageKey.AuthPage).path)
+
+  useEffect(() => {
+    readStats().then(res => dispatch(storeStatsData(res.data)))
+  }, [dispatch])
 
   return (
     <>
       <Header
-        as="h2"
-        dividing
+        as="h3"
         icon={<Icon name="handshake outline" color="blue" />}
         content={dict.welcomeToTheApp}
       />
       <Divider hidden />
-      <Step.Group fluid>
+      <Step.Group fluid widths="3">
         <Step>
-          <Icon name="browser" />
           <Step.Content>
-            <Step.Title>{dict.browse}</Step.Title>
-            <Step.Description></Step.Description>
+            <Step.Title>
+              <Icon name="browser" color="red" />
+              {dict.browse}
+            </Step.Title>
+            <Step.Description>{dict.browseFeatureDescription}</Step.Description>
           </Step.Content>
         </Step>
         <Step>
-          <Icon name="checkmark" />
           <Step.Content>
-            <Step.Title>{dict.answer}</Step.Title>
-            <Step.Description></Step.Description>
+            <Step.Title>
+              <Icon name="checkmark" color="red" />
+              {dict.answer}
+            </Step.Title>
+            <Step.Description>{dict.answerFeatureDescription}</Step.Description>
           </Step.Content>
         </Step>
         <Step>
-          <Icon name="question circle" />
           <Step.Content>
-            <Step.Title>{dict.create}</Step.Title>
-            <Step.Description></Step.Description>
+            <Step.Title>
+              <Icon name="question circle" color="red" />
+              {dict.create}
+            </Step.Title>
+            <Step.Description>{dict.createFeatureDescription}</Step.Description>
           </Step.Content>
         </Step>
       </Step.Group>
+      <Divider hidden section />
+      <Statistic.Group size="tiny" widths="3">
+        <Statistic>
+          <Statistic.Value>{formatNumber(stats.count.users)}</Statistic.Value>
+          <Statistic.Label>{dict[stats.count.users === 1 ? 'user' : 'users']}</Statistic.Label>
+        </Statistic>
+        <Statistic>
+          <Statistic.Value>{formatNumber(stats.count.questions)}</Statistic.Value>
+          <Statistic.Label>
+            {dict[stats.count.questions === 1 ? 'question' : 'questions']}
+          </Statistic.Label>
+        </Statistic>
+        <Statistic>
+          <Statistic.Value>{formatNumber(stats.count.answers)}</Statistic.Value>
+          <Statistic.Label>
+            {dict[stats.count.answers === 1 ? 'answer' : 'answers']}
+          </Statistic.Label>
+        </Statistic>
+      </Statistic.Group>
+      <Divider hidden section />
+      <Message
+        info
+        size="tiny"
+        icon="info circle"
+        header={dict.whatsTheIdeaBehindCreatingIt}
+        content="..."
+      />
       <Divider hidden />
       {!user && (
         <>
@@ -60,4 +99,5 @@ const HomePage = ({ user }) => {
 
 export default connect((store: TStore) => ({
   user: store.remoteData.user,
+  stats: store.remoteData.stats,
 }))(HomePage)

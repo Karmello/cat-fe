@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
 import { connect } from 'react-redux'
 import { Dispatch } from 'redux'
-import { Header, Icon, Divider, Pagination, Message, Statistic } from 'semantic-ui-react'
+import { Header, Icon, Divider, Pagination, Message, Statistic, Button } from 'semantic-ui-react'
 
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
-import { TStore, TRemoteData } from 'utils/index'
+import { TStore, TRemoteData, BROWSE_PAGE_CONFIG } from 'utils/index'
 import { BrowseQuestionsForm, QuestionList } from 'client/components/index'
+import { getLocalItem, formatNumber } from 'client/helpers/index'
 import dict from 'client/components/dictionary'
 
 type TProps = {
@@ -15,19 +16,15 @@ type TProps = {
 
 const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
   //
-  const [activePage, setActivePage] = useState<number>(1)
-  const [itemsFound, setItemsFound] = useState<number>(-1)
-
+  const browsePageConfig = JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG))
   const totalPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
+
+  const [activePage, setActivePage] = useState<number>(browsePageConfig.activePage || 1)
 
   return (
     <>
-      <Header
-        as="h3"
-        dividing
-        icon={<Icon name="browser" color="blue" />}
-        content={dict.browseQuestions}
-      />
+      <Header as="h3" icon={<Icon name="browser" color="blue" />} content={dict.browseQuestions} />
+      <Divider hidden />
       <Message info size="tiny" content={dict.searchQuestionsInfo} />
       <Divider hidden />
       <BrowseQuestionsForm
@@ -35,33 +32,44 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
         remoteData={remoteData}
         activePage={activePage}
         setActivePage={setActivePage}
-        setItemsFound={setItemsFound}
+        initialValues={browsePageConfig}
       />
-      {itemsFound > -1 && (
+      <div id="questionListSection">
+        <Divider hidden />
         <div style={{ height: '50px' }}>
           <Statistic
             horizontal
-            size="small"
-            label={itemsFound === 1 ? dict.itemFound : dict.itemsFound}
-            value={itemsFound}
+            size="tiny"
+            label={remoteData.questions.count === 1 ? dict.itemFound : dict.itemsFound}
+            value={formatNumber(remoteData.questions.count)}
           />
         </div>
-      )}
-      {totalPages > 1 && (
-        <>
-          <Pagination
-            defaultActivePage={activePage}
-            totalPages={totalPages}
-            onPageChange={(e, data) => {
-              setActivePage(Number(data.activePage))
-              document.getElementById('hiddenSearchQuestionsButton').click()
-            }}
-          />
-          <Divider hidden />
-        </>
-      )}
-      <Divider hidden />
-      <QuestionList dispatch={dispatch} remoteData={remoteData} />
+        {totalPages > 1 && (
+          <>
+            <Pagination
+              defaultActivePage={activePage}
+              totalPages={totalPages}
+              onPageChange={(e, data) => {
+                setActivePage(Number(data.activePage))
+                document.getElementById('hiddenSearchQuestionsButton').click()
+              }}
+            />
+            <Divider hidden />
+          </>
+        )}
+        <Divider hidden />
+        <QuestionList dispatch={dispatch} remoteData={remoteData} />
+        {remoteData.questions.count > 0 && (
+          <>
+            <Divider hidden />
+            <Button
+              floated="right"
+              icon="angle double up"
+              onClick={() => document.getElementById('questionListSection').scrollIntoView()}
+            />
+          </>
+        )}
+      </div>
     </>
   )
 }

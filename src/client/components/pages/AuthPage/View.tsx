@@ -9,7 +9,7 @@ export default ({ onAuthSuccess }) => (
     <Grid.Row verticalAlign="top">
       <Grid.Column floated="left" width="7">
         <Header as="h3" icon={<Icon name="user plus" color="blue" />} content={dict.register} />
-        <Message info size="mini" content={dict.minAgeInfo} />
+        <Message info size="tiny" content={dict.minAgeInfo} />
         <Divider />
         <SaveUserForm isNew={true} onAuthSuccess={onAuthSuccess} />
       </Grid.Column>

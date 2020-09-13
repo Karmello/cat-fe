@@ -1,52 +1,37 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`NoAccessModal component should shallow render 1`] = `
-<WithStyles(ForwardRef(Dialog))
-  PaperProps={
-    Object {
-      "style": Object {
-        "backgroundColor": "rgba(255, 255, 255, 0.9)",
-      },
-    }
-  }
-  TransitionComponent={
-    Object {
-      "$$typeof": Symbol(react.forward_ref),
-      "render": [Function],
-    }
-  }
-  maxWidth="lg"
+<Modal
+  centered={true}
+  closeOnDimmerClick={true}
+  closeOnDocumentClick={false}
+  dimmer={true}
+  eventPool="Modal"
   onClose={[Function]}
   open={false}
-  transitionDuration={250}
+  size="tiny"
 >
-  <WithStyles(ForwardRef(DialogContent))
-    style={
-      Object {
-        "overflowY": "scroll",
-      }
+  <Header
+    content="Info"
+    icon={
+      <Icon
+        as="i"
+        color="red"
+        name="lock"
+      />
     }
-  >
-    <Styled(MuiBox)
-      mb={5}
-      ml={2}
-      mr={2}
-      mt={4}
-      style={
-        Object {
-          "alignItems": "center",
-          "display": "flex",
-          "justifyContent": "center",
-        }
-      }
-    >
-      <WithStyles(ForwardRef(Typography))
-        color="error"
-        variant="h6"
-      >
-        Sorry, you're not allowed to do this. Please register or log in first.
-      </WithStyles(ForwardRef(Typography))>
-    </Styled(MuiBox)>
-  </WithStyles(ForwardRef(DialogContent))>
-</WithStyles(ForwardRef(Dialog))>
+  />
+  <ModalContent>
+    Sorry, you're not allowed to do this. Please register or log in first.
+  </ModalContent>
+  <ModalActions>
+    <ButtonGroup>
+      <Button
+        as="button"
+        content="Close"
+        onClick={[Function]}
+      />
+    </ButtonGroup>
+  </ModalActions>
+</Modal>
 `;

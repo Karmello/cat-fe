@@ -1,3 +1,6 @@
+// common
+export { default as readStats } from './common/readStats/index'
+
 // user
 export { default as authenticateUserRequest } from './user/authenticateUser/index'
 export { default as readUser } from './user/readUser/index'
@@ -8,3 +11,4 @@ export { default as updatePasswordRequest } from './user/updatePassword/index'
 export { default as createQuestionRequest } from './question/createQuestion/index'
 export { default as readQuestionsRequest } from './question/readQuestions/index'
 export { default as updateQuestionRequest } from './question/updateQuestion/index'
+export { default as deleteQuestionRequest } from './question/deleteQuestion/index'
