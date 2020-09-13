@@ -28,14 +28,36 @@ const HomePage = ({ user, stats }) => {
         content={dict.welcomeToTheApp}
       />
       <Divider hidden />
-      <Message
-        info
-        size="tiny"
-        icon="info circle"
-        header={dict.whatsTheIdeaBehindCreatingIt}
-        content="..."
-      />
-      <Divider hidden />
+      <Step.Group fluid widths="3">
+        <Step>
+          <Step.Content>
+            <Step.Title>
+              <Icon name="browser" color="red" />
+              {dict.browse}
+            </Step.Title>
+            <Step.Description>{dict.browseFeatureDescription}</Step.Description>
+          </Step.Content>
+        </Step>
+        <Step>
+          <Step.Content>
+            <Step.Title>
+              <Icon name="checkmark" color="red" />
+              {dict.answer}
+            </Step.Title>
+            <Step.Description>{dict.answerFeatureDescription}</Step.Description>
+          </Step.Content>
+        </Step>
+        <Step>
+          <Step.Content>
+            <Step.Title>
+              <Icon name="question circle" color="red" />
+              {dict.create}
+            </Step.Title>
+            <Step.Description>{dict.createFeatureDescription}</Step.Description>
+          </Step.Content>
+        </Step>
+      </Step.Group>
+      <Divider hidden section />
       <Statistic.Group size="tiny" widths="3">
         <Statistic>
           <Statistic.Value>{formatNumber(stats.count.users)}</Statistic.Value>
@@ -54,30 +76,14 @@ const HomePage = ({ user, stats }) => {
           </Statistic.Label>
         </Statistic>
       </Statistic.Group>
-      <Divider hidden />
-      <Step.Group fluid vertical>
-        <Step>
-          <Icon name="browser" color="red" />
-          <Step.Content>
-            <Step.Title>{dict.browse}</Step.Title>
-            <Step.Description>{dict.browseFeatureDescription}</Step.Description>
-          </Step.Content>
-        </Step>
-        <Step>
-          <Icon name="checkmark" color="red" />
-          <Step.Content>
-            <Step.Title>{dict.answer}</Step.Title>
-            <Step.Description>{dict.answerFeatureDescription}</Step.Description>
-          </Step.Content>
-        </Step>
-        <Step>
-          <Icon name="question circle" color="red" />
-          <Step.Content>
-            <Step.Title>{dict.create}</Step.Title>
-            <Step.Description>{dict.createFeatureDescription}</Step.Description>
-          </Step.Content>
-        </Step>
-      </Step.Group>
+      <Divider hidden section />
+      <Message
+        info
+        size="tiny"
+        icon="info circle"
+        header={dict.whatsTheIdeaBehindCreatingIt}
+        content="..."
+      />
       <Divider hidden />
       {!user && (
         <>

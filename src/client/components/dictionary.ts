@@ -23,7 +23,7 @@ export default {
   country: 'Country',
   create: 'Create',
   createdByYou: 'Created by you',
-  createFeatureDescription: 'Create your own question for other people.',
+  createFeatureDescription: 'Create your own question for other people to answer.',
   createNewQuestion: 'Create new question',
   currentPassword: 'Current password',
   dateOfBirth: 'Date of birth',

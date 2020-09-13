@@ -16,15 +16,59 @@ exports[`HomePage component should shallow render 1`] = `
   <Divider
     hidden={true}
   />
-  <Message
-    content="..."
-    header="What's the idea behind creating it ?"
-    icon="info circle"
-    info={true}
-    size="tiny"
-  />
+  <StepGroup
+    fluid={true}
+    widths="3"
+  >
+    <Step>
+      <StepContent>
+        <StepTitle>
+          <Icon
+            as="i"
+            color="red"
+            name="browser"
+          />
+          Browse
+        </StepTitle>
+        <StepDescription>
+          Find some interesting questions other people asked.
+        </StepDescription>
+      </StepContent>
+    </Step>
+    <Step>
+      <StepContent>
+        <StepTitle>
+          <Icon
+            as="i"
+            color="red"
+            name="checkmark"
+          />
+          Answer
+        </StepTitle>
+        <StepDescription>
+          State your opinion by answering.
+        </StepDescription>
+      </StepContent>
+    </Step>
+    <Step>
+      <StepContent>
+        <StepTitle>
+          <Icon
+            as="i"
+            color="red"
+            name="question circle"
+          />
+          Create
+        </StepTitle>
+        <StepDescription>
+          Create your own question for other people to answer.
+        </StepDescription>
+      </StepContent>
+    </Step>
+  </StepGroup>
   <Divider
     hidden={true}
+    section={true}
   />
   <StatisticGroup
     size="tiny"
@@ -57,57 +101,15 @@ exports[`HomePage component should shallow render 1`] = `
   </StatisticGroup>
   <Divider
     hidden={true}
+    section={true}
   />
-  <StepGroup
-    fluid={true}
-    vertical={true}
-  >
-    <Step>
-      <Icon
-        as="i"
-        color="red"
-        name="browser"
-      />
-      <StepContent>
-        <StepTitle>
-          Browse
-        </StepTitle>
-        <StepDescription>
-          Find some interesting questions other people asked.
-        </StepDescription>
-      </StepContent>
-    </Step>
-    <Step>
-      <Icon
-        as="i"
-        color="red"
-        name="checkmark"
-      />
-      <StepContent>
-        <StepTitle>
-          Answer
-        </StepTitle>
-        <StepDescription>
-          State your opinion by answering.
-        </StepDescription>
-      </StepContent>
-    </Step>
-    <Step>
-      <Icon
-        as="i"
-        color="red"
-        name="question circle"
-      />
-      <StepContent>
-        <StepTitle>
-          Create
-        </StepTitle>
-        <StepDescription>
-          Create your own question for other people.
-        </StepDescription>
-      </StepContent>
-    </Step>
-  </StepGroup>
+  <Message
+    content="..."
+    header="What's the idea behind creating it ?"
+    icon="info circle"
+    info={true}
+    size="tiny"
+  />
   <Divider
     hidden={true}
   />
