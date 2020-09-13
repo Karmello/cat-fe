@@ -85,6 +85,7 @@ export default {
   youCanAddUpToNumOfAnswers: `You can add up to ${MAX_NUM_OF_ANSWERS} answers.`,
   yourQuestion: 'Your question',
   get: {
+    answerLabel: (i: number) => `${i + 1}`,
     answerNumber: (no: number): string => `Answer ${no}`,
     answeredTimesInfo: (votes: number) => {
       if (votes === 0) return 'Not yet answered'
@@ -95,5 +96,6 @@ export default {
       `This is how your question will look like. It will be possible to select ${maxSelectable} answer${
         maxSelectable > 1 ? 's.' : '.'
       }`,
+    totalVotesText: (total: number) => `${total} in total`,
   },
 }
