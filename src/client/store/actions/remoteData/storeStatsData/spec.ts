@@ -9,6 +9,7 @@ describe('storeStatsData action', () => {
         count: {
           users: 100,
           questions: 100,
+          answers: 100,
         },
       })
     ).toEqual({
@@ -17,6 +18,7 @@ describe('storeStatsData action', () => {
         count: {
           users: 100,
           questions: 100,
+          answers: 100,
         },
       },
     })
