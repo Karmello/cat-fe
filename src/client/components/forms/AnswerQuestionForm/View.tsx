@@ -15,6 +15,7 @@ type TProps = {
   onSubmit: (values: TAnswerQuestionFormValues) => any
   onDelete: () => void
   closeAppModal: () => void
+  deletable: boolean
 }
 
 const AnswerQuestionForm = ({
@@ -23,6 +24,7 @@ const AnswerQuestionForm = ({
   onSubmit,
   onDelete,
   closeAppModal,
+  deletable,
 }: TProps) => {
   //
   const {
@@ -42,29 +44,31 @@ const AnswerQuestionForm = ({
             <Modal
               open={Boolean(currentQuestionId)}
               onClose={closeAppModal}
-              size={(didVote ? 'big' : 'small') as any}
+              size={!didVote ? 'small' : undefined}
             >
               <Modal.Header>
                 <Grid>
-                  <Grid.Row columns={2}>
-                    <Grid.Column verticalAlign="middle" width="12">
+                  <Grid.Row columns={deletable ? 2 : 1}>
+                    <Grid.Column verticalAlign="middle" width={deletable ? 12 : 16}>
                       <Header
                         as="h3"
                         icon={<Icon name="question circle" color="blue" />}
                         content={text}
                       />
                     </Grid.Column>
-                    <Grid.Column verticalAlign="middle" width="4">
-                      <Button.Group floated="right" size="tiny">
-                        <Dropdown button text="..." icon={false}>
-                          <Dropdown.Menu>
-                            <Dropdown.Item onClick={onDelete}>
-                              <b style={{ color: 'red' }}>{dict.delete}</b>
-                            </Dropdown.Item>
-                          </Dropdown.Menu>
-                        </Dropdown>
-                      </Button.Group>
-                    </Grid.Column>
+                    {deletable && (
+                      <Grid.Column verticalAlign="middle" width="4">
+                        <Button.Group floated="right" size="tiny">
+                          <Dropdown button icon={false} text="...">
+                            <Dropdown.Menu>
+                              <Dropdown.Item onClick={onDelete}>
+                                <b style={{ color: 'red' }}>{dict.delete}</b>
+                              </Dropdown.Item>
+                            </Dropdown.Menu>
+                          </Dropdown>
+                        </Button.Group>
+                      </Grid.Column>
+                    )}
                   </Grid.Row>
                 </Grid>
               </Modal.Header>

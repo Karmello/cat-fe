@@ -79,6 +79,8 @@ export default {
   user: 'User',
   username: 'Username',
   users: 'Users',
+  vote: 'Vote',
+  votes: 'Votes',
   welcomeToTheApp: 'Welcome to the Ask The World app',
   whatsTheIdeaBehindCreatingIt: "What's the idea behind creating it ?",
   youCanAddUpToNumOfAnswers: `You can add up to ${MAX_NUM_OF_ANSWERS} answers.`,

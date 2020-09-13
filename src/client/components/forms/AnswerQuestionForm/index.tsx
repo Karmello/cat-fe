@@ -57,6 +57,7 @@ const AnswerQuestionForm = ({ currentQuestionId, remoteData }: TProps) => {
       onSubmit={onSubmit}
       onDelete={onDelete}
       closeAppModal={onClose}
+      deletable={remoteData.user && remoteData.user._id === inputData.userId}
     />
   )
 }

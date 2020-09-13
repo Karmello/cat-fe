@@ -3,11 +3,11 @@ import { connect, useDispatch } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import { Header, Button, Icon, Step, Divider, Statistic, Message } from 'semantic-ui-react'
 
+import { PageKey, TStore } from 'utils/index'
 import { getPageByKey } from 'client/helpers/index'
 import { readStats } from 'client/http/index'
 import { storeStatsData } from 'client/store/actions'
 import dict from 'client/components/dictionary'
-import { PageKey, TStore } from 'utils/index'
 
 const HomePage = ({ user, stats }) => {
   //
@@ -36,7 +36,7 @@ const HomePage = ({ user, stats }) => {
         content="..."
       />
       <Divider hidden />
-      <Statistic.Group size="tiny">
+      <Statistic.Group size="tiny" widths="3">
         <Statistic>
           <Statistic.Value>{stats.count.users}</Statistic.Value>
           <Statistic.Label>{dict[stats.count.users === 1 ? 'user' : 'users']}</Statistic.Label>
@@ -46,6 +46,10 @@ const HomePage = ({ user, stats }) => {
           <Statistic.Label>
             {dict[stats.count.questions === 1 ? 'question' : 'questions']}
           </Statistic.Label>
+        </Statistic>
+        <Statistic>
+          <Statistic.Value>{stats.count.votes}</Statistic.Value>
+          <Statistic.Label>{dict[stats.count.votes === 1 ? 'vote' : 'votes']}</Statistic.Label>
         </Statistic>
       </Statistic.Group>
       <Divider hidden />
