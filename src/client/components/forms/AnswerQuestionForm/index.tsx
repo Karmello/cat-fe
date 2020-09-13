@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 
 import { IQuestion } from 'shared/utils/index'
 import { TRemoteData, TAnswerQuestionFormValues } from 'utils/index'
-import { updateQuestionRequest } from 'client/http/index'
+import { updateQuestionRequest, deleteQuestionRequest } from 'client/http/index'
 
 import {
   toggleNoAccessModal,
@@ -36,8 +36,8 @@ const AnswerQuestionForm = ({ currentQuestionId, remoteData }: TProps) => {
     })
   }
 
-  const onDelete = () => {
-    console.log('!')
+  const onDelete = (id: string) => {
+    return deleteQuestionRequest(id).then(res => {})
   }
 
   let inputData: IQuestion

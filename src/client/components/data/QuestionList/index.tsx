@@ -1,7 +1,7 @@
 import React from 'react'
 import { Dispatch } from 'redux'
 import { useHistory } from 'react-router-dom'
-import { Grid, Header } from 'semantic-ui-react'
+import { Grid, Header, Divider } from 'semantic-ui-react'
 
 import { TRemoteData, PageKey } from 'utils/index'
 import { setCurrentQuestionId } from 'client/store/actions'
@@ -31,19 +31,18 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
           <div key={i}>
             <Grid stackable>
               <Grid.Row columns={2}>
-                <Grid.Column width={3}>
+                <Grid.Column width={3} verticalAlign="middle">
                   <UserAvatar
                     customUserId={item.userId}
                     size="M"
                     onClick={Boolean(remoteData.user) ? onAvatarClick : undefined}
                   />
                 </Grid.Column>
-                <Grid.Column width={13}>
+                <Grid.Column width={13} verticalAlign="middle">
                   <div style={{ cursor: 'pointer' }} onClick={() => onItemClick(i, item._id)}>
                     <Header as="h4">
-                      <Header as="h4" dividing>
-                        {item.text}
-                      </Header>
+                      {item.text}
+                      <Divider />
                       <Header.Subheader>
                         {dict.get.creationDateInfo(item.timestamp)}
                       </Header.Subheader>

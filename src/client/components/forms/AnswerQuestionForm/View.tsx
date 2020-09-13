@@ -13,7 +13,7 @@ type TProps = {
   currentQuestionId: string
   inputData: IQuestion
   onSubmit: (values: TAnswerQuestionFormValues) => any
-  onDelete: () => void
+  onDelete: (id: string) => void
   closeAppModal: () => void
   deletable: boolean
 }
@@ -28,6 +28,7 @@ const AnswerQuestionForm = ({
 }: TProps) => {
   //
   const {
+    _id,
     text,
     answers,
     options: { multipleChoice, maxSelectable },
@@ -61,7 +62,7 @@ const AnswerQuestionForm = ({
                         <Button.Group floated="right" size="tiny">
                           <Dropdown button icon={false} text="...">
                             <Dropdown.Menu>
-                              <Dropdown.Item onClick={onDelete}>
+                              <Dropdown.Item onClick={() => onDelete(_id)}>
                                 <b style={{ color: 'red' }}>{dict.delete}</b>
                               </Dropdown.Item>
                             </Dropdown.Menu>
