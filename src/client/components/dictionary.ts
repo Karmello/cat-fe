@@ -89,7 +89,7 @@ export default {
     answerNumber: (no: number): string => `Answer ${no}`,
     answeredTimesInfo: (votes: number) => {
       if (votes === 0) return 'Not yet answered'
-      return `Answered by ${votes} user${votes !== 1 ? 's' : ''}`
+      return `Answered ${votes} time${votes !== 1 ? 's' : ''}`
     },
     creationDateInfo: (timestamp: number) => `Created ${humanizeDateTime(timestamp)}`,
     previewQuestionInfo: (maxSelectable: number) =>

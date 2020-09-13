@@ -49,6 +49,7 @@ export default (state: TStore) => {
         count: {
           users: 0,
           questions: 0,
+          votes: 0,
         },
       },
     },
