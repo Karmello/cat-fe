@@ -6,7 +6,7 @@ import { Header, Icon, Divider, Pagination, Message, Statistic, Button } from 's
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { TStore, TRemoteData, BROWSE_PAGE_CONFIG } from 'utils/index'
 import { BrowseQuestionsForm, QuestionList } from 'client/components/index'
-import { getLocalItem } from 'client/helpers/index'
+import { getLocalItem, formatNumber } from 'client/helpers/index'
 import dict from 'client/components/dictionary'
 
 type TProps = {
@@ -41,7 +41,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
             horizontal
             size="tiny"
             label={remoteData.questions.count === 1 ? dict.itemFound : dict.itemsFound}
-            value={remoteData.questions.count}
+            value={formatNumber(remoteData.questions.count)}
           />
         </div>
         {totalPages > 1 && (
@@ -62,7 +62,11 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
         {remoteData.questions.count > 0 && (
           <>
             <Divider hidden />
-            <Button floated="right" icon="angle double up" onClick={() => window.scrollTo(0, 0)} />
+            <Button
+              floated="right"
+              icon="angle double up"
+              onClick={() => document.getElementById('questionListSection').scrollIntoView()}
+            />
           </>
         )}
       </div>

@@ -12,3 +12,7 @@ export const base64ToFile = (base64: string, filename: string) => {
 
   return new File([u8arr], filename, { type: mime })
 }
+
+export const formatNumber = (num: any) => {
+  return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,')
+}

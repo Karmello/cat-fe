@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useDispatch } from 'react-redux'
 
 import { IQuestion } from 'shared/utils/index'
@@ -18,8 +18,9 @@ type TProps = {
   remoteData: TRemoteData
 }
 
-const AnswerQuestionForm = ({ currentQuestionId, remoteData }: TProps) => {
+const QuestionModal = ({ currentQuestionId, remoteData }: TProps) => {
   //
+  const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
   const dispatch = useDispatch()
 
   if (!currentQuestionId) return null
@@ -37,7 +38,10 @@ const AnswerQuestionForm = ({ currentQuestionId, remoteData }: TProps) => {
   }
 
   const onDelete = (id: string) => {
-    return deleteQuestionRequest(id).then(res => {})
+    return deleteQuestionRequest(id).then(res => {
+      dispatch(setCurrentQuestionId(null))
+      document.getElementById('hiddenSearchQuestionsButton').click()
+    })
   }
 
   let inputData: IQuestion
@@ -58,8 +62,10 @@ const AnswerQuestionForm = ({ currentQuestionId, remoteData }: TProps) => {
       onDelete={onDelete}
       closeAppModal={onClose}
       deletable={remoteData.user && remoteData.user._id === inputData.userId}
+      showDeleteModal={showDeleteModal}
+      setShowDeleteModal={setShowDeleteModal}
     />
   )
 }
 
-export default AnswerQuestionForm
+export default QuestionModal

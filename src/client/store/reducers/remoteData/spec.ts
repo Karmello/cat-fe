@@ -47,6 +47,7 @@ describe('remoteData reducer', () => {
             count: {
               users: 0,
               questions: 0,
+              answers: 0,
             },
           },
         },
@@ -67,6 +68,7 @@ describe('remoteData reducer', () => {
             count: {
               users: 0,
               questions: 0,
+              answers: 0,
             },
           },
         },
@@ -84,6 +86,7 @@ describe('remoteData reducer', () => {
         count: {
           users: 0,
           questions: 0,
+          answers: 0,
         },
       },
     })

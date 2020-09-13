@@ -16,6 +16,8 @@ type TProps = {
   onDelete: (id: string) => void
   closeAppModal: () => void
   deletable: boolean
+  showDeleteModal: boolean
+  setShowDeleteModal: (show: boolean) => void
 }
 
 const AnswerQuestionForm = ({
@@ -25,6 +27,8 @@ const AnswerQuestionForm = ({
   onDelete,
   closeAppModal,
   deletable,
+  showDeleteModal,
+  setShowDeleteModal,
 }: TProps) => {
   //
   const {
@@ -60,13 +64,15 @@ const AnswerQuestionForm = ({
                     {deletable && (
                       <Grid.Column verticalAlign="middle" width="4">
                         <Button.Group floated="right" size="tiny">
-                          <Dropdown button icon={false} text="...">
-                            <Dropdown.Menu>
-                              <Dropdown.Item onClick={() => onDelete(_id)}>
-                                <b style={{ color: 'red' }}>{dict.delete}</b>
-                              </Dropdown.Item>
-                            </Dropdown.Menu>
-                          </Dropdown>
+                          <div style={{ height: '26px' }}>
+                            <Dropdown button icon={false} text="..." direction="left">
+                              <Dropdown.Menu>
+                                <Dropdown.Item onClick={() => setShowDeleteModal(true)}>
+                                  <b style={{ color: 'red' }}>{dict.delete}</b>
+                                </Dropdown.Item>
+                              </Dropdown.Menu>
+                            </Dropdown>
+                          </div>
                         </Button.Group>
                       </Grid.Column>
                     )}
@@ -132,6 +138,16 @@ const AnswerQuestionForm = ({
           </>
         )}
       </Formik>
+      <Modal size="tiny" open={showDeleteModal} onClose={() => setShowDeleteModal(false)}>
+        <Header icon={<Icon name="remove" color="red" />} content={dict.warning} />
+        <Modal.Content>{dict.deleteQuestionWarning}</Modal.Content>
+        <Modal.Actions>
+          <Button.Group>
+            <Button content={dict.back} onClick={() => setShowDeleteModal(false)} />
+            <Button color="red" content={dict.delete} onClick={() => onDelete(_id)} />
+          </Button.Group>
+        </Modal.Actions>
+      </Modal>
     </>
   )
 }

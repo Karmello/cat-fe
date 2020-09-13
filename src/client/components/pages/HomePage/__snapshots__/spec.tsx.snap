@@ -3,9 +3,8 @@
 exports[`HomePage component should shallow render 1`] = `
 <Fragment>
   <Header
-    as="h2"
+    as="h3"
     content="Welcome to the Ask The World app"
-    dividing={true}
     icon={
       <Icon
         as="i"
@@ -17,8 +16,19 @@ exports[`HomePage component should shallow render 1`] = `
   <Divider
     hidden={true}
   />
+  <Message
+    content="..."
+    header="What's the idea behind creating it ?"
+    icon="info circle"
+    info={true}
+    size="tiny"
+  />
+  <Divider
+    hidden={true}
+  />
   <StatisticGroup
-    size="small"
+    size="tiny"
+    widths="3"
   >
     <Statistic>
       <StatisticValue>
@@ -34,6 +44,14 @@ exports[`HomePage component should shallow render 1`] = `
       </StatisticValue>
       <StatisticLabel>
         Questions
+      </StatisticLabel>
+    </Statistic>
+    <Statistic>
+      <StatisticValue>
+        150
+      </StatisticValue>
+      <StatisticLabel>
+        Answers
       </StatisticLabel>
     </Statistic>
   </StatisticGroup>

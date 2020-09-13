@@ -11,14 +11,6 @@ exports[`QuestionStats component should shallow render 1`] = `
     <GridColumn>
       <Header
         as="h4"
-        content="What's your favourite drink ?"
-        dividing={true}
-      />
-      <Divider
-        hidden={true}
-      />
-      <Header
-        as="h4"
         key="0"
       >
         <HeaderSubheader>

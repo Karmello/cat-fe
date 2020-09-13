@@ -3,14 +3,14 @@ import { getDelayReqPromise } from 'client/helpers'
 import { api } from 'client/http/index'
 import { getStore } from 'client/store'
 
-export default async (id: string): Promise<any> => {
+export default async (_id: string): Promise<any> => {
   //
   const { getState } = getStore()
   const { API_URL } = getState().environment
 
   const res = await Promise.all([
     api.delete(API_URL + ApiUrlPath.DeleteQuestion, {
-      params: { id },
+      params: { _id },
     }),
     getDelayReqPromise(),
   ])

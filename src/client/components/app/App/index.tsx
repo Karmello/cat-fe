@@ -13,7 +13,7 @@ import {
   AppBar,
   AppLoader,
   NoAccessModal,
-  AnswerQuestionForm,
+  QuestionModal,
 } from 'client/components/index'
 
 type TProps = {
@@ -51,9 +51,9 @@ const App = ({ app, remoteData }: TProps) => {
       {!initialLoad && (
         <>
           <AppSnackBar />
-          <NoAccessModal isOpen={app.showNoAccessModal} doClose={handleNoAccessModalClose} />
           <AppBar />
-          <AnswerQuestionForm currentQuestionId={app.currentQuestionId} remoteData={remoteData} />
+          <NoAccessModal isOpen={app.showNoAccessModal} doClose={handleNoAccessModalClose} />
+          <QuestionModal currentQuestionId={app.currentQuestionId} remoteData={remoteData} />
         </>
       )}
       <RootPage authToken={authToken} initialLoad={initialLoad} setInitialLoad={setInitialLoad} />
