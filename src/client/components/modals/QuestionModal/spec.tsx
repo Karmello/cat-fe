@@ -2,14 +2,14 @@ import React from 'react'
 import { shallow } from 'enzyme'
 
 import { dbQuestionMock } from 'mocks/index'
-import AnswerQuestionForm from './index'
+import QuestionModal from './index'
 
 jest.mock('react-redux', () => ({
   ...jest.requireActual('react-redux'),
   useDispatch: () => jest.fn(),
 }))
 
-describe('AnswerQuestionForm component', () => {
+describe('QuestionModal component', () => {
   //
   const remoteData = {
     questions: {
@@ -21,12 +21,13 @@ describe('AnswerQuestionForm component', () => {
       count: {
         users: 0,
         questions: 0,
+        answers: 0,
       },
     },
   }
 
   it('should shallow render', () => {
-    const wrapper = shallow(<AnswerQuestionForm currentQuestionId="1234" remoteData={remoteData} />)
+    const wrapper = shallow(<QuestionModal currentQuestionId="1234" remoteData={remoteData} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

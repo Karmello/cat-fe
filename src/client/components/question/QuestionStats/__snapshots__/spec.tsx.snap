@@ -130,7 +130,6 @@ exports[`QuestionStats component should shallow render 1`] = `
                   },
                 },
               ],
-              "no": 99,
               "options": Object {
                 "maxSelectable": 3,
                 "multipleChoice": true,
