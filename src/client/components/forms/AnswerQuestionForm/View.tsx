@@ -1,16 +1,6 @@
 import React from 'react'
 import { Formik } from 'formik'
-import {
-  Form,
-  Button,
-  Header,
-  Modal,
-  Icon,
-  Checkbox,
-  Divider,
-  Dropdown,
-  Grid,
-} from 'semantic-ui-react'
+import { Form, Button, Header, Modal, Icon, Checkbox, Dropdown, Grid } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { TAnswerQuestionFormValues } from 'utils/index'
@@ -57,14 +47,14 @@ const AnswerQuestionForm = ({
               <Modal.Header>
                 <Grid>
                   <Grid.Row columns={2}>
-                    <Grid.Column verticalAlign="bottom">
+                    <Grid.Column verticalAlign="middle" width="12">
                       <Header
                         as="h3"
                         icon={<Icon name="question circle" color="blue" />}
-                        content={dict.get.questionNumber(inputData)}
+                        content={text}
                       />
                     </Grid.Column>
-                    <Grid.Column verticalAlign="bottom">
+                    <Grid.Column verticalAlign="middle" width="4">
                       <Button.Group floated="right" size="tiny">
                         <Dropdown button text="..." icon={false}>
                           <Dropdown.Menu>
@@ -80,45 +70,39 @@ const AnswerQuestionForm = ({
               </Modal.Header>
               <Modal.Content>
                 {!didVote ? (
-                  <>
-                    <Header as="h4" content={text} />
-                    <Divider hidden />
-                    <Form loading={isSubmitting}>
-                      {answers.map((answer, i) => {
-                        const name = multipleChoice ? `answers[${i}].selected` : 'answer'
-                        return (
-                          <Form.Field
-                            key={i}
-                            control={Checkbox}
-                            name={name}
-                            label={answer.text}
-                            value={String(i)}
-                            checked={
-                              multipleChoice
-                                ? values.answers[i].selected
-                                : values.answer === String(i)
+                  <Form loading={isSubmitting}>
+                    {answers.map((answer, i) => {
+                      const name = multipleChoice ? `answers[${i}].selected` : 'answer'
+                      return (
+                        <Form.Field
+                          key={i}
+                          control={Checkbox}
+                          name={name}
+                          label={answer.text}
+                          value={String(i)}
+                          checked={
+                            multipleChoice
+                              ? values.answers[i].selected
+                              : values.answer === String(i)
+                          }
+                          onChange={(e, { value }) => {
+                            if (multipleChoice) {
+                              const numOfSelected = values.answers.filter(item => item.selected)
+                                .length
+                              setFieldValue(
+                                name,
+                                numOfSelected < maxSelectable ? !values.answers[i].selected : false
+                              )
+                            } else {
+                              setFieldValue(name, value)
                             }
-                            onChange={(e, { value }) => {
-                              if (multipleChoice) {
-                                const numOfSelected = values.answers.filter(item => item.selected)
-                                  .length
-                                setFieldValue(
-                                  name,
-                                  numOfSelected < maxSelectable
-                                    ? !values.answers[i].selected
-                                    : false
-                                )
-                              } else {
-                                setFieldValue(name, value)
-                              }
-                            }}
-                            radio={!multipleChoice}
-                            disabled={isSubmitting}
-                          />
-                        )
-                      })}
-                    </Form>
-                  </>
+                          }}
+                          radio={!multipleChoice}
+                          disabled={isSubmitting}
+                        />
+                      )
+                    })}
+                  </Form>
                 ) : (
                   <QuestionStats inputData={inputData} />
                 )}

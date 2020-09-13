@@ -3,12 +3,11 @@ import { Dispatch } from 'redux'
 import { useHistory } from 'react-router-dom'
 import { Grid, Header } from 'semantic-ui-react'
 
+import { TRemoteData, PageKey } from 'utils/index'
 import { setCurrentQuestionId } from 'client/store/actions'
 import { getPageByKey } from 'client/helpers/index'
 import { UserAvatar } from 'client/components/index'
-import { TRemoteData, PageKey } from 'utils/index'
-
-import dict from './dictionary'
+import dict from 'client/components/dictionary'
 
 type TProps = {
   dispatch: Dispatch
@@ -46,10 +45,10 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
                         {item.text}
                       </Header>
                       <Header.Subheader>
-                        {dict.table.content.getCreationDateInfo(item.timestamp)}
+                        {dict.get.creationDateInfo(item.timestamp)}
                       </Header.Subheader>
                       <Header.Subheader>
-                        {dict.table.content.getAnsweredTimesInfo(item.answeredTimes)}
+                        {dict.get.answeredTimesInfo(item.answeredTimes)}
                       </Header.Subheader>
                     </Header>
                   </div>

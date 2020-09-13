@@ -1,5 +1,5 @@
 import React from 'react'
-import { Grid, Header, Icon, Divider } from 'semantic-ui-react'
+import { Grid, Header, Icon } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { ColumnChart } from 'client/components/index'
@@ -13,8 +13,6 @@ const QuestionStats = ({ inputData }: TProps) => (
   <Grid stackable centered>
     <Grid.Row columns={2}>
       <Grid.Column>
-        <Header as="h4" content={inputData.text} />
-        <Divider hidden />
         {inputData.answers.map((item, i) => (
           <Header key={i} as="h4">
             <Header.Subheader>

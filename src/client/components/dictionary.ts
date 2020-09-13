@@ -1,5 +1,6 @@
-import { USER_MIN_AGE, MAX_NUM_OF_ANSWERS, IQuestion } from 'shared/utils/index'
+import { USER_MIN_AGE, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
 import { AVATAR_SIZE } from 'utils/index'
+import { humanizeDateTime } from 'client/helpers'
 
 export default {
   actionNotAllowedInfo: "Sorry, you're not allowed to do this. Please register or log in first.",
@@ -84,10 +85,14 @@ export default {
   yourQuestion: 'Your question',
   get: {
     answerNumber: (no: number): string => `Answer ${no}`,
+    answeredTimesInfo: (votes: number) => {
+      if (votes === 0) return 'Not yet answered'
+      return `Answered by ${votes} user${votes !== 1 ? 's' : ''}`
+    },
+    creationDateInfo: (timestamp: number) => `Created ${humanizeDateTime(timestamp)}`,
     previewQuestionInfo: (maxSelectable: number) =>
       `This is how your question will look like. It will be possible to select ${maxSelectable} answer${
         maxSelectable > 1 ? 's.' : '.'
       }`,
-    questionNumber: (inputData: IQuestion) => `Question #${inputData.no}`,
   },
 }
