@@ -21,7 +21,7 @@ export const initialState = {
     count: {
       users: 0,
       questions: 0,
-      votes: 0,
+      answers: 0,
     },
   },
 }

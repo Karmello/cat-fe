@@ -48,8 +48,10 @@ const HomePage = ({ user, stats }) => {
           </Statistic.Label>
         </Statistic>
         <Statistic>
-          <Statistic.Value>{stats.count.votes}</Statistic.Value>
-          <Statistic.Label>{dict[stats.count.votes === 1 ? 'vote' : 'votes']}</Statistic.Label>
+          <Statistic.Value>{stats.count.answers}</Statistic.Value>
+          <Statistic.Label>
+            {dict[stats.count.answers === 1 ? 'answer' : 'answers']}
+          </Statistic.Label>
         </Statistic>
       </Statistic.Group>
       <Divider hidden />
