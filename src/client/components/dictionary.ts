@@ -2,8 +2,6 @@ import { USER_MIN_AGE, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
 import { AVATAR_SIZE } from 'utils/index'
 import { humanizeDateTime } from 'client/helpers'
 
-export const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J']
-
 export default {
   actionNotAllowedInfo: "Sorry, you're not allowed to do this. Please register or log in first.",
   actions: 'Actions',
@@ -89,7 +87,7 @@ export default {
   youCanAddUpToNumOfAnswers: `You can add up to ${MAX_NUM_OF_ANSWERS} answers.`,
   yourQuestion: 'Your question',
   get: {
-    answerLabel: (i: number) => `${letters[i]}`,
+    answerLabel: (i: number) => `${i + 1}`,
     answerNumber: (no: number): string => `Answer ${no}`,
     answeredTimesInfo: (votes: number) => {
       if (votes === 0) return 'Not yet answered'

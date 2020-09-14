@@ -49,7 +49,7 @@ const AnswerQuestionForm = ({
             <Modal
               open={Boolean(currentQuestionId)}
               onClose={closeAppModal}
-              size={!didVote ? 'small' : undefined}
+              size={!didVote ? 'small' : 'large'}
             >
               <Modal.Header>
                 <Grid>

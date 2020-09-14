@@ -83,7 +83,7 @@
     "identity-obj-proxy": "3.0.0",
     "ignore-loader": "^0.1.2",
     "ignore-styles": "^5.0.1",
-    "jest": "25.3.0",
+    "jest": "26.0.0",
     "jest-environment-jsdom-fourteen": "1.0.1",
     "jest-resolve": "24.9.0",
     "jest-watch-typeahead": "0.4.2",

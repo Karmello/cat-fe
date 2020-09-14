@@ -3,7 +3,7 @@ import React from 'react'
 import { READ_QUESTIONS_MAX, IRequestQuery, Filter } from 'shared/utils/index'
 import { TBrowseQuestionsFormValues, BROWSE_PAGE_CONFIG } from 'utils/index'
 
-import { resetQuestionsData, toggleLoading } from 'client/store/actions'
+import { toggleLoading } from 'client/store/actions'
 import { setLocalItem } from 'client/helpers/index'
 import { readQuestionsRequest } from 'client/http/index'
 
@@ -34,9 +34,7 @@ const BrowseQuestionsForm = ({
   const onSubmit = (values: TBrowseQuestionsFormValues) => {
     //
     setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify({ ...values, activePage }))
-    // window.scrollTo(0, 0)
-    // dispatch(resetQuestionsData())
-    //
+
     const params = getRequestParams(
       activePage,
       values,
