@@ -34,8 +34,8 @@ const BrowseQuestionsForm = ({
   const onSubmit = (values: TBrowseQuestionsFormValues) => {
     //
     setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify({ ...values, activePage }))
-    window.scrollTo(0, 0)
-    dispatch(resetQuestionsData())
+    // window.scrollTo(0, 0)
+    // dispatch(resetQuestionsData())
     //
     const params = getRequestParams(
       activePage,
@@ -44,8 +44,8 @@ const BrowseQuestionsForm = ({
     )
 
     return readQuestionsRequest(params).then(res => {
-      document.getElementById('questionListSection').scrollIntoView()
       dispatch(toggleLoading(false))
+      document.getElementById('questionListSection').scrollIntoView()
     })
   }
 

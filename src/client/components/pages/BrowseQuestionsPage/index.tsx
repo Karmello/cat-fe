@@ -23,7 +23,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
 
   return (
     <>
-      <Header as="h3" icon={<Icon name="browser" color="blue" />} content={dict.browseQuestions} />
+      <Header as="h3" icon={<Icon name="search" color="blue" />} content={dict.browseQuestions} />
       <Divider hidden />
       <Message info size="tiny" content={dict.searchQuestionsInfo} />
       <Divider hidden />
@@ -47,7 +47,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
         {totalPages > 1 && (
           <>
             <Pagination
-              defaultActivePage={activePage}
+              activePage={activePage}
               totalPages={totalPages}
               onPageChange={(e, data) => {
                 setActivePage(Number(data.activePage))

@@ -16,7 +16,7 @@ const QuestionStats = ({ inputData }: TProps) => (
         {inputData.answers.map((item, i) => (
           <Header key={i} as="h4">
             <Header.Subheader>
-              {`${i + 1}) ${item.text}`}
+              {`${i + 1}) ${item.text} [${item.votesInfo.length}]`}
               {item.votesInfo.didVote && (
                 <span style={{ marginLeft: '5px' }}>
                   <Icon name="check" color="green" />

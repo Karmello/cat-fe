@@ -55,11 +55,7 @@ const AnswerQuestionForm = ({
                 <Grid>
                   <Grid.Row columns={deletable ? 2 : 1}>
                     <Grid.Column verticalAlign="middle" width={deletable ? 12 : 16}>
-                      <Header
-                        as="h3"
-                        icon={<Icon name="question circle" color="blue" />}
-                        content={text}
-                      />
+                      <Header as="h3" content={text} />
                     </Grid.Column>
                     {deletable && (
                       <Grid.Column verticalAlign="middle" width="4">

@@ -31,29 +31,39 @@ const HomePage = ({ user, stats }) => {
       <Step.Group fluid widths="3">
         <Step>
           <Step.Content>
-            <Step.Title>
-              <Icon name="browser" color="red" />
-              {dict.browse}
-            </Step.Title>
-            <Step.Description>{dict.browseFeatureDescription}</Step.Description>
+            <Header as="h4">
+              <div style={{ marginBottom: '8px' }}>
+                <span style={{ marginRight: '5px' }}>{dict.browse}</span>
+                <Icon name="search" color="red" />
+              </div>
+              <Header.Subheader>{dict.browseFeatureDescription}</Header.Subheader>
+            </Header>
           </Step.Content>
         </Step>
         <Step>
           <Step.Content>
             <Step.Title>
-              <Icon name="checkmark" color="red" />
-              {dict.answer}
+              <Header as="h4">
+                <div style={{ marginBottom: '8px' }}>
+                  <span style={{ marginRight: '5px' }}>{dict.answer}</span>
+                  <Icon name="checkmark" color="red" />
+                </div>
+                <Header.Subheader>{dict.answerFeatureDescription}</Header.Subheader>
+              </Header>
             </Step.Title>
-            <Step.Description>{dict.answerFeatureDescription}</Step.Description>
           </Step.Content>
         </Step>
         <Step>
           <Step.Content>
             <Step.Title>
-              <Icon name="question circle" color="red" />
-              {dict.create}
+              <Header as="h4">
+                <div style={{ marginBottom: '8px' }}>
+                  <span style={{ marginRight: '5px' }}>{dict.create}</span>
+                  <Icon name="write" color="red" />
+                </div>
+                <Header.Subheader>{dict.createFeatureDescription}</Header.Subheader>
+              </Header>
             </Step.Title>
-            <Step.Description>{dict.createFeatureDescription}</Step.Description>
           </Step.Content>
         </Step>
       </Step.Group>

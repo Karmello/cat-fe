@@ -13,11 +13,7 @@ type TProps = {
 
 export const CreateQuestionPage = ({ userData }: TProps) => (
   <>
-    <Header
-      as="h3"
-      icon={<Icon name="question circle" color="blue" />}
-      content={dict.createNewQuestion}
-    />
+    <Header as="h3" icon={<Icon name="write" color="blue" />} content={dict.createNewQuestion} />
     <Divider hidden />
     <CreateQuestionForm userData={userData} />
   </>
