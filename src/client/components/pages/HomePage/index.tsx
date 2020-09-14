@@ -27,7 +27,18 @@ const HomePage = ({ user, stats }) => {
         icon={<Icon name="handshake outline" color="blue" />}
         content={dict.welcomeToTheApp}
       />
-      <Divider hidden />
+      {!user ? (
+        <>
+          <div style={{ height: '26px' }}>
+            <Button floated="right" color="blue" onClick={goToAuthPage}>
+              {dict.myAccount}
+            </Button>
+          </div>
+          <Divider hidden />
+        </>
+      ) : (
+        <Divider hidden />
+      )}
       <Step.Group fluid widths="3">
         <Step>
           <Step.Content>
@@ -94,15 +105,6 @@ const HomePage = ({ user, stats }) => {
         header={dict.whatsTheIdeaBehindCreatingIt}
         content="..."
       />
-      <Divider hidden />
-      {!user && (
-        <>
-          <Divider hidden />
-          <Button floated="right" color="blue" onClick={goToAuthPage}>
-            {dict.myAccount}
-          </Button>
-        </>
-      )}
     </>
   )
 }

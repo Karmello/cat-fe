@@ -1,5 +1,5 @@
 import React from 'react'
-import { Grid, Header, Icon, Label } from 'semantic-ui-react'
+import { Grid, Header, Icon, Label, Divider } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { ColumnChart } from 'client/components/index'
@@ -19,11 +19,13 @@ const QuestionStats = ({ inputData }: TProps) => (
       </Grid.Column>
       <Grid.Column width={7} verticalAlign="middle" textAlign="left">
         {inputData.answers.map((item, i) => (
-          <Header key={i} as="h5">
+          <>
             <Label circular color="blue" size="medium">
               {i + 1}
             </Label>
-            <span style={{ marginLeft: '8px' }}>
+            <span
+              style={{ marginLeft: '8px', fontWeight: item.votesInfo.didVote ? 'bold' : 'normal' }}
+            >
               {item.text} [{item.votesInfo.length}]
             </span>
             {item.votesInfo.didVote && (
@@ -31,7 +33,8 @@ const QuestionStats = ({ inputData }: TProps) => (
                 <Icon name="check" color="green" />
               </span>
             )}
-          </Header>
+            {i < inputData.answers.length - 1 && <Divider />}
+          </>
         ))}
       </Grid.Column>
     </Grid.Row>
