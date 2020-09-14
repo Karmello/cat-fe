@@ -5,12 +5,11 @@ import qs from 'qs'
 import { Header, Segment, Icon, Grid, Placeholder } from 'semantic-ui-react'
 
 import { IUser, COUNTRIES } from 'shared/utils/index'
+import { COUNTRY_FLAG_SIZE } from 'utils/index'
 import { readUser } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
 import { UserAvatar } from 'client/components/index'
-import { COUNTRY_FLAG_SIZE } from 'utils/index'
-
-import dict from './dictionary'
+import dict from 'client/components/dictionary'
 
 const ProfilePage = () => {
   //
@@ -45,7 +44,12 @@ const ProfilePage = () => {
 
   return (
     <>
-      <Header as="h3" attached="top" icon={<Icon name="user" color="blue" />} content="Profile" />
+      <Header
+        as="h3"
+        attached="top"
+        icon={<Icon name="user" color="blue" />}
+        content={user ? user.username : ' '}
+      />
       <Segment attached padded="very">
         <Grid divided stackable>
           <Grid.Row columns={2} verticalAlign="top">
@@ -57,15 +61,13 @@ const ProfilePage = () => {
                 <Placeholder>
                   <Placeholder.Header>
                     <Placeholder.Line />
+                    <Placeholder.Line />
                   </Placeholder.Header>
-                  <Placeholder.Line />
-                  <Placeholder.Line />
                 </Placeholder>
               ) : (
                 <Header>
-                  {user.username}
                   <Header.Subheader>{user.email}</Header.Subheader>
-                  <Header.Subheader>{dict.getUserSinceInfo(user.timestamp)}</Header.Subheader>
+                  <Header.Subheader>{dict.get.userSinceInfo(user.timestamp)}</Header.Subheader>
                 </Header>
               )}
               {!src ? (

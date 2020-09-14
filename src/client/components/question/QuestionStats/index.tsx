@@ -4,6 +4,7 @@ import { Grid, Header, Icon } from 'semantic-ui-react'
 import { IQuestion } from 'shared/utils/index'
 import { ColumnChart } from 'client/components/index'
 import { getTotalVotes } from 'client/helpers'
+import { letters } from 'client/components/dictionary'
 
 type TProps = {
   inputData: IQuestion
@@ -12,11 +13,11 @@ type TProps = {
 const QuestionStats = ({ inputData }: TProps) => (
   <Grid stackable centered>
     <Grid.Row columns={2}>
-      <Grid.Column>
+      <Grid.Column width={8}>
         {inputData.answers.map((item, i) => (
           <Header key={i} as="h4">
             <Header.Subheader>
-              {`${i + 1}) ${item.text} [${item.votesInfo.length}]`}
+              {`${letters[i]}) ${item.text} [${item.votesInfo.length}]`}
               {item.votesInfo.didVote && (
                 <span style={{ marginLeft: '5px' }}>
                   <Icon name="check" color="green" />
@@ -26,8 +27,8 @@ const QuestionStats = ({ inputData }: TProps) => (
           </Header>
         ))}
       </Grid.Column>
-      <Grid.Column>
-        <div style={{ width: '500px', maxWidth: '100%', margin: '0 auto' }}>
+      <Grid.Column width={8}>
+        <div style={{ maxWidth: '100%', margin: '0 auto' }}>
           <ColumnChart inputData={inputData} totalVotes={getTotalVotes(inputData)} />
         </div>
       </Grid.Column>
