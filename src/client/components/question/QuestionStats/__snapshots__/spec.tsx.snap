@@ -8,13 +8,15 @@ exports[`QuestionStats component should shallow render 1`] = `
   <GridRow
     columns={2}
   >
-    <GridColumn>
+    <GridColumn
+      width={8}
+    >
       <Header
         as="h4"
         key="0"
       >
         <HeaderSubheader>
-          1) Water
+          A) Water [200]
           <span
             style={
               Object {
@@ -35,7 +37,7 @@ exports[`QuestionStats component should shallow render 1`] = `
         key="1"
       >
         <HeaderSubheader>
-          2) Tea
+          B) Tea [99]
         </HeaderSubheader>
       </Header>
       <Header
@@ -43,7 +45,7 @@ exports[`QuestionStats component should shallow render 1`] = `
         key="2"
       >
         <HeaderSubheader>
-          3) Coffee
+          C) Coffee [50]
           <span
             style={
               Object {
@@ -64,7 +66,7 @@ exports[`QuestionStats component should shallow render 1`] = `
         key="3"
       >
         <HeaderSubheader>
-          4) Beer
+          D) Beer [37]
           <span
             style={
               Object {
@@ -81,13 +83,14 @@ exports[`QuestionStats component should shallow render 1`] = `
         </HeaderSubheader>
       </Header>
     </GridColumn>
-    <GridColumn>
+    <GridColumn
+      width={8}
+    >
       <div
         style={
           Object {
             "margin": "0 auto",
             "maxWidth": "100%",
-            "width": "500px",
           }
         }
       >

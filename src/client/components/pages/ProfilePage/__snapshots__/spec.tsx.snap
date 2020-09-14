@@ -5,7 +5,7 @@ exports[`ProfilePage component should shallow render 1`] = `
   <Header
     as="h3"
     attached="top"
-    content="Profile"
+    content=" "
     icon={
       <Icon
         as="i"
@@ -36,9 +36,8 @@ exports[`ProfilePage component should shallow render 1`] = `
           <Placeholder>
             <PlaceholderHeader>
               <PlaceholderLine />
+              <PlaceholderLine />
             </PlaceholderHeader>
-            <PlaceholderLine />
-            <PlaceholderLine />
           </Placeholder>
           <Placeholder
             style={

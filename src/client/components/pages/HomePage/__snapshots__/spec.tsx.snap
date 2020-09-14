@@ -22,47 +22,105 @@ exports[`HomePage component should shallow render 1`] = `
   >
     <Step>
       <StepContent>
-        <StepTitle>
-          <Icon
-            as="i"
-            color="red"
-            name="browser"
-          />
-          Browse
-        </StepTitle>
-        <StepDescription>
-          Find some interesting questions other people asked.
-        </StepDescription>
+        <Header
+          as="h4"
+        >
+          <div
+            style={
+              Object {
+                "marginBottom": "8px",
+              }
+            }
+          >
+            <span
+              style={
+                Object {
+                  "marginRight": "5px",
+                }
+              }
+            >
+              Browse
+            </span>
+            <Icon
+              as="i"
+              color="red"
+              name="search"
+            />
+          </div>
+          <HeaderSubheader>
+            Find some interesting questions other people asked.
+          </HeaderSubheader>
+        </Header>
       </StepContent>
     </Step>
     <Step>
       <StepContent>
         <StepTitle>
-          <Icon
-            as="i"
-            color="red"
-            name="checkmark"
-          />
-          Answer
+          <Header
+            as="h4"
+          >
+            <div
+              style={
+                Object {
+                  "marginBottom": "8px",
+                }
+              }
+            >
+              <span
+                style={
+                  Object {
+                    "marginRight": "5px",
+                  }
+                }
+              >
+                Answer
+              </span>
+              <Icon
+                as="i"
+                color="red"
+                name="checkmark"
+              />
+            </div>
+            <HeaderSubheader>
+              State your opinion by giving answers.
+            </HeaderSubheader>
+          </Header>
         </StepTitle>
-        <StepDescription>
-          State your opinion by answering.
-        </StepDescription>
       </StepContent>
     </Step>
     <Step>
       <StepContent>
         <StepTitle>
-          <Icon
-            as="i"
-            color="red"
-            name="question circle"
-          />
-          Create
+          <Header
+            as="h4"
+          >
+            <div
+              style={
+                Object {
+                  "marginBottom": "8px",
+                }
+              }
+            >
+              <span
+                style={
+                  Object {
+                    "marginRight": "5px",
+                  }
+                }
+              >
+                Create
+              </span>
+              <Icon
+                as="i"
+                color="red"
+                name="write"
+              />
+            </div>
+            <HeaderSubheader>
+              Create your own questions for other people to answer.
+            </HeaderSubheader>
+          </Header>
         </StepTitle>
-        <StepDescription>
-          Create your own question for other people to answer.
-        </StepDescription>
       </StepContent>
     </Step>
   </StepGroup>

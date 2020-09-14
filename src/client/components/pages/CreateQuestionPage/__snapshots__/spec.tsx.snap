@@ -9,7 +9,7 @@ exports[`CreateQuestionPage variant should shallow render 1`] = `
       <Icon
         as="i"
         color="blue"
-        name="question circle"
+        name="write"
       />
     }
   />
