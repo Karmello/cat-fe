@@ -9,88 +9,15 @@ exports[`QuestionStats component should shallow render 1`] = `
     columns={2}
   >
     <GridColumn
-      width={8}
-    >
-      <Header
-        as="h4"
-        key="0"
-      >
-        <HeaderSubheader>
-          A) Water [200]
-          <span
-            style={
-              Object {
-                "marginLeft": "5px",
-              }
-            }
-          >
-            <Icon
-              as="i"
-              color="green"
-              name="check"
-            />
-          </span>
-        </HeaderSubheader>
-      </Header>
-      <Header
-        as="h4"
-        key="1"
-      >
-        <HeaderSubheader>
-          B) Tea [99]
-        </HeaderSubheader>
-      </Header>
-      <Header
-        as="h4"
-        key="2"
-      >
-        <HeaderSubheader>
-          C) Coffee [50]
-          <span
-            style={
-              Object {
-                "marginLeft": "5px",
-              }
-            }
-          >
-            <Icon
-              as="i"
-              color="green"
-              name="check"
-            />
-          </span>
-        </HeaderSubheader>
-      </Header>
-      <Header
-        as="h4"
-        key="3"
-      >
-        <HeaderSubheader>
-          D) Beer [37]
-          <span
-            style={
-              Object {
-                "marginLeft": "5px",
-              }
-            }
-          >
-            <Icon
-              as="i"
-              color="green"
-              name="check"
-            />
-          </span>
-        </HeaderSubheader>
-      </Header>
-    </GridColumn>
-    <GridColumn
-      width={8}
+      verticalAlign="middle"
+      width={9}
     >
       <div
         style={
           Object {
             "margin": "0 auto",
-            "maxWidth": "100%",
+            "maxWidth": "450px",
+            "minWidth": "300px",
           }
         }
       >
@@ -145,6 +72,211 @@ exports[`QuestionStats component should shallow render 1`] = `
           totalVotes={386}
         />
       </div>
+    </GridColumn>
+    <GridColumn
+      textAlign="left"
+      verticalAlign="middle"
+      width={7}
+    >
+      <Grid
+        key="0"
+      >
+        <GridRow
+          columns={3}
+        >
+          <GridColumn
+            textAlign="right"
+            width={2}
+          >
+            <Label
+              circular={true}
+              color="blue"
+              size="medium"
+            >
+              1
+            </Label>
+          </GridColumn>
+          <GridColumn
+            textAlign="left"
+            width={12}
+          >
+            <span
+              style={
+                Object {
+                  "fontWeight": "bold",
+                }
+              }
+            >
+              Water
+               [
+              200
+              ]
+            </span>
+          </GridColumn>
+          <GridColumn
+            width={2}
+          >
+            <Icon
+              as="i"
+              color="green"
+              name="check"
+            />
+          </GridColumn>
+        </GridRow>
+        <Divider
+          style={
+            Object {
+              "margin": 0,
+            }
+          }
+        />
+      </Grid>
+      <Grid
+        key="1"
+      >
+        <GridRow
+          columns={3}
+        >
+          <GridColumn
+            textAlign="right"
+            width={2}
+          >
+            <Label
+              circular={true}
+              color="blue"
+              size="medium"
+            >
+              2
+            </Label>
+          </GridColumn>
+          <GridColumn
+            textAlign="left"
+            width={12}
+          >
+            <span
+              style={
+                Object {
+                  "fontWeight": "normal",
+                }
+              }
+            >
+              Tea
+               [
+              99
+              ]
+            </span>
+          </GridColumn>
+          <GridColumn
+            width={2}
+          />
+        </GridRow>
+        <Divider
+          style={
+            Object {
+              "margin": 0,
+            }
+          }
+        />
+      </Grid>
+      <Grid
+        key="2"
+      >
+        <GridRow
+          columns={3}
+        >
+          <GridColumn
+            textAlign="right"
+            width={2}
+          >
+            <Label
+              circular={true}
+              color="blue"
+              size="medium"
+            >
+              3
+            </Label>
+          </GridColumn>
+          <GridColumn
+            textAlign="left"
+            width={12}
+          >
+            <span
+              style={
+                Object {
+                  "fontWeight": "bold",
+                }
+              }
+            >
+              Coffee
+               [
+              50
+              ]
+            </span>
+          </GridColumn>
+          <GridColumn
+            width={2}
+          >
+            <Icon
+              as="i"
+              color="green"
+              name="check"
+            />
+          </GridColumn>
+        </GridRow>
+        <Divider
+          style={
+            Object {
+              "margin": 0,
+            }
+          }
+        />
+      </Grid>
+      <Grid
+        key="3"
+      >
+        <GridRow
+          columns={3}
+        >
+          <GridColumn
+            textAlign="right"
+            width={2}
+          >
+            <Label
+              circular={true}
+              color="blue"
+              size="medium"
+            >
+              4
+            </Label>
+          </GridColumn>
+          <GridColumn
+            textAlign="left"
+            width={12}
+          >
+            <span
+              style={
+                Object {
+                  "fontWeight": "bold",
+                }
+              }
+            >
+              Beer
+               [
+              37
+              ]
+            </span>
+          </GridColumn>
+          <GridColumn
+            width={2}
+          >
+            <Icon
+              as="i"
+              color="green"
+              name="check"
+            />
+          </GridColumn>
+        </GridRow>
+      </Grid>
     </GridColumn>
   </GridRow>
 </Grid>

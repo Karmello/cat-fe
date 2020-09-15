@@ -168,8 +168,5 @@ exports[`HomePage component should shallow render 1`] = `
     info={true}
     size="tiny"
   />
-  <Divider
-    hidden={true}
-  />
 </Fragment>
 `;

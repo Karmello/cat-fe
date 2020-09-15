@@ -5,7 +5,7 @@ exports[`ColumnChart component should shallow render 1`] = `
   <Header
     as="h4"
     content="100 in total"
-    floated="right"
+    floated="left"
   />
   <VictoryChart
     containerComponent={
@@ -2598,10 +2598,10 @@ exports[`ColumnChart component should shallow render 1`] = `
       categories={
         Object {
           "x": Array [
-            "A",
-            "B",
-            "C",
-            "D",
+            "1",
+            "2",
+            "3",
+            "4",
           ],
           "y": Array [
             "37",
@@ -2623,22 +2623,22 @@ exports[`ColumnChart component should shallow render 1`] = `
         Array [
           Object {
             "label": "200%",
-            "x": "A",
+            "x": "1",
             "y": "200",
           },
           Object {
             "label": "99%",
-            "x": "B",
+            "x": "2",
             "y": "99",
           },
           Object {
             "label": "50%",
-            "x": "C",
+            "x": "3",
             "y": "50",
           },
           Object {
             "label": "37%",
-            "x": "D",
+            "x": "4",
             "y": "37",
           },
         ]
