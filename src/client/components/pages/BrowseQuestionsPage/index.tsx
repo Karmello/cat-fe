@@ -5,9 +5,11 @@ import { Header, Icon, Divider, Pagination, Message, Statistic, Button } from 's
 
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { TStore, TRemoteData, BROWSE_PAGE_CONFIG } from 'utils/index'
-import { BrowseQuestionsForm, QuestionList } from 'client/components/index'
+import { BrowseQuestionsForm } from 'client/components/index'
 import { getLocalItem, formatNumber } from 'client/helpers/index'
 import dict from 'client/components/dictionary'
+
+import QuestionList from './QuestionList'
 
 type TProps = {
   dispatch: Dispatch
@@ -19,7 +21,9 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
   const browsePageConfig = JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG))
   const totalPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
 
-  const [activePage, setActivePage] = useState<number>(browsePageConfig.activePage || 1)
+  const [activePage, setActivePage] = useState<number>(
+    (browsePageConfig && browsePageConfig.activePage) || 1
+  )
 
   return (
     <>

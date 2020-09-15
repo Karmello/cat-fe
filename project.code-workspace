@@ -21,6 +21,10 @@
       "path": "src\\client"
     },
     {
+      "name": "mocks",
+      "path": "src\\mocks"
+    },
+    {
       "name": "utils",
       "path": "src\\utils"
     },
@@ -35,6 +39,10 @@
     {
       "name": "helpers",
       "path": "src\\client\\helpers"
+    },
+    {
+      "name": "validation",
+      "path": "src\\client\\validation"
     },
     {
       "name": "components",

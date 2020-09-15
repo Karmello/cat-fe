@@ -1,0 +1,21 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`UpdatePasswordForm component should shallow render 1`] = `
+<Component
+  apiErrors={null}
+  initialErrors={
+    Object {
+      "currentPassword": "",
+      "newPassword": "",
+    }
+  }
+  initialValues={
+    Object {
+      "currentPassword": "",
+      "newPassword": "",
+    }
+  }
+  onSubmit={[Function]}
+  setApiErrors={[Function]}
+/>
+`;

@@ -1,0 +1,34 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`UploadAvatarForm component should shallow render 1`] = `
+<Component
+  cropper={
+    Object {
+      "aspect": 1,
+      "crop": Object {
+        "x": 0,
+        "y": 0,
+      },
+      "cropSize": Object {
+        "height": 350,
+        "width": 350,
+        "x": 0,
+        "y": 0,
+      },
+      "image": "",
+      "maxZoom": 6,
+      "minZoom": 1,
+      "rotation": 0,
+      "showGrid": false,
+      "zoom": 1,
+      "zoomWithScroll": false,
+    }
+  }
+  isLoading={false}
+  onBrowseClick={[Function]}
+  onChoose={[Function]}
+  onUploadClick={[Function]}
+  setCroppedAreaPixels={[Function]}
+  setCropper={[Function]}
+/>
+`;

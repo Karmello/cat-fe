@@ -4,9 +4,9 @@ import { Form, Button, Header, Modal, Icon, Checkbox, Dropdown, Grid } from 'sem
 
 import { IQuestion } from 'shared/utils/index'
 import { TAnswerQuestionFormValues } from 'utils/index'
-import { QuestionStats } from 'client/components/index'
 import dict from 'client/components/dictionary'
 
+import QuestionStats from './QuestionStats'
 import initialValues from './initialValues'
 
 type TProps = {

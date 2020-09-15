@@ -1,3 +1,5 @@
+/* istanbul ignore file */
+
 import { USER_MIN_AGE, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
 import { AVATAR_SIZE } from 'utils/index'
 import { humanizeDateTime } from 'client/helpers'
