@@ -41,7 +41,9 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
                 <Grid.Column width={13} verticalAlign="middle">
                   <div style={{ cursor: 'pointer' }} onClick={() => onItemClick(i, item._id)}>
                     <Header as="h4">
-                      <p style={{ marginBottom: '8px' }}>{item.text}</p>
+                      <p style={{ marginBottom: '8px' }}>
+                        #{i + 1} | {item.text}
+                      </p>
                       <Header.Subheader>
                         {dict.get.creationDateInfo(item.timestamp)}
                       </Header.Subheader>

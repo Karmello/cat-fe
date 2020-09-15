@@ -10,6 +10,7 @@ import dict from 'client/components/dictionary'
 import initialValues from './initialValues'
 
 type TProps = {
+  no: number
   currentQuestionId: string
   inputData: IQuestion
   onSubmit: (values: TAnswerQuestionFormValues) => any
@@ -21,6 +22,7 @@ type TProps = {
 }
 
 const AnswerQuestionForm = ({
+  no,
   currentQuestionId,
   inputData,
   onSubmit,
@@ -45,93 +47,89 @@ const AnswerQuestionForm = ({
       <Header as="h3">{text}</Header>
       <Formik initialValues={initialValues} onSubmit={onSubmit}>
         {({ values, handleSubmit, dirty, isValid, isSubmitting, setFieldValue }) => (
-          <>
-            <Modal
-              open={Boolean(currentQuestionId)}
-              onClose={closeAppModal}
-              size={!didVote ? 'small' : 'large'}
-            >
-              <Modal.Header>
-                <Grid>
-                  <Grid.Row columns={deletable ? 2 : 1}>
-                    <Grid.Column verticalAlign="middle" width={deletable ? 12 : 16}>
-                      <Header as="h3" content={text} />
+          <Modal
+            open={Boolean(currentQuestionId)}
+            onClose={closeAppModal}
+            size={!didVote ? 'small' : 'large'}
+          >
+            <Modal.Header>
+              <Grid>
+                <Grid.Row columns={deletable ? 2 : 1}>
+                  <Grid.Column verticalAlign="middle" width={deletable ? 12 : 16}>
+                    <Header as="h3" content={no ? `#${no} | ${text}` : text} />
+                  </Grid.Column>
+                  {deletable && (
+                    <Grid.Column verticalAlign="middle" width="4">
+                      <Button.Group floated="right" size="tiny">
+                        <div style={{ height: '26px' }}>
+                          <Dropdown button icon={false} text="..." direction="left">
+                            <Dropdown.Menu>
+                              <Dropdown.Item onClick={() => setShowDeleteModal(true)}>
+                                <b style={{ color: 'red' }}>{dict.delete}</b>
+                              </Dropdown.Item>
+                            </Dropdown.Menu>
+                          </Dropdown>
+                        </div>
+                      </Button.Group>
                     </Grid.Column>
-                    {deletable && (
-                      <Grid.Column verticalAlign="middle" width="4">
-                        <Button.Group floated="right" size="tiny">
-                          <div style={{ height: '26px' }}>
-                            <Dropdown button icon={false} text="..." direction="left">
-                              <Dropdown.Menu>
-                                <Dropdown.Item onClick={() => setShowDeleteModal(true)}>
-                                  <b style={{ color: 'red' }}>{dict.delete}</b>
-                                </Dropdown.Item>
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </div>
-                        </Button.Group>
-                      </Grid.Column>
-                    )}
-                  </Grid.Row>
-                </Grid>
-              </Modal.Header>
-              <Modal.Content>
-                {!didVote ? (
-                  <Form loading={isSubmitting}>
-                    {answers.map((answer, i) => {
-                      const name = multipleChoice ? `answers[${i}].selected` : 'answer'
-                      return (
-                        <Form.Field
-                          key={i}
-                          control={Checkbox}
-                          name={name}
-                          label={answer.text}
-                          value={String(i)}
-                          checked={
-                            multipleChoice
-                              ? values.answers[i].selected
-                              : values.answer === String(i)
-                          }
-                          onChange={(e, { value }) => {
-                            if (multipleChoice) {
-                              const numOfSelected = values.answers.filter(item => item.selected)
-                                .length
-                              setFieldValue(
-                                name,
-                                numOfSelected < maxSelectable ? !values.answers[i].selected : false
-                              )
-                            } else {
-                              setFieldValue(name, value)
-                            }
-                          }}
-                          radio={!multipleChoice}
-                          disabled={isSubmitting}
-                        />
-                      )
-                    })}
-                  </Form>
-                ) : (
-                  <QuestionStats inputData={inputData} />
-                )}
-              </Modal.Content>
-              <Modal.Actions>
-                <Button.Group>
-                  <Button content={dict.close} onClick={closeAppModal} />
-                  {!didVote && (
-                    <Button
-                      content={dict.answerTheQuestion}
-                      labelPosition="right"
-                      icon="checkmark"
-                      positive
-                      disabled={!dirty || !isValid || isSubmitting}
-                      type="submit"
-                      onClick={() => handleSubmit()}
-                    />
                   )}
-                </Button.Group>
-              </Modal.Actions>
-            </Modal>
-          </>
+                </Grid.Row>
+              </Grid>
+            </Modal.Header>
+            <Modal.Content>
+              {!didVote ? (
+                <Form loading={isSubmitting}>
+                  {answers.map((answer, i) => {
+                    const name = multipleChoice ? `answers[${i}].selected` : 'answer'
+                    return (
+                      <Form.Field
+                        key={i}
+                        control={Checkbox}
+                        name={name}
+                        label={answer.text}
+                        value={String(i)}
+                        checked={
+                          multipleChoice ? values.answers[i].selected : values.answer === String(i)
+                        }
+                        onChange={(e, { value }) => {
+                          if (multipleChoice) {
+                            const numOfSelected = values.answers.filter(item => item.selected)
+                              .length
+                            setFieldValue(
+                              name,
+                              numOfSelected < maxSelectable ? !values.answers[i].selected : false
+                            )
+                          } else {
+                            setFieldValue(name, value)
+                          }
+                        }}
+                        radio={!multipleChoice}
+                        disabled={isSubmitting}
+                      />
+                    )
+                  })}
+                </Form>
+              ) : (
+                <QuestionStats inputData={inputData} />
+              )}
+            </Modal.Content>
+            <Modal.Actions>
+              <Button.Group>
+                <Button content={dict.close} onClick={closeAppModal} />
+                {!didVote && (
+                  <Button
+                    content={dict.answerTheQuestion}
+                    labelPosition="right"
+                    icon="checkmark"
+                    positive
+                    disabled={!dirty || !isValid || isSubmitting}
+                    type="submit"
+                    onClick={() => handleSubmit()}
+                  />
+                )}
+              </Button.Group>
+            </Modal.Actions>
+          </Modal>
         )}
       </Formik>
       <Modal size="tiny" open={showDeleteModal} onClose={() => setShowDeleteModal(false)}>

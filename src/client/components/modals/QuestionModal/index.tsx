@@ -45,17 +45,23 @@ const QuestionModal = ({ currentQuestionId, remoteData }: TProps) => {
   }
 
   let inputData: IQuestion
+  let no
 
   if (freshQuestion && freshQuestion._id === currentQuestionId) {
     inputData = freshQuestion
   } else if (questions.data.length > 0) {
-    inputData = questions.data.find(item => item._id === currentQuestionId)
+    inputData = questions.data.find((item, i) => {
+      const result = item._id === currentQuestionId
+      if (result) no = i + 1
+      return result
+    })
   }
 
   if (!inputData) return null
 
   return (
     <View
+      no={no}
       currentQuestionId={currentQuestionId}
       inputData={inputData}
       onSubmit={onSubmit}

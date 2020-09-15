@@ -19,22 +19,24 @@ const QuestionStats = ({ inputData }: TProps) => (
       </Grid.Column>
       <Grid.Column width={7} verticalAlign="middle" textAlign="left">
         {inputData.answers.map((item, i) => (
-          <>
-            <Label circular color="blue" size="medium">
-              {i + 1}
-            </Label>
-            <span
-              style={{ marginLeft: '8px', fontWeight: item.votesInfo.didVote ? 'bold' : 'normal' }}
-            >
-              {item.text} [{item.votesInfo.length}]
-            </span>
-            {item.votesInfo.didVote && (
-              <span style={{ marginLeft: '8px' }}>
-                <Icon name="check" color="green" />
-              </span>
-            )}
-            {i < inputData.answers.length - 1 && <Divider />}
-          </>
+          <Grid>
+            <Grid.Row columns={3}>
+              <Grid.Column width={2} textAlign="right">
+                <Label circular color="blue" size="medium">
+                  {i + 1}
+                </Label>
+              </Grid.Column>
+              <Grid.Column width={12} textAlign="left">
+                <span style={{ fontWeight: item.votesInfo.didVote ? 'bold' : 'normal' }}>
+                  {item.text} [{item.votesInfo.length}]
+                </span>
+              </Grid.Column>
+              <Grid.Column width={2}>
+                {item.votesInfo.didVote && <Icon name="check" color="green" />}
+              </Grid.Column>
+            </Grid.Row>
+            {i < inputData.answers.length - 1 && <Divider style={{ margin: 0 }} />}
+          </Grid>
         ))}
       </Grid.Column>
     </Grid.Row>
