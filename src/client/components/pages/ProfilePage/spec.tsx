@@ -2,7 +2,6 @@ import React from 'react'
 import { shallow } from 'enzyme'
 
 import ProfilePage from './index'
-import { dbUserMock } from 'mocks/index'
 
 jest.mock('react-redux', () => ({
   ...jest.requireActual('react-redux'),

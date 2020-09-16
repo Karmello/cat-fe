@@ -1,5 +1,5 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { render } from 'enzyme'
 
 import AuthPage from './index'
 
@@ -16,8 +16,8 @@ jest.mock('react-redux', () => ({
 }))
 
 describe('AuthPage component', () => {
-  it('should shallow render', () => {
-    const wrapper = shallow(<AuthPage.WrappedComponent />)
+  it('should render', () => {
+    const wrapper = render(<AuthPage.WrappedComponent />)
     expect(wrapper).toMatchSnapshot()
   })
 })

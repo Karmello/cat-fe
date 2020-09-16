@@ -1,10 +1,212 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`BrowseQuestionsForm component should shallow render 1`] = `
-<Component
-  initialValues={true}
-  onSubmit={[Function]}
-  remoteData={Object {}}
-  setActivePage={[MockFunction]}
-/>
+exports[`BrowseQuestionsForm component should render 1`] = `
+Array [
+  <div
+    class="ui indeterminate text loader"
+  >
+    Searching ...
+  </div>,
+  <form
+    class="ui form"
+  >
+    <div
+      class="inline fields"
+    >
+      <label>
+        Show
+      </label>
+      <div
+        class="disabled field"
+      >
+        <div
+          class="ui disabled radio checkbox"
+        >
+          <input
+            class="hidden"
+            disabled=""
+            name="filter"
+            readonly=""
+            tabindex="-1"
+            type="radio"
+            value="ALL"
+          />
+          <label>
+            All
+          </label>
+        </div>
+      </div>
+      <div
+        class="disabled field"
+      >
+        <div
+          class="ui disabled radio checkbox"
+        >
+          <input
+            class="hidden"
+            disabled=""
+            name="filter"
+            readonly=""
+            tabindex="-1"
+            type="radio"
+            value="CREATED_BY_YOU"
+          />
+          <label>
+            Created by you
+          </label>
+        </div>
+      </div>
+      <div
+        class="disabled field"
+      >
+        <div
+          class="ui disabled radio checkbox"
+        >
+          <input
+            class="hidden"
+            disabled=""
+            name="filter"
+            readonly=""
+            tabindex="-1"
+            type="radio"
+            value="EDITED_BY_YOU"
+          />
+          <label>
+            Answered by you
+          </label>
+        </div>
+      </div>
+    </div>
+    <div
+      class="ui section divider"
+    />
+    <div
+      class="inline fields"
+    >
+      <label>
+        Sort by
+      </label>
+      <div
+        class="field"
+      >
+        <div
+          class="ui radio checkbox"
+        >
+          <input
+            class="hidden"
+            name="sortBy"
+            readonly=""
+            tabindex="0"
+            type="radio"
+            value="timestamp"
+          />
+          <label>
+            Date created
+          </label>
+        </div>
+      </div>
+      <div
+        class="field"
+      >
+        <div
+          class="ui radio checkbox"
+        >
+          <input
+            class="hidden"
+            name="sortBy"
+            readonly=""
+            tabindex="0"
+            type="radio"
+            value="answeredTimes"
+          />
+          <label>
+            Most popular
+          </label>
+        </div>
+      </div>
+    </div>
+    <div
+      class="ui section divider"
+    />
+    <div
+      class="field"
+    >
+      <label>
+        Keywords
+      </label>
+      <div
+        class="ui input"
+      >
+        <input
+          autocomplete="new-password"
+          name="keywords"
+          type="text"
+        />
+      </div>
+    </div>
+    <div
+      class="inline fields"
+    >
+      <label>
+        Must include
+      </label>
+      <div
+        class="disabled field"
+      >
+        <div
+          class="ui disabled radio checkbox"
+        >
+          <input
+            class="hidden"
+            disabled=""
+            name="keywordsMode"
+            readonly=""
+            tabindex="-1"
+            type="radio"
+            value="ALL"
+          />
+          <label>
+            All
+          </label>
+        </div>
+      </div>
+      <div
+        class="disabled field"
+      >
+        <div
+          class="ui disabled radio checkbox"
+        >
+          <input
+            class="hidden"
+            disabled=""
+            name="keywordsMode"
+            readonly=""
+            tabindex="-1"
+            type="radio"
+            value="ANY"
+          />
+          <label>
+            Any
+          </label>
+        </div>
+      </div>
+    </div>
+    <div
+      style="height:50px"
+    >
+      <button
+        class="ui button"
+        id="hiddenSearchQuestionsButton"
+        style="display:none"
+        type="submit"
+      />
+      <button
+        class="ui blue right floated button"
+        type="submit"
+      >
+        Search
+      </button>
+    </div>
+  </form>,
+]
 `;

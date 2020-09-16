@@ -1,12 +1,12 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { render } from 'enzyme'
 
 import SaveUserForm from './index'
 
 describe('SaveUserForm component', () => {
   //
-  it('should shallow render', () => {
-    const wrapper = shallow(<SaveUserForm />)
+  it('should render', () => {
+    const wrapper = render(<SaveUserForm />)
     expect(wrapper).toMatchSnapshot()
   })
 })

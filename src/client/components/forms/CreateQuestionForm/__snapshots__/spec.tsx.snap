@@ -1,15 +1,215 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`CreateQuestionForm should shallow render 1`] = `
-<CreateQuestionForm
-  currentNumOfAnswers={2}
-  currentPreviewAnswers={Array []}
-  currentViewNum={1}
-  onAddAnswer={[Function]}
-  onGoBack={[Function]}
-  onPreview={[Function]}
-  onRemoveAnswer={[Function]}
-  onSubmit={[Function]}
-  setCurrentPreviewAnswers={[Function]}
-/>
+exports[`CreateQuestionForm should render 1`] = `
+Array [
+  <div
+    class="ui indeterminate text loader"
+  >
+    Submitting ...
+  </div>,
+  <form
+    class="ui form"
+  >
+    <div
+      class="ui info message"
+    >
+      <div
+        class="content"
+      >
+        <p>
+          You can add up to 8 answers.
+        </p>
+      </div>
+    </div>
+    <div
+      class="ui hidden divider"
+    />
+    <div
+      class="ui stackable grid"
+    >
+      <div
+        class="two column row"
+      >
+        <div
+          class="five wide column"
+        >
+          <div
+            class="field"
+          >
+            <div
+              class="ui toggle checkbox"
+            >
+              <input
+                class="hidden"
+                name="options.multipleChoice"
+                readonly=""
+                tabindex="0"
+                type="checkbox"
+              />
+              <label>
+                Multiple choice mode
+              </label>
+            </div>
+          </div>
+        </div>
+        <div
+          class="five wide column"
+        >
+          <div
+            class="disabled field"
+          >
+            <label>
+              Max selectable answers
+            </label>
+            <div
+              aria-disabled="true"
+              aria-expanded="false"
+              class="ui disabled dropdown"
+              name="options.maxSelectable"
+              role="listbox"
+              tabindex="-1"
+            >
+              <div
+                aria-atomic="true"
+                aria-live="polite"
+                class="divider text"
+                role="alert"
+              >
+                1
+              </div>
+              <i
+                aria-hidden="true"
+                class="dropdown icon"
+              />
+              <div
+                class="menu transition"
+              >
+                <div
+                  aria-checked="false"
+                  aria-selected="true"
+                  class="selected item"
+                  role="option"
+                  style="pointer-events:all"
+                >
+                  <div
+                    class="ui label"
+                  >
+                    2
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="row"
+      >
+        <div
+          class="column"
+        >
+          <div
+            class="field"
+          >
+            <label>
+              Your question
+            </label>
+            <div
+              class="ui input"
+            >
+              <input
+                autocomplete="new-password"
+                name="text"
+                type="text"
+                value=""
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="one column row"
+      >
+        <div
+          class="column"
+        >
+          <button
+            class="ui tiny right floated button"
+          >
+            +
+          </button>
+          <button
+            class="ui tiny right floated button"
+          >
+            -
+          </button>
+        </div>
+      </div>
+      <div
+        class="row"
+      >
+        <div
+          class="eight wide column"
+        >
+          <div
+            class="field"
+          >
+            <label>
+              Answer 1
+            </label>
+            <div
+              class="ui input"
+            >
+              <input
+                autocomplete="new-password"
+                name="answers[0].text"
+                type="text"
+                value=""
+              />
+            </div>
+          </div>
+          <div
+            class="field"
+          >
+            <label>
+              Answer 2
+            </label>
+            <div
+              class="ui input"
+            >
+              <input
+                autocomplete="new-password"
+                name="answers[1].text"
+                type="text"
+                value=""
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="row"
+      >
+        <div
+          class="column"
+        >
+          <div
+            class="ui divider"
+          />
+          <div
+            class="ui blue right floated buttons"
+          >
+            <button
+              class="ui disabled button"
+              disabled=""
+              tabindex="-1"
+            >
+              Preview
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>,
+]
 `;

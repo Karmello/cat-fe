@@ -1,5 +1,5 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { render } from 'enzyme'
 
 import { dbUserMock } from 'mocks/index'
 import CreateQuestionForm from './index'
@@ -15,8 +15,8 @@ describe('CreateQuestionForm', () => {
     userData: dbUserMock,
   }
 
-  it('should shallow render', () => {
-    const wrapper = shallow(<CreateQuestionForm {...props} />)
+  it('should render', () => {
+    const wrapper = render(<CreateQuestionForm {...props} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

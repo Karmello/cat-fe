@@ -1,34 +1,140 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`UploadAvatarForm component should shallow render 1`] = `
-<Component
-  cropper={
-    Object {
-      "aspect": 1,
-      "crop": Object {
-        "x": 0,
-        "y": 0,
-      },
-      "cropSize": Object {
-        "height": 350,
-        "width": 350,
-        "x": 0,
-        "y": 0,
-      },
-      "image": "",
-      "maxZoom": 6,
-      "minZoom": 1,
-      "rotation": 0,
-      "showGrid": false,
-      "zoom": 1,
-      "zoomWithScroll": false,
-    }
-  }
-  isLoading={false}
-  onBrowseClick={[Function]}
-  onChoose={[Function]}
-  onUploadClick={[Function]}
-  setCroppedAreaPixels={[Function]}
-  setCropper={[Function]}
-/>
+exports[`UploadAvatarForm component should render 1`] = `
+Array [
+  <input
+    accept=".png,.jpg,.jpeg"
+    id="imageInput"
+    style="display:none"
+    type="file"
+  />,
+  <div
+    class="ui centered stackable grid"
+  >
+    <div
+      class="top aligned row"
+    >
+      <div
+        class="four wide column"
+      >
+        <div
+          class="ui info message"
+        >
+          <div
+            class="content"
+          >
+            <p>
+              Your avatar size will be 350 x 350 pixels.
+            </p>
+          </div>
+        </div>
+        <div
+          class="ui hidden divider"
+        />
+        <div
+          class="ui centered stackable grid"
+        >
+          <div
+            class="top aligned row"
+          >
+            <div
+              class="column"
+            >
+              <h5
+                class="ui header"
+              >
+                Zoom
+              </h5>
+              <div
+                class="rs-slider rs-slider-disabled"
+                role="presentation"
+              >
+                <div
+                  class="rs-slider-bar"
+                />
+                <div
+                  class="rs-slider-handle"
+                  role="presentation"
+                  style="left:0%"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="top aligned row"
+          >
+            <div
+              class="column"
+            >
+              <h5
+                class="ui header"
+              >
+                Rotation
+              </h5>
+              <div
+                class="rs-slider rs-slider-disabled"
+                role="presentation"
+              >
+                <div
+                  class="rs-slider-bar"
+                />
+                <div
+                  class="rs-slider-handle"
+                  role="presentation"
+                  style="left:0%"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="top aligned row"
+          >
+            <div
+              class="column"
+            >
+              <button
+                class="ui disabled right floated button"
+                disabled=""
+                tabindex="-1"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="ten wide column"
+      >
+        <div
+          class="ui basic segment"
+        >
+          <div
+            style="min-height:350px;visibility:visible"
+          />
+        </div>
+      </div>
+    </div>
+    <div
+      class="top aligned row"
+    >
+      <div
+        class="column"
+      >
+        <button
+          class="ui blue disabled right floated button"
+          disabled=""
+          tabindex="-1"
+        >
+          Upload
+        </button>
+        <button
+          class="ui blue basic right floated button"
+        >
+          Browse
+        </button>
+      </div>
+    </div>
+  </div>,
+]
 `;

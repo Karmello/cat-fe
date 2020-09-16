@@ -1,5 +1,5 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { render } from 'enzyme'
 
 import { dbUserMock } from 'mocks/index'
 import AppBar from './index'
@@ -18,8 +18,8 @@ jest.mock('react-redux', () => ({
 
 describe('AppBar component', () => {
   //
-  it('should shallow render', () => {
-    const wrapper = shallow(<AppBar.WrappedComponent user={dbUserMock} />)
+  it('should render', () => {
+    const wrapper = render(<AppBar.WrappedComponent user={dbUserMock} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

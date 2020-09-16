@@ -1,12 +1,12 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { render } from 'enzyme'
 
 import BrowseQuestionsForm from './index'
 
 describe('BrowseQuestionsForm component', () => {
   //
-  it('should shallow render', () => {
-    const wrapper = shallow(
+  it('should render', () => {
+    const wrapper = render(
       <BrowseQuestionsForm
         dispatch={jest.fn()}
         remoteData={{}}

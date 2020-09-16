@@ -1,19 +1,68 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`AppBar component should shallow render 1`] = `
-<Component
-  handleLogout={[Function]}
-  navigateTo={[Function]}
-  user={
-    Object {
-      "_id": "123412341234123412341234",
-      "country": "PL",
-      "dateOfBirth": "1984-09-24",
-      "email": "nogakamil@gmail.com",
-      "password": "thisismysuperstrongpassword",
-      "timestamp": 1566462725620,
-      "username": "Karmello",
-    }
-  }
-/>
+exports[`AppBar component should render 1`] = `
+<div
+  class="ui menu"
+>
+  <div
+    class="ui container"
+  >
+    <h3
+      class="header link item"
+    >
+      Ask The World
+    </h3>
+    <a
+      class="item"
+    >
+      Browse
+    </a>
+    <a
+      class="item"
+    >
+      Create
+    </a>
+    <div
+      aria-expanded="false"
+      class="ui item dropdown"
+      role="listbox"
+      tabindex="0"
+    >
+      <div
+        aria-atomic="true"
+        aria-live="polite"
+        class="divider text"
+        role="alert"
+      >
+        Karmello
+      </div>
+      <i
+        aria-hidden="true"
+        class="dropdown icon"
+      />
+      <div
+        class="menu transition"
+      >
+        <div
+          class="item"
+          role="option"
+        >
+          Profile
+        </div>
+        <div
+          class="item"
+          role="option"
+        >
+          Settings
+        </div>
+        <div
+          class="item"
+          role="option"
+        >
+          Logout
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 `;

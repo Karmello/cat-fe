@@ -1,5 +1,5 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { render } from 'enzyme'
 
 import { dbQuestionMock } from 'mocks/index'
 import QuestionModal from './index'
@@ -26,8 +26,8 @@ describe('QuestionModal component', () => {
     },
   }
 
-  it('should shallow render', () => {
-    const wrapper = shallow(<QuestionModal currentQuestionId="1234" remoteData={remoteData} />)
+  it('should render', () => {
+    const wrapper = render(<QuestionModal currentQuestionId="1234" remoteData={remoteData} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

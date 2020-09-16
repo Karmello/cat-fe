@@ -1,12 +1,12 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { render } from 'enzyme'
 
 import AuthenticationForm from './index'
 
 describe('AuthenticationForm component', () => {
   //
-  it('should shallow render', () => {
-    const wrapper = shallow(<AuthenticationForm onAuthSuccess={() => null} />)
+  it('should render', () => {
+    const wrapper = render(<AuthenticationForm onAuthSuccess={() => null} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

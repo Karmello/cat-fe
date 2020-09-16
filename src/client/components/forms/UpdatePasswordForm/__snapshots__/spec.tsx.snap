@@ -1,21 +1,59 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`UpdatePasswordForm component should shallow render 1`] = `
-<Component
-  apiErrors={null}
-  initialErrors={
-    Object {
-      "currentPassword": "",
-      "newPassword": "",
-    }
-  }
-  initialValues={
-    Object {
-      "currentPassword": "",
-      "newPassword": "",
-    }
-  }
-  onSubmit={[Function]}
-  setApiErrors={[Function]}
-/>
+exports[`UpdatePasswordForm component should render 1`] = `
+Array [
+  <div
+    class="ui indeterminate text loader"
+  >
+    Submitting ...
+  </div>,
+  <form
+    class="ui form"
+  >
+    <div
+      class="field"
+    >
+      <label>
+        Current password
+      </label>
+      <div
+        class="ui input"
+      >
+        <input
+          autocomplete="off"
+          name="currentPassword"
+          placeholder="10 - 30"
+          type="password"
+          value=""
+        />
+      </div>
+    </div>
+    <div
+      class="field"
+    >
+      <label>
+        New password
+      </label>
+      <div
+        class="ui input"
+      >
+        <input
+          autocomplete="off"
+          name="newPassword"
+          placeholder="10 - 30"
+          type="password"
+          value=""
+        />
+      </div>
+    </div>
+    <button
+      class="ui blue disabled right floated button"
+      disabled=""
+      tabindex="-1"
+      type="submit"
+    >
+      Submit
+    </button>
+  </form>,
+]
 `;
