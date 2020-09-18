@@ -3,7 +3,7 @@ import { Formik } from 'formik'
 import { Form, Button, Header, Modal, Icon, Checkbox, Dropdown, Grid } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { TAnswerQuestionFormValues } from 'utils/index'
+import { TAnswerQuestionFormValues, Direction } from 'utils/index'
 import dict from 'client/components/dictionary'
 
 import QuestionStats from './QuestionStats'
@@ -19,6 +19,7 @@ type TProps = {
   deletable: boolean
   showDeleteModal: boolean
   setShowDeleteModal: (show: boolean) => void
+  onNavigate: (direction: Direction) => void
 }
 
 const AnswerQuestionForm = ({
@@ -31,6 +32,7 @@ const AnswerQuestionForm = ({
   deletable,
   showDeleteModal,
   setShowDeleteModal,
+  onNavigate,
 }: TProps) => {
   //
   const {
@@ -54,25 +56,16 @@ const AnswerQuestionForm = ({
           >
             <Modal.Header>
               <Grid>
-                <Grid.Row columns={deletable ? 2 : 1}>
-                  <Grid.Column verticalAlign="middle" width={deletable ? 12 : 16}>
+                <Grid.Row columns={2}>
+                  <Grid.Column verticalAlign="middle" width={12}>
                     <Header as="h3" content={no ? `#${no} | ${text}` : text} />
                   </Grid.Column>
-                  {deletable && (
-                    <Grid.Column verticalAlign="middle" width="4">
-                      <Button.Group floated="right" size="tiny">
-                        <div style={{ height: '26px' }}>
-                          <Dropdown button icon={false} text="..." direction="left">
-                            <Dropdown.Menu>
-                              <Dropdown.Item onClick={() => setShowDeleteModal(true)}>
-                                <b style={{ color: 'red' }}>{dict.delete}</b>
-                              </Dropdown.Item>
-                            </Dropdown.Menu>
-                          </Dropdown>
-                        </div>
-                      </Button.Group>
-                    </Grid.Column>
-                  )}
+                  <Grid.Column verticalAlign="middle" width={4}>
+                    <Button.Group floated="right" size="tiny">
+                      <Button icon="left chevron" onClick={() => onNavigate(Direction.Prev)} />
+                      <Button icon="right chevron" onClick={() => onNavigate(Direction.Next)} />
+                    </Button.Group>
+                  </Grid.Column>
                 </Grid.Row>
               </Grid>
             </Modal.Header>
@@ -114,6 +107,19 @@ const AnswerQuestionForm = ({
               )}
             </Modal.Content>
             <Modal.Actions>
+              {deletable && (
+                <Button.Group floated="left" size="tiny">
+                  <div style={{ height: '26px' }}>
+                    <Dropdown button icon={false} text="...">
+                      <Dropdown.Menu>
+                        <Dropdown.Item onClick={() => setShowDeleteModal(true)}>
+                          <b style={{ color: 'red' }}>{dict.delete}</b>
+                        </Dropdown.Item>
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
+                </Button.Group>
+              )}
               <Button.Group>
                 <Button content={dict.close} onClick={closeAppModal} />
                 {!didVote && (

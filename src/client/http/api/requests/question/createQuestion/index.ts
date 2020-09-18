@@ -4,7 +4,7 @@ import { ApiUrlPath } from 'shared/utils/index'
 import { TCreateQuestionFormValues } from 'utils/index'
 import { getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
-import { storeFreshQuestionData } from 'client/store/actions'
+import { storeNewQuestionData } from 'client/store/actions'
 import { api } from 'client/http/index'
 
 export default async (formValues: TCreateQuestionFormValues): Promise<any> => {
@@ -17,7 +17,7 @@ export default async (formValues: TCreateQuestionFormValues): Promise<any> => {
     getDelayReqPromise(),
   ])
 
-  dispatch(storeFreshQuestionData((res[0] as AxiosResponse).data))
+  dispatch(storeNewQuestionData((res[0] as AxiosResponse).data))
 
   return res[0]
 }

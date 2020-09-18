@@ -5,7 +5,7 @@ enum ActionName {
   HttpResponseError = 'HTTP_RESPONSE_ERROR',
   ResetQuestionsData = 'RESET_QUESTIONS_DATA',
   SetCurrentQuestionId = 'SET_CURRENT_QUESTION_ID',
-  StoreFreshQuestionData = 'STORE_FRESH_QUESTION_DATA',
+  StoreNewQuestionData = 'STORE_NEW_QUESTION_DATA',
   StoreProfileUser = 'STORE_PROFILE_USER',
   StoreQuestionsData = 'STORE_QUESTIONS_DATA',
   StoreStatsData = 'STORE_STATS_DATA',

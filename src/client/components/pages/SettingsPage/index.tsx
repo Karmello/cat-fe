@@ -79,6 +79,9 @@ const SettingsPage = ({ remoteData }) => {
   )
 }
 
-export default connect((store: TStore) => ({
-  remoteData: store.remoteData,
-}))(SettingsPage)
+export default connect(
+  /* istanbul ignore next */
+  (store: TStore) => ({
+    remoteData: store.remoteData,
+  })
+)(SettingsPage)

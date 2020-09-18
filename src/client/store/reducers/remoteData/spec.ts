@@ -17,10 +17,10 @@ describe('remoteData reducer', () => {
   //
   it('should properly update state', () => {
     expect(
-      reducer(initialState, { type: ActionName.StoreFreshQuestionData, payload: dbQuestionMock })
+      reducer(initialState, { type: ActionName.StoreNewQuestionData, payload: dbQuestionMock })
     ).toEqual({
       ...initialState,
-      freshQuestion: dbQuestionMock,
+      newQuestion: dbQuestionMock,
     })
   })
   //
@@ -38,7 +38,7 @@ describe('remoteData reducer', () => {
       reducer(
         {
           user: null,
-          freshQuestion: dbQuestionMock,
+          newQuestion: dbQuestionMock,
           questions: {
             count: 1,
             data: [dbQuestionMock],

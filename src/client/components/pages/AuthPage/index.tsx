@@ -4,7 +4,7 @@ import { useHistory } from 'react-router-dom'
 import { AxiosResponse } from 'axios'
 
 import { getPageByKey } from 'client/helpers/index'
-import { TStore, PageKey } from 'utils/index'
+import { PageKey } from 'utils/index'
 
 import View from './View'
 
@@ -19,4 +19,4 @@ const AuthPage: FunctionComponent = () => {
   return <View onAuthSuccess={handleReqSuccess} />
 }
 
-export default connect((store: TStore) => ({}))(AuthPage)
+export default connect()(AuthPage)

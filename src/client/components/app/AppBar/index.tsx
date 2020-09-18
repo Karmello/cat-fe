@@ -33,6 +33,9 @@ const AppBar = ({ user }) => {
   return <View navigateTo={navigateTo} handleLogout={handleLogout} user={user} />
 }
 
-export default connect((store: TStore) => ({
-  user: store.remoteData.user,
-}))(AppBar)
+export default connect(
+  /* istanbul ignore next */
+  (store: TStore) => ({
+    user: store.remoteData.user,
+  })
+)(AppBar)

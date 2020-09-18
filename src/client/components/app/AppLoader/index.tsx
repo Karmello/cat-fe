@@ -12,7 +12,10 @@ type TProps = {
 const AppLoader = ({ isLoading, currentQuestionId }: TProps) =>
   isLoading && !currentQuestionId ? <Loader indeterminate active={true} /> : null
 
-export default connect((store: TStore) => ({
-  isLoading: store.app.isLoading,
-  currentQuestionId: store.app.currentQuestionId,
-}))(AppLoader)
+export default connect(
+  /* istanbul ignore next */
+  (store: TStore) => ({
+    isLoading: store.app.isLoading,
+    currentQuestionId: store.app.currentQuestionId,
+  })
+)(AppLoader)

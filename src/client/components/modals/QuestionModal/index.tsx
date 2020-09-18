@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import { useDispatch } from 'react-redux'
 
-import { IQuestion } from 'shared/utils/index'
-import { TRemoteData, TAnswerQuestionFormValues } from 'utils/index'
+import { IQuestion, READ_QUESTIONS_MAX } from 'shared/utils/index'
+import { TRemoteData, TAnswerQuestionFormValues, Direction } from 'utils/index'
 import { updateQuestionRequest, deleteQuestionRequest } from 'client/http/index'
 
 import {
@@ -27,7 +27,7 @@ const QuestionModal = ({ currentQuestionId, remoteData }: TProps) => {
 
   const onClose = () => dispatch(setCurrentQuestionId(null))
 
-  const { user, freshQuestion, questions } = remoteData
+  const { user, newQuestion, questions } = remoteData
 
   const onSubmit = (values: TAnswerQuestionFormValues) => {
     if (!user) return dispatch(toggleNoAccessModal(true))
@@ -37,18 +37,30 @@ const QuestionModal = ({ currentQuestionId, remoteData }: TProps) => {
     })
   }
 
-  const onDelete = (id: string) => {
-    return deleteQuestionRequest(id).then(res => {
+  const onDelete = (id: string) =>
+    deleteQuestionRequest(id).then(res => {
       dispatch(setCurrentQuestionId(null))
       document.getElementById('hiddenSearchQuestionsButton').click()
     })
+
+  const onNavigate = (direction: Direction) => {
+    const currentIndex = remoteData.questions.data.findIndex(q => q._id === currentQuestionId)
+    const newIndex =
+      direction === Direction.Prev
+        ? currentIndex > 0
+          ? currentIndex - 1
+          : READ_QUESTIONS_MAX - 1
+        : currentIndex < READ_QUESTIONS_MAX - 1
+        ? currentIndex + 1
+        : 0
+    dispatch(setCurrentQuestionId(remoteData.questions.data[newIndex]._id))
   }
 
   let inputData: IQuestion
   let no
 
-  if (freshQuestion && freshQuestion._id === currentQuestionId) {
-    inputData = freshQuestion
+  if (newQuestion && newQuestion._id === currentQuestionId) {
+    inputData = newQuestion
   } else if (questions.data.length > 0) {
     inputData = questions.data.find((item, i) => {
       const result = item._id === currentQuestionId
@@ -70,6 +82,7 @@ const QuestionModal = ({ currentQuestionId, remoteData }: TProps) => {
       deletable={remoteData.user && remoteData.user._id === inputData.userId}
       showDeleteModal={showDeleteModal}
       setShowDeleteModal={setShowDeleteModal}
+      onNavigate={onNavigate}
     />
   )
 }

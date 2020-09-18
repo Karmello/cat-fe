@@ -78,6 +78,9 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
   )
 }
 
-export default connect((store: TStore) => ({
-  remoteData: store.remoteData,
-}))(BrowseQuestionsPage)
+export default connect(
+  /* istanbul ignore next */
+  (store: TStore) => ({
+    remoteData: store.remoteData,
+  })
+)(BrowseQuestionsPage)

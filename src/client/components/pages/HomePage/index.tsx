@@ -109,7 +109,10 @@ const HomePage = ({ user, stats }) => {
   )
 }
 
-export default connect((store: TStore) => ({
-  user: store.remoteData.user,
-  stats: store.remoteData.stats,
-}))(HomePage)
+export default connect(
+  /* istanbul ignore next */
+  (store: TStore) => ({
+    user: store.remoteData.user,
+    stats: store.remoteData.stats,
+  })
+)(HomePage)

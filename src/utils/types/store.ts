@@ -31,7 +31,7 @@ export type TApp = {
 export type TRemoteData = {
   user?: IUser
   profileUser?: IUser
-  freshQuestion?: IQuestion
+  newQuestion?: IQuestion
   questions: {
     count: number
     data: IQuestion[]
