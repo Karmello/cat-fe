@@ -1,11 +1,11 @@
 import { AxiosError } from 'axios'
 
-import { ApiUrlPath } from 'shared/utils/index'
+import { ApiUrlPath, Env } from 'shared/utils/index'
+import { PageKey, REQUEST_DELAY } from 'utils/index'
 import { getStore } from 'client/store'
 import { httpResponseError, toggleLoading, setCurrentQuestionId } from 'client/store/actions'
 import { getPageByKey } from 'client/helpers'
 import { getHistory } from 'client/render'
-import { PageKey, REQUEST_DELAY } from 'utils/index'
 
 type TErrJson = {
   config: {
@@ -40,7 +40,7 @@ export default (err: AxiosError) => {
         push(getPageByKey(PageKey.ErrorPage).path)
       }
 
-      reject(err)
+      if (process.env.NODE_ENV !== Env.Test) reject(err)
       //
     }, REQUEST_DELAY)
   })

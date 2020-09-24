@@ -52,6 +52,7 @@ exports[`QuestionModal component should shallow render 1`] = `
     }
   }
   onDelete={[Function]}
+  onNavigate={[Function]}
   onSubmit={[Function]}
   setShowDeleteModal={[Function]}
   showDeleteModal={false}

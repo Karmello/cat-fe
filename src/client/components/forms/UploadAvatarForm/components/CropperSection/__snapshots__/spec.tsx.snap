@@ -1,0 +1,31 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CropperSection component should shallow render 1`] = `
+<Cropper
+  aspect={1.3333333333333333}
+  classes={Object {}}
+  cropShape="rect"
+  image="abc"
+  maxZoom={3}
+  mediaProps={Object {}}
+  minZoom={1}
+  onCropChange={[Function]}
+  onCropComplete={[Function]}
+  restrictPosition={true}
+  rotation={0}
+  showGrid={true}
+  style={
+    Object {
+      "containerStyle": Object {
+        "height": "350px",
+        "margin": "0 auto",
+        "position": "relative",
+        "width": "350px",
+      },
+    }
+  }
+  zoom={1}
+  zoomSpeed={1}
+  zoomWithScroll={true}
+/>
+`;

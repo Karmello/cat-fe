@@ -3,6 +3,7 @@ import { getStore } from 'client/store'
 import { toggleLoading, httpRequestError } from 'client/store/actions'
 import { getPageByKey } from 'client/helpers'
 import { getHistory } from 'client/render'
+import { Env } from 'shared/utils/index'
 import { PageKey, REQUEST_DELAY } from 'utils/index'
 
 export default (err: AxiosError) => {
@@ -15,7 +16,7 @@ export default (err: AxiosError) => {
       dispatch(httpRequestError(err))
       dispatch(toggleLoading(false))
       push(getPageByKey(PageKey.ErrorPage).path)
-      reject(err)
+      if (process.env.NODE_ENV !== Env.Test) reject(err)
     }, REQUEST_DELAY)
   })
 }
