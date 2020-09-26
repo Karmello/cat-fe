@@ -1,212 +1,1095 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`BrowseQuestionsForm component should render 1`] = `
-Array [
-  <div
-    class="ui indeterminate text loader"
+exports[`BrowseQuestionsForm component should match snapshot 1`] = `
+<BrowseQuestionsForm
+  activePage={1}
+  dispatch={[MockFunction]}
+  initialValues={true}
+  remoteData={Object {}}
+  setActivePage={[MockFunction]}
+>
+  <Component
+    initialValues={true}
+    onSubmit={[Function]}
+    remoteData={Object {}}
+    setActivePage={[MockFunction]}
   >
-    Searching ...
-  </div>,
-  <form
-    class="ui form"
-  >
-    <div
-      class="inline fields"
+    <Formik
+      initialValues={true}
+      onSubmit={[Function]}
+      validateOnBlur={false}
+      validateOnChange={false}
     >
-      <label>
-        Show
-      </label>
-      <div
-        class="disabled field"
+      <Loader
+        active={false}
+        indeterminate={true}
       >
         <div
-          class="ui disabled radio checkbox"
+          className="ui indeterminate text loader"
         >
-          <input
-            class="hidden"
-            disabled=""
-            name="filter"
-            readonly=""
-            tabindex="-1"
-            type="radio"
-            value="ALL"
-          />
-          <label>
-            All
-          </label>
+          Searching ...
         </div>
-      </div>
-      <div
-        class="disabled field"
+      </Loader>
+      <Form
+        as="form"
+        onSubmit={[Function]}
       >
-        <div
-          class="ui disabled radio checkbox"
+        <form
+          className="ui form"
+          onSubmit={[Function]}
         >
-          <input
-            class="hidden"
-            disabled=""
-            name="filter"
-            readonly=""
-            tabindex="-1"
-            type="radio"
-            value="CREATED_BY_YOU"
-          />
-          <label>
-            Created by you
-          </label>
-        </div>
-      </div>
-      <div
-        class="disabled field"
-      >
-        <div
-          class="ui disabled radio checkbox"
-        >
-          <input
-            class="hidden"
-            disabled=""
-            name="filter"
-            readonly=""
-            tabindex="-1"
-            type="radio"
-            value="EDITED_BY_YOU"
-          />
-          <label>
-            Answered by you
-          </label>
-        </div>
-      </div>
-    </div>
-    <div
-      class="ui section divider"
-    />
-    <div
-      class="inline fields"
-    >
-      <label>
-        Sort by
-      </label>
-      <div
-        class="field"
-      >
-        <div
-          class="ui radio checkbox"
-        >
-          <input
-            class="hidden"
-            name="sortBy"
-            readonly=""
-            tabindex="0"
-            type="radio"
-            value="timestamp"
-          />
-          <label>
-            Date created
-          </label>
-        </div>
-      </div>
-      <div
-        class="field"
-      >
-        <div
-          class="ui radio checkbox"
-        >
-          <input
-            class="hidden"
-            name="sortBy"
-            readonly=""
-            tabindex="0"
-            type="radio"
-            value="answeredTimes"
-          />
-          <label>
-            Most popular
-          </label>
-        </div>
-      </div>
-    </div>
-    <div
-      class="ui section divider"
-    />
-    <div
-      class="field"
-    >
-      <label>
-        Keywords
-      </label>
-      <div
-        class="ui input"
-      >
-        <input
-          autocomplete="new-password"
-          name="keywords"
-          type="text"
-        />
-      </div>
-    </div>
-    <div
-      class="inline fields"
-    >
-      <label>
-        Must include
-      </label>
-      <div
-        class="disabled field"
-      >
-        <div
-          class="ui disabled radio checkbox"
-        >
-          <input
-            class="hidden"
-            disabled=""
-            name="keywordsMode"
-            readonly=""
-            tabindex="-1"
-            type="radio"
-            value="ALL"
-          />
-          <label>
-            All
-          </label>
-        </div>
-      </div>
-      <div
-        class="disabled field"
-      >
-        <div
-          class="ui disabled radio checkbox"
-        >
-          <input
-            class="hidden"
-            disabled=""
-            name="keywordsMode"
-            readonly=""
-            tabindex="-1"
-            type="radio"
-            value="ANY"
-          />
-          <label>
-            Any
-          </label>
-        </div>
-      </div>
-    </div>
-    <div
-      style="height:50px"
-    >
-      <button
-        class="ui button"
-        id="hiddenSearchQuestionsButton"
-        style="display:none"
-        type="submit"
-      />
-      <button
-        class="ui blue right floated button"
-        type="submit"
-      >
-        Search
-      </button>
-    </div>
-  </form>,
-]
+          <FormGroup
+            inline={true}
+          >
+            <div
+              className="inline fields"
+            >
+              <label>
+                Show
+              </label>
+              <FormRadio
+                as={[Function]}
+                checked={false}
+                control={[Function]}
+                disabled={true}
+                key="0"
+                label="All"
+                name="filter"
+                onChange={[Function]}
+                value="ALL"
+              >
+                <FormField
+                  checked={false}
+                  control={[Function]}
+                  disabled={true}
+                  label="All"
+                  name="filter"
+                  onChange={[Function]}
+                  value="ALL"
+                >
+                  <div
+                    className="disabled field"
+                  >
+                    <Radio
+                      aria-describedby={null}
+                      checked={false}
+                      disabled={true}
+                      label="All"
+                      name="filter"
+                      onChange={[Function]}
+                      type="radio"
+                      value="ALL"
+                    >
+                      <Checkbox
+                        aria-describedby={null}
+                        checked={false}
+                        disabled={true}
+                        label="All"
+                        name="filter"
+                        onChange={[Function]}
+                        radio={true}
+                        type="radio"
+                        value="ALL"
+                      >
+                        <div
+                          className="ui disabled radio checkbox"
+                          onChange={[Function]}
+                          onClick={[Function]}
+                          onMouseDown={[Function]}
+                          onMouseUp={[Function]}
+                        >
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <input
+                                  class="hidden"
+                                  disabled=""
+                                  name="filter"
+                                  readonly=""
+                                  tabindex="-1"
+                                  type="radio"
+                                  value="ALL"
+                                />,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    class="hidden"
+                                    disabled=""
+                                    name="filter"
+                                    readonly=""
+                                    tabindex="-1"
+                                    type="radio"
+                                    value="ALL"
+                                  />,
+                                }
+                              }
+                            >
+                              <input
+                                aria-describedby={null}
+                                checked={false}
+                                className="hidden"
+                                disabled={true}
+                                name="filter"
+                                readOnly={true}
+                                tabIndex={-1}
+                                type="radio"
+                                value="ALL"
+                              />
+                            </RefFindNode>
+                          </Ref>
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <label>
+                                  All
+                                </label>,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    All
+                                  </label>,
+                                }
+                              }
+                            >
+                              <label>
+                                All
+                              </label>
+                            </RefFindNode>
+                          </Ref>
+                        </div>
+                      </Checkbox>
+                    </Radio>
+                  </div>
+                </FormField>
+              </FormRadio>
+              <FormRadio
+                as={[Function]}
+                checked={false}
+                control={[Function]}
+                disabled={true}
+                key="1"
+                label="Created by you"
+                name="filter"
+                onChange={[Function]}
+                value="CREATED_BY_YOU"
+              >
+                <FormField
+                  checked={false}
+                  control={[Function]}
+                  disabled={true}
+                  label="Created by you"
+                  name="filter"
+                  onChange={[Function]}
+                  value="CREATED_BY_YOU"
+                >
+                  <div
+                    className="disabled field"
+                  >
+                    <Radio
+                      aria-describedby={null}
+                      checked={false}
+                      disabled={true}
+                      label="Created by you"
+                      name="filter"
+                      onChange={[Function]}
+                      type="radio"
+                      value="CREATED_BY_YOU"
+                    >
+                      <Checkbox
+                        aria-describedby={null}
+                        checked={false}
+                        disabled={true}
+                        label="Created by you"
+                        name="filter"
+                        onChange={[Function]}
+                        radio={true}
+                        type="radio"
+                        value="CREATED_BY_YOU"
+                      >
+                        <div
+                          className="ui disabled radio checkbox"
+                          onChange={[Function]}
+                          onClick={[Function]}
+                          onMouseDown={[Function]}
+                          onMouseUp={[Function]}
+                        >
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <input
+                                  class="hidden"
+                                  disabled=""
+                                  name="filter"
+                                  readonly=""
+                                  tabindex="-1"
+                                  type="radio"
+                                  value="CREATED_BY_YOU"
+                                />,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    class="hidden"
+                                    disabled=""
+                                    name="filter"
+                                    readonly=""
+                                    tabindex="-1"
+                                    type="radio"
+                                    value="CREATED_BY_YOU"
+                                  />,
+                                }
+                              }
+                            >
+                              <input
+                                aria-describedby={null}
+                                checked={false}
+                                className="hidden"
+                                disabled={true}
+                                name="filter"
+                                readOnly={true}
+                                tabIndex={-1}
+                                type="radio"
+                                value="CREATED_BY_YOU"
+                              />
+                            </RefFindNode>
+                          </Ref>
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <label>
+                                  Created by you
+                                </label>,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    Created by you
+                                  </label>,
+                                }
+                              }
+                            >
+                              <label>
+                                Created by you
+                              </label>
+                            </RefFindNode>
+                          </Ref>
+                        </div>
+                      </Checkbox>
+                    </Radio>
+                  </div>
+                </FormField>
+              </FormRadio>
+              <FormRadio
+                as={[Function]}
+                checked={false}
+                control={[Function]}
+                disabled={true}
+                key="2"
+                label="Answered by you"
+                name="filter"
+                onChange={[Function]}
+                value="EDITED_BY_YOU"
+              >
+                <FormField
+                  checked={false}
+                  control={[Function]}
+                  disabled={true}
+                  label="Answered by you"
+                  name="filter"
+                  onChange={[Function]}
+                  value="EDITED_BY_YOU"
+                >
+                  <div
+                    className="disabled field"
+                  >
+                    <Radio
+                      aria-describedby={null}
+                      checked={false}
+                      disabled={true}
+                      label="Answered by you"
+                      name="filter"
+                      onChange={[Function]}
+                      type="radio"
+                      value="EDITED_BY_YOU"
+                    >
+                      <Checkbox
+                        aria-describedby={null}
+                        checked={false}
+                        disabled={true}
+                        label="Answered by you"
+                        name="filter"
+                        onChange={[Function]}
+                        radio={true}
+                        type="radio"
+                        value="EDITED_BY_YOU"
+                      >
+                        <div
+                          className="ui disabled radio checkbox"
+                          onChange={[Function]}
+                          onClick={[Function]}
+                          onMouseDown={[Function]}
+                          onMouseUp={[Function]}
+                        >
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <input
+                                  class="hidden"
+                                  disabled=""
+                                  name="filter"
+                                  readonly=""
+                                  tabindex="-1"
+                                  type="radio"
+                                  value="EDITED_BY_YOU"
+                                />,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    class="hidden"
+                                    disabled=""
+                                    name="filter"
+                                    readonly=""
+                                    tabindex="-1"
+                                    type="radio"
+                                    value="EDITED_BY_YOU"
+                                  />,
+                                }
+                              }
+                            >
+                              <input
+                                aria-describedby={null}
+                                checked={false}
+                                className="hidden"
+                                disabled={true}
+                                name="filter"
+                                readOnly={true}
+                                tabIndex={-1}
+                                type="radio"
+                                value="EDITED_BY_YOU"
+                              />
+                            </RefFindNode>
+                          </Ref>
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <label>
+                                  Answered by you
+                                </label>,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    Answered by you
+                                  </label>,
+                                }
+                              }
+                            >
+                              <label>
+                                Answered by you
+                              </label>
+                            </RefFindNode>
+                          </Ref>
+                        </div>
+                      </Checkbox>
+                    </Radio>
+                  </div>
+                </FormField>
+              </FormRadio>
+            </div>
+          </FormGroup>
+          <Divider
+            section={true}
+          >
+            <div
+              className="ui section divider"
+            />
+          </Divider>
+          <FormGroup
+            inline={true}
+          >
+            <div
+              className="inline fields"
+            >
+              <label>
+                Sort by
+              </label>
+              <FormRadio
+                as={[Function]}
+                checked={false}
+                control={[Function]}
+                disabled={false}
+                key="0"
+                label="Date created"
+                name="sortBy"
+                onChange={[Function]}
+                value="timestamp"
+              >
+                <FormField
+                  checked={false}
+                  control={[Function]}
+                  disabled={false}
+                  label="Date created"
+                  name="sortBy"
+                  onChange={[Function]}
+                  value="timestamp"
+                >
+                  <div
+                    className="field"
+                  >
+                    <Radio
+                      aria-describedby={null}
+                      checked={false}
+                      disabled={false}
+                      label="Date created"
+                      name="sortBy"
+                      onChange={[Function]}
+                      type="radio"
+                      value="timestamp"
+                    >
+                      <Checkbox
+                        aria-describedby={null}
+                        checked={false}
+                        disabled={false}
+                        label="Date created"
+                        name="sortBy"
+                        onChange={[Function]}
+                        radio={true}
+                        type="radio"
+                        value="timestamp"
+                      >
+                        <div
+                          className="ui radio checkbox"
+                          onChange={[Function]}
+                          onClick={[Function]}
+                          onMouseDown={[Function]}
+                          onMouseUp={[Function]}
+                        >
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <input
+                                  class="hidden"
+                                  name="sortBy"
+                                  readonly=""
+                                  tabindex="0"
+                                  type="radio"
+                                  value="timestamp"
+                                />,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    class="hidden"
+                                    name="sortBy"
+                                    readonly=""
+                                    tabindex="0"
+                                    type="radio"
+                                    value="timestamp"
+                                  />,
+                                }
+                              }
+                            >
+                              <input
+                                aria-describedby={null}
+                                checked={false}
+                                className="hidden"
+                                disabled={false}
+                                name="sortBy"
+                                readOnly={true}
+                                tabIndex={0}
+                                type="radio"
+                                value="timestamp"
+                              />
+                            </RefFindNode>
+                          </Ref>
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <label>
+                                  Date created
+                                </label>,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    Date created
+                                  </label>,
+                                }
+                              }
+                            >
+                              <label>
+                                Date created
+                              </label>
+                            </RefFindNode>
+                          </Ref>
+                        </div>
+                      </Checkbox>
+                    </Radio>
+                  </div>
+                </FormField>
+              </FormRadio>
+              <FormRadio
+                as={[Function]}
+                checked={false}
+                control={[Function]}
+                disabled={false}
+                key="1"
+                label="Most popular"
+                name="sortBy"
+                onChange={[Function]}
+                value="answeredTimes"
+              >
+                <FormField
+                  checked={false}
+                  control={[Function]}
+                  disabled={false}
+                  label="Most popular"
+                  name="sortBy"
+                  onChange={[Function]}
+                  value="answeredTimes"
+                >
+                  <div
+                    className="field"
+                  >
+                    <Radio
+                      aria-describedby={null}
+                      checked={false}
+                      disabled={false}
+                      label="Most popular"
+                      name="sortBy"
+                      onChange={[Function]}
+                      type="radio"
+                      value="answeredTimes"
+                    >
+                      <Checkbox
+                        aria-describedby={null}
+                        checked={false}
+                        disabled={false}
+                        label="Most popular"
+                        name="sortBy"
+                        onChange={[Function]}
+                        radio={true}
+                        type="radio"
+                        value="answeredTimes"
+                      >
+                        <div
+                          className="ui radio checkbox"
+                          onChange={[Function]}
+                          onClick={[Function]}
+                          onMouseDown={[Function]}
+                          onMouseUp={[Function]}
+                        >
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <input
+                                  class="hidden"
+                                  name="sortBy"
+                                  readonly=""
+                                  tabindex="0"
+                                  type="radio"
+                                  value="answeredTimes"
+                                />,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    class="hidden"
+                                    name="sortBy"
+                                    readonly=""
+                                    tabindex="0"
+                                    type="radio"
+                                    value="answeredTimes"
+                                  />,
+                                }
+                              }
+                            >
+                              <input
+                                aria-describedby={null}
+                                checked={false}
+                                className="hidden"
+                                disabled={false}
+                                name="sortBy"
+                                readOnly={true}
+                                tabIndex={0}
+                                type="radio"
+                                value="answeredTimes"
+                              />
+                            </RefFindNode>
+                          </Ref>
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <label>
+                                  Most popular
+                                </label>,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    Most popular
+                                  </label>,
+                                }
+                              }
+                            >
+                              <label>
+                                Most popular
+                              </label>
+                            </RefFindNode>
+                          </Ref>
+                        </div>
+                      </Checkbox>
+                    </Radio>
+                  </div>
+                </FormField>
+              </FormRadio>
+            </div>
+          </FormGroup>
+          <Divider
+            section={true}
+          >
+            <div
+              className="ui section divider"
+            />
+          </Divider>
+          <FormInput
+            as={[Function]}
+            autoComplete="new-password"
+            control={[Function]}
+            disabled={false}
+            label="Keywords"
+            name="keywords"
+            onChange={[Function]}
+          >
+            <FormField
+              autoComplete="new-password"
+              control={[Function]}
+              disabled={false}
+              label="Keywords"
+              name="keywords"
+              onChange={[Function]}
+            >
+              <div
+                className="field"
+              >
+                <label>
+                  Keywords
+                </label>
+                <Input
+                  aria-describedby={null}
+                  autoComplete="new-password"
+                  disabled={false}
+                  name="keywords"
+                  onChange={[Function]}
+                  type="text"
+                >
+                  <div
+                    className="ui input"
+                  >
+                    <input
+                      aria-describedby={null}
+                      autoComplete="new-password"
+                      disabled={false}
+                      name="keywords"
+                      onChange={[Function]}
+                      type="text"
+                    />
+                  </div>
+                </Input>
+              </div>
+            </FormField>
+          </FormInput>
+          <FormGroup
+            inline={true}
+          >
+            <div
+              className="inline fields"
+            >
+              <label>
+                Must include
+              </label>
+              <FormRadio
+                as={[Function]}
+                checked={false}
+                control={[Function]}
+                disabled={true}
+                key="0"
+                label="All"
+                name="keywordsMode"
+                onChange={[Function]}
+                value="ALL"
+              >
+                <FormField
+                  checked={false}
+                  control={[Function]}
+                  disabled={true}
+                  label="All"
+                  name="keywordsMode"
+                  onChange={[Function]}
+                  value="ALL"
+                >
+                  <div
+                    className="disabled field"
+                  >
+                    <Radio
+                      aria-describedby={null}
+                      checked={false}
+                      disabled={true}
+                      label="All"
+                      name="keywordsMode"
+                      onChange={[Function]}
+                      type="radio"
+                      value="ALL"
+                    >
+                      <Checkbox
+                        aria-describedby={null}
+                        checked={false}
+                        disabled={true}
+                        label="All"
+                        name="keywordsMode"
+                        onChange={[Function]}
+                        radio={true}
+                        type="radio"
+                        value="ALL"
+                      >
+                        <div
+                          className="ui disabled radio checkbox"
+                          onChange={[Function]}
+                          onClick={[Function]}
+                          onMouseDown={[Function]}
+                          onMouseUp={[Function]}
+                        >
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <input
+                                  class="hidden"
+                                  disabled=""
+                                  name="keywordsMode"
+                                  readonly=""
+                                  tabindex="-1"
+                                  type="radio"
+                                  value="ALL"
+                                />,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    class="hidden"
+                                    disabled=""
+                                    name="keywordsMode"
+                                    readonly=""
+                                    tabindex="-1"
+                                    type="radio"
+                                    value="ALL"
+                                  />,
+                                }
+                              }
+                            >
+                              <input
+                                aria-describedby={null}
+                                checked={false}
+                                className="hidden"
+                                disabled={true}
+                                name="keywordsMode"
+                                readOnly={true}
+                                tabIndex={-1}
+                                type="radio"
+                                value="ALL"
+                              />
+                            </RefFindNode>
+                          </Ref>
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <label>
+                                  All
+                                </label>,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    All
+                                  </label>,
+                                }
+                              }
+                            >
+                              <label>
+                                All
+                              </label>
+                            </RefFindNode>
+                          </Ref>
+                        </div>
+                      </Checkbox>
+                    </Radio>
+                  </div>
+                </FormField>
+              </FormRadio>
+              <FormRadio
+                as={[Function]}
+                checked={false}
+                control={[Function]}
+                disabled={true}
+                key="1"
+                label="Any"
+                name="keywordsMode"
+                onChange={[Function]}
+                value="ANY"
+              >
+                <FormField
+                  checked={false}
+                  control={[Function]}
+                  disabled={true}
+                  label="Any"
+                  name="keywordsMode"
+                  onChange={[Function]}
+                  value="ANY"
+                >
+                  <div
+                    className="disabled field"
+                  >
+                    <Radio
+                      aria-describedby={null}
+                      checked={false}
+                      disabled={true}
+                      label="Any"
+                      name="keywordsMode"
+                      onChange={[Function]}
+                      type="radio"
+                      value="ANY"
+                    >
+                      <Checkbox
+                        aria-describedby={null}
+                        checked={false}
+                        disabled={true}
+                        label="Any"
+                        name="keywordsMode"
+                        onChange={[Function]}
+                        radio={true}
+                        type="radio"
+                        value="ANY"
+                      >
+                        <div
+                          className="ui disabled radio checkbox"
+                          onChange={[Function]}
+                          onClick={[Function]}
+                          onMouseDown={[Function]}
+                          onMouseUp={[Function]}
+                        >
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <input
+                                  class="hidden"
+                                  disabled=""
+                                  name="keywordsMode"
+                                  readonly=""
+                                  tabindex="-1"
+                                  type="radio"
+                                  value="ANY"
+                                />,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    class="hidden"
+                                    disabled=""
+                                    name="keywordsMode"
+                                    readonly=""
+                                    tabindex="-1"
+                                    type="radio"
+                                    value="ANY"
+                                  />,
+                                }
+                              }
+                            >
+                              <input
+                                aria-describedby={null}
+                                checked={false}
+                                className="hidden"
+                                disabled={true}
+                                name="keywordsMode"
+                                readOnly={true}
+                                tabIndex={-1}
+                                type="radio"
+                                value="ANY"
+                              />
+                            </RefFindNode>
+                          </Ref>
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <label>
+                                  Any
+                                </label>,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    Any
+                                  </label>,
+                                }
+                              }
+                            >
+                              <label>
+                                Any
+                              </label>
+                            </RefFindNode>
+                          </Ref>
+                        </div>
+                      </Checkbox>
+                    </Radio>
+                  </div>
+                </FormField>
+              </FormRadio>
+            </div>
+          </FormGroup>
+          <div
+            style={
+              Object {
+                "height": "50px",
+              }
+            }
+          >
+            <Button
+              as="button"
+              id="hiddenSearchQuestionsButton"
+              style={
+                Object {
+                  "display": "none",
+                }
+              }
+              type="submit"
+            >
+              <Ref
+                innerRef={
+                  Object {
+                    "current": <button
+                      class="ui button"
+                      id="hiddenSearchQuestionsButton"
+                      style="display: none;"
+                      type="submit"
+                    />,
+                  }
+                }
+              >
+                <RefFindNode
+                  innerRef={
+                    Object {
+                      "current": <button
+                        class="ui button"
+                        id="hiddenSearchQuestionsButton"
+                        style="display: none;"
+                        type="submit"
+                      />,
+                    }
+                  }
+                >
+                  <button
+                    className="ui button"
+                    id="hiddenSearchQuestionsButton"
+                    onClick={[Function]}
+                    style={
+                      Object {
+                        "display": "none",
+                      }
+                    }
+                    type="submit"
+                  />
+                </RefFindNode>
+              </Ref>
+            </Button>
+            <Button
+              as="button"
+              color="blue"
+              disabled={false}
+              floated="right"
+              onClick={[Function]}
+              type="submit"
+            >
+              <Ref
+                innerRef={
+                  Object {
+                    "current": <button
+                      class="ui blue right floated button"
+                      type="submit"
+                    >
+                      Search
+                    </button>,
+                  }
+                }
+              >
+                <RefFindNode
+                  innerRef={
+                    Object {
+                      "current": <button
+                        class="ui blue right floated button"
+                        type="submit"
+                      >
+                        Search
+                      </button>,
+                    }
+                  }
+                >
+                  <button
+                    className="ui blue right floated button"
+                    onClick={[Function]}
+                    type="submit"
+                  >
+                    Search
+                  </button>
+                </RefFindNode>
+              </Ref>
+            </Button>
+          </div>
+        </form>
+      </Form>
+    </Formik>
+  </Component>
+</BrowseQuestionsForm>
 `;

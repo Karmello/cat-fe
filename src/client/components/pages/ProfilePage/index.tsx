@@ -27,8 +27,8 @@ const ProfilePage = () => {
       setUser(null)
       if (_id) {
         readUser(_id as string).then(res => {
-          setUser(res.data)
           dispatch(toggleLoading(false))
+          setUser(res.data)
         })
       }
     }

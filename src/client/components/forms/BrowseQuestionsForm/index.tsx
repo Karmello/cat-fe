@@ -1,4 +1,5 @@
 import React from 'react'
+import get from 'lodash/get'
 
 import { READ_QUESTIONS_MAX, IRequestQuery, Filter } from 'shared/utils/index'
 import { TBrowseQuestionsFormValues, BROWSE_PAGE_CONFIG } from 'utils/index'
@@ -9,18 +10,18 @@ import { readQuestionsRequest } from 'client/http/index'
 
 import View from './View'
 
-const getRequestParams = (
+export const getRequestParams = (
   pageNo: number,
-  { keywords, keywordsMode, filter, sortBy }: TBrowseQuestionsFormValues,
+  values: TBrowseQuestionsFormValues,
   userId: string
 ): IRequestQuery => ({
-  userId: userId && filter === Filter.CreatedByYou ? userId : undefined,
+  userId: userId && values.filter === Filter.CreatedByYou ? userId : undefined,
   skip: (Number(pageNo) - 1) * READ_QUESTIONS_MAX,
   limit: READ_QUESTIONS_MAX,
-  [sortBy]: -1,
-  selfAnswered: Number(filter === Filter.EditedByYou),
-  keywords: keywords ? keywords : undefined,
-  keywordsMode: keywords ? keywordsMode : undefined,
+  [values.sortBy]: -1,
+  selfAnswered: Number(values.filter === Filter.EditedByYou),
+  keywords: get(values, 'keywords'),
+  keywordsMode: values.keywords ? values.keywordsMode : undefined,
 })
 
 const BrowseQuestionsForm = ({
@@ -35,11 +36,7 @@ const BrowseQuestionsForm = ({
     //
     setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify({ ...values, activePage }))
 
-    const params = getRequestParams(
-      activePage,
-      values,
-      remoteData.user ? remoteData.user._id : undefined
-    )
+    const params = getRequestParams(activePage, values, get(remoteData, 'user._id'))
 
     return readQuestionsRequest(params).then(res => {
       dispatch(toggleLoading(false))

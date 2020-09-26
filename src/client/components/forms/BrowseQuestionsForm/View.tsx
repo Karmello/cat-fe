@@ -3,10 +3,17 @@ import { Formik } from 'formik'
 import getValues from 'lodash/values'
 import { Button, Form, Loader, Divider } from 'semantic-ui-react'
 
-import { QUESTION_KEYWORDS_MAX_LENGTH, Filter } from 'shared/utils/index'
+import { Filter } from 'shared/utils/index'
 import { SortBy } from 'utils/index'
-import { checkMaxLength } from 'client/validation/index'
 import dict from 'client/components/dictionary'
+
+import {
+  getOnFilterChangeHandler,
+  getOnSortByChangeHandler,
+  getOnKeywordsChangeHandler,
+  getOnKeywordsModeChangeHandler,
+  getOnSubmitClickHandler,
+} from './handlers'
 
 export default ({ onSubmit, remoteData, setActivePage, initialValues }) => (
   <Formik
@@ -32,11 +39,7 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues }) => (
                   label={label}
                   value={filterValues[i]}
                   checked={values.filter === filterValues[i]}
-                  onChange={(e, { value }) => {
-                    setFieldValue('filter', value)
-                    setActivePage(1)
-                    document.getElementById('hiddenSearchQuestionsButton').click()
-                  }}
+                  onChange={getOnFilterChangeHandler(setFieldValue, setActivePage)}
                   disabled={!remoteData.user || isSubmitting}
                 />
               )
@@ -54,11 +57,7 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues }) => (
                   label={label}
                   value={sortValues[i]}
                   checked={values.sortBy === sortValues[i]}
-                  onChange={(e, { value }) => {
-                    setFieldValue('sortBy', value)
-                    setActivePage(1)
-                    document.getElementById('hiddenSearchQuestionsButton').click()
-                  }}
+                  onChange={getOnSortByChangeHandler(setFieldValue, setActivePage)}
                   disabled={isSubmitting}
                 />
               )
@@ -69,11 +68,7 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues }) => (
             name="keywords"
             label={dict.keywords}
             value={values.keywords}
-            onChange={(e, { value }) => {
-              const err = checkMaxLength(QUESTION_KEYWORDS_MAX_LENGTH)(value)
-              setFieldError('keywords', err || undefined)
-              setFieldValue('keywords', value)
-            }}
+            onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
             disabled={isSubmitting}
             autoComplete="new-password"
           />
@@ -88,11 +83,7 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues }) => (
                   label={label}
                   value={radioValues[i]}
                   checked={values.keywordsMode === radioValues[i]}
-                  onChange={(e, { value }) => {
-                    setFieldValue('keywordsMode', value)
-                    setActivePage(1)
-                    document.getElementById('hiddenSearchQuestionsButton').click()
-                  }}
+                  onChange={getOnKeywordsModeChangeHandler(setFieldValue, setActivePage)}
                   disabled={!values.keywords || isSubmitting}
                 />
               )
@@ -105,7 +96,7 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues }) => (
               floated="right"
               color="blue"
               disabled={isSubmitting}
-              onClick={() => setActivePage(1)}
+              onClick={getOnSubmitClickHandler(setActivePage)}
             >
               {dict.search}
             </Button>
