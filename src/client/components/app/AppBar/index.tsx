@@ -16,7 +16,7 @@ const AppBar = ({ user }) => {
   const dispatch = useDispatch()
   const { push } = useHistory()
 
-  const navigateTo = (pageKey: PageKey, userId: string) => {
+  const navigateTo = (pageKey: PageKey) => {
     let path = pageConfig[pageKey].path
     if (pageKey === PageKey.ProfilePage) path += `?_id=${user._id}`
     push(path)

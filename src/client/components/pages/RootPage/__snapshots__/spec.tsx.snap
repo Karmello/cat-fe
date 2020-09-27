@@ -1,3 +1,23 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`RootPage component should match snapshot 1`] = `
+<RootPage
+  authToken="1234"
+  currentPageKey="ROOT_PAGE"
+  initialLoad={true}
+  setInitialLoad={[MockFunction]}
+  userData={
+    Object {
+      "_id": "123412341234123412341234",
+      "country": "PL",
+      "dateOfBirth": "1984-09-24",
+      "email": "nogakamil@gmail.com",
+      "password": "thisismysuperstrongpassword",
+      "timestamp": 1566462725620,
+      "username": "Karmello",
+    }
+  }
+/>
+`;
+
 exports[`RootPage component should shallow render 1`] = `""`;

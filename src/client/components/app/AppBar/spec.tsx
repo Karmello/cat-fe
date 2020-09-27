@@ -1,25 +1,67 @@
 import React from 'react'
-import { render } from 'enzyme'
+import { mount } from 'enzyme'
 
+import { X_AUTH_TOKEN } from 'shared/utils/index'
+import { PageKey, BROWSE_PAGE_CONFIG } from 'utils/index'
 import { dbUserMock } from 'mocks/index'
+import pageConfig from 'client/components/pages/index'
+import { getLocalItem } from 'client/helpers/index'
+import browseQuestionFormInitialValues from 'client/components/forms/BrowseQuestionsForm/initialValues'
+
 import AppBar from './index'
+import View from './View'
+
+const push = jest.fn()
+const dispatch = jest.fn()
 
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
   useHistory: () => ({
-    push: jest.fn(),
+    push: path => push(path),
   }),
 }))
 
 jest.mock('react-redux', () => ({
   ...jest.requireActual('react-redux'),
-  useDispatch: () => jest.fn(),
+  useDispatch: () => dispatch,
 }))
 
 describe('AppBar component', () => {
   //
-  it('should render', () => {
-    const wrapper = render(<AppBar.WrappedComponent user={dbUserMock} />)
+  let wrapper
+
+  beforeAll(() => {
+    wrapper = mount(<AppBar.WrappedComponent user={dbUserMock} />)
+  })
+
+  beforeEach(() => jest.clearAllMocks())
+
+  it('should match snapshot', () => {
     expect(wrapper).toMatchSnapshot()
+  })
+
+  it('should run navigateTo method when going to profile page', () => {
+    const navigateTo = wrapper.find(View).prop('navigateTo')
+    navigateTo(PageKey.ProfilePage)
+    expect(push).toHaveBeenCalledWith(
+      pageConfig[PageKey.ProfilePage].path + '?_id=' + dbUserMock._id
+    )
+  })
+
+  it('should run navigateTo method when going to error page', () => {
+    const navigateTo = wrapper.find(View).prop('navigateTo')
+    navigateTo(PageKey.ErrorPage)
+    expect(push).toHaveBeenCalledWith(pageConfig[PageKey.ErrorPage].path)
+  })
+
+  it('should run handleLogout method', () => {
+    const handleLogout = wrapper.find(View).prop('handleLogout')
+    handleLogout()
+    expect(dispatch).toHaveBeenCalledTimes(2)
+    expect(push).toHaveBeenCalledWith(pageConfig[PageKey.HomePage].path)
+    expect(getLocalItem(X_AUTH_TOKEN)).toBeNull()
+    expect(getLocalItem(BROWSE_PAGE_CONFIG)).toEqual(
+      JSON.stringify(browseQuestionFormInitialValues)
+    )
   })
 })

@@ -18,9 +18,7 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
   //
   const { push } = useHistory()
 
-  const onItemClick = (index: number, _id: string) => {
-    dispatch(setCurrentQuestionId(_id))
-  }
+  const getOnItemClick = (_id: string) => () => dispatch(setCurrentQuestionId(_id))
 
   return (
     <div style={{ width: '100%' }}>
@@ -39,7 +37,11 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
                   />
                 </Grid.Column>
                 <Grid.Column width={13} verticalAlign="middle">
-                  <div style={{ cursor: 'pointer' }} onClick={() => onItemClick(i, item._id)}>
+                  <div
+                    id="itemContent"
+                    style={{ cursor: 'pointer' }}
+                    onClick={getOnItemClick(item._id)}
+                  >
                     <Header as="h4">
                       <p style={{ marginBottom: '8px' }}>
                         #{i + 1} | {item.text}

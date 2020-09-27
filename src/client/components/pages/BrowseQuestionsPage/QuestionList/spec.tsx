@@ -1,23 +1,75 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { mount } from 'enzyme'
 
-import { TRemoteData } from 'utils/index'
+import { TRemoteData, PageKey } from 'utils/index'
+import { dbUserMock, dbQuestionMock } from 'mocks/index'
+import { UserAvatar } from 'client/components/index'
+import pageConfig from 'client/components/pages/index'
 import QuestionList from './index'
+
+const dispatch = jest.fn()
+const push = jest.fn()
 
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
   useHistory: () => ({
-    push: jest.fn(),
+    push: path => push(path),
   }),
 }))
 
 describe('QuestionList component', () => {
   //
-  it('should shallow render', () => {
-    const wrapper = shallow(
+  let wrapper
+
+  beforeAll(() => {
+    wrapper = mount(
       <QuestionList
-        dispatch={jest.fn()}
-        remoteData={{ questions: { count: 0, data: [] } } as TRemoteData}
+        dispatch={dispatch}
+        remoteData={
+          {
+            user: dbUserMock,
+            questions: {
+              count: 2,
+              data: [dbQuestionMock, dbQuestionMock],
+            },
+          } as TRemoteData
+        }
+      />
+    )
+  })
+
+  beforeEach(() => jest.clearAllMocks())
+
+  it('should match snapshot', () => {
+    expect(wrapper).toMatchSnapshot()
+  })
+
+  it('should run user avatar onClick method', () => {
+    const onAvatarClick = wrapper.find(UserAvatar).at(0).prop('onClick')
+    onAvatarClick()
+    expect(push).toHaveBeenCalledWith(
+      pageConfig[PageKey.ProfilePage].path + '?_id=' + dbUserMock._id
+    )
+  })
+
+  it('should run item onClick method', () => {
+    const onItemClick = wrapper.find('div#itemContent').at(0).prop('onClick')
+    onItemClick()
+    expect(dispatch).toHaveBeenCalledTimes(1)
+  })
+
+  it('should match snapshot when no user remote data', () => {
+    const wrapper = mount(
+      <QuestionList
+        dispatch={dispatch}
+        remoteData={
+          {
+            questions: {
+              count: 1,
+              data: [dbQuestionMock],
+            },
+          } as TRemoteData
+        }
       />
     )
     expect(wrapper).toMatchSnapshot()

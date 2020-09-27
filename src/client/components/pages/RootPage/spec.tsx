@@ -1,5 +1,5 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { mount } from 'enzyme'
 
 import RootPage from './index'
 import pageConfig from 'client/components/pages'
@@ -22,8 +22,8 @@ jest.mock('react-redux', () => ({
 }))
 
 describe('RootPage component', () => {
-  it('should shallow render', () => {
-    const wrapper = shallow(
+  it('should match snapshot', () => {
+    const wrapper = mount(
       <RootPage.WrappedComponent
         authToken="1234"
         initialLoad={true}
