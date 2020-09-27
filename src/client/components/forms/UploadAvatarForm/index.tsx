@@ -24,7 +24,6 @@ const UploadAvatarForm = ({ userId }: TProps) => {
   const [cropper, setCropper] = useState(cropperDefaults)
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null)
   const [isLoading, setLoading] = useState<boolean>(false)
-  const [data, setData] = useState(null)
   const dispatch = useDispatch()
 
   useEffect(() => {
@@ -50,37 +49,34 @@ const UploadAvatarForm = ({ userId }: TProps) => {
       }, REQUEST_DELAY)
     }
     if (e.target.files[0]) {
-      setData(e.target.files[0])
       const file = e.target.files[0]
       setTimeout(() => fileReader.readAsDataURL(file), REQUEST_DELAY)
     }
   }
 
   const onUploadClick = () => {
-    if (data) {
-      dispatch(toggleLoading(true))
-      setTimeout(() => {
-        const url = getUserAvatarUrl(userId)
-        const file = base64ToFile(cropper.image, 'avatar.png')
-        const fileUrl = URL.createObjectURL(file)
-        getCroppedImg(fileUrl, croppedAreaPixels, cropper.rotation).then(croppedBase64 => {
-          const data = base64ToFile(croppedBase64, 'avatar.png')
-          uploadToBucket(url, data)
-            .then(() => {
-              Imgs.remove(url)
-              setCropper(cropperDefaults)
-              dispatch(toggleLoading(false))
-              dispatch(toggleSnackBar(AppSnackBarType.Success, dict.msgs.success))
-              imageInputElem.value = ''
-            })
-            .catch(() => {
-              dispatch(toggleLoading(false))
-              dispatch(toggleSnackBar(AppSnackBarType.Error, dict.msgs.error))
-              imageInputElem.value = ''
-            })
-        })
-      }, REQUEST_DELAY)
-    }
+    dispatch(toggleLoading(true))
+    setTimeout(() => {
+      const url = getUserAvatarUrl(userId)
+      const file = base64ToFile(cropper.image, 'avatar.png')
+      const fileUrl = URL.createObjectURL(file)
+      getCroppedImg(fileUrl, croppedAreaPixels, cropper.rotation).then(croppedBase64 => {
+        const data = base64ToFile(croppedBase64, 'avatar.png')
+        uploadToBucket(url, data)
+          .then(() => {
+            Imgs.remove(url)
+            setCropper(cropperDefaults)
+            dispatch(toggleLoading(false))
+            dispatch(toggleSnackBar(AppSnackBarType.Success, dict.msgs.success))
+            imageInputElem.value = ''
+          })
+          .catch(() => {
+            dispatch(toggleLoading(false))
+            dispatch(toggleSnackBar(AppSnackBarType.Error, dict.msgs.error))
+            imageInputElem.value = ''
+          })
+      })
+    }, REQUEST_DELAY)
   }
 
   return (
