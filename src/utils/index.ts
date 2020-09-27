@@ -1,3 +1,5 @@
+/* istanbul ignore file */
+
 export * from './constants/app'
 export * from './constants/colors'
 export * from './constants/paths'

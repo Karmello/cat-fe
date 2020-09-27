@@ -1,4 +1,4 @@
-import render from './index'
+import render, { getHistory } from './index'
 
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
@@ -28,5 +28,9 @@ describe('render method', () => {
     const rootDiv = document.getElementById('root')
     rootDiv.appendChild(initialStateElement)
     render()
+  })
+
+  it('should run getHistory method', () => {
+    expect(getHistory()).toBeDefined()
   })
 })

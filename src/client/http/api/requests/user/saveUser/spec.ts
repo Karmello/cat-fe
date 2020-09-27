@@ -25,10 +25,13 @@ jest.mock('client/render', () => ({
 
 describe('saveUser request', () => {
   //
-  beforeEach(() => moxios.install(api))
+  beforeEach(() => {
+    jest.clearAllMocks()
+    moxios.install(api)
+  })
   afterEach(() => moxios.uninstall())
 
-  it('should return 200', done => {
+  it('should return 200 when isNew is false', done => {
     //
     moxios.wait(() => {
       const request = moxios.requests.mostRecent()
@@ -39,6 +42,24 @@ describe('saveUser request', () => {
     })
 
     saveUser(newUserMock, false).then(res => {
+      expect(res.status).toEqual(200)
+      expect(res.data).toEqual(dbUserMock)
+      expect(dispatch).toHaveBeenCalledTimes(3)
+      done()
+    })
+  })
+
+  it('should return 200 when isNew is true', done => {
+    //
+    moxios.wait(() => {
+      const request = moxios.requests.mostRecent()
+      request.respondWith({
+        status: 200,
+        response: dbUserMock,
+      })
+    })
+
+    saveUser(newUserMock, true).then(res => {
       expect(res.status).toEqual(200)
       expect(res.data).toEqual(dbUserMock)
       expect(dispatch).toHaveBeenCalledTimes(3)

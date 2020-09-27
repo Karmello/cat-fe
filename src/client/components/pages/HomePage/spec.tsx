@@ -1,5 +1,5 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { mount } from 'enzyme'
 
 import { dbUserMock, dbStatsMock } from 'mocks/index'
 import HomePage from './index'
@@ -17,8 +17,8 @@ jest.mock('react-redux', () => ({
 }))
 
 describe('HomePage component', () => {
-  it('should shallow render', () => {
-    const wrapper = shallow(<HomePage.WrappedComponent user={dbUserMock} stats={dbStatsMock} />)
+  it('should match snapshot', () => {
+    const wrapper = mount(<HomePage.WrappedComponent user={dbUserMock} stats={dbStatsMock} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

@@ -1,3 +1,5 @@
+/* istanbul ignore file */
+
 // common
 export { default as readStats } from './common/readStats/index'
 

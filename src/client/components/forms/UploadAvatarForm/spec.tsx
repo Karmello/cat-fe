@@ -1,5 +1,5 @@
 import React from 'react'
-import { mount } from 'enzyme'
+import { mount, shallow } from 'enzyme'
 
 import UploadAvatarForm from './index'
 import View from './View'
@@ -120,5 +120,20 @@ describe('UploadAvatarForm component', () => {
       expect(input.value).toEqual('')
       done()
     }, 2000)
+  })
+
+  it('should shallow render View when isLoading is true and match snapshot', () => {
+    const wrapper = shallow(
+      <View
+        cropper={{}}
+        setCropper={() => null}
+        setCroppedAreaPixels={() => null}
+        isLoading={true}
+        onChoose={() => null}
+        onBrowseClick={() => null}
+        onUploadClick={() => null}
+      />
+    )
+    expect(wrapper).toMatchSnapshot()
   })
 })

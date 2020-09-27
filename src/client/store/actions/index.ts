@@ -1,3 +1,5 @@
+/* istanbul ignore file */
+
 export { default as setCurrentQuestionId } from './app/setCurrentQuestionId'
 export { default as switchPage } from './app/switchPage'
 export { default as toggleLoading } from './app/toggleLoading'

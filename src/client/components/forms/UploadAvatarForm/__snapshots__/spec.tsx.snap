@@ -552,3 +552,92 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
   </Component>
 </UploadAvatarForm>
 `;
+
+exports[`UploadAvatarForm component should shallow render View when isLoading is true and match snapshot 1`] = `
+<Fragment>
+  <input
+    accept=".png,.jpg,.jpeg"
+    id="imageInput"
+    onChange={[Function]}
+    style={
+      Object {
+        "display": "none",
+      }
+    }
+    type="file"
+  />
+  <Grid
+    centered={true}
+    stackable={true}
+  >
+    <GridRow
+      verticalAlign="top"
+    >
+      <GridColumn
+        width="4"
+      >
+        <Message
+          content="Your avatar size will be 350 x 350 pixels."
+          info={true}
+        />
+        <Divider
+          hidden={true}
+        />
+        <ToolsSection
+          cropper={Object {}}
+          isLoading={true}
+          setCropper={[Function]}
+        />
+      </GridColumn>
+      <GridColumn
+        width="10"
+      >
+        <Segment
+          basic={true}
+          loading={true}
+        >
+          <div
+            style={
+              Object {
+                "minHeight": "350px",
+                "visibility": "hidden",
+              }
+            }
+          >
+            <CropperSection
+              cropper={Object {}}
+              setCroppedAreaPixels={[Function]}
+              setCropper={[Function]}
+            />
+          </div>
+        </Segment>
+      </GridColumn>
+    </GridRow>
+    <GridRow
+      verticalAlign="top"
+    >
+      <GridColumn>
+        <Button
+          as="button"
+          color="blue"
+          disabled={true}
+          floated="right"
+          onClick={[Function]}
+        >
+          Upload
+        </Button>
+        <Button
+          as="button"
+          basic={true}
+          color="blue"
+          disabled={true}
+          floated="right"
+          onClick={[Function]}
+        >
+          Browse
+        </Button>
+      </GridColumn>
+    </GridRow>
+  </Grid>
+</Fragment>
+`;
