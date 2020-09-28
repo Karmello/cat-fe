@@ -1,21 +1,30 @@
 import { ActionName } from 'utils/index'
-import { dbUserMock, dbQuestionMock } from 'mocks/index'
+import { dbUserMock, dbQuestionMock, dbStatsMock } from 'mocks/index'
 import reducer, { initialState } from './index'
 
 describe('remoteData reducer', () => {
   //
-  it('should return initial state', () => {
+  it('default action', () => {
     expect(reducer(undefined, { type: 'TYPE', payload: 100 })).toEqual(initialState)
   })
   //
-  it('should properly update state', () => {
+  it('StoreUser', () => {
     expect(reducer(initialState, { type: ActionName.StoreUser, payload: dbUserMock })).toEqual({
       ...initialState,
       user: dbUserMock,
     })
   })
   //
-  it('should properly update state', () => {
+  it('StoreProfileUser', () => {
+    expect(
+      reducer(initialState, { type: ActionName.StoreProfileUser, payload: dbUserMock })
+    ).toEqual({
+      ...initialState,
+      profileUser: dbUserMock,
+    })
+  })
+  //
+  it('StoreNewQuestionDatae', () => {
     expect(
       reducer(initialState, { type: ActionName.StoreNewQuestionData, payload: dbQuestionMock })
     ).toEqual({
@@ -24,7 +33,7 @@ describe('remoteData reducer', () => {
     })
   })
   //
-  it('should properly update state', () => {
+  it('StoreQuestionsData', () => {
     expect(
       reducer(initialState, { type: ActionName.StoreQuestionsData, payload: [dbQuestionMock] })
     ).toEqual({
@@ -33,7 +42,16 @@ describe('remoteData reducer', () => {
     })
   })
   //
-  it('should properly update state', () => {
+  it('StoreStatsData', () => {
+    expect(
+      reducer(initialState, { type: ActionName.StoreStatsData, payload: dbStatsMock })
+    ).toEqual({
+      ...initialState,
+      stats: dbStatsMock,
+    })
+  })
+  //
+  it('ResetQuestionsData', () => {
     expect(
       reducer(
         {
@@ -56,13 +74,13 @@ describe('remoteData reducer', () => {
     ).toEqual(initialState)
   })
   //
-  it('should properly update state', () => {
+  it('StoreUpdatedQuestion', () => {
     expect(
       reducer(
         {
           questions: {
-            count: 1,
-            data: [dbQuestionMock],
+            count: 2,
+            data: [dbQuestionMock, { ...dbQuestionMock, _id: '8888' }],
           },
           stats: {
             count: {
@@ -79,8 +97,11 @@ describe('remoteData reducer', () => {
       )
     ).toEqual({
       questions: {
-        count: 1,
-        data: [{ ...dbQuestionMock, answeredTimes: 1000 }],
+        count: 2,
+        data: [
+          { ...dbQuestionMock, answeredTimes: 1000 },
+          { ...dbQuestionMock, answeredTimes: 300, _id: '8888' },
+        ],
       },
       stats: {
         count: {

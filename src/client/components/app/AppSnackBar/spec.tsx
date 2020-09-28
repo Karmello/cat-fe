@@ -17,4 +17,9 @@ describe('AppSnackBar component', () => {
     )
     expect(wrapper).toMatchSnapshot()
   })
+
+  it('should shallow render when all args null', () => {
+    const wrapper = shallow(<AppSnackBar.WrappedComponent type={null} msg={null} />)
+    expect(wrapper).toMatchSnapshot()
+  })
 })

@@ -29,3 +29,5 @@ exports[`AppSnackBar component should shallow render 1`] = `
   </WithStyles(ForwardRef(Alert))>
 </WithStyles(ForwardRef(Snackbar))>
 `;
+
+exports[`AppSnackBar component should shallow render when all args null 1`] = `""`;

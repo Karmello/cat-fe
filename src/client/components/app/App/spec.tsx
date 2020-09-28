@@ -1,5 +1,5 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { mount } from 'enzyme'
 
 import App from './index'
 import pageConfig from 'client/components/pages'
@@ -22,10 +22,10 @@ jest.mock('react-redux', () => ({
 
 describe('App component', () => {
   //
-  afterAll(() => jest.clearAllMocks())
+  beforeAll(() => jest.clearAllMocks())
 
-  it('should shallow render', () => {
-    const wrapper = shallow(<App.WrappedComponent />)
+  it('should match snapshot', () => {
+    const wrapper = mount(<App.WrappedComponent />)
     expect(wrapper).toMatchSnapshot()
   })
 })

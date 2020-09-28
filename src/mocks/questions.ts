@@ -1,5 +1,5 @@
 export const answerMock = {
-  answers: [{ selected: false }, { selected: false }, { selected: false }, { selected: false }],
+  answers: [{ selected: true }, { selected: false }, { selected: false }, { selected: false }],
   answer: '',
 }
 

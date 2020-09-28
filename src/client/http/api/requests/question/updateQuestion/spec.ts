@@ -25,11 +25,8 @@ jest.mock('client/render', () => ({
 
 describe('readQuestions request', () => {
   //
-  beforeEach(() => moxios.install(api))
-  afterEach(() => moxios.uninstall())
-
-  it('should return 200', done => {
-    //
+  beforeEach(() => {
+    moxios.install(api)
     moxios.wait(() => {
       const request = moxios.requests.mostRecent()
       request.respondWith({
@@ -37,11 +34,24 @@ describe('readQuestions request', () => {
         response: dbQuestionMock,
       })
     })
+  })
+  afterEach(() => moxios.uninstall())
 
+  it('should return 200 when multipleChoice is true', done => {
     updateQuestion(dbQuestionMock, answerMock).then(res => {
       expect(res.status).toEqual(200)
       expect(res.data).toEqual(dbQuestionMock)
       expect(dispatch).toHaveBeenCalledTimes(3)
+      done()
+    })
+  })
+
+  it('should return 200 when multipleChoice is false', done => {
+    dbQuestionMock.options.multipleChoice = false
+    updateQuestion(dbQuestionMock, answerMock).then(res => {
+      expect(res.status).toEqual(200)
+      expect(res.data).toEqual(dbQuestionMock)
+      expect(dispatch).toHaveBeenCalledTimes(6)
       done()
     })
   })

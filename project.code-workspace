@@ -45,12 +45,12 @@
       "path": "src\\client\\validation"
     },
     {
-      "name": "components",
-      "path": "src\\client\\components"
-    },
-    {
       "name": "forms",
       "path": "src\\client\\components\\forms"
+    },
+    {
+      "name": "components",
+      "path": "src\\client\\components"
     },
     {
       "name": "pages",
