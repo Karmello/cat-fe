@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import { useDispatch } from 'react-redux'
 
-import { IQuestion, READ_QUESTIONS_MAX } from 'shared/utils/index'
-import { TRemoteData, TAnswerQuestionFormValues, Direction } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
+import { TRemoteData, TAnswerQuestionFormValues, Direction, PageKey } from 'utils/index'
 import { updateQuestionRequest, deleteQuestionRequest } from 'client/http/index'
 
 import {
@@ -14,13 +14,15 @@ import {
 import View from './View'
 
 type TProps = {
+  currentPageKey: PageKey
   currentQuestionId: string
   remoteData: TRemoteData
 }
 
-const QuestionModal = ({ currentQuestionId, remoteData }: TProps) => {
+const QuestionModal = ({ currentPageKey, currentQuestionId, remoteData }: TProps) => {
   //
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
+  const [isDeleting, setIsDeleting] = useState<boolean>(false)
   const dispatch = useDispatch()
 
   if (!currentQuestionId) return null
@@ -37,11 +39,16 @@ const QuestionModal = ({ currentQuestionId, remoteData }: TProps) => {
     })
   }
 
-  const onDelete = (id: string) =>
-    deleteQuestionRequest(id).then(res => {
+  const onDelete = (id: string) => {
+    setIsDeleting(true)
+    return deleteQuestionRequest(id).then(() => {
+      setIsDeleting(false)
+      setShowDeleteModal(false)
       dispatch(setCurrentQuestionId(null))
-      document.getElementById('hiddenSearchQuestionsButton').click()
+      const hiddenSearchQuestionsButton = document.getElementById('hiddenSearchQuestionsButton')
+      if (hiddenSearchQuestionsButton) hiddenSearchQuestionsButton.click()
     })
+  }
 
   const onNavigate = (direction: Direction) => {
     const currentIndex = remoteData.questions.data.findIndex(q => q._id === currentQuestionId)
@@ -49,8 +56,8 @@ const QuestionModal = ({ currentQuestionId, remoteData }: TProps) => {
       direction === Direction.Prev
         ? currentIndex > 0
           ? currentIndex - 1
-          : READ_QUESTIONS_MAX - 1
-        : currentIndex < READ_QUESTIONS_MAX - 1
+          : remoteData.questions.data.length - 1
+        : currentIndex < remoteData.questions.data.length - 1
         ? currentIndex + 1
         : 0
     dispatch(setCurrentQuestionId(remoteData.questions.data[newIndex]._id))
@@ -74,12 +81,16 @@ const QuestionModal = ({ currentQuestionId, remoteData }: TProps) => {
   return (
     <View
       no={no}
+      showQuickNavigation={
+        remoteData.questions.count > 1 && currentPageKey === PageKey.BrowseQuestionsPage
+      }
       currentQuestionId={currentQuestionId}
       inputData={inputData}
       onSubmit={onSubmit}
       onDelete={onDelete}
       closeAppModal={onClose}
       deletable={remoteData.user && remoteData.user._id === inputData.userId}
+      isDeleting={isDeleting}
       showDeleteModal={showDeleteModal}
       setShowDeleteModal={setShowDeleteModal}
       onNavigate={onNavigate}

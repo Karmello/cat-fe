@@ -3,7 +3,6 @@
 exports[`BrowseQuestionsForm component should match snapshot 1`] = `
 <BrowseQuestionsForm
   activePage={1}
-  dispatch={[MockFunction]}
   initialValues={true}
   remoteData={Object {}}
   setActivePage={[MockFunction]}

@@ -15,94 +15,103 @@ import {
   getOnSubmitClickHandler,
 } from './handlers'
 
-export default ({ onSubmit, remoteData, setActivePage, initialValues }) => (
+export default ({ onSubmit, remoteData, setActivePage, initialValues, children }) => (
   <Formik
     initialValues={initialValues}
     onSubmit={onSubmit}
     validateOnChange={false}
     validateOnBlur={false}
   >
-    {({ values, handleSubmit, isSubmitting, setFieldError, setFieldValue }) => (
-      <>
-        <Loader indeterminate active={isSubmitting}>
-          {dict.searching}
-        </Loader>
-        <Form onSubmit={handleSubmit}>
-          <Form.Group inline>
-            <label>{dict.show}</label>
-            {[dict.all, dict.createdByYou, dict.answeredByYou].map((label, i) => {
-              const filterValues = getValues([Filter.All, Filter.CreatedByYou, Filter.EditedByYou])
-              return (
-                <Form.Radio
-                  key={i}
-                  name="filter"
-                  label={label}
-                  value={filterValues[i]}
-                  checked={values.filter === filterValues[i]}
-                  onChange={getOnFilterChangeHandler(setFieldValue, setActivePage)}
-                  disabled={!remoteData.user || isSubmitting}
-                />
-              )
-            })}
-          </Form.Group>
-          <Divider section />
-          <Form.Group inline>
-            <label>{dict.sortBy}</label>
-            {[dict.dateCreated, dict.mostPopular].map((label, i) => {
-              const sortValues = getValues(SortBy)
-              return (
-                <Form.Radio
-                  key={i}
-                  name="sortBy"
-                  label={label}
-                  value={sortValues[i]}
-                  checked={values.sortBy === sortValues[i]}
-                  onChange={getOnSortByChangeHandler(setFieldValue, setActivePage)}
-                  disabled={isSubmitting}
-                />
-              )
-            })}
-          </Form.Group>
-          <Divider section />
-          <Form.Input
-            name="keywords"
-            label={dict.keywords}
-            value={values.keywords}
-            onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
-            disabled={isSubmitting}
-            autoComplete="new-password"
-          />
-          <Form.Group inline>
-            <label>{dict.mustInclude}</label>
-            {[dict.all, dict.any].map((label, i) => {
-              const radioValues = getValues([Filter.All, Filter.Any])
-              return (
-                <Form.Radio
-                  key={i}
-                  name="keywordsMode"
-                  label={label}
-                  value={radioValues[i]}
-                  checked={values.keywordsMode === radioValues[i]}
-                  onChange={getOnKeywordsModeChangeHandler(setFieldValue, setActivePage)}
-                  disabled={!values.keywords || isSubmitting}
-                />
-              )
-            })}
-          </Form.Group>
-          <div style={{ height: '50px' }}>
-            <Button id="hiddenSearchQuestionsButton" type="submit" style={{ display: 'none' }} />
-            <Button
-              type="submit"
-              floated="right"
-              color="blue"
+    {({ values, handleSubmit, isSubmitting, setFieldError, setFieldValue }) => {
+      //
+      children(isSubmitting)
+
+      return (
+        <>
+          <Loader indeterminate active={isSubmitting}>
+            {dict.searching}
+          </Loader>
+          <Form onSubmit={handleSubmit}>
+            <Form.Group inline>
+              <label>{dict.show}</label>
+              {[dict.all, dict.createdByYou, dict.answeredByYou].map((label, i) => {
+                const filterValues = getValues([
+                  Filter.All,
+                  Filter.CreatedByYou,
+                  Filter.EditedByYou,
+                ])
+                return (
+                  <Form.Radio
+                    key={i}
+                    name="filter"
+                    label={label}
+                    value={filterValues[i]}
+                    checked={values.filter === filterValues[i]}
+                    onChange={getOnFilterChangeHandler(setFieldValue, setActivePage)}
+                    disabled={!remoteData.user || isSubmitting}
+                  />
+                )
+              })}
+            </Form.Group>
+            <Divider section />
+            <Form.Group inline>
+              <label>{dict.sortBy}</label>
+              {[dict.dateCreated, dict.mostPopular].map((label, i) => {
+                const sortValues = getValues(SortBy)
+                return (
+                  <Form.Radio
+                    key={i}
+                    name="sortBy"
+                    label={label}
+                    value={sortValues[i]}
+                    checked={values.sortBy === sortValues[i]}
+                    onChange={getOnSortByChangeHandler(setFieldValue, setActivePage)}
+                    disabled={isSubmitting}
+                  />
+                )
+              })}
+            </Form.Group>
+            <Divider section />
+            <Form.Input
+              name="keywords"
+              label={dict.keywords}
+              value={values.keywords}
+              onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
               disabled={isSubmitting}
-              onClick={getOnSubmitClickHandler(setActivePage)}
-            >
-              {dict.search}
-            </Button>
-          </div>
-        </Form>
-      </>
-    )}
+              autoComplete="new-password"
+            />
+            <Form.Group inline>
+              <label>{dict.mustInclude}</label>
+              {[dict.all, dict.any].map((label, i) => {
+                const radioValues = getValues([Filter.All, Filter.Any])
+                return (
+                  <Form.Radio
+                    key={i}
+                    name="keywordsMode"
+                    label={label}
+                    value={radioValues[i]}
+                    checked={values.keywordsMode === radioValues[i]}
+                    onChange={getOnKeywordsModeChangeHandler(setFieldValue, setActivePage)}
+                    disabled={!values.keywords || isSubmitting}
+                  />
+                )
+              })}
+            </Form.Group>
+            <div style={{ height: '50px' }}>
+              <Button id="hiddenSearchQuestionsButton" type="submit" style={{ display: 'none' }} />
+              <Button
+                type="submit"
+                floated="right"
+                color="blue"
+                disabled={isSubmitting}
+                onClick={getOnSubmitClickHandler(setActivePage)}
+              >
+                {dict.search}
+              </Button>
+            </div>
+          </Form>
+        </>
+      )
+    }}
   </Formik>
 )

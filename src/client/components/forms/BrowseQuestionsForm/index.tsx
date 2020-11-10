@@ -4,7 +4,6 @@ import get from 'lodash/get'
 import { READ_QUESTIONS_MAX, IRequestQuery, Filter } from 'shared/utils/index'
 import { TBrowseQuestionsFormValues, BROWSE_PAGE_CONFIG } from 'utils/index'
 
-import { toggleLoading } from 'client/store/actions'
 import { setLocalItem } from 'client/helpers/index'
 import { readQuestionsRequest } from 'client/http/index'
 
@@ -25,23 +24,21 @@ export const getRequestParams = (
 })
 
 const BrowseQuestionsForm = ({
-  dispatch,
   remoteData,
   activePage,
   setActivePage,
   initialValues,
+  children,
 }) => {
   //
   const onSubmit = (values: TBrowseQuestionsFormValues) => {
-    //
     setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify({ ...values, activePage }))
-
     const params = getRequestParams(activePage, values, get(remoteData, 'user._id'))
-
-    return readQuestionsRequest(params).then(res => {
-      dispatch(toggleLoading(false))
-      document.getElementById('questionListSection').scrollIntoView()
-    })
+    return readQuestionsRequest(params).then(res =>
+      res.data.count > 0
+        ? document.getElementById('questionListSection').scrollIntoView()
+        : window.scrollTo(0, 0)
+    )
   }
 
   return (
@@ -50,7 +47,9 @@ const BrowseQuestionsForm = ({
       remoteData={remoteData}
       setActivePage={setActivePage}
       initialValues={initialValues}
-    />
+    >
+      {isSubmitting => children(isSubmitting)}
+    </View>
   )
 }
 

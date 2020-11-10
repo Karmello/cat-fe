@@ -19,5 +19,3 @@ exports[`RootPage component should match snapshot 1`] = `
   }
 />
 `;
-
-exports[`RootPage component should shallow render 1`] = `""`;

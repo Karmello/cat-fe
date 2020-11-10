@@ -26,11 +26,11 @@ describe('BrowseQuestionsForm component', () => {
     })) as any
     wrapper = mount(
       <BrowseQuestionsForm
-        dispatch={dispatch}
         remoteData={{}}
         activePage={1}
         setActivePage={jest.fn()}
         initialValues
+        children={() => null}
       />
     )
   })

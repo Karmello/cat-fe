@@ -26,7 +26,6 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
   />
   <BrowseQuestionsForm
     activePage={1}
-    dispatch={[MockFunction]}
     initialValues={null}
     remoteData={
       Object {
@@ -90,7 +89,9 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
       }
     }
     setActivePage={[Function]}
-  />
+  >
+    <Component />
+  </BrowseQuestionsForm>
   <div
     id="questionListSection"
   >
@@ -177,15 +178,6 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
           },
         }
       }
-    />
-    <Divider
-      hidden={true}
-    />
-    <Button
-      as="button"
-      floated="right"
-      icon="angle double up"
-      onClick={[Function]}
     />
   </div>
 </Fragment>

@@ -1,10 +1,26 @@
 import React, { useState } from 'react'
 import { connect } from 'react-redux'
 import { Dispatch } from 'redux'
-import { Header, Icon, Divider, Pagination, Message, Statistic, Button } from 'semantic-ui-react'
+
+import {
+  Header,
+  Icon,
+  Divider,
+  Pagination,
+  Message,
+  Statistic,
+  Button,
+  Dropdown,
+} from 'semantic-ui-react'
+
+import {
+  TStore,
+  TRemoteData,
+  BROWSE_PAGE_CONFIG,
+  SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
+} from 'utils/index'
 
 import { READ_QUESTIONS_MAX } from 'shared/utils/index'
-import { TStore, TRemoteData, BROWSE_PAGE_CONFIG } from 'utils/index'
 import { BrowseQuestionsForm } from 'client/components/index'
 import { getLocalItem, formatNumber } from 'client/helpers/index'
 import dict from 'client/components/dictionary'
@@ -25,6 +41,13 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
     (browsePageConfig && browsePageConfig.activePage) || 1
   )
 
+  const [paginationDisabled, setPaginationDisabled] = useState<boolean>(false)
+
+  const onPageNoChange = activePage => {
+    setActivePage(Number(activePage))
+    document.getElementById('hiddenSearchQuestionsButton').click()
+  }
+
   return (
     <>
       <Header as="h3" icon={<Icon name="search" color="blue" />} content={dict.browseQuestions} />
@@ -32,12 +55,15 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
       <Message info size="tiny" content={dict.searchQuestionsInfo} />
       <Divider hidden />
       <BrowseQuestionsForm
-        dispatch={dispatch}
         remoteData={remoteData}
         activePage={activePage}
         setActivePage={setActivePage}
         initialValues={browsePageConfig}
-      />
+      >
+        {isSubmitting => {
+          if (isSubmitting !== paginationDisabled) setPaginationDisabled(isSubmitting)
+        }}
+      </BrowseQuestionsForm>
       <div id="questionListSection">
         <Divider hidden />
         <div style={{ height: '50px' }}>
@@ -51,19 +77,41 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
         {totalPages > 1 && (
           <>
             <Pagination
+              disabled={paginationDisabled}
+              siblingRange={0}
+              boundaryRange={0}
+              ellipsisItem={null}
               activePage={activePage}
               totalPages={totalPages}
-              onPageChange={(e, data) => {
-                setActivePage(Number(data.activePage))
-                document.getElementById('hiddenSearchQuestionsButton').click()
-              }}
+              onPageChange={(e, data) => onPageNoChange(data.activePage)}
+              firstItem={{ content: <Icon name="angle double left" />, icon: true }}
+              lastItem={{ content: <Icon name="angle double right" />, icon: true }}
+              prevItem={{ content: <Icon name="angle left" />, icon: true }}
+              nextItem={{ content: <Icon name="angle right" />, icon: true }}
+              pageItem={
+                <Dropdown
+                  text={dict.get.pageNo(activePage)}
+                  style={{ border: 'none', borderRight: '1px solid lightgray', borderRadius: 0 }}
+                  icon={null}
+                  search
+                  selection
+                  compact
+                  placeholder={dict.select}
+                  options={Array.from({ length: totalPages }).map((value, index) => ({
+                    key: index + 1,
+                    value: index + 1,
+                    text: index + 1,
+                  }))}
+                  onChange={(e, data) => onPageNoChange(data.value)}
+                />
+              }
             />
             <Divider hidden />
           </>
         )}
         <Divider hidden />
         <QuestionList dispatch={dispatch} remoteData={remoteData} />
-        {remoteData.questions.count > 0 && (
+        {remoteData.questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
           <>
             <Divider hidden />
             <Button

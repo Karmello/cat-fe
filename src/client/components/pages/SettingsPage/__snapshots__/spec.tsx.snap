@@ -1,7 +1,5 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`SettingsPage component should shallow render 1`] = `""`;
-
 exports[`SettingsPage component should shallow render when no user 1`] = `""`;
 
 exports[`SettingsPage component should shallow render when user data provided 1`] = `

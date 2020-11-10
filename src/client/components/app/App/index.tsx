@@ -53,7 +53,11 @@ const App = ({ app, remoteData }: TProps) => {
           <AppSnackBar />
           <AppBar />
           <NoAccessModal isOpen={app.showNoAccessModal} doClose={handleNoAccessModalClose} />
-          <QuestionModal currentQuestionId={app.currentQuestionId} remoteData={remoteData} />
+          <QuestionModal
+            currentPageKey={app.currentPageKey}
+            currentQuestionId={app.currentQuestionId}
+            remoteData={remoteData}
+          />
         </>
       )}
       <RootPage authToken={authToken} initialLoad={initialLoad} setInitialLoad={setInitialLoad} />

@@ -33,6 +33,7 @@ export default {
   dateCreated: 'Date created',
   delete: 'Delete',
   deleteQuestionWarning: "You're about to delete your question. Are you sure you wanna do this ?",
+  deleting: 'Deleting ...',
   email: 'Email',
   emailExample: 'email@example.com',
   error: 'Error',
@@ -96,6 +97,7 @@ export default {
       return `Answered ${votes} time${votes !== 1 ? 's' : ''}`
     },
     creationDateInfo: (timestamp: number) => `Created ${humanizeDateTime(timestamp)}`,
+    pageNo: (pageNo: number) => `Page #${pageNo}`,
     previewQuestionInfo: (maxSelectable: number) =>
       `This is how your question will look like. It will be possible to select ${maxSelectable} answer${
         maxSelectable > 1 ? 's.' : '.'

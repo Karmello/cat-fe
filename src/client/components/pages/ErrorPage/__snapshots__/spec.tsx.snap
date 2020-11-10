@@ -38,22 +38,3 @@ exports[`ErrorPage component should match snapshot 1`] = `
   </Message>
 </ErrorPage>
 `;
-
-exports[`ErrorPage component should shallow render 1`] = `
-<Message
-  error={true}
-  icon={true}
->
-  <Icon
-    as="i"
-    loading={true}
-    name="circle notched"
-  />
-  <MessageContent>
-    <MessageHeader>
-      Error
-    </MessageHeader>
-    Looks like something went wrong. The app will reload now ...
-  </MessageContent>
-</Message>
-`;

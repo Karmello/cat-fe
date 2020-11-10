@@ -1,5 +1,4 @@
 import {
-  TPage,
   TAuthenticationFormValues,
   TBrowseQuestionsFormValues,
   TSaveUserFormValues,
@@ -8,6 +7,7 @@ import {
   TUpdatePasswordFormValues,
   FormName,
   AppSnackBarType,
+  PageKey,
 } from 'utils/index'
 
 import { IQuestion, IUser, IStats } from 'shared/utils/index'
@@ -18,7 +18,7 @@ export type TAction = {
 }
 
 export type TApp = {
-  currentPageKey: TPage
+  currentPageKey: PageKey
   isLoading: boolean
   currentQuestionId: string
   showNoAccessModal: boolean
