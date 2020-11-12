@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { AxiosResponse } from 'axios'
 
-import { IQuestion, IUser, MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
+import { IQuestion, IUser } from 'shared/utils/index'
 import { setCurrentQuestionId, toggleNoAccessModal } from 'client/store/actions'
 import { createQuestionRequest } from 'client/http'
 
@@ -10,23 +10,26 @@ import View from './View'
 
 type TProps = {
   userData: IUser
+  minNumOfAnswers: number
+  maxNumOfAnswers: number
 }
 
 export const CreateQuestionForm = (props: TProps) => {
   //
+  const { userData, minNumOfAnswers, maxNumOfAnswers } = props
+
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
-  const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(MIN_NUM_OF_ANSWERS)
+  const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(minNumOfAnswers)
   const [currentPreviewAnswers, setCurrentPreviewAnswers] = useState<number[]>([])
 
   const dispatch = useDispatch()
-  const { userData } = props
 
   const onAddAnswer = () => {
-    if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) setCurrentNumOfAnswers(currentNumOfAnswers + 1)
+    if (currentNumOfAnswers < maxNumOfAnswers) setCurrentNumOfAnswers(currentNumOfAnswers + 1)
   }
 
   const onRemoveAnswer = () => {
-    if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) setCurrentNumOfAnswers(currentNumOfAnswers - 1)
+    if (currentNumOfAnswers > minNumOfAnswers) setCurrentNumOfAnswers(currentNumOfAnswers - 1)
   }
 
   const onPreview = () => setCurrentViewNum(2)

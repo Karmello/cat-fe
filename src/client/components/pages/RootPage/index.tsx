@@ -96,7 +96,10 @@ const RootPage = ({
   )
 }
 
-export default connect<any, any, any>((store: TStore) => ({
-  currentPageKey: store.app.currentPageKey,
-  userData: store.remoteData.user,
-}))(RootPage)
+export default connect<any, any, any>(
+  /* istanbul ignore next */
+  (store: TStore) => ({
+    currentPageKey: store.app.currentPageKey,
+    userData: store.remoteData.user,
+  })
+)(RootPage)

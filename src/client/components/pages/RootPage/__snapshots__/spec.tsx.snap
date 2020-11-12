@@ -1,6 +1,116 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`RootPage component should match snapshot 1`] = `
+exports[`RootPage component should mount 1`] = `
+<RootPage
+  authToken={null}
+  currentPageKey="ROOT_PAGE"
+  initialLoad={true}
+  setInitialLoad={[MockFunction]}
+  userData={
+    Object {
+      "_id": "123412341234123412341234",
+      "country": "PL",
+      "dateOfBirth": "1984-09-24",
+      "email": "nogakamil@gmail.com",
+      "password": "thisismysuperstrongpassword",
+      "timestamp": 1566462725620,
+      "username": "Karmello",
+    }
+  }
+/>
+`;
+
+exports[`RootPage component should mount 2`] = `
+<RootPage
+  authToken="1234"
+  currentPageKey="ROOT_PAGE"
+  initialLoad={false}
+  setInitialLoad={[MockFunction]}
+  userData={
+    Object {
+      "_id": "123412341234123412341234",
+      "country": "PL",
+      "dateOfBirth": "1984-09-24",
+      "email": "nogakamil@gmail.com",
+      "password": "thisismysuperstrongpassword",
+      "timestamp": 1566462725620,
+      "username": "Karmello",
+    }
+  }
+/>
+`;
+
+exports[`RootPage component should mount 3`] = `
+<RootPage
+  authToken="1234"
+  currentPageKey="ROOT_PAGE"
+  initialLoad={false}
+  setInitialLoad={[MockFunction]}
+  userData={
+    Object {
+      "_id": "123412341234123412341234",
+      "country": "PL",
+      "dateOfBirth": "1984-09-24",
+      "email": "nogakamil@gmail.com",
+      "password": "thisismysuperstrongpassword",
+      "timestamp": 1566462725620,
+      "username": "Karmello",
+    }
+  }
+/>
+`;
+
+exports[`RootPage component should mount 4`] = `
+<RootPage
+  authToken="1234"
+  currentPageKey="ROOT_PAGE"
+  initialLoad={false}
+  setInitialLoad={[MockFunction]}
+  userData={
+    Object {
+      "_id": "123412341234123412341234",
+      "country": "PL",
+      "dateOfBirth": "1984-09-24",
+      "email": "nogakamil@gmail.com",
+      "password": "thisismysuperstrongpassword",
+      "timestamp": 1566462725620,
+      "username": "Karmello",
+    }
+  }
+/>
+`;
+
+exports[`RootPage component should mount 5`] = `
+<RootPage
+  authToken="1234"
+  currentPageKey="ROOT_PAGE"
+  initialLoad={true}
+  setInitialLoad={[MockFunction]}
+  userData={null}
+/>
+`;
+
+exports[`RootPage component should mount 6`] = `
+<RootPage
+  authToken="1234"
+  currentPageKey="ROOT_PAGE"
+  initialLoad={true}
+  setInitialLoad={[MockFunction]}
+  userData={null}
+/>
+`;
+
+exports[`RootPage component should mount 7`] = `
+<RootPage
+  authToken="1234"
+  currentPageKey="ROOT_PAGE"
+  initialLoad={true}
+  setInitialLoad={[MockFunction]}
+  userData={null}
+/>
+`;
+
+exports[`RootPage component should mount 8`] = `
 <RootPage
   authToken="1234"
   currentPageKey="ROOT_PAGE"
@@ -18,4 +128,29 @@ exports[`RootPage component should match snapshot 1`] = `
     }
   }
 />
+`;
+
+exports[`RootPage component should shallow render 1`] = `""`;
+
+exports[`RootPage component should shallow render 2`] = `""`;
+
+exports[`RootPage component should shallow render 3`] = `
+<Fragment>
+  <div
+    style={
+      Object {
+        "minHeight": "70em",
+        "paddingBottom": "8em",
+        "paddingTop": "3em",
+      }
+    }
+  >
+    <Container
+      text={true}
+    >
+      <Connect(HomePage) />
+    </Container>
+  </div>
+  <AppFooter />
+</Fragment>
 `;

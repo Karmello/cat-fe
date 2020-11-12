@@ -43,10 +43,14 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
 
   const [paginationDisabled, setPaginationDisabled] = useState<boolean>(false)
 
+  /* istanbul ignore next */
   const onPageNoChange = activePage => {
     setActivePage(Number(activePage))
     document.getElementById('hiddenSearchQuestionsButton').click()
   }
+
+  /* istanbul ignore next */
+  const onScrollUpBtnClick = () => document.getElementById('questionListSection').scrollIntoView()
 
   return (
     <>
@@ -61,6 +65,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
         initialValues={browsePageConfig}
       >
         {isSubmitting => {
+          /* istanbul ignore next */
           if (isSubmitting !== paginationDisabled) setPaginationDisabled(isSubmitting)
         }}
       </BrowseQuestionsForm>
@@ -70,7 +75,10 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
           <Statistic
             horizontal
             size="tiny"
-            label={remoteData.questions.count === 1 ? dict.itemFound : dict.itemsFound}
+            label={
+              /* istanbul ignore next */
+              remoteData.questions.count === 1 ? dict.itemFound : dict.itemsFound
+            }
             value={formatNumber(remoteData.questions.count)}
           />
         </div>
@@ -83,7 +91,10 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
               ellipsisItem={null}
               activePage={activePage}
               totalPages={totalPages}
-              onPageChange={(e, data) => onPageNoChange(data.activePage)}
+              onPageChange={
+                /* istanbul ignore next */
+                (e, data) => onPageNoChange(data.activePage)
+              }
               firstItem={{ content: <Icon name="angle double left" />, icon: true }}
               lastItem={{ content: <Icon name="angle double right" />, icon: true }}
               prevItem={{ content: <Icon name="angle left" />, icon: true }}
@@ -102,7 +113,10 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
                     value: index + 1,
                     text: index + 1,
                   }))}
-                  onChange={(e, data) => onPageNoChange(data.value)}
+                  onChange={
+                    /* istanbul ignore next */
+                    (e, data) => onPageNoChange(data.value)
+                  }
                 />
               }
             />
@@ -114,11 +128,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
         {remoteData.questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
           <>
             <Divider hidden />
-            <Button
-              floated="right"
-              icon="angle double up"
-              onClick={() => document.getElementById('questionListSection').scrollIntoView()}
-            />
+            <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
           </>
         )}
       </div>

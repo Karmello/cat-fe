@@ -83,19 +83,6 @@ const AnswerQuestionForm = ({
           /* istanbul ignore next */
           const onQuestionSubmitClick = () => handleSubmit()
 
-          /* istanbul ignore next */
-          const onAnswerChange = (e, { value }) => {
-            if (multipleChoice) {
-              const numOfSelected = values.answers.filter(item => item.selected).length
-              setFieldValue(
-                name,
-                numOfSelected < maxSelectable ? !values.answers[i].selected : false
-              )
-            } else {
-              setFieldValue(name, value)
-            }
-          }
-
           return (
             <Modal
               open={Boolean(currentQuestionId)}
@@ -124,6 +111,18 @@ const AnswerQuestionForm = ({
                   <Form loading={isSubmitting}>
                     {answers.map((answer, i) => {
                       const name = multipleChoice ? `answers[${i}].selected` : 'answer'
+                      /* istanbul ignore next */
+                      const onAnswerChange = (e, { value }) => {
+                        if (multipleChoice) {
+                          const numOfSelected = values.answers.filter(item => item.selected).length
+                          setFieldValue(
+                            name,
+                            numOfSelected < maxSelectable ? !values.answers[i].selected : false
+                          )
+                        } else {
+                          setFieldValue(name, value)
+                        }
+                      }
                       return (
                         <Form.Field
                           key={i}

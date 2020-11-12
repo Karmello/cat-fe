@@ -34,7 +34,32 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
         dirty,
       } = formik
 
+      /* istanbul ignore next */
       if (apiErrors) errors = apiErrors
+
+      /* istanbul ignore next */
+      const onCurrentPasswordChange = (e, { value }) => {
+        setApiErrors(null)
+        const err =
+          checkPresence(value) ||
+          checkAlphaChars(true)(value) ||
+          checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
+          checkMaxLength(PASSWORD_MAX_LENGTH)(value)
+        setFieldError('currentPassword', err || undefined)
+        setFieldValue('currentPassword', value)
+      }
+
+      /* istanbul ignore next */
+      const onNewPasswordChange = (e, { value }) => {
+        setApiErrors(null)
+        const err =
+          checkPresence(value) ||
+          checkAlphaChars(true)(value) ||
+          checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
+          checkMaxLength(PASSWORD_MAX_LENGTH)(value)
+        setFieldError('newPassword', err || undefined)
+        setFieldValue('newPassword', value)
+      }
 
       return (
         <>
@@ -48,16 +73,7 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
               label={dict.currentPassword}
               placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
               value={values.currentPassword}
-              onChange={(e, { value }) => {
-                setApiErrors(null)
-                const err =
-                  checkPresence(value) ||
-                  checkAlphaChars(true)(value) ||
-                  checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
-                  checkMaxLength(PASSWORD_MAX_LENGTH)(value)
-                setFieldError('currentPassword', err || undefined)
-                setFieldValue('currentPassword', value)
-              }}
+              onChange={onCurrentPasswordChange}
               disabled={isSubmitting}
               autoComplete="off"
               error={handleError(errors, 'currentPassword')}
@@ -68,16 +84,7 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
               label={dict.newPassword}
               placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
               value={values.newPassword}
-              onChange={(e, { value }) => {
-                setApiErrors(null)
-                const err =
-                  checkPresence(value) ||
-                  checkAlphaChars(true)(value) ||
-                  checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
-                  checkMaxLength(PASSWORD_MAX_LENGTH)(value)
-                setFieldError('newPassword', err || undefined)
-                setFieldValue('newPassword', value)
-              }}
+              onChange={onNewPasswordChange}
               disabled={isSubmitting}
               autoComplete="off"
               error={handleError(errors, 'newPassword')}
@@ -86,7 +93,10 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
               type="submit"
               floated="right"
               color="blue"
-              disabled={!dirty || !isValid || isSubmitting}
+              disabled={
+                /* istanbul ignore next */
+                !dirty || !isValid || isSubmitting
+              }
             >
               {dict.submit}
             </Button>

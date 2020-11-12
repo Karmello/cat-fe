@@ -1,7 +1,115 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`BrowseQuestionsPage component should shallow render 1`] = `
-<Fragment>
+exports[`BrowseQuestionsPage component should mount 1`] = `
+<BrowseQuestionsPage
+  dispatch={[Function]}
+  remoteData={
+    Object {
+      "questions": Object {
+        "count": 50,
+        "data": Array [
+          Object {
+            "_id": "123412341234123412341234",
+            "answeredTimes": 300,
+            "answers": Array [
+              Object {
+                "text": "Water",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 200,
+                },
+              },
+              Object {
+                "text": "Tea",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": false,
+                  "length": 99,
+                },
+              },
+              Object {
+                "text": "Coffee",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 50,
+                },
+              },
+              Object {
+                "text": "Beer",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 37,
+                },
+              },
+            ],
+            "options": Object {
+              "maxSelectable": 3,
+              "multipleChoice": true,
+            },
+            "text": "What's your favourite drink ?",
+            "timestamp": 1566462725620,
+            "userId": "123412341234123412341234",
+          },
+          Object {
+            "_id": "123412341234123412341234",
+            "answeredTimes": 300,
+            "answers": Array [
+              Object {
+                "text": "Water",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": false,
+                  "length": 200,
+                },
+              },
+              Object {
+                "text": "Tea",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": false,
+                  "length": 99,
+                },
+              },
+              Object {
+                "text": "Coffee",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": false,
+                  "length": 50,
+                },
+              },
+              Object {
+                "text": "Beer",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": false,
+                  "length": 37,
+                },
+              },
+            ],
+            "options": Object {
+              "maxSelectable": 3,
+              "multipleChoice": true,
+            },
+            "text": "What's your favourite drink ?",
+            "timestamp": 1566462725620,
+            "userId": "123412341234123412341234",
+          },
+        ],
+      },
+      "stats": Object {
+        "count": Object {
+          "answers": 100,
+          "questions": 30,
+          "users": 5,
+        },
+      },
+    }
+  }
+>
   <Header
     as="h3"
     content="Browse questions"
@@ -12,25 +120,74 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
         name="search"
       />
     }
-  />
+  >
+    <h3
+      className="ui header"
+    >
+      <Icon
+        as="i"
+        color="blue"
+        name="search"
+      >
+        <i
+          aria-hidden="true"
+          className="blue search icon"
+          onClick={[Function]}
+        />
+      </Icon>
+      <HeaderContent>
+        <div
+          className="content"
+        >
+          Browse questions
+        </div>
+      </HeaderContent>
+    </h3>
+  </Header>
   <Divider
     hidden={true}
-  />
+  >
+    <div
+      className="ui hidden divider"
+    />
+  </Divider>
   <Message
     content="To make your search more accurate, you can provide space separated keywords and choose to expect either all of them or at least one to be a part of question."
     info={true}
     size="tiny"
-  />
+  >
+    <div
+      className="ui tiny info message"
+    >
+      <MessageContent>
+        <div
+          className="content"
+        >
+          <p>
+            To make your search more accurate, you can provide space separated keywords and choose to expect either all of them or at least one to be a part of question.
+          </p>
+        </div>
+      </MessageContent>
+    </div>
+  </Message>
   <Divider
     hidden={true}
-  />
+  >
+    <div
+      className="ui hidden divider"
+    />
+  </Divider>
   <BrowseQuestionsForm
     activePage={1}
-    initialValues={null}
+    initialValues={
+      Object {
+        "filter": "ALL",
+      }
+    }
     remoteData={
       Object {
         "questions": Object {
-          "count": 1,
+          "count": 50,
           "data": Array [
             Object {
               "_id": "123412341234123412341234",
@@ -77,6 +234,51 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
             },
+            Object {
+              "_id": "123412341234123412341234",
+              "answeredTimes": 300,
+              "answers": Array [
+                Object {
+                  "text": "Water",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": false,
+                    "length": 200,
+                  },
+                },
+                Object {
+                  "text": "Tea",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": false,
+                    "length": 99,
+                  },
+                },
+                Object {
+                  "text": "Coffee",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": false,
+                    "length": 50,
+                  },
+                },
+                Object {
+                  "text": "Beer",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": false,
+                    "length": 37,
+                  },
+                },
+              ],
+              "options": Object {
+                "maxSelectable": 3,
+                "multipleChoice": true,
+              },
+              "text": "What's your favourite drink ?",
+              "timestamp": 1566462725620,
+              "userId": "123412341234123412341234",
+            },
           ],
         },
         "stats": Object {
@@ -90,37 +292,17 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
     }
     setActivePage={[Function]}
   >
-    <Component />
-  </BrowseQuestionsForm>
-  <div
-    id="questionListSection"
-  >
-    <Divider
-      hidden={true}
-    />
-    <div
-      style={
+    <Component
+      initialValues={
         Object {
-          "height": "50px",
+          "filter": "ALL",
         }
       }
-    >
-      <Statistic
-        horizontal={true}
-        label="item found"
-        size="tiny"
-        value="1"
-      />
-    </div>
-    <Divider
-      hidden={true}
-    />
-    <QuestionList
-      dispatch={[MockFunction]}
+      onSubmit={[Function]}
       remoteData={
         Object {
           "questions": Object {
-            "count": 1,
+            "count": 50,
             "data": Array [
               Object {
                 "_id": "123412341234123412341234",
@@ -167,6 +349,51 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
                 "timestamp": 1566462725620,
                 "userId": "123412341234123412341234",
               },
+              Object {
+                "_id": "123412341234123412341234",
+                "answeredTimes": 300,
+                "answers": Array [
+                  Object {
+                    "text": "Water",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 200,
+                    },
+                  },
+                  Object {
+                    "text": "Tea",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 99,
+                    },
+                  },
+                  Object {
+                    "text": "Coffee",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 50,
+                    },
+                  },
+                  Object {
+                    "text": "Beer",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 37,
+                    },
+                  },
+                ],
+                "options": Object {
+                  "maxSelectable": 3,
+                  "multipleChoice": true,
+                },
+                "text": "What's your favourite drink ?",
+                "timestamp": 1566462725620,
+                "userId": "123412341234123412341234",
+              },
             ],
           },
           "stats": Object {
@@ -178,6 +405,2625 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
           },
         }
       }
+      setActivePage={[Function]}
+    >
+      <Formik
+        initialValues={
+          Object {
+            "filter": "ALL",
+          }
+        }
+        onSubmit={[Function]}
+        validateOnBlur={false}
+        validateOnChange={false}
+      >
+        <Loader
+          active={false}
+          indeterminate={true}
+        >
+          <div
+            className="ui indeterminate text loader"
+          >
+            Searching ...
+          </div>
+        </Loader>
+        <Form
+          as="form"
+          onSubmit={[Function]}
+        >
+          <form
+            className="ui form"
+            onSubmit={[Function]}
+          >
+            <FormGroup
+              inline={true}
+            >
+              <div
+                className="inline fields"
+              >
+                <label>
+                  Show
+                </label>
+                <FormRadio
+                  as={[Function]}
+                  checked={true}
+                  control={[Function]}
+                  disabled={true}
+                  key="0"
+                  label="All"
+                  name="filter"
+                  onChange={[Function]}
+                  value="ALL"
+                >
+                  <FormField
+                    checked={true}
+                    control={[Function]}
+                    disabled={true}
+                    label="All"
+                    name="filter"
+                    onChange={[Function]}
+                    value="ALL"
+                  >
+                    <div
+                      className="disabled field"
+                    >
+                      <Radio
+                        aria-describedby={null}
+                        checked={true}
+                        disabled={true}
+                        label="All"
+                        name="filter"
+                        onChange={[Function]}
+                        type="radio"
+                        value="ALL"
+                      >
+                        <Checkbox
+                          aria-describedby={null}
+                          checked={true}
+                          disabled={true}
+                          label="All"
+                          name="filter"
+                          onChange={[Function]}
+                          radio={true}
+                          type="radio"
+                          value="ALL"
+                        >
+                          <div
+                            className="ui checked disabled radio checkbox"
+                            onChange={[Function]}
+                            onClick={[Function]}
+                            onMouseDown={[Function]}
+                            onMouseUp={[Function]}
+                          >
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    checked=""
+                                    class="hidden"
+                                    disabled=""
+                                    name="filter"
+                                    readonly=""
+                                    tabindex="-1"
+                                    type="radio"
+                                    value="ALL"
+                                  />,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <input
+                                      checked=""
+                                      class="hidden"
+                                      disabled=""
+                                      name="filter"
+                                      readonly=""
+                                      tabindex="-1"
+                                      type="radio"
+                                      value="ALL"
+                                    />,
+                                  }
+                                }
+                              >
+                                <input
+                                  aria-describedby={null}
+                                  checked={true}
+                                  className="hidden"
+                                  disabled={true}
+                                  name="filter"
+                                  readOnly={true}
+                                  tabIndex={-1}
+                                  type="radio"
+                                  value="ALL"
+                                />
+                              </RefFindNode>
+                            </Ref>
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    All
+                                  </label>,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <label>
+                                      All
+                                    </label>,
+                                  }
+                                }
+                              >
+                                <label>
+                                  All
+                                </label>
+                              </RefFindNode>
+                            </Ref>
+                          </div>
+                        </Checkbox>
+                      </Radio>
+                    </div>
+                  </FormField>
+                </FormRadio>
+                <FormRadio
+                  as={[Function]}
+                  checked={false}
+                  control={[Function]}
+                  disabled={true}
+                  key="1"
+                  label="Created by you"
+                  name="filter"
+                  onChange={[Function]}
+                  value="CREATED_BY_YOU"
+                >
+                  <FormField
+                    checked={false}
+                    control={[Function]}
+                    disabled={true}
+                    label="Created by you"
+                    name="filter"
+                    onChange={[Function]}
+                    value="CREATED_BY_YOU"
+                  >
+                    <div
+                      className="disabled field"
+                    >
+                      <Radio
+                        aria-describedby={null}
+                        checked={false}
+                        disabled={true}
+                        label="Created by you"
+                        name="filter"
+                        onChange={[Function]}
+                        type="radio"
+                        value="CREATED_BY_YOU"
+                      >
+                        <Checkbox
+                          aria-describedby={null}
+                          checked={false}
+                          disabled={true}
+                          label="Created by you"
+                          name="filter"
+                          onChange={[Function]}
+                          radio={true}
+                          type="radio"
+                          value="CREATED_BY_YOU"
+                        >
+                          <div
+                            className="ui disabled radio checkbox"
+                            onChange={[Function]}
+                            onClick={[Function]}
+                            onMouseDown={[Function]}
+                            onMouseUp={[Function]}
+                          >
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    class="hidden"
+                                    disabled=""
+                                    name="filter"
+                                    readonly=""
+                                    tabindex="-1"
+                                    type="radio"
+                                    value="CREATED_BY_YOU"
+                                  />,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <input
+                                      class="hidden"
+                                      disabled=""
+                                      name="filter"
+                                      readonly=""
+                                      tabindex="-1"
+                                      type="radio"
+                                      value="CREATED_BY_YOU"
+                                    />,
+                                  }
+                                }
+                              >
+                                <input
+                                  aria-describedby={null}
+                                  checked={false}
+                                  className="hidden"
+                                  disabled={true}
+                                  name="filter"
+                                  readOnly={true}
+                                  tabIndex={-1}
+                                  type="radio"
+                                  value="CREATED_BY_YOU"
+                                />
+                              </RefFindNode>
+                            </Ref>
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    Created by you
+                                  </label>,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <label>
+                                      Created by you
+                                    </label>,
+                                  }
+                                }
+                              >
+                                <label>
+                                  Created by you
+                                </label>
+                              </RefFindNode>
+                            </Ref>
+                          </div>
+                        </Checkbox>
+                      </Radio>
+                    </div>
+                  </FormField>
+                </FormRadio>
+                <FormRadio
+                  as={[Function]}
+                  checked={false}
+                  control={[Function]}
+                  disabled={true}
+                  key="2"
+                  label="Answered by you"
+                  name="filter"
+                  onChange={[Function]}
+                  value="EDITED_BY_YOU"
+                >
+                  <FormField
+                    checked={false}
+                    control={[Function]}
+                    disabled={true}
+                    label="Answered by you"
+                    name="filter"
+                    onChange={[Function]}
+                    value="EDITED_BY_YOU"
+                  >
+                    <div
+                      className="disabled field"
+                    >
+                      <Radio
+                        aria-describedby={null}
+                        checked={false}
+                        disabled={true}
+                        label="Answered by you"
+                        name="filter"
+                        onChange={[Function]}
+                        type="radio"
+                        value="EDITED_BY_YOU"
+                      >
+                        <Checkbox
+                          aria-describedby={null}
+                          checked={false}
+                          disabled={true}
+                          label="Answered by you"
+                          name="filter"
+                          onChange={[Function]}
+                          radio={true}
+                          type="radio"
+                          value="EDITED_BY_YOU"
+                        >
+                          <div
+                            className="ui disabled radio checkbox"
+                            onChange={[Function]}
+                            onClick={[Function]}
+                            onMouseDown={[Function]}
+                            onMouseUp={[Function]}
+                          >
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    class="hidden"
+                                    disabled=""
+                                    name="filter"
+                                    readonly=""
+                                    tabindex="-1"
+                                    type="radio"
+                                    value="EDITED_BY_YOU"
+                                  />,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <input
+                                      class="hidden"
+                                      disabled=""
+                                      name="filter"
+                                      readonly=""
+                                      tabindex="-1"
+                                      type="radio"
+                                      value="EDITED_BY_YOU"
+                                    />,
+                                  }
+                                }
+                              >
+                                <input
+                                  aria-describedby={null}
+                                  checked={false}
+                                  className="hidden"
+                                  disabled={true}
+                                  name="filter"
+                                  readOnly={true}
+                                  tabIndex={-1}
+                                  type="radio"
+                                  value="EDITED_BY_YOU"
+                                />
+                              </RefFindNode>
+                            </Ref>
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    Answered by you
+                                  </label>,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <label>
+                                      Answered by you
+                                    </label>,
+                                  }
+                                }
+                              >
+                                <label>
+                                  Answered by you
+                                </label>
+                              </RefFindNode>
+                            </Ref>
+                          </div>
+                        </Checkbox>
+                      </Radio>
+                    </div>
+                  </FormField>
+                </FormRadio>
+              </div>
+            </FormGroup>
+            <Divider
+              section={true}
+            >
+              <div
+                className="ui section divider"
+              />
+            </Divider>
+            <FormGroup
+              inline={true}
+            >
+              <div
+                className="inline fields"
+              >
+                <label>
+                  Sort by
+                </label>
+                <FormRadio
+                  as={[Function]}
+                  checked={false}
+                  control={[Function]}
+                  disabled={false}
+                  key="0"
+                  label="Date created"
+                  name="sortBy"
+                  onChange={[Function]}
+                  value="timestamp"
+                >
+                  <FormField
+                    checked={false}
+                    control={[Function]}
+                    disabled={false}
+                    label="Date created"
+                    name="sortBy"
+                    onChange={[Function]}
+                    value="timestamp"
+                  >
+                    <div
+                      className="field"
+                    >
+                      <Radio
+                        aria-describedby={null}
+                        checked={false}
+                        disabled={false}
+                        label="Date created"
+                        name="sortBy"
+                        onChange={[Function]}
+                        type="radio"
+                        value="timestamp"
+                      >
+                        <Checkbox
+                          aria-describedby={null}
+                          checked={false}
+                          disabled={false}
+                          label="Date created"
+                          name="sortBy"
+                          onChange={[Function]}
+                          radio={true}
+                          type="radio"
+                          value="timestamp"
+                        >
+                          <div
+                            className="ui radio checkbox"
+                            onChange={[Function]}
+                            onClick={[Function]}
+                            onMouseDown={[Function]}
+                            onMouseUp={[Function]}
+                          >
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    class="hidden"
+                                    name="sortBy"
+                                    readonly=""
+                                    tabindex="0"
+                                    type="radio"
+                                    value="timestamp"
+                                  />,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <input
+                                      class="hidden"
+                                      name="sortBy"
+                                      readonly=""
+                                      tabindex="0"
+                                      type="radio"
+                                      value="timestamp"
+                                    />,
+                                  }
+                                }
+                              >
+                                <input
+                                  aria-describedby={null}
+                                  checked={false}
+                                  className="hidden"
+                                  disabled={false}
+                                  name="sortBy"
+                                  readOnly={true}
+                                  tabIndex={0}
+                                  type="radio"
+                                  value="timestamp"
+                                />
+                              </RefFindNode>
+                            </Ref>
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    Date created
+                                  </label>,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <label>
+                                      Date created
+                                    </label>,
+                                  }
+                                }
+                              >
+                                <label>
+                                  Date created
+                                </label>
+                              </RefFindNode>
+                            </Ref>
+                          </div>
+                        </Checkbox>
+                      </Radio>
+                    </div>
+                  </FormField>
+                </FormRadio>
+                <FormRadio
+                  as={[Function]}
+                  checked={false}
+                  control={[Function]}
+                  disabled={false}
+                  key="1"
+                  label="Most popular"
+                  name="sortBy"
+                  onChange={[Function]}
+                  value="answeredTimes"
+                >
+                  <FormField
+                    checked={false}
+                    control={[Function]}
+                    disabled={false}
+                    label="Most popular"
+                    name="sortBy"
+                    onChange={[Function]}
+                    value="answeredTimes"
+                  >
+                    <div
+                      className="field"
+                    >
+                      <Radio
+                        aria-describedby={null}
+                        checked={false}
+                        disabled={false}
+                        label="Most popular"
+                        name="sortBy"
+                        onChange={[Function]}
+                        type="radio"
+                        value="answeredTimes"
+                      >
+                        <Checkbox
+                          aria-describedby={null}
+                          checked={false}
+                          disabled={false}
+                          label="Most popular"
+                          name="sortBy"
+                          onChange={[Function]}
+                          radio={true}
+                          type="radio"
+                          value="answeredTimes"
+                        >
+                          <div
+                            className="ui radio checkbox"
+                            onChange={[Function]}
+                            onClick={[Function]}
+                            onMouseDown={[Function]}
+                            onMouseUp={[Function]}
+                          >
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    class="hidden"
+                                    name="sortBy"
+                                    readonly=""
+                                    tabindex="0"
+                                    type="radio"
+                                    value="answeredTimes"
+                                  />,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <input
+                                      class="hidden"
+                                      name="sortBy"
+                                      readonly=""
+                                      tabindex="0"
+                                      type="radio"
+                                      value="answeredTimes"
+                                    />,
+                                  }
+                                }
+                              >
+                                <input
+                                  aria-describedby={null}
+                                  checked={false}
+                                  className="hidden"
+                                  disabled={false}
+                                  name="sortBy"
+                                  readOnly={true}
+                                  tabIndex={0}
+                                  type="radio"
+                                  value="answeredTimes"
+                                />
+                              </RefFindNode>
+                            </Ref>
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    Most popular
+                                  </label>,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <label>
+                                      Most popular
+                                    </label>,
+                                  }
+                                }
+                              >
+                                <label>
+                                  Most popular
+                                </label>
+                              </RefFindNode>
+                            </Ref>
+                          </div>
+                        </Checkbox>
+                      </Radio>
+                    </div>
+                  </FormField>
+                </FormRadio>
+              </div>
+            </FormGroup>
+            <Divider
+              section={true}
+            >
+              <div
+                className="ui section divider"
+              />
+            </Divider>
+            <FormInput
+              as={[Function]}
+              autoComplete="new-password"
+              control={[Function]}
+              disabled={false}
+              label="Keywords"
+              name="keywords"
+              onChange={[Function]}
+            >
+              <FormField
+                autoComplete="new-password"
+                control={[Function]}
+                disabled={false}
+                label="Keywords"
+                name="keywords"
+                onChange={[Function]}
+              >
+                <div
+                  className="field"
+                >
+                  <label>
+                    Keywords
+                  </label>
+                  <Input
+                    aria-describedby={null}
+                    autoComplete="new-password"
+                    disabled={false}
+                    name="keywords"
+                    onChange={[Function]}
+                    type="text"
+                  >
+                    <div
+                      className="ui input"
+                    >
+                      <input
+                        aria-describedby={null}
+                        autoComplete="new-password"
+                        disabled={false}
+                        name="keywords"
+                        onChange={[Function]}
+                        type="text"
+                      />
+                    </div>
+                  </Input>
+                </div>
+              </FormField>
+            </FormInput>
+            <FormGroup
+              inline={true}
+            >
+              <div
+                className="inline fields"
+              >
+                <label>
+                  Must include
+                </label>
+                <FormRadio
+                  as={[Function]}
+                  checked={false}
+                  control={[Function]}
+                  disabled={true}
+                  key="0"
+                  label="All"
+                  name="keywordsMode"
+                  onChange={[Function]}
+                  value="ALL"
+                >
+                  <FormField
+                    checked={false}
+                    control={[Function]}
+                    disabled={true}
+                    label="All"
+                    name="keywordsMode"
+                    onChange={[Function]}
+                    value="ALL"
+                  >
+                    <div
+                      className="disabled field"
+                    >
+                      <Radio
+                        aria-describedby={null}
+                        checked={false}
+                        disabled={true}
+                        label="All"
+                        name="keywordsMode"
+                        onChange={[Function]}
+                        type="radio"
+                        value="ALL"
+                      >
+                        <Checkbox
+                          aria-describedby={null}
+                          checked={false}
+                          disabled={true}
+                          label="All"
+                          name="keywordsMode"
+                          onChange={[Function]}
+                          radio={true}
+                          type="radio"
+                          value="ALL"
+                        >
+                          <div
+                            className="ui disabled radio checkbox"
+                            onChange={[Function]}
+                            onClick={[Function]}
+                            onMouseDown={[Function]}
+                            onMouseUp={[Function]}
+                          >
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    class="hidden"
+                                    disabled=""
+                                    name="keywordsMode"
+                                    readonly=""
+                                    tabindex="-1"
+                                    type="radio"
+                                    value="ALL"
+                                  />,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <input
+                                      class="hidden"
+                                      disabled=""
+                                      name="keywordsMode"
+                                      readonly=""
+                                      tabindex="-1"
+                                      type="radio"
+                                      value="ALL"
+                                    />,
+                                  }
+                                }
+                              >
+                                <input
+                                  aria-describedby={null}
+                                  checked={false}
+                                  className="hidden"
+                                  disabled={true}
+                                  name="keywordsMode"
+                                  readOnly={true}
+                                  tabIndex={-1}
+                                  type="radio"
+                                  value="ALL"
+                                />
+                              </RefFindNode>
+                            </Ref>
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    All
+                                  </label>,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <label>
+                                      All
+                                    </label>,
+                                  }
+                                }
+                              >
+                                <label>
+                                  All
+                                </label>
+                              </RefFindNode>
+                            </Ref>
+                          </div>
+                        </Checkbox>
+                      </Radio>
+                    </div>
+                  </FormField>
+                </FormRadio>
+                <FormRadio
+                  as={[Function]}
+                  checked={false}
+                  control={[Function]}
+                  disabled={true}
+                  key="1"
+                  label="Any"
+                  name="keywordsMode"
+                  onChange={[Function]}
+                  value="ANY"
+                >
+                  <FormField
+                    checked={false}
+                    control={[Function]}
+                    disabled={true}
+                    label="Any"
+                    name="keywordsMode"
+                    onChange={[Function]}
+                    value="ANY"
+                  >
+                    <div
+                      className="disabled field"
+                    >
+                      <Radio
+                        aria-describedby={null}
+                        checked={false}
+                        disabled={true}
+                        label="Any"
+                        name="keywordsMode"
+                        onChange={[Function]}
+                        type="radio"
+                        value="ANY"
+                      >
+                        <Checkbox
+                          aria-describedby={null}
+                          checked={false}
+                          disabled={true}
+                          label="Any"
+                          name="keywordsMode"
+                          onChange={[Function]}
+                          radio={true}
+                          type="radio"
+                          value="ANY"
+                        >
+                          <div
+                            className="ui disabled radio checkbox"
+                            onChange={[Function]}
+                            onClick={[Function]}
+                            onMouseDown={[Function]}
+                            onMouseUp={[Function]}
+                          >
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <input
+                                    class="hidden"
+                                    disabled=""
+                                    name="keywordsMode"
+                                    readonly=""
+                                    tabindex="-1"
+                                    type="radio"
+                                    value="ANY"
+                                  />,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <input
+                                      class="hidden"
+                                      disabled=""
+                                      name="keywordsMode"
+                                      readonly=""
+                                      tabindex="-1"
+                                      type="radio"
+                                      value="ANY"
+                                    />,
+                                  }
+                                }
+                              >
+                                <input
+                                  aria-describedby={null}
+                                  checked={false}
+                                  className="hidden"
+                                  disabled={true}
+                                  name="keywordsMode"
+                                  readOnly={true}
+                                  tabIndex={-1}
+                                  type="radio"
+                                  value="ANY"
+                                />
+                              </RefFindNode>
+                            </Ref>
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <label>
+                                    Any
+                                  </label>,
+                                }
+                              }
+                            >
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <label>
+                                      Any
+                                    </label>,
+                                  }
+                                }
+                              >
+                                <label>
+                                  Any
+                                </label>
+                              </RefFindNode>
+                            </Ref>
+                          </div>
+                        </Checkbox>
+                      </Radio>
+                    </div>
+                  </FormField>
+                </FormRadio>
+              </div>
+            </FormGroup>
+            <div
+              style={
+                Object {
+                  "height": "50px",
+                }
+              }
+            >
+              <Button
+                as="button"
+                id="hiddenSearchQuestionsButton"
+                style={
+                  Object {
+                    "display": "none",
+                  }
+                }
+                type="submit"
+              >
+                <Ref
+                  innerRef={
+                    Object {
+                      "current": <button
+                        class="ui button"
+                        id="hiddenSearchQuestionsButton"
+                        style="display: none;"
+                        type="submit"
+                      />,
+                    }
+                  }
+                >
+                  <RefFindNode
+                    innerRef={
+                      Object {
+                        "current": <button
+                          class="ui button"
+                          id="hiddenSearchQuestionsButton"
+                          style="display: none;"
+                          type="submit"
+                        />,
+                      }
+                    }
+                  >
+                    <button
+                      className="ui button"
+                      id="hiddenSearchQuestionsButton"
+                      onClick={[Function]}
+                      style={
+                        Object {
+                          "display": "none",
+                        }
+                      }
+                      type="submit"
+                    />
+                  </RefFindNode>
+                </Ref>
+              </Button>
+              <Button
+                as="button"
+                color="blue"
+                disabled={false}
+                floated="right"
+                onClick={[Function]}
+                type="submit"
+              >
+                <Ref
+                  innerRef={
+                    Object {
+                      "current": <button
+                        class="ui blue right floated button"
+                        type="submit"
+                      >
+                        Search
+                      </button>,
+                    }
+                  }
+                >
+                  <RefFindNode
+                    innerRef={
+                      Object {
+                        "current": <button
+                          class="ui blue right floated button"
+                          type="submit"
+                        >
+                          Search
+                        </button>,
+                      }
+                    }
+                  >
+                    <button
+                      className="ui blue right floated button"
+                      onClick={[Function]}
+                      type="submit"
+                    >
+                      Search
+                    </button>
+                  </RefFindNode>
+                </Ref>
+              </Button>
+            </div>
+          </form>
+        </Form>
+      </Formik>
+    </Component>
+  </BrowseQuestionsForm>
+  <div
+    id="questionListSection"
+  >
+    <Divider
+      hidden={true}
+    >
+      <div
+        className="ui hidden divider"
+      />
+    </Divider>
+    <div
+      style={
+        Object {
+          "height": "50px",
+        }
+      }
+    >
+      <Statistic
+        horizontal={true}
+        label="items found"
+        size="tiny"
+        value="50"
+      >
+        <div
+          className="ui tiny horizontal statistic"
+        >
+          <StatisticValue
+            content="50"
+          >
+            <div
+              className="value"
+            >
+              50
+            </div>
+          </StatisticValue>
+          <StatisticLabel
+            content="items found"
+          >
+            <div
+              className="label"
+            >
+              items found
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+    </div>
+    <Pagination
+      activePage={1}
+      aria-label="Pagination Navigation"
+      boundaryRange={0}
+      disabled={false}
+      ellipsisItem={null}
+      firstItem={
+        Object {
+          "content": <Icon
+            as="i"
+            name="angle double left"
+          />,
+          "icon": true,
+        }
+      }
+      lastItem={
+        Object {
+          "content": <Icon
+            as="i"
+            name="angle double right"
+          />,
+          "icon": true,
+        }
+      }
+      nextItem={
+        Object {
+          "content": <Icon
+            as="i"
+            name="angle right"
+          />,
+          "icon": true,
+        }
+      }
+      onPageChange={[Function]}
+      pageItem={
+        <Dropdown
+          additionLabel="Add "
+          additionPosition="top"
+          closeOnBlur={true}
+          closeOnEscape={true}
+          compact={true}
+          deburr={false}
+          icon={null}
+          minCharacters={1}
+          noResultsMessage="No results found."
+          onChange={[Function]}
+          openOnFocus={true}
+          options={
+            Array [
+              Object {
+                "key": 1,
+                "text": 1,
+                "value": 1,
+              },
+              Object {
+                "key": 2,
+                "text": 2,
+                "value": 2,
+              },
+            ]
+          }
+          placeholder="Select ..."
+          renderLabel={[Function]}
+          search={true}
+          searchInput="text"
+          selectOnBlur={true}
+          selectOnNavigation={true}
+          selection={true}
+          style={
+            Object {
+              "border": "none",
+              "borderRadius": 0,
+              "borderRight": "1px solid lightgray",
+            }
+          }
+          text="Page #1"
+          wrapSelection={true}
+        />
+      }
+      prevItem={
+        Object {
+          "content": <Icon
+            as="i"
+            name="angle left"
+          />,
+          "icon": true,
+        }
+      }
+      siblingRange={0}
+      totalPages={2}
+    >
+      <Menu
+        aria-label="Pagination Navigation"
+        pagination={true}
+        role="navigation"
+      >
+        <div
+          aria-label="Pagination Navigation"
+          className="ui pagination menu"
+          role="navigation"
+        >
+          <PaginationItem
+            active={false}
+            content={
+              <Icon
+                as="i"
+                name="angle double left"
+              />
+            }
+            disabled={false}
+            icon={true}
+            key="firstItem-1"
+            onClick={[Function]}
+            type="firstItem"
+            value={1}
+          >
+            <MenuItem
+              active={false}
+              aria-current={false}
+              aria-disabled={false}
+              content={
+                <Icon
+                  as="i"
+                  name="angle double left"
+                />
+              }
+              disabled={false}
+              icon={true}
+              onClick={[Function]}
+              onKeyDown={[Function]}
+              tabIndex={0}
+              type="firstItem"
+              value={1}
+            >
+              <a
+                aria-current={false}
+                aria-disabled={false}
+                className="icon item"
+                onClick={[Function]}
+                onKeyDown={[Function]}
+                tabIndex={0}
+                type="firstItem"
+                value={1}
+              >
+                <Icon
+                  as="i"
+                  name="angle double left"
+                >
+                  <i
+                    aria-hidden="true"
+                    className="angle double left icon"
+                    onClick={[Function]}
+                  />
+                </Icon>
+              </a>
+            </MenuItem>
+          </PaginationItem>
+          <PaginationItem
+            active={false}
+            content={
+              <Icon
+                as="i"
+                name="angle left"
+              />
+            }
+            disabled={false}
+            icon={true}
+            key="prevItem-1"
+            onClick={[Function]}
+            type="prevItem"
+            value={1}
+          >
+            <MenuItem
+              active={false}
+              aria-current={false}
+              aria-disabled={false}
+              content={
+                <Icon
+                  as="i"
+                  name="angle left"
+                />
+              }
+              disabled={false}
+              icon={true}
+              onClick={[Function]}
+              onKeyDown={[Function]}
+              tabIndex={0}
+              type="prevItem"
+              value={1}
+            >
+              <a
+                aria-current={false}
+                aria-disabled={false}
+                className="icon item"
+                onClick={[Function]}
+                onKeyDown={[Function]}
+                tabIndex={0}
+                type="prevItem"
+                value={1}
+              >
+                <Icon
+                  as="i"
+                  name="angle left"
+                >
+                  <i
+                    aria-hidden="true"
+                    className="angle left icon"
+                    onClick={[Function]}
+                  />
+                </Icon>
+              </a>
+            </MenuItem>
+          </PaginationItem>
+          <Dropdown
+            active={true}
+            additionLabel="Add "
+            additionPosition="top"
+            closeOnBlur={true}
+            closeOnEscape={true}
+            compact={true}
+            content={1}
+            deburr={false}
+            disabled={false}
+            icon={null}
+            key="pageItem-1"
+            minCharacters={1}
+            noResultsMessage="No results found."
+            onChange={[Function]}
+            onClick={[Function]}
+            openOnFocus={true}
+            options={
+              Array [
+                Object {
+                  "key": 1,
+                  "text": 1,
+                  "value": 1,
+                },
+                Object {
+                  "key": 2,
+                  "text": 2,
+                  "value": 2,
+                },
+              ]
+            }
+            placeholder="Select ..."
+            renderLabel={[Function]}
+            search={true}
+            searchInput="text"
+            selectOnBlur={true}
+            selectOnNavigation={true}
+            selection={true}
+            style={
+              Object {
+                "border": "none",
+                "borderRadius": 0,
+                "borderRight": "1px solid lightgray",
+              }
+            }
+            text="Page #1"
+            type="pageItem"
+            value={1}
+            wrapSelection={true}
+          >
+            <Ref
+              innerRef={
+                Object {
+                  "current": <div
+                    aria-disabled="false"
+                    aria-expanded="false"
+                    class="ui compact search selection dropdown"
+                    content="1"
+                    role="combobox"
+                    style="border-right: 1px solid lightgray; border-radius: 0;"
+                    type="pageItem"
+                  >
+                    <input
+                      aria-autocomplete="list"
+                      autocomplete="off"
+                      class="search"
+                      tabindex="0"
+                      type="text"
+                      value=""
+                    />
+                    <div
+                      aria-atomic="true"
+                      aria-live="polite"
+                      class="divider text"
+                      role="alert"
+                    >
+                      Page #1
+                    </div>
+                    <div
+                      class="menu transition"
+                      role="listbox"
+                    >
+                      <div
+                        aria-checked="true"
+                        aria-selected="true"
+                        class="active selected item"
+                        role="option"
+                        style="pointer-events: all;"
+                      >
+                        <span
+                          class="text"
+                        >
+                          1
+                        </span>
+                      </div>
+                      <div
+                        aria-checked="false"
+                        aria-selected="false"
+                        class="item"
+                        role="option"
+                        style="pointer-events: all;"
+                      >
+                        <span
+                          class="text"
+                        >
+                          2
+                        </span>
+                      </div>
+                    </div>
+                  </div>,
+                }
+              }
+            >
+              <RefFindNode
+                innerRef={
+                  Object {
+                    "current": <div
+                      aria-disabled="false"
+                      aria-expanded="false"
+                      class="ui compact search selection dropdown"
+                      content="1"
+                      role="combobox"
+                      style="border-right: 1px solid lightgray; border-radius: 0;"
+                      type="pageItem"
+                    >
+                      <input
+                        aria-autocomplete="list"
+                        autocomplete="off"
+                        class="search"
+                        tabindex="0"
+                        type="text"
+                        value=""
+                      />
+                      <div
+                        aria-atomic="true"
+                        aria-live="polite"
+                        class="divider text"
+                        role="alert"
+                      >
+                        Page #1
+                      </div>
+                      <div
+                        class="menu transition"
+                        role="listbox"
+                      >
+                        <div
+                          aria-checked="true"
+                          aria-selected="true"
+                          class="active selected item"
+                          role="option"
+                          style="pointer-events: all;"
+                        >
+                          <span
+                            class="text"
+                          >
+                            1
+                          </span>
+                        </div>
+                        <div
+                          aria-checked="false"
+                          aria-selected="false"
+                          class="item"
+                          role="option"
+                          style="pointer-events: all;"
+                        >
+                          <span
+                            class="text"
+                          >
+                            2
+                          </span>
+                        </div>
+                      </div>
+                    </div>,
+                  }
+                }
+              >
+                <div
+                  active={true}
+                  aria-disabled={false}
+                  aria-expanded={false}
+                  className="ui compact search selection dropdown"
+                  content={1}
+                  onBlur={[Function]}
+                  onChange={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onKeyDown={[Function]}
+                  onMouseDown={[Function]}
+                  role="combobox"
+                  style={
+                    Object {
+                      "border": "none",
+                      "borderRadius": 0,
+                      "borderRight": "1px solid lightgray",
+                    }
+                  }
+                  type="pageItem"
+                >
+                  <Ref
+                    innerRef={
+                      Object {
+                        "current": <input
+                          aria-autocomplete="list"
+                          autocomplete="off"
+                          class="search"
+                          tabindex="0"
+                          type="text"
+                          value=""
+                        />,
+                      }
+                    }
+                  >
+                    <RefFindNode
+                      innerRef={
+                        Object {
+                          "current": <input
+                            aria-autocomplete="list"
+                            autocomplete="off"
+                            class="search"
+                            tabindex="0"
+                            type="text"
+                            value=""
+                          />,
+                        }
+                      }
+                    >
+                      <DropdownSearchInput
+                        autoComplete="off"
+                        key="text"
+                        onChange={[Function]}
+                        style={
+                          Object {
+                            "width": undefined,
+                          }
+                        }
+                        tabIndex={0}
+                        type="text"
+                        value=""
+                      >
+                        <input
+                          aria-autocomplete="list"
+                          autoComplete="off"
+                          className="search"
+                          onChange={[Function]}
+                          style={
+                            Object {
+                              "width": undefined,
+                            }
+                          }
+                          tabIndex={0}
+                          type="text"
+                          value=""
+                        />
+                      </DropdownSearchInput>
+                    </RefFindNode>
+                  </Ref>
+                  <DropdownText
+                    className="text"
+                    content="Page #1"
+                    key="Page #1"
+                  >
+                    <div
+                      aria-atomic={true}
+                      aria-live="polite"
+                      className="divider text"
+                      role="alert"
+                    >
+                      Page #1
+                    </div>
+                  </DropdownText>
+                  <DropdownMenu
+                    role="listbox"
+                  >
+                    <div
+                      className="menu transition"
+                      role="listbox"
+                    >
+                      <DropdownItem
+                        active={true}
+                        key="1"
+                        onClick={[Function]}
+                        selected={true}
+                        style={
+                          Object {
+                            "pointerEvents": "all",
+                          }
+                        }
+                        text={1}
+                        value={1}
+                      >
+                        <div
+                          aria-checked={true}
+                          aria-selected={true}
+                          className="active selected item"
+                          onClick={[Function]}
+                          role="option"
+                          style={
+                            Object {
+                              "pointerEvents": "all",
+                            }
+                          }
+                        >
+                          <span
+                            className="text"
+                          >
+                            1
+                          </span>
+                        </div>
+                      </DropdownItem>
+                      <DropdownItem
+                        active={false}
+                        key="2"
+                        onClick={[Function]}
+                        selected={false}
+                        style={
+                          Object {
+                            "pointerEvents": "all",
+                          }
+                        }
+                        text={2}
+                        value={2}
+                      >
+                        <div
+                          aria-checked={false}
+                          aria-selected={false}
+                          className="item"
+                          onClick={[Function]}
+                          role="option"
+                          style={
+                            Object {
+                              "pointerEvents": "all",
+                            }
+                          }
+                        >
+                          <span
+                            className="text"
+                          >
+                            2
+                          </span>
+                        </div>
+                      </DropdownItem>
+                    </div>
+                  </DropdownMenu>
+                </div>
+              </RefFindNode>
+            </Ref>
+          </Dropdown>
+          <PaginationItem
+            active={false}
+            content={
+              <Icon
+                as="i"
+                name="angle right"
+              />
+            }
+            disabled={false}
+            icon={true}
+            key="nextItem-2"
+            onClick={[Function]}
+            type="nextItem"
+            value={2}
+          >
+            <MenuItem
+              active={false}
+              aria-current={false}
+              aria-disabled={false}
+              content={
+                <Icon
+                  as="i"
+                  name="angle right"
+                />
+              }
+              disabled={false}
+              icon={true}
+              onClick={[Function]}
+              onKeyDown={[Function]}
+              tabIndex={0}
+              type="nextItem"
+              value={2}
+            >
+              <a
+                aria-current={false}
+                aria-disabled={false}
+                className="icon item"
+                onClick={[Function]}
+                onKeyDown={[Function]}
+                tabIndex={0}
+                type="nextItem"
+                value={2}
+              >
+                <Icon
+                  as="i"
+                  name="angle right"
+                >
+                  <i
+                    aria-hidden="true"
+                    className="angle right icon"
+                    onClick={[Function]}
+                  />
+                </Icon>
+              </a>
+            </MenuItem>
+          </PaginationItem>
+          <PaginationItem
+            active={false}
+            content={
+              <Icon
+                as="i"
+                name="angle double right"
+              />
+            }
+            disabled={false}
+            icon={true}
+            key="lastItem-2"
+            onClick={[Function]}
+            type="lastItem"
+            value={2}
+          >
+            <MenuItem
+              active={false}
+              aria-current={false}
+              aria-disabled={false}
+              content={
+                <Icon
+                  as="i"
+                  name="angle double right"
+                />
+              }
+              disabled={false}
+              icon={true}
+              onClick={[Function]}
+              onKeyDown={[Function]}
+              tabIndex={0}
+              type="lastItem"
+              value={2}
+            >
+              <a
+                aria-current={false}
+                aria-disabled={false}
+                className="icon item"
+                onClick={[Function]}
+                onKeyDown={[Function]}
+                tabIndex={0}
+                type="lastItem"
+                value={2}
+              >
+                <Icon
+                  as="i"
+                  name="angle double right"
+                >
+                  <i
+                    aria-hidden="true"
+                    className="angle double right icon"
+                    onClick={[Function]}
+                  />
+                </Icon>
+              </a>
+            </MenuItem>
+          </PaginationItem>
+        </div>
+      </Menu>
+    </Pagination>
+    <Divider
+      hidden={true}
+    >
+      <div
+        className="ui hidden divider"
+      />
+    </Divider>
+    <Divider
+      hidden={true}
+    >
+      <div
+        className="ui hidden divider"
+      />
+    </Divider>
+    <QuestionList
+      dispatch={[Function]}
+      remoteData={
+        Object {
+          "questions": Object {
+            "count": 50,
+            "data": Array [
+              Object {
+                "_id": "123412341234123412341234",
+                "answeredTimes": 300,
+                "answers": Array [
+                  Object {
+                    "text": "Water",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": true,
+                      "length": 200,
+                    },
+                  },
+                  Object {
+                    "text": "Tea",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 99,
+                    },
+                  },
+                  Object {
+                    "text": "Coffee",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": true,
+                      "length": 50,
+                    },
+                  },
+                  Object {
+                    "text": "Beer",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": true,
+                      "length": 37,
+                    },
+                  },
+                ],
+                "options": Object {
+                  "maxSelectable": 3,
+                  "multipleChoice": true,
+                },
+                "text": "What's your favourite drink ?",
+                "timestamp": 1566462725620,
+                "userId": "123412341234123412341234",
+              },
+              Object {
+                "_id": "123412341234123412341234",
+                "answeredTimes": 300,
+                "answers": Array [
+                  Object {
+                    "text": "Water",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 200,
+                    },
+                  },
+                  Object {
+                    "text": "Tea",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 99,
+                    },
+                  },
+                  Object {
+                    "text": "Coffee",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 50,
+                    },
+                  },
+                  Object {
+                    "text": "Beer",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 37,
+                    },
+                  },
+                ],
+                "options": Object {
+                  "maxSelectable": 3,
+                  "multipleChoice": true,
+                },
+                "text": "What's your favourite drink ?",
+                "timestamp": 1566462725620,
+                "userId": "123412341234123412341234",
+              },
+            ],
+          },
+          "stats": Object {
+            "count": Object {
+              "answers": 100,
+              "questions": 30,
+              "users": 5,
+            },
+          },
+        }
+      }
+    >
+      <div
+        style={
+          Object {
+            "width": "100%",
+          }
+        }
+      >
+        <div
+          key="0"
+        >
+          <Grid
+            stackable={true}
+          >
+            <div
+              className="ui stackable grid"
+            >
+              <GridRow
+                columns={2}
+              >
+                <div
+                  className="two column row"
+                >
+                  <GridColumn
+                    verticalAlign="middle"
+                    width={3}
+                  >
+                    <div
+                      className="middle aligned three wide column"
+                    >
+                      <UserAvatar
+                        customUserId="123412341234123412341234"
+                        size="M"
+                      >
+                        <BucketImgLoader
+                          size="M"
+                          src=""
+                        >
+                          <Placeholder
+                            style={
+                              Object {
+                                "borderRadius": "50%",
+                                "height": "100px",
+                                "width": "100px",
+                              }
+                            }
+                          >
+                            <div
+                              className="ui placeholder"
+                              style={
+                                Object {
+                                  "borderRadius": "50%",
+                                  "height": "100px",
+                                  "width": "100px",
+                                }
+                              }
+                            >
+                              <PlaceholderImage>
+                                <div
+                                  className="image"
+                                />
+                              </PlaceholderImage>
+                            </div>
+                          </Placeholder>
+                        </BucketImgLoader>
+                      </UserAvatar>
+                    </div>
+                  </GridColumn>
+                  <GridColumn
+                    verticalAlign="middle"
+                    width={13}
+                  >
+                    <div
+                      className="middle aligned thirteen wide column"
+                    >
+                      <div
+                        id="itemContent"
+                        onClick={[Function]}
+                        style={
+                          Object {
+                            "cursor": "pointer",
+                          }
+                        }
+                      >
+                        <Header
+                          as="h4"
+                        >
+                          <h4
+                            className="ui header"
+                          >
+                            <p
+                              style={
+                                Object {
+                                  "marginBottom": "8px",
+                                }
+                              }
+                            >
+                              #
+                              1
+                               | 
+                              What's your favourite drink ?
+                            </p>
+                            <HeaderSubheader>
+                              <div
+                                className="sub header"
+                              >
+                                Created a year ago
+                              </div>
+                            </HeaderSubheader>
+                            <HeaderSubheader>
+                              <div
+                                className="sub header"
+                              >
+                                Answered 300 times
+                              </div>
+                            </HeaderSubheader>
+                          </h4>
+                        </Header>
+                      </div>
+                    </div>
+                  </GridColumn>
+                </div>
+              </GridRow>
+            </div>
+          </Grid>
+          <Divider>
+            <div
+              className="ui divider"
+            />
+          </Divider>
+        </div>
+        <div
+          key="1"
+        >
+          <Grid
+            stackable={true}
+          >
+            <div
+              className="ui stackable grid"
+            >
+              <GridRow
+                columns={2}
+              >
+                <div
+                  className="two column row"
+                >
+                  <GridColumn
+                    verticalAlign="middle"
+                    width={3}
+                  >
+                    <div
+                      className="middle aligned three wide column"
+                    >
+                      <UserAvatar
+                        customUserId="123412341234123412341234"
+                        size="M"
+                      >
+                        <BucketImgLoader
+                          size="M"
+                          src=""
+                        >
+                          <Placeholder
+                            style={
+                              Object {
+                                "borderRadius": "50%",
+                                "height": "100px",
+                                "width": "100px",
+                              }
+                            }
+                          >
+                            <div
+                              className="ui placeholder"
+                              style={
+                                Object {
+                                  "borderRadius": "50%",
+                                  "height": "100px",
+                                  "width": "100px",
+                                }
+                              }
+                            >
+                              <PlaceholderImage>
+                                <div
+                                  className="image"
+                                />
+                              </PlaceholderImage>
+                            </div>
+                          </Placeholder>
+                        </BucketImgLoader>
+                      </UserAvatar>
+                    </div>
+                  </GridColumn>
+                  <GridColumn
+                    verticalAlign="middle"
+                    width={13}
+                  >
+                    <div
+                      className="middle aligned thirteen wide column"
+                    >
+                      <div
+                        id="itemContent"
+                        onClick={[Function]}
+                        style={
+                          Object {
+                            "cursor": "pointer",
+                          }
+                        }
+                      >
+                        <Header
+                          as="h4"
+                        >
+                          <h4
+                            className="ui header"
+                          >
+                            <p
+                              style={
+                                Object {
+                                  "marginBottom": "8px",
+                                }
+                              }
+                            >
+                              #
+                              2
+                               | 
+                              What's your favourite drink ?
+                            </p>
+                            <HeaderSubheader>
+                              <div
+                                className="sub header"
+                              >
+                                Created a year ago
+                              </div>
+                            </HeaderSubheader>
+                            <HeaderSubheader>
+                              <div
+                                className="sub header"
+                              >
+                                Answered 300 times
+                              </div>
+                            </HeaderSubheader>
+                          </h4>
+                        </Header>
+                      </div>
+                    </div>
+                  </GridColumn>
+                </div>
+              </GridRow>
+            </div>
+          </Grid>
+        </div>
+      </div>
+    </QuestionList>
+    <Divider
+      hidden={true}
+    >
+      <div
+        className="ui hidden divider"
+      />
+    </Divider>
+    <Button
+      as="button"
+      floated="right"
+      icon="angle double up"
+      onClick={[Function]}
+    >
+      <Ref
+        innerRef={
+          Object {
+            "current": <button
+              class="ui icon right floated button"
+            >
+              <i
+                aria-hidden="true"
+                class="angle double up icon"
+              />
+            </button>,
+          }
+        }
+      >
+        <RefFindNode
+          innerRef={
+            Object {
+              "current": <button
+                class="ui icon right floated button"
+              >
+                <i
+                  aria-hidden="true"
+                  class="angle double up icon"
+                />
+              </button>,
+            }
+          }
+        >
+          <button
+            className="ui icon right floated button"
+            onClick={[Function]}
+          >
+            <Icon
+              as="i"
+              name="angle double up"
+            >
+              <i
+                aria-hidden="true"
+                className="angle double up icon"
+                onClick={[Function]}
+              />
+            </Icon>
+          </button>
+        </RefFindNode>
+      </Ref>
+    </Button>
+  </div>
+</BrowseQuestionsPage>
+`;
+
+exports[`BrowseQuestionsPage component should shallow render 1`] = `
+<Fragment>
+  <Header
+    as="h3"
+    content="Browse questions"
+    icon={
+      <Icon
+        as="i"
+        color="blue"
+        name="search"
+      />
+    }
+  />
+  <Divider
+    hidden={true}
+  />
+  <Message
+    content="To make your search more accurate, you can provide space separated keywords and choose to expect either all of them or at least one to be a part of question."
+    info={true}
+    size="tiny"
+  />
+  <Divider
+    hidden={true}
+  />
+  <BrowseQuestionsForm
+    activePage={1}
+    initialValues={
+      Object {
+        "filter": "ALL",
+      }
+    }
+    remoteData={
+      Object {
+        "questions": Object {
+          "count": 50,
+          "data": Array [
+            Object {
+              "_id": "123412341234123412341234",
+              "answeredTimes": 300,
+              "answers": Array [
+                Object {
+                  "text": "Water",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": true,
+                    "length": 200,
+                  },
+                },
+                Object {
+                  "text": "Tea",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": false,
+                    "length": 99,
+                  },
+                },
+                Object {
+                  "text": "Coffee",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": true,
+                    "length": 50,
+                  },
+                },
+                Object {
+                  "text": "Beer",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": true,
+                    "length": 37,
+                  },
+                },
+              ],
+              "options": Object {
+                "maxSelectable": 3,
+                "multipleChoice": true,
+              },
+              "text": "What's your favourite drink ?",
+              "timestamp": 1566462725620,
+              "userId": "123412341234123412341234",
+            },
+            Object {
+              "_id": "123412341234123412341234",
+              "answeredTimes": 300,
+              "answers": Array [
+                Object {
+                  "text": "Water",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": false,
+                    "length": 200,
+                  },
+                },
+                Object {
+                  "text": "Tea",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": false,
+                    "length": 99,
+                  },
+                },
+                Object {
+                  "text": "Coffee",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": false,
+                    "length": 50,
+                  },
+                },
+                Object {
+                  "text": "Beer",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": false,
+                    "length": 37,
+                  },
+                },
+              ],
+              "options": Object {
+                "maxSelectable": 3,
+                "multipleChoice": true,
+              },
+              "text": "What's your favourite drink ?",
+              "timestamp": 1566462725620,
+              "userId": "123412341234123412341234",
+            },
+          ],
+        },
+        "stats": Object {
+          "count": Object {
+            "answers": 100,
+            "questions": 30,
+            "users": 5,
+          },
+        },
+      }
+    }
+    setActivePage={[Function]}
+  >
+    <Component />
+  </BrowseQuestionsForm>
+  <div
+    id="questionListSection"
+  >
+    <Divider
+      hidden={true}
+    />
+    <div
+      style={
+        Object {
+          "height": "50px",
+        }
+      }
+    >
+      <Statistic
+        horizontal={true}
+        label="items found"
+        size="tiny"
+        value="50"
+      />
+    </div>
+    <Pagination
+      activePage={1}
+      aria-label="Pagination Navigation"
+      boundaryRange={0}
+      disabled={false}
+      ellipsisItem={null}
+      firstItem={
+        Object {
+          "content": <Icon
+            as="i"
+            name="angle double left"
+          />,
+          "icon": true,
+        }
+      }
+      lastItem={
+        Object {
+          "content": <Icon
+            as="i"
+            name="angle double right"
+          />,
+          "icon": true,
+        }
+      }
+      nextItem={
+        Object {
+          "content": <Icon
+            as="i"
+            name="angle right"
+          />,
+          "icon": true,
+        }
+      }
+      onPageChange={[Function]}
+      pageItem={
+        <Dropdown
+          additionLabel="Add "
+          additionPosition="top"
+          closeOnBlur={true}
+          closeOnEscape={true}
+          compact={true}
+          deburr={false}
+          icon={null}
+          minCharacters={1}
+          noResultsMessage="No results found."
+          onChange={[Function]}
+          openOnFocus={true}
+          options={
+            Array [
+              Object {
+                "key": 1,
+                "text": 1,
+                "value": 1,
+              },
+              Object {
+                "key": 2,
+                "text": 2,
+                "value": 2,
+              },
+            ]
+          }
+          placeholder="Select ..."
+          renderLabel={[Function]}
+          search={true}
+          searchInput="text"
+          selectOnBlur={true}
+          selectOnNavigation={true}
+          selection={true}
+          style={
+            Object {
+              "border": "none",
+              "borderRadius": 0,
+              "borderRight": "1px solid lightgray",
+            }
+          }
+          text="Page #1"
+          wrapSelection={true}
+        />
+      }
+      prevItem={
+        Object {
+          "content": <Icon
+            as="i"
+            name="angle left"
+          />,
+          "icon": true,
+        }
+      }
+      siblingRange={0}
+      totalPages={2}
+    />
+    <Divider
+      hidden={true}
+    />
+    <Divider
+      hidden={true}
+    />
+    <QuestionList
+      dispatch={[Function]}
+      remoteData={
+        Object {
+          "questions": Object {
+            "count": 50,
+            "data": Array [
+              Object {
+                "_id": "123412341234123412341234",
+                "answeredTimes": 300,
+                "answers": Array [
+                  Object {
+                    "text": "Water",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": true,
+                      "length": 200,
+                    },
+                  },
+                  Object {
+                    "text": "Tea",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 99,
+                    },
+                  },
+                  Object {
+                    "text": "Coffee",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": true,
+                      "length": 50,
+                    },
+                  },
+                  Object {
+                    "text": "Beer",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": true,
+                      "length": 37,
+                    },
+                  },
+                ],
+                "options": Object {
+                  "maxSelectable": 3,
+                  "multipleChoice": true,
+                },
+                "text": "What's your favourite drink ?",
+                "timestamp": 1566462725620,
+                "userId": "123412341234123412341234",
+              },
+              Object {
+                "_id": "123412341234123412341234",
+                "answeredTimes": 300,
+                "answers": Array [
+                  Object {
+                    "text": "Water",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 200,
+                    },
+                  },
+                  Object {
+                    "text": "Tea",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 99,
+                    },
+                  },
+                  Object {
+                    "text": "Coffee",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 50,
+                    },
+                  },
+                  Object {
+                    "text": "Beer",
+                    "votes": Array [],
+                    "votesInfo": Object {
+                      "didVote": false,
+                      "length": 37,
+                    },
+                  },
+                ],
+                "options": Object {
+                  "maxSelectable": 3,
+                  "multipleChoice": true,
+                },
+                "text": "What's your favourite drink ?",
+                "timestamp": 1566462725620,
+                "userId": "123412341234123412341234",
+              },
+            ],
+          },
+          "stats": Object {
+            "count": Object {
+              "answers": 100,
+              "questions": 30,
+              "users": 5,
+            },
+          },
+        }
+      }
+    />
+    <Divider
+      hidden={true}
+    />
+    <Button
+      as="button"
+      floated="right"
+      icon="angle double up"
+      onClick={[Function]}
     />
   </div>
 </Fragment>

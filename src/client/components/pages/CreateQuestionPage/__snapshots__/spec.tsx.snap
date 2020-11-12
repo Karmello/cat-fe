@@ -17,6 +17,8 @@ exports[`CreateQuestionPage variant should shallow render 1`] = `
     hidden={true}
   />
   <Component
+    maxNumOfAnswers={8}
+    minNumOfAnswers={2}
     userData={
       Object {
         "_id": "123412341234123412341234",

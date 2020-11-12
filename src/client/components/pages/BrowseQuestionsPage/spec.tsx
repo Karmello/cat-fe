@@ -1,30 +1,53 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { shallow, mount } from 'enzyme'
 
-import { dbQuestionMock } from 'mocks/index'
+import { Filter } from 'shared/utils/index'
+import { dbQuestionMock, dbQuestionMock2 } from 'mocks/index'
 import BrowseQuestionsPage from './index'
+
+const push = jest.fn()
+
+jest.mock('react-router-dom', () => ({
+  ...jest.requireActual('react-router-dom'),
+  useHistory: () => ({
+    push: path => push(path),
+  }),
+}))
+
+jest.mock('client/helpers/index', () => ({
+  ...jest.requireActual('client/helpers/index'),
+  getLocalItem: () =>
+    JSON.stringify({
+      filter: Filter.All,
+    }),
+}))
 
 describe('BrowseQuestionsPage component', () => {
   //
+  const props = {
+    dispatch: () => null,
+    remoteData: {
+      questions: {
+        count: 50,
+        data: [dbQuestionMock, dbQuestionMock2],
+      },
+      stats: {
+        count: {
+          users: 5,
+          questions: 30,
+          answers: 100,
+        },
+      },
+    },
+  }
+
   it('should shallow render', () => {
-    const wrapper = shallow(
-      <BrowseQuestionsPage.WrappedComponent
-        dispatch={jest.fn()}
-        remoteData={{
-          questions: {
-            count: 1,
-            data: [dbQuestionMock],
-          },
-          stats: {
-            count: {
-              users: 5,
-              questions: 30,
-              answers: 100,
-            },
-          },
-        }}
-      />
-    )
+    const wrapper = shallow(<BrowseQuestionsPage.WrappedComponent {...props} />)
+    expect(wrapper).toMatchSnapshot()
+  })
+
+  it('should mount', () => {
+    const wrapper = mount(<BrowseQuestionsPage.WrappedComponent {...props} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

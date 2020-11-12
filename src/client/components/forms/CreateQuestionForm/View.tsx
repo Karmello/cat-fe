@@ -46,7 +46,72 @@ const CreateQuestionForm = ({
       dirty,
       isValid,
     }) => {
-      //
+      /* istanbul ignore next */
+      const onMultipleChoiceModeChange = (e, { checked }) => {
+        setCurrentPreviewAnswers([])
+        setFieldValue('options.multipleChoice', checked)
+        setFieldValue('options.maxSelectable', checked ? MIN_NUM_OF_ANSWERS : 1)
+      }
+
+      /* istanbul ignore next */
+      const onMaxSelectableChange = (e, { value }) => {
+        setFieldValue('options.maxSelectable', value)
+      }
+
+      /* istanbul ignore next */
+      const onTextChange = (e, { value }) => {
+        const err =
+          checkPresence(value) ||
+          checkMinLength(QUESTION_INPUT_MIN_LENGTH)(value) ||
+          checkMaxLength(QUESTION_INPUT_MAX_LENGTH)(value)
+        setFieldError('text', err || undefined)
+        setFieldValue('text', value)
+      }
+
+      /* istanbul ignore next */
+      const onAddAnswerBtnClick = () => {
+        if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) {
+          if (multipleChoice && maxSelectable === 1)
+            setFieldValue('options.maxSelectable', MIN_NUM_OF_ANSWERS)
+          errors[`answer${currentNumOfAnswers + 1}`] = ''
+          onAddAnswer()
+        }
+      }
+
+      /* istanbul ignore next */
+      const onRemoveAnswerBtnClick = () => {
+        if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) {
+          if (multipleChoice && maxSelectable > MIN_NUM_OF_ANSWERS)
+            setFieldValue('options.maxSelectable', maxSelectable - 1)
+          delete errors[`answer${currentNumOfAnswers}`]
+          onRemoveAnswer()
+        }
+      }
+
+      /* istanbul ignore next */
+      const onAnswerChange = (name, errorFieldName) => (e, { value }) => {
+        const err = checkPresence(value) || checkMaxLength(ANSWER_INPUT_MAX_LENGTH)(value)
+        setFieldError(errorFieldName, err || undefined)
+        setFieldValue(name, value)
+      }
+
+      /* istanbul ignore next */
+      const onPreviewAnswerChange = (e, { value }) => {
+        if (multipleChoice) {
+          if (currentPreviewAnswers.includes(value)) {
+            currentPreviewAnswers.splice(currentPreviewAnswers.indexOf(value), 1)
+            setCurrentPreviewAnswers([...currentPreviewAnswers])
+          } else if (currentPreviewAnswers.length < maxSelectable) {
+            setCurrentPreviewAnswers([...currentPreviewAnswers, value])
+          }
+        } else {
+          setCurrentPreviewAnswers([value])
+        }
+      }
+
+      /* istanbul ignore next */
+      const onSubmitBtnClick = () => handleSubmit()
+
       const { multipleChoice, maxSelectable } = values.options
 
       return (
@@ -67,11 +132,7 @@ const CreateQuestionForm = ({
                         name="options.multipleChoice"
                         label={dict.multipleChoiceMode}
                         checked={multipleChoice}
-                        onChange={(e, { checked }) => {
-                          setCurrentPreviewAnswers([])
-                          setFieldValue('options.multipleChoice', checked)
-                          setFieldValue('options.maxSelectable', checked ? MIN_NUM_OF_ANSWERS : 1)
-                        }}
+                        onChange={onMultipleChoiceModeChange}
                         toggle
                       />
                     </Grid.Column>
@@ -85,10 +146,11 @@ const CreateQuestionForm = ({
                           value: i + MIN_NUM_OF_ANSWERS,
                           label: i + MIN_NUM_OF_ANSWERS,
                         }))}
-                        onChange={(e, { value }) => {
-                          setFieldValue('options.maxSelectable', value)
-                        }}
-                        disabled={!multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS}
+                        onChange={onMaxSelectableChange}
+                        disabled={
+                          /* istanbul ignore next */
+                          !multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS
+                        }
                       />
                     </Grid.Column>
                   </Grid.Row>
@@ -98,14 +160,7 @@ const CreateQuestionForm = ({
                         name="text"
                         label={dict.yourQuestion}
                         value={values.text}
-                        onChange={(e, { value }) => {
-                          const err =
-                            checkPresence(value) ||
-                            checkMinLength(QUESTION_INPUT_MIN_LENGTH)(value) ||
-                            checkMaxLength(QUESTION_INPUT_MAX_LENGTH)(value)
-                          setFieldError('text', err || undefined)
-                          setFieldValue('text', value)
-                        }}
+                        onChange={onTextChange}
                         disabled={isSubmitting}
                         autoComplete="new-password"
                         error={handleError(errors, 'text')}
@@ -114,32 +169,10 @@ const CreateQuestionForm = ({
                   </Grid.Row>
                   <Grid.Row columns={1}>
                     <Grid.Column>
-                      <Button
-                        floated="right"
-                        size="tiny"
-                        onClick={() => {
-                          if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) {
-                            if (multipleChoice && maxSelectable === 1)
-                              setFieldValue('options.maxSelectable', MIN_NUM_OF_ANSWERS)
-                            errors[`answer${currentNumOfAnswers + 1}`] = ''
-                            onAddAnswer()
-                          }
-                        }}
-                      >
+                      <Button floated="right" size="tiny" onClick={onAddAnswerBtnClick}>
                         {dict.addChar}
                       </Button>
-                      <Button
-                        floated="right"
-                        size="tiny"
-                        onClick={() => {
-                          if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) {
-                            if (multipleChoice && maxSelectable > MIN_NUM_OF_ANSWERS)
-                              setFieldValue('options.maxSelectable', maxSelectable - 1)
-                            delete errors[`answer${currentNumOfAnswers}`]
-                            onRemoveAnswer()
-                          }
-                        }}
-                      >
+                      <Button floated="right" size="tiny" onClick={onRemoveAnswerBtnClick}>
                         {dict.removeChar}
                       </Button>
                     </Grid.Column>
@@ -155,13 +188,7 @@ const CreateQuestionForm = ({
                             name={name}
                             label={dict.get.answerNumber(n)}
                             value={values.answers[n - 1] && values.answers[n - 1].text}
-                            onChange={(e, { value }) => {
-                              const err =
-                                checkPresence(value) ||
-                                checkMaxLength(ANSWER_INPUT_MAX_LENGTH)(value)
-                              setFieldError(errorFieldName, err || undefined)
-                              setFieldValue(name, value)
-                            }}
+                            onChange={onAnswerChange(name, errorFieldName)}
                             autoComplete="new-password"
                             error={handleError(errors, errorFieldName)}
                           />
@@ -173,7 +200,13 @@ const CreateQuestionForm = ({
                     <Grid.Column>
                       <Divider />
                       <Button.Group color="blue" floated="right">
-                        <Button disabled={!dirty || !isValid || isSubmitting} onClick={onPreview}>
+                        <Button
+                          disabled={
+                            /* istanbul ignore next */
+                            !dirty || !isValid || isSubmitting
+                          }
+                          onClick={onPreview}
+                        >
                           {dict.preview}
                         </Button>
                       </Button.Group>
@@ -198,21 +231,7 @@ const CreateQuestionForm = ({
                           label={item.text}
                           value={i}
                           checked={currentPreviewAnswers.includes(i)}
-                          onChange={(e, { value }) => {
-                            if (multipleChoice) {
-                              if (currentPreviewAnswers.includes(value)) {
-                                currentPreviewAnswers.splice(
-                                  currentPreviewAnswers.indexOf(value),
-                                  1
-                                )
-                                setCurrentPreviewAnswers([...currentPreviewAnswers])
-                              } else if (currentPreviewAnswers.length < maxSelectable) {
-                                setCurrentPreviewAnswers([...currentPreviewAnswers, value])
-                              }
-                            } else {
-                              setCurrentPreviewAnswers([value])
-                            }
-                          }}
+                          onChange={onPreviewAnswerChange}
                           disabled={isSubmitting}
                           radio={!multipleChoice}
                         />
@@ -223,7 +242,7 @@ const CreateQuestionForm = ({
                         floated="right"
                         color="blue"
                         disabled={isSubmitting}
-                        onClick={() => handleSubmit()}
+                        onClick={onSubmitBtnClick}
                       >
                         {dict.create}
                       </Button>

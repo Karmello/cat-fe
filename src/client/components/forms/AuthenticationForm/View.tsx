@@ -26,53 +26,69 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
     validateOnChange={false}
     validateOnBlur={false}
   >
-    {({ values, isSubmitting, handleSubmit, setFieldError, setFieldValue, isValid }) => (
-      <>
-        <Loader indeterminate active={isSubmitting}>
-          {dict.submitting}
-        </Loader>
-        <Form onSubmit={handleSubmit} error={Boolean(authFormAsyncErrMsg)}>
-          {authFormAsyncErrMsg && <Message error size="small" content={authFormAsyncErrMsg} />}
-          <Form.Input
-            name="username"
-            label={dict.username}
-            value={values.username}
-            onChange={(e, { value }) => {
-              if (authFormAsyncErrMsg) setAuthFormAsyncErrMsg('')
-              const err =
-                checkPresence(value) ||
-                checkAlphaChars()(value) ||
-                checkMinLength(USERNAME_MIN_LENGTH)(value) ||
-                checkMaxLength(USERNAME_MAX_LENGTH)(value)
-              setFieldError('username', err || undefined)
-              setFieldValue('username', value)
-            }}
-            disabled={isSubmitting}
-            autoComplete="new-password"
-          />
-          <Form.Input
-            name="password"
-            type="password"
-            label={dict.password}
-            value={values.password}
-            onChange={(e, { value }) => {
-              if (authFormAsyncErrMsg) setAuthFormAsyncErrMsg('')
-              const err =
-                checkPresence(value) ||
-                checkAlphaChars(true)(value) ||
-                checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
-                checkMaxLength(PASSWORD_MAX_LENGTH)(value)
-              setFieldError('password', err || undefined)
-              setFieldValue('password', value)
-            }}
-            disabled={isSubmitting}
-            autoComplete="off"
-          />
-          <Button type="submit" floated="right" color="blue" disabled={!isValid || isSubmitting}>
-            {dict.submit}
-          </Button>
-        </Form>
-      </>
-    )}
+    {({ values, isSubmitting, handleSubmit, setFieldError, setFieldValue, isValid }) => {
+      /* istanbul ignore next */
+      const onUsernameChange = (e, { value }) => {
+        if (authFormAsyncErrMsg) setAuthFormAsyncErrMsg('')
+        const err =
+          checkPresence(value) ||
+          checkAlphaChars()(value) ||
+          checkMinLength(USERNAME_MIN_LENGTH)(value) ||
+          checkMaxLength(USERNAME_MAX_LENGTH)(value)
+        setFieldError('username', err || undefined)
+        setFieldValue('username', value)
+      }
+
+      /* istanbul ignore next */
+      const onPasswordChange = (e, { value }) => {
+        if (authFormAsyncErrMsg) setAuthFormAsyncErrMsg('')
+        const err =
+          checkPresence(value) ||
+          checkAlphaChars(true)(value) ||
+          checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
+          checkMaxLength(PASSWORD_MAX_LENGTH)(value)
+        setFieldError('password', err || undefined)
+        setFieldValue('password', value)
+      }
+
+      return (
+        <>
+          <Loader indeterminate active={isSubmitting}>
+            {dict.submitting}
+          </Loader>
+          <Form onSubmit={handleSubmit} error={Boolean(authFormAsyncErrMsg)}>
+            {authFormAsyncErrMsg && <Message error size="small" content={authFormAsyncErrMsg} />}
+            <Form.Input
+              name="username"
+              label={dict.username}
+              value={values.username}
+              onChange={onUsernameChange}
+              disabled={isSubmitting}
+              autoComplete="new-password"
+            />
+            <Form.Input
+              name="password"
+              type="password"
+              label={dict.password}
+              value={values.password}
+              onChange={onPasswordChange}
+              disabled={isSubmitting}
+              autoComplete="off"
+            />
+            <Button
+              type="submit"
+              floated="right"
+              color="blue"
+              disabled={
+                /* istanbul ignore next */
+                !isValid || isSubmitting
+              }
+            >
+              {dict.submit}
+            </Button>
+          </Form>
+        </>
+      )
+    }}
   </Formik>
 )
