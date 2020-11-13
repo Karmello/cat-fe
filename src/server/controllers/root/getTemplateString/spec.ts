@@ -1,6 +1,5 @@
 import moxios from 'moxios'
 
-import { api } from 'client/http/index'
 import createStore from 'client/store/index'
 import getTemplateString from './index'
 
@@ -15,27 +14,23 @@ describe('getTemplateString method', () => {
   let store
 
   beforeAll(() => {
-    moxios.install(api)
     store = createStore({
       configuration: {
         serverSideRendered: false,
       },
     })
+    moxios.install()
   })
 
-  beforeEach(() => {
-    jest.clearAllMocks()
-  })
-
-  afterAll(() => moxios.uninstall())
+  afterEach(() => moxios.uninstall())
 
   it('should make http request', done => {
-    process.env.PUBLIC_URL = 'http://localhost:3000'
+    process.env.PUBLIC_URL = '/test'
     moxios.wait(() => {
       const request = moxios.requests.mostRecent()
       request.respondWith({
         status: 200,
-        response: { data: 'data' },
+        response: 'data',
       })
     })
     getTemplateString(store).then(res => {
