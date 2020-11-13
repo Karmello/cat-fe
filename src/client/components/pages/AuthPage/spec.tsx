@@ -1,12 +1,17 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { mount } from 'enzyme'
 
+import pageConfig from 'client/components/pages/index'
+import { PageKey } from 'utils/index'
 import AuthPage from './index'
+import View from './View'
+
+const push = jest.fn()
 
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
   useHistory: () => ({
-    push: jest.fn(),
+    push: path => push(path),
   }),
 }))
 
@@ -16,8 +21,19 @@ jest.mock('react-redux', () => ({
 }))
 
 describe('AuthPage component', () => {
-  it('should shallow render', () => {
-    const wrapper = shallow(<AuthPage.WrappedComponent />)
+  //
+  let wrapper
+
+  beforeAll(() => (wrapper = mount(<AuthPage.WrappedComponent />)))
+  beforeEach(() => jest.clearAllMocks())
+
+  it('should match snapshot', () => {
     expect(wrapper).toMatchSnapshot()
+  })
+
+  it('should run handleReqSuccess method', () => {
+    const handleReqSuccess = wrapper.find(View).prop('onAuthSuccess')
+    handleReqSuccess()
+    expect(push).toHaveBeenCalledWith(pageConfig[PageKey.HomePage].path)
   })
 })

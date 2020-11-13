@@ -1,3 +1,10 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`AppLoader component should shallow render 1`] = `""`;
+exports[`AppLoader component should match snapshot when isLoading false and currentQuestionId passed 1`] = `""`;
+
+exports[`AppLoader component should match snapshot when isLoading true and currentQuestionId not passed 1`] = `
+<Loader
+  active={true}
+  indeterminate={true}
+/>
+`;

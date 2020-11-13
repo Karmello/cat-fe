@@ -5,3 +5,11 @@ export const dbStatsMock = {
     answers: 150,
   },
 }
+
+export const dbStatsMock2 = {
+  count: {
+    users: 1,
+    questions: 1,
+    answers: 1,
+  },
+}

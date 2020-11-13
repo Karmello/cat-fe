@@ -3,7 +3,7 @@ module.exports = {
   testEnvironment: 'jest-environment-jsdom-fourteen',
   testMatch: ['<rootDir>/src/**/*spec.{ts,tsx}'],
   collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/lib/**/*', '!src/**/*.d.ts'],
-  setupFiles: ['react-app-polyfill/jsdom'],
+  setupFiles: ['react-app-polyfill/jsdom', 'jest-canvas-mock'],
   setupFilesAfterEnv: ['<rootDir>/config/jest/setupTests.js'],
   transform: {
     '^.+\\.(ts|tsx)$': 'ts-jest',

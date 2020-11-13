@@ -1,12 +1,6 @@
 import { AVATAR_SIZE } from 'utils/index'
 
-const createImage = (url: string): Promise<any> =>
-  new Promise((resolve, reject) => {
-    const image = new Image()
-    image.addEventListener('load', () => resolve(image))
-    image.addEventListener('error', error => reject(error))
-    image.src = url
-  })
+import createImage from './../createImg'
 
 export default async (
   imageSrc: string,

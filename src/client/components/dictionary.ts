@@ -1,3 +1,5 @@
+/* istanbul ignore file */
+
 import { USER_MIN_AGE, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
 import { AVATAR_SIZE } from 'utils/index'
 import { humanizeDateTime } from 'client/helpers'
@@ -9,7 +11,7 @@ export default {
   all: 'All',
   answer: 'Answer',
   answeredByYou: 'Answered by you',
-  answerFeatureDescription: 'State your opinion by answering.',
+  answerFeatureDescription: 'State your opinion by giving answers.',
   answers: 'Answers',
   answerTheQuestion: 'Answer the question',
   any: 'Any',
@@ -23,7 +25,7 @@ export default {
   country: 'Country',
   create: 'Create',
   createdByYou: 'Created by you',
-  createFeatureDescription: 'Create your own question for other people to answer.',
+  createFeatureDescription: 'Create your own questions for other people to answer.',
   createNewQuestion: 'Create new question',
   currentPassword: 'Current password',
   dateOfBirth: 'Date of birth',
@@ -31,6 +33,7 @@ export default {
   dateCreated: 'Date created',
   delete: 'Delete',
   deleteQuestionWarning: "You're about to delete your question. Are you sure you wanna do this ?",
+  deleting: 'Deleting ...',
   email: 'Email',
   emailExample: 'email@example.com',
   error: 'Error',
@@ -94,10 +97,12 @@ export default {
       return `Answered ${votes} time${votes !== 1 ? 's' : ''}`
     },
     creationDateInfo: (timestamp: number) => `Created ${humanizeDateTime(timestamp)}`,
+    pageNo: (pageNo: number) => `Page #${pageNo}`,
     previewQuestionInfo: (maxSelectable: number) =>
       `This is how your question will look like. It will be possible to select ${maxSelectable} answer${
         maxSelectable > 1 ? 's.' : '.'
       }`,
     totalVotesText: (total: number) => `${total} in total`,
+    userSinceInfo: (timestamp: number) => `Joined ${humanizeDateTime(timestamp)}`,
   },
 }

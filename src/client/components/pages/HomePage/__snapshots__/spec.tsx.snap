@@ -1,7 +1,18 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`HomePage component should shallow render 1`] = `
-<Fragment>
+exports[`HomePage component should mount when no user provider 1`] = `
+<HomePage
+  stats={
+    Object {
+      "count": Object {
+        "answers": 1,
+        "questions": 1,
+        "users": 1,
+      },
+    }
+  }
+  user={null}
+>
   <Header
     as="h3"
     content="Welcome to the Ask The World app"
@@ -12,106 +23,776 @@ exports[`HomePage component should shallow render 1`] = `
         name="handshake outline"
       />
     }
-  />
+  >
+    <h3
+      className="ui header"
+    >
+      <Icon
+        as="i"
+        color="blue"
+        name="handshake outline"
+      >
+        <i
+          aria-hidden="true"
+          className="blue handshake outline icon"
+          onClick={[Function]}
+        />
+      </Icon>
+      <HeaderContent>
+        <div
+          className="content"
+        >
+          Welcome to the Ask The World app
+        </div>
+      </HeaderContent>
+    </h3>
+  </Header>
+  <div
+    style={
+      Object {
+        "height": "26px",
+      }
+    }
+  >
+    <Button
+      as="button"
+      color="blue"
+      floated="right"
+      onClick={[Function]}
+    >
+      <Ref
+        innerRef={
+          Object {
+            "current": <button
+              class="ui blue right floated button"
+            >
+              My account
+            </button>,
+          }
+        }
+      >
+        <RefFindNode
+          innerRef={
+            Object {
+              "current": <button
+                class="ui blue right floated button"
+              >
+                My account
+              </button>,
+            }
+          }
+        >
+          <button
+            className="ui blue right floated button"
+            onClick={[Function]}
+          >
+            My account
+          </button>
+        </RefFindNode>
+      </Ref>
+    </Button>
+  </div>
   <Divider
     hidden={true}
-  />
+  >
+    <div
+      className="ui hidden divider"
+    />
+  </Divider>
   <StepGroup
     fluid={true}
     widths="3"
   >
-    <Step>
-      <StepContent>
-        <StepTitle>
-          <Icon
-            as="i"
-            color="red"
-            name="browser"
-          />
-          Browse
-        </StepTitle>
-        <StepDescription>
-          Find some interesting questions other people asked.
-        </StepDescription>
-      </StepContent>
-    </Step>
-    <Step>
-      <StepContent>
-        <StepTitle>
-          <Icon
-            as="i"
-            color="red"
-            name="checkmark"
-          />
-          Answer
-        </StepTitle>
-        <StepDescription>
-          State your opinion by answering.
-        </StepDescription>
-      </StepContent>
-    </Step>
-    <Step>
-      <StepContent>
-        <StepTitle>
-          <Icon
-            as="i"
-            color="red"
-            name="question circle"
-          />
-          Create
-        </StepTitle>
-        <StepDescription>
-          Create your own question for other people to answer.
-        </StepDescription>
-      </StepContent>
-    </Step>
+    <div
+      className="ui fluid three steps"
+    >
+      <Step>
+        <div
+          className="step"
+          onClick={[Function]}
+        >
+          <StepContent>
+            <div
+              className="content"
+            >
+              <Header
+                as="h4"
+              >
+                <h4
+                  className="ui header"
+                >
+                  <div
+                    style={
+                      Object {
+                        "marginBottom": "8px",
+                      }
+                    }
+                  >
+                    <span
+                      style={
+                        Object {
+                          "marginRight": "5px",
+                        }
+                      }
+                    >
+                      Browse
+                    </span>
+                    <Icon
+                      as="i"
+                      color="red"
+                      name="search"
+                    >
+                      <i
+                        aria-hidden="true"
+                        className="red search icon"
+                        onClick={[Function]}
+                      />
+                    </Icon>
+                  </div>
+                  <HeaderSubheader>
+                    <div
+                      className="sub header"
+                    >
+                      Find some interesting questions other people asked.
+                    </div>
+                  </HeaderSubheader>
+                </h4>
+              </Header>
+            </div>
+          </StepContent>
+        </div>
+      </Step>
+      <Step>
+        <div
+          className="step"
+          onClick={[Function]}
+        >
+          <StepContent>
+            <div
+              className="content"
+            >
+              <StepTitle>
+                <div
+                  className="title"
+                >
+                  <Header
+                    as="h4"
+                  >
+                    <h4
+                      className="ui header"
+                    >
+                      <div
+                        style={
+                          Object {
+                            "marginBottom": "8px",
+                          }
+                        }
+                      >
+                        <span
+                          style={
+                            Object {
+                              "marginRight": "5px",
+                            }
+                          }
+                        >
+                          Answer
+                        </span>
+                        <Icon
+                          as="i"
+                          color="red"
+                          name="checkmark"
+                        >
+                          <i
+                            aria-hidden="true"
+                            className="red checkmark icon"
+                            onClick={[Function]}
+                          />
+                        </Icon>
+                      </div>
+                      <HeaderSubheader>
+                        <div
+                          className="sub header"
+                        >
+                          State your opinion by giving answers.
+                        </div>
+                      </HeaderSubheader>
+                    </h4>
+                  </Header>
+                </div>
+              </StepTitle>
+            </div>
+          </StepContent>
+        </div>
+      </Step>
+      <Step>
+        <div
+          className="step"
+          onClick={[Function]}
+        >
+          <StepContent>
+            <div
+              className="content"
+            >
+              <StepTitle>
+                <div
+                  className="title"
+                >
+                  <Header
+                    as="h4"
+                  >
+                    <h4
+                      className="ui header"
+                    >
+                      <div
+                        style={
+                          Object {
+                            "marginBottom": "8px",
+                          }
+                        }
+                      >
+                        <span
+                          style={
+                            Object {
+                              "marginRight": "5px",
+                            }
+                          }
+                        >
+                          Create
+                        </span>
+                        <Icon
+                          as="i"
+                          color="red"
+                          name="write"
+                        >
+                          <i
+                            aria-hidden="true"
+                            className="red write icon"
+                            onClick={[Function]}
+                          />
+                        </Icon>
+                      </div>
+                      <HeaderSubheader>
+                        <div
+                          className="sub header"
+                        >
+                          Create your own questions for other people to answer.
+                        </div>
+                      </HeaderSubheader>
+                    </h4>
+                  </Header>
+                </div>
+              </StepTitle>
+            </div>
+          </StepContent>
+        </div>
+      </Step>
+    </div>
   </StepGroup>
   <Divider
     hidden={true}
     section={true}
-  />
+  >
+    <div
+      className="ui hidden section divider"
+    />
+  </Divider>
   <StatisticGroup
     size="tiny"
     widths="3"
   >
-    <Statistic>
-      <StatisticValue>
-        30
-      </StatisticValue>
-      <StatisticLabel>
-        Users
-      </StatisticLabel>
-    </Statistic>
-    <Statistic>
-      <StatisticValue>
-        90
-      </StatisticValue>
-      <StatisticLabel>
-        Questions
-      </StatisticLabel>
-    </Statistic>
-    <Statistic>
-      <StatisticValue>
-        150
-      </StatisticValue>
-      <StatisticLabel>
-        Answers
-      </StatisticLabel>
-    </Statistic>
+    <div
+      className="ui tiny three statistics"
+    >
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              1
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              User
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              1
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              Question
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              1
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              Answer
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+    </div>
   </StatisticGroup>
   <Divider
     hidden={true}
     section={true}
-  />
+  >
+    <div
+      className="ui hidden section divider"
+    />
+  </Divider>
   <Message
     content="..."
     header="What's the idea behind creating it ?"
     icon="info circle"
     info={true}
     size="tiny"
-  />
+  >
+    <div
+      className="ui tiny icon info message"
+    >
+      <Icon
+        as="i"
+        name="info circle"
+      >
+        <i
+          aria-hidden="true"
+          className="info circle icon"
+          onClick={[Function]}
+        />
+      </Icon>
+      <MessageContent>
+        <div
+          className="content"
+        >
+          <MessageHeader
+            content="What's the idea behind creating it ?"
+          >
+            <div
+              className="header"
+            >
+              What's the idea behind creating it ?
+            </div>
+          </MessageHeader>
+          <p>
+            ...
+          </p>
+        </div>
+      </MessageContent>
+    </div>
+  </Message>
+</HomePage>
+`;
+
+exports[`HomePage component should mount when user provider 1`] = `
+<HomePage
+  stats={
+    Object {
+      "count": Object {
+        "answers": 150,
+        "questions": 90,
+        "users": 30,
+      },
+    }
+  }
+  user={
+    Object {
+      "_id": "123412341234123412341234",
+      "country": "PL",
+      "dateOfBirth": "1984-09-24",
+      "email": "nogakamil@gmail.com",
+      "password": "thisismysuperstrongpassword",
+      "timestamp": 1566462725620,
+      "username": "Karmello",
+    }
+  }
+>
+  <Header
+    as="h3"
+    content="Welcome to the Ask The World app"
+    icon={
+      <Icon
+        as="i"
+        color="blue"
+        name="handshake outline"
+      />
+    }
+  >
+    <h3
+      className="ui header"
+    >
+      <Icon
+        as="i"
+        color="blue"
+        name="handshake outline"
+      >
+        <i
+          aria-hidden="true"
+          className="blue handshake outline icon"
+          onClick={[Function]}
+        />
+      </Icon>
+      <HeaderContent>
+        <div
+          className="content"
+        >
+          Welcome to the Ask The World app
+        </div>
+      </HeaderContent>
+    </h3>
+  </Header>
   <Divider
     hidden={true}
-  />
-</Fragment>
+  >
+    <div
+      className="ui hidden divider"
+    />
+  </Divider>
+  <StepGroup
+    fluid={true}
+    widths="3"
+  >
+    <div
+      className="ui fluid three steps"
+    >
+      <Step>
+        <div
+          className="step"
+          onClick={[Function]}
+        >
+          <StepContent>
+            <div
+              className="content"
+            >
+              <Header
+                as="h4"
+              >
+                <h4
+                  className="ui header"
+                >
+                  <div
+                    style={
+                      Object {
+                        "marginBottom": "8px",
+                      }
+                    }
+                  >
+                    <span
+                      style={
+                        Object {
+                          "marginRight": "5px",
+                        }
+                      }
+                    >
+                      Browse
+                    </span>
+                    <Icon
+                      as="i"
+                      color="red"
+                      name="search"
+                    >
+                      <i
+                        aria-hidden="true"
+                        className="red search icon"
+                        onClick={[Function]}
+                      />
+                    </Icon>
+                  </div>
+                  <HeaderSubheader>
+                    <div
+                      className="sub header"
+                    >
+                      Find some interesting questions other people asked.
+                    </div>
+                  </HeaderSubheader>
+                </h4>
+              </Header>
+            </div>
+          </StepContent>
+        </div>
+      </Step>
+      <Step>
+        <div
+          className="step"
+          onClick={[Function]}
+        >
+          <StepContent>
+            <div
+              className="content"
+            >
+              <StepTitle>
+                <div
+                  className="title"
+                >
+                  <Header
+                    as="h4"
+                  >
+                    <h4
+                      className="ui header"
+                    >
+                      <div
+                        style={
+                          Object {
+                            "marginBottom": "8px",
+                          }
+                        }
+                      >
+                        <span
+                          style={
+                            Object {
+                              "marginRight": "5px",
+                            }
+                          }
+                        >
+                          Answer
+                        </span>
+                        <Icon
+                          as="i"
+                          color="red"
+                          name="checkmark"
+                        >
+                          <i
+                            aria-hidden="true"
+                            className="red checkmark icon"
+                            onClick={[Function]}
+                          />
+                        </Icon>
+                      </div>
+                      <HeaderSubheader>
+                        <div
+                          className="sub header"
+                        >
+                          State your opinion by giving answers.
+                        </div>
+                      </HeaderSubheader>
+                    </h4>
+                  </Header>
+                </div>
+              </StepTitle>
+            </div>
+          </StepContent>
+        </div>
+      </Step>
+      <Step>
+        <div
+          className="step"
+          onClick={[Function]}
+        >
+          <StepContent>
+            <div
+              className="content"
+            >
+              <StepTitle>
+                <div
+                  className="title"
+                >
+                  <Header
+                    as="h4"
+                  >
+                    <h4
+                      className="ui header"
+                    >
+                      <div
+                        style={
+                          Object {
+                            "marginBottom": "8px",
+                          }
+                        }
+                      >
+                        <span
+                          style={
+                            Object {
+                              "marginRight": "5px",
+                            }
+                          }
+                        >
+                          Create
+                        </span>
+                        <Icon
+                          as="i"
+                          color="red"
+                          name="write"
+                        >
+                          <i
+                            aria-hidden="true"
+                            className="red write icon"
+                            onClick={[Function]}
+                          />
+                        </Icon>
+                      </div>
+                      <HeaderSubheader>
+                        <div
+                          className="sub header"
+                        >
+                          Create your own questions for other people to answer.
+                        </div>
+                      </HeaderSubheader>
+                    </h4>
+                  </Header>
+                </div>
+              </StepTitle>
+            </div>
+          </StepContent>
+        </div>
+      </Step>
+    </div>
+  </StepGroup>
+  <Divider
+    hidden={true}
+    section={true}
+  >
+    <div
+      className="ui hidden section divider"
+    />
+  </Divider>
+  <StatisticGroup
+    size="tiny"
+    widths="3"
+  >
+    <div
+      className="ui tiny three statistics"
+    >
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              30
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              Users
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              90
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              Questions
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              150
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              Answers
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+    </div>
+  </StatisticGroup>
+  <Divider
+    hidden={true}
+    section={true}
+  >
+    <div
+      className="ui hidden section divider"
+    />
+  </Divider>
+  <Message
+    content="..."
+    header="What's the idea behind creating it ?"
+    icon="info circle"
+    info={true}
+    size="tiny"
+  >
+    <div
+      className="ui tiny icon info message"
+    >
+      <Icon
+        as="i"
+        name="info circle"
+      >
+        <i
+          aria-hidden="true"
+          className="info circle icon"
+          onClick={[Function]}
+        />
+      </Icon>
+      <MessageContent>
+        <div
+          className="content"
+        >
+          <MessageHeader
+            content="What's the idea behind creating it ?"
+          >
+            <div
+              className="header"
+            >
+              What's the idea behind creating it ?
+            </div>
+          </MessageHeader>
+          <p>
+            ...
+          </p>
+        </div>
+      </MessageContent>
+    </div>
+  </Message>
+</HomePage>
 `;

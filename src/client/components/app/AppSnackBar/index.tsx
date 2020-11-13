@@ -16,6 +16,7 @@ const AppSnackBar = ({ type, msg }: TProps) => {
   const dispatch = useDispatch()
 
   if (!type || !msg) return null
+  /* istanbul ignore next */
   const handleClose = () => dispatch(toggleSnackBar())
 
   return (
@@ -32,7 +33,10 @@ const AppSnackBar = ({ type, msg }: TProps) => {
   )
 }
 
-export default connect((store: TStore) => ({
-  type: store.app.snackBar.type,
-  msg: store.app.snackBar.msg,
-}))(AppSnackBar)
+export default connect(
+  /* istanbul ignore next */
+  (store: TStore) => ({
+    type: store.app.snackBar.type,
+    msg: store.app.snackBar.msg,
+  })
+)(AppSnackBar)

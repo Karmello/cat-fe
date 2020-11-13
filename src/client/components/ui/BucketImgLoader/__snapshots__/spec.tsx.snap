@@ -1,13 +1,92 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`BucketImgLoader component should shallow render 1`] = `
-<Placeholder
-  style={
-    Object {
-      "borderRadius": "50%",
-    }
-  }
+exports[`BucketImgLoader component should run fetch image scenario 1`] = `
+<BucketImgLoader
+  onClick={[MockFunction]}
+  src="http://file.png"
 >
-  <PlaceholderImage />
-</Placeholder>
+  <Placeholder
+    style={
+      Object {
+        "borderRadius": "50%",
+        "cursor": "pointer",
+      }
+    }
+  >
+    <div
+      className="ui placeholder"
+      style={
+        Object {
+          "borderRadius": "50%",
+          "cursor": "pointer",
+        }
+      }
+    >
+      <PlaceholderImage>
+        <div
+          className="image"
+        />
+      </PlaceholderImage>
+    </div>
+  </Placeholder>
+</BucketImgLoader>
+`;
+
+exports[`BucketImgLoader component should run no fetch image scenario 1`] = `
+<BucketImgLoader
+  onClick={[MockFunction]}
+  src="http://file.png"
+>
+  <div
+    style={
+      Object {
+        "borderRadius": "50%",
+        "cursor": "pointer",
+      }
+    }
+  >
+    <Image
+      as="img"
+      circular={true}
+      onClick={[MockFunction]}
+      src="blob://file.png"
+      ui={true}
+    >
+      <img
+        className="ui circular image"
+        onClick={[MockFunction]}
+        src="blob://file.png"
+      />
+    </Image>
+  </div>
+</BucketImgLoader>
+`;
+
+exports[`BucketImgLoader component should run no src scenario 1`] = `
+<BucketImgLoader
+  src=""
+>
+  <Placeholder
+    style={
+      Object {
+        "borderRadius": "50%",
+      }
+    }
+  >
+    <div
+      className="ui placeholder"
+      style={
+        Object {
+          "borderRadius": "50%",
+        }
+      }
+    >
+      <PlaceholderImage>
+        <div
+          className="image"
+        />
+      </PlaceholderImage>
+    </div>
+  </Placeholder>
+</BucketImgLoader>
 `;

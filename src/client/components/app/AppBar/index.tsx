@@ -16,7 +16,7 @@ const AppBar = ({ user }) => {
   const dispatch = useDispatch()
   const { push } = useHistory()
 
-  const navigateTo = (pageKey: PageKey, userId: string) => {
+  const navigateTo = (pageKey: PageKey) => {
     let path = pageConfig[pageKey].path
     if (pageKey === PageKey.ProfilePage) path += `?_id=${user._id}`
     push(path)
@@ -33,6 +33,9 @@ const AppBar = ({ user }) => {
   return <View navigateTo={navigateTo} handleLogout={handleLogout} user={user} />
 }
 
-export default connect((store: TStore) => ({
-  user: store.remoteData.user,
-}))(AppBar)
+export default connect(
+  /* istanbul ignore next */
+  (store: TStore) => ({
+    user: store.remoteData.user,
+  })
+)(AppBar)

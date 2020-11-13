@@ -1,0 +1,72 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AppFooter component should shallow render 1`] = `
+<Segment
+  inverted={true}
+  vertical={true}
+>
+  <Container>
+    <Grid
+      columns={4}
+      divided={true}
+      inverted={true}
+      stackable={true}
+    >
+      <GridColumn
+        textAlign="center"
+        width={4}
+      >
+        <div
+          style={
+            Object {
+              "height": "300px",
+            }
+          }
+        >
+          <Header
+            dividing={true}
+            inverted={true}
+          >
+            <HeaderSubheader
+              content="Contact"
+            />
+          </Header>
+        </div>
+      </GridColumn>
+      <GridColumn
+        width={4}
+      >
+        <div
+          style={
+            Object {
+              "height": "300px",
+            }
+          }
+        />
+      </GridColumn>
+      <GridColumn
+        width={4}
+      >
+        <div
+          style={
+            Object {
+              "height": "300px",
+            }
+          }
+        />
+      </GridColumn>
+      <GridColumn
+        width={4}
+      >
+        <div
+          style={
+            Object {
+              "height": "300px",
+            }
+          }
+        />
+      </GridColumn>
+    </Grid>
+  </Container>
+</Segment>
+`;

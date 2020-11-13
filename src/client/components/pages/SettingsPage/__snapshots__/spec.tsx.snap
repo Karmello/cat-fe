@@ -1,0 +1,142 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SettingsPage component should shallow render when no user 1`] = `""`;
+
+exports[`SettingsPage component should shallow render when user data provided 1`] = `
+<Fragment>
+  <Header
+    as="h3"
+    attached="top"
+    content="Settings"
+    icon={
+      <Icon
+        as="i"
+        color="blue"
+        name="settings"
+      />
+    }
+  />
+  <Tab
+    grid={
+      Object {
+        "paneWidth": 12,
+        "tabWidth": 4,
+      }
+    }
+    menu={
+      Object {
+        "attached": true,
+        "pointing": true,
+      }
+    }
+    panes={
+      Array [
+        Object {
+          "menuItem": "Personal details",
+          "pane": <TabPane
+            active={true}
+            as={[Function]}
+            attached="bottom"
+          >
+            <Grid
+              centered={true}
+              stackable={true}
+            >
+              <GridRow
+                verticalAlign="top"
+              >
+                <GridColumn
+                  width="7"
+                >
+                  <Divider
+                    hidden={true}
+                  />
+                  <SaveUserForm
+                    dispatch={[MockFunction]}
+                    initialValues={
+                      Object {
+                        "_id": "123412341234123412341234",
+                        "country": "PL",
+                        "dateOfBirth": "1984-09-24",
+                        "email": "nogakamil@gmail.com",
+                        "password": "thisismysuperstrongpassword",
+                        "timestamp": 1566462725620,
+                        "username": "Karmello",
+                      }
+                    }
+                  />
+                </GridColumn>
+              </GridRow>
+            </Grid>
+          </TabPane>,
+        },
+        Object {
+          "menuItem": "Password",
+          "pane": <TabPane
+            active={true}
+            as={[Function]}
+            attached="bottom"
+          >
+            <Grid
+              centered={true}
+              stackable={true}
+            >
+              <GridRow
+                verticalAlign="top"
+              >
+                <GridColumn
+                  width="7"
+                >
+                  <Divider
+                    hidden={true}
+                  />
+                  <UpdatePasswordForm
+                    dispatch={[MockFunction]}
+                  />
+                </GridColumn>
+              </GridRow>
+            </Grid>
+          </TabPane>,
+        },
+        Object {
+          "menuItem": "Profile picture",
+          "pane": <TabPane
+            active={true}
+            as={[Function]}
+            attached="bottom"
+          >
+            <Grid
+              centered={true}
+              stackable={true}
+            >
+              <GridRow
+                verticalAlign="top"
+              >
+                <GridColumn
+                  width="16"
+                >
+                  <Divider
+                    hidden={true}
+                  />
+                  <Memo(Connect(UploadAvatarForm))
+                    userId="123412341234123412341234"
+                  />
+                </GridColumn>
+              </GridRow>
+            </Grid>
+          </TabPane>,
+        },
+        Object {
+          "menuItem": "Payment",
+          "pane": <TabPane
+            active={true}
+            as={[Function]}
+            attached="bottom"
+          />,
+        },
+      ]
+    }
+    renderActiveOnly={false}
+  />
+</Fragment>
+`;

@@ -1,0 +1,560 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`QuestionList component should match snapshot 1`] = `
+<QuestionList
+  dispatch={[MockFunction]}
+  remoteData={
+    Object {
+      "questions": Object {
+        "count": 2,
+        "data": Array [
+          Object {
+            "_id": "123412341234123412341234",
+            "answeredTimes": 300,
+            "answers": Array [
+              Object {
+                "text": "Water",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 200,
+                },
+              },
+              Object {
+                "text": "Tea",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": false,
+                  "length": 99,
+                },
+              },
+              Object {
+                "text": "Coffee",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 50,
+                },
+              },
+              Object {
+                "text": "Beer",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 37,
+                },
+              },
+            ],
+            "options": Object {
+              "maxSelectable": 3,
+              "multipleChoice": true,
+            },
+            "text": "What's your favourite drink ?",
+            "timestamp": 1566462725620,
+            "userId": "123412341234123412341234",
+          },
+          Object {
+            "_id": "123412341234123412341234",
+            "answeredTimes": 300,
+            "answers": Array [
+              Object {
+                "text": "Water",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 200,
+                },
+              },
+              Object {
+                "text": "Tea",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": false,
+                  "length": 99,
+                },
+              },
+              Object {
+                "text": "Coffee",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 50,
+                },
+              },
+              Object {
+                "text": "Beer",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 37,
+                },
+              },
+            ],
+            "options": Object {
+              "maxSelectable": 3,
+              "multipleChoice": true,
+            },
+            "text": "What's your favourite drink ?",
+            "timestamp": 1566462725620,
+            "userId": "123412341234123412341234",
+          },
+        ],
+      },
+      "user": Object {
+        "_id": "123412341234123412341234",
+        "country": "PL",
+        "dateOfBirth": "1984-09-24",
+        "email": "nogakamil@gmail.com",
+        "password": "thisismysuperstrongpassword",
+        "timestamp": 1566462725620,
+        "username": "Karmello",
+      },
+    }
+  }
+>
+  <div
+    style={
+      Object {
+        "width": "100%",
+      }
+    }
+  >
+    <div
+      key="0"
+    >
+      <Grid
+        stackable={true}
+      >
+        <div
+          className="ui stackable grid"
+        >
+          <GridRow
+            columns={2}
+          >
+            <div
+              className="two column row"
+            >
+              <GridColumn
+                verticalAlign="middle"
+                width={3}
+              >
+                <div
+                  className="middle aligned three wide column"
+                >
+                  <UserAvatar
+                    customUserId="123412341234123412341234"
+                    onClick={[Function]}
+                    size="M"
+                  >
+                    <BucketImgLoader
+                      onClick={[Function]}
+                      size="M"
+                      src=""
+                    >
+                      <Placeholder
+                        style={
+                          Object {
+                            "borderRadius": "50%",
+                            "cursor": "pointer",
+                            "height": "100px",
+                            "width": "100px",
+                          }
+                        }
+                      >
+                        <div
+                          className="ui placeholder"
+                          style={
+                            Object {
+                              "borderRadius": "50%",
+                              "cursor": "pointer",
+                              "height": "100px",
+                              "width": "100px",
+                            }
+                          }
+                        >
+                          <PlaceholderImage>
+                            <div
+                              className="image"
+                            />
+                          </PlaceholderImage>
+                        </div>
+                      </Placeholder>
+                    </BucketImgLoader>
+                  </UserAvatar>
+                </div>
+              </GridColumn>
+              <GridColumn
+                verticalAlign="middle"
+                width={13}
+              >
+                <div
+                  className="middle aligned thirteen wide column"
+                >
+                  <div
+                    id="itemContent"
+                    onClick={[Function]}
+                    style={
+                      Object {
+                        "cursor": "pointer",
+                      }
+                    }
+                  >
+                    <Header
+                      as="h4"
+                    >
+                      <h4
+                        className="ui header"
+                      >
+                        <p
+                          style={
+                            Object {
+                              "marginBottom": "8px",
+                            }
+                          }
+                        >
+                          #
+                          1
+                           | 
+                          What's your favourite drink ?
+                        </p>
+                        <HeaderSubheader>
+                          <div
+                            className="sub header"
+                          >
+                            Created a year ago
+                          </div>
+                        </HeaderSubheader>
+                        <HeaderSubheader>
+                          <div
+                            className="sub header"
+                          >
+                            Answered 300 times
+                          </div>
+                        </HeaderSubheader>
+                      </h4>
+                    </Header>
+                  </div>
+                </div>
+              </GridColumn>
+            </div>
+          </GridRow>
+        </div>
+      </Grid>
+      <Divider>
+        <div
+          className="ui divider"
+        />
+      </Divider>
+    </div>
+    <div
+      key="1"
+    >
+      <Grid
+        stackable={true}
+      >
+        <div
+          className="ui stackable grid"
+        >
+          <GridRow
+            columns={2}
+          >
+            <div
+              className="two column row"
+            >
+              <GridColumn
+                verticalAlign="middle"
+                width={3}
+              >
+                <div
+                  className="middle aligned three wide column"
+                >
+                  <UserAvatar
+                    customUserId="123412341234123412341234"
+                    onClick={[Function]}
+                    size="M"
+                  >
+                    <BucketImgLoader
+                      onClick={[Function]}
+                      size="M"
+                      src=""
+                    >
+                      <Placeholder
+                        style={
+                          Object {
+                            "borderRadius": "50%",
+                            "cursor": "pointer",
+                            "height": "100px",
+                            "width": "100px",
+                          }
+                        }
+                      >
+                        <div
+                          className="ui placeholder"
+                          style={
+                            Object {
+                              "borderRadius": "50%",
+                              "cursor": "pointer",
+                              "height": "100px",
+                              "width": "100px",
+                            }
+                          }
+                        >
+                          <PlaceholderImage>
+                            <div
+                              className="image"
+                            />
+                          </PlaceholderImage>
+                        </div>
+                      </Placeholder>
+                    </BucketImgLoader>
+                  </UserAvatar>
+                </div>
+              </GridColumn>
+              <GridColumn
+                verticalAlign="middle"
+                width={13}
+              >
+                <div
+                  className="middle aligned thirteen wide column"
+                >
+                  <div
+                    id="itemContent"
+                    onClick={[Function]}
+                    style={
+                      Object {
+                        "cursor": "pointer",
+                      }
+                    }
+                  >
+                    <Header
+                      as="h4"
+                    >
+                      <h4
+                        className="ui header"
+                      >
+                        <p
+                          style={
+                            Object {
+                              "marginBottom": "8px",
+                            }
+                          }
+                        >
+                          #
+                          2
+                           | 
+                          What's your favourite drink ?
+                        </p>
+                        <HeaderSubheader>
+                          <div
+                            className="sub header"
+                          >
+                            Created a year ago
+                          </div>
+                        </HeaderSubheader>
+                        <HeaderSubheader>
+                          <div
+                            className="sub header"
+                          >
+                            Answered 300 times
+                          </div>
+                        </HeaderSubheader>
+                      </h4>
+                    </Header>
+                  </div>
+                </div>
+              </GridColumn>
+            </div>
+          </GridRow>
+        </div>
+      </Grid>
+    </div>
+  </div>
+</QuestionList>
+`;
+
+exports[`QuestionList component should match snapshot when no user remote data 1`] = `
+<QuestionList
+  dispatch={[MockFunction]}
+  remoteData={
+    Object {
+      "questions": Object {
+        "count": 1,
+        "data": Array [
+          Object {
+            "_id": "123412341234123412341234",
+            "answeredTimes": 300,
+            "answers": Array [
+              Object {
+                "text": "Water",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 200,
+                },
+              },
+              Object {
+                "text": "Tea",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": false,
+                  "length": 99,
+                },
+              },
+              Object {
+                "text": "Coffee",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 50,
+                },
+              },
+              Object {
+                "text": "Beer",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 37,
+                },
+              },
+            ],
+            "options": Object {
+              "maxSelectable": 3,
+              "multipleChoice": true,
+            },
+            "text": "What's your favourite drink ?",
+            "timestamp": 1566462725620,
+            "userId": "123412341234123412341234",
+          },
+        ],
+      },
+    }
+  }
+>
+  <div
+    style={
+      Object {
+        "width": "100%",
+      }
+    }
+  >
+    <div
+      key="0"
+    >
+      <Grid
+        stackable={true}
+      >
+        <div
+          className="ui stackable grid"
+        >
+          <GridRow
+            columns={2}
+          >
+            <div
+              className="two column row"
+            >
+              <GridColumn
+                verticalAlign="middle"
+                width={3}
+              >
+                <div
+                  className="middle aligned three wide column"
+                >
+                  <UserAvatar
+                    customUserId="123412341234123412341234"
+                    size="M"
+                  >
+                    <BucketImgLoader
+                      size="M"
+                      src=""
+                    >
+                      <Placeholder
+                        style={
+                          Object {
+                            "borderRadius": "50%",
+                            "height": "100px",
+                            "width": "100px",
+                          }
+                        }
+                      >
+                        <div
+                          className="ui placeholder"
+                          style={
+                            Object {
+                              "borderRadius": "50%",
+                              "height": "100px",
+                              "width": "100px",
+                            }
+                          }
+                        >
+                          <PlaceholderImage>
+                            <div
+                              className="image"
+                            />
+                          </PlaceholderImage>
+                        </div>
+                      </Placeholder>
+                    </BucketImgLoader>
+                  </UserAvatar>
+                </div>
+              </GridColumn>
+              <GridColumn
+                verticalAlign="middle"
+                width={13}
+              >
+                <div
+                  className="middle aligned thirteen wide column"
+                >
+                  <div
+                    id="itemContent"
+                    onClick={[Function]}
+                    style={
+                      Object {
+                        "cursor": "pointer",
+                      }
+                    }
+                  >
+                    <Header
+                      as="h4"
+                    >
+                      <h4
+                        className="ui header"
+                      >
+                        <p
+                          style={
+                            Object {
+                              "marginBottom": "8px",
+                            }
+                          }
+                        >
+                          #
+                          1
+                           | 
+                          What's your favourite drink ?
+                        </p>
+                        <HeaderSubheader>
+                          <div
+                            className="sub header"
+                          >
+                            Created a year ago
+                          </div>
+                        </HeaderSubheader>
+                        <HeaderSubheader>
+                          <div
+                            className="sub header"
+                          >
+                            Answered 300 times
+                          </div>
+                        </HeaderSubheader>
+                      </h4>
+                    </Header>
+                  </div>
+                </div>
+              </GridColumn>
+            </div>
+          </GridRow>
+        </div>
+      </Grid>
+    </div>
+  </div>
+</QuestionList>
+`;

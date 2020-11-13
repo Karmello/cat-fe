@@ -1,8 +1,217 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`AuthenticationForm component should shallow render 1`] = `
+exports[`AuthenticationForm component should mount 1`] = `
+<AuthenticationForm
+  onAuthSuccess={[MockFunction]}
+>
+  <Component
+    authFormAsyncErrMsg=""
+    initialValues={
+      Object {
+        "password": "",
+        "username": "",
+      }
+    }
+    onSubmit={[Function]}
+    setAuthFormAsyncErrMsg={[Function]}
+  >
+    <Formik
+      initialErrors={
+        Object {
+          "password": "",
+          "username": "",
+        }
+      }
+      initialValues={
+        Object {
+          "password": "",
+          "username": "",
+        }
+      }
+      onSubmit={[Function]}
+      validateOnBlur={false}
+      validateOnChange={false}
+    >
+      <Loader
+        active={false}
+        indeterminate={true}
+      >
+        <div
+          className="ui indeterminate text loader"
+        >
+          Submitting ...
+        </div>
+      </Loader>
+      <Form
+        as="form"
+        error={false}
+        onSubmit={[Function]}
+      >
+        <form
+          className="ui form"
+          onSubmit={[Function]}
+        >
+          <FormInput
+            as={[Function]}
+            autoComplete="new-password"
+            control={[Function]}
+            disabled={false}
+            label="Username"
+            name="username"
+            onChange={[Function]}
+            value=""
+          >
+            <FormField
+              autoComplete="new-password"
+              control={[Function]}
+              disabled={false}
+              label="Username"
+              name="username"
+              onChange={[Function]}
+              value=""
+            >
+              <div
+                className="field"
+              >
+                <label>
+                  Username
+                </label>
+                <Input
+                  aria-describedby={null}
+                  autoComplete="new-password"
+                  disabled={false}
+                  name="username"
+                  onChange={[Function]}
+                  type="text"
+                  value=""
+                >
+                  <div
+                    className="ui input"
+                  >
+                    <input
+                      aria-describedby={null}
+                      autoComplete="new-password"
+                      disabled={false}
+                      name="username"
+                      onChange={[Function]}
+                      type="text"
+                      value=""
+                    />
+                  </div>
+                </Input>
+              </div>
+            </FormField>
+          </FormInput>
+          <FormInput
+            as={[Function]}
+            autoComplete="off"
+            control={[Function]}
+            disabled={false}
+            label="Password"
+            name="password"
+            onChange={[Function]}
+            type="password"
+            value=""
+          >
+            <FormField
+              autoComplete="off"
+              control={[Function]}
+              disabled={false}
+              label="Password"
+              name="password"
+              onChange={[Function]}
+              type="password"
+              value=""
+            >
+              <div
+                className="field"
+              >
+                <label>
+                  Password
+                </label>
+                <Input
+                  aria-describedby={null}
+                  autoComplete="off"
+                  disabled={false}
+                  name="password"
+                  onChange={[Function]}
+                  type="password"
+                  value=""
+                >
+                  <div
+                    className="ui input"
+                  >
+                    <input
+                      aria-describedby={null}
+                      autoComplete="off"
+                      disabled={false}
+                      name="password"
+                      onChange={[Function]}
+                      type="password"
+                      value=""
+                    />
+                  </div>
+                </Input>
+              </div>
+            </FormField>
+          </FormInput>
+          <Button
+            as="button"
+            color="blue"
+            disabled={true}
+            floated="right"
+            type="submit"
+          >
+            <Ref
+              innerRef={
+                Object {
+                  "current": <button
+                    class="ui blue disabled right floated button"
+                    disabled=""
+                    tabindex="-1"
+                    type="submit"
+                  >
+                    Submit
+                  </button>,
+                }
+              }
+            >
+              <RefFindNode
+                innerRef={
+                  Object {
+                    "current": <button
+                      class="ui blue disabled right floated button"
+                      disabled=""
+                      tabindex="-1"
+                      type="submit"
+                    >
+                      Submit
+                    </button>,
+                  }
+                }
+              >
+                <button
+                  className="ui blue disabled right floated button"
+                  disabled={true}
+                  onClick={[Function]}
+                  tabIndex={-1}
+                  type="submit"
+                >
+                  Submit
+                </button>
+              </RefFindNode>
+            </Ref>
+          </Button>
+        </form>
+      </Form>
+    </Formik>
+  </Component>
+</AuthenticationForm>
+`;
+
+exports[`AuthenticationForm component should mount View component 1`] = `
 <Component
-  authFormAsyncErrMsg=""
+  authFormAsyncErrMsg="error"
   initialValues={
     Object {
       "password": "",
@@ -11,5 +220,215 @@ exports[`AuthenticationForm component should shallow render 1`] = `
   }
   onSubmit={[Function]}
   setAuthFormAsyncErrMsg={[Function]}
-/>
+>
+  <Formik
+    initialErrors={
+      Object {
+        "password": "",
+        "username": "",
+      }
+    }
+    initialValues={
+      Object {
+        "password": "",
+        "username": "",
+      }
+    }
+    onSubmit={[Function]}
+    validateOnBlur={false}
+    validateOnChange={false}
+  >
+    <Loader
+      active={false}
+      indeterminate={true}
+    >
+      <div
+        className="ui indeterminate text loader"
+      >
+        Submitting ...
+      </div>
+    </Loader>
+    <Form
+      as="form"
+      error={true}
+      onSubmit={[Function]}
+    >
+      <form
+        className="ui error form"
+        onSubmit={[Function]}
+      >
+        <Message
+          content="error"
+          error={true}
+          size="small"
+        >
+          <div
+            className="ui small error message"
+          >
+            <MessageContent>
+              <div
+                className="content"
+              >
+                <p>
+                  error
+                </p>
+              </div>
+            </MessageContent>
+          </div>
+        </Message>
+        <FormInput
+          as={[Function]}
+          autoComplete="new-password"
+          control={[Function]}
+          disabled={false}
+          label="Username"
+          name="username"
+          onChange={[Function]}
+          value=""
+        >
+          <FormField
+            autoComplete="new-password"
+            control={[Function]}
+            disabled={false}
+            label="Username"
+            name="username"
+            onChange={[Function]}
+            value=""
+          >
+            <div
+              className="field"
+            >
+              <label>
+                Username
+              </label>
+              <Input
+                aria-describedby={null}
+                autoComplete="new-password"
+                disabled={false}
+                name="username"
+                onChange={[Function]}
+                type="text"
+                value=""
+              >
+                <div
+                  className="ui input"
+                >
+                  <input
+                    aria-describedby={null}
+                    autoComplete="new-password"
+                    disabled={false}
+                    name="username"
+                    onChange={[Function]}
+                    type="text"
+                    value=""
+                  />
+                </div>
+              </Input>
+            </div>
+          </FormField>
+        </FormInput>
+        <FormInput
+          as={[Function]}
+          autoComplete="off"
+          control={[Function]}
+          disabled={false}
+          label="Password"
+          name="password"
+          onChange={[Function]}
+          type="password"
+          value=""
+        >
+          <FormField
+            autoComplete="off"
+            control={[Function]}
+            disabled={false}
+            label="Password"
+            name="password"
+            onChange={[Function]}
+            type="password"
+            value=""
+          >
+            <div
+              className="field"
+            >
+              <label>
+                Password
+              </label>
+              <Input
+                aria-describedby={null}
+                autoComplete="off"
+                disabled={false}
+                name="password"
+                onChange={[Function]}
+                type="password"
+                value=""
+              >
+                <div
+                  className="ui input"
+                >
+                  <input
+                    aria-describedby={null}
+                    autoComplete="off"
+                    disabled={false}
+                    name="password"
+                    onChange={[Function]}
+                    type="password"
+                    value=""
+                  />
+                </div>
+              </Input>
+            </div>
+          </FormField>
+        </FormInput>
+        <Button
+          as="button"
+          color="blue"
+          disabled={true}
+          floated="right"
+          type="submit"
+        >
+          <Ref
+            innerRef={
+              Object {
+                "current": <button
+                  class="ui blue disabled right floated button"
+                  disabled=""
+                  tabindex="-1"
+                  type="submit"
+                >
+                  Submit
+                </button>,
+              }
+            }
+          >
+            <RefFindNode
+              innerRef={
+                Object {
+                  "current": <button
+                    class="ui blue disabled right floated button"
+                    disabled=""
+                    tabindex="-1"
+                    type="submit"
+                  >
+                    Submit
+                  </button>,
+                }
+              }
+            >
+              <button
+                className="ui blue disabled right floated button"
+                disabled={true}
+                onClick={[Function]}
+                tabIndex={-1}
+                type="submit"
+              >
+                Submit
+              </button>
+            </RefFindNode>
+          </Ref>
+        </Button>
+      </form>
+    </Form>
+  </Formik>
+</Component>
 `;

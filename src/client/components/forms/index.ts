@@ -1,3 +1,5 @@
+/* istanbul ignore file */
+
 export { default as AuthenticationForm } from './AuthenticationForm/index'
 export { default as BrowseQuestionsForm } from './BrowseQuestionsForm/index'
 export { default as CreateQuestionForm } from './CreateQuestionForm'

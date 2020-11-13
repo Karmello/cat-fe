@@ -1,4 +1,4 @@
-import { ActionName, PageKey } from 'utils/index'
+import { ActionName, PageKey, AppSnackBarType } from 'utils/index'
 import reducer from './index'
 
 describe('app reducer', () => {
@@ -28,6 +28,20 @@ describe('app reducer', () => {
   it('should properly update state', () => {
     expect(reducer({}, { type: ActionName.SetCurrentQuestionId, payload: '1234' })).toEqual({
       currentQuestionId: '1234',
+    })
+  })
+
+  it('should properly update state', () => {
+    expect(
+      reducer(
+        {},
+        { type: ActionName.ToggleSnackBar, payload: { type: AppSnackBarType.Error, msg: 'error' } }
+      )
+    ).toEqual({
+      snackBar: {
+        type: AppSnackBarType.Error,
+        msg: 'error',
+      },
     })
   })
 })

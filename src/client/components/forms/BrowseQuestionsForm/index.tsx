@@ -1,52 +1,44 @@
 import React from 'react'
+import get from 'lodash/get'
 
 import { READ_QUESTIONS_MAX, IRequestQuery, Filter } from 'shared/utils/index'
 import { TBrowseQuestionsFormValues, BROWSE_PAGE_CONFIG } from 'utils/index'
 
-import { resetQuestionsData, toggleLoading } from 'client/store/actions'
 import { setLocalItem } from 'client/helpers/index'
 import { readQuestionsRequest } from 'client/http/index'
 
 import View from './View'
 
-const getRequestParams = (
+export const getRequestParams = (
   pageNo: number,
-  { keywords, keywordsMode, filter, sortBy }: TBrowseQuestionsFormValues,
+  values: TBrowseQuestionsFormValues,
   userId: string
 ): IRequestQuery => ({
-  userId: userId && filter === Filter.CreatedByYou ? userId : undefined,
+  userId: userId && values.filter === Filter.CreatedByYou ? userId : undefined,
   skip: (Number(pageNo) - 1) * READ_QUESTIONS_MAX,
   limit: READ_QUESTIONS_MAX,
-  [sortBy]: -1,
-  selfAnswered: Number(filter === Filter.EditedByYou),
-  keywords: keywords ? keywords : undefined,
-  keywordsMode: keywords ? keywordsMode : undefined,
+  [values.sortBy]: -1,
+  selfAnswered: Number(values.filter === Filter.EditedByYou),
+  keywords: get(values, 'keywords'),
+  keywordsMode: values.keywords ? values.keywordsMode : undefined,
 })
 
 const BrowseQuestionsForm = ({
-  dispatch,
   remoteData,
   activePage,
   setActivePage,
   initialValues,
+  children,
 }) => {
   //
   const onSubmit = (values: TBrowseQuestionsFormValues) => {
-    //
     setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify({ ...values, activePage }))
-    window.scrollTo(0, 0)
-    dispatch(resetQuestionsData())
-    //
-    const params = getRequestParams(
-      activePage,
-      values,
-      remoteData.user ? remoteData.user._id : undefined
+    const params = getRequestParams(activePage, values, get(remoteData, 'user._id'))
+    return readQuestionsRequest(params).then(res =>
+      res.data.count > 0
+        ? document.getElementById('questionListSection').scrollIntoView()
+        : window.scrollTo(0, 0)
     )
-
-    return readQuestionsRequest(params).then(res => {
-      document.getElementById('questionListSection').scrollIntoView()
-      dispatch(toggleLoading(false))
-    })
   }
 
   return (
@@ -55,7 +47,9 @@ const BrowseQuestionsForm = ({
       remoteData={remoteData}
       setActivePage={setActivePage}
       initialValues={initialValues}
-    />
+    >
+      {isSubmitting => children(isSubmitting)}
+    </View>
   )
 }
 

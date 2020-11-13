@@ -1,9 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`AppBar component should shallow render 1`] = `
-<Component
-  handleLogout={[Function]}
-  navigateTo={[Function]}
+exports[`AppBar component should match snapshot 1`] = `
+<AppBar
   user={
     Object {
       "_id": "123412341234123412341234",
@@ -15,5 +13,262 @@ exports[`AppBar component should shallow render 1`] = `
       "username": "Karmello",
     }
   }
-/>
+>
+  <Component
+    handleLogout={[Function]}
+    navigateTo={[Function]}
+    user={
+      Object {
+        "_id": "123412341234123412341234",
+        "country": "PL",
+        "dateOfBirth": "1984-09-24",
+        "email": "nogakamil@gmail.com",
+        "password": "thisismysuperstrongpassword",
+        "timestamp": 1566462725620,
+        "username": "Karmello",
+      }
+    }
+  >
+    <Menu>
+      <div
+        className="ui menu"
+      >
+        <Container>
+          <div
+            className="ui container"
+          >
+            <MenuItem
+              as="h3"
+              header={true}
+              link={true}
+              onClick={[Function]}
+            >
+              <h3
+                className="header link item"
+                onClick={[Function]}
+              >
+                Ask The World
+              </h3>
+            </MenuItem>
+            <MenuItem
+              onClick={[Function]}
+            >
+              <a
+                className="item"
+                onClick={[Function]}
+              >
+                Browse
+              </a>
+            </MenuItem>
+            <MenuItem
+              onClick={[Function]}
+            >
+              <a
+                className="item"
+                onClick={[Function]}
+              >
+                Create
+              </a>
+            </MenuItem>
+            <Dropdown
+              additionLabel="Add "
+              additionPosition="top"
+              closeOnBlur={true}
+              closeOnEscape={true}
+              deburr={false}
+              icon="dropdown"
+              item={true}
+              minCharacters={1}
+              noResultsMessage="No results found."
+              openOnFocus={true}
+              renderLabel={[Function]}
+              searchInput="text"
+              selectOnBlur={true}
+              selectOnNavigation={true}
+              text="Karmello"
+              wrapSelection={true}
+            >
+              <Ref
+                innerRef={
+                  Object {
+                    "current": <div
+                      aria-expanded="false"
+                      class="ui item dropdown"
+                      role="listbox"
+                      tabindex="0"
+                    >
+                      <div
+                        aria-atomic="true"
+                        aria-live="polite"
+                        class="divider text"
+                        role="alert"
+                      >
+                        Karmello
+                      </div>
+                      <i
+                        aria-hidden="true"
+                        class="dropdown icon"
+                      />
+                      <div
+                        class="menu transition"
+                      >
+                        <div
+                          class="item"
+                          role="option"
+                        >
+                          Profile
+                        </div>
+                        <div
+                          class="item"
+                          role="option"
+                        >
+                          Settings
+                        </div>
+                        <div
+                          class="item"
+                          role="option"
+                        >
+                          Logout
+                        </div>
+                      </div>
+                    </div>,
+                  }
+                }
+              >
+                <RefFindNode
+                  innerRef={
+                    Object {
+                      "current": <div
+                        aria-expanded="false"
+                        class="ui item dropdown"
+                        role="listbox"
+                        tabindex="0"
+                      >
+                        <div
+                          aria-atomic="true"
+                          aria-live="polite"
+                          class="divider text"
+                          role="alert"
+                        >
+                          Karmello
+                        </div>
+                        <i
+                          aria-hidden="true"
+                          class="dropdown icon"
+                        />
+                        <div
+                          class="menu transition"
+                        >
+                          <div
+                            class="item"
+                            role="option"
+                          >
+                            Profile
+                          </div>
+                          <div
+                            class="item"
+                            role="option"
+                          >
+                            Settings
+                          </div>
+                          <div
+                            class="item"
+                            role="option"
+                          >
+                            Logout
+                          </div>
+                        </div>
+                      </div>,
+                    }
+                  }
+                >
+                  <div
+                    aria-expanded={false}
+                    className="ui item dropdown"
+                    onBlur={[Function]}
+                    onChange={[Function]}
+                    onClick={[Function]}
+                    onFocus={[Function]}
+                    onKeyDown={[Function]}
+                    onMouseDown={[Function]}
+                    role="listbox"
+                    tabIndex={0}
+                  >
+                    <DropdownText
+                      className="text"
+                      content="Karmello"
+                      key="Karmello"
+                    >
+                      <div
+                        aria-atomic={true}
+                        aria-live="polite"
+                        className="divider text"
+                        role="alert"
+                      >
+                        Karmello
+                      </div>
+                    </DropdownText>
+                    <Icon
+                      as="i"
+                      className=""
+                      name="dropdown"
+                      onClick={[Function]}
+                    >
+                      <i
+                        aria-hidden="true"
+                        className="dropdown icon"
+                        onClick={[Function]}
+                      />
+                    </Icon>
+                    <DropdownMenu
+                      className=""
+                    >
+                      <div
+                        className="menu transition"
+                      >
+                        <DropdownItem
+                          onClick={[Function]}
+                        >
+                          <div
+                            className="item"
+                            onClick={[Function]}
+                            role="option"
+                          >
+                            Profile
+                          </div>
+                        </DropdownItem>
+                        <DropdownItem
+                          onClick={[Function]}
+                        >
+                          <div
+                            className="item"
+                            onClick={[Function]}
+                            role="option"
+                          >
+                            Settings
+                          </div>
+                        </DropdownItem>
+                        <DropdownItem
+                          onClick={[Function]}
+                        >
+                          <div
+                            className="item"
+                            onClick={[Function]}
+                            role="option"
+                          >
+                            Logout
+                          </div>
+                        </DropdownItem>
+                      </div>
+                    </DropdownMenu>
+                  </div>
+                </RefFindNode>
+              </Ref>
+            </Dropdown>
+          </div>
+        </Container>
+      </div>
+    </Menu>
+  </Component>
+</AppBar>
 `;

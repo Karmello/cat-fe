@@ -3,7 +3,7 @@ import { TAction, ActionName, TRemoteData } from 'utils/index'
 const {
   StoreUser,
   StoreProfileUser,
-  StoreFreshQuestionData,
+  StoreNewQuestionData,
   StoreQuestionsData,
   StoreStatsData,
   ResetQuestionsData,
@@ -12,7 +12,7 @@ const {
 
 export const initialState = {
   user: null,
-  freshQuestion: null,
+  newQuestion: null,
   questions: {
     count: 0,
     data: [],
@@ -44,10 +44,10 @@ export default (state: TRemoteData = initialState, action: TAction) => {
         profileUser: payload,
       }
     //
-    case StoreFreshQuestionData:
+    case StoreNewQuestionData:
       return {
         ...state,
-        freshQuestion: payload,
+        newQuestion: payload,
       }
     //
     case StoreQuestionsData:
@@ -65,7 +65,7 @@ export default (state: TRemoteData = initialState, action: TAction) => {
     case ResetQuestionsData:
       return {
         ...state,
-        freshQuestion: null,
+        newQuestion: null,
         questions: {
           count: 0,
           data: [],

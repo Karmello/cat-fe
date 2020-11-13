@@ -2,6 +2,7 @@ import createStore from 'client/store'
 import getTemplateString from './getTemplateString'
 
 export default (req, res) => {
+  /* istanbul ignore next */
   if (req.url === '/sockjs-node') return
   const store = createStore({
     environment: {

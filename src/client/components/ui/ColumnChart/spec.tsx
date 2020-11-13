@@ -1,13 +1,26 @@
 import React from 'react'
-import { shallow } from 'enzyme'
+import { mount } from 'enzyme'
 
 import { dbQuestionMock } from 'mocks/index'
 import ColumnChart from './index'
 
 describe('ColumnChart component', () => {
   //
-  it('should shallow render', () => {
-    const wrapper = shallow(<ColumnChart inputData={dbQuestionMock} totalVotes={100} />)
+  it('should match snapshot', () => {
+    const wrapper = mount(<ColumnChart inputData={dbQuestionMock} totalVotes={100} />)
+    expect(wrapper).toMatchSnapshot()
+  })
+
+  it('should match snapshot', () => {
+    const wrapper = mount(
+      <ColumnChart
+        inputData={{
+          ...dbQuestionMock,
+          answers: [{ text: 'Water', votesInfo: { length: 0, didVote: false }, votes: [] }],
+        }}
+        totalVotes={100}
+      />
+    )
     expect(wrapper).toMatchSnapshot()
   })
 })

@@ -26,6 +26,7 @@ const App = ({ app, remoteData }: TProps) => {
   const [initialLoad, setInitialLoad] = useState<boolean>(true)
   const dispatch = useDispatch()
 
+  /* istanbul ignore next */
   const handleNoAccessModalClose = () => dispatch(toggleNoAccessModal(false))
 
   const authToken = getLocalItem(X_AUTH_TOKEN)
@@ -39,7 +40,9 @@ const App = ({ app, remoteData }: TProps) => {
     const jssStyles = document.querySelector('#jss-server-side')
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
 
+    /* istanbul ignore next */
     window.addEventListener('popstate', () => dispatch(setCurrentQuestionId(null)))
+    /* istanbul ignore next */
     return window.removeEventListener('popstate', () => dispatch(setCurrentQuestionId(null)))
   }, [dispatch])
 
@@ -48,20 +51,30 @@ const App = ({ app, remoteData }: TProps) => {
   return (
     <div id="App">
       <AppLoader />
-      {!initialLoad && (
-        <>
-          <AppSnackBar />
-          <AppBar />
-          <NoAccessModal isOpen={app.showNoAccessModal} doClose={handleNoAccessModalClose} />
-          <QuestionModal currentQuestionId={app.currentQuestionId} remoteData={remoteData} />
-        </>
-      )}
+      {
+        /* istanbul ignore next */
+        !initialLoad && (
+          <>
+            <AppSnackBar />
+            <AppBar />
+            <NoAccessModal isOpen={app.showNoAccessModal} doClose={handleNoAccessModalClose} />
+            <QuestionModal
+              currentPageKey={app.currentPageKey}
+              currentQuestionId={app.currentQuestionId}
+              remoteData={remoteData}
+            />
+          </>
+        )
+      }
       <RootPage authToken={authToken} initialLoad={initialLoad} setInitialLoad={setInitialLoad} />
     </div>
   )
 }
 
-export default connect<any>((store: TStore) => ({
-  app: store.app,
-  remoteData: store.remoteData,
-}))(App)
+export default connect<any>(
+  /* istanbul ignore next */
+  (store: TStore) => ({
+    app: store.app,
+    remoteData: store.remoteData,
+  })
+)(App)

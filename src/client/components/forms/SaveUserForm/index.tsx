@@ -20,6 +20,8 @@ const countries = COUNTRIES.map(c => ({
 countries.unshift({ key: '', value: '', flag: '', text: '' })
 
 let maxDateOfBirth = new Date()
+
+/* istanbul ignore next */
 if (process.env.NODE_ENV === Env.Test) maxDateOfBirth = new Date('2007-08-22T16:58:45.343Z')
 maxDateOfBirth.setFullYear(maxDateOfBirth.getFullYear() - USER_MIN_AGE)
 

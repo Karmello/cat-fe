@@ -1,3 +1,136 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`App component should shallow render 1`] = `""`;
+exports[`App component should mount 1`] = `
+<Provider
+  store={
+    Object {
+      "dispatch": [Function],
+      "getState": [Function],
+      "replaceReducer": [Function],
+      "subscribe": [Function],
+      Symbol(observable): [Function],
+    }
+  }
+>
+  <Connect(App)>
+    <App
+      app={
+        Object {
+          "currentPageKey": "ROOT_PAGE",
+          "currentQuestionId": null,
+          "isLoading": true,
+          "showNoAccessModal": false,
+          "snackBar": Object {
+            "msg": "",
+            "type": null,
+          },
+        }
+      }
+      dispatch={[Function]}
+      remoteData={
+        Object {
+          "newQuestion": null,
+          "profileUser": null,
+          "questions": Object {
+            "count": 0,
+            "data": Array [],
+          },
+          "stats": Object {
+            "count": Object {
+              "answers": 0,
+              "questions": 0,
+              "users": 0,
+            },
+          },
+          "user": null,
+        }
+      }
+    />
+  </Connect(App)>
+</Provider>
+`;
+
+exports[`App component should mount 2`] = `
+<Provider
+  store={
+    Object {
+      "dispatch": [Function],
+      "getState": [Function],
+      "replaceReducer": [Function],
+      "subscribe": [Function],
+      Symbol(observable): [Function],
+    }
+  }
+>
+  <Connect(App)>
+    <App
+      app={
+        Object {
+          "currentPageKey": "ROOT_PAGE",
+          "currentQuestionId": null,
+          "isLoading": true,
+          "showNoAccessModal": false,
+          "snackBar": Object {
+            "msg": "",
+            "type": null,
+          },
+        }
+      }
+      dispatch={[Function]}
+      remoteData={
+        Object {
+          "newQuestion": null,
+          "profileUser": null,
+          "questions": Object {
+            "count": 0,
+            "data": Array [],
+          },
+          "stats": Object {
+            "count": Object {
+              "answers": 0,
+              "questions": 0,
+              "users": 0,
+            },
+          },
+          "user": null,
+        }
+      }
+    >
+      <div
+        id="App"
+      >
+        <Connect(AppLoader)>
+          <AppLoader
+            currentQuestionId={null}
+            dispatch={[Function]}
+            isLoading={true}
+          >
+            <Loader
+              active={true}
+              indeterminate={true}
+            >
+              <div
+                className="ui active indeterminate loader"
+              />
+            </Loader>
+          </AppLoader>
+        </Connect(AppLoader)>
+        <Connect(RootPage)
+          authToken={null}
+          initialLoad={true}
+          setInitialLoad={[Function]}
+        >
+          <RootPage
+            authToken={null}
+            currentPageKey="ROOT_PAGE"
+            dispatch={[Function]}
+            initialLoad={true}
+            setInitialLoad={[Function]}
+            userData={null}
+          />
+        </Connect(RootPage)>
+      </div>
+    </App>
+  </Connect(App)>
+</Provider>
+`;

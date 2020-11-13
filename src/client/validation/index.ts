@@ -1,3 +1,5 @@
+/* istanbul ignore file */
+
 export { default as checkAlphaChars } from './checkAlphaChars/index'
 export { default as checkDate } from './checkDate/index'
 export { default as checkEmail } from './checkEmail/index'

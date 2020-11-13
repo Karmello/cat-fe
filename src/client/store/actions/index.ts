@@ -1,3 +1,5 @@
+/* istanbul ignore file */
+
 export { default as setCurrentQuestionId } from './app/setCurrentQuestionId'
 export { default as switchPage } from './app/switchPage'
 export { default as toggleLoading } from './app/toggleLoading'
@@ -9,7 +11,7 @@ export { default as httpResponseError } from './http/httpResponseError'
 export { default as httpRequest } from './http/httpRequest'
 export { default as httpRequestError } from './http/httpRequestError'
 
-export { default as storeFreshQuestionData } from './remoteData/storeFreshQuestionData'
+export { default as storeNewQuestionData } from './remoteData/storeNewQuestionData'
 export { default as storeQuestionsData } from './remoteData/storeQuestionsData'
 export { default as resetQuestionsData } from './remoteData/resetQuestionsData'
 export { default as storeStatsData } from './remoteData/storeStatsData'

@@ -27,33 +27,54 @@ const HomePage = ({ user, stats }) => {
         icon={<Icon name="handshake outline" color="blue" />}
         content={dict.welcomeToTheApp}
       />
-      <Divider hidden />
+      {!user ? (
+        <>
+          <div style={{ height: '26px' }}>
+            <Button floated="right" color="blue" onClick={goToAuthPage}>
+              {dict.myAccount}
+            </Button>
+          </div>
+          <Divider hidden />
+        </>
+      ) : (
+        <Divider hidden />
+      )}
       <Step.Group fluid widths="3">
         <Step>
           <Step.Content>
-            <Step.Title>
-              <Icon name="browser" color="red" />
-              {dict.browse}
-            </Step.Title>
-            <Step.Description>{dict.browseFeatureDescription}</Step.Description>
+            <Header as="h4">
+              <div style={{ marginBottom: '8px' }}>
+                <span style={{ marginRight: '5px' }}>{dict.browse}</span>
+                <Icon name="search" color="red" />
+              </div>
+              <Header.Subheader>{dict.browseFeatureDescription}</Header.Subheader>
+            </Header>
           </Step.Content>
         </Step>
         <Step>
           <Step.Content>
             <Step.Title>
-              <Icon name="checkmark" color="red" />
-              {dict.answer}
+              <Header as="h4">
+                <div style={{ marginBottom: '8px' }}>
+                  <span style={{ marginRight: '5px' }}>{dict.answer}</span>
+                  <Icon name="checkmark" color="red" />
+                </div>
+                <Header.Subheader>{dict.answerFeatureDescription}</Header.Subheader>
+              </Header>
             </Step.Title>
-            <Step.Description>{dict.answerFeatureDescription}</Step.Description>
           </Step.Content>
         </Step>
         <Step>
           <Step.Content>
             <Step.Title>
-              <Icon name="question circle" color="red" />
-              {dict.create}
+              <Header as="h4">
+                <div style={{ marginBottom: '8px' }}>
+                  <span style={{ marginRight: '5px' }}>{dict.create}</span>
+                  <Icon name="write" color="red" />
+                </div>
+                <Header.Subheader>{dict.createFeatureDescription}</Header.Subheader>
+              </Header>
             </Step.Title>
-            <Step.Description>{dict.createFeatureDescription}</Step.Description>
           </Step.Content>
         </Step>
       </Step.Group>
@@ -84,20 +105,14 @@ const HomePage = ({ user, stats }) => {
         header={dict.whatsTheIdeaBehindCreatingIt}
         content="..."
       />
-      <Divider hidden />
-      {!user && (
-        <>
-          <Divider hidden />
-          <Button floated="right" color="blue" onClick={goToAuthPage}>
-            {dict.myAccount}
-          </Button>
-        </>
-      )}
     </>
   )
 }
 
-export default connect((store: TStore) => ({
-  user: store.remoteData.user,
-  stats: store.remoteData.stats,
-}))(HomePage)
+export default connect(
+  /* istanbul ignore next */
+  (store: TStore) => ({
+    user: store.remoteData.user,
+    stats: store.remoteData.stats,
+  })
+)(HomePage)
