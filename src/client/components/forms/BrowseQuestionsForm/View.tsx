@@ -48,7 +48,10 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues, children }
                     value={filterValues[i]}
                     checked={values.filter === filterValues[i]}
                     onChange={getOnFilterChangeHandler(setFieldValue, setActivePage)}
-                    disabled={!remoteData.user || isSubmitting}
+                    disabled={
+                      /* istanbul ignore next */
+                      !remoteData.user || isSubmitting
+                    }
                   />
                 )
               })}
@@ -92,7 +95,10 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues, children }
                     value={radioValues[i]}
                     checked={values.keywordsMode === radioValues[i]}
                     onChange={getOnKeywordsModeChangeHandler(setFieldValue, setActivePage)}
-                    disabled={!values.keywords || isSubmitting}
+                    disabled={
+                      /* istanbul ignore next */
+                      !values.keywords || isSubmitting
+                    }
                   />
                 )
               })}

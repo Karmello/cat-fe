@@ -16,6 +16,7 @@ const AppSnackBar = ({ type, msg }: TProps) => {
   const dispatch = useDispatch()
 
   if (!type || !msg) return null
+  /* istanbul ignore next */
   const handleClose = () => dispatch(toggleSnackBar())
 
   return (

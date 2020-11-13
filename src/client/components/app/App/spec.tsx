@@ -1,9 +1,12 @@
 import React from 'react'
+import { Provider } from 'react-redux'
 import { mount } from 'enzyme'
 
-import App from './index'
-import pageConfig from 'client/components/pages'
+import { Env } from 'shared/utils/index'
 import { PageKey } from 'utils/index'
+import createStore from 'client/store/index'
+import pageConfig from 'client/components/pages'
+import App from './index'
 
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
@@ -20,12 +23,53 @@ jest.mock('react-redux', () => ({
   useDispatch: () => jest.fn(),
 }))
 
+const removeChild = jest.fn()
+
 describe('App component', () => {
   //
-  beforeAll(() => jest.clearAllMocks())
+  let store
 
-  it('should match snapshot', () => {
-    const wrapper = mount(<App.WrappedComponent />)
+  beforeAll(() => {
+    store = createStore({
+      configuration: {
+        serverSideRendered: false,
+      },
+      app: {
+        currentPageKey: PageKey.AuthPage,
+        isLoading: false,
+        currentQuestionId: null,
+        showNoAccessModal: false,
+        snackBar: {},
+      },
+    })
+  })
+
+  beforeEach(() => {
+    jest.clearAllMocks()
+  })
+
+  it('should mount', () => {
+    const wrapper = mount(
+      <Provider store={store}>
+        <App />
+      </Provider>
+    )
     expect(wrapper).toMatchSnapshot()
+  })
+
+  it('should mount', () => {
+    process.env.NODE_ENV = Env.Local
+    document.querySelector = () => ({
+      parentElement: {
+        removeChild,
+      },
+    })
+    const wrapper = mount(
+      <Provider store={store}>
+        <App />
+      </Provider>
+    )
+    expect(wrapper).toMatchSnapshot()
+    expect(removeChild).toHaveBeenCalledTimes(1)
   })
 })

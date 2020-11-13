@@ -1,6 +1,6 @@
 import { AxiosError } from 'axios'
 
-import { REQUEST_DELAY } from 'utils/index'
+import { ApiUrlPath } from 'shared/utils/index'
 import interceptor from './index'
 
 const dispatch = jest.fn()
@@ -20,12 +20,25 @@ jest.mock('client/render', () => ({
 
 describe('responseError interceptor', () => {
   //
+  beforeEach(() => jest.clearAllMocks())
+
   it('should run properly and call certain methods', done => {
-    interceptor({ toJSON: () => ({ config: { url: 'http://url.com' } }) } as AxiosError)
-    setTimeout(() => {
+    interceptor({
+      toJSON: () => ({ config: { url: 'http://localhost:3000/abc' } }),
+    } as AxiosError).catch(() => {
       expect(dispatch).toHaveBeenCalledTimes(3)
       expect(push).toHaveBeenCalledTimes(1)
       done()
-    }, REQUEST_DELAY)
+    })
+  })
+
+  it('should run properly and call certain methods', done => {
+    interceptor({
+      toJSON: () => ({ config: { url: 'http://localhost:3000' + ApiUrlPath.AuthenticateUser } }),
+    } as AxiosError).catch(() => {
+      expect(dispatch).toHaveBeenCalledTimes(3)
+      expect(push).toHaveBeenCalledTimes(0)
+      done()
+    })
   })
 })

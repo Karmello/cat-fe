@@ -1,6 +1,6 @@
 import { AxiosError } from 'axios'
 
-import { ApiUrlPath, Env } from 'shared/utils/index'
+import { ApiUrlPath } from 'shared/utils/index'
 import { PageKey, REQUEST_DELAY } from 'utils/index'
 import { getStore } from 'client/store'
 import { httpResponseError, toggleLoading, setCurrentQuestionId } from 'client/store/actions'
@@ -40,7 +40,7 @@ export default (err: AxiosError) => {
         push(getPageByKey(PageKey.ErrorPage).path)
       }
 
-      if (process.env.NODE_ENV !== Env.Test) reject(err)
+      reject(err)
       //
     }, REQUEST_DELAY)
   })

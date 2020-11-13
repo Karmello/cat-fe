@@ -60,18 +60,20 @@ export type TForm = {
   }
 }
 
+export type T_Env = {
+  NODE_ENV: string
+  REACT_APP_ENV: string
+  PUBLIC_URL: string
+  API_URL: string
+  AWS_BUCKET_URL: string
+  AWS_REGION: string
+  AWS_BUCKET_NAME: string
+  AWS_ACCESS_KEY_ID: string
+  AWS_SECRET_ACCESS_KEY: string
+}
+
 export type TStore = {
-  environment?: {
-    NODE_ENV: string
-    REACT_APP_ENV: string
-    PUBLIC_URL: string
-    API_URL: string
-    AWS_BUCKET_URL: string
-    AWS_REGION: string
-    AWS_BUCKET_NAME: string
-    AWS_ACCESS_KEY_ID: string
-    AWS_SECRET_ACCESS_KEY: string
-  }
+  environment?: T_Env
   configuration: {
     serverSideRendered: boolean
     authToken?: string

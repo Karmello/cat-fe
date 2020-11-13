@@ -6,7 +6,7 @@ import dict from './../../dictionary'
 import cropperDefaults from './../../defaults'
 
 const ToolsSection = ({ cropper, setCropper, isLoading }) => {
-  //
+  /* istanbul ignore next */
   const onResetClick = () =>
     setCropper({
       ...cropper,
@@ -14,6 +14,11 @@ const ToolsSection = ({ cropper, setCropper, isLoading }) => {
       rotation: cropperDefaults.rotation,
       image: cropper.image,
     })
+
+  /* istanbul ignore next */
+  const onZoomChange = value => setCropper({ ...cropper, zoom: Number(value) })
+  /* istanbul ignore next */
+  const onRotationChange = value => setCropper({ ...cropper, rotation: Number(value) })
 
   const { minZoom, maxZoom } = cropperDefaults
 
@@ -29,7 +34,7 @@ const ToolsSection = ({ cropper, setCropper, isLoading }) => {
             step={0.001}
             tooltip={false}
             disabled={isLoading || !cropper.image}
-            onChange={value => setCropper({ ...cropper, zoom: Number(value) })}
+            onChange={onZoomChange}
           />
         </Grid.Column>
       </Grid.Row>
@@ -43,7 +48,7 @@ const ToolsSection = ({ cropper, setCropper, isLoading }) => {
             step={0.001}
             tooltip={false}
             disabled={isLoading || !cropper.image}
-            onChange={value => setCropper({ ...cropper, rotation: Number(value) })}
+            onChange={onRotationChange}
           />
         </Grid.Column>
       </Grid.Row>

@@ -21,11 +21,10 @@ jest.mock('client/render', () => ({
 describe('requestError interceptor', () => {
   //
   it('should run properly and call certain methods', done => {
-    interceptor({} as AxiosError)
-    setTimeout(() => {
+    interceptor({} as AxiosError).catch(() => {
       expect(dispatch).toHaveBeenCalledTimes(2)
       expect(push).toHaveBeenCalledTimes(1)
       done()
-    }, REQUEST_DELAY)
+    })
   })
 })
