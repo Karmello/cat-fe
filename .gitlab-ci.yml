@@ -44,6 +44,6 @@ aws:
     - client
     - server
   script:
-    - aws s3 cp build/client/ s3://ask-the-world-dev-release/master --recursive
-    - aws s3 cp build/server/ s3://ask-the-world-dev-release/master --recursive
-    
+  - aws deploy create-application --application-name ask-the-world-dev-master
+  - aws deploy push --application-name ask-the-world-dev-master --s3-location s3://ask-the-world-dev-release/ask-the-world-dev-master.zip --ignore-hidden-files
+  
