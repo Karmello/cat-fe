@@ -2,12 +2,15 @@ import React from 'react'
 import { mount } from 'enzyme'
 
 import { dbQuestionMock } from 'mocks/index'
+import { getTotalVotes } from 'client/helpers'
 import ColumnChart from './index'
 
 describe('ColumnChart component', () => {
   //
   it('should match snapshot', () => {
-    const wrapper = mount(<ColumnChart inputData={dbQuestionMock} totalVotes={100} />)
+    const wrapper = mount(
+      <ColumnChart inputData={dbQuestionMock} totalVotes={getTotalVotes(dbQuestionMock)} />
+    )
     expect(wrapper).toMatchSnapshot()
   })
 
@@ -18,7 +21,7 @@ describe('ColumnChart component', () => {
           ...dbQuestionMock,
           answers: [{ text: 'Water', votesInfo: { length: 0, didVote: false }, votes: [] }],
         }}
-        totalVotes={100}
+        totalVotes={getTotalVotes(dbQuestionMock)}
       />
     )
     expect(wrapper).toMatchSnapshot()

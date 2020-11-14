@@ -1,6 +1,6 @@
 module.exports = {
   roots: ['<rootDir>/src'],
-  testEnvironment: 'jest-environment-jsdom-fourteen',
+  testEnvironment: 'jest-environment-jsdom-sixteen',
   testMatch: ['<rootDir>/src/**/*spec.{ts,tsx}'],
   collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/lib/**/*', '!src/**/*.d.ts'],
   setupFiles: ['react-app-polyfill/jsdom', 'jest-canvas-mock'],

@@ -3,8 +3,9 @@ import { connect, useDispatch } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import qs from 'qs'
 import { Header, Segment, Icon, Grid, Placeholder } from 'semantic-ui-react'
+import { act } from 'react-dom/test-utils'
 
-import { IUser, COUNTRIES } from 'shared/utils/index'
+import { IUser, COUNTRIES, Env } from 'shared/utils/index'
 import { COUNTRY_FLAG_SIZE } from 'utils/index'
 import { readUser } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
@@ -26,10 +27,14 @@ const ProfilePage = () => {
       if (user && user._id === _id) return
       setUser(null)
       if (_id) {
-        readUser(_id as string).then(res => {
-          dispatch(toggleLoading(false))
-          setUser(res.data)
-        })
+        readUser(_id as string)
+          .then(res => {
+            dispatch(toggleLoading(false))
+            act(() => setUser(res.data))
+          })
+          .catch(err => {
+            if (process.env.NODE_ENV !== Env.Test) console.error(err)
+          })
       }
     }
     const unsubscribe = history.listen(location => checkQueryParam(location))

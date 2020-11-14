@@ -9,7 +9,7 @@ import BrowseQuestionsForm, { getRequestParams } from './index'
 import View from './View'
 
 jest.mock('client/http/index', () => ({
-  readQuestionsRequest: () => Promise.resolve(),
+  readQuestionsRequest: () => Promise.resolve({ data: { count: 2 } }),
 }))
 
 describe('BrowseQuestionsForm component', () => {
@@ -35,11 +35,13 @@ describe('BrowseQuestionsForm component', () => {
     )
   })
 
+  beforeEach(() => jest.clearAllMocks())
+
   it('should match snapshot', () => {
     expect(wrapper).toMatchSnapshot()
   })
 
-  it('should run onSubmit method', () => {
+  it('should run onSubmit method', done => {
     const onSubmit = wrapper.find(View).prop('onSubmit')
     const values = {
       filter: Filter.All,
@@ -49,9 +51,10 @@ describe('BrowseQuestionsForm component', () => {
     }
     onSubmit(values).then(() => {
       expect(getLocalItem(BROWSE_PAGE_CONFIG)).toEqual(JSON.stringify({ ...values, activePage: 1 }))
-      expect(dispatch).toHaveBeenCalledTimes(1)
+      expect(dispatch).toHaveBeenCalledTimes(0)
       expect(document.getElementById).toHaveBeenCalledWith('questionListSection')
       expect(scrollIntoView).toHaveBeenCalledTimes(1)
+      done()
     })
   })
 

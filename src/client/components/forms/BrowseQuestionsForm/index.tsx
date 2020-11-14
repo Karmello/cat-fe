@@ -1,7 +1,7 @@
 import React from 'react'
 import get from 'lodash/get'
 
-import { READ_QUESTIONS_MAX, IRequestQuery, Filter } from 'shared/utils/index'
+import { READ_QUESTIONS_MAX, IRequestQuery, Filter, Env } from 'shared/utils/index'
 import { TBrowseQuestionsFormValues, BROWSE_PAGE_CONFIG } from 'utils/index'
 
 import { setLocalItem } from 'client/helpers/index'
@@ -34,11 +34,15 @@ const BrowseQuestionsForm = ({
   const onSubmit = (values: TBrowseQuestionsFormValues) => {
     setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify({ ...values, activePage }))
     const params = getRequestParams(activePage, values, get(remoteData, 'user._id'))
-    return readQuestionsRequest(params).then(res =>
-      res.data.count > 0
-        ? document.getElementById('questionListSection').scrollIntoView()
-        : window.scrollTo(0, 0)
-    )
+    return readQuestionsRequest(params)
+      .then(res =>
+        res.data.count > 0
+          ? document.getElementById('questionListSection').scrollIntoView()
+          : window.scrollTo(0, 0)
+      )
+      .catch(err => {
+        if (process.env.NODE_ENV !== Env.Test) console.error(err)
+      })
   }
 
   return (

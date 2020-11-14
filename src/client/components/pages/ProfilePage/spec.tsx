@@ -26,21 +26,23 @@ jest.mock('client/http/index', () => ({
 
 describe('ProfilePage component', () => {
   //
-  it('should match snapshot', () => {
+  it('should match snapshot', done => {
     listen.mockImplementation(cb => {
       cb({ search: '?_id=1234' })
       return () => null
     })
     const wrapper = mount(<ProfilePage.WrappedComponent />)
     expect(wrapper).toMatchSnapshot()
+    done()
   })
 
-  it('should match snapshot', () => {
+  it('should match snapshot', done => {
     listen.mockImplementation(cb => {
       cb({ search: '?x=100' })
       return () => null
     })
     const wrapper = mount(<ProfilePage.WrappedComponent />)
     expect(wrapper).toMatchSnapshot()
+    done()
   })
 })

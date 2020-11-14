@@ -102,7 +102,11 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
               pageItem={
                 <Dropdown
                   text={dict.get.pageNo(activePage)}
-                  style={{ border: 'none', borderRight: '1px solid lightgray', borderRadius: 0 }}
+                  style={{
+                    border: 'none',
+                    borderRight: '1px solid lightgray',
+                    borderRadius: 0,
+                  }}
                   icon={null}
                   search
                   selection

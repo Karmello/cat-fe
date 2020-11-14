@@ -49,17 +49,17 @@ exports[`ColumnChart component should match snapshot 1`] = `
       "userId": "123412341234123412341234",
     }
   }
-  totalVotes={100}
+  totalVotes={386}
 >
   <Header
     as="h4"
-    content="100 in total"
+    content="386 in total"
     floated="left"
   >
     <h4
       className="ui left floated header"
     >
-      100 in total
+      386 in total
     </h4>
   </Header>
   <VictoryChart
@@ -3140,22 +3140,22 @@ exports[`ColumnChart component should match snapshot 1`] = `
             data={
               Array [
                 Object {
-                  "label": "200%",
+                  "label": "51.8%",
                   "x": "1",
                   "y": "200",
                 },
                 Object {
-                  "label": "99%",
+                  "label": "25.6%",
                   "x": "2",
                   "y": "99",
                 },
                 Object {
-                  "label": "50%",
+                  "label": "13%",
                   "x": "3",
                   "y": "50",
                 },
                 Object {
-                  "label": "37%",
+                  "label": "9.6%",
                   "x": "4",
                   "y": "37",
                 },
@@ -3676,7 +3676,7 @@ exports[`ColumnChart component should match snapshot 1`] = `
                     Object {
                       "_x": 1,
                       "_y": 4,
-                      "label": "200%",
+                      "label": "51.8%",
                       "x": "1",
                       "xName": "1",
                       "y": "200",
@@ -3685,7 +3685,7 @@ exports[`ColumnChart component should match snapshot 1`] = `
                     Object {
                       "_x": 2,
                       "_y": 3,
-                      "label": "99%",
+                      "label": "25.6%",
                       "x": "2",
                       "xName": "2",
                       "y": "99",
@@ -3694,7 +3694,7 @@ exports[`ColumnChart component should match snapshot 1`] = `
                     Object {
                       "_x": 3,
                       "_y": 2,
-                      "label": "50%",
+                      "label": "13%",
                       "x": "3",
                       "xName": "3",
                       "y": "50",
@@ -3703,7 +3703,7 @@ exports[`ColumnChart component should match snapshot 1`] = `
                     Object {
                       "_x": 4,
                       "_y": 1,
-                      "label": "37%",
+                      "label": "9.6%",
                       "x": "4",
                       "xName": "4",
                       "y": "37",
@@ -3715,7 +3715,7 @@ exports[`ColumnChart component should match snapshot 1`] = `
                   Object {
                     "_x": 1,
                     "_y": 4,
-                    "label": "200%",
+                    "label": "51.8%",
                     "x": "1",
                     "xName": "1",
                     "y": "200",
@@ -3765,7 +3765,7 @@ A 0 0 0 0 1, 85.69354838709677, 300
                   shapeRendering="auto"
                   style={
                     Object {
-                      "fill": "rgba(101, 67, 33, 1)",
+                      "fill": "rgba(101, 67, 33, 0.5181347150259067)",
                       "fillOpacity": 1,
                       "padding": 8,
                       "stroke": "#000000",
@@ -3787,7 +3787,7 @@ A 0 0 0 0 1, 85.69354838709677, 300
                     shapeRendering="auto"
                     style={
                       Object {
-                        "fill": "rgba(101, 67, 33, 1)",
+                        "fill": "rgba(101, 67, 33, 0.5181347150259067)",
                         "fillOpacity": 1,
                         "padding": 8,
                         "stroke": "#000000",
@@ -3804,7 +3804,7 @@ A 0 0 0 0 1, 85.69354838709677, 300
                     Object {
                       "_x": 1,
                       "_y": 4,
-                      "label": "200%",
+                      "label": "51.8%",
                       "x": "1",
                       "xName": "1",
                       "y": "200",
@@ -3813,7 +3813,7 @@ A 0 0 0 0 1, 85.69354838709677, 300
                     Object {
                       "_x": 2,
                       "_y": 3,
-                      "label": "99%",
+                      "label": "25.6%",
                       "x": "2",
                       "xName": "2",
                       "y": "99",
@@ -3822,7 +3822,7 @@ A 0 0 0 0 1, 85.69354838709677, 300
                     Object {
                       "_x": 3,
                       "_y": 2,
-                      "label": "50%",
+                      "label": "13%",
                       "x": "3",
                       "xName": "3",
                       "y": "50",
@@ -3831,7 +3831,7 @@ A 0 0 0 0 1, 85.69354838709677, 300
                     Object {
                       "_x": 4,
                       "_y": 1,
-                      "label": "37%",
+                      "label": "9.6%",
                       "x": "4",
                       "xName": "4",
                       "y": "37",
@@ -3843,7 +3843,7 @@ A 0 0 0 0 1, 85.69354838709677, 300
                   Object {
                     "_x": 2,
                     "_y": 3,
-                    "label": "99%",
+                    "label": "25.6%",
                     "x": "2",
                     "xName": "2",
                     "y": "99",
@@ -3893,7 +3893,7 @@ A 0 0 0 0 1, 152.89784946236557, 300
                   shapeRendering="auto"
                   style={
                     Object {
-                      "fill": "rgba(101, 67, 33, 0.99)",
+                      "fill": "rgba(101, 67, 33, 0.25647668393782386)",
                       "fillOpacity": 1,
                       "padding": 8,
                       "stroke": "#000000",
@@ -3915,7 +3915,7 @@ A 0 0 0 0 1, 152.89784946236557, 300
                     shapeRendering="auto"
                     style={
                       Object {
-                        "fill": "rgba(101, 67, 33, 0.99)",
+                        "fill": "rgba(101, 67, 33, 0.25647668393782386)",
                         "fillOpacity": 1,
                         "padding": 8,
                         "stroke": "#000000",
@@ -3932,7 +3932,7 @@ A 0 0 0 0 1, 152.89784946236557, 300
                     Object {
                       "_x": 1,
                       "_y": 4,
-                      "label": "200%",
+                      "label": "51.8%",
                       "x": "1",
                       "xName": "1",
                       "y": "200",
@@ -3941,7 +3941,7 @@ A 0 0 0 0 1, 152.89784946236557, 300
                     Object {
                       "_x": 2,
                       "_y": 3,
-                      "label": "99%",
+                      "label": "25.6%",
                       "x": "2",
                       "xName": "2",
                       "y": "99",
@@ -3950,7 +3950,7 @@ A 0 0 0 0 1, 152.89784946236557, 300
                     Object {
                       "_x": 3,
                       "_y": 2,
-                      "label": "50%",
+                      "label": "13%",
                       "x": "3",
                       "xName": "3",
                       "y": "50",
@@ -3959,7 +3959,7 @@ A 0 0 0 0 1, 152.89784946236557, 300
                     Object {
                       "_x": 4,
                       "_y": 1,
-                      "label": "37%",
+                      "label": "9.6%",
                       "x": "4",
                       "xName": "4",
                       "y": "37",
@@ -3971,7 +3971,7 @@ A 0 0 0 0 1, 152.89784946236557, 300
                   Object {
                     "_x": 3,
                     "_y": 2,
-                    "label": "50%",
+                    "label": "13%",
                     "x": "3",
                     "xName": "3",
                     "y": "50",
@@ -4021,7 +4021,7 @@ A 0 0 0 0 1, 220.10215053763437, 300
                   shapeRendering="auto"
                   style={
                     Object {
-                      "fill": "rgba(101, 67, 33, 0.5)",
+                      "fill": "rgba(101, 67, 33, 0.12953367875647667)",
                       "fillOpacity": 1,
                       "padding": 8,
                       "stroke": "#000000",
@@ -4043,7 +4043,7 @@ A 0 0 0 0 1, 220.10215053763437, 300
                     shapeRendering="auto"
                     style={
                       Object {
-                        "fill": "rgba(101, 67, 33, 0.5)",
+                        "fill": "rgba(101, 67, 33, 0.12953367875647667)",
                         "fillOpacity": 1,
                         "padding": 8,
                         "stroke": "#000000",
@@ -4060,7 +4060,7 @@ A 0 0 0 0 1, 220.10215053763437, 300
                     Object {
                       "_x": 1,
                       "_y": 4,
-                      "label": "200%",
+                      "label": "51.8%",
                       "x": "1",
                       "xName": "1",
                       "y": "200",
@@ -4069,7 +4069,7 @@ A 0 0 0 0 1, 220.10215053763437, 300
                     Object {
                       "_x": 2,
                       "_y": 3,
-                      "label": "99%",
+                      "label": "25.6%",
                       "x": "2",
                       "xName": "2",
                       "y": "99",
@@ -4078,7 +4078,7 @@ A 0 0 0 0 1, 220.10215053763437, 300
                     Object {
                       "_x": 3,
                       "_y": 2,
-                      "label": "50%",
+                      "label": "13%",
                       "x": "3",
                       "xName": "3",
                       "y": "50",
@@ -4087,7 +4087,7 @@ A 0 0 0 0 1, 220.10215053763437, 300
                     Object {
                       "_x": 4,
                       "_y": 1,
-                      "label": "37%",
+                      "label": "9.6%",
                       "x": "4",
                       "xName": "4",
                       "y": "37",
@@ -4099,7 +4099,7 @@ A 0 0 0 0 1, 220.10215053763437, 300
                   Object {
                     "_x": 4,
                     "_y": 1,
-                    "label": "37%",
+                    "label": "9.6%",
                     "x": "4",
                     "xName": "4",
                     "y": "37",
@@ -4149,7 +4149,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                   shapeRendering="auto"
                   style={
                     Object {
-                      "fill": "rgba(101, 67, 33, 0.37)",
+                      "fill": "rgba(101, 67, 33, 0.09585492227979274)",
                       "fillOpacity": 1,
                       "padding": 8,
                       "stroke": "#000000",
@@ -4171,7 +4171,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     shapeRendering="auto"
                     style={
                       Object {
-                        "fill": "rgba(101, 67, 33, 0.37)",
+                        "fill": "rgba(101, 67, 33, 0.09585492227979274)",
                         "fillOpacity": 1,
                         "padding": 8,
                         "stroke": "#000000",
@@ -4188,7 +4188,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 1,
                       "_y": 4,
-                      "label": "200%",
+                      "label": "51.8%",
                       "x": "1",
                       "xName": "1",
                       "y": "200",
@@ -4197,7 +4197,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 2,
                       "_y": 3,
-                      "label": "99%",
+                      "label": "25.6%",
                       "x": "2",
                       "xName": "2",
                       "y": "99",
@@ -4206,7 +4206,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 3,
                       "_y": 2,
-                      "label": "50%",
+                      "label": "13%",
                       "x": "3",
                       "xName": "3",
                       "y": "50",
@@ -4215,7 +4215,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 4,
                       "_y": 1,
-                      "label": "37%",
+                      "label": "9.6%",
                       "x": "4",
                       "xName": "4",
                       "y": "37",
@@ -4227,7 +4227,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                   Object {
                     "_x": 1,
                     "_y": 4,
-                    "label": "200%",
+                    "label": "51.8%",
                     "x": "1",
                     "xName": "1",
                     "y": "200",
@@ -4260,7 +4260,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     "strokeWidth": 0,
                   }
                 }
-                text="200%"
+                text="51.8%"
                 textAnchor="middle"
                 textComponent={<Text />}
                 tspanComponent={<TSpan />}
@@ -4318,7 +4318,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         textAnchor="middle"
                         x={74.19354838709677}
                       >
-                        200%
+                        51.8%
                       </tspan>
                     </TSpan>
                   </text>
@@ -4331,7 +4331,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 1,
                       "_y": 4,
-                      "label": "200%",
+                      "label": "51.8%",
                       "x": "1",
                       "xName": "1",
                       "y": "200",
@@ -4340,7 +4340,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 2,
                       "_y": 3,
-                      "label": "99%",
+                      "label": "25.6%",
                       "x": "2",
                       "xName": "2",
                       "y": "99",
@@ -4349,7 +4349,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 3,
                       "_y": 2,
-                      "label": "50%",
+                      "label": "13%",
                       "x": "3",
                       "xName": "3",
                       "y": "50",
@@ -4358,7 +4358,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 4,
                       "_y": 1,
-                      "label": "37%",
+                      "label": "9.6%",
                       "x": "4",
                       "xName": "4",
                       "y": "37",
@@ -4370,7 +4370,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                   Object {
                     "_x": 2,
                     "_y": 3,
-                    "label": "99%",
+                    "label": "25.6%",
                     "x": "2",
                     "xName": "2",
                     "y": "99",
@@ -4403,7 +4403,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     "strokeWidth": 0,
                   }
                 }
-                text="99%"
+                text="25.6%"
                 textAnchor="middle"
                 textComponent={<Text />}
                 tspanComponent={<TSpan />}
@@ -4461,7 +4461,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         textAnchor="middle"
                         x={141.39784946236557}
                       >
-                        99%
+                        25.6%
                       </tspan>
                     </TSpan>
                   </text>
@@ -4474,7 +4474,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 1,
                       "_y": 4,
-                      "label": "200%",
+                      "label": "51.8%",
                       "x": "1",
                       "xName": "1",
                       "y": "200",
@@ -4483,7 +4483,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 2,
                       "_y": 3,
-                      "label": "99%",
+                      "label": "25.6%",
                       "x": "2",
                       "xName": "2",
                       "y": "99",
@@ -4492,7 +4492,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 3,
                       "_y": 2,
-                      "label": "50%",
+                      "label": "13%",
                       "x": "3",
                       "xName": "3",
                       "y": "50",
@@ -4501,7 +4501,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 4,
                       "_y": 1,
-                      "label": "37%",
+                      "label": "9.6%",
                       "x": "4",
                       "xName": "4",
                       "y": "37",
@@ -4513,7 +4513,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                   Object {
                     "_x": 3,
                     "_y": 2,
-                    "label": "50%",
+                    "label": "13%",
                     "x": "3",
                     "xName": "3",
                     "y": "50",
@@ -4546,7 +4546,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     "strokeWidth": 0,
                   }
                 }
-                text="50%"
+                text="13%"
                 textAnchor="middle"
                 textComponent={<Text />}
                 tspanComponent={<TSpan />}
@@ -4604,7 +4604,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         textAnchor="middle"
                         x={208.60215053763437}
                       >
-                        50%
+                        13%
                       </tspan>
                     </TSpan>
                   </text>
@@ -4617,7 +4617,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 1,
                       "_y": 4,
-                      "label": "200%",
+                      "label": "51.8%",
                       "x": "1",
                       "xName": "1",
                       "y": "200",
@@ -4626,7 +4626,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 2,
                       "_y": 3,
-                      "label": "99%",
+                      "label": "25.6%",
                       "x": "2",
                       "xName": "2",
                       "y": "99",
@@ -4635,7 +4635,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 3,
                       "_y": 2,
-                      "label": "50%",
+                      "label": "13%",
                       "x": "3",
                       "xName": "3",
                       "y": "50",
@@ -4644,7 +4644,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     Object {
                       "_x": 4,
                       "_y": 1,
-                      "label": "37%",
+                      "label": "9.6%",
                       "x": "4",
                       "xName": "4",
                       "y": "37",
@@ -4656,7 +4656,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                   Object {
                     "_x": 4,
                     "_y": 1,
-                    "label": "37%",
+                    "label": "9.6%",
                     "x": "4",
                     "xName": "4",
                     "y": "37",
@@ -4689,7 +4689,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                     "strokeWidth": 0,
                   }
                 }
-                text="37%"
+                text="9.6%"
                 textAnchor="middle"
                 textComponent={<Text />}
                 tspanComponent={<TSpan />}
@@ -4747,7 +4747,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         textAnchor="middle"
                         x={275.80645161290323}
                       >
-                        37%
+                        9.6%
                       </tspan>
                     </TSpan>
                   </text>
@@ -8144,17 +8144,17 @@ exports[`ColumnChart component should match snapshot 2`] = `
       "userId": "123412341234123412341234",
     }
   }
-  totalVotes={100}
+  totalVotes={386}
 >
   <Header
     as="h4"
-    content="100 in total"
+    content="386 in total"
     floated="left"
   >
     <h4
       className="ui left floated header"
     >
-      100 in total
+      386 in total
     </h4>
   </Header>
   <VictoryChart
