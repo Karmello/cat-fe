@@ -34,9 +34,9 @@ const RootPage = ({
   const { push } = useHistory()
   const dispatch = useDispatch()
 
-  const navigateTo = (page: TPage) => {
-    if (page.path !== pathname) push(page.path)
-    if (page.key !== currentPageKey) dispatch(switchPage(page.key))
+  const navigateTo = (_page: TPage) => {
+    if (_page.path !== pathname) push(_page.path)
+    if (_page.key !== currentPageKey) dispatch(switchPage(_page.key))
   }
 
   useEffect(() => {
@@ -51,17 +51,17 @@ const RootPage = ({
           authenticateUserRequest()
             .then(() => {
               dispatch(toggleLoading(false))
-              let page = getPageByPath(pathname)
+              let _page = getPageByPath(pathname)
               if (
-                !page ||
-                page.disableInitialLoadEnter ||
-                [PageKey.RootPage, PageKey.AuthPage].includes(page.key)
+                !_page ||
+                _page.disableInitialLoadEnter ||
+                [PageKey.RootPage, PageKey.AuthPage].includes(_page.key)
               ) {
-                page = getPageByKey(PageKey.HomePage)
+                _page = getPageByKey(PageKey.HomePage)
               } else {
-                page = getPageByPath(pathname)
+                _page = getPageByPath(pathname)
               }
-              navigateTo(page)
+              navigateTo(_page)
             })
             .catch(() => {
               removeLocalItem(X_AUTH_TOKEN)
@@ -71,9 +71,9 @@ const RootPage = ({
         }
       }
     } else {
-      let page = getPageByPath(pathname)
-      if (!page) page = getPageByKey(PageKey.HomePage)
-      if (page.key !== currentPageKey) navigateTo(page)
+      let _page = getPageByPath(pathname)
+      if (!_page) _page = getPageByKey(PageKey.HomePage)
+      if (_page.key !== currentPageKey) navigateTo(_page)
     }
   })
 

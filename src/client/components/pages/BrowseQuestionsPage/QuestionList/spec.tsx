@@ -19,10 +19,10 @@ jest.mock('react-router-dom', () => ({
 
 describe('QuestionList component', () => {
   //
-  let wrapper
+  let basicWrapper
 
   beforeAll(() => {
-    wrapper = mount(
+    basicWrapper = mount(
       <QuestionList
         dispatch={dispatch}
         remoteData={
@@ -41,11 +41,11 @@ describe('QuestionList component', () => {
   beforeEach(() => jest.clearAllMocks())
 
   it('should match snapshot', () => {
-    expect(wrapper).toMatchSnapshot()
+    expect(basicWrapper).toMatchSnapshot()
   })
 
   it('should run user avatar onClick method', () => {
-    const onAvatarClick = wrapper.find(UserAvatar).at(0).prop('onClick')
+    const onAvatarClick = basicWrapper.find(UserAvatar).at(0).prop('onClick')
     onAvatarClick()
     expect(push).toHaveBeenCalledWith(
       pageConfig[PageKey.ProfilePage].path + '?_id=' + dbUserMock._id
@@ -53,7 +53,7 @@ describe('QuestionList component', () => {
   })
 
   it('should run item onClick method', () => {
-    const onItemClick = wrapper.find('div#itemContent').at(0).prop('onClick')
+    const onItemClick = basicWrapper.find('div#itemContent').at(0).prop('onClick')
     onItemClick()
     expect(dispatch).toHaveBeenCalledTimes(1)
   })

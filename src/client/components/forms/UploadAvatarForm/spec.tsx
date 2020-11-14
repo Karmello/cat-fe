@@ -39,10 +39,10 @@ jest.mock('./helpers/index', () => ({
 
 describe('UploadAvatarForm component', () => {
   //
-  let wrapper
+  let basicWrapper
   let input
-  let e = { target: { files: [new File([new Blob()], 'file.png')] } }
-  let createObjectURL = jest.fn()
+  const e = { target: { files: [new File([new Blob()], 'file.png')] } }
+  const createObjectURL = jest.fn()
 
   beforeAll(() => {
     input = document.createElement('input')
@@ -54,24 +54,24 @@ describe('UploadAvatarForm component', () => {
   beforeEach(() => jest.clearAllMocks())
 
   it('should match snapshot', () => {
-    wrapper = mount(<UploadAvatarForm.WrappedComponent userId="1234" />)
-    expect(wrapper).toMatchSnapshot()
+    basicWrapper = mount(<UploadAvatarForm.WrappedComponent userId="1234" />)
+    expect(basicWrapper).toMatchSnapshot()
   })
 
   it('should run onBrowseClick method', () => {
-    const onBrowseClick = wrapper.find(View).prop('onBrowseClick')
+    const onBrowseClick = basicWrapper.find(View).prop('onBrowseClick')
     onBrowseClick()
     expect(input.onclick).toHaveBeenCalledTimes(1)
   })
 
   it('should run onChoose method and show wrong type message', () => {
-    const onChoose = wrapper.find(View).prop('onChoose')
+    const onChoose = basicWrapper.find(View).prop('onChoose')
     onChoose(e)
     expect(dispatch).toHaveBeenCalledTimes(1)
   })
 
   it('should run onChoose method', done => {
-    const onChoose = wrapper.find(View).prop('onChoose')
+    const onChoose = basicWrapper.find(View).prop('onChoose')
     input.value = '.png'
     onChoose(e)
     setTimeout(() => {
@@ -81,7 +81,7 @@ describe('UploadAvatarForm component', () => {
   })
 
   it('should run onChoose when no file chosen', done => {
-    const onChoose = wrapper.find(View).prop('onChoose')
+    const onChoose = basicWrapper.find(View).prop('onChoose')
     input.value = '.png'
     e.target.files = []
     onChoose(e)
@@ -92,7 +92,7 @@ describe('UploadAvatarForm component', () => {
   })
 
   it('should run onUploadClick method', done => {
-    const onUploadClick = wrapper.find(View).prop('onUploadClick')
+    const onUploadClick = basicWrapper.find(View).prop('onUploadClick')
     onUploadClick()
     setTimeout(() => {
       expect(dispatch).toHaveBeenCalledTimes(3)
@@ -108,7 +108,7 @@ describe('UploadAvatarForm component', () => {
   })
 
   it('should run onUploadClick method', done => {
-    const onUploadClick = wrapper.find(View).prop('onUploadClick')
+    const onUploadClick = basicWrapper.find(View).prop('onUploadClick')
     uploadToBucket.mockImplementationOnce(() => Promise.reject())
     onUploadClick()
     setTimeout(() => {

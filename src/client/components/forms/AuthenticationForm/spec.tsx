@@ -4,7 +4,7 @@ import { shallow, mount } from 'enzyme'
 import AuthenticationForm from './index'
 import View from './View'
 
-let onAuthSuccess = jest.fn()
+const onAuthSuccess = jest.fn()
 
 jest.mock('client/http/index', () => ({
   authenticateUserRequest: values =>

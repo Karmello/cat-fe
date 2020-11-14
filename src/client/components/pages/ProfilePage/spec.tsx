@@ -3,7 +3,7 @@ import { mount } from 'enzyme'
 
 import ProfilePage from './index'
 
-let listen = jest.fn()
+const listen = jest.fn()
 
 jest.mock('react-redux', () => ({
   ...jest.requireActual('react-redux'),

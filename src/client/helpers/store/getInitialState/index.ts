@@ -2,7 +2,7 @@ import { TStore, PageKey } from 'utils/index'
 
 export default (state: TStore) => {
   //
-  let { configuration } = state
+  const { configuration } = state
   let environment
 
   if (configuration && configuration.serverSideRendered) {

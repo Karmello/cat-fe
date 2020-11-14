@@ -44,8 +44,8 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
   const [paginationDisabled, setPaginationDisabled] = useState<boolean>(false)
 
   /* istanbul ignore next */
-  const onPageNoChange = activePage => {
-    setActivePage(Number(activePage))
+  const onPageNoChange = pageNo => {
+    setActivePage(Number(pageNo))
     document.getElementById('hiddenSearchQuestionsButton').click()
   }
 

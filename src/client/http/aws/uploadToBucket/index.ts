@@ -8,7 +8,7 @@ export default async (url: string, data: any): Promise<any> => {
   const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = getStore().getState().environment
   const { hostname, pathname } = new URL(url)
 
-  let signedRequest = aws4.sign(
+  const signedRequest = aws4.sign(
     {
       method: 'PUT',
       host: hostname,
@@ -26,7 +26,7 @@ export default async (url: string, data: any): Promise<any> => {
     }
   )
 
-  delete signedRequest.headers['Host']
+  delete signedRequest.headers.Host
   delete signedRequest.headers['Content-Length']
 
   return instance(signedRequest)

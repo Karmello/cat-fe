@@ -8,7 +8,7 @@ export default (url: string): Promise<any> => {
   const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = getStore().getState().environment
   const { hostname, pathname } = new URL(url)
 
-  let signedRequest = aws4.sign(
+  const signedRequest = aws4.sign(
     {
       method: 'GET',
       host: hostname,
@@ -22,7 +22,7 @@ export default (url: string): Promise<any> => {
     }
   )
 
-  delete signedRequest.headers['Host']
+  delete signedRequest.headers.Host
   delete signedRequest.headers['Content-Length']
 
   return instance(signedRequest)

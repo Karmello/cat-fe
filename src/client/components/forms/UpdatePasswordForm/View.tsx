@@ -23,9 +23,8 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
   >
     {formik => {
       //
-      let {
+      const {
         values,
-        errors,
         handleSubmit,
         setFieldValue,
         setFieldError,
@@ -33,6 +32,8 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
         isValid,
         dirty,
       } = formik
+
+      let { errors } = formik
 
       /* istanbul ignore next */
       if (apiErrors) errors = apiErrors

@@ -28,7 +28,7 @@ jest.mock('client/http/index', () => ({
 
 describe('HomePage component', () => {
   //
-  let wrapper
+  let basicWrapper
 
   beforeEach(() => jest.clearAllMocks())
 
@@ -42,15 +42,15 @@ describe('HomePage component', () => {
   })
 
   it('should mount when no user provider', done => {
-    wrapper = mount(<HomePage.WrappedComponent user={null} stats={dbStatsMock2} />)
+    basicWrapper = mount(<HomePage.WrappedComponent user={null} stats={dbStatsMock2} />)
     setTimeout(() => {
-      expect(wrapper).toMatchSnapshot()
+      expect(basicWrapper).toMatchSnapshot()
       done()
     }, 1000)
   })
 
   it('should run goToAuthPage method', () => {
-    const onClick = wrapper.find(Button).prop('onClick')
+    const onClick = basicWrapper.find(Button).prop('onClick')
     onClick()
     expect(push).toHaveBeenCalledWith(pageConfig[PageKey.AuthPage].path)
   })

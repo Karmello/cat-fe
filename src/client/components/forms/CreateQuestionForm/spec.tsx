@@ -8,8 +8,8 @@ import { dbUserMock } from 'mocks/index'
 import CreateQuestionForm from './index'
 import View from './View'
 
-let dispatch = jest.fn()
-let resetForm = jest.fn()
+const dispatch = jest.fn()
+const resetForm = jest.fn()
 
 jest.mock('react-redux', () => ({
   ...jest.requireActual('react-redux'),
@@ -42,8 +42,8 @@ describe('CreateQuestionForm', () => {
   })
 
   it('should mount View component', () => {
-    const props = basicWrapper.find(View).props()
-    mount(<View {...props} currentViewNum={2} />)
+    const _props = basicWrapper.find(View).props()
+    mount(<View {..._props} currentViewNum={2} />)
   })
 
   it('should match snapshot', () => {

@@ -10,14 +10,18 @@ install:
   stage: prepare
   script:
     - yarn install
-test:
-  stage: check
-  script:
-    - yarn test
 prettier:
   stage: check
   script:
     - yarn prettier
+lint:
+  stage: check
+  script:
+    - yarn tslint
+test:
+  stage: check
+  script:
+    - yarn test
 client:
   stage: build
   script:

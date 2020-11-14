@@ -10,13 +10,13 @@ describe('CropperSection component', () => {
   let cropper
   let setCropper
   let setCroppedAreaPixels
-  let wrapper
+  let basicWrapper
 
   beforeAll(() => {
     cropper = { ...cropperDefaults, image: 'data' }
     setCropper = jest.fn()
     setCroppedAreaPixels = jest.fn()
-    wrapper = mount(
+    basicWrapper = mount(
       <CropperSection
         cropper={cropper}
         setCropper={setCropper}
@@ -28,11 +28,11 @@ describe('CropperSection component', () => {
   beforeEach(() => jest.clearAllMocks())
 
   it('should match snapshot', () => {
-    expect(wrapper).toMatchSnapshot()
+    expect(basicWrapper).toMatchSnapshot()
   })
 
   it('should run onCropChange method', () => {
-    const onCropChange = wrapper.find(Cropper).prop('onCropChange')
+    const onCropChange = basicWrapper.find(Cropper).prop('onCropChange')
     onCropChange({ x: 5, y: 5 })
     expect(setCropper).toHaveBeenCalledWith({
       ...cropper,
@@ -41,7 +41,7 @@ describe('CropperSection component', () => {
   })
 
   it('should run onCropComplete  method', () => {
-    const onCropComplete = wrapper.find(Cropper).prop('onCropComplete')
+    const onCropComplete = basicWrapper.find(Cropper).prop('onCropComplete')
     onCropComplete(undefined, { x: 100, y: 100 })
     expect(setCroppedAreaPixels).toHaveBeenCalledWith({ x: 100, y: 100 })
   })
