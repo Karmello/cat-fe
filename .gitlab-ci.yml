@@ -1,11 +1,12 @@
 image: node:14.5.0
-# services:
-#   - mysql:latest
-#   - redis:latest
-#   - postgres:latest
 cache:
   paths:
     - node_modules/
+stages:
+  - install
+  - test
+  - prettier
+  - build
 install:
   script:
     - yarn install
@@ -15,10 +16,11 @@ test:
 prettier:
   script:
     - yarn prettier
-build:
+build_client:
+  stage: build
   script:
-    - yarn build
-# test_db:
-#   script:
-#     - npm install
-#     - node ./specs/start.js ./specs/db-postgres.spec.js
+    - yarn build-client
+build_server:
+  stage: build
+  script:
+    - yarn build-server
