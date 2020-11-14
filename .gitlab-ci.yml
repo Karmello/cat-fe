@@ -27,13 +27,22 @@ client:
   stage: build
   script:
     - yarn build-client
+  artifacts:
+    paths:
+      - build/client
 server:
   stage: build
   script:
     - yarn build-server
+  artifacts:
+    paths:
+      - build/server
 aws:
   stage: deploy
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  dependencies:
+    - build
   script:
-    - aws s3 cp build s3://ask-the-world-dev-release/master --recursive
+    - aws s3 cp build/client/ s3://ask-the-world-dev-release/master --recursive
+    - aws s3 cp build/server/ s3://ask-the-world-dev-release/master --recursive
     # - aws create-deployment
