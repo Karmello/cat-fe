@@ -6,6 +6,7 @@ stages:
   - prepare
   - check
   - build
+  - deploy
 install:
   stage: prepare
   script:
@@ -30,3 +31,9 @@ server:
   stage: build
   script:
     - yarn build-server
+aws:
+  stage: deploy
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  script:
+    - aws s3 cp build s3://ask-the-world-dev-release/master --recursive
+    # - aws create-deployment
