@@ -5,22 +5,20 @@ cache:
 stages:
   - install
   - test
-  - prettier
   - build
-install:
+dependencies:
+  stage: install
   script:
     - yarn install
-test:
+unit:
+  stage: test
   script:
     - yarn test
-prettier:
-  script:
-    - yarn prettier
-build_client:
+client:
   stage: build
   script:
     - yarn build-client
-build_server:
+server:
   stage: build
   script:
     - yarn build-server
