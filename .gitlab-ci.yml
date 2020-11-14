@@ -4,16 +4,20 @@ cache:
     - node_modules/
 stages:
   - install
-  - test
+  - check
   - build
 dependencies:
   stage: install
   script:
     - yarn install
-unit:
-  stage: test
+test:
+  stage: check
   script:
     - yarn test
+prettier:
+  stage: check
+  script:
+    - yarn prettier
 client:
   stage: build
   script:
