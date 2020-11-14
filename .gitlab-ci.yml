@@ -13,6 +13,7 @@ install:
 prettier:
   stage: check
   script:
+    - echo "yarn prettier -v"
     - yarn prettier
 lint:
   stage: check
