@@ -8,6 +8,7 @@ cache:
     - node_modules/
 test_async:
   script:
+    - yarn install
     - yarn test
 # test_db:
 #   script:
