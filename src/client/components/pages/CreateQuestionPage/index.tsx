@@ -15,7 +15,11 @@ export const CreateQuestionPage = ({ userData }: TProps) => (
   <>
     <Header as="h3" icon={<Icon name="write" color="blue" />} content={dict.createNewQuestion} />
     <Divider hidden />
-    <CreateQuestionForm userData={userData} minNumOfAnswers={MIN_NUM_OF_ANSWERS} maxNumOfAnswers={MAX_NUM_OF_ANSWERS} />
+    <CreateQuestionForm
+      userData={userData}
+      minNumOfAnswers={MIN_NUM_OF_ANSWERS}
+      maxNumOfAnswers={MAX_NUM_OF_ANSWERS}
+    />
   </>
 )
 
