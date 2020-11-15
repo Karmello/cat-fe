@@ -18,7 +18,7 @@ Install, test, build:
     - yarn build-server
     - yarn build-client
     - cp appspec.yml build
-Archive, upload:
+Archive, upload, deploy:
   stage: Deploy to AWS
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
   dependencies:
