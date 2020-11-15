@@ -17,7 +17,7 @@ Install, test, build:
     - yarn test --silent
     - yarn build-server
     - yarn build-client
-    - cp aws/ build
+    - cp -r aws/ build
 Archive, upload, deploy:
   stage: Deploy to AWS
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
