@@ -3,10 +3,10 @@ cache:
   paths:
     - node_modules/
 stages:
-  - Prepare artifact
+  - Prepare an artifact
   - Deploy to AWS
 Install, test, build:
-  stage: Prepare artifact
+  stage: Prepare an artifact
   artifacts:
     paths:
       - build
