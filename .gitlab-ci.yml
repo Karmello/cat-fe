@@ -4,25 +4,25 @@ cache:
     - node_modules/
 stages:
   - prepare
-  - check
+  # - check
   - build
   - deploy
 install:
   stage: prepare
   script:
     - yarn install
-prettier:
-  stage: check
-  script:
-    - yarn prettier
-lint:
-  stage: check
-  script:
-    - yarn tslint
-test:
-  stage: check
-  script:
-    - yarn test
+# prettier:
+#   stage: check
+#   script:
+#     - yarn prettier
+# lint:
+#   stage: check
+#   script:
+#     - yarn tslint
+# test:
+#   stage: check
+#   script:
+#     - yarn test
 client:
   stage: build
   script:
@@ -37,13 +37,19 @@ server:
   artifacts:
     paths:
       - build/server
-aws:
+# create_app:
+#   stage: deploy
+#   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+#   dependencies:
+#     - client
+#     - server
+#   script:
+#   - aws deploy create-application --application-name ask-the-world-dev-master
+upload:
   stage: deploy
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
   dependencies:
     - client
     - server
   script:
-  - aws deploy create-application --application-name ask-the-world-dev-master
   - aws deploy push --application-name ask-the-world-dev-master --s3-location s3://ask-the-world-dev-release/ask-the-world-dev-master.zip --ignore-hidden-files
-  
