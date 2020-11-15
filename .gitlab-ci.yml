@@ -7,6 +7,10 @@ stages:
   - stage2
 stage1_step:
   stage: stage1
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  artifacts:
+    paths:
+      - build
   script:
     - yarn install
     - yarn prettier
@@ -14,15 +18,6 @@ stage1_step:
     - yarn test
     - yarn build-server
     - yarn build-client
-  artifacts:
-    paths:
-      - build
-stage2_step:
-  stage: stage2
-  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
-  dependencies:
-    - stage1_step
-  script:
     - cp appspec.yml build
     - cd build
     - tar -czvf app-master.tar.gz client/ server/ appspec.yml
