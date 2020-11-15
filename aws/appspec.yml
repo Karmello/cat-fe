@@ -2,9 +2,9 @@ version: 0.0
 os: linux
 files:
   - source: build
-    destination: home/ubuntu/ask-the-world-dev
+    destination: home/ubuntu
 permissions:
-  object: home/ubuntu/ask-the-world-dev
+  object: home/ubuntu
   owner: ubuntu
   group: ubuntu
 hooks:
