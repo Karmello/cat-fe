@@ -2,19 +2,13 @@ image: node:14.5.0
 cache:
   paths:
     - node_modules/
-# stages:
-#   - test
-#   - build
-#   - deploy
 test:
-  # stage: test
   script:
     - yarn install
     - yarn prettier
     - yarn tslint
     - yarn test
 build:
-  # stage: build
   script:
     - yarn build-client
     - yarn build-server
@@ -22,10 +16,7 @@ build:
     paths:
       - build
 deploy:
-  # stage: deploy
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
-  dependencies:
-    - build
   script:
     - cp appspec.yml build
     - cd build
