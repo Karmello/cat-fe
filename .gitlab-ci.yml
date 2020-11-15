@@ -18,7 +18,7 @@ Install, test, build:
     - yarn build-server
     - yarn build-client
     - mkdir app
-    - cp -r build/. aws/. app
+    - cp -r build aws/. app
 Archive, upload, deploy:
   stage: Deploy to AWS
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
@@ -26,7 +26,7 @@ Archive, upload, deploy:
     - Install, test, build
   script:
     - cd app
-    - tar -czvf app-master.tar.gz .
+    - tar -czvf app-master.tar.gz build scripts appspec.yml
     - aws s3 cp app-master.tar.gz s3://ask-the-world-dev-release/
     - aws deploy push --application-name ask-the-world-dev-master --s3-location s3://ask-the-world-dev-release/app-master.tar.gz --source .
     - aws deploy create-deployment --application-name ask-the-world-dev-master --s3-location bucket=ask-the-world-dev-release,key=app-master.tar.gz,bundleType=zip,eTag=08c996aae734ea9b2bc13a18c0a2d3ea-3 --deployment-group-name my-deploy-group1
