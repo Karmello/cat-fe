@@ -2,6 +2,10 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+- generate new ssh key
+
+        ssh-keygen -t ed25519 -C "user@email.com"
+
 - SSH to AWS EC2 instance
 
         ssh -i ask-the-world-dev.pem ubuntu@18.192.116.61
