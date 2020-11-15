@@ -2,22 +2,13 @@ image: node:14.5.0
 cache:
   paths:
     - node_modules/
-test:
+run:
   script:
     - yarn install
     - yarn prettier
     - yarn tslint
     - yarn test
-build:
-  script:
-    - yarn build-client
-    - yarn build-server
-  artifacts:
-    paths:
-      - build
-deploy:
-  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
-  script:
+    - yarn build
     - cp appspec.yml build
     - cd build
     - tar -czvf app-master.tar.gz client/ server/ appspec.yml
