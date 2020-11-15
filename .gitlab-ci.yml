@@ -17,7 +17,7 @@ Install, test, build:
     - yarn test --silent
     - yarn build-server
     - yarn build-client
-    - mk app
+    - mkdir app
     - cp -r build/. aws/. app
 Archive, upload, deploy:
   stage: Deploy to AWS
