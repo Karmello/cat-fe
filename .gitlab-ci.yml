@@ -16,7 +16,7 @@ stage1_step:
     - yarn build-client
   artifacts:
     paths:
-      - build/client
+      - build
 stage2_step:
   stage: stage2
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
