@@ -27,3 +27,4 @@ Archive, upload:
     - cd build
     - tar -czvf app-master.tar.gz client/ server/ appspec.yml
     - aws s3 cp app-master.tar.gz s3://ask-the-world-dev-release/
+    - aws deploy push --application-name ask-the-world-dev-master --s3-location s3://ask-the-world-dev-release/app-master.tar.gz --source .
