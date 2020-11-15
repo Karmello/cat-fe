@@ -3,11 +3,10 @@ cache:
   paths:
     - node_modules/
 stages:
-  - stage1
-  - stage2
-stage1_step:
-  stage: stage1
-  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  - Prepare artifact
+  - Deploy to AWS
+Install, test and build:
+  stage: Prepare artifact
   artifacts:
     paths:
       - build
@@ -18,6 +17,12 @@ stage1_step:
     - yarn test
     - yarn build-server
     - yarn build-client
+Zip and upload:
+  stage: Deploy to AWS
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  dependencies:
+    - Install, test and build
+  script:
     - cp appspec.yml build
     - cd build
     - tar -czvf app-master.tar.gz client/ server/ appspec.yml
