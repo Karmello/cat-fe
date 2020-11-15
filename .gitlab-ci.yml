@@ -2,60 +2,32 @@ image: node:14.5.0
 cache:
   paths:
     - node_modules/
-stages:
-  - prepare
-  # - check
-  - build
-  - deploy
-install:
-  stage: prepare
+# stages:
+#   - test
+#   - build
+#   - deploy
+test:
+  # stage: test
   script:
     - yarn install
-# prettier:
-#   stage: check
-#   script:
-#     - yarn prettier
-# lint:
-#   stage: check
-#   script:
-#     - yarn tslint
-# test:
-#   stage: check
-#   script:
-#     - yarn test
-client:
-  stage: build
+    - yarn prettier
+    - yarn tslint
+    - yarn test
+build:
+  # stage: build
   script:
     - yarn build-client
-  artifacts:
-    paths:
-      - build/client
-server:
-  stage: build
-  script:
     - yarn build-server
   artifacts:
     paths:
-      - build/server
-# create_app:
-#   stage: deploy
-#   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
-#   dependencies:
-#     - client
-#     - server
-#   script:
-#   - aws deploy create-application --application-name ask-the-world-dev-master
-upload:
-  stage: deploy
+      - build
+deploy:
+  # stage: deploy
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
   dependencies:
-    - client
-    - server
+    - build
   script:
-    - pwd
     - cp appspec.yml build
     - cd build
     - tar -czvf app-master.tar.gz client/ server/ appspec.yml
-    - tar -tf app-master.tar.gz
     - aws s3 cp app-master.tar.gz s3://ask-the-world-dev-release/
-    # - aws deploy push --application-name ask-the-world-dev-master --s3-location s3://ask-the-world-dev-release/ask-the-world-dev-master.zip --ignore-hidden-files
