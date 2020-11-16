@@ -5,11 +5,11 @@ files:
     destination: /home/ubuntu/ask-the-world-dev
 hooks:
   ApplicationStop:
-    location: scripts/stop.sh
-    timeout: 180
+    - location: scripts/stop.sh
+      timeout: 180
   ApplicationStart:
-    location: scripts/start.sh
-    timeout: 180
+    - location: scripts/start.sh
+      timeout: 180
   ValidateService:
-    location: scripts/validate.sh
-    timeout: 180
+    - location: scripts/validate.sh
+      timeout: 180
