@@ -3,10 +3,10 @@ cache:
   paths:
     - node_modules/
 stages:
-  - Prepare an artifact
-  - Deploy to AWS
-Install, test, build:
-  stage: Prepare an artifact
+  - Node.js image
+  - AWS image
+Prepare an artifact:
+  stage: Node.js image
   artifacts:
     paths:
       - app
@@ -19,11 +19,11 @@ Install, test, build:
     - yarn build-client
     - mkdir app
     - cp -r build aws/. app
-Archive, upload, deploy:
-  stage: Deploy to AWS
+Deploy:
+  stage: AWS image
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
   dependencies:
-    - Install, test, build
+    - Prepare an artifact
   script:
     - cd app
     - tar -cvf app-master.tar build scripts appspec.yml
