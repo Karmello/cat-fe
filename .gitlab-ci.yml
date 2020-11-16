@@ -5,7 +5,7 @@ cache:
 stages:
   - Node.js image
   - AWS image
-Prepare an artifact:
+Bundle:
   stage: Node.js image
   artifacts:
     paths:
@@ -23,7 +23,7 @@ Deploy:
   stage: AWS image
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
   dependencies:
-    - Prepare an artifact
+    - Bundle
   script:
     - cd app
     - tar -cvf app-master.tar build scripts appspec.yml
