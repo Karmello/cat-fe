@@ -1,15 +1,22 @@
 version: 0.0
 os: linux
 files:
-  - source: /build
-    destination: ~/ask-the-world-dev/
+  - source: build
+    destination: /home/ubuntu/ask-the-world-dev
+permissions:
+  - object: /home/ubuntu/ask-the-world-dev
+    pattern: '**'
+    owner: ubuntu
+    group: ubuntu
+    type:
+      - directory
+      - file
 hooks:
   ApplicationStop:
-    - location: /scripts/stop.sh
-      timeout: 180
+    - location: scripts/stop.sh
+      timeout: 30
+      runas: root
   ApplicationStart:
-    - location: /scripts/start.sh
-      timeout: 180
-  ValidateService:
-    - location: /scripts/validate.sh
-      timeout: 180
+    - location: scripts/start.sh
+      timeout: 30
+      runas: root
