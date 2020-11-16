@@ -1,2 +1,2 @@
 #!/bin/bash
-echo 'ApplicationStart'
+exit 1
