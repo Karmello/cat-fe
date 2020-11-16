@@ -29,3 +29,4 @@ Archive, upload, deploy:
     - tar -cvf app-master.tar build scripts appspec.yml
     - aws s3 cp app-master.tar s3://ask-the-world-dev-release/
     - aws deploy create-deployment --application-name ask-the-world-dev-master --s3-location bucket=ask-the-world-dev-release,key=app-master.tar,bundleType=tar --deployment-group-name my-deploy-group1
+    - aws deploy wait deployment-successful
