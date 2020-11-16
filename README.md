@@ -16,4 +16,4 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 - master url
 
-        http://ask-the-world-master-1144547669.eu-central-1.elb.amazonaws.com/
+        http://ask-the-world-master-1144547669.eu-central-1.elb.amazonaws.com
