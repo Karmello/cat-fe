@@ -13,3 +13,7 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 - check code-deploy-agent status on EC2
 
         sudo service codedeploy-agent status
+
+- master url
+
+        http://ask-the-world-master-1144547669.eu-central-1.elb.amazonaws.com/
