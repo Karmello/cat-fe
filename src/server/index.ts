@@ -12,6 +12,7 @@ const PORT = REACT_APP_ENV && REACT_APP_ENV !== Env.Local ? process.env.PORT : 8
 
 const app = express()
 
+app.get('/status', (req, res) => res.status(200).send('OK'))
 app.get('/', RootController)
 app.use(express.static('build/client'))
 
