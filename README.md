@@ -8,7 +8,7 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 - SSH to AWS EC2 instance
 
-        ssh -i ask-the-world-dev.pem ubuntu@18.192.116.61
+        ssh -i ask-the-world-dev.pem ubuntu@18.157.177.34
 
 - check code-deploy-agent status on EC2
 
