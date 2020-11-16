@@ -3,20 +3,10 @@ os: linux
 files:
   - source: build
     destination: /home/ubuntu/ask-the-world-dev
-permissions:
-  - object: /home/ubuntu/ask-the-world-dev
-    pattern: '**'
-    owner: ubuntu
-    group: ubuntu
-    type:
-      - directory
-      - file
 hooks:
   ApplicationStop:
     - location: scripts/stop.sh
       timeout: 30
-      runas: root
   ApplicationStart:
     - location: scripts/start.sh
       timeout: 30
-      runas: root
