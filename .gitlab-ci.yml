@@ -18,7 +18,8 @@ Bundle:
     - yarn build-server
     - yarn build-client
     - mkdir app
-    - cp -r build aws/. app
+    - cp -r aws/. build app
+    - cp env/ecosystem.config.js app/build
 Deploy:
   stage: AWS image
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
