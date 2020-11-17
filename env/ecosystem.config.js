@@ -2,7 +2,7 @@ module.exports = {
   apps: [
     {
       name: 'ask-the-world-fe',
-      script: 'build/index.js',
+      script: 'server/index.js',
       env: {
         PORT: 8000,
         NODE_ENV: 'production',
