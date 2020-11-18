@@ -80,7 +80,6 @@
     "formik": "^2.1.5",
     "fs-extra": "^8.1.0",
     "html-webpack-plugin": "4.0.0-beta.11",
-    "http-proxy-middleware": "^1.0.6",
     "identity-obj-proxy": "3.0.0",
     "ignore-loader": "^0.1.2",
     "ignore-styles": "^5.0.1",
