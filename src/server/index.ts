@@ -15,9 +15,7 @@ const PORT = isRemoteEnv ? process.env.PORT : 8000
 
 const app = express()
 
-if (REACT_APP_ENV !== Env.Local) {
-  app.all(/\/api(.*)/, createProxyMiddleware({ target: API_PROXY_TARGET_URL, changeOrigin: true }))
-}
+app.get('/abc', createProxyMiddleware({ target: API_PROXY_TARGET_URL, changeOrigin: true }))
 
 app.get('/status', (req, res) => res.status(200).send('OK'))
 app.get('/', RootController)
