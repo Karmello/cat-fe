@@ -9,7 +9,7 @@ Bundle:
   stage: Node.js image
   artifacts:
     paths:
-      - app
+      - fe
   script:
     - yarn install
     - yarn prettier
@@ -17,17 +17,17 @@ Bundle:
     - yarn test --silent
     - yarn build-server
     - yarn build-client
-    - mkdir app
-    - cp -r aws/. build app
-    - cp env/ecosystem.config.js app/build
+    - mkdir fe
+    - cp -r aws/. build fe
+    - cp env/ecosystem.config.js fe/build
 Deploy:
   stage: AWS image
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
   dependencies:
     - Bundle
   script:
-    - cd app
-    - tar -cvf app-master.tar build scripts appspec.yml
-    - aws s3 cp app-master.tar s3://ask-the-world-dev-release/
-    - deploymentId=`aws deploy create-deployment --application-name ask-the-world-dev-master --s3-location bucket=ask-the-world-dev-release,key=app-master.tar,bundleType=tar --deployment-group-name my-deploy-group1 --output text`
+    - cd fe
+    - tar -cvf fe-master.tar build scripts appspec.yml
+    - aws s3 cp fe-master.tar s3://ask-the-world-dev-release/
+    - deploymentId=`aws deploy create-deployment --application-name ask-the-world-fe-master --s3-location bucket=ask-the-world-dev-release,key=fe-master.tar,bundleType=tar --deployment-group-name ask-the-world-fe --output text`
     - aws deploy wait deployment-successful --deployment-id $deploymentId
