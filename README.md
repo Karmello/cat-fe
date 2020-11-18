@@ -6,6 +6,10 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
         http://ask-the-world-master-1144547669.eu-central-1.elb.amazonaws.com
 
+- connect to MONGO
+
+        mongo "mongodb+srv://cluster0.wrpq7.mongodb.net/ask-the-world-dev" --username admin
+
 - generate new ssh key
 
         ssh-keygen -t ed25519 -C "user@email.com"
