@@ -1,3 +1,3 @@
 #!/bin/bash
-cd /home/ubuntu/ask-the-world-fe
-pm2 delete ask-the-world-fe || exit 0
+PID=`pm2 pid ask-the-world-fe`
+$PID && pm2 stop $PID  || exit 0
