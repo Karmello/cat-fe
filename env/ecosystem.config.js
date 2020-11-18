@@ -8,8 +8,7 @@ module.exports = {
         NODE_ENV: 'production',
         REACT_APP_ENV: 'remote-dev',
         API_URL: 'http://ask-the-world-master-1144547669.eu-central-1.elb.amazonaws.com/api',
-        API_PROXY_TARGET_URL:
-          'http://ask-the-world-master-1144547669.eu-central-1.elb.amazonaws.com:90',
+        API_PROXY_TARGET_URL: 'http://localhost:9000',
       },
     },
   ],
