@@ -7,7 +7,7 @@ module.exports = {
         PORT: 8000,
         NODE_ENV: 'production',
         REACT_APP_ENV: 'remote-dev',
-        API_URL: 'https://ask-the-world-api-staging.herokuapp.com',
+        API_URL: 'http://ask-the-world-master-1144547669.eu-central-1.elb.amazonaws.com:90',
       },
     },
   ],
