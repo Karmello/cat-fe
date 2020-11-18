@@ -1,2 +1,2 @@
 #!/bin/bash
-pm2 delete -s ask-the-world-fe || :
+pm2 stop ask-the-world-fe
