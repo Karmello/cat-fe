@@ -2,6 +2,7 @@
 import express from 'express'
 import { createServer } from 'https'
 import { readFileSync } from 'fs'
+import path from 'path'
 import { createProxyMiddleware } from 'http-proxy-middleware'
 
 import { Env } from 'shared/utils/index'
@@ -48,8 +49,8 @@ if (NODE_ENV !== 'test') {
   if (isRemoteEnv) {
     createServer(
       {
-        key: readFileSync('ssl/key.pem'),
-        cert: readFileSync('ssl/cert.pem'),
+        key: readFileSync(path.resolve('ssl/key.pem')),
+        cert: readFileSync(path.resolve('ssl/cert.pem')),
       },
       app
     ).listen(PORT, onStarted)

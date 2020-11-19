@@ -1,2 +1,2 @@
 #!/bin/bash
-curl localhost:8000/status
+curl -k https://localhost:8000/status
