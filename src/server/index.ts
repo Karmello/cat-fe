@@ -49,8 +49,8 @@ if (NODE_ENV !== 'test') {
   if (isRemoteEnv) {
     createServer(
       {
-        key: readFileSync(path.resolve('ssl/key.pem')),
-        cert: readFileSync(path.resolve('ssl/cert.pem')),
+        key: readFileSync(path.resolve('./ssl/key.pem')),
+        cert: readFileSync(path.resolve('./ssl/cert.pem')),
       },
       app
     ).listen(PORT, onStarted)
