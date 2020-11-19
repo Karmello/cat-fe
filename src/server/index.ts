@@ -51,7 +51,7 @@ if (NODE_ENV !== 'test') {
       {
         key: readFileSync(path.resolve('server/ssl/key.pem')),
         cert: readFileSync(path.resolve('server/ssl/cert.pem')),
-        passphrase: 'Jordan#23',
+        passphrase: 'zH3N3K4DKY',
       },
       app
     ).listen(PORT, onStarted)
