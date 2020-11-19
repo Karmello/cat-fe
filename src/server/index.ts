@@ -46,7 +46,7 @@ const onStarted = (err?) => {
 }
 
 if (NODE_ENV !== 'test') {
-  if (isRemoteEnv) {
+  if (REACT_APP_ENV === Env.RemoteProd) {
     createServer(
       {
         key: readFileSync(path.resolve('server/ssl/key.pem'), { encoding: 'utf-8' }),
