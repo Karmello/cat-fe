@@ -1,6 +1,6 @@
 /* istanbul ignore file */
-
 import express from 'express'
+import { createProxyMiddleware } from 'http-proxy-middleware'
 
 import { Env } from 'shared/utils/index'
 import { STATIC_RESOURCES_PATH, STATIC_RESOURCES_PATH_LOCAL } from 'utils/index'
@@ -8,11 +8,24 @@ import { RootController } from 'server/controllers'
 
 require('../../config/env')
 
-const { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_URL } = process.env
+const { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_URL, API_PROXY_TARGET_URL } = process.env
 const isRemoteEnv = REACT_APP_ENV && REACT_APP_ENV !== Env.Local
 const PORT = isRemoteEnv ? process.env.PORT : 8000
 
 const app = express()
+
+if (isRemoteEnv) {
+  app.use(
+    '/api',
+    createProxyMiddleware({
+      target: API_PROXY_TARGET_URL,
+      changeOrigin: true,
+      pathRewrite: {
+        '^/api': '/',
+      },
+    })
+  )
+}
 
 app.get('/status', (req, res) => res.status(200).send('OK'))
 app.get('/', RootController)
