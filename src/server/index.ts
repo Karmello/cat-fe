@@ -1,5 +1,7 @@
 /* istanbul ignore file */
 import express from 'express'
+import { createServer } from 'https'
+import { readFileSync } from 'fs'
 import { createProxyMiddleware } from 'http-proxy-middleware'
 
 import { Env } from 'shared/utils/index'
@@ -33,15 +35,27 @@ app.use(express.static(isRemoteEnv ? STATIC_RESOURCES_PATH : STATIC_RESOURCES_PA
 
 app.get('*', RootController)
 
+const onStarted = (err?) => {
+  if (err) return console.log(err)
+  console.log(
+    `Server listening on port ${PORT}`,
+    { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_URL },
+    '\n'
+  )
+}
+
 if (NODE_ENV !== 'test') {
-  app.listen(PORT, (err?) => {
-    if (err) return console.log(err)
-    console.log(
-      `Server listening on port ${PORT}`,
-      { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_URL },
-      '\n'
-    )
-  })
+  if (isRemoteEnv) {
+    createServer(
+      {
+        key: readFileSync('ssl/key.pem'),
+        cert: readFileSync('ssl/cert.pem'),
+      },
+      app
+    ).listen(PORT, onStarted)
+  } else {
+    app.listen(PORT, onStarted)
+  }
 }
 
 export default app
