@@ -1,6 +1,6 @@
 /* istanbul ignore file */
 import express from 'express'
-import { createServer } from 'https'
+import https, { createServer } from 'https'
 import { readFileSync } from 'fs'
 import path from 'path'
 import { createProxyMiddleware } from 'http-proxy-middleware'
@@ -21,6 +21,7 @@ if (isRemoteEnv) {
   app.use(
     '/api',
     createProxyMiddleware({
+      agent: https.globalAgent,
       target: API_PROXY_TARGET_URL,
       changeOrigin: true,
       pathRewrite: {
