@@ -24,7 +24,7 @@ if (isRemoteEnv) {
       target: API_PROXY_TARGET_URL,
       changeOrigin: true,
       pathRewrite: {
-        '^/api': '/',
+        '^/api': '',
       },
     })
   )
