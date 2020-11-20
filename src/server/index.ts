@@ -36,16 +36,15 @@ app.use(express.static(isRemoteEnv ? STATIC_RESOURCES_PATH : STATIC_RESOURCES_PA
 
 app.get('*', RootController)
 
-const onStarted = (err?) => {
-  if (err) return console.log(err)
-  console.log(
-    `Server listening on port ${PORT}`,
-    { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_URL },
-    '\n'
-  )
-}
-
 if (NODE_ENV !== 'test') {
+  const onStarted = (err?) => {
+    if (err) return console.log(err)
+    console.log(
+      `Server listening on port ${PORT}`,
+      { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_URL },
+      '\n'
+    )
+  }
   if (isRemoteEnv) {
     createServer(
       {
