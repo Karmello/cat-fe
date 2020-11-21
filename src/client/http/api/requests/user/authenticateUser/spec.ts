@@ -34,6 +34,7 @@ describe('authenticateUser request', () => {
       const request = moxios.requests.mostRecent()
       request.respondWith({
         status: 200,
+        headers: {},
         response: dbUserMock,
       })
     })
@@ -41,7 +42,7 @@ describe('authenticateUser request', () => {
     authenticateUser({ username: 'username', password: 'password' }).then(res => {
       expect(res.status).toEqual(200)
       expect(res.data).toEqual(dbUserMock)
-      expect(dispatch).toHaveBeenCalledTimes(3)
+      expect(dispatch).toHaveBeenCalledTimes(4)
       done()
     })
   })

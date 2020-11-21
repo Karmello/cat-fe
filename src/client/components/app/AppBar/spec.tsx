@@ -57,7 +57,7 @@ describe('AppBar component', () => {
   it('should run handleLogout method', () => {
     const handleLogout = wrapper.find(View).prop('handleLogout')
     handleLogout()
-    expect(dispatch).toHaveBeenCalledTimes(2)
+    expect(dispatch).toHaveBeenCalledTimes(3)
     expect(push).toHaveBeenCalledWith(pageConfig[PageKey.HomePage].path)
     expect(getLocalItem(X_AUTH_TOKEN)).toBeNull()
     expect(getLocalItem(BROWSE_PAGE_CONFIG)).toEqual(

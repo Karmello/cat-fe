@@ -5,7 +5,7 @@ import { connect, useDispatch } from 'react-redux'
 import { X_AUTH_TOKEN } from 'shared/utils/index'
 import { TStore, PageKey, BROWSE_PAGE_CONFIG } from 'utils/index'
 import { getPageByKey, removeLocalItem, setLocalItem } from 'client/helpers'
-import { storeUser, resetQuestionsData } from 'client/store/actions'
+import { storeUser, storeAuthToken, resetQuestionsData } from 'client/store/actions'
 import pageConfig from 'client/components/pages'
 import browseQuestionFormInitialValues from 'client/components/forms/BrowseQuestionsForm/initialValues'
 
@@ -26,6 +26,7 @@ const AppBar = ({ user }) => {
     removeLocalItem(X_AUTH_TOKEN)
     setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify(browseQuestionFormInitialValues))
     dispatch(storeUser(null))
+    dispatch(storeAuthToken(null))
     dispatch(resetQuestionsData())
     push(getPageByKey(PageKey.HomePage).path)
   }

@@ -1,10 +1,10 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath } from 'shared/utils/index'
+import { ApiUrlPath, X_AUTH_TOKEN } from 'shared/utils/index'
 import { TAuthenticationFormValues } from 'utils/index'
 import { getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
-import { storeUser } from 'client/store/actions'
+import { storeUser, storeAuthToken } from 'client/store/actions'
 import { api } from 'client/http/index'
 
 export default async (formValues?: TAuthenticationFormValues): Promise<any> => {
@@ -18,6 +18,7 @@ export default async (formValues?: TAuthenticationFormValues): Promise<any> => {
   ])
 
   dispatch(storeUser((res[0] as AxiosResponse).data))
+  dispatch(storeAuthToken((res[0] as AxiosResponse).headers[X_AUTH_TOKEN]))
 
   return res[0]
 }
