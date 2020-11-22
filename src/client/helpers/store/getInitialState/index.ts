@@ -14,8 +14,8 @@ export default (state: TStore) => {
       PUBLIC_URL: process.env.PUBLIC_URL,
       API_URL: process.env.API_URL,
       AWS_BUCKET_URL: process.env.AWS_BUCKET_URL,
-      AWS_REGION: process.env.AWS_REGION,
       AWS_BUCKET_NAME: process.env.AWS_BUCKET_NAME,
+      AWS_REGION: process.env.AWS_REGION,
       AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
       AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
     }
