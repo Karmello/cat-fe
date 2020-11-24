@@ -19,8 +19,10 @@ const ColumnChart = ({ inputData, totalVotes }: TProps) => {
   const transformedData = transformData(inputData, totalVotes)
   const columnLabels = getColumnsLabels(transformedData)
 
-  const getColumnColor = ({ index }: any) =>
-    fade(DARK_BROWN, Number(transformedData[index].y) / totalVotes)
+  const getColumnColor = ({ index }: any) => {
+    const y = transformedData[index].y
+    return fade(DARK_BROWN, Number(y.substr(0, y.length - 1)) / totalVotes)
+  }
 
   return (
     <>

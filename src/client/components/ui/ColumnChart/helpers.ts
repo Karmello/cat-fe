@@ -8,7 +8,7 @@ export const transformData = (inputData: IQuestion, totalVotesNum: number) => {
     if (item.votesInfo.length > 0) {
       return {
         x: dict.get.answerLabel(i),
-        y: String(item.votesInfo.length),
+        y: String(item.votesInfo.length) + 'x',
         label: Number(((item.votesInfo.length / totalVotesNum) * 100).toFixed(1)) + '%',
       }
     } else return null
@@ -20,7 +20,7 @@ export const transformData = (inputData: IQuestion, totalVotesNum: number) => {
 export const getColumnsLabels = transformedData => ({
   x: times(transformedData.length, i => dict.get.answerLabel(i)),
   y: transformedData
-    .map(item => item.y)
+    .map(item => item.y.substring(0, item.y.length - 1))
     .sort((a, b) => Number(a) - Number(b))
-    .map(item => String(item)),
+    .map(item => String(item) + 'x'),
 })
