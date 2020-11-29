@@ -6,4 +6,4 @@
 
 - SSH to AWS EC2 instance
 
-        ssh -i ask-the-world-dev.pem ubuntu@18.157.177.34
+        ssh -i ask-the-world-dev.pem ubuntu@18.156.121.80
