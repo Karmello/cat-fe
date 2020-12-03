@@ -2,7 +2,7 @@
 
 - UI
 
-        [feature] htts://ask-the-world-feature-507989894.eu-central-1.elb.amazonaws.com
+        [feature] https://ask-the-world-feature-507989894.eu-central-1.elb.amazonaws.com
         [master]  https://ask-the-world-master-1144547669.eu-central-1.elb.amazonaws.com
 
 - SSH to AWS EC2 instance
