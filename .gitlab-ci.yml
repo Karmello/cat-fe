@@ -23,7 +23,7 @@ Bundle:
     - mkdir fe
     - cp -r aws/. build fe
     - cp env/ecosystem.config.js fe/build
-Deploy:
+Deploy (master):
   only:
     - master
   stage: AWS image
@@ -36,7 +36,7 @@ Deploy:
     - aws s3 cp fe.tar s3://ask-the-world-dev-release/master/
     - deploymentId=`aws deploy create-deployment --application-name ask-the-world-fe-master --s3-location bucket=ask-the-world-dev-release,key=master/fe.tar,bundleType=tar --deployment-group-name ask-the-world-fe-master --output text`
     - aws deploy wait deployment-successful --deployment-id $deploymentId
-Deploy:
+Deploy (feature):
   only:
     - /^milestone#.*$/
   stage: AWS image
