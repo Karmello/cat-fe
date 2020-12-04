@@ -1,3 +1,4 @@
+const webpack = require('webpack')
 const path = require('path')
 const paths = require('./paths')
 
@@ -38,4 +39,10 @@ module.exports = {
       },
     ],
   },
+  plugins: [
+    new webpack.DefinePlugin({
+      'process.env.CI_COMMIT_REF_NAME': JSON.stringify(process.env.CI_COMMIT_REF_NAME),
+      'process.env.CI_COMMIT_SHA': JSON.stringify(process.env.CI_COMMIT_SHA),
+    }),
+  ],
 }

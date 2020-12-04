@@ -6,6 +6,9 @@ stages:
   - Node.js image
   - AWS image
 Bundle:
+  only:
+    - master
+    - /^milestone#.*$/
   stage: Node.js image
   artifacts:
     paths:
@@ -15,12 +18,14 @@ Bundle:
     - yarn prettier
     - yarn tslint
     - yarn test --silent
-    - yarn build-server
+    - CI_COMMIT_SHA=$CI_COMMIT_SHA CI_COMMIT_REF_NAME=$CI_COMMIT_REF_NAME yarn build-server
     - yarn build-client
     - mkdir fe
     - cp -r aws/. build fe
     - cp env/ecosystem.config.js fe/build
-Deploy:
+Deploy (master):
+  only:
+    - master
   stage: AWS image
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
   dependencies:
@@ -30,4 +35,17 @@ Deploy:
     - tar -cvf fe.tar build scripts appspec.yml
     - aws s3 cp fe.tar s3://ask-the-world-dev-release/master/
     - deploymentId=`aws deploy create-deployment --application-name ask-the-world-fe-master --s3-location bucket=ask-the-world-dev-release,key=master/fe.tar,bundleType=tar --deployment-group-name ask-the-world-fe-master --output text`
+    - aws deploy wait deployment-successful --deployment-id $deploymentId
+Deploy (feature):
+  only:
+    - /^milestone#.*$/
+  stage: AWS image
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  dependencies:
+    - Bundle
+  script:
+    - cd fe
+    - tar -cvf fe.tar build scripts appspec.yml
+    - aws s3 cp fe.tar s3://ask-the-world-dev-release/feature/
+    - deploymentId=`aws deploy create-deployment --application-name ask-the-world-fe-feature --s3-location bucket=ask-the-world-dev-release,key=feature/fe.tar,bundleType=tar --deployment-group-name ask-the-world-fe-feature --output text`
     - aws deploy wait deployment-successful --deployment-id $deploymentId

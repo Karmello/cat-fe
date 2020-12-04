@@ -13,6 +13,7 @@ export default (state: TStore) => {
       REACT_APP_ENV: process.env.REACT_APP_ENV,
       PUBLIC_URL: process.env.PUBLIC_URL,
       API_URL: process.env.API_URL,
+      API_PROXY_TARGET_URL: process.env.API_PROXY_TARGET_URL,
       AWS_BUCKET_URL: process.env.AWS_BUCKET_URL,
       AWS_BUCKET_NAME: process.env.AWS_BUCKET_NAME,
       AWS_REGION: process.env.AWS_REGION,

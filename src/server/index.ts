@@ -7,7 +7,7 @@ import { createProxyMiddleware } from 'http-proxy-middleware'
 
 import { Env } from 'shared/utils/index'
 import { STATIC_RESOURCES_PATH, STATIC_RESOURCES_PATH_LOCAL } from 'utils/index'
-import { RootController } from 'server/controllers'
+import { RootController, InfoController } from 'server/controllers/index'
 
 require('../../config/env')
 
@@ -31,7 +31,7 @@ if (isRemoteEnv) {
   )
 }
 
-app.get('/status', (req, res) => res.status(200).send('OK'))
+app.get('/info', InfoController)
 app.get('/', RootController)
 app.use(express.static(isRemoteEnv ? STATIC_RESOURCES_PATH : STATIC_RESOURCES_PATH_LOCAL))
 
