@@ -45,6 +45,7 @@ Deploy:
     - Bundle
   script:
     - cd fe
+    - sed 's/start/start --env feature/g' scripts/start.sh
     - tar -cvf fe.tar build scripts appspec.yml
     - aws s3 cp fe.tar s3://ask-the-world-dev-release/feature/
     - deploymentId=`aws deploy create-deployment --application-name ask-the-world-fe-feature --s3-location bucket=ask-the-world-dev-release,key=feature/fe.tar,bundleType=tar --deployment-group-name ask-the-world-fe-feature --output text`

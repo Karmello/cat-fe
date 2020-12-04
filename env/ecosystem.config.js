@@ -14,6 +14,10 @@ module.exports = {
         AWS_BUCKET_NAME: 'ask-the-world-dev',
         AWS_BUCKET_URL: 'https://ask-the-world-dev.s3.eu-central-1.amazonaws.com',
       },
+      env_feature: {
+        API_PROXY_TARGET_URL:
+          'https://ask-the-world-api-feature-422752572.eu-central-1.elb.amazonaws.com',
+      },
     },
   ],
 }
