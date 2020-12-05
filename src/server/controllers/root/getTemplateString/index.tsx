@@ -1,5 +1,4 @@
 import fs from 'fs'
-import path from 'path'
 
 import React from 'react'
 import ReactDOMServer from 'react-dom/server'
@@ -8,7 +7,6 @@ import { Provider } from 'react-redux'
 import axios from 'axios'
 import { ServerStyleSheets } from '@material-ui/core/styles'
 
-import { Env } from 'shared/utils/index'
 import { App } from 'client/components/index'
 
 const getFinalString = (store, data) => {
@@ -41,7 +39,7 @@ const getFinalString = (store, data) => {
 }
 
 export default store => {
-  const { PUBLIC_URL, REACT_APP_ENV } = process.env
+  const { PUBLIC_URL } = process.env
   if (PUBLIC_URL) {
     // when in local env, getting template with http req
     return new Promise((resolve, reject) => {
@@ -53,15 +51,10 @@ export default store => {
   } else {
     // otherwise, reading template from file
     return new Promise((resolve, reject) => {
-      const cb = (err, data) => {
+      fs.readFile('./../client/index.html', 'utf8', (err, data) => {
         if (err) return reject(err)
         resolve(getFinalString(store, data))
-      }
-      if (REACT_APP_ENV !== Env.Local) {
-        fs.readFile(path.resolve('client / index.html'), 'utf8', cb)
-      } else {
-        fs.readFile(path.resolve('build/client/index.html'), 'utf8', cb)
-      }
+      })
     })
   }
 }
