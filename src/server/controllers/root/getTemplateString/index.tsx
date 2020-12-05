@@ -53,14 +53,15 @@ export default store => {
   } else {
     // otherwise, reading template from file
     return new Promise((resolve, reject) => {
-      fs.readFile(
-        path.resolve(REACT_APP_ENV === Env.Local ? 'build/client/index.html' : 'client/index.html'),
-        'utf8',
-        (err, data) => {
-          if (err) return reject(err)
-          resolve(getFinalString(store, data))
-        }
-      )
+      const cb = (err, data) => {
+        if (err) return reject(err)
+        resolve(getFinalString(store, data))
+      }
+      if (REACT_APP_ENV !== Env.Local) {
+        fs.readFile(path.resolve('client / index.html'), 'utf8', cb)
+      } else {
+        fs.readFile(path.resolve('build/client/index.html'), 'utf8', cb)
+      }
     })
   }
 }
