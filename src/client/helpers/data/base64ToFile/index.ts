@@ -7,7 +7,7 @@ export default (base64: string, filename: string) => {
   const u8arr = new Uint8Array(n)
 
   while (n--) {
-    u8arr[n] = bstr.charCodeAt(n)
+    u8arr[Number(n)] = bstr.charCodeAt(Number(n))
   }
 
   return new File([u8arr], filename, { type: mime })

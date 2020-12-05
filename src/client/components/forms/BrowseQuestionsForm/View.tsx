@@ -46,7 +46,7 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues, children }
                     name="filter"
                     label={label}
                     value={filterValues[Number(i)]}
-                    checked={values.filter === filterValues[i]}
+                    checked={values.filter === filterValues[Number(i)]}
                     onChange={getOnFilterChangeHandler(setFieldValue, setActivePage)}
                     disabled={
                       /* istanbul ignore next */
@@ -66,7 +66,7 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues, children }
                     key={i}
                     name="sortBy"
                     label={label}
-                    value={sortValues[i]}
+                    value={sortValues[Number(i)]}
                     checked={values.sortBy === sortValues[i]}
                     onChange={getOnSortByChangeHandler(setFieldValue, setActivePage)}
                     disabled={isSubmitting}
@@ -92,8 +92,8 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues, children }
                     key={i}
                     name="keywordsMode"
                     label={label}
-                    value={radioValues[i]}
-                    checked={values.keywordsMode === radioValues[i]}
+                    value={radioValues[Number(i)]}
+                    checked={values.keywordsMode === radioValues[Number(i)]}
                     onChange={getOnKeywordsModeChangeHandler(setFieldValue, setActivePage)}
                     disabled={
                       /* istanbul ignore next */

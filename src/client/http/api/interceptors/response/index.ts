@@ -11,7 +11,7 @@ export default (res: AxiosResponse) => {
 
   dispatch(httpResponse(res))
 
-  const token = res.headers && res.headers[X_AUTH_TOKEN]
+  const token = res.headers && res.headers[String(X_AUTH_TOKEN)]
   if (token) setLocalItem(X_AUTH_TOKEN, token)
 
   return res
