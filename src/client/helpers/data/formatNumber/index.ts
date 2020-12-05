@@ -1,3 +1,1 @@
-export default (num: any) => {
-  return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,')
-}
+export default (num: any) => Number(num).toLocaleString('EN-en')
