@@ -45,7 +45,7 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues, children }
                     key={i}
                     name="filter"
                     label={label}
-                    value={filterValues[i]}
+                    value={filterValues[Number(i)]}
                     checked={values.filter === filterValues[i]}
                     onChange={getOnFilterChangeHandler(setFieldValue, setActivePage)}
                     disabled={

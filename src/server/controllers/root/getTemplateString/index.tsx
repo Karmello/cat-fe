@@ -8,8 +8,6 @@ import { Provider } from 'react-redux'
 import axios from 'axios'
 import { ServerStyleSheets } from '@material-ui/core/styles'
 
-import { Env } from 'shared/utils/index'
-import { ROOT_TEMPLATE_PATH, ROOT_TEMPLATE_PATH_LOCAL } from 'utils/index'
 import { App } from 'client/components/index'
 
 const getFinalString = (store, data) => {
@@ -43,7 +41,7 @@ const getFinalString = (store, data) => {
 
 export default store => {
   //
-  const { PUBLIC_URL, REACT_APP_ENV } = process.env
+  const { PUBLIC_URL, ROOT_TEMPLATE_PATH } = process.env
 
   if (PUBLIC_URL) {
     // when in local env, getting template with http req
@@ -56,14 +54,10 @@ export default store => {
   } else {
     // otherwise, reading template from file
     return new Promise((resolve, reject) => {
-      fs.readFile(
-        path.resolve(REACT_APP_ENV !== Env.Local ? ROOT_TEMPLATE_PATH : ROOT_TEMPLATE_PATH_LOCAL),
-        'utf8',
-        (err, data) => {
-          if (err) return reject(err)
-          resolve(getFinalString(store, data))
-        }
-      )
+      fs.readFile(path.resolve(ROOT_TEMPLATE_PATH), 'utf8', (err, data) => {
+        if (err) return reject(err)
+        resolve(getFinalString(store, data))
+      })
     })
   }
 }
