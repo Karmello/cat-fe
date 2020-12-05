@@ -11,8 +11,6 @@ import { ServerStyleSheets } from '@material-ui/core/styles'
 import { Env } from 'shared/utils/index'
 import { App } from 'client/components/index'
 
-const { PUBLIC_URL, REACT_APP_ENV } = process.env
-
 const getFinalString = (store, data) => {
   //
   const sheets = new ServerStyleSheets()
@@ -43,6 +41,7 @@ const getFinalString = (store, data) => {
 }
 
 export default store => {
+  const { PUBLIC_URL, REACT_APP_ENV } = process.env
   if (PUBLIC_URL) {
     // when in local env, getting template with http req
     return new Promise((resolve, reject) => {

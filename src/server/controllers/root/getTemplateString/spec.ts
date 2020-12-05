@@ -22,7 +22,7 @@ describe('getTemplateString method', () => {
     moxios.install()
   })
 
-  afterEach(() => moxios.uninstall())
+  afterAll(() => moxios.uninstall())
 
   it('should make http request', done => {
     process.env.PUBLIC_URL = '/test'
