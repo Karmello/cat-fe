@@ -13,8 +13,6 @@ module.exports = {
         AWS_REGION: 'eu-central-1',
         AWS_BUCKET_NAME: 'ask-the-world-dev',
         AWS_BUCKET_URL: 'https://ask-the-world-dev.s3.eu-central-1.amazonaws.com',
-        ROOT_TEMPLATE_PATH: 'client/index.html',
-        STATIC_RESOURCES_PATH: 'client',
       },
       env_feature: {
         API_PROXY_TARGET_URL:

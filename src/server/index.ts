@@ -11,15 +11,7 @@ import { RootController, InfoController } from 'server/controllers/index'
 
 require('../../config/env')
 
-const {
-  NODE_ENV,
-  REACT_APP_ENV,
-  PUBLIC_URL,
-  API_URL,
-  API_PROXY_TARGET_URL,
-  STATIC_RESOURCES_PATH,
-} = process.env
-
+const { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_URL, API_PROXY_TARGET_URL } = process.env
 const isRemoteEnv = REACT_APP_ENV && REACT_APP_ENV !== Env.Local
 const PORT = isRemoteEnv ? process.env.PORT : 8000
 
@@ -39,11 +31,12 @@ if (isRemoteEnv) {
   )
 }
 
-app.use(helmet())
+app.use(helmet.frameguard())
+app.use(helmet.hidePoweredBy())
 
 app.get('/info', InfoController)
 app.get('/', RootController)
-app.use(express.static(STATIC_RESOURCES_PATH))
+app.use(express.static(REACT_APP_ENV === Env.Local ? 'build/client' : 'client'))
 
 app.get('*', RootController)
 

@@ -67,7 +67,7 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues, children }
                     name="sortBy"
                     label={label}
                     value={sortValues[Number(i)]}
-                    checked={values.sortBy === sortValues[i]}
+                    checked={values.sortBy === sortValues[Number(i)]}
                     onChange={getOnSortByChangeHandler(setFieldValue, setActivePage)}
                     disabled={isSubmitting}
                   />
