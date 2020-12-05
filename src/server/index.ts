@@ -4,6 +4,7 @@ import { createServer } from 'https'
 import { readFileSync } from 'fs'
 import path from 'path'
 import { createProxyMiddleware } from 'http-proxy-middleware'
+import helmet from 'helmet'
 
 import { Env } from 'shared/utils/index'
 import { STATIC_RESOURCES_PATH, STATIC_RESOURCES_PATH_LOCAL } from 'utils/index'
@@ -30,6 +31,8 @@ if (isRemoteEnv) {
     })
   )
 }
+
+app.use(helmet())
 
 app.get('/info', InfoController)
 app.get('/', RootController)
