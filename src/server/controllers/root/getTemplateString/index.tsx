@@ -51,7 +51,7 @@ export default store => {
   } else {
     // otherwise, reading template from file
     return new Promise((resolve, reject) => {
-      fs.readFile('./../client/index.html', 'utf8', (err, data) => {
+      fs.readFile('client/index.html', 'utf8', (err, data) => {
         if (err) return reject(err)
         resolve(getFinalString(store, data))
       })
