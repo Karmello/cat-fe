@@ -23,9 +23,9 @@ if (isRemoteEnv) {
     createProxyMiddleware({
       target: API_PROXY_TARGET_URL,
       changeOrigin: true,
-      pathRewrite: {
-        '^/api': '',
-      },
+      // pathRewrite: {
+      //   '^/api': '',
+      // },
       secure: false,
     })
   )
