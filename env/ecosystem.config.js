@@ -3,6 +3,8 @@ module.exports = {
     {
       name: 'ask-the-world-fe',
       script: 'server/index.js',
+      instances: 'max',
+      exec_mode: 'cluster',
       env: {
         PORT: 8000,
         NODE_ENV: 'production',
