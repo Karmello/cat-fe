@@ -17,19 +17,17 @@ const PORT = isRemoteEnv ? process.env.PORT : 8000
 
 const app = express()
 
-if (isRemoteEnv) {
-  app.use(
-    '/api',
-    createProxyMiddleware({
-      target: API_PROXY_TARGET_URL,
-      changeOrigin: true,
-      // pathRewrite: {
-      //   '^/api': '',
-      // },
-      secure: false,
-    })
-  )
-}
+app.use(
+  '/api',
+  createProxyMiddleware({
+    target: API_PROXY_TARGET_URL,
+    changeOrigin: true,
+    pathRewrite: {
+      '^/api': '',
+    },
+    secure: false,
+  })
+)
 
 app.use(helmet.frameguard())
 app.use(helmet.hidePoweredBy())
