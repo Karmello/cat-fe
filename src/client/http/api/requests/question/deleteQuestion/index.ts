@@ -6,10 +6,10 @@ import { getStore } from 'client/store'
 export default async (_id: string): Promise<any> => {
   //
   const { getState } = getStore()
-  const { API_URL } = getState().environment
+  const { API_PATH } = getState().environment
 
   const res = await Promise.all([
-    api.delete(API_URL + ApiUrlPath.DeleteQuestion, {
+    api.delete(API_PATH + ApiUrlPath.DeleteQuestion, {
       params: { _id },
     }),
     getDelayReqPromise(),

@@ -10,11 +10,11 @@ import { api } from 'client/http/index'
 export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
-  const { API_URL } = getState().environment
+  const { API_PATH } = getState().environment
 
   const res = await Promise.all([
     api[isUserNew ? HttpMethod.Post : HttpMethod.Put](
-      `${API_URL}${isUserNew ? ApiUrlPath.RegisterUser : ApiUrlPath.UpdateUser}`,
+      `${API_PATH}${isUserNew ? ApiUrlPath.RegisterUser : ApiUrlPath.UpdateUser}`,
       formValues
     ),
     getDelayReqPromise(),

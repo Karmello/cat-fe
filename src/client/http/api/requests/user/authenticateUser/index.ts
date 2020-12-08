@@ -10,10 +10,10 @@ import { api } from 'client/http/index'
 export default async (formValues?: TAuthenticationFormValues): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
-  const { API_URL } = getState().environment
+  const { API_PATH } = getState().environment
 
   const res = await Promise.all([
-    api.post(API_URL + ApiUrlPath.AuthenticateUser, formValues),
+    api.post(API_PATH + ApiUrlPath.AuthenticateUser, formValues),
     getDelayReqPromise(),
   ])
 

@@ -13,7 +13,7 @@ export default async (
 ): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
-  const { API_URL } = getState().environment
+  const { API_PATH } = getState().environment
   const selectedIndexes = []
 
   if (inputData.options.multipleChoice) {
@@ -23,7 +23,7 @@ export default async (
   }
 
   const res = await Promise.all([
-    api.put(API_URL + ApiUrlPath.UpdateQuestion, selectedIndexes, {
+    api.put(API_PATH + ApiUrlPath.UpdateQuestion, selectedIndexes, {
       params: {
         questionId: inputData._id,
       },

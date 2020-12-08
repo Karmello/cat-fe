@@ -11,16 +11,16 @@ import { RootController, InfoController } from 'server/controllers/index'
 
 require('../../config/env')
 
-const { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_URL, API_PROXY_TARGET_URL } = process.env
+const { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_PATH, API_URL } = process.env
 const isRemoteEnv = REACT_APP_ENV && REACT_APP_ENV !== Env.Local
 const PORT = isRemoteEnv ? process.env.PORT : 8000
 
 const app = express()
 
 app.use(
-  '/api',
+  API_PATH,
   createProxyMiddleware({
-    target: API_PROXY_TARGET_URL,
+    target: API_URL,
     changeOrigin: true,
     pathRewrite: {
       '^/api': '',
@@ -43,7 +43,7 @@ if (NODE_ENV !== 'test') {
     if (err) return console.log(err)
     console.log(
       `Server listening on port ${PORT}`,
-      { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_URL },
+      { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_PATH },
       '\n'
     )
   }

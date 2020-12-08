@@ -9,10 +9,10 @@ import { api } from 'client/http/index'
 export default async (params?: IRequestQuery): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
-  const { API_URL } = getState().environment
+  const { API_PATH } = getState().environment
 
   const res = await Promise.all([
-    api.get(API_URL + ApiUrlPath.ReadQuestions, { params }),
+    api.get(API_PATH + ApiUrlPath.ReadQuestions, { params }),
     getDelayReqPromise(),
   ])
 

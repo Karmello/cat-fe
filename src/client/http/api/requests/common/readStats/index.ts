@@ -6,9 +6,9 @@ import { api } from 'client/http/index'
 export default async (): Promise<any> => {
   //
   const { getState } = getStore()
-  const { API_URL } = getState().environment
+  const { API_PATH } = getState().environment
 
-  const res = await Promise.all([api.get(API_URL + ApiUrlPath.ReadStats), getDelayReqPromise()])
+  const res = await Promise.all([api.get(API_PATH + ApiUrlPath.ReadStats), getDelayReqPromise()])
 
   return res[0]
 }
