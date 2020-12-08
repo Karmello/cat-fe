@@ -63,5 +63,7 @@ Deploy (feature):
     - cd fe
     - tar -cvf fe.tar build scripts appspec.yml
     - aws s3 cp fe.tar s3://ask-the-world-dev-release/feature/
-    - deploymentId=`aws deploy create-deployment --application-name ask-the-world-feature --s3-location bucket=ask-the-world-dev-release,key=feature/fe.tar,bundleType=tar --deployment-group-name ask-the-world-feature --file-exists-behavior OVERWRITE --output text`
+    - deploymentId=`aws deploy create-deployment --application-name ask-the-world-fe-feature
+      --s3-location bucket=ask-the-world-dev-release,key=feature/fe.tar,bundleType=tar
+      --deployment-group-name ask-the-world-fe-feature --file-exists-behavior OVERWRITE --output text`
     - aws deploy wait deployment-successful --deployment-id $deploymentId
