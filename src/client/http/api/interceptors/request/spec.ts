@@ -16,7 +16,14 @@ describe('request interceptor', () => {
       configuration: { serverSideRendered: true },
       environment: { API_URL: url } as T_Env,
     })
-    expect(interceptor({ url, headers: {} })).toEqual({
+    expect(
+      interceptor({
+        url,
+        headers: {
+          [X_AUTH_TOKEN]: token,
+        },
+      })
+    ).toEqual({
       url,
       headers: {
         [X_AUTH_TOKEN]: token,
