@@ -53,7 +53,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
         setBlobUrl(Imgs.get(src))
       }
     }
-  }, [src])
+  }, [src, defaultImg])
 
   const style = {
     borderRadius: '50%',

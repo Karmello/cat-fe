@@ -64,9 +64,11 @@ exports[`ProfilePage component should match snapshot 1`] = `
                 >
                   <UserAvatar
                     customUserId={null}
+                    sex={null}
                     size="L"
                   >
                     <BucketImgLoader
+                      defaultImg=""
                       size="L"
                       src=""
                     >
@@ -229,9 +231,11 @@ exports[`ProfilePage component should match snapshot 2`] = `
                 >
                   <UserAvatar
                     customUserId={null}
+                    sex={null}
                     size="L"
                   >
                     <BucketImgLoader
+                      defaultImg=""
                       size="L"
                       src=""
                     >

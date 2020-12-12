@@ -27,7 +27,7 @@ describe('responseError interceptor', () => {
       toJSON: () => ({ config: { url: 'http://localhost:3000/abc' } }),
     } as AxiosError).catch(() => {
       expect(dispatch).toHaveBeenCalledTimes(3)
-      expect(push).toHaveBeenCalledTimes(1)
+      expect(push).toHaveBeenCalledTimes(0)
       done()
     })
   })

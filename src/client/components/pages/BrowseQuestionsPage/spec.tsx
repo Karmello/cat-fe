@@ -2,7 +2,7 @@ import React from 'react'
 import { shallow, mount } from 'enzyme'
 
 import { Filter } from 'shared/utils/index'
-import { dbQuestionMock, dbQuestionMock2 } from 'mocks/index'
+import { dbUserMock, dbQuestionMock, dbQuestionMock2 } from 'mocks/index'
 import BrowseQuestionsPage from './index'
 
 const push = jest.fn()
@@ -27,6 +27,7 @@ describe('BrowseQuestionsPage component', () => {
   const props = {
     dispatch: () => null,
     remoteData: {
+      user: dbUserMock,
       questions: {
         count: 50,
         data: [dbQuestionMock, dbQuestionMock2],

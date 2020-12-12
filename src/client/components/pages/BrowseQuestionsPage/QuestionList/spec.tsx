@@ -64,6 +64,7 @@ describe('QuestionList component', () => {
         dispatch={dispatch}
         remoteData={
           {
+            user: dbUserMock,
             questions: {
               count: 1,
               data: [dbQuestionMock],

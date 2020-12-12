@@ -21,9 +21,6 @@ exports[`NoAccessModal component should shallow render 1`] = `
       />
     }
   />
-  <ModalContent>
-    Sorry, you're not allowed to do this. Please register or log in first.
-  </ModalContent>
   <ModalActions>
     <ButtonGroup>
       <Button

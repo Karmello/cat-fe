@@ -1477,6 +1477,7 @@ exports[`SaveUserForm component should run onSubmit method 1`] = `
         "dateOfBirth": "",
         "email": "",
         "password": "",
+        "sex": "",
         "username": "",
       }
     }
@@ -1492,6 +1493,7 @@ exports[`SaveUserForm component should run onSubmit method 1`] = `
           "dateOfBirth": "",
           "email": "",
           "password": "",
+          "sex": "",
           "username": "",
         }
       }
@@ -23868,6 +23870,271 @@ exports[`SaveUserForm component should run onSubmit method 1`] = `
               </div>
             </FormField>
           </FormDropdown>
+          <FormField
+            label="Sex"
+          >
+            <div
+              className="field"
+            >
+              <label>
+                Sex
+              </label>
+            </div>
+          </FormField>
+          <Grid
+            stackable={true}
+          >
+            <div
+              className="ui stackable grid"
+            >
+              <GridRow
+                columns={2}
+              >
+                <div
+                  className="two column row"
+                >
+                  <GridColumn
+                    width="5"
+                  >
+                    <div
+                      className="five wide column"
+                    >
+                      <FormCheckbox
+                        as={[Function]}
+                        checked={false}
+                        control={[Function]}
+                        disabled={false}
+                        label="Female"
+                        name="sex"
+                        onChange={[Function]}
+                        radio={true}
+                        value="F"
+                      >
+                        <FormField
+                          checked={false}
+                          control={[Function]}
+                          disabled={false}
+                          label="Female"
+                          name="sex"
+                          onChange={[Function]}
+                          radio={true}
+                          value="F"
+                        >
+                          <div
+                            className="field"
+                          >
+                            <Checkbox
+                              aria-describedby={null}
+                              checked={false}
+                              disabled={false}
+                              label="Female"
+                              name="sex"
+                              onChange={[Function]}
+                              radio={true}
+                              type="checkbox"
+                              value="F"
+                            >
+                              <div
+                                className="ui radio checkbox"
+                                onChange={[Function]}
+                                onClick={[Function]}
+                                onMouseDown={[Function]}
+                                onMouseUp={[Function]}
+                              >
+                                <Ref
+                                  innerRef={
+                                    Object {
+                                      "current": <input
+                                        class="hidden"
+                                        name="sex"
+                                        readonly=""
+                                        tabindex="0"
+                                        type="checkbox"
+                                        value="F"
+                                      />,
+                                    }
+                                  }
+                                >
+                                  <RefFindNode
+                                    innerRef={
+                                      Object {
+                                        "current": <input
+                                          class="hidden"
+                                          name="sex"
+                                          readonly=""
+                                          tabindex="0"
+                                          type="checkbox"
+                                          value="F"
+                                        />,
+                                      }
+                                    }
+                                  >
+                                    <input
+                                      aria-describedby={null}
+                                      checked={false}
+                                      className="hidden"
+                                      disabled={false}
+                                      name="sex"
+                                      readOnly={true}
+                                      tabIndex={0}
+                                      type="checkbox"
+                                      value="F"
+                                    />
+                                  </RefFindNode>
+                                </Ref>
+                                <Ref
+                                  innerRef={
+                                    Object {
+                                      "current": <label>
+                                        Female
+                                      </label>,
+                                    }
+                                  }
+                                >
+                                  <RefFindNode
+                                    innerRef={
+                                      Object {
+                                        "current": <label>
+                                          Female
+                                        </label>,
+                                      }
+                                    }
+                                  >
+                                    <label>
+                                      Female
+                                    </label>
+                                  </RefFindNode>
+                                </Ref>
+                              </div>
+                            </Checkbox>
+                          </div>
+                        </FormField>
+                      </FormCheckbox>
+                    </div>
+                  </GridColumn>
+                  <GridColumn
+                    width="5"
+                  >
+                    <div
+                      className="five wide column"
+                    >
+                      <FormCheckbox
+                        as={[Function]}
+                        checked={false}
+                        control={[Function]}
+                        disabled={false}
+                        label="Male"
+                        name="sex"
+                        onChange={[Function]}
+                        radio={true}
+                        value="M"
+                      >
+                        <FormField
+                          checked={false}
+                          control={[Function]}
+                          disabled={false}
+                          label="Male"
+                          name="sex"
+                          onChange={[Function]}
+                          radio={true}
+                          value="M"
+                        >
+                          <div
+                            className="field"
+                          >
+                            <Checkbox
+                              aria-describedby={null}
+                              checked={false}
+                              disabled={false}
+                              label="Male"
+                              name="sex"
+                              onChange={[Function]}
+                              radio={true}
+                              type="checkbox"
+                              value="M"
+                            >
+                              <div
+                                className="ui radio checkbox"
+                                onChange={[Function]}
+                                onClick={[Function]}
+                                onMouseDown={[Function]}
+                                onMouseUp={[Function]}
+                              >
+                                <Ref
+                                  innerRef={
+                                    Object {
+                                      "current": <input
+                                        class="hidden"
+                                        name="sex"
+                                        readonly=""
+                                        tabindex="0"
+                                        type="checkbox"
+                                        value="M"
+                                      />,
+                                    }
+                                  }
+                                >
+                                  <RefFindNode
+                                    innerRef={
+                                      Object {
+                                        "current": <input
+                                          class="hidden"
+                                          name="sex"
+                                          readonly=""
+                                          tabindex="0"
+                                          type="checkbox"
+                                          value="M"
+                                        />,
+                                      }
+                                    }
+                                  >
+                                    <input
+                                      aria-describedby={null}
+                                      checked={false}
+                                      className="hidden"
+                                      disabled={false}
+                                      name="sex"
+                                      readOnly={true}
+                                      tabIndex={0}
+                                      type="checkbox"
+                                      value="M"
+                                    />
+                                  </RefFindNode>
+                                </Ref>
+                                <Ref
+                                  innerRef={
+                                    Object {
+                                      "current": <label>
+                                        Male
+                                      </label>,
+                                    }
+                                  }
+                                >
+                                  <RefFindNode
+                                    innerRef={
+                                      Object {
+                                        "current": <label>
+                                          Male
+                                        </label>,
+                                      }
+                                    }
+                                  >
+                                    <label>
+                                      Male
+                                    </label>
+                                  </RefFindNode>
+                                </Ref>
+                              </div>
+                            </Checkbox>
+                          </div>
+                        </FormField>
+                      </FormCheckbox>
+                    </div>
+                  </GridColumn>
+                </div>
+              </GridRow>
+            </div>
+          </Grid>
           <Button
             as="button"
             color="blue"
@@ -25414,6 +25681,7 @@ exports[`SaveUserForm component should run onSubmit method when isNew is true 1`
         "dateOfBirth": "",
         "email": "",
         "password": "",
+        "sex": "",
         "username": "",
       }
     }
@@ -25423,6 +25691,7 @@ exports[`SaveUserForm component should run onSubmit method when isNew is true 1`
         "dateOfBirth": "",
         "email": "",
         "password": "",
+        "sex": "",
         "username": "",
       }
     }
@@ -25438,6 +25707,7 @@ exports[`SaveUserForm component should run onSubmit method when isNew is true 1`
           "dateOfBirth": "",
           "email": "",
           "password": "",
+          "sex": "",
           "username": "",
         }
       }
@@ -25447,6 +25717,7 @@ exports[`SaveUserForm component should run onSubmit method when isNew is true 1`
           "dateOfBirth": "",
           "email": "",
           "password": "",
+          "sex": "",
           "username": "",
         }
       }
@@ -47880,6 +48151,271 @@ exports[`SaveUserForm component should run onSubmit method when isNew is true 1`
               </div>
             </FormField>
           </FormDropdown>
+          <FormField
+            label="Sex"
+          >
+            <div
+              className="field"
+            >
+              <label>
+                Sex
+              </label>
+            </div>
+          </FormField>
+          <Grid
+            stackable={true}
+          >
+            <div
+              className="ui stackable grid"
+            >
+              <GridRow
+                columns={2}
+              >
+                <div
+                  className="two column row"
+                >
+                  <GridColumn
+                    width="5"
+                  >
+                    <div
+                      className="five wide column"
+                    >
+                      <FormCheckbox
+                        as={[Function]}
+                        checked={false}
+                        control={[Function]}
+                        disabled={false}
+                        label="Female"
+                        name="sex"
+                        onChange={[Function]}
+                        radio={true}
+                        value="F"
+                      >
+                        <FormField
+                          checked={false}
+                          control={[Function]}
+                          disabled={false}
+                          label="Female"
+                          name="sex"
+                          onChange={[Function]}
+                          radio={true}
+                          value="F"
+                        >
+                          <div
+                            className="field"
+                          >
+                            <Checkbox
+                              aria-describedby={null}
+                              checked={false}
+                              disabled={false}
+                              label="Female"
+                              name="sex"
+                              onChange={[Function]}
+                              radio={true}
+                              type="checkbox"
+                              value="F"
+                            >
+                              <div
+                                className="ui radio checkbox"
+                                onChange={[Function]}
+                                onClick={[Function]}
+                                onMouseDown={[Function]}
+                                onMouseUp={[Function]}
+                              >
+                                <Ref
+                                  innerRef={
+                                    Object {
+                                      "current": <input
+                                        class="hidden"
+                                        name="sex"
+                                        readonly=""
+                                        tabindex="0"
+                                        type="checkbox"
+                                        value="F"
+                                      />,
+                                    }
+                                  }
+                                >
+                                  <RefFindNode
+                                    innerRef={
+                                      Object {
+                                        "current": <input
+                                          class="hidden"
+                                          name="sex"
+                                          readonly=""
+                                          tabindex="0"
+                                          type="checkbox"
+                                          value="F"
+                                        />,
+                                      }
+                                    }
+                                  >
+                                    <input
+                                      aria-describedby={null}
+                                      checked={false}
+                                      className="hidden"
+                                      disabled={false}
+                                      name="sex"
+                                      readOnly={true}
+                                      tabIndex={0}
+                                      type="checkbox"
+                                      value="F"
+                                    />
+                                  </RefFindNode>
+                                </Ref>
+                                <Ref
+                                  innerRef={
+                                    Object {
+                                      "current": <label>
+                                        Female
+                                      </label>,
+                                    }
+                                  }
+                                >
+                                  <RefFindNode
+                                    innerRef={
+                                      Object {
+                                        "current": <label>
+                                          Female
+                                        </label>,
+                                      }
+                                    }
+                                  >
+                                    <label>
+                                      Female
+                                    </label>
+                                  </RefFindNode>
+                                </Ref>
+                              </div>
+                            </Checkbox>
+                          </div>
+                        </FormField>
+                      </FormCheckbox>
+                    </div>
+                  </GridColumn>
+                  <GridColumn
+                    width="5"
+                  >
+                    <div
+                      className="five wide column"
+                    >
+                      <FormCheckbox
+                        as={[Function]}
+                        checked={false}
+                        control={[Function]}
+                        disabled={false}
+                        label="Male"
+                        name="sex"
+                        onChange={[Function]}
+                        radio={true}
+                        value="M"
+                      >
+                        <FormField
+                          checked={false}
+                          control={[Function]}
+                          disabled={false}
+                          label="Male"
+                          name="sex"
+                          onChange={[Function]}
+                          radio={true}
+                          value="M"
+                        >
+                          <div
+                            className="field"
+                          >
+                            <Checkbox
+                              aria-describedby={null}
+                              checked={false}
+                              disabled={false}
+                              label="Male"
+                              name="sex"
+                              onChange={[Function]}
+                              radio={true}
+                              type="checkbox"
+                              value="M"
+                            >
+                              <div
+                                className="ui radio checkbox"
+                                onChange={[Function]}
+                                onClick={[Function]}
+                                onMouseDown={[Function]}
+                                onMouseUp={[Function]}
+                              >
+                                <Ref
+                                  innerRef={
+                                    Object {
+                                      "current": <input
+                                        class="hidden"
+                                        name="sex"
+                                        readonly=""
+                                        tabindex="0"
+                                        type="checkbox"
+                                        value="M"
+                                      />,
+                                    }
+                                  }
+                                >
+                                  <RefFindNode
+                                    innerRef={
+                                      Object {
+                                        "current": <input
+                                          class="hidden"
+                                          name="sex"
+                                          readonly=""
+                                          tabindex="0"
+                                          type="checkbox"
+                                          value="M"
+                                        />,
+                                      }
+                                    }
+                                  >
+                                    <input
+                                      aria-describedby={null}
+                                      checked={false}
+                                      className="hidden"
+                                      disabled={false}
+                                      name="sex"
+                                      readOnly={true}
+                                      tabIndex={0}
+                                      type="checkbox"
+                                      value="M"
+                                    />
+                                  </RefFindNode>
+                                </Ref>
+                                <Ref
+                                  innerRef={
+                                    Object {
+                                      "current": <label>
+                                        Male
+                                      </label>,
+                                    }
+                                  }
+                                >
+                                  <RefFindNode
+                                    innerRef={
+                                      Object {
+                                        "current": <label>
+                                          Male
+                                        </label>,
+                                      }
+                                    }
+                                  >
+                                    <label>
+                                      Male
+                                    </label>
+                                  </RefFindNode>
+                                </Ref>
+                              </div>
+                            </Checkbox>
+                          </div>
+                        </FormField>
+                      </FormCheckbox>
+                    </div>
+                  </GridColumn>
+                </div>
+              </GridRow>
+            </div>
+          </Grid>
           <Button
             as="button"
             color="blue"

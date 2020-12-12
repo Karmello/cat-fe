@@ -32,8 +32,14 @@ export const CreateQuestionForm = (props: TProps) => {
     if (currentNumOfAnswers > minNumOfAnswers) setCurrentNumOfAnswers(currentNumOfAnswers - 1)
   }
 
-  const onPreview = () => setCurrentViewNum(2)
-  const onGoBack = () => setCurrentViewNum(1)
+  const onPreview = () => {
+    setCurrentViewNum(2)
+    window.scrollTo(0, 0)
+  }
+  const onGoBack = () => {
+    setCurrentViewNum(1)
+    window.scrollTo(0, 0)
+  }
 
   const onSubmit = (values, { resetForm }) => {
     if (!userData || !userData.active) return dispatch(toggleNoAccessModal(true))

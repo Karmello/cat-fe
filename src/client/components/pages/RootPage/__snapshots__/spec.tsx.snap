@@ -9,10 +9,12 @@ exports[`RootPage component should mount 1`] = `
   userData={
     Object {
       "_id": "123412341234123412341234",
+      "active": true,
       "country": "PL",
       "dateOfBirth": "1984-09-24",
       "email": "nogakamil@gmail.com",
       "password": "thisismysuperstrongpassword",
+      "sex": "M",
       "timestamp": 1566462725620,
       "username": "Karmello",
     }
@@ -29,10 +31,12 @@ exports[`RootPage component should mount 2`] = `
   userData={
     Object {
       "_id": "123412341234123412341234",
+      "active": true,
       "country": "PL",
       "dateOfBirth": "1984-09-24",
       "email": "nogakamil@gmail.com",
       "password": "thisismysuperstrongpassword",
+      "sex": "M",
       "timestamp": 1566462725620,
       "username": "Karmello",
     }
@@ -49,10 +53,12 @@ exports[`RootPage component should mount 3`] = `
   userData={
     Object {
       "_id": "123412341234123412341234",
+      "active": true,
       "country": "PL",
       "dateOfBirth": "1984-09-24",
       "email": "nogakamil@gmail.com",
       "password": "thisismysuperstrongpassword",
+      "sex": "M",
       "timestamp": 1566462725620,
       "username": "Karmello",
     }
@@ -69,10 +75,12 @@ exports[`RootPage component should mount 4`] = `
   userData={
     Object {
       "_id": "123412341234123412341234",
+      "active": true,
       "country": "PL",
       "dateOfBirth": "1984-09-24",
       "email": "nogakamil@gmail.com",
       "password": "thisismysuperstrongpassword",
+      "sex": "M",
       "timestamp": 1566462725620,
       "username": "Karmello",
     }
@@ -119,10 +127,12 @@ exports[`RootPage component should mount 8`] = `
   userData={
     Object {
       "_id": "123412341234123412341234",
+      "active": true,
       "country": "PL",
       "dateOfBirth": "1984-09-24",
       "email": "nogakamil@gmail.com",
       "password": "thisismysuperstrongpassword",
+      "sex": "M",
       "timestamp": 1566462725620,
       "username": "Karmello",
     }

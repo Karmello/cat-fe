@@ -56,10 +56,12 @@ exports[`SettingsPage component should shallow render when user data provided 1`
                     initialValues={
                       Object {
                         "_id": "123412341234123412341234",
+                        "active": true,
                         "country": "PL",
                         "dateOfBirth": "1984-09-24",
                         "email": "nogakamil@gmail.com",
                         "password": "thisismysuperstrongpassword",
+                        "sex": "M",
                         "timestamp": 1566462725620,
                         "username": "Karmello",
                       }
@@ -125,14 +127,6 @@ exports[`SettingsPage component should shallow render when user data provided 1`
               </GridRow>
             </Grid>
           </TabPane>,
-        },
-        Object {
-          "menuItem": "Payment",
-          "pane": <TabPane
-            active={true}
-            as={[Function]}
-            attached="bottom"
-          />,
         },
       ]
     }

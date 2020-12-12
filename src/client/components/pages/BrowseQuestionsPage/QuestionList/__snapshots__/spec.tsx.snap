@@ -102,10 +102,12 @@ exports[`QuestionList component should match snapshot 1`] = `
       },
       "user": Object {
         "_id": "123412341234123412341234",
+        "active": true,
         "country": "PL",
         "dateOfBirth": "1984-09-24",
         "email": "nogakamil@gmail.com",
         "password": "thisismysuperstrongpassword",
+        "sex": "M",
         "timestamp": 1566462725620,
         "username": "Karmello",
       },
@@ -144,9 +146,11 @@ exports[`QuestionList component should match snapshot 1`] = `
                   <UserAvatar
                     customUserId="123412341234123412341234"
                     onClick={[Function]}
+                    sex="M"
                     size="M"
                   >
                     <BucketImgLoader
+                      defaultImg=""
                       onClick={[Function]}
                       size="M"
                       src=""
@@ -271,9 +275,11 @@ exports[`QuestionList component should match snapshot 1`] = `
                   <UserAvatar
                     customUserId="123412341234123412341234"
                     onClick={[Function]}
+                    sex="M"
                     size="M"
                   >
                     <BucketImgLoader
+                      defaultImg=""
                       onClick={[Function]}
                       size="M"
                       src=""
@@ -427,6 +433,17 @@ exports[`QuestionList component should match snapshot when no user remote data 1
           },
         ],
       },
+      "user": Object {
+        "_id": "123412341234123412341234",
+        "active": true,
+        "country": "PL",
+        "dateOfBirth": "1984-09-24",
+        "email": "nogakamil@gmail.com",
+        "password": "thisismysuperstrongpassword",
+        "sex": "M",
+        "timestamp": 1566462725620,
+        "username": "Karmello",
+      },
     }
   }
 >
@@ -461,9 +478,13 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                 >
                   <UserAvatar
                     customUserId="123412341234123412341234"
+                    onClick={[Function]}
+                    sex="M"
                     size="M"
                   >
                     <BucketImgLoader
+                      defaultImg=""
+                      onClick={[Function]}
                       size="M"
                       src=""
                     >
@@ -471,6 +492,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                         style={
                           Object {
                             "borderRadius": "50%",
+                            "cursor": "pointer",
                             "height": "100px",
                             "width": "100px",
                           }
@@ -481,6 +503,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                           style={
                             Object {
                               "borderRadius": "50%",
+                              "cursor": "pointer",
                               "height": "100px",
                               "width": "100px",
                             }
