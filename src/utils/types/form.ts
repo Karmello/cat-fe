@@ -12,6 +12,7 @@ export type TSaveUserFormValues = {
   password?: string
   dateOfBirth: string
   country: string
+  sex: string
 }
 
 export type TUpdatePasswordFormValues = {

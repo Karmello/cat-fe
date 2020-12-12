@@ -69,10 +69,10 @@ const SettingsPage = ({ remoteData }) => {
               </Tab.Pane>
             ),
           },
-          {
-            menuItem: dict.payment,
-            pane: <Tab.Pane key={dict.payment} attached="bottom"></Tab.Pane>,
-          },
+          // {
+          //   menuItem: dict.payment,
+          //   pane: <Tab.Pane key={dict.payment} attached="bottom"></Tab.Pane>,
+          // },
         ]}
       />
     </>

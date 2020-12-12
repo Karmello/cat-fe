@@ -36,7 +36,7 @@ export const CreateQuestionForm = (props: TProps) => {
   const onGoBack = () => setCurrentViewNum(1)
 
   const onSubmit = (values, { resetForm }) => {
-    if (!userData) return dispatch(toggleNoAccessModal(true))
+    if (!userData || !userData.active) return dispatch(toggleNoAccessModal(true))
     return createQuestionRequest(values).then((res: AxiosResponse<IQuestion>) => {
       setCurrentViewNum(1)
       resetForm({ values: '' })

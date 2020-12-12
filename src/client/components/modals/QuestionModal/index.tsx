@@ -32,7 +32,7 @@ const QuestionModal = ({ currentPageKey, currentQuestionId, remoteData }: TProps
   const { user, newQuestion, questions } = remoteData
 
   const onSubmit = (values: TAnswerQuestionFormValues) => {
-    if (!user) return dispatch(toggleNoAccessModal(true))
+    if (!user || !user.active) return dispatch(toggleNoAccessModal(true))
     if (!values.answer && !values.answers.some(item => item.selected)) return
     return updateQuestionRequest(inputData, values).then(res => {
       dispatch(storeUpdatedQuestion(res.data))

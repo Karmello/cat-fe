@@ -5,7 +5,12 @@ import { AVATAR_SIZE } from 'utils/index'
 import { humanizeDateTime } from 'client/helpers'
 
 export default {
-  actionNotAllowedInfo: "Sorry, you're not allowed to do this. Please register or log in first.",
+  accountActivationInfo:
+    "We've sent you an email with activation link. Please follow instructions to complete your registration.",
+  actionNotAllowedReasonOne:
+    "Sorry, you're not allowed to do this. Please register or log in first.",
+  actionNotAllowedReasonTwo:
+    "Sorry, you're not allowed to do this. Please activate your account first.",
   actions: 'Actions',
   addChar: '+',
   all: 'All',
@@ -74,6 +79,7 @@ export default {
     'To make your search more accurate, you can provide space separated keywords and choose to expect either all of them or at least one to be a part of question.',
   select: 'Select ...',
   settings: 'Settings',
+  sex: 'Sex',
   show: 'Show',
   somethingWentWrong: 'Looks like something went wrong. The app will reload now ...',
   sortBy: 'Sort by',

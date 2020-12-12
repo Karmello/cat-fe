@@ -1,6 +1,6 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Form, Button, Loader } from 'semantic-ui-react'
+import { Form, Button, Checkbox, Loader } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 
 import { handleError } from 'client/helpers/index'
@@ -176,6 +176,16 @@ export default ({
               search
               selection
               error={handleError(errors, 'country')}
+            />
+            <Form.Field
+              control={Checkbox}
+              name="sex"
+              label={dict.sex}
+              value={values.sex}
+              // checked={}
+              // onChange={onAnswerChange}
+              radio
+              disabled={isSubmitting}
             />
             <Button
               type="submit"
