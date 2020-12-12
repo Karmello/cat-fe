@@ -9,7 +9,6 @@ export { default as AppSnackBarType } from './enums/AppSnackBarType'
 export { default as Direction } from './enums/Direction'
 export { default as FormName } from './enums/FormName'
 export { default as PageKey } from './enums/PageKey'
-export { default as Sex } from './enums/Sex'
 export { default as SortBy } from './enums/SortBy'
 
 export * from './types/app'
