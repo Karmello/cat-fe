@@ -1,10 +1,11 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Form, Button, Checkbox, Loader } from 'semantic-ui-react'
+import { Form, Button, Loader, Grid } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 
 import { handleError } from 'client/helpers/index'
 import dict from 'client/components/dictionary'
+import { Sex } from 'utils/index'
 
 import {
   checkPresence,
@@ -107,6 +108,15 @@ export default ({
         setFieldValue('country', value)
       }
 
+      /* istanbul ignore next */
+      const onSexChange = (e, { value }) => {
+        setApiErrors(null)
+        const err = checkPresence(String(value))
+        setFieldError('sex', err || undefined)
+        ;(e.target as any).name = 'sex'
+        setFieldValue('sex', value)
+      }
+
       return (
         <>
           <Loader indeterminate active={isSubmitting}>
@@ -177,16 +187,33 @@ export default ({
               selection
               error={handleError(errors, 'country')}
             />
-            <Form.Field
-              control={Checkbox}
-              name="sex"
-              label={dict.sex}
-              value={values.sex}
-              // checked={}
-              // onChange={onAnswerChange}
-              radio
-              disabled={isSubmitting}
-            />
+            <Form.Field label={dict.sex} error={handleError(errors, 'sex')} />
+            <Grid stackable>
+              <Grid.Row columns={2}>
+                <Grid.Column width="5">
+                  <Form.Checkbox
+                    name="sex"
+                    label={dict.female}
+                    value={Sex.Female}
+                    checked={values.sex === Sex.Female}
+                    onChange={onSexChange}
+                    radio
+                    disabled={isSubmitting}
+                  />
+                </Grid.Column>
+                <Grid.Column width="5">
+                  <Form.Checkbox
+                    name="sex"
+                    label={dict.male}
+                    value={Sex.Male}
+                    checked={values.sex === Sex.Male}
+                    onChange={onSexChange}
+                    radio
+                    disabled={isSubmitting}
+                  />
+                </Grid.Column>
+              </Grid.Row>
+            </Grid>
             <Button
               type="submit"
               floated="right"

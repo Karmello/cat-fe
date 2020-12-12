@@ -31,6 +31,7 @@ const initialValues = {
   password: '',
   dateOfBirth: '',
   country: '',
+  sex: '',
 }
 
 const SaveUserForm = props => {
