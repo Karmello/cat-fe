@@ -50,7 +50,7 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues, children }
                     onChange={getOnFilterChangeHandler(setFieldValue, setActivePage)}
                     disabled={
                       /* istanbul ignore next */
-                      !remoteData.user || isSubmitting
+                      !remoteData.user || !remoteData.user.active || isSubmitting
                     }
                   />
                 )

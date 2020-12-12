@@ -34,7 +34,9 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
                     customUserId={item.userId}
                     sex={remoteData.user.sex}
                     size="M"
-                    onClick={Boolean(remoteData.user) ? onAvatarClick : undefined}
+                    onClick={
+                      Boolean(remoteData.user && remoteData.user.active) ? onAvatarClick : undefined
+                    }
                   />
                 </Grid.Column>
                 <Grid.Column width={13} verticalAlign="middle">

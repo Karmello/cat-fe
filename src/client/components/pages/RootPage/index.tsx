@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { useLocation, useHistory } from 'react-router-dom'
-import { Container, Message } from 'semantic-ui-react'
+import { Container } from 'semantic-ui-react'
 
 import { IUser, X_AUTH_TOKEN } from 'shared/utils/index'
 import { PageKey, TStore, TPage, REQUEST_DELAY, BROWSE_PAGE_CONFIG } from 'utils/index'
@@ -10,7 +10,8 @@ import { switchPage, toggleLoading } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/index'
 import { AppFooter } from 'client/components/index'
 import browseQuestionFormInitialValues from 'client/components/forms/BrowseQuestionsForm/initialValues'
-import dict from 'client/components/dictionary'
+
+import AccountActivationMsg from './AccountActivationMsg/index'
 
 type TProps = {
   authToken: string
@@ -91,9 +92,7 @@ const RootPage = ({
     <>
       <div style={{ minHeight: '70em', paddingTop: '3em', paddingBottom: '8em' }}>
         <Container text>
-          {userData && !userData.active && (
-            <Message error icon="mail" size="tiny" content={dict.accountActivationInfo} />
-          )}
+          <AccountActivationMsg user={userData} />
           <page.component />
         </Container>
       </div>
