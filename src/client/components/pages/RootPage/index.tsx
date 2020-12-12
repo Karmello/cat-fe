@@ -45,12 +45,11 @@ const RootPage = ({
         setTimeout(() => {
           navigateTo(getPageByKey(PageKey.AuthPage))
           dispatch(toggleLoading(false))
-        }, REQUEST_DELAY)
+        }, REQUEST_DELAY * 2)
       } else {
         if (!userData) {
           authenticateUserRequest()
             .then(() => {
-              dispatch(toggleLoading(false))
               let _page = getPageByPath(pathname)
               if (
                 !_page ||
@@ -61,7 +60,10 @@ const RootPage = ({
               } else {
                 _page = getPageByPath(pathname)
               }
-              navigateTo(_page)
+              setTimeout(() => {
+                navigateTo(_page)
+                dispatch(toggleLoading(false))
+              }, REQUEST_DELAY * 2)
             })
             .catch(() => {
               removeLocalItem(X_AUTH_TOKEN)
@@ -82,7 +84,7 @@ const RootPage = ({
   const page = getPageByKey(currentPageKey)
   if (initialLoad && page.disableInitialLoadEnter) return null
 
-  setTimeout(() => setInitialLoad(false))
+  setInitialLoad(false)
 
   return (
     <>
