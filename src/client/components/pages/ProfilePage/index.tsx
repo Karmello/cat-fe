@@ -59,7 +59,7 @@ const ProfilePage = () => {
         <Grid divided stackable>
           <Grid.Row columns={2} verticalAlign="top">
             <Grid.Column>
-              <UserAvatar customUserId={user && user._id} size="L" />
+              <UserAvatar customUserId={user && user._id} sex={user.sex} size="L" />
             </Grid.Column>
             <Grid.Column>
               {!user ? (
