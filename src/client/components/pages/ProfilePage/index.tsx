@@ -6,17 +6,17 @@ import { Header, Segment, Icon, Grid, Placeholder } from 'semantic-ui-react'
 import { act } from 'react-dom/test-utils'
 
 import { IUser, COUNTRIES, Env } from 'shared/utils/index'
-import { COUNTRY_FLAG_SIZE } from 'utils/index'
+import { COUNTRY_FLAG_SIZE, TStore } from 'utils/index'
 import { readUser } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
 import { UserAvatar } from 'client/components/index'
 import dict from 'client/components/dictionary'
 
-const ProfilePage = () => {
+const ProfilePage = ({ authUser }) => {
   //
   const dispatch = useDispatch()
   const history = useHistory()
-  const [user, setUser] = useState<IUser>(null)
+  const [visibleUser, setVisibleUser] = useState<IUser>(null)
 
   let src
   let countryLabel
@@ -24,13 +24,13 @@ const ProfilePage = () => {
   useEffect(() => {
     const checkQueryParam = location => {
       const { _id } = qs.parse(location.search.substring(1))
-      if (user && user._id === _id) return
-      setUser(null)
+      if (visibleUser && visibleUser._id === _id) return
+      setVisibleUser(null)
       if (_id) {
         readUser(_id as string)
           .then(res => {
             dispatch(toggleLoading(false))
-            act(() => setUser(res.data))
+            act(() => setVisibleUser(res.data))
           })
           .catch(err => {
             if (process.env.NODE_ENV !== Env.Test) console.error(err)
@@ -38,13 +38,13 @@ const ProfilePage = () => {
       }
     }
     const unsubscribe = history.listen(location => checkQueryParam(location))
-    if (!user) checkQueryParam(history.location)
+    if (!visibleUser) checkQueryParam(history.location)
     return () => unsubscribe()
-  }, [dispatch, history, user])
+  }, [dispatch, history, visibleUser])
 
-  if (user) {
-    src = `https://www.countryflags.io/${user.country.toLowerCase()}/shiny/${COUNTRY_FLAG_SIZE}.png`
-    countryLabel = COUNTRIES.find(item => item.value === user.country).label
+  if (visibleUser) {
+    src = `https://www.countryflags.io/${visibleUser.country.toLowerCase()}/shiny/${COUNTRY_FLAG_SIZE}.png`
+    countryLabel = COUNTRIES.find(item => item.value === visibleUser.country).label
   }
 
   return (
@@ -53,16 +53,33 @@ const ProfilePage = () => {
         as="h3"
         attached="top"
         icon={<Icon name="user" color="blue" />}
-        content={user ? user.username : ' '}
+        content={
+          visibleUser ? (
+            <>
+              {visibleUser.username}
+              {visibleUser._id === authUser._id && visibleUser.active && (
+                <span style={{ marginLeft: '5px' }}>
+                  <Icon name="check circle" color="green" />
+                </span>
+              )}
+            </>
+          ) : (
+            ' '
+          )
+        }
       />
       <Segment attached padded="very">
         <Grid divided stackable>
           <Grid.Row columns={2} verticalAlign="top">
             <Grid.Column>
-              <UserAvatar customUserId={user && user._id} sex={user && user.sex} size="L" />
+              <UserAvatar
+                customUserId={visibleUser && visibleUser._id}
+                sex={visibleUser && visibleUser.sex}
+                size="L"
+              />
             </Grid.Column>
             <Grid.Column>
-              {!user ? (
+              {!visibleUser ? (
                 <Placeholder>
                   <Placeholder.Header>
                     <Placeholder.Line />
@@ -71,8 +88,10 @@ const ProfilePage = () => {
                 </Placeholder>
               ) : (
                 <Header>
-                  <Header.Subheader>{user.email}</Header.Subheader>
-                  <Header.Subheader>{dict.get.userSinceInfo(user.timestamp)}</Header.Subheader>
+                  <Header.Subheader>{visibleUser.email}</Header.Subheader>
+                  <Header.Subheader>
+                    {dict.get.userSinceInfo(visibleUser.timestamp)}
+                  </Header.Subheader>
                 </Header>
               )}
               {!src ? (
@@ -103,4 +122,6 @@ const ProfilePage = () => {
   )
 }
 
-export default connect()(ProfilePage)
+export default connect((store: TStore) => ({
+  authUser: store.remoteData.user,
+}))(ProfilePage)
