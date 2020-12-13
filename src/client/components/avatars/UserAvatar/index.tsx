@@ -4,9 +4,6 @@ import { Sex } from 'shared/utils/index'
 import { BucketImgLoader } from 'client/components/index'
 import { getUserAvatarUrl } from 'client/helpers/index'
 
-import avatarMale from 'src/assets/avatar-male.png'
-import avatarFemale from 'src/assets/avatar-female.png'
-
 type TProps = {
   customUserId?: string
   sex: Sex
@@ -14,13 +11,19 @@ type TProps = {
   onClick?: () => void
 }
 
-const UserAvatar = ({ customUserId, sex, size, onClick }: TProps) => (
-  <BucketImgLoader
-    size={size}
-    src={getUserAvatarUrl(customUserId)}
-    defaultImg={sex === Sex.Female ? avatarFemale : avatarMale}
-    onClick={onClick}
-  />
-)
+const UserAvatar = ({ customUserId, sex, size, onClick }: TProps) => {
+  //
+  const avatarMale = require('src/assets/avatar-male.png')
+  const avatarFemale = require('src/assets/avatar-female.png')
+
+  return (
+    <BucketImgLoader
+      size={size}
+      src={getUserAvatarUrl(customUserId)}
+      defaultImg={sex === Sex.Female ? avatarFemale : avatarMale}
+      onClick={onClick}
+    />
+  )
+}
 
 export default UserAvatar
