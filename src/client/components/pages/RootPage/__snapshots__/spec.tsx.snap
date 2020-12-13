@@ -158,6 +158,21 @@ exports[`RootPage component should shallow render 3`] = `
     <Container
       text={true}
     >
+      <Component
+        user={
+          Object {
+            "_id": "123412341234123412341234",
+            "active": true,
+            "country": "PL",
+            "dateOfBirth": "1984-09-24",
+            "email": "nogakamil@gmail.com",
+            "password": "thisismysuperstrongpassword",
+            "sex": "M",
+            "timestamp": 1566462725620,
+            "username": "Karmello",
+          }
+        }
+      />
       <Connect(HomePage) />
     </Container>
   </div>
