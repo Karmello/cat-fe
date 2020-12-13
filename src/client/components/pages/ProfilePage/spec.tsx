@@ -1,6 +1,7 @@
 import React from 'react'
 import { mount } from 'enzyme'
 
+import { dbUserMock } from 'mocks/index'
 import ProfilePage from './index'
 
 const listen = jest.fn()
@@ -31,7 +32,7 @@ describe('ProfilePage component', () => {
       cb({ search: '?_id=1234' })
       return () => null
     })
-    const wrapper = mount(<ProfilePage.WrappedComponent />)
+    const wrapper = mount(<ProfilePage.WrappedComponent authUser={dbUserMock} />)
     expect(wrapper).toMatchSnapshot()
     done()
   })
@@ -41,7 +42,7 @@ describe('ProfilePage component', () => {
       cb({ search: '?x=100' })
       return () => null
     })
-    const wrapper = mount(<ProfilePage.WrappedComponent />)
+    const wrapper = mount(<ProfilePage.WrappedComponent authUser={dbUserMock} />)
     expect(wrapper).toMatchSnapshot()
     done()
   })

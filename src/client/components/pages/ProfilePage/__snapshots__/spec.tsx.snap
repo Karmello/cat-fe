@@ -1,7 +1,21 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`ProfilePage component should match snapshot 1`] = `
-<ProfilePage>
+<ProfilePage
+  authUser={
+    Object {
+      "_id": "123412341234123412341234",
+      "active": true,
+      "country": "PL",
+      "dateOfBirth": "1984-09-24",
+      "email": "nogakamil@gmail.com",
+      "password": "thisismysuperstrongpassword",
+      "sex": "M",
+      "timestamp": 1566462725620,
+      "username": "Karmello",
+    }
+  }
+>
   <Header
     as="h3"
     attached="top"
@@ -168,7 +182,21 @@ exports[`ProfilePage component should match snapshot 1`] = `
 `;
 
 exports[`ProfilePage component should match snapshot 2`] = `
-<ProfilePage>
+<ProfilePage
+  authUser={
+    Object {
+      "_id": "123412341234123412341234",
+      "active": true,
+      "country": "PL",
+      "dateOfBirth": "1984-09-24",
+      "email": "nogakamil@gmail.com",
+      "password": "thisismysuperstrongpassword",
+      "sex": "M",
+      "timestamp": 1566462725620,
+      "username": "Karmello",
+    }
+  }
+>
   <Header
     as="h3"
     attached="top"
