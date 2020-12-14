@@ -1,6 +1,7 @@
 import React from 'react'
-import { Segment, Container, Grid, Header } from 'semantic-ui-react'
+import { Segment, Container, Grid, Header, Divider } from 'semantic-ui-react'
 
+import { APP_EMAIL } from 'utils/index'
 import dict from 'client/components/dictionary'
 
 const AppFooter = () => (
@@ -12,6 +13,7 @@ const AppFooter = () => (
             <Header inverted dividing>
               <Header.Subheader content={dict.contact} />
             </Header>
+            <a href={'mailto:' + APP_EMAIL}>{APP_EMAIL}</a>
           </div>
         </Grid.Column>
         <Grid.Column width={4}>

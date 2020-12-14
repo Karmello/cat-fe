@@ -102,8 +102,8 @@ const HomePage = ({ user, stats }) => {
         info
         size="tiny"
         icon="info circle"
-        header={dict.whatsTheIdeaBehindCreatingIt}
-        content="..."
+        header={dict.aboutAppTitle}
+        content={dict.aboutAppDescription}
       />
     </>
   )
