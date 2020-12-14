@@ -88,7 +88,9 @@ const ProfilePage = ({ authUser }) => {
                 </Placeholder>
               ) : (
                 <Header>
-                  <Header.Subheader>{visibleUser.email}</Header.Subheader>
+                  <Header.Subheader>
+                    <a href={'mailto:' + visibleUser.email}>{visibleUser.email}</a>
+                  </Header.Subheader>
                   <Header.Subheader>
                     {dict.get.userSinceInfo(visibleUser.timestamp)}
                   </Header.Subheader>

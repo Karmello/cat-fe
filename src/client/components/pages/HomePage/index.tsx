@@ -79,10 +79,12 @@ const HomePage = ({ user, stats }) => {
         </Step>
       </Step.Group>
       <Divider hidden section />
-      <Statistic.Group size="tiny" widths="3">
+      <Statistic.Group size="tiny" widths="5" color="yellow">
         <Statistic>
-          <Statistic.Value>{formatNumber(stats.count.users)}</Statistic.Value>
-          <Statistic.Label>{dict[stats.count.users === 1 ? 'user' : 'users']}</Statistic.Label>
+          <Statistic.Value>{formatNumber(stats.count.answers)}</Statistic.Value>
+          <Statistic.Label>
+            {dict[stats.count.answers === 1 ? 'answer' : 'answers']}
+          </Statistic.Label>
         </Statistic>
         <Statistic>
           <Statistic.Value>{formatNumber(stats.count.questions)}</Statistic.Value>
@@ -91,9 +93,17 @@ const HomePage = ({ user, stats }) => {
           </Statistic.Label>
         </Statistic>
         <Statistic>
-          <Statistic.Value>{formatNumber(stats.count.answers)}</Statistic.Value>
+          <Statistic.Value>{formatNumber(stats.count.users)}</Statistic.Value>
+          <Statistic.Label>{dict[stats.count.users === 1 ? 'user' : 'users']}</Statistic.Label>
+        </Statistic>
+        <Statistic>
+          <Statistic.Value>{formatNumber(stats.count.males)}</Statistic.Value>
+          <Statistic.Label>{dict[stats.count.males === 1 ? 'male' : 'males']}</Statistic.Label>
+        </Statistic>
+        <Statistic>
+          <Statistic.Value>{formatNumber(stats.count.females)}</Statistic.Value>
           <Statistic.Label>
-            {dict[stats.count.answers === 1 ? 'answer' : 'answers']}
+            {dict[stats.count.females === 1 ? 'female' : 'females']}
           </Statistic.Label>
         </Statistic>
       </Statistic.Group>
