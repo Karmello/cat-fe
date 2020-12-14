@@ -297,11 +297,12 @@ exports[`HomePage component should mount when no user provider 1`] = `
     />
   </Divider>
   <StatisticGroup
+    color="yellow"
     size="tiny"
-    widths="3"
+    widths="5"
   >
     <div
-      className="ui tiny three statistics"
+      className="ui yellow tiny five statistics"
     >
       <Statistic>
         <div
@@ -318,7 +319,7 @@ exports[`HomePage component should mount when no user provider 1`] = `
             <div
               className="label"
             >
-              User
+              Answer
             </div>
           </StatisticLabel>
         </div>
@@ -358,7 +359,47 @@ exports[`HomePage component should mount when no user provider 1`] = `
             <div
               className="label"
             >
-              Answer
+              User
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              NaN
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              Males
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              NaN
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              Females
             </div>
           </StatisticLabel>
         </div>
@@ -374,8 +415,8 @@ exports[`HomePage component should mount when no user provider 1`] = `
     />
   </Divider>
   <Message
-    content="..."
-    header="What's the idea behind creating it ?"
+    content="There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever."
+    header="What's the idea behind creating the app ?"
     icon="info circle"
     info={true}
     size="tiny"
@@ -398,16 +439,16 @@ exports[`HomePage component should mount when no user provider 1`] = `
           className="content"
         >
           <MessageHeader
-            content="What's the idea behind creating it ?"
+            content="What's the idea behind creating the app ?"
           >
             <div
               className="header"
             >
-              What's the idea behind creating it ?
+              What's the idea behind creating the app ?
             </div>
           </MessageHeader>
           <p>
-            ...
+            There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever.
           </p>
         </div>
       </MessageContent>
@@ -680,11 +721,12 @@ exports[`HomePage component should mount when user provider 1`] = `
     />
   </Divider>
   <StatisticGroup
+    color="yellow"
     size="tiny"
-    widths="3"
+    widths="5"
   >
     <div
-      className="ui tiny three statistics"
+      className="ui yellow tiny five statistics"
     >
       <Statistic>
         <div
@@ -694,14 +736,14 @@ exports[`HomePage component should mount when user provider 1`] = `
             <div
               className="value"
             >
-              30
+              150
             </div>
           </StatisticValue>
           <StatisticLabel>
             <div
               className="label"
             >
-              Users
+              Answers
             </div>
           </StatisticLabel>
         </div>
@@ -734,14 +776,54 @@ exports[`HomePage component should mount when user provider 1`] = `
             <div
               className="value"
             >
-              150
+              30
             </div>
           </StatisticValue>
           <StatisticLabel>
             <div
               className="label"
             >
-              Answers
+              Users
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              NaN
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              Males
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              NaN
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              Females
             </div>
           </StatisticLabel>
         </div>
@@ -757,8 +839,8 @@ exports[`HomePage component should mount when user provider 1`] = `
     />
   </Divider>
   <Message
-    content="..."
-    header="What's the idea behind creating it ?"
+    content="There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever."
+    header="What's the idea behind creating the app ?"
     icon="info circle"
     info={true}
     size="tiny"
@@ -781,16 +863,16 @@ exports[`HomePage component should mount when user provider 1`] = `
           className="content"
         >
           <MessageHeader
-            content="What's the idea behind creating it ?"
+            content="What's the idea behind creating the app ?"
           >
             <div
               className="header"
             >
-              What's the idea behind creating it ?
+              What's the idea behind creating the app ?
             </div>
           </MessageHeader>
           <p>
-            ...
+            There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever.
           </p>
         </div>
       </MessageContent>

@@ -31,6 +31,11 @@ exports[`AppFooter component should shallow render 1`] = `
               content="Contact"
             />
           </Header>
+          <a
+            href="mailto:app.ask.the.world@gmail.com"
+          >
+            app.ask.the.world@gmail.com
+          </a>
         </div>
       </GridColumn>
       <GridColumn
