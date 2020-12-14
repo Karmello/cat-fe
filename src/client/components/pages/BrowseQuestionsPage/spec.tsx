@@ -37,6 +37,8 @@ describe('BrowseQuestionsPage component', () => {
           users: 5,
           questions: 30,
           answers: 100,
+          females: 3,
+          males: 2,
         },
       },
     },

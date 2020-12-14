@@ -103,6 +103,8 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
       "stats": Object {
         "count": Object {
           "answers": 100,
+          "females": 3,
+          "males": 2,
           "questions": 30,
           "users": 5,
         },
@@ -295,6 +297,8 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
         "stats": Object {
           "count": Object {
             "answers": 100,
+            "females": 3,
+            "males": 2,
             "questions": 30,
             "users": 5,
           },
@@ -421,6 +425,8 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
           "stats": Object {
             "count": Object {
               "answers": 100,
+              "females": 3,
+              "males": 2,
               "questions": 30,
               "users": 5,
             },
@@ -2356,6 +2362,8 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
           "stats": Object {
             "count": Object {
               "answers": 100,
+              "females": 3,
+              "males": 2,
               "questions": 30,
               "users": 5,
             },
@@ -2830,6 +2838,8 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
         "stats": Object {
           "count": Object {
             "answers": 100,
+            "females": 3,
+            "males": 2,
             "questions": 30,
             "users": 5,
           },
@@ -3070,6 +3080,8 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
           "stats": Object {
             "count": Object {
               "answers": 100,
+              "females": 3,
+              "males": 2,
               "questions": 30,
               "users": 5,
             },
