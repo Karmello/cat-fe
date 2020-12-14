@@ -6,6 +6,8 @@ exports[`HomePage component should mount when no user provider 1`] = `
     Object {
       "count": Object {
         "answers": 1,
+        "females": 1,
+        "males": 0,
         "questions": 1,
         "users": 1,
       },
@@ -372,7 +374,7 @@ exports[`HomePage component should mount when no user provider 1`] = `
             <div
               className="value"
             >
-              NaN
+              0
             </div>
           </StatisticValue>
           <StatisticLabel>
@@ -392,14 +394,14 @@ exports[`HomePage component should mount when no user provider 1`] = `
             <div
               className="value"
             >
-              NaN
+              1
             </div>
           </StatisticValue>
           <StatisticLabel>
             <div
               className="label"
             >
-              Females
+              Female
             </div>
           </StatisticLabel>
         </div>
@@ -415,9 +417,23 @@ exports[`HomePage component should mount when no user provider 1`] = `
     />
   </Divider>
   <Message
-    content="There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever."
-    header="What's the idea behind creating the app ?"
-    icon="info circle"
+    content="There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. You can use it to question all different sorts of problems from ..."
+    header={
+      <Header
+        as="h4"
+      >
+        <div
+          style={
+            Object {
+              "marginBottom": "15px",
+            }
+          }
+        >
+          What's the idea behind creating the app ?
+        </div>
+      </Header>
+    }
+    icon="idea"
     info={true}
     size="tiny"
   >
@@ -426,11 +442,11 @@ exports[`HomePage component should mount when no user provider 1`] = `
     >
       <Icon
         as="i"
-        name="info circle"
+        name="idea"
       >
         <i
           aria-hidden="true"
-          className="info circle icon"
+          className="idea icon"
           onClick={[Function]}
         />
       </Icon>
@@ -438,17 +454,25 @@ exports[`HomePage component should mount when no user provider 1`] = `
         <div
           className="content"
         >
-          <MessageHeader
-            content="What's the idea behind creating the app ?"
+          <Header
+            as="h4"
           >
-            <div
-              className="header"
+            <h4
+              className="ui header"
             >
-              What's the idea behind creating the app ?
-            </div>
-          </MessageHeader>
+              <div
+                style={
+                  Object {
+                    "marginBottom": "15px",
+                  }
+                }
+              >
+                What's the idea behind creating the app ?
+              </div>
+            </h4>
+          </Header>
           <p>
-            There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever.
+            There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. You can use it to question all different sorts of problems from ...
           </p>
         </div>
       </MessageContent>
@@ -463,6 +487,8 @@ exports[`HomePage component should mount when user provider 1`] = `
     Object {
       "count": Object {
         "answers": 150,
+        "females": 15,
+        "males": 15,
         "questions": 90,
         "users": 30,
       },
@@ -796,7 +822,7 @@ exports[`HomePage component should mount when user provider 1`] = `
             <div
               className="value"
             >
-              NaN
+              15
             </div>
           </StatisticValue>
           <StatisticLabel>
@@ -816,7 +842,7 @@ exports[`HomePage component should mount when user provider 1`] = `
             <div
               className="value"
             >
-              NaN
+              15
             </div>
           </StatisticValue>
           <StatisticLabel>
@@ -839,9 +865,23 @@ exports[`HomePage component should mount when user provider 1`] = `
     />
   </Divider>
   <Message
-    content="There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever."
-    header="What's the idea behind creating the app ?"
-    icon="info circle"
+    content="There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. You can use it to question all different sorts of problems from ..."
+    header={
+      <Header
+        as="h4"
+      >
+        <div
+          style={
+            Object {
+              "marginBottom": "15px",
+            }
+          }
+        >
+          What's the idea behind creating the app ?
+        </div>
+      </Header>
+    }
+    icon="idea"
     info={true}
     size="tiny"
   >
@@ -850,11 +890,11 @@ exports[`HomePage component should mount when user provider 1`] = `
     >
       <Icon
         as="i"
-        name="info circle"
+        name="idea"
       >
         <i
           aria-hidden="true"
-          className="info circle icon"
+          className="idea icon"
           onClick={[Function]}
         />
       </Icon>
@@ -862,17 +902,25 @@ exports[`HomePage component should mount when user provider 1`] = `
         <div
           className="content"
         >
-          <MessageHeader
-            content="What's the idea behind creating the app ?"
+          <Header
+            as="h4"
           >
-            <div
-              className="header"
+            <h4
+              className="ui header"
             >
-              What's the idea behind creating the app ?
-            </div>
-          </MessageHeader>
+              <div
+                style={
+                  Object {
+                    "marginBottom": "15px",
+                  }
+                }
+              >
+                What's the idea behind creating the app ?
+              </div>
+            </h4>
+          </Header>
           <p>
-            There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever.
+            There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. You can use it to question all different sorts of problems from ...
           </p>
         </div>
       </MessageContent>

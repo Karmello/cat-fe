@@ -7,7 +7,7 @@ import { humanizeDateTime } from 'client/helpers'
 export default {
   aboutAppTitle: "What's the idea behind creating the app ?",
   aboutAppDescription:
-    "There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever.",
+    "There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. You can use it to question all different sorts of problems from ...",
   accountActivationInfo: 'Please confirm your email address in order to activate your account.',
   actionNotAllowedReasonOne:
     "Sorry, you're not allowed to do this. Please register or log in first.",

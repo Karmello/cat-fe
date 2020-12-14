@@ -111,8 +111,12 @@ const HomePage = ({ user, stats }) => {
       <Message
         info
         size="tiny"
-        icon="info circle"
-        header={dict.aboutAppTitle}
+        icon="idea"
+        header={
+          <Header as="h4">
+            <div style={{ marginBottom: '15px' }}>{dict.aboutAppTitle}</div>
+          </Header>
+        }
         content={dict.aboutAppDescription}
       />
     </>

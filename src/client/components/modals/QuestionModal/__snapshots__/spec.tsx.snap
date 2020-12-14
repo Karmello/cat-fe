@@ -104,6 +104,8 @@ exports[`QuestionModal component should render 1`] = `
       "stats": Object {
         "count": Object {
           "answers": 0,
+          "females": 0,
+          "males": 0,
           "questions": 0,
           "users": 0,
         },
@@ -15762,6 +15764,8 @@ exports[`QuestionModal component should render 2`] = `
       "stats": Object {
         "count": Object {
           "answers": 0,
+          "females": 0,
+          "males": 0,
           "questions": 0,
           "users": 0,
         },
@@ -21766,6 +21770,8 @@ exports[`QuestionModal component should render 3`] = `
       "stats": Object {
         "count": Object {
           "answers": 0,
+          "females": 0,
+          "males": 0,
           "questions": 0,
           "users": 0,
         },
@@ -42004,6 +42010,8 @@ exports[`QuestionModal component should render 4`] = `
       "stats": Object {
         "count": Object {
           "answers": 0,
+          "females": 0,
+          "males": 0,
           "questions": 0,
           "users": 0,
         },
