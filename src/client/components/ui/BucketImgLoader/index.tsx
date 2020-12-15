@@ -47,7 +47,16 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
             Imgs.set(src, url)
             loadImg(url)
           },
-          err => setBlobUrl(defaultImg || null)
+          err => {
+            fetch(defaultImg).then(res => {
+              res.arrayBuffer().then(buffer => {
+                const blob = new Blob([Buffer.from(buffer)], { type: 'image/png' })
+                const url = URL.createObjectURL(blob)
+                Imgs.set(src, url)
+                loadImg(url)
+              })
+            })
+          }
         )
       } else {
         setBlobUrl(Imgs.get(src))
