@@ -76,8 +76,7 @@ describe('RootPage component', () => {
     setTimeout(() => {
       expect(wrapper).toMatchSnapshot()
       expect(wrapper.text()).not.toEqual('')
-      expect(setInitialLoad).toHaveBeenCalledTimes(1)
-      expect(setInitialLoad).toHaveBeenCalledWith(false)
+      expect(setInitialLoad).toHaveBeenCalledTimes(0)
       done()
     })
   })

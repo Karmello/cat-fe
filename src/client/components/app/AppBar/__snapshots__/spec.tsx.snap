@@ -2,6 +2,7 @@
 
 exports[`AppBar component should match snapshot 1`] = `
 <AppBar
+  currentPageKey="HOME_PAGE"
   user={
     Object {
       "_id": "123412341234123412341234",

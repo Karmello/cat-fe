@@ -23,9 +23,7 @@ describe('responseError interceptor', () => {
   beforeEach(() => jest.clearAllMocks())
 
   it('should run properly and call certain methods', done => {
-    interceptor({
-      toJSON: () => ({ config: { url: 'http://localhost:3000/abc' } }),
-    } as AxiosError).catch(() => {
+    interceptor({ response: { status: 400 } } as AxiosError).catch(() => {
       expect(dispatch).toHaveBeenCalledTimes(3)
       expect(push).toHaveBeenCalledTimes(0)
       done()
@@ -33,11 +31,9 @@ describe('responseError interceptor', () => {
   })
 
   it('should run properly and call certain methods', done => {
-    interceptor({
-      toJSON: () => ({ config: { url: 'http://localhost:3000' + ApiUrlPath.AuthenticateUser } }),
-    } as AxiosError).catch(() => {
+    interceptor({ response: { status: 401 } } as AxiosError).catch(() => {
       expect(dispatch).toHaveBeenCalledTimes(3)
-      expect(push).toHaveBeenCalledTimes(0)
+      expect(push).toHaveBeenCalledTimes(1)
       done()
     })
   })

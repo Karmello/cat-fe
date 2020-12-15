@@ -31,7 +31,7 @@ describe('AppBar component', () => {
   let wrapper
 
   beforeAll(() => {
-    wrapper = mount(<AppBar.WrappedComponent user={dbUserMock} />)
+    wrapper = mount(<AppBar.WrappedComponent currentPageKey={PageKey.HomePage} user={dbUserMock} />)
   })
 
   beforeEach(() => jest.clearAllMocks())

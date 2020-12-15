@@ -102,6 +102,8 @@ export default {
   welcomeToTheApp: 'Welcome to the Ask The World app',
   youCanAddUpToNumOfAnswers: `You can add up to ${MAX_NUM_OF_ANSWERS} answers.`,
   yourQuestion: 'Your question',
+  yourTokenExpired:
+    'Looks like your session expired. You will have to log in again. The app will reload now ...',
   get: {
     answerLabel: (i: number) => `${i + 1}`,
     answerNumber: (no: number): string => `Answer ${no}`,

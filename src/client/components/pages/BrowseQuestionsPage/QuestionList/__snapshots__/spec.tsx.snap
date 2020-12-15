@@ -146,7 +146,6 @@ exports[`QuestionList component should match snapshot 1`] = `
                   <UserAvatar
                     customUserId="123412341234123412341234"
                     onClick={[Function]}
-                    sex="M"
                     size="M"
                   >
                     <BucketImgLoader
@@ -275,7 +274,6 @@ exports[`QuestionList component should match snapshot 1`] = `
                   <UserAvatar
                     customUserId="123412341234123412341234"
                     onClick={[Function]}
-                    sex="M"
                     size="M"
                   >
                     <BucketImgLoader
@@ -479,7 +477,6 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                   <UserAvatar
                     customUserId="123412341234123412341234"
                     onClick={[Function]}
-                    sex="M"
                     size="M"
                   >
                     <BucketImgLoader

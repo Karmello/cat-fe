@@ -32,7 +32,6 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
                 <Grid.Column width={3} verticalAlign="middle">
                   <UserAvatar
                     customUserId={item.userId}
-                    sex={remoteData.user.sex}
                     size="M"
                     onClick={
                       Boolean(remoteData.user && remoteData.user.active) ? onAvatarClick : undefined

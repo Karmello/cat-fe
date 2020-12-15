@@ -47,6 +47,7 @@ const RootPage = ({
         setTimeout(() => {
           navigateTo(getPageByKey(PageKey.AuthPage))
           dispatch(toggleLoading(false))
+          setInitialLoad(false)
         }, REQUEST_DELAY * 2)
       } else {
         if (!userData) {
@@ -65,12 +66,14 @@ const RootPage = ({
               setTimeout(() => {
                 navigateTo(_page)
                 dispatch(toggleLoading(false))
+                setInitialLoad(false)
               }, REQUEST_DELAY * 2)
             })
             .catch(() => {
               removeLocalItem(X_AUTH_TOKEN)
               setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify(browseQuestionFormInitialValues))
               window.location.assign(getPageByKey(PageKey.RootPage).path)
+              setInitialLoad(false)
             })
         }
       }
@@ -85,8 +88,6 @@ const RootPage = ({
 
   const page = getPageByKey(currentPageKey)
   if (initialLoad && page.disableInitialLoadEnter) return null
-
-  setInitialLoad(false)
 
   return (
     <>

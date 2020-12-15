@@ -93,7 +93,21 @@ exports[`RootPage component should mount 5`] = `
   authToken="1234"
   currentPageKey="ROOT_PAGE"
   initialLoad={true}
-  setInitialLoad={[MockFunction]}
+  setInitialLoad={
+    [MockFunction] {
+      "calls": Array [
+        Array [
+          false,
+        ],
+      ],
+      "results": Array [
+        Object {
+          "type": "return",
+          "value": undefined,
+        },
+      ],
+    }
+  }
   userData={null}
 />
 `;
@@ -103,7 +117,21 @@ exports[`RootPage component should mount 6`] = `
   authToken="1234"
   currentPageKey="ROOT_PAGE"
   initialLoad={true}
-  setInitialLoad={[MockFunction]}
+  setInitialLoad={
+    [MockFunction] {
+      "calls": Array [
+        Array [
+          false,
+        ],
+      ],
+      "results": Array [
+        Object {
+          "type": "return",
+          "value": undefined,
+        },
+      ],
+    }
+  }
   userData={null}
 />
 `;
@@ -113,7 +141,28 @@ exports[`RootPage component should mount 7`] = `
   authToken="1234"
   currentPageKey="ROOT_PAGE"
   initialLoad={true}
-  setInitialLoad={[MockFunction]}
+  setInitialLoad={
+    [MockFunction] {
+      "calls": Array [
+        Array [
+          false,
+        ],
+        Array [
+          false,
+        ],
+      ],
+      "results": Array [
+        Object {
+          "type": "return",
+          "value": undefined,
+        },
+        Object {
+          "type": "return",
+          "value": undefined,
+        },
+      ],
+    }
+  }
   userData={null}
 />
 `;
