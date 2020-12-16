@@ -41,7 +41,7 @@ export default ({
         <>
           {dict.browseQuestions}
           <span style={{ visibility: displayUsername ? 'visible' : 'hidden', marginLeft: '15px' }}>
-            <Label>
+            <Label size="large">
               {remoteData.profileUser && remoteData.profileUser.username}
               <Icon name="delete" onClick={onRemoveUsername} />
             </Label>
@@ -57,6 +57,7 @@ export default ({
       activePage={activePage}
       setActivePage={setActivePage}
       initialValues={browsePageConfig}
+      displayUsername={displayUsername}
     >
       {isSubmitting => {
         /* istanbul ignore next */

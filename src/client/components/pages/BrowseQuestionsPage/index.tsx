@@ -25,9 +25,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
   const browsePageConfig = JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG))
   const totalPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
 
-  const [activePage, setActivePage] = useState<number>(
-    (browsePageConfig && browsePageConfig.activePage) || 1
-  )
+  const [activePage, setActivePage] = useState<number>(1)
 
   const [paginationDisabled, setPaginationDisabled] = useState<boolean>(false)
   const [displayUsername, setDisplayUsername] = useState<boolean>(false)
@@ -45,6 +43,8 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
   const onRemoveUsername = () => {
     push(getPageByKey(PageKey.BrowseQuestionsPage).path)
     setDisplayUsername(false)
+    setActivePage(1)
+    document.getElementById('hiddenSearchQuestionsButton').click()
   }
 
   useEffect(() => {
@@ -53,9 +53,15 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
       if (_id) {
         if (remoteData.profileUser && remoteData.profileUser._id === _id) {
           setDisplayUsername(true)
+          setActivePage(1)
+          document.getElementById('hiddenSearchQuestionsButton').click()
         } else {
           replace(pagePath)
         }
+      } else {
+        setDisplayUsername(false)
+        setActivePage(1)
+        document.getElementById('hiddenSearchQuestionsButton').click()
       }
     }
   }, [replace, pathname, search, remoteData.profileUser, pagePath])

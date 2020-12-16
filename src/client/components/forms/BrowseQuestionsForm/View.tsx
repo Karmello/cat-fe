@@ -15,7 +15,14 @@ import {
   getOnSubmitClickHandler,
 } from './handlers'
 
-export default ({ onSubmit, remoteData, setActivePage, initialValues, children }) => (
+export default ({
+  onSubmit,
+  remoteData,
+  setActivePage,
+  initialValues,
+  displayUsername,
+  children,
+}) => (
   <Formik
     initialValues={initialValues}
     onSubmit={onSubmit}
@@ -34,23 +41,24 @@ export default ({ onSubmit, remoteData, setActivePage, initialValues, children }
           <Form onSubmit={handleSubmit}>
             <Form.Group inline>
               <label>{dict.show}</label>
-              {[dict.all, dict.createdByYou, dict.answeredByYou].map((label, i) => {
-                const filterValues = getValues([
-                  Filter.All,
-                  Filter.CreatedByYou,
-                  Filter.EditedByYou,
-                ])
+              {(displayUsername ? [dict.created, dict.answered] : [dict.all]).map((label, i) => {
+                const filterValues = getValues(
+                  displayUsername ? [Filter.Created, Filter.Answered] : [Filter.All]
+                )
                 return (
                   <Form.Radio
                     key={i}
                     name="filter"
                     label={label}
                     value={filterValues[Number(i)]}
-                    checked={values.filter === filterValues[Number(i)]}
+                    checked={displayUsername ? values.filter === filterValues[Number(i)] : true}
                     onChange={getOnFilterChangeHandler(setFieldValue, setActivePage)}
                     disabled={
                       /* istanbul ignore next */
-                      !remoteData.user || !remoteData.user.active || isSubmitting
+                      !remoteData.user ||
+                      !remoteData.user.active ||
+                      !displayUsername ||
+                      isSubmitting
                     }
                   />
                 )

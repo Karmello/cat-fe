@@ -12,13 +12,14 @@ import View from './View'
 export const getRequestParams = (
   pageNo: number,
   values: TBrowseQuestionsFormValues,
-  userId: string
+  userId: string,
+  displayUsername: boolean
 ): IRequestQuery => ({
-  userId: userId && values.filter === Filter.CreatedByYou ? userId : undefined,
+  userId: displayUsername ? userId : undefined,
   skip: (Number(pageNo) - 1) * READ_QUESTIONS_MAX,
   limit: READ_QUESTIONS_MAX,
   [values.sortBy]: -1,
-  selfAnswered: Number(values.filter === Filter.EditedByYou),
+  selfAnswered: displayUsername ? Number(values.filter === Filter.Answered) : 0,
   keywords: get(values, 'keywords'),
   keywordsMode: values.keywords ? values.keywordsMode : undefined,
 })
@@ -28,12 +29,18 @@ const BrowseQuestionsForm = ({
   activePage,
   setActivePage,
   initialValues,
+  displayUsername,
   children,
 }) => {
   //
   const onSubmit = (values: TBrowseQuestionsFormValues) => {
     setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify({ ...values, activePage }))
-    const params = getRequestParams(activePage, values, get(remoteData, 'user._id'))
+    const params = getRequestParams(
+      activePage,
+      values,
+      get(remoteData, 'profileUser._id'),
+      displayUsername
+    )
     return readQuestionsRequest(params)
       .then(res =>
         res.data.count > 0
@@ -51,6 +58,7 @@ const BrowseQuestionsForm = ({
       remoteData={remoteData}
       setActivePage={setActivePage}
       initialValues={initialValues}
+      displayUsername={displayUsername}
     >
       {isSubmitting => children(isSubmitting)}
     </View>
