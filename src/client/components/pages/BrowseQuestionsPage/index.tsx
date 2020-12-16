@@ -43,8 +43,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
   const onRemoveUsername = () => {
     push(getPageByKey(PageKey.BrowseQuestionsPage).path)
     setDisplayUsername(false)
-    setActivePage(1)
-    document.getElementById('hiddenSearchQuestionsButton').click()
+    onPageNoChange(1)
   }
 
   useEffect(() => {
@@ -53,15 +52,13 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
       if (_id) {
         if (remoteData.profileUser && remoteData.profileUser._id === _id) {
           setDisplayUsername(true)
-          setActivePage(1)
-          document.getElementById('hiddenSearchQuestionsButton').click()
+          onPageNoChange(1)
         } else {
           replace(pagePath)
         }
       } else {
         setDisplayUsername(false)
-        setActivePage(1)
-        document.getElementById('hiddenSearchQuestionsButton').click()
+        onPageNoChange(1)
       }
     }
   }, [replace, pathname, search, remoteData.profileUser, pagePath])
