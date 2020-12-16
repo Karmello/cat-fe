@@ -14,6 +14,7 @@ export default {
   actionNotAllowedReasonTwo:
     "Sorry, you're not allowed to do this. Please activate your account first.",
   actions: 'Actions',
+  activity: 'Activity',
   addChar: '+',
   all: 'All',
   answer: 'Answer',
@@ -62,6 +63,7 @@ export default {
   mustInclude: 'Must include',
   myAccount: 'My account',
   newPassword: 'New password',
+  noSuchUserFound: 'No such user found.',
   or: 'or',
   password: 'Password',
   payment: 'Payment',

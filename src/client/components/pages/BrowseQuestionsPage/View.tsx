@@ -1,0 +1,134 @@
+import React from 'react'
+
+import {
+  Header,
+  Icon,
+  Divider,
+  Pagination,
+  Message,
+  Statistic,
+  Button,
+  Dropdown,
+  Label,
+} from 'semantic-ui-react'
+
+import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'utils/index'
+import { BrowseQuestionsForm } from 'client/components/index'
+import { formatNumber } from 'client/helpers/index'
+import dict from 'client/components/dictionary'
+
+import QuestionList from './QuestionList'
+
+export default ({
+  dispatch,
+  totalPages,
+  activePage,
+  setActivePage,
+  paginationDisabled,
+  setPaginationDisabled,
+  displayUsername,
+  remoteData,
+  onPageNoChange,
+  onScrollUpBtnClick,
+  onRemoveUsername,
+  browsePageConfig,
+}) => (
+  <>
+    <Header
+      as="h3"
+      icon={<Icon name="search" color="blue" />}
+      content={
+        <>
+          {dict.browseQuestions}
+          <span style={{ visibility: displayUsername ? 'visible' : 'hidden', marginLeft: '15px' }}>
+            <Label>
+              {remoteData.profileUser && remoteData.profileUser.username}
+              <Icon name="delete" onClick={onRemoveUsername} />
+            </Label>
+          </span>
+        </>
+      }
+    />
+    <Divider hidden />
+    <Message info size="tiny" content={dict.searchQuestionsInfo} />
+    <Divider hidden />
+    <BrowseQuestionsForm
+      remoteData={remoteData}
+      activePage={activePage}
+      setActivePage={setActivePage}
+      initialValues={browsePageConfig}
+    >
+      {isSubmitting => {
+        /* istanbul ignore next */
+        if (isSubmitting !== paginationDisabled) setPaginationDisabled(isSubmitting)
+      }}
+    </BrowseQuestionsForm>
+    <div id="questionListSection">
+      <Divider hidden />
+      <div style={{ height: '50px' }}>
+        <Statistic
+          horizontal
+          size="tiny"
+          label={
+            /* istanbul ignore next */
+            remoteData.questions.count === 1 ? dict.itemFound : dict.itemsFound
+          }
+          value={formatNumber(remoteData.questions.count)}
+        />
+      </div>
+      {totalPages > 1 && (
+        <>
+          <Pagination
+            disabled={paginationDisabled}
+            siblingRange={0}
+            boundaryRange={0}
+            ellipsisItem={null}
+            activePage={activePage}
+            totalPages={totalPages}
+            onPageChange={
+              /* istanbul ignore next */
+              (e, data) => onPageNoChange(data.activePage)
+            }
+            firstItem={{ content: <Icon name="angle double left" />, icon: true }}
+            lastItem={{ content: <Icon name="angle double right" />, icon: true }}
+            prevItem={{ content: <Icon name="angle left" />, icon: true }}
+            nextItem={{ content: <Icon name="angle right" />, icon: true }}
+            pageItem={
+              <Dropdown
+                text={dict.get.pageNo(activePage)}
+                style={{
+                  border: 'none',
+                  borderRight: '1px solid lightgray',
+                  borderRadius: 0,
+                }}
+                icon={null}
+                search
+                selection
+                compact
+                placeholder={dict.select}
+                options={Array.from({ length: totalPages }).map((value, index) => ({
+                  key: index + 1,
+                  value: index + 1,
+                  text: index + 1,
+                }))}
+                onChange={
+                  /* istanbul ignore next */
+                  (e, data) => onPageNoChange(data.value)
+                }
+              />
+            }
+          />
+          <Divider hidden />
+        </>
+      )}
+      <Divider hidden />
+      <QuestionList dispatch={dispatch} remoteData={remoteData} />
+      {remoteData.questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
+        <>
+          <Divider hidden />
+          <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
+        </>
+      )}
+    </div>
+  </>
+)

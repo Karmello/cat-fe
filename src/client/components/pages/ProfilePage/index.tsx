@@ -1,122 +1,74 @@
 import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { useHistory } from 'react-router-dom'
+import { useHistory, useLocation } from 'react-router-dom'
 import qs from 'qs'
-import { Header, Segment, Icon, Grid, Placeholder } from 'semantic-ui-react'
 import { act } from 'react-dom/test-utils'
 
-import { IUser, COUNTRIES, Env } from 'shared/utils/index'
-import { COUNTRY_FLAG_SIZE, TStore } from 'utils/index'
+import { IUser, COUNTRIES } from 'shared/utils/index'
+import { REQUEST_DELAY, COUNTRY_FLAG_SIZE, TStore, PageKey } from 'utils/index'
 import { readUser } from 'client/http/index'
 import { toggleLoading } from 'client/store/actions'
-import { UserAvatar } from 'client/components/index'
-import dict from 'client/components/dictionary'
+import { getPageByKey } from 'client/helpers/index'
+
+import View from './View'
 
 const ProfilePage = ({ authUser }) => {
   //
   const dispatch = useDispatch()
   const history = useHistory()
+  const { pathname, search } = useLocation()
   const [visibleUser, setVisibleUser] = useState<IUser>(null)
+  const [displayNoUser, setDisplayNoUser] = useState<boolean>(false)
 
+  const pagePath = getPageByKey(PageKey.ProfilePage).path
   let src
   let countryLabel
 
+  const displayNoUserScreen = () => setTimeout(() => setDisplayNoUser(true), REQUEST_DELAY)
+
   useEffect(() => {
-    const checkQueryParam = location => {
-      const { _id } = qs.parse(location.search.substring(1))
-      if (visibleUser && visibleUser._id === _id) return
-      setVisibleUser(null)
-      if (_id) {
-        readUser(_id as string)
-          .then(res => {
-            dispatch(toggleLoading(false))
-            act(() => setVisibleUser(res.data))
-          })
-          .catch(err => {
-            if (process.env.NODE_ENV !== Env.Test) console.error(err)
-          })
+    if (pathname === pagePath) {
+      const { _id } = qs.parse(search.substring(1))
+      if (!_id) {
+        displayNoUserScreen()
+        return
       }
+      const checkQueryParam = () => {
+        if (visibleUser && visibleUser._id === _id) return
+        setVisibleUser(null)
+        if (_id) {
+          readUser(_id as string)
+            .then(res => {
+              dispatch(toggleLoading(false))
+              act(() => setVisibleUser(res.data))
+            })
+            .catch(displayNoUserScreen)
+        }
+      }
+      const unsubscribe = history.listen(location => checkQueryParam())
+      if (!visibleUser) checkQueryParam()
+      return () => unsubscribe()
     }
-    const unsubscribe = history.listen(location => checkQueryParam(location))
-    if (!visibleUser) checkQueryParam(history.location)
-    return () => unsubscribe()
-  }, [dispatch, history, visibleUser])
+  }, [dispatch, history, visibleUser, search, pathname, pagePath])
 
   if (visibleUser) {
     src = `https://www.countryflags.io/${visibleUser.country.toLowerCase()}/shiny/${COUNTRY_FLAG_SIZE}.png`
     countryLabel = COUNTRIES.find(item => item.value === visibleUser.country).label
   }
 
+  const onActivityClick = () => {
+    history.push(getPageByKey(PageKey.BrowseQuestionsPage).path + '?_id=' + visibleUser._id)
+  }
+
   return (
-    <>
-      <Header
-        as="h3"
-        attached="top"
-        icon={<Icon name="user" color="blue" />}
-        content={
-          visibleUser ? (
-            <>
-              {visibleUser.username}
-              {visibleUser._id === authUser._id && visibleUser.active && (
-                <span style={{ marginLeft: '5px' }}>
-                  <Icon name="check circle" color="green" />
-                </span>
-              )}
-            </>
-          ) : (
-            ' '
-          )
-        }
-      />
-      <Segment attached padded="very">
-        <Grid divided stackable>
-          <Grid.Row columns={2} verticalAlign="top">
-            <Grid.Column>
-              <UserAvatar customUserId={visibleUser && visibleUser._id} size="L" />
-            </Grid.Column>
-            <Grid.Column>
-              {!visibleUser ? (
-                <Placeholder>
-                  <Placeholder.Header>
-                    <Placeholder.Line />
-                    <Placeholder.Line />
-                  </Placeholder.Header>
-                </Placeholder>
-              ) : (
-                <Header>
-                  <Header.Subheader>
-                    <a href={'mailto:' + visibleUser.email}>{visibleUser.email}</a>
-                  </Header.Subheader>
-                  <Header.Subheader>
-                    {dict.get.userSinceInfo(visibleUser.timestamp)}
-                  </Header.Subheader>
-                </Header>
-              )}
-              {!src ? (
-                <Placeholder
-                  style={{
-                    position: 'relative',
-                    top: '-6px',
-                    width: COUNTRY_FLAG_SIZE,
-                    height: COUNTRY_FLAG_SIZE - 14,
-                  }}
-                >
-                  <Placeholder.Image />
-                </Placeholder>
-              ) : (
-                <img
-                  src={src}
-                  title={countryLabel}
-                  alt={countryLabel}
-                  width={COUNTRY_FLAG_SIZE}
-                  height={COUNTRY_FLAG_SIZE}
-                />
-              )}
-            </Grid.Column>
-          </Grid.Row>
-        </Grid>
-      </Segment>
-    </>
+    <View
+      visibleUser={visibleUser}
+      authUser={authUser}
+      displayNoUser={displayNoUser}
+      src={src}
+      countryLabel={countryLabel}
+      onActivityClick={onActivityClick}
+    />
   )
 }
 
