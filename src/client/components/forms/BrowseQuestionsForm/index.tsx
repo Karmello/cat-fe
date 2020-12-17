@@ -25,6 +25,8 @@ export const getRequestParams = (
     userId = get(remoteData, 'user._id')
   } else if (values.filter === Filter.Answered) {
     selfAnswered = 1
+  } else if (values.filter === Filter.NotAnswered) {
+    selfAnswered = -1
   }
 
   return {

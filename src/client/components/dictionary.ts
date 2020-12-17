@@ -63,6 +63,7 @@ export default {
   myAccount: 'My account',
   newPassword: 'New password',
   noSuchUserFound: 'No such user found.',
+  notAnswered: 'Not answered yet',
   or: 'or',
   password: 'Password',
   payment: 'Payment',
