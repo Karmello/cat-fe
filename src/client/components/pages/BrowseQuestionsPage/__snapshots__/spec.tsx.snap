@@ -2786,32 +2786,58 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                             <h4
                               className="ui header"
                             >
-                              <p
+                              <div
                                 style={
                                   Object {
-                                    "marginBottom": "8px",
+                                    "display": "flex",
                                   }
                                 }
                               >
-                                #
-                                1
-                                 | 
-                                What's your favourite drink ?
-                              </p>
-                              <HeaderSubheader>
                                 <div
-                                  className="sub header"
+                                  style={
+                                    Object {
+                                      "flex": 1,
+                                    }
+                                  }
                                 >
-                                  Created a year ago
+                                  <div
+                                    style={
+                                      Object {
+                                        "fontStyle": "italic",
+                                        "marginBottom": "8px",
+                                      }
+                                    }
+                                  >
+                                    What's your favourite drink ?
+                                  </div>
+                                  <HeaderSubheader>
+                                    <div
+                                      className="sub header"
+                                    >
+                                      Created a year ago
+                                    </div>
+                                  </HeaderSubheader>
+                                  <HeaderSubheader>
+                                    <div
+                                      className="sub header"
+                                    >
+                                      Answered 300 times
+                                    </div>
+                                  </HeaderSubheader>
                                 </div>
-                              </HeaderSubheader>
-                              <HeaderSubheader>
                                 <div
-                                  className="sub header"
+                                  style={
+                                    Object {
+                                      "marginLeft": "25px",
+                                      "textAlign": "right",
+                                      "textDecoration": "underline",
+                                    }
+                                  }
                                 >
-                                  Answered 300 times
+                                  #
+                                  1
                                 </div>
-                              </HeaderSubheader>
+                              </div>
                             </h4>
                           </Header>
                         </div>
@@ -2914,32 +2940,58 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                             <h4
                               className="ui header"
                             >
-                              <p
+                              <div
                                 style={
                                   Object {
-                                    "marginBottom": "8px",
+                                    "display": "flex",
                                   }
                                 }
                               >
-                                #
-                                2
-                                 | 
-                                What's your favourite drink ?
-                              </p>
-                              <HeaderSubheader>
                                 <div
-                                  className="sub header"
+                                  style={
+                                    Object {
+                                      "flex": 1,
+                                    }
+                                  }
                                 >
-                                  Created a year ago
+                                  <div
+                                    style={
+                                      Object {
+                                        "fontStyle": "italic",
+                                        "marginBottom": "8px",
+                                      }
+                                    }
+                                  >
+                                    What's your favourite drink ?
+                                  </div>
+                                  <HeaderSubheader>
+                                    <div
+                                      className="sub header"
+                                    >
+                                      Created a year ago
+                                    </div>
+                                  </HeaderSubheader>
+                                  <HeaderSubheader>
+                                    <div
+                                      className="sub header"
+                                    >
+                                      Answered 300 times
+                                    </div>
+                                  </HeaderSubheader>
                                 </div>
-                              </HeaderSubheader>
-                              <HeaderSubheader>
                                 <div
-                                  className="sub header"
+                                  style={
+                                    Object {
+                                      "marginLeft": "25px",
+                                      "textAlign": "right",
+                                      "textDecoration": "underline",
+                                    }
+                                  }
                                 >
-                                  Answered 300 times
+                                  #
+                                  2
                                 </div>
-                              </HeaderSubheader>
+                              </div>
                             </h4>
                           </Header>
                         </div>

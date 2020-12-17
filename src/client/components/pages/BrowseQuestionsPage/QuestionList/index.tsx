@@ -17,14 +17,15 @@ type TProps = {
 const QuestionList = ({ dispatch, remoteData }: TProps) => {
   //
   const { push } = useHistory()
-
   const getOnItemClick = (_id: string) => () => dispatch(setCurrentQuestionId(_id))
 
   return (
     <div style={{ width: '100%' }}>
       {remoteData.questions.data.map((item, i) => {
+        //
         const onAvatarClick = () =>
           push(`${getPageByKey(PageKey.ProfilePage).path}?_id=${item.userId}`)
+
         return (
           <div key={i}>
             <Grid stackable>
@@ -45,15 +46,28 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
                     onClick={getOnItemClick(item._id)}
                   >
                     <Header as="h4">
-                      <p style={{ marginBottom: '8px' }}>
-                        #{i + 1} | {item.text}
-                      </p>
-                      <Header.Subheader>
-                        {dict.get.creationDateInfo(item.timestamp)}
-                      </Header.Subheader>
-                      <Header.Subheader>
-                        {dict.get.answeredTimesInfo(item.answeredTimes)}
-                      </Header.Subheader>
+                      <div style={{ display: 'flex' }}>
+                        <div style={{ flex: 1 }}>
+                          <div style={{ fontStyle: 'italic', marginBottom: '8px' }}>
+                            {item.text}
+                          </div>
+                          <Header.Subheader>
+                            {dict.get.creationDateInfo(item.timestamp)}
+                          </Header.Subheader>
+                          <Header.Subheader>
+                            {dict.get.answeredTimesInfo(item.answeredTimes)}
+                          </Header.Subheader>
+                        </div>
+                        <div
+                          style={{
+                            textAlign: 'right',
+                            marginLeft: '25px',
+                            textDecoration: 'underline',
+                          }}
+                        >
+                          #{i + 1}
+                        </div>
+                      </div>
                     </Header>
                   </div>
                 </Grid.Column>

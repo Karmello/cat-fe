@@ -51,17 +51,6 @@ exports[`ColumnChart component should match snapshot 1`] = `
   }
   totalVotes={386}
 >
-  <Header
-    as="h4"
-    content="386 in total"
-    floated="left"
-  >
-    <h4
-      className="ui left floated header"
-    >
-      386 in total
-    </h4>
-  </Header>
   <VictoryChart
     containerComponent={
       <VictoryContainer
@@ -8116,6 +8105,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
       </div>
     </VictoryContainer>
   </VictoryChart>
+  <Header
+    as="h4"
+    content="386 in total"
+    floated="left"
+  >
+    <h4
+      className="ui left floated header"
+    >
+      386 in total
+    </h4>
+  </Header>
 </ColumnChart>
 `;
 
@@ -8146,17 +8146,6 @@ exports[`ColumnChart component should match snapshot 2`] = `
   }
   totalVotes={386}
 >
-  <Header
-    as="h4"
-    content="386 in total"
-    floated="left"
-  >
-    <h4
-      className="ui left floated header"
-    >
-      386 in total
-    </h4>
-  </Header>
   <VictoryChart
     containerComponent={
       <VictoryContainer
@@ -15597,5 +15586,16 @@ exports[`ColumnChart component should match snapshot 2`] = `
       </div>
     </VictoryContainer>
   </VictoryChart>
+  <Header
+    as="h4"
+    content="386 in total"
+    floated="left"
+  >
+    <h4
+      className="ui left floated header"
+    >
+      386 in total
+    </h4>
+  </Header>
 </ColumnChart>
 `;

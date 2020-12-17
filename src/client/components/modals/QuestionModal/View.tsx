@@ -1,6 +1,17 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Form, Button, Header, Modal, Checkbox, Dropdown, Grid } from 'semantic-ui-react'
+
+import {
+  Form,
+  Button,
+  Header,
+  Modal,
+  Checkbox,
+  Dropdown,
+  Grid,
+  Divider,
+  Segment,
+} from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { TAnswerQuestionFormValues, Direction } from 'utils/index'
@@ -75,103 +86,131 @@ const View = ({
             <Modal
               open={Boolean(currentQuestionId)}
               onClose={closeAppModal}
-              size={!didVote ? 'small' : 'large'}
+              size={didVote ? 'large' : undefined}
             >
               <Modal.Header>
                 <Grid>
-                  <Grid.Row columns={showQuickNavigation ? 2 : 1}>
-                    <Grid.Column verticalAlign="middle" width={showQuickNavigation ? 12 : 16}>
+                  <Grid.Row columns={2}>
+                    <Grid.Column verticalAlign="middle" width={12}>
                       <Header as="h3">
                         <div style={{ display: 'flex', alignItems: 'center' }}>
                           <div style={{ marginRight: '15px' }}>
                             <UserAvatar customUserId={inputData.userId} size="S" />
                           </div>
-                          {no ? `#${no} | ${text}` : text}
+                          <div style={{ fontStyle: 'italic' }}>{text}</div>
+                          {no && (
+                            <div
+                              style={{
+                                marginLeft: '25px',
+                                textDecoration: 'underline',
+                              }}
+                            >
+                              #{no}
+                            </div>
+                          )}
                         </div>
                       </Header>
                     </Grid.Column>
-                    {showQuickNavigation && (
-                      <Grid.Column verticalAlign="middle" width={4}>
-                        <Button.Group floated="right" size="tiny">
-                          <Button icon="left chevron" onClick={onNavPrevClick} />
-                          <Button icon="right chevron" onClick={onNavNextClick} />
-                        </Button.Group>
-                      </Grid.Column>
-                    )}
+                    <Grid.Column verticalAlign="middle" width={4}>
+                      <Button.Group floated="right">
+                        <div style={{ height: '26px' }}>
+                          <Dropdown button icon={false} text="Options" pointing="top right">
+                            <Dropdown.Menu>
+                              {!deletable && (
+                                <Dropdown.Item onClick={() => {}}>
+                                  <b>{dict.watch}</b>
+                                </Dropdown.Item>
+                              )}
+                              {!deletable && (
+                                <Dropdown.Item onClick={() => {}}>
+                                  <b>{dict.report}</b>
+                                </Dropdown.Item>
+                              )}
+                              {deletable && (
+                                <Dropdown.Item onClick={onDropdownDeleteClick}>
+                                  <b>{dict.delete}</b>
+                                </Dropdown.Item>
+                              )}
+                              <Dropdown.Item onClick={closeAppModal}>
+                                <b>{dict.close}</b>
+                              </Dropdown.Item>
+                            </Dropdown.Menu>
+                          </Dropdown>
+                        </div>
+                      </Button.Group>
+                    </Grid.Column>
                   </Grid.Row>
                 </Grid>
               </Modal.Header>
               <Modal.Content>
                 {!didVote ? (
-                  <Form loading={isSubmitting}>
-                    {answers.map((answer, i) => {
-                      const name = multipleChoice ? `answers[${i}].selected` : 'answer'
-                      /* istanbul ignore next */
-                      const onAnswerChange = (e, { value }) => {
-                        if (multipleChoice) {
-                          const numOfSelected = values.answers.filter(item => item.selected).length
-                          setFieldValue(
-                            name,
-                            numOfSelected < maxSelectable ? !values.answers[i].selected : false
-                          )
-                        } else {
-                          setFieldValue(name, value)
-                        }
-                      }
-                      return (
-                        <Form.Field
-                          key={i}
-                          control={Checkbox}
-                          name={name}
-                          label={answer.text}
-                          value={String(i)}
-                          checked={
-                            multipleChoice
-                              ? values.answers[i].selected
-                              : values.answer === String(i)
+                  <Segment basic padded>
+                    <Form size="big" loading={isSubmitting}>
+                      {answers.map((answer, i) => {
+                        const name = multipleChoice ? `answers[${i}].selected` : 'answer'
+                        /* istanbul ignore next */
+                        const onAnswerChange = (e, { value }) => {
+                          if (multipleChoice) {
+                            const numOfSelected = values.answers.filter(item => item.selected)
+                              .length
+                            setFieldValue(
+                              name,
+                              numOfSelected < maxSelectable ? !values.answers[i].selected : false
+                            )
+                          } else {
+                            setFieldValue(name, value)
                           }
-                          onChange={onAnswerChange}
-                          radio={!multipleChoice}
-                          disabled={isSubmitting}
+                        }
+                        return (
+                          <Form.Field
+                            key={i}
+                            control={Checkbox}
+                            name={name}
+                            label={answer.text}
+                            value={String(i)}
+                            checked={
+                              multipleChoice
+                                ? values.answers[i].selected
+                                : values.answer === String(i)
+                            }
+                            onChange={onAnswerChange}
+                            radio={!multipleChoice}
+                            disabled={isSubmitting}
+                          />
+                        )
+                      })}
+                    </Form>
+                    <Divider hidden />
+                    {!didVote && (
+                      <>
+                        <Button
+                          floated="right"
+                          content={dict.answerTheQuestion}
+                          labelPosition="right"
+                          icon="checkmark"
+                          positive
+                          disabled={
+                            /* istanbul ignore next */
+                            !dirty || !isValid || isSubmitting
+                          }
+                          type="submit"
+                          onClick={onQuestionSubmitClick}
                         />
-                      )
-                    })}
-                  </Form>
+                        <Divider hidden />
+                      </>
+                    )}
+                  </Segment>
                 ) : (
                   <QuestionStats inputData={inputData} />
                 )}
               </Modal.Content>
               <Modal.Actions>
-                {deletable && (
-                  <Button.Group floated="left" size="tiny">
-                    <div style={{ height: '26px' }}>
-                      <Dropdown button icon={false} text="..." pointing="bottom">
-                        <Dropdown.Menu>
-                          <Dropdown.Item onClick={onDropdownDeleteClick}>
-                            <b style={{ color: 'red' }}>{dict.delete}</b>
-                          </Dropdown.Item>
-                        </Dropdown.Menu>
-                      </Dropdown>
-                    </div>
+                {showQuickNavigation && (
+                  <Button.Group>
+                    <Button icon="left chevron" onClick={onNavPrevClick} />
+                    <Button icon="right chevron" onClick={onNavNextClick} />
                   </Button.Group>
                 )}
-                <Button.Group>
-                  <Button content={dict.close} onClick={closeAppModal} />
-                  {!didVote && (
-                    <Button
-                      content={dict.answerTheQuestion}
-                      labelPosition="right"
-                      icon="checkmark"
-                      positive
-                      disabled={
-                        /* istanbul ignore next */
-                        !dirty || !isValid || isSubmitting
-                      }
-                      type="submit"
-                      onClick={onQuestionSubmitClick}
-                    />
-                  )}
-                </Button.Group>
               </Modal.Actions>
             </Modal>
           )

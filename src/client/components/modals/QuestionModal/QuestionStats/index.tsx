@@ -21,13 +21,19 @@ const QuestionStats = ({ inputData }: TProps) => (
         {inputData.answers.map((item, i) => (
           <Grid key={i}>
             <Grid.Row columns={3}>
-              <Grid.Column width={2} textAlign="right">
+              <Grid.Column width={1} textAlign="right">
                 <Label circular color="blue" size="medium">
                   {i + 1}
                 </Label>
               </Grid.Column>
-              <Grid.Column width={12} textAlign="left">
-                <span style={{ fontWeight: item.votesInfo.didVote ? 'bold' : 'normal' }}>
+              <Grid.Column width={13} textAlign="left">
+                <span
+                  style={{
+                    fontWeight: item.votesInfo.didVote ? 'bold' : 'normal',
+                    marginLeft: '7px',
+                    fontStyle: 'italic',
+                  }}
+                >
                   {item.text}
                 </span>
               </Grid.Column>

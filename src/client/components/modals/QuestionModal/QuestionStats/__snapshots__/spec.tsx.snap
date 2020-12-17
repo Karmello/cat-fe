@@ -86,7 +86,7 @@ exports[`QuestionStats component should shallow render 1`] = `
         >
           <GridColumn
             textAlign="right"
-            width={2}
+            width={1}
           >
             <Label
               circular={true}
@@ -98,12 +98,14 @@ exports[`QuestionStats component should shallow render 1`] = `
           </GridColumn>
           <GridColumn
             textAlign="left"
-            width={12}
+            width={13}
           >
             <span
               style={
                 Object {
+                  "fontStyle": "italic",
                   "fontWeight": "bold",
+                  "marginLeft": "7px",
                 }
               }
             >
@@ -136,7 +138,7 @@ exports[`QuestionStats component should shallow render 1`] = `
         >
           <GridColumn
             textAlign="right"
-            width={2}
+            width={1}
           >
             <Label
               circular={true}
@@ -148,12 +150,14 @@ exports[`QuestionStats component should shallow render 1`] = `
           </GridColumn>
           <GridColumn
             textAlign="left"
-            width={12}
+            width={13}
           >
             <span
               style={
                 Object {
+                  "fontStyle": "italic",
                   "fontWeight": "normal",
+                  "marginLeft": "7px",
                 }
               }
             >
@@ -180,7 +184,7 @@ exports[`QuestionStats component should shallow render 1`] = `
         >
           <GridColumn
             textAlign="right"
-            width={2}
+            width={1}
           >
             <Label
               circular={true}
@@ -192,12 +196,14 @@ exports[`QuestionStats component should shallow render 1`] = `
           </GridColumn>
           <GridColumn
             textAlign="left"
-            width={12}
+            width={13}
           >
             <span
               style={
                 Object {
+                  "fontStyle": "italic",
                   "fontWeight": "bold",
+                  "marginLeft": "7px",
                 }
               }
             >
@@ -230,7 +236,7 @@ exports[`QuestionStats component should shallow render 1`] = `
         >
           <GridColumn
             textAlign="right"
-            width={2}
+            width={1}
           >
             <Label
               circular={true}
@@ -242,12 +248,14 @@ exports[`QuestionStats component should shallow render 1`] = `
           </GridColumn>
           <GridColumn
             textAlign="left"
-            width={12}
+            width={13}
           >
             <span
               style={
                 Object {
+                  "fontStyle": "italic",
                   "fontWeight": "bold",
+                  "marginLeft": "7px",
                 }
               }
             >
