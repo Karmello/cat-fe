@@ -3,11 +3,13 @@
 exports[`BrowseQuestionsForm component should match snapshot 1`] = `
 <BrowseQuestionsForm
   activePage={1}
+  filterByUser={false}
   initialValues={true}
   remoteData={Object {}}
   setActivePage={[MockFunction]}
 >
   <Component
+    filterByUser={false}
     initialValues={true}
     onSubmit={[Function]}
     remoteData={Object {}}
@@ -48,7 +50,7 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
               </label>
               <FormRadio
                 as={[Function]}
-                checked={false}
+                checked={true}
                 control={[Function]}
                 disabled={true}
                 key="0"
@@ -58,7 +60,7 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                 value="ALL"
               >
                 <FormField
-                  checked={false}
+                  checked={true}
                   control={[Function]}
                   disabled={true}
                   label="All"
@@ -71,7 +73,7 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                   >
                     <Radio
                       aria-describedby={null}
-                      checked={false}
+                      checked={true}
                       disabled={true}
                       label="All"
                       name="filter"
@@ -81,7 +83,7 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                     >
                       <Checkbox
                         aria-describedby={null}
-                        checked={false}
+                        checked={true}
                         disabled={true}
                         label="All"
                         name="filter"
@@ -91,7 +93,7 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                         value="ALL"
                       >
                         <div
-                          className="ui disabled radio checkbox"
+                          className="ui checked disabled radio checkbox"
                           onChange={[Function]}
                           onClick={[Function]}
                           onMouseDown={[Function]}
@@ -101,6 +103,7 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                             innerRef={
                               Object {
                                 "current": <input
+                                  checked=""
                                   class="hidden"
                                   disabled=""
                                   name="filter"
@@ -116,6 +119,7 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                               innerRef={
                                 Object {
                                   "current": <input
+                                    checked=""
                                     class="hidden"
                                     disabled=""
                                     name="filter"
@@ -129,7 +133,7 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                             >
                               <input
                                 aria-describedby={null}
-                                checked={false}
+                                checked={true}
                                 className="hidden"
                                 disabled={true}
                                 name="filter"
@@ -160,252 +164,6 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                             >
                               <label>
                                 All
-                              </label>
-                            </RefFindNode>
-                          </Ref>
-                        </div>
-                      </Checkbox>
-                    </Radio>
-                  </div>
-                </FormField>
-              </FormRadio>
-              <FormRadio
-                as={[Function]}
-                checked={false}
-                control={[Function]}
-                disabled={true}
-                key="1"
-                label="Created by you"
-                name="filter"
-                onChange={[Function]}
-                value="CREATED_BY_YOU"
-              >
-                <FormField
-                  checked={false}
-                  control={[Function]}
-                  disabled={true}
-                  label="Created by you"
-                  name="filter"
-                  onChange={[Function]}
-                  value="CREATED_BY_YOU"
-                >
-                  <div
-                    className="disabled field"
-                  >
-                    <Radio
-                      aria-describedby={null}
-                      checked={false}
-                      disabled={true}
-                      label="Created by you"
-                      name="filter"
-                      onChange={[Function]}
-                      type="radio"
-                      value="CREATED_BY_YOU"
-                    >
-                      <Checkbox
-                        aria-describedby={null}
-                        checked={false}
-                        disabled={true}
-                        label="Created by you"
-                        name="filter"
-                        onChange={[Function]}
-                        radio={true}
-                        type="radio"
-                        value="CREATED_BY_YOU"
-                      >
-                        <div
-                          className="ui disabled radio checkbox"
-                          onChange={[Function]}
-                          onClick={[Function]}
-                          onMouseDown={[Function]}
-                          onMouseUp={[Function]}
-                        >
-                          <Ref
-                            innerRef={
-                              Object {
-                                "current": <input
-                                  class="hidden"
-                                  disabled=""
-                                  name="filter"
-                                  readonly=""
-                                  tabindex="-1"
-                                  type="radio"
-                                  value="CREATED_BY_YOU"
-                                />,
-                              }
-                            }
-                          >
-                            <RefFindNode
-                              innerRef={
-                                Object {
-                                  "current": <input
-                                    class="hidden"
-                                    disabled=""
-                                    name="filter"
-                                    readonly=""
-                                    tabindex="-1"
-                                    type="radio"
-                                    value="CREATED_BY_YOU"
-                                  />,
-                                }
-                              }
-                            >
-                              <input
-                                aria-describedby={null}
-                                checked={false}
-                                className="hidden"
-                                disabled={true}
-                                name="filter"
-                                readOnly={true}
-                                tabIndex={-1}
-                                type="radio"
-                                value="CREATED_BY_YOU"
-                              />
-                            </RefFindNode>
-                          </Ref>
-                          <Ref
-                            innerRef={
-                              Object {
-                                "current": <label>
-                                  Created by you
-                                </label>,
-                              }
-                            }
-                          >
-                            <RefFindNode
-                              innerRef={
-                                Object {
-                                  "current": <label>
-                                    Created by you
-                                  </label>,
-                                }
-                              }
-                            >
-                              <label>
-                                Created by you
-                              </label>
-                            </RefFindNode>
-                          </Ref>
-                        </div>
-                      </Checkbox>
-                    </Radio>
-                  </div>
-                </FormField>
-              </FormRadio>
-              <FormRadio
-                as={[Function]}
-                checked={false}
-                control={[Function]}
-                disabled={true}
-                key="2"
-                label="Answered by you"
-                name="filter"
-                onChange={[Function]}
-                value="EDITED_BY_YOU"
-              >
-                <FormField
-                  checked={false}
-                  control={[Function]}
-                  disabled={true}
-                  label="Answered by you"
-                  name="filter"
-                  onChange={[Function]}
-                  value="EDITED_BY_YOU"
-                >
-                  <div
-                    className="disabled field"
-                  >
-                    <Radio
-                      aria-describedby={null}
-                      checked={false}
-                      disabled={true}
-                      label="Answered by you"
-                      name="filter"
-                      onChange={[Function]}
-                      type="radio"
-                      value="EDITED_BY_YOU"
-                    >
-                      <Checkbox
-                        aria-describedby={null}
-                        checked={false}
-                        disabled={true}
-                        label="Answered by you"
-                        name="filter"
-                        onChange={[Function]}
-                        radio={true}
-                        type="radio"
-                        value="EDITED_BY_YOU"
-                      >
-                        <div
-                          className="ui disabled radio checkbox"
-                          onChange={[Function]}
-                          onClick={[Function]}
-                          onMouseDown={[Function]}
-                          onMouseUp={[Function]}
-                        >
-                          <Ref
-                            innerRef={
-                              Object {
-                                "current": <input
-                                  class="hidden"
-                                  disabled=""
-                                  name="filter"
-                                  readonly=""
-                                  tabindex="-1"
-                                  type="radio"
-                                  value="EDITED_BY_YOU"
-                                />,
-                              }
-                            }
-                          >
-                            <RefFindNode
-                              innerRef={
-                                Object {
-                                  "current": <input
-                                    class="hidden"
-                                    disabled=""
-                                    name="filter"
-                                    readonly=""
-                                    tabindex="-1"
-                                    type="radio"
-                                    value="EDITED_BY_YOU"
-                                  />,
-                                }
-                              }
-                            >
-                              <input
-                                aria-describedby={null}
-                                checked={false}
-                                className="hidden"
-                                disabled={true}
-                                name="filter"
-                                readOnly={true}
-                                tabIndex={-1}
-                                type="radio"
-                                value="EDITED_BY_YOU"
-                              />
-                            </RefFindNode>
-                          </Ref>
-                          <Ref
-                            innerRef={
-                              Object {
-                                "current": <label>
-                                  Answered by you
-                                </label>,
-                              }
-                            }
-                          >
-                            <RefFindNode
-                              innerRef={
-                                Object {
-                                  "current": <label>
-                                    Answered by you
-                                  </label>,
-                                }
-                              }
-                            >
-                              <label>
-                                Answered by you
                               </label>
                             </RefFindNode>
                           </Ref>

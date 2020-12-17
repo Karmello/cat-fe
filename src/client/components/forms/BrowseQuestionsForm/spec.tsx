@@ -2,7 +2,7 @@ import React from 'react'
 import { mount } from 'enzyme'
 
 import { READ_QUESTIONS_MAX, Filter } from 'shared/utils/index'
-import { BROWSE_PAGE_CONFIG, SortBy } from 'utils/index'
+import { TRemoteData, BROWSE_PAGE_CONFIG, SortBy } from 'utils/index'
 import { getLocalItem } from 'client/helpers/index'
 
 import BrowseQuestionsForm, { getRequestParams } from './index'
@@ -30,6 +30,7 @@ describe('BrowseQuestionsForm component', () => {
         activePage={1}
         setActivePage={jest.fn()}
         initialValues
+        filterByOtherUser={false}
         children={() => null}
       />
     )
@@ -61,17 +62,18 @@ describe('BrowseQuestionsForm component', () => {
   it('should run getRequestParams method', () => {
     expect(
       getRequestParams(
-        1,
+        {} as TRemoteData,
         {
-          filter: Filter.CreatedByYou,
+          filter: Filter.Created,
           sortBy: SortBy.DateCreated,
           keywords: '',
           keywordsMode: Filter.Any,
         },
-        '1234'
+        1,
+        false
       )
     ).toEqual({
-      userId: '1234',
+      userId: undefined,
       skip: 0,
       limit: READ_QUESTIONS_MAX,
       [SortBy.DateCreated]: -1,

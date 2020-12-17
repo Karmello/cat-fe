@@ -1,22 +1,10 @@
 import React from 'react'
 import { Formik } from 'formik'
-
-import {
-  Form,
-  Button,
-  Header,
-  Modal,
-  Icon,
-  Checkbox,
-  Dropdown,
-  Grid,
-  Loader,
-  Segment,
-  Divider,
-} from 'semantic-ui-react'
+import { Form, Button, Header, Modal, Checkbox, Dropdown, Grid } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { TAnswerQuestionFormValues, Direction } from 'utils/index'
+import { UserAvatar, DeleteQuestionModal } from 'client/components/index'
 import dict from 'client/components/dictionary'
 
 import QuestionStats from './QuestionStats'
@@ -37,7 +25,7 @@ type TProps = {
   onNavigate: (direction: Direction) => void
 }
 
-const AnswerQuestionForm = ({
+const View = ({
   no,
   showQuickNavigation,
   currentQuestionId,
@@ -93,7 +81,14 @@ const AnswerQuestionForm = ({
                 <Grid>
                   <Grid.Row columns={showQuickNavigation ? 2 : 1}>
                     <Grid.Column verticalAlign="middle" width={showQuickNavigation ? 12 : 16}>
-                      <Header as="h3" content={no ? `#${no} | ${text}` : text} />
+                      <Header as="h3">
+                        <div style={{ display: 'flex', alignItems: 'center' }}>
+                          <div style={{ marginRight: '15px' }}>
+                            <UserAvatar customUserId={inputData.userId} size="S" />
+                          </div>
+                          {no ? `#${no} | ${text}` : text}
+                        </div>
+                      </Header>
                     </Grid.Column>
                     {showQuickNavigation && (
                       <Grid.Column verticalAlign="middle" width={4}>
@@ -150,7 +145,7 @@ const AnswerQuestionForm = ({
                 {deletable && (
                   <Button.Group floated="left" size="tiny">
                     <div style={{ height: '26px' }}>
-                      <Dropdown button icon={false} text="...">
+                      <Dropdown button icon={false} text="..." pointing="bottom">
                         <Dropdown.Menu>
                           <Dropdown.Item onClick={onDropdownDeleteClick}>
                             <b style={{ color: 'red' }}>{dict.delete}</b>
@@ -182,34 +177,15 @@ const AnswerQuestionForm = ({
           )
         }}
       </Formik>
-      <Modal size="tiny" open={showDeleteModal} onClose={onModalClose}>
-        <Header icon={<Icon name="remove" color="red" />} content={dict.warning} />
-        <Modal.Content>
-          {dict.deleteQuestionWarning}
-          {isDeleting && (
-            /* istanbul ignore next */
-            <Segment basic padded>
-              <Divider hidden />
-              <Form loading={true}>
-                <Loader />
-              </Form>
-            </Segment>
-          )}
-        </Modal.Content>
-        <Modal.Actions>
-          <Button.Group>
-            <Button disabled={isDeleting} content={dict.back} onClick={onModalCancelClick} />
-            <Button
-              disabled={isDeleting}
-              content={dict.delete}
-              onClick={onModalAcceptClick}
-              color="red"
-            />
-          </Button.Group>
-        </Modal.Actions>
-      </Modal>
+      <DeleteQuestionModal
+        showDeleteModal={showDeleteModal}
+        isDeleting={isDeleting}
+        onModalClose={onModalClose}
+        onModalAcceptClick={onModalAcceptClick}
+        onModalCancelClick={onModalCancelClick}
+      />
     </>
   )
 }
 
-export default AnswerQuestionForm
+export default View

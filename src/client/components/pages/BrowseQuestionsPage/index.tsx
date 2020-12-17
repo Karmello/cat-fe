@@ -18,17 +18,19 @@ type TProps = {
 
 const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
   //
+  const { user, profileUser, questions } = remoteData
+
   const { pathname, search } = useLocation()
   const { push, replace } = useHistory()
 
   const pagePath = getPageByKey(PageKey.BrowseQuestionsPage).path
   const browsePageConfig = JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG))
-  const totalPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
+  const totalPages = Math.ceil(questions.count / READ_QUESTIONS_MAX)
 
   const [activePage, setActivePage] = useState<number>(1)
+  const [filterByOtherUser, setFilterByOtherUser] = useState<boolean>(false)
 
   const [paginationDisabled, setPaginationDisabled] = useState<boolean>(false)
-  const [displayUsername, setDisplayUsername] = useState<boolean>(false)
 
   /* istanbul ignore next */
   const onPageNoChange = pageNo => {
@@ -41,27 +43,32 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
 
   /* istanbul ignore next */
   const onRemoveUsername = () => {
+    setFilterByOtherUser(false)
     push(getPageByKey(PageKey.BrowseQuestionsPage).path)
-    setDisplayUsername(false)
-    onPageNoChange(1)
   }
 
   useEffect(() => {
     if (pathname === pagePath) {
       const { _id } = qs.parse(search.substring(1))
       if (_id) {
-        if (remoteData.profileUser && remoteData.profileUser._id === _id) {
-          setDisplayUsername(true)
-          onPageNoChange(1)
+        if (profileUser && profileUser._id === _id && _id !== user._id) {
+          setFilterByOtherUser(true)
+          setActivePage(1)
+          document.getElementById('hiddenSearchQuestionsButton').click()
         } else {
           replace(pagePath)
         }
       } else {
-        setDisplayUsername(false)
-        onPageNoChange(1)
+        setFilterByOtherUser(false)
+        setActivePage(1)
+        document.getElementById('hiddenSearchQuestionsButton').click()
       }
     }
-  }, [replace, pathname, search, remoteData.profileUser, pagePath])
+    return () => {
+      setFilterByOtherUser(false)
+      setActivePage(1)
+    }
+  }, [dispatch, replace, pathname, search, profileUser, user, pagePath])
 
   return (
     <View
@@ -69,7 +76,6 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
       totalPages={totalPages}
       activePage={activePage}
       setActivePage={setActivePage}
-      displayUsername={displayUsername}
       paginationDisabled={paginationDisabled}
       setPaginationDisabled={setPaginationDisabled}
       remoteData={remoteData}
@@ -77,6 +83,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
       onScrollUpBtnClick={onScrollUpBtnClick}
       onRemoveUsername={onRemoveUsername}
       browsePageConfig={browsePageConfig}
+      filterByOtherUser={filterByOtherUser}
     />
   )
 }

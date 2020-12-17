@@ -26,12 +26,12 @@ export default ({
   setActivePage,
   paginationDisabled,
   setPaginationDisabled,
-  displayUsername,
   remoteData,
   onPageNoChange,
   onScrollUpBtnClick,
   onRemoveUsername,
   browsePageConfig,
+  filterByOtherUser,
 }) => (
   <>
     <Header
@@ -40,7 +40,9 @@ export default ({
       content={
         <>
           {dict.browseQuestions}
-          <span style={{ visibility: displayUsername ? 'visible' : 'hidden', marginLeft: '15px' }}>
+          <span
+            style={{ visibility: filterByOtherUser ? 'visible' : 'hidden', marginLeft: '15px' }}
+          >
             <Label size="large">
               {remoteData.profileUser && remoteData.profileUser.username}
               <Icon name="delete" onClick={onRemoveUsername} />
@@ -57,7 +59,7 @@ export default ({
       activePage={activePage}
       setActivePage={setActivePage}
       initialValues={browsePageConfig}
-      displayUsername={displayUsername}
+      filterByOtherUser={filterByOtherUser}
     >
       {isSubmitting => {
         /* istanbul ignore next */

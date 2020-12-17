@@ -28,7 +28,7 @@ const QuestionStats = ({ inputData }: TProps) => (
               </Grid.Column>
               <Grid.Column width={12} textAlign="left">
                 <span style={{ fontWeight: item.votesInfo.didVote ? 'bold' : 'normal' }}>
-                  {item.text} [{item.votesInfo.length}]
+                  {item.text}
                 </span>
               </Grid.Column>
               <Grid.Column width={2}>

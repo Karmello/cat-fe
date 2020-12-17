@@ -15,7 +15,14 @@ import { COUNTRY_FLAG_SIZE } from 'utils/index'
 import { UserAvatar } from 'client/components/index'
 import dict from 'client/components/dictionary'
 
-const View = ({ visibleUser, authUser, displayNoUser, src, countryLabel, onActivityClick }) => {
+const View = ({
+  visibleUser,
+  authUser,
+  displayNoUser,
+  src,
+  countryLabel,
+  onUserQuestionsClick,
+}) => {
   //
   if (displayNoUser) {
     return <Message error icon="user" header={dict.error} content={dict.noSuchUserFound} />
@@ -87,9 +94,11 @@ const View = ({ visibleUser, authUser, displayNoUser, src, countryLabel, onActiv
                     height={COUNTRY_FLAG_SIZE}
                   />
                   <Divider />
-                  <Button color="blue" floated="right" onClick={onActivityClick}>
-                    {dict.activity}
-                  </Button>
+                  {visibleUser._id !== authUser._id && (
+                    <Button color="blue" floated="right" onClick={onUserQuestionsClick}>
+                      {dict.get.usersQuestionsText(visibleUser.username)}
+                    </Button>
+                  )}
                 </>
               )}
             </Grid.Column>

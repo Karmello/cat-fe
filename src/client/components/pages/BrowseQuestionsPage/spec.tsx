@@ -2,7 +2,9 @@ import React from 'react'
 import { shallow, mount } from 'enzyme'
 
 import { Filter } from 'shared/utils/index'
+import { PageKey } from 'utils/index'
 import { dbUserMock, dbQuestionMock, dbQuestionMock2 } from 'mocks/index'
+import pageConfig from 'client/components/pages/index'
 import BrowseQuestionsPage from './index'
 
 const push = jest.fn()
@@ -11,6 +13,10 @@ jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
   useHistory: () => ({
     push: path => push(path),
+  }),
+  useLocation: () => ({
+    pathname: pageConfig[PageKey.RootPage].path,
+    search: '',
   }),
 }))
 

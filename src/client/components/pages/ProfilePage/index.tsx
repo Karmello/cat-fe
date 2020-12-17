@@ -56,7 +56,7 @@ const ProfilePage = ({ authUser }) => {
     countryLabel = COUNTRIES.find(item => item.value === visibleUser.country).label
   }
 
-  const onActivityClick = () => {
+  const onUserQuestionsClick = () => {
     history.push(getPageByKey(PageKey.BrowseQuestionsPage).path + '?_id=' + visibleUser._id)
   }
 
@@ -67,7 +67,7 @@ const ProfilePage = ({ authUser }) => {
       displayNoUser={displayNoUser}
       src={src}
       countryLabel={countryLabel}
-      onActivityClick={onActivityClick}
+      onUserQuestionsClick={onUserQuestionsClick}
     />
   )
 }

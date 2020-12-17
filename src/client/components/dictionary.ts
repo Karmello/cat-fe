@@ -14,7 +14,6 @@ export default {
   actionNotAllowedReasonTwo:
     "Sorry, you're not allowed to do this. Please activate your account first.",
   actions: 'Actions',
-  activity: 'Activity',
   addChar: '+',
   all: 'All',
   answer: 'Answer',
@@ -120,6 +119,7 @@ export default {
         maxSelectable > 1 ? 's.' : '.'
       }`,
     totalVotesText: (total: number) => `${total} in total`,
+    usersQuestionsText: (username: string) => `${username}'s questions`,
     userSinceInfo: (timestamp: number) => `Joined ${humanizeDateTime(timestamp)}`,
   },
 }

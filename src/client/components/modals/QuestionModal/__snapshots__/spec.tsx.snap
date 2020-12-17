@@ -113,7 +113,7 @@ exports[`QuestionModal component should render 1`] = `
     }
   }
 >
-  <AnswerQuestionForm
+  <View
     closeAppModal={[Function]}
     currentQuestionId="123412341234123412341234"
     inputData={
@@ -254,7 +254,23 @@ exports[`QuestionModal component should render 1`] = `
                           <h3
                             class="ui header"
                           >
-                            What's your favourite drink ?
+                            <div
+                              style="display: flex; align-items: center;"
+                            >
+                              <div
+                                style="margin-right: 15px;"
+                              >
+                                <div
+                                  class="ui placeholder"
+                                  style="border-radius: 50%; width: 40px; height: 40px;"
+                                >
+                                  <div
+                                    class="image"
+                                  />
+                                </div>
+                              </div>
+                              What's your favourite drink ?
+                            </div>
                           </h3>
                         </div>
                       </div>
@@ -1000,7 +1016,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                What's your favourite drink ?
+                              </div>
                             </h3>
                           </div>
                         </div>
@@ -1740,7 +1772,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                What's your favourite drink ?
+                              </div>
                             </h3>
                           </div>
                         </div>
@@ -2484,7 +2532,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               <h3
                                 class="ui header"
                               >
-                                What's your favourite drink ?
+                                <div
+                                  style="display: flex; align-items: center;"
+                                >
+                                  <div
+                                    style="margin-right: 15px;"
+                                  >
+                                    <div
+                                      class="ui placeholder"
+                                      style="border-radius: 50%; width: 40px; height: 40px;"
+                                    >
+                                      <div
+                                        class="image"
+                                      />
+                                    </div>
+                                  </div>
+                                  What's your favourite drink ?
+                                </div>
                               </h3>
                             </div>
                           </div>
@@ -3229,7 +3293,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     <h3
                                       class="ui header"
                                     >
-                                      What's your favourite drink ?
+                                      <div
+                                        style="display: flex; align-items: center;"
+                                      >
+                                        <div
+                                          style="margin-right: 15px;"
+                                        >
+                                          <div
+                                            class="ui placeholder"
+                                            style="border-radius: 50%; width: 40px; height: 40px;"
+                                          >
+                                            <div
+                                              class="image"
+                                            />
+                                          </div>
+                                        </div>
+                                        What's your favourite drink ?
+                                      </div>
                                     </h3>
                                   </div>
                                 </div>
@@ -3964,7 +4044,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       <h3
                                         class="ui header"
                                       >
-                                        What's your favourite drink ?
+                                        <div
+                                          style="display: flex; align-items: center;"
+                                        >
+                                          <div
+                                            style="margin-right: 15px;"
+                                          >
+                                            <div
+                                              class="ui placeholder"
+                                              style="border-radius: 50%; width: 40px; height: 40px;"
+                                            >
+                                              <div
+                                                class="image"
+                                              />
+                                            </div>
+                                          </div>
+                                          What's your favourite drink ?
+                                        </div>
                                       </h3>
                                     </div>
                                   </div>
@@ -4708,12 +4804,65 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         >
                                           <Header
                                             as="h3"
-                                            content="What's your favourite drink ?"
                                           >
                                             <h3
                                               className="ui header"
                                             >
-                                              What's your favourite drink ?
+                                              <div
+                                                style={
+                                                  Object {
+                                                    "alignItems": "center",
+                                                    "display": "flex",
+                                                  }
+                                                }
+                                              >
+                                                <div
+                                                  style={
+                                                    Object {
+                                                      "marginRight": "15px",
+                                                    }
+                                                  }
+                                                >
+                                                  <UserAvatar
+                                                    customUserId="123412341234123412341234"
+                                                    size="S"
+                                                  >
+                                                    <BucketImgLoader
+                                                      defaultImg=""
+                                                      size="S"
+                                                      src=""
+                                                    >
+                                                      <Placeholder
+                                                        style={
+                                                          Object {
+                                                            "borderRadius": "50%",
+                                                            "height": "40px",
+                                                            "width": "40px",
+                                                          }
+                                                        }
+                                                      >
+                                                        <div
+                                                          className="ui placeholder"
+                                                          style={
+                                                            Object {
+                                                              "borderRadius": "50%",
+                                                              "height": "40px",
+                                                              "width": "40px",
+                                                            }
+                                                          }
+                                                        >
+                                                          <PlaceholderImage>
+                                                            <div
+                                                              className="image"
+                                                            />
+                                                          </PlaceholderImage>
+                                                        </div>
+                                                      </Placeholder>
+                                                    </BucketImgLoader>
+                                                  </UserAvatar>
+                                                </div>
+                                                What's your favourite drink ?
+                                              </div>
                                             </h3>
                                           </Header>
                                         </div>
@@ -13370,7 +13519,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                What's your favourite drink ?
+                              </div>
                             </h3>
                           </div>
                         </div>
@@ -14113,7 +14278,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                What's your favourite drink ?
+                              </div>
                             </h3>
                           </div>
                         </div>
@@ -14889,7 +15070,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         <h3
                           class="ui header"
                         >
-                          What's your favourite drink ?
+                          <div
+                            style="display: flex; align-items: center;"
+                          >
+                            <div
+                              style="margin-right: 15px;"
+                            >
+                              <div
+                                class="ui placeholder"
+                                style="border-radius: 50%; width: 40px; height: 40px;"
+                              >
+                                <div
+                                  class="image"
+                                />
+                              </div>
+                            </div>
+                            What's your favourite drink ?
+                          </div>
                         </h3>
                       </div>
                     </div>
@@ -15611,7 +15808,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
         openOnTriggerClick={true}
       />
     </Modal>
-  </AnswerQuestionForm>
+  </View>
 </QuestionModal>
 `;
 
@@ -15784,7 +15981,7 @@ exports[`QuestionModal component should render 2`] = `
     }
   }
 >
-  <AnswerQuestionForm
+  <View
     closeAppModal={[Function]}
     currentQuestionId="123412341234123412341234"
     deletable={true}
@@ -15926,7 +16123,23 @@ exports[`QuestionModal component should render 2`] = `
                           <h3
                             class="ui header"
                           >
-                            What's your favourite drink ?
+                            <div
+                              style="display: flex; align-items: center;"
+                            >
+                              <div
+                                style="margin-right: 15px;"
+                              >
+                                <div
+                                  class="ui placeholder"
+                                  style="border-radius: 50%; width: 40px; height: 40px;"
+                                >
+                                  <div
+                                    class="image"
+                                  />
+                                </div>
+                              </div>
+                              What's your favourite drink ?
+                            </div>
                           </h3>
                         </div>
                       </div>
@@ -16660,7 +16873,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                           <h3
                             class="ui header"
                           >
-                            What's your favourite drink ?
+                            <div
+                              style="display: flex; align-items: center;"
+                            >
+                              <div
+                                style="margin-right: 15px;"
+                              >
+                                <div
+                                  class="ui placeholder"
+                                  style="border-radius: 50%; width: 40px; height: 40px;"
+                                >
+                                  <div
+                                    class="image"
+                                  />
+                                </div>
+                              </div>
+                              What's your favourite drink ?
+                              <div
+                                style="margin-left: 10px;"
+                              >
+                                <i
+                                  aria-hidden="true"
+                                  class="green check icon"
+                                />
+                              </div>
+                            </div>
                           </h3>
                         </div>
                         <div
@@ -16872,7 +17109,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -17078,7 +17339,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                What's your favourite drink ?
+                              </div>
                             </h3>
                           </div>
                         </div>
@@ -17812,7 +18089,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -18022,7 +18323,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               <h3
                                 class="ui header"
                               >
-                                What's your favourite drink ?
+                                <div
+                                  style="display: flex; align-items: center;"
+                                >
+                                  <div
+                                    style="margin-right: 15px;"
+                                  >
+                                    <div
+                                      class="ui placeholder"
+                                      style="border-radius: 50%; width: 40px; height: 40px;"
+                                    >
+                                      <div
+                                        class="image"
+                                      />
+                                    </div>
+                                  </div>
+                                  What's your favourite drink ?
+                                </div>
                               </h3>
                             </div>
                           </div>
@@ -18756,7 +19073,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               <h3
                                 class="ui header"
                               >
-                                What's your favourite drink ?
+                                <div
+                                  style="display: flex; align-items: center;"
+                                >
+                                  <div
+                                    style="margin-right: 15px;"
+                                  >
+                                    <div
+                                      class="ui placeholder"
+                                      style="border-radius: 50%; width: 40px; height: 40px;"
+                                    >
+                                      <div
+                                        class="image"
+                                      />
+                                    </div>
+                                  </div>
+                                  What's your favourite drink ?
+                                  <div
+                                    style="margin-left: 10px;"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      class="green check icon"
+                                    />
+                                  </div>
+                                </div>
                               </h3>
                             </div>
                             <div
@@ -18967,7 +19308,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     <h3
                                       class="ui header"
                                     >
-                                      What's your favourite drink ?
+                                      <div
+                                        style="display: flex; align-items: center;"
+                                      >
+                                        <div
+                                          style="margin-right: 15px;"
+                                        >
+                                          <div
+                                            class="ui placeholder"
+                                            style="border-radius: 50%; width: 40px; height: 40px;"
+                                          >
+                                            <div
+                                              class="image"
+                                            />
+                                          </div>
+                                        </div>
+                                        What's your favourite drink ?
+                                        <div
+                                          style="margin-left: 10px;"
+                                        >
+                                          <i
+                                            aria-hidden="true"
+                                            class="green check icon"
+                                          />
+                                        </div>
+                                      </div>
                                     </h3>
                                   </div>
                                   <div
@@ -19168,7 +19533,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       <h3
                                         class="ui header"
                                       >
-                                        What's your favourite drink ?
+                                        <div
+                                          style="display: flex; align-items: center;"
+                                        >
+                                          <div
+                                            style="margin-right: 15px;"
+                                          >
+                                            <div
+                                              class="ui placeholder"
+                                              style="border-radius: 50%; width: 40px; height: 40px;"
+                                            >
+                                              <div
+                                                class="image"
+                                              />
+                                            </div>
+                                          </div>
+                                          What's your favourite drink ?
+                                          <div
+                                            style="margin-left: 10px;"
+                                          >
+                                            <i
+                                              aria-hidden="true"
+                                              class="green check icon"
+                                            />
+                                          </div>
+                                        </div>
                                       </h3>
                                     </div>
                                     <div
@@ -19378,12 +19767,84 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         >
                                           <Header
                                             as="h3"
-                                            content="What's your favourite drink ?"
                                           >
                                             <h3
                                               className="ui header"
                                             >
-                                              What's your favourite drink ?
+                                              <div
+                                                style={
+                                                  Object {
+                                                    "alignItems": "center",
+                                                    "display": "flex",
+                                                  }
+                                                }
+                                              >
+                                                <div
+                                                  style={
+                                                    Object {
+                                                      "marginRight": "15px",
+                                                    }
+                                                  }
+                                                >
+                                                  <UserAvatar
+                                                    customUserId="123412341234123412341234"
+                                                    size="S"
+                                                  >
+                                                    <BucketImgLoader
+                                                      defaultImg=""
+                                                      size="S"
+                                                      src=""
+                                                    >
+                                                      <Placeholder
+                                                        style={
+                                                          Object {
+                                                            "borderRadius": "50%",
+                                                            "height": "40px",
+                                                            "width": "40px",
+                                                          }
+                                                        }
+                                                      >
+                                                        <div
+                                                          className="ui placeholder"
+                                                          style={
+                                                            Object {
+                                                              "borderRadius": "50%",
+                                                              "height": "40px",
+                                                              "width": "40px",
+                                                            }
+                                                          }
+                                                        >
+                                                          <PlaceholderImage>
+                                                            <div
+                                                              className="image"
+                                                            />
+                                                          </PlaceholderImage>
+                                                        </div>
+                                                      </Placeholder>
+                                                    </BucketImgLoader>
+                                                  </UserAvatar>
+                                                </div>
+                                                What's your favourite drink ?
+                                                <div
+                                                  style={
+                                                    Object {
+                                                      "marginLeft": "10px",
+                                                    }
+                                                  }
+                                                >
+                                                  <Icon
+                                                    as="i"
+                                                    color="green"
+                                                    name="check"
+                                                  >
+                                                    <i
+                                                      aria-hidden="true"
+                                                      className="green check icon"
+                                                      onClick={[Function]}
+                                                    />
+                                                  </Icon>
+                                                </div>
+                                              </div>
                                             </h3>
                                           </Header>
                                         </div>
@@ -20244,7 +20705,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -20453,7 +20938,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -20695,7 +21204,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         <h3
                           class="ui header"
                         >
-                          What's your favourite drink ?
+                          <div
+                            style="display: flex; align-items: center;"
+                          >
+                            <div
+                              style="margin-right: 15px;"
+                            >
+                              <div
+                                class="ui placeholder"
+                                style="border-radius: 50%; width: 40px; height: 40px;"
+                              >
+                                <div
+                                  class="image"
+                                />
+                              </div>
+                            </div>
+                            What's your favourite drink ?
+                          </div>
                         </h3>
                       </div>
                     </div>
@@ -21429,7 +21954,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         <h3
                           class="ui header"
                         >
-                          What's your favourite drink ?
+                          <div
+                            style="display: flex; align-items: center;"
+                          >
+                            <div
+                              style="margin-right: 15px;"
+                            >
+                              <div
+                                class="ui placeholder"
+                                style="border-radius: 50%; width: 40px; height: 40px;"
+                              >
+                                <div
+                                  class="image"
+                                />
+                              </div>
+                            </div>
+                            What's your favourite drink ?
+                            <div
+                              style="margin-left: 10px;"
+                            >
+                              <i
+                                aria-hidden="true"
+                                class="green check icon"
+                              />
+                            </div>
+                          </div>
                         </h3>
                       </div>
                       <div
@@ -21617,7 +22166,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
         openOnTriggerClick={true}
       />
     </Modal>
-  </AnswerQuestionForm>
+  </View>
 </QuestionModal>
 `;
 
@@ -21790,7 +22339,7 @@ exports[`QuestionModal component should render 3`] = `
     }
   }
 >
-  <AnswerQuestionForm
+  <View
     closeAppModal={[Function]}
     currentQuestionId="123412341234123412341234"
     deletable={true}
@@ -21933,7 +22482,23 @@ exports[`QuestionModal component should render 3`] = `
                           <h3
                             class="ui header"
                           >
-                            What's your favourite drink ?
+                            <div
+                              style="display: flex; align-items: center;"
+                            >
+                              <div
+                                style="margin-right: 15px;"
+                              >
+                                <div
+                                  class="ui placeholder"
+                                  style="border-radius: 50%; width: 40px; height: 40px;"
+                                >
+                                  <div
+                                    class="image"
+                                  />
+                                </div>
+                              </div>
+                              What's your favourite drink ?
+                            </div>
                           </h3>
                         </div>
                       </div>
@@ -22667,7 +23232,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                           <h3
                             class="ui header"
                           >
-                            What's your favourite drink ?
+                            <div
+                              style="display: flex; align-items: center;"
+                            >
+                              <div
+                                style="margin-right: 15px;"
+                              >
+                                <div
+                                  class="ui placeholder"
+                                  style="border-radius: 50%; width: 40px; height: 40px;"
+                                >
+                                  <div
+                                    class="image"
+                                  />
+                                </div>
+                              </div>
+                              What's your favourite drink ?
+                              <div
+                                style="margin-left: 10px;"
+                              >
+                                <i
+                                  aria-hidden="true"
+                                  class="green check icon"
+                                />
+                              </div>
+                            </div>
                           </h3>
                         </div>
                         <div
@@ -22867,7 +23456,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                           <h3
                             class="ui header"
                           >
-                            #1 | What's your favourite drink ?
+                            <div
+                              style="display: flex; align-items: center;"
+                            >
+                              <div
+                                style="margin-right: 15px;"
+                              >
+                                <div
+                                  class="ui placeholder"
+                                  style="border-radius: 50%; width: 40px; height: 40px;"
+                                >
+                                  <div
+                                    class="image"
+                                  />
+                                </div>
+                              </div>
+                              #1 | What's your favourite drink ?
+                              <div
+                                style="margin-left: 10px;"
+                              >
+                                <i
+                                  aria-hidden="true"
+                                  class="green check icon"
+                                />
+                              </div>
+                            </div>
                           </h3>
                         </div>
                         <div
@@ -23674,7 +24287,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              #1 | What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                #1 | What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -24475,7 +25112,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                What's your favourite drink ?
+                              </div>
                             </h3>
                           </div>
                         </div>
@@ -25209,7 +25862,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -25409,7 +26086,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              #1 | What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                #1 | What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -26214,7 +26915,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               <h3
                                 class="ui header"
                               >
-                                What's your favourite drink ?
+                                <div
+                                  style="display: flex; align-items: center;"
+                                >
+                                  <div
+                                    style="margin-right: 15px;"
+                                  >
+                                    <div
+                                      class="ui placeholder"
+                                      style="border-radius: 50%; width: 40px; height: 40px;"
+                                    >
+                                      <div
+                                        class="image"
+                                      />
+                                    </div>
+                                  </div>
+                                  What's your favourite drink ?
+                                </div>
                               </h3>
                             </div>
                           </div>
@@ -26948,7 +27665,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               <h3
                                 class="ui header"
                               >
-                                What's your favourite drink ?
+                                <div
+                                  style="display: flex; align-items: center;"
+                                >
+                                  <div
+                                    style="margin-right: 15px;"
+                                  >
+                                    <div
+                                      class="ui placeholder"
+                                      style="border-radius: 50%; width: 40px; height: 40px;"
+                                    >
+                                      <div
+                                        class="image"
+                                      />
+                                    </div>
+                                  </div>
+                                  What's your favourite drink ?
+                                  <div
+                                    style="margin-left: 10px;"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      class="green check icon"
+                                    />
+                                  </div>
+                                </div>
                               </h3>
                             </div>
                             <div
@@ -27148,7 +27889,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               <h3
                                 class="ui header"
                               >
-                                #1 | What's your favourite drink ?
+                                <div
+                                  style="display: flex; align-items: center;"
+                                >
+                                  <div
+                                    style="margin-right: 15px;"
+                                  >
+                                    <div
+                                      class="ui placeholder"
+                                      style="border-radius: 50%; width: 40px; height: 40px;"
+                                    >
+                                      <div
+                                        class="image"
+                                      />
+                                    </div>
+                                  </div>
+                                  #1 | What's your favourite drink ?
+                                  <div
+                                    style="margin-left: 10px;"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      class="green check icon"
+                                    />
+                                  </div>
+                                </div>
                               </h3>
                             </div>
                             <div
@@ -27954,7 +28719,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     <h3
                                       class="ui header"
                                     >
-                                      #1 | What's your favourite drink ?
+                                      <div
+                                        style="display: flex; align-items: center;"
+                                      >
+                                        <div
+                                          style="margin-right: 15px;"
+                                        >
+                                          <div
+                                            class="ui placeholder"
+                                            style="border-radius: 50%; width: 40px; height: 40px;"
+                                          >
+                                            <div
+                                              class="image"
+                                            />
+                                          </div>
+                                        </div>
+                                        #1 | What's your favourite drink ?
+                                        <div
+                                          style="margin-left: 10px;"
+                                        >
+                                          <i
+                                            aria-hidden="true"
+                                            class="green check icon"
+                                          />
+                                        </div>
+                                      </div>
                                     </h3>
                                   </div>
                                   <div
@@ -28750,7 +29539,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       <h3
                                         class="ui header"
                                       >
-                                        #1 | What's your favourite drink ?
+                                        <div
+                                          style="display: flex; align-items: center;"
+                                        >
+                                          <div
+                                            style="margin-right: 15px;"
+                                          >
+                                            <div
+                                              class="ui placeholder"
+                                              style="border-radius: 50%; width: 40px; height: 40px;"
+                                            >
+                                              <div
+                                                class="image"
+                                              />
+                                            </div>
+                                          </div>
+                                          #1 | What's your favourite drink ?
+                                          <div
+                                            style="margin-left: 10px;"
+                                          >
+                                            <i
+                                              aria-hidden="true"
+                                              class="green check icon"
+                                            />
+                                          </div>
+                                        </div>
                                       </h3>
                                     </div>
                                     <div
@@ -29555,12 +30368,84 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         >
                                           <Header
                                             as="h3"
-                                            content="#1 | What's your favourite drink ?"
                                           >
                                             <h3
                                               className="ui header"
                                             >
-                                              #1 | What's your favourite drink ?
+                                              <div
+                                                style={
+                                                  Object {
+                                                    "alignItems": "center",
+                                                    "display": "flex",
+                                                  }
+                                                }
+                                              >
+                                                <div
+                                                  style={
+                                                    Object {
+                                                      "marginRight": "15px",
+                                                    }
+                                                  }
+                                                >
+                                                  <UserAvatar
+                                                    customUserId="123412341234123412341234"
+                                                    size="S"
+                                                  >
+                                                    <BucketImgLoader
+                                                      defaultImg=""
+                                                      size="S"
+                                                      src=""
+                                                    >
+                                                      <Placeholder
+                                                        style={
+                                                          Object {
+                                                            "borderRadius": "50%",
+                                                            "height": "40px",
+                                                            "width": "40px",
+                                                          }
+                                                        }
+                                                      >
+                                                        <div
+                                                          className="ui placeholder"
+                                                          style={
+                                                            Object {
+                                                              "borderRadius": "50%",
+                                                              "height": "40px",
+                                                              "width": "40px",
+                                                            }
+                                                          }
+                                                        >
+                                                          <PlaceholderImage>
+                                                            <div
+                                                              className="image"
+                                                            />
+                                                          </PlaceholderImage>
+                                                        </div>
+                                                      </Placeholder>
+                                                    </BucketImgLoader>
+                                                  </UserAvatar>
+                                                </div>
+                                                #1 | What's your favourite drink ?
+                                                <div
+                                                  style={
+                                                    Object {
+                                                      "marginLeft": "10px",
+                                                    }
+                                                  }
+                                                >
+                                                  <Icon
+                                                    as="i"
+                                                    color="green"
+                                                    name="check"
+                                                  >
+                                                    <i
+                                                      aria-hidden="true"
+                                                      className="green check icon"
+                                                      onClick={[Function]}
+                                                    />
+                                                  </Icon>
+                                                </div>
+                                              </div>
                                             </h3>
                                           </Header>
                                         </div>
@@ -38499,7 +39384,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              #1 | What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                #1 | What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -39303,7 +40212,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              #1 | What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                #1 | What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -40140,7 +41073,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         <h3
                           class="ui header"
                         >
-                          What's your favourite drink ?
+                          <div
+                            style="display: flex; align-items: center;"
+                          >
+                            <div
+                              style="margin-right: 15px;"
+                            >
+                              <div
+                                class="ui placeholder"
+                                style="border-radius: 50%; width: 40px; height: 40px;"
+                              >
+                                <div
+                                  class="image"
+                                />
+                              </div>
+                            </div>
+                            What's your favourite drink ?
+                          </div>
                         </h3>
                       </div>
                     </div>
@@ -40874,7 +41823,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         <h3
                           class="ui header"
                         >
-                          What's your favourite drink ?
+                          <div
+                            style="display: flex; align-items: center;"
+                          >
+                            <div
+                              style="margin-right: 15px;"
+                            >
+                              <div
+                                class="ui placeholder"
+                                style="border-radius: 50%; width: 40px; height: 40px;"
+                              >
+                                <div
+                                  class="image"
+                                />
+                              </div>
+                            </div>
+                            What's your favourite drink ?
+                            <div
+                              style="margin-left: 10px;"
+                            >
+                              <i
+                                aria-hidden="true"
+                                class="green check icon"
+                              />
+                            </div>
+                          </div>
                         </h3>
                       </div>
                       <div
@@ -41074,7 +42047,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         <h3
                           class="ui header"
                         >
-                          #1 | What's your favourite drink ?
+                          <div
+                            style="display: flex; align-items: center;"
+                          >
+                            <div
+                              style="margin-right: 15px;"
+                            >
+                              <div
+                                class="ui placeholder"
+                                style="border-radius: 50%; width: 40px; height: 40px;"
+                              >
+                                <div
+                                  class="image"
+                                />
+                              </div>
+                            </div>
+                            #1 | What's your favourite drink ?
+                            <div
+                              style="margin-left: 10px;"
+                            >
+                              <i
+                                aria-hidden="true"
+                                class="green check icon"
+                              />
+                            </div>
+                          </div>
                         </h3>
                       </div>
                       <div
@@ -41857,7 +42854,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
         openOnTriggerClick={true}
       />
     </Modal>
-  </AnswerQuestionForm>
+  </View>
 </QuestionModal>
 `;
 
@@ -42030,7 +43027,7 @@ exports[`QuestionModal component should render 4`] = `
     }
   }
 >
-  <AnswerQuestionForm
+  <View
     closeAppModal={[Function]}
     currentQuestionId="123412341234123412341234"
     deletable={true}
@@ -42173,7 +43170,23 @@ exports[`QuestionModal component should render 4`] = `
                           <h3
                             class="ui header"
                           >
-                            What's your favourite drink ?
+                            <div
+                              style="display: flex; align-items: center;"
+                            >
+                              <div
+                                style="margin-right: 15px;"
+                              >
+                                <div
+                                  class="ui placeholder"
+                                  style="border-radius: 50%; width: 40px; height: 40px;"
+                                >
+                                  <div
+                                    class="image"
+                                  />
+                                </div>
+                              </div>
+                              What's your favourite drink ?
+                            </div>
                           </h3>
                         </div>
                       </div>
@@ -42907,7 +43920,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                           <h3
                             class="ui header"
                           >
-                            What's your favourite drink ?
+                            <div
+                              style="display: flex; align-items: center;"
+                            >
+                              <div
+                                style="margin-right: 15px;"
+                              >
+                                <div
+                                  class="ui placeholder"
+                                  style="border-radius: 50%; width: 40px; height: 40px;"
+                                >
+                                  <div
+                                    class="image"
+                                  />
+                                </div>
+                              </div>
+                              What's your favourite drink ?
+                              <div
+                                style="margin-left: 10px;"
+                              >
+                                <i
+                                  aria-hidden="true"
+                                  class="green check icon"
+                                />
+                              </div>
+                            </div>
                           </h3>
                         </div>
                         <div
@@ -43107,7 +44144,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                           <h3
                             class="ui header"
                           >
-                            #1 | What's your favourite drink ?
+                            <div
+                              style="display: flex; align-items: center;"
+                            >
+                              <div
+                                style="margin-right: 15px;"
+                              >
+                                <div
+                                  class="ui placeholder"
+                                  style="border-radius: 50%; width: 40px; height: 40px;"
+                                >
+                                  <div
+                                    class="image"
+                                  />
+                                </div>
+                              </div>
+                              #1 | What's your favourite drink ?
+                              <div
+                                style="margin-left: 10px;"
+                              >
+                                <i
+                                  aria-hidden="true"
+                                  class="green check icon"
+                                />
+                              </div>
+                            </div>
                           </h3>
                         </div>
                         <div
@@ -43902,7 +44963,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                           <h3
                             class="ui header"
                           >
-                            #1 | What's your favourite drink ?
+                            <div
+                              style="display: flex; align-items: center;"
+                            >
+                              <div
+                                style="margin-right: 15px;"
+                              >
+                                <div
+                                  class="ui placeholder"
+                                  style="border-radius: 50%; width: 40px; height: 40px;"
+                                >
+                                  <div
+                                    class="image"
+                                  />
+                                </div>
+                              </div>
+                              #1 | What's your favourite drink ?
+                              <div
+                                style="margin-left: 10px;"
+                              >
+                                <i
+                                  aria-hidden="true"
+                                  class="green check icon"
+                                />
+                              </div>
+                            </div>
                           </h3>
                         </div>
                         <div
@@ -44114,7 +45199,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              #1 | What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                #1 | What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -44320,7 +45429,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                What's your favourite drink ?
+                              </div>
                             </h3>
                           </div>
                         </div>
@@ -45054,7 +46179,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -45254,7 +46403,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              #1 | What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                #1 | What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -46049,7 +47222,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              #1 | What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                #1 | What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -46259,7 +47456,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               <h3
                                 class="ui header"
                               >
-                                What's your favourite drink ?
+                                <div
+                                  style="display: flex; align-items: center;"
+                                >
+                                  <div
+                                    style="margin-right: 15px;"
+                                  >
+                                    <div
+                                      class="ui placeholder"
+                                      style="border-radius: 50%; width: 40px; height: 40px;"
+                                    >
+                                      <div
+                                        class="image"
+                                      />
+                                    </div>
+                                  </div>
+                                  What's your favourite drink ?
+                                </div>
                               </h3>
                             </div>
                           </div>
@@ -46993,7 +48206,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               <h3
                                 class="ui header"
                               >
-                                What's your favourite drink ?
+                                <div
+                                  style="display: flex; align-items: center;"
+                                >
+                                  <div
+                                    style="margin-right: 15px;"
+                                  >
+                                    <div
+                                      class="ui placeholder"
+                                      style="border-radius: 50%; width: 40px; height: 40px;"
+                                    >
+                                      <div
+                                        class="image"
+                                      />
+                                    </div>
+                                  </div>
+                                  What's your favourite drink ?
+                                  <div
+                                    style="margin-left: 10px;"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      class="green check icon"
+                                    />
+                                  </div>
+                                </div>
                               </h3>
                             </div>
                             <div
@@ -47193,7 +48430,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               <h3
                                 class="ui header"
                               >
-                                #1 | What's your favourite drink ?
+                                <div
+                                  style="display: flex; align-items: center;"
+                                >
+                                  <div
+                                    style="margin-right: 15px;"
+                                  >
+                                    <div
+                                      class="ui placeholder"
+                                      style="border-radius: 50%; width: 40px; height: 40px;"
+                                    >
+                                      <div
+                                        class="image"
+                                      />
+                                    </div>
+                                  </div>
+                                  #1 | What's your favourite drink ?
+                                  <div
+                                    style="margin-left: 10px;"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      class="green check icon"
+                                    />
+                                  </div>
+                                </div>
                               </h3>
                             </div>
                             <div
@@ -47988,7 +49249,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               <h3
                                 class="ui header"
                               >
-                                #1 | What's your favourite drink ?
+                                <div
+                                  style="display: flex; align-items: center;"
+                                >
+                                  <div
+                                    style="margin-right: 15px;"
+                                  >
+                                    <div
+                                      class="ui placeholder"
+                                      style="border-radius: 50%; width: 40px; height: 40px;"
+                                    >
+                                      <div
+                                        class="image"
+                                      />
+                                    </div>
+                                  </div>
+                                  #1 | What's your favourite drink ?
+                                  <div
+                                    style="margin-left: 10px;"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      class="green check icon"
+                                    />
+                                  </div>
+                                </div>
                               </h3>
                             </div>
                             <div
@@ -48199,7 +49484,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     <h3
                                       class="ui header"
                                     >
-                                      #1 | What's your favourite drink ?
+                                      <div
+                                        style="display: flex; align-items: center;"
+                                      >
+                                        <div
+                                          style="margin-right: 15px;"
+                                        >
+                                          <div
+                                            class="ui placeholder"
+                                            style="border-radius: 50%; width: 40px; height: 40px;"
+                                          >
+                                            <div
+                                              class="image"
+                                            />
+                                          </div>
+                                        </div>
+                                        #1 | What's your favourite drink ?
+                                        <div
+                                          style="margin-left: 10px;"
+                                        >
+                                          <i
+                                            aria-hidden="true"
+                                            class="green check icon"
+                                          />
+                                        </div>
+                                      </div>
                                     </h3>
                                   </div>
                                   <div
@@ -48400,7 +49709,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       <h3
                                         class="ui header"
                                       >
-                                        #1 | What's your favourite drink ?
+                                        <div
+                                          style="display: flex; align-items: center;"
+                                        >
+                                          <div
+                                            style="margin-right: 15px;"
+                                          >
+                                            <div
+                                              class="ui placeholder"
+                                              style="border-radius: 50%; width: 40px; height: 40px;"
+                                            >
+                                              <div
+                                                class="image"
+                                              />
+                                            </div>
+                                          </div>
+                                          #1 | What's your favourite drink ?
+                                          <div
+                                            style="margin-left: 10px;"
+                                          >
+                                            <i
+                                              aria-hidden="true"
+                                              class="green check icon"
+                                            />
+                                          </div>
+                                        </div>
                                       </h3>
                                     </div>
                                     <div
@@ -48610,12 +49943,84 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         >
                                           <Header
                                             as="h3"
-                                            content="#1 | What's your favourite drink ?"
                                           >
                                             <h3
                                               className="ui header"
                                             >
-                                              #1 | What's your favourite drink ?
+                                              <div
+                                                style={
+                                                  Object {
+                                                    "alignItems": "center",
+                                                    "display": "flex",
+                                                  }
+                                                }
+                                              >
+                                                <div
+                                                  style={
+                                                    Object {
+                                                      "marginRight": "15px",
+                                                    }
+                                                  }
+                                                >
+                                                  <UserAvatar
+                                                    customUserId="123412341234123412341234"
+                                                    size="S"
+                                                  >
+                                                    <BucketImgLoader
+                                                      defaultImg=""
+                                                      size="S"
+                                                      src=""
+                                                    >
+                                                      <Placeholder
+                                                        style={
+                                                          Object {
+                                                            "borderRadius": "50%",
+                                                            "height": "40px",
+                                                            "width": "40px",
+                                                          }
+                                                        }
+                                                      >
+                                                        <div
+                                                          className="ui placeholder"
+                                                          style={
+                                                            Object {
+                                                              "borderRadius": "50%",
+                                                              "height": "40px",
+                                                              "width": "40px",
+                                                            }
+                                                          }
+                                                        >
+                                                          <PlaceholderImage>
+                                                            <div
+                                                              className="image"
+                                                            />
+                                                          </PlaceholderImage>
+                                                        </div>
+                                                      </Placeholder>
+                                                    </BucketImgLoader>
+                                                  </UserAvatar>
+                                                </div>
+                                                #1 | What's your favourite drink ?
+                                                <div
+                                                  style={
+                                                    Object {
+                                                      "marginLeft": "10px",
+                                                    }
+                                                  }
+                                                >
+                                                  <Icon
+                                                    as="i"
+                                                    color="green"
+                                                    name="check"
+                                                  >
+                                                    <i
+                                                      aria-hidden="true"
+                                                      className="green check icon"
+                                                      onClick={[Function]}
+                                                    />
+                                                  </Icon>
+                                                </div>
+                                              </div>
                                             </h3>
                                           </Header>
                                         </div>
@@ -49476,7 +50881,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              #1 | What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                #1 | What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -49685,7 +51114,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                             <h3
                               class="ui header"
                             >
-                              #1 | What's your favourite drink ?
+                              <div
+                                style="display: flex; align-items: center;"
+                              >
+                                <div
+                                  style="margin-right: 15px;"
+                                >
+                                  <div
+                                    class="ui placeholder"
+                                    style="border-radius: 50%; width: 40px; height: 40px;"
+                                  >
+                                    <div
+                                      class="image"
+                                    />
+                                  </div>
+                                </div>
+                                #1 | What's your favourite drink ?
+                                <div
+                                  style="margin-left: 10px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
+                                  />
+                                </div>
+                              </div>
                             </h3>
                           </div>
                           <div
@@ -49927,7 +51380,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         <h3
                           class="ui header"
                         >
-                          What's your favourite drink ?
+                          <div
+                            style="display: flex; align-items: center;"
+                          >
+                            <div
+                              style="margin-right: 15px;"
+                            >
+                              <div
+                                class="ui placeholder"
+                                style="border-radius: 50%; width: 40px; height: 40px;"
+                              >
+                                <div
+                                  class="image"
+                                />
+                              </div>
+                            </div>
+                            What's your favourite drink ?
+                          </div>
                         </h3>
                       </div>
                     </div>
@@ -50661,7 +52130,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         <h3
                           class="ui header"
                         >
-                          What's your favourite drink ?
+                          <div
+                            style="display: flex; align-items: center;"
+                          >
+                            <div
+                              style="margin-right: 15px;"
+                            >
+                              <div
+                                class="ui placeholder"
+                                style="border-radius: 50%; width: 40px; height: 40px;"
+                              >
+                                <div
+                                  class="image"
+                                />
+                              </div>
+                            </div>
+                            What's your favourite drink ?
+                            <div
+                              style="margin-left: 10px;"
+                            >
+                              <i
+                                aria-hidden="true"
+                                class="green check icon"
+                              />
+                            </div>
+                          </div>
                         </h3>
                       </div>
                       <div
@@ -50861,7 +52354,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         <h3
                           class="ui header"
                         >
-                          #1 | What's your favourite drink ?
+                          <div
+                            style="display: flex; align-items: center;"
+                          >
+                            <div
+                              style="margin-right: 15px;"
+                            >
+                              <div
+                                class="ui placeholder"
+                                style="border-radius: 50%; width: 40px; height: 40px;"
+                              >
+                                <div
+                                  class="image"
+                                />
+                              </div>
+                            </div>
+                            #1 | What's your favourite drink ?
+                            <div
+                              style="margin-left: 10px;"
+                            >
+                              <i
+                                aria-hidden="true"
+                                class="green check icon"
+                              />
+                            </div>
+                          </div>
                         </h3>
                       </div>
                       <div
@@ -51656,7 +53173,31 @@ A 0 0 0 0 1, 287.30645161290323, 300
                         <h3
                           class="ui header"
                         >
-                          #1 | What's your favourite drink ?
+                          <div
+                            style="display: flex; align-items: center;"
+                          >
+                            <div
+                              style="margin-right: 15px;"
+                            >
+                              <div
+                                class="ui placeholder"
+                                style="border-radius: 50%; width: 40px; height: 40px;"
+                              >
+                                <div
+                                  class="image"
+                                />
+                              </div>
+                            </div>
+                            #1 | What's your favourite drink ?
+                            <div
+                              style="margin-left: 10px;"
+                            >
+                              <i
+                                aria-hidden="true"
+                                class="green check icon"
+                              />
+                            </div>
+                          </div>
                         </h3>
                       </div>
                       <div
@@ -51844,14 +53385,14 @@ A 0 0 0 0 1, 287.30645161290323, 300
         openOnTriggerClick={true}
       />
     </Modal>
-  </AnswerQuestionForm>
+  </View>
 </QuestionModal>
 `;
 
 exports[`QuestionModal component should shallow render 1`] = `""`;
 
 exports[`QuestionModal component should shallow render 2`] = `
-<AnswerQuestionForm
+<View
   closeAppModal={[Function]}
   currentQuestionId="123412341234123412341234"
   inputData={
@@ -51912,7 +53453,7 @@ exports[`QuestionModal component should shallow render 2`] = `
 `;
 
 exports[`QuestionModal component should shallow render 3`] = `
-<AnswerQuestionForm
+<View
   closeAppModal={[Function]}
   currentQuestionId="123412341234123412341234"
   inputData={
@@ -51978,7 +53519,7 @@ exports[`QuestionModal component should shallow render 4`] = `""`;
 exports[`QuestionModal component should shallow render 5`] = `""`;
 
 exports[`QuestionModal methods onClose should run 1`] = `
-<AnswerQuestionForm
+<View
   closeAppModal={[Function]}
   currentQuestionId="123412341234123412341234"
   inputData={
@@ -52039,7 +53580,7 @@ exports[`QuestionModal methods onClose should run 1`] = `
 `;
 
 exports[`QuestionModal methods onDelete should run 1`] = `
-<AnswerQuestionForm
+<View
   closeAppModal={[Function]}
   currentQuestionId="123412341234123412341234"
   inputData={
@@ -52100,7 +53641,7 @@ exports[`QuestionModal methods onDelete should run 1`] = `
 `;
 
 exports[`QuestionModal methods onDelete should run 2`] = `
-<AnswerQuestionForm
+<View
   closeAppModal={[Function]}
   currentQuestionId="123412341234123412341234"
   inputData={
@@ -52161,7 +53702,7 @@ exports[`QuestionModal methods onDelete should run 2`] = `
 `;
 
 exports[`QuestionModal methods onNavigate should run 1`] = `
-<AnswerQuestionForm
+<View
   closeAppModal={[Function]}
   currentQuestionId="123412341234123412341234"
   inputData={
@@ -52222,7 +53763,7 @@ exports[`QuestionModal methods onNavigate should run 1`] = `
 `;
 
 exports[`QuestionModal methods onNavigate should run 2`] = `
-<AnswerQuestionForm
+<View
   closeAppModal={[Function]}
   currentQuestionId="123412341234123412341234"
   inputData={
@@ -52283,7 +53824,7 @@ exports[`QuestionModal methods onNavigate should run 2`] = `
 `;
 
 exports[`QuestionModal methods onNavigate should run 3`] = `
-<AnswerQuestionForm
+<View
   closeAppModal={[Function]}
   currentQuestionId="123412341234123412341234"
   inputData={
@@ -52344,7 +53885,7 @@ exports[`QuestionModal methods onNavigate should run 3`] = `
 `;
 
 exports[`QuestionModal methods onNavigate should run 4`] = `
-<AnswerQuestionForm
+<View
   closeAppModal={[Function]}
   currentQuestionId="123412341234123412341234"
   inputData={
@@ -52405,7 +53946,7 @@ exports[`QuestionModal methods onNavigate should run 4`] = `
 `;
 
 exports[`QuestionModal methods onSubmit should run 1`] = `
-<AnswerQuestionForm
+<View
   closeAppModal={[Function]}
   currentQuestionId="123412341234123412341234"
   inputData={
@@ -52466,7 +54007,7 @@ exports[`QuestionModal methods onSubmit should run 1`] = `
 `;
 
 exports[`QuestionModal methods onSubmit should run 2`] = `
-<AnswerQuestionForm
+<View
   closeAppModal={[Function]}
   currentQuestionId="123412341234123412341234"
   deletable={true}
@@ -52528,7 +54069,7 @@ exports[`QuestionModal methods onSubmit should run 2`] = `
 `;
 
 exports[`QuestionModal methods onSubmit should run 3`] = `
-<AnswerQuestionForm
+<View
   closeAppModal={[Function]}
   currentQuestionId="123412341234123412341234"
   deletable={true}

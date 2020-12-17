@@ -20,7 +20,7 @@ export default ({
   remoteData,
   setActivePage,
   initialValues,
-  displayUsername,
+  filterByOtherUser,
   children,
 }) => (
   <Formik
@@ -41,28 +41,32 @@ export default ({
           <Form onSubmit={handleSubmit}>
             <Form.Group inline>
               <label>{dict.show}</label>
-              {(displayUsername ? [dict.created, dict.answered] : [dict.all]).map((label, i) => {
-                const filterValues = getValues(
-                  displayUsername ? [Filter.Created, Filter.Answered] : [Filter.All]
-                )
-                return (
-                  <Form.Radio
-                    key={i}
-                    name="filter"
-                    label={label}
-                    value={filterValues[Number(i)]}
-                    checked={displayUsername ? values.filter === filterValues[Number(i)] : true}
-                    onChange={getOnFilterChangeHandler(setFieldValue, setActivePage)}
-                    disabled={
-                      /* istanbul ignore next */
-                      !remoteData.user ||
-                      !remoteData.user.active ||
-                      !displayUsername ||
-                      isSubmitting
-                    }
-                  />
-                )
-              })}
+              {(filterByOtherUser ? [dict.created] : [dict.all, dict.created, dict.answered]).map(
+                (label, i) => {
+                  const filterValues = getValues(
+                    filterByOtherUser
+                      ? [Filter.Created]
+                      : [Filter.All, Filter.Created, Filter.Answered]
+                  )
+                  return (
+                    <Form.Radio
+                      key={i}
+                      name="filter"
+                      label={label}
+                      value={filterValues[Number(i)]}
+                      checked={filterByOtherUser || values.filter === filterValues[Number(i)]}
+                      onChange={getOnFilterChangeHandler(setFieldValue, setActivePage)}
+                      disabled={
+                        /* istanbul ignore next */
+                        !remoteData.user ||
+                        !remoteData.user.active ||
+                        filterByOtherUser ||
+                        isSubmitting
+                      }
+                    />
+                  )
+                }
+              )}
             </Form.Group>
             <Divider section />
             <Form.Group inline>
