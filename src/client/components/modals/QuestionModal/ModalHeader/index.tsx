@@ -1,5 +1,5 @@
 import React from 'react'
-import { Button, Header, Modal, Dropdown, Grid } from 'semantic-ui-react'
+import { Button, Header, Modal, Dropdown, Grid, Icon } from 'semantic-ui-react'
 
 import { UserAvatar } from 'client/components/index'
 import dict from 'client/components/dictionary'
@@ -47,25 +47,33 @@ export default ({
               </div>
             )}
             <div style={{ height: '26px' }}>
-              <Dropdown button icon={false} text="Options" pointing="top right">
+              <Dropdown button icon="dropdown" text="Options" pointing="top right">
                 <Dropdown.Menu>
+                  <Dropdown.Item onClick={() => {}}>
+                    <Icon name="share square" color="blue" />
+                    <b style={{ position: 'relative', left: '-5px' }}>{dict.share}</b>
+                  </Dropdown.Item>
                   {!deletable && (
                     <Dropdown.Item onClick={() => {}}>
-                      <b>{dict.watch}</b>
+                      <Icon name="favorite" color="yellow" />
+                      <b style={{ position: 'relative', left: '-5px' }}>{dict.watch}</b>
                     </Dropdown.Item>
                   )}
                   {!deletable && (
                     <Dropdown.Item onClick={() => {}}>
-                      <b>{dict.report}</b>
+                      <Icon name="ban" color="red" />
+                      <b style={{ position: 'relative', left: '-5px' }}>{dict.report}</b>
                     </Dropdown.Item>
                   )}
                   {deletable && (
                     <Dropdown.Item onClick={onDropdownDeleteClick}>
-                      <b>{dict.delete}</b>
+                      <Icon name="remove circle" color="red" />
+                      <b style={{ position: 'relative', left: '-5px' }}>{dict.delete}</b>
                     </Dropdown.Item>
                   )}
                   <Dropdown.Item onClick={closeAppModal}>
-                    <b>{dict.close}</b>
+                    <Icon name="step backward" color="green" />
+                    <b style={{ position: 'relative', left: '-5px' }}>{dict.back}</b>
                   </Dropdown.Item>
                 </Dropdown.Menu>
               </Dropdown>

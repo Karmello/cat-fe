@@ -1,5 +1,16 @@
 import React from 'react'
-import { Form, Button, Header, Modal, Checkbox, Divider, Segment } from 'semantic-ui-react'
+
+import {
+  Form,
+  Button,
+  Header,
+  Message,
+  Modal,
+  Checkbox,
+  Divider,
+  Segment,
+  Icon,
+} from 'semantic-ui-react'
 
 import dict from 'client/components/dictionary'
 import QuestionStats from './../QuestionStats'
@@ -18,12 +29,18 @@ export default ({
   onQuestionSubmitClick,
   inputData,
 }) => (
-  <Modal.Content>
-    <Segment>
-      <Header>
-        <div style={{ fontStyle: 'italic' }}>{text}</div>
-      </Header>
-    </Segment>
+  <Modal.Content scrolling>
+    <Message
+      info
+      content={
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <Icon name="question circle outline" color="grey" size="big" />
+          <Header>
+            <div style={{ fontStyle: 'italic', paddingLeft: '10px' }}>{text}</div>
+          </Header>
+        </div>
+      }
+    />
     {!didVote ? (
       <Segment basic padded>
         <Form size="big" loading={isSubmitting}>
@@ -57,24 +74,20 @@ export default ({
           })}
         </Form>
         <Divider hidden />
-        {!didVote && (
-          <>
-            <Button
-              floated="right"
-              content={dict.answerTheQuestion}
-              labelPosition="right"
-              icon="checkmark"
-              positive
-              disabled={
-                /* istanbul ignore next */
-                !dirty || !isValid || isSubmitting
-              }
-              type="submit"
-              onClick={onQuestionSubmitClick}
-            />
-            <Divider hidden />
-          </>
-        )}
+        <Button
+          floated="right"
+          content={dict.answerTheQuestion}
+          labelPosition="right"
+          icon="checkmark"
+          positive
+          disabled={
+            /* istanbul ignore next */
+            !dirty || !isValid || isSubmitting
+          }
+          type="submit"
+          onClick={onQuestionSubmitClick}
+        />
+        <Divider hidden />
       </Segment>
     ) : (
       <QuestionStats inputData={inputData} />

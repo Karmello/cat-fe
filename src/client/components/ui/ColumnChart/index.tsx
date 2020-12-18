@@ -26,26 +26,28 @@ const ColumnChart = ({ inputData, totalVotes }: TProps) => {
 
   return (
     <>
-      <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }}>
-        <VictoryBar
-          barWidth={23}
-          categories={columnLabels}
-          labelComponent={<VictoryLabel />}
-          style={{
-            data: {
-              fill: getColumnColor,
-              stroke: BLACK,
-              fillOpacity: 1,
-            },
-            labels: {
-              fill: BLACK,
-              fontSize: '10px',
-            },
-          }}
-          data={transformedData}
-        />
-      </VictoryChart>
-      <Header floated="right" as="h4" content={dict.get.totalVotesText(totalVotes)} />
+      <Header as="h4" content={dict.get.totalVotesText(totalVotes)} />
+      <div style={{ position: 'relative', top: '-20px' }}>
+        <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }}>
+          <VictoryBar
+            barWidth={23}
+            categories={columnLabels}
+            labelComponent={<VictoryLabel />}
+            style={{
+              data: {
+                fill: getColumnColor,
+                stroke: BLACK,
+                fillOpacity: 1,
+              },
+              labels: {
+                fill: BLACK,
+                fontSize: '10px',
+              },
+            }}
+            data={transformedData}
+          />
+        </VictoryChart>
+      </div>
     </>
   )
 }

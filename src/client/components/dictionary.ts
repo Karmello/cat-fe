@@ -91,6 +91,7 @@ export default {
   sent: 'Sent',
   settings: 'Settings',
   sex: 'Sex',
+  share: 'Share',
   show: 'Show',
   somethingWentWrong: 'Looks like something went wrong. The app will reload now ...',
   sortBy: 'Sort by',
@@ -122,7 +123,7 @@ export default {
       `This is how your question will look like. It will be possible to select ${maxSelectable} answer${
         maxSelectable > 1 ? 's.' : '.'
       }`,
-    totalVotesText: (total: number) => `${total} in total`,
+    totalVotesText: (total: number) => `${total}x in total`,
     usersQuestionsText: (username: string) => `${username}'s questions`,
     userSinceInfo: (timestamp: number) => `Joined ${humanizeDateTime(timestamp)}`,
   },

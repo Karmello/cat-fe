@@ -250,6 +250,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                           <div
                             style={
                               Object {
+                                "color": "lightgray",
                                 "marginLeft": "25px",
                                 "textAlign": "right",
                                 "textDecoration": "underline",
@@ -404,6 +405,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                           <div
                             style={
                               Object {
+                                "color": "lightgray",
                                 "marginLeft": "25px",
                                 "textAlign": "right",
                                 "textDecoration": "underline",
@@ -633,6 +635,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                           <div
                             style={
                               Object {
+                                "color": "lightgray",
                                 "marginLeft": "25px",
                                 "textAlign": "right",
                                 "textDecoration": "underline",
