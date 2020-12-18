@@ -15,3 +15,4 @@ export { default as answerQuestionRequest } from './question/answerQuestion/inde
 export { default as createQuestionRequest } from './question/createQuestion/index'
 export { default as deleteQuestionRequest } from './question/deleteQuestion/index'
 export { default as readQuestionsRequest } from './question/readQuestions/index'
+export { default as watchQuestionRequest } from './question/watchQuestion/index'

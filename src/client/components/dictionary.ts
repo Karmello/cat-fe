@@ -98,6 +98,7 @@ export default {
   submit: 'Submit',
   submitting: 'Submitting ...',
   submitYourAnswer: 'Submit your answer',
+  unwatch: 'Unwatch',
   upload: 'Upload',
   user: 'User',
   username: 'Username',
