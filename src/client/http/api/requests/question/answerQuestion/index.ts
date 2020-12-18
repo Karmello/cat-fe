@@ -23,7 +23,7 @@ export default async (
   }
 
   const res = await Promise.all([
-    api.put(API_PATH + ApiUrlPath.UpdateQuestion, selectedIndexes, {
+    api.put(API_PATH + ApiUrlPath.AnswerQuestion, selectedIndexes, {
       params: {
         questionId: inputData._id,
       },

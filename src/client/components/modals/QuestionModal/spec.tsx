@@ -15,7 +15,7 @@ jest.mock('react-redux', () => ({
 }))
 
 jest.mock('client/http/index', () => ({
-  updateQuestionRequest: () => Promise.resolve({ data: 'data' }),
+  answerQuestionRequest: () => Promise.resolve({ data: 'data' }),
   deleteQuestionRequest: () => Promise.resolve(),
 }))
 

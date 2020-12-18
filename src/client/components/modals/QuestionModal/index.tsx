@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 
 import { IQuestion } from 'shared/utils/index'
 import { TRemoteData, TAnswerQuestionFormValues, Direction, PageKey } from 'utils/index'
-import { updateQuestionRequest, deleteQuestionRequest } from 'client/http/index'
+import { answerQuestionRequest, deleteQuestionRequest } from 'client/http/index'
 
 import {
   toggleNoAccessModal,
@@ -34,7 +34,7 @@ const QuestionModal = ({ currentPageKey, currentQuestionId, remoteData }: TProps
   const onSubmit = (values: TAnswerQuestionFormValues) => {
     if (!user || !user.active) return dispatch(toggleNoAccessModal(true))
     if (!values.answer && !values.answers.some(item => item.selected)) return
-    return updateQuestionRequest(inputData, values).then(res => {
+    return answerQuestionRequest(inputData, values).then(res => {
       dispatch(storeUpdatedQuestion(res.data))
     })
   }
