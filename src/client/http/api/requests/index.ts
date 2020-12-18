@@ -11,7 +11,7 @@ export { default as saveUserRequest } from './user/saveUser/index'
 export { default as updatePasswordRequest } from './user/updatePassword/index'
 
 // question
+export { default as answerQuestionRequest } from './question/answerQuestion/index'
 export { default as createQuestionRequest } from './question/createQuestion/index'
-export { default as readQuestionsRequest } from './question/readQuestions/index'
-export { default as updateQuestionRequest } from './question/updateQuestion/index'
 export { default as deleteQuestionRequest } from './question/deleteQuestion/index'
+export { default as readQuestionsRequest } from './question/readQuestions/index'

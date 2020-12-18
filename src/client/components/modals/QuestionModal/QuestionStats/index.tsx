@@ -1,5 +1,5 @@
 import React from 'react'
-import { Grid, Segment, Header, Divider } from 'semantic-ui-react'
+import { Segment, Header, Divider } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { ColumnChart } from 'client/components/index'
@@ -22,7 +22,7 @@ const QuestionStats = ({ inputData }: TProps) => (
     >
       <div style={{ maxWidth: '400px', marginBottom: '50px' }}>
         {inputData.answers.map((item, i) => (
-          <div key ={i}>
+          <div key={i}>
             <div style={{ display: 'flex' }}>
               <div>
                 <Header size="small">{i + 1})</Header>
