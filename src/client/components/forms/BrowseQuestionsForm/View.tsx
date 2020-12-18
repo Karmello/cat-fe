@@ -43,12 +43,18 @@ export default ({
               <label>{dict.show}</label>
               {(filterByOtherUser
                 ? [dict.created]
-                : [dict.all, dict.created, dict.answered, dict.notAnswered]
+                : [dict.all, dict.created, dict.answered, dict.notAnswered, dict.watched]
               ).map((label, i) => {
                 const filterValues = getValues(
                   filterByOtherUser
                     ? [Filter.Created]
-                    : [Filter.All, Filter.Created, Filter.Answered, Filter.NotAnswered]
+                    : [
+                        Filter.All,
+                        Filter.Created,
+                        Filter.Answered,
+                        Filter.NotAnswered,
+                        Filter.Watched,
+                      ]
                 )
                 return (
                   <Form.Radio

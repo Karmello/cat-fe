@@ -45,7 +45,7 @@ const ColumnChart = ({ inputData, totalVotes }: TProps) => {
           data={transformedData}
         />
       </VictoryChart>
-      <Header floated="left" as="h4" content={dict.get.totalVotesText(totalVotes)} />
+      <Header floated="right" as="h4" content={dict.get.totalVotesText(totalVotes)} />
     </>
   )
 }

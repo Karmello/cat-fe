@@ -63,6 +63,7 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
                             textAlign: 'right',
                             marginLeft: '25px',
                             textDecoration: 'underline',
+                            color: 'lightgray',
                           }}
                         >
                           #{i + 1}

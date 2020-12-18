@@ -1,24 +1,13 @@
 import React from 'react'
 import { Formik } from 'formik'
-
-import {
-  Form,
-  Button,
-  Header,
-  Modal,
-  Checkbox,
-  Dropdown,
-  Grid,
-  Divider,
-  Segment,
-} from 'semantic-ui-react'
+import { Header, Modal } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { TAnswerQuestionFormValues, Direction } from 'utils/index'
-import { UserAvatar, DeleteQuestionModal } from 'client/components/index'
-import dict from 'client/components/dictionary'
+import { DeleteQuestionModal } from 'client/components/index'
 
-import QuestionStats from './QuestionStats'
+import ModalHeader from './ModalHeader'
+import ModalContent from './ModalContent'
 import initialValues from './initialValues'
 
 type TProps = {
@@ -88,130 +77,30 @@ const View = ({
               onClose={closeAppModal}
               size={didVote ? 'large' : undefined}
             >
-              <Modal.Header>
-                <Grid>
-                  <Grid.Row columns={2}>
-                    <Grid.Column verticalAlign="middle" width={12}>
-                      <Header as="h3">
-                        <div style={{ display: 'flex', alignItems: 'center' }}>
-                          <div style={{ marginRight: '15px' }}>
-                            <UserAvatar customUserId={inputData.userId} size="S" />
-                          </div>
-                          <div style={{ fontStyle: 'italic' }}>{text}</div>
-                          {no && (
-                            <div
-                              style={{
-                                marginLeft: '25px',
-                                textDecoration: 'underline',
-                              }}
-                            >
-                              #{no}
-                            </div>
-                          )}
-                        </div>
-                      </Header>
-                    </Grid.Column>
-                    <Grid.Column verticalAlign="middle" width={4}>
-                      <Button.Group floated="right">
-                        <div style={{ height: '26px' }}>
-                          <Dropdown button icon={false} text="Options" pointing="top right">
-                            <Dropdown.Menu>
-                              {!deletable && (
-                                <Dropdown.Item onClick={() => {}}>
-                                  <b>{dict.watch}</b>
-                                </Dropdown.Item>
-                              )}
-                              {!deletable && (
-                                <Dropdown.Item onClick={() => {}}>
-                                  <b>{dict.report}</b>
-                                </Dropdown.Item>
-                              )}
-                              {deletable && (
-                                <Dropdown.Item onClick={onDropdownDeleteClick}>
-                                  <b>{dict.delete}</b>
-                                </Dropdown.Item>
-                              )}
-                              <Dropdown.Item onClick={closeAppModal}>
-                                <b>{dict.close}</b>
-                              </Dropdown.Item>
-                            </Dropdown.Menu>
-                          </Dropdown>
-                        </div>
-                      </Button.Group>
-                    </Grid.Column>
-                  </Grid.Row>
-                </Grid>
-              </Modal.Header>
-              <Modal.Content>
-                {!didVote ? (
-                  <Segment basic padded>
-                    <Form size="big" loading={isSubmitting}>
-                      {answers.map((answer, i) => {
-                        const name = multipleChoice ? `answers[${i}].selected` : 'answer'
-                        /* istanbul ignore next */
-                        const onAnswerChange = (e, { value }) => {
-                          if (multipleChoice) {
-                            const numOfSelected = values.answers.filter(item => item.selected)
-                              .length
-                            setFieldValue(
-                              name,
-                              numOfSelected < maxSelectable ? !values.answers[i].selected : false
-                            )
-                          } else {
-                            setFieldValue(name, value)
-                          }
-                        }
-                        return (
-                          <Form.Field
-                            key={i}
-                            control={Checkbox}
-                            name={name}
-                            label={answer.text}
-                            value={String(i)}
-                            checked={
-                              multipleChoice
-                                ? values.answers[i].selected
-                                : values.answer === String(i)
-                            }
-                            onChange={onAnswerChange}
-                            radio={!multipleChoice}
-                            disabled={isSubmitting}
-                          />
-                        )
-                      })}
-                    </Form>
-                    <Divider hidden />
-                    {!didVote && (
-                      <>
-                        <Button
-                          floated="right"
-                          content={dict.answerTheQuestion}
-                          labelPosition="right"
-                          icon="checkmark"
-                          positive
-                          disabled={
-                            /* istanbul ignore next */
-                            !dirty || !isValid || isSubmitting
-                          }
-                          type="submit"
-                          onClick={onQuestionSubmitClick}
-                        />
-                        <Divider hidden />
-                      </>
-                    )}
-                  </Segment>
-                ) : (
-                  <QuestionStats inputData={inputData} />
-                )}
-              </Modal.Content>
-              <Modal.Actions>
-                {showQuickNavigation && (
-                  <Button.Group>
-                    <Button icon="left chevron" onClick={onNavPrevClick} />
-                    <Button icon="right chevron" onClick={onNavNextClick} />
-                  </Button.Group>
-                )}
-              </Modal.Actions>
+              <ModalHeader
+                inputData={inputData}
+                no={no}
+                showQuickNavigation={showQuickNavigation}
+                deletable={deletable}
+                onNavPrevClick={onNavPrevClick}
+                onNavNextClick={onNavNextClick}
+                onDropdownDeleteClick={onDropdownDeleteClick}
+                closeAppModal={closeAppModal}
+              />
+              <ModalContent
+                text={text}
+                didVote={didVote}
+                isSubmitting={isSubmitting}
+                answers={answers}
+                multipleChoice={multipleChoice}
+                values={values}
+                setFieldValue={setFieldValue}
+                maxSelectable={maxSelectable}
+                dirty={dirty}
+                isValid={isValid}
+                onQuestionSubmitClick={onQuestionSubmitClick}
+                inputData={inputData}
+              />
             </Modal>
           )
         }}

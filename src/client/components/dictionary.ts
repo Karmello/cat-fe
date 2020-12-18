@@ -103,6 +103,7 @@ export default {
   users: 'Users',
   warning: 'Warning',
   watch: 'Watch',
+  watched: 'Watched',
   welcomeToTheApp: 'Welcome to the Ask The World app',
   youCanAddUpToNumOfAnswers: `You can add up to ${MAX_NUM_OF_ANSWERS} answers.`,
   yourQuestion: 'Your question',

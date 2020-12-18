@@ -1,0 +1,78 @@
+import React from 'react'
+import { Button, Header, Modal, Dropdown, Grid } from 'semantic-ui-react'
+
+import { UserAvatar } from 'client/components/index'
+import dict from 'client/components/dictionary'
+
+export default ({
+  inputData,
+  no,
+  showQuickNavigation,
+  deletable,
+  onNavPrevClick,
+  onNavNextClick,
+  onDropdownDeleteClick,
+  closeAppModal,
+}) => (
+  <Modal.Header>
+    <Grid>
+      <Grid.Row columns={2}>
+        <Grid.Column verticalAlign="middle">
+          <Header as="h3">
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <div style={{ marginRight: '15px' }}>
+                <UserAvatar customUserId={inputData.userId} size="S" />
+              </div>
+              {no && (
+                <div
+                  style={{
+                    marginRight: '15px',
+                    textDecoration: 'underline',
+                  }}
+                >
+                  #{no}
+                </div>
+              )}
+            </div>
+          </Header>
+        </Grid.Column>
+        <Grid.Column verticalAlign="middle">
+          <Button.Group floated="right">
+            {showQuickNavigation && (
+              <div style={{ marginRight: '7px' }}>
+                <Button.Group>
+                  <Button icon="left chevron" onClick={onNavPrevClick} />
+                  <Button icon="right chevron" onClick={onNavNextClick} />
+                </Button.Group>
+              </div>
+            )}
+            <div style={{ height: '26px' }}>
+              <Dropdown button icon={false} text="Options" pointing="top right">
+                <Dropdown.Menu>
+                  {!deletable && (
+                    <Dropdown.Item onClick={() => {}}>
+                      <b>{dict.watch}</b>
+                    </Dropdown.Item>
+                  )}
+                  {!deletable && (
+                    <Dropdown.Item onClick={() => {}}>
+                      <b>{dict.report}</b>
+                    </Dropdown.Item>
+                  )}
+                  {deletable && (
+                    <Dropdown.Item onClick={onDropdownDeleteClick}>
+                      <b>{dict.delete}</b>
+                    </Dropdown.Item>
+                  )}
+                  <Dropdown.Item onClick={closeAppModal}>
+                    <b>{dict.close}</b>
+                  </Dropdown.Item>
+                </Dropdown.Menu>
+              </Dropdown>
+            </div>
+          </Button.Group>
+        </Grid.Column>
+      </Grid.Row>
+    </Grid>
+  </Modal.Header>
+)
