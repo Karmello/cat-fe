@@ -5,7 +5,7 @@ import dict from 'client/components/dictionary'
 
 export default ({
   showDeleteModal,
-  isDeleting,
+  makingRequest,
   onModalClose,
   onModalAcceptClick,
   onModalCancelClick,
@@ -14,7 +14,7 @@ export default ({
     <Header icon={<Icon name="remove" color="red" />} content={dict.warning} />
     <Modal.Content>
       {dict.deleteQuestionWarning}
-      {isDeleting && (
+      {makingRequest && (
         /* istanbul ignore next */
         <Segment basic padded>
           <Divider hidden />
@@ -26,9 +26,9 @@ export default ({
     </Modal.Content>
     <Modal.Actions>
       <Button.Group>
-        <Button disabled={isDeleting} content={dict.back} onClick={onModalCancelClick} />
+        <Button disabled={makingRequest} content={dict.back} onClick={onModalCancelClick} />
         <Button
-          disabled={isDeleting}
+          disabled={makingRequest}
           content={dict.delete}
           onClick={onModalAcceptClick}
           color="red"

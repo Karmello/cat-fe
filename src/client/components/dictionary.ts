@@ -50,6 +50,7 @@ export default {
   info: 'Info',
   itemFound: 'item found',
   itemsFound: 'items found',
+  justAsked: "You've just asked",
   keywords: 'Keywords',
   login: 'Login',
   logout: 'Logout',

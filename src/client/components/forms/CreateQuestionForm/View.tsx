@@ -81,8 +81,13 @@ const CreateQuestionForm = ({
       /* istanbul ignore next */
       const onRemoveAnswerBtnClick = () => {
         if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) {
-          if (multipleChoice && maxSelectable > MIN_NUM_OF_ANSWERS)
+          if (multipleChoice && maxSelectable > MIN_NUM_OF_ANSWERS) {
             setFieldValue('options.maxSelectable', maxSelectable - 1)
+          }
+          setFieldValue(
+            'answers',
+            values.answers.filter((a, i) => i < currentNumOfAnswers - 1)
+          )
           delete errors[`answer${currentNumOfAnswers}`]
           onRemoveAnswer()
         }

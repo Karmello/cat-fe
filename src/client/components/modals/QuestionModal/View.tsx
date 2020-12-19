@@ -19,10 +19,11 @@ type TProps = {
   onDelete: (id: string) => Promise<any>
   closeAppModal: () => void
   deletable: boolean
-  isDeleting: boolean
+  makingRequest: boolean
   showDeleteModal: boolean
   setShowDeleteModal: (show: boolean) => void
   onNavigate: (direction: Direction) => void
+  onWatchClick: () => void
 }
 
 const View = ({
@@ -34,10 +35,11 @@ const View = ({
   onDelete,
   closeAppModal,
   deletable,
-  isDeleting,
+  makingRequest,
   showDeleteModal,
   setShowDeleteModal,
   onNavigate,
+  onWatchClick,
 }: TProps) => {
   //
   const {
@@ -50,26 +52,32 @@ const View = ({
   const didVote = answers.some(answer => answer.votesInfo.didVote)
 
   /* istanbul ignore next */
-  const onNavPrevClick = () => onNavigate(Direction.Prev)
-  /* istanbul ignore next */
-  const onNavNextClick = () => onNavigate(Direction.Next)
-  /* istanbul ignore next */
   const onDropdownDeleteClick = () => setShowDeleteModal(true)
   /* istanbul ignore next */
-  const onModalCancelClick = () => !isDeleting && setShowDeleteModal(false)
+  const onModalCancelClick = () => !makingRequest && setShowDeleteModal(false)
   /* istanbul ignore next */
   const onModalAcceptClick = () => onDelete(_id)
   /* istanbul ignore next */
-  const onModalClose = () => !isDeleting && setShowDeleteModal(false)
+  const onModalClose = () => !makingRequest && setShowDeleteModal(false)
 
   return (
     <>
       <Header as="h3">{text}</Header>
       <Formik initialValues={initialValues} onSubmit={onSubmit}>
-        {({ values, handleSubmit, dirty, isValid, isSubmitting, setFieldValue }) => {
+        {({ values, handleSubmit, dirty, isValid, isSubmitting, setFieldValue, resetForm }) => {
           //
           /* istanbul ignore next */
           const onQuestionSubmitClick = () => handleSubmit()
+          /* istanbul ignore next */
+          const onNavPrevClick = () => {
+            resetForm()
+            onNavigate(Direction.Prev)
+          }
+          /* istanbul ignore next */
+          const onNavNextClick = () => {
+            resetForm()
+            onNavigate(Direction.Next)
+          }
 
           return (
             <Modal
@@ -86,6 +94,8 @@ const View = ({
                 onNavNextClick={onNavNextClick}
                 onDropdownDeleteClick={onDropdownDeleteClick}
                 closeAppModal={closeAppModal}
+                makingRequest={makingRequest}
+                onWatchClick={onWatchClick}
               />
               <ModalContent
                 text={text}
@@ -107,7 +117,7 @@ const View = ({
       </Formik>
       <DeleteQuestionModal
         showDeleteModal={showDeleteModal}
-        isDeleting={isDeleting}
+        makingRequest={makingRequest}
         onModalClose={onModalClose}
         onModalAcceptClick={onModalAcceptClick}
         onModalCancelClick={onModalCancelClick}

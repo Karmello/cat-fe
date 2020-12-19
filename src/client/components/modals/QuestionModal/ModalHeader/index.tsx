@@ -1,6 +1,5 @@
-import React, { useState } from 'react'
+import React from 'react'
 
-import { watchQuestionRequest } from 'client/http/index'
 import View from './View'
 
 export default ({
@@ -12,17 +11,10 @@ export default ({
   onNavNextClick,
   onDropdownDeleteClick,
   closeAppModal,
+  makingRequest,
+  onWatchClick,
 }) => {
   //
-  const [makingRequest, setMakingRequest] = useState<boolean>(false)
-
-  const onWatchClick = () => {
-    setMakingRequest(true)
-    watchQuestionRequest(inputData._id).then(() => {
-      setMakingRequest(false)
-    })
-  }
-
   return (
     <View
       inputData={inputData}

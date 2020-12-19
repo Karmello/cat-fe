@@ -4,9 +4,9 @@ import { Dispatch } from 'redux'
 import { useLocation, useHistory } from 'react-router-dom'
 import qs from 'qs'
 
+import { READ_QUESTIONS_MAX, Filter } from 'shared/utils/index'
 import { PageKey, TStore, TRemoteData, BROWSE_PAGE_CONFIG } from 'utils/index'
-
-import { READ_QUESTIONS_MAX } from 'shared/utils/index'
+import { resetQuestionsData } from 'client/store/actions/index'
 import { getLocalItem, getPageByKey } from 'client/helpers/index'
 
 import View from './View'
@@ -49,11 +49,15 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
 
   useEffect(() => {
     if (pathname === pagePath) {
+      //
+      if (!remoteData.user) browsePageConfig.filter = Filter.All
       const { _id } = qs.parse(search.substring(1))
+
       if (_id) {
         if (profileUser && profileUser._id === _id && _id !== user._id) {
           setFilterByOtherUser(true)
           setActivePage(1)
+          browsePageConfig.filter = Filter.Created
           document.getElementById('hiddenSearchQuestionsButton').click()
         } else {
           replace(pagePath)
@@ -67,8 +71,20 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
     return () => {
       setFilterByOtherUser(false)
       setActivePage(1)
+      dispatch(resetQuestionsData())
     }
-  }, [dispatch, replace, pathname, search, profileUser, user, pagePath])
+  }, [
+    dispatch,
+    replace,
+    pathname,
+    search,
+    profileUser,
+    user,
+    pagePath,
+    browsePageConfig.filter,
+    filterByOtherUser,
+    remoteData.user,
+  ])
 
   return (
     <View

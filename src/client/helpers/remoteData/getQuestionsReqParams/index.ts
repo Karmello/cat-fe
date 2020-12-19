@@ -8,11 +8,11 @@ export default (
   pageNo: number,
   filterByOtherUser: boolean,
   remoteData: TRemoteData
-): any => ({
-  userId: filterByOtherUser ? get(remoteData, 'profileUser._id') : undefined,
+): IRequestQuery => ({
+  userId: filterByOtherUser ? get(remoteData, 'profileUser._id') : get(remoteData, 'user._id'),
   filter: values.filter,
   sortBy: values.sortBy,
   pageNo,
-  keywords: get(values, 'keywords'),
+  keywords: get(values, 'keywords') || undefined,
   keywordsMode: values.keywords ? values.keywordsMode : undefined,
 })

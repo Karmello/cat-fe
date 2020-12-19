@@ -25,16 +25,14 @@ export default ({
               <div style={{ marginRight: '15px' }}>
                 <UserAvatar customUserId={inputData.userId} size="S" />
               </div>
-              {no && (
-                <div
-                  style={{
-                    marginRight: '15px',
-                    textDecoration: 'underline',
-                  }}
-                >
-                  #{no}
-                </div>
-              )}
+              <div
+                style={{
+                  marginRight: '15px',
+                  textDecoration: 'underline',
+                }}
+              >
+                {no ? `#${no}` : dict.justAsked}
+              </div>
             </div>
           </Header>
         </Grid.Column>
