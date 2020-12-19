@@ -2,7 +2,7 @@ import moxios from 'moxios'
 
 import { api } from 'client/http/index'
 import { dbQuestionMock } from 'mocks/index'
-import readQuestions from './index'
+import getQuestions from './index'
 
 const dispatch = jest.fn()
 
@@ -23,7 +23,7 @@ jest.mock('client/render', () => ({
   }),
 }))
 
-describe('readQuestions request', () => {
+describe('getQuestions request', () => {
   //
   beforeEach(() => moxios.install(api))
   afterEach(() => moxios.uninstall())
@@ -38,7 +38,7 @@ describe('readQuestions request', () => {
       })
     })
 
-    readQuestions({}).then(res => {
+    getQuestions({}).then(res => {
       expect(res.status).toEqual(200)
       expect(res.data).toEqual([dbQuestionMock])
       expect(dispatch).toHaveBeenCalledTimes(3)

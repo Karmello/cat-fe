@@ -23,7 +23,7 @@ jest.mock('client/render', () => ({
   }),
 }))
 
-describe('readQuestions request', () => {
+describe('getQuestions request', () => {
   //
   beforeEach(() => {
     moxios.install(api)
