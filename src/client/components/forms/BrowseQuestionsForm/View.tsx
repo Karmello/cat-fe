@@ -1,9 +1,10 @@
 import React from 'react'
 import { Formik } from 'formik'
 import getValues from 'lodash/values'
-import { Button, Form, Loader, Divider } from 'semantic-ui-react'
+import { Button, Form, Loader, Icon } from 'semantic-ui-react'
 
 import { Filter, SortBy } from 'shared/utils/index'
+import { APP_ICONS } from 'utils/index'
 import dict from 'client/components/dictionary'
 
 import {
@@ -25,6 +26,7 @@ export default ({
   //
   let filterOptions
   let filterValues
+  let filterIcons
 
   if (!remoteData.user) {
     filterOptions = [dict.all]
@@ -35,6 +37,7 @@ export default ({
   } else {
     filterOptions = [dict.all, dict.created, dict.answered, dict.notAnswered, dict.watched]
     filterValues = [Filter.All, Filter.Created, Filter.Answered, Filter.NotAnswered, Filter.Watched]
+    filterIcons = [null, APP_ICONS.created, APP_ICONS.answered, null, APP_ICONS.watched]
   }
 
   return (
@@ -55,25 +58,39 @@ export default ({
             </Loader>
             <Form onSubmit={handleSubmit}>
               <Form.Group inline>
-                <label>{dict.show}</label>
-                {filterOptions.map((label, i) => {
-                  return (
-                    <Form.Radio
+                {filterOptions.map((label, i) => (
+                  <div style={{ marginBottom: '3px' }}>
+                    <Button
                       key={i}
-                      name="filter"
-                      label={label}
-                      value={filterValues[Number(i)]}
-                      checked={values.filter === filterValues[Number(i)]}
-                      onChange={getOnFilterChangeHandler(setFieldValue, setActivePage)}
+                      basic
+                      color={values.filter !== filterValues[Number(i)] ? undefined : 'blue'}
+                      onClick={() =>
+                        getOnFilterChangeHandler(
+                          setFieldValue,
+                          setActivePage,
+                          filterValues[Number(i)]
+                        )
+                      }
                       disabled={
                         /* istanbul ignore next */
-                        !remoteData.user || !remoteData.user.active || isSubmitting
+                        !remoteData.user ||
+                        !remoteData.user.active ||
+                        isSubmitting ||
+                        filterByOtherUser
                       }
-                    />
-                  )
-                })}
+                    >
+                      <div style={{ display: 'flex' }}>
+                        {filterIcons && filterIcons[i] && (
+                          <div style={{ marginRight: '3px' }}>
+                            <Icon {...filterIcons[i]} />
+                          </div>
+                        )}
+                        <div>{label}</div>
+                      </div>
+                    </Button>
+                  </div>
+                ))}
               </Form.Group>
-              <Divider section />
               <Form.Group inline>
                 <label>{dict.sortBy}</label>
                 {[dict.dateCreated, dict.mostPopular].map((label, i) => {
@@ -91,7 +108,6 @@ export default ({
                   )
                 })}
               </Form.Group>
-              <Divider section />
               <Form.Input
                 name="keywords"
                 label={dict.keywords}

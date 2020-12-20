@@ -1,4 +1,5 @@
 import React from 'react'
+import get from 'lodash/get'
 
 import {
   Header,
@@ -74,7 +75,11 @@ export default ({
           size="tiny"
           label={
             /* istanbul ignore next */
-            remoteData.questions.count === 1 ? dict.itemFound : dict.itemsFound
+            dict.get.itemsFoundText(
+              remoteData.questions.count,
+              filterByOtherUser ? get(remoteData, 'profileUser.username') : null,
+              browsePageConfig.filter
+            )
           }
           value={formatNumber(remoteData.questions.count)}
         />

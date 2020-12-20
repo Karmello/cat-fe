@@ -1,7 +1,7 @@
 import { QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
 import { checkMaxLength } from 'client/validation/index'
 
-export const getOnFilterChangeHandler = (setFieldValue, setActivePage) => (e, { value }) => {
+export const getOnFilterChangeHandler = (setFieldValue, setActivePage, value) => {
   setFieldValue('filter', value)
   setActivePage(1)
   document.getElementById('hiddenSearchQuestionsButton').click()

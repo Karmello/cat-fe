@@ -1,6 +1,6 @@
 /* istanbul ignore file */
 
-import { USER_MIN_AGE, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
+import { USER_MIN_AGE, MAX_NUM_OF_ANSWERS, Filter } from 'shared/utils/index'
 import { AVATAR_SIZE } from 'utils/index'
 import { humanizeDateTime } from 'client/helpers'
 
@@ -49,7 +49,6 @@ export default {
   home: 'Home',
   info: 'Info',
   itemFound: 'item found',
-  itemsFound: 'items found',
   justAsked: "You've just asked",
   keywords: 'Keywords',
   login: 'Login',
@@ -120,6 +119,16 @@ export default {
       return `Answered ${votes} time${votes !== 1 ? 's' : ''}`
     },
     creationDateInfo: (timestamp: number) => `Created ${humanizeDateTime(timestamp)}`,
+    itemsFoundText: (count: number, username: string, filter: Filter): string => {
+      const filterMap = {
+        [Filter.All]: 'in total',
+        [Filter.Created]: `${username || 'you'} created`,
+        [Filter.Answered]: 'you answered',
+        [Filter.NotAnswered]: 'you not yet answered',
+        [Filter.Watched]: 'you watching',
+      }
+      return (count > 1 ? 'items ' : 'item ') + filterMap[filter]
+    },
     pageNo: (pageNo: number) => `Page #${pageNo}`,
     previewQuestionInfo: (maxSelectable: number) =>
       `This is how your question will look like. It will be possible to select ${maxSelectable} answer${
