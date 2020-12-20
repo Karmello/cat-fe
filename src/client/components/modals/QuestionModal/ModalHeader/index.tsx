@@ -1,32 +1,25 @@
 import React from 'react'
 
+import { PageKey } from 'utils/index'
 import View from './View'
 
-export default ({
-  inputData,
-  no,
-  showQuickNavigation,
-  deletable,
-  onNavPrevClick,
-  onNavNextClick,
-  onDropdownDeleteClick,
-  closeAppModal,
-  makingRequest,
-  onWatchClick,
-}) => {
+export default props => {
   //
+  const { remoteData, inputData, currentPageKey } = props
+  const { user, questions } = remoteData
+
+  const showQuickNavigation = questions.count > 1 && currentPageKey === PageKey.BrowseQuestionsPage
+  const deletable = user && user._id === inputData.userId
+  const watchable = user && user._id !== inputData.userId
+  const reportable = user && user._id !== inputData.userId
+
   return (
     <View
-      inputData={inputData}
-      no={no}
       showQuickNavigation={showQuickNavigation}
       deletable={deletable}
-      onNavPrevClick={onNavPrevClick}
-      onNavNextClick={onNavNextClick}
-      onDropdownDeleteClick={onDropdownDeleteClick}
-      closeAppModal={closeAppModal}
-      onWatchClick={onWatchClick}
-      makingRequest={makingRequest}
+      watchable={watchable}
+      reportable={reportable}
+      {...props}
     />
   )
 }

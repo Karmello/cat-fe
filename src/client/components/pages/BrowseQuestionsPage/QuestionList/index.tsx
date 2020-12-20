@@ -3,10 +3,11 @@ import { Dispatch } from 'redux'
 import { useHistory } from 'react-router-dom'
 import { Grid, Header, Divider } from 'semantic-ui-react'
 
+import { IQuestion } from 'shared/utils/index'
 import { TRemoteData, PageKey } from 'utils/index'
 import { setCurrentQuestionId } from 'client/store/actions'
 import { getPageByKey } from 'client/helpers/index'
-import { UserAvatar } from 'client/components/index'
+import { UserAvatar, QuestionStatusArea } from 'client/components/index'
 import dict from 'client/components/dictionary'
 
 type TProps = {
@@ -21,7 +22,7 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
 
   return (
     <div style={{ width: '100%' }}>
-      {remoteData.questions.data.map((item, i) => {
+      {remoteData.questions.data.map((item: IQuestion, i) => {
         //
         const onAvatarClick = () =>
           push(`${getPageByKey(PageKey.ProfilePage).path}?_id=${item.userId}`)
@@ -57,6 +58,7 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
                           <Header.Subheader>
                             {dict.get.answeredTimesInfo(item.answeredTimes)}
                           </Header.Subheader>
+                          <QuestionStatusArea inputData={item} />
                         </div>
                         <div
                           style={{

@@ -40,7 +40,7 @@ const View = ({
               {visibleUser.username}
               {visibleUser._id === authUser._id && visibleUser.active && (
                 <span style={{ marginLeft: '5px' }}>
-                  <Icon name="check circle" color="green" />
+                  <Icon name="check circle outline" color="green" />
                 </span>
               )}
             </>

@@ -71,7 +71,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
     return () => {
       setFilterByOtherUser(false)
       setActivePage(1)
-      dispatch(resetQuestionsData())
+      if (pathname !== pagePath) dispatch(resetQuestionsData())
     }
   }, [
     dispatch,

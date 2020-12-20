@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 
 import { IQuestion, Filter } from 'shared/utils/index'
+import { TAnswerQuestionFormValues, Direction, PageKey, BROWSE_PAGE_CONFIG } from 'utils/index'
 import { storeNewQuestionData } from 'client/store/actions/index'
 import { getLocalItem } from 'client/helpers/index'
 
@@ -12,14 +13,6 @@ import {
 } from 'client/http/index'
 
 import {
-  TRemoteData,
-  TAnswerQuestionFormValues,
-  Direction,
-  PageKey,
-  BROWSE_PAGE_CONFIG,
-} from 'utils/index'
-
-import {
   toggleNoAccessModal,
   setCurrentQuestionId,
   storeUpdatedQuestion,
@@ -27,14 +20,10 @@ import {
 
 import View from './View'
 
-type TProps = {
-  currentPageKey: PageKey
-  currentQuestionId: string
-  remoteData: TRemoteData
-}
-
-const QuestionModal = ({ currentPageKey, currentQuestionId, remoteData }: TProps) => {
+const QuestionModal = props => {
   //
+  const { currentPageKey, currentQuestionId, remoteData } = props
+
   const dispatch = useDispatch()
 
   const [currentData, setCurrentData] = useState<{ question: IQuestion; no: number }>(null)
@@ -120,20 +109,16 @@ const QuestionModal = ({ currentPageKey, currentQuestionId, remoteData }: TProps
   return (
     <View
       no={currentData.no}
-      showQuickNavigation={
-        remoteData.questions.count > 1 && currentPageKey === PageKey.BrowseQuestionsPage
-      }
-      currentQuestionId={currentQuestionId}
       inputData={currentData.question}
       onSubmit={onSubmit}
       onDelete={onDelete}
       closeAppModal={onClose}
-      deletable={remoteData.user && remoteData.user._id === currentData.question.userId}
       makingRequest={makingRequest}
       showDeleteModal={showDeleteModal}
       setShowDeleteModal={setShowDeleteModal}
       onNavigate={onNavigate}
       onWatchClick={onWatchClick}
+      {...props}
     />
   )
 }

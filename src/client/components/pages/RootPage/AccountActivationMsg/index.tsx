@@ -37,7 +37,7 @@ export default ({ user }) => {
             size="small"
             floated="right"
             loading={isLoading}
-            icon={done ? <Icon name="check" /> : undefined}
+            icon={done ? <Icon name="check circle outline" /> : undefined}
             content={!done ? dict.send : dict.sent}
             onClick={onClick}
             disabled={isLoading || done}

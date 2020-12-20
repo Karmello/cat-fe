@@ -1,20 +1,22 @@
 import React from 'react'
 import { Button, Header, Modal, Dropdown, Grid, Icon } from 'semantic-ui-react'
 
-import { UserAvatar } from 'client/components/index'
+import { UserAvatar, QuestionStatusArea } from 'client/components/index'
 import dict from 'client/components/dictionary'
 
 export default ({
   inputData,
   no,
-  showQuickNavigation,
-  deletable,
   onNavPrevClick,
   onNavNextClick,
   onDropdownDeleteClick,
   closeAppModal,
   onWatchClick,
   makingRequest,
+  showQuickNavigation,
+  deletable,
+  watchable,
+  reportable,
 }) => (
   <Modal.Header>
     <Grid>
@@ -32,6 +34,7 @@ export default ({
                 }}
               >
                 {no ? `#${no}` : dict.justAsked}
+                <QuestionStatusArea inputData={inputData} />
               </div>
             </div>
           </Header>
@@ -60,7 +63,7 @@ export default ({
                     <Icon name="share square" color="blue" />
                     <b style={{ position: 'relative', left: '-5px' }}>{dict.share}</b>
                   </Dropdown.Item>
-                  {!deletable && (
+                  {watchable && (
                     <Dropdown.Item onClick={onWatchClick}>
                       <Icon name="favorite" color="yellow" />
                       <b style={{ position: 'relative', left: '-5px' }}>
@@ -68,7 +71,7 @@ export default ({
                       </b>
                     </Dropdown.Item>
                   )}
-                  {!deletable && (
+                  {reportable && (
                     <Dropdown.Item onClick={() => {}}>
                       <Icon name="ban" color="red" />
                       <b style={{ position: 'relative', left: '-5px' }}>{dict.report}</b>

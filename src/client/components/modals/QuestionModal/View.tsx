@@ -2,46 +2,27 @@ import React from 'react'
 import { Formik } from 'formik'
 import { Header, Modal } from 'semantic-ui-react'
 
-import { IQuestion } from 'shared/utils/index'
-import { TAnswerQuestionFormValues, Direction } from 'utils/index'
+import { Direction } from 'utils/index'
 import { DeleteQuestionModal } from 'client/components/index'
 
 import ModalHeader from './ModalHeader'
 import ModalContent from './ModalContent'
 import initialValues from './initialValues'
 
-type TProps = {
-  no: number
-  showQuickNavigation: boolean
-  currentQuestionId: string
-  inputData: IQuestion
-  onSubmit: (values: TAnswerQuestionFormValues) => any
-  onDelete: (id: string) => Promise<any>
-  closeAppModal: () => void
-  deletable: boolean
-  makingRequest: boolean
-  showDeleteModal: boolean
-  setShowDeleteModal: (show: boolean) => void
-  onNavigate: (direction: Direction) => void
-  onWatchClick: () => void
-}
-
-const View = ({
-  no,
-  showQuickNavigation,
-  currentQuestionId,
-  inputData,
-  onSubmit,
-  onDelete,
-  closeAppModal,
-  deletable,
-  makingRequest,
-  showDeleteModal,
-  setShowDeleteModal,
-  onNavigate,
-  onWatchClick,
-}: TProps) => {
+const View = props => {
   //
+  const {
+    inputData,
+    setShowDeleteModal,
+    onDelete,
+    makingRequest,
+    onSubmit,
+    onNavigate,
+    currentQuestionId,
+    closeAppModal,
+    showDeleteModal,
+  } = props
+
   const {
     _id,
     text,
@@ -86,16 +67,10 @@ const View = ({
               size={didVote ? 'large' : undefined}
             >
               <ModalHeader
-                inputData={inputData}
-                no={no}
-                showQuickNavigation={showQuickNavigation}
-                deletable={deletable}
                 onNavPrevClick={onNavPrevClick}
                 onNavNextClick={onNavNextClick}
                 onDropdownDeleteClick={onDropdownDeleteClick}
-                closeAppModal={closeAppModal}
-                makingRequest={makingRequest}
-                onWatchClick={onWatchClick}
+                {...props}
               />
               <ModalContent
                 text={text}

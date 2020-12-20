@@ -1,11 +1,14 @@
+import { AxiosResponse } from 'axios'
+
 import { ApiUrlPath } from 'shared/utils/index'
-import { getDelayReqPromise } from 'client/helpers'
-import { getStore } from 'client/store'
+import { storeUpdatedQuestion } from 'client/store/actions/index'
+import { getDelayReqPromise } from 'client/helpers/index'
+import { getStore } from 'client/store/index'
 import { api } from 'client/http/index'
 
 export default async (questionId: string): Promise<any> => {
   //
-  const { getState } = getStore()
+  const { dispatch, getState } = getStore()
   const { API_PATH } = getState().environment
 
   const res = await Promise.all([
@@ -16,6 +19,8 @@ export default async (questionId: string): Promise<any> => {
     }),
     getDelayReqPromise(),
   ])
+
+  dispatch(storeUpdatedQuestion((res[0] as AxiosResponse).data))
 
   return res[0]
 }
