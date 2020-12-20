@@ -11,7 +11,7 @@ export default ({
   onModalCancelClick,
 }) => (
   <Modal size="tiny" open={showDeleteModal} onClose={onModalClose}>
-    <Header icon={<Icon name="remove" color="red" />} content={dict.warning} />
+    <Header icon={<Icon name="remove circle" color="red" />} content={dict.warning} />
     <Modal.Content>
       {dict.deleteQuestionWarning}
       {makingRequest && (
