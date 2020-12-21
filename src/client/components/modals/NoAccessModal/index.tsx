@@ -16,9 +16,13 @@ const NoAccessModal = ({ isOpen, doClose, remoteData }: TProps) => {
 
   return (
     <Modal size="tiny" open={isOpen} onClose={doClose}>
-      <Header icon={<Icon name="lock" color="red" />} content={dict.info} />
-      {!user && <Modal.Content>{dict.actionNotAllowedReasonOne}</Modal.Content>}
-      {user && !user.active && <Modal.Content>{dict.actionNotAllowedReasonTwo}</Modal.Content>}
+      <Header icon={<Icon name="lock" color="red" />} content={dict.modals.noAccess.header} />
+      {!user && (
+        <Modal.Content>{dict.modals.noAccess.description.actionNotAllowedReasonOne}</Modal.Content>
+      )}
+      {user && !user.active && (
+        <Modal.Content>{dict.modals.noAccess.description.actionNotAllowedReasonTwo}</Modal.Content>
+      )}
       <Modal.Actions>
         <Button.Group>
           <Button content={dict.modals.buttons.close} onClick={doClose} />

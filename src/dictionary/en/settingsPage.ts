@@ -21,4 +21,8 @@ export default {
     upload: 'Upload',
     browse: 'Browse',
   },
+  loader: 'Submitting ...',
+  messages: {
+    saved: 'Saved !',
+  },
 }

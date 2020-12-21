@@ -20,8 +20,10 @@ const ErrorPage = () => {
     <Message icon error>
       <Icon name="circle notched" loading />
       <Message.Content>
-        <Message.Header>{dict.error}</Message.Header>
-        {code === 401 ? dict.yourTokenExpired : dict.somethingWentWrong}
+        <Message.Header>{dict.errorPage.info.header}</Message.Header>
+        {code === 401
+          ? dict.errorPage.info.description.yourTokenExpired
+          : dict.errorPage.info.description.somethingWentWrong}
       </Message.Content>
     </Message>
   )

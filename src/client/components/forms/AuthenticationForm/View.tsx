@@ -54,7 +54,7 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
       return (
         <>
           <Loader indeterminate active={isSubmitting}>
-            {dict.submitting}
+            {dict.authPage.login.loader}
           </Loader>
           <Form onSubmit={handleSubmit} error={Boolean(authFormAsyncErrMsg)}>
             {authFormAsyncErrMsg && <Message error size="small" content={authFormAsyncErrMsg} />}

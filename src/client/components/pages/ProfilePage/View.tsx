@@ -25,7 +25,14 @@ const View = ({
 }) => {
   //
   if (displayNoUser) {
-    return <Message error icon="user" header={dict.error} content={dict.noSuchUserFound} />
+    return (
+      <Message
+        error
+        icon="user"
+        header={dict.profilePage.noUserInfo.header}
+        content={dict.profilePage.noUserInfo.description}
+      />
+    )
   }
 
   return (
@@ -69,7 +76,7 @@ const View = ({
                     <a href={'mailto:' + visibleUser.email}>{visibleUser.email}</a>
                   </Header.Subheader>
                   <Header.Subheader>
-                    {dict.get.userSinceInfo(visibleUser.timestamp)}
+                    {dict.profilePage.badge.userSinceInfo(visibleUser.timestamp)}
                   </Header.Subheader>
                 </Header>
               )}
@@ -96,7 +103,7 @@ const View = ({
                   <Divider />
                   {visibleUser._id !== authUser._id && (
                     <Button color="blue" floated="right" onClick={onUserQuestionsClick}>
-                      {dict.get.usersQuestionsText(visibleUser.username)}
+                      {dict.profilePage.buttons.usersQuestionsLabel(visibleUser.username)}
                     </Button>
                   )}
                 </>

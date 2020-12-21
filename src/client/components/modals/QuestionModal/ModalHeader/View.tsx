@@ -28,13 +28,10 @@ export default ({
               <div style={{ marginRight: '15px' }}>
                 <UserAvatar customUserId={inputData.userId} size="S" />
               </div>
-              <div
-                style={{
-                  marginRight: '15px',
-                  textDecoration: 'underline',
-                }}
-              >
-                {no ? `#${no}` : dict.justAsked}
+              <div style={{ textDecoration: 'underline' }}>
+                {no ? `#${no}` : dict.modals.question.header.title.newQuestion}
+              </div>
+              <div>
                 <QuestionStatusArea inputData={inputData} />
               </div>
             </div>
@@ -54,7 +51,7 @@ export default ({
               <Dropdown
                 button
                 icon="dropdown"
-                text={dict.modals.question.dropdown.label}
+                text={dict.modals.question.header.dropdown.label}
                 pointing="top right"
                 loading={makingRequest}
                 disabled={makingRequest}
@@ -63,7 +60,7 @@ export default ({
                   <Dropdown.Item onClick={() => {}}>
                     <Icon {...APP_ICONS.share} />
                     <b style={{ position: 'relative', left: '-5px' }}>
-                      {dict.modals.question.dropdown.items.share}
+                      {dict.modals.question.header.dropdown.items.share}
                     </b>
                   </Dropdown.Item>
                   {watchable && (
@@ -71,8 +68,8 @@ export default ({
                       <Icon {...APP_ICONS.watched} />
                       <b style={{ position: 'relative', left: '-5px' }}>
                         {inputData.watched
-                          ? dict.modals.question.dropdown.items.unwatch
-                          : dict.modals.question.dropdown.items.watch}
+                          ? dict.modals.question.header.dropdown.items.unwatch
+                          : dict.modals.question.header.dropdown.items.watch}
                       </b>
                     </Dropdown.Item>
                   )}
@@ -80,7 +77,7 @@ export default ({
                     <Dropdown.Item onClick={() => {}}>
                       <Icon {...APP_ICONS.ban} />
                       <b style={{ position: 'relative', left: '-5px' }}>
-                        {dict.modals.question.dropdown.items.report}
+                        {dict.modals.question.header.dropdown.items.report}
                       </b>
                     </Dropdown.Item>
                   )}
@@ -88,14 +85,14 @@ export default ({
                     <Dropdown.Item onClick={onDropdownDeleteClick}>
                       <Icon {...APP_ICONS.delete} />
                       <b style={{ position: 'relative', left: '-5px' }}>
-                        {dict.modals.question.dropdown.items.delete}
+                        {dict.modals.question.header.dropdown.items.delete}
                       </b>
                     </Dropdown.Item>
                   )}
                   <Dropdown.Item onClick={closeAppModal}>
                     <Icon {...APP_ICONS.back} />
                     <b style={{ position: 'relative', left: '-5px' }}>
-                      {dict.modals.question.dropdown.items.back}
+                      {dict.modals.question.header.dropdown.items.back}
                     </b>
                   </Dropdown.Item>
                 </Dropdown.Menu>

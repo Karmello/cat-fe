@@ -120,7 +120,7 @@ export default ({
       return (
         <>
           <Loader indeterminate active={isSubmitting}>
-            {dict.saving}
+            {dict.authPage.register.loader}
           </Loader>
           <Form onSubmit={handleSubmit}>
             <Form.Input
@@ -159,8 +159,8 @@ export default ({
             <Form.Field
               name="dateOfBirth"
               control={SemanticDatepicker}
-              label={dict.authPage.register.fields.dateOfBirth}
-              placeholder={dict.select}
+              label={dict.authPage.register.fields.dateOfBirth.label}
+              placeholder={dict.authPage.register.fields.dateOfBirth.placeholder}
               value={
                 /* istanbul ignore next */
                 values.dateOfBirth ? new Date(values.dateOfBirth) : ''
@@ -171,14 +171,14 @@ export default ({
               clearable={false}
               showToday={false}
               datePickerOnly
-              format={dict.dateOfBirthFormat}
+              format={dict.authPage.register.fields.dateOfBirth.format}
               icon={false}
               error={handleError(errors, 'dateOfBirth')}
             />
             <Form.Dropdown
               name="country"
-              label={dict.authPage.register.fields.country}
-              placeholder={dict.select}
+              label={dict.authPage.register.fields.country.label}
+              placeholder={dict.authPage.register.fields.country.placeholder}
               value={values.country}
               options={countries}
               onChange={onCountryChange}

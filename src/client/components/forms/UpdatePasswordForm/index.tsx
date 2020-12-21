@@ -22,7 +22,7 @@ const UpdatePasswordForm = ({ dispatch }) => {
     updatePasswordRequest(values)
       .then((res: AxiosResponse) => {
         resetForm(initialValues)
-        dispatch(toggleSnackBar(AppSnackBarType.Success, dict.saved))
+        dispatch(toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.messages.saved))
       })
       .catch(getHandleApiErrorMethod(setApiErrors))
 

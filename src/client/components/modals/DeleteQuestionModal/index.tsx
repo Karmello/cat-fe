@@ -16,7 +16,7 @@ export default ({
       content={dict.modals.deleteQuestion.header}
     />
     <Modal.Content>
-      {dict.deleteQuestionWarning}
+      {dict.modals.deleteQuestion.description}
       {makingRequest && (
         /* istanbul ignore next */
         <Segment basic padded>
@@ -36,7 +36,7 @@ export default ({
         />
         <Button
           disabled={makingRequest}
-          content={dict.modals.buttons.back}
+          content={dict.modals.buttons.delete}
           onClick={onModalAcceptClick}
           color="red"
         />

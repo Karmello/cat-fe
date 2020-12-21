@@ -13,25 +13,25 @@ export default ({ navigateTo, handleLogout, user }) => {
     <Menu>
       <Container>
         <Menu.Item link header as="h3" onClick={getOnClickHandler(PageKey.HomePage)}>
-          {dict.appBar.menu.item1}
+          {dict.app.appBar.menu.item1}
         </Menu.Item>
         <Menu.Item onClick={getOnClickHandler(PageKey.BrowseQuestionsPage)}>
-          {dict.appBar.menu.item2}
+          {dict.app.appBar.menu.item2}
         </Menu.Item>
         <Menu.Item onClick={getOnClickHandler(PageKey.CreateQuestionPage)}>
-          {dict.appBar.menu.item3}
+          {dict.app.appBar.menu.item3}
         </Menu.Item>
         {Boolean(user) && (
           <Dropdown item text={user.username}>
             <Dropdown.Menu>
               <Dropdown.Item onClick={getOnClickHandler(PageKey.ProfilePage)}>
-                {dict.appBar.menu.item4.item1}
+                {dict.app.appBar.menu.item4.item1}
               </Dropdown.Item>
               <Dropdown.Item onClick={getOnClickHandler(PageKey.SettingsPage)}>
-                {dict.appBar.menu.item4.item2}
+                {dict.app.appBar.menu.item4.item2}
               </Dropdown.Item>
               <Dropdown.Item onClick={getOnClickHandler()}>
-                {dict.appBar.menu.item4.item3}
+                {dict.app.appBar.menu.item4.item3}
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>

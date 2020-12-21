@@ -53,7 +53,7 @@ export default ({
       }
     />
     <Divider hidden />
-    <Message info size="tiny" content={dict.searchQuestionsInfo} />
+    <Message info size="tiny" content={dict.browseQuestionsPage.info.keywords} />
     <Divider hidden />
     <BrowseQuestionsForm
       remoteData={remoteData}
@@ -75,7 +75,7 @@ export default ({
           size="tiny"
           label={
             /* istanbul ignore next */
-            dict.get.itemsFoundText(
+            dict.browseQuestionsPage.list.itemsFoundText(
               remoteData.questions.count,
               filterByOtherUser ? get(remoteData, 'profileUser.username') : null,
               browsePageConfig.filter
@@ -103,7 +103,7 @@ export default ({
             nextItem={{ content: <Icon name="angle right" />, icon: true }}
             pageItem={
               <Dropdown
-                text={dict.get.pageNo(activePage)}
+                text={dict.browseQuestionsPage.list.pagination.pageNo(activePage)}
                 style={{
                   border: 'none',
                   borderRight: '1px solid lightgray',
@@ -113,7 +113,7 @@ export default ({
                 search
                 selection
                 compact
-                placeholder={dict.select}
+                placeholder={dict.browseQuestionsPage.list.pagination.placeholder}
                 options={Array.from({ length: totalPages }).map((value, index) => ({
                   key: index + 1,
                   value: index + 1,

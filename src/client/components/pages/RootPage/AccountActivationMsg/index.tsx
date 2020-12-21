@@ -32,13 +32,17 @@ export default ({ user }) => {
       size="tiny"
       content={() => (
         <>
-          {dict.accountActivationInfo}
+          {dict.rootPage.activationBox.description}
           <Button
             size="small"
             floated="right"
             loading={isLoading}
             icon={done ? <Icon name="check circle outline" /> : undefined}
-            content={!done ? dict.send : dict.sent}
+            content={
+              !done
+                ? dict.rootPage.activationBox.buttons.send
+                : dict.rootPage.activationBox.buttons.sent
+            }
             onClick={onClick}
             disabled={isLoading || done}
           />

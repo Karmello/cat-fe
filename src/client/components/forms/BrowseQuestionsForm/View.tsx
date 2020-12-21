@@ -60,7 +60,7 @@ export default ({
         return (
           <>
             <Loader indeterminate active={isSubmitting}>
-              {dict.searching}
+              {dict.browseQuestionsPage.loader}
             </Loader>
             <Form onSubmit={handleSubmit}>
               <Form.Group inline>

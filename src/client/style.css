@@ -24,3 +24,7 @@ body {
     align-items: flex-start !important;
   }
 }
+
+i.bordered.icon {
+  padding: 0.52em 0 !important;
+}

@@ -65,7 +65,7 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
       return (
         <>
           <Loader indeterminate active={isSubmitting}>
-            {dict.submitting}
+            {dict.settingsPage.loader}
           </Loader>
           <Form onSubmit={handleSubmit}>
             <Form.Input

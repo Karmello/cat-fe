@@ -122,12 +122,12 @@ const CreateQuestionForm = ({
       return (
         <>
           <Loader indeterminate active={isSubmitting}>
-            {dict.submitting}
+            {dict.createQuestionPage.loader}
           </Loader>
           <Form>
             {currentViewNum === 1 && (
               <>
-                <Message info content={dict.youCanAddUpToNumOfAnswers} />
+                <Message info content={dict.createQuestionPage.info} />
                 <Divider hidden />
                 <Grid stackable>
                   <Grid.Row columns={2}>
@@ -191,7 +191,7 @@ const CreateQuestionForm = ({
                           <Form.Input
                             key={n}
                             name={name}
-                            label={dict.get.answerNumber(n)}
+                            label={dict.createQuestionPage.fields.answerNumber(n)}
                             value={values.answers[n - 1] && values.answers[n - 1].text}
                             onChange={onAnswerChange(name, errorFieldName)}
                             autoComplete="new-password"
@@ -222,7 +222,7 @@ const CreateQuestionForm = ({
             )}
             {currentViewNum === 2 && (
               <>
-                <Message info content={dict.get.previewQuestionInfo(maxSelectable)} />
+                <Message info content={dict.createQuestionPage.preview.info(maxSelectable)} />
                 <Grid stackable centered>
                   <Grid.Row>
                     <Grid.Column width="10">

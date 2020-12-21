@@ -11,7 +11,7 @@ const AppFooter = () => (
         <Grid.Column width={4} textAlign="center">
           <div style={{ height: '300px' }}>
             <Header inverted dividing>
-              <Header.Subheader content={dict.appFooter.section1.header} />
+              <Header.Subheader content={dict.app.appFooter.section1.header} />
             </Header>
             <a href={'mailto:' + APP_EMAIL}>{APP_EMAIL}</a>
           </div>

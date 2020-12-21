@@ -26,7 +26,7 @@ const ColumnChart = ({ inputData, totalVotes }: TProps) => {
 
   return (
     <>
-      <Header as="h4" content={dict.get.totalVotesText(totalVotes)} />
+      <Header as="h4" content={dict.modals.question.content.totalVotes(totalVotes)} />
       <div style={{ position: 'relative', top: '-20px' }}>
         <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }}>
           <VictoryBar

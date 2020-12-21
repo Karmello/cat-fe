@@ -11,11 +11,19 @@ export default {
       },
       username: 'Username',
       password: 'Password',
-      dateOfBirth: 'Date of birth',
-      country: 'Country',
+      dateOfBirth: {
+        label: 'Date of birth',
+        placeholder: 'Select ...',
+        format: 'DD-MM-YYYY',
+      },
+      country: {
+        label: 'Country',
+        placeholder: 'Select ...',
+      },
       sex: 'Sex',
     },
     submit: 'Submit',
+    loader: 'Saving ...',
   },
   login: {
     header: 'Login',
@@ -24,5 +32,6 @@ export default {
       password: 'Password',
     },
     submit: 'Submit',
+    loader: 'Submitting ...',
   },
 }

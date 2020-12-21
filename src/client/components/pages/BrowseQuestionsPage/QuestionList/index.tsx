@@ -53,10 +53,12 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
                             {item.text}
                           </div>
                           <Header.Subheader>
-                            {dict.get.creationDateInfo(item.timestamp)}
+                            {dict.browseQuestionsPage.list.item.creationDateInfo(item.timestamp)}
                           </Header.Subheader>
                           <Header.Subheader>
-                            {dict.get.answeredTimesInfo(item.answeredTimes)}
+                            {dict.browseQuestionsPage.list.item.answeredTimesInfo(
+                              item.answeredTimes
+                            )}
                           </Header.Subheader>
                           <QuestionStatusArea inputData={item} />
                         </div>
