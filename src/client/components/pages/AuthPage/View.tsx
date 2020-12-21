@@ -12,9 +12,10 @@ export default ({ onAuthSuccess }) => (
           as="h3"
           icon={<Icon name="user plus" color="blue" />}
           content={dict.authPage.register.header}
+          dividing
         />
         <Message info size="tiny" content={dict.authPage.register.info} />
-        <Divider />
+        <Divider hidden />
         <SaveUserForm isNew={true} onAuthSuccess={onAuthSuccess} />
       </Grid.Column>
       <Grid.Column floated="right" width="7">
@@ -22,8 +23,9 @@ export default ({ onAuthSuccess }) => (
           as="h3"
           icon={<Icon name="user circle" color="blue" />}
           content={dict.authPage.login.header}
+          dividing
         />
-        <Divider />
+        <Divider hidden />
         <AuthenticationForm onAuthSuccess={onAuthSuccess} />
       </Grid.Column>
     </Grid.Row>

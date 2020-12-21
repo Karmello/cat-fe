@@ -127,8 +127,6 @@ const CreateQuestionForm = ({
           <Form>
             {currentViewNum === 1 && (
               <>
-                <Message info content={dict.createQuestionPage.info} />
-                <Divider hidden />
                 <Grid stackable>
                   <Grid.Row columns={2}>
                     <Grid.Column width="5">
@@ -174,6 +172,7 @@ const CreateQuestionForm = ({
                   </Grid.Row>
                   <Grid.Row columns={1}>
                     <Grid.Column>
+                      <Message compact info content={dict.createQuestionPage.info} />
                       <Button floated="right" size="tiny" onClick={onAddAnswerBtnClick}>
                         {dict.createQuestionPage.buttons.add}
                       </Button>
@@ -241,7 +240,6 @@ const CreateQuestionForm = ({
                           radio={!multipleChoice}
                         />
                       ))}
-                      <Divider hidden />
                       <Divider />
                       <Button
                         floated="right"

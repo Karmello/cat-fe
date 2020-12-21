@@ -1,6 +1,6 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Form, Button, Loader, Grid } from 'semantic-ui-react'
+import { Form, Button, Loader, Grid, Divider } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 
 import { Sex } from 'shared/utils/index'
@@ -217,6 +217,7 @@ export default ({
                 </Grid.Column>
               </Grid.Row>
             </Grid>
+            <Divider />
             <Button
               type="submit"
               floated="right"

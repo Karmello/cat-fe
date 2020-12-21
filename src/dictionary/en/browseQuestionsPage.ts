@@ -12,6 +12,7 @@ export default {
       watched: 'Watched',
     },
     sort: {
+      label: 'Sort by',
       dateCreated: 'Date created',
       mostPopular: 'Most popular',
     },
@@ -48,8 +49,4 @@ export default {
     search: 'Search',
   },
   loader: 'Searching ...',
-  info: {
-    keywords:
-      'To make your search more accurate, you can provide space separated keywords and choose to expect either all of them or at least one to be a part of question.',
-  },
 }

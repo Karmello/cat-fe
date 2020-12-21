@@ -1,7 +1,7 @@
 import React from 'react'
 import { Formik } from 'formik'
 import getValues from 'lodash/values'
-import { Button, Form, Loader, Icon } from 'semantic-ui-react'
+import { Button, Form, Loader, Icon, Divider } from 'semantic-ui-react'
 
 import { Filter, SortBy } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
@@ -98,7 +98,7 @@ export default ({
                 ))}
               </Form.Group>
               <Form.Group inline>
-                <label>{dict.browseQuestionsPage.fields.sort.dateCreated}</label>
+                <label>{dict.browseQuestionsPage.fields.sort.label}</label>
                 {[
                   dict.browseQuestionsPage.fields.sort.dateCreated,
                   dict.browseQuestionsPage.fields.sort.mostPopular,
@@ -154,6 +154,7 @@ export default ({
                   type="submit"
                   style={{ display: 'none' }}
                 />
+                <Divider />
                 <Button
                   type="submit"
                   floated="right"

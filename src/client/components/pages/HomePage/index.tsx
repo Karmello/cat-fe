@@ -26,8 +26,10 @@ const HomePage = ({ user, stats }) => {
         as="h3"
         icon={<Icon name="handshake outline" color="blue" />}
         content={dict.homePage.header}
+        dividing
       />
-      {!user ? (
+      <Divider hidden />
+      {!user && (
         <>
           <div style={{ height: '26px' }}>
             <Button floated="right" color="blue" onClick={goToAuthPage}>
@@ -36,8 +38,6 @@ const HomePage = ({ user, stats }) => {
           </div>
           <Divider hidden />
         </>
-      ) : (
-        <Divider hidden />
       )}
       <Step.Group fluid widths="3">
         <Step>

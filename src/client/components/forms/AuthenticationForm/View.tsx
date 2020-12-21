@@ -1,6 +1,6 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Form, Button, Loader, Message } from 'semantic-ui-react'
+import { Form, Button, Loader, Message, Divider } from 'semantic-ui-react'
 
 import {
   checkPresence,
@@ -75,6 +75,7 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
               disabled={isSubmitting}
               autoComplete="off"
             />
+            <Divider />
             <Button
               type="submit"
               floated="right"

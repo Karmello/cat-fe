@@ -6,7 +6,6 @@ import {
   Icon,
   Divider,
   Pagination,
-  Message,
   Statistic,
   Button,
   Dropdown,
@@ -38,6 +37,7 @@ export default ({
     <Header
       as="h3"
       icon={<Icon name="search" color="blue" />}
+      dividing
       content={
         <>
           {dict.browseQuestionsPage.header}
@@ -52,8 +52,6 @@ export default ({
         </>
       }
     />
-    <Divider hidden />
-    <Message info size="tiny" content={dict.browseQuestionsPage.info.keywords} />
     <Divider hidden />
     <BrowseQuestionsForm
       remoteData={remoteData}
