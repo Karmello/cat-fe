@@ -11,7 +11,7 @@ module.exports = function (api) {
         alias: {
           '^shared(.+)': './src/lib/ask-the-world-shared/\\1',
           '^src(.+)': './src/\\1',
-          '^(client|server|utils|mocks)(.+)': './src/\\1/\\2',
+          '^(client|server|utils|mocks|dictionary)(.+)': './src/\\1/\\2',
         },
       },
     ],

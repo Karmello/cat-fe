@@ -4,7 +4,7 @@ import { Tab, Header, Grid, Divider, Icon } from 'semantic-ui-react'
 
 import { SaveUserForm, UpdatePasswordForm, UploadAvatarForm } from 'client/components/index'
 import { TStore } from 'utils/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 const SettingsPage = ({ remoteData }) => {
   //
@@ -18,16 +18,16 @@ const SettingsPage = ({ remoteData }) => {
         as="h3"
         attached="top"
         icon={<Icon name="settings" color="blue" />}
-        content={dict.settings}
+        content={dict.settingsPage.header}
       />
       <Tab
         renderActiveOnly={false}
         menu={{ attached: true, pointing: true }}
         panes={[
           {
-            menuItem: dict.personalDetails,
+            menuItem: dict.settingsPage.tabs.personalDetails,
             pane: (
-              <Tab.Pane key={dict.personalDetails} attached="bottom">
+              <Tab.Pane key={dict.settingsPage.tabs.personalDetails} attached="bottom">
                 <Grid stackable centered>
                   <Grid.Row verticalAlign="top">
                     <Grid.Column width="7">
@@ -40,9 +40,9 @@ const SettingsPage = ({ remoteData }) => {
             ),
           },
           {
-            menuItem: dict.password,
+            menuItem: dict.settingsPage.tabs.password,
             pane: (
-              <Tab.Pane key={dict.password} attached="bottom">
+              <Tab.Pane key={dict.settingsPage.tabs.password} attached="bottom">
                 <Grid stackable centered>
                   <Grid.Row verticalAlign="top">
                     <Grid.Column width="7">
@@ -55,9 +55,9 @@ const SettingsPage = ({ remoteData }) => {
             ),
           },
           {
-            menuItem: dict.profilePicture,
+            menuItem: dict.settingsPage.tabs.profilePicture,
             pane: (
-              <Tab.Pane key={dict.profilePicture} attached="bottom">
+              <Tab.Pane key={dict.settingsPage.tabs.profilePicture} attached="bottom">
                 <Grid stackable centered>
                   <Grid.Row verticalAlign="top">
                     <Grid.Column width="16">
@@ -69,10 +69,6 @@ const SettingsPage = ({ remoteData }) => {
               </Tab.Pane>
             ),
           },
-          // {
-          //   menuItem: dict.payment,
-          //   pane: <Tab.Pane key={dict.payment} attached="bottom"></Tab.Pane>,
-          // },
         ]}
       />
     </>

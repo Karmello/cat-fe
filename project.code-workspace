@@ -55,6 +55,9 @@
     {
       "name": "pages",
       "path": "src\\client\\components\\pages"
+    },
+    {
+      "path": "src\\dictionary"
     }
   ],
   "settings": {

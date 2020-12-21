@@ -1,7 +1,7 @@
 import times from 'lodash/times'
 
 import { IQuestion } from 'shared/utils/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 export const transformData = (inputData: IQuestion, totalVotesNum: number) => {
   const data = inputData.answers.map((item, i) => {

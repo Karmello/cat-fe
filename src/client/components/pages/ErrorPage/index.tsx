@@ -4,7 +4,7 @@ import qs from 'qs'
 
 import { PageKey, ERROR_PAGE_RELOAD_DELAY } from 'utils/index'
 import { getPageByKey } from 'client/helpers'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 const ErrorPage = () => {
   //

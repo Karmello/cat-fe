@@ -13,7 +13,7 @@ import {
 
 import { checkPresence, checkMinLength, checkMaxLength } from 'client/validation/index'
 import { handleError } from 'client/helpers/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 import initialValues from './initialValues'
 import initialErrors from './initialErrors'
@@ -135,7 +135,7 @@ const CreateQuestionForm = ({
                       <Form.Field
                         control={Checkbox}
                         name="options.multipleChoice"
-                        label={dict.multipleChoiceMode}
+                        label={dict.createQuestionPage.fields.multipleChoiceMode}
                         checked={multipleChoice}
                         onChange={onMultipleChoiceModeChange}
                         toggle
@@ -144,7 +144,7 @@ const CreateQuestionForm = ({
                     <Grid.Column width="5">
                       <Form.Dropdown
                         name="options.maxSelectable"
-                        label={dict.maxSelectableAnswers}
+                        label={dict.createQuestionPage.fields.maxSelectableAnswers}
                         text={String(maxSelectable)}
                         value={maxSelectable}
                         options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
@@ -163,7 +163,7 @@ const CreateQuestionForm = ({
                     <Grid.Column>
                       <Form.Input
                         name="text"
-                        label={dict.yourQuestion}
+                        label={dict.createQuestionPage.fields.yourQuestion}
                         value={values.text}
                         onChange={onTextChange}
                         disabled={isSubmitting}
@@ -175,10 +175,10 @@ const CreateQuestionForm = ({
                   <Grid.Row columns={1}>
                     <Grid.Column>
                       <Button floated="right" size="tiny" onClick={onAddAnswerBtnClick}>
-                        {dict.addChar}
+                        {dict.createQuestionPage.buttons.add}
                       </Button>
                       <Button floated="right" size="tiny" onClick={onRemoveAnswerBtnClick}>
-                        {dict.removeChar}
+                        {dict.createQuestionPage.buttons.remove}
                       </Button>
                     </Grid.Column>
                   </Grid.Row>
@@ -212,7 +212,7 @@ const CreateQuestionForm = ({
                           }
                           onClick={onPreview}
                         >
-                          {dict.preview}
+                          {dict.createQuestionPage.buttons.preview}
                         </Button>
                       </Button.Group>
                     </Grid.Column>
@@ -249,7 +249,7 @@ const CreateQuestionForm = ({
                         disabled={isSubmitting}
                         onClick={onSubmitBtnClick}
                       >
-                        {dict.create}
+                        {dict.createQuestionPage.buttons.create}
                       </Button>
                       <Button
                         floated="right"
@@ -258,7 +258,7 @@ const CreateQuestionForm = ({
                         onClick={onGoBack}
                         basic
                       >
-                        {dict.back}
+                        {dict.createQuestionPage.buttons.back}
                       </Button>
                     </Grid.Column>
                   </Grid.Row>

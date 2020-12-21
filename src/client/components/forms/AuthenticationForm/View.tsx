@@ -16,7 +16,7 @@ import {
   PASSWORD_MAX_LENGTH,
 } from 'shared/utils/index'
 
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsyncErrMsg }) => (
   <Formik
@@ -60,7 +60,7 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
             {authFormAsyncErrMsg && <Message error size="small" content={authFormAsyncErrMsg} />}
             <Form.Input
               name="username"
-              label={dict.username}
+              label={dict.authPage.login.fields.username}
               value={values.username}
               onChange={onUsernameChange}
               disabled={isSubmitting}
@@ -69,7 +69,7 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
             <Form.Input
               name="password"
               type="password"
-              label={dict.password}
+              label={dict.authPage.login.fields.password}
               value={values.password}
               onChange={onPasswordChange}
               disabled={isSubmitting}
@@ -84,7 +84,7 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
                 !isValid || isSubmitting
               }
             >
-              {dict.submit}
+              {dict.authPage.login.submit}
             </Button>
           </Form>
         </>

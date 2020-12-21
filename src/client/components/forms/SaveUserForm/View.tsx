@@ -5,7 +5,7 @@ import SemanticDatepicker from 'react-semantic-ui-datepickers'
 
 import { Sex } from 'shared/utils/index'
 import { handleError } from 'client/helpers/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 import {
   checkPresence,
@@ -125,8 +125,8 @@ export default ({
           <Form onSubmit={handleSubmit}>
             <Form.Input
               name="email"
-              label={dict.email}
-              placeholder={dict.emailExample}
+              label={dict.authPage.register.fields.email.label}
+              placeholder={dict.authPage.register.fields.email.placeholder}
               value={values.email}
               onChange={onEmailChange}
               disabled={isSubmitting}
@@ -135,7 +135,7 @@ export default ({
             />
             <Form.Input
               name="username"
-              label={dict.username}
+              label={dict.authPage.register.fields.username}
               placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
               value={values.username}
               onChange={onUsernameChange}
@@ -147,7 +147,7 @@ export default ({
               <Form.Input
                 name="password"
                 type="password"
-                label={dict.password}
+                label={dict.authPage.register.fields.password}
                 placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
                 value={values.password}
                 onChange={onPasswordChange}
@@ -159,7 +159,7 @@ export default ({
             <Form.Field
               name="dateOfBirth"
               control={SemanticDatepicker}
-              label={dict.dateOfBirth}
+              label={dict.authPage.register.fields.dateOfBirth}
               placeholder={dict.select}
               value={
                 /* istanbul ignore next */
@@ -177,7 +177,7 @@ export default ({
             />
             <Form.Dropdown
               name="country"
-              label={dict.country}
+              label={dict.authPage.register.fields.country}
               placeholder={dict.select}
               value={values.country}
               options={countries}
@@ -187,13 +187,16 @@ export default ({
               selection
               error={handleError(errors, 'country')}
             />
-            <Form.Field label={dict.sex} error={handleError(errors, 'sex')} />
+            <Form.Field
+              label={dict.authPage.register.fields.sex}
+              error={handleError(errors, 'sex')}
+            />
             <Grid stackable>
               <Grid.Row columns={2}>
                 <Grid.Column width="5">
                   <Form.Checkbox
                     name="sex"
-                    label={dict.female}
+                    label={dict.common.sex.female}
                     value={Sex.Female}
                     checked={values.sex === Sex.Female}
                     onChange={onSexChange}
@@ -204,7 +207,7 @@ export default ({
                 <Grid.Column width="5">
                   <Form.Checkbox
                     name="sex"
-                    label={dict.male}
+                    label={dict.common.sex.male}
                     value={Sex.Male}
                     checked={values.sex === Sex.Male}
                     onChange={onSexChange}
@@ -223,7 +226,7 @@ export default ({
                 !dirty || !isValid || isSubmitting
               }
             >
-              {dict.submit}
+              {dict.authPage.register.submit}
             </Button>
           </Form>
         </>

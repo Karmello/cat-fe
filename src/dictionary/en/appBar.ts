@@ -1,0 +1,14 @@
+import { APP_NAME } from 'utils/index'
+
+export default {
+  menu: {
+    item1: APP_NAME,
+    item2: 'Browse',
+    item3: 'Create',
+    item4: {
+      item1: 'Profile',
+      item2: 'Settings',
+      item3: 'Logout',
+    },
+  },
+}

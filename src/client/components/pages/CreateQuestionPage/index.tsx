@@ -4,7 +4,7 @@ import { Header, Icon, Divider } from 'semantic-ui-react'
 
 import { IUser, MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
 import { CreateQuestionForm } from 'client/components/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 import { TStore } from 'utils/index'
 
 type TProps = {
@@ -13,7 +13,11 @@ type TProps = {
 
 export const CreateQuestionPage = ({ userData }: TProps) => (
   <>
-    <Header as="h3" icon={<Icon name="write" color="blue" />} content={dict.createNewQuestion} />
+    <Header
+      as="h3"
+      icon={<Icon name="write" color="blue" />}
+      content={dict.createQuestionPage.header}
+    />
     <Divider hidden />
     <CreateQuestionForm
       userData={userData}

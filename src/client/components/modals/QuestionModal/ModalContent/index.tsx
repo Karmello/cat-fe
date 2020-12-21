@@ -12,7 +12,7 @@ import {
   Icon,
 } from 'semantic-ui-react'
 
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 import QuestionStats from './../QuestionStats'
 
 export default ({
@@ -76,7 +76,7 @@ export default ({
         <Divider hidden />
         <Button
           floated="right"
-          content={dict.answerTheQuestion}
+          content={dict.modals.buttons.answer}
           labelPosition="right"
           icon="checkmark"
           positive

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Header, Icon, Modal, Button } from 'semantic-ui-react'
 
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 import { TRemoteData } from 'utils/index'
 
 type TProps = {
@@ -21,7 +21,7 @@ const NoAccessModal = ({ isOpen, doClose, remoteData }: TProps) => {
       {user && !user.active && <Modal.Content>{dict.actionNotAllowedReasonTwo}</Modal.Content>}
       <Modal.Actions>
         <Button.Group>
-          <Button content={dict.close} onClick={doClose} />
+          <Button content={dict.modals.buttons.close} onClick={doClose} />
         </Button.Group>
       </Modal.Actions>
     </Modal>

@@ -16,7 +16,7 @@ import {
 import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'utils/index'
 import { BrowseQuestionsForm } from 'client/components/index'
 import { formatNumber } from 'client/helpers/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 import QuestionList from './QuestionList'
 
@@ -40,7 +40,7 @@ export default ({
       icon={<Icon name="search" color="blue" />}
       content={
         <>
-          {dict.browseQuestions}
+          {dict.browseQuestionsPage.header}
           <span
             style={{ visibility: filterByOtherUser ? 'visible' : 'hidden', marginLeft: '15px' }}
           >

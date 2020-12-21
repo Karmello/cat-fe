@@ -1,7 +1,7 @@
 import React from 'react'
 import { Form, Button, Header, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
 
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 export default ({
   showDeleteModal,
@@ -11,7 +11,10 @@ export default ({
   onModalCancelClick,
 }) => (
   <Modal size="tiny" open={showDeleteModal} onClose={onModalClose}>
-    <Header icon={<Icon name="remove circle" color="red" />} content={dict.warning} />
+    <Header
+      icon={<Icon name="remove circle" color="red" />}
+      content={dict.modals.deleteQuestion.header}
+    />
     <Modal.Content>
       {dict.deleteQuestionWarning}
       {makingRequest && (
@@ -26,10 +29,14 @@ export default ({
     </Modal.Content>
     <Modal.Actions>
       <Button.Group>
-        <Button disabled={makingRequest} content={dict.back} onClick={onModalCancelClick} />
         <Button
           disabled={makingRequest}
-          content={dict.delete}
+          content={dict.modals.buttons.back}
+          onClick={onModalCancelClick}
+        />
+        <Button
+          disabled={makingRequest}
+          content={dict.modals.buttons.back}
           onClick={onModalAcceptClick}
           color="red"
         />

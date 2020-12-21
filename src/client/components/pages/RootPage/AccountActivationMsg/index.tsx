@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Message, Button, Icon } from 'semantic-ui-react'
 
 import { getActivationLink } from 'client/http/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 export default ({ user }) => {
   //

@@ -1,8 +1,8 @@
 import React from 'react'
 import { Menu, Container, Dropdown } from 'semantic-ui-react'
 
-import dict from 'client/components/dictionary'
-import { APP_NAME, PageKey } from 'utils/index'
+import dict from 'dictionary/index'
+import { PageKey } from 'utils/index'
 
 export default ({ navigateTo, handleLogout, user }) => {
   /* istanbul ignore next */
@@ -13,22 +13,26 @@ export default ({ navigateTo, handleLogout, user }) => {
     <Menu>
       <Container>
         <Menu.Item link header as="h3" onClick={getOnClickHandler(PageKey.HomePage)}>
-          {APP_NAME}
+          {dict.appBar.menu.item1}
         </Menu.Item>
         <Menu.Item onClick={getOnClickHandler(PageKey.BrowseQuestionsPage)}>
-          {dict.browse}
+          {dict.appBar.menu.item2}
         </Menu.Item>
-        <Menu.Item onClick={getOnClickHandler(PageKey.CreateQuestionPage)}>{dict.create}</Menu.Item>
+        <Menu.Item onClick={getOnClickHandler(PageKey.CreateQuestionPage)}>
+          {dict.appBar.menu.item3}
+        </Menu.Item>
         {Boolean(user) && (
           <Dropdown item text={user.username}>
             <Dropdown.Menu>
               <Dropdown.Item onClick={getOnClickHandler(PageKey.ProfilePage)}>
-                {dict.profile}
+                {dict.appBar.menu.item4.item1}
               </Dropdown.Item>
               <Dropdown.Item onClick={getOnClickHandler(PageKey.SettingsPage)}>
-                {dict.settings}
+                {dict.appBar.menu.item4.item2}
               </Dropdown.Item>
-              <Dropdown.Item onClick={getOnClickHandler()}>{dict.logout}</Dropdown.Item>
+              <Dropdown.Item onClick={getOnClickHandler()}>
+                {dict.appBar.menu.item4.item3}
+              </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>
         )}

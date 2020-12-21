@@ -5,7 +5,7 @@ import { fade } from '@material-ui/core/styles/colorManipulator'
 
 import { IQuestion } from 'shared/utils/index'
 import { BLACK, DARK_BROWN } from 'utils/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 import { transformData, getColumnsLabels } from './helpers'
 

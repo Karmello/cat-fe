@@ -3,7 +3,7 @@ import { Button, Header, Modal, Dropdown, Grid, Icon } from 'semantic-ui-react'
 
 import { APP_ICONS } from 'utils/index'
 import { UserAvatar, QuestionStatusArea } from 'client/components/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 export default ({
   inputData,
@@ -54,7 +54,7 @@ export default ({
               <Dropdown
                 button
                 icon="dropdown"
-                text="Options"
+                text={dict.modals.question.dropdown.label}
                 pointing="top right"
                 loading={makingRequest}
                 disabled={makingRequest}
@@ -62,31 +62,41 @@ export default ({
                 <Dropdown.Menu>
                   <Dropdown.Item onClick={() => {}}>
                     <Icon {...APP_ICONS.share} />
-                    <b style={{ position: 'relative', left: '-5px' }}>{dict.share}</b>
+                    <b style={{ position: 'relative', left: '-5px' }}>
+                      {dict.modals.question.dropdown.items.share}
+                    </b>
                   </Dropdown.Item>
                   {watchable && (
                     <Dropdown.Item onClick={onWatchClick}>
                       <Icon {...APP_ICONS.watched} />
                       <b style={{ position: 'relative', left: '-5px' }}>
-                        {inputData.watched ? dict.unwatch : dict.watch}
+                        {inputData.watched
+                          ? dict.modals.question.dropdown.items.unwatch
+                          : dict.modals.question.dropdown.items.watch}
                       </b>
                     </Dropdown.Item>
                   )}
                   {reportable && (
                     <Dropdown.Item onClick={() => {}}>
                       <Icon {...APP_ICONS.ban} />
-                      <b style={{ position: 'relative', left: '-5px' }}>{dict.report}</b>
+                      <b style={{ position: 'relative', left: '-5px' }}>
+                        {dict.modals.question.dropdown.items.report}
+                      </b>
                     </Dropdown.Item>
                   )}
                   {deletable && (
                     <Dropdown.Item onClick={onDropdownDeleteClick}>
                       <Icon {...APP_ICONS.delete} />
-                      <b style={{ position: 'relative', left: '-5px' }}>{dict.delete}</b>
+                      <b style={{ position: 'relative', left: '-5px' }}>
+                        {dict.modals.question.dropdown.items.delete}
+                      </b>
                     </Dropdown.Item>
                   )}
                   <Dropdown.Item onClick={closeAppModal}>
                     <Icon {...APP_ICONS.back} />
-                    <b style={{ position: 'relative', left: '-5px' }}>{dict.back}</b>
+                    <b style={{ position: 'relative', left: '-5px' }}>
+                      {dict.modals.question.dropdown.items.back}
+                    </b>
                   </Dropdown.Item>
                 </Dropdown.Menu>
               </Dropdown>

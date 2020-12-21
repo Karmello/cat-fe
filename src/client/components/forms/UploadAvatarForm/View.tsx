@@ -3,7 +3,7 @@ import { Button, Grid, Segment, Message, Divider } from 'semantic-ui-react'
 
 import { AVATAR_SIZE } from 'utils/index'
 import { CropperSection, ToolsSection } from './components/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 const IMAGE_INPUT_ID = 'imageInput'
 
@@ -27,7 +27,7 @@ export default ({
     <Grid stackable centered>
       <Grid.Row verticalAlign="top">
         <Grid.Column width="4">
-          <Message info content={dict.avatarSizeInfo} />
+          <Message info content={dict.settingsPage.avatar.info} />
           <Divider hidden />
           <ToolsSection cropper={cropper} setCropper={setCropper} isLoading={isLoading} />
         </Grid.Column>
@@ -56,10 +56,10 @@ export default ({
             onClick={onUploadClick}
             disabled={!cropper.image || isLoading}
           >
-            {dict.upload}
+            {dict.settingsPage.buttons.upload}
           </Button>
           <Button floated="right" color="blue" onClick={onBrowseClick} disabled={isLoading} basic>
-            {dict.browse}
+            {dict.settingsPage.buttons.browse}
           </Button>
         </Grid.Column>
       </Grid.Row>

@@ -8,7 +8,7 @@ import { TRemoteData, PageKey } from 'utils/index'
 import { setCurrentQuestionId } from 'client/store/actions'
 import { getPageByKey } from 'client/helpers/index'
 import { UserAvatar, QuestionStatusArea } from 'client/components/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 type TProps = {
   dispatch: Dispatch

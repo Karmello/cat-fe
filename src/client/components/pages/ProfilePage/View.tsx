@@ -13,7 +13,7 @@ import {
 
 import { COUNTRY_FLAG_SIZE } from 'utils/index'
 import { UserAvatar } from 'client/components/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 const View = ({
   visibleUser,
