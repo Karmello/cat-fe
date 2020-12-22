@@ -52,7 +52,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
-            "voted": false,
+            "watched": false,
           },
           Object {
             "_id": "123412341234123412341234",
@@ -98,7 +98,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
-            "voted": false,
+            "watched": false,
           },
         ],
       },
@@ -187,7 +187,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
-              "voted": false,
+              "watched": false,
             },
             Object {
               "_id": "123412341234123412341234",
@@ -233,7 +233,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
-              "voted": false,
+              "watched": false,
             },
           ],
         },
@@ -413,7 +413,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                 "text": "What's your favourite drink ?",
                 "timestamp": 1566462725620,
                 "userId": "123412341234123412341234",
-                "voted": false,
+                "watched": false,
               },
               Object {
                 "_id": "123412341234123412341234",
@@ -459,7 +459,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                 "text": "What's your favourite drink ?",
                 "timestamp": 1566462725620,
                 "userId": "123412341234123412341234",
-                "voted": false,
+                "watched": false,
               },
             ],
           },
@@ -544,7 +544,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   "text": "What's your favourite drink ?",
                   "timestamp": 1566462725620,
                   "userId": "123412341234123412341234",
-                  "voted": false,
+                  "watched": false,
                 },
                 Object {
                   "_id": "123412341234123412341234",
@@ -590,7 +590,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   "text": "What's your favourite drink ?",
                   "timestamp": 1566462725620,
                   "userId": "123412341234123412341234",
-                  "voted": false,
+                  "watched": false,
                 },
               ],
             },
@@ -2557,7 +2557,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   "text": "What's your favourite drink ?",
                   "timestamp": 1566462725620,
                   "userId": "123412341234123412341234",
-                  "voted": false,
+                  "watched": false,
                 },
                 Object {
                   "_id": "123412341234123412341234",
@@ -2603,7 +2603,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   "text": "What's your favourite drink ?",
                   "timestamp": 1566462725620,
                   "userId": "123412341234123412341234",
-                  "voted": false,
+                  "watched": false,
                 },
               ],
             },
@@ -2808,7 +2808,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
-                                        "voted": false,
+                                        "watched": false,
                                       }
                                     }
                                     remoteData={
@@ -2860,7 +2860,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                               "text": "What's your favourite drink ?",
                                               "timestamp": 1566462725620,
                                               "userId": "123412341234123412341234",
-                                              "voted": false,
+                                              "watched": false,
                                             },
                                             Object {
                                               "_id": "123412341234123412341234",
@@ -2906,7 +2906,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                               "text": "What's your favourite drink ?",
                                               "timestamp": 1566462725620,
                                               "userId": "123412341234123412341234",
-                                              "voted": false,
+                                              "watched": false,
                                             },
                                           ],
                                         },
@@ -3191,7 +3191,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
-                                        "voted": false,
+                                        "watched": false,
                                       }
                                     }
                                     remoteData={
@@ -3243,7 +3243,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                               "text": "What's your favourite drink ?",
                                               "timestamp": 1566462725620,
                                               "userId": "123412341234123412341234",
-                                              "voted": false,
+                                              "watched": false,
                                             },
                                             Object {
                                               "_id": "123412341234123412341234",
@@ -3289,7 +3289,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                               "text": "What's your favourite drink ?",
                                               "timestamp": 1566462725620,
                                               "userId": "123412341234123412341234",
-                                              "voted": false,
+                                              "watched": false,
                                             },
                                           ],
                                         },
@@ -3505,7 +3505,7 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
-            "voted": false,
+            "watched": false,
           },
           Object {
             "_id": "123412341234123412341234",
@@ -3551,7 +3551,7 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
-            "voted": false,
+            "watched": false,
           },
         ],
       },

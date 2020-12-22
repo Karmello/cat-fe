@@ -41,7 +41,7 @@ describe('getQuestions request', () => {
     answerQuestion(dbQuestionMock, answerMock).then(res => {
       expect(res.status).toEqual(200)
       expect(res.data).toEqual(dbQuestionMock)
-      expect(dispatch).toHaveBeenCalledTimes(3)
+      expect(dispatch).toHaveBeenCalledTimes(2)
       done()
     })
   })
@@ -51,7 +51,7 @@ describe('getQuestions request', () => {
     answerQuestion(dbQuestionMock, answerMock).then(res => {
       expect(res.status).toEqual(200)
       expect(res.data).toEqual(dbQuestionMock)
-      expect(dispatch).toHaveBeenCalledTimes(6)
+      expect(dispatch).toHaveBeenCalledTimes(4)
       done()
     })
   })

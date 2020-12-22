@@ -247,7 +247,7 @@ exports[`QuestionStats component should shallow render 1`] = `
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
-              "voted": false,
+              "watched": false,
             }
           }
           totalVotes={386}

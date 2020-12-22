@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
+import { act } from 'react-dom/test-utils'
 
 import { IQuestion, Filter } from 'shared/utils/index'
 import { TAnswerQuestionFormValues, Direction, PageKey, BROWSE_PAGE_CONFIG } from 'utils/index'
@@ -22,8 +23,6 @@ import View from './View'
 
 const QuestionModal = props => {
   //
-  const { currentPageKey, currentQuestionId, remoteData } = props
-
   const dispatch = useDispatch()
 
   const [currentData, setCurrentData] = useState<{ question: IQuestion; no: number }>(null)
@@ -41,13 +40,16 @@ const QuestionModal = props => {
   }
 
   const onSubmit = (values: TAnswerQuestionFormValues) => {
+    const { remoteData, currentPageKey } = props
     if (!remoteData.user || !remoteData.user.active) return dispatch(toggleNoAccessModal(true))
     if (!values.answer && !values.answers.some(item => item.selected)) return
     return answerQuestionRequest(currentData.question, values).then(res => {
       dispatch(storeUpdatedQuestion(res.data))
+      const browsePageConfig = JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG))
       if (
         currentPageKey === PageKey.BrowseQuestionsPage &&
-        JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG)).filter === Filter.NotAnswered
+        browsePageConfig &&
+        browsePageConfig.filter === Filter.NotAnswered
       ) {
         setRefreshListAfterClose(true)
       }
@@ -55,10 +57,12 @@ const QuestionModal = props => {
   }
 
   const onDelete = (id: string) => {
-    setMakingRequest(true)
+    act(() => setMakingRequest(true))
     return deleteQuestionRequest(id).then(() => {
-      setMakingRequest(false)
-      setShowDeleteModal(false)
+      act(() => {
+        setMakingRequest(false)
+        setShowDeleteModal(false)
+      })
       dispatch(setCurrentQuestionId(null))
       const hiddenSearchQuestionsButton = document.getElementById('hiddenSearchQuestionsButton')
       if (hiddenSearchQuestionsButton) hiddenSearchQuestionsButton.click()
@@ -66,6 +70,7 @@ const QuestionModal = props => {
   }
 
   const onNavigate = (direction: Direction) => {
+    const { remoteData, currentQuestionId } = props
     const currentIndex = remoteData.questions.data.findIndex(q => q._id === currentQuestionId)
     const newIndex =
       direction === Direction.Prev
@@ -82,7 +87,7 @@ const QuestionModal = props => {
     setMakingRequest(true)
     watchQuestionRequest(currentData.question._id).then(() => {
       if (
-        currentPageKey === PageKey.BrowseQuestionsPage &&
+        props.currentPageKey === PageKey.BrowseQuestionsPage &&
         JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG)).filter === Filter.Watched
       ) {
         setRefreshListAfterClose(true)
@@ -92,6 +97,7 @@ const QuestionModal = props => {
   }
 
   useEffect(() => {
+    const { remoteData, currentQuestionId } = props
     const { newQuestion, questions } = remoteData
     if (newQuestion && newQuestion._id === currentQuestionId) {
       setCurrentData({ question: newQuestion, no: null })
@@ -102,9 +108,9 @@ const QuestionModal = props => {
         return result
       })
     }
-  }, [remoteData, currentQuestionId])
+  }, [props])
 
-  if (!currentData || !currentQuestionId) return null
+  if (!currentData || !props.currentQuestionId) return null
 
   return (
     <View

@@ -18,12 +18,11 @@ describe('getQuestionsReqParams helper', () => {
         {} as TRemoteData
       )
     ).toEqual({
+      filter: Filter.Created,
       userId: undefined,
-      skip: 0,
-      limit: READ_QUESTIONS_MAX,
-      [SortBy.DateCreated]: -1,
-      selfAnswered: 0,
-      keywords: '',
+      pageNo: 1,
+      sortBy: 'timestamp',
+      keywords: undefined,
       keywordsMode: undefined,
     })
   })
