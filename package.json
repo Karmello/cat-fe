@@ -14,7 +14,7 @@
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "tslint": "tslint src/**/*.{ts,tsx}",
     "test": "node scripts/test.js",
-    "coverage": "node scripts/test.js --coverage --runInBand",
+    "coverage": "node scripts/test.js --coverage",
     "pull-shared": "git subtree pull --prefix src/lib/ask-the-world-shared https://gitlab.com/Karmello/ask-the-world-shared.git master --squash"
   },
   "dependencies": {

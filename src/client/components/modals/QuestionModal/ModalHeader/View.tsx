@@ -63,7 +63,7 @@ export default ({
                 disabled={makingRequest}
               >
                 <Dropdown.Menu>
-                  <Dropdown.Item onClick={() => {}}>
+                  <Dropdown.Item>
                     <Icon {...APP_ICONS.share} />
                     <b style={{ position: 'relative', left: '-5px' }}>
                       {dict.modals.question.header.dropdown.items.share}
@@ -80,7 +80,7 @@ export default ({
                     </Dropdown.Item>
                   )}
                   {reportable && (
-                    <Dropdown.Item onClick={() => {}}>
+                    <Dropdown.Item>
                       <Icon {...APP_ICONS.ban} />
                       <b style={{ position: 'relative', left: '-5px' }}>
                         {dict.modals.question.header.dropdown.items.report}
