@@ -46,6 +46,7 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
               className="inline fields"
             >
               <div
+                key="0"
                 style={
                   Object {
                     "marginBottom": "3px",
@@ -733,6 +734,11 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                 </RefFindNode>
               </Ref>
             </Button>
+            <Divider>
+              <div
+                className="ui divider"
+              />
+            </Divider>
             <Button
               as="button"
               color="blue"

@@ -7,6 +7,8 @@ import dict from 'dictionary/index'
 
 export default ({
   inputData,
+  remoteData,
+  currentQuestionId,
   no,
   onNavPrevClick,
   onNavNextClick,
@@ -32,7 +34,11 @@ export default ({
                 {no ? `#${no}` : dict.modals.question.header.title.newQuestion}
               </div>
               <div>
-                <QuestionStatusArea inputData={inputData} />
+                <QuestionStatusArea
+                  remoteData={remoteData}
+                  currentQuestionId={currentQuestionId}
+                  inputData={inputData}
+                />
               </div>
             </div>
           </Header>

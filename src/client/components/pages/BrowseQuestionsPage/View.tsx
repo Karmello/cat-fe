@@ -27,6 +27,7 @@ export default ({
   paginationDisabled,
   setPaginationDisabled,
   remoteData,
+  currentQuestionId,
   onPageNoChange,
   onScrollUpBtnClick,
   onRemoveUsername,
@@ -128,7 +129,11 @@ export default ({
         </>
       )}
       <Divider hidden />
-      <QuestionList dispatch={dispatch} remoteData={remoteData} />
+      <QuestionList
+        dispatch={dispatch}
+        remoteData={remoteData}
+        currentQuestionId={currentQuestionId}
+      />
       {remoteData.questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
         <>
           <Divider hidden />

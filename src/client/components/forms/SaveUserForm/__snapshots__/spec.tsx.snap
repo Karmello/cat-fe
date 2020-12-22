@@ -24135,6 +24135,11 @@ exports[`SaveUserForm component should run onSubmit method 1`] = `
               </GridRow>
             </div>
           </Grid>
+          <Divider>
+            <div
+              className="ui divider"
+            />
+          </Divider>
           <Button
             as="button"
             color="blue"
@@ -48416,6 +48421,11 @@ exports[`SaveUserForm component should run onSubmit method when isNew is true 1`
               </GridRow>
             </div>
           </Grid>
+          <Divider>
+            <div
+              className="ui divider"
+            />
+          </Divider>
           <Button
             as="button"
             color="blue"

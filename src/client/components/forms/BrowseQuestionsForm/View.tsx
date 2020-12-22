@@ -8,7 +8,7 @@ import { APP_ICONS } from 'utils/index'
 import dict from 'dictionary/index'
 
 import {
-  getOnFilterChangeHandler,
+  onFilterChangeHandler,
   getOnSortByChangeHandler,
   getOnKeywordsChangeHandler,
   getOnKeywordsModeChangeHandler,
@@ -65,17 +65,13 @@ export default ({
             <Form onSubmit={handleSubmit}>
               <Form.Group inline>
                 {filterOptions.map((label, i) => (
-                  <div style={{ marginBottom: '3px' }}>
+                  <div key={i} style={{ marginBottom: '3px' }}>
                     <Button
                       key={i}
                       basic
                       color={values.filter !== filterValues[Number(i)] ? undefined : 'blue'}
                       onClick={() =>
-                        getOnFilterChangeHandler(
-                          setFieldValue,
-                          setActivePage,
-                          filterValues[Number(i)]
-                        )
+                        onFilterChangeHandler(setFieldValue, setActivePage, filterValues[Number(i)])
                       }
                       disabled={
                         /* istanbul ignore next */

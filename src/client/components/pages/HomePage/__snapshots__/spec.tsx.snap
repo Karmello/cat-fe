@@ -18,6 +18,7 @@ exports[`HomePage component should mount when no user provider 1`] = `
   <Header
     as="h3"
     content="Welcome to the Ask The World app"
+    dividing={true}
     icon={
       <Icon
         as="i"
@@ -27,7 +28,7 @@ exports[`HomePage component should mount when no user provider 1`] = `
     }
   >
     <h3
-      className="ui header"
+      className="ui dividing header"
     >
       <Icon
         as="i"
@@ -49,6 +50,13 @@ exports[`HomePage component should mount when no user provider 1`] = `
       </HeaderContent>
     </h3>
   </Header>
+  <Divider
+    hidden={true}
+  >
+    <div
+      className="ui hidden divider"
+    />
+  </Divider>
   <div
     style={
       Object {
@@ -511,6 +519,7 @@ exports[`HomePage component should mount when user provider 1`] = `
   <Header
     as="h3"
     content="Welcome to the Ask The World app"
+    dividing={true}
     icon={
       <Icon
         as="i"
@@ -520,7 +529,7 @@ exports[`HomePage component should mount when user provider 1`] = `
     }
   >
     <h3
-      className="ui header"
+      className="ui dividing header"
     >
       <Icon
         as="i"

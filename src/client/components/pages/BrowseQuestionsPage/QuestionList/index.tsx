@@ -13,9 +13,10 @@ import dict from 'dictionary/index'
 type TProps = {
   dispatch: Dispatch
   remoteData: TRemoteData
+  currentQuestionId: string
 }
 
-const QuestionList = ({ dispatch, remoteData }: TProps) => {
+const QuestionList = ({ dispatch, remoteData, currentQuestionId }: TProps) => {
   //
   const { push } = useHistory()
   const getOnItemClick = (_id: string) => () => dispatch(setCurrentQuestionId(_id))
@@ -60,7 +61,11 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
                               item.answeredTimes
                             )}
                           </Header.Subheader>
-                          <QuestionStatusArea inputData={item} />
+                          <QuestionStatusArea
+                            remoteData={remoteData}
+                            currentQuestionId={currentQuestionId}
+                            inputData={item}
+                          />
                         </div>
                         <div
                           style={{

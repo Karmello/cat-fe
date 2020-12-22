@@ -1,8 +1,7 @@
 import React from 'react'
-import { connect } from 'react-redux'
 import { Icon } from 'semantic-ui-react'
 
-import { TStore, APP_ICONS } from 'utils/index'
+import { APP_ICONS } from 'utils/index'
 import { didVote } from 'client/helpers/index'
 
 const QuestionStatusArea = ({ remoteData, currentQuestionId, inputData }) => {
@@ -42,7 +41,4 @@ const QuestionStatusArea = ({ remoteData, currentQuestionId, inputData }) => {
   }
 }
 
-export default connect((store: TStore) => ({
-  remoteData: store.remoteData,
-  currentQuestionId: store.app.currentQuestionId,
-}))(QuestionStatusArea)
+export default QuestionStatusArea

@@ -1,6 +1,6 @@
 import React from 'react'
 import { connect } from 'react-redux'
-import { Header, Icon, Divider, Message } from 'semantic-ui-react'
+import { Header, Icon, Divider } from 'semantic-ui-react'
 
 import { IUser, MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
 import { CreateQuestionForm } from 'client/components/index'

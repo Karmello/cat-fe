@@ -5,6 +5,7 @@ exports[`CreateQuestionPage variant should shallow render 1`] = `
   <Header
     as="h3"
     content="Create new question"
+    dividing={true}
     icon={
       <Icon
         as="i"

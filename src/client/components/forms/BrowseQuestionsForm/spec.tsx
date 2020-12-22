@@ -1,8 +1,8 @@
 import React from 'react'
 import { mount } from 'enzyme'
 
-import { Filter } from 'shared/utils/index'
-import { BROWSE_PAGE_CONFIG, SortBy } from 'utils/index'
+import { Filter, SortBy } from 'shared/utils/index'
+import { BROWSE_PAGE_CONFIG } from 'utils/index'
 import { getLocalItem } from 'client/helpers/index'
 
 import BrowseQuestionsForm from './index'

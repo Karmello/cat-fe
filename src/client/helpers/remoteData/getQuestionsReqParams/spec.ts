@@ -1,5 +1,5 @@
-import { READ_QUESTIONS_MAX, Filter } from 'shared/utils/index'
-import { TRemoteData, SortBy } from 'utils/index'
+import { READ_QUESTIONS_MAX, Filter, SortBy } from 'shared/utils/index'
+import { TRemoteData } from 'utils/index'
 
 import getQuestionsReqParams from './index'
 

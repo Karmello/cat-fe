@@ -128,35 +128,6 @@ const CreateQuestionForm = ({
             {currentViewNum === 1 && (
               <>
                 <Grid stackable>
-                  <Grid.Row columns={2}>
-                    <Grid.Column width="5">
-                      <Form.Field
-                        control={Checkbox}
-                        name="options.multipleChoice"
-                        label={dict.createQuestionPage.fields.multipleChoiceMode}
-                        checked={multipleChoice}
-                        onChange={onMultipleChoiceModeChange}
-                        toggle
-                      />
-                    </Grid.Column>
-                    <Grid.Column width="5">
-                      <Form.Dropdown
-                        name="options.maxSelectable"
-                        label={dict.createQuestionPage.fields.maxSelectableAnswers}
-                        text={String(maxSelectable)}
-                        value={maxSelectable}
-                        options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
-                          value: i + MIN_NUM_OF_ANSWERS,
-                          label: i + MIN_NUM_OF_ANSWERS,
-                        }))}
-                        onChange={onMaxSelectableChange}
-                        disabled={
-                          /* istanbul ignore next */
-                          !multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS
-                        }
-                      />
-                    </Grid.Column>
-                  </Grid.Row>
                   <Grid.Row>
                     <Grid.Column>
                       <Form.Input
@@ -198,6 +169,36 @@ const CreateQuestionForm = ({
                           />
                         )
                       })}
+                    </Grid.Column>
+                  </Grid.Row>
+                  <Divider hidden />
+                  <Grid.Row columns={2}>
+                    <Grid.Column width="5">
+                      <Form.Field
+                        control={Checkbox}
+                        name="options.multipleChoice"
+                        label={dict.createQuestionPage.fields.multipleChoiceMode}
+                        checked={multipleChoice}
+                        onChange={onMultipleChoiceModeChange}
+                        toggle
+                      />
+                    </Grid.Column>
+                    <Grid.Column width="5">
+                      <Form.Dropdown
+                        name="options.maxSelectable"
+                        label={dict.createQuestionPage.fields.maxSelectableAnswers}
+                        text={String(maxSelectable)}
+                        value={maxSelectable}
+                        options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
+                          value: i + MIN_NUM_OF_ANSWERS,
+                          label: i + MIN_NUM_OF_ANSWERS,
+                        }))}
+                        onChange={onMaxSelectableChange}
+                        disabled={
+                          /* istanbul ignore next */
+                          !multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS
+                        }
+                      />
                     </Grid.Column>
                   </Grid.Row>
                   <Grid.Row>

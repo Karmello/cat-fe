@@ -52,6 +52,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
+            "voted": false,
           },
           Object {
             "_id": "123412341234123412341234",
@@ -97,6 +98,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
+            "voted": false,
           },
         ],
       },
@@ -185,6 +187,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
+              "voted": false,
             },
             Object {
               "_id": "123412341234123412341234",
@@ -230,6 +233,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
+              "voted": false,
             },
           ],
         },
@@ -284,6 +288,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
           </span>
         </React.Fragment>
       }
+      dividing={true}
       icon={
         <Icon
           as="i"
@@ -293,7 +298,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
       }
     >
       <h3
-        className="ui header"
+        className="ui dividing header"
       >
         <Icon
           as="i"
@@ -344,32 +349,6 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
         </HeaderContent>
       </h3>
     </Header>
-    <Divider
-      hidden={true}
-    >
-      <div
-        className="ui hidden divider"
-      />
-    </Divider>
-    <Message
-      content="To make your search more accurate, you can provide space separated keywords and choose to expect either all of them or at least one to be a part of question."
-      info={true}
-      size="tiny"
-    >
-      <div
-        className="ui tiny info message"
-      >
-        <MessageContent>
-          <div
-            className="content"
-          >
-            <p>
-              To make your search more accurate, you can provide space separated keywords and choose to expect either all of them or at least one to be a part of question.
-            </p>
-          </div>
-        </MessageContent>
-      </div>
-    </Message>
     <Divider
       hidden={true}
     >
@@ -434,6 +413,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                 "text": "What's your favourite drink ?",
                 "timestamp": 1566462725620,
                 "userId": "123412341234123412341234",
+                "voted": false,
               },
               Object {
                 "_id": "123412341234123412341234",
@@ -479,6 +459,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                 "text": "What's your favourite drink ?",
                 "timestamp": 1566462725620,
                 "userId": "123412341234123412341234",
+                "voted": false,
               },
             ],
           },
@@ -563,6 +544,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   "text": "What's your favourite drink ?",
                   "timestamp": 1566462725620,
                   "userId": "123412341234123412341234",
+                  "voted": false,
                 },
                 Object {
                   "_id": "123412341234123412341234",
@@ -608,6 +590,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   "text": "What's your favourite drink ?",
                   "timestamp": 1566462725620,
                   "userId": "123412341234123412341234",
+                  "voted": false,
                 },
               ],
             },
@@ -669,625 +652,459 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                 <div
                   className="inline fields"
                 >
-                  <label>
-                    Show
-                  </label>
-                  <FormRadio
-                    as={[Function]}
-                    checked={true}
-                    control={[Function]}
-                    disabled={false}
+                  <div
                     key="0"
-                    label="All"
-                    name="filter"
-                    onChange={[Function]}
-                    value="ALL"
+                    style={
+                      Object {
+                        "marginBottom": "3px",
+                      }
+                    }
                   >
-                    <FormField
-                      checked={true}
-                      control={[Function]}
+                    <Button
+                      as="button"
+                      basic={true}
+                      color="blue"
                       disabled={false}
-                      label="All"
-                      name="filter"
-                      onChange={[Function]}
-                      value="ALL"
+                      key="0"
+                      onClick={[Function]}
                     >
-                      <div
-                        className="field"
-                      >
-                        <Radio
-                          aria-describedby={null}
-                          checked={true}
-                          disabled={false}
-                          label="All"
-                          name="filter"
-                          onChange={[Function]}
-                          type="radio"
-                          value="ALL"
-                        >
-                          <Checkbox
-                            aria-describedby={null}
-                            checked={true}
-                            disabled={false}
-                            label="All"
-                            name="filter"
-                            onChange={[Function]}
-                            radio={true}
-                            type="radio"
-                            value="ALL"
-                          >
-                            <div
-                              className="ui checked radio checkbox"
-                              onChange={[Function]}
-                              onClick={[Function]}
-                              onMouseDown={[Function]}
-                              onMouseUp={[Function]}
+                      <Ref
+                        innerRef={
+                          Object {
+                            "current": <button
+                              class="ui blue basic button"
                             >
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <input
-                                      checked=""
-                                      class="hidden"
-                                      name="filter"
-                                      readonly=""
-                                      tabindex="0"
-                                      type="radio"
-                                      value="ALL"
-                                    />,
-                                  }
-                                }
+                              <div
+                                style="display: flex;"
                               >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <input
-                                        checked=""
-                                        class="hidden"
-                                        name="filter"
-                                        readonly=""
-                                        tabindex="0"
-                                        type="radio"
-                                        value="ALL"
-                                      />,
-                                    }
-                                  }
-                                >
-                                  <input
-                                    aria-describedby={null}
-                                    checked={true}
-                                    className="hidden"
-                                    disabled={false}
-                                    name="filter"
-                                    readOnly={true}
-                                    tabIndex={0}
-                                    type="radio"
-                                    value="ALL"
-                                  />
-                                </RefFindNode>
-                              </Ref>
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <label>
-                                      All
-                                    </label>,
-                                  }
-                                }
+                                <div>
+                                  All
+                                </div>
+                              </div>
+                            </button>,
+                          }
+                        }
+                      >
+                        <RefFindNode
+                          innerRef={
+                            Object {
+                              "current": <button
+                                class="ui blue basic button"
                               >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <label>
-                                        All
-                                      </label>,
-                                    }
-                                  }
+                                <div
+                                  style="display: flex;"
                                 >
-                                  <label>
+                                  <div>
                                     All
-                                  </label>
-                                </RefFindNode>
-                              </Ref>
+                                  </div>
+                                </div>
+                              </button>,
+                            }
+                          }
+                        >
+                          <button
+                            className="ui blue basic button"
+                            onClick={[Function]}
+                          >
+                            <div
+                              style={
+                                Object {
+                                  "display": "flex",
+                                }
+                              }
+                            >
+                              <div>
+                                All
+                              </div>
                             </div>
-                          </Checkbox>
-                        </Radio>
-                      </div>
-                    </FormField>
-                  </FormRadio>
-                  <FormRadio
-                    as={[Function]}
-                    checked={false}
-                    control={[Function]}
-                    disabled={false}
+                          </button>
+                        </RefFindNode>
+                      </Ref>
+                    </Button>
+                  </div>
+                  <div
                     key="1"
-                    label="Created"
-                    name="filter"
-                    onChange={[Function]}
-                    value="CREATED"
+                    style={
+                      Object {
+                        "marginBottom": "3px",
+                      }
+                    }
                   >
-                    <FormField
-                      checked={false}
-                      control={[Function]}
+                    <Button
+                      as="button"
+                      basic={true}
                       disabled={false}
-                      label="Created"
-                      name="filter"
-                      onChange={[Function]}
-                      value="CREATED"
+                      key="1"
+                      onClick={[Function]}
                     >
-                      <div
-                        className="field"
-                      >
-                        <Radio
-                          aria-describedby={null}
-                          checked={false}
-                          disabled={false}
-                          label="Created"
-                          name="filter"
-                          onChange={[Function]}
-                          type="radio"
-                          value="CREATED"
-                        >
-                          <Checkbox
-                            aria-describedby={null}
-                            checked={false}
-                            disabled={false}
-                            label="Created"
-                            name="filter"
-                            onChange={[Function]}
-                            radio={true}
-                            type="radio"
-                            value="CREATED"
-                          >
-                            <div
-                              className="ui radio checkbox"
-                              onChange={[Function]}
-                              onClick={[Function]}
-                              onMouseDown={[Function]}
-                              onMouseUp={[Function]}
+                      <Ref
+                        innerRef={
+                          Object {
+                            "current": <button
+                              class="ui basic button"
                             >
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <input
-                                      class="hidden"
-                                      name="filter"
-                                      readonly=""
-                                      tabindex="0"
-                                      type="radio"
-                                      value="CREATED"
-                                    />,
-                                  }
-                                }
+                              <div
+                                style="display: flex;"
                               >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <input
-                                        class="hidden"
-                                        name="filter"
-                                        readonly=""
-                                        tabindex="0"
-                                        type="radio"
-                                        value="CREATED"
-                                      />,
-                                    }
-                                  }
+                                <div
+                                  style="margin-right: 3px;"
                                 >
-                                  <input
-                                    aria-describedby={null}
-                                    checked={false}
-                                    className="hidden"
-                                    disabled={false}
-                                    name="filter"
-                                    readOnly={true}
-                                    tabIndex={0}
-                                    type="radio"
-                                    value="CREATED"
+                                  <i
+                                    aria-hidden="true"
+                                    class="blue user icon"
                                   />
-                                </RefFindNode>
-                              </Ref>
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <label>
-                                      Created
-                                    </label>,
-                                  }
-                                }
+                                </div>
+                                <div>
+                                  Created
+                                </div>
+                              </div>
+                            </button>,
+                          }
+                        }
+                      >
+                        <RefFindNode
+                          innerRef={
+                            Object {
+                              "current": <button
+                                class="ui basic button"
                               >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <label>
-                                        Created
-                                      </label>,
-                                    }
-                                  }
+                                <div
+                                  style="display: flex;"
                                 >
-                                  <label>
+                                  <div
+                                    style="margin-right: 3px;"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      class="blue user icon"
+                                    />
+                                  </div>
+                                  <div>
                                     Created
-                                  </label>
-                                </RefFindNode>
-                              </Ref>
+                                  </div>
+                                </div>
+                              </button>,
+                            }
+                          }
+                        >
+                          <button
+                            className="ui basic button"
+                            onClick={[Function]}
+                          >
+                            <div
+                              style={
+                                Object {
+                                  "display": "flex",
+                                }
+                              }
+                            >
+                              <div
+                                style={
+                                  Object {
+                                    "marginRight": "3px",
+                                  }
+                                }
+                              >
+                                <Icon
+                                  as="i"
+                                  color="blue"
+                                  name="user"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    className="blue user icon"
+                                    onClick={[Function]}
+                                  />
+                                </Icon>
+                              </div>
+                              <div>
+                                Created
+                              </div>
                             </div>
-                          </Checkbox>
-                        </Radio>
-                      </div>
-                    </FormField>
-                  </FormRadio>
-                  <FormRadio
-                    as={[Function]}
-                    checked={false}
-                    control={[Function]}
-                    disabled={false}
+                          </button>
+                        </RefFindNode>
+                      </Ref>
+                    </Button>
+                  </div>
+                  <div
                     key="2"
-                    label="Answered"
-                    name="filter"
-                    onChange={[Function]}
-                    value="ANSWERED"
+                    style={
+                      Object {
+                        "marginBottom": "3px",
+                      }
+                    }
                   >
-                    <FormField
-                      checked={false}
-                      control={[Function]}
+                    <Button
+                      as="button"
+                      basic={true}
                       disabled={false}
-                      label="Answered"
-                      name="filter"
-                      onChange={[Function]}
-                      value="ANSWERED"
+                      key="2"
+                      onClick={[Function]}
                     >
-                      <div
-                        className="field"
-                      >
-                        <Radio
-                          aria-describedby={null}
-                          checked={false}
-                          disabled={false}
-                          label="Answered"
-                          name="filter"
-                          onChange={[Function]}
-                          type="radio"
-                          value="ANSWERED"
-                        >
-                          <Checkbox
-                            aria-describedby={null}
-                            checked={false}
-                            disabled={false}
-                            label="Answered"
-                            name="filter"
-                            onChange={[Function]}
-                            radio={true}
-                            type="radio"
-                            value="ANSWERED"
-                          >
-                            <div
-                              className="ui radio checkbox"
-                              onChange={[Function]}
-                              onClick={[Function]}
-                              onMouseDown={[Function]}
-                              onMouseUp={[Function]}
+                      <Ref
+                        innerRef={
+                          Object {
+                            "current": <button
+                              class="ui basic button"
                             >
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <input
-                                      class="hidden"
-                                      name="filter"
-                                      readonly=""
-                                      tabindex="0"
-                                      type="radio"
-                                      value="ANSWERED"
-                                    />,
-                                  }
-                                }
+                              <div
+                                style="display: flex;"
                               >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <input
-                                        class="hidden"
-                                        name="filter"
-                                        readonly=""
-                                        tabindex="0"
-                                        type="radio"
-                                        value="ANSWERED"
-                                      />,
-                                    }
-                                  }
+                                <div
+                                  style="margin-right: 3px;"
                                 >
-                                  <input
-                                    aria-describedby={null}
-                                    checked={false}
-                                    className="hidden"
-                                    disabled={false}
-                                    name="filter"
-                                    readOnly={true}
-                                    tabIndex={0}
-                                    type="radio"
-                                    value="ANSWERED"
+                                  <i
+                                    aria-hidden="true"
+                                    class="green check icon"
                                   />
-                                </RefFindNode>
-                              </Ref>
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <label>
-                                      Answered
-                                    </label>,
-                                  }
-                                }
+                                </div>
+                                <div>
+                                  Answered
+                                </div>
+                              </div>
+                            </button>,
+                          }
+                        }
+                      >
+                        <RefFindNode
+                          innerRef={
+                            Object {
+                              "current": <button
+                                class="ui basic button"
                               >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <label>
-                                        Answered
-                                      </label>,
-                                    }
-                                  }
+                                <div
+                                  style="display: flex;"
                                 >
-                                  <label>
+                                  <div
+                                    style="margin-right: 3px;"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      class="green check icon"
+                                    />
+                                  </div>
+                                  <div>
                                     Answered
-                                  </label>
-                                </RefFindNode>
-                              </Ref>
+                                  </div>
+                                </div>
+                              </button>,
+                            }
+                          }
+                        >
+                          <button
+                            className="ui basic button"
+                            onClick={[Function]}
+                          >
+                            <div
+                              style={
+                                Object {
+                                  "display": "flex",
+                                }
+                              }
+                            >
+                              <div
+                                style={
+                                  Object {
+                                    "marginRight": "3px",
+                                  }
+                                }
+                              >
+                                <Icon
+                                  as="i"
+                                  color="green"
+                                  name="check"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    className="green check icon"
+                                    onClick={[Function]}
+                                  />
+                                </Icon>
+                              </div>
+                              <div>
+                                Answered
+                              </div>
                             </div>
-                          </Checkbox>
-                        </Radio>
-                      </div>
-                    </FormField>
-                  </FormRadio>
-                  <FormRadio
-                    as={[Function]}
-                    checked={false}
-                    control={[Function]}
-                    disabled={false}
+                          </button>
+                        </RefFindNode>
+                      </Ref>
+                    </Button>
+                  </div>
+                  <div
                     key="3"
-                    label="Not answered yet"
-                    name="filter"
-                    onChange={[Function]}
-                    value="NOT_ANSWERED"
+                    style={
+                      Object {
+                        "marginBottom": "3px",
+                      }
+                    }
                   >
-                    <FormField
-                      checked={false}
-                      control={[Function]}
+                    <Button
+                      as="button"
+                      basic={true}
                       disabled={false}
-                      label="Not answered yet"
-                      name="filter"
-                      onChange={[Function]}
-                      value="NOT_ANSWERED"
+                      key="3"
+                      onClick={[Function]}
                     >
-                      <div
-                        className="field"
+                      <Ref
+                        innerRef={
+                          Object {
+                            "current": <button
+                              class="ui basic button"
+                            >
+                              <div
+                                style="display: flex;"
+                              >
+                                <div>
+                                  Not yet answered
+                                </div>
+                              </div>
+                            </button>,
+                          }
+                        }
                       >
-                        <Radio
-                          aria-describedby={null}
-                          checked={false}
-                          disabled={false}
-                          label="Not answered yet"
-                          name="filter"
-                          onChange={[Function]}
-                          type="radio"
-                          value="NOT_ANSWERED"
+                        <RefFindNode
+                          innerRef={
+                            Object {
+                              "current": <button
+                                class="ui basic button"
+                              >
+                                <div
+                                  style="display: flex;"
+                                >
+                                  <div>
+                                    Not yet answered
+                                  </div>
+                                </div>
+                              </button>,
+                            }
+                          }
                         >
-                          <Checkbox
-                            aria-describedby={null}
-                            checked={false}
-                            disabled={false}
-                            label="Not answered yet"
-                            name="filter"
-                            onChange={[Function]}
-                            radio={true}
-                            type="radio"
-                            value="NOT_ANSWERED"
+                          <button
+                            className="ui basic button"
+                            onClick={[Function]}
                           >
                             <div
-                              className="ui radio checkbox"
-                              onChange={[Function]}
-                              onClick={[Function]}
-                              onMouseDown={[Function]}
-                              onMouseUp={[Function]}
+                              style={
+                                Object {
+                                  "display": "flex",
+                                }
+                              }
                             >
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <input
-                                      class="hidden"
-                                      name="filter"
-                                      readonly=""
-                                      tabindex="0"
-                                      type="radio"
-                                      value="NOT_ANSWERED"
-                                    />,
-                                  }
-                                }
-                              >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <input
-                                        class="hidden"
-                                        name="filter"
-                                        readonly=""
-                                        tabindex="0"
-                                        type="radio"
-                                        value="NOT_ANSWERED"
-                                      />,
-                                    }
-                                  }
-                                >
-                                  <input
-                                    aria-describedby={null}
-                                    checked={false}
-                                    className="hidden"
-                                    disabled={false}
-                                    name="filter"
-                                    readOnly={true}
-                                    tabIndex={0}
-                                    type="radio"
-                                    value="NOT_ANSWERED"
-                                  />
-                                </RefFindNode>
-                              </Ref>
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <label>
-                                      Not answered yet
-                                    </label>,
-                                  }
-                                }
-                              >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <label>
-                                        Not answered yet
-                                      </label>,
-                                    }
-                                  }
-                                >
-                                  <label>
-                                    Not answered yet
-                                  </label>
-                                </RefFindNode>
-                              </Ref>
+                              <div>
+                                Not yet answered
+                              </div>
                             </div>
-                          </Checkbox>
-                        </Radio>
-                      </div>
-                    </FormField>
-                  </FormRadio>
-                  <FormRadio
-                    as={[Function]}
-                    checked={false}
-                    control={[Function]}
-                    disabled={false}
+                          </button>
+                        </RefFindNode>
+                      </Ref>
+                    </Button>
+                  </div>
+                  <div
                     key="4"
-                    label="Watched"
-                    name="filter"
-                    onChange={[Function]}
-                    value="WATCHED"
+                    style={
+                      Object {
+                        "marginBottom": "3px",
+                      }
+                    }
                   >
-                    <FormField
-                      checked={false}
-                      control={[Function]}
+                    <Button
+                      as="button"
+                      basic={true}
                       disabled={false}
-                      label="Watched"
-                      name="filter"
-                      onChange={[Function]}
-                      value="WATCHED"
+                      key="4"
+                      onClick={[Function]}
                     >
-                      <div
-                        className="field"
+                      <Ref
+                        innerRef={
+                          Object {
+                            "current": <button
+                              class="ui basic button"
+                            >
+                              <div
+                                style="display: flex;"
+                              >
+                                <div
+                                  style="margin-right: 3px;"
+                                >
+                                  <i
+                                    aria-hidden="true"
+                                    class="yellow eye icon"
+                                  />
+                                </div>
+                                <div>
+                                  Watched
+                                </div>
+                              </div>
+                            </button>,
+                          }
+                        }
                       >
-                        <Radio
-                          aria-describedby={null}
-                          checked={false}
-                          disabled={false}
-                          label="Watched"
-                          name="filter"
-                          onChange={[Function]}
-                          type="radio"
-                          value="WATCHED"
+                        <RefFindNode
+                          innerRef={
+                            Object {
+                              "current": <button
+                                class="ui basic button"
+                              >
+                                <div
+                                  style="display: flex;"
+                                >
+                                  <div
+                                    style="margin-right: 3px;"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      class="yellow eye icon"
+                                    />
+                                  </div>
+                                  <div>
+                                    Watched
+                                  </div>
+                                </div>
+                              </button>,
+                            }
+                          }
                         >
-                          <Checkbox
-                            aria-describedby={null}
-                            checked={false}
-                            disabled={false}
-                            label="Watched"
-                            name="filter"
-                            onChange={[Function]}
-                            radio={true}
-                            type="radio"
-                            value="WATCHED"
+                          <button
+                            className="ui basic button"
+                            onClick={[Function]}
                           >
                             <div
-                              className="ui radio checkbox"
-                              onChange={[Function]}
-                              onClick={[Function]}
-                              onMouseDown={[Function]}
-                              onMouseUp={[Function]}
+                              style={
+                                Object {
+                                  "display": "flex",
+                                }
+                              }
                             >
-                              <Ref
-                                innerRef={
+                              <div
+                                style={
                                   Object {
-                                    "current": <input
-                                      class="hidden"
-                                      name="filter"
-                                      readonly=""
-                                      tabindex="0"
-                                      type="radio"
-                                      value="WATCHED"
-                                    />,
+                                    "marginRight": "3px",
                                   }
                                 }
                               >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <input
-                                        class="hidden"
-                                        name="filter"
-                                        readonly=""
-                                        tabindex="0"
-                                        type="radio"
-                                        value="WATCHED"
-                                      />,
-                                    }
-                                  }
+                                <Icon
+                                  as="i"
+                                  color="yellow"
+                                  name="eye"
                                 >
-                                  <input
-                                    aria-describedby={null}
-                                    checked={false}
-                                    className="hidden"
-                                    disabled={false}
-                                    name="filter"
-                                    readOnly={true}
-                                    tabIndex={0}
-                                    type="radio"
-                                    value="WATCHED"
+                                  <i
+                                    aria-hidden="true"
+                                    className="yellow eye icon"
+                                    onClick={[Function]}
                                   />
-                                </RefFindNode>
-                              </Ref>
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <label>
-                                      Watched
-                                    </label>,
-                                  }
-                                }
-                              >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <label>
-                                        Watched
-                                      </label>,
-                                    }
-                                  }
-                                >
-                                  <label>
-                                    Watched
-                                  </label>
-                                </RefFindNode>
-                              </Ref>
+                                </Icon>
+                              </div>
+                              <div>
+                                Watched
+                              </div>
                             </div>
-                          </Checkbox>
-                        </Radio>
-                      </div>
-                    </FormField>
-                  </FormRadio>
+                          </button>
+                        </RefFindNode>
+                      </Ref>
+                    </Button>
+                  </div>
                 </div>
               </FormGroup>
-              <Divider
-                section={true}
-              >
-                <div
-                  className="ui section divider"
-                />
-              </Divider>
               <FormGroup
                 inline={true}
               >
@@ -1541,13 +1358,6 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   </FormRadio>
                 </div>
               </FormGroup>
-              <Divider
-                section={true}
-              >
-                <div
-                  className="ui section divider"
-                />
-              </Divider>
               <FormInput
                 as={[Function]}
                 autoComplete="new-password"
@@ -1907,6 +1717,11 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                     </RefFindNode>
                   </Ref>
                 </Button>
+                <Divider>
+                  <div
+                    className="ui divider"
+                  />
+                </Divider>
                 <Button
                   as="button"
                   color="blue"
@@ -1974,7 +1789,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
       >
         <Statistic
           horizontal={true}
-          label="items found"
+          label="items in total"
           size="tiny"
           value="50"
         >
@@ -1991,12 +1806,12 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
               </div>
             </StatisticValue>
             <StatisticLabel
-              content="items found"
+              content="items in total"
             >
               <div
                 className="label"
               >
-                items found
+                items in total
               </div>
             </StatisticLabel>
           </div>
@@ -2742,6 +2557,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   "text": "What's your favourite drink ?",
                   "timestamp": 1566462725620,
                   "userId": "123412341234123412341234",
+                  "voted": false,
                 },
                 Object {
                   "_id": "123412341234123412341234",
@@ -2787,6 +2603,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   "text": "What's your favourite drink ?",
                   "timestamp": 1566462725620,
                   "userId": "123412341234123412341234",
+                  "voted": false,
                 },
               ],
             },
@@ -2945,6 +2762,234 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                       Answered 300 times
                                     </div>
                                   </HeaderSubheader>
+                                  <QuestionStatusArea
+                                    inputData={
+                                      Object {
+                                        "_id": "123412341234123412341234",
+                                        "answeredTimes": 300,
+                                        "answers": Array [
+                                          Object {
+                                            "text": "Water",
+                                            "votes": Array [],
+                                            "votesInfo": Object {
+                                              "didVote": true,
+                                              "length": 200,
+                                            },
+                                          },
+                                          Object {
+                                            "text": "Tea",
+                                            "votes": Array [],
+                                            "votesInfo": Object {
+                                              "didVote": false,
+                                              "length": 99,
+                                            },
+                                          },
+                                          Object {
+                                            "text": "Coffee",
+                                            "votes": Array [],
+                                            "votesInfo": Object {
+                                              "didVote": true,
+                                              "length": 50,
+                                            },
+                                          },
+                                          Object {
+                                            "text": "Beer",
+                                            "votes": Array [],
+                                            "votesInfo": Object {
+                                              "didVote": true,
+                                              "length": 37,
+                                            },
+                                          },
+                                        ],
+                                        "options": Object {
+                                          "maxSelectable": 3,
+                                          "multipleChoice": true,
+                                        },
+                                        "text": "What's your favourite drink ?",
+                                        "timestamp": 1566462725620,
+                                        "userId": "123412341234123412341234",
+                                        "voted": false,
+                                      }
+                                    }
+                                    remoteData={
+                                      Object {
+                                        "questions": Object {
+                                          "count": 50,
+                                          "data": Array [
+                                            Object {
+                                              "_id": "123412341234123412341234",
+                                              "answeredTimes": 300,
+                                              "answers": Array [
+                                                Object {
+                                                  "text": "Water",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": true,
+                                                    "length": 200,
+                                                  },
+                                                },
+                                                Object {
+                                                  "text": "Tea",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": false,
+                                                    "length": 99,
+                                                  },
+                                                },
+                                                Object {
+                                                  "text": "Coffee",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": true,
+                                                    "length": 50,
+                                                  },
+                                                },
+                                                Object {
+                                                  "text": "Beer",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": true,
+                                                    "length": 37,
+                                                  },
+                                                },
+                                              ],
+                                              "options": Object {
+                                                "maxSelectable": 3,
+                                                "multipleChoice": true,
+                                              },
+                                              "text": "What's your favourite drink ?",
+                                              "timestamp": 1566462725620,
+                                              "userId": "123412341234123412341234",
+                                              "voted": false,
+                                            },
+                                            Object {
+                                              "_id": "123412341234123412341234",
+                                              "answeredTimes": 300,
+                                              "answers": Array [
+                                                Object {
+                                                  "text": "Water",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": false,
+                                                    "length": 200,
+                                                  },
+                                                },
+                                                Object {
+                                                  "text": "Tea",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": false,
+                                                    "length": 99,
+                                                  },
+                                                },
+                                                Object {
+                                                  "text": "Coffee",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": false,
+                                                    "length": 50,
+                                                  },
+                                                },
+                                                Object {
+                                                  "text": "Beer",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": false,
+                                                    "length": 37,
+                                                  },
+                                                },
+                                              ],
+                                              "options": Object {
+                                                "maxSelectable": 3,
+                                                "multipleChoice": true,
+                                              },
+                                              "text": "What's your favourite drink ?",
+                                              "timestamp": 1566462725620,
+                                              "userId": "123412341234123412341234",
+                                              "voted": false,
+                                            },
+                                          ],
+                                        },
+                                        "stats": Object {
+                                          "count": Object {
+                                            "answers": 100,
+                                            "females": 3,
+                                            "males": 2,
+                                            "questions": 30,
+                                            "users": 5,
+                                          },
+                                        },
+                                        "user": Object {
+                                          "_id": "123412341234123412341234",
+                                          "active": true,
+                                          "country": "PL",
+                                          "dateOfBirth": "1984-09-24",
+                                          "email": "nogakamil@gmail.com",
+                                          "password": "thisismysuperstrongpassword",
+                                          "sex": "M",
+                                          "timestamp": 1566462725620,
+                                          "username": "Karmello",
+                                        },
+                                      }
+                                    }
+                                  >
+                                    <div
+                                      style={
+                                        Object {
+                                          "marginTop": "10px",
+                                        }
+                                      }
+                                    >
+                                      <Content>
+                                        <span>
+                                          <span
+                                            style={
+                                              Object {
+                                                "marginRight": "5px",
+                                              }
+                                            }
+                                          >
+                                            <Icon
+                                              as="i"
+                                              bordered={true}
+                                              color="blue"
+                                              fitted={true}
+                                              name="user"
+                                              size="small"
+                                            >
+                                              <i
+                                                aria-hidden="true"
+                                                className="blue user small bordered fitted icon"
+                                                onClick={[Function]}
+                                              />
+                                            </Icon>
+                                          </span>
+                                          <span
+                                            style={
+                                              Object {
+                                                "marginRight": "5px",
+                                              }
+                                            }
+                                          >
+                                            <Icon
+                                              as="i"
+                                              bordered={true}
+                                              color="green"
+                                              fitted={true}
+                                              name="check"
+                                              size="small"
+                                            >
+                                              <i
+                                                aria-hidden="true"
+                                                className="green check small bordered fitted icon"
+                                                onClick={[Function]}
+                                              />
+                                            </Icon>
+                                          </span>
+                                        </span>
+                                      </Content>
+                                    </div>
+                                  </QuestionStatusArea>
                                 </div>
                                 <div
                                   style={
@@ -3100,6 +3145,212 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                       Answered 300 times
                                     </div>
                                   </HeaderSubheader>
+                                  <QuestionStatusArea
+                                    inputData={
+                                      Object {
+                                        "_id": "123412341234123412341234",
+                                        "answeredTimes": 300,
+                                        "answers": Array [
+                                          Object {
+                                            "text": "Water",
+                                            "votes": Array [],
+                                            "votesInfo": Object {
+                                              "didVote": false,
+                                              "length": 200,
+                                            },
+                                          },
+                                          Object {
+                                            "text": "Tea",
+                                            "votes": Array [],
+                                            "votesInfo": Object {
+                                              "didVote": false,
+                                              "length": 99,
+                                            },
+                                          },
+                                          Object {
+                                            "text": "Coffee",
+                                            "votes": Array [],
+                                            "votesInfo": Object {
+                                              "didVote": false,
+                                              "length": 50,
+                                            },
+                                          },
+                                          Object {
+                                            "text": "Beer",
+                                            "votes": Array [],
+                                            "votesInfo": Object {
+                                              "didVote": false,
+                                              "length": 37,
+                                            },
+                                          },
+                                        ],
+                                        "options": Object {
+                                          "maxSelectable": 3,
+                                          "multipleChoice": true,
+                                        },
+                                        "text": "What's your favourite drink ?",
+                                        "timestamp": 1566462725620,
+                                        "userId": "123412341234123412341234",
+                                        "voted": false,
+                                      }
+                                    }
+                                    remoteData={
+                                      Object {
+                                        "questions": Object {
+                                          "count": 50,
+                                          "data": Array [
+                                            Object {
+                                              "_id": "123412341234123412341234",
+                                              "answeredTimes": 300,
+                                              "answers": Array [
+                                                Object {
+                                                  "text": "Water",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": true,
+                                                    "length": 200,
+                                                  },
+                                                },
+                                                Object {
+                                                  "text": "Tea",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": false,
+                                                    "length": 99,
+                                                  },
+                                                },
+                                                Object {
+                                                  "text": "Coffee",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": true,
+                                                    "length": 50,
+                                                  },
+                                                },
+                                                Object {
+                                                  "text": "Beer",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": true,
+                                                    "length": 37,
+                                                  },
+                                                },
+                                              ],
+                                              "options": Object {
+                                                "maxSelectable": 3,
+                                                "multipleChoice": true,
+                                              },
+                                              "text": "What's your favourite drink ?",
+                                              "timestamp": 1566462725620,
+                                              "userId": "123412341234123412341234",
+                                              "voted": false,
+                                            },
+                                            Object {
+                                              "_id": "123412341234123412341234",
+                                              "answeredTimes": 300,
+                                              "answers": Array [
+                                                Object {
+                                                  "text": "Water",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": false,
+                                                    "length": 200,
+                                                  },
+                                                },
+                                                Object {
+                                                  "text": "Tea",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": false,
+                                                    "length": 99,
+                                                  },
+                                                },
+                                                Object {
+                                                  "text": "Coffee",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": false,
+                                                    "length": 50,
+                                                  },
+                                                },
+                                                Object {
+                                                  "text": "Beer",
+                                                  "votes": Array [],
+                                                  "votesInfo": Object {
+                                                    "didVote": false,
+                                                    "length": 37,
+                                                  },
+                                                },
+                                              ],
+                                              "options": Object {
+                                                "maxSelectable": 3,
+                                                "multipleChoice": true,
+                                              },
+                                              "text": "What's your favourite drink ?",
+                                              "timestamp": 1566462725620,
+                                              "userId": "123412341234123412341234",
+                                              "voted": false,
+                                            },
+                                          ],
+                                        },
+                                        "stats": Object {
+                                          "count": Object {
+                                            "answers": 100,
+                                            "females": 3,
+                                            "males": 2,
+                                            "questions": 30,
+                                            "users": 5,
+                                          },
+                                        },
+                                        "user": Object {
+                                          "_id": "123412341234123412341234",
+                                          "active": true,
+                                          "country": "PL",
+                                          "dateOfBirth": "1984-09-24",
+                                          "email": "nogakamil@gmail.com",
+                                          "password": "thisismysuperstrongpassword",
+                                          "sex": "M",
+                                          "timestamp": 1566462725620,
+                                          "username": "Karmello",
+                                        },
+                                      }
+                                    }
+                                  >
+                                    <div
+                                      style={
+                                        Object {
+                                          "marginTop": "10px",
+                                        }
+                                      }
+                                    >
+                                      <Content>
+                                        <span>
+                                          <span
+                                            style={
+                                              Object {
+                                                "marginRight": "5px",
+                                              }
+                                            }
+                                          >
+                                            <Icon
+                                              as="i"
+                                              bordered={true}
+                                              color="blue"
+                                              fitted={true}
+                                              name="user"
+                                              size="small"
+                                            >
+                                              <i
+                                                aria-hidden="true"
+                                                className="blue user small bordered fitted icon"
+                                                onClick={[Function]}
+                                              />
+                                            </Icon>
+                                          </span>
+                                        </span>
+                                      </Content>
+                                    </div>
+                                  </QuestionStatusArea>
                                 </div>
                                 <div
                                   style={
@@ -3254,6 +3505,7 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
+            "voted": false,
           },
           Object {
             "_id": "123412341234123412341234",
@@ -3299,6 +3551,7 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
+            "voted": false,
           },
         ],
       },

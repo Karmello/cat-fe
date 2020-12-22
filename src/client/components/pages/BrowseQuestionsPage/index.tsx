@@ -14,9 +14,10 @@ import View from './View'
 type TProps = {
   dispatch: Dispatch
   remoteData: TRemoteData
+  currentQuestionId: string
 }
 
-const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
+const BrowseQuestionsPage = ({ dispatch, remoteData, currentQuestionId }: TProps) => {
   //
   const { user, profileUser, questions } = remoteData
 
@@ -95,6 +96,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
       paginationDisabled={paginationDisabled}
       setPaginationDisabled={setPaginationDisabled}
       remoteData={remoteData}
+      currentQuestionId={currentQuestionId}
       onPageNoChange={onPageNoChange}
       onScrollUpBtnClick={onScrollUpBtnClick}
       onRemoveUsername={onRemoveUsername}
@@ -108,5 +110,6 @@ export default connect(
   /* istanbul ignore next */
   (store: TStore) => ({
     remoteData: store.remoteData,
+    currentQuestionId: store.app.currentQuestionId,
   })
 )(BrowseQuestionsPage)
