@@ -16,18 +16,18 @@ const SettingsPage = ({ remoteData }) => {
     <>
       <Header
         as="h3"
-        attached="top"
+        attached="bottom"
         icon={<Icon name="settings" color="blue" />}
         content={dict.settingsPage.header}
       />
       <Tab
         renderActiveOnly={false}
-        menu={{ attached: true, pointing: true }}
+        menu={{ attached: false, pointing: false, vertical: true }}
         panes={[
           {
             menuItem: dict.settingsPage.tabs.personalDetails,
             pane: (
-              <Tab.Pane key={dict.settingsPage.tabs.personalDetails} attached="bottom">
+              <Tab.Pane key={dict.settingsPage.tabs.personalDetails}>
                 <Grid stackable centered>
                   <Grid.Row verticalAlign="top">
                     <Grid.Column width="7">
@@ -42,7 +42,7 @@ const SettingsPage = ({ remoteData }) => {
           {
             menuItem: dict.settingsPage.tabs.password,
             pane: (
-              <Tab.Pane key={dict.settingsPage.tabs.password} attached="bottom">
+              <Tab.Pane key={dict.settingsPage.tabs.password}>
                 <Grid stackable centered>
                   <Grid.Row verticalAlign="top">
                     <Grid.Column width="7">
@@ -57,7 +57,7 @@ const SettingsPage = ({ remoteData }) => {
           {
             menuItem: dict.settingsPage.tabs.profilePicture,
             pane: (
-              <Tab.Pane key={dict.settingsPage.tabs.profilePicture} attached="bottom">
+              <Tab.Pane key={dict.settingsPage.tabs.profilePicture}>
                 <Grid stackable centered>
                   <Grid.Row verticalAlign="top">
                     <Grid.Column width="16">

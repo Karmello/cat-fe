@@ -1,15 +1,19 @@
 /* istanbul ignore file */
-import app from './en/app'
-import authPage from './en/authPage'
-import browseQuestionsPage from './en/browseQuestionsPage'
-import common from './en/common'
-import createQuestionPage from './en/createQuestionPage'
-import errorPage from './en/errorPage'
-import homePage from './en/homePage'
-import modals from './en/modals'
-import profilePage from './en/profilePage'
-import rootPage from './en/rootPage'
-import settingsPage from './en/settingsPage'
+import { Lang } from 'utils/index'
+
+const lang = Lang.EN
+
+const app = require(`./${lang}/app`).default
+const authPage = require(`./${lang}/authPage`).default
+const browseQuestionsPage = require(`./${lang}/browseQuestionsPage`).default
+const common = require(`./${lang}/common`).default
+const createQuestionPage = require(`./${lang}/createQuestionPage`).default
+const errorPage = require(`./${lang}/errorPage`).default
+const homePage = require(`./${lang}/homePage`).default
+const modals = require(`./${lang}/modals`).default
+const profilePage = require(`./${lang}/profilePage`).default
+const rootPage = require(`./${lang}/rootPage`).default
+const settingsPage = require(`./${lang}/settingsPage`).default
 
 export default {
   app,

@@ -10,6 +10,7 @@ import {
   Button,
   Dropdown,
   Label,
+  Segment,
 } from 'semantic-ui-react'
 
 import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'utils/index'
@@ -35,24 +36,28 @@ export default ({
   filterByOtherUser,
 }) => (
   <>
-    <Header
-      as="h3"
-      icon={<Icon name="search" color="blue" />}
-      dividing
-      content={
-        <>
-          {dict.browseQuestionsPage.header}
+    <Segment tertiary>
+      <Header as="h3">
+        <div style={{ position: 'relative', top: '2px' }}>
+          <Icon name="search" color="blue" />
+          <span style={{ marginLeft: '5px' }}>{dict.browseQuestionsPage.header}</span>
           <span
-            style={{ visibility: filterByOtherUser ? 'visible' : 'hidden', marginLeft: '15px' }}
+            style={{
+              float: 'right',
+              visibility: filterByOtherUser ? 'visible' : 'hidden',
+              marginLeft: '15px',
+              position: 'relative',
+              top: '-4px',
+            }}
           >
             <Label size="large">
               {remoteData.profileUser && remoteData.profileUser.username}
               <Icon name="delete" onClick={onRemoveUsername} />
             </Label>
           </span>
-        </>
-      }
-    />
+        </div>
+      </Header>
+    </Segment>
     <Divider hidden />
     <BrowseQuestionsForm
       remoteData={remoteData}
