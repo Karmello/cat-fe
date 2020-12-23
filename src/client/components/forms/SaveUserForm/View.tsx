@@ -217,7 +217,7 @@ export default ({
                 </Grid.Column>
               </Grid.Row>
             </Grid>
-            <Divider />
+            <Divider hidden />
             <Button
               type="submit"
               floated="right"

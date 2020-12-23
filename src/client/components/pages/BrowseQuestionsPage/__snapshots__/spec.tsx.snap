@@ -263,92 +263,83 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
     setPaginationDisabled={[Function]}
     totalPages={2}
   >
-    <Header
-      as="h3"
-      content={
-        <React.Fragment>
-          Browse questions
-          <span
-            style={
-              Object {
-                "marginLeft": "15px",
-                "visibility": "hidden",
-              }
-            }
-          >
-            <Label
-              size="large"
-            >
-              <Icon
-                as="i"
-                name="delete"
-                onClick={[Function]}
-              />
-            </Label>
-          </span>
-        </React.Fragment>
-      }
-      dividing={true}
-      icon={
-        <Icon
-          as="i"
-          color="blue"
-          name="search"
-        />
-      }
+    <Segment
+      tertiary={true}
     >
-      <h3
-        className="ui dividing header"
+      <div
+        className="ui tertiary segment"
       >
-        <Icon
-          as="i"
-          color="blue"
-          name="search"
+        <Header
+          as="h3"
         >
-          <i
-            aria-hidden="true"
-            className="blue search icon"
-            onClick={[Function]}
-          />
-        </Icon>
-        <HeaderContent>
-          <div
-            className="content"
+          <h3
+            className="ui header"
           >
-            Browse questions
-            <span
+            <div
               style={
                 Object {
-                  "marginLeft": "15px",
-                  "visibility": "hidden",
+                  "position": "relative",
+                  "top": "2px",
                 }
               }
             >
-              <Label
-                size="large"
+              <Icon
+                as="i"
+                color="blue"
+                name="search"
               >
-                <div
-                  className="ui large label"
+                <i
+                  aria-hidden="true"
+                  className="blue search icon"
                   onClick={[Function]}
+                />
+              </Icon>
+              <span
+                style={
+                  Object {
+                    "marginLeft": "5px",
+                  }
+                }
+              >
+                Browse questions
+              </span>
+              <span
+                style={
+                  Object {
+                    "float": "right",
+                    "marginLeft": "15px",
+                    "position": "relative",
+                    "top": "-4px",
+                    "visibility": "hidden",
+                  }
+                }
+              >
+                <Label
+                  size="large"
                 >
-                  <Icon
-                    as="i"
-                    name="delete"
+                  <div
+                    className="ui large label"
                     onClick={[Function]}
                   >
-                    <i
-                      aria-hidden="true"
-                      className="delete icon"
+                    <Icon
+                      as="i"
+                      name="delete"
                       onClick={[Function]}
-                    />
-                  </Icon>
-                </div>
-              </Label>
-            </span>
-          </div>
-        </HeaderContent>
-      </h3>
-    </Header>
+                    >
+                      <i
+                        aria-hidden="true"
+                        className="delete icon"
+                        onClick={[Function]}
+                      />
+                    </Icon>
+                  </div>
+                </Label>
+              </span>
+            </div>
+          </h3>
+        </Header>
+      </div>
+    </Segment>
     <Divider
       hidden={true}
     >
@@ -1717,11 +1708,6 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                     </RefFindNode>
                   </Ref>
                 </Button>
-                <Divider>
-                  <div
-                    className="ui divider"
-                  />
-                </Divider>
                 <Button
                   as="button"
                   color="blue"

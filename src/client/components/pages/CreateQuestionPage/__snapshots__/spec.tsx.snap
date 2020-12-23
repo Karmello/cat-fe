@@ -2,18 +2,30 @@
 
 exports[`CreateQuestionPage variant should shallow render 1`] = `
 <Fragment>
-  <Header
-    as="h3"
-    content="Create new question"
-    dividing={true}
-    icon={
-      <Icon
-        as="i"
-        color="blue"
-        name="write"
-      />
-    }
-  />
+  <Segment
+    tertiary={true}
+    textAlign="center"
+  >
+    <Header
+      as="h3"
+    >
+      <div
+        style={
+          Object {
+            "position": "relative",
+            "top": "2px",
+          }
+        }
+      >
+        <Icon
+          as="i"
+          color="blue"
+          name="write"
+        />
+        Create new question
+      </div>
+    </Header>
+  </Segment>
   <Divider
     hidden={true}
   />

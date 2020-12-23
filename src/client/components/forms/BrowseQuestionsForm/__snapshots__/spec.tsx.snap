@@ -734,11 +734,6 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                 </RefFindNode>
               </Ref>
             </Button>
-            <Divider>
-              <div
-                className="ui divider"
-              />
-            </Divider>
             <Button
               as="button"
               color="blue"

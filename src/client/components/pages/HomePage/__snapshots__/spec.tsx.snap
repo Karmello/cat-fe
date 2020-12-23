@@ -15,41 +15,44 @@ exports[`HomePage component should mount when no user provider 1`] = `
   }
   user={null}
 >
-  <Header
-    as="h3"
-    content="Welcome to the Ask The World app"
-    dividing={true}
-    icon={
-      <Icon
-        as="i"
-        color="blue"
-        name="handshake outline"
-      />
-    }
+  <Segment
+    tertiary={true}
+    textAlign="center"
   >
-    <h3
-      className="ui dividing header"
+    <div
+      className="ui tertiary center aligned segment"
     >
-      <Icon
-        as="i"
-        color="blue"
-        name="handshake outline"
+      <Header
+        as="h3"
       >
-        <i
-          aria-hidden="true"
-          className="blue handshake outline icon"
-          onClick={[Function]}
-        />
-      </Icon>
-      <HeaderContent>
-        <div
-          className="content"
+        <h3
+          className="ui header"
         >
-          Welcome to the Ask The World app
-        </div>
-      </HeaderContent>
-    </h3>
-  </Header>
+          <div
+            style={
+              Object {
+                "position": "relative",
+                "top": "2px",
+              }
+            }
+          >
+            <Icon
+              as="i"
+              color="blue"
+              name="handshake outline"
+            >
+              <i
+                aria-hidden="true"
+                className="blue handshake outline icon"
+                onClick={[Function]}
+              />
+            </Icon>
+            Welcome to the Ask The World app
+          </div>
+        </h3>
+      </Header>
+    </div>
+  </Segment>
   <Divider
     hidden={true}
   >
@@ -516,41 +519,44 @@ exports[`HomePage component should mount when user provider 1`] = `
     }
   }
 >
-  <Header
-    as="h3"
-    content="Welcome to the Ask The World app"
-    dividing={true}
-    icon={
-      <Icon
-        as="i"
-        color="blue"
-        name="handshake outline"
-      />
-    }
+  <Segment
+    tertiary={true}
+    textAlign="center"
   >
-    <h3
-      className="ui dividing header"
+    <div
+      className="ui tertiary center aligned segment"
     >
-      <Icon
-        as="i"
-        color="blue"
-        name="handshake outline"
+      <Header
+        as="h3"
       >
-        <i
-          aria-hidden="true"
-          className="blue handshake outline icon"
-          onClick={[Function]}
-        />
-      </Icon>
-      <HeaderContent>
-        <div
-          className="content"
+        <h3
+          className="ui header"
         >
-          Welcome to the Ask The World app
-        </div>
-      </HeaderContent>
-    </h3>
-  </Header>
+          <div
+            style={
+              Object {
+                "position": "relative",
+                "top": "2px",
+              }
+            }
+          >
+            <Icon
+              as="i"
+              color="blue"
+              name="handshake outline"
+            >
+              <i
+                aria-hidden="true"
+                className="blue handshake outline icon"
+                onClick={[Function]}
+              />
+            </Icon>
+            Welcome to the Ask The World app
+          </div>
+        </h3>
+      </Header>
+    </div>
+  </Segment>
   <Divider
     hidden={true}
   >

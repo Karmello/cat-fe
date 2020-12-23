@@ -24277,9 +24277,11 @@ exports[`AuthPage component should match snapshot 1`] = `
                               </GridRow>
                             </div>
                           </Grid>
-                          <Divider>
+                          <Divider
+                            hidden={true}
+                          >
                             <div
-                              className="ui divider"
+                              className="ui hidden divider"
                             />
                           </Divider>
                           <Button
@@ -24539,9 +24541,11 @@ exports[`AuthPage component should match snapshot 1`] = `
                               </div>
                             </FormField>
                           </FormInput>
-                          <Divider>
+                          <Divider
+                            hidden={true}
+                          >
                             <div
-                              className="ui divider"
+                              className="ui hidden divider"
                             />
                           </Divider>
                           <Button

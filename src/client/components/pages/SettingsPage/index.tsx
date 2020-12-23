@@ -1,6 +1,6 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { Tab, Header, Grid, Divider, Icon } from 'semantic-ui-react'
+import { Tab, Header, Grid, Divider, Icon, Segment } from 'semantic-ui-react'
 
 import { SaveUserForm, UpdatePasswordForm, UploadAvatarForm } from 'client/components/index'
 import { TStore } from 'utils/index'
@@ -14,20 +14,22 @@ const SettingsPage = ({ remoteData }) => {
 
   return (
     <>
-      <Header
-        as="h3"
-        attached="bottom"
-        icon={<Icon name="settings" color="blue" />}
-        content={dict.settingsPage.header}
-      />
+      <Segment tertiary textAlign="center">
+        <Header as="h3">
+          <div style={{ position: 'relative', top: '2px' }}>
+            <Icon name="settings" color="blue" />
+            {dict.settingsPage.header}
+          </div>
+        </Header>
+      </Segment>
       <Tab
         renderActiveOnly={false}
-        menu={{ attached: false, pointing: false, vertical: true }}
+        menu={{ vertical: false }}
         panes={[
           {
             menuItem: dict.settingsPage.tabs.personalDetails,
             pane: (
-              <Tab.Pane key={dict.settingsPage.tabs.personalDetails}>
+              <Tab.Pane key={dict.settingsPage.tabs.personalDetails} attached={false}>
                 <Grid stackable centered>
                   <Grid.Row verticalAlign="top">
                     <Grid.Column width="7">
@@ -42,7 +44,7 @@ const SettingsPage = ({ remoteData }) => {
           {
             menuItem: dict.settingsPage.tabs.password,
             pane: (
-              <Tab.Pane key={dict.settingsPage.tabs.password}>
+              <Tab.Pane key={dict.settingsPage.tabs.password} attached={false}>
                 <Grid stackable centered>
                   <Grid.Row verticalAlign="top">
                     <Grid.Column width="7">
@@ -57,7 +59,7 @@ const SettingsPage = ({ remoteData }) => {
           {
             menuItem: dict.settingsPage.tabs.profilePicture,
             pane: (
-              <Tab.Pane key={dict.settingsPage.tabs.profilePicture}>
+              <Tab.Pane key={dict.settingsPage.tabs.profilePicture} attached={false}>
                 <Grid stackable centered>
                   <Grid.Row verticalAlign="top">
                     <Grid.Column width="16">

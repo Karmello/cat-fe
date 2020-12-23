@@ -4,18 +4,30 @@ exports[`SettingsPage component should shallow render when no user 1`] = `""`;
 
 exports[`SettingsPage component should shallow render when user data provided 1`] = `
 <Fragment>
-  <Header
-    as="h3"
-    attached="top"
-    content="Settings"
-    icon={
-      <Icon
-        as="i"
-        color="blue"
-        name="settings"
-      />
-    }
-  />
+  <Segment
+    tertiary={true}
+    textAlign="center"
+  >
+    <Header
+      as="h3"
+    >
+      <div
+        style={
+          Object {
+            "position": "relative",
+            "top": "2px",
+          }
+        }
+      >
+        <Icon
+          as="i"
+          color="blue"
+          name="settings"
+        />
+        Settings
+      </div>
+    </Header>
+  </Segment>
   <Tab
     grid={
       Object {
@@ -25,8 +37,7 @@ exports[`SettingsPage component should shallow render when user data provided 1`
     }
     menu={
       Object {
-        "attached": true,
-        "pointing": true,
+        "vertical": false,
       }
     }
     panes={
@@ -36,7 +47,7 @@ exports[`SettingsPage component should shallow render when user data provided 1`
           "pane": <TabPane
             active={true}
             as={[Function]}
-            attached="bottom"
+            attached={false}
           >
             <Grid
               centered={true}
@@ -77,7 +88,7 @@ exports[`SettingsPage component should shallow render when user data provided 1`
           "pane": <TabPane
             active={true}
             as={[Function]}
-            attached="bottom"
+            attached={false}
           >
             <Grid
               centered={true}
@@ -105,7 +116,7 @@ exports[`SettingsPage component should shallow render when user data provided 1`
           "pane": <TabPane
             active={true}
             as={[Function]}
-            attached="bottom"
+            attached={false}
           >
             <Grid
               centered={true}

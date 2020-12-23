@@ -75,7 +75,7 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
               disabled={isSubmitting}
               autoComplete="off"
             />
-            <Divider />
+            <Divider hidden />
             <Button
               type="submit"
               floated="right"
