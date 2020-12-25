@@ -89,7 +89,7 @@ export default ({
         />
       </div>
       {totalPages > 1 && (
-        <>
+        <div style={{ textAlign: 'center' }}>
           <Pagination
             disabled={paginationDisabled}
             siblingRange={0}
@@ -131,7 +131,7 @@ export default ({
             }
           />
           <Divider hidden />
-        </>
+        </div>
       )}
       <Divider hidden />
       <QuestionList

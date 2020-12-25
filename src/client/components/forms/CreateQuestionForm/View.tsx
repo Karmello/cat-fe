@@ -1,7 +1,18 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Loader, Form, Button, Header, Grid, Message, Checkbox, Divider } from 'semantic-ui-react'
 import times from 'lodash/times'
+
+import {
+  Loader,
+  Form,
+  Button,
+  Header,
+  Grid,
+  Message,
+  Checkbox,
+  Divider,
+  Segment,
+} from 'semantic-ui-react'
 
 import {
   MIN_NUM_OF_ANSWERS,
@@ -127,94 +138,101 @@ const CreateQuestionForm = ({
           <Form>
             {currentViewNum === 1 && (
               <>
-                <Grid stackable>
-                  <Grid.Row>
-                    <Grid.Column>
-                      <Form.Input
-                        name="text"
-                        label={dict.createQuestionPage.fields.yourQuestion}
-                        value={values.text}
-                        onChange={onTextChange}
-                        disabled={isSubmitting}
-                        autoComplete="new-password"
-                        error={handleError(errors, 'text')}
-                      />
-                    </Grid.Column>
-                  </Grid.Row>
-                  <Grid.Row columns={1}>
-                    <Grid.Column>
-                      <Message compact info content={dict.createQuestionPage.info} />
-                      <Button floated="right" size="tiny" onClick={onAddAnswerBtnClick}>
-                        {dict.createQuestionPage.buttons.add}
-                      </Button>
-                      <Button floated="right" size="tiny" onClick={onRemoveAnswerBtnClick}>
-                        {dict.createQuestionPage.buttons.remove}
-                      </Button>
-                    </Grid.Column>
-                  </Grid.Row>
-                  <Grid.Row>
-                    <Grid.Column width="8">
-                      {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => {
-                        const name = `answers[${n - 1}].text`
-                        const errorFieldName = `answer${n}`
-                        return (
-                          <Form.Input
-                            key={n}
-                            name={name}
-                            label={dict.createQuestionPage.fields.answerNumber(n)}
-                            value={values.answers[n - 1] && values.answers[n - 1].text}
-                            onChange={onAnswerChange(name, errorFieldName)}
-                            autoComplete="new-password"
-                            error={handleError(errors, errorFieldName)}
-                          />
-                        )
-                      })}
-                    </Grid.Column>
-                  </Grid.Row>
-                  <Divider hidden />
-                  <Grid.Row columns={2}>
-                    <Grid.Column width="5">
-                      <Form.Field
-                        control={Checkbox}
-                        name="options.multipleChoice"
-                        label={dict.createQuestionPage.fields.multipleChoiceMode}
-                        checked={multipleChoice}
-                        onChange={onMultipleChoiceModeChange}
-                        toggle
-                      />
-                    </Grid.Column>
-                    <Grid.Column width="5">
-                      <Form.Dropdown
-                        name="options.maxSelectable"
-                        label={dict.createQuestionPage.fields.maxSelectableAnswers}
-                        text={String(maxSelectable)}
-                        value={maxSelectable}
-                        options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
-                          value: i + MIN_NUM_OF_ANSWERS,
-                          label: i + MIN_NUM_OF_ANSWERS,
-                        }))}
-                        onChange={onMaxSelectableChange}
-                        disabled={
-                          /* istanbul ignore next */
-                          !multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS
-                        }
-                      />
-                    </Grid.Column>
-                  </Grid.Row>
-                  <Grid.Row>
-                    <Grid.Column>
-                      <Divider />
-                      <Button.Group color="blue" floated="right">
-                        <Button
+                <Grid columns={2} textAlign="center">
+                  <Grid.Column width={10}>
+                    <Grid stackable columns={2}>
+                      <Grid.Column width={8}>
+                        <Form.Field
+                          control={Checkbox}
+                          name="options.multipleChoice"
+                          label={dict.createQuestionPage.fields.multipleChoiceMode}
+                          checked={multipleChoice}
+                          onChange={onMultipleChoiceModeChange}
+                          toggle
+                        />
+                      </Grid.Column>
+                      <Grid.Column width={8}>
+                        <Form.Dropdown
+                          name="options.maxSelectable"
+                          label={dict.createQuestionPage.fields.maxSelectableAnswers}
+                          text={String(maxSelectable)}
+                          value={maxSelectable}
+                          options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
+                            value: i + MIN_NUM_OF_ANSWERS,
+                            label: i + MIN_NUM_OF_ANSWERS,
+                          }))}
+                          onChange={onMaxSelectableChange}
                           disabled={
                             /* istanbul ignore next */
-                            !dirty || !isValid || isSubmitting
+                            !multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS
                           }
-                          onClick={onPreview}
-                        >
-                          {dict.createQuestionPage.buttons.preview}
-                        </Button>
-                      </Button.Group>
+                        />
+                      </Grid.Column>
+                    </Grid>
+                  </Grid.Column>
+                  <Grid.Column width={6}>
+                    <Button.Group vertical>
+                      <Button
+                        disabled={currentNumOfAnswers >= MAX_NUM_OF_ANSWERS}
+                        onClick={onAddAnswerBtnClick}
+                      >
+                        {dict.createQuestionPage.buttons.add}
+                        {currentNumOfAnswers < MAX_NUM_OF_ANSWERS &&
+                          ' (' + (MAX_NUM_OF_ANSWERS - currentNumOfAnswers) + ')'}
+                      </Button>
+                      <Button
+                        disabled={currentNumOfAnswers <= MIN_NUM_OF_ANSWERS}
+                        onClick={onRemoveAnswerBtnClick}
+                      >
+                        {dict.createQuestionPage.buttons.remove}
+                      </Button>
+                      <Button
+                        color="blue"
+                        disabled={
+                          /* istanbul ignore next */
+                          !dirty || !isValid || isSubmitting
+                        }
+                        onClick={onPreview}
+                      >
+                        {dict.createQuestionPage.buttons.preview}
+                      </Button>
+                    </Button.Group>
+                  </Grid.Column>
+                </Grid>
+                <Grid stackable centered>
+                  <Grid.Row columns={2}>
+                    <Grid.Column width={8} style={{ maxWidth: '500px' }}>
+                      <Segment>
+                        <Form.TextArea
+                          name="text"
+                          label={dict.createQuestionPage.fields.yourQuestion}
+                          value={values.text}
+                          onChange={onTextChange}
+                          disabled={isSubmitting}
+                          autoComplete="new-password"
+                          error={handleError(errors, 'text')}
+                        />
+                      </Segment>
+                    </Grid.Column>
+                    <Grid.Column style={{ maxWidth: '500px' }}>
+                      <Segment>
+                        {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => {
+                          const name = `answers[${n - 1}].text`
+                          const errorFieldName = `answer${n}`
+                          return (
+                            <Form.Input
+                              key={n}
+                              name={name}
+                              label={dict.createQuestionPage.fields.answerNumber(n)}
+                              value={values.answers[n - 1] && values.answers[n - 1].text}
+                              onChange={onAnswerChange(name, errorFieldName)}
+                              autoComplete="new-password"
+                              error={handleError(errors, errorFieldName)}
+                            />
+                          )
+                        })}
+                        <Message info content={dict.createQuestionPage.info} />
+                      </Segment>
                     </Grid.Column>
                   </Grid.Row>
                 </Grid>

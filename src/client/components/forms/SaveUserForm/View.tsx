@@ -191,7 +191,7 @@ export default ({
               label={dict.authPage.register.fields.sex}
               error={handleError(errors, 'sex')}
             />
-            <Grid stackable>
+            <Grid>
               <Grid.Row columns={2}>
                 <Grid.Column width="5">
                   <Form.Checkbox
