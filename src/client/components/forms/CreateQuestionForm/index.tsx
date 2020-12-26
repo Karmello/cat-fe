@@ -6,7 +6,7 @@ import { IQuestion, IUser } from 'shared/utils/index'
 import { setCurrentQuestionId, toggleNoAccessModal } from 'client/store/actions'
 import { createQuestionRequest } from 'client/http'
 
-import View from './View'
+import Views from './Views'
 
 type TProps = {
   userData: IUser
@@ -51,7 +51,7 @@ export const CreateQuestionForm = (props: TProps) => {
   }
 
   return (
-    <View
+    <Views
       onPreview={onPreview}
       onGoBack={onGoBack}
       onSubmit={onSubmit}

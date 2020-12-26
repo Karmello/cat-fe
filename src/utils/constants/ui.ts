@@ -12,9 +12,9 @@ export const APP_ICONS = {
   ban: { name: 'ban', color: 'red' },
   share: { name: 'share square', color: 'blue' },
   back: { name: 'step backward', color: 'green' },
-  personalDetails: { name: 'user', color: 'blue' },
-  profilePicture: { name: 'picture', color: 'blue' },
-  password: { name: 'lock', color: 'blue' },
+  personalDetails: { name: 'user', color: 'violet' },
+  profilePicture: { name: 'picture', color: 'violet' },
+  password: { name: 'lock', color: 'violet' },
 } as {
   [key: string]: { name: any; color?: any }
 }

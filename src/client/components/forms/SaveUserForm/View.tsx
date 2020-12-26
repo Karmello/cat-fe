@@ -190,6 +190,7 @@ export default ({
             <Form.Field
               label={dict.authPage.register.fields.sex}
               error={handleError(errors, 'sex')}
+              style={{ margin: 0 }}
             />
             <Grid>
               <Grid.Row columns={2}>

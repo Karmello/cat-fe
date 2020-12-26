@@ -116,14 +116,13 @@ const HomePage = ({ user, stats }) => {
       <Divider hidden section />
       <Message
         info
-        size="tiny"
         icon="idea"
         header={
           <Header as="h4">
             <div style={{ marginBottom: '15px' }}>{dict.homePage.info.title}</div>
           </Header>
         }
-        content={dict.homePage.info.description}
+        content={<p style={{ textAlign: 'justify' }}>{dict.homePage.info.description}</p>}
       />
     </>
   )

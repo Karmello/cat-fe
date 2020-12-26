@@ -7,6 +7,8 @@ import { Filter, SortBy } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
 import dict from 'dictionary/index'
 
+import styles from 'client/styles.module.css'
+
 import {
   onFilterChangeHandler,
   getOnSortByChangeHandler,
@@ -74,33 +76,31 @@ export default ({
               {dict.browseQuestionsPage.loader}
             </Loader>
             <Form onSubmit={handleSubmit}>
-              <Grid columns={2} centered>
-                <Grid.Column width={5}>
-                  <Button.Group vertical basic>
+              <Grid columns={2} centered stackable>
+                <Grid.Column width={4}>
+                  <div className={styles.fluidMenu}>
                     {filterConfig.map(({ filter, label, icon, disabled }, i) => (
-                      <Button
-                        key={i}
-                        basic
-                        color={values.filter !== filter ? undefined : 'blue'}
-                        onClick={() => onFilterChangeHandler(setFieldValue, setActivePage, filter)}
-                        disabled={
-                          /* istanbul ignore next */
-                          isSubmitting || disabled
-                        }
-                      >
-                        <div style={{ display: 'flex' }}>
-                          {icon && (
-                            <div style={{ marginRight: '3px' }}>
-                              <Icon {...icon} />
-                            </div>
-                          )}
-                          <div>{label}</div>
-                        </div>
-                      </Button>
+                      <div className={styles.fluidMenuItem}>
+                        <Button
+                          key={i}
+                          basic
+                          fluid
+                          color={values.filter !== filter ? undefined : 'blue'}
+                          content={label}
+                          icon={<Icon {...icon} />}
+                          onClick={() =>
+                            onFilterChangeHandler(setFieldValue, setActivePage, filter)
+                          }
+                          disabled={
+                            /* istanbul ignore next */
+                            isSubmitting || disabled
+                          }
+                        />
+                      </div>
                     ))}
-                  </Button.Group>
+                  </div>
                 </Grid.Column>
-                <Grid.Column width={11}>
+                <Grid.Column width={12}>
                   <Form.Input
                     name="keywords"
                     label={dict.browseQuestionsPage.fields.keywords}

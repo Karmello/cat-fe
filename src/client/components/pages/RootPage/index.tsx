@@ -13,6 +13,8 @@ import browseQuestionFormInitialValues from 'client/components/forms/BrowseQuest
 
 import AccountActivationMsg from './AccountActivationMsg/index'
 
+import styles from 'client/styles.module.css'
+
 type TProps = {
   authToken: string
   initialLoad: boolean
@@ -91,8 +93,8 @@ const RootPage = ({
 
   return (
     <>
-      <div style={{ minHeight: '70em', paddingTop: '3em', paddingBottom: '8em' }}>
-        <Container text>
+      <div className={styles.container}>
+        <Container fluid>
           <AccountActivationMsg user={userData} />
           <page.component />
         </Container>

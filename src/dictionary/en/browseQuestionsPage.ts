@@ -8,7 +8,7 @@ export default {
       all: 'All',
       created: 'Created',
       answered: 'Answered',
-      notAnswered: 'Not yet answered',
+      notAnswered: 'Not answered',
       watched: 'Watched',
     },
     sort: {

@@ -3,9 +3,9 @@ import { AVATAR_SIZE } from 'utils/index'
 export default {
   header: 'Settings',
   tabs: {
-    personalDetails: 'Personal details',
+    personalDetails: 'User details',
     password: 'Password',
-    profilePicture: 'Profile picture',
+    profilePicture: 'Avatar',
   },
   password: {
     fields: {

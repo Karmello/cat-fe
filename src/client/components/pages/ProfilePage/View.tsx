@@ -24,6 +24,8 @@ const View = ({
   onUserQuestionsClick,
 }) => {
   //
+  if (!authUser) return null
+
   if (displayNoUser) {
     return (
       <Message
@@ -37,79 +39,56 @@ const View = ({
 
   return (
     <>
-      <Header
-        as="h3"
-        attached="top"
-        icon={<Icon name="user" color="blue" />}
-        content={
-          visibleUser ? (
-            <>
-              {visibleUser.username}
-              {visibleUser._id === authUser._id && visibleUser.active && (
-                <span style={{ marginLeft: '5px' }}>
-                  <Icon name="check circle outline" color="green" />
-                </span>
-              )}
-            </>
-          ) : (
-            ' '
-          )
-        }
-      />
-      <Segment attached padded="very">
-        <Grid divided stackable>
-          <Grid.Row columns={2} verticalAlign="top">
-            <Grid.Column>
-              <UserAvatar customUserId={visibleUser && visibleUser._id} size="L" />
-            </Grid.Column>
-            <Grid.Column>
-              {!visibleUser ? (
-                <Placeholder>
-                  <Placeholder.Header>
-                    <Placeholder.Line />
-                    <Placeholder.Line />
-                  </Placeholder.Header>
-                </Placeholder>
-              ) : (
+      <Segment tertiary>
+        <Header as="h3">
+          <div style={{ position: 'relative', top: '2px' }}>
+            <Icon name="user" color="blue" />
+            {dict.profilePage.header}
+          </div>
+        </Header>
+      </Segment>
+      <Divider hidden />
+      <Segment padded>
+        <Grid columns={2} stackable centered>
+          <Grid.Column width={8}>
+            <UserAvatar customUserId={visibleUser && visibleUser._id} size="L" />
+          </Grid.Column>
+          <Grid.Column width={8}>
+            {visibleUser ? (
+              <Segment>
                 <Header>
-                  <Header.Subheader>
-                    <a href={'mailto:' + visibleUser.email}>{visibleUser.email}</a>
-                  </Header.Subheader>
-                  <Header.Subheader>
-                    {dict.profilePage.badge.userSinceInfo(visibleUser.timestamp)}
-                  </Header.Subheader>
-                </Header>
-              )}
-              {!src ? (
-                <Placeholder
-                  style={{
-                    position: 'relative',
-                    top: '-6px',
-                    width: COUNTRY_FLAG_SIZE,
-                    height: COUNTRY_FLAG_SIZE - 14,
-                  }}
-                >
-                  <Placeholder.Image />
-                </Placeholder>
-              ) : (
-                <>
-                  <img
-                    src={src}
-                    title={countryLabel}
-                    alt={countryLabel}
-                    width={COUNTRY_FLAG_SIZE}
-                    height={COUNTRY_FLAG_SIZE}
-                  />
-                  <Divider />
-                  {visibleUser._id !== authUser._id && (
-                    <Button color="blue" floated="right" onClick={onUserQuestionsClick}>
-                      {dict.profilePage.buttons.usersQuestionsLabel(visibleUser.username)}
-                    </Button>
+                  {visibleUser.username}
+                  {authUser._id === visibleUser._id && visibleUser.active && (
+                    <span style={{ marginLeft: '5px' }}>
+                      <Icon name="check circle outline" color="green" />
+                    </span>
                   )}
-                </>
-              )}
-            </Grid.Column>
-          </Grid.Row>
+                </Header>
+                <Header.Subheader>
+                  <a href={'mailto:' + visibleUser.email}>{visibleUser.email}</a>
+                </Header.Subheader>
+                <Header.Subheader>
+                  {dict.profilePage.badge.userSinceInfo(visibleUser.timestamp)}
+                </Header.Subheader>
+                <img
+                  src={src}
+                  title={countryLabel}
+                  alt={countryLabel}
+                  width={COUNTRY_FLAG_SIZE}
+                  height={COUNTRY_FLAG_SIZE}
+                />
+                {visibleUser._id !== authUser._id && (
+                  <Button color="blue" floated="right" onClick={onUserQuestionsClick}>
+                    {dict.profilePage.buttons.usersQuestionsLabel(visibleUser.username)}
+                  </Button>
+                )}
+              </Segment>
+            ) : (
+              <Placeholder style={{ height: '152px' }}>
+                <Placeholder.Image square />
+              </Placeholder>
+            )}
+          </Grid.Column>
         </Grid>
       </Segment>
     </>
