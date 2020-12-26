@@ -51,7 +51,7 @@ const BrowseQuestionsPage = ({ dispatch, remoteData, currentQuestionId }: TProps
   useEffect(() => {
     if (pathname === pagePath) {
       //
-      if (!remoteData.user) browsePageConfig.filter = Filter.All
+      if (!remoteData.user || !remoteData.user.active) browsePageConfig.filter = Filter.All
       const { _id } = qs.parse(search.substring(1))
 
       if (_id) {

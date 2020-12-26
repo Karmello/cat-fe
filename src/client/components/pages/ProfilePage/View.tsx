@@ -55,34 +55,36 @@ const View = ({
           </Grid.Column>
           <Grid.Column width={8}>
             {visibleUser ? (
-              <Segment>
-                <Header>
-                  {visibleUser.username}
-                  {authUser._id === visibleUser._id && visibleUser.active && (
-                    <span style={{ marginLeft: '5px' }}>
-                      <Icon name="check circle outline" color="green" />
-                    </span>
-                  )}
-                </Header>
-                <Header.Subheader>
-                  <a href={'mailto:' + visibleUser.email}>{visibleUser.email}</a>
-                </Header.Subheader>
-                <Header.Subheader>
-                  {dict.profilePage.badge.userSinceInfo(visibleUser.timestamp)}
-                </Header.Subheader>
-                <img
-                  src={src}
-                  title={countryLabel}
-                  alt={countryLabel}
-                  width={COUNTRY_FLAG_SIZE}
-                  height={COUNTRY_FLAG_SIZE}
-                />
+              <>
+                <Segment>
+                  <Header>
+                    {visibleUser.username}
+                    {authUser._id === visibleUser._id && visibleUser.active && (
+                      <span style={{ marginLeft: '5px' }}>
+                        <Icon name="check circle outline" color="green" />
+                      </span>
+                    )}
+                  </Header>
+                  <Header.Subheader>
+                    <a href={'mailto:' + visibleUser.email}>{visibleUser.email}</a>
+                  </Header.Subheader>
+                  <Header.Subheader>
+                    {dict.profilePage.badge.userSinceInfo(visibleUser.timestamp)}
+                  </Header.Subheader>
+                  <img
+                    src={src}
+                    title={countryLabel}
+                    alt={countryLabel}
+                    width={COUNTRY_FLAG_SIZE}
+                    height={COUNTRY_FLAG_SIZE}
+                  />
+                </Segment>
                 {visibleUser._id !== authUser._id && (
                   <Button color="blue" floated="right" onClick={onUserQuestionsClick}>
                     {dict.profilePage.buttons.usersQuestionsLabel(visibleUser.username)}
                   </Button>
                 )}
-              </Segment>
+              </>
             ) : (
               <Placeholder style={{ height: '152px' }}>
                 <Placeholder.Image square />

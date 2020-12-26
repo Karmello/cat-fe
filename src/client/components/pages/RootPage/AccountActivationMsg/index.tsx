@@ -29,12 +29,10 @@ export default ({ user }) => {
     <Message
       error
       icon="mail"
-      size="tiny"
       content={() => (
         <>
           {dict.rootPage.activationBox.description}
           <Button
-            size="small"
             floated="right"
             loading={isLoading}
             icon={done ? <Icon name="check circle outline" /> : undefined}
