@@ -34,138 +34,85 @@ exports[`ProfilePage component should match snapshot 1`] = `
     onUserQuestionsClick={[Function]}
     visibleUser={null}
   >
-    <Header
-      as="h3"
-      attached="top"
-      content=" "
-      icon={
-        <Icon
-          as="i"
-          color="blue"
-          name="user"
-        />
-      }
-    >
-      <h3
-        className="ui top attached header"
-      >
-        <Icon
-          as="i"
-          color="blue"
-          name="user"
-        >
-          <i
-            aria-hidden="true"
-            className="blue user icon"
-            onClick={[Function]}
-          />
-        </Icon>
-        <HeaderContent>
-          <div
-            className="content"
-          >
-             
-          </div>
-        </HeaderContent>
-      </h3>
-    </Header>
     <Segment
-      attached={true}
-      padded="very"
+      tertiary={true}
     >
       <div
-        className="ui attached very padded segment"
+        className="ui tertiary segment"
+      >
+        <Header
+          as="h3"
+        >
+          <h3
+            className="ui header"
+          >
+            <div
+              style={
+                Object {
+                  "position": "relative",
+                  "top": "2px",
+                }
+              }
+            >
+              <Icon
+                as="i"
+                color="blue"
+                name="user"
+              >
+                <i
+                  aria-hidden="true"
+                  className="blue user icon"
+                  onClick={[Function]}
+                />
+              </Icon>
+              Profile
+            </div>
+          </h3>
+        </Header>
+      </div>
+    </Segment>
+    <Divider
+      hidden={true}
+    >
+      <div
+        className="ui hidden divider"
+      />
+    </Divider>
+    <Segment
+      padded={true}
+    >
+      <div
+        className="ui padded segment"
       >
         <Grid
-          divided={true}
+          centered={true}
+          columns={2}
           stackable={true}
         >
           <div
-            className="ui stackable divided grid"
+            className="ui centered stackable two column grid"
           >
-            <GridRow
-              columns={2}
-              verticalAlign="top"
+            <GridColumn
+              width={8}
             >
               <div
-                className="top aligned two column row"
+                className="eight wide column"
               >
-                <GridColumn>
-                  <div
-                    className="column"
+                <UserAvatar
+                  customUserId={null}
+                  size="L"
+                >
+                  <BucketImgLoader
+                    defaultImg=""
+                    size="L"
+                    src=""
                   >
-                    <UserAvatar
-                      customUserId={null}
-                      size="L"
-                    >
-                      <BucketImgLoader
-                        defaultImg=""
-                        size="L"
-                        src=""
-                      >
-                        <Placeholder
-                          style={
-                            Object {
-                              "borderRadius": "50%",
-                              "height": "200px",
-                              "width": "200px",
-                            }
-                          }
-                        >
-                          <div
-                            className="ui placeholder"
-                            style={
-                              Object {
-                                "borderRadius": "50%",
-                                "height": "200px",
-                                "width": "200px",
-                              }
-                            }
-                          >
-                            <PlaceholderImage>
-                              <div
-                                className="image"
-                              />
-                            </PlaceholderImage>
-                          </div>
-                        </Placeholder>
-                      </BucketImgLoader>
-                    </UserAvatar>
-                  </div>
-                </GridColumn>
-                <GridColumn>
-                  <div
-                    className="column"
-                  >
-                    <Placeholder>
-                      <div
-                        className="ui placeholder"
-                      >
-                        <PlaceholderHeader>
-                          <div
-                            className="header"
-                          >
-                            <PlaceholderLine>
-                              <div
-                                className="line"
-                              />
-                            </PlaceholderLine>
-                            <PlaceholderLine>
-                              <div
-                                className="line"
-                              />
-                            </PlaceholderLine>
-                          </div>
-                        </PlaceholderHeader>
-                      </div>
-                    </Placeholder>
                     <Placeholder
                       style={
                         Object {
-                          "height": 34,
-                          "position": "relative",
-                          "top": "-6px",
-                          "width": 48,
+                          "borderRadius": "50%",
+                          "height": "200px",
+                          "width": "200px",
                         }
                       }
                     >
@@ -173,10 +120,9 @@ exports[`ProfilePage component should match snapshot 1`] = `
                         className="ui placeholder"
                         style={
                           Object {
-                            "height": 34,
-                            "position": "relative",
-                            "top": "-6px",
-                            "width": 48,
+                            "borderRadius": "50%",
+                            "height": "200px",
+                            "width": "200px",
                           }
                         }
                       >
@@ -187,10 +133,42 @@ exports[`ProfilePage component should match snapshot 1`] = `
                         </PlaceholderImage>
                       </div>
                     </Placeholder>
-                  </div>
-                </GridColumn>
+                  </BucketImgLoader>
+                </UserAvatar>
               </div>
-            </GridRow>
+            </GridColumn>
+            <GridColumn
+              width={8}
+            >
+              <div
+                className="eight wide column"
+              >
+                <Placeholder
+                  style={
+                    Object {
+                      "height": "152px",
+                    }
+                  }
+                >
+                  <div
+                    className="ui placeholder"
+                    style={
+                      Object {
+                        "height": "152px",
+                      }
+                    }
+                  >
+                    <PlaceholderImage
+                      square={true}
+                    >
+                      <div
+                        className="square image"
+                      />
+                    </PlaceholderImage>
+                  </div>
+                </Placeholder>
+              </div>
+            </GridColumn>
           </div>
         </Grid>
       </div>
@@ -233,138 +211,85 @@ exports[`ProfilePage component should match snapshot 2`] = `
     onUserQuestionsClick={[Function]}
     visibleUser={null}
   >
-    <Header
-      as="h3"
-      attached="top"
-      content=" "
-      icon={
-        <Icon
-          as="i"
-          color="blue"
-          name="user"
-        />
-      }
-    >
-      <h3
-        className="ui top attached header"
-      >
-        <Icon
-          as="i"
-          color="blue"
-          name="user"
-        >
-          <i
-            aria-hidden="true"
-            className="blue user icon"
-            onClick={[Function]}
-          />
-        </Icon>
-        <HeaderContent>
-          <div
-            className="content"
-          >
-             
-          </div>
-        </HeaderContent>
-      </h3>
-    </Header>
     <Segment
-      attached={true}
-      padded="very"
+      tertiary={true}
     >
       <div
-        className="ui attached very padded segment"
+        className="ui tertiary segment"
+      >
+        <Header
+          as="h3"
+        >
+          <h3
+            className="ui header"
+          >
+            <div
+              style={
+                Object {
+                  "position": "relative",
+                  "top": "2px",
+                }
+              }
+            >
+              <Icon
+                as="i"
+                color="blue"
+                name="user"
+              >
+                <i
+                  aria-hidden="true"
+                  className="blue user icon"
+                  onClick={[Function]}
+                />
+              </Icon>
+              Profile
+            </div>
+          </h3>
+        </Header>
+      </div>
+    </Segment>
+    <Divider
+      hidden={true}
+    >
+      <div
+        className="ui hidden divider"
+      />
+    </Divider>
+    <Segment
+      padded={true}
+    >
+      <div
+        className="ui padded segment"
       >
         <Grid
-          divided={true}
+          centered={true}
+          columns={2}
           stackable={true}
         >
           <div
-            className="ui stackable divided grid"
+            className="ui centered stackable two column grid"
           >
-            <GridRow
-              columns={2}
-              verticalAlign="top"
+            <GridColumn
+              width={8}
             >
               <div
-                className="top aligned two column row"
+                className="eight wide column"
               >
-                <GridColumn>
-                  <div
-                    className="column"
+                <UserAvatar
+                  customUserId={null}
+                  size="L"
+                >
+                  <BucketImgLoader
+                    defaultImg=""
+                    size="L"
+                    src=""
                   >
-                    <UserAvatar
-                      customUserId={null}
-                      size="L"
-                    >
-                      <BucketImgLoader
-                        defaultImg=""
-                        size="L"
-                        src=""
-                      >
-                        <Placeholder
-                          style={
-                            Object {
-                              "borderRadius": "50%",
-                              "height": "200px",
-                              "width": "200px",
-                            }
-                          }
-                        >
-                          <div
-                            className="ui placeholder"
-                            style={
-                              Object {
-                                "borderRadius": "50%",
-                                "height": "200px",
-                                "width": "200px",
-                              }
-                            }
-                          >
-                            <PlaceholderImage>
-                              <div
-                                className="image"
-                              />
-                            </PlaceholderImage>
-                          </div>
-                        </Placeholder>
-                      </BucketImgLoader>
-                    </UserAvatar>
-                  </div>
-                </GridColumn>
-                <GridColumn>
-                  <div
-                    className="column"
-                  >
-                    <Placeholder>
-                      <div
-                        className="ui placeholder"
-                      >
-                        <PlaceholderHeader>
-                          <div
-                            className="header"
-                          >
-                            <PlaceholderLine>
-                              <div
-                                className="line"
-                              />
-                            </PlaceholderLine>
-                            <PlaceholderLine>
-                              <div
-                                className="line"
-                              />
-                            </PlaceholderLine>
-                          </div>
-                        </PlaceholderHeader>
-                      </div>
-                    </Placeholder>
                     <Placeholder
                       style={
                         Object {
-                          "height": 34,
-                          "position": "relative",
-                          "top": "-6px",
-                          "width": 48,
+                          "borderRadius": "50%",
+                          "height": "200px",
+                          "width": "200px",
                         }
                       }
                     >
@@ -372,10 +297,9 @@ exports[`ProfilePage component should match snapshot 2`] = `
                         className="ui placeholder"
                         style={
                           Object {
-                            "height": 34,
-                            "position": "relative",
-                            "top": "-6px",
-                            "width": 48,
+                            "borderRadius": "50%",
+                            "height": "200px",
+                            "width": "200px",
                           }
                         }
                       >
@@ -386,10 +310,42 @@ exports[`ProfilePage component should match snapshot 2`] = `
                         </PlaceholderImage>
                       </div>
                     </Placeholder>
-                  </div>
-                </GridColumn>
+                  </BucketImgLoader>
+                </UserAvatar>
               </div>
-            </GridRow>
+            </GridColumn>
+            <GridColumn
+              width={8}
+            >
+              <div
+                className="eight wide column"
+              >
+                <Placeholder
+                  style={
+                    Object {
+                      "height": "152px",
+                    }
+                  }
+                >
+                  <div
+                    className="ui placeholder"
+                    style={
+                      Object {
+                        "height": "152px",
+                      }
+                    }
+                  >
+                    <PlaceholderImage
+                      square={true}
+                    >
+                      <div
+                        className="square image"
+                      />
+                    </PlaceholderImage>
+                  </div>
+                </Placeholder>
+              </div>
+            </GridColumn>
           </div>
         </Grid>
       </div>

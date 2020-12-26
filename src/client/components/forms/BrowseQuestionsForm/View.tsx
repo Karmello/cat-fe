@@ -80,7 +80,7 @@ export default ({
                 <Grid.Column width={4}>
                   <div className={styles.fluidMenu}>
                     {filterConfig.map(({ filter, label, icon, disabled }, i) => (
-                      <div className={styles.fluidMenuItem}>
+                      <div key={i} className={styles.fluidMenuItem}>
                         <Button
                           key={i}
                           basic

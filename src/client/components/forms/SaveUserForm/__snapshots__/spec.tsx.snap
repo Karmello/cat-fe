@@ -23872,20 +23872,28 @@ exports[`SaveUserForm component should run onSubmit method 1`] = `
           </FormDropdown>
           <FormField
             label="Sex"
+            style={
+              Object {
+                "margin": 0,
+              }
+            }
           >
             <div
               className="field"
+              style={
+                Object {
+                  "margin": 0,
+                }
+              }
             >
               <label>
                 Sex
               </label>
             </div>
           </FormField>
-          <Grid
-            stackable={true}
-          >
+          <Grid>
             <div
-              className="ui stackable grid"
+              className="ui grid"
             >
               <GridRow
                 columns={2}
@@ -48160,20 +48168,28 @@ exports[`SaveUserForm component should run onSubmit method when isNew is true 1`
           </FormDropdown>
           <FormField
             label="Sex"
+            style={
+              Object {
+                "margin": 0,
+              }
+            }
           >
             <div
               className="field"
+              style={
+                Object {
+                  "margin": 0,
+                }
+              }
             >
               <label>
                 Sex
               </label>
             </div>
           </FormField>
-          <Grid
-            stackable={true}
-          >
+          <Grid>
             <div
-              className="ui stackable grid"
+              className="ui grid"
             >
               <GridRow
                 columns={2}

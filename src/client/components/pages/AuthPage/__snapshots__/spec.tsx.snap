@@ -25,48 +25,56 @@ exports[`AuthPage component should match snapshot 1`] = `
               <div
                 className="left floated seven wide column"
               >
-                <Header
-                  as="h3"
-                  content="Register"
-                  dividing={true}
-                  icon={
-                    <Icon
-                      as="i"
-                      color="blue"
-                      name="user plus"
-                    />
-                  }
+                <Segment
+                  tertiary={true}
                 >
-                  <h3
-                    className="ui dividing header"
+                  <div
+                    className="ui tertiary segment"
                   >
-                    <Icon
-                      as="i"
-                      color="blue"
-                      name="user plus"
+                    <Header
+                      as="h3"
                     >
-                      <i
-                        aria-hidden="true"
-                        className="blue user plus icon"
-                        onClick={[Function]}
-                      />
-                    </Icon>
-                    <HeaderContent>
-                      <div
-                        className="content"
+                      <h3
+                        className="ui header"
                       >
-                        Register
-                      </div>
-                    </HeaderContent>
-                  </h3>
-                </Header>
+                        <div
+                          style={
+                            Object {
+                              "position": "relative",
+                              "top": "2px",
+                            }
+                          }
+                        >
+                          <Icon
+                            as="i"
+                            color="blue"
+                            name="user plus"
+                          >
+                            <i
+                              aria-hidden="true"
+                              className="blue user plus icon"
+                              onClick={[Function]}
+                            />
+                          </Icon>
+                          Register
+                        </div>
+                      </h3>
+                    </Header>
+                  </div>
+                </Segment>
+                <Divider
+                  hidden={true}
+                >
+                  <div
+                    className="ui hidden divider"
+                  />
+                </Divider>
                 <Message
                   content="You must be at least 13 years old."
                   info={true}
-                  size="tiny"
                 >
                   <div
-                    className="ui tiny info message"
+                    className="ui info message"
                   >
                     <MessageContent>
                       <div
@@ -24014,20 +24022,28 @@ exports[`AuthPage component should match snapshot 1`] = `
                           </FormDropdown>
                           <FormField
                             label="Sex"
+                            style={
+                              Object {
+                                "margin": 0,
+                              }
+                            }
                           >
                             <div
                               className="field"
+                              style={
+                                Object {
+                                  "margin": 0,
+                                }
+                              }
                             >
                               <label>
                                 Sex
                               </label>
                             </div>
                           </FormField>
-                          <Grid
-                            stackable={true}
-                          >
+                          <Grid>
                             <div
-                              className="ui stackable grid"
+                              className="ui grid"
                             >
                               <GridRow
                                 columns={2}
@@ -24345,41 +24361,43 @@ exports[`AuthPage component should match snapshot 1`] = `
               <div
                 className="right floated seven wide column"
               >
-                <Header
-                  as="h3"
-                  content="Login"
-                  dividing={true}
-                  icon={
-                    <Icon
-                      as="i"
-                      color="blue"
-                      name="user circle"
-                    />
-                  }
+                <Segment
+                  tertiary={true}
                 >
-                  <h3
-                    className="ui dividing header"
+                  <div
+                    className="ui tertiary segment"
                   >
-                    <Icon
-                      as="i"
-                      color="blue"
-                      name="user circle"
+                    <Header
+                      as="h3"
                     >
-                      <i
-                        aria-hidden="true"
-                        className="blue user circle icon"
-                        onClick={[Function]}
-                      />
-                    </Icon>
-                    <HeaderContent>
-                      <div
-                        className="content"
+                      <h3
+                        className="ui header"
                       >
-                        Login
-                      </div>
-                    </HeaderContent>
-                  </h3>
-                </Header>
+                        <div
+                          style={
+                            Object {
+                              "position": "relative",
+                              "top": "2px",
+                            }
+                          }
+                        >
+                          <Icon
+                            as="i"
+                            color="blue"
+                            name="user circle"
+                          >
+                            <i
+                              aria-hidden="true"
+                              className="blue user circle icon"
+                              onClick={[Function]}
+                            />
+                          </Icon>
+                          Login
+                        </div>
+                      </h3>
+                    </Header>
+                  </div>
+                </Segment>
                 <Divider
                   hidden={true}
                 >

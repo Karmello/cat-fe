@@ -196,16 +196,10 @@ exports[`RootPage component should shallow render 2`] = `""`;
 exports[`RootPage component should shallow render 3`] = `
 <Fragment>
   <div
-    style={
-      Object {
-        "minHeight": "70em",
-        "paddingBottom": "8em",
-        "paddingTop": "3em",
-      }
-    }
+    className="container"
   >
     <Container
-      text={true}
+      fluid={true}
     >
       <Component
         user={

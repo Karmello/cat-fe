@@ -21,6 +21,7 @@ describe('BrowseQuestionsForm component', () => {
   beforeAll(() => {
     dispatch = jest.fn()
     scrollIntoView = jest.fn()
+    window.scrollTo = jest.fn()
     document.getElementById = jest.fn(() => ({
       scrollIntoView,
     })) as any

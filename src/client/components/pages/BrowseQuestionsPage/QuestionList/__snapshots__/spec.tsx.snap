@@ -2,6 +2,7 @@
 
 exports[`QuestionList component should match snapshot 1`] = `
 <QuestionList
+  currentQuestionId="123412341234123412341234"
   dispatch={[MockFunction]}
   remoteData={
     Object {
@@ -249,6 +250,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                               </div>
                             </HeaderSubheader>
                             <QuestionStatusArea
+                              currentQuestionId="123412341234123412341234"
                               inputData={
                                 Object {
                                   "_id": "123412341234123412341234",
@@ -410,10 +412,10 @@ exports[`QuestionList component should match snapshot 1`] = `
                                 }
                               }
                             >
-                              <div
+                              <span
                                 style={
                                   Object {
-                                    "marginTop": "10px",
+                                    "marginLeft": "15px",
                                   }
                                 }
                               >
@@ -465,7 +467,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                                     </span>
                                   </span>
                                 </Content>
-                              </div>
+                              </span>
                             </QuestionStatusArea>
                           </div>
                           <div
@@ -623,6 +625,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                               </div>
                             </HeaderSubheader>
                             <QuestionStatusArea
+                              currentQuestionId="123412341234123412341234"
                               inputData={
                                 Object {
                                   "_id": "123412341234123412341234",
@@ -784,10 +787,10 @@ exports[`QuestionList component should match snapshot 1`] = `
                                 }
                               }
                             >
-                              <div
+                              <span
                                 style={
                                   Object {
-                                    "marginTop": "10px",
+                                    "marginLeft": "15px",
                                   }
                                 }
                               >
@@ -839,7 +842,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                                     </span>
                                   </span>
                                 </Content>
-                              </div>
+                              </span>
                             </QuestionStatusArea>
                           </div>
                           <div
@@ -872,6 +875,7 @@ exports[`QuestionList component should match snapshot 1`] = `
 
 exports[`QuestionList component should match snapshot when no user remote data 1`] = `
 <QuestionList
+  currentQuestionId="123412341234123412341234"
   dispatch={[MockFunction]}
   remoteData={
     Object {
@@ -1073,6 +1077,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                               </div>
                             </HeaderSubheader>
                             <QuestionStatusArea
+                              currentQuestionId="123412341234123412341234"
                               inputData={
                                 Object {
                                   "_id": "123412341234123412341234",
@@ -1188,10 +1193,10 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                                 }
                               }
                             >
-                              <div
+                              <span
                                 style={
                                   Object {
-                                    "marginTop": "10px",
+                                    "marginLeft": "15px",
                                   }
                                 }
                               >
@@ -1243,7 +1248,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                                     </span>
                                   </span>
                                 </Content>
-                              </div>
+                              </span>
                             </QuestionStatusArea>
                           </div>
                           <div

@@ -428,7 +428,17 @@ exports[`HomePage component should mount when no user provider 1`] = `
     />
   </Divider>
   <Message
-    content="There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute."
+    content={
+      <p
+        style={
+          Object {
+            "textAlign": "justify",
+          }
+        }
+      >
+        There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute.
+      </p>
+    }
     header={
       <Header
         as="h4"
@@ -446,10 +456,9 @@ exports[`HomePage component should mount when no user provider 1`] = `
     }
     icon="idea"
     info={true}
-    size="tiny"
   >
     <div
-      className="ui tiny icon info message"
+      className="ui icon info message"
     >
       <Icon
         as="i"
@@ -482,7 +491,13 @@ exports[`HomePage component should mount when no user provider 1`] = `
               </div>
             </h4>
           </Header>
-          <p>
+          <p
+            style={
+              Object {
+                "textAlign": "justify",
+              }
+            }
+          >
             There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute.
           </p>
         </div>
@@ -880,7 +895,17 @@ exports[`HomePage component should mount when user provider 1`] = `
     />
   </Divider>
   <Message
-    content="There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute."
+    content={
+      <p
+        style={
+          Object {
+            "textAlign": "justify",
+          }
+        }
+      >
+        There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute.
+      </p>
+    }
     header={
       <Header
         as="h4"
@@ -898,10 +923,9 @@ exports[`HomePage component should mount when user provider 1`] = `
     }
     icon="idea"
     info={true}
-    size="tiny"
   >
     <div
-      className="ui tiny icon info message"
+      className="ui icon info message"
     >
       <Icon
         as="i"
@@ -934,7 +958,13 @@ exports[`HomePage component should mount when user provider 1`] = `
               </div>
             </h4>
           </Header>
-          <p>
+          <p
+            style={
+              Object {
+                "textAlign": "justify",
+              }
+            }
+          >
             There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute.
           </p>
         </div>

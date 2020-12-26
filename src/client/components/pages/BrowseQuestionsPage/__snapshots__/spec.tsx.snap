@@ -2,6 +2,7 @@
 
 exports[`BrowseQuestionsPage component should mount 1`] = `
 <BrowseQuestionsPage
+  currentQuestionId="123412341234123412341234"
   dispatch={[Function]}
   remoteData={
     Object {
@@ -132,6 +133,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
         "filter": "ALL",
       }
     }
+    currentQuestionId="123412341234123412341234"
     dispatch={[Function]}
     filterByOtherUser={false}
     onPageNoChange={[Function]}
@@ -637,1120 +639,1052 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
               className="ui form"
               onSubmit={[Function]}
             >
-              <FormGroup
-                inline={true}
+              <Grid
+                centered={true}
+                columns={2}
+                stackable={true}
               >
                 <div
-                  className="inline fields"
+                  className="ui centered stackable two column grid"
                 >
-                  <div
-                    key="0"
-                    style={
-                      Object {
-                        "marginBottom": "3px",
-                      }
-                    }
+                  <GridColumn
+                    width={4}
                   >
-                    <Button
-                      as="button"
-                      basic={true}
-                      color="blue"
-                      disabled={false}
-                      key="0"
-                      onClick={[Function]}
+                    <div
+                      className="four wide column"
                     >
-                      <Ref
-                        innerRef={
-                          Object {
-                            "current": <button
-                              class="ui blue basic button"
-                            >
-                              <div
-                                style="display: flex;"
-                              >
-                                <div>
-                                  All
-                                </div>
-                              </div>
-                            </button>,
-                          }
-                        }
+                      <div
+                        className="fluidMenu"
                       >
-                        <RefFindNode
-                          innerRef={
-                            Object {
-                              "current": <button
-                                class="ui blue basic button"
-                              >
-                                <div
-                                  style="display: flex;"
-                                >
-                                  <div>
-                                    All
-                                  </div>
-                                </div>
-                              </button>,
-                            }
-                          }
+                        <div
+                          className="fluidMenuItem"
+                          key="0"
                         >
-                          <button
-                            className="ui blue basic button"
+                          <Button
+                            as="button"
+                            basic={true}
+                            color="blue"
+                            content="All"
+                            disabled={false}
+                            fluid={true}
+                            icon={
+                              <Icon
+                                as="i"
+                                color="brown"
+                                name="database"
+                              />
+                            }
+                            key="0"
                             onClick={[Function]}
                           >
-                            <div
-                              style={
+                            <Ref
+                              innerRef={
                                 Object {
-                                  "display": "flex",
+                                  "current": <button
+                                    class="ui blue basic fluid button"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      class="brown database icon"
+                                    />
+                                    All
+                                  </button>,
                                 }
                               }
                             >
-                              <div>
-                                All
-                              </div>
-                            </div>
-                          </button>
-                        </RefFindNode>
-                      </Ref>
-                    </Button>
-                  </div>
-                  <div
-                    key="1"
-                    style={
-                      Object {
-                        "marginBottom": "3px",
-                      }
-                    }
-                  >
-                    <Button
-                      as="button"
-                      basic={true}
-                      disabled={false}
-                      key="1"
-                      onClick={[Function]}
-                    >
-                      <Ref
-                        innerRef={
-                          Object {
-                            "current": <button
-                              class="ui basic button"
-                            >
-                              <div
-                                style="display: flex;"
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <button
+                                      class="ui blue basic fluid button"
+                                    >
+                                      <i
+                                        aria-hidden="true"
+                                        class="brown database icon"
+                                      />
+                                      All
+                                    </button>,
+                                  }
+                                }
                               >
-                                <div
-                                  style="margin-right: 3px;"
+                                <button
+                                  className="ui blue basic fluid button"
+                                  onClick={[Function]}
                                 >
-                                  <i
-                                    aria-hidden="true"
-                                    class="blue user icon"
-                                  />
-                                </div>
-                                <div>
-                                  Created
-                                </div>
-                              </div>
-                            </button>,
-                          }
-                        }
-                      >
-                        <RefFindNode
-                          innerRef={
-                            Object {
-                              "current": <button
-                                class="ui basic button"
-                              >
-                                <div
-                                  style="display: flex;"
-                                >
-                                  <div
-                                    style="margin-right: 3px;"
+                                  <Icon
+                                    as="i"
+                                    color="brown"
+                                    name="database"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      className="brown database icon"
+                                      onClick={[Function]}
+                                    />
+                                  </Icon>
+                                  All
+                                </button>
+                              </RefFindNode>
+                            </Ref>
+                          </Button>
+                        </div>
+                        <div
+                          className="fluidMenuItem"
+                          key="1"
+                        >
+                          <Button
+                            as="button"
+                            basic={true}
+                            content="Created"
+                            disabled={false}
+                            fluid={true}
+                            icon={
+                              <Icon
+                                as="i"
+                                color="blue"
+                                name="user"
+                              />
+                            }
+                            key="1"
+                            onClick={[Function]}
+                          >
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <button
+                                    class="ui basic fluid button"
                                   >
                                     <i
                                       aria-hidden="true"
                                       class="blue user icon"
                                     />
-                                  </div>
-                                  <div>
                                     Created
-                                  </div>
-                                </div>
-                              </button>,
-                            }
-                          }
-                        >
-                          <button
-                            className="ui basic button"
-                            onClick={[Function]}
-                          >
-                            <div
-                              style={
-                                Object {
-                                  "display": "flex",
+                                  </button>,
                                 }
                               }
                             >
-                              <div
-                                style={
+                              <RefFindNode
+                                innerRef={
                                   Object {
-                                    "marginRight": "3px",
+                                    "current": <button
+                                      class="ui basic fluid button"
+                                    >
+                                      <i
+                                        aria-hidden="true"
+                                        class="blue user icon"
+                                      />
+                                      Created
+                                    </button>,
                                   }
                                 }
                               >
-                                <Icon
-                                  as="i"
-                                  color="blue"
-                                  name="user"
+                                <button
+                                  className="ui basic fluid button"
+                                  onClick={[Function]}
                                 >
-                                  <i
-                                    aria-hidden="true"
-                                    className="blue user icon"
-                                    onClick={[Function]}
-                                  />
-                                </Icon>
-                              </div>
-                              <div>
-                                Created
-                              </div>
-                            </div>
-                          </button>
-                        </RefFindNode>
-                      </Ref>
-                    </Button>
-                  </div>
-                  <div
-                    key="2"
-                    style={
-                      Object {
-                        "marginBottom": "3px",
-                      }
-                    }
-                  >
-                    <Button
-                      as="button"
-                      basic={true}
-                      disabled={false}
-                      key="2"
-                      onClick={[Function]}
-                    >
-                      <Ref
-                        innerRef={
-                          Object {
-                            "current": <button
-                              class="ui basic button"
-                            >
-                              <div
-                                style="display: flex;"
-                              >
-                                <div
-                                  style="margin-right: 3px;"
-                                >
-                                  <i
-                                    aria-hidden="true"
-                                    class="green check icon"
-                                  />
-                                </div>
-                                <div>
-                                  Answered
-                                </div>
-                              </div>
-                            </button>,
-                          }
-                        }
-                      >
-                        <RefFindNode
-                          innerRef={
-                            Object {
-                              "current": <button
-                                class="ui basic button"
-                              >
-                                <div
-                                  style="display: flex;"
-                                >
-                                  <div
-                                    style="margin-right: 3px;"
+                                  <Icon
+                                    as="i"
+                                    color="blue"
+                                    name="user"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      className="blue user icon"
+                                      onClick={[Function]}
+                                    />
+                                  </Icon>
+                                  Created
+                                </button>
+                              </RefFindNode>
+                            </Ref>
+                          </Button>
+                        </div>
+                        <div
+                          className="fluidMenuItem"
+                          key="2"
+                        >
+                          <Button
+                            as="button"
+                            basic={true}
+                            content="Answered"
+                            disabled={false}
+                            fluid={true}
+                            icon={
+                              <Icon
+                                as="i"
+                                color="green"
+                                name="check"
+                              />
+                            }
+                            key="2"
+                            onClick={[Function]}
+                          >
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <button
+                                    class="ui basic fluid button"
                                   >
                                     <i
                                       aria-hidden="true"
                                       class="green check icon"
                                     />
-                                  </div>
-                                  <div>
                                     Answered
-                                  </div>
-                                </div>
-                              </button>,
-                            }
-                          }
-                        >
-                          <button
-                            className="ui basic button"
-                            onClick={[Function]}
-                          >
-                            <div
-                              style={
-                                Object {
-                                  "display": "flex",
+                                  </button>,
                                 }
                               }
                             >
-                              <div
-                                style={
+                              <RefFindNode
+                                innerRef={
                                   Object {
-                                    "marginRight": "3px",
+                                    "current": <button
+                                      class="ui basic fluid button"
+                                    >
+                                      <i
+                                        aria-hidden="true"
+                                        class="green check icon"
+                                      />
+                                      Answered
+                                    </button>,
                                   }
                                 }
                               >
-                                <Icon
-                                  as="i"
-                                  color="green"
-                                  name="check"
+                                <button
+                                  className="ui basic fluid button"
+                                  onClick={[Function]}
                                 >
-                                  <i
-                                    aria-hidden="true"
-                                    className="green check icon"
-                                    onClick={[Function]}
-                                  />
-                                </Icon>
-                              </div>
-                              <div>
-                                Answered
-                              </div>
-                            </div>
-                          </button>
-                        </RefFindNode>
-                      </Ref>
-                    </Button>
-                  </div>
-                  <div
-                    key="3"
-                    style={
-                      Object {
-                        "marginBottom": "3px",
-                      }
-                    }
-                  >
-                    <Button
-                      as="button"
-                      basic={true}
-                      disabled={false}
-                      key="3"
-                      onClick={[Function]}
-                    >
-                      <Ref
-                        innerRef={
-                          Object {
-                            "current": <button
-                              class="ui basic button"
-                            >
-                              <div
-                                style="display: flex;"
-                              >
-                                <div>
-                                  Not yet answered
-                                </div>
-                              </div>
-                            </button>,
-                          }
-                        }
-                      >
-                        <RefFindNode
-                          innerRef={
-                            Object {
-                              "current": <button
-                                class="ui basic button"
-                              >
-                                <div
-                                  style="display: flex;"
-                                >
-                                  <div>
-                                    Not yet answered
-                                  </div>
-                                </div>
-                              </button>,
-                            }
-                          }
+                                  <Icon
+                                    as="i"
+                                    color="green"
+                                    name="check"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      className="green check icon"
+                                      onClick={[Function]}
+                                    />
+                                  </Icon>
+                                  Answered
+                                </button>
+                              </RefFindNode>
+                            </Ref>
+                          </Button>
+                        </div>
+                        <div
+                          className="fluidMenuItem"
+                          key="3"
                         >
-                          <button
-                            className="ui basic button"
+                          <Button
+                            as="button"
+                            basic={true}
+                            content="Not answered"
+                            disabled={false}
+                            fluid={true}
+                            icon={
+                              <Icon
+                                as="i"
+                                color="red"
+                                name="minus"
+                              />
+                            }
+                            key="3"
                             onClick={[Function]}
                           >
-                            <div
-                              style={
+                            <Ref
+                              innerRef={
                                 Object {
-                                  "display": "flex",
+                                  "current": <button
+                                    class="ui basic fluid button"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      class="red minus icon"
+                                    />
+                                    Not answered
+                                  </button>,
                                 }
                               }
                             >
-                              <div>
-                                Not yet answered
-                              </div>
-                            </div>
-                          </button>
-                        </RefFindNode>
-                      </Ref>
-                    </Button>
-                  </div>
-                  <div
-                    key="4"
-                    style={
-                      Object {
-                        "marginBottom": "3px",
-                      }
-                    }
-                  >
-                    <Button
-                      as="button"
-                      basic={true}
-                      disabled={false}
-                      key="4"
-                      onClick={[Function]}
-                    >
-                      <Ref
-                        innerRef={
-                          Object {
-                            "current": <button
-                              class="ui basic button"
-                            >
-                              <div
-                                style="display: flex;"
+                              <RefFindNode
+                                innerRef={
+                                  Object {
+                                    "current": <button
+                                      class="ui basic fluid button"
+                                    >
+                                      <i
+                                        aria-hidden="true"
+                                        class="red minus icon"
+                                      />
+                                      Not answered
+                                    </button>,
+                                  }
+                                }
                               >
-                                <div
-                                  style="margin-right: 3px;"
+                                <button
+                                  className="ui basic fluid button"
+                                  onClick={[Function]}
                                 >
-                                  <i
-                                    aria-hidden="true"
-                                    class="yellow eye icon"
-                                  />
-                                </div>
-                                <div>
-                                  Watched
-                                </div>
-                              </div>
-                            </button>,
-                          }
-                        }
-                      >
-                        <RefFindNode
-                          innerRef={
-                            Object {
-                              "current": <button
-                                class="ui basic button"
-                              >
-                                <div
-                                  style="display: flex;"
-                                >
-                                  <div
-                                    style="margin-right: 3px;"
+                                  <Icon
+                                    as="i"
+                                    color="red"
+                                    name="minus"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      className="red minus icon"
+                                      onClick={[Function]}
+                                    />
+                                  </Icon>
+                                  Not answered
+                                </button>
+                              </RefFindNode>
+                            </Ref>
+                          </Button>
+                        </div>
+                        <div
+                          className="fluidMenuItem"
+                          key="4"
+                        >
+                          <Button
+                            as="button"
+                            basic={true}
+                            content="Watched"
+                            disabled={false}
+                            fluid={true}
+                            icon={
+                              <Icon
+                                as="i"
+                                color="yellow"
+                                name="eye"
+                              />
+                            }
+                            key="4"
+                            onClick={[Function]}
+                          >
+                            <Ref
+                              innerRef={
+                                Object {
+                                  "current": <button
+                                    class="ui basic fluid button"
                                   >
                                     <i
                                       aria-hidden="true"
                                       class="yellow eye icon"
                                     />
-                                  </div>
-                                  <div>
                                     Watched
-                                  </div>
-                                </div>
-                              </button>,
-                            }
-                          }
-                        >
-                          <button
-                            className="ui basic button"
-                            onClick={[Function]}
-                          >
-                            <div
-                              style={
-                                Object {
-                                  "display": "flex",
+                                  </button>,
                                 }
                               }
                             >
-                              <div
-                                style={
-                                  Object {
-                                    "marginRight": "3px",
-                                  }
-                                }
-                              >
-                                <Icon
-                                  as="i"
-                                  color="yellow"
-                                  name="eye"
-                                >
-                                  <i
-                                    aria-hidden="true"
-                                    className="yellow eye icon"
-                                    onClick={[Function]}
-                                  />
-                                </Icon>
-                              </div>
-                              <div>
-                                Watched
-                              </div>
-                            </div>
-                          </button>
-                        </RefFindNode>
-                      </Ref>
-                    </Button>
-                  </div>
-                </div>
-              </FormGroup>
-              <FormGroup
-                inline={true}
-              >
-                <div
-                  className="inline fields"
-                >
-                  <label>
-                    Sort by
-                  </label>
-                  <FormRadio
-                    as={[Function]}
-                    checked={false}
-                    control={[Function]}
-                    disabled={false}
-                    key="0"
-                    label="Date created"
-                    name="sortBy"
-                    onChange={[Function]}
-                    value="timestamp"
-                  >
-                    <FormField
-                      checked={false}
-                      control={[Function]}
-                      disabled={false}
-                      label="Date created"
-                      name="sortBy"
-                      onChange={[Function]}
-                      value="timestamp"
-                    >
-                      <div
-                        className="field"
-                      >
-                        <Radio
-                          aria-describedby={null}
-                          checked={false}
-                          disabled={false}
-                          label="Date created"
-                          name="sortBy"
-                          onChange={[Function]}
-                          type="radio"
-                          value="timestamp"
-                        >
-                          <Checkbox
-                            aria-describedby={null}
-                            checked={false}
-                            disabled={false}
-                            label="Date created"
-                            name="sortBy"
-                            onChange={[Function]}
-                            radio={true}
-                            type="radio"
-                            value="timestamp"
-                          >
-                            <div
-                              className="ui radio checkbox"
-                              onChange={[Function]}
-                              onClick={[Function]}
-                              onMouseDown={[Function]}
-                              onMouseUp={[Function]}
-                            >
-                              <Ref
+                              <RefFindNode
                                 innerRef={
                                   Object {
-                                    "current": <input
-                                      class="hidden"
-                                      name="sortBy"
-                                      readonly=""
-                                      tabindex="0"
-                                      type="radio"
-                                      value="timestamp"
-                                    />,
+                                    "current": <button
+                                      class="ui basic fluid button"
+                                    >
+                                      <i
+                                        aria-hidden="true"
+                                        class="yellow eye icon"
+                                      />
+                                      Watched
+                                    </button>,
                                   }
                                 }
                               >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <input
-                                        class="hidden"
-                                        name="sortBy"
-                                        readonly=""
-                                        tabindex="0"
-                                        type="radio"
-                                        value="timestamp"
-                                      />,
-                                    }
-                                  }
+                                <button
+                                  className="ui basic fluid button"
+                                  onClick={[Function]}
                                 >
-                                  <input
-                                    aria-describedby={null}
-                                    checked={false}
-                                    className="hidden"
-                                    disabled={false}
-                                    name="sortBy"
-                                    readOnly={true}
-                                    tabIndex={0}
-                                    type="radio"
-                                    value="timestamp"
-                                  />
-                                </RefFindNode>
-                              </Ref>
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <label>
-                                      Date created
-                                    </label>,
-                                  }
-                                }
-                              >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <label>
-                                        Date created
-                                      </label>,
-                                    }
-                                  }
-                                >
-                                  <label>
-                                    Date created
-                                  </label>
-                                </RefFindNode>
-                              </Ref>
-                            </div>
-                          </Checkbox>
-                        </Radio>
+                                  <Icon
+                                    as="i"
+                                    color="yellow"
+                                    name="eye"
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      className="yellow eye icon"
+                                      onClick={[Function]}
+                                    />
+                                  </Icon>
+                                  Watched
+                                </button>
+                              </RefFindNode>
+                            </Ref>
+                          </Button>
+                        </div>
                       </div>
-                    </FormField>
-                  </FormRadio>
-                  <FormRadio
-                    as={[Function]}
-                    checked={false}
-                    control={[Function]}
-                    disabled={false}
-                    key="1"
-                    label="Most popular"
-                    name="sortBy"
-                    onChange={[Function]}
-                    value="answeredTimes"
+                    </div>
+                  </GridColumn>
+                  <GridColumn
+                    width={12}
                   >
-                    <FormField
-                      checked={false}
-                      control={[Function]}
-                      disabled={false}
-                      label="Most popular"
-                      name="sortBy"
-                      onChange={[Function]}
-                      value="answeredTimes"
+                    <div
+                      className="twelve wide column"
                     >
-                      <div
-                        className="field"
+                      <FormInput
+                        as={[Function]}
+                        autoComplete="new-password"
+                        control={[Function]}
+                        disabled={false}
+                        label="Keywords"
+                        name="keywords"
+                        onChange={[Function]}
                       >
-                        <Radio
-                          aria-describedby={null}
-                          checked={false}
-                          disabled={false}
-                          label="Most popular"
-                          name="sortBy"
-                          onChange={[Function]}
-                          type="radio"
-                          value="answeredTimes"
-                        >
-                          <Checkbox
-                            aria-describedby={null}
-                            checked={false}
-                            disabled={false}
-                            label="Most popular"
-                            name="sortBy"
-                            onChange={[Function]}
-                            radio={true}
-                            type="radio"
-                            value="answeredTimes"
-                          >
-                            <div
-                              className="ui radio checkbox"
-                              onChange={[Function]}
-                              onClick={[Function]}
-                              onMouseDown={[Function]}
-                              onMouseUp={[Function]}
-                            >
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <input
-                                      class="hidden"
-                                      name="sortBy"
-                                      readonly=""
-                                      tabindex="0"
-                                      type="radio"
-                                      value="answeredTimes"
-                                    />,
-                                  }
-                                }
-                              >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <input
-                                        class="hidden"
-                                        name="sortBy"
-                                        readonly=""
-                                        tabindex="0"
-                                        type="radio"
-                                        value="answeredTimes"
-                                      />,
-                                    }
-                                  }
-                                >
-                                  <input
-                                    aria-describedby={null}
-                                    checked={false}
-                                    className="hidden"
-                                    disabled={false}
-                                    name="sortBy"
-                                    readOnly={true}
-                                    tabIndex={0}
-                                    type="radio"
-                                    value="answeredTimes"
-                                  />
-                                </RefFindNode>
-                              </Ref>
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <label>
-                                      Most popular
-                                    </label>,
-                                  }
-                                }
-                              >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <label>
-                                        Most popular
-                                      </label>,
-                                    }
-                                  }
-                                >
-                                  <label>
-                                    Most popular
-                                  </label>
-                                </RefFindNode>
-                              </Ref>
-                            </div>
-                          </Checkbox>
-                        </Radio>
-                      </div>
-                    </FormField>
-                  </FormRadio>
-                </div>
-              </FormGroup>
-              <FormInput
-                as={[Function]}
-                autoComplete="new-password"
-                control={[Function]}
-                disabled={false}
-                label="Keywords"
-                name="keywords"
-                onChange={[Function]}
-              >
-                <FormField
-                  autoComplete="new-password"
-                  control={[Function]}
-                  disabled={false}
-                  label="Keywords"
-                  name="keywords"
-                  onChange={[Function]}
-                >
-                  <div
-                    className="field"
-                  >
-                    <label>
-                      Keywords
-                    </label>
-                    <Input
-                      aria-describedby={null}
-                      autoComplete="new-password"
-                      disabled={false}
-                      name="keywords"
-                      onChange={[Function]}
-                      type="text"
-                    >
-                      <div
-                        className="ui input"
-                      >
-                        <input
-                          aria-describedby={null}
+                        <FormField
                           autoComplete="new-password"
+                          control={[Function]}
                           disabled={false}
+                          label="Keywords"
                           name="keywords"
                           onChange={[Function]}
-                          type="text"
-                        />
-                      </div>
-                    </Input>
-                  </div>
-                </FormField>
-              </FormInput>
-              <FormGroup
-                inline={true}
-              >
-                <div
-                  className="inline fields"
-                >
-                  <label>
-                    Must include
-                  </label>
-                  <FormRadio
-                    as={[Function]}
-                    checked={false}
-                    control={[Function]}
-                    disabled={true}
-                    key="0"
-                    label="All"
-                    name="keywordsMode"
-                    onChange={[Function]}
-                    value="ALL"
-                  >
-                    <FormField
-                      checked={false}
-                      control={[Function]}
-                      disabled={true}
-                      label="All"
-                      name="keywordsMode"
-                      onChange={[Function]}
-                      value="ALL"
-                    >
-                      <div
-                        className="disabled field"
-                      >
-                        <Radio
-                          aria-describedby={null}
-                          checked={false}
-                          disabled={true}
-                          label="All"
-                          name="keywordsMode"
-                          onChange={[Function]}
-                          type="radio"
-                          value="ALL"
                         >
-                          <Checkbox
-                            aria-describedby={null}
+                          <div
+                            className="field"
+                          >
+                            <label>
+                              Keywords
+                            </label>
+                            <Input
+                              aria-describedby={null}
+                              autoComplete="new-password"
+                              disabled={false}
+                              name="keywords"
+                              onChange={[Function]}
+                              type="text"
+                            >
+                              <div
+                                className="ui input"
+                              >
+                                <input
+                                  aria-describedby={null}
+                                  autoComplete="new-password"
+                                  disabled={false}
+                                  name="keywords"
+                                  onChange={[Function]}
+                                  type="text"
+                                />
+                              </div>
+                            </Input>
+                          </div>
+                        </FormField>
+                      </FormInput>
+                      <FormGroup
+                        inline={true}
+                      >
+                        <div
+                          className="inline fields"
+                        >
+                          <label>
+                            Must include
+                          </label>
+                          <FormRadio
+                            as={[Function]}
                             checked={false}
+                            control={[Function]}
                             disabled={true}
+                            key="0"
                             label="All"
                             name="keywordsMode"
                             onChange={[Function]}
-                            radio={true}
-                            type="radio"
                             value="ALL"
                           >
-                            <div
-                              className="ui disabled radio checkbox"
+                            <FormField
+                              checked={false}
+                              control={[Function]}
+                              disabled={true}
+                              label="All"
+                              name="keywordsMode"
                               onChange={[Function]}
-                              onClick={[Function]}
-                              onMouseDown={[Function]}
-                              onMouseUp={[Function]}
+                              value="ALL"
                             >
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <input
-                                      class="hidden"
-                                      disabled=""
-                                      name="keywordsMode"
-                                      readonly=""
-                                      tabindex="-1"
-                                      type="radio"
-                                      value="ALL"
-                                    />,
-                                  }
-                                }
+                              <div
+                                className="disabled field"
                               >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <input
-                                        class="hidden"
-                                        disabled=""
-                                        name="keywordsMode"
-                                        readonly=""
-                                        tabindex="-1"
-                                        type="radio"
-                                        value="ALL"
-                                      />,
-                                    }
-                                  }
+                                <Radio
+                                  aria-describedby={null}
+                                  checked={false}
+                                  disabled={true}
+                                  label="All"
+                                  name="keywordsMode"
+                                  onChange={[Function]}
+                                  type="radio"
+                                  value="ALL"
                                 >
-                                  <input
+                                  <Checkbox
                                     aria-describedby={null}
                                     checked={false}
-                                    className="hidden"
                                     disabled={true}
+                                    label="All"
                                     name="keywordsMode"
-                                    readOnly={true}
-                                    tabIndex={-1}
+                                    onChange={[Function]}
+                                    radio={true}
                                     type="radio"
                                     value="ALL"
-                                  />
-                                </RefFindNode>
-                              </Ref>
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <label>
-                                      All
-                                    </label>,
-                                  }
-                                }
-                              >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <label>
-                                        All
-                                      </label>,
-                                    }
-                                  }
-                                >
-                                  <label>
-                                    All
-                                  </label>
-                                </RefFindNode>
-                              </Ref>
-                            </div>
-                          </Checkbox>
-                        </Radio>
-                      </div>
-                    </FormField>
-                  </FormRadio>
-                  <FormRadio
-                    as={[Function]}
-                    checked={false}
-                    control={[Function]}
-                    disabled={true}
-                    key="1"
-                    label="Any"
-                    name="keywordsMode"
-                    onChange={[Function]}
-                    value="ANY"
-                  >
-                    <FormField
-                      checked={false}
-                      control={[Function]}
-                      disabled={true}
-                      label="Any"
-                      name="keywordsMode"
-                      onChange={[Function]}
-                      value="ANY"
-                    >
-                      <div
-                        className="disabled field"
-                      >
-                        <Radio
-                          aria-describedby={null}
-                          checked={false}
-                          disabled={true}
-                          label="Any"
-                          name="keywordsMode"
-                          onChange={[Function]}
-                          type="radio"
-                          value="ANY"
-                        >
-                          <Checkbox
-                            aria-describedby={null}
+                                  >
+                                    <div
+                                      className="ui disabled radio checkbox"
+                                      onChange={[Function]}
+                                      onClick={[Function]}
+                                      onMouseDown={[Function]}
+                                      onMouseUp={[Function]}
+                                    >
+                                      <Ref
+                                        innerRef={
+                                          Object {
+                                            "current": <input
+                                              class="hidden"
+                                              disabled=""
+                                              name="keywordsMode"
+                                              readonly=""
+                                              tabindex="-1"
+                                              type="radio"
+                                              value="ALL"
+                                            />,
+                                          }
+                                        }
+                                      >
+                                        <RefFindNode
+                                          innerRef={
+                                            Object {
+                                              "current": <input
+                                                class="hidden"
+                                                disabled=""
+                                                name="keywordsMode"
+                                                readonly=""
+                                                tabindex="-1"
+                                                type="radio"
+                                                value="ALL"
+                                              />,
+                                            }
+                                          }
+                                        >
+                                          <input
+                                            aria-describedby={null}
+                                            checked={false}
+                                            className="hidden"
+                                            disabled={true}
+                                            name="keywordsMode"
+                                            readOnly={true}
+                                            tabIndex={-1}
+                                            type="radio"
+                                            value="ALL"
+                                          />
+                                        </RefFindNode>
+                                      </Ref>
+                                      <Ref
+                                        innerRef={
+                                          Object {
+                                            "current": <label>
+                                              All
+                                            </label>,
+                                          }
+                                        }
+                                      >
+                                        <RefFindNode
+                                          innerRef={
+                                            Object {
+                                              "current": <label>
+                                                All
+                                              </label>,
+                                            }
+                                          }
+                                        >
+                                          <label>
+                                            All
+                                          </label>
+                                        </RefFindNode>
+                                      </Ref>
+                                    </div>
+                                  </Checkbox>
+                                </Radio>
+                              </div>
+                            </FormField>
+                          </FormRadio>
+                          <FormRadio
+                            as={[Function]}
                             checked={false}
+                            control={[Function]}
                             disabled={true}
+                            key="1"
                             label="Any"
                             name="keywordsMode"
                             onChange={[Function]}
-                            radio={true}
-                            type="radio"
                             value="ANY"
                           >
-                            <div
-                              className="ui disabled radio checkbox"
+                            <FormField
+                              checked={false}
+                              control={[Function]}
+                              disabled={true}
+                              label="Any"
+                              name="keywordsMode"
                               onChange={[Function]}
-                              onClick={[Function]}
-                              onMouseDown={[Function]}
-                              onMouseUp={[Function]}
+                              value="ANY"
                             >
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <input
-                                      class="hidden"
-                                      disabled=""
-                                      name="keywordsMode"
-                                      readonly=""
-                                      tabindex="-1"
-                                      type="radio"
-                                      value="ANY"
-                                    />,
-                                  }
-                                }
+                              <div
+                                className="disabled field"
                               >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <input
-                                        class="hidden"
-                                        disabled=""
-                                        name="keywordsMode"
-                                        readonly=""
-                                        tabindex="-1"
-                                        type="radio"
-                                        value="ANY"
-                                      />,
-                                    }
-                                  }
+                                <Radio
+                                  aria-describedby={null}
+                                  checked={false}
+                                  disabled={true}
+                                  label="Any"
+                                  name="keywordsMode"
+                                  onChange={[Function]}
+                                  type="radio"
+                                  value="ANY"
                                 >
-                                  <input
+                                  <Checkbox
                                     aria-describedby={null}
                                     checked={false}
-                                    className="hidden"
                                     disabled={true}
+                                    label="Any"
                                     name="keywordsMode"
-                                    readOnly={true}
-                                    tabIndex={-1}
+                                    onChange={[Function]}
+                                    radio={true}
                                     type="radio"
                                     value="ANY"
-                                  />
-                                </RefFindNode>
-                              </Ref>
-                              <Ref
-                                innerRef={
-                                  Object {
-                                    "current": <label>
-                                      Any
-                                    </label>,
-                                  }
-                                }
+                                  >
+                                    <div
+                                      className="ui disabled radio checkbox"
+                                      onChange={[Function]}
+                                      onClick={[Function]}
+                                      onMouseDown={[Function]}
+                                      onMouseUp={[Function]}
+                                    >
+                                      <Ref
+                                        innerRef={
+                                          Object {
+                                            "current": <input
+                                              class="hidden"
+                                              disabled=""
+                                              name="keywordsMode"
+                                              readonly=""
+                                              tabindex="-1"
+                                              type="radio"
+                                              value="ANY"
+                                            />,
+                                          }
+                                        }
+                                      >
+                                        <RefFindNode
+                                          innerRef={
+                                            Object {
+                                              "current": <input
+                                                class="hidden"
+                                                disabled=""
+                                                name="keywordsMode"
+                                                readonly=""
+                                                tabindex="-1"
+                                                type="radio"
+                                                value="ANY"
+                                              />,
+                                            }
+                                          }
+                                        >
+                                          <input
+                                            aria-describedby={null}
+                                            checked={false}
+                                            className="hidden"
+                                            disabled={true}
+                                            name="keywordsMode"
+                                            readOnly={true}
+                                            tabIndex={-1}
+                                            type="radio"
+                                            value="ANY"
+                                          />
+                                        </RefFindNode>
+                                      </Ref>
+                                      <Ref
+                                        innerRef={
+                                          Object {
+                                            "current": <label>
+                                              Any
+                                            </label>,
+                                          }
+                                        }
+                                      >
+                                        <RefFindNode
+                                          innerRef={
+                                            Object {
+                                              "current": <label>
+                                                Any
+                                              </label>,
+                                            }
+                                          }
+                                        >
+                                          <label>
+                                            Any
+                                          </label>
+                                        </RefFindNode>
+                                      </Ref>
+                                    </div>
+                                  </Checkbox>
+                                </Radio>
+                              </div>
+                            </FormField>
+                          </FormRadio>
+                        </div>
+                      </FormGroup>
+                      <Divider>
+                        <div
+                          className="ui divider"
+                        />
+                      </Divider>
+                      <FormGroup
+                        inline={true}
+                      >
+                        <div
+                          className="inline fields"
+                        >
+                          <label>
+                            Sort by
+                          </label>
+                          <FormRadio
+                            as={[Function]}
+                            checked={false}
+                            control={[Function]}
+                            disabled={false}
+                            key="0"
+                            label="Date created"
+                            name="sortBy"
+                            onChange={[Function]}
+                            value="timestamp"
+                          >
+                            <FormField
+                              checked={false}
+                              control={[Function]}
+                              disabled={false}
+                              label="Date created"
+                              name="sortBy"
+                              onChange={[Function]}
+                              value="timestamp"
+                            >
+                              <div
+                                className="field"
                               >
-                                <RefFindNode
-                                  innerRef={
-                                    Object {
-                                      "current": <label>
-                                        Any
-                                      </label>,
-                                    }
-                                  }
+                                <Radio
+                                  aria-describedby={null}
+                                  checked={false}
+                                  disabled={false}
+                                  label="Date created"
+                                  name="sortBy"
+                                  onChange={[Function]}
+                                  type="radio"
+                                  value="timestamp"
                                 >
-                                  <label>
-                                    Any
-                                  </label>
-                                </RefFindNode>
-                              </Ref>
-                            </div>
-                          </Checkbox>
-                        </Radio>
-                      </div>
-                    </FormField>
-                  </FormRadio>
-                </div>
-              </FormGroup>
-              <div
-                style={
-                  Object {
-                    "height": "50px",
-                  }
-                }
-              >
-                <Button
-                  as="button"
-                  id="hiddenSearchQuestionsButton"
-                  style={
-                    Object {
-                      "display": "none",
-                    }
-                  }
-                  type="submit"
-                >
-                  <Ref
-                    innerRef={
-                      Object {
-                        "current": <button
-                          class="ui button"
-                          id="hiddenSearchQuestionsButton"
-                          style="display: none;"
-                          type="submit"
-                        />,
-                      }
-                    }
-                  >
-                    <RefFindNode
-                      innerRef={
-                        Object {
-                          "current": <button
-                            class="ui button"
-                            id="hiddenSearchQuestionsButton"
-                            style="display: none;"
-                            type="submit"
-                          />,
-                        }
-                      }
-                    >
-                      <button
-                        className="ui button"
-                        id="hiddenSearchQuestionsButton"
-                        onClick={[Function]}
+                                  <Checkbox
+                                    aria-describedby={null}
+                                    checked={false}
+                                    disabled={false}
+                                    label="Date created"
+                                    name="sortBy"
+                                    onChange={[Function]}
+                                    radio={true}
+                                    type="radio"
+                                    value="timestamp"
+                                  >
+                                    <div
+                                      className="ui radio checkbox"
+                                      onChange={[Function]}
+                                      onClick={[Function]}
+                                      onMouseDown={[Function]}
+                                      onMouseUp={[Function]}
+                                    >
+                                      <Ref
+                                        innerRef={
+                                          Object {
+                                            "current": <input
+                                              class="hidden"
+                                              name="sortBy"
+                                              readonly=""
+                                              tabindex="0"
+                                              type="radio"
+                                              value="timestamp"
+                                            />,
+                                          }
+                                        }
+                                      >
+                                        <RefFindNode
+                                          innerRef={
+                                            Object {
+                                              "current": <input
+                                                class="hidden"
+                                                name="sortBy"
+                                                readonly=""
+                                                tabindex="0"
+                                                type="radio"
+                                                value="timestamp"
+                                              />,
+                                            }
+                                          }
+                                        >
+                                          <input
+                                            aria-describedby={null}
+                                            checked={false}
+                                            className="hidden"
+                                            disabled={false}
+                                            name="sortBy"
+                                            readOnly={true}
+                                            tabIndex={0}
+                                            type="radio"
+                                            value="timestamp"
+                                          />
+                                        </RefFindNode>
+                                      </Ref>
+                                      <Ref
+                                        innerRef={
+                                          Object {
+                                            "current": <label>
+                                              Date created
+                                            </label>,
+                                          }
+                                        }
+                                      >
+                                        <RefFindNode
+                                          innerRef={
+                                            Object {
+                                              "current": <label>
+                                                Date created
+                                              </label>,
+                                            }
+                                          }
+                                        >
+                                          <label>
+                                            Date created
+                                          </label>
+                                        </RefFindNode>
+                                      </Ref>
+                                    </div>
+                                  </Checkbox>
+                                </Radio>
+                              </div>
+                            </FormField>
+                          </FormRadio>
+                          <FormRadio
+                            as={[Function]}
+                            checked={false}
+                            control={[Function]}
+                            disabled={false}
+                            key="1"
+                            label="Most popular"
+                            name="sortBy"
+                            onChange={[Function]}
+                            value="answeredTimes"
+                          >
+                            <FormField
+                              checked={false}
+                              control={[Function]}
+                              disabled={false}
+                              label="Most popular"
+                              name="sortBy"
+                              onChange={[Function]}
+                              value="answeredTimes"
+                            >
+                              <div
+                                className="field"
+                              >
+                                <Radio
+                                  aria-describedby={null}
+                                  checked={false}
+                                  disabled={false}
+                                  label="Most popular"
+                                  name="sortBy"
+                                  onChange={[Function]}
+                                  type="radio"
+                                  value="answeredTimes"
+                                >
+                                  <Checkbox
+                                    aria-describedby={null}
+                                    checked={false}
+                                    disabled={false}
+                                    label="Most popular"
+                                    name="sortBy"
+                                    onChange={[Function]}
+                                    radio={true}
+                                    type="radio"
+                                    value="answeredTimes"
+                                  >
+                                    <div
+                                      className="ui radio checkbox"
+                                      onChange={[Function]}
+                                      onClick={[Function]}
+                                      onMouseDown={[Function]}
+                                      onMouseUp={[Function]}
+                                    >
+                                      <Ref
+                                        innerRef={
+                                          Object {
+                                            "current": <input
+                                              class="hidden"
+                                              name="sortBy"
+                                              readonly=""
+                                              tabindex="0"
+                                              type="radio"
+                                              value="answeredTimes"
+                                            />,
+                                          }
+                                        }
+                                      >
+                                        <RefFindNode
+                                          innerRef={
+                                            Object {
+                                              "current": <input
+                                                class="hidden"
+                                                name="sortBy"
+                                                readonly=""
+                                                tabindex="0"
+                                                type="radio"
+                                                value="answeredTimes"
+                                              />,
+                                            }
+                                          }
+                                        >
+                                          <input
+                                            aria-describedby={null}
+                                            checked={false}
+                                            className="hidden"
+                                            disabled={false}
+                                            name="sortBy"
+                                            readOnly={true}
+                                            tabIndex={0}
+                                            type="radio"
+                                            value="answeredTimes"
+                                          />
+                                        </RefFindNode>
+                                      </Ref>
+                                      <Ref
+                                        innerRef={
+                                          Object {
+                                            "current": <label>
+                                              Most popular
+                                            </label>,
+                                          }
+                                        }
+                                      >
+                                        <RefFindNode
+                                          innerRef={
+                                            Object {
+                                              "current": <label>
+                                                Most popular
+                                              </label>,
+                                            }
+                                          }
+                                        >
+                                          <label>
+                                            Most popular
+                                          </label>
+                                        </RefFindNode>
+                                      </Ref>
+                                    </div>
+                                  </Checkbox>
+                                </Radio>
+                              </div>
+                            </FormField>
+                          </FormRadio>
+                        </div>
+                      </FormGroup>
+                      <div
                         style={
                           Object {
-                            "display": "none",
+                            "height": "50px",
                           }
                         }
-                        type="submit"
-                      />
-                    </RefFindNode>
-                  </Ref>
-                </Button>
-                <Button
-                  as="button"
-                  color="blue"
-                  disabled={false}
-                  floated="right"
-                  onClick={[Function]}
-                  type="submit"
-                >
-                  <Ref
-                    innerRef={
-                      Object {
-                        "current": <button
-                          class="ui blue right floated button"
+                      >
+                        <Button
+                          as="button"
+                          id="hiddenSearchQuestionsButton"
+                          style={
+                            Object {
+                              "display": "none",
+                            }
+                          }
                           type="submit"
                         >
-                          Search
-                        </button>,
-                      }
-                    }
-                  >
-                    <RefFindNode
-                      innerRef={
-                        Object {
-                          "current": <button
-                            class="ui blue right floated button"
-                            type="submit"
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <button
+                                  class="ui button"
+                                  id="hiddenSearchQuestionsButton"
+                                  style="display: none;"
+                                  type="submit"
+                                />,
+                              }
+                            }
                           >
-                            Search
-                          </button>,
-                        }
-                      }
-                    >
-                      <button
-                        className="ui blue right floated button"
-                        onClick={[Function]}
-                        type="submit"
-                      >
-                        Search
-                      </button>
-                    </RefFindNode>
-                  </Ref>
-                </Button>
-              </div>
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <button
+                                    class="ui button"
+                                    id="hiddenSearchQuestionsButton"
+                                    style="display: none;"
+                                    type="submit"
+                                  />,
+                                }
+                              }
+                            >
+                              <button
+                                className="ui button"
+                                id="hiddenSearchQuestionsButton"
+                                onClick={[Function]}
+                                style={
+                                  Object {
+                                    "display": "none",
+                                  }
+                                }
+                                type="submit"
+                              />
+                            </RefFindNode>
+                          </Ref>
+                        </Button>
+                        <Button
+                          as="button"
+                          color="blue"
+                          disabled={false}
+                          floated="right"
+                          onClick={[Function]}
+                          type="submit"
+                        >
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <button
+                                  class="ui blue right floated button"
+                                  type="submit"
+                                >
+                                  Search
+                                </button>,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <button
+                                    class="ui blue right floated button"
+                                    type="submit"
+                                  >
+                                    Search
+                                  </button>,
+                                }
+                              }
+                            >
+                              <button
+                                className="ui blue right floated button"
+                                onClick={[Function]}
+                                type="submit"
+                              >
+                                Search
+                              </button>
+                            </RefFindNode>
+                          </Ref>
+                        </Button>
+                      </div>
+                    </div>
+                  </GridColumn>
+                </div>
+              </Grid>
             </form>
           </Form>
         </Formik>
@@ -1803,235 +1737,59 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
           </div>
         </Statistic>
       </div>
-      <Pagination
-        activePage={1}
-        aria-label="Pagination Navigation"
-        boundaryRange={0}
-        disabled={false}
-        ellipsisItem={null}
-        firstItem={
+      <div
+        style={
           Object {
-            "content": <Icon
-              as="i"
-              name="angle double left"
-            />,
-            "icon": true,
+            "textAlign": "center",
           }
         }
-        lastItem={
-          Object {
-            "content": <Icon
-              as="i"
-              name="angle double right"
-            />,
-            "icon": true,
-          }
-        }
-        nextItem={
-          Object {
-            "content": <Icon
-              as="i"
-              name="angle right"
-            />,
-            "icon": true,
-          }
-        }
-        onPageChange={[Function]}
-        pageItem={
-          <Dropdown
-            additionLabel="Add "
-            additionPosition="top"
-            closeOnBlur={true}
-            closeOnEscape={true}
-            compact={true}
-            deburr={false}
-            icon={null}
-            minCharacters={1}
-            noResultsMessage="No results found."
-            onChange={[Function]}
-            openOnFocus={true}
-            options={
-              Array [
-                Object {
-                  "key": 1,
-                  "text": 1,
-                  "value": 1,
-                },
-                Object {
-                  "key": 2,
-                  "text": 2,
-                  "value": 2,
-                },
-              ]
-            }
-            placeholder="Select ..."
-            renderLabel={[Function]}
-            search={true}
-            searchInput="text"
-            selectOnBlur={true}
-            selectOnNavigation={true}
-            selection={true}
-            style={
-              Object {
-                "border": "none",
-                "borderRadius": 0,
-                "borderRight": "1px solid lightgray",
-              }
-            }
-            text="Page #1"
-            wrapSelection={true}
-          />
-        }
-        prevItem={
-          Object {
-            "content": <Icon
-              as="i"
-              name="angle left"
-            />,
-            "icon": true,
-          }
-        }
-        siblingRange={0}
-        totalPages={2}
       >
-        <Menu
+        <Pagination
+          activePage={1}
           aria-label="Pagination Navigation"
-          pagination={true}
-          role="navigation"
-        >
-          <div
-            aria-label="Pagination Navigation"
-            className="ui pagination menu"
-            role="navigation"
-          >
-            <PaginationItem
-              active={false}
-              content={
-                <Icon
-                  as="i"
-                  name="angle double left"
-                />
-              }
-              disabled={false}
-              icon={true}
-              key="firstItem-1"
-              onClick={[Function]}
-              type="firstItem"
-              value={1}
-            >
-              <MenuItem
-                active={false}
-                aria-current={false}
-                aria-disabled={false}
-                content={
-                  <Icon
-                    as="i"
-                    name="angle double left"
-                  />
-                }
-                disabled={false}
-                icon={true}
-                onClick={[Function]}
-                onKeyDown={[Function]}
-                tabIndex={0}
-                type="firstItem"
-                value={1}
-              >
-                <a
-                  aria-current={false}
-                  aria-disabled={false}
-                  className="icon item"
-                  onClick={[Function]}
-                  onKeyDown={[Function]}
-                  tabIndex={0}
-                  type="firstItem"
-                  value={1}
-                >
-                  <Icon
-                    as="i"
-                    name="angle double left"
-                  >
-                    <i
-                      aria-hidden="true"
-                      className="angle double left icon"
-                      onClick={[Function]}
-                    />
-                  </Icon>
-                </a>
-              </MenuItem>
-            </PaginationItem>
-            <PaginationItem
-              active={false}
-              content={
-                <Icon
-                  as="i"
-                  name="angle left"
-                />
-              }
-              disabled={false}
-              icon={true}
-              key="prevItem-1"
-              onClick={[Function]}
-              type="prevItem"
-              value={1}
-            >
-              <MenuItem
-                active={false}
-                aria-current={false}
-                aria-disabled={false}
-                content={
-                  <Icon
-                    as="i"
-                    name="angle left"
-                  />
-                }
-                disabled={false}
-                icon={true}
-                onClick={[Function]}
-                onKeyDown={[Function]}
-                tabIndex={0}
-                type="prevItem"
-                value={1}
-              >
-                <a
-                  aria-current={false}
-                  aria-disabled={false}
-                  className="icon item"
-                  onClick={[Function]}
-                  onKeyDown={[Function]}
-                  tabIndex={0}
-                  type="prevItem"
-                  value={1}
-                >
-                  <Icon
-                    as="i"
-                    name="angle left"
-                  >
-                    <i
-                      aria-hidden="true"
-                      className="angle left icon"
-                      onClick={[Function]}
-                    />
-                  </Icon>
-                </a>
-              </MenuItem>
-            </PaginationItem>
+          boundaryRange={0}
+          disabled={false}
+          ellipsisItem={null}
+          firstItem={
+            Object {
+              "content": <Icon
+                as="i"
+                name="angle double left"
+              />,
+              "icon": true,
+            }
+          }
+          lastItem={
+            Object {
+              "content": <Icon
+                as="i"
+                name="angle double right"
+              />,
+              "icon": true,
+            }
+          }
+          nextItem={
+            Object {
+              "content": <Icon
+                as="i"
+                name="angle right"
+              />,
+              "icon": true,
+            }
+          }
+          onPageChange={[Function]}
+          pageItem={
             <Dropdown
-              active={true}
               additionLabel="Add "
               additionPosition="top"
               closeOnBlur={true}
               closeOnEscape={true}
               compact={true}
-              content={1}
               deburr={false}
-              disabled={false}
               icon={null}
-              key="pageItem-1"
               minCharacters={1}
               noResultsMessage="No results found."
               onChange={[Function]}
-              onClick={[Function]}
               openOnFocus={true}
               options={
                 Array [
@@ -2062,74 +1820,194 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                 }
               }
               text="Page #1"
-              type="pageItem"
-              value={1}
               wrapSelection={true}
+            />
+          }
+          prevItem={
+            Object {
+              "content": <Icon
+                as="i"
+                name="angle left"
+              />,
+              "icon": true,
+            }
+          }
+          siblingRange={0}
+          totalPages={2}
+        >
+          <Menu
+            aria-label="Pagination Navigation"
+            pagination={true}
+            role="navigation"
+          >
+            <div
+              aria-label="Pagination Navigation"
+              className="ui pagination menu"
+              role="navigation"
             >
-              <Ref
-                innerRef={
-                  Object {
-                    "current": <div
-                      aria-disabled="false"
-                      aria-expanded="false"
-                      class="ui compact search selection dropdown"
-                      content="1"
-                      role="combobox"
-                      style="border-right: 1px solid lightgray; border-radius: 0;"
-                      type="pageItem"
+              <PaginationItem
+                active={false}
+                content={
+                  <Icon
+                    as="i"
+                    name="angle double left"
+                  />
+                }
+                disabled={false}
+                icon={true}
+                key="firstItem-1"
+                onClick={[Function]}
+                type="firstItem"
+                value={1}
+              >
+                <MenuItem
+                  active={false}
+                  aria-current={false}
+                  aria-disabled={false}
+                  content={
+                    <Icon
+                      as="i"
+                      name="angle double left"
+                    />
+                  }
+                  disabled={false}
+                  icon={true}
+                  onClick={[Function]}
+                  onKeyDown={[Function]}
+                  tabIndex={0}
+                  type="firstItem"
+                  value={1}
+                >
+                  <a
+                    aria-current={false}
+                    aria-disabled={false}
+                    className="icon item"
+                    onClick={[Function]}
+                    onKeyDown={[Function]}
+                    tabIndex={0}
+                    type="firstItem"
+                    value={1}
+                  >
+                    <Icon
+                      as="i"
+                      name="angle double left"
                     >
-                      <input
-                        aria-autocomplete="list"
-                        autocomplete="off"
-                        class="search"
-                        tabindex="0"
-                        type="text"
-                        value=""
+                      <i
+                        aria-hidden="true"
+                        className="angle double left icon"
+                        onClick={[Function]}
                       />
-                      <div
-                        aria-atomic="true"
-                        aria-live="polite"
-                        class="divider text"
-                        role="alert"
-                      >
-                        Page #1
-                      </div>
-                      <div
-                        class="menu transition"
-                        role="listbox"
-                      >
-                        <div
-                          aria-checked="true"
-                          aria-selected="true"
-                          class="active selected item"
-                          role="option"
-                          style="pointer-events: all;"
-                        >
-                          <span
-                            class="text"
-                          >
-                            1
-                          </span>
-                        </div>
-                        <div
-                          aria-checked="false"
-                          aria-selected="false"
-                          class="item"
-                          role="option"
-                          style="pointer-events: all;"
-                        >
-                          <span
-                            class="text"
-                          >
-                            2
-                          </span>
-                        </div>
-                      </div>
-                    </div>,
+                    </Icon>
+                  </a>
+                </MenuItem>
+              </PaginationItem>
+              <PaginationItem
+                active={false}
+                content={
+                  <Icon
+                    as="i"
+                    name="angle left"
+                  />
+                }
+                disabled={false}
+                icon={true}
+                key="prevItem-1"
+                onClick={[Function]}
+                type="prevItem"
+                value={1}
+              >
+                <MenuItem
+                  active={false}
+                  aria-current={false}
+                  aria-disabled={false}
+                  content={
+                    <Icon
+                      as="i"
+                      name="angle left"
+                    />
+                  }
+                  disabled={false}
+                  icon={true}
+                  onClick={[Function]}
+                  onKeyDown={[Function]}
+                  tabIndex={0}
+                  type="prevItem"
+                  value={1}
+                >
+                  <a
+                    aria-current={false}
+                    aria-disabled={false}
+                    className="icon item"
+                    onClick={[Function]}
+                    onKeyDown={[Function]}
+                    tabIndex={0}
+                    type="prevItem"
+                    value={1}
+                  >
+                    <Icon
+                      as="i"
+                      name="angle left"
+                    >
+                      <i
+                        aria-hidden="true"
+                        className="angle left icon"
+                        onClick={[Function]}
+                      />
+                    </Icon>
+                  </a>
+                </MenuItem>
+              </PaginationItem>
+              <Dropdown
+                active={true}
+                additionLabel="Add "
+                additionPosition="top"
+                closeOnBlur={true}
+                closeOnEscape={true}
+                compact={true}
+                content={1}
+                deburr={false}
+                disabled={false}
+                icon={null}
+                key="pageItem-1"
+                minCharacters={1}
+                noResultsMessage="No results found."
+                onChange={[Function]}
+                onClick={[Function]}
+                openOnFocus={true}
+                options={
+                  Array [
+                    Object {
+                      "key": 1,
+                      "text": 1,
+                      "value": 1,
+                    },
+                    Object {
+                      "key": 2,
+                      "text": 2,
+                      "value": 2,
+                    },
+                  ]
+                }
+                placeholder="Select ..."
+                renderLabel={[Function]}
+                search={true}
+                searchInput="text"
+                selectOnBlur={true}
+                selectOnNavigation={true}
+                selection={true}
+                style={
+                  Object {
+                    "border": "none",
+                    "borderRadius": 0,
+                    "borderRight": "1px solid lightgray",
                   }
                 }
+                text="Page #1"
+                type="pageItem"
+                value={1}
+                wrapSelection={true}
               >
-                <RefFindNode
+                <Ref
                   innerRef={
                     Object {
                       "current": <div
@@ -2192,43 +2070,92 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                     }
                   }
                 >
-                  <div
-                    active={true}
-                    aria-disabled={false}
-                    aria-expanded={false}
-                    className="ui compact search selection dropdown"
-                    content={1}
-                    onBlur={[Function]}
-                    onChange={[Function]}
-                    onClick={[Function]}
-                    onFocus={[Function]}
-                    onKeyDown={[Function]}
-                    onMouseDown={[Function]}
-                    role="combobox"
-                    style={
+                  <RefFindNode
+                    innerRef={
                       Object {
-                        "border": "none",
-                        "borderRadius": 0,
-                        "borderRight": "1px solid lightgray",
-                      }
-                    }
-                    type="pageItem"
-                  >
-                    <Ref
-                      innerRef={
-                        Object {
-                          "current": <input
+                        "current": <div
+                          aria-disabled="false"
+                          aria-expanded="false"
+                          class="ui compact search selection dropdown"
+                          content="1"
+                          role="combobox"
+                          style="border-right: 1px solid lightgray; border-radius: 0;"
+                          type="pageItem"
+                        >
+                          <input
                             aria-autocomplete="list"
                             autocomplete="off"
                             class="search"
                             tabindex="0"
                             type="text"
                             value=""
-                          />,
+                          />
+                          <div
+                            aria-atomic="true"
+                            aria-live="polite"
+                            class="divider text"
+                            role="alert"
+                          >
+                            Page #1
+                          </div>
+                          <div
+                            class="menu transition"
+                            role="listbox"
+                          >
+                            <div
+                              aria-checked="true"
+                              aria-selected="true"
+                              class="active selected item"
+                              role="option"
+                              style="pointer-events: all;"
+                            >
+                              <span
+                                class="text"
+                              >
+                                1
+                              </span>
+                            </div>
+                            <div
+                              aria-checked="false"
+                              aria-selected="false"
+                              class="item"
+                              role="option"
+                              style="pointer-events: all;"
+                            >
+                              <span
+                                class="text"
+                              >
+                                2
+                              </span>
+                            </div>
+                          </div>
+                        </div>,
+                      }
+                    }
+                  >
+                    <div
+                      active={true}
+                      aria-disabled={false}
+                      aria-expanded={false}
+                      className="ui compact search selection dropdown"
+                      content={1}
+                      onBlur={[Function]}
+                      onChange={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      onMouseDown={[Function]}
+                      role="combobox"
+                      style={
+                        Object {
+                          "border": "none",
+                          "borderRadius": 0,
+                          "borderRight": "1px solid lightgray",
                         }
                       }
+                      type="pageItem"
                     >
-                      <RefFindNode
+                      <Ref
                         innerRef={
                           Object {
                             "current": <input
@@ -2242,23 +2169,23 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                           }
                         }
                       >
-                        <DropdownSearchInput
-                          autoComplete="off"
-                          key="text"
-                          onChange={[Function]}
-                          style={
+                        <RefFindNode
+                          innerRef={
                             Object {
-                              "width": undefined,
+                              "current": <input
+                                aria-autocomplete="list"
+                                autocomplete="off"
+                                class="search"
+                                tabindex="0"
+                                type="text"
+                                value=""
+                              />,
                             }
                           }
-                          tabIndex={0}
-                          type="text"
-                          value=""
                         >
-                          <input
-                            aria-autocomplete="list"
+                          <DropdownSearchInput
                             autoComplete="off"
-                            className="search"
+                            key="text"
                             onChange={[Function]}
                             style={
                               Object {
@@ -2268,120 +2195,117 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                             tabIndex={0}
                             type="text"
                             value=""
-                          />
-                        </DropdownSearchInput>
-                      </RefFindNode>
-                    </Ref>
-                    <DropdownText
-                      className="text"
-                      content="Page #1"
-                      key="Page #1"
-                    >
-                      <div
-                        aria-atomic={true}
-                        aria-live="polite"
-                        className="divider text"
-                        role="alert"
+                          >
+                            <input
+                              aria-autocomplete="list"
+                              autoComplete="off"
+                              className="search"
+                              onChange={[Function]}
+                              style={
+                                Object {
+                                  "width": undefined,
+                                }
+                              }
+                              tabIndex={0}
+                              type="text"
+                              value=""
+                            />
+                          </DropdownSearchInput>
+                        </RefFindNode>
+                      </Ref>
+                      <DropdownText
+                        className="text"
+                        content="Page #1"
+                        key="Page #1"
                       >
-                        Page #1
-                      </div>
-                    </DropdownText>
-                    <DropdownMenu
-                      role="listbox"
-                    >
-                      <div
-                        className="menu transition"
+                        <div
+                          aria-atomic={true}
+                          aria-live="polite"
+                          className="divider text"
+                          role="alert"
+                        >
+                          Page #1
+                        </div>
+                      </DropdownText>
+                      <DropdownMenu
                         role="listbox"
                       >
-                        <DropdownItem
-                          active={true}
-                          key="1"
-                          onClick={[Function]}
-                          selected={true}
-                          style={
-                            Object {
-                              "pointerEvents": "all",
-                            }
-                          }
-                          text={1}
-                          value={1}
+                        <div
+                          className="menu transition"
+                          role="listbox"
                         >
-                          <div
-                            aria-checked={true}
-                            aria-selected={true}
-                            className="active selected item"
+                          <DropdownItem
+                            active={true}
+                            key="1"
                             onClick={[Function]}
-                            role="option"
+                            selected={true}
                             style={
                               Object {
                                 "pointerEvents": "all",
                               }
                             }
+                            text={1}
+                            value={1}
                           >
-                            <span
-                              className="text"
+                            <div
+                              aria-checked={true}
+                              aria-selected={true}
+                              className="active selected item"
+                              onClick={[Function]}
+                              role="option"
+                              style={
+                                Object {
+                                  "pointerEvents": "all",
+                                }
+                              }
                             >
-                              1
-                            </span>
-                          </div>
-                        </DropdownItem>
-                        <DropdownItem
-                          active={false}
-                          key="2"
-                          onClick={[Function]}
-                          selected={false}
-                          style={
-                            Object {
-                              "pointerEvents": "all",
-                            }
-                          }
-                          text={2}
-                          value={2}
-                        >
-                          <div
-                            aria-checked={false}
-                            aria-selected={false}
-                            className="item"
+                              <span
+                                className="text"
+                              >
+                                1
+                              </span>
+                            </div>
+                          </DropdownItem>
+                          <DropdownItem
+                            active={false}
+                            key="2"
                             onClick={[Function]}
-                            role="option"
+                            selected={false}
                             style={
                               Object {
                                 "pointerEvents": "all",
                               }
                             }
+                            text={2}
+                            value={2}
                           >
-                            <span
-                              className="text"
+                            <div
+                              aria-checked={false}
+                              aria-selected={false}
+                              className="item"
+                              onClick={[Function]}
+                              role="option"
+                              style={
+                                Object {
+                                  "pointerEvents": "all",
+                                }
+                              }
                             >
-                              2
-                            </span>
-                          </div>
-                        </DropdownItem>
-                      </div>
-                    </DropdownMenu>
-                  </div>
-                </RefFindNode>
-              </Ref>
-            </Dropdown>
-            <PaginationItem
-              active={false}
-              content={
-                <Icon
-                  as="i"
-                  name="angle right"
-                />
-              }
-              disabled={false}
-              icon={true}
-              key="nextItem-2"
-              onClick={[Function]}
-              type="nextItem"
-              value={2}
-            >
-              <MenuItem
+                              <span
+                                className="text"
+                              >
+                                2
+                              </span>
+                            </div>
+                          </DropdownItem>
+                        </div>
+                      </DropdownMenu>
+                    </div>
+                  </RefFindNode>
+                </Ref>
+              </Dropdown>
+              <PaginationItem
                 active={false}
-                aria-current={false}
-                aria-disabled={false}
                 content={
                   <Icon
                     as="i"
@@ -2390,54 +2314,54 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                 }
                 disabled={false}
                 icon={true}
+                key="nextItem-2"
                 onClick={[Function]}
-                onKeyDown={[Function]}
-                tabIndex={0}
                 type="nextItem"
                 value={2}
               >
-                <a
+                <MenuItem
+                  active={false}
                   aria-current={false}
                   aria-disabled={false}
-                  className="icon item"
+                  content={
+                    <Icon
+                      as="i"
+                      name="angle right"
+                    />
+                  }
+                  disabled={false}
+                  icon={true}
                   onClick={[Function]}
                   onKeyDown={[Function]}
                   tabIndex={0}
                   type="nextItem"
                   value={2}
                 >
-                  <Icon
-                    as="i"
-                    name="angle right"
+                  <a
+                    aria-current={false}
+                    aria-disabled={false}
+                    className="icon item"
+                    onClick={[Function]}
+                    onKeyDown={[Function]}
+                    tabIndex={0}
+                    type="nextItem"
+                    value={2}
                   >
-                    <i
-                      aria-hidden="true"
-                      className="angle right icon"
-                      onClick={[Function]}
-                    />
-                  </Icon>
-                </a>
-              </MenuItem>
-            </PaginationItem>
-            <PaginationItem
-              active={false}
-              content={
-                <Icon
-                  as="i"
-                  name="angle double right"
-                />
-              }
-              disabled={false}
-              icon={true}
-              key="lastItem-2"
-              onClick={[Function]}
-              type="lastItem"
-              value={2}
-            >
-              <MenuItem
+                    <Icon
+                      as="i"
+                      name="angle right"
+                    >
+                      <i
+                        aria-hidden="true"
+                        className="angle right icon"
+                        onClick={[Function]}
+                      />
+                    </Icon>
+                  </a>
+                </MenuItem>
+              </PaginationItem>
+              <PaginationItem
                 active={false}
-                aria-current={false}
-                aria-disabled={false}
                 content={
                   <Icon
                     as="i"
@@ -2446,45 +2370,63 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                 }
                 disabled={false}
                 icon={true}
+                key="lastItem-2"
                 onClick={[Function]}
-                onKeyDown={[Function]}
-                tabIndex={0}
                 type="lastItem"
                 value={2}
               >
-                <a
+                <MenuItem
+                  active={false}
                   aria-current={false}
                   aria-disabled={false}
-                  className="icon item"
+                  content={
+                    <Icon
+                      as="i"
+                      name="angle double right"
+                    />
+                  }
+                  disabled={false}
+                  icon={true}
                   onClick={[Function]}
                   onKeyDown={[Function]}
                   tabIndex={0}
                   type="lastItem"
                   value={2}
                 >
-                  <Icon
-                    as="i"
-                    name="angle double right"
+                  <a
+                    aria-current={false}
+                    aria-disabled={false}
+                    className="icon item"
+                    onClick={[Function]}
+                    onKeyDown={[Function]}
+                    tabIndex={0}
+                    type="lastItem"
+                    value={2}
                   >
-                    <i
-                      aria-hidden="true"
-                      className="angle double right icon"
-                      onClick={[Function]}
-                    />
-                  </Icon>
-                </a>
-              </MenuItem>
-            </PaginationItem>
-          </div>
-        </Menu>
-      </Pagination>
-      <Divider
-        hidden={true}
-      >
-        <div
-          className="ui hidden divider"
-        />
-      </Divider>
+                    <Icon
+                      as="i"
+                      name="angle double right"
+                    >
+                      <i
+                        aria-hidden="true"
+                        className="angle double right icon"
+                        onClick={[Function]}
+                      />
+                    </Icon>
+                  </a>
+                </MenuItem>
+              </PaginationItem>
+            </div>
+          </Menu>
+        </Pagination>
+        <Divider
+          hidden={true}
+        >
+          <div
+            className="ui hidden divider"
+          />
+        </Divider>
+      </div>
       <Divider
         hidden={true}
       >
@@ -2493,6 +2435,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
         />
       </Divider>
       <QuestionList
+        currentQuestionId="123412341234123412341234"
         dispatch={[Function]}
         remoteData={
           Object {
@@ -2749,6 +2692,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                     </div>
                                   </HeaderSubheader>
                                   <QuestionStatusArea
+                                    currentQuestionId="123412341234123412341234"
                                     inputData={
                                       Object {
                                         "_id": "123412341234123412341234",
@@ -2919,10 +2863,10 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                       }
                                     }
                                   >
-                                    <div
+                                    <span
                                       style={
                                         Object {
-                                          "marginTop": "10px",
+                                          "marginLeft": "15px",
                                         }
                                       }
                                     >
@@ -2974,7 +2918,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                           </span>
                                         </span>
                                       </Content>
-                                    </div>
+                                    </span>
                                   </QuestionStatusArea>
                                 </div>
                                 <div
@@ -3132,6 +3076,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                     </div>
                                   </HeaderSubheader>
                                   <QuestionStatusArea
+                                    currentQuestionId="123412341234123412341234"
                                     inputData={
                                       Object {
                                         "_id": "123412341234123412341234",
@@ -3302,10 +3247,10 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                       }
                                     }
                                   >
-                                    <div
+                                    <span
                                       style={
                                         Object {
-                                          "marginTop": "10px",
+                                          "marginLeft": "15px",
                                         }
                                       }
                                     >
@@ -3335,7 +3280,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                           </span>
                                         </span>
                                       </Content>
-                                    </div>
+                                    </span>
                                   </QuestionStatusArea>
                                 </div>
                                 <div
@@ -3436,6 +3381,7 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
       "filter": "ALL",
     }
   }
+  currentQuestionId="123412341234123412341234"
   dispatch={[Function]}
   filterByOtherUser={false}
   onPageNoChange={[Function]}

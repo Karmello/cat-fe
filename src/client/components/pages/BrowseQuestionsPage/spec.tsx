@@ -48,6 +48,7 @@ describe('BrowseQuestionsPage component', () => {
         },
       },
     },
+    currentQuestionId: dbQuestionMock._id,
   }
 
   it('should shallow render', () => {

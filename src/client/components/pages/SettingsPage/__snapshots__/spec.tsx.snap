@@ -28,120 +28,109 @@ exports[`SettingsPage component should shallow render when user data provided 1`
       </div>
     </Header>
   </Segment>
-  <Tab
-    grid={
-      Object {
-        "paneWidth": 12,
-        "tabWidth": 4,
-      }
-    }
-    menu={
-      Object {
-        "vertical": false,
-      }
-    }
-    panes={
-      Array [
-        Object {
-          "menuItem": "Personal details",
-          "pane": <TabPane
-            active={true}
-            as={[Function]}
-            attached={false}
-          >
-            <Grid
-              centered={true}
-              stackable={true}
-            >
-              <GridRow
-                verticalAlign="top"
-              >
-                <GridColumn
-                  width="7"
-                >
-                  <Divider
-                    hidden={true}
-                  />
-                  <SaveUserForm
-                    dispatch={[MockFunction]}
-                    initialValues={
-                      Object {
-                        "_id": "123412341234123412341234",
-                        "active": true,
-                        "country": "PL",
-                        "dateOfBirth": "1984-09-24",
-                        "email": "nogakamil@gmail.com",
-                        "password": "thisismysuperstrongpassword",
-                        "sex": "M",
-                        "timestamp": 1566462725620,
-                        "username": "Karmello",
-                      }
-                    }
-                  />
-                </GridColumn>
-              </GridRow>
-            </Grid>
-          </TabPane>,
-        },
-        Object {
-          "menuItem": "Password",
-          "pane": <TabPane
-            active={true}
-            as={[Function]}
-            attached={false}
-          >
-            <Grid
-              centered={true}
-              stackable={true}
-            >
-              <GridRow
-                verticalAlign="top"
-              >
-                <GridColumn
-                  width="7"
-                >
-                  <Divider
-                    hidden={true}
-                  />
-                  <UpdatePasswordForm
-                    dispatch={[MockFunction]}
-                  />
-                </GridColumn>
-              </GridRow>
-            </Grid>
-          </TabPane>,
-        },
-        Object {
-          "menuItem": "Profile picture",
-          "pane": <TabPane
-            active={true}
-            as={[Function]}
-            attached={false}
-          >
-            <Grid
-              centered={true}
-              stackable={true}
-            >
-              <GridRow
-                verticalAlign="top"
-              >
-                <GridColumn
-                  width="16"
-                >
-                  <Divider
-                    hidden={true}
-                  />
-                  <Memo(Connect(UploadAvatarForm))
-                    userId="123412341234123412341234"
-                  />
-                </GridColumn>
-              </GridRow>
-            </Grid>
-          </TabPane>,
-        },
-      ]
-    }
-    renderActiveOnly={false}
+  <Divider
+    hidden={true}
   />
+  <Grid
+    centered={true}
+    columns={2}
+    stackable={true}
+  >
+    <GridColumn
+      width="4"
+    >
+      <div
+        className="fluidMenu"
+      >
+        <div
+          className="fluidMenuItem"
+        >
+          <Button
+            as="button"
+            basic={true}
+            color="blue"
+            content="User details"
+            fluid={true}
+            icon={
+              Object {
+                "color": "violet",
+                "name": "user",
+              }
+            }
+            onClick={[Function]}
+          />
+        </div>
+        <div
+          className="fluidMenuItem"
+        >
+          <Button
+            as="button"
+            basic={true}
+            content="Avatar"
+            fluid={true}
+            icon={
+              Object {
+                "color": "violet",
+                "name": "picture",
+              }
+            }
+            onClick={[Function]}
+          />
+        </div>
+        <div
+          className="fluidMenuItem"
+        >
+          <Button
+            as="button"
+            basic={true}
+            content="Password"
+            fluid={true}
+            icon={
+              Object {
+                "color": "violet",
+                "name": "lock",
+              }
+            }
+            onClick={[Function]}
+          />
+        </div>
+      </div>
+    </GridColumn>
+    <GridColumn
+      width="12"
+    >
+      <Segment>
+        <Grid
+          centered={true}
+          stackable={true}
+        >
+          <GridRow
+            verticalAlign="top"
+          >
+            <GridColumn
+              width="9"
+            >
+              <SaveUserForm
+                dispatch={[MockFunction]}
+                initialValues={
+                  Object {
+                    "_id": "123412341234123412341234",
+                    "active": true,
+                    "country": "PL",
+                    "dateOfBirth": "1984-09-24",
+                    "email": "nogakamil@gmail.com",
+                    "password": "thisismysuperstrongpassword",
+                    "sex": "M",
+                    "timestamp": 1566462725620,
+                    "username": "Karmello",
+                  }
+                }
+              />
+            </GridColumn>
+          </GridRow>
+        </Grid>
+      </Segment>
+    </GridColumn>
+  </Grid>
 </Fragment>
 `;

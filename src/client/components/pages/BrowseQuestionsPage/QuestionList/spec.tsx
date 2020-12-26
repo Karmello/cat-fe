@@ -34,6 +34,7 @@ describe('QuestionList component', () => {
             },
           } as TRemoteData
         }
+        currentQuestionId={dbQuestionMock._id}
       />
     )
   })
@@ -71,6 +72,7 @@ describe('QuestionList component', () => {
             },
           } as TRemoteData
         }
+        currentQuestionId={dbQuestionMock._id}
       />
     )
     expect(wrapper).toMatchSnapshot()
