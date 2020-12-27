@@ -155,6 +155,13 @@ exports[`AuthenticationForm component should mount 1`] = `
               </div>
             </FormField>
           </FormInput>
+          <Divider
+            hidden={true}
+          >
+            <div
+              className="ui hidden divider"
+            />
+          </Divider>
           <Button
             as="button"
             color="blue"
@@ -380,6 +387,13 @@ exports[`AuthenticationForm component should mount View component 1`] = `
             </div>
           </FormField>
         </FormInput>
+        <Divider
+          hidden={true}
+        >
+          <div
+            className="ui hidden divider"
+          />
+        </Divider>
         <Button
           as="button"
           color="blue"

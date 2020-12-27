@@ -6,7 +6,7 @@ import { TSaveUserFormValues, AppSnackBarType } from 'utils/index'
 import { saveUserRequest } from 'client/http/index'
 import { toggleSnackBar } from 'client/store/actions'
 import { getHandleApiErrorMethod } from 'client/helpers/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 import View from './View'
 
@@ -31,6 +31,7 @@ const initialValues = {
   password: '',
   dateOfBirth: '',
   country: '',
+  sex: '',
 }
 
 const SaveUserForm = props => {
@@ -45,7 +46,9 @@ const SaveUserForm = props => {
 
   const onUpdateExistingUser = (values: TSaveUserFormValues) =>
     saveUserRequest(values, false)
-      .then((res: AxiosResponse) => dispatch(toggleSnackBar(AppSnackBarType.Success, dict.saved)))
+      .then((res: AxiosResponse) =>
+        dispatch(toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.messages.saved))
+      )
       .catch(getHandleApiErrorMethod(setApiErrors))
 
   return (

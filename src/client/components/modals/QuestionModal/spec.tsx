@@ -15,7 +15,7 @@ jest.mock('react-redux', () => ({
 }))
 
 jest.mock('client/http/index', () => ({
-  updateQuestionRequest: () => Promise.resolve({ data: 'data' }),
+  answerQuestionRequest: () => Promise.resolve({ data: 'data' }),
   deleteQuestionRequest: () => Promise.resolve(),
 }))
 
@@ -30,6 +30,8 @@ const remoteData = {
       users: 0,
       questions: 0,
       answers: 0,
+      females: 0,
+      males: 0,
     },
   },
 }
@@ -189,7 +191,7 @@ describe('QuestionModal methods', () => {
   describe('onSubmit', () => {
     //
     it('should run', () => {
-      const wrapper = shallow(
+      const wrapper = mount(
         <QuestionModal
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
@@ -206,7 +208,7 @@ describe('QuestionModal methods', () => {
     })
 
     it('should run', () => {
-      const wrapper = shallow(
+      const wrapper = mount(
         <QuestionModal
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
@@ -226,7 +228,7 @@ describe('QuestionModal methods', () => {
     })
 
     it('should run', done => {
-      const wrapper = shallow(
+      const wrapper = mount(
         <QuestionModal
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
@@ -255,7 +257,7 @@ describe('QuestionModal methods', () => {
   describe('onClose', () => {
     //
     it('should run', () => {
-      const wrapper = shallow(
+      const wrapper = mount(
         <QuestionModal
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
@@ -264,7 +266,7 @@ describe('QuestionModal methods', () => {
       )
       const onClose = wrapper.find(View).prop('closeAppModal')
       onClose()
-      expect(dispatch).toHaveBeenCalledTimes(1)
+      expect(dispatch).toHaveBeenCalledTimes(2)
       expect(dispatch).toHaveBeenCalledWith({
         payload: null,
         type: ActionName.SetCurrentQuestionId,
@@ -276,7 +278,7 @@ describe('QuestionModal methods', () => {
   describe('onDelete', () => {
     //
     it('should run', done => {
-      const wrapper = shallow(
+      const wrapper = mount(
         <QuestionModal
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
@@ -299,7 +301,7 @@ describe('QuestionModal methods', () => {
       const button = document.createElement('button')
       button.click = jest.fn()
       document.getElementById = () => button
-      const wrapper = shallow(
+      const wrapper = mount(
         <QuestionModal
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
@@ -323,7 +325,7 @@ describe('QuestionModal methods', () => {
   describe('onNavigate', () => {
     //
     it('should run', () => {
-      const wrapper = shallow(
+      const wrapper = mount(
         <QuestionModal
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
@@ -341,7 +343,7 @@ describe('QuestionModal methods', () => {
     })
 
     it('should run', () => {
-      const wrapper = shallow(
+      const wrapper = mount(
         <QuestionModal
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
@@ -365,7 +367,7 @@ describe('QuestionModal methods', () => {
     })
 
     it('should run', () => {
-      const wrapper = shallow(
+      const wrapper = mount(
         <QuestionModal
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
@@ -383,7 +385,7 @@ describe('QuestionModal methods', () => {
     })
 
     it('should run', () => {
-      const wrapper = shallow(
+      const wrapper = mount(
         <QuestionModal
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}

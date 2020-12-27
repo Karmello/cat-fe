@@ -22,6 +22,8 @@ export const initialState = {
       users: 0,
       questions: 0,
       answers: 0,
+      females: 0,
+      males: 0,
     },
   },
 }

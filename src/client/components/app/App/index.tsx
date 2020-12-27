@@ -57,7 +57,11 @@ const App = ({ app, remoteData }: TProps) => {
           <>
             <AppSnackBar />
             <AppBar />
-            <NoAccessModal isOpen={app.showNoAccessModal} doClose={handleNoAccessModalClose} />
+            <NoAccessModal
+              isOpen={app.showNoAccessModal}
+              doClose={handleNoAccessModalClose}
+              remoteData={remoteData}
+            />
             <QuestionModal
               currentPageKey={app.currentPageKey}
               currentQuestionId={app.currentQuestionId}

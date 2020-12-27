@@ -1,0 +1,30 @@
+/* istanbul ignore file */
+import { Lang } from 'utils/index'
+
+const lang = Lang.EN
+
+const app = require(`./${lang}/app`).default
+const authPage = require(`./${lang}/authPage`).default
+const browseQuestionsPage = require(`./${lang}/browseQuestionsPage`).default
+const common = require(`./${lang}/common`).default
+const createQuestionPage = require(`./${lang}/createQuestionPage`).default
+const errorPage = require(`./${lang}/errorPage`).default
+const homePage = require(`./${lang}/homePage`).default
+const modals = require(`./${lang}/modals`).default
+const profilePage = require(`./${lang}/profilePage`).default
+const rootPage = require(`./${lang}/rootPage`).default
+const settingsPage = require(`./${lang}/settingsPage`).default
+
+export default {
+  app,
+  authPage,
+  browseQuestionsPage,
+  common,
+  createQuestionPage,
+  errorPage,
+  homePage,
+  modals,
+  profilePage,
+  rootPage,
+  settingsPage,
+}

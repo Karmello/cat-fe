@@ -1,5 +1,4 @@
-import { Filter } from 'shared/utils/index'
-import { SortBy } from 'utils/index'
+import { Filter, SortBy } from 'shared/utils/index'
 
 export type TAuthenticationFormValues = {
   username: string
@@ -12,6 +11,7 @@ export type TSaveUserFormValues = {
   password?: string
   dateOfBirth: string
   country: string
+  sex: string
 }
 
 export type TUpdatePasswordFormValues = {

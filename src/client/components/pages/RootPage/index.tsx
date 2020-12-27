@@ -11,6 +11,10 @@ import { authenticateUserRequest } from 'client/http/index'
 import { AppFooter } from 'client/components/index'
 import browseQuestionFormInitialValues from 'client/components/forms/BrowseQuestionsForm/initialValues'
 
+import AccountActivationMsg from './AccountActivationMsg/index'
+
+import styles from 'client/styles.module.css'
+
 type TProps = {
   authToken: string
   initialLoad: boolean
@@ -45,12 +49,12 @@ const RootPage = ({
         setTimeout(() => {
           navigateTo(getPageByKey(PageKey.AuthPage))
           dispatch(toggleLoading(false))
-        }, REQUEST_DELAY)
+          setInitialLoad(false)
+        }, REQUEST_DELAY * 2)
       } else {
         if (!userData) {
           authenticateUserRequest()
             .then(() => {
-              dispatch(toggleLoading(false))
               let _page = getPageByPath(pathname)
               if (
                 !_page ||
@@ -61,12 +65,17 @@ const RootPage = ({
               } else {
                 _page = getPageByPath(pathname)
               }
-              navigateTo(_page)
+              setTimeout(() => {
+                navigateTo(_page)
+                dispatch(toggleLoading(false))
+                setInitialLoad(false)
+              }, REQUEST_DELAY * 2)
             })
             .catch(() => {
               removeLocalItem(X_AUTH_TOKEN)
               setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify(browseQuestionFormInitialValues))
               window.location.assign(getPageByKey(PageKey.RootPage).path)
+              setInitialLoad(false)
             })
         }
       }
@@ -82,12 +91,11 @@ const RootPage = ({
   const page = getPageByKey(currentPageKey)
   if (initialLoad && page.disableInitialLoadEnter) return null
 
-  setTimeout(() => setInitialLoad(false))
-
   return (
     <>
-      <div style={{ minHeight: '70em', paddingTop: '3em', paddingBottom: '8em' }}>
-        <Container text>
+      <div className={styles.container}>
+        <Container fluid>
+          <AccountActivationMsg user={userData} />
           <page.component />
         </Container>
       </div>

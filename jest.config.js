@@ -22,7 +22,7 @@ module.exports = {
     '\\.(jpg|ico|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
       '<rootDir>/config/jest/fileMock.js',
     '^shared(.*)$': '<rootDir>/src/lib/ask-the-world-shared/$1',
-    '^(client|server|utils|mocks)(.*)$': '<rootDir>/src/$1/$2',
+    '^(client|server|utils|mocks|dictionary)(.*)$': '<rootDir>/src/$1/$2',
   },
   moduleFileExtensions: [
     'web.js',

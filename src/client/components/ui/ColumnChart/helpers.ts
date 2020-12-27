@@ -1,13 +1,13 @@
 import times from 'lodash/times'
 
 import { IQuestion } from 'shared/utils/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 export const transformData = (inputData: IQuestion, totalVotesNum: number) => {
   const data = inputData.answers.map((item, i) => {
     if (item.votesInfo.length > 0) {
       return {
-        x: dict.get.answerLabel(i),
+        x: dict.modals.question.header.title.questionNo(i),
         y: String(item.votesInfo.length) + 'x',
         label: Number(((item.votesInfo.length / totalVotesNum) * 100).toFixed(1)) + '%',
       }
@@ -18,7 +18,7 @@ export const transformData = (inputData: IQuestion, totalVotesNum: number) => {
 }
 
 export const getColumnsLabels = transformedData => ({
-  x: times(transformedData.length, i => dict.get.answerLabel(i)),
+  x: times(transformedData.length, i => dict.modals.question.header.title.questionNo(i)),
   y: transformedData
     .map(item => item.y.substring(0, item.y.length - 1))
     .sort((a, b) => Number(a) - Number(b))

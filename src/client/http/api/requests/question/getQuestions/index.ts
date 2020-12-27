@@ -12,7 +12,7 @@ export default async (params?: IRequestQuery): Promise<any> => {
   const { API_PATH } = getState().environment
 
   const res = await Promise.all([
-    api.get(API_PATH + ApiUrlPath.ReadQuestions, { params }),
+    api.get(API_PATH + ApiUrlPath.GetQuestions, { params }),
     getDelayReqPromise(),
   ])
 

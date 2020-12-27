@@ -38,6 +38,8 @@ exports[`App component should mount 1`] = `
           "stats": Object {
             "count": Object {
               "answers": 0,
+              "females": 0,
+              "males": 0,
               "questions": 0,
               "users": 0,
             },
@@ -88,6 +90,8 @@ exports[`App component should mount 2`] = `
           "stats": Object {
             "count": Object {
               "answers": 0,
+              "females": 0,
+              "males": 0,
               "questions": 0,
               "users": 0,
             },

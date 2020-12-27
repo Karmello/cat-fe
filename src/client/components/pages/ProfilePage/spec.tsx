@@ -1,6 +1,9 @@
 import React from 'react'
 import { mount } from 'enzyme'
 
+import { dbUserMock } from 'mocks/index'
+import { PageKey } from 'utils/index'
+import pageConfig from 'client/components/pages/index'
 import ProfilePage from './index'
 
 const listen = jest.fn()
@@ -18,6 +21,10 @@ jest.mock('react-router-dom', () => ({
     },
     listen,
   }),
+  useLocation: () => ({
+    pathname: pageConfig[PageKey.RootPage].path,
+    search: '',
+  }),
 }))
 
 jest.mock('client/http/index', () => ({
@@ -31,7 +38,7 @@ describe('ProfilePage component', () => {
       cb({ search: '?_id=1234' })
       return () => null
     })
-    const wrapper = mount(<ProfilePage.WrappedComponent />)
+    const wrapper = mount(<ProfilePage.WrappedComponent authUser={dbUserMock} />)
     expect(wrapper).toMatchSnapshot()
     done()
   })
@@ -41,7 +48,7 @@ describe('ProfilePage component', () => {
       cb({ search: '?x=100' })
       return () => null
     })
-    const wrapper = mount(<ProfilePage.WrappedComponent />)
+    const wrapper = mount(<ProfilePage.WrappedComponent authUser={dbUserMock} />)
     expect(wrapper).toMatchSnapshot()
     done()
   })

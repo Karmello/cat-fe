@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react'
 import { Message, Icon } from 'semantic-ui-react'
+import qs from 'qs'
 
 import { PageKey, ERROR_PAGE_RELOAD_DELAY } from 'utils/index'
 import { getPageByKey } from 'client/helpers'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 const ErrorPage = () => {
   //
@@ -13,12 +14,16 @@ const ErrorPage = () => {
     }, ERROR_PAGE_RELOAD_DELAY)
   }, [])
 
+  const code = Number(qs.parse(window.location.search.substring(1)).code)
+
   return (
     <Message icon error>
       <Icon name="circle notched" loading />
       <Message.Content>
-        <Message.Header>{dict.error}</Message.Header>
-        {dict.somethingWentWrong}
+        <Message.Header>{dict.errorPage.info.header}</Message.Header>
+        {code === 401
+          ? dict.errorPage.info.description.yourTokenExpired
+          : dict.errorPage.info.description.somethingWentWrong}
       </Message.Content>
     </Message>
   )

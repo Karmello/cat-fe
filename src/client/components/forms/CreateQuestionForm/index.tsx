@@ -6,7 +6,7 @@ import { IQuestion, IUser } from 'shared/utils/index'
 import { setCurrentQuestionId, toggleNoAccessModal } from 'client/store/actions'
 import { createQuestionRequest } from 'client/http'
 
-import View from './View'
+import Views from './Views'
 
 type TProps = {
   userData: IUser
@@ -32,11 +32,17 @@ export const CreateQuestionForm = (props: TProps) => {
     if (currentNumOfAnswers > minNumOfAnswers) setCurrentNumOfAnswers(currentNumOfAnswers - 1)
   }
 
-  const onPreview = () => setCurrentViewNum(2)
-  const onGoBack = () => setCurrentViewNum(1)
+  const onPreview = () => {
+    setCurrentViewNum(2)
+    window.scrollTo(0, 0)
+  }
+  const onGoBack = () => {
+    setCurrentViewNum(1)
+    window.scrollTo(0, 0)
+  }
 
   const onSubmit = (values, { resetForm }) => {
-    if (!userData) return dispatch(toggleNoAccessModal(true))
+    if (!userData || !userData.active) return dispatch(toggleNoAccessModal(true))
     return createQuestionRequest(values).then((res: AxiosResponse<IQuestion>) => {
       setCurrentViewNum(1)
       resetForm({ values: '' })
@@ -45,7 +51,7 @@ export const CreateQuestionForm = (props: TProps) => {
   }
 
   return (
-    <View
+    <Views
       onPreview={onPreview}
       onGoBack={onGoBack}
       onSubmit={onSubmit}

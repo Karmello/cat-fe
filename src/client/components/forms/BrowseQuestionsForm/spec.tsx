@@ -1,15 +1,15 @@
 import React from 'react'
 import { mount } from 'enzyme'
 
-import { READ_QUESTIONS_MAX, Filter } from 'shared/utils/index'
-import { BROWSE_PAGE_CONFIG, SortBy } from 'utils/index'
+import { Filter, SortBy } from 'shared/utils/index'
+import { BROWSE_PAGE_CONFIG } from 'utils/index'
 import { getLocalItem } from 'client/helpers/index'
 
-import BrowseQuestionsForm, { getRequestParams } from './index'
+import BrowseQuestionsForm from './index'
 import View from './View'
 
 jest.mock('client/http/index', () => ({
-  readQuestionsRequest: () => Promise.resolve({ data: { count: 2 } }),
+  getQuestionsRequest: () => Promise.resolve({ data: { count: 2 } }),
 }))
 
 describe('BrowseQuestionsForm component', () => {
@@ -21,6 +21,7 @@ describe('BrowseQuestionsForm component', () => {
   beforeAll(() => {
     dispatch = jest.fn()
     scrollIntoView = jest.fn()
+    window.scrollTo = jest.fn()
     document.getElementById = jest.fn(() => ({
       scrollIntoView,
     })) as any
@@ -30,6 +31,7 @@ describe('BrowseQuestionsForm component', () => {
         activePage={1}
         setActivePage={jest.fn()}
         initialValues
+        filterByOtherUser={false}
         children={() => null}
       />
     )
@@ -55,29 +57,6 @@ describe('BrowseQuestionsForm component', () => {
       expect(document.getElementById).toHaveBeenCalledWith('questionListSection')
       expect(scrollIntoView).toHaveBeenCalledTimes(1)
       done()
-    })
-  })
-
-  it('should run getRequestParams method', () => {
-    expect(
-      getRequestParams(
-        1,
-        {
-          filter: Filter.CreatedByYou,
-          sortBy: SortBy.DateCreated,
-          keywords: '',
-          keywordsMode: Filter.Any,
-        },
-        '1234'
-      )
-    ).toEqual({
-      userId: '1234',
-      skip: 0,
-      limit: READ_QUESTIONS_MAX,
-      [SortBy.DateCreated]: -1,
-      selfAnswered: 0,
-      keywords: '',
-      keywordsMode: undefined,
     })
   })
 })

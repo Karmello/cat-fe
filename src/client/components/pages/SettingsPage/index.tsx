@@ -1,80 +1,98 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { Tab, Header, Grid, Divider, Icon } from 'semantic-ui-react'
+import { Header, Grid, Divider, Icon, Segment, Button } from 'semantic-ui-react'
 
 import { SaveUserForm, UpdatePasswordForm, UploadAvatarForm } from 'client/components/index'
-import { TStore } from 'utils/index'
-import dict from 'client/components/dictionary'
+import { TStore, APP_ICONS } from 'utils/index'
+import dict from 'dictionary/index'
+
+import styles from 'client/styles.module.css'
 
 const SettingsPage = ({ remoteData }) => {
   //
+  const [activeTabNo, setActiveTabNo] = useState<number>(1)
   const dispatch = useDispatch()
 
   if (!remoteData.user) return null
 
   return (
     <>
-      <Header
-        as="h3"
-        attached="top"
-        icon={<Icon name="settings" color="blue" />}
-        content={dict.settings}
-      />
-      <Tab
-        renderActiveOnly={false}
-        menu={{ attached: true, pointing: true }}
-        panes={[
-          {
-            menuItem: dict.personalDetails,
-            pane: (
-              <Tab.Pane key={dict.personalDetails} attached="bottom">
-                <Grid stackable centered>
-                  <Grid.Row verticalAlign="top">
-                    <Grid.Column width="7">
-                      <Divider hidden />
-                      <SaveUserForm dispatch={dispatch} initialValues={remoteData.user} />
-                    </Grid.Column>
-                  </Grid.Row>
-                </Grid>
-              </Tab.Pane>
-            ),
-          },
-          {
-            menuItem: dict.password,
-            pane: (
-              <Tab.Pane key={dict.password} attached="bottom">
-                <Grid stackable centered>
-                  <Grid.Row verticalAlign="top">
-                    <Grid.Column width="7">
-                      <Divider hidden />
-                      <UpdatePasswordForm dispatch={dispatch} />
-                    </Grid.Column>
-                  </Grid.Row>
-                </Grid>
-              </Tab.Pane>
-            ),
-          },
-          {
-            menuItem: dict.profilePicture,
-            pane: (
-              <Tab.Pane key={dict.profilePicture} attached="bottom">
-                <Grid stackable centered>
-                  <Grid.Row verticalAlign="top">
-                    <Grid.Column width="16">
-                      <Divider hidden />
-                      <UploadAvatarForm userId={remoteData.user._id} />
-                    </Grid.Column>
-                  </Grid.Row>
-                </Grid>
-              </Tab.Pane>
-            ),
-          },
-          {
-            menuItem: dict.payment,
-            pane: <Tab.Pane key={dict.payment} attached="bottom"></Tab.Pane>,
-          },
-        ]}
-      />
+      <Segment tertiary textAlign="center">
+        <Header as="h3">
+          <div style={{ position: 'relative', top: '2px' }}>
+            <Icon name="settings" color="blue" />
+            {dict.settingsPage.header}
+          </div>
+        </Header>
+      </Segment>
+      <Divider hidden />
+      <Grid columns={2} stackable centered>
+        <Grid.Column width="4">
+          <div className={styles.fluidMenu}>
+            <div className={styles.fluidMenuItem}>
+              <Button
+                basic
+                fluid
+                color={activeTabNo === 1 ? 'blue' : undefined}
+                content={dict.settingsPage.tabs.personalDetails}
+                icon={APP_ICONS.personalDetails}
+                onClick={() => setActiveTabNo(1)}
+              />
+            </div>
+            <div className={styles.fluidMenuItem}>
+              <Button
+                basic
+                fluid
+                color={activeTabNo === 2 ? 'blue' : undefined}
+                content={dict.settingsPage.tabs.profilePicture}
+                icon={APP_ICONS.profilePicture}
+                onClick={() => setActiveTabNo(2)}
+              />
+            </div>
+            <div className={styles.fluidMenuItem}>
+              <Button
+                basic
+                fluid
+                color={activeTabNo === 3 ? 'blue' : undefined}
+                content={dict.settingsPage.tabs.password}
+                icon={APP_ICONS.password}
+                onClick={() => setActiveTabNo(3)}
+              />
+            </div>
+          </div>
+        </Grid.Column>
+        <Grid.Column width="12">
+          <Segment>
+            {activeTabNo === 1 && (
+              <Grid stackable centered>
+                <Grid.Row verticalAlign="top">
+                  <Grid.Column width="9">
+                    <SaveUserForm dispatch={dispatch} initialValues={remoteData.user} />
+                  </Grid.Column>
+                </Grid.Row>
+              </Grid>
+            )}
+            {activeTabNo === 2 && (
+              <Grid stackable centered>
+                <Grid.Row verticalAlign="top">
+                  <Grid.Column width="16">
+                    <UploadAvatarForm userId={remoteData.user._id} />
+                  </Grid.Column>
+                </Grid.Row>
+              </Grid>
+            )}
+            {activeTabNo === 3 && (
+              <Grid stackable centered>
+                <Grid.Row verticalAlign="top">
+                  <Grid.Column width="9">
+                    <UpdatePasswordForm dispatch={dispatch} />
+                  </Grid.Column>
+                </Grid.Row>
+              </Grid>
+            )}
+          </Segment>
+        </Grid.Column>
+      </Grid>
     </>
   )
 }

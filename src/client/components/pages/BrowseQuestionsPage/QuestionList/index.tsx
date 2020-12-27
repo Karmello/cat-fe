@@ -3,28 +3,31 @@ import { Dispatch } from 'redux'
 import { useHistory } from 'react-router-dom'
 import { Grid, Header, Divider } from 'semantic-ui-react'
 
+import { IQuestion } from 'shared/utils/index'
 import { TRemoteData, PageKey } from 'utils/index'
 import { setCurrentQuestionId } from 'client/store/actions'
 import { getPageByKey } from 'client/helpers/index'
-import { UserAvatar } from 'client/components/index'
-import dict from 'client/components/dictionary'
+import { UserAvatar, QuestionStatusArea } from 'client/components/index'
+import dict from 'dictionary/index'
 
 type TProps = {
   dispatch: Dispatch
   remoteData: TRemoteData
+  currentQuestionId: string
 }
 
-const QuestionList = ({ dispatch, remoteData }: TProps) => {
+const QuestionList = ({ dispatch, remoteData, currentQuestionId }: TProps) => {
   //
   const { push } = useHistory()
-
   const getOnItemClick = (_id: string) => () => dispatch(setCurrentQuestionId(_id))
 
   return (
     <div style={{ width: '100%' }}>
-      {remoteData.questions.data.map((item, i) => {
+      {remoteData.questions.data.map((item: IQuestion, i) => {
+        //
         const onAvatarClick = () =>
           push(`${getPageByKey(PageKey.ProfilePage).path}?_id=${item.userId}`)
+
         return (
           <div key={i}>
             <Grid stackable>
@@ -33,7 +36,9 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
                   <UserAvatar
                     customUserId={item.userId}
                     size="M"
-                    onClick={Boolean(remoteData.user) ? onAvatarClick : undefined}
+                    onClick={
+                      Boolean(remoteData.user && remoteData.user.active) ? onAvatarClick : undefined
+                    }
                   />
                 </Grid.Column>
                 <Grid.Column width={13} verticalAlign="middle">
@@ -43,15 +48,36 @@ const QuestionList = ({ dispatch, remoteData }: TProps) => {
                     onClick={getOnItemClick(item._id)}
                   >
                     <Header as="h4">
-                      <p style={{ marginBottom: '8px' }}>
-                        #{i + 1} | {item.text}
-                      </p>
-                      <Header.Subheader>
-                        {dict.get.creationDateInfo(item.timestamp)}
-                      </Header.Subheader>
-                      <Header.Subheader>
-                        {dict.get.answeredTimesInfo(item.answeredTimes)}
-                      </Header.Subheader>
+                      <div style={{ display: 'flex' }}>
+                        <div style={{ flex: 1 }}>
+                          <div style={{ fontStyle: 'italic', marginBottom: '8px' }}>
+                            {item.text}
+                          </div>
+                          <Header.Subheader>
+                            {dict.browseQuestionsPage.list.item.creationDateInfo(item.timestamp)}
+                          </Header.Subheader>
+                          <Header.Subheader>
+                            {dict.browseQuestionsPage.list.item.answeredTimesInfo(
+                              item.answeredTimes
+                            )}
+                          </Header.Subheader>
+                          <QuestionStatusArea
+                            remoteData={remoteData}
+                            currentQuestionId={currentQuestionId}
+                            inputData={item}
+                          />
+                        </div>
+                        <div
+                          style={{
+                            textAlign: 'right',
+                            marginLeft: '25px',
+                            textDecoration: 'underline',
+                            color: 'lightgray',
+                          }}
+                        >
+                          #{i + 1}
+                        </div>
+                      </div>
                     </Header>
                   </div>
                 </Grid.Column>

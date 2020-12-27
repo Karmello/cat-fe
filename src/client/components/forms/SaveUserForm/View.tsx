@@ -1,10 +1,11 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Form, Button, Loader } from 'semantic-ui-react'
+import { Form, Button, Loader, Grid, Divider } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 
+import { Sex } from 'shared/utils/index'
 import { handleError } from 'client/helpers/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 import {
   checkPresence,
@@ -107,16 +108,25 @@ export default ({
         setFieldValue('country', value)
       }
 
+      /* istanbul ignore next */
+      const onSexChange = (e, { value }) => {
+        setApiErrors(null)
+        const err = checkPresence(String(value))
+        setFieldError('sex', err || undefined)
+        ;(e.target as any).name = 'sex'
+        setFieldValue('sex', value)
+      }
+
       return (
         <>
           <Loader indeterminate active={isSubmitting}>
-            {dict.saving}
+            {dict.authPage.register.loader}
           </Loader>
           <Form onSubmit={handleSubmit}>
             <Form.Input
               name="email"
-              label={dict.email}
-              placeholder={dict.emailExample}
+              label={dict.authPage.register.fields.email.label}
+              placeholder={dict.authPage.register.fields.email.placeholder}
               value={values.email}
               onChange={onEmailChange}
               disabled={isSubmitting}
@@ -125,7 +135,7 @@ export default ({
             />
             <Form.Input
               name="username"
-              label={dict.username}
+              label={dict.authPage.register.fields.username}
               placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
               value={values.username}
               onChange={onUsernameChange}
@@ -137,7 +147,7 @@ export default ({
               <Form.Input
                 name="password"
                 type="password"
-                label={dict.password}
+                label={dict.authPage.register.fields.password}
                 placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
                 value={values.password}
                 onChange={onPasswordChange}
@@ -149,8 +159,8 @@ export default ({
             <Form.Field
               name="dateOfBirth"
               control={SemanticDatepicker}
-              label={dict.dateOfBirth}
-              placeholder={dict.select}
+              label={dict.authPage.register.fields.dateOfBirth.label}
+              placeholder={dict.authPage.register.fields.dateOfBirth.placeholder}
               value={
                 /* istanbul ignore next */
                 values.dateOfBirth ? new Date(values.dateOfBirth) : ''
@@ -161,14 +171,14 @@ export default ({
               clearable={false}
               showToday={false}
               datePickerOnly
-              format={dict.dateOfBirthFormat}
+              format={dict.authPage.register.fields.dateOfBirth.format}
               icon={false}
               error={handleError(errors, 'dateOfBirth')}
             />
             <Form.Dropdown
               name="country"
-              label={dict.country}
-              placeholder={dict.select}
+              label={dict.authPage.register.fields.country.label}
+              placeholder={dict.authPage.register.fields.country.placeholder}
               value={values.country}
               options={countries}
               onChange={onCountryChange}
@@ -177,6 +187,38 @@ export default ({
               selection
               error={handleError(errors, 'country')}
             />
+            <Form.Field
+              label={dict.authPage.register.fields.sex}
+              error={handleError(errors, 'sex')}
+              style={{ margin: 0 }}
+            />
+            <Grid>
+              <Grid.Row columns={2}>
+                <Grid.Column width="5">
+                  <Form.Checkbox
+                    name="sex"
+                    label={dict.common.sex.female}
+                    value={Sex.Female}
+                    checked={values.sex === Sex.Female}
+                    onChange={onSexChange}
+                    radio
+                    disabled={isSubmitting}
+                  />
+                </Grid.Column>
+                <Grid.Column width="5">
+                  <Form.Checkbox
+                    name="sex"
+                    label={dict.common.sex.male}
+                    value={Sex.Male}
+                    checked={values.sex === Sex.Male}
+                    onChange={onSexChange}
+                    radio
+                    disabled={isSubmitting}
+                  />
+                </Grid.Column>
+              </Grid.Row>
+            </Grid>
+            <Divider hidden />
             <Button
               type="submit"
               floated="right"
@@ -186,7 +228,7 @@ export default ({
                 !dirty || !isValid || isSubmitting
               }
             >
-              {dict.submit}
+              {dict.authPage.register.submit}
             </Button>
           </Form>
         </>

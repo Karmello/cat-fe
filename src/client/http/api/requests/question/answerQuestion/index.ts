@@ -1,9 +1,6 @@
-import { AxiosResponse } from 'axios'
-
 import { IQuestion, ApiUrlPath } from 'shared/utils/index'
 import { getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
-import { storeNewQuestionData } from 'client/store/actions'
 import { TAnswerQuestionFormValues } from 'utils/index'
 import { api } from 'client/http/index'
 
@@ -12,7 +9,7 @@ export default async (
   formValues: TAnswerQuestionFormValues
 ): Promise<any> => {
   //
-  const { dispatch, getState } = getStore()
+  const { getState } = getStore()
   const { API_PATH } = getState().environment
   const selectedIndexes = []
 
@@ -23,15 +20,13 @@ export default async (
   }
 
   const res = await Promise.all([
-    api.put(API_PATH + ApiUrlPath.UpdateQuestion, selectedIndexes, {
+    api.put(API_PATH + ApiUrlPath.AnswerQuestion, selectedIndexes, {
       params: {
         questionId: inputData._id,
       },
     }),
     getDelayReqPromise(),
   ])
-
-  dispatch(storeNewQuestionData((res[0] as AxiosResponse).data))
 
   return res[0]
 }

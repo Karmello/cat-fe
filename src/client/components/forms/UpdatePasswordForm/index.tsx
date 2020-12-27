@@ -5,7 +5,7 @@ import { TUpdatePasswordFormValues, AppSnackBarType } from 'utils/index'
 import { updatePasswordRequest } from 'client/http/index'
 import { toggleSnackBar } from 'client/store/actions'
 import { getHandleApiErrorMethod } from 'client/helpers/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 import View from './View'
 
@@ -22,7 +22,7 @@ const UpdatePasswordForm = ({ dispatch }) => {
     updatePasswordRequest(values)
       .then((res: AxiosResponse) => {
         resetForm(initialValues)
-        dispatch(toggleSnackBar(AppSnackBarType.Success, dict.saved))
+        dispatch(toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.messages.saved))
       })
       .catch(getHandleApiErrorMethod(setApiErrors))
 

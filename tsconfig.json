@@ -26,7 +26,8 @@
       "client/*": ["src/client/*"],
       "server/*": ["src/server/*"],
       "utils/*": ["src/utils/*"],
-      "mocks/*": ["src/mocks/*"]
+      "mocks/*": ["src/mocks/*"],
+      "dictionary/*": ["src/dictionary/*"]
     }
   },
   "include": ["src/**/*"],

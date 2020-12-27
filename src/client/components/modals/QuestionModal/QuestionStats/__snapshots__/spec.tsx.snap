@@ -1,23 +1,203 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`QuestionStats component should shallow render 1`] = `
-<Grid
-  centered={true}
-  stackable={true}
+<Segment
+  basic={true}
 >
-  <GridRow
-    columns={2}
+  <div
+    style={
+      Object {
+        "alignItems": "top",
+        "display": "flex",
+        "flexFlow": "row wrap",
+        "height": "415px",
+        "padding": "15px",
+      }
+    }
   >
-    <GridColumn
-      verticalAlign="middle"
-      width={9}
+    <div
+      style={
+        Object {
+          "marginBottom": "50px",
+          "maxWidth": "400px",
+        }
+      }
+    >
+      <div
+        key="0"
+      >
+        <div
+          style={
+            Object {
+              "display": "flex",
+            }
+          }
+        >
+          <div>
+            <Header
+              size="small"
+            >
+              1
+              )
+            </Header>
+          </div>
+          <div
+            style={
+              Object {
+                "fontStyle": "italic",
+                "paddingLeft": "7px",
+              }
+            }
+          >
+            <Header
+              color="blue"
+              size="small"
+            >
+              Water
+            </Header>
+          </div>
+        </div>
+        <Divider
+          style={
+            Object {
+              "margin": "7px 0 7px 0",
+            }
+          }
+        />
+      </div>
+      <div
+        key="1"
+      >
+        <div
+          style={
+            Object {
+              "display": "flex",
+            }
+          }
+        >
+          <div>
+            <Header
+              size="small"
+            >
+              2
+              )
+            </Header>
+          </div>
+          <div
+            style={
+              Object {
+                "fontStyle": "italic",
+                "paddingLeft": "7px",
+              }
+            }
+          >
+            <Header
+              size="small"
+            >
+              Tea
+            </Header>
+          </div>
+        </div>
+        <Divider
+          style={
+            Object {
+              "margin": "7px 0 7px 0",
+            }
+          }
+        />
+      </div>
+      <div
+        key="2"
+      >
+        <div
+          style={
+            Object {
+              "display": "flex",
+            }
+          }
+        >
+          <div>
+            <Header
+              size="small"
+            >
+              3
+              )
+            </Header>
+          </div>
+          <div
+            style={
+              Object {
+                "fontStyle": "italic",
+                "paddingLeft": "7px",
+              }
+            }
+          >
+            <Header
+              color="blue"
+              size="small"
+            >
+              Coffee
+            </Header>
+          </div>
+        </div>
+        <Divider
+          style={
+            Object {
+              "margin": "7px 0 7px 0",
+            }
+          }
+        />
+      </div>
+      <div
+        key="3"
+      >
+        <div
+          style={
+            Object {
+              "display": "flex",
+            }
+          }
+        >
+          <div>
+            <Header
+              size="small"
+            >
+              4
+              )
+            </Header>
+          </div>
+          <div
+            style={
+              Object {
+                "fontStyle": "italic",
+                "paddingLeft": "7px",
+              }
+            }
+          >
+            <Header
+              color="blue"
+              size="small"
+            >
+              Beer
+            </Header>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      style={
+        Object {
+          "alignItems": "top",
+          "display": "flex",
+          "flex": 1,
+        }
+      }
     >
       <div
         style={
           Object {
             "margin": "0 auto",
-            "maxWidth": "450px",
-            "minWidth": "300px",
+            "width": "425px",
           }
         }
       >
@@ -67,217 +247,13 @@ exports[`QuestionStats component should shallow render 1`] = `
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
+              "watched": false,
             }
           }
           totalVotes={386}
         />
       </div>
-    </GridColumn>
-    <GridColumn
-      textAlign="left"
-      verticalAlign="middle"
-      width={7}
-    >
-      <Grid
-        key="0"
-      >
-        <GridRow
-          columns={3}
-        >
-          <GridColumn
-            textAlign="right"
-            width={2}
-          >
-            <Label
-              circular={true}
-              color="blue"
-              size="medium"
-            >
-              1
-            </Label>
-          </GridColumn>
-          <GridColumn
-            textAlign="left"
-            width={12}
-          >
-            <span
-              style={
-                Object {
-                  "fontWeight": "bold",
-                }
-              }
-            >
-              Water
-               [
-              200
-              ]
-            </span>
-          </GridColumn>
-          <GridColumn
-            width={2}
-          >
-            <Icon
-              as="i"
-              color="green"
-              name="check"
-            />
-          </GridColumn>
-        </GridRow>
-        <Divider
-          style={
-            Object {
-              "margin": 0,
-            }
-          }
-        />
-      </Grid>
-      <Grid
-        key="1"
-      >
-        <GridRow
-          columns={3}
-        >
-          <GridColumn
-            textAlign="right"
-            width={2}
-          >
-            <Label
-              circular={true}
-              color="blue"
-              size="medium"
-            >
-              2
-            </Label>
-          </GridColumn>
-          <GridColumn
-            textAlign="left"
-            width={12}
-          >
-            <span
-              style={
-                Object {
-                  "fontWeight": "normal",
-                }
-              }
-            >
-              Tea
-               [
-              99
-              ]
-            </span>
-          </GridColumn>
-          <GridColumn
-            width={2}
-          />
-        </GridRow>
-        <Divider
-          style={
-            Object {
-              "margin": 0,
-            }
-          }
-        />
-      </Grid>
-      <Grid
-        key="2"
-      >
-        <GridRow
-          columns={3}
-        >
-          <GridColumn
-            textAlign="right"
-            width={2}
-          >
-            <Label
-              circular={true}
-              color="blue"
-              size="medium"
-            >
-              3
-            </Label>
-          </GridColumn>
-          <GridColumn
-            textAlign="left"
-            width={12}
-          >
-            <span
-              style={
-                Object {
-                  "fontWeight": "bold",
-                }
-              }
-            >
-              Coffee
-               [
-              50
-              ]
-            </span>
-          </GridColumn>
-          <GridColumn
-            width={2}
-          >
-            <Icon
-              as="i"
-              color="green"
-              name="check"
-            />
-          </GridColumn>
-        </GridRow>
-        <Divider
-          style={
-            Object {
-              "margin": 0,
-            }
-          }
-        />
-      </Grid>
-      <Grid
-        key="3"
-      >
-        <GridRow
-          columns={3}
-        >
-          <GridColumn
-            textAlign="right"
-            width={2}
-          >
-            <Label
-              circular={true}
-              color="blue"
-              size="medium"
-            >
-              4
-            </Label>
-          </GridColumn>
-          <GridColumn
-            textAlign="left"
-            width={12}
-          >
-            <span
-              style={
-                Object {
-                  "fontWeight": "bold",
-                }
-              }
-            >
-              Beer
-               [
-              37
-              ]
-            </span>
-          </GridColumn>
-          <GridColumn
-            width={2}
-          >
-            <Icon
-              as="i"
-              color="green"
-              name="check"
-            />
-          </GridColumn>
-        </GridRow>
-      </Grid>
-    </GridColumn>
-  </GridRow>
-</Grid>
+    </div>
+  </div>
+</Segment>
 `;

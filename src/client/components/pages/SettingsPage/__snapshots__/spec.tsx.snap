@@ -4,139 +4,133 @@ exports[`SettingsPage component should shallow render when no user 1`] = `""`;
 
 exports[`SettingsPage component should shallow render when user data provided 1`] = `
 <Fragment>
-  <Header
-    as="h3"
-    attached="top"
-    content="Settings"
-    icon={
-      <Icon
-        as="i"
-        color="blue"
-        name="settings"
-      />
-    }
+  <Segment
+    tertiary={true}
+    textAlign="center"
+  >
+    <Header
+      as="h3"
+    >
+      <div
+        style={
+          Object {
+            "position": "relative",
+            "top": "2px",
+          }
+        }
+      >
+        <Icon
+          as="i"
+          color="blue"
+          name="settings"
+        />
+        Settings
+      </div>
+    </Header>
+  </Segment>
+  <Divider
+    hidden={true}
   />
-  <Tab
-    grid={
-      Object {
-        "paneWidth": 12,
-        "tabWidth": 4,
-      }
-    }
-    menu={
-      Object {
-        "attached": true,
-        "pointing": true,
-      }
-    }
-    panes={
-      Array [
-        Object {
-          "menuItem": "Personal details",
-          "pane": <TabPane
-            active={true}
-            as={[Function]}
-            attached="bottom"
+  <Grid
+    centered={true}
+    columns={2}
+    stackable={true}
+  >
+    <GridColumn
+      width="4"
+    >
+      <div
+        className="fluidMenu"
+      >
+        <div
+          className="fluidMenuItem"
+        >
+          <Button
+            as="button"
+            basic={true}
+            color="blue"
+            content="User details"
+            fluid={true}
+            icon={
+              Object {
+                "color": "violet",
+                "name": "user",
+              }
+            }
+            onClick={[Function]}
+          />
+        </div>
+        <div
+          className="fluidMenuItem"
+        >
+          <Button
+            as="button"
+            basic={true}
+            content="Avatar"
+            fluid={true}
+            icon={
+              Object {
+                "color": "violet",
+                "name": "picture",
+              }
+            }
+            onClick={[Function]}
+          />
+        </div>
+        <div
+          className="fluidMenuItem"
+        >
+          <Button
+            as="button"
+            basic={true}
+            content="Password"
+            fluid={true}
+            icon={
+              Object {
+                "color": "violet",
+                "name": "lock",
+              }
+            }
+            onClick={[Function]}
+          />
+        </div>
+      </div>
+    </GridColumn>
+    <GridColumn
+      width="12"
+    >
+      <Segment>
+        <Grid
+          centered={true}
+          stackable={true}
+        >
+          <GridRow
+            verticalAlign="top"
           >
-            <Grid
-              centered={true}
-              stackable={true}
+            <GridColumn
+              width="9"
             >
-              <GridRow
-                verticalAlign="top"
-              >
-                <GridColumn
-                  width="7"
-                >
-                  <Divider
-                    hidden={true}
-                  />
-                  <SaveUserForm
-                    dispatch={[MockFunction]}
-                    initialValues={
-                      Object {
-                        "_id": "123412341234123412341234",
-                        "country": "PL",
-                        "dateOfBirth": "1984-09-24",
-                        "email": "nogakamil@gmail.com",
-                        "password": "thisismysuperstrongpassword",
-                        "timestamp": 1566462725620,
-                        "username": "Karmello",
-                      }
-                    }
-                  />
-                </GridColumn>
-              </GridRow>
-            </Grid>
-          </TabPane>,
-        },
-        Object {
-          "menuItem": "Password",
-          "pane": <TabPane
-            active={true}
-            as={[Function]}
-            attached="bottom"
-          >
-            <Grid
-              centered={true}
-              stackable={true}
-            >
-              <GridRow
-                verticalAlign="top"
-              >
-                <GridColumn
-                  width="7"
-                >
-                  <Divider
-                    hidden={true}
-                  />
-                  <UpdatePasswordForm
-                    dispatch={[MockFunction]}
-                  />
-                </GridColumn>
-              </GridRow>
-            </Grid>
-          </TabPane>,
-        },
-        Object {
-          "menuItem": "Profile picture",
-          "pane": <TabPane
-            active={true}
-            as={[Function]}
-            attached="bottom"
-          >
-            <Grid
-              centered={true}
-              stackable={true}
-            >
-              <GridRow
-                verticalAlign="top"
-              >
-                <GridColumn
-                  width="16"
-                >
-                  <Divider
-                    hidden={true}
-                  />
-                  <Memo(Connect(UploadAvatarForm))
-                    userId="123412341234123412341234"
-                  />
-                </GridColumn>
-              </GridRow>
-            </Grid>
-          </TabPane>,
-        },
-        Object {
-          "menuItem": "Payment",
-          "pane": <TabPane
-            active={true}
-            as={[Function]}
-            attached="bottom"
-          />,
-        },
-      ]
-    }
-    renderActiveOnly={false}
-  />
+              <SaveUserForm
+                dispatch={[MockFunction]}
+                initialValues={
+                  Object {
+                    "_id": "123412341234123412341234",
+                    "active": true,
+                    "country": "PL",
+                    "dateOfBirth": "1984-09-24",
+                    "email": "nogakamil@gmail.com",
+                    "password": "thisismysuperstrongpassword",
+                    "sex": "M",
+                    "timestamp": 1566462725620,
+                    "username": "Karmello",
+                  }
+                }
+              />
+            </GridColumn>
+          </GridRow>
+        </Grid>
+      </Segment>
+    </GridColumn>
+  </Grid>
 </Fragment>
 `;

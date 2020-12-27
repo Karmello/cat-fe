@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { BucketImgLoader } from 'client/components/index'
-import { getUserAvatarUrl } from 'client/helpers'
+import { getUserAvatarUrl } from 'client/helpers/index'
 
 type TProps = {
   customUserId?: string
@@ -10,7 +10,17 @@ type TProps = {
 }
 
 const UserAvatar = ({ customUserId, size, onClick }: TProps) => {
-  return <BucketImgLoader size={size} src={getUserAvatarUrl(customUserId)} onClick={onClick} />
+  //
+  const avatarDefault = require('src/assets/avatar-default.png')
+
+  return (
+    <BucketImgLoader
+      size={size}
+      src={getUserAvatarUrl(customUserId)}
+      defaultImg={avatarDefault}
+      onClick={onClick}
+    />
+  )
 }
 
 export default UserAvatar

@@ -1,8 +1,7 @@
-import { Filter } from 'shared/utils/index'
-import { SortBy } from 'utils/index'
+import { Filter, SortBy } from 'shared/utils/index'
 
 import {
-  getOnFilterChangeHandler,
+  onFilterChangeHandler,
   getOnSortByChangeHandler,
   getOnKeywordsChangeHandler,
   getOnKeywordsModeChangeHandler,
@@ -33,9 +32,8 @@ describe('BrowseQuestionsForm handler', () => {
   beforeEach(() => jest.clearAllMocks())
 
   it('getOnFilterChangeHandler', () => {
-    const handler = getOnFilterChangeHandler(setFieldValue, setActivePage)
-    handler(e, { value: Filter.CreatedByYou })
-    expect(setFieldValue).toHaveBeenCalledWith('filter', Filter.CreatedByYou)
+    onFilterChangeHandler(setFieldValue, setActivePage, Filter.Created)
+    expect(setFieldValue).toHaveBeenCalledWith('filter', Filter.Created)
     expect(setActivePage).toHaveBeenCalledWith(1)
     expect(getElementById).toHaveBeenCalledWith('hiddenSearchQuestionsButton')
     expect(click).toHaveBeenCalledTimes(1)

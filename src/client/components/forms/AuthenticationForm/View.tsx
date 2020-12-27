@@ -1,6 +1,6 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Form, Button, Loader, Message } from 'semantic-ui-react'
+import { Form, Button, Loader, Message, Divider } from 'semantic-ui-react'
 
 import {
   checkPresence,
@@ -16,7 +16,7 @@ import {
   PASSWORD_MAX_LENGTH,
 } from 'shared/utils/index'
 
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsyncErrMsg }) => (
   <Formik
@@ -54,13 +54,13 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
       return (
         <>
           <Loader indeterminate active={isSubmitting}>
-            {dict.submitting}
+            {dict.authPage.login.loader}
           </Loader>
           <Form onSubmit={handleSubmit} error={Boolean(authFormAsyncErrMsg)}>
             {authFormAsyncErrMsg && <Message error size="small" content={authFormAsyncErrMsg} />}
             <Form.Input
               name="username"
-              label={dict.username}
+              label={dict.authPage.login.fields.username}
               value={values.username}
               onChange={onUsernameChange}
               disabled={isSubmitting}
@@ -69,12 +69,13 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
             <Form.Input
               name="password"
               type="password"
-              label={dict.password}
+              label={dict.authPage.login.fields.password}
               value={values.password}
               onChange={onPasswordChange}
               disabled={isSubmitting}
               autoComplete="off"
             />
+            <Divider hidden />
             <Button
               type="submit"
               floated="right"
@@ -84,7 +85,7 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
                 !isValid || isSubmitting
               }
             >
-              {dict.submit}
+              {dict.authPage.login.submit}
             </Button>
           </Form>
         </>

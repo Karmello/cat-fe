@@ -25,62 +25,73 @@ exports[`AuthPage component should match snapshot 1`] = `
               <div
                 className="left floated seven wide column"
               >
-                <Header
-                  as="h3"
-                  content="Register"
-                  icon={
-                    <Icon
-                      as="i"
-                      color="blue"
-                      name="user plus"
-                    />
-                  }
-                >
-                  <h3
-                    className="ui header"
-                  >
-                    <Icon
-                      as="i"
-                      color="blue"
-                      name="user plus"
-                    >
-                      <i
-                        aria-hidden="true"
-                        className="blue user plus icon"
-                        onClick={[Function]}
-                      />
-                    </Icon>
-                    <HeaderContent>
-                      <div
-                        className="content"
-                      >
-                        Register
-                      </div>
-                    </HeaderContent>
-                  </h3>
-                </Header>
-                <Message
-                  content="You have to be at least 13 years old to create a profile."
-                  info={true}
-                  size="tiny"
+                <Segment
+                  tertiary={true}
                 >
                   <div
-                    className="ui tiny info message"
+                    className="ui tertiary segment"
+                  >
+                    <Header
+                      as="h3"
+                    >
+                      <h3
+                        className="ui header"
+                      >
+                        <div
+                          style={
+                            Object {
+                              "position": "relative",
+                              "top": "2px",
+                            }
+                          }
+                        >
+                          <Icon
+                            as="i"
+                            color="blue"
+                            name="user plus"
+                          >
+                            <i
+                              aria-hidden="true"
+                              className="blue user plus icon"
+                              onClick={[Function]}
+                            />
+                          </Icon>
+                          Register
+                        </div>
+                      </h3>
+                    </Header>
+                  </div>
+                </Segment>
+                <Divider
+                  hidden={true}
+                >
+                  <div
+                    className="ui hidden divider"
+                  />
+                </Divider>
+                <Message
+                  content="You must be at least 13 years old."
+                  info={true}
+                >
+                  <div
+                    className="ui info message"
                   >
                     <MessageContent>
                       <div
                         className="content"
                       >
                         <p>
-                          You have to be at least 13 years old to create a profile.
+                          You must be at least 13 years old.
                         </p>
                       </div>
                     </MessageContent>
                   </div>
                 </Message>
-                <Divider>
+                <Divider
+                  hidden={true}
+                >
                   <div
-                    className="ui divider"
+                    className="ui hidden divider"
                   />
                 </Divider>
                 <SaveUserForm
@@ -1539,6 +1550,7 @@ exports[`AuthPage component should match snapshot 1`] = `
                         "dateOfBirth": "",
                         "email": "",
                         "password": "",
+                        "sex": "",
                         "username": "",
                       }
                     }
@@ -1548,6 +1560,7 @@ exports[`AuthPage component should match snapshot 1`] = `
                         "dateOfBirth": "",
                         "email": "",
                         "password": "",
+                        "sex": "",
                         "username": "",
                       }
                     }
@@ -1563,6 +1576,7 @@ exports[`AuthPage component should match snapshot 1`] = `
                           "dateOfBirth": "",
                           "email": "",
                           "password": "",
+                          "sex": "",
                           "username": "",
                         }
                       }
@@ -1572,6 +1586,7 @@ exports[`AuthPage component should match snapshot 1`] = `
                           "dateOfBirth": "",
                           "email": "",
                           "password": "",
+                          "sex": "",
                           "username": "",
                         }
                       }
@@ -24005,6 +24020,286 @@ exports[`AuthPage component should match snapshot 1`] = `
                               </div>
                             </FormField>
                           </FormDropdown>
+                          <FormField
+                            label="Sex"
+                            style={
+                              Object {
+                                "margin": 0,
+                              }
+                            }
+                          >
+                            <div
+                              className="field"
+                              style={
+                                Object {
+                                  "margin": 0,
+                                }
+                              }
+                            >
+                              <label>
+                                Sex
+                              </label>
+                            </div>
+                          </FormField>
+                          <Grid>
+                            <div
+                              className="ui grid"
+                            >
+                              <GridRow
+                                columns={2}
+                              >
+                                <div
+                                  className="two column row"
+                                >
+                                  <GridColumn
+                                    width="5"
+                                  >
+                                    <div
+                                      className="five wide column"
+                                    >
+                                      <FormCheckbox
+                                        as={[Function]}
+                                        checked={false}
+                                        control={[Function]}
+                                        disabled={false}
+                                        label="Female"
+                                        name="sex"
+                                        onChange={[Function]}
+                                        radio={true}
+                                        value="F"
+                                      >
+                                        <FormField
+                                          checked={false}
+                                          control={[Function]}
+                                          disabled={false}
+                                          label="Female"
+                                          name="sex"
+                                          onChange={[Function]}
+                                          radio={true}
+                                          value="F"
+                                        >
+                                          <div
+                                            className="field"
+                                          >
+                                            <Checkbox
+                                              aria-describedby={null}
+                                              checked={false}
+                                              disabled={false}
+                                              label="Female"
+                                              name="sex"
+                                              onChange={[Function]}
+                                              radio={true}
+                                              type="checkbox"
+                                              value="F"
+                                            >
+                                              <div
+                                                className="ui radio checkbox"
+                                                onChange={[Function]}
+                                                onClick={[Function]}
+                                                onMouseDown={[Function]}
+                                                onMouseUp={[Function]}
+                                              >
+                                                <Ref
+                                                  innerRef={
+                                                    Object {
+                                                      "current": <input
+                                                        class="hidden"
+                                                        name="sex"
+                                                        readonly=""
+                                                        tabindex="0"
+                                                        type="checkbox"
+                                                        value="F"
+                                                      />,
+                                                    }
+                                                  }
+                                                >
+                                                  <RefFindNode
+                                                    innerRef={
+                                                      Object {
+                                                        "current": <input
+                                                          class="hidden"
+                                                          name="sex"
+                                                          readonly=""
+                                                          tabindex="0"
+                                                          type="checkbox"
+                                                          value="F"
+                                                        />,
+                                                      }
+                                                    }
+                                                  >
+                                                    <input
+                                                      aria-describedby={null}
+                                                      checked={false}
+                                                      className="hidden"
+                                                      disabled={false}
+                                                      name="sex"
+                                                      readOnly={true}
+                                                      tabIndex={0}
+                                                      type="checkbox"
+                                                      value="F"
+                                                    />
+                                                  </RefFindNode>
+                                                </Ref>
+                                                <Ref
+                                                  innerRef={
+                                                    Object {
+                                                      "current": <label>
+                                                        Female
+                                                      </label>,
+                                                    }
+                                                  }
+                                                >
+                                                  <RefFindNode
+                                                    innerRef={
+                                                      Object {
+                                                        "current": <label>
+                                                          Female
+                                                        </label>,
+                                                      }
+                                                    }
+                                                  >
+                                                    <label>
+                                                      Female
+                                                    </label>
+                                                  </RefFindNode>
+                                                </Ref>
+                                              </div>
+                                            </Checkbox>
+                                          </div>
+                                        </FormField>
+                                      </FormCheckbox>
+                                    </div>
+                                  </GridColumn>
+                                  <GridColumn
+                                    width="5"
+                                  >
+                                    <div
+                                      className="five wide column"
+                                    >
+                                      <FormCheckbox
+                                        as={[Function]}
+                                        checked={false}
+                                        control={[Function]}
+                                        disabled={false}
+                                        label="Male"
+                                        name="sex"
+                                        onChange={[Function]}
+                                        radio={true}
+                                        value="M"
+                                      >
+                                        <FormField
+                                          checked={false}
+                                          control={[Function]}
+                                          disabled={false}
+                                          label="Male"
+                                          name="sex"
+                                          onChange={[Function]}
+                                          radio={true}
+                                          value="M"
+                                        >
+                                          <div
+                                            className="field"
+                                          >
+                                            <Checkbox
+                                              aria-describedby={null}
+                                              checked={false}
+                                              disabled={false}
+                                              label="Male"
+                                              name="sex"
+                                              onChange={[Function]}
+                                              radio={true}
+                                              type="checkbox"
+                                              value="M"
+                                            >
+                                              <div
+                                                className="ui radio checkbox"
+                                                onChange={[Function]}
+                                                onClick={[Function]}
+                                                onMouseDown={[Function]}
+                                                onMouseUp={[Function]}
+                                              >
+                                                <Ref
+                                                  innerRef={
+                                                    Object {
+                                                      "current": <input
+                                                        class="hidden"
+                                                        name="sex"
+                                                        readonly=""
+                                                        tabindex="0"
+                                                        type="checkbox"
+                                                        value="M"
+                                                      />,
+                                                    }
+                                                  }
+                                                >
+                                                  <RefFindNode
+                                                    innerRef={
+                                                      Object {
+                                                        "current": <input
+                                                          class="hidden"
+                                                          name="sex"
+                                                          readonly=""
+                                                          tabindex="0"
+                                                          type="checkbox"
+                                                          value="M"
+                                                        />,
+                                                      }
+                                                    }
+                                                  >
+                                                    <input
+                                                      aria-describedby={null}
+                                                      checked={false}
+                                                      className="hidden"
+                                                      disabled={false}
+                                                      name="sex"
+                                                      readOnly={true}
+                                                      tabIndex={0}
+                                                      type="checkbox"
+                                                      value="M"
+                                                    />
+                                                  </RefFindNode>
+                                                </Ref>
+                                                <Ref
+                                                  innerRef={
+                                                    Object {
+                                                      "current": <label>
+                                                        Male
+                                                      </label>,
+                                                    }
+                                                  }
+                                                >
+                                                  <RefFindNode
+                                                    innerRef={
+                                                      Object {
+                                                        "current": <label>
+                                                          Male
+                                                        </label>,
+                                                      }
+                                                    }
+                                                  >
+                                                    <label>
+                                                      Male
+                                                    </label>
+                                                  </RefFindNode>
+                                                </Ref>
+                                              </div>
+                                            </Checkbox>
+                                          </div>
+                                        </FormField>
+                                      </FormCheckbox>
+                                    </div>
+                                  </GridColumn>
+                                </div>
+                              </GridRow>
+                            </div>
+                          </Grid>
+                          <Divider
+                            hidden={true}
+                          >
+                            <div
+                              className="ui hidden divider"
+                            />
+                          </Divider>
                           <Button
                             as="button"
                             color="blue"
@@ -24066,43 +24361,48 @@ exports[`AuthPage component should match snapshot 1`] = `
               <div
                 className="right floated seven wide column"
               >
-                <Header
-                  as="h3"
-                  content="Login"
-                  icon={
-                    <Icon
-                      as="i"
-                      color="blue"
-                      name="user circle"
-                    />
-                  }
+                <Segment
+                  tertiary={true}
                 >
-                  <h3
-                    className="ui header"
-                  >
-                    <Icon
-                      as="i"
-                      color="blue"
-                      name="user circle"
-                    >
-                      <i
-                        aria-hidden="true"
-                        className="blue user circle icon"
-                        onClick={[Function]}
-                      />
-                    </Icon>
-                    <HeaderContent>
-                      <div
-                        className="content"
-                      >
-                        Login
-                      </div>
-                    </HeaderContent>
-                  </h3>
-                </Header>
-                <Divider>
                   <div
-                    className="ui divider"
+                    className="ui tertiary segment"
+                  >
+                    <Header
+                      as="h3"
+                    >
+                      <h3
+                        className="ui header"
+                      >
+                        <div
+                          style={
+                            Object {
+                              "position": "relative",
+                              "top": "2px",
+                            }
+                          }
+                        >
+                          <Icon
+                            as="i"
+                            color="blue"
+                            name="user circle"
+                          >
+                            <i
+                              aria-hidden="true"
+                              className="blue user circle icon"
+                              onClick={[Function]}
+                            />
+                          </Icon>
+                          Login
+                        </div>
+                      </h3>
+                    </Header>
+                  </div>
+                </Segment>
+                <Divider
+                  hidden={true}
+                >
+                  <div
+                    className="ui hidden divider"
                   />
                 </Divider>
                 <AuthenticationForm
@@ -24259,6 +24559,13 @@ exports[`AuthPage component should match snapshot 1`] = `
                               </div>
                             </FormField>
                           </FormInput>
+                          <Divider
+                            hidden={true}
+                          >
+                            <div
+                              className="ui hidden divider"
+                            />
+                          </Divider>
                           <Button
                             as="button"
                             color="blue"

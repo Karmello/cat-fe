@@ -1,45 +1,35 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { connect } from 'react-redux'
 import { Dispatch } from 'redux'
+import { useLocation, useHistory } from 'react-router-dom'
+import qs from 'qs'
 
-import {
-  Header,
-  Icon,
-  Divider,
-  Pagination,
-  Message,
-  Statistic,
-  Button,
-  Dropdown,
-} from 'semantic-ui-react'
+import { READ_QUESTIONS_MAX, Filter } from 'shared/utils/index'
+import { PageKey, TStore, TRemoteData, BROWSE_PAGE_CONFIG } from 'utils/index'
+import { resetQuestionsData } from 'client/store/actions/index'
+import { getLocalItem, getPageByKey } from 'client/helpers/index'
 
-import {
-  TStore,
-  TRemoteData,
-  BROWSE_PAGE_CONFIG,
-  SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
-} from 'utils/index'
-
-import { READ_QUESTIONS_MAX } from 'shared/utils/index'
-import { BrowseQuestionsForm } from 'client/components/index'
-import { getLocalItem, formatNumber } from 'client/helpers/index'
-import dict from 'client/components/dictionary'
-
-import QuestionList from './QuestionList'
+import View from './View'
 
 type TProps = {
   dispatch: Dispatch
   remoteData: TRemoteData
+  currentQuestionId: string
 }
 
-const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
+const BrowseQuestionsPage = ({ dispatch, remoteData, currentQuestionId }: TProps) => {
   //
-  const browsePageConfig = JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG))
-  const totalPages = Math.ceil(remoteData.questions.count / READ_QUESTIONS_MAX)
+  const { user, profileUser, questions } = remoteData
 
-  const [activePage, setActivePage] = useState<number>(
-    (browsePageConfig && browsePageConfig.activePage) || 1
-  )
+  const { pathname, search } = useLocation()
+  const { push, replace } = useHistory()
+
+  const pagePath = getPageByKey(PageKey.BrowseQuestionsPage).path
+  const browsePageConfig = JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG))
+  const totalPages = Math.ceil(questions.count / READ_QUESTIONS_MAX)
+
+  const [activePage, setActivePage] = useState<number>(1)
+  const [filterByOtherUser, setFilterByOtherUser] = useState<boolean>(false)
 
   const [paginationDisabled, setPaginationDisabled] = useState<boolean>(false)
 
@@ -52,91 +42,67 @@ const BrowseQuestionsPage = ({ dispatch, remoteData }: TProps) => {
   /* istanbul ignore next */
   const onScrollUpBtnClick = () => document.getElementById('questionListSection').scrollIntoView()
 
+  /* istanbul ignore next */
+  const onRemoveUsername = () => {
+    setFilterByOtherUser(false)
+    push(getPageByKey(PageKey.BrowseQuestionsPage).path)
+  }
+
+  useEffect(() => {
+    if (pathname === pagePath) {
+      //
+      if (!remoteData.user || !remoteData.user.active) browsePageConfig.filter = Filter.All
+      const { _id } = qs.parse(search.substring(1))
+
+      if (_id) {
+        if (profileUser && profileUser._id === _id && _id !== user._id) {
+          setFilterByOtherUser(true)
+          setActivePage(1)
+          browsePageConfig.filter = Filter.Created
+          document.getElementById('hiddenSearchQuestionsButton').click()
+        } else {
+          replace(pagePath)
+        }
+      } else {
+        setFilterByOtherUser(false)
+        setActivePage(1)
+        document.getElementById('hiddenSearchQuestionsButton').click()
+      }
+    }
+    return () => {
+      setFilterByOtherUser(false)
+      setActivePage(1)
+      if (pathname !== pagePath) dispatch(resetQuestionsData())
+    }
+  }, [
+    dispatch,
+    replace,
+    pathname,
+    search,
+    profileUser,
+    user,
+    pagePath,
+    browsePageConfig.filter,
+    filterByOtherUser,
+    remoteData.user,
+  ])
+
   return (
-    <>
-      <Header as="h3" icon={<Icon name="search" color="blue" />} content={dict.browseQuestions} />
-      <Divider hidden />
-      <Message info size="tiny" content={dict.searchQuestionsInfo} />
-      <Divider hidden />
-      <BrowseQuestionsForm
-        remoteData={remoteData}
-        activePage={activePage}
-        setActivePage={setActivePage}
-        initialValues={browsePageConfig}
-      >
-        {isSubmitting => {
-          /* istanbul ignore next */
-          if (isSubmitting !== paginationDisabled) setPaginationDisabled(isSubmitting)
-        }}
-      </BrowseQuestionsForm>
-      <div id="questionListSection">
-        <Divider hidden />
-        <div style={{ height: '50px' }}>
-          <Statistic
-            horizontal
-            size="tiny"
-            label={
-              /* istanbul ignore next */
-              remoteData.questions.count === 1 ? dict.itemFound : dict.itemsFound
-            }
-            value={formatNumber(remoteData.questions.count)}
-          />
-        </div>
-        {totalPages > 1 && (
-          <>
-            <Pagination
-              disabled={paginationDisabled}
-              siblingRange={0}
-              boundaryRange={0}
-              ellipsisItem={null}
-              activePage={activePage}
-              totalPages={totalPages}
-              onPageChange={
-                /* istanbul ignore next */
-                (e, data) => onPageNoChange(data.activePage)
-              }
-              firstItem={{ content: <Icon name="angle double left" />, icon: true }}
-              lastItem={{ content: <Icon name="angle double right" />, icon: true }}
-              prevItem={{ content: <Icon name="angle left" />, icon: true }}
-              nextItem={{ content: <Icon name="angle right" />, icon: true }}
-              pageItem={
-                <Dropdown
-                  text={dict.get.pageNo(activePage)}
-                  style={{
-                    border: 'none',
-                    borderRight: '1px solid lightgray',
-                    borderRadius: 0,
-                  }}
-                  icon={null}
-                  search
-                  selection
-                  compact
-                  placeholder={dict.select}
-                  options={Array.from({ length: totalPages }).map((value, index) => ({
-                    key: index + 1,
-                    value: index + 1,
-                    text: index + 1,
-                  }))}
-                  onChange={
-                    /* istanbul ignore next */
-                    (e, data) => onPageNoChange(data.value)
-                  }
-                />
-              }
-            />
-            <Divider hidden />
-          </>
-        )}
-        <Divider hidden />
-        <QuestionList dispatch={dispatch} remoteData={remoteData} />
-        {remoteData.questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
-          <>
-            <Divider hidden />
-            <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
-          </>
-        )}
-      </div>
-    </>
+    <View
+      dispatch={dispatch}
+      totalPages={totalPages}
+      activePage={activePage}
+      setActivePage={setActivePage}
+      paginationDisabled={paginationDisabled}
+      setPaginationDisabled={setPaginationDisabled}
+      remoteData={remoteData}
+      currentQuestionId={currentQuestionId}
+      onPageNoChange={onPageNoChange}
+      onScrollUpBtnClick={onScrollUpBtnClick}
+      onRemoveUsername={onRemoveUsername}
+      browsePageConfig={browsePageConfig}
+      filterByOtherUser={filterByOtherUser}
+    />
   )
 }
 
@@ -144,5 +110,6 @@ export default connect(
   /* istanbul ignore next */
   (store: TStore) => ({
     remoteData: store.remoteData,
+    currentQuestionId: store.app.currentQuestionId,
   })
 )(BrowseQuestionsPage)

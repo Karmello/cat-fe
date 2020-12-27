@@ -6,6 +6,8 @@ exports[`HomePage component should mount when no user provider 1`] = `
     Object {
       "count": Object {
         "answers": 1,
+        "females": 1,
+        "males": 0,
         "questions": 1,
         "users": 1,
       },
@@ -13,40 +15,51 @@ exports[`HomePage component should mount when no user provider 1`] = `
   }
   user={null}
 >
-  <Header
-    as="h3"
-    content="Welcome to the Ask The World app"
-    icon={
-      <Icon
-        as="i"
-        color="blue"
-        name="handshake outline"
-      />
-    }
+  <Segment
+    tertiary={true}
+    textAlign="center"
   >
-    <h3
-      className="ui header"
+    <div
+      className="ui tertiary center aligned segment"
     >
-      <Icon
-        as="i"
-        color="blue"
-        name="handshake outline"
+      <Header
+        as="h3"
       >
-        <i
-          aria-hidden="true"
-          className="blue handshake outline icon"
-          onClick={[Function]}
-        />
-      </Icon>
-      <HeaderContent>
-        <div
-          className="content"
+        <h3
+          className="ui header"
         >
-          Welcome to the Ask The World app
-        </div>
-      </HeaderContent>
-    </h3>
-  </Header>
+          <div
+            style={
+              Object {
+                "position": "relative",
+                "top": "2px",
+              }
+            }
+          >
+            <Icon
+              as="i"
+              color="blue"
+              name="handshake outline"
+            >
+              <i
+                aria-hidden="true"
+                className="blue handshake outline icon"
+                onClick={[Function]}
+              />
+            </Icon>
+            Welcome to the Ask The World app
+          </div>
+        </h3>
+      </Header>
+    </div>
+  </Segment>
+  <Divider
+    hidden={true}
+  >
+    <div
+      className="ui hidden divider"
+    />
+  </Divider>
   <div
     style={
       Object {
@@ -297,11 +310,12 @@ exports[`HomePage component should mount when no user provider 1`] = `
     />
   </Divider>
   <StatisticGroup
+    color="yellow"
     size="tiny"
-    widths="3"
+    widths="5"
   >
     <div
-      className="ui tiny three statistics"
+      className="ui yellow tiny five statistics"
     >
       <Statistic>
         <div
@@ -318,7 +332,7 @@ exports[`HomePage component should mount when no user provider 1`] = `
             <div
               className="label"
             >
-              User
+              Answer
             </div>
           </StatisticLabel>
         </div>
@@ -358,7 +372,47 @@ exports[`HomePage component should mount when no user provider 1`] = `
             <div
               className="label"
             >
-              Answer
+              User
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              0
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              Males
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              1
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              Female
             </div>
           </StatisticLabel>
         </div>
@@ -374,22 +428,45 @@ exports[`HomePage component should mount when no user provider 1`] = `
     />
   </Divider>
   <Message
-    content="..."
-    header="What's the idea behind creating it ?"
-    icon="info circle"
+    content={
+      <p
+        style={
+          Object {
+            "textAlign": "justify",
+          }
+        }
+      >
+        There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute.
+      </p>
+    }
+    header={
+      <Header
+        as="h4"
+      >
+        <div
+          style={
+            Object {
+              "marginBottom": "15px",
+            }
+          }
+        >
+          What's the idea behind creating the app ?
+        </div>
+      </Header>
+    }
+    icon="idea"
     info={true}
-    size="tiny"
   >
     <div
-      className="ui tiny icon info message"
+      className="ui icon info message"
     >
       <Icon
         as="i"
-        name="info circle"
+        name="idea"
       >
         <i
           aria-hidden="true"
-          className="info circle icon"
+          className="idea icon"
           onClick={[Function]}
         />
       </Icon>
@@ -397,17 +474,31 @@ exports[`HomePage component should mount when no user provider 1`] = `
         <div
           className="content"
         >
-          <MessageHeader
-            content="What's the idea behind creating it ?"
+          <Header
+            as="h4"
           >
-            <div
-              className="header"
+            <h4
+              className="ui header"
             >
-              What's the idea behind creating it ?
-            </div>
-          </MessageHeader>
-          <p>
-            ...
+              <div
+                style={
+                  Object {
+                    "marginBottom": "15px",
+                  }
+                }
+              >
+                What's the idea behind creating the app ?
+              </div>
+            </h4>
+          </Header>
+          <p
+            style={
+              Object {
+                "textAlign": "justify",
+              }
+            }
+          >
+            There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute.
           </p>
         </div>
       </MessageContent>
@@ -422,6 +513,8 @@ exports[`HomePage component should mount when user provider 1`] = `
     Object {
       "count": Object {
         "answers": 150,
+        "females": 15,
+        "males": 15,
         "questions": 90,
         "users": 30,
       },
@@ -430,49 +523,55 @@ exports[`HomePage component should mount when user provider 1`] = `
   user={
     Object {
       "_id": "123412341234123412341234",
+      "active": true,
       "country": "PL",
       "dateOfBirth": "1984-09-24",
       "email": "nogakamil@gmail.com",
       "password": "thisismysuperstrongpassword",
+      "sex": "M",
       "timestamp": 1566462725620,
       "username": "Karmello",
     }
   }
 >
-  <Header
-    as="h3"
-    content="Welcome to the Ask The World app"
-    icon={
-      <Icon
-        as="i"
-        color="blue"
-        name="handshake outline"
-      />
-    }
+  <Segment
+    tertiary={true}
+    textAlign="center"
   >
-    <h3
-      className="ui header"
+    <div
+      className="ui tertiary center aligned segment"
     >
-      <Icon
-        as="i"
-        color="blue"
-        name="handshake outline"
+      <Header
+        as="h3"
       >
-        <i
-          aria-hidden="true"
-          className="blue handshake outline icon"
-          onClick={[Function]}
-        />
-      </Icon>
-      <HeaderContent>
-        <div
-          className="content"
+        <h3
+          className="ui header"
         >
-          Welcome to the Ask The World app
-        </div>
-      </HeaderContent>
-    </h3>
-  </Header>
+          <div
+            style={
+              Object {
+                "position": "relative",
+                "top": "2px",
+              }
+            }
+          >
+            <Icon
+              as="i"
+              color="blue"
+              name="handshake outline"
+            >
+              <i
+                aria-hidden="true"
+                className="blue handshake outline icon"
+                onClick={[Function]}
+              />
+            </Icon>
+            Welcome to the Ask The World app
+          </div>
+        </h3>
+      </Header>
+    </div>
+  </Segment>
   <Divider
     hidden={true}
   >
@@ -678,11 +777,12 @@ exports[`HomePage component should mount when user provider 1`] = `
     />
   </Divider>
   <StatisticGroup
+    color="yellow"
     size="tiny"
-    widths="3"
+    widths="5"
   >
     <div
-      className="ui tiny three statistics"
+      className="ui yellow tiny five statistics"
     >
       <Statistic>
         <div
@@ -692,14 +792,14 @@ exports[`HomePage component should mount when user provider 1`] = `
             <div
               className="value"
             >
-              30
+              150
             </div>
           </StatisticValue>
           <StatisticLabel>
             <div
               className="label"
             >
-              Users
+              Answers
             </div>
           </StatisticLabel>
         </div>
@@ -732,14 +832,54 @@ exports[`HomePage component should mount when user provider 1`] = `
             <div
               className="value"
             >
-              150
+              30
             </div>
           </StatisticValue>
           <StatisticLabel>
             <div
               className="label"
             >
-              Answers
+              Users
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              15
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              Males
+            </div>
+          </StatisticLabel>
+        </div>
+      </Statistic>
+      <Statistic>
+        <div
+          className="ui statistic"
+        >
+          <StatisticValue>
+            <div
+              className="value"
+            >
+              15
+            </div>
+          </StatisticValue>
+          <StatisticLabel>
+            <div
+              className="label"
+            >
+              Females
             </div>
           </StatisticLabel>
         </div>
@@ -755,22 +895,45 @@ exports[`HomePage component should mount when user provider 1`] = `
     />
   </Divider>
   <Message
-    content="..."
-    header="What's the idea behind creating it ?"
-    icon="info circle"
+    content={
+      <p
+        style={
+          Object {
+            "textAlign": "justify",
+          }
+        }
+      >
+        There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute.
+      </p>
+    }
+    header={
+      <Header
+        as="h4"
+      >
+        <div
+          style={
+            Object {
+              "marginBottom": "15px",
+            }
+          }
+        >
+          What's the idea behind creating the app ?
+        </div>
+      </Header>
+    }
+    icon="idea"
     info={true}
-    size="tiny"
   >
     <div
-      className="ui tiny icon info message"
+      className="ui icon info message"
     >
       <Icon
         as="i"
-        name="info circle"
+        name="idea"
       >
         <i
           aria-hidden="true"
-          className="info circle icon"
+          className="idea icon"
           onClick={[Function]}
         />
       </Icon>
@@ -778,17 +941,31 @@ exports[`HomePage component should mount when user provider 1`] = `
         <div
           className="content"
         >
-          <MessageHeader
-            content="What's the idea behind creating it ?"
+          <Header
+            as="h4"
           >
-            <div
-              className="header"
+            <h4
+              className="ui header"
             >
-              What's the idea behind creating it ?
-            </div>
-          </MessageHeader>
-          <p>
-            ...
+              <div
+                style={
+                  Object {
+                    "marginBottom": "15px",
+                  }
+                }
+              >
+                What's the idea behind creating the app ?
+              </div>
+            </h4>
+          </Header>
+          <p
+            style={
+              Object {
+                "textAlign": "justify",
+              }
+            }
+          >
+            There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute.
           </p>
         </div>
       </MessageContent>

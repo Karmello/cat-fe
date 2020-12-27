@@ -34,6 +34,7 @@ describe('QuestionList component', () => {
             },
           } as TRemoteData
         }
+        currentQuestionId={dbQuestionMock._id}
       />
     )
   })
@@ -64,12 +65,14 @@ describe('QuestionList component', () => {
         dispatch={dispatch}
         remoteData={
           {
+            user: dbUserMock,
             questions: {
               count: 1,
               data: [dbQuestionMock],
             },
           } as TRemoteData
         }
+        currentQuestionId={dbQuestionMock._id}
       />
     )
     expect(wrapper).toMatchSnapshot()

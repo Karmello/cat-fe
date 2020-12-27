@@ -5,7 +5,7 @@ import { fade } from '@material-ui/core/styles/colorManipulator'
 
 import { IQuestion } from 'shared/utils/index'
 import { BLACK, DARK_BROWN } from 'utils/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 import { transformData, getColumnsLabels } from './helpers'
 
@@ -26,26 +26,28 @@ const ColumnChart = ({ inputData, totalVotes }: TProps) => {
 
   return (
     <>
-      <Header floated="left" as="h4" content={dict.get.totalVotesText(totalVotes)} />
-      <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }}>
-        <VictoryBar
-          barWidth={23}
-          categories={columnLabels}
-          labelComponent={<VictoryLabel />}
-          style={{
-            data: {
-              fill: getColumnColor,
-              stroke: BLACK,
-              fillOpacity: 1,
-            },
-            labels: {
-              fill: BLACK,
-              fontSize: '10px',
-            },
-          }}
-          data={transformedData}
-        />
-      </VictoryChart>
+      <Header as="h4" content={dict.modals.question.content.totalVotes(totalVotes)} />
+      <div style={{ position: 'relative', top: '-20px' }}>
+        <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }}>
+          <VictoryBar
+            barWidth={23}
+            categories={columnLabels}
+            labelComponent={<VictoryLabel />}
+            style={{
+              data: {
+                fill: getColumnColor,
+                stroke: BLACK,
+                fillOpacity: 1,
+              },
+              labels: {
+                fill: BLACK,
+                fontSize: '10px',
+              },
+            }}
+            data={transformedData}
+          />
+        </VictoryChart>
+      </div>
     </>
   )
 }

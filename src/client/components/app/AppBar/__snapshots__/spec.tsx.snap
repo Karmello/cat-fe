@@ -2,13 +2,16 @@
 
 exports[`AppBar component should match snapshot 1`] = `
 <AppBar
+  currentPageKey="HOME_PAGE"
   user={
     Object {
       "_id": "123412341234123412341234",
+      "active": true,
       "country": "PL",
       "dateOfBirth": "1984-09-24",
       "email": "nogakamil@gmail.com",
       "password": "thisismysuperstrongpassword",
+      "sex": "M",
       "timestamp": 1566462725620,
       "username": "Karmello",
     }
@@ -20,10 +23,12 @@ exports[`AppBar component should match snapshot 1`] = `
     user={
       Object {
         "_id": "123412341234123412341234",
+        "active": true,
         "country": "PL",
         "dateOfBirth": "1984-09-24",
         "email": "nogakamil@gmail.com",
         "password": "thisismysuperstrongpassword",
+        "sex": "M",
         "timestamp": 1566462725620,
         "username": "Karmello",
       }

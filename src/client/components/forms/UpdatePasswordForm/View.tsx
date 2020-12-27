@@ -4,7 +4,7 @@ import { Form, Loader, Button } from 'semantic-ui-react'
 
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils/index'
 import { handleError } from 'client/helpers/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 import {
   checkPresence,
@@ -65,13 +65,13 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
       return (
         <>
           <Loader indeterminate active={isSubmitting}>
-            {dict.submitting}
+            {dict.settingsPage.loader}
           </Loader>
           <Form onSubmit={handleSubmit}>
             <Form.Input
               name="currentPassword"
               type="password"
-              label={dict.currentPassword}
+              label={dict.settingsPage.password.fields.currentPassword}
               placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
               value={values.currentPassword}
               onChange={onCurrentPasswordChange}
@@ -82,7 +82,7 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
             <Form.Input
               name="newPassword"
               type="password"
-              label={dict.newPassword}
+              label={dict.settingsPage.password.fields.newPassword}
               placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
               value={values.newPassword}
               onChange={onNewPasswordChange}
@@ -99,7 +99,7 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
                 !dirty || !isValid || isSubmitting
               }
             >
-              {dict.submit}
+              {dict.settingsPage.buttons.submit}
             </Button>
           </Form>
         </>

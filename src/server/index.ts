@@ -43,7 +43,7 @@ if (NODE_ENV !== 'test') {
     if (err) return console.log(err)
     console.log(
       `Server listening on port ${PORT}`,
-      { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_PATH },
+      { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_URL },
       '\n'
     )
   }

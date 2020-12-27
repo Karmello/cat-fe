@@ -1,17 +1,10 @@
 import { AxiosError } from 'axios'
 
-import { ApiUrlPath } from 'shared/utils/index'
-import { PageKey, REQUEST_DELAY } from 'utils/index'
-import { getStore } from 'client/store'
+import { REQUEST_DELAY, PageKey } from 'utils/index'
 import { httpResponseError, toggleLoading, setCurrentQuestionId } from 'client/store/actions'
-import { getPageByKey } from 'client/helpers'
+import { getStore } from 'client/store'
 import { getHistory } from 'client/render'
-
-type TErrJson = {
-  config: {
-    url: string
-  }
-}
+import { getPageByKey } from 'client/helpers'
 
 export default (err: AxiosError) => {
   //
@@ -20,26 +13,15 @@ export default (err: AxiosError) => {
 
   return new Promise((resolve, reject) => {
     //
-    const errJson = err.toJSON() as TErrJson
-    const url = new URL(errJson.config.url)
-
     setTimeout(() => {
       //
       dispatch(httpResponseError(err))
       dispatch(toggleLoading(false))
       dispatch(setCurrentQuestionId(null))
 
-      if (
-        ![
-          ApiUrlPath.AuthenticateUser,
-          ApiUrlPath.RegisterUser,
-          ApiUrlPath.UpdateUser,
-          ApiUrlPath.UpdatePassword,
-        ].includes(url.pathname as ApiUrlPath)
-      ) {
-        push(getPageByKey(PageKey.ErrorPage).path)
+      if (err.response.status === 401) {
+        push(getPageByKey(PageKey.ErrorPage).path + '?code=401')
       }
-
       reject(err)
       //
     }, REQUEST_DELAY)

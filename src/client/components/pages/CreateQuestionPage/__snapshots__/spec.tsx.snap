@@ -2,17 +2,30 @@
 
 exports[`CreateQuestionPage variant should shallow render 1`] = `
 <Fragment>
-  <Header
-    as="h3"
-    content="Create new question"
-    icon={
-      <Icon
-        as="i"
-        color="blue"
-        name="write"
-      />
-    }
-  />
+  <Segment
+    tertiary={true}
+    textAlign="center"
+  >
+    <Header
+      as="h3"
+    >
+      <div
+        style={
+          Object {
+            "position": "relative",
+            "top": "2px",
+          }
+        }
+      >
+        <Icon
+          as="i"
+          color="blue"
+          name="write"
+        />
+        Create new question
+      </div>
+    </Header>
+  </Segment>
   <Divider
     hidden={true}
   />
@@ -22,10 +35,12 @@ exports[`CreateQuestionPage variant should shallow render 1`] = `
     userData={
       Object {
         "_id": "123412341234123412341234",
+        "active": true,
         "country": "PL",
         "dateOfBirth": "1984-09-24",
         "email": "nogakamil@gmail.com",
         "password": "thisismysuperstrongpassword",
+        "sex": "M",
         "timestamp": 1566462725620,
         "username": "Karmello",
       }

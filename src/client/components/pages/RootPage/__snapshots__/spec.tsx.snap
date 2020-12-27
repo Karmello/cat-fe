@@ -9,10 +9,12 @@ exports[`RootPage component should mount 1`] = `
   userData={
     Object {
       "_id": "123412341234123412341234",
+      "active": true,
       "country": "PL",
       "dateOfBirth": "1984-09-24",
       "email": "nogakamil@gmail.com",
       "password": "thisismysuperstrongpassword",
+      "sex": "M",
       "timestamp": 1566462725620,
       "username": "Karmello",
     }
@@ -29,10 +31,12 @@ exports[`RootPage component should mount 2`] = `
   userData={
     Object {
       "_id": "123412341234123412341234",
+      "active": true,
       "country": "PL",
       "dateOfBirth": "1984-09-24",
       "email": "nogakamil@gmail.com",
       "password": "thisismysuperstrongpassword",
+      "sex": "M",
       "timestamp": 1566462725620,
       "username": "Karmello",
     }
@@ -49,10 +53,12 @@ exports[`RootPage component should mount 3`] = `
   userData={
     Object {
       "_id": "123412341234123412341234",
+      "active": true,
       "country": "PL",
       "dateOfBirth": "1984-09-24",
       "email": "nogakamil@gmail.com",
       "password": "thisismysuperstrongpassword",
+      "sex": "M",
       "timestamp": 1566462725620,
       "username": "Karmello",
     }
@@ -69,10 +75,12 @@ exports[`RootPage component should mount 4`] = `
   userData={
     Object {
       "_id": "123412341234123412341234",
+      "active": true,
       "country": "PL",
       "dateOfBirth": "1984-09-24",
       "email": "nogakamil@gmail.com",
       "password": "thisismysuperstrongpassword",
+      "sex": "M",
       "timestamp": 1566462725620,
       "username": "Karmello",
     }
@@ -85,7 +93,21 @@ exports[`RootPage component should mount 5`] = `
   authToken="1234"
   currentPageKey="ROOT_PAGE"
   initialLoad={true}
-  setInitialLoad={[MockFunction]}
+  setInitialLoad={
+    [MockFunction] {
+      "calls": Array [
+        Array [
+          false,
+        ],
+      ],
+      "results": Array [
+        Object {
+          "type": "return",
+          "value": undefined,
+        },
+      ],
+    }
+  }
   userData={null}
 />
 `;
@@ -95,7 +117,21 @@ exports[`RootPage component should mount 6`] = `
   authToken="1234"
   currentPageKey="ROOT_PAGE"
   initialLoad={true}
-  setInitialLoad={[MockFunction]}
+  setInitialLoad={
+    [MockFunction] {
+      "calls": Array [
+        Array [
+          false,
+        ],
+      ],
+      "results": Array [
+        Object {
+          "type": "return",
+          "value": undefined,
+        },
+      ],
+    }
+  }
   userData={null}
 />
 `;
@@ -105,7 +141,28 @@ exports[`RootPage component should mount 7`] = `
   authToken="1234"
   currentPageKey="ROOT_PAGE"
   initialLoad={true}
-  setInitialLoad={[MockFunction]}
+  setInitialLoad={
+    [MockFunction] {
+      "calls": Array [
+        Array [
+          false,
+        ],
+        Array [
+          false,
+        ],
+      ],
+      "results": Array [
+        Object {
+          "type": "return",
+          "value": undefined,
+        },
+        Object {
+          "type": "return",
+          "value": undefined,
+        },
+      ],
+    }
+  }
   userData={null}
 />
 `;
@@ -119,10 +176,12 @@ exports[`RootPage component should mount 8`] = `
   userData={
     Object {
       "_id": "123412341234123412341234",
+      "active": true,
       "country": "PL",
       "dateOfBirth": "1984-09-24",
       "email": "nogakamil@gmail.com",
       "password": "thisismysuperstrongpassword",
+      "sex": "M",
       "timestamp": 1566462725620,
       "username": "Karmello",
     }
@@ -137,17 +196,26 @@ exports[`RootPage component should shallow render 2`] = `""`;
 exports[`RootPage component should shallow render 3`] = `
 <Fragment>
   <div
-    style={
-      Object {
-        "minHeight": "70em",
-        "paddingBottom": "8em",
-        "paddingTop": "3em",
-      }
-    }
+    className="container"
   >
     <Container
-      text={true}
+      fluid={true}
     >
+      <Component
+        user={
+          Object {
+            "_id": "123412341234123412341234",
+            "active": true,
+            "country": "PL",
+            "dateOfBirth": "1984-09-24",
+            "email": "nogakamil@gmail.com",
+            "password": "thisismysuperstrongpassword",
+            "sex": "M",
+            "timestamp": 1566462725620,
+            "username": "Karmello",
+          }
+        }
+      />
       <Connect(HomePage) />
     </Container>
   </div>

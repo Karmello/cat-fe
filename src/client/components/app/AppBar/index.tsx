@@ -11,7 +11,7 @@ import browseQuestionFormInitialValues from 'client/components/forms/BrowseQuest
 
 import View from './View'
 
-const AppBar = ({ user }) => {
+const AppBar = ({ currentPageKey, user }) => {
   //
   const dispatch = useDispatch()
   const { push } = useHistory()
@@ -31,12 +31,14 @@ const AppBar = ({ user }) => {
     push(getPageByKey(PageKey.HomePage).path)
   }
 
+  if (currentPageKey === PageKey.ErrorPage) return null
   return <View navigateTo={navigateTo} handleLogout={handleLogout} user={user} />
 }
 
 export default connect(
   /* istanbul ignore next */
   (store: TStore) => ({
+    currentPageKey: store.app.currentPageKey,
     user: store.remoteData.user,
   })
 )(AppBar)

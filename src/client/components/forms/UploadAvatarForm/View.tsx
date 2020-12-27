@@ -1,9 +1,9 @@
 import React from 'react'
-import { Button, Grid, Segment, Message, Divider } from 'semantic-ui-react'
+import { Button, Grid, Segment } from 'semantic-ui-react'
 
 import { AVATAR_SIZE } from 'utils/index'
 import { CropperSection, ToolsSection } from './components/index'
-import dict from 'client/components/dictionary'
+import dict from 'dictionary/index'
 
 const IMAGE_INPUT_ID = 'imageInput'
 
@@ -24,31 +24,30 @@ export default ({
       style={{ display: 'none' }}
       onChange={onChoose}
     />
-    <Grid stackable centered>
-      <Grid.Row verticalAlign="top">
-        <Grid.Column width="4">
-          <Message info content={dict.avatarSizeInfo} />
-          <Divider hidden />
-          <ToolsSection cropper={cropper} setCropper={setCropper} isLoading={isLoading} />
-        </Grid.Column>
-        <Grid.Column width="10">
-          <Segment basic loading={isLoading}>
-            <div
-              style={{
-                minHeight: AVATAR_SIZE + 'px',
-                visibility: isLoading ? 'hidden' : 'visible',
-              }}
-            >
-              <CropperSection
-                cropper={cropper}
-                setCropper={setCropper}
-                setCroppedAreaPixels={setCroppedAreaPixels}
-              />
-            </div>
-          </Segment>
-        </Grid.Column>
+    <Grid centered>
+      {/* <Grid.Row verticalAlign="top">
+        <Message info content={dict.settingsPage.avatar.info} />
+      </Grid.Row> */}
+      <Grid.Row>
+        <ToolsSection cropper={cropper} setCropper={setCropper} isLoading={isLoading} />
       </Grid.Row>
-      <Grid.Row verticalAlign="top">
+      <Grid.Row>
+        <Segment basic loading={isLoading}>
+          <div
+            style={{
+              minHeight: AVATAR_SIZE + 'px',
+              visibility: isLoading ? 'hidden' : 'visible',
+            }}
+          >
+            <CropperSection
+              cropper={cropper}
+              setCropper={setCropper}
+              setCroppedAreaPixels={setCroppedAreaPixels}
+            />
+          </div>
+        </Segment>
+      </Grid.Row>
+      <Grid.Row>
         <Grid.Column>
           <Button
             floated="right"
@@ -56,10 +55,10 @@ export default ({
             onClick={onUploadClick}
             disabled={!cropper.image || isLoading}
           >
-            {dict.upload}
+            {dict.settingsPage.buttons.upload}
           </Button>
           <Button floated="right" color="blue" onClick={onBrowseClick} disabled={isLoading} basic>
-            {dict.browse}
+            {dict.settingsPage.buttons.browse}
           </Button>
         </Grid.Column>
       </Grid.Row>

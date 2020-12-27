@@ -23,42 +23,36 @@ const ToolsSection = ({ cropper, setCropper, isLoading }) => {
   const { minZoom, maxZoom } = cropperDefaults
 
   return (
-    <Grid stackable centered>
-      <Grid.Row verticalAlign="top">
-        <Grid.Column>
-          <Header as="h5" content={dict.sliders.zoom} />
-          <Slider
-            value={cropper.zoom}
-            min={minZoom}
-            max={maxZoom}
-            step={0.001}
-            tooltip={false}
-            disabled={isLoading || !cropper.image}
-            onChange={onZoomChange}
-          />
-        </Grid.Column>
-      </Grid.Row>
-      <Grid.Row verticalAlign="top">
-        <Grid.Column>
-          <Header as="h5" content={dict.sliders.rotation} />
-          <Slider
-            value={cropper.rotation}
-            min={0}
-            max={360}
-            step={0.001}
-            tooltip={false}
-            disabled={isLoading || !cropper.image}
-            onChange={onRotationChange}
-          />
-        </Grid.Column>
-      </Grid.Row>
-      <Grid.Row verticalAlign="top">
-        <Grid.Column>
-          <Button floated="right" disabled={isLoading || !cropper.image} onClick={onResetClick}>
-            {dict.buttons.reset}
-          </Button>
-        </Grid.Column>
-      </Grid.Row>
+    <Grid columns={3} stackable centered>
+      <Grid.Column>
+        <Header as="h5" content={dict.sliders.zoom} />
+        <Slider
+          value={cropper.zoom}
+          min={minZoom}
+          max={maxZoom}
+          step={0.001}
+          tooltip={false}
+          disabled={isLoading || !cropper.image}
+          onChange={onZoomChange}
+        />
+      </Grid.Column>
+      <Grid.Column>
+        <Header as="h5" content={dict.sliders.rotation} />
+        <Slider
+          value={cropper.rotation}
+          min={0}
+          max={360}
+          step={0.001}
+          tooltip={false}
+          disabled={isLoading || !cropper.image}
+          onChange={onRotationChange}
+        />
+      </Grid.Column>
+      <Grid.Column>
+        <Button floated="right" disabled={isLoading || !cropper.image} onClick={onResetClick}>
+          {dict.buttons.reset}
+        </Button>
+      </Grid.Column>
     </Grid>
   )
 }

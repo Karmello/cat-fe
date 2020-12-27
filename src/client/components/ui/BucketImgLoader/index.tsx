@@ -7,6 +7,7 @@ import { Imgs } from 'client/helpers/index'
 type TProps = {
   src: string
   size?: 'S' | 'M' | 'L'
+  defaultImg?: string
   onClick?: () => void
 }
 
@@ -23,7 +24,7 @@ const sizes = {
   L: { width: '200px', height: '200px' },
 }
 
-const BucketImgLoader = ({ src, size, onClick }: TProps) => {
+const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
   //
   const [blobUrl, setBlobUrl] = useState(null)
 
@@ -39,17 +40,29 @@ const BucketImgLoader = ({ src, size, onClick }: TProps) => {
     if (src) {
       if (!Imgs.get(src)) {
         setBlobUrl(null)
-        readFromBucket(src).then(res => {
-          const blob = new Blob([Buffer.from(res.data, 'binary')], { type: 'image/png' })
-          const url = URL.createObjectURL(blob)
-          Imgs.set(src, url)
-          loadImg(url)
-        })
+        readFromBucket(src).then(
+          res => {
+            const blob = new Blob([Buffer.from(res.data, 'binary')], { type: 'image/png' })
+            const url = URL.createObjectURL(blob)
+            Imgs.set(src, url)
+            loadImg(url)
+          },
+          err => {
+            fetch(defaultImg).then(res => {
+              res.arrayBuffer().then(buffer => {
+                const blob = new Blob([Buffer.from(buffer)], { type: 'image/png' })
+                const url = URL.createObjectURL(blob)
+                Imgs.set(src, url)
+                loadImg(url)
+              })
+            })
+          }
+        )
       } else {
         setBlobUrl(Imgs.get(src))
       }
     }
-  }, [src])
+  }, [src, defaultImg])
 
   const style = {
     borderRadius: '50%',
