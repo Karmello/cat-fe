@@ -1,4 +1,5 @@
-import { TStore, PageKey } from 'utils/index'
+import { Filter, SortBy } from 'shared/utils/index'
+import { TStore, PageKey, FormName } from 'utils/index'
 
 export default (state: TStore) => {
   //
@@ -37,7 +38,15 @@ export default (state: TStore) => {
         msg: '',
       },
     },
-    form: {},
+    form: {
+      [FormName.BrowseQuestionsForm]: {
+        userFilter: null,
+        filter: Filter.All,
+        sortBy: SortBy.DateCreated,
+        keywords: '',
+        keywordsMode: Filter.All,
+      },
+    },
     remoteData: {
       user: null,
       profileUser: null,

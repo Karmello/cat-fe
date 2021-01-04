@@ -13,6 +13,7 @@ export default ({
   onNavPrevClick,
   onNavNextClick,
   onDropdownDeleteClick,
+  onDropdownReportClick,
   closeAppModal,
   onWatchClick,
   makingRequest,
@@ -80,7 +81,7 @@ export default ({
                     </Dropdown.Item>
                   )}
                   {reportable && (
-                    <Dropdown.Item>
+                    <Dropdown.Item onClick={onDropdownReportClick}>
                       <Icon {...APP_ICONS.ban} />
                       <b style={{ position: 'relative', left: '-5px' }}>
                         {dict.modals.question.header.dropdown.items.report}

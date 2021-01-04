@@ -10,17 +10,35 @@ const QuestionStatusArea = ({ remoteData, currentQuestionId, inputData }) => {
     <span>
       {remoteData.user && remoteData.user._id === inputData.userId && (
         <span style={{ marginRight: '5px' }}>
-          <Icon {...APP_ICONS.created} fitted bordered size="small" />
+          <Icon
+            {...APP_ICONS.created}
+            fitted
+            bordered
+            size="small"
+            style={{ backgroundColor: 'white' }}
+          />
         </span>
       )}
       {didVote(inputData) && (
         <span style={{ marginRight: '5px' }}>
-          <Icon {...APP_ICONS.answered} fitted bordered size="small" />
+          <Icon
+            {...APP_ICONS.answered}
+            fitted
+            bordered
+            size="small"
+            style={{ backgroundColor: 'white' }}
+          />
         </span>
       )}
       {inputData.watched && (
         <span>
-          <Icon {...APP_ICONS.watched} fitted bordered size="small" />
+          <Icon
+            {...APP_ICONS.watched}
+            fitted
+            bordered
+            size="small"
+            style={{ backgroundColor: 'white' }}
+          />
         </span>
       )}
     </span>

@@ -3,24 +3,27 @@ import { Formik } from 'formik'
 import { Header, Modal } from 'semantic-ui-react'
 
 import { Direction } from 'utils/index'
-import { DeleteQuestionModal } from 'client/components/index'
+import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
 
-import ModalHeader from './ModalHeader'
-import ModalContent from './ModalContent'
+import ModalHeader from './ModalHeader/index'
+import ModalContent from './ModalContent/index'
 import initialValues from './initialValues'
 
 const View = props => {
   //
   const {
     inputData,
-    setShowDeleteModal,
     onDelete,
+    onReport,
     makingRequest,
     onSubmit,
     onNavigate,
     currentQuestionId,
     closeAppModal,
     showDeleteModal,
+    setShowDeleteModal,
+    showReportModal,
+    setShowReportModal,
   } = props
 
   const {
@@ -35,11 +38,25 @@ const View = props => {
   /* istanbul ignore next */
   const onDropdownDeleteClick = () => setShowDeleteModal(true)
   /* istanbul ignore next */
-  const onModalCancelClick = () => !makingRequest && setShowDeleteModal(false)
+  const onDropdownReportClick = () => setShowReportModal(true)
   /* istanbul ignore next */
-  const onModalAcceptClick = () => onDelete(_id)
+  const onModalCancelClick = () => {
+    if (!makingRequest) {
+      setShowDeleteModal(false)
+      setShowReportModal(false)
+    }
+  }
   /* istanbul ignore next */
-  const onModalClose = () => !makingRequest && setShowDeleteModal(false)
+  const onDeleteConfirmClick = () => onDelete(_id)
+  /* istanbul ignore next */
+  const onReportConfirmClick = () => onReport(_id)
+  /* istanbul ignore next */
+  const onModalClose = () => {
+    if (!makingRequest) {
+      setShowDeleteModal(false)
+      setShowReportModal(false)
+    }
+  }
 
   return (
     <>
@@ -70,6 +87,7 @@ const View = props => {
                 onNavPrevClick={onNavPrevClick}
                 onNavNextClick={onNavNextClick}
                 onDropdownDeleteClick={onDropdownDeleteClick}
+                onDropdownReportClick={onDropdownReportClick}
                 {...props}
               />
               <ModalContent
@@ -94,8 +112,15 @@ const View = props => {
         showDeleteModal={showDeleteModal}
         makingRequest={makingRequest}
         onModalClose={onModalClose}
-        onModalAcceptClick={onModalAcceptClick}
         onModalCancelClick={onModalCancelClick}
+        onDeleteConfirmClick={onDeleteConfirmClick}
+      />
+      <ReportQuestionModal
+        showReportModal={showReportModal}
+        makingRequest={makingRequest}
+        onModalClose={onModalClose}
+        onModalCancelClick={onModalCancelClick}
+        onReportConfirmClick={onReportConfirmClick}
       />
     </>
   )

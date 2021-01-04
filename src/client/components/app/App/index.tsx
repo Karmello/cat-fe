@@ -2,11 +2,10 @@ import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 
 import { Env, X_AUTH_TOKEN } from 'shared/utils/index'
-import { TApp, TRemoteData, TStore, BROWSE_PAGE_CONFIG } from 'utils/index'
+import { TApp, TRemoteData, TStore, TBrowseQuestionsFormValues, FormName } from 'utils/index'
 import { setCurrentQuestionId, toggleNoAccessModal } from 'client/store/actions'
-import { getLocalItem, setLocalItem } from 'client/helpers/index'
+import { getLocalItem } from 'client/helpers/index'
 import RootPage from 'client/components/pages/RootPage/index'
-import browseQuestionFormInitialValues from 'client/components/forms/BrowseQuestionsForm/initialValues'
 
 import {
   AppSnackBar,
@@ -19,9 +18,10 @@ import {
 type TProps = {
   app?: TApp
   remoteData?: TRemoteData
+  browseQuestionsForm?: TBrowseQuestionsFormValues
 }
 
-const App = ({ app, remoteData }: TProps) => {
+const App = ({ app, remoteData, browseQuestionsForm }: TProps) => {
   //
   const [initialLoad, setInitialLoad] = useState<boolean>(true)
   const dispatch = useDispatch()
@@ -32,11 +32,6 @@ const App = ({ app, remoteData }: TProps) => {
   const authToken = getLocalItem(X_AUTH_TOKEN)
 
   useEffect(() => {
-    const browsePageConfig = getLocalItem(BROWSE_PAGE_CONFIG)
-    if (!browsePageConfig) {
-      setLocalItem(BROWSE_PAGE_CONFIG, JSON.stringify(browseQuestionFormInitialValues))
-    }
-
     const jssStyles = document.querySelector('#jss-server-side')
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
 
@@ -66,6 +61,7 @@ const App = ({ app, remoteData }: TProps) => {
               currentPageKey={app.currentPageKey}
               currentQuestionId={app.currentQuestionId}
               remoteData={remoteData}
+              browseQuestionsForm={browseQuestionsForm}
             />
           </>
         )
@@ -80,5 +76,6 @@ export default connect<any>(
   (store: TStore) => ({
     app: store.app,
     remoteData: store.remoteData,
+    browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
   })
 )(App)

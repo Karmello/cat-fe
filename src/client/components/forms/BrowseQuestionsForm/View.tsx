@@ -1,7 +1,7 @@
 import React from 'react'
 import { Formik } from 'formik'
 import getValues from 'lodash/values'
-import { Button, Form, Loader, Icon, Grid, Divider } from 'semantic-ui-react'
+import { Button, Form, Loader, Icon, Grid, Divider, Header } from 'semantic-ui-react'
 
 import { Filter, SortBy } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
@@ -17,15 +17,10 @@ import {
   getOnSubmitClickHandler,
 } from './handlers'
 
-export default ({
-  onSubmit,
-  remoteData,
-  setActivePage,
-  initialValues,
-  filterByOtherUser,
-  children,
-}) => {
+export default ({ onSubmit, remoteData, setActivePage, browseQuestionsForm, children }) => {
   //
+  const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
+
   const filterConfig = [
     {
       filter: Filter.All,
@@ -61,14 +56,14 @@ export default ({
 
   return (
     <Formik
-      initialValues={initialValues}
+      initialValues={browseQuestionsForm}
       onSubmit={onSubmit}
       validateOnChange={false}
       validateOnBlur={false}
     >
       {({ values, handleSubmit, isSubmitting, setFieldError, setFieldValue }) => {
         //
-        children(isSubmitting)
+        children(isSubmitting, values)
 
         return (
           <>
@@ -110,7 +105,11 @@ export default ({
                     autoComplete="new-password"
                   />
                   <Form.Group inline>
-                    <label>{dict.browseQuestionsPage.fields.mustInclude.label}</label>
+                    <Header
+                      as="label"
+                      disabled={!values.keywords || isSubmitting}
+                      content={dict.browseQuestionsPage.fields.mustInclude.label}
+                    />
                     {[
                       dict.browseQuestionsPage.fields.mustInclude.options.all,
                       dict.browseQuestionsPage.fields.mustInclude.options.any,
@@ -134,7 +133,11 @@ export default ({
                   </Form.Group>
                   <Divider />
                   <Form.Group inline>
-                    <label>{dict.browseQuestionsPage.fields.sort.label}</label>
+                    <Header
+                      as="label"
+                      disabled={isSubmitting}
+                      content={dict.browseQuestionsPage.fields.sort.label}
+                    />
                     {[
                       dict.browseQuestionsPage.fields.sort.dateCreated,
                       dict.browseQuestionsPage.fields.sort.mostPopular,

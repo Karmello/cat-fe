@@ -16,7 +16,7 @@ export default {
       dateCreated: 'Date created',
       mostPopular: 'Most popular',
     },
-    keywords: 'Keywords',
+    keywords: 'Filter by phrase(s)',
     mustInclude: {
       label: 'Must include',
       options: {
@@ -34,7 +34,7 @@ export default {
         [Filter.NotAnswered]: 'you not yet answered',
         [Filter.Watched]: 'you watching',
       }
-      return (count > 1 ? 'items ' : 'item ') + filterMap[filter]
+      return (count === 1 ? 'item ' : 'items ') + filterMap[filter]
     },
     pagination: {
       placeholder: 'Select ...',

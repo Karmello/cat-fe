@@ -6,6 +6,7 @@ enum ActionName {
   ResetQuestionsData = 'RESET_QUESTIONS_DATA',
   SetCurrentQuestionId = 'SET_CURRENT_QUESTION_ID',
   StoreAuthToken = 'STORE_AUTH_TOKEN',
+  StoreFormState = 'STORE_FORM_STATE',
   StoreNewQuestionData = 'STORE_NEW_QUESTION_DATA',
   StoreProfileUser = 'STORE_PROFILE_USER',
   StoreQuestionsData = 'STORE_QUESTIONS_DATA',

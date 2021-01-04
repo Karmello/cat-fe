@@ -12,6 +12,7 @@ type TProps = {
 }
 
 type TStyle = {
+  margin: string
   borderRadius: string
   width: string
   height: string
@@ -65,6 +66,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
   }, [src, defaultImg])
 
   const style = {
+    margin: '0 auto',
     borderRadius: '50%',
     ...sizes[size],
   } as TStyle

@@ -58,6 +58,9 @@
     },
     {
       "path": "src\\dictionary"
+    },
+    {
+      "path": "src\\client\\components\\modals"
     }
   ],
   "settings": {

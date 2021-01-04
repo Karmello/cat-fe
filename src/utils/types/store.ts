@@ -1,16 +1,5 @@
-import {
-  TAuthenticationFormValues,
-  TBrowseQuestionsFormValues,
-  TSaveUserFormValues,
-  TCreateQuestionFormValues,
-  TAnswerQuestionFormValues,
-  TUpdatePasswordFormValues,
-  FormName,
-  AppSnackBarType,
-  PageKey,
-} from 'utils/index'
-
 import { IQuestion, IUser, IStats } from 'shared/utils/index'
+import { TBrowseQuestionsFormValues, FormName, AppSnackBarType, PageKey } from 'utils/index'
 
 export type TAction = {
   type: string
@@ -40,24 +29,7 @@ export type TRemoteData = {
 }
 
 export type TForm = {
-  [FormName.AuthenticationForm]?: {
-    values: TAuthenticationFormValues
-  }
-  [FormName.BrowseQuestionsForm]?: {
-    values: TBrowseQuestionsFormValues
-  }
-  [FormName.AnswerQuestionForm]?: {
-    values: TAnswerQuestionFormValues
-  }
-  [FormName.CreateQuestionForm]?: {
-    values: TCreateQuestionFormValues
-  }
-  [FormName.SaveUserForm]?: {
-    values: TSaveUserFormValues
-  }
-  [FormName.UpdatePasswordForm]?: {
-    values: TUpdatePasswordFormValues
-  }
+  [FormName.BrowseQuestionsForm]?: TBrowseQuestionsFormValues
 }
 
 export type T_Env = {

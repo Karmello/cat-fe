@@ -7,8 +7,8 @@ export default ({
   showDeleteModal,
   makingRequest,
   onModalClose,
-  onModalAcceptClick,
   onModalCancelClick,
+  onDeleteConfirmClick,
 }) => (
   <Modal size="tiny" open={showDeleteModal} onClose={onModalClose}>
     <Header
@@ -37,7 +37,7 @@ export default ({
         <Button
           disabled={makingRequest}
           content={dict.modals.buttons.delete}
-          onClick={onModalAcceptClick}
+          onClick={onDeleteConfirmClick}
           color="red"
         />
       </Button.Group>

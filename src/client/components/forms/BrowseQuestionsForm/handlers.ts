@@ -4,7 +4,6 @@ import { checkMaxLength } from 'client/validation/index'
 export const onFilterChangeHandler = (setFieldValue, setActivePage, value) => {
   setFieldValue('filter', value)
   setActivePage(1)
-  document.getElementById('hiddenSearchQuestionsButton').click()
 }
 
 export const getOnSortByChangeHandler = (setFieldValue, setActivePage) => (e, { value }) => {

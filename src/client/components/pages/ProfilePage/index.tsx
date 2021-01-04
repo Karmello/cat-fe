@@ -4,15 +4,15 @@ import { useHistory, useLocation } from 'react-router-dom'
 import qs from 'qs'
 import { act } from 'react-dom/test-utils'
 
-import { IUser, COUNTRIES } from 'shared/utils/index'
-import { REQUEST_DELAY, COUNTRY_FLAG_SIZE, TStore, PageKey } from 'utils/index'
+import { Filter, IUser, COUNTRIES } from 'shared/utils/index'
+import { REQUEST_DELAY, COUNTRY_FLAG_SIZE, TStore, PageKey, FormName } from 'utils/index'
 import { readUser } from 'client/http/index'
-import { toggleLoading } from 'client/store/actions'
+import { toggleLoading, storeFormState } from 'client/store/actions/index'
 import { getPageByKey } from 'client/helpers/index'
 
 import View from './View'
 
-const ProfilePage = ({ authUser }) => {
+const ProfilePage = ({ authUser, browseQuestionsForm }) => {
   //
   const dispatch = useDispatch()
   const history = useHistory()
@@ -57,7 +57,18 @@ const ProfilePage = ({ authUser }) => {
   }
 
   const onUserQuestionsClick = () => {
-    history.push(getPageByKey(PageKey.BrowseQuestionsPage).path + '?_id=' + visibleUser._id)
+    dispatch(
+      storeFormState(FormName.BrowseQuestionsForm, {
+        ...browseQuestionsForm,
+        userFilter: {
+          _id: visibleUser._id,
+          username: visibleUser.username,
+        },
+        filter: Filter.Created,
+      })
+    )
+    history.push(getPageByKey(PageKey.BrowseQuestionsPage).path)
+    setTimeout(() => document.getElementById('hiddenSearchQuestionsButton').click())
   }
 
   return (
@@ -74,4 +85,5 @@ const ProfilePage = ({ authUser }) => {
 
 export default connect((store: TStore) => ({
   authUser: store.remoteData.user,
+  browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
 }))(ProfilePage)

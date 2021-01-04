@@ -2,8 +2,9 @@ import React from 'react'
 import { Segment, Header, Divider } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { ColumnChart } from 'client/components/index'
 import { getTotalVotes } from 'client/helpers'
+
+import ColumnChart from './ColumnChart'
 
 type TProps = {
   inputData: IQuestion

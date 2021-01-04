@@ -3,9 +3,8 @@ import { useDispatch } from 'react-redux'
 import { act } from 'react-dom/test-utils'
 
 import { IQuestion, Filter } from 'shared/utils/index'
-import { TAnswerQuestionFormValues, Direction, PageKey, BROWSE_PAGE_CONFIG } from 'utils/index'
+import { TAnswerQuestionFormValues, Direction, PageKey } from 'utils/index'
 import { storeNewQuestionData } from 'client/store/actions/index'
-import { getLocalItem } from 'client/helpers/index'
 
 import {
   answerQuestionRequest,
@@ -27,6 +26,7 @@ const QuestionModal = props => {
 
   const [currentData, setCurrentData] = useState<{ question: IQuestion; no: number }>(null)
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
+  const [showReportModal, setShowReportModal] = useState<boolean>(false)
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
   const [refreshListAfterClose, setRefreshListAfterClose] = useState<boolean>(false)
 
@@ -40,16 +40,14 @@ const QuestionModal = props => {
   }
 
   const onSubmit = (values: TAnswerQuestionFormValues) => {
-    const { remoteData, currentPageKey } = props
+    const { remoteData, currentPageKey, browseQuestionsForm } = props
     if (!remoteData.user || !remoteData.user.active) return dispatch(toggleNoAccessModal(true))
     if (!values.answer && !values.answers.some(item => item.selected)) return
     return answerQuestionRequest(currentData.question, values).then(res => {
       dispatch(storeUpdatedQuestion(res.data))
-      const browsePageConfig = JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG))
       if (
         currentPageKey === PageKey.BrowseQuestionsPage &&
-        browsePageConfig &&
-        browsePageConfig.filter === Filter.NotAnswered
+        browseQuestionsForm.filter === Filter.NotAnswered
       ) {
         setRefreshListAfterClose(true)
       }
@@ -69,6 +67,8 @@ const QuestionModal = props => {
     })
   }
 
+  const onReport = () => {}
+
   const onNavigate = (direction: Direction) => {
     const { remoteData, currentQuestionId } = props
     const currentIndex = remoteData.questions.data.findIndex(q => q._id === currentQuestionId)
@@ -84,11 +84,12 @@ const QuestionModal = props => {
   }
 
   const onWatchClick = () => {
+    const { currentPageKey, browseQuestionsForm } = props
     setMakingRequest(true)
     watchQuestionRequest(currentData.question._id).then(() => {
       if (
-        props.currentPageKey === PageKey.BrowseQuestionsPage &&
-        JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG)).filter === Filter.Watched
+        currentPageKey === PageKey.BrowseQuestionsPage &&
+        browseQuestionsForm.filter === Filter.Watched
       ) {
         setRefreshListAfterClose(true)
       }
@@ -118,10 +119,13 @@ const QuestionModal = props => {
       inputData={currentData.question}
       onSubmit={onSubmit}
       onDelete={onDelete}
+      onReport={onReport}
       closeAppModal={onClose}
       makingRequest={makingRequest}
       showDeleteModal={showDeleteModal}
       setShowDeleteModal={setShowDeleteModal}
+      showReportModal={showReportModal}
+      setShowReportModal={setShowReportModal}
       onNavigate={onNavigate}
       onWatchClick={onWatchClick}
       {...props}

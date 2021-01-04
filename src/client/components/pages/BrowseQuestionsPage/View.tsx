@@ -21,6 +21,7 @@ import dict from 'dictionary/index'
 import QuestionList from './QuestionList'
 
 export default ({
+  children,
   dispatch,
   totalPages,
   activePage,
@@ -32,8 +33,7 @@ export default ({
   onPageNoChange,
   onScrollUpBtnClick,
   onRemoveUsername,
-  browsePageConfig,
-  filterByOtherUser,
+  browseQuestionsForm,
 }) => (
   <>
     <Segment tertiary>
@@ -44,7 +44,7 @@ export default ({
           <span
             style={{
               float: 'right',
-              visibility: filterByOtherUser ? 'visible' : 'hidden',
+              visibility: browseQuestionsForm.userFilter ? 'visible' : 'hidden',
               marginLeft: '15px',
               position: 'relative',
               top: '-4px',
@@ -63,12 +63,12 @@ export default ({
       remoteData={remoteData}
       activePage={activePage}
       setActivePage={setActivePage}
-      initialValues={browsePageConfig}
-      filterByOtherUser={filterByOtherUser}
+      browseQuestionsForm={browseQuestionsForm}
     >
-      {isSubmitting => {
+      {(isSubmitting, values) => {
         /* istanbul ignore next */
         if (isSubmitting !== paginationDisabled) setPaginationDisabled(isSubmitting)
+        children(values)
       }}
     </BrowseQuestionsForm>
     <div id="questionListSection">
@@ -81,8 +81,8 @@ export default ({
             /* istanbul ignore next */
             dict.browseQuestionsPage.list.itemsFoundText(
               remoteData.questions.count,
-              filterByOtherUser ? get(remoteData, 'profileUser.username') : null,
-              browsePageConfig.filter
+              get(browseQuestionsForm, 'userFilter.username', null),
+              browseQuestionsForm.filter
             )
           }
           value={formatNumber(remoteData.questions.count)}
@@ -130,7 +130,6 @@ export default ({
               />
             }
           />
-          <Divider hidden />
         </div>
       )}
       <Divider hidden />
