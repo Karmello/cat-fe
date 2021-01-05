@@ -134,9 +134,11 @@ exports[`CreateQuestionForm should mount 1`] = `
               <div
                 className="ui stackable mobile vertically reversed two column grid"
               >
-                <GridColumn>
+                <GridColumn
+                  width={10}
+                >
                   <div
-                    className="column"
+                    className="ten wide column"
                   >
                     <Segment>
                       <div
@@ -315,381 +317,12 @@ exports[`CreateQuestionForm should mount 1`] = `
                     </Segment>
                   </div>
                 </GridColumn>
-                <GridColumn>
+                <GridColumn
+                  width={6}
+                >
                   <div
-                    className="column"
+                    className="six wide column"
                   >
-                    <Grid
-                      centered={true}
-                      columns={2}
-                    >
-                      <div
-                        className="ui centered two column grid"
-                      >
-                        <GridColumn>
-                          <div
-                            className="column"
-                          >
-                            <FormField
-                              checked={false}
-                              control={[Function]}
-                              label="Multiple choice mode"
-                              name="options.multipleChoice"
-                              onChange={[Function]}
-                              toggle={true}
-                            >
-                              <div
-                                className="field"
-                              >
-                                <Checkbox
-                                  aria-describedby={null}
-                                  checked={false}
-                                  label="Multiple choice mode"
-                                  name="options.multipleChoice"
-                                  onChange={[Function]}
-                                  toggle={true}
-                                  type="checkbox"
-                                >
-                                  <div
-                                    className="ui toggle checkbox"
-                                    onChange={[Function]}
-                                    onClick={[Function]}
-                                    onMouseDown={[Function]}
-                                    onMouseUp={[Function]}
-                                  >
-                                    <Ref
-                                      innerRef={
-                                        Object {
-                                          "current": <input
-                                            class="hidden"
-                                            name="options.multipleChoice"
-                                            readonly=""
-                                            tabindex="0"
-                                            type="checkbox"
-                                            value=""
-                                          />,
-                                        }
-                                      }
-                                    >
-                                      <RefFindNode
-                                        innerRef={
-                                          Object {
-                                            "current": <input
-                                              class="hidden"
-                                              name="options.multipleChoice"
-                                              readonly=""
-                                              tabindex="0"
-                                              type="checkbox"
-                                              value=""
-                                            />,
-                                          }
-                                        }
-                                      >
-                                        <input
-                                          aria-describedby={null}
-                                          checked={false}
-                                          className="hidden"
-                                          name="options.multipleChoice"
-                                          readOnly={true}
-                                          tabIndex={0}
-                                          type="checkbox"
-                                        />
-                                      </RefFindNode>
-                                    </Ref>
-                                    <Ref
-                                      innerRef={
-                                        Object {
-                                          "current": <label>
-                                            Multiple choice mode
-                                          </label>,
-                                        }
-                                      }
-                                    >
-                                      <RefFindNode
-                                        innerRef={
-                                          Object {
-                                            "current": <label>
-                                              Multiple choice mode
-                                            </label>,
-                                          }
-                                        }
-                                      >
-                                        <label>
-                                          Multiple choice mode
-                                        </label>
-                                      </RefFindNode>
-                                    </Ref>
-                                  </div>
-                                </Checkbox>
-                              </div>
-                            </FormField>
-                          </div>
-                        </GridColumn>
-                        <GridColumn>
-                          <div
-                            className="column"
-                          >
-                            <FormDropdown
-                              as={[Function]}
-                              control={[Function]}
-                              disabled={true}
-                              label="Max selectable answers"
-                              name="options.maxSelectable"
-                              onChange={[Function]}
-                              options={
-                                Array [
-                                  Object {
-                                    "label": 2,
-                                    "value": 2,
-                                  },
-                                ]
-                              }
-                              text="1"
-                              value={1}
-                            >
-                              <FormField
-                                control={[Function]}
-                                disabled={true}
-                                label="Max selectable answers"
-                                name="options.maxSelectable"
-                                onChange={[Function]}
-                                options={
-                                  Array [
-                                    Object {
-                                      "label": 2,
-                                      "value": 2,
-                                    },
-                                  ]
-                                }
-                                text="1"
-                                value={1}
-                              >
-                                <div
-                                  className="disabled field"
-                                >
-                                  <label>
-                                    Max selectable answers
-                                  </label>
-                                  <Dropdown
-                                    additionLabel="Add "
-                                    additionPosition="top"
-                                    aria-describedby={null}
-                                    closeOnBlur={true}
-                                    closeOnEscape={true}
-                                    deburr={false}
-                                    disabled={true}
-                                    icon="dropdown"
-                                    minCharacters={1}
-                                    name="options.maxSelectable"
-                                    noResultsMessage="No results found."
-                                    onChange={[Function]}
-                                    openOnFocus={true}
-                                    options={
-                                      Array [
-                                        Object {
-                                          "label": 2,
-                                          "value": 2,
-                                        },
-                                      ]
-                                    }
-                                    renderLabel={[Function]}
-                                    searchInput="text"
-                                    selectOnBlur={true}
-                                    selectOnNavigation={true}
-                                    text="1"
-                                    value={1}
-                                    wrapSelection={true}
-                                  >
-                                    <Ref
-                                      innerRef={
-                                        Object {
-                                          "current": <div
-                                            aria-disabled="true"
-                                            aria-expanded="false"
-                                            class="ui disabled dropdown"
-                                            name="options.maxSelectable"
-                                            role="listbox"
-                                            tabindex="-1"
-                                          >
-                                            <div
-                                              aria-atomic="true"
-                                              aria-live="polite"
-                                              class="divider text"
-                                              role="alert"
-                                            >
-                                              1
-                                            </div>
-                                            <i
-                                              aria-hidden="true"
-                                              class="dropdown icon"
-                                            />
-                                            <div
-                                              class="menu transition"
-                                            >
-                                              <div
-                                                aria-checked="false"
-                                                aria-selected="true"
-                                                class="selected item"
-                                                role="option"
-                                                style="pointer-events: all;"
-                                              >
-                                                <div
-                                                  class="ui label"
-                                                >
-                                                  2
-                                                </div>
-                                              </div>
-                                            </div>
-                                          </div>,
-                                        }
-                                      }
-                                    >
-                                      <RefFindNode
-                                        innerRef={
-                                          Object {
-                                            "current": <div
-                                              aria-disabled="true"
-                                              aria-expanded="false"
-                                              class="ui disabled dropdown"
-                                              name="options.maxSelectable"
-                                              role="listbox"
-                                              tabindex="-1"
-                                            >
-                                              <div
-                                                aria-atomic="true"
-                                                aria-live="polite"
-                                                class="divider text"
-                                                role="alert"
-                                              >
-                                                1
-                                              </div>
-                                              <i
-                                                aria-hidden="true"
-                                                class="dropdown icon"
-                                              />
-                                              <div
-                                                class="menu transition"
-                                              >
-                                                <div
-                                                  aria-checked="false"
-                                                  aria-selected="true"
-                                                  class="selected item"
-                                                  role="option"
-                                                  style="pointer-events: all;"
-                                                >
-                                                  <div
-                                                    class="ui label"
-                                                  >
-                                                    2
-                                                  </div>
-                                                </div>
-                                              </div>
-                                            </div>,
-                                          }
-                                        }
-                                      >
-                                        <div
-                                          aria-describedby={null}
-                                          aria-disabled={true}
-                                          aria-expanded={false}
-                                          className="ui disabled dropdown"
-                                          name="options.maxSelectable"
-                                          onBlur={[Function]}
-                                          onChange={[Function]}
-                                          onClick={[Function]}
-                                          onFocus={[Function]}
-                                          onKeyDown={[Function]}
-                                          onMouseDown={[Function]}
-                                          role="listbox"
-                                          tabIndex={-1}
-                                        >
-                                          <DropdownText
-                                            className="text"
-                                            content="1"
-                                            key="1"
-                                          >
-                                            <div
-                                              aria-atomic={true}
-                                              aria-live="polite"
-                                              className="divider text"
-                                              role="alert"
-                                            >
-                                              1
-                                            </div>
-                                          </DropdownText>
-                                          <Icon
-                                            as="i"
-                                            className=""
-                                            name="dropdown"
-                                            onClick={[Function]}
-                                          >
-                                            <i
-                                              aria-hidden="true"
-                                              className="dropdown icon"
-                                              onClick={[Function]}
-                                            />
-                                          </Icon>
-                                          <DropdownMenu>
-                                            <div
-                                              className="menu transition"
-                                            >
-                                              <DropdownItem
-                                                active={false}
-                                                key="2"
-                                                label={2}
-                                                onClick={[Function]}
-                                                selected={true}
-                                                style={
-                                                  Object {
-                                                    "pointerEvents": "all",
-                                                  }
-                                                }
-                                                value={2}
-                                              >
-                                                <div
-                                                  aria-checked={false}
-                                                  aria-selected={true}
-                                                  className="selected item"
-                                                  onClick={[Function]}
-                                                  role="option"
-                                                  style={
-                                                    Object {
-                                                      "pointerEvents": "all",
-                                                    }
-                                                  }
-                                                >
-                                                  <Label
-                                                    content={2}
-                                                  >
-                                                    <div
-                                                      className="ui label"
-                                                      onClick={[Function]}
-                                                    >
-                                                      2
-                                                    </div>
-                                                  </Label>
-                                                </div>
-                                              </DropdownItem>
-                                            </div>
-                                          </DropdownMenu>
-                                        </div>
-                                      </RefFindNode>
-                                    </Ref>
-                                  </Dropdown>
-                                </div>
-                              </FormField>
-                            </FormDropdown>
-                          </div>
-                        </GridColumn>
-                      </div>
-                    </Grid>
-                    <Divider
-                      hidden={true}
-                    >
-                      <div
-                        className="ui hidden divider"
-                      />
-                    </Divider>
                     <Message
                       content="You can add up to 8 answers."
                       info={true}
@@ -708,6 +341,406 @@ exports[`CreateQuestionForm should mount 1`] = `
                         </MessageContent>
                       </div>
                     </Message>
+                    <div
+                      style={
+                        Object {
+                          "display": "flex",
+                          "flexFlow": "row wrap",
+                        }
+                      }
+                    >
+                      <div
+                        style={
+                          Object {
+                            "alignItems": "center",
+                            "display": "flex",
+                            "flex": 1,
+                            "height": "40px",
+                            "justifyContent": "center",
+                          }
+                        }
+                      >
+                        <FormField
+                          checked={false}
+                          control={[Function]}
+                          label="Multiple choice mode"
+                          name="options.multipleChoice"
+                          onChange={[Function]}
+                          style={
+                            Object {
+                              "whiteSpace": "nowrap",
+                            }
+                          }
+                          toggle={true}
+                        >
+                          <div
+                            className="field"
+                          >
+                            <Checkbox
+                              aria-describedby={null}
+                              checked={false}
+                              label="Multiple choice mode"
+                              name="options.multipleChoice"
+                              onChange={[Function]}
+                              style={
+                                Object {
+                                  "whiteSpace": "nowrap",
+                                }
+                              }
+                              toggle={true}
+                              type="checkbox"
+                            >
+                              <div
+                                className="ui toggle checkbox"
+                                onChange={[Function]}
+                                onClick={[Function]}
+                                onMouseDown={[Function]}
+                                onMouseUp={[Function]}
+                                style={
+                                  Object {
+                                    "whiteSpace": "nowrap",
+                                  }
+                                }
+                              >
+                                <Ref
+                                  innerRef={
+                                    Object {
+                                      "current": <input
+                                        class="hidden"
+                                        name="options.multipleChoice"
+                                        readonly=""
+                                        tabindex="0"
+                                        type="checkbox"
+                                        value=""
+                                      />,
+                                    }
+                                  }
+                                >
+                                  <RefFindNode
+                                    innerRef={
+                                      Object {
+                                        "current": <input
+                                          class="hidden"
+                                          name="options.multipleChoice"
+                                          readonly=""
+                                          tabindex="0"
+                                          type="checkbox"
+                                          value=""
+                                        />,
+                                      }
+                                    }
+                                  >
+                                    <input
+                                      aria-describedby={null}
+                                      checked={false}
+                                      className="hidden"
+                                      name="options.multipleChoice"
+                                      readOnly={true}
+                                      tabIndex={0}
+                                      type="checkbox"
+                                    />
+                                  </RefFindNode>
+                                </Ref>
+                                <Ref
+                                  innerRef={
+                                    Object {
+                                      "current": <label>
+                                        Multiple choice mode
+                                      </label>,
+                                    }
+                                  }
+                                >
+                                  <RefFindNode
+                                    innerRef={
+                                      Object {
+                                        "current": <label>
+                                          Multiple choice mode
+                                        </label>,
+                                      }
+                                    }
+                                  >
+                                    <label>
+                                      Multiple choice mode
+                                    </label>
+                                  </RefFindNode>
+                                </Ref>
+                              </div>
+                            </Checkbox>
+                          </div>
+                        </FormField>
+                      </div>
+                      <div
+                        style={
+                          Object {
+                            "alignItems": "center",
+                            "display": "flex",
+                            "flex": 1,
+                            "height": "40px",
+                            "justifyContent": "center",
+                          }
+                        }
+                      >
+                        <FormDropdown
+                          as={[Function]}
+                          control={[Function]}
+                          disabled={true}
+                          inline={true}
+                          label="Max selectable answers"
+                          name="options.maxSelectable"
+                          onChange={[Function]}
+                          options={
+                            Array [
+                              Object {
+                                "label": 2,
+                                "value": 2,
+                              },
+                            ]
+                          }
+                          text="1"
+                          value={1}
+                        >
+                          <FormField
+                            control={[Function]}
+                            disabled={true}
+                            inline={true}
+                            label="Max selectable answers"
+                            name="options.maxSelectable"
+                            onChange={[Function]}
+                            options={
+                              Array [
+                                Object {
+                                  "label": 2,
+                                  "value": 2,
+                                },
+                              ]
+                            }
+                            text="1"
+                            value={1}
+                          >
+                            <div
+                              className="disabled inline field"
+                            >
+                              <label>
+                                Max selectable answers
+                              </label>
+                              <Dropdown
+                                additionLabel="Add "
+                                additionPosition="top"
+                                aria-describedby={null}
+                                closeOnBlur={true}
+                                closeOnEscape={true}
+                                deburr={false}
+                                disabled={true}
+                                icon="dropdown"
+                                minCharacters={1}
+                                name="options.maxSelectable"
+                                noResultsMessage="No results found."
+                                onChange={[Function]}
+                                openOnFocus={true}
+                                options={
+                                  Array [
+                                    Object {
+                                      "label": 2,
+                                      "value": 2,
+                                    },
+                                  ]
+                                }
+                                renderLabel={[Function]}
+                                searchInput="text"
+                                selectOnBlur={true}
+                                selectOnNavigation={true}
+                                text="1"
+                                value={1}
+                                wrapSelection={true}
+                              >
+                                <Ref
+                                  innerRef={
+                                    Object {
+                                      "current": <div
+                                        aria-disabled="true"
+                                        aria-expanded="false"
+                                        class="ui disabled dropdown"
+                                        name="options.maxSelectable"
+                                        role="listbox"
+                                        tabindex="-1"
+                                      >
+                                        <div
+                                          aria-atomic="true"
+                                          aria-live="polite"
+                                          class="divider text"
+                                          role="alert"
+                                        >
+                                          1
+                                        </div>
+                                        <i
+                                          aria-hidden="true"
+                                          class="dropdown icon"
+                                        />
+                                        <div
+                                          class="menu transition"
+                                        >
+                                          <div
+                                            aria-checked="false"
+                                            aria-selected="true"
+                                            class="selected item"
+                                            role="option"
+                                            style="pointer-events: all;"
+                                          >
+                                            <div
+                                              class="ui label"
+                                            >
+                                              2
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>,
+                                    }
+                                  }
+                                >
+                                  <RefFindNode
+                                    innerRef={
+                                      Object {
+                                        "current": <div
+                                          aria-disabled="true"
+                                          aria-expanded="false"
+                                          class="ui disabled dropdown"
+                                          name="options.maxSelectable"
+                                          role="listbox"
+                                          tabindex="-1"
+                                        >
+                                          <div
+                                            aria-atomic="true"
+                                            aria-live="polite"
+                                            class="divider text"
+                                            role="alert"
+                                          >
+                                            1
+                                          </div>
+                                          <i
+                                            aria-hidden="true"
+                                            class="dropdown icon"
+                                          />
+                                          <div
+                                            class="menu transition"
+                                          >
+                                            <div
+                                              aria-checked="false"
+                                              aria-selected="true"
+                                              class="selected item"
+                                              role="option"
+                                              style="pointer-events: all;"
+                                            >
+                                              <div
+                                                class="ui label"
+                                              >
+                                                2
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>,
+                                      }
+                                    }
+                                  >
+                                    <div
+                                      aria-describedby={null}
+                                      aria-disabled={true}
+                                      aria-expanded={false}
+                                      className="ui disabled dropdown"
+                                      name="options.maxSelectable"
+                                      onBlur={[Function]}
+                                      onChange={[Function]}
+                                      onClick={[Function]}
+                                      onFocus={[Function]}
+                                      onKeyDown={[Function]}
+                                      onMouseDown={[Function]}
+                                      role="listbox"
+                                      tabIndex={-1}
+                                    >
+                                      <DropdownText
+                                        className="text"
+                                        content="1"
+                                        key="1"
+                                      >
+                                        <div
+                                          aria-atomic={true}
+                                          aria-live="polite"
+                                          className="divider text"
+                                          role="alert"
+                                        >
+                                          1
+                                        </div>
+                                      </DropdownText>
+                                      <Icon
+                                        as="i"
+                                        className=""
+                                        name="dropdown"
+                                        onClick={[Function]}
+                                      >
+                                        <i
+                                          aria-hidden="true"
+                                          className="dropdown icon"
+                                          onClick={[Function]}
+                                        />
+                                      </Icon>
+                                      <DropdownMenu>
+                                        <div
+                                          className="menu transition"
+                                        >
+                                          <DropdownItem
+                                            active={false}
+                                            key="2"
+                                            label={2}
+                                            onClick={[Function]}
+                                            selected={true}
+                                            style={
+                                              Object {
+                                                "pointerEvents": "all",
+                                              }
+                                            }
+                                            value={2}
+                                          >
+                                            <div
+                                              aria-checked={false}
+                                              aria-selected={true}
+                                              className="selected item"
+                                              onClick={[Function]}
+                                              role="option"
+                                              style={
+                                                Object {
+                                                  "pointerEvents": "all",
+                                                }
+                                              }
+                                            >
+                                              <Label
+                                                content={2}
+                                              >
+                                                <div
+                                                  className="ui label"
+                                                  onClick={[Function]}
+                                                >
+                                                  2
+                                                </div>
+                                              </Label>
+                                            </div>
+                                          </DropdownItem>
+                                        </div>
+                                      </DropdownMenu>
+                                    </div>
+                                  </RefFindNode>
+                                </Ref>
+                              </Dropdown>
+                            </div>
+                          </FormField>
+                        </FormDropdown>
+                      </div>
+                    </div>
+                    <Divider
+                      hidden={true}
+                    >
+                      <div
+                        className="ui hidden divider"
+                      />
+                    </Divider>
                     <ButtonGroup
                       fluid={true}
                     >

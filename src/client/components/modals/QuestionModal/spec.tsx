@@ -41,6 +41,7 @@ describe('QuestionModal component', () => {
   it('should shallow render', () => {
     const wrapper = shallow(
       <QuestionModal
+        browseQuestionsForm={{}}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={null}
         remoteData={remoteData}
@@ -52,6 +53,7 @@ describe('QuestionModal component', () => {
   it('should shallow render', () => {
     const wrapper = shallow(
       <QuestionModal
+        browseQuestionsForm={{}}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={dbQuestionMock._id}
         remoteData={remoteData}
@@ -63,6 +65,7 @@ describe('QuestionModal component', () => {
   it('should shallow render', () => {
     const wrapper = shallow(
       <QuestionModal
+        browseQuestionsForm={{}}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={dbQuestionMock._id}
         remoteData={{
@@ -80,6 +83,7 @@ describe('QuestionModal component', () => {
   it('should shallow render', () => {
     const wrapper = shallow(
       <QuestionModal
+        browseQuestionsForm={{}}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId="000000000000000000000000"
         remoteData={{
@@ -97,6 +101,7 @@ describe('QuestionModal component', () => {
   it('should shallow render', () => {
     const wrapper = shallow(
       <QuestionModal
+        browseQuestionsForm={{}}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId="000000000000000000000000"
         remoteData={{
@@ -118,6 +123,7 @@ describe('QuestionModal component', () => {
   it('should render', () => {
     const wrapper = mount(
       <QuestionModal
+        browseQuestionsForm={{}}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={dbQuestionMock._id}
         remoteData={remoteData}
@@ -129,6 +135,7 @@ describe('QuestionModal component', () => {
   it('should render', () => {
     const wrapper = mount(
       <QuestionModal
+        browseQuestionsForm={{}}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={dbQuestionMock._id}
         remoteData={{
@@ -148,6 +155,7 @@ describe('QuestionModal component', () => {
   it('should render', () => {
     const wrapper = mount(
       <QuestionModal
+        browseQuestionsForm={{}}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={dbQuestionMock._id}
         remoteData={{
@@ -167,6 +175,7 @@ describe('QuestionModal component', () => {
   it('should render', () => {
     const wrapper = mount(
       <QuestionModal
+        browseQuestionsForm={{}}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={dbQuestionMock._id}
         remoteData={{
@@ -193,6 +202,7 @@ describe('QuestionModal methods', () => {
     it('should run', () => {
       const wrapper = mount(
         <QuestionModal
+          browseQuestionsForm={{}}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={remoteData}
@@ -210,6 +220,7 @@ describe('QuestionModal methods', () => {
     it('should run', () => {
       const wrapper = mount(
         <QuestionModal
+          browseQuestionsForm={{}}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={{
@@ -230,6 +241,7 @@ describe('QuestionModal methods', () => {
     it('should run', done => {
       const wrapper = mount(
         <QuestionModal
+          browseQuestionsForm={{}}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={{
@@ -259,6 +271,7 @@ describe('QuestionModal methods', () => {
     it('should run', () => {
       const wrapper = mount(
         <QuestionModal
+          browseQuestionsForm={{}}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={remoteData}
@@ -280,6 +293,7 @@ describe('QuestionModal methods', () => {
     it('should run', done => {
       const wrapper = mount(
         <QuestionModal
+          browseQuestionsForm={{}}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={remoteData}
@@ -303,6 +317,7 @@ describe('QuestionModal methods', () => {
       document.getElementById = () => button
       const wrapper = mount(
         <QuestionModal
+          browseQuestionsForm={{}}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={remoteData}
@@ -327,6 +342,7 @@ describe('QuestionModal methods', () => {
     it('should run', () => {
       const wrapper = mount(
         <QuestionModal
+          browseQuestionsForm={{}}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={remoteData}
@@ -345,6 +361,7 @@ describe('QuestionModal methods', () => {
     it('should run', () => {
       const wrapper = mount(
         <QuestionModal
+          browseQuestionsForm={{}}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={{
@@ -369,6 +386,7 @@ describe('QuestionModal methods', () => {
     it('should run', () => {
       const wrapper = mount(
         <QuestionModal
+          browseQuestionsForm={{}}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={remoteData}
@@ -387,6 +405,7 @@ describe('QuestionModal methods', () => {
     it('should run', () => {
       const wrapper = mount(
         <QuestionModal
+          browseQuestionsForm={{}}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={{

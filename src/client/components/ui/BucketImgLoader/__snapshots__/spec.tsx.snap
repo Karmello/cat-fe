@@ -10,6 +10,7 @@ exports[`BucketImgLoader component should run fetch image scenario 1`] = `
       Object {
         "borderRadius": "50%",
         "cursor": "pointer",
+        "margin": "0 auto",
       }
     }
   >
@@ -19,6 +20,7 @@ exports[`BucketImgLoader component should run fetch image scenario 1`] = `
         Object {
           "borderRadius": "50%",
           "cursor": "pointer",
+          "margin": "0 auto",
         }
       }
     >
@@ -42,6 +44,7 @@ exports[`BucketImgLoader component should run no fetch image scenario 1`] = `
       Object {
         "borderRadius": "50%",
         "cursor": "pointer",
+        "margin": "0 auto",
       }
     }
   >
@@ -70,6 +73,7 @@ exports[`BucketImgLoader component should run no src scenario 1`] = `
     style={
       Object {
         "borderRadius": "50%",
+        "margin": "0 auto",
       }
     }
   >
@@ -78,6 +82,7 @@ exports[`BucketImgLoader component should run no src scenario 1`] = `
       style={
         Object {
           "borderRadius": "50%",
+          "margin": "0 auto",
         }
       }
     >

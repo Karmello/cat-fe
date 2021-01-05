@@ -26,6 +26,15 @@ exports[`App component should mount 1`] = `
           },
         }
       }
+      browseQuestionsForm={
+        Object {
+          "filter": "ALL",
+          "keywords": "",
+          "keywordsMode": "ALL",
+          "sortBy": "timestamp",
+          "userFilter": null,
+        }
+      }
       dispatch={[Function]}
       remoteData={
         Object {
@@ -76,6 +85,15 @@ exports[`App component should mount 2`] = `
             "msg": "",
             "type": null,
           },
+        }
+      }
+      browseQuestionsForm={
+        Object {
+          "filter": "ALL",
+          "keywords": "",
+          "keywordsMode": "ALL",
+          "sortBy": "timestamp",
+          "userFilter": null,
         }
       }
       dispatch={[Function]}

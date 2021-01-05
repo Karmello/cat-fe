@@ -2,11 +2,10 @@ import React from 'react'
 import { mount } from 'enzyme'
 
 import { X_AUTH_TOKEN } from 'shared/utils/index'
-import { PageKey, BROWSE_PAGE_CONFIG } from 'utils/index'
+import { PageKey } from 'utils/index'
 import { dbUserMock } from 'mocks/index'
 import pageConfig from 'client/components/pages/index'
 import { getLocalItem } from 'client/helpers/index'
-import browseQuestionFormInitialValues from 'client/components/forms/BrowseQuestionsForm/initialValues'
 
 import AppBar from './index'
 import View from './View'
@@ -60,8 +59,5 @@ describe('AppBar component', () => {
     expect(dispatch).toHaveBeenCalledTimes(3)
     expect(push).toHaveBeenCalledWith(pageConfig[PageKey.HomePage].path)
     expect(getLocalItem(X_AUTH_TOKEN)).toBeNull()
-    expect(getLocalItem(BROWSE_PAGE_CONFIG)).toEqual(
-      JSON.stringify(browseQuestionFormInitialValues)
-    )
   })
 })

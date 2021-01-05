@@ -24021,6 +24021,7 @@ exports[`AuthPage component should match snapshot 1`] = `
                             </FormField>
                           </FormDropdown>
                           <FormField
+                            disabled={false}
                             label="Sex"
                             style={
                               Object {

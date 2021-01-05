@@ -15,6 +15,7 @@ exports[`ProfilePage component should match snapshot 1`] = `
       "username": "Karmello",
     }
   }
+  browseQuestionsForm={Object {}}
 >
   <View
     authUser={
@@ -112,6 +113,7 @@ exports[`ProfilePage component should match snapshot 1`] = `
                         Object {
                           "borderRadius": "50%",
                           "height": "200px",
+                          "margin": "0 auto",
                           "width": "200px",
                         }
                       }
@@ -122,6 +124,7 @@ exports[`ProfilePage component should match snapshot 1`] = `
                           Object {
                             "borderRadius": "50%",
                             "height": "200px",
+                            "margin": "0 auto",
                             "width": "200px",
                           }
                         }
@@ -192,6 +195,7 @@ exports[`ProfilePage component should match snapshot 2`] = `
       "username": "Karmello",
     }
   }
+  browseQuestionsForm={Object {}}
 >
   <View
     authUser={
@@ -289,6 +293,7 @@ exports[`ProfilePage component should match snapshot 2`] = `
                         Object {
                           "borderRadius": "50%",
                           "height": "200px",
+                          "margin": "0 auto",
                           "width": "200px",
                         }
                       }
@@ -299,6 +304,7 @@ exports[`ProfilePage component should match snapshot 2`] = `
                           Object {
                             "borderRadius": "50%",
                             "height": "200px",
+                            "margin": "0 auto",
                             "width": "200px",
                           }
                         }

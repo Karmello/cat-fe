@@ -2,8 +2,6 @@ import React from 'react'
 import { mount } from 'enzyme'
 
 import { Filter, SortBy } from 'shared/utils/index'
-import { BROWSE_PAGE_CONFIG } from 'utils/index'
-import { getLocalItem } from 'client/helpers/index'
 
 import BrowseQuestionsForm from './index'
 import View from './View'
@@ -27,11 +25,11 @@ describe('BrowseQuestionsForm component', () => {
     })) as any
     wrapper = mount(
       <BrowseQuestionsForm
+        dispatch={dispatch}
         remoteData={{}}
         activePage={1}
         setActivePage={jest.fn()}
-        initialValues
-        filterByOtherUser={false}
+        browseQuestionsForm={{}}
         children={() => null}
       />
     )
@@ -52,8 +50,7 @@ describe('BrowseQuestionsForm component', () => {
       keywordsMode: Filter.Any,
     }
     onSubmit(values).then(() => {
-      expect(getLocalItem(BROWSE_PAGE_CONFIG)).toEqual(JSON.stringify({ ...values, activePage: 1 }))
-      expect(dispatch).toHaveBeenCalledTimes(0)
+      expect(dispatch).toHaveBeenCalledTimes(1)
       expect(document.getElementById).toHaveBeenCalledWith('questionListSection')
       expect(scrollIntoView).toHaveBeenCalledTimes(1)
       done()

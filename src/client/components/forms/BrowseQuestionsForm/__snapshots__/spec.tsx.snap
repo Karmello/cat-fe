@@ -3,20 +3,19 @@
 exports[`BrowseQuestionsForm component should match snapshot 1`] = `
 <BrowseQuestionsForm
   activePage={1}
-  filterByOtherUser={false}
-  initialValues={true}
+  browseQuestionsForm={Object {}}
+  dispatch={[MockFunction]}
   remoteData={Object {}}
   setActivePage={[MockFunction]}
 >
   <Component
-    filterByOtherUser={false}
-    initialValues={true}
+    browseQuestionsForm={Object {}}
     onSubmit={[Function]}
     remoteData={Object {}}
     setActivePage={[MockFunction]}
   >
     <Formik
-      initialValues={true}
+      initialValues={Object {}}
       onSubmit={[Function]}
       validateOnBlur={false}
       validateOnChange={false}
@@ -449,7 +448,7 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                     autoComplete="new-password"
                     control={[Function]}
                     disabled={false}
-                    label="Keywords"
+                    label="Filter by phrase(s)"
                     name="keywords"
                     onChange={[Function]}
                   >
@@ -457,7 +456,7 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                       autoComplete="new-password"
                       control={[Function]}
                       disabled={false}
-                      label="Keywords"
+                      label="Filter by phrase(s)"
                       name="keywords"
                       onChange={[Function]}
                     >
@@ -465,7 +464,7 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                         className="field"
                       >
                         <label>
-                          Keywords
+                          Filter by phrase(s)
                         </label>
                         <Input
                           aria-describedby={null}
@@ -497,9 +496,17 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                     <div
                       className="inline fields"
                     >
-                      <label>
-                        Must include
-                      </label>
+                      <Header
+                        as="label"
+                        content="Must include"
+                        disabled={true}
+                      >
+                        <label
+                          className="ui disabled header"
+                        >
+                          Must include
+                        </label>
+                      </Header>
                       <FormRadio
                         as={[Function]}
                         checked={false}
@@ -759,9 +766,17 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                     <div
                       className="inline fields"
                     >
-                      <label>
-                        Sort by
-                      </label>
+                      <Header
+                        as="label"
+                        content="Sort by"
+                        disabled={false}
+                      >
+                        <label
+                          className="ui header"
+                        >
+                          Sort by
+                        </label>
+                      </Header>
                       <FormRadio
                         as={[Function]}
                         checked={false}

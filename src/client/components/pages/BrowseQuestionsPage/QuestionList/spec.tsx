@@ -54,7 +54,7 @@ describe('QuestionList component', () => {
   })
 
   it('should run item onClick method', () => {
-    const onItemClick = basicWrapper.find('div#itemContent').at(0).prop('onClick')
+    const onItemClick = basicWrapper.find('div#itemClickableContent').at(0).prop('onClick')
     onItemClick()
     expect(dispatch).toHaveBeenCalledTimes(1)
   })

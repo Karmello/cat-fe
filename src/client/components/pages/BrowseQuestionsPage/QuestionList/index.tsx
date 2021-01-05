@@ -41,7 +41,11 @@ const QuestionList = ({ dispatch, remoteData, currentQuestionId }: TProps) => {
                     }
                   />
                 </div>
-                <div style={{ flex: 1, cursor: 'pointer' }} onClick={getOnItemClick(item._id)}>
+                <div
+                  id="itemClickableContent"
+                  style={{ flex: 1, cursor: 'pointer' }}
+                  onClick={getOnItemClick(item._id)}
+                >
                   <Header as="h4" dividing style={{ fontStyle: 'italic' }} content={item.text} />
                   <Header as="h5" style={{ margin: 0 }}>
                     <Header.Subheader>
