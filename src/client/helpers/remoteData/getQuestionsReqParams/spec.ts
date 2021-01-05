@@ -1,4 +1,4 @@
-import { READ_QUESTIONS_MAX, Filter, SortBy } from 'shared/utils/index'
+import { Filter, SortBy } from 'shared/utils/index'
 import { TRemoteData } from 'utils/index'
 
 import getQuestionsReqParams from './index'
@@ -8,6 +8,7 @@ describe('getQuestionsReqParams helper', () => {
     expect(
       getQuestionsReqParams(
         {
+          userFilter: null,
           filter: Filter.Created,
           sortBy: SortBy.DateCreated,
           keywords: '',
