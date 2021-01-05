@@ -51,6 +51,9 @@ const View = ({
       <Segment padded>
         <Grid columns={2} stackable centered>
           <Grid.Column width={8}>
+            <UserAvatar customUserId={visibleUser && visibleUser._id} size="L" />
+          </Grid.Column>
+          <Grid.Column width={8}>
             {visibleUser ? (
               <>
                 <Segment>
@@ -77,7 +80,7 @@ const View = ({
                   />
                 </Segment>
                 {visibleUser._id !== authUser._id && (
-                  <Button color="blue" onClick={onUserQuestionsClick}>
+                  <Button color="blue" floated="right" onClick={onUserQuestionsClick}>
                     {dict.profilePage.buttons.usersQuestionsLabel(visibleUser.username)}
                   </Button>
                 )}
@@ -87,9 +90,6 @@ const View = ({
                 <Placeholder.Image square />
               </Placeholder>
             )}
-          </Grid.Column>
-          <Grid.Column width={8}>
-            <UserAvatar customUserId={visibleUser && visibleUser._id} size="L" />
           </Grid.Column>
         </Grid>
       </Segment>

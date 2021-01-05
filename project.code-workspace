@@ -53,14 +53,16 @@
       "path": "src\\client\\components"
     },
     {
-      "name": "pages",
-      "path": "src\\client\\components\\pages"
-    },
-    {
+      "name": "dictionary",
       "path": "src\\dictionary"
     },
     {
+      "name": "modals",
       "path": "src\\client\\components\\modals"
+    },
+    {
+      "name": "pages",
+      "path": "src\\client\\components\\pages"
     }
   ],
   "settings": {

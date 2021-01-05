@@ -61,9 +61,9 @@ export default ({ onSubmit, remoteData, setActivePage, browseQuestionsForm, chil
       validateOnChange={false}
       validateOnBlur={false}
     >
-      {({ values, handleSubmit, isSubmitting, setFieldError, setFieldValue }) => {
+      {({ values, handleSubmit, isSubmitting, setFieldError, setFieldValue, setValues }) => {
         //
-        children(isSubmitting, values)
+        children(isSubmitting, setValues)
 
         return (
           <>

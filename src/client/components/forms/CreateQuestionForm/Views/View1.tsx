@@ -25,10 +25,18 @@ export default ({
   //
   const { multipleChoice, maxSelectable } = values.options
 
+  const optionCellStyle = {
+    display: 'flex',
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '40px',
+  }
+
   return (
     <>
       <Grid columns={2} stackable reversed="mobile vertically">
-        <Grid.Column>
+        <Grid.Column width={10}>
           <Segment>
             <Form.TextArea
               name="text"
@@ -56,9 +64,10 @@ export default ({
             })}
           </Segment>
         </Grid.Column>
-        <Grid.Column>
-          <Grid centered columns={2}>
-            <Grid.Column>
+        <Grid.Column width={6}>
+          <Message info content={dict.createQuestionPage.info} />
+          <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
+            <div style={optionCellStyle}>
               <Form.Field
                 control={Checkbox}
                 name="options.multipleChoice"
@@ -66,9 +75,10 @@ export default ({
                 checked={multipleChoice}
                 onChange={onMultipleChoiceModeChange}
                 toggle
+                style={{ whiteSpace: 'nowrap' }}
               />
-            </Grid.Column>
-            <Grid.Column>
+            </div>
+            <div style={optionCellStyle}>
               <Form.Dropdown
                 name="options.maxSelectable"
                 label={dict.createQuestionPage.fields.maxSelectableAnswers}
@@ -83,11 +93,11 @@ export default ({
                   /* istanbul ignore next */
                   !multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS
                 }
+                inline
               />
-            </Grid.Column>
-          </Grid>
+            </div>
+          </div>
           <Divider hidden />
-          <Message info content={dict.createQuestionPage.info} />
           <Button.Group fluid>
             <Button
               content={

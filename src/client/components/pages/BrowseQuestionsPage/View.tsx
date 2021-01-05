@@ -60,15 +60,16 @@ export default ({
     </Segment>
     <Divider hidden />
     <BrowseQuestionsForm
+      dispatch={dispatch}
       remoteData={remoteData}
       activePage={activePage}
       setActivePage={setActivePage}
       browseQuestionsForm={browseQuestionsForm}
     >
-      {(isSubmitting, values) => {
+      {(isSubmitting, setValues) => {
         /* istanbul ignore next */
         if (isSubmitting !== paginationDisabled) setPaginationDisabled(isSubmitting)
-        children(values)
+        children(setValues)
       }}
     </BrowseQuestionsForm>
     <div id="questionListSection">

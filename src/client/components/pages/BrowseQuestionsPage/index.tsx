@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { connect } from 'react-redux'
 import { Dispatch } from 'redux'
 
-import { READ_QUESTIONS_MAX } from 'shared/utils/index'
+import { READ_QUESTIONS_MAX, Filter } from 'shared/utils/index'
 import { FormName, TStore, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
 import { storeFormState } from 'client/store/actions/index'
 
 import View from './View'
 
-let formValues
+let setFormValues
 
 type TProps = {
   dispatch: Dispatch
@@ -42,13 +42,12 @@ const BrowseQuestionsPage = ({
 
   /* istanbul ignore next */
   const onRemoveUsername = () => {
-    formValues.userFilter = null
+    const formState = { ...browseQuestionsForm, filter: Filter.All, userFilter: null }
+    setActivePage(1)
+    setFormValues(formState)
+    dispatch(storeFormState(FormName.BrowseQuestionsForm, formState))
     document.getElementById('hiddenSearchQuestionsButton').click()
   }
-
-  useEffect(() => {
-    return () => dispatch(storeFormState(FormName.BrowseQuestionsForm, formValues))
-  }, [dispatch])
 
   return (
     <View
@@ -65,9 +64,7 @@ const BrowseQuestionsPage = ({
       onRemoveUsername={onRemoveUsername}
       browseQuestionsForm={browseQuestionsForm}
     >
-      {values => {
-        formValues = values
-      }}
+      {setValues => (setFormValues = setValues)}
     </View>
   )
 }
