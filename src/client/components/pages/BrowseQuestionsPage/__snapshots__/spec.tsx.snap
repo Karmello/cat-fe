@@ -1750,276 +1750,114 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
       <div
         style={
           Object {
-            "height": "50px",
+            "display": "flex",
+            "flexFlow": "row wrap",
           }
         }
       >
-        <Statistic
-          horizontal={true}
-          label="items in total"
-          size="tiny"
-          value="50"
+        <div
+          style={
+            Object {
+              "flex": 1,
+              "height": "50px",
+            }
+          }
         >
-          <div
-            className="ui tiny horizontal statistic"
-          >
-            <StatisticValue
-              content="50"
-            >
-              <div
-                className="value"
-              >
-                50
-              </div>
-            </StatisticValue>
-            <StatisticLabel
-              content="items in total"
-            >
-              <div
-                className="label"
-              >
-                items in total
-              </div>
-            </StatisticLabel>
-          </div>
-        </Statistic>
-      </div>
-      <div
-        style={
-          Object {
-            "textAlign": "center",
-          }
-        }
-      >
-        <Pagination
-          activePage={1}
-          aria-label="Pagination Navigation"
-          boundaryRange={0}
-          disabled={false}
-          ellipsisItem={null}
-          firstItem={
-            Object {
-              "content": <Icon
-                as="i"
-                name="angle double left"
-              />,
-              "icon": true,
-            }
-          }
-          lastItem={
-            Object {
-              "content": <Icon
-                as="i"
-                name="angle double right"
-              />,
-              "icon": true,
-            }
-          }
-          nextItem={
-            Object {
-              "content": <Icon
-                as="i"
-                name="angle right"
-              />,
-              "icon": true,
-            }
-          }
-          onPageChange={[Function]}
-          pageItem={
-            <Dropdown
-              additionLabel="Add "
-              additionPosition="top"
-              closeOnBlur={true}
-              closeOnEscape={true}
-              compact={true}
-              deburr={false}
-              icon={null}
-              minCharacters={1}
-              noResultsMessage="No results found."
-              onChange={[Function]}
-              openOnFocus={true}
-              options={
-                Array [
-                  Object {
-                    "key": 1,
-                    "text": 1,
-                    "value": 1,
-                  },
-                  Object {
-                    "key": 2,
-                    "text": 2,
-                    "value": 2,
-                  },
-                ]
+          <Statistic
+            horizontal={true}
+            label="items in total"
+            size="tiny"
+            style={
+              Object {
+                "whiteSpace": "nowrap",
               }
-              placeholder="Select ..."
-              renderLabel={[Function]}
-              search={true}
-              searchInput="text"
-              selectOnBlur={true}
-              selectOnNavigation={true}
-              selection={true}
-              style={
-                Object {
-                  "border": "none",
-                  "borderRadius": 0,
-                  "borderRight": "1px solid lightgray",
-                }
-              }
-              text="Page #1"
-              wrapSelection={true}
-            />
-          }
-          prevItem={
-            Object {
-              "content": <Icon
-                as="i"
-                name="angle left"
-              />,
-              "icon": true,
             }
-          }
-          siblingRange={0}
-          totalPages={2}
-        >
-          <Menu
-            aria-label="Pagination Navigation"
-            pagination={true}
-            role="navigation"
+            value="50"
           >
             <div
-              aria-label="Pagination Navigation"
-              className="ui pagination menu"
-              role="navigation"
+              className="ui tiny horizontal statistic"
+              style={
+                Object {
+                  "whiteSpace": "nowrap",
+                }
+              }
             >
-              <PaginationItem
-                active={false}
-                content={
-                  <Icon
-                    as="i"
-                    name="angle double left"
-                  />
-                }
-                disabled={false}
-                icon={true}
-                key="firstItem-1"
-                onClick={[Function]}
-                type="firstItem"
-                value={1}
+              <StatisticValue
+                content="50"
               >
-                <MenuItem
-                  active={false}
-                  aria-current={false}
-                  aria-disabled={false}
-                  content={
-                    <Icon
-                      as="i"
-                      name="angle double left"
-                    />
-                  }
-                  disabled={false}
-                  icon={true}
-                  onClick={[Function]}
-                  onKeyDown={[Function]}
-                  tabIndex={0}
-                  type="firstItem"
-                  value={1}
+                <div
+                  className="value"
                 >
-                  <a
-                    aria-current={false}
-                    aria-disabled={false}
-                    className="icon item"
-                    onClick={[Function]}
-                    onKeyDown={[Function]}
-                    tabIndex={0}
-                    type="firstItem"
-                    value={1}
-                  >
-                    <Icon
-                      as="i"
-                      name="angle double left"
-                    >
-                      <i
-                        aria-hidden="true"
-                        className="angle double left icon"
-                        onClick={[Function]}
-                      />
-                    </Icon>
-                  </a>
-                </MenuItem>
-              </PaginationItem>
-              <PaginationItem
-                active={false}
-                content={
-                  <Icon
-                    as="i"
-                    name="angle left"
-                  />
-                }
-                disabled={false}
-                icon={true}
-                key="prevItem-1"
-                onClick={[Function]}
-                type="prevItem"
-                value={1}
+                  50
+                </div>
+              </StatisticValue>
+              <StatisticLabel
+                content="items in total"
               >
-                <MenuItem
-                  active={false}
-                  aria-current={false}
-                  aria-disabled={false}
-                  content={
-                    <Icon
-                      as="i"
-                      name="angle left"
-                    />
-                  }
-                  disabled={false}
-                  icon={true}
-                  onClick={[Function]}
-                  onKeyDown={[Function]}
-                  tabIndex={0}
-                  type="prevItem"
-                  value={1}
+                <div
+                  className="label"
                 >
-                  <a
-                    aria-current={false}
-                    aria-disabled={false}
-                    className="icon item"
-                    onClick={[Function]}
-                    onKeyDown={[Function]}
-                    tabIndex={0}
-                    type="prevItem"
-                    value={1}
-                  >
-                    <Icon
-                      as="i"
-                      name="angle left"
-                    >
-                      <i
-                        aria-hidden="true"
-                        className="angle left icon"
-                        onClick={[Function]}
-                      />
-                    </Icon>
-                  </a>
-                </MenuItem>
-              </PaginationItem>
+                  items in total
+                </div>
+              </StatisticLabel>
+            </div>
+          </Statistic>
+        </div>
+        <div
+          style={
+            Object {
+              "flex": 1,
+              "paddingLeft": "25px",
+              "textAlign": "right",
+            }
+          }
+        >
+          <Pagination
+            activePage={1}
+            aria-label="Pagination Navigation"
+            boundaryRange={0}
+            disabled={false}
+            ellipsisItem={null}
+            firstItem={
+              Object {
+                "content": <Icon
+                  as="i"
+                  name="angle double left"
+                />,
+                "icon": true,
+              }
+            }
+            lastItem={
+              Object {
+                "content": <Icon
+                  as="i"
+                  name="angle double right"
+                />,
+                "icon": true,
+              }
+            }
+            nextItem={
+              Object {
+                "content": <Icon
+                  as="i"
+                  name="angle right"
+                />,
+                "icon": true,
+              }
+            }
+            onPageChange={[Function]}
+            pageItem={
               <Dropdown
-                active={true}
                 additionLabel="Add "
                 additionPosition="top"
                 closeOnBlur={true}
                 closeOnEscape={true}
                 compact={true}
-                content={1}
                 deburr={false}
-                disabled={false}
                 icon={null}
-                key="pageItem-1"
                 minCharacters={1}
                 noResultsMessage="No results found."
                 onChange={[Function]}
-                onClick={[Function]}
                 openOnFocus={true}
                 options={
                   Array [
@@ -2047,77 +1885,199 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                     "border": "none",
                     "borderRadius": 0,
                     "borderRight": "1px solid lightgray",
+                    "whiteSpace": "nowrap",
                   }
                 }
                 text="Page #1"
-                type="pageItem"
-                value={1}
                 wrapSelection={true}
+              />
+            }
+            prevItem={
+              Object {
+                "content": <Icon
+                  as="i"
+                  name="angle left"
+                />,
+                "icon": true,
+              }
+            }
+            siblingRange={0}
+            totalPages={2}
+          >
+            <Menu
+              aria-label="Pagination Navigation"
+              pagination={true}
+              role="navigation"
+            >
+              <div
+                aria-label="Pagination Navigation"
+                className="ui pagination menu"
+                role="navigation"
               >
-                <Ref
-                  innerRef={
-                    Object {
-                      "current": <div
-                        aria-disabled="false"
-                        aria-expanded="false"
-                        class="ui compact search selection dropdown"
-                        content="1"
-                        role="combobox"
-                        style="border-right: 1px solid lightgray; border-radius: 0;"
-                        type="pageItem"
+                <PaginationItem
+                  active={false}
+                  content={
+                    <Icon
+                      as="i"
+                      name="angle double left"
+                    />
+                  }
+                  disabled={false}
+                  icon={true}
+                  key="firstItem-1"
+                  onClick={[Function]}
+                  type="firstItem"
+                  value={1}
+                >
+                  <MenuItem
+                    active={false}
+                    aria-current={false}
+                    aria-disabled={false}
+                    content={
+                      <Icon
+                        as="i"
+                        name="angle double left"
+                      />
+                    }
+                    disabled={false}
+                    icon={true}
+                    onClick={[Function]}
+                    onKeyDown={[Function]}
+                    tabIndex={0}
+                    type="firstItem"
+                    value={1}
+                  >
+                    <a
+                      aria-current={false}
+                      aria-disabled={false}
+                      className="icon item"
+                      onClick={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                      type="firstItem"
+                      value={1}
+                    >
+                      <Icon
+                        as="i"
+                        name="angle double left"
                       >
-                        <input
-                          aria-autocomplete="list"
-                          autocomplete="off"
-                          class="search"
-                          tabindex="0"
-                          type="text"
-                          value=""
+                        <i
+                          aria-hidden="true"
+                          className="angle double left icon"
+                          onClick={[Function]}
                         />
-                        <div
-                          aria-atomic="true"
-                          aria-live="polite"
-                          class="divider text"
-                          role="alert"
-                        >
-                          Page #1
-                        </div>
-                        <div
-                          class="menu transition"
-                          role="listbox"
-                        >
-                          <div
-                            aria-checked="true"
-                            aria-selected="true"
-                            class="active selected item"
-                            role="option"
-                            style="pointer-events: all;"
-                          >
-                            <span
-                              class="text"
-                            >
-                              1
-                            </span>
-                          </div>
-                          <div
-                            aria-checked="false"
-                            aria-selected="false"
-                            class="item"
-                            role="option"
-                            style="pointer-events: all;"
-                          >
-                            <span
-                              class="text"
-                            >
-                              2
-                            </span>
-                          </div>
-                        </div>
-                      </div>,
+                      </Icon>
+                    </a>
+                  </MenuItem>
+                </PaginationItem>
+                <PaginationItem
+                  active={false}
+                  content={
+                    <Icon
+                      as="i"
+                      name="angle left"
+                    />
+                  }
+                  disabled={false}
+                  icon={true}
+                  key="prevItem-1"
+                  onClick={[Function]}
+                  type="prevItem"
+                  value={1}
+                >
+                  <MenuItem
+                    active={false}
+                    aria-current={false}
+                    aria-disabled={false}
+                    content={
+                      <Icon
+                        as="i"
+                        name="angle left"
+                      />
+                    }
+                    disabled={false}
+                    icon={true}
+                    onClick={[Function]}
+                    onKeyDown={[Function]}
+                    tabIndex={0}
+                    type="prevItem"
+                    value={1}
+                  >
+                    <a
+                      aria-current={false}
+                      aria-disabled={false}
+                      className="icon item"
+                      onClick={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                      type="prevItem"
+                      value={1}
+                    >
+                      <Icon
+                        as="i"
+                        name="angle left"
+                      >
+                        <i
+                          aria-hidden="true"
+                          className="angle left icon"
+                          onClick={[Function]}
+                        />
+                      </Icon>
+                    </a>
+                  </MenuItem>
+                </PaginationItem>
+                <Dropdown
+                  active={true}
+                  additionLabel="Add "
+                  additionPosition="top"
+                  closeOnBlur={true}
+                  closeOnEscape={true}
+                  compact={true}
+                  content={1}
+                  deburr={false}
+                  disabled={false}
+                  icon={null}
+                  key="pageItem-1"
+                  minCharacters={1}
+                  noResultsMessage="No results found."
+                  onChange={[Function]}
+                  onClick={[Function]}
+                  openOnFocus={true}
+                  options={
+                    Array [
+                      Object {
+                        "key": 1,
+                        "text": 1,
+                        "value": 1,
+                      },
+                      Object {
+                        "key": 2,
+                        "text": 2,
+                        "value": 2,
+                      },
+                    ]
+                  }
+                  placeholder="Select ..."
+                  renderLabel={[Function]}
+                  search={true}
+                  searchInput="text"
+                  selectOnBlur={true}
+                  selectOnNavigation={true}
+                  selection={true}
+                  style={
+                    Object {
+                      "border": "none",
+                      "borderRadius": 0,
+                      "borderRight": "1px solid lightgray",
+                      "whiteSpace": "nowrap",
                     }
                   }
+                  text="Page #1"
+                  type="pageItem"
+                  value={1}
+                  wrapSelection={true}
                 >
-                  <RefFindNode
+                  <Ref
                     innerRef={
                       Object {
                         "current": <div
@@ -2126,7 +2086,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                           class="ui compact search selection dropdown"
                           content="1"
                           role="combobox"
-                          style="border-right: 1px solid lightgray; border-radius: 0;"
+                          style="border-right: 1px solid lightgray; border-radius: 0; white-space: nowrap;"
                           type="pageItem"
                         >
                           <input
@@ -2180,43 +2140,93 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                       }
                     }
                   >
-                    <div
-                      active={true}
-                      aria-disabled={false}
-                      aria-expanded={false}
-                      className="ui compact search selection dropdown"
-                      content={1}
-                      onBlur={[Function]}
-                      onChange={[Function]}
-                      onClick={[Function]}
-                      onFocus={[Function]}
-                      onKeyDown={[Function]}
-                      onMouseDown={[Function]}
-                      role="combobox"
-                      style={
+                    <RefFindNode
+                      innerRef={
                         Object {
-                          "border": "none",
-                          "borderRadius": 0,
-                          "borderRight": "1px solid lightgray",
-                        }
-                      }
-                      type="pageItem"
-                    >
-                      <Ref
-                        innerRef={
-                          Object {
-                            "current": <input
+                          "current": <div
+                            aria-disabled="false"
+                            aria-expanded="false"
+                            class="ui compact search selection dropdown"
+                            content="1"
+                            role="combobox"
+                            style="border-right: 1px solid lightgray; border-radius: 0; white-space: nowrap;"
+                            type="pageItem"
+                          >
+                            <input
                               aria-autocomplete="list"
                               autocomplete="off"
                               class="search"
                               tabindex="0"
                               type="text"
                               value=""
-                            />,
+                            />
+                            <div
+                              aria-atomic="true"
+                              aria-live="polite"
+                              class="divider text"
+                              role="alert"
+                            >
+                              Page #1
+                            </div>
+                            <div
+                              class="menu transition"
+                              role="listbox"
+                            >
+                              <div
+                                aria-checked="true"
+                                aria-selected="true"
+                                class="active selected item"
+                                role="option"
+                                style="pointer-events: all;"
+                              >
+                                <span
+                                  class="text"
+                                >
+                                  1
+                                </span>
+                              </div>
+                              <div
+                                aria-checked="false"
+                                aria-selected="false"
+                                class="item"
+                                role="option"
+                                style="pointer-events: all;"
+                              >
+                                <span
+                                  class="text"
+                                >
+                                  2
+                                </span>
+                              </div>
+                            </div>
+                          </div>,
+                        }
+                      }
+                    >
+                      <div
+                        active={true}
+                        aria-disabled={false}
+                        aria-expanded={false}
+                        className="ui compact search selection dropdown"
+                        content={1}
+                        onBlur={[Function]}
+                        onChange={[Function]}
+                        onClick={[Function]}
+                        onFocus={[Function]}
+                        onKeyDown={[Function]}
+                        onMouseDown={[Function]}
+                        role="combobox"
+                        style={
+                          Object {
+                            "border": "none",
+                            "borderRadius": 0,
+                            "borderRight": "1px solid lightgray",
+                            "whiteSpace": "nowrap",
                           }
                         }
+                        type="pageItem"
                       >
-                        <RefFindNode
+                        <Ref
                           innerRef={
                             Object {
                               "current": <input
@@ -2230,23 +2240,23 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                             }
                           }
                         >
-                          <DropdownSearchInput
-                            autoComplete="off"
-                            key="text"
-                            onChange={[Function]}
-                            style={
+                          <RefFindNode
+                            innerRef={
                               Object {
-                                "width": undefined,
+                                "current": <input
+                                  aria-autocomplete="list"
+                                  autocomplete="off"
+                                  class="search"
+                                  tabindex="0"
+                                  type="text"
+                                  value=""
+                                />,
                               }
                             }
-                            tabIndex={0}
-                            type="text"
-                            value=""
                           >
-                            <input
-                              aria-autocomplete="list"
+                            <DropdownSearchInput
                               autoComplete="off"
-                              className="search"
+                              key="text"
                               onChange={[Function]}
                               style={
                                 Object {
@@ -2256,120 +2266,117 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                               tabIndex={0}
                               type="text"
                               value=""
-                            />
-                          </DropdownSearchInput>
-                        </RefFindNode>
-                      </Ref>
-                      <DropdownText
-                        className="text"
-                        content="Page #1"
-                        key="Page #1"
-                      >
-                        <div
-                          aria-atomic={true}
-                          aria-live="polite"
-                          className="divider text"
-                          role="alert"
+                            >
+                              <input
+                                aria-autocomplete="list"
+                                autoComplete="off"
+                                className="search"
+                                onChange={[Function]}
+                                style={
+                                  Object {
+                                    "width": undefined,
+                                  }
+                                }
+                                tabIndex={0}
+                                type="text"
+                                value=""
+                              />
+                            </DropdownSearchInput>
+                          </RefFindNode>
+                        </Ref>
+                        <DropdownText
+                          className="text"
+                          content="Page #1"
+                          key="Page #1"
                         >
-                          Page #1
-                        </div>
-                      </DropdownText>
-                      <DropdownMenu
-                        role="listbox"
-                      >
-                        <div
-                          className="menu transition"
+                          <div
+                            aria-atomic={true}
+                            aria-live="polite"
+                            className="divider text"
+                            role="alert"
+                          >
+                            Page #1
+                          </div>
+                        </DropdownText>
+                        <DropdownMenu
                           role="listbox"
                         >
-                          <DropdownItem
-                            active={true}
-                            key="1"
-                            onClick={[Function]}
-                            selected={true}
-                            style={
-                              Object {
-                                "pointerEvents": "all",
-                              }
-                            }
-                            text={1}
-                            value={1}
+                          <div
+                            className="menu transition"
+                            role="listbox"
                           >
-                            <div
-                              aria-checked={true}
-                              aria-selected={true}
-                              className="active selected item"
+                            <DropdownItem
+                              active={true}
+                              key="1"
                               onClick={[Function]}
-                              role="option"
+                              selected={true}
                               style={
                                 Object {
                                   "pointerEvents": "all",
                                 }
                               }
+                              text={1}
+                              value={1}
                             >
-                              <span
-                                className="text"
+                              <div
+                                aria-checked={true}
+                                aria-selected={true}
+                                className="active selected item"
+                                onClick={[Function]}
+                                role="option"
+                                style={
+                                  Object {
+                                    "pointerEvents": "all",
+                                  }
+                                }
                               >
-                                1
-                              </span>
-                            </div>
-                          </DropdownItem>
-                          <DropdownItem
-                            active={false}
-                            key="2"
-                            onClick={[Function]}
-                            selected={false}
-                            style={
-                              Object {
-                                "pointerEvents": "all",
-                              }
-                            }
-                            text={2}
-                            value={2}
-                          >
-                            <div
-                              aria-checked={false}
-                              aria-selected={false}
-                              className="item"
+                                <span
+                                  className="text"
+                                >
+                                  1
+                                </span>
+                              </div>
+                            </DropdownItem>
+                            <DropdownItem
+                              active={false}
+                              key="2"
                               onClick={[Function]}
-                              role="option"
+                              selected={false}
                               style={
                                 Object {
                                   "pointerEvents": "all",
                                 }
                               }
+                              text={2}
+                              value={2}
                             >
-                              <span
-                                className="text"
+                              <div
+                                aria-checked={false}
+                                aria-selected={false}
+                                className="item"
+                                onClick={[Function]}
+                                role="option"
+                                style={
+                                  Object {
+                                    "pointerEvents": "all",
+                                  }
+                                }
                               >
-                                2
-                              </span>
-                            </div>
-                          </DropdownItem>
-                        </div>
-                      </DropdownMenu>
-                    </div>
-                  </RefFindNode>
-                </Ref>
-              </Dropdown>
-              <PaginationItem
-                active={false}
-                content={
-                  <Icon
-                    as="i"
-                    name="angle right"
-                  />
-                }
-                disabled={false}
-                icon={true}
-                key="nextItem-2"
-                onClick={[Function]}
-                type="nextItem"
-                value={2}
-              >
-                <MenuItem
+                                <span
+                                  className="text"
+                                >
+                                  2
+                                </span>
+                              </div>
+                            </DropdownItem>
+                          </div>
+                        </DropdownMenu>
+                      </div>
+                    </RefFindNode>
+                  </Ref>
+                </Dropdown>
+                <PaginationItem
                   active={false}
-                  aria-current={false}
-                  aria-disabled={false}
                   content={
                     <Icon
                       as="i"
@@ -2378,54 +2385,54 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   }
                   disabled={false}
                   icon={true}
+                  key="nextItem-2"
                   onClick={[Function]}
-                  onKeyDown={[Function]}
-                  tabIndex={0}
                   type="nextItem"
                   value={2}
                 >
-                  <a
+                  <MenuItem
+                    active={false}
                     aria-current={false}
                     aria-disabled={false}
-                    className="icon item"
+                    content={
+                      <Icon
+                        as="i"
+                        name="angle right"
+                      />
+                    }
+                    disabled={false}
+                    icon={true}
                     onClick={[Function]}
                     onKeyDown={[Function]}
                     tabIndex={0}
                     type="nextItem"
                     value={2}
                   >
-                    <Icon
-                      as="i"
-                      name="angle right"
+                    <a
+                      aria-current={false}
+                      aria-disabled={false}
+                      className="icon item"
+                      onClick={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                      type="nextItem"
+                      value={2}
                     >
-                      <i
-                        aria-hidden="true"
-                        className="angle right icon"
-                        onClick={[Function]}
-                      />
-                    </Icon>
-                  </a>
-                </MenuItem>
-              </PaginationItem>
-              <PaginationItem
-                active={false}
-                content={
-                  <Icon
-                    as="i"
-                    name="angle double right"
-                  />
-                }
-                disabled={false}
-                icon={true}
-                key="lastItem-2"
-                onClick={[Function]}
-                type="lastItem"
-                value={2}
-              >
-                <MenuItem
+                      <Icon
+                        as="i"
+                        name="angle right"
+                      >
+                        <i
+                          aria-hidden="true"
+                          className="angle right icon"
+                          onClick={[Function]}
+                        />
+                      </Icon>
+                    </a>
+                  </MenuItem>
+                </PaginationItem>
+                <PaginationItem
                   active={false}
-                  aria-current={false}
-                  aria-disabled={false}
                   content={
                     <Icon
                       as="i"
@@ -2434,38 +2441,56 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   }
                   disabled={false}
                   icon={true}
+                  key="lastItem-2"
                   onClick={[Function]}
-                  onKeyDown={[Function]}
-                  tabIndex={0}
                   type="lastItem"
                   value={2}
                 >
-                  <a
+                  <MenuItem
+                    active={false}
                     aria-current={false}
                     aria-disabled={false}
-                    className="icon item"
+                    content={
+                      <Icon
+                        as="i"
+                        name="angle double right"
+                      />
+                    }
+                    disabled={false}
+                    icon={true}
                     onClick={[Function]}
                     onKeyDown={[Function]}
                     tabIndex={0}
                     type="lastItem"
                     value={2}
                   >
-                    <Icon
-                      as="i"
-                      name="angle double right"
+                    <a
+                      aria-current={false}
+                      aria-disabled={false}
+                      className="icon item"
+                      onClick={[Function]}
+                      onKeyDown={[Function]}
+                      tabIndex={0}
+                      type="lastItem"
+                      value={2}
                     >
-                      <i
-                        aria-hidden="true"
-                        className="angle double right icon"
-                        onClick={[Function]}
-                      />
-                    </Icon>
-                  </a>
-                </MenuItem>
-              </PaginationItem>
-            </div>
-          </Menu>
-        </Pagination>
+                      <Icon
+                        as="i"
+                        name="angle double right"
+                      >
+                        <i
+                          aria-hidden="true"
+                          className="angle double right icon"
+                          onClick={[Function]}
+                        />
+                      </Icon>
+                    </a>
+                  </MenuItem>
+                </PaginationItem>
+              </div>
+            </Menu>
+          </Pagination>
+        </div>
       </div>
       <Divider
         hidden={true}
