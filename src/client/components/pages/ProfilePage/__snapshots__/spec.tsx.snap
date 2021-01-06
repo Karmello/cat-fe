@@ -94,10 +94,10 @@ exports[`ProfilePage component should match snapshot 1`] = `
             className="ui centered stackable two column grid"
           >
             <GridColumn
-              width={8}
+              width={6}
             >
               <div
-                className="eight wide column"
+                className="six wide column"
               >
                 <UserAvatar
                   customUserId={null}
@@ -141,10 +141,10 @@ exports[`ProfilePage component should match snapshot 1`] = `
               </div>
             </GridColumn>
             <GridColumn
-              width={8}
+              width={10}
             >
               <div
-                className="eight wide column"
+                className="ten wide column"
               >
                 <Placeholder
                   style={
@@ -274,10 +274,10 @@ exports[`ProfilePage component should match snapshot 2`] = `
             className="ui centered stackable two column grid"
           >
             <GridColumn
-              width={8}
+              width={6}
             >
               <div
-                className="eight wide column"
+                className="six wide column"
               >
                 <UserAvatar
                   customUserId={null}
@@ -321,10 +321,10 @@ exports[`ProfilePage component should match snapshot 2`] = `
               </div>
             </GridColumn>
             <GridColumn
-              width={8}
+              width={10}
             >
               <div
-                className="eight wide column"
+                className="ten wide column"
               >
                 <Placeholder
                   style={

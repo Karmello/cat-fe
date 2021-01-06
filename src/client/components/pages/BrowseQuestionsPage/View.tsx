@@ -92,7 +92,13 @@ export default ({
           />
         </div>
         {totalPages > 1 && (
-          <div style={{ flex: 1, paddingLeft: '25px', textAlign: 'right' }}>
+          <div
+            style={{
+              flex: 1,
+              paddingLeft: '25px',
+              textAlign: 'right',
+            }}
+          >
             <Pagination
               disabled={paginationDisabled}
               siblingRange={0}
@@ -116,6 +122,8 @@ export default ({
                     borderRight: '1px solid lightgray',
                     borderRadius: 0,
                     whiteSpace: 'nowrap',
+                    display: 'flex',
+                    alignItems: 'center',
                   }}
                   icon={null}
                   search

@@ -72,7 +72,7 @@ export default ({ onSubmit, remoteData, setActivePage, browseQuestionsForm, chil
             </Loader>
             <Form onSubmit={handleSubmit}>
               <Grid columns={2} centered stackable>
-                <Grid.Column width={4}>
+                <Grid.Column width={5}>
                   <div className={styles.fluidMenu}>
                     {filterConfig.map(({ filter, label, icon, disabled }, i) => (
                       <div key={i} className={styles.fluidMenuItem}>
@@ -95,7 +95,7 @@ export default ({ onSubmit, remoteData, setActivePage, browseQuestionsForm, chil
                     ))}
                   </div>
                 </Grid.Column>
-                <Grid.Column width={12}>
+                <Grid.Column width={11}>
                   <Form.Input
                     name="keywords"
                     label={dict.browseQuestionsPage.fields.keywords}

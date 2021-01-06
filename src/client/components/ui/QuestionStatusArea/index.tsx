@@ -52,7 +52,7 @@ const QuestionStatusArea = ({ remoteData, currentQuestionId, inputData }) => {
     )
   } else {
     return (
-      <div style={{ marginTop: '10px' }}>
+      <div style={{ marginBottom: '10px' }}>
         <Content />
       </div>
     )

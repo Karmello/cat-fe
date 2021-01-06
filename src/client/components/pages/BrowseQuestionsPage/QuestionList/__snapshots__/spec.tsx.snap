@@ -208,28 +208,8 @@ exports[`QuestionList component should match snapshot 1`] = `
               }
             >
               <Header
-                as="h4"
-                content="What's your favourite drink ?"
-                dividing={true}
-                style={
-                  Object {
-                    "fontStyle": "italic",
-                  }
-                }
-              >
-                <h4
-                  className="ui dividing header"
-                  style={
-                    Object {
-                      "fontStyle": "italic",
-                    }
-                  }
-                >
-                  What's your favourite drink ?
-                </h4>
-              </Header>
-              <Header
                 as="h5"
+                dividing={true}
                 style={
                   Object {
                     "margin": 0,
@@ -237,7 +217,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                 }
               >
                 <h5
-                  className="ui header"
+                  className="ui dividing header"
                   style={
                     Object {
                       "margin": 0,
@@ -249,16 +229,32 @@ exports[`QuestionList component should match snapshot 1`] = `
                       className="sub header"
                     >
                       Created a year ago
-                    </div>
-                  </HeaderSubheader>
-                  <HeaderSubheader>
-                    <div
-                      className="sub header"
-                    >
-                      Answered 300 times
+                      , answered 300 times
                     </div>
                   </HeaderSubheader>
                 </h5>
+              </Header>
+              <Header
+                as="h4"
+                content="What's your favourite drink ?"
+                style={
+                  Object {
+                    "fontStyle": "italic",
+                    "margin": "10px 0 0 0",
+                  }
+                }
+              >
+                <h4
+                  className="ui header"
+                  style={
+                    Object {
+                      "fontStyle": "italic",
+                      "margin": "10px 0 0 0",
+                    }
+                  }
+                >
+                  What's your favourite drink ?
+                </h4>
               </Header>
               <QuestionStatusArea
                 currentQuestionId="123412341234123412341234"
@@ -604,28 +600,8 @@ exports[`QuestionList component should match snapshot 1`] = `
               }
             >
               <Header
-                as="h4"
-                content="What's your favourite drink ?"
-                dividing={true}
-                style={
-                  Object {
-                    "fontStyle": "italic",
-                  }
-                }
-              >
-                <h4
-                  className="ui dividing header"
-                  style={
-                    Object {
-                      "fontStyle": "italic",
-                    }
-                  }
-                >
-                  What's your favourite drink ?
-                </h4>
-              </Header>
-              <Header
                 as="h5"
+                dividing={true}
                 style={
                   Object {
                     "margin": 0,
@@ -633,7 +609,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                 }
               >
                 <h5
-                  className="ui header"
+                  className="ui dividing header"
                   style={
                     Object {
                       "margin": 0,
@@ -645,16 +621,32 @@ exports[`QuestionList component should match snapshot 1`] = `
                       className="sub header"
                     >
                       Created a year ago
-                    </div>
-                  </HeaderSubheader>
-                  <HeaderSubheader>
-                    <div
-                      className="sub header"
-                    >
-                      Answered 300 times
+                      , answered 300 times
                     </div>
                   </HeaderSubheader>
                 </h5>
+              </Header>
+              <Header
+                as="h4"
+                content="What's your favourite drink ?"
+                style={
+                  Object {
+                    "fontStyle": "italic",
+                    "margin": "10px 0 0 0",
+                  }
+                }
+              >
+                <h4
+                  className="ui header"
+                  style={
+                    Object {
+                      "fontStyle": "italic",
+                      "margin": "10px 0 0 0",
+                    }
+                  }
+                >
+                  What's your favourite drink ?
+                </h4>
               </Header>
               <QuestionStatusArea
                 currentQuestionId="123412341234123412341234"
@@ -1082,28 +1074,8 @@ exports[`QuestionList component should match snapshot when no user remote data 1
               }
             >
               <Header
-                as="h4"
-                content="What's your favourite drink ?"
-                dividing={true}
-                style={
-                  Object {
-                    "fontStyle": "italic",
-                  }
-                }
-              >
-                <h4
-                  className="ui dividing header"
-                  style={
-                    Object {
-                      "fontStyle": "italic",
-                    }
-                  }
-                >
-                  What's your favourite drink ?
-                </h4>
-              </Header>
-              <Header
                 as="h5"
+                dividing={true}
                 style={
                   Object {
                     "margin": 0,
@@ -1111,7 +1083,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                 }
               >
                 <h5
-                  className="ui header"
+                  className="ui dividing header"
                   style={
                     Object {
                       "margin": 0,
@@ -1123,16 +1095,32 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                       className="sub header"
                     >
                       Created a year ago
-                    </div>
-                  </HeaderSubheader>
-                  <HeaderSubheader>
-                    <div
-                      className="sub header"
-                    >
-                      Answered 300 times
+                      , answered 300 times
                     </div>
                   </HeaderSubheader>
                 </h5>
+              </Header>
+              <Header
+                as="h4"
+                content="What's your favourite drink ?"
+                style={
+                  Object {
+                    "fontStyle": "italic",
+                    "margin": "10px 0 0 0",
+                  }
+                }
+              >
+                <h4
+                  className="ui header"
+                  style={
+                    Object {
+                      "fontStyle": "italic",
+                      "margin": "10px 0 0 0",
+                    }
+                  }
+                >
+                  What's your favourite drink ?
+                </h4>
               </Header>
               <QuestionStatusArea
                 currentQuestionId="123412341234123412341234"

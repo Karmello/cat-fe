@@ -128,195 +128,11 @@ exports[`CreateQuestionForm should mount 1`] = `
           >
             <Grid
               columns={2}
-              reversed="mobile vertically"
               stackable={true}
             >
               <div
-                className="ui stackable mobile vertically reversed two column grid"
+                className="ui stackable two column grid"
               >
-                <GridColumn
-                  width={10}
-                >
-                  <div
-                    className="ten wide column"
-                  >
-                    <Segment>
-                      <div
-                        className="ui segment"
-                      >
-                        <FormTextArea
-                          as={[Function]}
-                          autoComplete="new-password"
-                          control={[Function]}
-                          disabled={false}
-                          label="Your question"
-                          name="text"
-                          onChange={[Function]}
-                          value=""
-                        >
-                          <FormField
-                            autoComplete="new-password"
-                            control={[Function]}
-                            disabled={false}
-                            label="Your question"
-                            name="text"
-                            onChange={[Function]}
-                            value=""
-                          >
-                            <div
-                              className="field"
-                            >
-                              <label>
-                                Your question
-                              </label>
-                              <TextArea
-                                aria-describedby={null}
-                                as="textarea"
-                                autoComplete="new-password"
-                                disabled={false}
-                                name="text"
-                                onChange={[Function]}
-                                rows={3}
-                                value=""
-                              >
-                                <Ref
-                                  innerRef={
-                                    Object {
-                                      "current": <textarea
-                                        autocomplete="new-password"
-                                        name="text"
-                                        rows="3"
-                                      />,
-                                    }
-                                  }
-                                >
-                                  <RefFindNode
-                                    innerRef={
-                                      Object {
-                                        "current": <textarea
-                                          autocomplete="new-password"
-                                          name="text"
-                                          rows="3"
-                                        />,
-                                      }
-                                    }
-                                  >
-                                    <textarea
-                                      aria-describedby={null}
-                                      autoComplete="new-password"
-                                      disabled={false}
-                                      name="text"
-                                      onChange={[Function]}
-                                      onInput={[Function]}
-                                      rows={3}
-                                      value=""
-                                    />
-                                  </RefFindNode>
-                                </Ref>
-                              </TextArea>
-                            </div>
-                          </FormField>
-                        </FormTextArea>
-                        <FormInput
-                          as={[Function]}
-                          autoComplete="new-password"
-                          control={[Function]}
-                          key="1"
-                          label="Answer 1"
-                          name="answers[0].text"
-                          onChange={[Function]}
-                          value=""
-                        >
-                          <FormField
-                            autoComplete="new-password"
-                            control={[Function]}
-                            label="Answer 1"
-                            name="answers[0].text"
-                            onChange={[Function]}
-                            value=""
-                          >
-                            <div
-                              className="field"
-                            >
-                              <label>
-                                Answer 1
-                              </label>
-                              <Input
-                                aria-describedby={null}
-                                autoComplete="new-password"
-                                name="answers[0].text"
-                                onChange={[Function]}
-                                type="text"
-                                value=""
-                              >
-                                <div
-                                  className="ui input"
-                                >
-                                  <input
-                                    aria-describedby={null}
-                                    autoComplete="new-password"
-                                    name="answers[0].text"
-                                    onChange={[Function]}
-                                    type="text"
-                                    value=""
-                                  />
-                                </div>
-                              </Input>
-                            </div>
-                          </FormField>
-                        </FormInput>
-                        <FormInput
-                          as={[Function]}
-                          autoComplete="new-password"
-                          control={[Function]}
-                          key="2"
-                          label="Answer 2"
-                          name="answers[1].text"
-                          onChange={[Function]}
-                          value=""
-                        >
-                          <FormField
-                            autoComplete="new-password"
-                            control={[Function]}
-                            label="Answer 2"
-                            name="answers[1].text"
-                            onChange={[Function]}
-                            value=""
-                          >
-                            <div
-                              className="field"
-                            >
-                              <label>
-                                Answer 2
-                              </label>
-                              <Input
-                                aria-describedby={null}
-                                autoComplete="new-password"
-                                name="answers[1].text"
-                                onChange={[Function]}
-                                type="text"
-                                value=""
-                              >
-                                <div
-                                  className="ui input"
-                                >
-                                  <input
-                                    aria-describedby={null}
-                                    autoComplete="new-password"
-                                    name="answers[1].text"
-                                    onChange={[Function]}
-                                    type="text"
-                                    value=""
-                                  />
-                                </div>
-                              </Input>
-                            </div>
-                          </FormField>
-                        </FormInput>
-                      </div>
-                    </Segment>
-                  </div>
-                </GridColumn>
                 <GridColumn
                   width={6}
                 >
@@ -749,6 +565,49 @@ exports[`CreateQuestionForm should mount 1`] = `
                       >
                         <Button
                           as="button"
+                          content="Remove"
+                          disabled={true}
+                          onClick={[Function]}
+                        >
+                          <Ref
+                            innerRef={
+                              Object {
+                                "current": <button
+                                  class="ui disabled button"
+                                  disabled=""
+                                  tabindex="-1"
+                                >
+                                  Remove
+                                </button>,
+                              }
+                            }
+                          >
+                            <RefFindNode
+                              innerRef={
+                                Object {
+                                  "current": <button
+                                    class="ui disabled button"
+                                    disabled=""
+                                    tabindex="-1"
+                                  >
+                                    Remove
+                                  </button>,
+                                }
+                              }
+                            >
+                              <button
+                                className="ui disabled button"
+                                disabled={true}
+                                onClick={[Function]}
+                                tabIndex={-1}
+                              >
+                                Remove
+                              </button>
+                            </RefFindNode>
+                          </Ref>
+                        </Button>
+                        <Button
+                          as="button"
                           content={
                             <React.Fragment>
                               Add
@@ -792,51 +651,191 @@ exports[`CreateQuestionForm should mount 1`] = `
                             </RefFindNode>
                           </Ref>
                         </Button>
-                        <Button
-                          as="button"
-                          content="Remove"
-                          disabled={true}
-                          onClick={[Function]}
-                        >
-                          <Ref
-                            innerRef={
-                              Object {
-                                "current": <button
-                                  class="ui disabled button"
-                                  disabled=""
-                                  tabindex="-1"
-                                >
-                                  Remove
-                                </button>,
-                              }
-                            }
-                          >
-                            <RefFindNode
-                              innerRef={
-                                Object {
-                                  "current": <button
-                                    class="ui disabled button"
-                                    disabled=""
-                                    tabindex="-1"
-                                  >
-                                    Remove
-                                  </button>,
-                                }
-                              }
-                            >
-                              <button
-                                className="ui disabled button"
-                                disabled={true}
-                                onClick={[Function]}
-                                tabIndex={-1}
-                              >
-                                Remove
-                              </button>
-                            </RefFindNode>
-                          </Ref>
-                        </Button>
                       </div>
                     </ButtonGroup>
+                  </div>
+                </GridColumn>
+                <GridColumn
+                  width={10}
+                >
+                  <div
+                    className="ten wide column"
+                  >
+                    <Segment>
+                      <div
+                        className="ui segment"
+                      >
+                        <FormTextArea
+                          as={[Function]}
+                          autoComplete="new-password"
+                          control={[Function]}
+                          disabled={false}
+                          label="Your question"
+                          name="text"
+                          onChange={[Function]}
+                          value=""
+                        >
+                          <FormField
+                            autoComplete="new-password"
+                            control={[Function]}
+                            disabled={false}
+                            label="Your question"
+                            name="text"
+                            onChange={[Function]}
+                            value=""
+                          >
+                            <div
+                              className="field"
+                            >
+                              <label>
+                                Your question
+                              </label>
+                              <TextArea
+                                aria-describedby={null}
+                                as="textarea"
+                                autoComplete="new-password"
+                                disabled={false}
+                                name="text"
+                                onChange={[Function]}
+                                rows={3}
+                                value=""
+                              >
+                                <Ref
+                                  innerRef={
+                                    Object {
+                                      "current": <textarea
+                                        autocomplete="new-password"
+                                        name="text"
+                                        rows="3"
+                                      />,
+                                    }
+                                  }
+                                >
+                                  <RefFindNode
+                                    innerRef={
+                                      Object {
+                                        "current": <textarea
+                                          autocomplete="new-password"
+                                          name="text"
+                                          rows="3"
+                                        />,
+                                      }
+                                    }
+                                  >
+                                    <textarea
+                                      aria-describedby={null}
+                                      autoComplete="new-password"
+                                      disabled={false}
+                                      name="text"
+                                      onChange={[Function]}
+                                      onInput={[Function]}
+                                      rows={3}
+                                      value=""
+                                    />
+                                  </RefFindNode>
+                                </Ref>
+                              </TextArea>
+                            </div>
+                          </FormField>
+                        </FormTextArea>
+                        <FormInput
+                          as={[Function]}
+                          autoComplete="new-password"
+                          control={[Function]}
+                          key="1"
+                          label="Answer 1"
+                          name="answers[0].text"
+                          onChange={[Function]}
+                          value=""
+                        >
+                          <FormField
+                            autoComplete="new-password"
+                            control={[Function]}
+                            label="Answer 1"
+                            name="answers[0].text"
+                            onChange={[Function]}
+                            value=""
+                          >
+                            <div
+                              className="field"
+                            >
+                              <label>
+                                Answer 1
+                              </label>
+                              <Input
+                                aria-describedby={null}
+                                autoComplete="new-password"
+                                name="answers[0].text"
+                                onChange={[Function]}
+                                type="text"
+                                value=""
+                              >
+                                <div
+                                  className="ui input"
+                                >
+                                  <input
+                                    aria-describedby={null}
+                                    autoComplete="new-password"
+                                    name="answers[0].text"
+                                    onChange={[Function]}
+                                    type="text"
+                                    value=""
+                                  />
+                                </div>
+                              </Input>
+                            </div>
+                          </FormField>
+                        </FormInput>
+                        <FormInput
+                          as={[Function]}
+                          autoComplete="new-password"
+                          control={[Function]}
+                          key="2"
+                          label="Answer 2"
+                          name="answers[1].text"
+                          onChange={[Function]}
+                          value=""
+                        >
+                          <FormField
+                            autoComplete="new-password"
+                            control={[Function]}
+                            label="Answer 2"
+                            name="answers[1].text"
+                            onChange={[Function]}
+                            value=""
+                          >
+                            <div
+                              className="field"
+                            >
+                              <label>
+                                Answer 2
+                              </label>
+                              <Input
+                                aria-describedby={null}
+                                autoComplete="new-password"
+                                name="answers[1].text"
+                                onChange={[Function]}
+                                type="text"
+                                value=""
+                              >
+                                <div
+                                  className="ui input"
+                                >
+                                  <input
+                                    aria-describedby={null}
+                                    autoComplete="new-password"
+                                    name="answers[1].text"
+                                    onChange={[Function]}
+                                    type="text"
+                                    value=""
+                                  />
+                                </div>
+                              </Input>
+                            </div>
+                          </FormField>
+                        </FormInput>
+                      </div>
+                    </Segment>
                   </div>
                 </GridColumn>
               </div>

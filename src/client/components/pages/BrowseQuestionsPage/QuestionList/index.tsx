@@ -46,24 +46,26 @@ const QuestionList = ({ dispatch, remoteData, currentQuestionId }: TProps) => {
                   style={{ flex: 1, cursor: 'pointer' }}
                   onClick={getOnItemClick(item._id)}
                 >
-                  <Header as="h4" dividing style={{ fontStyle: 'italic' }} content={item.text} />
-                  <Header as="h5" style={{ margin: 0 }}>
-                    <Header.Subheader>
-                      {dict.browseQuestionsPage.list.item.creationDateInfo(item.timestamp)}
-                    </Header.Subheader>
-                    <Header.Subheader>
-                      {dict.browseQuestionsPage.list.item.answeredTimesInfo(item.answeredTimes)}
-                    </Header.Subheader>
-                  </Header>
+                  <Header
+                    as="h4"
+                    style={{ margin: '0 0 10px 0', fontStyle: 'italic' }}
+                    content={item.text}
+                    dividing
+                  />
                   <QuestionStatusArea
                     remoteData={remoteData}
                     currentQuestionId={currentQuestionId}
                     inputData={item}
                   />
+                  <Header as="h5" style={{ margin: '2px 0 0 0' }}>
+                    <Header.Subheader>
+                      {dict.browseQuestionsPage.list.item.creationDateInfo(item.timestamp)}
+                      {dict.browseQuestionsPage.list.item.answeredTimesInfo(item.answeredTimes)}
+                    </Header.Subheader>
+                  </Header>
                 </div>
                 <div
                   style={{
-                    alignSelf: 'flex-end',
                     textAlign: 'right',
                     paddingLeft: '25px',
                     textDecoration: 'underline',

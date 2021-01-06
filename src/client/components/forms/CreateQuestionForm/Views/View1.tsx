@@ -35,35 +35,7 @@ export default ({
 
   return (
     <>
-      <Grid columns={2} stackable reversed="mobile vertically">
-        <Grid.Column width={10}>
-          <Segment>
-            <Form.TextArea
-              name="text"
-              label={dict.createQuestionPage.fields.yourQuestion}
-              value={values.text}
-              onChange={onTextChange}
-              disabled={isSubmitting}
-              autoComplete="new-password"
-              error={handleError(errors, 'text')}
-            />
-            {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => {
-              const name = `answers[${n - 1}].text`
-              const errorFieldName = `answer${n}`
-              return (
-                <Form.Input
-                  key={n}
-                  name={name}
-                  label={dict.createQuestionPage.fields.answerNumber(n)}
-                  value={values.answers[n - 1] && values.answers[n - 1].text}
-                  onChange={onAnswerChange(name, errorFieldName)}
-                  autoComplete="new-password"
-                  error={handleError(errors, errorFieldName)}
-                />
-              )
-            })}
-          </Segment>
-        </Grid.Column>
+      <Grid columns={2} stackable>
         <Grid.Column width={6}>
           <Message info content={dict.createQuestionPage.info} />
           <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
@@ -100,6 +72,11 @@ export default ({
           <Divider hidden />
           <Button.Group fluid>
             <Button
+              content={dict.createQuestionPage.buttons.remove}
+              disabled={currentNumOfAnswers <= MIN_NUM_OF_ANSWERS}
+              onClick={onRemoveAnswerBtnClick}
+            />
+            <Button
               content={
                 <>
                   {dict.createQuestionPage.buttons.add}
@@ -110,12 +87,35 @@ export default ({
               disabled={currentNumOfAnswers >= MAX_NUM_OF_ANSWERS}
               onClick={onAddAnswerBtnClick}
             />
-            <Button
-              content={dict.createQuestionPage.buttons.remove}
-              disabled={currentNumOfAnswers <= MIN_NUM_OF_ANSWERS}
-              onClick={onRemoveAnswerBtnClick}
-            />
           </Button.Group>
+        </Grid.Column>
+        <Grid.Column width={10}>
+          <Segment>
+            <Form.TextArea
+              name="text"
+              label={dict.createQuestionPage.fields.yourQuestion}
+              value={values.text}
+              onChange={onTextChange}
+              disabled={isSubmitting}
+              autoComplete="new-password"
+              error={handleError(errors, 'text')}
+            />
+            {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => {
+              const name = `answers[${n - 1}].text`
+              const errorFieldName = `answer${n}`
+              return (
+                <Form.Input
+                  key={n}
+                  name={name}
+                  label={dict.createQuestionPage.fields.answerNumber(n)}
+                  value={values.answers[n - 1] && values.answers[n - 1].text}
+                  onChange={onAnswerChange(name, errorFieldName)}
+                  autoComplete="new-password"
+                  error={handleError(errors, errorFieldName)}
+                />
+              )
+            })}
+          </Segment>
         </Grid.Column>
       </Grid>
       <Divider hidden />

@@ -50,12 +50,12 @@ const View = ({
       <Divider hidden />
       <Segment padded>
         <Grid columns={2} stackable centered>
-          <Grid.Column width={8}>
+          <Grid.Column width={6}>
             <UserAvatar customUserId={visibleUser && visibleUser._id} size="L" />
           </Grid.Column>
-          <Grid.Column width={8}>
+          <Grid.Column width={10}>
             {visibleUser ? (
-              <>
+              <div style={{ maxWidth: '350px', margin: '0 auto' }}>
                 <Segment>
                   <Header>
                     {visibleUser.username}
@@ -84,7 +84,7 @@ const View = ({
                     {dict.profilePage.buttons.usersQuestionsLabel(visibleUser.username)}
                   </Button>
                 )}
-              </>
+              </div>
             ) : (
               <Placeholder style={{ height: '152px' }}>
                 <Placeholder.Image square />
