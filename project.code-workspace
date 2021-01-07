@@ -45,12 +45,12 @@
       "path": "src\\client\\validation"
     },
     {
-      "name": "components",
-      "path": "src\\client\\components"
-    },
-    {
       "name": "dictionary",
       "path": "src\\dictionary"
+    },
+    {
+      "name": "components",
+      "path": "src\\client\\components"
     },
     {
       "name": "modals",

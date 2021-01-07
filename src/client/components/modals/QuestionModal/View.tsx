@@ -1,6 +1,6 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Header, Modal } from 'semantic-ui-react'
+import { Modal } from 'semantic-ui-react'
 
 import { Direction } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
@@ -60,7 +60,6 @@ const View = props => {
 
   return (
     <>
-      <Header as="h3">{text}</Header>
       <Formik initialValues={initialValues} onSubmit={onSubmit}>
         {({ values, handleSubmit, dirty, isValid, isSubmitting, setFieldValue, resetForm }) => {
           //
