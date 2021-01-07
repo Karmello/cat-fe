@@ -5,8 +5,9 @@ import { Modal } from 'semantic-ui-react'
 import { Direction } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
 
-import ModalHeader from './ModalHeader/index'
-import ModalContent from './ModalContent/index'
+import Header from './Header/index'
+import Content from './Content/index'
+import QuestionStats from './QuestionStats'
 import initialValues from './initialValues'
 
 const View = props => {
@@ -60,53 +61,61 @@ const View = props => {
 
   return (
     <>
-      <Formik initialValues={initialValues} onSubmit={onSubmit}>
-        {({ values, handleSubmit, dirty, isValid, isSubmitting, setFieldValue, resetForm }) => {
-          //
-          /* istanbul ignore next */
-          const onQuestionSubmitClick = () => handleSubmit()
-          /* istanbul ignore next */
-          const onNavPrevClick = () => {
-            resetForm()
-            onNavigate(Direction.Prev)
-          }
-          /* istanbul ignore next */
-          const onNavNextClick = () => {
-            resetForm()
-            onNavigate(Direction.Next)
-          }
+      <Modal
+        open={Boolean(currentQuestionId)}
+        onClose={closeAppModal}
+        size={didVote ? 'large' : undefined}
+      >
+        <Formik initialValues={initialValues} onSubmit={onSubmit}>
+          {({ values, handleSubmit, dirty, isValid, isSubmitting, setFieldValue, resetForm }) => {
+            //
+            /* istanbul ignore next */
+            const onQuestionSubmitClick = () => handleSubmit()
+            /* istanbul ignore next */
+            const onNavPrevClick = () => {
+              resetForm()
+              onNavigate(Direction.Prev)
+            }
+            /* istanbul ignore next */
+            const onNavNextClick = () => {
+              resetForm()
+              onNavigate(Direction.Next)
+            }
 
-          return (
-            <Modal
-              open={Boolean(currentQuestionId)}
-              onClose={closeAppModal}
-              size={didVote ? 'large' : undefined}
-            >
-              <ModalHeader
-                onNavPrevClick={onNavPrevClick}
-                onNavNextClick={onNavNextClick}
-                onDropdownDeleteClick={onDropdownDeleteClick}
-                onDropdownReportClick={onDropdownReportClick}
-                {...props}
-              />
-              <ModalContent
-                text={text}
-                didVote={didVote}
-                isSubmitting={isSubmitting}
-                answers={answers}
-                multipleChoice={multipleChoice}
-                values={values}
-                setFieldValue={setFieldValue}
-                maxSelectable={maxSelectable}
-                dirty={dirty}
-                isValid={isValid}
-                onQuestionSubmitClick={onQuestionSubmitClick}
-                inputData={inputData}
-              />
-            </Modal>
-          )
-        }}
-      </Formik>
+            return (
+              <>
+                <Modal.Header>
+                  <Header
+                    onNavPrevClick={onNavPrevClick}
+                    onNavNextClick={onNavNextClick}
+                    onDropdownDeleteClick={onDropdownDeleteClick}
+                    onDropdownReportClick={onDropdownReportClick}
+                    {...props}
+                  />
+                </Modal.Header>
+                <Modal.Content scrolling>
+                  {!didVote ? (
+                    <Content
+                      text={text}
+                      isSubmitting={isSubmitting}
+                      answers={answers}
+                      multipleChoice={multipleChoice}
+                      values={values}
+                      setFieldValue={setFieldValue}
+                      maxSelectable={maxSelectable}
+                      dirty={dirty}
+                      isValid={isValid}
+                      onQuestionSubmitClick={onQuestionSubmitClick}
+                    />
+                  ) : (
+                    <QuestionStats inputData={inputData} />
+                  )}
+                </Modal.Content>
+              </>
+            )
+          }}
+        </Formik>
+      </Modal>
       <DeleteQuestionModal
         showDeleteModal={showDeleteModal}
         makingRequest={makingRequest}
