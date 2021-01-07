@@ -1,19 +1,18 @@
 import React, { useEffect } from 'react'
 import { connect } from 'react-redux'
 import { useLocation } from 'react-router-dom'
-import { Button } from 'semantic-ui-react'
 import qs from 'qs'
 
 import { PageKey, TStore } from 'utils/index'
 import { getQuestionRequest } from 'client/http/index'
 import { getPageByKey } from 'client/helpers/index'
-import { setCurrentQuestionId, resetQuestionsData } from 'client/store/actions/index'
+import { resetQuestionsData } from 'client/store/actions/index'
 
-const QuestionPage = ({ dispatch, remoteData }) => {
+import View from './View'
+
+const QuestionPage = ({ dispatch }) => {
   //
   const { pathname, search } = useLocation()
-
-  const onClick = () => dispatch(setCurrentQuestionId(remoteData.questions.data[0]._id))
 
   useEffect(() => {
     const pagePath = getPageByKey(PageKey.QuestionPage)
@@ -28,13 +27,7 @@ const QuestionPage = ({ dispatch, remoteData }) => {
     return () => dispatch(resetQuestionsData())
   }, [dispatch, pathname, search])
 
-  return (
-    <>
-      <Button primary floated="right" onClick={onClick}>
-        Display the question
-      </Button>
-    </>
-  )
+  return <View />
 }
 
 export default connect((store: TStore) => ({

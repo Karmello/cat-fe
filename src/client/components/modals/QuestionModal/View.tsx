@@ -1,137 +1,69 @@
 import React from 'react'
-import { Formik } from 'formik'
+import { connect } from 'react-redux'
 import { Modal } from 'semantic-ui-react'
 
-import { Direction } from 'utils/index'
-import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
+import { IQuestion } from 'shared/utils/index'
+import { Direction, TStore } from 'utils/index'
+import { QuestionHeader, QuestionForm, QuestionStats } from 'client/components/index'
 
-import Header from './Header/index'
-import Content from './Content/index'
-import QuestionStats from './QuestionStats'
-import initialValues from './initialValues'
+type TProps = {
+  currentQuestionId: string
+  inputData: IQuestion
+  no: number
+  setRefreshListAfterClose: (refresh: boolean) => void
+  onNavigate: (direction: Direction) => void
+  closeAppModal: () => void
+}
 
-const View = props => {
+const View = (props: TProps) => {
   //
-  const {
-    inputData,
-    onDelete,
-    onReport,
-    makingRequest,
-    onSubmit,
-    onNavigate,
-    currentQuestionId,
-    closeAppModal,
-    showDeleteModal,
-    setShowDeleteModal,
-    showReportModal,
-    setShowReportModal,
-  } = props
+  const didVote = props.inputData.answers.some(answer => answer.votesInfo.didVote)
 
-  const {
-    _id,
-    text,
-    answers,
-    options: { multipleChoice, maxSelectable },
-  } = inputData
-
-  const didVote = answers.some(answer => answer.votesInfo.didVote)
+  let _resetForm
 
   /* istanbul ignore next */
-  const onDropdownDeleteClick = () => setShowDeleteModal(true)
-  /* istanbul ignore next */
-  const onDropdownReportClick = () => setShowReportModal(true)
-  /* istanbul ignore next */
-  const onModalCancelClick = () => {
-    if (!makingRequest) {
-      setShowDeleteModal(false)
-      setShowReportModal(false)
-    }
+  const onNavPrevClick = () => {
+    if (_resetForm) _resetForm()
+    props.onNavigate(Direction.Prev)
   }
   /* istanbul ignore next */
-  const onDeleteConfirmClick = () => onDelete(_id)
-  /* istanbul ignore next */
-  const onReportConfirmClick = () => onReport(_id)
-  /* istanbul ignore next */
-  const onModalClose = () => {
-    if (!makingRequest) {
-      setShowDeleteModal(false)
-      setShowReportModal(false)
-    }
+  const onNavNextClick = () => {
+    if (_resetForm) _resetForm()
+    props.onNavigate(Direction.Next)
   }
 
   return (
-    <>
-      <Modal
-        open={Boolean(currentQuestionId)}
-        onClose={closeAppModal}
-        size={didVote ? 'large' : undefined}
-      >
-        <Formik initialValues={initialValues} onSubmit={onSubmit}>
-          {({ values, handleSubmit, dirty, isValid, isSubmitting, setFieldValue, resetForm }) => {
-            //
-            /* istanbul ignore next */
-            const onQuestionSubmitClick = () => handleSubmit()
-            /* istanbul ignore next */
-            const onNavPrevClick = () => {
-              resetForm()
-              onNavigate(Direction.Prev)
-            }
-            /* istanbul ignore next */
-            const onNavNextClick = () => {
-              resetForm()
-              onNavigate(Direction.Next)
-            }
-
-            return (
-              <>
-                <Modal.Header>
-                  <Header
-                    onNavPrevClick={onNavPrevClick}
-                    onNavNextClick={onNavNextClick}
-                    onDropdownDeleteClick={onDropdownDeleteClick}
-                    onDropdownReportClick={onDropdownReportClick}
-                    {...props}
-                  />
-                </Modal.Header>
-                <Modal.Content scrolling>
-                  {!didVote ? (
-                    <Content
-                      text={text}
-                      isSubmitting={isSubmitting}
-                      answers={answers}
-                      multipleChoice={multipleChoice}
-                      values={values}
-                      setFieldValue={setFieldValue}
-                      maxSelectable={maxSelectable}
-                      dirty={dirty}
-                      isValid={isValid}
-                      onQuestionSubmitClick={onQuestionSubmitClick}
-                    />
-                  ) : (
-                    <QuestionStats inputData={inputData} />
-                  )}
-                </Modal.Content>
-              </>
-            )
-          }}
-        </Formik>
-      </Modal>
-      <DeleteQuestionModal
-        showDeleteModal={showDeleteModal}
-        makingRequest={makingRequest}
-        onModalClose={onModalClose}
-        onModalCancelClick={onModalCancelClick}
-        onDeleteConfirmClick={onDeleteConfirmClick}
-      />
-      <ReportQuestionModal
-        showReportModal={showReportModal}
-        makingRequest={makingRequest}
-        onModalClose={onModalClose}
-        onModalCancelClick={onModalCancelClick}
-        onReportConfirmClick={onReportConfirmClick}
-      />
-    </>
+    <Modal
+      open={Boolean(props.currentQuestionId)}
+      onClose={props.closeAppModal}
+      size={didVote ? 'large' : undefined}
+    >
+      <Modal.Header>
+        <QuestionHeader
+          inputData={props.inputData}
+          no={props.no}
+          setRefreshListAfterClose={props.setRefreshListAfterClose}
+          onNavPrevClick={onNavPrevClick}
+          onNavNextClick={onNavNextClick}
+          closeAppModal={props.closeAppModal}
+        />
+      </Modal.Header>
+      <Modal.Content scrolling>
+        {!didVote ? (
+          <QuestionForm
+            inputData={props.inputData}
+            setRefreshListAfterClose={props.setRefreshListAfterClose}
+          >
+            {resetForm => (_resetForm = resetForm)}
+          </QuestionForm>
+        ) : (
+          <QuestionStats inputData={props.inputData} />
+        )}
+      </Modal.Content>
+    </Modal>
   )
 }
 
-export default View
+export default connect((store: TStore) => ({
+  currentQuestionId: store.app.currentQuestionId,
+}))(View)

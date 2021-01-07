@@ -1,43 +1,47 @@
 import React from 'react'
+import { connect } from 'react-redux'
 import { Button, Header, Dropdown, Grid, Icon } from 'semantic-ui-react'
 
-import { APP_ICONS } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
+import { APP_ICONS, TStore, TRemoteData } from 'utils/index'
 import { UserAvatar, QuestionStatusArea } from 'client/components/index'
 import dict from 'dictionary/index'
 
-export default ({
-  inputData,
-  remoteData,
-  currentQuestionId,
-  no,
-  onNavPrevClick,
-  onNavNextClick,
-  onDropdownDeleteClick,
-  onDropdownReportClick,
-  closeAppModal,
-  onWatchClick,
-  makingRequest,
-  showQuickNavigation,
-  deletable,
-  watchable,
-  reportable,
-}) => (
+type TProps = {
+  remoteData: TRemoteData
+  currentQuestionId: string
+  inputData: IQuestion
+  no?: number
+  showQuickNavigation: boolean
+  makingRequest: boolean
+  deletable: boolean
+  watchable: boolean
+  reportable: boolean
+  onDropdownDeleteClick: () => void
+  onDropdownReportClick: () => void
+  onDropdownWatchClick: () => void
+  onNavPrevClick?: () => void
+  onNavNextClick?: () => void
+  closeAppModal?: () => void
+}
+
+const View = (props: TProps) => (
   <Grid>
     <Grid.Row columns={2}>
       <Grid.Column verticalAlign="middle">
         <Header as="h3">
           <div style={{ display: 'flex', alignItems: 'center' }}>
             <div style={{ marginRight: '15px' }}>
-              <UserAvatar customUserId={inputData.userId} size="S" />
+              <UserAvatar customUserId={props.inputData.userId} size="S" />
             </div>
             <div style={{ textDecoration: 'underline' }}>
-              {no ? `#${no}` : dict.modals.question.header.title.newQuestion}
+              {props.no ? `#${props.no}` : dict.modals.question.header.title.newQuestion}
             </div>
             <div>
               <QuestionStatusArea
-                remoteData={remoteData}
-                currentQuestionId={currentQuestionId}
-                inputData={inputData}
+                remoteData={props.remoteData}
+                currentQuestionId={props.currentQuestionId}
+                inputData={props.inputData}
               />
             </div>
           </div>
@@ -45,11 +49,11 @@ export default ({
       </Grid.Column>
       <Grid.Column verticalAlign="middle">
         <Button.Group floated="right">
-          {showQuickNavigation && (
+          {props.showQuickNavigation && (
             <div style={{ marginRight: '7px' }}>
               <Button.Group>
-                <Button icon="left chevron" onClick={onNavPrevClick} />
-                <Button icon="right chevron" onClick={onNavNextClick} />
+                <Button icon="left chevron" onClick={props.onNavPrevClick} />
+                <Button icon="right chevron" onClick={props.onNavNextClick} />
               </Button.Group>
             </div>
           )}
@@ -59,8 +63,8 @@ export default ({
               icon="dropdown"
               text={dict.modals.question.header.dropdown.label}
               pointing="top right"
-              loading={makingRequest}
-              disabled={makingRequest}
+              loading={props.makingRequest}
+              disabled={props.makingRequest}
             >
               <Dropdown.Menu>
                 <Dropdown.Item>
@@ -69,38 +73,40 @@ export default ({
                     {dict.modals.question.header.dropdown.items.share}
                   </b>
                 </Dropdown.Item>
-                {watchable && (
-                  <Dropdown.Item onClick={onWatchClick}>
+                {props.watchable && (
+                  <Dropdown.Item onClick={props.onDropdownWatchClick}>
                     <Icon {...APP_ICONS.watched} />
                     <b style={{ position: 'relative', left: '-5px' }}>
-                      {inputData.watched
+                      {props.inputData.watched
                         ? dict.modals.question.header.dropdown.items.unwatch
                         : dict.modals.question.header.dropdown.items.watch}
                     </b>
                   </Dropdown.Item>
                 )}
-                {reportable && (
-                  <Dropdown.Item onClick={onDropdownReportClick}>
+                {props.reportable && (
+                  <Dropdown.Item onClick={props.onDropdownReportClick}>
                     <Icon {...APP_ICONS.ban} />
                     <b style={{ position: 'relative', left: '-5px' }}>
                       {dict.modals.question.header.dropdown.items.report}
                     </b>
                   </Dropdown.Item>
                 )}
-                {deletable && (
-                  <Dropdown.Item onClick={onDropdownDeleteClick}>
+                {props.deletable && (
+                  <Dropdown.Item onClick={props.onDropdownDeleteClick}>
                     <Icon {...APP_ICONS.delete} />
                     <b style={{ position: 'relative', left: '-5px' }}>
                       {dict.modals.question.header.dropdown.items.delete}
                     </b>
                   </Dropdown.Item>
                 )}
-                <Dropdown.Item onClick={closeAppModal}>
-                  <Icon {...APP_ICONS.back} />
-                  <b style={{ position: 'relative', left: '-5px' }}>
-                    {dict.modals.question.header.dropdown.items.back}
-                  </b>
-                </Dropdown.Item>
+                {props.closeAppModal && (
+                  <Dropdown.Item onClick={props.closeAppModal}>
+                    <Icon {...APP_ICONS.back} />
+                    <b style={{ position: 'relative', left: '-5px' }}>
+                      {dict.modals.question.header.dropdown.items.back}
+                    </b>
+                  </Dropdown.Item>
+                )}
               </Dropdown.Menu>
             </Dropdown>
           </div>
@@ -109,3 +115,8 @@ export default ({
     </Grid.Row>
   </Grid>
 )
+
+export default connect((store: TStore) => ({
+  remoteData: store.remoteData,
+  currentQuestionId: store.app.currentQuestionId,
+}))(View)

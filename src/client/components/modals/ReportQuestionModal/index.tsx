@@ -6,22 +6,24 @@ import { ReportReason } from 'utils/index'
 import dict from 'dictionary/index'
 import initialValues from './initialValues'
 
-export default ({
-  showReportModal,
-  makingRequest,
-  onModalClose,
-  onModalCancelClick,
-  onReportConfirmClick,
-}) => (
-  <Modal size="tiny" open={showReportModal} onClose={onModalClose}>
+type TProps = {
+  show: boolean
+  makingRequest: boolean
+  onModalClose: () => void
+  onModalCancelClick: () => void
+  onConfirmClick: () => void
+}
+
+export default (props: TProps) => (
+  <Modal size="tiny" open={props.show} onClose={props.onModalClose}>
     <Header icon={<Icon name="ban" color="red" />} content={dict.modals.reportQuestion.header} />
     <Modal.Content>
       <Segment basic padded>
         <Header as="h5">{dict.modals.reportQuestion.description}</Header>
         <Segment basic padded>
-          <Formik initialValues={initialValues} onSubmit={onReportConfirmClick}>
+          <Formik initialValues={initialValues} onSubmit={props.onConfirmClick}>
             {({ handleSubmit, setFieldValue, values }) => (
-              <Form loading={makingRequest} onSubmit={handleSubmit}>
+              <Form loading={props.makingRequest} onSubmit={handleSubmit}>
                 <Form.Checkbox
                   label={dict.modals.reportQuestion.reasons.duplicate}
                   value={ReportReason.Duplicate}
@@ -52,14 +54,14 @@ export default ({
     <Modal.Actions>
       <Button.Group>
         <Button
-          disabled={makingRequest}
+          disabled={props.makingRequest}
           content={dict.modals.buttons.back}
-          onClick={onModalCancelClick}
+          onClick={props.onModalCancelClick}
         />
         <Button
-          disabled={makingRequest}
+          disabled={props.makingRequest}
           content={dict.modals.buttons.submit}
-          onClick={onReportConfirmClick}
+          onClick={props.onConfirmClick}
           color="green"
         />
       </Button.Group>
