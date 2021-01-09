@@ -1,18 +1,8 @@
 import React from 'react'
+import { Header, Segment, Icon, Grid, Placeholder, Button, Divider } from 'semantic-ui-react'
 
-import {
-  Header,
-  Segment,
-  Icon,
-  Grid,
-  Placeholder,
-  Button,
-  Divider,
-  Message,
-} from 'semantic-ui-react'
-
-import { COUNTRY_FLAG_SIZE } from 'utils/index'
-import { UserAvatar } from 'client/components/index'
+import { COUNTRY_FLAG_SIZE, PageError } from 'utils/index'
+import { UserAvatar, PageErrorMsg } from 'client/components/index'
 import dict from 'dictionary/index'
 
 const View = ({
@@ -27,14 +17,7 @@ const View = ({
   if (!authUser) return null
 
   if (displayNoUser) {
-    return (
-      <Message
-        error
-        icon="user"
-        header={dict.profilePage.noUserInfo.header}
-        content={dict.profilePage.noUserInfo.description}
-      />
-    )
+    return <PageErrorMsg pageError={PageError.NoSuchUserError} />
   }
 
   return (

@@ -19,7 +19,7 @@ export default (props: TProps) => {
   //
   if (!props.inputData) {
     return (
-      <Placeholder fluid style={{ height: '615px' }}>
+      <Placeholder fluid style={{ height: '75px' }}>
         <Placeholder.Image rectangular />
       </Placeholder>
     )

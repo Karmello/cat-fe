@@ -8,8 +8,9 @@ import { getPageByKey } from 'client/helpers'
 
 export default (err: AxiosError) => {
   //
-  const { dispatch } = getStore()
   const { push } = getHistory()
+  const { dispatch, getState } = getStore()
+  const { currentPageKey } = getState().app
 
   return new Promise((resolve, reject) => {
     //
@@ -19,9 +20,10 @@ export default (err: AxiosError) => {
       dispatch(toggleLoading(false))
       dispatch(setCurrentQuestionId(null))
 
-      if (err.response.status === 401) {
+      if (err.response.status === 401 && currentPageKey !== PageKey.AuthPage) {
         push(getPageByKey(PageKey.ErrorPage).path + '?code=401')
       }
+
       reject(err)
       //
     }, REQUEST_DELAY)

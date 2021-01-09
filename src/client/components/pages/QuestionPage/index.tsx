@@ -2,13 +2,23 @@ import React, { useEffect, useState } from 'react'
 import { Dispatch } from 'redux'
 import { connect } from 'react-redux'
 import { useLocation } from 'react-router-dom'
+import get from 'lodash/get'
 import qs from 'qs'
 
+import {
+  PageKey,
+  PageError,
+  FormName,
+  TStore,
+  TRemoteData,
+  TBrowseQuestionsFormValues,
+} from 'utils/index'
+
 import { IQuestion } from 'shared/utils/index'
-import { PageKey, FormName, TStore, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
 import { getQuestionRequest } from 'client/http/index'
 import { getPageByKey } from 'client/helpers/index'
 import { resetQuestionsData } from 'client/store/actions/index'
+import { PageErrorMsg } from 'client/components/index'
 
 import View from './View'
 
@@ -27,6 +37,7 @@ const QuestionPage = (props: TProps) => {
 
   const { pathname, search } = useLocation()
   const [inputData, setInputData] = useState<IQuestion>(null)
+  const [showErrorMsg, setShowErrorMsg] = useState<boolean>(false)
 
   useEffect(() => {
     const pagePath = getPageByKey(PageKey.QuestionPage)
@@ -35,11 +46,29 @@ const QuestionPage = (props: TProps) => {
       if (_id) {
         getQuestionRequest(_id.toString())
           .then(res => setInputData(res.data.data[0]))
-          .catch(err => setInputData(null))
+          .catch(err => setShowErrorMsg(true))
+      } else {
+        setShowErrorMsg(true)
       }
     }
     return () => dispatch(resetQuestionsData())
   }, [dispatch, pathname, search])
+
+  useEffect(() => {
+    const updatedQuestion = get(remoteData, 'questions.data[0]', null)
+    console.log(updatedQuestion)
+    if (inputData) {
+      if (updatedQuestion && updatedQuestion.watched !== inputData.watched) {
+        setInputData(updatedQuestion)
+      } else if (!updatedQuestion) {
+        setShowErrorMsg(true)
+      }
+    }
+  }, [inputData, remoteData])
+
+  if (showErrorMsg) {
+    return <PageErrorMsg pageError={PageError.NoSuchQuestionError} />
+  }
 
   return (
     <View

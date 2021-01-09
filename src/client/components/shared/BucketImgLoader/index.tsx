@@ -39,7 +39,8 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
 
   useEffect(() => {
     if (src) {
-      if (!Imgs.get(src)) {
+      const blobToSet = Imgs.get(src)
+      if (!blobToSet) {
         setBlobUrl(null)
         readFromBucket(src).then(
           res => {
@@ -49,18 +50,11 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
             loadImg(url)
           },
           err => {
-            fetch(defaultImg).then(res => {
-              res.arrayBuffer().then(buffer => {
-                const blob = new Blob([Buffer.from(buffer)], { type: 'image/png' })
-                const url = URL.createObjectURL(blob)
-                Imgs.set(src, url)
-                loadImg(url)
-              })
-            })
+            loadImg(defaultImg)
           }
         )
       } else {
-        setBlobUrl(Imgs.get(src))
+        setBlobUrl(blobToSet)
       }
     }
   }, [src, defaultImg])

@@ -16,10 +16,14 @@ type TProps = {
   currentQuestionId: string
 }
 
+let counter = 0
+
 const QuestionList = ({ dispatch, remoteData, currentQuestionId }: TProps) => {
   //
   const { push } = useHistory()
   const getOnItemClick = (_id: string) => () => dispatch(setCurrentQuestionId(_id))
+
+  counter += 1
 
   return (
     <div style={{ width: '100%' }}>
@@ -29,7 +33,7 @@ const QuestionList = ({ dispatch, remoteData, currentQuestionId }: TProps) => {
           push(`${getPageByKey(PageKey.ProfilePage).path}?_id=${item.userId}`)
 
         return (
-          <div key={i} style={{ marginTop: '10px' }}>
+          <div key={counter + '_' + i} style={{ marginTop: '10px' }}>
             <Segment tertiary raised>
               <div style={{ display: 'flex' }}>
                 <div style={{ paddingRight: '25px' }}>

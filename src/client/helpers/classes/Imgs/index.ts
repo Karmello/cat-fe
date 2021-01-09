@@ -13,4 +13,8 @@ export default class Imgs {
   static remove(remoteSrc: string): void {
     delete Imgs.blobUrls[remoteSrc]
   }
+
+  static removeAll(): void {
+    Imgs.blobUrls = {}
+  }
 }
