@@ -95,10 +95,6 @@ const QuestionHeader = (props: TProps) => {
   return (
     <>
       <View
-        no={props.no}
-        remoteData={props.remoteData}
-        inputData={props.inputData}
-        currentQuestionId={props.currentQuestionId}
         showQuickNavigation={showQuickNavigation}
         makingRequest={makingRequest}
         deletable={deletable}
@@ -108,9 +104,7 @@ const QuestionHeader = (props: TProps) => {
         onDropdownDeleteClick={onDropdownDeleteClick}
         onDropdownReportClick={onDropdownReportClick}
         onDropdownWatchClick={onDropdownWatchClick}
-        onNavPrevClick={props.onNavPrevClick}
-        onNavNextClick={props.onNavNextClick}
-        closeAppModal={props.closeAppModal}
+        {...props}
       />
       <DeleteQuestionModal
         show={showDeleteModal}

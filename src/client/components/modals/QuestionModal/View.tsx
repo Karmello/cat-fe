@@ -45,30 +45,13 @@ const View = (props: TProps) => {
     >
       <Modal.Header>
         <QuestionHeader
-          dispatch={props.dispatch}
-          remoteData={props.remoteData}
-          currentPageKey={props.currentPageKey}
-          currentQuestionId={props.currentQuestionId}
-          browseQuestionsForm={props.browseQuestionsForm}
-          inputData={props.inputData}
-          no={props.no}
-          setRefreshListAfterClose={props.setRefreshListAfterClose}
           onNavPrevClick={onNavPrevClick}
           onNavNextClick={onNavNextClick}
-          closeAppModal={props.closeAppModal}
+          {...props}
         />
       </Modal.Header>
       <Modal.Content scrolling>
-        <QuestionContent
-          dispatch={props.dispatch}
-          remoteData={props.remoteData}
-          currentPageKey={props.currentPageKey}
-          browseQuestionsForm={props.browseQuestionsForm}
-          inputData={props.inputData}
-          setRefreshListAfterClose={props.setRefreshListAfterClose}
-        >
-          {resetForm => (_resetForm = resetForm)}
-        </QuestionContent>
+        <QuestionContent {...props}>{resetForm => (_resetForm = resetForm)}</QuestionContent>
       </Modal.Content>
     </Modal>
   )

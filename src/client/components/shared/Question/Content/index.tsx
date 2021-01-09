@@ -36,14 +36,7 @@ export default (props: TProps) => {
         }
       />
       {!_didVote ? (
-        <QuestionForm
-          dispatch={props.dispatch}
-          remoteData={props.remoteData}
-          currentPageKey={props.currentPageKey}
-          browseQuestionsForm={props.browseQuestionsForm}
-          inputData={props.inputData}
-          setRefreshListAfterClose={props.setRefreshListAfterClose}
-        >
+        <QuestionForm {...props}>
           {resetForm => {
             if (props.children) props.children(resetForm)
           }}

@@ -63,15 +63,12 @@ const QuestionModal = (props: TProps) => {
   return (
     <View
       dispatch={dispatch}
-      remoteData={props.remoteData}
-      currentPageKey={props.currentPageKey}
-      browseQuestionsForm={props.browseQuestionsForm}
-      currentQuestionId={props.currentQuestionId}
       no={currentData.no}
       inputData={currentData.question}
       setRefreshListAfterClose={setRefreshListAfterClose}
       closeAppModal={onClose}
       onNavigate={onNavigate}
+      {...props}
     />
   )
 }

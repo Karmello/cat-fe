@@ -5212,6 +5212,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               no={null}
                               onNavNextClick={[Function]}
                               onNavPrevClick={[Function]}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -5327,8 +5328,19 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               setRefreshListAfterClose={[Function]}
                             >
                               <View
+                                browseQuestionsForm={
+                                  Object {
+                                    "filter": "ALL",
+                                    "keywords": "",
+                                    "keywordsMode": "ALL",
+                                    "sortBy": "timestamp",
+                                    "userFilter": null,
+                                  }
+                                }
                                 closeAppModal={[Function]}
+                                currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 currentQuestionId="123412341234123412341234"
+                                dispatch={[MockFunction]}
                                 inputData={
                                   Object {
                                     "_id": "123412341234123412341234",
@@ -5386,6 +5398,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 onDropdownWatchClick={[Function]}
                                 onNavNextClick={[Function]}
                                 onNavPrevClick={[Function]}
+                                onNavigate={[Function]}
                                 remoteData={
                                   Object {
                                     "newQuestion": Object {
@@ -5498,6 +5511,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
+                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={false}
                               >
                                 <Grid>
@@ -7751,7 +7765,9 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
+                              closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
+                              currentQuestionId="123412341234123412341234"
                               dispatch={[MockFunction]}
                               inputData={
                                 Object {
@@ -7802,6 +7818,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "watchers": Array [],
                                 }
                               }
+                              no={null}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -22796,6 +22814,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               no={null}
                               onNavNextClick={[Function]}
                               onNavPrevClick={[Function]}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -22969,9 +22988,20 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               setRefreshListAfterClose={[Function]}
                             >
                               <View
+                                browseQuestionsForm={
+                                  Object {
+                                    "filter": "ALL",
+                                    "keywords": "",
+                                    "keywordsMode": "ALL",
+                                    "sortBy": "timestamp",
+                                    "userFilter": null,
+                                  }
+                                }
                                 closeAppModal={[Function]}
+                                currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 currentQuestionId="123412341234123412341234"
                                 deletable={true}
+                                dispatch={[MockFunction]}
                                 inputData={
                                   Object {
                                     "_id": "123412341234123412341234",
@@ -23029,6 +23059,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 onDropdownWatchClick={[Function]}
                                 onNavNextClick={[Function]}
                                 onNavPrevClick={[Function]}
+                                onNavigate={[Function]}
                                 remoteData={
                                   Object {
                                     "newQuestion": Object {
@@ -23200,6 +23231,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 reportable={false}
+                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={true}
                                 watchable={false}
                               >
@@ -26277,7 +26309,9 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
+                              closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
+                              currentQuestionId="123412341234123412341234"
                               dispatch={[MockFunction]}
                               inputData={
                                 Object {
@@ -26328,6 +26362,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "watchers": Array [],
                                 }
                               }
+                              no={null}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -26590,7 +26626,9 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userFilter": null,
                                   }
                                 }
+                                closeAppModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
+                                currentQuestionId="123412341234123412341234"
                                 dispatch={[MockFunction]}
                                 inputData={
                                   Object {
@@ -26641,6 +26679,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "watchers": Array [],
                                   }
                                 }
+                                no={null}
+                                onNavigate={[Function]}
                                 remoteData={
                                   Object {
                                     "newQuestion": Object {
@@ -36917,6 +36957,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               no={1}
                               onNavNextClick={[Function]}
                               onNavPrevClick={[Function]}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -37090,9 +37131,20 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               setRefreshListAfterClose={[Function]}
                             >
                               <View
+                                browseQuestionsForm={
+                                  Object {
+                                    "filter": "ALL",
+                                    "keywords": "",
+                                    "keywordsMode": "ALL",
+                                    "sortBy": "timestamp",
+                                    "userFilter": null,
+                                  }
+                                }
                                 closeAppModal={[Function]}
+                                currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 currentQuestionId="123412341234123412341234"
                                 deletable={true}
+                                dispatch={[MockFunction]}
                                 inputData={
                                   Object {
                                     "_id": "123412341234123412341234",
@@ -37150,6 +37202,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 onDropdownWatchClick={[Function]}
                                 onNavNextClick={[Function]}
                                 onNavPrevClick={[Function]}
+                                onNavigate={[Function]}
                                 remoteData={
                                   Object {
                                     "newQuestion": Object {
@@ -37321,6 +37374,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 reportable={false}
+                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={true}
                                 watchable={false}
                               >
@@ -42140,7 +42194,9 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
+                              closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
+                              currentQuestionId="123412341234123412341234"
                               dispatch={[MockFunction]}
                               inputData={
                                 Object {
@@ -42191,6 +42247,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "watchers": Array [],
                                 }
                               }
+                              no={1}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -60819,6 +60877,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               no={1}
                               onNavNextClick={[Function]}
                               onNavPrevClick={[Function]}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -60992,9 +61051,20 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               setRefreshListAfterClose={[Function]}
                             >
                               <View
+                                browseQuestionsForm={
+                                  Object {
+                                    "filter": "ALL",
+                                    "keywords": "",
+                                    "keywordsMode": "ALL",
+                                    "sortBy": "timestamp",
+                                    "userFilter": null,
+                                  }
+                                }
                                 closeAppModal={[Function]}
+                                currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 currentQuestionId="123412341234123412341234"
                                 deletable={true}
+                                dispatch={[MockFunction]}
                                 inputData={
                                   Object {
                                     "_id": "123412341234123412341234",
@@ -61052,6 +61122,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 onDropdownWatchClick={[Function]}
                                 onNavNextClick={[Function]}
                                 onNavPrevClick={[Function]}
+                                onNavigate={[Function]}
                                 remoteData={
                                   Object {
                                     "newQuestion": Object {
@@ -61223,6 +61294,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 reportable={false}
+                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={true}
                                 watchable={false}
                               >
@@ -66611,7 +66683,9 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
+                              closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
+                              currentQuestionId="123412341234123412341234"
                               dispatch={[MockFunction]}
                               inputData={
                                 Object {
@@ -66662,6 +66736,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "watchers": Array [],
                                 }
                               }
+                              no={1}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -66924,7 +67000,9 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userFilter": null,
                                   }
                                 }
+                                closeAppModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
+                                currentQuestionId="123412341234123412341234"
                                 dispatch={[MockFunction]}
                                 inputData={
                                   Object {
@@ -66975,6 +67053,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "watchers": Array [],
                                   }
                                 }
+                                no={1}
+                                onNavigate={[Function]}
                                 remoteData={
                                   Object {
                                     "newQuestion": Object {
@@ -80337,6 +80417,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               no={null}
                               onNavNextClick={[Function]}
                               onNavPrevClick={[Function]}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -80452,8 +80533,46 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               setRefreshListAfterClose={[Function]}
                             >
                               <View
+                                browseQuestionsForm={
+                                  Object {
+                                    "filter": "ALL",
+                                    "keywords": "",
+                                    "keywordsMode": "ALL",
+                                    "sortBy": "timestamp",
+                                    "userFilter": null,
+                                  }
+                                }
                                 closeAppModal={[Function]}
+                                currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 currentQuestionId="123412341234123412341234"
+                                dispatch={
+                                  [MockFunction] {
+                                    "calls": Array [
+                                      Array [
+                                        Object {
+                                          "payload": null,
+                                          "type": "SET_CURRENT_QUESTION_ID",
+                                        },
+                                      ],
+                                      Array [
+                                        Object {
+                                          "payload": null,
+                                          "type": "STORE_NEW_QUESTION_DATA",
+                                        },
+                                      ],
+                                    ],
+                                    "results": Array [
+                                      Object {
+                                        "type": "return",
+                                        "value": undefined,
+                                      },
+                                      Object {
+                                        "type": "return",
+                                        "value": undefined,
+                                      },
+                                    ],
+                                  }
+                                }
                                 inputData={
                                   Object {
                                     "_id": "123412341234123412341234",
@@ -80511,6 +80630,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 onDropdownWatchClick={[Function]}
                                 onNavNextClick={[Function]}
                                 onNavPrevClick={[Function]}
+                                onNavigate={[Function]}
                                 remoteData={
                                   Object {
                                     "newQuestion": Object {
@@ -80623,6 +80743,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
+                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={false}
                               >
                                 <Grid>
@@ -87356,7 +87477,9 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
+                              closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
+                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
@@ -87434,6 +87557,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "watchers": Array [],
                                 }
                               }
+                              no={null}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -112067,6 +112192,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               no={null}
                               onNavNextClick={[Function]}
                               onNavPrevClick={[Function]}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -112182,8 +112308,36 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               setRefreshListAfterClose={[Function]}
                             >
                               <View
+                                browseQuestionsForm={
+                                  Object {
+                                    "filter": "ALL",
+                                    "keywords": "",
+                                    "keywordsMode": "ALL",
+                                    "sortBy": "timestamp",
+                                    "userFilter": null,
+                                  }
+                                }
                                 closeAppModal={[Function]}
+                                currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 currentQuestionId="123412341234123412341234"
+                                dispatch={
+                                  [MockFunction] {
+                                    "calls": Array [
+                                      Array [
+                                        Object {
+                                          "payload": "123412341234123412341234",
+                                          "type": "SET_CURRENT_QUESTION_ID",
+                                        },
+                                      ],
+                                    ],
+                                    "results": Array [
+                                      Object {
+                                        "type": "return",
+                                        "value": undefined,
+                                      },
+                                    ],
+                                  }
+                                }
                                 inputData={
                                   Object {
                                     "_id": "123412341234123412341234",
@@ -112241,6 +112395,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 onDropdownWatchClick={[Function]}
                                 onNavNextClick={[Function]}
                                 onNavPrevClick={[Function]}
+                                onNavigate={[Function]}
                                 remoteData={
                                   Object {
                                     "newQuestion": Object {
@@ -112353,6 +112508,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
+                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={false}
                               >
                                 <Grid>
@@ -120676,7 +120832,9 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
+                              closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
+                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
@@ -120744,6 +120902,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "watchers": Array [],
                                 }
                               }
+                              no={null}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -148000,6 +148160,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               no={null}
                               onNavNextClick={[Function]}
                               onNavPrevClick={[Function]}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -148162,8 +148323,36 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               setRefreshListAfterClose={[Function]}
                             >
                               <View
+                                browseQuestionsForm={
+                                  Object {
+                                    "filter": "ALL",
+                                    "keywords": "",
+                                    "keywordsMode": "ALL",
+                                    "sortBy": "timestamp",
+                                    "userFilter": null,
+                                  }
+                                }
                                 closeAppModal={[Function]}
+                                currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 currentQuestionId="123412341234123412341234"
+                                dispatch={
+                                  [MockFunction] {
+                                    "calls": Array [
+                                      Array [
+                                        Object {
+                                          "payload": "888888888888888888888888",
+                                          "type": "SET_CURRENT_QUESTION_ID",
+                                        },
+                                      ],
+                                    ],
+                                    "results": Array [
+                                      Object {
+                                        "type": "return",
+                                        "value": undefined,
+                                      },
+                                    ],
+                                  }
+                                }
                                 inputData={
                                   Object {
                                     "_id": "123412341234123412341234",
@@ -148221,6 +148410,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 onDropdownWatchClick={[Function]}
                                 onNavNextClick={[Function]}
                                 onNavPrevClick={[Function]}
+                                onNavigate={[Function]}
                                 remoteData={
                                   Object {
                                     "newQuestion": Object {
@@ -148380,6 +148570,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
+                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={true}
                               >
                                 <Grid>
@@ -158504,7 +158695,9 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
+                              closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
+                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
@@ -158572,6 +158765,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "watchers": Array [],
                                 }
                               }
+                              no={null}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -188142,6 +188337,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               no={null}
                               onNavNextClick={[Function]}
                               onNavPrevClick={[Function]}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -188257,8 +188453,36 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               setRefreshListAfterClose={[Function]}
                             >
                               <View
+                                browseQuestionsForm={
+                                  Object {
+                                    "filter": "ALL",
+                                    "keywords": "",
+                                    "keywordsMode": "ALL",
+                                    "sortBy": "timestamp",
+                                    "userFilter": null,
+                                  }
+                                }
                                 closeAppModal={[Function]}
+                                currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 currentQuestionId="123412341234123412341234"
+                                dispatch={
+                                  [MockFunction] {
+                                    "calls": Array [
+                                      Array [
+                                        Object {
+                                          "payload": "123412341234123412341234",
+                                          "type": "SET_CURRENT_QUESTION_ID",
+                                        },
+                                      ],
+                                    ],
+                                    "results": Array [
+                                      Object {
+                                        "type": "return",
+                                        "value": undefined,
+                                      },
+                                    ],
+                                  }
+                                }
                                 inputData={
                                   Object {
                                     "_id": "123412341234123412341234",
@@ -188316,6 +188540,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 onDropdownWatchClick={[Function]}
                                 onNavNextClick={[Function]}
                                 onNavPrevClick={[Function]}
+                                onNavigate={[Function]}
                                 remoteData={
                                   Object {
                                     "newQuestion": Object {
@@ -188428,6 +188653,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
+                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={false}
                               >
                                 <Grid>
@@ -199979,7 +200205,9 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
+                              closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
+                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
@@ -200047,6 +200275,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "watchers": Array [],
                                 }
                               }
+                              no={null}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -232145,6 +232375,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               no={null}
                               onNavNextClick={[Function]}
                               onNavPrevClick={[Function]}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
@@ -232307,8 +232538,36 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               setRefreshListAfterClose={[Function]}
                             >
                               <View
+                                browseQuestionsForm={
+                                  Object {
+                                    "filter": "ALL",
+                                    "keywords": "",
+                                    "keywordsMode": "ALL",
+                                    "sortBy": "timestamp",
+                                    "userFilter": null,
+                                  }
+                                }
                                 closeAppModal={[Function]}
+                                currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 currentQuestionId="123412341234123412341234"
+                                dispatch={
+                                  [MockFunction] {
+                                    "calls": Array [
+                                      Array [
+                                        Object {
+                                          "payload": "888888888888888888888888",
+                                          "type": "SET_CURRENT_QUESTION_ID",
+                                        },
+                                      ],
+                                    ],
+                                    "results": Array [
+                                      Object {
+                                        "type": "return",
+                                        "value": undefined,
+                                      },
+                                    ],
+                                  }
+                                }
                                 inputData={
                                   Object {
                                     "_id": "123412341234123412341234",
@@ -232366,6 +232625,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 onDropdownWatchClick={[Function]}
                                 onNavNextClick={[Function]}
                                 onNavPrevClick={[Function]}
+                                onNavigate={[Function]}
                                 remoteData={
                                   Object {
                                     "newQuestion": Object {
@@ -232525,6 +232785,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
+                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={true}
                               >
                                 <Grid>
@@ -245877,7 +246138,9 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
+                              closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
+                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
@@ -245945,6 +246208,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "watchers": Array [],
                                 }
                               }
+                              no={null}
+                              onNavigate={[Function]}
                               remoteData={
                                 Object {
                                   "newQuestion": Object {
