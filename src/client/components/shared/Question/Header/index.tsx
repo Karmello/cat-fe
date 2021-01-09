@@ -6,11 +6,7 @@ import { Filter, IQuestion } from 'shared/utils/index'
 import { PageKey, AppSnackBarType, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
 import { deleteQuestionRequest, watchQuestionRequest } from 'client/http/index'
-import {
-  resetQuestionsData,
-  setCurrentQuestionId,
-  toggleSnackBar,
-} from 'client/store/actions/index'
+import { toggleSnackBar } from 'client/store/actions/index'
 import { copyToClipboard, getPageByKey } from 'client/helpers/index'
 
 import dict from 'dictionary/index'
@@ -41,13 +37,6 @@ const QuestionHeader = (props: TProps) => {
     return deleteQuestionRequest(id).then(() => {
       act(() => setShowDeleteModal(false))
       setMakingRequest(false)
-      if (currentPageKey === PageKey.BrowseQuestionsPage) {
-        props.dispatch(setCurrentQuestionId(null))
-        const hiddenSearchQuestionsButton = document.getElementById('hiddenSearchQuestionsButton')
-        if (hiddenSearchQuestionsButton) hiddenSearchQuestionsButton.click()
-      } else if (currentPageKey === PageKey.QuestionPage) {
-        props.dispatch(resetQuestionsData())
-      }
     })
   }
 
