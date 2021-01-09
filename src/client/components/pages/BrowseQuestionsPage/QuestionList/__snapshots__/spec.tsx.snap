@@ -54,6 +54,7 @@ exports[`QuestionList component should match snapshot 1`] = `
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
             "watched": false,
+            "watchers": Array [],
           },
           Object {
             "_id": "123412341234123412341234",
@@ -100,6 +101,7 @@ exports[`QuestionList component should match snapshot 1`] = `
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
             "watched": false,
+            "watchers": Array [],
           },
         ],
       },
@@ -212,7 +214,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                 dividing={true}
                 style={
                   Object {
-                    "margin": 0,
+                    "margin": "0 0 5px 0",
                   }
                 }
               >
@@ -220,7 +222,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                   className="ui dividing header"
                   style={
                     Object {
-                      "margin": 0,
+                      "margin": "0 0 5px 0",
                     }
                   }
                 >
@@ -240,7 +242,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                 style={
                   Object {
                     "fontStyle": "italic",
-                    "margin": "10px 0 0 0",
+                    "margin": "0 0 10px 0",
                   }
                 }
               >
@@ -249,7 +251,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                   style={
                     Object {
                       "fontStyle": "italic",
-                      "margin": "10px 0 0 0",
+                      "margin": "0 0 10px 0",
                     }
                   }
                 >
@@ -304,6 +306,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                     "timestamp": 1566462725620,
                     "userId": "123412341234123412341234",
                     "watched": false,
+                    "watchers": Array [],
                   }
                 }
                 remoteData={
@@ -356,6 +359,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                           "timestamp": 1566462725620,
                           "userId": "123412341234123412341234",
                           "watched": false,
+                          "watchers": Array [],
                         },
                         Object {
                           "_id": "123412341234123412341234",
@@ -402,6 +406,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                           "timestamp": 1566462725620,
                           "userId": "123412341234123412341234",
                           "watched": false,
+                          "watchers": Array [],
                         },
                       ],
                     },
@@ -434,6 +439,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                             "marginRight": "5px",
                           }
                         }
+                        title="Created"
                       >
                         <Icon
                           as="i"
@@ -466,6 +472,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                             "marginRight": "5px",
                           }
                         }
+                        title="Answered"
                       >
                         <Icon
                           as="i"
@@ -501,11 +508,8 @@ exports[`QuestionList component should match snapshot 1`] = `
               onClick={[Function]}
               style={
                 Object {
-                  "alignSelf": "flex-end",
-                  "fontWeight": "bold",
                   "paddingLeft": "25px",
                   "textAlign": "right",
-                  "textDecoration": "underline",
                 }
               }
             >
@@ -604,7 +608,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                 dividing={true}
                 style={
                   Object {
-                    "margin": 0,
+                    "margin": "0 0 5px 0",
                   }
                 }
               >
@@ -612,7 +616,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                   className="ui dividing header"
                   style={
                     Object {
-                      "margin": 0,
+                      "margin": "0 0 5px 0",
                     }
                   }
                 >
@@ -632,7 +636,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                 style={
                   Object {
                     "fontStyle": "italic",
-                    "margin": "10px 0 0 0",
+                    "margin": "0 0 10px 0",
                   }
                 }
               >
@@ -641,7 +645,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                   style={
                     Object {
                       "fontStyle": "italic",
-                      "margin": "10px 0 0 0",
+                      "margin": "0 0 10px 0",
                     }
                   }
                 >
@@ -696,6 +700,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                     "timestamp": 1566462725620,
                     "userId": "123412341234123412341234",
                     "watched": false,
+                    "watchers": Array [],
                   }
                 }
                 remoteData={
@@ -748,6 +753,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                           "timestamp": 1566462725620,
                           "userId": "123412341234123412341234",
                           "watched": false,
+                          "watchers": Array [],
                         },
                         Object {
                           "_id": "123412341234123412341234",
@@ -794,6 +800,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                           "timestamp": 1566462725620,
                           "userId": "123412341234123412341234",
                           "watched": false,
+                          "watchers": Array [],
                         },
                       ],
                     },
@@ -826,6 +833,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                             "marginRight": "5px",
                           }
                         }
+                        title="Created"
                       >
                         <Icon
                           as="i"
@@ -858,6 +866,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                             "marginRight": "5px",
                           }
                         }
+                        title="Answered"
                       >
                         <Icon
                           as="i"
@@ -893,11 +902,8 @@ exports[`QuestionList component should match snapshot 1`] = `
               onClick={[Function]}
               style={
                 Object {
-                  "alignSelf": "flex-end",
-                  "fontWeight": "bold",
                   "paddingLeft": "25px",
                   "textAlign": "right",
-                  "textDecoration": "underline",
                 }
               }
             >
@@ -966,6 +972,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
             "watched": false,
+            "watchers": Array [],
           },
         ],
       },
@@ -1078,7 +1085,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                 dividing={true}
                 style={
                   Object {
-                    "margin": 0,
+                    "margin": "0 0 5px 0",
                   }
                 }
               >
@@ -1086,7 +1093,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                   className="ui dividing header"
                   style={
                     Object {
-                      "margin": 0,
+                      "margin": "0 0 5px 0",
                     }
                   }
                 >
@@ -1106,7 +1113,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                 style={
                   Object {
                     "fontStyle": "italic",
-                    "margin": "10px 0 0 0",
+                    "margin": "0 0 10px 0",
                   }
                 }
               >
@@ -1115,7 +1122,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                   style={
                     Object {
                       "fontStyle": "italic",
-                      "margin": "10px 0 0 0",
+                      "margin": "0 0 10px 0",
                     }
                   }
                 >
@@ -1170,6 +1177,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                     "timestamp": 1566462725620,
                     "userId": "123412341234123412341234",
                     "watched": false,
+                    "watchers": Array [],
                   }
                 }
                 remoteData={
@@ -1222,6 +1230,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                           "timestamp": 1566462725620,
                           "userId": "123412341234123412341234",
                           "watched": false,
+                          "watchers": Array [],
                         },
                       ],
                     },
@@ -1254,6 +1263,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                             "marginRight": "5px",
                           }
                         }
+                        title="Created"
                       >
                         <Icon
                           as="i"
@@ -1286,6 +1296,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
                             "marginRight": "5px",
                           }
                         }
+                        title="Answered"
                       >
                         <Icon
                           as="i"
@@ -1321,11 +1332,8 @@ exports[`QuestionList component should match snapshot when no user remote data 1
               onClick={[Function]}
               style={
                 Object {
-                  "alignSelf": "flex-end",
-                  "fontWeight": "bold",
                   "paddingLeft": "25px",
                   "textAlign": "right",
-                  "textDecoration": "underline",
                 }
               }
             >

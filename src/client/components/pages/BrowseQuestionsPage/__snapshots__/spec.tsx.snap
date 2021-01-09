@@ -63,6 +63,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
             "watched": false,
+            "watchers": Array [],
           },
           Object {
             "_id": "123412341234123412341234",
@@ -109,6 +110,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
             "watched": false,
+            "watchers": Array [],
           },
         ],
       },
@@ -202,6 +204,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
               "watched": false,
+              "watchers": Array [],
             },
             Object {
               "_id": "123412341234123412341234",
@@ -248,6 +251,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
               "watched": false,
+              "watchers": Array [],
             },
           ],
         },
@@ -423,6 +427,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                 "timestamp": 1566462725620,
                 "userId": "123412341234123412341234",
                 "watched": false,
+                "watchers": Array [],
               },
               Object {
                 "_id": "123412341234123412341234",
@@ -469,6 +474,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                 "timestamp": 1566462725620,
                 "userId": "123412341234123412341234",
                 "watched": false,
+                "watchers": Array [],
               },
             ],
           },
@@ -557,6 +563,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   "timestamp": 1566462725620,
                   "userId": "123412341234123412341234",
                   "watched": false,
+                  "watchers": Array [],
                 },
                 Object {
                   "_id": "123412341234123412341234",
@@ -603,6 +610,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   "timestamp": 1566462725620,
                   "userId": "123412341234123412341234",
                   "watched": false,
+                  "watchers": Array [],
                 },
               ],
             },
@@ -671,10 +679,10 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   className="ui centered stackable two column grid"
                 >
                   <GridColumn
-                    width={4}
+                    width={5}
                   >
                     <div
-                      className="four wide column"
+                      className="five wide column"
                     >
                       <div
                         className="fluidMenu"
@@ -1039,10 +1047,10 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                     </div>
                   </GridColumn>
                   <GridColumn
-                    width={12}
+                    width={11}
                   >
                     <div
-                      className="twelve wide column"
+                      className="eleven wide column"
                     >
                       <FormInput
                         as={[Function]}
@@ -1882,9 +1890,11 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                 selection={true}
                 style={
                   Object {
+                    "alignItems": "center",
                     "border": "none",
                     "borderRadius": 0,
                     "borderRight": "1px solid lightgray",
+                    "display": "flex",
                     "whiteSpace": "nowrap",
                   }
                 }
@@ -2066,9 +2076,11 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   selection={true}
                   style={
                     Object {
+                      "alignItems": "center",
                       "border": "none",
                       "borderRadius": 0,
                       "borderRight": "1px solid lightgray",
+                      "display": "flex",
                       "whiteSpace": "nowrap",
                     }
                   }
@@ -2086,7 +2098,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                           class="ui compact search selection dropdown"
                           content="1"
                           role="combobox"
-                          style="border-right: 1px solid lightgray; border-radius: 0; white-space: nowrap;"
+                          style="border-right: 1px solid lightgray; border-radius: 0; white-space: nowrap; display: flex; align-items: center;"
                           type="pageItem"
                         >
                           <input
@@ -2149,7 +2161,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                             class="ui compact search selection dropdown"
                             content="1"
                             role="combobox"
-                            style="border-right: 1px solid lightgray; border-radius: 0; white-space: nowrap;"
+                            style="border-right: 1px solid lightgray; border-radius: 0; white-space: nowrap; display: flex; align-items: center;"
                             type="pageItem"
                           >
                             <input
@@ -2218,9 +2230,11 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                         role="combobox"
                         style={
                           Object {
+                            "alignItems": "center",
                             "border": "none",
                             "borderRadius": 0,
                             "borderRight": "1px solid lightgray",
+                            "display": "flex",
                             "whiteSpace": "nowrap",
                           }
                         }
@@ -2552,6 +2566,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   "timestamp": 1566462725620,
                   "userId": "123412341234123412341234",
                   "watched": false,
+                  "watchers": Array [],
                 },
                 Object {
                   "_id": "123412341234123412341234",
@@ -2598,6 +2613,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                   "timestamp": 1566462725620,
                   "userId": "123412341234123412341234",
                   "watched": false,
+                  "watchers": Array [],
                 },
               ],
             },
@@ -2719,7 +2735,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                       dividing={true}
                       style={
                         Object {
-                          "margin": 0,
+                          "margin": "0 0 5px 0",
                         }
                       }
                     >
@@ -2727,7 +2743,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                         className="ui dividing header"
                         style={
                           Object {
-                            "margin": 0,
+                            "margin": "0 0 5px 0",
                           }
                         }
                       >
@@ -2747,7 +2763,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                       style={
                         Object {
                           "fontStyle": "italic",
-                          "margin": "10px 0 0 0",
+                          "margin": "0 0 10px 0",
                         }
                       }
                     >
@@ -2756,7 +2772,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                         style={
                           Object {
                             "fontStyle": "italic",
-                            "margin": "10px 0 0 0",
+                            "margin": "0 0 10px 0",
                           }
                         }
                       >
@@ -2811,6 +2827,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                           "timestamp": 1566462725620,
                           "userId": "123412341234123412341234",
                           "watched": false,
+                          "watchers": Array [],
                         }
                       }
                       remoteData={
@@ -2863,6 +2880,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                 "timestamp": 1566462725620,
                                 "userId": "123412341234123412341234",
                                 "watched": false,
+                                "watchers": Array [],
                               },
                               Object {
                                 "_id": "123412341234123412341234",
@@ -2909,6 +2927,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                 "timestamp": 1566462725620,
                                 "userId": "123412341234123412341234",
                                 "watched": false,
+                                "watchers": Array [],
                               },
                             ],
                           },
@@ -2950,6 +2969,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                   "marginRight": "5px",
                                 }
                               }
+                              title="Created"
                             >
                               <Icon
                                 as="i"
@@ -2982,6 +3002,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                   "marginRight": "5px",
                                 }
                               }
+                              title="Answered"
                             >
                               <Icon
                                 as="i"
@@ -3017,11 +3038,8 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                     onClick={[Function]}
                     style={
                       Object {
-                        "alignSelf": "flex-end",
-                        "fontWeight": "bold",
                         "paddingLeft": "25px",
                         "textAlign": "right",
-                        "textDecoration": "underline",
                       }
                     }
                   >
@@ -3120,7 +3138,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                       dividing={true}
                       style={
                         Object {
-                          "margin": 0,
+                          "margin": "0 0 5px 0",
                         }
                       }
                     >
@@ -3128,7 +3146,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                         className="ui dividing header"
                         style={
                           Object {
-                            "margin": 0,
+                            "margin": "0 0 5px 0",
                           }
                         }
                       >
@@ -3148,7 +3166,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                       style={
                         Object {
                           "fontStyle": "italic",
-                          "margin": "10px 0 0 0",
+                          "margin": "0 0 10px 0",
                         }
                       }
                     >
@@ -3157,7 +3175,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                         style={
                           Object {
                             "fontStyle": "italic",
-                            "margin": "10px 0 0 0",
+                            "margin": "0 0 10px 0",
                           }
                         }
                       >
@@ -3212,6 +3230,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                           "timestamp": 1566462725620,
                           "userId": "123412341234123412341234",
                           "watched": false,
+                          "watchers": Array [],
                         }
                       }
                       remoteData={
@@ -3264,6 +3283,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                 "timestamp": 1566462725620,
                                 "userId": "123412341234123412341234",
                                 "watched": false,
+                                "watchers": Array [],
                               },
                               Object {
                                 "_id": "123412341234123412341234",
@@ -3310,6 +3330,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                 "timestamp": 1566462725620,
                                 "userId": "123412341234123412341234",
                                 "watched": false,
+                                "watchers": Array [],
                               },
                             ],
                           },
@@ -3351,6 +3372,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                                   "marginRight": "5px",
                                 }
                               }
+                              title="Created"
                             >
                               <Icon
                                 as="i"
@@ -3386,11 +3408,8 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                     onClick={[Function]}
                     style={
                       Object {
-                        "alignSelf": "flex-end",
-                        "fontWeight": "bold",
                         "paddingLeft": "25px",
                         "textAlign": "right",
-                        "textDecoration": "underline",
                       }
                     }
                   >
@@ -3535,6 +3554,7 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
             "watched": false,
+            "watchers": Array [],
           },
           Object {
             "_id": "123412341234123412341234",
@@ -3581,6 +3601,7 @@ exports[`BrowseQuestionsPage component should shallow render 1`] = `
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
             "watched": false,
+            "watchers": Array [],
           },
         ],
       },

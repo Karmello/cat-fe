@@ -8,9 +8,9 @@ import { storeNewQuestionData, setCurrentQuestionId } from 'client/store/actions
 import View from './View'
 
 type TProps = {
+  remoteData: TRemoteData
   currentPageKey: PageKey
   currentQuestionId: string
-  remoteData: TRemoteData
   browseQuestionsForm: TBrowseQuestionsFormValues
 }
 
@@ -62,6 +62,11 @@ const QuestionModal = (props: TProps) => {
 
   return (
     <View
+      dispatch={dispatch}
+      remoteData={props.remoteData}
+      currentPageKey={props.currentPageKey}
+      browseQuestionsForm={props.browseQuestionsForm}
+      currentQuestionId={props.currentQuestionId}
       no={currentData.no}
       inputData={currentData.question}
       setRefreshListAfterClose={setRefreshListAfterClose}

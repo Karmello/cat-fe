@@ -1,5 +1,4 @@
 import React from 'react'
-import { connect } from 'react-redux'
 import { Dispatch } from 'redux'
 import { Formik } from 'formik'
 import { Form, Button, Checkbox, Divider, Segment } from 'semantic-ui-react'
@@ -7,10 +6,8 @@ import { Form, Button, Checkbox, Divider, Segment } from 'semantic-ui-react'
 import { Filter, IQuestion } from 'shared/utils/index'
 
 import {
-  TStore,
   TAnswerQuestionFormValues,
   PageKey,
-  FormName,
   TRemoteData,
   TBrowseQuestionsFormValues,
 } from 'utils/index'
@@ -126,8 +123,4 @@ const QuestionForm = (props: TProps) => {
   )
 }
 
-export default connect((store: TStore) => ({
-  remoteData: store.remoteData,
-  currentPageKey: store.app.currentPageKey,
-  browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
-}))(QuestionForm)
+export default QuestionForm

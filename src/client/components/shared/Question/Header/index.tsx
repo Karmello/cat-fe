@@ -1,18 +1,9 @@
 import React, { useState } from 'react'
-import { connect } from 'react-redux'
 import { Dispatch } from 'redux'
 import { act } from 'react-dom/test-utils'
 
-import {
-  PageKey,
-  FormName,
-  AppSnackBarType,
-  TRemoteData,
-  TBrowseQuestionsFormValues,
-  TStore,
-} from 'utils/index'
-
 import { Filter, IQuestion } from 'shared/utils/index'
+import { PageKey, AppSnackBarType, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
 import { deleteQuestionRequest, watchQuestionRequest } from 'client/http/index'
 import { setCurrentQuestionId, toggleSnackBar } from 'client/store/actions/index'
@@ -25,6 +16,7 @@ type TProps = {
   dispatch: Dispatch
   remoteData: TRemoteData
   currentPageKey: PageKey
+  currentQuestionId: string
   browseQuestionsForm: TBrowseQuestionsFormValues
   inputData: IQuestion
   no?: number
@@ -104,7 +96,9 @@ const QuestionHeader = (props: TProps) => {
     <>
       <View
         no={props.no}
+        remoteData={props.remoteData}
         inputData={props.inputData}
+        currentQuestionId={props.currentQuestionId}
         showQuickNavigation={showQuickNavigation}
         makingRequest={makingRequest}
         deletable={deletable}
@@ -136,8 +130,4 @@ const QuestionHeader = (props: TProps) => {
   )
 }
 
-export default connect((store: TStore) => ({
-  remoteData: store.remoteData,
-  currentPageKey: store.app.currentPageKey,
-  browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
-}))(QuestionHeader)
+export default QuestionHeader

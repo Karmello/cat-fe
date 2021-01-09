@@ -28,6 +28,7 @@ export const dbQuestionMock = {
     multipleChoice: true,
     maxSelectable: 3,
   },
+  watchers: [],
   watched: false,
 }
 
@@ -47,6 +48,7 @@ export const dbQuestionMock2 = {
     multipleChoice: true,
     maxSelectable: 3,
   },
+  watchers: [],
   watched: false,
 }
 
@@ -66,5 +68,6 @@ export const dbQuestionMock3 = {
     multipleChoice: false,
     maxSelectable: 1,
   },
+  watchers: [],
   watched: false,
 }

@@ -1,13 +1,17 @@
 import React from 'react'
-import { connect } from 'react-redux'
+import { Dispatch } from 'redux'
 import { Modal } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { Direction, TStore } from 'utils/index'
+import { PageKey, Direction, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
 import { QuestionHeader, QuestionContent } from 'client/components/index'
 import { didVote } from 'client/helpers/index'
 
 type TProps = {
+  dispatch: Dispatch
+  remoteData: TRemoteData
+  currentPageKey: PageKey
+  browseQuestionsForm: TBrowseQuestionsFormValues
   currentQuestionId: string
   inputData: IQuestion
   no: number
@@ -41,6 +45,11 @@ const View = (props: TProps) => {
     >
       <Modal.Header>
         <QuestionHeader
+          dispatch={props.dispatch}
+          remoteData={props.remoteData}
+          currentPageKey={props.currentPageKey}
+          currentQuestionId={props.currentQuestionId}
+          browseQuestionsForm={props.browseQuestionsForm}
           inputData={props.inputData}
           no={props.no}
           setRefreshListAfterClose={props.setRefreshListAfterClose}
@@ -51,6 +60,10 @@ const View = (props: TProps) => {
       </Modal.Header>
       <Modal.Content scrolling>
         <QuestionContent
+          dispatch={props.dispatch}
+          remoteData={props.remoteData}
+          currentPageKey={props.currentPageKey}
+          browseQuestionsForm={props.browseQuestionsForm}
           inputData={props.inputData}
           setRefreshListAfterClose={props.setRefreshListAfterClose}
         >
@@ -61,6 +74,4 @@ const View = (props: TProps) => {
   )
 }
 
-export default connect((store: TStore) => ({
-  currentQuestionId: store.app.currentQuestionId,
-}))(View)
+export default View

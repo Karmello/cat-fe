@@ -248,6 +248,7 @@ exports[`QuestionStats component should shallow render 1`] = `
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
               "watched": false,
+              "watchers": Array [],
             }
           }
           totalVotes={386}

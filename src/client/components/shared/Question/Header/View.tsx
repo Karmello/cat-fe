@@ -1,9 +1,8 @@
 import React from 'react'
-import { connect } from 'react-redux'
 import { Button, Header, Dropdown, Grid, Icon } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { APP_ICONS, TStore, TRemoteData } from 'utils/index'
+import { APP_ICONS, TRemoteData } from 'utils/index'
 import { UserAvatar, QuestionStatusArea } from 'client/components/index'
 import dict from 'dictionary/index'
 
@@ -117,7 +116,4 @@ const View = (props: TProps) => (
   </Grid>
 )
 
-export default connect((store: TStore) => ({
-  remoteData: store.remoteData,
-  currentQuestionId: store.app.currentQuestionId,
-}))(View)
+export default View

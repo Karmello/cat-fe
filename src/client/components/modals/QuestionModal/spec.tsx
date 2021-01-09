@@ -1,8 +1,9 @@
 import React from 'react'
 import { shallow, mount } from 'enzyme'
 
-import { dbQuestionMock, dbQuestionMock2, dbQuestionMock3, dbUserMock } from 'mocks/index'
+import { Filter, SortBy } from 'shared/utils/index'
 import { PageKey, ActionName, Direction } from 'utils/index'
+import { dbQuestionMock, dbQuestionMock2, dbQuestionMock3, dbUserMock } from 'mocks/index'
 
 import QuestionModal from './index'
 import View from './View'
@@ -18,6 +19,14 @@ jest.mock('client/http/index', () => ({
   answerQuestionRequest: () => Promise.resolve({ data: 'data' }),
   deleteQuestionRequest: () => Promise.resolve(),
 }))
+
+const browseQuestionsForm = {
+  userFilter: null,
+  filter: Filter.All,
+  sortBy: SortBy.DateCreated,
+  keywords: '',
+  keywordsMode: Filter.All,
+}
 
 const remoteData = {
   questions: {
@@ -41,7 +50,7 @@ describe('QuestionModal component', () => {
   it('should shallow render', () => {
     const wrapper = shallow(
       <QuestionModal
-        browseQuestionsForm={{}}
+        browseQuestionsForm={browseQuestionsForm}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={null}
         remoteData={remoteData}
@@ -53,7 +62,7 @@ describe('QuestionModal component', () => {
   it('should shallow render', () => {
     const wrapper = shallow(
       <QuestionModal
-        browseQuestionsForm={{}}
+        browseQuestionsForm={browseQuestionsForm}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={dbQuestionMock._id}
         remoteData={remoteData}
@@ -65,7 +74,7 @@ describe('QuestionModal component', () => {
   it('should shallow render', () => {
     const wrapper = shallow(
       <QuestionModal
-        browseQuestionsForm={{}}
+        browseQuestionsForm={browseQuestionsForm}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={dbQuestionMock._id}
         remoteData={{
@@ -83,7 +92,7 @@ describe('QuestionModal component', () => {
   it('should shallow render', () => {
     const wrapper = shallow(
       <QuestionModal
-        browseQuestionsForm={{}}
+        browseQuestionsForm={browseQuestionsForm}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId="000000000000000000000000"
         remoteData={{
@@ -101,7 +110,7 @@ describe('QuestionModal component', () => {
   it('should shallow render', () => {
     const wrapper = shallow(
       <QuestionModal
-        browseQuestionsForm={{}}
+        browseQuestionsForm={browseQuestionsForm}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId="000000000000000000000000"
         remoteData={{
@@ -123,7 +132,7 @@ describe('QuestionModal component', () => {
   it('should render', () => {
     const wrapper = mount(
       <QuestionModal
-        browseQuestionsForm={{}}
+        browseQuestionsForm={browseQuestionsForm}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={dbQuestionMock._id}
         remoteData={remoteData}
@@ -135,7 +144,7 @@ describe('QuestionModal component', () => {
   it('should render', () => {
     const wrapper = mount(
       <QuestionModal
-        browseQuestionsForm={{}}
+        browseQuestionsForm={browseQuestionsForm}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={dbQuestionMock._id}
         remoteData={{
@@ -155,7 +164,7 @@ describe('QuestionModal component', () => {
   it('should render', () => {
     const wrapper = mount(
       <QuestionModal
-        browseQuestionsForm={{}}
+        browseQuestionsForm={browseQuestionsForm}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={dbQuestionMock._id}
         remoteData={{
@@ -175,7 +184,7 @@ describe('QuestionModal component', () => {
   it('should render', () => {
     const wrapper = mount(
       <QuestionModal
-        browseQuestionsForm={{}}
+        browseQuestionsForm={browseQuestionsForm}
         currentPageKey={PageKey.BrowseQuestionsPage}
         currentQuestionId={dbQuestionMock._id}
         remoteData={{
@@ -197,81 +206,12 @@ describe('QuestionModal methods', () => {
   //
   beforeEach(() => jest.clearAllMocks())
 
-  describe('onSubmit', () => {
-    //
-    it('should run', () => {
-      const wrapper = mount(
-        <QuestionModal
-          browseQuestionsForm={{}}
-          currentPageKey={PageKey.BrowseQuestionsPage}
-          currentQuestionId={dbQuestionMock._id}
-          remoteData={remoteData}
-        />
-      )
-      const onSubmit = wrapper.find(View).prop('onSubmit')
-      onSubmit({
-        answers: [{ selected: false }],
-        answer: '1',
-      })
-      expect(dispatch).toHaveBeenCalledTimes(1)
-      expect(wrapper).toMatchSnapshot()
-    })
-
-    it('should run', () => {
-      const wrapper = mount(
-        <QuestionModal
-          browseQuestionsForm={{}}
-          currentPageKey={PageKey.BrowseQuestionsPage}
-          currentQuestionId={dbQuestionMock._id}
-          remoteData={{
-            ...remoteData,
-            user: dbUserMock,
-          }}
-        />
-      )
-      const onSubmit = wrapper.find(View).prop('onSubmit')
-      onSubmit({
-        answers: [{ selected: false }],
-        answer: '',
-      })
-      expect(dispatch).toHaveBeenCalledTimes(0)
-      expect(wrapper).toMatchSnapshot()
-    })
-
-    it('should run', done => {
-      const wrapper = mount(
-        <QuestionModal
-          browseQuestionsForm={{}}
-          currentPageKey={PageKey.BrowseQuestionsPage}
-          currentQuestionId={dbQuestionMock._id}
-          remoteData={{
-            ...remoteData,
-            user: dbUserMock,
-          }}
-        />
-      )
-      const onSubmit = wrapper.find(View).prop('onSubmit')
-      onSubmit({
-        answers: [{ selected: true }],
-        answer: '1',
-      }).then(() => {
-        expect(dispatch).toHaveBeenCalledTimes(1)
-        expect(dispatch).toHaveBeenCalledWith({
-          payload: 'data',
-          type: ActionName.StoreUpdatedQuestion,
-        })
-        expect(wrapper).toMatchSnapshot()
-        done()
-      })
-    })
-  })
-
   describe('onClose', () => {
     //
     it('should run', () => {
       const wrapper = mount(
         <QuestionModal
-          browseQuestionsForm={{}}
+          browseQuestionsForm={browseQuestionsForm}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={remoteData}
@@ -288,61 +228,12 @@ describe('QuestionModal methods', () => {
     })
   })
 
-  describe('onDelete', () => {
-    //
-    it('should run', done => {
-      const wrapper = mount(
-        <QuestionModal
-          browseQuestionsForm={{}}
-          currentPageKey={PageKey.BrowseQuestionsPage}
-          currentQuestionId={dbQuestionMock._id}
-          remoteData={remoteData}
-        />
-      )
-      const onDelete = wrapper.find(View).prop('onDelete')
-      onDelete(dbQuestionMock._id).then(() => {
-        expect(dispatch).toHaveBeenCalledTimes(1)
-        expect(dispatch).toHaveBeenCalledWith({
-          payload: null,
-          type: ActionName.SetCurrentQuestionId,
-        })
-        expect(wrapper).toMatchSnapshot()
-        done()
-      })
-    })
-
-    it('should run', done => {
-      const button = document.createElement('button')
-      button.click = jest.fn()
-      document.getElementById = () => button
-      const wrapper = mount(
-        <QuestionModal
-          browseQuestionsForm={{}}
-          currentPageKey={PageKey.BrowseQuestionsPage}
-          currentQuestionId={dbQuestionMock._id}
-          remoteData={remoteData}
-        />
-      )
-      const onDelete = wrapper.find(View).prop('onDelete')
-      onDelete(dbQuestionMock._id).then(() => {
-        expect(dispatch).toHaveBeenCalledTimes(1)
-        expect(dispatch).toHaveBeenCalledWith({
-          payload: null,
-          type: ActionName.SetCurrentQuestionId,
-        })
-        expect(button.click).toHaveBeenCalled()
-        expect(wrapper).toMatchSnapshot()
-        done()
-      })
-    })
-  })
-
   describe('onNavigate', () => {
     //
     it('should run', () => {
       const wrapper = mount(
         <QuestionModal
-          browseQuestionsForm={{}}
+          browseQuestionsForm={browseQuestionsForm}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={remoteData}
@@ -361,7 +252,7 @@ describe('QuestionModal methods', () => {
     it('should run', () => {
       const wrapper = mount(
         <QuestionModal
-          browseQuestionsForm={{}}
+          browseQuestionsForm={browseQuestionsForm}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={{
@@ -386,7 +277,7 @@ describe('QuestionModal methods', () => {
     it('should run', () => {
       const wrapper = mount(
         <QuestionModal
-          browseQuestionsForm={{}}
+          browseQuestionsForm={browseQuestionsForm}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={remoteData}
@@ -405,7 +296,7 @@ describe('QuestionModal methods', () => {
     it('should run', () => {
       const wrapper = mount(
         <QuestionModal
-          browseQuestionsForm={{}}
+          browseQuestionsForm={browseQuestionsForm}
           currentPageKey={PageKey.BrowseQuestionsPage}
           currentQuestionId={dbQuestionMock._id}
           remoteData={{
