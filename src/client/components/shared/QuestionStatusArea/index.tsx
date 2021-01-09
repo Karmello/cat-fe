@@ -3,13 +3,14 @@ import { Icon } from 'semantic-ui-react'
 
 import { APP_ICONS } from 'utils/index'
 import { didVote } from 'client/helpers/index'
+import dict from 'dictionary/index'
 
 const QuestionStatusArea = ({ remoteData, currentQuestionId, inputData }) => {
   //
   const Content = () => (
     <span>
       {remoteData.user && remoteData.user._id === inputData.userId && (
-        <span style={{ marginRight: '5px' }}>
+        <span style={{ marginRight: '5px' }} title={dict.browseQuestionsPage.fields.filter.created}>
           <Icon
             {...APP_ICONS.created}
             fitted
@@ -20,7 +21,10 @@ const QuestionStatusArea = ({ remoteData, currentQuestionId, inputData }) => {
         </span>
       )}
       {didVote(inputData) && (
-        <span style={{ marginRight: '5px' }}>
+        <span
+          style={{ marginRight: '5px' }}
+          title={dict.browseQuestionsPage.fields.filter.answered}
+        >
           <Icon
             {...APP_ICONS.answered}
             fitted
@@ -31,7 +35,7 @@ const QuestionStatusArea = ({ remoteData, currentQuestionId, inputData }) => {
         </span>
       )}
       {inputData.watched && (
-        <span>
+        <span title={dict.browseQuestionsPage.fields.filter.watched}>
           <Icon
             {...APP_ICONS.watched}
             fitted

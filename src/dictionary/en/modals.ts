@@ -3,7 +3,6 @@ export default {
     header: {
       title: {
         questionNo: (i: number) => `${i + 1}`,
-        newQuestion: "You've just asked",
       },
       dropdown: {
         label: 'Options',

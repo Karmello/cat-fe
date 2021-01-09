@@ -4,7 +4,8 @@ import { Modal } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { Direction, TStore } from 'utils/index'
-import { QuestionHeader, QuestionForm, QuestionStats } from 'client/components/index'
+import { QuestionHeader, QuestionContent } from 'client/components/index'
+import { didVote } from 'client/helpers/index'
 
 type TProps = {
   currentQuestionId: string
@@ -17,7 +18,7 @@ type TProps = {
 
 const View = (props: TProps) => {
   //
-  const didVote = props.inputData.answers.some(answer => answer.votesInfo.didVote)
+  const _didVote = didVote(props.inputData)
 
   let _resetForm
 
@@ -36,7 +37,7 @@ const View = (props: TProps) => {
     <Modal
       open={Boolean(props.currentQuestionId)}
       onClose={props.closeAppModal}
-      size={didVote ? 'large' : undefined}
+      size={_didVote ? 'large' : undefined}
     >
       <Modal.Header>
         <QuestionHeader
@@ -49,16 +50,12 @@ const View = (props: TProps) => {
         />
       </Modal.Header>
       <Modal.Content scrolling>
-        {!didVote ? (
-          <QuestionForm
-            inputData={props.inputData}
-            setRefreshListAfterClose={props.setRefreshListAfterClose}
-          >
-            {resetForm => (_resetForm = resetForm)}
-          </QuestionForm>
-        ) : (
-          <QuestionStats inputData={props.inputData} />
-        )}
+        <QuestionContent
+          inputData={props.inputData}
+          setRefreshListAfterClose={props.setRefreshListAfterClose}
+        >
+          {resetForm => (_resetForm = resetForm)}
+        </QuestionContent>
       </Modal.Content>
     </Modal>
   )

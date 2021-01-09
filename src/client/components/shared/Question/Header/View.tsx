@@ -17,6 +17,7 @@ type TProps = {
   deletable: boolean
   watchable: boolean
   reportable: boolean
+  onDropdownShareClick: (id: string) => void
   onDropdownDeleteClick: () => void
   onDropdownReportClick: () => void
   onDropdownWatchClick: () => void
@@ -31,16 +32,16 @@ const View = (props: TProps) => (
       <Grid.Column verticalAlign="middle">
         <Header as="h3">
           <div style={{ display: 'flex', alignItems: 'center' }}>
-            <div style={{ marginRight: '15px' }}>
+            <div>
               <UserAvatar customUserId={props.inputData.userId} size="S" />
             </div>
-            <div style={{ textDecoration: 'underline' }}>
-              {props.no ? `#${props.no}` : dict.modals.question.header.title.newQuestion}
-            </div>
+            {props.no && (
+              <div style={{ textDecoration: 'underline', marginLeft: '15px' }}>#{props.no}</div>
+            )}
             <div>
               <QuestionStatusArea
                 remoteData={props.remoteData}
-                currentQuestionId={props.currentQuestionId}
+                currentQuestionId={props.inputData._id}
                 inputData={props.inputData}
               />
             </div>
@@ -57,7 +58,7 @@ const View = (props: TProps) => (
               </Button.Group>
             </div>
           )}
-          <div style={{ height: '26px' }}>
+          <div style={{ height: '38px' }}>
             <Dropdown
               button
               icon="dropdown"
@@ -67,7 +68,7 @@ const View = (props: TProps) => (
               disabled={props.makingRequest}
             >
               <Dropdown.Menu>
-                <Dropdown.Item>
+                <Dropdown.Item onClick={() => props.onDropdownShareClick(props.inputData._id)}>
                   <Icon {...APP_ICONS.share} />
                   <b style={{ position: 'relative', left: '-5px' }}>
                     {dict.modals.question.header.dropdown.items.share}

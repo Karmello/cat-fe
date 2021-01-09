@@ -17,5 +17,8 @@ export default {
     section1: {
       header: 'Contact',
     },
+    section2: {
+      header: 'Donation',
+    },
   },
 }

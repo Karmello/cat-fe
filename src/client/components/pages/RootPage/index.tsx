@@ -87,7 +87,7 @@ const RootPage = ({
 
   return (
     <>
-      <div className={styles.container}>
+      <div className={currentPage.wide ? styles.wideContainer : styles.container}>
         <Container fluid>
           <AccountActivationMsg user={userData} />
           <currentPage.component />

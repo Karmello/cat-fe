@@ -3,12 +3,22 @@ import { connect } from 'react-redux'
 import { Dispatch } from 'redux'
 import { act } from 'react-dom/test-utils'
 
+import {
+  PageKey,
+  FormName,
+  AppSnackBarType,
+  TRemoteData,
+  TBrowseQuestionsFormValues,
+  TStore,
+} from 'utils/index'
+
 import { Filter, IQuestion } from 'shared/utils/index'
-import { PageKey, FormName, TRemoteData, TBrowseQuestionsFormValues, TStore } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
 import { deleteQuestionRequest, watchQuestionRequest } from 'client/http/index'
-import { setCurrentQuestionId } from 'client/store/actions/index'
+import { setCurrentQuestionId, toggleSnackBar } from 'client/store/actions/index'
+import { copyToClipboard, getPageByKey } from 'client/helpers/index'
 
+import dict from 'dictionary/index'
 import View from './View'
 
 type TProps = {
@@ -41,8 +51,15 @@ const QuestionHeader = (props: TProps) => {
     })
   }
 
+  /* istanbul ignore next */
   const onReport = () => null
-
+  /* istanbul ignore next */
+  const onDropdownShareClick = (id: string) => {
+    copyToClipboard(window.location.origin + getPageByKey(PageKey.QuestionPage).path + '?_id=' + id)
+    props.dispatch(
+      toggleSnackBar(AppSnackBarType.Success, dict.questionPage.header.dropdown.linkCopiedMsg)
+    )
+  }
   /* istanbul ignore next */
   const onDropdownDeleteClick = () => setShowDeleteModal(true)
   /* istanbul ignore next */
@@ -93,6 +110,7 @@ const QuestionHeader = (props: TProps) => {
         deletable={deletable}
         watchable={watchable}
         reportable={reportable}
+        onDropdownShareClick={onDropdownShareClick}
         onDropdownDeleteClick={onDropdownDeleteClick}
         onDropdownReportClick={onDropdownReportClick}
         onDropdownWatchClick={onDropdownWatchClick}

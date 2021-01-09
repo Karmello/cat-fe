@@ -8,4 +8,5 @@ export type TPage = {
   component: FunctionComponent
   disableInitialLoadEnter?: boolean
   allowWithoutAuth?: boolean
+  wide?: boolean
 }
