@@ -1,16 +1,22 @@
 import { AxiosError } from 'axios'
 
-import { REQUEST_DELAY, PageKey } from 'utils/index'
-import { httpResponseError, toggleLoading, setCurrentQuestionId } from 'client/store/actions'
-import { getStore } from 'client/store'
-import { getHistory } from 'client/render'
-import { getPageByKey } from 'client/helpers'
+import { REQUEST_DELAY, PageKey, PageError } from 'utils/index'
+import { getStore } from 'client/store/index'
+import { getHistory } from 'client/render/index'
+import { getPageByKey } from 'client/helpers/index'
+
+import {
+  httpResponseError,
+  toggleLoading,
+  setCurrentQuestionId,
+  setError,
+} from 'client/store/actions/index'
 
 export default (err: AxiosError) => {
   //
   const { push } = getHistory()
   const { dispatch, getState } = getStore()
-  const { currentPageKey } = getState().app
+  const { configuration } = getState()
 
   return new Promise((resolve, reject) => {
     //
@@ -20,8 +26,9 @@ export default (err: AxiosError) => {
       dispatch(toggleLoading(false))
       dispatch(setCurrentQuestionId(null))
 
-      if (err.response.status === 401 && currentPageKey !== PageKey.AuthPage) {
-        push(getPageByKey(PageKey.ErrorPage).path + '?code=401')
+      if (err.response.status === 401 && configuration.authToken) {
+        dispatch(setError(PageError.TokenExpired))
+        push(getPageByKey(PageKey.ErrorPage).path)
       }
 
       reject(err)

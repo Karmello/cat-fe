@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useCallback } from 'react'
 import { Dispatch } from 'redux'
 import { connect } from 'react-redux'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useHistory } from 'react-router-dom'
 import get from 'lodash/get'
 import qs from 'qs'
 
@@ -17,8 +17,7 @@ import {
 import { IQuestion } from 'shared/utils/index'
 import { getQuestionRequest } from 'client/http/index'
 import { getPageByKey } from 'client/helpers/index'
-import { resetQuestionsData } from 'client/store/actions/index'
-import { PageErrorMsg } from 'client/components/index'
+import { resetQuestionsData, setError } from 'client/store/actions/index'
 
 import View from './View'
 
@@ -35,9 +34,14 @@ const QuestionPage = (props: TProps) => {
   //
   const { dispatch, remoteData, currentPageKey, currentQuestionId, browseQuestionsForm } = props
 
+  const { push } = useHistory()
   const { pathname, search } = useLocation()
   const [inputData, setInputData] = useState<IQuestion>(null)
-  const [showErrorMsg, setShowErrorMsg] = useState<boolean>(false)
+
+  const displayErrorPage = useCallback(() => {
+    dispatch(setError(PageError.NoSuchQuestionError))
+    push(getPageByKey(PageKey.ErrorPage).path)
+  }, [dispatch, push])
 
   useEffect(() => {
     const pagePath = getPageByKey(PageKey.QuestionPage)
@@ -46,29 +50,24 @@ const QuestionPage = (props: TProps) => {
       if (_id) {
         getQuestionRequest(_id.toString())
           .then(res => setInputData(res.data.data[0]))
-          .catch(err => setShowErrorMsg(true))
+          .catch(() => displayErrorPage())
       } else {
-        setShowErrorMsg(true)
+        displayErrorPage()
       }
     }
     return () => dispatch(resetQuestionsData())
-  }, [dispatch, pathname, search])
+  }, [dispatch, pathname, search, displayErrorPage])
 
   useEffect(() => {
     const updatedQuestion = get(remoteData, 'questions.data[0]', null)
-    console.log(updatedQuestion)
     if (inputData) {
       if (updatedQuestion && updatedQuestion.watched !== inputData.watched) {
         setInputData(updatedQuestion)
       } else if (!updatedQuestion) {
-        setShowErrorMsg(true)
+        displayErrorPage()
       }
     }
-  }, [inputData, remoteData])
-
-  if (showErrorMsg) {
-    return <PageErrorMsg pageError={PageError.NoSuchQuestionError} />
-  }
+  }, [inputData, remoteData, displayErrorPage])
 
   return (
     <View

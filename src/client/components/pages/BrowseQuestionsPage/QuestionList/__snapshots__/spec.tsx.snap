@@ -127,7 +127,7 @@ exports[`QuestionList component should match snapshot 1`] = `
     }
   >
     <div
-      key="0"
+      key="1_0"
       style={
         Object {
           "marginTop": "10px",
@@ -521,7 +521,7 @@ exports[`QuestionList component should match snapshot 1`] = `
       </Segment>
     </div>
     <div
-      key="1"
+      key="1_1"
       style={
         Object {
           "marginTop": "10px",
@@ -998,7 +998,7 @@ exports[`QuestionList component should match snapshot when no user remote data 1
     }
   >
     <div
-      key="0"
+      key="2_0"
       style={
         Object {
           "marginTop": "10px",

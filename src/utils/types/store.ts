@@ -1,5 +1,12 @@
 import { IQuestion, IUser, IStats } from 'shared/utils/index'
-import { TBrowseQuestionsFormValues, FormName, AppSnackBarType, PageKey } from 'utils/index'
+
+import {
+  TBrowseQuestionsFormValues,
+  FormName,
+  AppSnackBarType,
+  PageKey,
+  PageError,
+} from 'utils/index'
 
 export type TAction = {
   type: string
@@ -15,6 +22,7 @@ export type TApp = {
     type?: AppSnackBarType
     msg?: string
   }
+  error: PageError
 }
 
 export type TRemoteData = {

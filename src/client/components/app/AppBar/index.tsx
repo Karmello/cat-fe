@@ -7,10 +7,11 @@ import { TStore, PageKey } from 'utils/index'
 import { getPageByKey, removeLocalItem } from 'client/helpers'
 import { storeUser, storeAuthToken, resetQuestionsData } from 'client/store/actions'
 import pageConfig from 'client/components/pages'
+import dict from 'dictionary/index'
 
 import View from './View'
 
-const AppBar = ({ currentPageKey, user }) => {
+const AppBar = ({ currentPageKey, error, user }) => {
   //
   const dispatch = useDispatch()
   const { push } = useHistory()
@@ -29,7 +30,11 @@ const AppBar = ({ currentPageKey, user }) => {
     push(getPageByKey(PageKey.HomePage).path)
   }
 
-  if (currentPageKey === PageKey.ErrorPage) return null
+  if (
+    currentPageKey === PageKey.RootPage ||
+    (currentPageKey === PageKey.ErrorPage && dict.errorPage.errors[error].reload)
+  )
+    return null
   return <View navigateTo={navigateTo} handleLogout={handleLogout} user={user} />
 }
 
@@ -37,6 +42,7 @@ export default connect(
   /* istanbul ignore next */
   (store: TStore) => ({
     currentPageKey: store.app.currentPageKey,
+    error: store.app.error,
     user: store.remoteData.user,
   })
 )(AppBar)

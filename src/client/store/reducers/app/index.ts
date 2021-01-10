@@ -6,6 +6,7 @@ const {
   ToggleNoAccessModal,
   SetCurrentQuestionId,
   ToggleSnackBar,
+  SetError,
 } = ActionName
 
 export default (state = {}, action: TAction) => {
@@ -42,6 +43,12 @@ export default (state = {}, action: TAction) => {
       return {
         ...state,
         snackBar: payload,
+      }
+    //
+    case SetError:
+      return {
+        ...state,
+        error: payload,
       }
     //
     default:

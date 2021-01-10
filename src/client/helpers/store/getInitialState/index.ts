@@ -37,6 +37,7 @@ export default (state: TStore) => {
         type: null,
         msg: '',
       },
+      error: null,
     },
     form: {
       [FormName.BrowseQuestionsForm]: {
