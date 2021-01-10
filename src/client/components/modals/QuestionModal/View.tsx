@@ -2,20 +2,27 @@ import React from 'react'
 import { Dispatch } from 'redux'
 import { Modal } from 'semantic-ui-react'
 
+import {
+  PageKey,
+  Direction,
+  ModalName,
+  TRemoteData,
+  TModal,
+  TBrowseQuestionsFormValues,
+} from 'utils/index'
+
 import { IQuestion } from 'shared/utils/index'
-import { PageKey, Direction, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
 import { QuestionHeader, QuestionContent } from 'client/components/index'
 import { didVote } from 'client/helpers/index'
 
 type TProps = {
   dispatch: Dispatch
   remoteData: TRemoteData
+  modal: TModal
   currentPageKey: PageKey
   browseQuestionsForm: TBrowseQuestionsFormValues
-  currentQuestionId: string
   inputData: IQuestion
   no: number
-  setRefreshListAfterClose: (refresh: boolean) => void
   onNavigate: (direction: Direction) => void
   closeAppModal: () => void
 }
@@ -39,7 +46,7 @@ const View = (props: TProps) => {
 
   return (
     <Modal
-      open={Boolean(props.currentQuestionId)}
+      open={props.modal[ModalName.QuestionModal].open}
       onClose={props.closeAppModal}
       size={_didVote ? 'large' : undefined}
     >

@@ -8,7 +8,6 @@ import dict from 'dictionary/index'
 
 type TProps = {
   remoteData: TRemoteData
-  currentQuestionId: string
   inputData: IQuestion
   no?: number
   showQuickNavigation: boolean

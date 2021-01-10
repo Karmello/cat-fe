@@ -1,63 +1,29 @@
 import React from 'react'
-import { Dispatch } from 'redux'
 import { Formik } from 'formik'
 import { Form, Button, Checkbox, Divider, Segment } from 'semantic-ui-react'
 
-import { Filter, IQuestion } from 'shared/utils/index'
-
-import {
-  TAnswerQuestionFormValues,
-  PageKey,
-  ModalName,
-  TRemoteData,
-  TBrowseQuestionsFormValues,
-} from 'utils/index'
-
+import { IQuestion } from 'shared/utils/index'
+import { TAnswerQuestionFormValues } from 'utils/index'
 import { answerQuestionRequest } from 'client/http/index'
-import { toggleModal, storeUpdatedQuestion } from 'client/store/actions'
 import dict from 'dictionary/index'
 
 import initialValues from './initialValues'
 
 type TProps = {
-  dispatch: Dispatch
-  remoteData: TRemoteData
-  currentPageKey: PageKey
-  browseQuestionsForm: TBrowseQuestionsFormValues
   inputData: IQuestion
-  setRefreshListAfterClose?: (refresh: boolean) => void
   children?: (resetForm: () => void) => void
 }
 
 const QuestionForm = (props: TProps) => {
   //
-  const {
-    dispatch,
-    remoteData,
-    inputData,
-    currentPageKey,
-    browseQuestionsForm,
-    setRefreshListAfterClose,
-    children,
-  } = props
+  const { inputData, children } = props
 
   const { answers } = inputData
   const { multipleChoice, maxSelectable } = inputData.options
 
   const onSubmit = (values: TAnswerQuestionFormValues): Promise<any> | any => {
-    if (!remoteData.user || !remoteData.user.active)
-      return dispatch(toggleModal(ModalName.NoAccessModal, true))
     if (!values.answer && !values.answers.some(item => item.selected)) return
-    return answerQuestionRequest(inputData, values).then(res => {
-      dispatch(storeUpdatedQuestion(res.data))
-      if (
-        setRefreshListAfterClose &&
-        currentPageKey === PageKey.BrowseQuestionsPage &&
-        browseQuestionsForm.filter === Filter.NotAnswered
-      ) {
-        setRefreshListAfterClose(true)
-      }
-    })
+    return answerQuestionRequest(inputData, values)
   }
 
   return (

@@ -1,23 +1,34 @@
 import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath } from 'shared/utils/index'
-import { TCreateQuestionFormValues } from 'utils/index'
-import { getDelayReqPromise } from 'client/helpers'
-import { getStore } from 'client/store'
-import { storeNewQuestionData } from 'client/store/actions'
+import { TCreateQuestionFormValues, ModalName } from 'utils/index'
+import { getDelayReqPromise } from 'client/helpers/index'
+import { getStore } from 'client/store/index'
+import { storeNewQuestionData, toggleModal } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
-export default async (formValues: TCreateQuestionFormValues): Promise<any> => {
+export default (formValues: TCreateQuestionFormValues): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
-  const { API_PATH } = getState().environment
+  const { environment, remoteData } = getState()
 
-  const res = await Promise.all([
-    api.post(API_PATH + ApiUrlPath.CreateQuestion, formValues),
-    getDelayReqPromise(),
-  ])
+  // checking if logged in
+  if (!remoteData.user || !remoteData.user.active) {
+    return dispatch(toggleModal(ModalName.NoAccessModal, true))
+  }
 
-  dispatch(storeNewQuestionData((res[0] as AxiosResponse).data))
-
-  return res[0]
+  return new Promise(async (resolve, reject) => {
+    await Promise.all([
+      api.post(environment.API_PATH + ApiUrlPath.CreateQuestion, formValues),
+      getDelayReqPromise(),
+    ]).then(
+      res => {
+        // storing new data
+        dispatch(storeNewQuestionData((res[0] as AxiosResponse).data))
+        dispatch(toggleModal(ModalName.QuestionModal, true, res[0].data._id))
+        resolve(res[0])
+      },
+      err => reject(err)
+    )
+  })
 }

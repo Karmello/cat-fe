@@ -60,7 +60,6 @@ export default ({
     </Segment>
     <Divider hidden />
     <BrowseQuestionsForm
-      dispatch={dispatch}
       remoteData={remoteData}
       activePage={activePage}
       setActivePage={setActivePage}

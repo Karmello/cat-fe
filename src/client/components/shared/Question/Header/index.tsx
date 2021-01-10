@@ -1,26 +1,23 @@
 import React, { useState } from 'react'
 import { Dispatch } from 'redux'
-import { act } from 'react-dom/test-utils'
 
-import { Filter, IQuestion } from 'shared/utils/index'
-import { PageKey, AppSnackBarType, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
+import { PageKey, ModalName, AppSnackBarType, TRemoteData, TModal } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
 import { deleteQuestionRequest, watchQuestionRequest } from 'client/http/index'
-import { toggleSnackBar } from 'client/store/actions/index'
+import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
 import { copyToClipboard, getPageByKey } from 'client/helpers/index'
-
 import dict from 'dictionary/index'
+
 import View from './View'
 
 type TProps = {
   dispatch: Dispatch
   remoteData: TRemoteData
+  modal: TModal
   currentPageKey: PageKey
-  currentQuestionId: string
-  browseQuestionsForm: TBrowseQuestionsFormValues
   inputData: IQuestion
   no?: number
-  setRefreshListAfterClose?: (refresh: boolean) => void
   onNavPrevClick?: () => void
   onNavNextClick?: () => void
   closeAppModal?: () => void
@@ -28,17 +25,8 @@ type TProps = {
 
 const QuestionHeader = (props: TProps) => {
   //
-  const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
-  const [showReportModal, setShowReportModal] = useState<boolean>(false)
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
-
-  const onDelete = (id: string) => {
-    setMakingRequest(true)
-    return deleteQuestionRequest(id).then(() => {
-      act(() => setShowDeleteModal(false))
-      setMakingRequest(false)
-    })
-  }
+  const onDelete = (id: string) => deleteQuestionRequest(id)
 
   /* istanbul ignore next */
   const onReport = () => null
@@ -50,37 +38,33 @@ const QuestionHeader = (props: TProps) => {
     )
   }
   /* istanbul ignore next */
-  const onDropdownDeleteClick = () => setShowDeleteModal(true)
+  const onDropdownDeleteClick = () =>
+    props.dispatch(toggleModal(ModalName.DeleteQuestionModal, true))
   /* istanbul ignore next */
-  const onDropdownReportClick = () => setShowReportModal(true)
+  const onDropdownReportClick = () =>
+    props.dispatch(toggleModal(ModalName.ReportQuestionModal, true))
 
   /* istanbul ignore next */
   const onDropdownWatchClick = () => {
-    const { currentPageKey, browseQuestionsForm, setRefreshListAfterClose, inputData } = props
-    watchQuestionRequest(inputData._id).then(() => {
-      if (
-        setRefreshListAfterClose &&
-        currentPageKey === PageKey.BrowseQuestionsPage &&
-        browseQuestionsForm.filter === Filter.Watched
-      ) {
-        setRefreshListAfterClose(true)
-      }
+    setMakingRequest(true)
+    watchQuestionRequest(props.inputData._id).then(() => {
+      setMakingRequest(false)
     })
   }
 
   /* istanbul ignore next */
   const onModalCancelClick = () => {
-    setShowDeleteModal(false)
-    setShowReportModal(false)
+    props.dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
+    props.dispatch(toggleModal(ModalName.ReportQuestionModal, false))
   }
 
   /* istanbul ignore next */
   const onModalClose = () => {
-    setShowDeleteModal(false)
-    setShowReportModal(false)
+    props.dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
+    props.dispatch(toggleModal(ModalName.ReportQuestionModal, false))
   }
 
-  const { remoteData, inputData, currentPageKey } = props
+  const { remoteData, modal, inputData, currentPageKey } = props
 
   const { user, questions } = remoteData
 
@@ -104,14 +88,14 @@ const QuestionHeader = (props: TProps) => {
         {...props}
       />
       <DeleteQuestionModal
-        show={showDeleteModal}
+        show={modal[ModalName.DeleteQuestionModal].open}
         makingRequest={makingRequest}
         onModalClose={onModalClose}
         onModalCancelClick={onModalCancelClick}
         onConfirmClick={() => onDelete(inputData._id)}
       />
       <ReportQuestionModal
-        show={showReportModal}
+        show={modal[ModalName.ReportQuestionModal].open}
         makingRequest={makingRequest}
         onModalClose={onModalClose}
         onModalCancelClick={onModalCancelClick}

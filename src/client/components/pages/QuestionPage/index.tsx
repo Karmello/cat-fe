@@ -7,9 +7,9 @@ import qs from 'qs'
 import {
   PageKey,
   FormName,
-  ModalName,
   TStore,
   TRemoteData,
+  TModal,
   TBrowseQuestionsFormValues,
 } from 'utils/index'
 
@@ -24,14 +24,14 @@ type TProps = {
   dispatch: Dispatch
   inputData: IQuestion
   remoteData: TRemoteData
+  modal: TModal
   currentPageKey: PageKey
-  currentQuestionId: string
   browseQuestionsForm: TBrowseQuestionsFormValues
 }
 
 const QuestionPage = (props: TProps) => {
   //
-  const { dispatch, remoteData, currentPageKey, currentQuestionId, browseQuestionsForm } = props
+  const { dispatch, remoteData, modal, currentPageKey, browseQuestionsForm } = props
 
   const { pathname, search } = useLocation()
 
@@ -48,8 +48,8 @@ const QuestionPage = (props: TProps) => {
     <View
       dispatch={dispatch}
       remoteData={remoteData}
+      modal={modal}
       currentPageKey={currentPageKey}
-      currentQuestionId={currentQuestionId}
       browseQuestionsForm={browseQuestionsForm}
     />
   )
@@ -57,7 +57,7 @@ const QuestionPage = (props: TProps) => {
 
 export default connect((store: TStore) => ({
   remoteData: store.remoteData,
+  modal: store.modal,
   currentPageKey: store.app.currentPageKey,
-  currentQuestionId: store.modal[ModalName.QuestionModal].questionId,
   browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
 }))(QuestionPage)

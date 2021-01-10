@@ -73,7 +73,7 @@ const App = ({ app, modal, remoteData, browseQuestionsForm }: TProps) => {
             />
             <QuestionModal
               currentPageKey={app.currentPageKey}
-              currentQuestionId={modal[ModalName.QuestionModal].questionId}
+              modal={modal}
               remoteData={remoteData}
               browseQuestionsForm={browseQuestionsForm}
             />

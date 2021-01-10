@@ -1,10 +1,6 @@
 import React, { useState } from 'react'
-import { useDispatch } from 'react-redux'
-import { AxiosResponse } from 'axios'
 
-import { IQuestion, IUser } from 'shared/utils/index'
-import { ModalName } from 'utils/index'
-import { toggleModal } from 'client/store/actions/index'
+import { IUser } from 'shared/utils/index'
 import { createQuestionRequest } from 'client/http/index'
 
 import Views from './Views'
@@ -17,13 +13,11 @@ type TProps = {
 
 export const CreateQuestionForm = (props: TProps) => {
   //
-  const { userData, minNumOfAnswers, maxNumOfAnswers } = props
+  const { minNumOfAnswers, maxNumOfAnswers } = props
 
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
   const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(minNumOfAnswers)
   const [currentPreviewAnswers, setCurrentPreviewAnswers] = useState<number[]>([])
-
-  const dispatch = useDispatch()
 
   const onAddAnswer = () => {
     if (currentNumOfAnswers < maxNumOfAnswers) setCurrentNumOfAnswers(currentNumOfAnswers + 1)
@@ -42,14 +36,11 @@ export const CreateQuestionForm = (props: TProps) => {
     window.scrollTo(0, 0)
   }
 
-  const onSubmit = (values, { resetForm }) => {
-    if (!userData || !userData.active) return dispatch(toggleModal(ModalName.NoAccessModal, true))
-    return createQuestionRequest(values).then((res: AxiosResponse<IQuestion>) => {
+  const onSubmit = (values, { resetForm }) =>
+    createQuestionRequest(values).then(() => {
       setCurrentViewNum(1)
       resetForm({ values: '' })
-      dispatch(toggleModal(ModalName.QuestionModal, true, res.data._id))
     })
-  }
 
   return (
     <Views

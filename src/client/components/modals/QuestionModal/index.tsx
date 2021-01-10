@@ -1,16 +1,24 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 
+import {
+  Direction,
+  PageKey,
+  ModalName,
+  TRemoteData,
+  TModal,
+  TBrowseQuestionsFormValues,
+} from 'utils/index'
+
 import { IQuestion } from 'shared/utils/index'
-import { Direction, PageKey, ModalName, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
 import { storeNewQuestionData, toggleModal } from 'client/store/actions/index'
 
 import View from './View'
 
 type TProps = {
-  remoteData: TRemoteData
   currentPageKey: PageKey
-  currentQuestionId: string
+  remoteData: TRemoteData
+  modal: TModal
   browseQuestionsForm: TBrowseQuestionsFormValues
 }
 
@@ -19,20 +27,17 @@ const QuestionModal = (props: TProps) => {
   const dispatch = useDispatch()
 
   const [currentData, setCurrentData] = useState<{ question: IQuestion; no: number }>(null)
-  const [refreshListAfterClose, setRefreshListAfterClose] = useState<boolean>(false)
 
   const onClose = () => {
     dispatch(toggleModal(ModalName.QuestionModal, false, null))
     dispatch(storeNewQuestionData(null))
-    if (refreshListAfterClose) {
-      setRefreshListAfterClose(false)
-      document.getElementById('hiddenSearchQuestionsButton').click()
-    }
   }
 
   const onNavigate = (direction: Direction) => {
-    const { remoteData, currentQuestionId } = props
-    const currentIndex = remoteData.questions.data.findIndex(q => q._id === currentQuestionId)
+    const { remoteData, modal } = props
+    const currentIndex = remoteData.questions.data.findIndex(
+      q => q._id === modal[ModalName.QuestionModal].questionId
+    )
     const newIndex =
       direction === Direction.Prev
         ? currentIndex > 0
@@ -45,27 +50,26 @@ const QuestionModal = (props: TProps) => {
   }
 
   useEffect(() => {
-    const { remoteData, currentQuestionId } = props
+    const { remoteData, modal } = props
     const { newQuestion, questions } = remoteData
-    if (newQuestion && newQuestion._id === currentQuestionId) {
+    if (newQuestion && newQuestion._id === modal[ModalName.QuestionModal].questionId) {
       setCurrentData({ question: newQuestion, no: null })
     } else if (questions.data.length > 0) {
       questions.data.find((item, i) => {
-        const result = item._id === currentQuestionId
+        const result = item._id === modal[ModalName.QuestionModal].questionId
         if (result) setCurrentData({ question: item, no: i + 1 })
         return result
       })
     }
   }, [props])
 
-  if (!currentData || !props.currentQuestionId) return null
+  if (!currentData || !props.modal[ModalName.QuestionModal].questionId) return null
 
   return (
     <View
       dispatch={dispatch}
       no={currentData.no}
       inputData={currentData.question}
-      setRefreshListAfterClose={setRefreshListAfterClose}
       closeAppModal={onClose}
       onNavigate={onNavigate}
       {...props}

@@ -1,7 +1,8 @@
-import { IQuestion, ApiUrlPath } from 'shared/utils/index'
-import { getDelayReqPromise } from 'client/helpers'
-import { getStore } from 'client/store'
-import { TAnswerQuestionFormValues } from 'utils/index'
+import { IQuestion, ApiUrlPath, Filter } from 'shared/utils/index'
+import { PageKey, FormName, ModalName, TAnswerQuestionFormValues } from 'utils/index'
+import { getDelayReqPromise } from 'client/helpers/index'
+import { getStore } from 'client/store/index'
+import { toggleModal, storeUpdatedQuestion } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
 export default async (
@@ -9,24 +10,38 @@ export default async (
   formValues: TAnswerQuestionFormValues
 ): Promise<any> => {
   //
-  const { getState } = getStore()
-  const { API_PATH } = getState().environment
+  const { dispatch, getState } = getStore()
+  const { environment, app, form, remoteData } = getState()
   const selectedIndexes = []
 
+  // checking if logged in
+  if (!remoteData.user || !remoteData.user.active) {
+    return dispatch(toggleModal(ModalName.NoAccessModal, true))
+  }
+
+  // updating data being sent
   if (inputData.options.multipleChoice) {
     formValues.answers.forEach((answer, i) => answer.selected && selectedIndexes.push(i))
   } else {
     selectedIndexes.push(Number(formValues.answer))
   }
 
-  const res = await Promise.all([
-    api.put(API_PATH + ApiUrlPath.AnswerQuestion, selectedIndexes, {
+  await Promise.all([
+    api.put(environment.API_PATH + ApiUrlPath.AnswerQuestion, selectedIndexes, {
       params: {
         questionId: inputData._id,
       },
     }),
     getDelayReqPromise(),
-  ])
-
-  return res[0]
+  ]).then(res => {
+    // storing updated data
+    dispatch(storeUpdatedQuestion(res[0].data))
+    // refreshing list
+    if (
+      app.currentPageKey === PageKey.BrowseQuestionsPage &&
+      form[FormName.BrowseQuestionsForm].filter === Filter.NotAnswered
+    ) {
+      document.getElementById('hiddenSearchQuestionsButton').click()
+    }
+  })
 }
