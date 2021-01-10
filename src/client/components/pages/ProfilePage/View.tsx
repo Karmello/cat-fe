@@ -5,7 +5,7 @@ import { COUNTRY_FLAG_SIZE } from 'utils/index'
 import { UserAvatar } from 'client/components/index'
 import dict from 'dictionary/index'
 
-const View = ({ visibleUser, authUser, src, countryLabel, onUserQuestionsClick }) => {
+const View = ({ profileUser, authUser, src, countryLabel, onUserQuestionsClick }) => {
   //
   if (!authUser) return null
 
@@ -23,25 +23,25 @@ const View = ({ visibleUser, authUser, src, countryLabel, onUserQuestionsClick }
       <Segment padded>
         <Grid columns={2} stackable centered>
           <Grid.Column width={6}>
-            <UserAvatar customUserId={visibleUser && visibleUser._id} size="L" />
+            <UserAvatar customUserId={profileUser && profileUser._id} size="L" />
           </Grid.Column>
           <Grid.Column width={10}>
-            {visibleUser ? (
+            {profileUser ? (
               <div style={{ maxWidth: '350px', margin: '0 auto' }}>
                 <Segment>
                   <Header>
-                    {visibleUser.username}
-                    {authUser._id === visibleUser._id && visibleUser.active && (
+                    {profileUser.username}
+                    {authUser._id === profileUser._id && profileUser.active && (
                       <span style={{ marginLeft: '5px' }}>
                         <Icon name="check circle outline" color="green" />
                       </span>
                     )}
                   </Header>
                   <Header.Subheader>
-                    <a href={'mailto:' + visibleUser.email}>{visibleUser.email}</a>
+                    <a href={'mailto:' + profileUser.email}>{profileUser.email}</a>
                   </Header.Subheader>
                   <Header.Subheader>
-                    {dict.profilePage.badge.userSinceInfo(visibleUser.timestamp)}
+                    {dict.profilePage.badge.userSinceInfo(profileUser.timestamp)}
                   </Header.Subheader>
                   <img
                     src={src}
@@ -51,9 +51,9 @@ const View = ({ visibleUser, authUser, src, countryLabel, onUserQuestionsClick }
                     height={COUNTRY_FLAG_SIZE}
                   />
                 </Segment>
-                {visibleUser._id !== authUser._id && (
+                {profileUser._id !== authUser._id && (
                   <Button color="blue" floated="right" onClick={onUserQuestionsClick}>
-                    {dict.profilePage.buttons.usersQuestionsLabel(visibleUser.username)}
+                    {dict.profilePage.buttons.usersQuestionsLabel(profileUser.username)}
                   </Button>
                 )}
               </div>
