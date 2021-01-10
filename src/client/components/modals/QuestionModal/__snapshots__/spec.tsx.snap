@@ -12,7 +12,23 @@ exports[`QuestionModal component should render 1`] = `
     }
   }
   currentPageKey="BROWSE_QUESTIONS_PAGE"
-  currentQuestionId="123412341234123412341234"
+  modal={
+    Object {
+      "delete-question-modal": Object {
+        "open": false,
+      },
+      "no-access-modal": Object {
+        "open": false,
+      },
+      "question-modal": Object {
+        "open": true,
+        "questionId": "123412341234123412341234",
+      },
+      "report-question-modal": Object {
+        "open": false,
+      },
+    }
+  }
   remoteData={
     Object {
       "newQuestion": Object {
@@ -138,7 +154,6 @@ exports[`QuestionModal component should render 1`] = `
     }
     closeAppModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
-    currentQuestionId="123412341234123412341234"
     dispatch={[MockFunction]}
     inputData={
       Object {
@@ -187,6 +202,23 @@ exports[`QuestionModal component should render 1`] = `
         "userId": "123412341234123412341234",
         "watched": false,
         "watchers": Array [],
+      }
+    }
+    modal={
+      Object {
+        "delete-question-modal": Object {
+          "open": false,
+        },
+        "no-access-modal": Object {
+          "open": false,
+        },
+        "question-modal": Object {
+          "open": true,
+          "questionId": "123412341234123412341234",
+        },
+        "report-question-modal": Object {
+          "open": false,
+        },
       }
     }
     no={null}
@@ -303,7 +335,6 @@ exports[`QuestionModal component should render 1`] = `
         },
       }
     }
-    setRefreshListAfterClose={[Function]}
   >
     <Modal
       centered={true}
@@ -5158,7 +5189,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={[MockFunction]}
                               inputData={
                                 Object {
@@ -5207,6 +5237,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -5325,7 +5372,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <View
                                 browseQuestionsForm={
@@ -5339,7 +5385,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 }
                                 closeAppModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
-                                currentQuestionId="123412341234123412341234"
                                 dispatch={[MockFunction]}
                                 inputData={
                                   Object {
@@ -5391,6 +5436,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 makingRequest={false}
+                                modal={
+                                  Object {
+                                    "delete-question-modal": Object {
+                                      "open": false,
+                                    },
+                                    "no-access-modal": Object {
+                                      "open": false,
+                                    },
+                                    "question-modal": Object {
+                                      "open": true,
+                                      "questionId": "123412341234123412341234",
+                                    },
+                                    "report-question-modal": Object {
+                                      "open": false,
+                                    },
+                                  }
+                                }
                                 no={null}
                                 onDropdownDeleteClick={[Function]}
                                 onDropdownReportClick={[Function]}
@@ -5511,7 +5573,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
-                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={false}
                               >
                                 <Grid>
@@ -7767,7 +7828,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={[MockFunction]}
                               inputData={
                                 Object {
@@ -7816,6 +7876,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -7932,7 +8009,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <Message
                                 content={
@@ -18114,7 +18190,23 @@ exports[`QuestionModal component should render 2`] = `
     }
   }
   currentPageKey="BROWSE_QUESTIONS_PAGE"
-  currentQuestionId="123412341234123412341234"
+  modal={
+    Object {
+      "delete-question-modal": Object {
+        "open": false,
+      },
+      "no-access-modal": Object {
+        "open": false,
+      },
+      "question-modal": Object {
+        "open": true,
+        "questionId": "123412341234123412341234",
+      },
+      "report-question-modal": Object {
+        "open": false,
+      },
+    }
+  }
   remoteData={
     Object {
       "newQuestion": Object {
@@ -18298,7 +18390,6 @@ exports[`QuestionModal component should render 2`] = `
     }
     closeAppModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
-    currentQuestionId="123412341234123412341234"
     dispatch={[MockFunction]}
     inputData={
       Object {
@@ -18347,6 +18438,23 @@ exports[`QuestionModal component should render 2`] = `
         "userId": "123412341234123412341234",
         "watched": false,
         "watchers": Array [],
+      }
+    }
+    modal={
+      Object {
+        "delete-question-modal": Object {
+          "open": false,
+        },
+        "no-access-modal": Object {
+          "open": false,
+        },
+        "question-modal": Object {
+          "open": true,
+          "questionId": "123412341234123412341234",
+        },
+        "report-question-modal": Object {
+          "open": false,
+        },
       }
     }
     no={null}
@@ -18521,7 +18629,6 @@ exports[`QuestionModal component should render 2`] = `
         },
       }
     }
-    setRefreshListAfterClose={[Function]}
   >
     <Modal
       centered={true}
@@ -22760,7 +22867,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={[MockFunction]}
                               inputData={
                                 Object {
@@ -22809,6 +22915,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -22985,7 +23108,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <View
                                 browseQuestionsForm={
@@ -22999,7 +23121,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 }
                                 closeAppModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
-                                currentQuestionId="123412341234123412341234"
                                 deletable={true}
                                 dispatch={[MockFunction]}
                                 inputData={
@@ -23052,6 +23173,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 makingRequest={false}
+                                modal={
+                                  Object {
+                                    "delete-question-modal": Object {
+                                      "open": false,
+                                    },
+                                    "no-access-modal": Object {
+                                      "open": false,
+                                    },
+                                    "question-modal": Object {
+                                      "open": true,
+                                      "questionId": "123412341234123412341234",
+                                    },
+                                    "report-question-modal": Object {
+                                      "open": false,
+                                    },
+                                  }
+                                }
                                 no={null}
                                 onDropdownDeleteClick={[Function]}
                                 onDropdownReportClick={[Function]}
@@ -23231,7 +23369,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 reportable={false}
-                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={true}
                                 watchable={false}
                               >
@@ -26311,7 +26448,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={[MockFunction]}
                               inputData={
                                 Object {
@@ -26360,6 +26496,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -26534,7 +26687,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <Message
                                 content={
@@ -26628,7 +26780,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 }
                                 closeAppModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
-                                currentQuestionId="123412341234123412341234"
                                 dispatch={[MockFunction]}
                                 inputData={
                                   Object {
@@ -26677,6 +26828,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userId": "123412341234123412341234",
                                     "watched": false,
                                     "watchers": Array [],
+                                  }
+                                }
+                                modal={
+                                  Object {
+                                    "delete-question-modal": Object {
+                                      "open": false,
+                                    },
+                                    "no-access-modal": Object {
+                                      "open": false,
+                                    },
+                                    "question-modal": Object {
+                                      "open": true,
+                                      "questionId": "123412341234123412341234",
+                                    },
+                                    "report-question-modal": Object {
+                                      "open": false,
+                                    },
                                   }
                                 }
                                 no={null}
@@ -26851,7 +27019,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
-                                setRefreshListAfterClose={[Function]}
                               >
                                 <Formik
                                   initialValues={
@@ -28047,7 +28214,23 @@ exports[`QuestionModal component should render 3`] = `
     }
   }
   currentPageKey="BROWSE_QUESTIONS_PAGE"
-  currentQuestionId="123412341234123412341234"
+  modal={
+    Object {
+      "delete-question-modal": Object {
+        "open": false,
+      },
+      "no-access-modal": Object {
+        "open": false,
+      },
+      "question-modal": Object {
+        "open": true,
+        "questionId": "123412341234123412341234",
+      },
+      "report-question-modal": Object {
+        "open": false,
+      },
+    }
+  }
   remoteData={
     Object {
       "newQuestion": Object {
@@ -28231,7 +28414,6 @@ exports[`QuestionModal component should render 3`] = `
     }
     closeAppModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
-    currentQuestionId="123412341234123412341234"
     dispatch={[MockFunction]}
     inputData={
       Object {
@@ -28280,6 +28462,23 @@ exports[`QuestionModal component should render 3`] = `
         "userId": "123412341234123412341234",
         "watched": false,
         "watchers": Array [],
+      }
+    }
+    modal={
+      Object {
+        "delete-question-modal": Object {
+          "open": false,
+        },
+        "no-access-modal": Object {
+          "open": false,
+        },
+        "question-modal": Object {
+          "open": true,
+          "questionId": "123412341234123412341234",
+        },
+        "report-question-modal": Object {
+          "open": false,
+        },
       }
     }
     no={1}
@@ -28454,7 +28653,6 @@ exports[`QuestionModal component should render 3`] = `
         },
       }
     }
-    setRefreshListAfterClose={[Function]}
   >
     <Modal
       centered={true}
@@ -36903,7 +37101,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={[MockFunction]}
                               inputData={
                                 Object {
@@ -36952,6 +37149,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={1}
@@ -37128,7 +37342,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <View
                                 browseQuestionsForm={
@@ -37142,7 +37355,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 }
                                 closeAppModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
-                                currentQuestionId="123412341234123412341234"
                                 deletable={true}
                                 dispatch={[MockFunction]}
                                 inputData={
@@ -37195,6 +37407,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 makingRequest={false}
+                                modal={
+                                  Object {
+                                    "delete-question-modal": Object {
+                                      "open": false,
+                                    },
+                                    "no-access-modal": Object {
+                                      "open": false,
+                                    },
+                                    "question-modal": Object {
+                                      "open": true,
+                                      "questionId": "123412341234123412341234",
+                                    },
+                                    "report-question-modal": Object {
+                                      "open": false,
+                                    },
+                                  }
+                                }
                                 no={1}
                                 onDropdownDeleteClick={[Function]}
                                 onDropdownReportClick={[Function]}
@@ -37374,7 +37603,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 reportable={false}
-                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={true}
                                 watchable={false}
                               >
@@ -42196,7 +42424,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={[MockFunction]}
                               inputData={
                                 Object {
@@ -42245,6 +42472,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={1}
@@ -42419,7 +42663,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <Message
                                 content={
@@ -52709,7 +52952,23 @@ exports[`QuestionModal component should render 4`] = `
     }
   }
   currentPageKey="BROWSE_QUESTIONS_PAGE"
-  currentQuestionId="123412341234123412341234"
+  modal={
+    Object {
+      "delete-question-modal": Object {
+        "open": false,
+      },
+      "no-access-modal": Object {
+        "open": false,
+      },
+      "question-modal": Object {
+        "open": true,
+        "questionId": "123412341234123412341234",
+      },
+      "report-question-modal": Object {
+        "open": false,
+      },
+    }
+  }
   remoteData={
     Object {
       "newQuestion": Object {
@@ -52893,7 +53152,6 @@ exports[`QuestionModal component should render 4`] = `
     }
     closeAppModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
-    currentQuestionId="123412341234123412341234"
     dispatch={[MockFunction]}
     inputData={
       Object {
@@ -52942,6 +53200,23 @@ exports[`QuestionModal component should render 4`] = `
         "userId": "123412341234123412341234",
         "watched": false,
         "watchers": Array [],
+      }
+    }
+    modal={
+      Object {
+        "delete-question-modal": Object {
+          "open": false,
+        },
+        "no-access-modal": Object {
+          "open": false,
+        },
+        "question-modal": Object {
+          "open": true,
+          "questionId": "123412341234123412341234",
+        },
+        "report-question-modal": Object {
+          "open": false,
+        },
       }
     }
     no={1}
@@ -53116,7 +53391,6 @@ exports[`QuestionModal component should render 4`] = `
         },
       }
     }
-    setRefreshListAfterClose={[Function]}
   >
     <Modal
       centered={true}
@@ -60823,7 +61097,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={[MockFunction]}
                               inputData={
                                 Object {
@@ -60872,6 +61145,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={1}
@@ -61048,7 +61338,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <View
                                 browseQuestionsForm={
@@ -61062,7 +61351,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 }
                                 closeAppModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
-                                currentQuestionId="123412341234123412341234"
                                 deletable={true}
                                 dispatch={[MockFunction]}
                                 inputData={
@@ -61115,6 +61403,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 makingRequest={false}
+                                modal={
+                                  Object {
+                                    "delete-question-modal": Object {
+                                      "open": false,
+                                    },
+                                    "no-access-modal": Object {
+                                      "open": false,
+                                    },
+                                    "question-modal": Object {
+                                      "open": true,
+                                      "questionId": "123412341234123412341234",
+                                    },
+                                    "report-question-modal": Object {
+                                      "open": false,
+                                    },
+                                  }
+                                }
                                 no={1}
                                 onDropdownDeleteClick={[Function]}
                                 onDropdownReportClick={[Function]}
@@ -61294,7 +61599,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 reportable={false}
-                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={true}
                                 watchable={false}
                               >
@@ -66685,7 +66989,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={[MockFunction]}
                               inputData={
                                 Object {
@@ -66734,6 +67037,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={1}
@@ -66908,7 +67228,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <Message
                                 content={
@@ -67002,7 +67321,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 }
                                 closeAppModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
-                                currentQuestionId="123412341234123412341234"
                                 dispatch={[MockFunction]}
                                 inputData={
                                   Object {
@@ -67051,6 +67369,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userId": "123412341234123412341234",
                                     "watched": false,
                                     "watchers": Array [],
+                                  }
+                                }
+                                modal={
+                                  Object {
+                                    "delete-question-modal": Object {
+                                      "open": false,
+                                    },
+                                    "no-access-modal": Object {
+                                      "open": false,
+                                    },
+                                    "question-modal": Object {
+                                      "open": true,
+                                      "questionId": "123412341234123412341234",
+                                    },
+                                    "report-question-modal": Object {
+                                      "open": false,
+                                    },
                                   }
                                 }
                                 no={1}
@@ -67225,7 +67560,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
-                                setRefreshListAfterClose={[Function]}
                               >
                                 <Formik
                                   initialValues={
@@ -68443,7 +68777,23 @@ exports[`QuestionModal methods onClose should run 1`] = `
     }
   }
   currentPageKey="BROWSE_QUESTIONS_PAGE"
-  currentQuestionId="123412341234123412341234"
+  modal={
+    Object {
+      "delete-question-modal": Object {
+        "open": false,
+      },
+      "no-access-modal": Object {
+        "open": false,
+      },
+      "question-modal": Object {
+        "open": true,
+        "questionId": "123412341234123412341234",
+      },
+      "report-question-modal": Object {
+        "open": false,
+      },
+    }
+  }
   remoteData={
     Object {
       "newQuestion": Object {
@@ -68569,14 +68919,17 @@ exports[`QuestionModal methods onClose should run 1`] = `
     }
     closeAppModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
-    currentQuestionId="123412341234123412341234"
     dispatch={
       [MockFunction] {
         "calls": Array [
           Array [
             Object {
-              "payload": null,
-              "type": "SET_CURRENT_QUESTION_ID",
+              "payload": Object {
+                "name": "question-modal",
+                "open": false,
+                "questionId": null,
+              },
+              "type": "TOGGLE_MODAL",
             },
           ],
           Array [
@@ -68645,6 +68998,23 @@ exports[`QuestionModal methods onClose should run 1`] = `
         "userId": "123412341234123412341234",
         "watched": false,
         "watchers": Array [],
+      }
+    }
+    modal={
+      Object {
+        "delete-question-modal": Object {
+          "open": false,
+        },
+        "no-access-modal": Object {
+          "open": false,
+        },
+        "question-modal": Object {
+          "open": true,
+          "questionId": "123412341234123412341234",
+        },
+        "report-question-modal": Object {
+          "open": false,
+        },
       }
     }
     no={null}
@@ -68761,7 +69131,6 @@ exports[`QuestionModal methods onClose should run 1`] = `
         },
       }
     }
-    setRefreshListAfterClose={[Function]}
   >
     <Modal
       centered={true}
@@ -80336,14 +80705,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
                                     Array [
                                       Object {
-                                        "payload": null,
-                                        "type": "SET_CURRENT_QUESTION_ID",
+                                        "payload": Object {
+                                          "name": "question-modal",
+                                          "open": false,
+                                          "questionId": null,
+                                        },
+                                        "type": "TOGGLE_MODAL",
                                       },
                                     ],
                                     Array [
@@ -80412,6 +80784,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -80530,7 +80919,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <View
                                 browseQuestionsForm={
@@ -80544,14 +80932,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 }
                                 closeAppModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
-                                currentQuestionId="123412341234123412341234"
                                 dispatch={
                                   [MockFunction] {
                                     "calls": Array [
                                       Array [
                                         Object {
-                                          "payload": null,
-                                          "type": "SET_CURRENT_QUESTION_ID",
+                                          "payload": Object {
+                                            "name": "question-modal",
+                                            "open": false,
+                                            "questionId": null,
+                                          },
+                                          "type": "TOGGLE_MODAL",
                                         },
                                       ],
                                       Array [
@@ -80623,6 +81014,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 makingRequest={false}
+                                modal={
+                                  Object {
+                                    "delete-question-modal": Object {
+                                      "open": false,
+                                    },
+                                    "no-access-modal": Object {
+                                      "open": false,
+                                    },
+                                    "question-modal": Object {
+                                      "open": true,
+                                      "questionId": "123412341234123412341234",
+                                    },
+                                    "report-question-modal": Object {
+                                      "open": false,
+                                    },
+                                  }
+                                }
                                 no={null}
                                 onDropdownDeleteClick={[Function]}
                                 onDropdownReportClick={[Function]}
@@ -80743,7 +81151,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
-                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={false}
                               >
                                 <Grid>
@@ -87479,14 +87886,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
                                     Array [
                                       Object {
-                                        "payload": null,
-                                        "type": "SET_CURRENT_QUESTION_ID",
+                                        "payload": Object {
+                                          "name": "question-modal",
+                                          "open": false,
+                                          "questionId": null,
+                                        },
+                                        "type": "TOGGLE_MODAL",
                                       },
                                     ],
                                     Array [
@@ -87555,6 +87965,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -87671,7 +88098,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <Message
                                 content={
@@ -97853,7 +98279,23 @@ exports[`QuestionModal methods onNavigate should run 1`] = `
     }
   }
   currentPageKey="BROWSE_QUESTIONS_PAGE"
-  currentQuestionId="123412341234123412341234"
+  modal={
+    Object {
+      "delete-question-modal": Object {
+        "open": false,
+      },
+      "no-access-modal": Object {
+        "open": false,
+      },
+      "question-modal": Object {
+        "open": true,
+        "questionId": "123412341234123412341234",
+      },
+      "report-question-modal": Object {
+        "open": false,
+      },
+    }
+  }
   remoteData={
     Object {
       "newQuestion": Object {
@@ -97979,14 +98421,17 @@ exports[`QuestionModal methods onNavigate should run 1`] = `
     }
     closeAppModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
-    currentQuestionId="123412341234123412341234"
     dispatch={
       [MockFunction] {
         "calls": Array [
           Array [
             Object {
-              "payload": "123412341234123412341234",
-              "type": "SET_CURRENT_QUESTION_ID",
+              "payload": Object {
+                "name": "question-modal",
+                "open": true,
+                "questionId": "123412341234123412341234",
+              },
+              "type": "TOGGLE_MODAL",
             },
           ],
         ],
@@ -98045,6 +98490,23 @@ exports[`QuestionModal methods onNavigate should run 1`] = `
         "userId": "123412341234123412341234",
         "watched": false,
         "watchers": Array [],
+      }
+    }
+    modal={
+      Object {
+        "delete-question-modal": Object {
+          "open": false,
+        },
+        "no-access-modal": Object {
+          "open": false,
+        },
+        "question-modal": Object {
+          "open": true,
+          "questionId": "123412341234123412341234",
+        },
+        "report-question-modal": Object {
+          "open": false,
+        },
       }
     }
     no={null}
@@ -98161,7 +98623,6 @@ exports[`QuestionModal methods onNavigate should run 1`] = `
         },
       }
     }
-    setRefreshListAfterClose={[Function]}
   >
     <Modal
       centered={true}
@@ -112121,14 +112582,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
                                     Array [
                                       Object {
-                                        "payload": "123412341234123412341234",
-                                        "type": "SET_CURRENT_QUESTION_ID",
+                                        "payload": Object {
+                                          "name": "question-modal",
+                                          "open": true,
+                                          "questionId": "123412341234123412341234",
+                                        },
+                                        "type": "TOGGLE_MODAL",
                                       },
                                     ],
                                   ],
@@ -112187,6 +112651,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -112305,7 +112786,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <View
                                 browseQuestionsForm={
@@ -112319,14 +112799,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 }
                                 closeAppModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
-                                currentQuestionId="123412341234123412341234"
                                 dispatch={
                                   [MockFunction] {
                                     "calls": Array [
                                       Array [
                                         Object {
-                                          "payload": "123412341234123412341234",
-                                          "type": "SET_CURRENT_QUESTION_ID",
+                                          "payload": Object {
+                                            "name": "question-modal",
+                                            "open": true,
+                                            "questionId": "123412341234123412341234",
+                                          },
+                                          "type": "TOGGLE_MODAL",
                                         },
                                       ],
                                     ],
@@ -112388,6 +112871,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 makingRequest={false}
+                                modal={
+                                  Object {
+                                    "delete-question-modal": Object {
+                                      "open": false,
+                                    },
+                                    "no-access-modal": Object {
+                                      "open": false,
+                                    },
+                                    "question-modal": Object {
+                                      "open": true,
+                                      "questionId": "123412341234123412341234",
+                                    },
+                                    "report-question-modal": Object {
+                                      "open": false,
+                                    },
+                                  }
+                                }
                                 no={null}
                                 onDropdownDeleteClick={[Function]}
                                 onDropdownReportClick={[Function]}
@@ -112508,7 +113008,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
-                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={false}
                               >
                                 <Grid>
@@ -120834,14 +121333,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
                                     Array [
                                       Object {
-                                        "payload": "123412341234123412341234",
-                                        "type": "SET_CURRENT_QUESTION_ID",
+                                        "payload": Object {
+                                          "name": "question-modal",
+                                          "open": true,
+                                          "questionId": "123412341234123412341234",
+                                        },
+                                        "type": "TOGGLE_MODAL",
                                       },
                                     ],
                                   ],
@@ -120900,6 +121402,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -121016,7 +121535,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <Message
                                 content={
@@ -131198,7 +131716,23 @@ exports[`QuestionModal methods onNavigate should run 2`] = `
     }
   }
   currentPageKey="BROWSE_QUESTIONS_PAGE"
-  currentQuestionId="123412341234123412341234"
+  modal={
+    Object {
+      "delete-question-modal": Object {
+        "open": false,
+      },
+      "no-access-modal": Object {
+        "open": false,
+      },
+      "question-modal": Object {
+        "open": true,
+        "questionId": "123412341234123412341234",
+      },
+      "report-question-modal": Object {
+        "open": false,
+      },
+    }
+  }
   remoteData={
     Object {
       "newQuestion": Object {
@@ -131371,14 +131905,17 @@ exports[`QuestionModal methods onNavigate should run 2`] = `
     }
     closeAppModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
-    currentQuestionId="123412341234123412341234"
     dispatch={
       [MockFunction] {
         "calls": Array [
           Array [
             Object {
-              "payload": "888888888888888888888888",
-              "type": "SET_CURRENT_QUESTION_ID",
+              "payload": Object {
+                "name": "question-modal",
+                "open": true,
+                "questionId": "888888888888888888888888",
+              },
+              "type": "TOGGLE_MODAL",
             },
           ],
         ],
@@ -131437,6 +131974,23 @@ exports[`QuestionModal methods onNavigate should run 2`] = `
         "userId": "123412341234123412341234",
         "watched": false,
         "watchers": Array [],
+      }
+    }
+    modal={
+      Object {
+        "delete-question-modal": Object {
+          "open": false,
+        },
+        "no-access-modal": Object {
+          "open": false,
+        },
+        "question-modal": Object {
+          "open": true,
+          "questionId": "123412341234123412341234",
+        },
+        "report-question-modal": Object {
+          "open": false,
+        },
       }
     }
     no={null}
@@ -131600,7 +132154,6 @@ exports[`QuestionModal methods onNavigate should run 2`] = `
         },
       }
     }
-    setRefreshListAfterClose={[Function]}
   >
     <Modal
       centered={true}
@@ -148089,14 +148642,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
                                     Array [
                                       Object {
-                                        "payload": "888888888888888888888888",
-                                        "type": "SET_CURRENT_QUESTION_ID",
+                                        "payload": Object {
+                                          "name": "question-modal",
+                                          "open": true,
+                                          "questionId": "888888888888888888888888",
+                                        },
+                                        "type": "TOGGLE_MODAL",
                                       },
                                     ],
                                   ],
@@ -148155,6 +148711,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -148320,7 +148893,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <View
                                 browseQuestionsForm={
@@ -148334,14 +148906,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 }
                                 closeAppModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
-                                currentQuestionId="123412341234123412341234"
                                 dispatch={
                                   [MockFunction] {
                                     "calls": Array [
                                       Array [
                                         Object {
-                                          "payload": "888888888888888888888888",
-                                          "type": "SET_CURRENT_QUESTION_ID",
+                                          "payload": Object {
+                                            "name": "question-modal",
+                                            "open": true,
+                                            "questionId": "888888888888888888888888",
+                                          },
+                                          "type": "TOGGLE_MODAL",
                                         },
                                       ],
                                     ],
@@ -148403,6 +148978,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 makingRequest={false}
+                                modal={
+                                  Object {
+                                    "delete-question-modal": Object {
+                                      "open": false,
+                                    },
+                                    "no-access-modal": Object {
+                                      "open": false,
+                                    },
+                                    "question-modal": Object {
+                                      "open": true,
+                                      "questionId": "123412341234123412341234",
+                                    },
+                                    "report-question-modal": Object {
+                                      "open": false,
+                                    },
+                                  }
+                                }
                                 no={null}
                                 onDropdownDeleteClick={[Function]}
                                 onDropdownReportClick={[Function]}
@@ -148570,7 +149162,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
-                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={true}
                               >
                                 <Grid>
@@ -158697,14 +159288,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
                                     Array [
                                       Object {
-                                        "payload": "888888888888888888888888",
-                                        "type": "SET_CURRENT_QUESTION_ID",
+                                        "payload": Object {
+                                          "name": "question-modal",
+                                          "open": true,
+                                          "questionId": "888888888888888888888888",
+                                        },
+                                        "type": "TOGGLE_MODAL",
                                       },
                                     ],
                                   ],
@@ -158763,6 +159357,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -158926,7 +159537,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <Message
                                 content={
@@ -169156,7 +169766,23 @@ exports[`QuestionModal methods onNavigate should run 3`] = `
     }
   }
   currentPageKey="BROWSE_QUESTIONS_PAGE"
-  currentQuestionId="123412341234123412341234"
+  modal={
+    Object {
+      "delete-question-modal": Object {
+        "open": false,
+      },
+      "no-access-modal": Object {
+        "open": false,
+      },
+      "question-modal": Object {
+        "open": true,
+        "questionId": "123412341234123412341234",
+      },
+      "report-question-modal": Object {
+        "open": false,
+      },
+    }
+  }
   remoteData={
     Object {
       "newQuestion": Object {
@@ -169282,14 +169908,17 @@ exports[`QuestionModal methods onNavigate should run 3`] = `
     }
     closeAppModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
-    currentQuestionId="123412341234123412341234"
     dispatch={
       [MockFunction] {
         "calls": Array [
           Array [
             Object {
-              "payload": "123412341234123412341234",
-              "type": "SET_CURRENT_QUESTION_ID",
+              "payload": Object {
+                "name": "question-modal",
+                "open": true,
+                "questionId": "123412341234123412341234",
+              },
+              "type": "TOGGLE_MODAL",
             },
           ],
         ],
@@ -169348,6 +169977,23 @@ exports[`QuestionModal methods onNavigate should run 3`] = `
         "userId": "123412341234123412341234",
         "watched": false,
         "watchers": Array [],
+      }
+    }
+    modal={
+      Object {
+        "delete-question-modal": Object {
+          "open": false,
+        },
+        "no-access-modal": Object {
+          "open": false,
+        },
+        "question-modal": Object {
+          "open": true,
+          "questionId": "123412341234123412341234",
+        },
+        "report-question-modal": Object {
+          "open": false,
+        },
       }
     }
     no={null}
@@ -169464,7 +170110,6 @@ exports[`QuestionModal methods onNavigate should run 3`] = `
         },
       }
     }
-    setRefreshListAfterClose={[Function]}
   >
     <Modal
       centered={true}
@@ -188266,14 +188911,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
                                     Array [
                                       Object {
-                                        "payload": "123412341234123412341234",
-                                        "type": "SET_CURRENT_QUESTION_ID",
+                                        "payload": Object {
+                                          "name": "question-modal",
+                                          "open": true,
+                                          "questionId": "123412341234123412341234",
+                                        },
+                                        "type": "TOGGLE_MODAL",
                                       },
                                     ],
                                   ],
@@ -188332,6 +188980,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -188450,7 +189115,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <View
                                 browseQuestionsForm={
@@ -188464,14 +189128,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 }
                                 closeAppModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
-                                currentQuestionId="123412341234123412341234"
                                 dispatch={
                                   [MockFunction] {
                                     "calls": Array [
                                       Array [
                                         Object {
-                                          "payload": "123412341234123412341234",
-                                          "type": "SET_CURRENT_QUESTION_ID",
+                                          "payload": Object {
+                                            "name": "question-modal",
+                                            "open": true,
+                                            "questionId": "123412341234123412341234",
+                                          },
+                                          "type": "TOGGLE_MODAL",
                                         },
                                       ],
                                     ],
@@ -188533,6 +189200,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 makingRequest={false}
+                                modal={
+                                  Object {
+                                    "delete-question-modal": Object {
+                                      "open": false,
+                                    },
+                                    "no-access-modal": Object {
+                                      "open": false,
+                                    },
+                                    "question-modal": Object {
+                                      "open": true,
+                                      "questionId": "123412341234123412341234",
+                                    },
+                                    "report-question-modal": Object {
+                                      "open": false,
+                                    },
+                                  }
+                                }
                                 no={null}
                                 onDropdownDeleteClick={[Function]}
                                 onDropdownReportClick={[Function]}
@@ -188653,7 +189337,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
-                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={false}
                               >
                                 <Grid>
@@ -200207,14 +200890,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
                                     Array [
                                       Object {
-                                        "payload": "123412341234123412341234",
-                                        "type": "SET_CURRENT_QUESTION_ID",
+                                        "payload": Object {
+                                          "name": "question-modal",
+                                          "open": true,
+                                          "questionId": "123412341234123412341234",
+                                        },
+                                        "type": "TOGGLE_MODAL",
                                       },
                                     ],
                                   ],
@@ -200273,6 +200959,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -200389,7 +201092,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <Message
                                 content={
@@ -210571,7 +211273,23 @@ exports[`QuestionModal methods onNavigate should run 4`] = `
     }
   }
   currentPageKey="BROWSE_QUESTIONS_PAGE"
-  currentQuestionId="123412341234123412341234"
+  modal={
+    Object {
+      "delete-question-modal": Object {
+        "open": false,
+      },
+      "no-access-modal": Object {
+        "open": false,
+      },
+      "question-modal": Object {
+        "open": true,
+        "questionId": "123412341234123412341234",
+      },
+      "report-question-modal": Object {
+        "open": false,
+      },
+    }
+  }
   remoteData={
     Object {
       "newQuestion": Object {
@@ -210744,14 +211462,17 @@ exports[`QuestionModal methods onNavigate should run 4`] = `
     }
     closeAppModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
-    currentQuestionId="123412341234123412341234"
     dispatch={
       [MockFunction] {
         "calls": Array [
           Array [
             Object {
-              "payload": "888888888888888888888888",
-              "type": "SET_CURRENT_QUESTION_ID",
+              "payload": Object {
+                "name": "question-modal",
+                "open": true,
+                "questionId": "888888888888888888888888",
+              },
+              "type": "TOGGLE_MODAL",
             },
           ],
         ],
@@ -210810,6 +211531,23 @@ exports[`QuestionModal methods onNavigate should run 4`] = `
         "userId": "123412341234123412341234",
         "watched": false,
         "watchers": Array [],
+      }
+    }
+    modal={
+      Object {
+        "delete-question-modal": Object {
+          "open": false,
+        },
+        "no-access-modal": Object {
+          "open": false,
+        },
+        "question-modal": Object {
+          "open": true,
+          "questionId": "123412341234123412341234",
+        },
+        "report-question-modal": Object {
+          "open": false,
+        },
       }
     }
     no={null}
@@ -210973,7 +211711,6 @@ exports[`QuestionModal methods onNavigate should run 4`] = `
         },
       }
     }
-    setRefreshListAfterClose={[Function]}
   >
     <Modal
       centered={true}
@@ -232304,14 +233041,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
                                     Array [
                                       Object {
-                                        "payload": "888888888888888888888888",
-                                        "type": "SET_CURRENT_QUESTION_ID",
+                                        "payload": Object {
+                                          "name": "question-modal",
+                                          "open": true,
+                                          "questionId": "888888888888888888888888",
+                                        },
+                                        "type": "TOGGLE_MODAL",
                                       },
                                     ],
                                   ],
@@ -232370,6 +233110,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -232535,7 +233292,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <View
                                 browseQuestionsForm={
@@ -232549,14 +233305,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                 }
                                 closeAppModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
-                                currentQuestionId="123412341234123412341234"
                                 dispatch={
                                   [MockFunction] {
                                     "calls": Array [
                                       Array [
                                         Object {
-                                          "payload": "888888888888888888888888",
-                                          "type": "SET_CURRENT_QUESTION_ID",
+                                          "payload": Object {
+                                            "name": "question-modal",
+                                            "open": true,
+                                            "questionId": "888888888888888888888888",
+                                          },
+                                          "type": "TOGGLE_MODAL",
                                         },
                                       ],
                                     ],
@@ -232618,6 +233377,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   }
                                 }
                                 makingRequest={false}
+                                modal={
+                                  Object {
+                                    "delete-question-modal": Object {
+                                      "open": false,
+                                    },
+                                    "no-access-modal": Object {
+                                      "open": false,
+                                    },
+                                    "question-modal": Object {
+                                      "open": true,
+                                      "questionId": "123412341234123412341234",
+                                    },
+                                    "report-question-modal": Object {
+                                      "open": false,
+                                    },
+                                  }
+                                }
                                 no={null}
                                 onDropdownDeleteClick={[Function]}
                                 onDropdownReportClick={[Function]}
@@ -232785,7 +233561,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     },
                                   }
                                 }
-                                setRefreshListAfterClose={[Function]}
                                 showQuickNavigation={true}
                               >
                                 <Grid>
@@ -246140,14 +246915,17 @@ A 0 0 0 0 1, 287.30645161290323, 300
                               }
                               closeAppModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
-                              currentQuestionId="123412341234123412341234"
                               dispatch={
                                 [MockFunction] {
                                   "calls": Array [
                                     Array [
                                       Object {
-                                        "payload": "888888888888888888888888",
-                                        "type": "SET_CURRENT_QUESTION_ID",
+                                        "payload": Object {
+                                          "name": "question-modal",
+                                          "open": true,
+                                          "questionId": "888888888888888888888888",
+                                        },
+                                        "type": "TOGGLE_MODAL",
                                       },
                                     ],
                                   ],
@@ -246206,6 +246984,23 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userId": "123412341234123412341234",
                                   "watched": false,
                                   "watchers": Array [],
+                                }
+                              }
+                              modal={
+                                Object {
+                                  "delete-question-modal": Object {
+                                    "open": false,
+                                  },
+                                  "no-access-modal": Object {
+                                    "open": false,
+                                  },
+                                  "question-modal": Object {
+                                    "open": true,
+                                    "questionId": "123412341234123412341234",
+                                  },
+                                  "report-question-modal": Object {
+                                    "open": false,
+                                  },
                                 }
                               }
                               no={null}
@@ -246369,7 +247164,6 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   },
                                 }
                               }
-                              setRefreshListAfterClose={[Function]}
                             >
                               <Message
                                 content={

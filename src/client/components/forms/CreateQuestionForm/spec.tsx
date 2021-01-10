@@ -87,18 +87,13 @@ describe('CreateQuestionForm', () => {
     const wrapper = shallow(<CreateQuestionForm {...props} userData={null} />)
     const onSubmit = wrapper.find(Views).prop('onSubmit')
     onSubmit({}, {})
-    expect(dispatch).toHaveBeenCalledTimes(1)
-    expect(dispatch).toHaveBeenCalledWith({ payload: true, type: ActionName.ToggleNoAccessModal })
+    expect(dispatch).toHaveBeenCalledTimes(0)
   })
 
   it('should run onSubmit method', done => {
     const onSubmit = basicWrapper.find(Views).prop('onSubmit')
     onSubmit({}, { resetForm }).then(() => {
-      expect(dispatch).toHaveBeenCalledTimes(1)
-      expect(dispatch).toHaveBeenCalledWith({
-        payload: '1234',
-        type: ActionName.SetCurrentQuestionId,
-      })
+      expect(dispatch).toHaveBeenCalledTimes(0)
       expect(resetForm).toHaveBeenCalledTimes(1)
       done()
     })

@@ -37,8 +37,6 @@ describe('App component', () => {
       app: {
         currentPageKey: PageKey.AuthPage,
         isLoading: false,
-        currentQuestionId: null,
-        showNoAccessModal: false,
         snackBar: {},
         error: null,
       },

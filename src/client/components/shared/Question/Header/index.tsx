@@ -26,6 +26,7 @@ type TProps = {
 const QuestionHeader = (props: TProps) => {
   //
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
+
   const onDelete = (id: string) => deleteQuestionRequest(id)
 
   /* istanbul ignore next */

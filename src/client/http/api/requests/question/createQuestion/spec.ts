@@ -1,23 +1,26 @@
 import moxios from 'moxios'
 
 import { api } from 'client/http/index'
-import { newQuestionMock, dbQuestionMock } from 'mocks/index'
+import { dbUserMock, newQuestionMock, dbQuestionMock } from 'mocks/index'
 import createQuestion from './index'
 
 const dispatch = jest.fn()
 
-jest.mock('client/store', () => ({
+jest.mock('client/store/index', () => ({
   getStore: () => ({
     dispatch,
     getState: () => ({
       environment: {
         API_URL: '/test',
       },
+      remoteData: {
+        user: dbUserMock,
+      },
     }),
   }),
 }))
 
-jest.mock('client/render', () => ({
+jest.mock('client/render/index', () => ({
   getHistory: () => ({
     push: jest.fn(),
   }),
@@ -41,7 +44,7 @@ describe('createQuestion request', () => {
     createQuestion(newQuestionMock).then(res => {
       expect(res.status).toEqual(200)
       expect(res.data).toEqual(dbQuestionMock)
-      expect(dispatch).toHaveBeenCalledTimes(3)
+      expect(dispatch).toHaveBeenCalledTimes(4)
       done()
     })
   })

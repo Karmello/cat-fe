@@ -13,11 +13,9 @@ jest.mock('client/http/index', () => ({
 describe('BrowseQuestionsForm component', () => {
   //
   let wrapper
-  let dispatch
   let scrollIntoView
 
   beforeAll(() => {
-    dispatch = jest.fn()
     scrollIntoView = jest.fn()
     window.scrollTo = jest.fn()
     document.getElementById = jest.fn(() => ({
@@ -25,7 +23,6 @@ describe('BrowseQuestionsForm component', () => {
     })) as any
     wrapper = mount(
       <BrowseQuestionsForm
-        dispatch={dispatch}
         remoteData={{}}
         activePage={1}
         setActivePage={jest.fn()}
@@ -50,9 +47,6 @@ describe('BrowseQuestionsForm component', () => {
       keywordsMode: Filter.Any,
     }
     onSubmit(values).then(() => {
-      expect(dispatch).toHaveBeenCalledTimes(1)
-      expect(document.getElementById).toHaveBeenCalledWith('questionListSection')
-      expect(scrollIntoView).toHaveBeenCalledTimes(1)
       done()
     })
   })

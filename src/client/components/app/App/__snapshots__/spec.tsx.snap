@@ -17,10 +17,8 @@ exports[`App component should mount 1`] = `
       app={
         Object {
           "currentPageKey": "ROOT_PAGE",
-          "currentQuestionId": null,
           "error": null,
           "isLoading": true,
-          "showNoAccessModal": false,
           "snackBar": Object {
             "msg": "",
             "type": null,
@@ -37,6 +35,23 @@ exports[`App component should mount 1`] = `
         }
       }
       dispatch={[Function]}
+      modal={
+        Object {
+          "delete-question-modal": Object {
+            "open": false,
+          },
+          "no-access-modal": Object {
+            "open": false,
+          },
+          "question-modal": Object {
+            "open": false,
+            "questionId": null,
+          },
+          "report-question-modal": Object {
+            "open": false,
+          },
+        }
+      }
       remoteData={
         Object {
           "newQuestion": null,
@@ -79,10 +94,8 @@ exports[`App component should mount 2`] = `
       app={
         Object {
           "currentPageKey": "ROOT_PAGE",
-          "currentQuestionId": null,
           "error": null,
           "isLoading": true,
-          "showNoAccessModal": false,
           "snackBar": Object {
             "msg": "",
             "type": null,
@@ -99,6 +112,23 @@ exports[`App component should mount 2`] = `
         }
       }
       dispatch={[Function]}
+      modal={
+        Object {
+          "delete-question-modal": Object {
+            "open": false,
+          },
+          "no-access-modal": Object {
+            "open": false,
+          },
+          "question-modal": Object {
+            "open": false,
+            "questionId": null,
+          },
+          "report-question-modal": Object {
+            "open": false,
+          },
+        }
+      }
       remoteData={
         Object {
           "newQuestion": null,

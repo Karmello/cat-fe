@@ -2,6 +2,7 @@ import React from 'react'
 import { mount } from 'enzyme'
 
 import { dbUserMock } from 'mocks/index'
+import { Filter, SortBy } from 'shared/utils/index'
 import { PageKey } from 'utils/index'
 import pageConfig from 'client/components/pages/index'
 import ProfilePage from './index'
@@ -31,6 +32,14 @@ jest.mock('client/http/index', () => ({
   readUser: () => Promise.resolve({ data: { _id: '1234', country: 'PL' } }),
 }))
 
+const browseQuestionsForm = {
+  userFilter: null,
+  filter: Filter.All,
+  sortBy: SortBy.DateCreated,
+  keywords: '',
+  keywordsMode: Filter.All,
+}
+
 describe('ProfilePage component', () => {
   //
   it('should match snapshot', done => {
@@ -39,7 +48,11 @@ describe('ProfilePage component', () => {
       return () => null
     })
     const wrapper = mount(
-      <ProfilePage.WrappedComponent authUser={dbUserMock} browseQuestionsForm={{}} />
+      <ProfilePage.WrappedComponent
+        authUser={dbUserMock}
+        profileUser={dbUserMock}
+        browseQuestionsForm={browseQuestionsForm}
+      />
     )
     expect(wrapper).toMatchSnapshot()
     done()
@@ -51,7 +64,11 @@ describe('ProfilePage component', () => {
       return () => null
     })
     const wrapper = mount(
-      <ProfilePage.WrappedComponent authUser={dbUserMock} browseQuestionsForm={{}} />
+      <ProfilePage.WrappedComponent
+        authUser={dbUserMock}
+        profileUser={dbUserMock}
+        browseQuestionsForm={browseQuestionsForm}
+      />
     )
     expect(wrapper).toMatchSnapshot()
     done()

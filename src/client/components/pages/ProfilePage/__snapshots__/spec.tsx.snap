@@ -15,7 +15,28 @@ exports[`ProfilePage component should match snapshot 1`] = `
       "username": "Karmello",
     }
   }
-  browseQuestionsForm={Object {}}
+  browseQuestionsForm={
+    Object {
+      "filter": "ALL",
+      "keywords": "",
+      "keywordsMode": "ALL",
+      "sortBy": "timestamp",
+      "userFilter": null,
+    }
+  }
+  profileUser={
+    Object {
+      "_id": "123412341234123412341234",
+      "active": true,
+      "country": "PL",
+      "dateOfBirth": "1984-09-24",
+      "email": "nogakamil@gmail.com",
+      "password": "thisismysuperstrongpassword",
+      "sex": "M",
+      "timestamp": 1566462725620,
+      "username": "Karmello",
+    }
+  }
 >
   <View
     authUser={
@@ -31,8 +52,22 @@ exports[`ProfilePage component should match snapshot 1`] = `
         "username": "Karmello",
       }
     }
+    countryLabel="Poland"
     onUserQuestionsClick={[Function]}
-    visibleUser={null}
+    profileUser={
+      Object {
+        "_id": "123412341234123412341234",
+        "active": true,
+        "country": "PL",
+        "dateOfBirth": "1984-09-24",
+        "email": "nogakamil@gmail.com",
+        "password": "thisismysuperstrongpassword",
+        "sex": "M",
+        "timestamp": 1566462725620,
+        "username": "Karmello",
+      }
+    }
+    src="https://www.countryflags.io/pl/shiny/48.png"
   >
     <Segment
       tertiary={true}
@@ -99,7 +134,7 @@ exports[`ProfilePage component should match snapshot 1`] = `
                 className="six wide column"
               >
                 <UserAvatar
-                  customUserId={null}
+                  customUserId="123412341234123412341234"
                   size="L"
                 >
                   <BucketImgLoader
@@ -145,30 +180,72 @@ exports[`ProfilePage component should match snapshot 1`] = `
               <div
                 className="ten wide column"
               >
-                <Placeholder
+                <div
                   style={
                     Object {
-                      "height": "152px",
+                      "margin": "0 auto",
+                      "maxWidth": "350px",
                     }
                   }
                 >
-                  <div
-                    className="ui placeholder"
-                    style={
-                      Object {
-                        "height": "152px",
-                      }
-                    }
-                  >
-                    <PlaceholderImage
-                      square={true}
+                  <Segment>
+                    <div
+                      className="ui segment"
                     >
-                      <div
-                        className="square image"
+                      <Header>
+                        <div
+                          className="ui header"
+                        >
+                          Karmello
+                          <span
+                            style={
+                              Object {
+                                "marginLeft": "5px",
+                              }
+                            }
+                          >
+                            <Icon
+                              as="i"
+                              color="green"
+                              name="check circle outline"
+                            >
+                              <i
+                                aria-hidden="true"
+                                className="green check circle outline icon"
+                                onClick={[Function]}
+                              />
+                            </Icon>
+                          </span>
+                        </div>
+                      </Header>
+                      <HeaderSubheader>
+                        <div
+                          className="sub header"
+                        >
+                          <a
+                            href="mailto:nogakamil@gmail.com"
+                          >
+                            nogakamil@gmail.com
+                          </a>
+                        </div>
+                      </HeaderSubheader>
+                      <HeaderSubheader>
+                        <div
+                          className="sub header"
+                        >
+                          Joined a year ago
+                        </div>
+                      </HeaderSubheader>
+                      <img
+                        alt="Poland"
+                        height={48}
+                        src="https://www.countryflags.io/pl/shiny/48.png"
+                        title="Poland"
+                        width={48}
                       />
-                    </PlaceholderImage>
-                  </div>
-                </Placeholder>
+                    </div>
+                  </Segment>
+                </div>
               </div>
             </GridColumn>
           </div>
@@ -194,7 +271,28 @@ exports[`ProfilePage component should match snapshot 2`] = `
       "username": "Karmello",
     }
   }
-  browseQuestionsForm={Object {}}
+  browseQuestionsForm={
+    Object {
+      "filter": "ALL",
+      "keywords": "",
+      "keywordsMode": "ALL",
+      "sortBy": "timestamp",
+      "userFilter": null,
+    }
+  }
+  profileUser={
+    Object {
+      "_id": "123412341234123412341234",
+      "active": true,
+      "country": "PL",
+      "dateOfBirth": "1984-09-24",
+      "email": "nogakamil@gmail.com",
+      "password": "thisismysuperstrongpassword",
+      "sex": "M",
+      "timestamp": 1566462725620,
+      "username": "Karmello",
+    }
+  }
 >
   <View
     authUser={
@@ -210,8 +308,22 @@ exports[`ProfilePage component should match snapshot 2`] = `
         "username": "Karmello",
       }
     }
+    countryLabel="Poland"
     onUserQuestionsClick={[Function]}
-    visibleUser={null}
+    profileUser={
+      Object {
+        "_id": "123412341234123412341234",
+        "active": true,
+        "country": "PL",
+        "dateOfBirth": "1984-09-24",
+        "email": "nogakamil@gmail.com",
+        "password": "thisismysuperstrongpassword",
+        "sex": "M",
+        "timestamp": 1566462725620,
+        "username": "Karmello",
+      }
+    }
+    src="https://www.countryflags.io/pl/shiny/48.png"
   >
     <Segment
       tertiary={true}
@@ -278,7 +390,7 @@ exports[`ProfilePage component should match snapshot 2`] = `
                 className="six wide column"
               >
                 <UserAvatar
-                  customUserId={null}
+                  customUserId="123412341234123412341234"
                   size="L"
                 >
                   <BucketImgLoader
@@ -324,30 +436,72 @@ exports[`ProfilePage component should match snapshot 2`] = `
               <div
                 className="ten wide column"
               >
-                <Placeholder
+                <div
                   style={
                     Object {
-                      "height": "152px",
+                      "margin": "0 auto",
+                      "maxWidth": "350px",
                     }
                   }
                 >
-                  <div
-                    className="ui placeholder"
-                    style={
-                      Object {
-                        "height": "152px",
-                      }
-                    }
-                  >
-                    <PlaceholderImage
-                      square={true}
+                  <Segment>
+                    <div
+                      className="ui segment"
                     >
-                      <div
-                        className="square image"
+                      <Header>
+                        <div
+                          className="ui header"
+                        >
+                          Karmello
+                          <span
+                            style={
+                              Object {
+                                "marginLeft": "5px",
+                              }
+                            }
+                          >
+                            <Icon
+                              as="i"
+                              color="green"
+                              name="check circle outline"
+                            >
+                              <i
+                                aria-hidden="true"
+                                className="green check circle outline icon"
+                                onClick={[Function]}
+                              />
+                            </Icon>
+                          </span>
+                        </div>
+                      </Header>
+                      <HeaderSubheader>
+                        <div
+                          className="sub header"
+                        >
+                          <a
+                            href="mailto:nogakamil@gmail.com"
+                          >
+                            nogakamil@gmail.com
+                          </a>
+                        </div>
+                      </HeaderSubheader>
+                      <HeaderSubheader>
+                        <div
+                          className="sub header"
+                        >
+                          Joined a year ago
+                        </div>
+                      </HeaderSubheader>
+                      <img
+                        alt="Poland"
+                        height={48}
+                        src="https://www.countryflags.io/pl/shiny/48.png"
+                        title="Poland"
+                        width={48}
                       />
-                    </PlaceholderImage>
-                  </div>
-                </Placeholder>
+                    </div>
+                  </Segment>
+                </div>
               </div>
             </GridColumn>
           </div>

@@ -376,7 +376,6 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
           "userFilter": null,
         }
       }
-      dispatch={[Function]}
       remoteData={
         Object {
           "questions": Object {
