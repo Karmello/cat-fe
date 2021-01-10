@@ -1,18 +1,29 @@
 import { AxiosError } from 'axios'
 
-import { ApiUrlPath } from 'shared/utils/index'
+import { PageKey } from 'utils/index'
 import interceptor from './index'
 
 const dispatch = jest.fn()
 const push = jest.fn()
 
-jest.mock('client/store', () => ({
+jest.mock('client/store/index', () => ({
   getStore: () => ({
     dispatch,
+    getState: () => ({
+      environment: {
+        API_URL: '/test',
+      },
+      configuration: {
+        authToken: 'abcd',
+      },
+      app: {
+        currentPageKey: PageKey.HomePage,
+      },
+    }),
   }),
 }))
 
-jest.mock('client/render', () => ({
+jest.mock('client/render/index', () => ({
   getHistory: () => ({
     push,
   }),
@@ -32,7 +43,7 @@ describe('responseError interceptor', () => {
 
   it('should run properly and call certain methods', done => {
     interceptor({ response: { status: 401 } } as AxiosError).catch(() => {
-      expect(dispatch).toHaveBeenCalledTimes(3)
+      expect(dispatch).toHaveBeenCalledTimes(4)
       expect(push).toHaveBeenCalledTimes(1)
       done()
     })

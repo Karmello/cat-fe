@@ -18,6 +18,7 @@ exports[`App component should mount 1`] = `
         Object {
           "currentPageKey": "ROOT_PAGE",
           "currentQuestionId": null,
+          "error": null,
           "isLoading": true,
           "showNoAccessModal": false,
           "snackBar": Object {
@@ -79,6 +80,7 @@ exports[`App component should mount 2`] = `
         Object {
           "currentPageKey": "ROOT_PAGE",
           "currentQuestionId": null,
+          "error": null,
           "isLoading": true,
           "showNoAccessModal": false,
           "snackBar": Object {

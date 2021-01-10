@@ -1,7 +1,10 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`ErrorPage component should match snapshot 1`] = `
-<ErrorPage>
+<ErrorPage
+  dispatch={[MockFunction]}
+  error="NO_SUCH_QUESTION_ERROR"
+>
   <Message
     error={true}
     icon={true}
@@ -11,12 +14,11 @@ exports[`ErrorPage component should match snapshot 1`] = `
     >
       <Icon
         as="i"
-        loading={true}
-        name="circle notched"
+        name="question circle outline"
       >
         <i
           aria-hidden="true"
-          className="circle notched loading icon"
+          className="question circle outline icon"
           onClick={[Function]}
         />
       </Icon>
@@ -31,7 +33,7 @@ exports[`ErrorPage component should match snapshot 1`] = `
               Error
             </div>
           </MessageHeader>
-          Looks like something went wrong. The app will reload now ...
+          No such question found.
         </div>
       </MessageContent>
     </div>

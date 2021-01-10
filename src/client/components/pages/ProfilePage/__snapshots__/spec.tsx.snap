@@ -31,7 +31,6 @@ exports[`ProfilePage component should match snapshot 1`] = `
         "username": "Karmello",
       }
     }
-    displayNoUser={false}
     onUserQuestionsClick={[Function]}
     visibleUser={null}
   >
@@ -211,7 +210,6 @@ exports[`ProfilePage component should match snapshot 2`] = `
         "username": "Karmello",
       }
     }
-    displayNoUser={false}
     onUserQuestionsClick={[Function]}
     visibleUser={null}
   >

@@ -3,6 +3,7 @@
 exports[`AppBar component should match snapshot 1`] = `
 <AppBar
   currentPageKey="HOME_PAGE"
+  error="NO_SUCH_QUESTION_ERROR"
   user={
     Object {
       "_id": "123412341234123412341234",
