@@ -40,6 +40,7 @@ describe('App component', () => {
         currentQuestionId: null,
         showNoAccessModal: false,
         snackBar: {},
+        error: null,
       },
     })
   })
