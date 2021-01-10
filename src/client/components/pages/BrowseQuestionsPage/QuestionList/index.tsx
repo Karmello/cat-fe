@@ -4,8 +4,8 @@ import { useHistory } from 'react-router-dom'
 import { Header, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { TRemoteData, PageKey } from 'utils/index'
-import { setCurrentQuestionId } from 'client/store/actions'
+import { TRemoteData, PageKey, ModalName } from 'utils/index'
+import { toggleModal } from 'client/store/actions/index'
 import { getPageByKey } from 'client/helpers/index'
 import { UserAvatar, QuestionStatusArea } from 'client/components/index'
 import dict from 'dictionary/index'
@@ -21,7 +21,8 @@ let counter = 0
 const QuestionList = ({ dispatch, remoteData, currentQuestionId }: TProps) => {
   //
   const { push } = useHistory()
-  const getOnItemClick = (_id: string) => () => dispatch(setCurrentQuestionId(_id))
+  const getOnItemClick = (_id: string) => () =>
+    dispatch(toggleModal(ModalName.QuestionModal, true, _id))
 
   counter += 1
 

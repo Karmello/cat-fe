@@ -1,5 +1,5 @@
 import { Filter, SortBy } from 'shared/utils/index'
-import { TStore, PageKey, FormName } from 'utils/index'
+import { TStore, PageKey, FormName, ModalName } from 'utils/index'
 
 export default (state: TStore) => {
   //
@@ -29,15 +29,28 @@ export default (state: TStore) => {
       ...state.configuration,
     },
     app: {
-      currentPageKey: PageKey.RootPage,
       isLoading: true,
-      currentQuestionId: null,
-      showNoAccessModal: false,
+      currentPageKey: PageKey.RootPage,
       snackBar: {
         type: null,
         msg: '',
       },
       error: null,
+    },
+    modal: {
+      [ModalName.QuestionModal]: {
+        open: false,
+        questionId: null,
+      },
+      [ModalName.DeleteQuestionModal]: {
+        open: false,
+      },
+      [ModalName.ReportQuestionModal]: {
+        open: false,
+      },
+      [ModalName.NoAccessModal]: {
+        open: false,
+      },
     },
     form: {
       [FormName.BrowseQuestionsForm]: {

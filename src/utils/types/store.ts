@@ -14,10 +14,8 @@ export type TAction = {
 }
 
 export type TApp = {
-  currentPageKey: PageKey
   isLoading: boolean
-  currentQuestionId: string
-  showNoAccessModal: boolean
+  currentPageKey: PageKey
   snackBar: {
     type?: AppSnackBarType
     msg?: string
@@ -34,6 +32,13 @@ export type TRemoteData = {
     data: IQuestion[]
   }
   stats: IStats
+}
+
+export type TModal = {
+  [key: string]: {
+    open: boolean
+    questionId?: string
+  }
 }
 
 export type TForm = {
@@ -60,6 +65,7 @@ export type TStore = {
     authToken?: string
   }
   app?: TApp
+  modal?: TModal
   form?: TForm
   remoteData?: TRemoteData
 }

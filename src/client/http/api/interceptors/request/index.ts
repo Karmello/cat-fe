@@ -10,9 +10,12 @@ export default (config: AxiosRequestConfig) => {
   const { dispatch, getState } = getStore()
   const { API_PATH } = getState().environment
 
+  // readint current token
   const token = getLocalItem(X_AUTH_TOKEN)
-  if (token && config.url.includes(API_PATH)) config.headers[String(X_AUTH_TOKEN)] = token
-  dispatch(httpRequest(config))
 
+  // sending token as header if api call
+  if (token && config.url.includes(API_PATH)) config.headers[String(X_AUTH_TOKEN)] = token
+
+  dispatch(httpRequest(config))
   return config
 }

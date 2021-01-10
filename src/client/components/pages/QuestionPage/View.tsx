@@ -1,14 +1,13 @@
 import React from 'react'
 import { Dispatch } from 'redux'
 import { Segment, Divider, Placeholder } from 'semantic-ui-react'
+import get from 'lodash/get'
 
-import { IQuestion } from 'shared/utils/index'
 import { PageKey, TBrowseQuestionsFormValues, TRemoteData } from 'utils/index'
 import { QuestionHeader, QuestionContent } from 'client/components/index'
 
 type TProps = {
   dispatch: Dispatch
-  inputData: IQuestion
   remoteData: TRemoteData
   currentPageKey: PageKey
   currentQuestionId: string
@@ -17,7 +16,9 @@ type TProps = {
 
 export default (props: TProps) => {
   //
-  if (!props.inputData) {
+  const question = get(props.remoteData, 'questions.data[0]', null)
+
+  if (!question) {
     return (
       <Placeholder fluid style={{ height: '75px' }}>
         <Placeholder.Image rectangular />
@@ -28,7 +29,7 @@ export default (props: TProps) => {
       <Segment raised>
         <QuestionHeader
           dispatch={props.dispatch}
-          inputData={props.inputData}
+          inputData={question}
           remoteData={props.remoteData}
           currentPageKey={props.currentPageKey}
           currentQuestionId={props.currentQuestionId}
@@ -40,7 +41,7 @@ export default (props: TProps) => {
           remoteData={props.remoteData}
           currentPageKey={props.currentPageKey}
           browseQuestionsForm={props.browseQuestionsForm}
-          inputData={props.inputData}
+          inputData={question}
         />
       </Segment>
     )

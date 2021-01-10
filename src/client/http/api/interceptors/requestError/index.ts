@@ -1,9 +1,10 @@
 import { AxiosError } from 'axios'
-import { getStore } from 'client/store'
-import { toggleLoading, httpRequestError } from 'client/store/actions'
-import { getPageByKey } from 'client/helpers'
-import { getHistory } from 'client/render'
-import { PageKey, REQUEST_DELAY } from 'utils/index'
+
+import { PageKey, PageError, REQUEST_DELAY } from 'utils/index'
+import { getStore } from 'client/store/index'
+import { toggleLoading, httpRequestError, setError } from 'client/store/actions/index'
+import { getPageByKey } from 'client/helpers/index'
+import { getHistory } from 'client/render/index'
 
 export default (err: AxiosError) => {
   //
@@ -12,9 +13,13 @@ export default (err: AxiosError) => {
 
   return new Promise((resolve, reject) => {
     setTimeout(() => {
-      dispatch(httpRequestError(err))
+      // turning off app loader
       dispatch(toggleLoading(false))
+      // going to error page
+      dispatch(setError(PageError.SomethingWentWrong))
       push(getPageByKey(PageKey.ErrorPage).path)
+
+      dispatch(httpRequestError(err))
       reject(err)
     }, REQUEST_DELAY)
   })

@@ -8,12 +8,13 @@ import { Filter, IQuestion } from 'shared/utils/index'
 import {
   TAnswerQuestionFormValues,
   PageKey,
+  ModalName,
   TRemoteData,
   TBrowseQuestionsFormValues,
 } from 'utils/index'
 
 import { answerQuestionRequest } from 'client/http/index'
-import { toggleNoAccessModal, storeUpdatedQuestion } from 'client/store/actions'
+import { toggleModal, storeUpdatedQuestion } from 'client/store/actions'
 import dict from 'dictionary/index'
 
 import initialValues from './initialValues'
@@ -44,7 +45,8 @@ const QuestionForm = (props: TProps) => {
   const { multipleChoice, maxSelectable } = inputData.options
 
   const onSubmit = (values: TAnswerQuestionFormValues): Promise<any> | any => {
-    if (!remoteData.user || !remoteData.user.active) return dispatch(toggleNoAccessModal(true))
+    if (!remoteData.user || !remoteData.user.active)
+      return dispatch(toggleModal(ModalName.NoAccessModal, true))
     if (!values.answer && !values.answers.some(item => item.selected)) return
     return answerQuestionRequest(inputData, values).then(res => {
       dispatch(storeUpdatedQuestion(res.data))

@@ -3,7 +3,7 @@ import { connect } from 'react-redux'
 import { Dispatch } from 'redux'
 
 import { READ_QUESTIONS_MAX, Filter } from 'shared/utils/index'
-import { FormName, TStore, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
+import { FormName, ModalName, TStore, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
 import { storeFormState } from 'client/store/actions/index'
 
 import View from './View'
@@ -73,7 +73,7 @@ export default connect(
   /* istanbul ignore next */
   (store: TStore) => ({
     remoteData: store.remoteData,
-    currentQuestionId: store.app.currentQuestionId,
+    currentQuestionId: store.modal[ModalName.QuestionModal].questionId,
     browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
   })
 )(BrowseQuestionsPage)

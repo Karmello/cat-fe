@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 
 import { IQuestion } from 'shared/utils/index'
-import { Direction, PageKey, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
-import { storeNewQuestionData, setCurrentQuestionId } from 'client/store/actions/index'
+import { Direction, PageKey, ModalName, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
+import { storeNewQuestionData, toggleModal } from 'client/store/actions/index'
 
 import View from './View'
 
@@ -22,7 +22,7 @@ const QuestionModal = (props: TProps) => {
   const [refreshListAfterClose, setRefreshListAfterClose] = useState<boolean>(false)
 
   const onClose = () => {
-    dispatch(setCurrentQuestionId(null))
+    dispatch(toggleModal(ModalName.QuestionModal, false, null))
     dispatch(storeNewQuestionData(null))
     if (refreshListAfterClose) {
       setRefreshListAfterClose(false)
@@ -41,7 +41,7 @@ const QuestionModal = (props: TProps) => {
         : currentIndex < remoteData.questions.data.length - 1
         ? currentIndex + 1
         : 0
-    dispatch(setCurrentQuestionId(remoteData.questions.data[newIndex]._id))
+    dispatch(toggleModal(ModalName.QuestionModal, true, remoteData.questions.data[newIndex]._id))
   }
 
   useEffect(() => {

@@ -1,0 +1,23 @@
+import { TAction, ActionName } from 'utils/index'
+
+const { ToggleModal } = ActionName
+
+export default (state = {}, action: TAction) => {
+  //
+  const { type, payload } = action
+
+  switch (type) {
+    //
+    case ToggleModal:
+      return {
+        ...state,
+        [payload.name]: {
+          open: payload.open,
+          questionId: payload.questionId,
+        },
+      }
+    //
+    default:
+      return state
+  }
+}

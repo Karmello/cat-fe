@@ -3,8 +3,9 @@ import { useDispatch } from 'react-redux'
 import { AxiosResponse } from 'axios'
 
 import { IQuestion, IUser } from 'shared/utils/index'
-import { setCurrentQuestionId, toggleNoAccessModal } from 'client/store/actions'
-import { createQuestionRequest } from 'client/http'
+import { ModalName } from 'utils/index'
+import { toggleModal } from 'client/store/actions/index'
+import { createQuestionRequest } from 'client/http/index'
 
 import Views from './Views'
 
@@ -42,11 +43,11 @@ export const CreateQuestionForm = (props: TProps) => {
   }
 
   const onSubmit = (values, { resetForm }) => {
-    if (!userData || !userData.active) return dispatch(toggleNoAccessModal(true))
+    if (!userData || !userData.active) return dispatch(toggleModal(ModalName.NoAccessModal, true))
     return createQuestionRequest(values).then((res: AxiosResponse<IQuestion>) => {
       setCurrentViewNum(1)
       resetForm({ values: '' })
-      dispatch(setCurrentQuestionId(res.data._id))
+      dispatch(toggleModal(ModalName.QuestionModal, true, res.data._id))
     })
   }
 

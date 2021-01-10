@@ -4,7 +4,6 @@ enum ActionName {
   HttpResponse = 'HTTP_RESPONSE',
   HttpResponseError = 'HTTP_RESPONSE_ERROR',
   ResetQuestionsData = 'RESET_QUESTIONS_DATA',
-  SetCurrentQuestionId = 'SET_CURRENT_QUESTION_ID',
   SetError = 'SET_ERROR',
   StoreAuthToken = 'STORE_AUTH_TOKEN',
   StoreFormState = 'STORE_FORM_STATE',
@@ -16,7 +15,7 @@ enum ActionName {
   StoreUser = 'STORE_USER',
   SwitchPage = 'SWITCH_PAGE',
   ToggleLoading = 'TOGGLE_LOADING',
-  ToggleNoAccessModal = 'TOGGLE_NO_ACCESS_MODAL',
+  ToggleModal = 'TOGGLE_MODAL',
   ToggleSnackBar = 'TOGGLE_SNACK_BAR',
 }
 
