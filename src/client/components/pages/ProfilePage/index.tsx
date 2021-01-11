@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { useHistory, useLocation } from 'react-router-dom'
 import qs from 'qs'
@@ -6,14 +6,13 @@ import qs from 'qs'
 import { Filter, COUNTRIES, IUser } from 'shared/utils/index'
 import { TStore, TBrowseQuestionsFormValues, PageKey, FormName } from 'utils/index'
 import { readUser } from 'client/http/index'
-import { storeFormState, storeProfileUser } from 'client/store/actions/index'
+import { storeFormState } from 'client/store/actions/index'
 import { getPageByKey, getCountryFlagUrl } from 'client/helpers/index'
 
 import View from './View'
 
 type TProps = {
   authUser: IUser
-  profileUser: IUser
   browseQuestionsForm: TBrowseQuestionsFormValues
 }
 
@@ -23,7 +22,9 @@ const ProfilePage = (props: TProps) => {
   const { push } = useHistory()
   const { pathname, search } = useLocation()
 
-  const { authUser, profileUser, browseQuestionsForm } = props
+  const [user, setUser] = useState<IUser>(null)
+
+  const { authUser, browseQuestionsForm } = props
 
   useEffect(() => {
     //
@@ -31,10 +32,11 @@ const ProfilePage = (props: TProps) => {
 
     if (pathname === pagePath) {
       const { _id } = qs.parse(search.substring(1))
-      readUser(_id as string)
+      readUser(_id as string).then(
+        res => setUser(res.data),
+        () => setUser(null)
+      )
     }
-
-    return () => dispatch(storeProfileUser(null))
   }, [dispatch, pathname, search])
 
   const onUserQuestionsClick = () => {
@@ -42,8 +44,8 @@ const ProfilePage = (props: TProps) => {
       storeFormState(FormName.BrowseQuestionsForm, {
         ...browseQuestionsForm,
         userFilter: {
-          _id: profileUser._id,
-          username: profileUser.username,
+          _id: user._id,
+          username: user.username,
         },
         filter: Filter.Created,
       })
@@ -55,9 +57,9 @@ const ProfilePage = (props: TProps) => {
   return (
     <View
       authUser={authUser}
-      profileUser={profileUser}
-      src={profileUser && getCountryFlagUrl(profileUser)}
-      countryLabel={profileUser && COUNTRIES.find(item => item.value === profileUser.country).label}
+      profileUser={user}
+      src={user && getCountryFlagUrl(user)}
+      countryLabel={user && COUNTRIES.find(item => item.value === user.country).label}
       onUserQuestionsClick={onUserQuestionsClick}
     />
   )
@@ -65,6 +67,5 @@ const ProfilePage = (props: TProps) => {
 
 export default connect((store: TStore) => ({
   authUser: store.remoteData.user,
-  profileUser: store.remoteData.profileUser,
   browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
 }))(ProfilePage)

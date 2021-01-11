@@ -8,7 +8,7 @@ import { storeProfileUser, setError } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 import { getHistory } from 'client/render/index'
 
-export default async (_id: string): Promise<any> => {
+export default (_id: string): Promise<any> => {
   //
   const { push } = getHistory()
   const { dispatch, getState } = getStore()
@@ -16,22 +16,28 @@ export default async (_id: string): Promise<any> => {
 
   if (!_id) return push(getPageByKey(PageKey.HomePage).path)
 
-  await Promise.all([
-    api.get(API_PATH + ApiUrlPath.ReadUser, {
-      params: {
-        _id,
+  return new Promise(async (resolve, reject) => {
+    await Promise.all([
+      api.get(API_PATH + ApiUrlPath.ReadUser, {
+        params: {
+          _id,
+        },
+      }),
+      getDelayReqPromise(),
+    ]).then(
+      res => {
+        // storing data
+        dispatch(storeProfileUser((res[0] as AxiosResponse).data))
+
+        resolve(res[0])
       },
-    }),
-    getDelayReqPromise(),
-  ]).then(
-    res => {
-      // storing data
-      dispatch(storeProfileUser((res[0] as AxiosResponse).data))
-    },
-    () => {
-      // going to error page
-      dispatch(setError(PageError.NoSuchUserError))
-      push(getPageByKey(PageKey.ErrorPage).path)
-    }
-  )
+      err => {
+        // going to error page
+        dispatch(setError(PageError.NoSuchUserError))
+        push(getPageByKey(PageKey.ErrorPage).path)
+
+        reject(err)
+      }
+    )
+  })
 }
