@@ -27,7 +27,13 @@ const QuestionHeader = (props: TProps) => {
   //
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
 
-  const onDelete = (id: string) => deleteQuestionRequest(id)
+  const onDelete = (id: string) => {
+    setMakingRequest(true)
+    deleteQuestionRequest(id).then(
+      () => setMakingRequest(false),
+      () => setMakingRequest(false)
+    )
+  }
 
   /* istanbul ignore next */
   const onReport = () => null

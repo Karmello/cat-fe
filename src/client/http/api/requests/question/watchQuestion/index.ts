@@ -7,12 +7,12 @@ import { getDelayReqPromise } from 'client/helpers/index'
 import { getStore } from 'client/store/index'
 import { api } from 'client/http/index'
 
-export default (questionId: string): Promise<any> => {
-  //
-  const { dispatch, getState } = getStore()
-  const { environment, app, form } = getState()
+export default (questionId: string): Promise<any> =>
+  new Promise(async (resolve, reject) => {
+    //
+    const { dispatch, getState } = getStore()
+    const { environment, app, form } = getState()
 
-  return new Promise(async (resolve, reject) => {
     await Promise.all([
       api.put(environment.API_PATH + ApiUrlPath.WatchQuestion, undefined, {
         params: {
@@ -38,4 +38,3 @@ export default (questionId: string): Promise<any> => {
       err => reject(err)
     )
   })
-}

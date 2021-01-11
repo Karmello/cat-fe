@@ -26,11 +26,10 @@ export default async (values: TBrowseQuestionsFormValues, activePage: number): P
     res => {
       // storing data
       dispatch(storeQuestionsData((res[0] as AxiosResponse).data))
+      dispatch(storeFormState(FormName.BrowseQuestionsForm, values))
 
       if (res[0].data.count > 0) {
         document.getElementById('questionListSection').scrollIntoView()
-      } else {
-        dispatch(storeFormState(FormName.BrowseQuestionsForm, values))
       }
     },
     err => dispatch(storeFormState(FormName.BrowseQuestionsForm, values))
