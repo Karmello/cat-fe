@@ -24,19 +24,6 @@ exports[`ProfilePage component should match snapshot 1`] = `
       "userFilter": null,
     }
   }
-  profileUser={
-    Object {
-      "_id": "123412341234123412341234",
-      "active": true,
-      "country": "PL",
-      "dateOfBirth": "1984-09-24",
-      "email": "nogakamil@gmail.com",
-      "password": "thisismysuperstrongpassword",
-      "sex": "M",
-      "timestamp": 1566462725620,
-      "username": "Karmello",
-    }
-  }
 >
   <View
     authUser={
@@ -52,22 +39,10 @@ exports[`ProfilePage component should match snapshot 1`] = `
         "username": "Karmello",
       }
     }
-    countryLabel="Poland"
+    countryLabel={null}
     onUserQuestionsClick={[Function]}
-    profileUser={
-      Object {
-        "_id": "123412341234123412341234",
-        "active": true,
-        "country": "PL",
-        "dateOfBirth": "1984-09-24",
-        "email": "nogakamil@gmail.com",
-        "password": "thisismysuperstrongpassword",
-        "sex": "M",
-        "timestamp": 1566462725620,
-        "username": "Karmello",
-      }
-    }
-    src="https://www.countryflags.io/pl/shiny/48.png"
+    profileUser={null}
+    src={null}
   >
     <Segment
       tertiary={true}
@@ -134,7 +109,7 @@ exports[`ProfilePage component should match snapshot 1`] = `
                 className="six wide column"
               >
                 <UserAvatar
-                  customUserId="123412341234123412341234"
+                  customUserId={null}
                   size="L"
                 >
                   <BucketImgLoader
@@ -180,72 +155,30 @@ exports[`ProfilePage component should match snapshot 1`] = `
               <div
                 className="ten wide column"
               >
-                <div
+                <Placeholder
                   style={
                     Object {
-                      "margin": "0 auto",
-                      "maxWidth": "350px",
+                      "height": "152px",
                     }
                   }
                 >
-                  <Segment>
-                    <div
-                      className="ui segment"
+                  <div
+                    className="ui placeholder"
+                    style={
+                      Object {
+                        "height": "152px",
+                      }
+                    }
+                  >
+                    <PlaceholderImage
+                      square={true}
                     >
-                      <Header>
-                        <div
-                          className="ui header"
-                        >
-                          Karmello
-                          <span
-                            style={
-                              Object {
-                                "marginLeft": "5px",
-                              }
-                            }
-                          >
-                            <Icon
-                              as="i"
-                              color="green"
-                              name="check circle outline"
-                            >
-                              <i
-                                aria-hidden="true"
-                                className="green check circle outline icon"
-                                onClick={[Function]}
-                              />
-                            </Icon>
-                          </span>
-                        </div>
-                      </Header>
-                      <HeaderSubheader>
-                        <div
-                          className="sub header"
-                        >
-                          <a
-                            href="mailto:nogakamil@gmail.com"
-                          >
-                            nogakamil@gmail.com
-                          </a>
-                        </div>
-                      </HeaderSubheader>
-                      <HeaderSubheader>
-                        <div
-                          className="sub header"
-                        >
-                          Joined a year ago
-                        </div>
-                      </HeaderSubheader>
-                      <img
-                        alt="Poland"
-                        height={48}
-                        src="https://www.countryflags.io/pl/shiny/48.png"
-                        title="Poland"
-                        width={48}
+                      <div
+                        className="square image"
                       />
-                    </div>
-                  </Segment>
-                </div>
+                    </PlaceholderImage>
+                  </div>
+                </Placeholder>
               </div>
             </GridColumn>
           </div>
@@ -280,19 +213,6 @@ exports[`ProfilePage component should match snapshot 2`] = `
       "userFilter": null,
     }
   }
-  profileUser={
-    Object {
-      "_id": "123412341234123412341234",
-      "active": true,
-      "country": "PL",
-      "dateOfBirth": "1984-09-24",
-      "email": "nogakamil@gmail.com",
-      "password": "thisismysuperstrongpassword",
-      "sex": "M",
-      "timestamp": 1566462725620,
-      "username": "Karmello",
-    }
-  }
 >
   <View
     authUser={
@@ -308,22 +228,10 @@ exports[`ProfilePage component should match snapshot 2`] = `
         "username": "Karmello",
       }
     }
-    countryLabel="Poland"
+    countryLabel={null}
     onUserQuestionsClick={[Function]}
-    profileUser={
-      Object {
-        "_id": "123412341234123412341234",
-        "active": true,
-        "country": "PL",
-        "dateOfBirth": "1984-09-24",
-        "email": "nogakamil@gmail.com",
-        "password": "thisismysuperstrongpassword",
-        "sex": "M",
-        "timestamp": 1566462725620,
-        "username": "Karmello",
-      }
-    }
-    src="https://www.countryflags.io/pl/shiny/48.png"
+    profileUser={null}
+    src={null}
   >
     <Segment
       tertiary={true}
@@ -390,7 +298,7 @@ exports[`ProfilePage component should match snapshot 2`] = `
                 className="six wide column"
               >
                 <UserAvatar
-                  customUserId="123412341234123412341234"
+                  customUserId={null}
                   size="L"
                 >
                   <BucketImgLoader
@@ -436,72 +344,30 @@ exports[`ProfilePage component should match snapshot 2`] = `
               <div
                 className="ten wide column"
               >
-                <div
+                <Placeholder
                   style={
                     Object {
-                      "margin": "0 auto",
-                      "maxWidth": "350px",
+                      "height": "152px",
                     }
                   }
                 >
-                  <Segment>
-                    <div
-                      className="ui segment"
+                  <div
+                    className="ui placeholder"
+                    style={
+                      Object {
+                        "height": "152px",
+                      }
+                    }
+                  >
+                    <PlaceholderImage
+                      square={true}
                     >
-                      <Header>
-                        <div
-                          className="ui header"
-                        >
-                          Karmello
-                          <span
-                            style={
-                              Object {
-                                "marginLeft": "5px",
-                              }
-                            }
-                          >
-                            <Icon
-                              as="i"
-                              color="green"
-                              name="check circle outline"
-                            >
-                              <i
-                                aria-hidden="true"
-                                className="green check circle outline icon"
-                                onClick={[Function]}
-                              />
-                            </Icon>
-                          </span>
-                        </div>
-                      </Header>
-                      <HeaderSubheader>
-                        <div
-                          className="sub header"
-                        >
-                          <a
-                            href="mailto:nogakamil@gmail.com"
-                          >
-                            nogakamil@gmail.com
-                          </a>
-                        </div>
-                      </HeaderSubheader>
-                      <HeaderSubheader>
-                        <div
-                          className="sub header"
-                        >
-                          Joined a year ago
-                        </div>
-                      </HeaderSubheader>
-                      <img
-                        alt="Poland"
-                        height={48}
-                        src="https://www.countryflags.io/pl/shiny/48.png"
-                        title="Poland"
-                        width={48}
+                      <div
+                        className="square image"
                       />
-                    </div>
-                  </Segment>
-                </div>
+                    </PlaceholderImage>
+                  </div>
+                </Placeholder>
               </div>
             </GridColumn>
           </div>

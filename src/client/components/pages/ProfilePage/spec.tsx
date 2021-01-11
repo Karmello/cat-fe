@@ -50,7 +50,6 @@ describe('ProfilePage component', () => {
     const wrapper = mount(
       <ProfilePage.WrappedComponent
         authUser={dbUserMock}
-        profileUser={dbUserMock}
         browseQuestionsForm={browseQuestionsForm}
       />
     )
@@ -66,7 +65,6 @@ describe('ProfilePage component', () => {
     const wrapper = mount(
       <ProfilePage.WrappedComponent
         authUser={dbUserMock}
-        profileUser={dbUserMock}
         browseQuestionsForm={browseQuestionsForm}
       />
     )
