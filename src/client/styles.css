@@ -6,6 +6,10 @@ body {
   display: block !important;
 }
 
+.ui.form .field {
+  margin: 0 0 0.5em;
+}
+
 .hidden {
   display: block !important;
 }

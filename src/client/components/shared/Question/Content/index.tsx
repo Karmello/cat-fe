@@ -1,26 +1,21 @@
 import React from 'react'
-import { Dispatch } from 'redux'
 import { Message, Icon, Header } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { TRemoteData, TBrowseQuestionsFormValues, PageKey } from 'utils/index'
 import { QuestionForm, QuestionStats } from 'client/components/index'
 import { didVote } from 'client/helpers/index'
 
 type TProps = {
-  dispatch: Dispatch
   children?: any
-  remoteData: TRemoteData
-  currentPageKey: PageKey
-  browseQuestionsForm: TBrowseQuestionsFormValues
   inputData: IQuestion
-  setRefreshListAfterClose?: (refresh: boolean) => void
+  disableSubmit?: boolean
+  disableForm?: boolean
 }
 
 export default (props: TProps) => {
   //
   let _didVote = false
-  if (props.inputData) _didVote = didVote(props.inputData)
+  if (props.inputData && props.inputData._id) _didVote = didVote(props.inputData)
 
   return (
     <>

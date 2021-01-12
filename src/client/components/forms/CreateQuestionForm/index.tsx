@@ -9,6 +9,7 @@ type TProps = {
   userData: IUser
   minNumOfAnswers: number
   maxNumOfAnswers: number
+  disableSubmit?: boolean
 }
 
 export const CreateQuestionForm = (props: TProps) => {
@@ -17,7 +18,6 @@ export const CreateQuestionForm = (props: TProps) => {
 
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
   const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(minNumOfAnswers)
-  const [currentPreviewAnswers, setCurrentPreviewAnswers] = useState<number[]>([])
 
   const onAddAnswer = () => {
     if (currentNumOfAnswers < maxNumOfAnswers) setCurrentNumOfAnswers(currentNumOfAnswers + 1)
@@ -51,8 +51,6 @@ export const CreateQuestionForm = (props: TProps) => {
       onRemoveAnswer={onRemoveAnswer}
       currentViewNum={currentViewNum}
       currentNumOfAnswers={currentNumOfAnswers}
-      currentPreviewAnswers={currentPreviewAnswers}
-      setCurrentPreviewAnswers={setCurrentPreviewAnswers}
     />
   )
 }

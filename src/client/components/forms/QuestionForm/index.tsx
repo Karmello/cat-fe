@@ -11,12 +11,13 @@ import initialValues from './initialValues'
 
 type TProps = {
   inputData: IQuestion
+  disableForm?: boolean
   children?: (resetForm: () => void) => void
 }
 
 const QuestionForm = (props: TProps) => {
   //
-  const { inputData, children } = props
+  const { inputData, disableForm, children } = props
 
   const { answers } = inputData
   const { multipleChoice, maxSelectable } = inputData.options
@@ -64,25 +65,29 @@ const QuestionForm = (props: TProps) => {
                     }
                     onChange={onAnswerChange}
                     radio={!multipleChoice}
-                    disabled={isSubmitting}
+                    disabled={disableForm || isSubmitting}
                   />
                 )
               })}
             </Form>
-            <Divider hidden />
-            <Button
-              floated="right"
-              content={dict.modals.buttons.answer}
-              labelPosition="right"
-              icon="checkmark"
-              positive
-              disabled={
-                /* istanbul ignore next */
-                !dirty || !isValid || isSubmitting
-              }
-              type="submit"
-              onClick={onQuestionSubmitClick}
-            />
+            {inputData._id && (
+              <>
+                <Divider hidden />
+                <Button
+                  floated="right"
+                  content={dict.modals.buttons.answer}
+                  labelPosition="right"
+                  icon="checkmark"
+                  positive
+                  disabled={
+                    /* istanbul ignore next */
+                    !dirty || !isValid || isSubmitting
+                  }
+                  type="submit"
+                  onClick={onQuestionSubmitClick}
+                />
+              </>
+            )}
             <Divider hidden />
           </Segment>
         )

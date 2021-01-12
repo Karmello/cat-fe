@@ -35,13 +35,7 @@ export default (props: TProps) => {
           currentPageKey={props.currentPageKey}
         />
         <Divider />
-        <QuestionContent
-          dispatch={props.dispatch}
-          remoteData={props.remoteData}
-          currentPageKey={props.currentPageKey}
-          browseQuestionsForm={props.browseQuestionsForm}
-          inputData={question}
-        />
+        <QuestionContent inputData={question} />
       </Segment>
     )
   }

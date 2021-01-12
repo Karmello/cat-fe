@@ -27,8 +27,6 @@ const CreateQuestionForm = ({
   onRemoveAnswer,
   currentViewNum,
   currentNumOfAnswers,
-  currentPreviewAnswers,
-  setCurrentPreviewAnswers,
 }) => (
   <Formik
     initialValues={initialValues}
@@ -49,7 +47,6 @@ const CreateQuestionForm = ({
     }) => {
       /* istanbul ignore next */
       const onMultipleChoiceModeChange = (e, { checked }) => {
-        setCurrentPreviewAnswers([])
         setFieldValue('options.multipleChoice', checked)
         setFieldValue('options.maxSelectable', checked ? MIN_NUM_OF_ANSWERS : 1)
       }
@@ -102,20 +99,6 @@ const CreateQuestionForm = ({
       }
 
       /* istanbul ignore next */
-      const onPreviewAnswerChange = (e, { value }) => {
-        if (multipleChoice) {
-          if (currentPreviewAnswers.includes(value)) {
-            currentPreviewAnswers.splice(currentPreviewAnswers.indexOf(value), 1)
-            setCurrentPreviewAnswers([...currentPreviewAnswers])
-          } else if (currentPreviewAnswers.length < maxSelectable) {
-            setCurrentPreviewAnswers([...currentPreviewAnswers, value])
-          }
-        } else {
-          setCurrentPreviewAnswers([value])
-        }
-      }
-
-      /* istanbul ignore next */
       const onSubmitBtnClick = () => handleSubmit()
 
       const { multipleChoice, maxSelectable } = values.options
@@ -147,9 +130,6 @@ const CreateQuestionForm = ({
               <View2
                 values={values}
                 isSubmitting={isSubmitting}
-                currentNumOfAnswers={currentNumOfAnswers}
-                currentPreviewAnswers={currentPreviewAnswers}
-                onPreviewAnswerChange={onPreviewAnswerChange}
                 onSubmitBtnClick={onSubmitBtnClick}
                 onGoBack={onGoBack}
               />

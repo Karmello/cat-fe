@@ -3,14 +3,12 @@
 exports[`CreateQuestionForm should match snapshot 1`] = `
 <CreateQuestionForm
   currentNumOfAnswers={2}
-  currentPreviewAnswers={Array []}
   currentViewNum={1}
   onAddAnswer={[Function]}
   onGoBack={[Function]}
   onPreview={[Function]}
   onRemoveAnswer={[Function]}
   onSubmit={[Function]}
-  setCurrentPreviewAnswers={[Function]}
 />
 `;
 
@@ -34,14 +32,12 @@ exports[`CreateQuestionForm should mount 1`] = `
 >
   <CreateQuestionForm
     currentNumOfAnswers={2}
-    currentPreviewAnswers={Array []}
     currentViewNum={1}
     onAddAnswer={[Function]}
     onGoBack={[Function]}
     onPreview={[Function]}
     onRemoveAnswer={[Function]}
     onSubmit={[Function]}
-    setCurrentPreviewAnswers={[Function]}
   >
     <Formik
       initialErrors={

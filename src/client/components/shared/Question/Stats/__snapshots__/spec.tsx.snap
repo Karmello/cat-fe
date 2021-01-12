@@ -1,35 +1,27 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`QuestionStats component should shallow render 1`] = `
-<Segment
-  basic={true}
->
-  <div
-    style={
-      Object {
-        "alignItems": "top",
-        "display": "flex",
-        "flexFlow": "row wrap",
-        "height": "415px",
-        "padding": "15px",
-      }
+<div
+  style={
+    Object {
+      "alignItems": "top",
+      "display": "flex",
+      "flexFlow": "row wrap",
+      "justifyContent": "center",
     }
-  >
-    <div
-      style={
-        Object {
-          "marginBottom": "50px",
-          "maxWidth": "400px",
-        }
-      }
-    >
+  }
+>
+  <div>
+    <Segment>
       <div
         key="0"
       >
         <div
           style={
             Object {
+              "alignItems": "center",
               "display": "flex",
+              "minWidth": "200px",
             }
           }
         >
@@ -44,17 +36,35 @@ exports[`QuestionStats component should shallow render 1`] = `
           <div
             style={
               Object {
-                "fontStyle": "italic",
-                "paddingLeft": "7px",
+                "flex": 1,
               }
             }
           >
             <Header
               color="blue"
               size="small"
+              style={
+                Object {
+                  "fontStyle": "italic",
+                  "padding": "0 15px 0 15px",
+                }
+              }
             >
               Water
             </Header>
+          </div>
+          <div
+            style={
+              Object {
+                "width": "18px",
+              }
+            }
+          >
+            <Icon
+              as="i"
+              color="green"
+              name="check"
+            />
           </div>
         </div>
         <Divider
@@ -71,7 +81,9 @@ exports[`QuestionStats component should shallow render 1`] = `
         <div
           style={
             Object {
+              "alignItems": "center",
               "display": "flex",
+              "minWidth": "200px",
             }
           }
         >
@@ -86,17 +98,29 @@ exports[`QuestionStats component should shallow render 1`] = `
           <div
             style={
               Object {
-                "fontStyle": "italic",
-                "paddingLeft": "7px",
+                "flex": 1,
               }
             }
           >
             <Header
               size="small"
+              style={
+                Object {
+                  "fontStyle": "italic",
+                  "padding": "0 15px 0 15px",
+                }
+              }
             >
               Tea
             </Header>
           </div>
+          <div
+            style={
+              Object {
+                "width": "18px",
+              }
+            }
+          />
         </div>
         <Divider
           style={
@@ -112,7 +136,9 @@ exports[`QuestionStats component should shallow render 1`] = `
         <div
           style={
             Object {
+              "alignItems": "center",
               "display": "flex",
+              "minWidth": "200px",
             }
           }
         >
@@ -127,17 +153,35 @@ exports[`QuestionStats component should shallow render 1`] = `
           <div
             style={
               Object {
-                "fontStyle": "italic",
-                "paddingLeft": "7px",
+                "flex": 1,
               }
             }
           >
             <Header
               color="blue"
               size="small"
+              style={
+                Object {
+                  "fontStyle": "italic",
+                  "padding": "0 15px 0 15px",
+                }
+              }
             >
               Coffee
             </Header>
+          </div>
+          <div
+            style={
+              Object {
+                "width": "18px",
+              }
+            }
+          >
+            <Icon
+              as="i"
+              color="green"
+              name="check"
+            />
           </div>
         </div>
         <Divider
@@ -154,7 +198,9 @@ exports[`QuestionStats component should shallow render 1`] = `
         <div
           style={
             Object {
+              "alignItems": "center",
               "display": "flex",
+              "minWidth": "200px",
             }
           }
         >
@@ -169,92 +215,109 @@ exports[`QuestionStats component should shallow render 1`] = `
           <div
             style={
               Object {
-                "fontStyle": "italic",
-                "paddingLeft": "7px",
+                "flex": 1,
               }
             }
           >
             <Header
               color="blue"
               size="small"
+              style={
+                Object {
+                  "fontStyle": "italic",
+                  "padding": "0 15px 0 15px",
+                }
+              }
             >
               Beer
             </Header>
           </div>
+          <div
+            style={
+              Object {
+                "width": "18px",
+              }
+            }
+          >
+            <Icon
+              as="i"
+              color="green"
+              name="check"
+            />
+          </div>
         </div>
       </div>
-    </div>
+    </Segment>
+  </div>
+  <div
+    style={
+      Object {
+        "display": "flex",
+        "flex": 1,
+      }
+    }
+  >
     <div
       style={
         Object {
-          "alignItems": "top",
-          "display": "flex",
-          "flex": 1,
+          "margin": "0 auto",
+          "width": "425px",
         }
       }
     >
-      <div
-        style={
+      <ColumnChart
+        inputData={
           Object {
-            "margin": "0 auto",
-            "width": "425px",
+            "_id": "123412341234123412341234",
+            "answeredTimes": 300,
+            "answers": Array [
+              Object {
+                "text": "Water",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 200,
+                },
+              },
+              Object {
+                "text": "Tea",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": false,
+                  "length": 99,
+                },
+              },
+              Object {
+                "text": "Coffee",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 50,
+                },
+              },
+              Object {
+                "text": "Beer",
+                "votes": Array [],
+                "votesInfo": Object {
+                  "didVote": true,
+                  "length": 37,
+                },
+              },
+            ],
+            "options": Object {
+              "maxSelectable": 3,
+              "multipleChoice": true,
+            },
+            "text": "What's your favourite drink ?",
+            "timestamp": 1566462725620,
+            "userId": "123412341234123412341234",
+            "watched": false,
+            "watchers": Array [],
           }
         }
-      >
-        <ColumnChart
-          inputData={
-            Object {
-              "_id": "123412341234123412341234",
-              "answeredTimes": 300,
-              "answers": Array [
-                Object {
-                  "text": "Water",
-                  "votes": Array [],
-                  "votesInfo": Object {
-                    "didVote": true,
-                    "length": 200,
-                  },
-                },
-                Object {
-                  "text": "Tea",
-                  "votes": Array [],
-                  "votesInfo": Object {
-                    "didVote": false,
-                    "length": 99,
-                  },
-                },
-                Object {
-                  "text": "Coffee",
-                  "votes": Array [],
-                  "votesInfo": Object {
-                    "didVote": true,
-                    "length": 50,
-                  },
-                },
-                Object {
-                  "text": "Beer",
-                  "votes": Array [],
-                  "votesInfo": Object {
-                    "didVote": true,
-                    "length": 37,
-                  },
-                },
-              ],
-              "options": Object {
-                "maxSelectable": 3,
-                "multipleChoice": true,
-              },
-              "text": "What's your favourite drink ?",
-              "timestamp": 1566462725620,
-              "userId": "123412341234123412341234",
-              "watched": false,
-              "watchers": Array [],
-            }
-          }
-          totalVotes={386}
-        />
-      </div>
+        totalVotes={386}
+      />
     </div>
   </div>
-</Segment>
+</div>
 `;
