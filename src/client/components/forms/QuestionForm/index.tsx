@@ -88,7 +88,6 @@ const QuestionForm = (props: TProps) => {
                 />
               </>
             )}
-            <Divider hidden />
           </Segment>
         )
       }}

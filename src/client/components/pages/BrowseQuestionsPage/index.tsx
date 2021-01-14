@@ -17,13 +17,9 @@ type TProps = {
   browseQuestionsForm: TBrowseQuestionsFormValues
 }
 
-const BrowseQuestionsPage = ({
-  dispatch,
-  remoteData,
-  currentQuestionId,
-  browseQuestionsForm,
-}: TProps) => {
+const BrowseQuestionsPage = (props: TProps) => {
   //
+  const { dispatch, remoteData, browseQuestionsForm } = props
   const { questions } = remoteData
 
   const [activePage, setActivePage] = useState<number>(1)
@@ -51,18 +47,15 @@ const BrowseQuestionsPage = ({
 
   return (
     <View
-      dispatch={dispatch}
       totalPages={totalPages}
       activePage={activePage}
       setActivePage={setActivePage}
       paginationDisabled={paginationDisabled}
       setPaginationDisabled={setPaginationDisabled}
-      remoteData={remoteData}
-      currentQuestionId={currentQuestionId}
       onPageNoChange={onPageNoChange}
       onScrollUpBtnClick={onScrollUpBtnClick}
       onRemoveUsername={onRemoveUsername}
-      browseQuestionsForm={browseQuestionsForm}
+      {...props}
     >
       {setValues => (setFormValues = setValues)}
     </View>
