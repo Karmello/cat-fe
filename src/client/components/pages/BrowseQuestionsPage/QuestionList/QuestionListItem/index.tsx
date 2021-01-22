@@ -71,6 +71,7 @@ export default (props: TProps) => {
             style={{
               textAlign: 'right',
               paddingLeft: '25px',
+              cursor: 'pointer',
             }}
             onClick={onItemClick}
           >
