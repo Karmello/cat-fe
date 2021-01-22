@@ -29,6 +29,7 @@ const BrowseQuestionsPage = (props: TProps) => {
 
   /* istanbul ignore next */
   const onPageNoChange = pageNo => {
+    setPaginationDisabled(true)
     setActivePage(Number(pageNo))
     document.getElementById('hiddenSearchQuestionsButton').click()
   }

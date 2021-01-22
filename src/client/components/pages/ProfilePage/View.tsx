@@ -12,7 +12,7 @@ const View = ({ profileUser, authUser, src, countryLabel, onUserQuestionsClick }
   return (
     <>
       <Segment tertiary>
-        <Header as="h3">
+        <Header as="h4">
           <div style={{ position: 'relative', top: '2px' }}>
             <Icon name="user" color="blue" />
             {dict.profilePage.header}

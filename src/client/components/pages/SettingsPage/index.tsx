@@ -17,8 +17,8 @@ const SettingsPage = ({ remoteData }) => {
 
   return (
     <>
-      <Segment tertiary textAlign="center">
-        <Header as="h3">
+      <Segment tertiary>
+        <Header as="h4">
           <div style={{ position: 'relative', top: '2px' }}>
             <Icon name="settings" color="blue" />
             {dict.settingsPage.header}

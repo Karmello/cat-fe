@@ -11,6 +11,7 @@ import {
   Dropdown,
   Label,
   Segment,
+  Placeholder,
 } from 'semantic-ui-react'
 
 import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'utils/index'
@@ -37,7 +38,7 @@ export default ({
 }) => (
   <>
     <Segment tertiary>
-      <Header as="h3">
+      <Header as="h4">
         <div style={{ position: 'relative', top: '2px' }}>
           <Icon name="search" color="blue" />
           <span style={{ marginLeft: '5px' }}>{dict.browseQuestionsPage.header}</span>
@@ -144,7 +145,15 @@ export default ({
           </div>
         )}
       </div>
-      <Divider hidden />
+      {paginationDisabled ? (
+        <div style={{ height: '20px' }}>
+          <Placeholder fluid>
+            <Placeholder.Line />
+          </Placeholder>
+        </div>
+      ) : (
+        <Divider hidden />
+      )}
       <QuestionList
         dispatch={dispatch}
         remoteData={remoteData}

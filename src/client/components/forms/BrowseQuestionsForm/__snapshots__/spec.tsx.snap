@@ -19,16 +19,6 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
       validateOnBlur={false}
       validateOnChange={false}
     >
-      <Loader
-        active={false}
-        indeterminate={true}
-      >
-        <div
-          className="ui indeterminate text loader"
-        >
-          Searching ...
-        </div>
-      </Loader>
       <Form
         as="form"
         onSubmit={[Function]}
@@ -37,6 +27,16 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
           className="ui form"
           onSubmit={[Function]}
         >
+          <Loader
+            active={false}
+            indeterminate={true}
+          >
+            <div
+              className="ui indeterminate text loader"
+            >
+              Searching ...
+            </div>
+          </Loader>
           <Grid
             centered={true}
             columns={2}

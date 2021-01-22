@@ -30,7 +30,7 @@ describe('QuestionList component', () => {
             user: dbUserMock,
             questions: {
               count: 2,
-              data: [dbQuestionMock, dbQuestionMock],
+              data: [{ ...dbQuestionMock, visible: true }, dbQuestionMock],
             },
           } as TRemoteData
         }

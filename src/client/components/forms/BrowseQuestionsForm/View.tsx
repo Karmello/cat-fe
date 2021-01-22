@@ -67,10 +67,10 @@ export default ({ onSubmit, remoteData, setActivePage, browseQuestionsForm, chil
 
         return (
           <>
-            <Loader indeterminate active={isSubmitting}>
-              {dict.browseQuestionsPage.loader}
-            </Loader>
             <Form onSubmit={handleSubmit}>
+              <Loader indeterminate active={isSubmitting}>
+                {dict.browseQuestionsPage.loader}
+              </Loader>
               <Grid columns={2} centered stackable>
                 <Grid.Column width={5}>
                   <div className={styles.fluidMenu}>

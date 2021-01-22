@@ -9,7 +9,7 @@ export default ({ onAuthSuccess }) => (
     <Grid.Row verticalAlign="top">
       <Grid.Column floated="left" width="7">
         <Segment tertiary>
-          <Header as="h3">
+          <Header as="h4">
             <div style={{ position: 'relative', top: '2px' }}>
               <Icon name="user plus" color="blue" />
               {dict.authPage.register.header}
@@ -23,7 +23,7 @@ export default ({ onAuthSuccess }) => (
       </Grid.Column>
       <Grid.Column floated="right" width="7">
         <Segment tertiary>
-          <Header as="h3">
+          <Header as="h4">
             <div style={{ position: 'relative', top: '2px' }}>
               <Icon name="user circle" color="blue" />
               {dict.authPage.login.header}

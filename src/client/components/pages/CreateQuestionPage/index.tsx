@@ -13,8 +13,8 @@ type TProps = {
 
 export const CreateQuestionPage = ({ userData }: TProps) => (
   <>
-    <Segment tertiary textAlign="center">
-      <Header as="h3">
+    <Segment tertiary>
+      <Header as="h4">
         <div style={{ position: 'relative', top: '2px' }}>
           <Icon name="write" color="blue" />
           {dict.createQuestionPage.header}
