@@ -48,7 +48,7 @@ export default ({
               visibility: browseQuestionsForm.userFilter ? 'visible' : 'hidden',
               marginLeft: '15px',
               position: 'relative',
-              top: '-4px',
+              top: '-6px',
             }}
           >
             <Label size="large">
