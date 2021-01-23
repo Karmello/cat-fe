@@ -30,12 +30,16 @@ const AppBar = ({ currentPageKey, error, user }) => {
     push(getPageByKey(PageKey.HomePage).path)
   }
 
-  if (
-    currentPageKey === PageKey.RootPage ||
-    (currentPageKey === PageKey.ErrorPage && dict.errorPage.errors[error].reload)
+  if (currentPageKey === PageKey.RootPage) return null
+
+  return (
+    <View
+      navigateTo={navigateTo}
+      handleLogout={handleLogout}
+      user={user}
+      disabled={currentPageKey === PageKey.ErrorPage && dict.errorPage.errors[error].reload}
+    />
   )
-    return null
-  return <View navigateTo={navigateTo} handleLogout={handleLogout} user={user} />
 }
 
 export default connect(

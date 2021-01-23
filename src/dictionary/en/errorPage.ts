@@ -1,14 +1,20 @@
 import { AppError } from 'shared/utils/index'
 
-const { NoSuchUserError, NoSuchQuestionError, TokenExpired, SomethingWentWrong } = AppError
+const { SessionExpired, NoSuchUserError, NoSuchQuestionError, SomethingWentWrong } = AppError
 
 export default {
   errors: {
-    [TokenExpired]: {
+    [SessionExpired]: {
       icon: 'circle notched',
       header: 'Error',
       content:
         'Looks like your session expired. You will have to log in again. The app will reload now ...',
+      reload: true,
+    },
+    [SomethingWentWrong]: {
+      icon: 'circle notched',
+      header: 'Error',
+      content: 'Looks like something went wrong. The app will reload now ...',
       reload: true,
     },
     [NoSuchUserError]: {
@@ -20,12 +26,6 @@ export default {
       icon: 'question circle outline',
       header: 'Error',
       content: 'No such question found.',
-    },
-    [SomethingWentWrong]: {
-      icon: 'circle notched',
-      header: 'Error',
-      content: 'Looks like something went wrong. The app will reload now ...',
-      reload: true,
     },
   },
 }

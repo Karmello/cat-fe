@@ -10,8 +10,7 @@ import { httpResponseError, toggleLoading, toggleModal, setError } from 'client/
 export default (err: AxiosError) => {
   //
   const { push } = getHistory()
-  const { dispatch, getState } = getStore()
-  const { configuration } = getState()
+  const { dispatch } = getStore()
 
   return new Promise((resolve, reject) => {
     //
@@ -22,16 +21,10 @@ export default (err: AxiosError) => {
       // making sure question modal is closed
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
 
-      console.log(err.response.status)
-      console.log(configuration.authToken)
-
-      // setting error type
-      if (err.response.status === 401 && configuration.authToken) {
-        dispatch(setError(AppError.TokenExpired))
+      // checking for app error
+      if (Object.values(AppError).includes(err.response.data)) {
+        dispatch(setError(err.response.data))
         push(getPageByKey(PageKey.ErrorPage).path)
-      } else {
-        // dispatch(setError(AppError.SomethingWentWrong))
-        // push(getPageByKey(PageKey.ErrorPage).path)
       }
 
       dispatch(httpResponseError(err))

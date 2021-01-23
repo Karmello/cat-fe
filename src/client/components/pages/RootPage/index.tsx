@@ -57,7 +57,7 @@ const RootPage = ({
           setInitialLoad(false)
         }, REQUEST_DELAY * 2)
       } else {
-        if (!userData) {
+        if (!userData && targetPage.key !== PageKey.ErrorPage) {
           authenticateUserRequest()
             .then(() => {
               if (shouldNavigateHome(targetPage)) targetPage = getPageByKey(PageKey.HomePage)
