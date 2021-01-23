@@ -82,7 +82,7 @@ const RootPage = ({
   if (currentPageKey === PageKey.RootPage) return null
 
   const currentPage = getPageByKey(currentPageKey)
-  if (initialLoad && currentPage.disableInitialLoadEnter) return null
+  if (!currentPage || (initialLoad && currentPage.disableInitialLoadEnter)) return null
 
   return (
     <>

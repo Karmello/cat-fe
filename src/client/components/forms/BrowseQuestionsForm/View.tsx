@@ -12,6 +12,7 @@ import styles from 'client/styles.module.css'
 import {
   onFilterChangeHandler,
   getOnSortByChangeHandler,
+  getOnKeywordsClearClickHandler,
   getOnKeywordsChangeHandler,
   getOnKeywordsModeChangeHandler,
   getOnSubmitClickHandler,
@@ -96,14 +97,29 @@ export default ({ onSubmit, remoteData, setActivePage, browseQuestionsForm, chil
                   </div>
                 </Grid.Column>
                 <Grid.Column width={11}>
-                  <Form.Input
-                    name="keywords"
-                    label={dict.browseQuestionsPage.fields.keywords}
-                    value={values.keywords}
-                    onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
-                    disabled={isSubmitting}
-                    autoComplete="new-password"
-                  />
+                  <div style={{ display: 'flex', alignItems: 'flex-end', marginBottom: '15px' }}>
+                    <div style={{ flex: 1 }}>
+                      <Form.Input
+                        name="keywords"
+                        label={dict.browseQuestionsPage.fields.keywords}
+                        value={values.keywords}
+                        onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
+                        disabled={isSubmitting}
+                        autoComplete="new-password"
+                      />
+                    </div>
+                    <div style={{ marginLeft: '5px' }}>
+                      <Button
+                        type="button"
+                        basic
+                        disabled={isSubmitting || !values.keywords}
+                        onClick={getOnKeywordsClearClickHandler(setFieldValue, setActivePage)}
+                        style={{ height: '38px' }}
+                      >
+                        {dict.browseQuestionsPage.buttons.clear}
+                      </Button>
+                    </div>
+                  </div>
                   <Form.Group inline>
                     <Header
                       as="label"

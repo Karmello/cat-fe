@@ -47,6 +47,7 @@ export default {
   },
   buttons: {
     search: 'Search',
+    clear: 'Clear',
   },
   loader: 'Searching ...',
 }

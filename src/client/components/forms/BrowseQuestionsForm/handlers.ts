@@ -12,6 +12,12 @@ export const getOnSortByChangeHandler = (setFieldValue, setActivePage) => (e, { 
   document.getElementById('hiddenSearchQuestionsButton').click()
 }
 
+export const getOnKeywordsClearClickHandler = (setFieldValue, setActivePage) => (e, { value }) => {
+  setFieldValue('keywords', '')
+  setActivePage(1)
+  document.getElementById('hiddenSearchQuestionsButton').click()
+}
+
 export const getOnKeywordsChangeHandler = (setFieldValue, setFieldError) => (e, { value }) => {
   const err = checkMaxLength(QUESTION_KEYWORDS_MAX_LENGTH)(value)
   setFieldError('keywords', err || undefined)
