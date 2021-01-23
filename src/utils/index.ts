@@ -10,7 +10,6 @@ export { default as Direction } from './enums/Direction'
 export { default as FormName } from './enums/FormName'
 export { default as Lang } from './enums/Lang'
 export { default as ModalName } from './enums/ModalName'
-export { default as PageError } from './enums/PageError'
 export { default as PageKey } from './enums/PageKey'
 
 export * from './types/app'
