@@ -16,4 +16,5 @@ export { default as createQuestionRequest } from './question/createQuestion/inde
 export { default as deleteQuestionRequest } from './question/deleteQuestion/index'
 export { default as getQuestionRequest } from './question/getQuestion/index'
 export { default as getQuestionsRequest } from './question/getQuestions/index'
+export { default as reportQuestionRequest } from './question/reportQuestion/index'
 export { default as watchQuestionRequest } from './question/watchQuestion/index'

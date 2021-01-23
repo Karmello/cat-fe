@@ -1,13 +1,18 @@
 import React, { useState } from 'react'
 import { Dispatch } from 'redux'
 
-import { IQuestion } from 'shared/utils/index'
+import { IQuestion, ReportReason } from 'shared/utils/index'
 import { PageKey, ModalName, AppSnackBarType, TRemoteData, TModal } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
-import { deleteQuestionRequest, watchQuestionRequest } from 'client/http/index'
 import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
 import { copyToClipboard, getPageByKey } from 'client/helpers/index'
 import dict from 'dictionary/index'
+
+import {
+  deleteQuestionRequest,
+  watchQuestionRequest,
+  reportQuestionRequest,
+} from 'client/http/index'
 
 import View from './View'
 
@@ -36,7 +41,31 @@ const QuestionHeader = (props: TProps) => {
   }
 
   /* istanbul ignore next */
-  const onReport = () => null
+  const onReport = (_id: string, reason: ReportReason) => {
+    setMakingRequest(true)
+    reportQuestionRequest(_id, reason).then(
+      () => {
+        setMakingRequest(false)
+        props.dispatch(toggleModal(ModalName.ReportQuestionModal, false))
+        props.dispatch(
+          toggleSnackBar(
+            AppSnackBarType.Success,
+            dict.questionPage.header.dropdown.questionReportedMsg
+          )
+        )
+      },
+      () => {
+        setMakingRequest(false)
+        props.dispatch(toggleModal(ModalName.ReportQuestionModal, false))
+        props.dispatch(
+          toggleSnackBar(
+            AppSnackBarType.Error,
+            dict.questionPage.header.dropdown.questionAlreadyReportedMsg
+          )
+        )
+      }
+    )
+  }
   /* istanbul ignore next */
   const onDropdownShareClick = (id: string) => {
     copyToClipboard(window.location.origin + getPageByKey(PageKey.QuestionPage).path + '?_id=' + id)
@@ -106,7 +135,7 @@ const QuestionHeader = (props: TProps) => {
         makingRequest={makingRequest}
         onModalClose={onModalClose}
         onModalCancelClick={onModalCancelClick}
-        onConfirmClick={onReport}
+        onConfirmClick={({ reason }) => onReport(inputData._id, reason)}
       />
     </>
   )

@@ -1,29 +1,19 @@
-import { AxiosResponse } from 'axios'
-
-import { ApiUrlPath, Filter } from 'shared/utils/index'
-import { PageKey, FormName } from 'utils/index'
-import { storeUpdatedQuestion } from 'client/store/actions/index'
+import { ApiUrlPath, ReportReason } from 'shared/utils/index'
 import { getDelayReqPromise } from 'client/helpers/index'
 import { getStore } from 'client/store/index'
 import { api } from 'client/http/index'
 
-export default (questionId: string): Promise<any> =>
-  new Promise(async (resolve, reject) => {
-    //
-    const { dispatch, getState } = getStore()
-    const { environment, app, form } = getState()
+export default async (_id: string, reason: ReportReason): Promise<any> => {
+  //
+  const { getState } = getStore()
+  const { environment } = getState()
 
-    await Promise.all([
-      api.put(environment.API_PATH + ApiUrlPath.WatchQuestion, undefined, {
-        params: {
-          _id: questionId,
-        },
-      }),
-      getDelayReqPromise(),
-    ]).then(
-      res => {
-        resolve(res[0])
-      },
-      err => reject(err)
-    )
-  })
+  const res = await Promise.all([
+    api.put(environment.API_PATH + ApiUrlPath.ReportQuestion, undefined, {
+      params: { _id, reason },
+    }),
+    getDelayReqPromise(),
+  ])
+
+  return res[0]
+}
