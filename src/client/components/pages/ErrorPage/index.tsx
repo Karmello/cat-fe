@@ -3,13 +3,14 @@ import { connect } from 'react-redux'
 import { Dispatch } from 'redux'
 import { Message, Icon } from 'semantic-ui-react'
 
-import { TStore, PageKey, PageError, ERROR_PAGE_RELOAD_DELAY } from 'utils/index'
+import { Error } from 'shared/utils/index'
+import { TStore, PageKey, ERROR_PAGE_RELOAD_DELAY } from 'utils/index'
 import { getPageByKey } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 type TProps = {
   dispatch: Dispatch
-  error: PageError
+  error: Error
 }
 
 const ErrorPage = (props: TProps) => {
