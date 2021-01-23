@@ -7,7 +7,7 @@ exports[`QuestionStats component should shallow render 1`] = `
       "alignItems": "top",
       "display": "flex",
       "flexFlow": "row wrap",
-      "justifyContent": "center",
+      "justifyContent": "left",
     }
   }
 >
