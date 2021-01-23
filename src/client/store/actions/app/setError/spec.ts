@@ -1,12 +1,13 @@
-import { ActionName, PageError } from 'utils/index'
+import { AppError } from 'shared/utils/index'
+import { ActionName } from 'utils/index'
 import setError from './index'
 
 describe('setError action', () => {
   //
   it('should return proper object', () => {
-    expect(setError(PageError.NoSuchQuestionError)).toEqual({
+    expect(setError(AppError.NoSuchQuestionError)).toEqual({
       type: ActionName.SetError,
-      payload: PageError.NoSuchQuestionError,
+      payload: AppError.NoSuchQuestionError,
     })
   })
 })

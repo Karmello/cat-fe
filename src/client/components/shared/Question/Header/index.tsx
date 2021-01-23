@@ -107,7 +107,7 @@ const QuestionHeader = (props: TProps) => {
   const showQuickNavigation = questions.count > 1 && currentPageKey === PageKey.BrowseQuestionsPage
   const deletable = user && user._id === inputData.userId
   const watchable = user && user._id !== inputData.userId
-  const reportable = user && user._id !== inputData.userId
+  const reportable = user && user._id !== inputData.userId && !inputData.reported
 
   return (
     <>

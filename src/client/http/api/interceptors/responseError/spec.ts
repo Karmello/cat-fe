@@ -35,16 +35,16 @@ describe('responseError interceptor', () => {
 
   it('should run properly and call certain methods', done => {
     interceptor({ response: { status: 400 } } as AxiosError).catch(() => {
-      expect(dispatch).toHaveBeenCalledTimes(4)
-      expect(push).toHaveBeenCalledTimes(1)
+      expect(dispatch).toHaveBeenCalledTimes(3)
+      expect(push).toHaveBeenCalledTimes(0)
       done()
     })
   })
 
   it('should run properly and call certain methods', done => {
     interceptor({ response: { status: 401 } } as AxiosError).catch(() => {
-      expect(dispatch).toHaveBeenCalledTimes(4)
-      expect(push).toHaveBeenCalledTimes(1)
+      expect(dispatch).toHaveBeenCalledTimes(3)
+      expect(push).toHaveBeenCalledTimes(0)
       done()
     })
   })

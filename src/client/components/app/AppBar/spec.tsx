@@ -1,8 +1,8 @@
 import React from 'react'
 import { mount } from 'enzyme'
 
-import { X_AUTH_TOKEN } from 'shared/utils/index'
-import { PageKey, PageError } from 'utils/index'
+import { X_AUTH_TOKEN, AppError } from 'shared/utils/index'
+import { PageKey } from 'utils/index'
 import { dbUserMock } from 'mocks/index'
 import pageConfig from 'client/components/pages/index'
 import { getLocalItem } from 'client/helpers/index'
@@ -33,7 +33,7 @@ describe('AppBar component', () => {
     wrapper = mount(
       <AppBar.WrappedComponent
         currentPageKey={PageKey.HomePage}
-        error={PageError.NoSuchQuestionError}
+        error={AppError.NoSuchQuestionError}
         user={dbUserMock}
       />
     )
