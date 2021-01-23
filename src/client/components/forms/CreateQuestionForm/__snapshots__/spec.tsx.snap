@@ -78,49 +78,49 @@ exports[`CreateQuestionForm should mount 1`] = `
           Submitting ...
         </div>
       </Loader>
-      <Form
-        as="form"
+      <Component
+        currentNumOfAnswers={2}
+        dirty={false}
+        errors={
+          Object {
+            "answer1": "",
+            "answer2": "",
+            "text": "",
+          }
+        }
+        isSubmitting={false}
+        isValid={false}
+        onAddAnswerBtnClick={[Function]}
+        onAnswerChange={[Function]}
+        onMaxSelectableChange={[Function]}
+        onMultipleChoiceModeChange={[Function]}
+        onPreview={[Function]}
+        onRemoveAnswerBtnClick={[Function]}
+        onTextChange={[Function]}
+        values={
+          Object {
+            "answers": Array [
+              Object {
+                "text": "",
+              },
+              Object {
+                "text": "",
+              },
+            ],
+            "options": Object {
+              "maxSelectable": 1,
+              "multipleChoice": false,
+            },
+            "text": "",
+          }
+        }
       >
-        <form
-          className="ui form"
-          onSubmit={[Function]}
+        <Form
+          as="form"
         >
-          <Component
-            currentNumOfAnswers={2}
-            dirty={false}
-            errors={
-              Object {
-                "answer1": "",
-                "answer2": "",
-                "text": "",
-              }
-            }
-            isSubmitting={false}
-            isValid={false}
-            onAddAnswerBtnClick={[Function]}
-            onAnswerChange={[Function]}
-            onMaxSelectableChange={[Function]}
-            onMultipleChoiceModeChange={[Function]}
-            onPreview={[Function]}
-            onRemoveAnswerBtnClick={[Function]}
-            onTextChange={[Function]}
-            values={
-              Object {
-                "answers": Array [
-                  Object {
-                    "text": "",
-                  },
-                  Object {
-                    "text": "",
-                  },
-                ],
-                "options": Object {
-                  "maxSelectable": 1,
-                  "multipleChoice": false,
-                },
-                "text": "",
-              }
-            }
+          <form
+            className="ui form"
+            onSubmit={[Function]}
           >
             <Grid
               columns={2}
@@ -888,9 +888,9 @@ exports[`CreateQuestionForm should mount 1`] = `
                 </RefFindNode>
               </Ref>
             </Button>
-          </Component>
-        </form>
-      </Form>
+          </form>
+        </Form>
+      </Component>
     </Formik>
   </CreateQuestionForm>
 </Component>

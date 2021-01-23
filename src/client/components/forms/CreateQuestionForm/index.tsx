@@ -37,10 +37,15 @@ export const CreateQuestionForm = (props: TProps) => {
   }
 
   const onSubmit = (values, { resetForm }) =>
-    createQuestionRequest(values).then(() => {
-      setCurrentViewNum(1)
-      resetForm({ values: '' })
-    })
+    createQuestionRequest(values)
+      .then(() => {
+        setCurrentViewNum(1)
+        if (resetForm) resetForm({ values: '' })
+      })
+      .catch(() => {
+        setCurrentViewNum(1)
+        if (resetForm) resetForm({ values: '' })
+      })
 
   return (
     <Views

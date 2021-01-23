@@ -1,6 +1,6 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Loader, Form } from 'semantic-ui-react'
+import { Loader } from 'semantic-ui-react'
 
 import {
   MIN_NUM_OF_ANSWERS,
@@ -108,33 +108,31 @@ const CreateQuestionForm = ({
           <Loader indeterminate active={isSubmitting}>
             {dict.createQuestionPage.loader}
           </Loader>
-          <Form>
-            {currentViewNum === 1 && (
-              <View1
-                dirty={dirty}
-                isValid={isValid}
-                isSubmitting={isSubmitting}
-                values={values}
-                errors={errors}
-                currentNumOfAnswers={currentNumOfAnswers}
-                onMultipleChoiceModeChange={onMultipleChoiceModeChange}
-                onMaxSelectableChange={onMaxSelectableChange}
-                onAddAnswerBtnClick={onAddAnswerBtnClick}
-                onRemoveAnswerBtnClick={onRemoveAnswerBtnClick}
-                onTextChange={onTextChange}
-                onAnswerChange={onAnswerChange}
-                onPreview={onPreview}
-              />
-            )}
-            {currentViewNum === 2 && (
-              <View2
-                values={values}
-                isSubmitting={isSubmitting}
-                onSubmitBtnClick={onSubmitBtnClick}
-                onGoBack={onGoBack}
-              />
-            )}
-          </Form>
+          {currentViewNum === 1 && (
+            <View1
+              dirty={dirty}
+              isValid={isValid}
+              isSubmitting={isSubmitting}
+              values={values}
+              errors={errors}
+              currentNumOfAnswers={currentNumOfAnswers}
+              onMultipleChoiceModeChange={onMultipleChoiceModeChange}
+              onMaxSelectableChange={onMaxSelectableChange}
+              onAddAnswerBtnClick={onAddAnswerBtnClick}
+              onRemoveAnswerBtnClick={onRemoveAnswerBtnClick}
+              onTextChange={onTextChange}
+              onAnswerChange={onAnswerChange}
+              onPreview={onPreview}
+            />
+          )}
+          {currentViewNum === 2 && (
+            <View2
+              values={values}
+              isSubmitting={isSubmitting}
+              onSubmitBtnClick={onSubmitBtnClick}
+              onGoBack={onGoBack}
+            />
+          )}
         </>
       )
     }}

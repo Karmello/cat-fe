@@ -34,7 +34,7 @@ export default ({
   }
 
   return (
-    <>
+    <Form>
       <Grid columns={2} stackable>
         <Grid.Column width={6}>
           <Message info content={dict.createQuestionPage.info} />
@@ -129,6 +129,6 @@ export default ({
         }
         onClick={onPreview}
       />
-    </>
+    </Form>
   )
 }
