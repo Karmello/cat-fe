@@ -233,7 +233,7 @@ describe('QuestionModal methods', () => {
           modal={modal}
         />
       )
-      const onClose = wrapper.find(View).prop('closeAppModal')
+      const onClose = wrapper.find(View).prop('closeModal')
       onClose()
       expect(dispatch).toHaveBeenCalledTimes(2)
       expect(wrapper).toMatchSnapshot()

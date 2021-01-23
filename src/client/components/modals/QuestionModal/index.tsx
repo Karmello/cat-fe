@@ -70,7 +70,7 @@ const QuestionModal = (props: TProps) => {
       dispatch={dispatch}
       no={currentData.no}
       inputData={currentData.question}
-      closeAppModal={onClose}
+      closeModal={onClose}
       onNavigate={onNavigate}
       {...props}
     />

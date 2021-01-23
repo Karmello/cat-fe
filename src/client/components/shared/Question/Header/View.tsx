@@ -21,7 +21,7 @@ type TProps = {
   onDropdownWatchClick: () => void
   onNavPrevClick?: () => void
   onNavNextClick?: () => void
-  closeAppModal?: () => void
+  closeModal?: () => void
 }
 
 const View = (props: TProps) => (
@@ -99,8 +99,8 @@ const View = (props: TProps) => (
                     </b>
                   </Dropdown.Item>
                 )}
-                {props.closeAppModal && (
-                  <Dropdown.Item onClick={props.closeAppModal}>
+                {props.closeModal && (
+                  <Dropdown.Item onClick={props.closeModal}>
                     <Icon {...APP_ICONS.back} />
                     <b style={{ position: 'relative', left: '-5px' }}>
                       {dict.modals.question.header.dropdown.items.back}

@@ -24,7 +24,7 @@ type TProps = {
   inputData: IQuestion
   no: number
   onNavigate: (direction: Direction) => void
-  closeAppModal: () => void
+  closeModal: () => void
 }
 
 const View = (props: TProps) => {
@@ -47,7 +47,7 @@ const View = (props: TProps) => {
   return (
     <Modal
       open={props.modal[ModalName.QuestionModal].open}
-      onClose={props.closeAppModal}
+      onClose={props.closeModal}
       size={_didVote ? 'large' : undefined}
     >
       <Modal.Header>

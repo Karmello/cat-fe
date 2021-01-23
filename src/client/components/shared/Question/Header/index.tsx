@@ -25,7 +25,7 @@ type TProps = {
   no?: number
   onNavPrevClick?: () => void
   onNavNextClick?: () => void
-  closeAppModal?: () => void
+  closeModal?: () => void
 }
 
 const QuestionHeader = (props: TProps) => {
