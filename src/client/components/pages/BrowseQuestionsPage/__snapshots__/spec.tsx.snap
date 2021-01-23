@@ -327,7 +327,7 @@ exports[`BrowseQuestionsPage component should mount 1`] = `
                     "float": "right",
                     "marginLeft": "15px",
                     "position": "relative",
-                    "top": "-4px",
+                    "top": "-6px",
                     "visibility": "hidden",
                   }
                 }

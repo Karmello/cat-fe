@@ -23,7 +23,7 @@ const HomePage = ({ user, stats }) => {
   return (
     <>
       <Segment tertiary textAlign="center">
-        <Header as="h3">
+        <Header as="h4">
           <div style={{ position: 'relative', top: '2px' }}>
             <Icon name="handshake outline" color="blue" />
             {dict.homePage.header}

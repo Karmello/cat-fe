@@ -64,6 +64,7 @@ const View = (props: TProps) => (
               pointing="top right"
               loading={props.makingRequest}
               disabled={props.makingRequest}
+              style={{ width: '114px' }}
             >
               <Dropdown.Menu>
                 <Dropdown.Item onClick={() => props.onDropdownShareClick(props.inputData._id)}>

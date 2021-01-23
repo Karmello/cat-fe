@@ -701,6 +701,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                   onClick={[Function]}
                   style={
                     Object {
+                      "cursor": "pointer",
                       "paddingLeft": "25px",
                       "textAlign": "right",
                     }

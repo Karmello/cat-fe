@@ -23,9 +23,9 @@ exports[`HomePage component should mount when no user provider 1`] = `
       className="ui tertiary center aligned segment"
     >
       <Header
-        as="h3"
+        as="h4"
       >
-        <h3
+        <h4
           className="ui header"
         >
           <div
@@ -49,7 +49,7 @@ exports[`HomePage component should mount when no user provider 1`] = `
             </Icon>
             Welcome to the Ask The World app
           </div>
-        </h3>
+        </h4>
       </Header>
     </div>
   </Segment>
@@ -542,9 +542,9 @@ exports[`HomePage component should mount when user provider 1`] = `
       className="ui tertiary center aligned segment"
     >
       <Header
-        as="h3"
+        as="h4"
       >
-        <h3
+        <h4
           className="ui header"
         >
           <div
@@ -568,7 +568,7 @@ exports[`HomePage component should mount when user provider 1`] = `
             </Icon>
             Welcome to the Ask The World app
           </div>
-        </h3>
+        </h4>
       </Header>
     </div>
   </Segment>
