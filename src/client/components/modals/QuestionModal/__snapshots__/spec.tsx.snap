@@ -72,6 +72,8 @@ exports[`QuestionModal component should render 1`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -122,6 +124,8 @@ exports[`QuestionModal component should render 1`] = `
               "maxSelectable": 3,
               "multipleChoice": true,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -152,7 +156,7 @@ exports[`QuestionModal component should render 1`] = `
         "userFilter": null,
       }
     }
-    closeAppModal={[Function]}
+    closeModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
     dispatch={[MockFunction]}
     inputData={
@@ -197,6 +201,8 @@ exports[`QuestionModal component should render 1`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -266,6 +272,8 @@ exports[`QuestionModal component should render 1`] = `
             "maxSelectable": 3,
             "multipleChoice": true,
           },
+          "reported": false,
+          "reports": Array [],
           "text": "What's your favourite drink ?",
           "timestamp": 1566462725620,
           "userId": "123412341234123412341234",
@@ -316,6 +324,8 @@ exports[`QuestionModal component should render 1`] = `
                 "maxSelectable": 3,
                 "multipleChoice": true,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -5313,7 +5323,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={[MockFunction]}
                               inputData={
@@ -5358,6 +5368,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -5429,6 +5441,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -5479,6 +5493,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -5509,7 +5525,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userFilter": null,
                                   }
                                 }
-                                closeAppModal={[Function]}
+                                closeModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 dispatch={[MockFunction]}
                                 inputData={
@@ -5554,6 +5570,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -5630,6 +5648,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         "maxSelectable": 3,
                                         "multipleChoice": true,
                                       },
+                                      "reported": false,
+                                      "reports": Array [],
                                       "text": "What's your favourite drink ?",
                                       "timestamp": 1566462725620,
                                       "userId": "123412341234123412341234",
@@ -5680,6 +5700,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -5817,6 +5839,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                             "maxSelectable": 3,
                                                             "multipleChoice": true,
                                                           },
+                                                          "reported": false,
+                                                          "reports": Array [],
                                                           "text": "What's your favourite drink ?",
                                                           "timestamp": 1566462725620,
                                                           "userId": "123412341234123412341234",
@@ -5867,6 +5891,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                               "maxSelectable": 3,
                                                               "multipleChoice": true,
                                                             },
+                                                            "reported": false,
+                                                            "reports": Array [],
                                                             "text": "What's your favourite drink ?",
                                                             "timestamp": 1566462725620,
                                                             "userId": "123412341234123412341234",
@@ -5917,6 +5943,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 3,
                                                                   "multipleChoice": true,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -8014,7 +8042,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={[MockFunction]}
                               inputData={
@@ -8059,6 +8087,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -8128,6 +8158,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -8178,6 +8210,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -8321,6 +8355,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -8741,6 +8777,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                               "maxSelectable": 3,
                                               "multipleChoice": true,
                                             },
+                                            "reported": false,
+                                            "reports": Array [],
                                             "text": "What's your favourite drink ?",
                                             "timestamp": 1566462725620,
                                             "userId": "123412341234123412341234",
@@ -18566,6 +18604,8 @@ exports[`QuestionModal component should render 2`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -18616,6 +18656,8 @@ exports[`QuestionModal component should render 2`] = `
               "maxSelectable": 3,
               "multipleChoice": true,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -18663,6 +18705,8 @@ exports[`QuestionModal component should render 2`] = `
               "maxSelectable": 3,
               "multipleChoice": true,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -18704,7 +18748,7 @@ exports[`QuestionModal component should render 2`] = `
         "userFilter": null,
       }
     }
-    closeAppModal={[Function]}
+    closeModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
     dispatch={[MockFunction]}
     inputData={
@@ -18749,6 +18793,8 @@ exports[`QuestionModal component should render 2`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -18818,6 +18864,8 @@ exports[`QuestionModal component should render 2`] = `
             "maxSelectable": 3,
             "multipleChoice": true,
           },
+          "reported": false,
+          "reports": Array [],
           "text": "What's your favourite drink ?",
           "timestamp": 1566462725620,
           "userId": "123412341234123412341234",
@@ -18868,6 +18916,8 @@ exports[`QuestionModal component should render 2`] = `
                 "maxSelectable": 3,
                 "multipleChoice": true,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -18915,6 +18965,8 @@ exports[`QuestionModal component should render 2`] = `
                 "maxSelectable": 3,
                 "multipleChoice": true,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -23232,7 +23284,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={[MockFunction]}
                               inputData={
@@ -23277,6 +23329,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -23348,6 +23402,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -23398,6 +23454,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -23445,6 +23503,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -23486,7 +23546,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userFilter": null,
                                   }
                                 }
-                                closeAppModal={[Function]}
+                                closeModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 deletable={true}
                                 dispatch={[MockFunction]}
@@ -23532,6 +23592,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -23608,6 +23670,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         "maxSelectable": 3,
                                         "multipleChoice": true,
                                       },
+                                      "reported": false,
+                                      "reports": Array [],
                                       "text": "What's your favourite drink ?",
                                       "timestamp": 1566462725620,
                                       "userId": "123412341234123412341234",
@@ -23658,6 +23722,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -23705,6 +23771,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -23855,6 +23923,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                             "maxSelectable": 3,
                                                             "multipleChoice": true,
                                                           },
+                                                          "reported": false,
+                                                          "reports": Array [],
                                                           "text": "What's your favourite drink ?",
                                                           "timestamp": 1566462725620,
                                                           "userId": "123412341234123412341234",
@@ -23905,6 +23975,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                               "maxSelectable": 3,
                                                               "multipleChoice": true,
                                                             },
+                                                            "reported": false,
+                                                            "reports": Array [],
                                                             "text": "What's your favourite drink ?",
                                                             "timestamp": 1566462725620,
                                                             "userId": "123412341234123412341234",
@@ -23955,6 +24027,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 3,
                                                                   "multipleChoice": true,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -24002,6 +24076,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 3,
                                                                   "multipleChoice": true,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -26871,7 +26947,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={[MockFunction]}
                               inputData={
@@ -26916,6 +26992,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -26985,6 +27063,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -27035,6 +27115,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -27082,6 +27164,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -27203,7 +27287,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userFilter": null,
                                   }
                                 }
-                                closeAppModal={[Function]}
+                                closeModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 dispatch={[MockFunction]}
                                 inputData={
@@ -27248,6 +27332,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -27317,6 +27403,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         "maxSelectable": 3,
                                         "multipleChoice": true,
                                       },
+                                      "reported": false,
+                                      "reports": Array [],
                                       "text": "What's your favourite drink ?",
                                       "timestamp": 1566462725620,
                                       "userId": "123412341234123412341234",
@@ -27367,6 +27455,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -27414,6 +27504,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -28688,6 +28780,8 @@ exports[`QuestionModal component should render 3`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -28738,6 +28832,8 @@ exports[`QuestionModal component should render 3`] = `
               "maxSelectable": 3,
               "multipleChoice": true,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -28785,6 +28881,8 @@ exports[`QuestionModal component should render 3`] = `
               "maxSelectable": 3,
               "multipleChoice": true,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -28826,7 +28924,7 @@ exports[`QuestionModal component should render 3`] = `
         "userFilter": null,
       }
     }
-    closeAppModal={[Function]}
+    closeModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
     dispatch={[MockFunction]}
     inputData={
@@ -28871,6 +28969,8 @@ exports[`QuestionModal component should render 3`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -28940,6 +29040,8 @@ exports[`QuestionModal component should render 3`] = `
             "maxSelectable": 3,
             "multipleChoice": true,
           },
+          "reported": false,
+          "reports": Array [],
           "text": "What's your favourite drink ?",
           "timestamp": 1566462725620,
           "userId": "123412341234123412341234",
@@ -28990,6 +29092,8 @@ exports[`QuestionModal component should render 3`] = `
                 "maxSelectable": 3,
                 "multipleChoice": true,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -29037,6 +29141,8 @@ exports[`QuestionModal component should render 3`] = `
                 "maxSelectable": 3,
                 "multipleChoice": true,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -37696,7 +37802,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={[MockFunction]}
                               inputData={
@@ -37741,6 +37847,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -37812,6 +37920,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -37862,6 +37972,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -37909,6 +38021,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -37950,7 +38064,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userFilter": null,
                                   }
                                 }
-                                closeAppModal={[Function]}
+                                closeModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 deletable={true}
                                 dispatch={[MockFunction]}
@@ -37996,6 +38110,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -38072,6 +38188,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         "maxSelectable": 3,
                                         "multipleChoice": true,
                                       },
+                                      "reported": false,
+                                      "reports": Array [],
                                       "text": "What's your favourite drink ?",
                                       "timestamp": 1566462725620,
                                       "userId": "123412341234123412341234",
@@ -38122,6 +38240,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -38169,6 +38289,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -38330,6 +38452,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                             "maxSelectable": 3,
                                                             "multipleChoice": true,
                                                           },
+                                                          "reported": false,
+                                                          "reports": Array [],
                                                           "text": "What's your favourite drink ?",
                                                           "timestamp": 1566462725620,
                                                           "userId": "123412341234123412341234",
@@ -38380,6 +38504,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                               "maxSelectable": 3,
                                                               "multipleChoice": true,
                                                             },
+                                                            "reported": false,
+                                                            "reports": Array [],
                                                             "text": "What's your favourite drink ?",
                                                             "timestamp": 1566462725620,
                                                             "userId": "123412341234123412341234",
@@ -38430,6 +38556,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 3,
                                                                   "multipleChoice": true,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -38477,6 +38605,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 3,
                                                                   "multipleChoice": true,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -43119,7 +43249,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={[MockFunction]}
                               inputData={
@@ -43164,6 +43294,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -43233,6 +43365,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -43283,6 +43417,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -43330,6 +43466,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -43484,6 +43622,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -43904,6 +44044,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                               "maxSelectable": 3,
                                               "multipleChoice": true,
                                             },
+                                            "reported": false,
+                                            "reports": Array [],
                                             "text": "What's your favourite drink ?",
                                             "timestamp": 1566462725620,
                                             "userId": "123412341234123412341234",
@@ -53837,6 +53979,8 @@ exports[`QuestionModal component should render 4`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -53887,6 +54031,8 @@ exports[`QuestionModal component should render 4`] = `
               "maxSelectable": 1,
               "multipleChoice": false,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -53934,6 +54080,8 @@ exports[`QuestionModal component should render 4`] = `
               "maxSelectable": 1,
               "multipleChoice": false,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -53975,7 +54123,7 @@ exports[`QuestionModal component should render 4`] = `
         "userFilter": null,
       }
     }
-    closeAppModal={[Function]}
+    closeModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
     dispatch={[MockFunction]}
     inputData={
@@ -54020,6 +54168,8 @@ exports[`QuestionModal component should render 4`] = `
           "maxSelectable": 1,
           "multipleChoice": false,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -54089,6 +54239,8 @@ exports[`QuestionModal component should render 4`] = `
             "maxSelectable": 3,
             "multipleChoice": true,
           },
+          "reported": false,
+          "reports": Array [],
           "text": "What's your favourite drink ?",
           "timestamp": 1566462725620,
           "userId": "123412341234123412341234",
@@ -54139,6 +54291,8 @@ exports[`QuestionModal component should render 4`] = `
                 "maxSelectable": 1,
                 "multipleChoice": false,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -54186,6 +54340,8 @@ exports[`QuestionModal component should render 4`] = `
                 "maxSelectable": 1,
                 "multipleChoice": false,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -62028,7 +62184,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={[MockFunction]}
                               inputData={
@@ -62073,6 +62229,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 1,
                                     "multipleChoice": false,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -62144,6 +62302,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -62194,6 +62354,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 1,
                                           "multipleChoice": false,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -62241,6 +62403,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 1,
                                           "multipleChoice": false,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -62282,7 +62446,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userFilter": null,
                                   }
                                 }
-                                closeAppModal={[Function]}
+                                closeModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 deletable={true}
                                 dispatch={[MockFunction]}
@@ -62328,6 +62492,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 1,
                                       "multipleChoice": false,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -62404,6 +62570,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         "maxSelectable": 3,
                                         "multipleChoice": true,
                                       },
+                                      "reported": false,
+                                      "reports": Array [],
                                       "text": "What's your favourite drink ?",
                                       "timestamp": 1566462725620,
                                       "userId": "123412341234123412341234",
@@ -62454,6 +62622,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 1,
                                             "multipleChoice": false,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -62501,6 +62671,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 1,
                                             "multipleChoice": false,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -62662,6 +62834,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                             "maxSelectable": 1,
                                                             "multipleChoice": false,
                                                           },
+                                                          "reported": false,
+                                                          "reports": Array [],
                                                           "text": "What's your favourite drink ?",
                                                           "timestamp": 1566462725620,
                                                           "userId": "123412341234123412341234",
@@ -62712,6 +62886,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                               "maxSelectable": 3,
                                                               "multipleChoice": true,
                                                             },
+                                                            "reported": false,
+                                                            "reports": Array [],
                                                             "text": "What's your favourite drink ?",
                                                             "timestamp": 1566462725620,
                                                             "userId": "123412341234123412341234",
@@ -62762,6 +62938,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 1,
                                                                   "multipleChoice": false,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -62809,6 +62987,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 1,
                                                                   "multipleChoice": false,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -68016,7 +68196,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={[MockFunction]}
                               inputData={
@@ -68061,6 +68241,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 1,
                                     "multipleChoice": false,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -68130,6 +68312,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -68180,6 +68364,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 1,
                                           "multipleChoice": false,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -68227,6 +68413,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 1,
                                           "multipleChoice": false,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -68348,7 +68536,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userFilter": null,
                                   }
                                 }
-                                closeAppModal={[Function]}
+                                closeModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 dispatch={[MockFunction]}
                                 inputData={
@@ -68393,6 +68581,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 1,
                                       "multipleChoice": false,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -68462,6 +68652,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         "maxSelectable": 3,
                                         "multipleChoice": true,
                                       },
+                                      "reported": false,
+                                      "reports": Array [],
                                       "text": "What's your favourite drink ?",
                                       "timestamp": 1566462725620,
                                       "userId": "123412341234123412341234",
@@ -68512,6 +68704,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 1,
                                             "multipleChoice": false,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -68559,6 +68753,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 1,
                                             "multipleChoice": false,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -69855,6 +70051,8 @@ exports[`QuestionModal methods onClose should run 1`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -69905,6 +70103,8 @@ exports[`QuestionModal methods onClose should run 1`] = `
               "maxSelectable": 3,
               "multipleChoice": true,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -69935,7 +70135,7 @@ exports[`QuestionModal methods onClose should run 1`] = `
         "userFilter": null,
       }
     }
-    closeAppModal={[Function]}
+    closeModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
     dispatch={
       [MockFunction] {
@@ -70011,6 +70211,8 @@ exports[`QuestionModal methods onClose should run 1`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -70080,6 +70282,8 @@ exports[`QuestionModal methods onClose should run 1`] = `
             "maxSelectable": 3,
             "multipleChoice": true,
           },
+          "reported": false,
+          "reports": Array [],
           "text": "What's your favourite drink ?",
           "timestamp": 1566462725620,
           "userId": "123412341234123412341234",
@@ -70130,6 +70334,8 @@ exports[`QuestionModal methods onClose should run 1`] = `
                 "maxSelectable": 3,
                 "multipleChoice": true,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -81961,7 +82167,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={
                                 [MockFunction] {
@@ -82037,6 +82243,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -82108,6 +82316,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -82158,6 +82368,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -82188,7 +82400,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userFilter": null,
                                   }
                                 }
-                                closeAppModal={[Function]}
+                                closeModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 dispatch={
                                   [MockFunction] {
@@ -82264,6 +82476,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -82340,6 +82554,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         "maxSelectable": 3,
                                         "multipleChoice": true,
                                       },
+                                      "reported": false,
+                                      "reports": Array [],
                                       "text": "What's your favourite drink ?",
                                       "timestamp": 1566462725620,
                                       "userId": "123412341234123412341234",
@@ -82390,6 +82606,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -82527,6 +82745,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                             "maxSelectable": 3,
                                                             "multipleChoice": true,
                                                           },
+                                                          "reported": false,
+                                                          "reports": Array [],
                                                           "text": "What's your favourite drink ?",
                                                           "timestamp": 1566462725620,
                                                           "userId": "123412341234123412341234",
@@ -82577,6 +82797,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                               "maxSelectable": 3,
                                                               "multipleChoice": true,
                                                             },
+                                                            "reported": false,
+                                                            "reports": Array [],
                                                             "text": "What's your favourite drink ?",
                                                             "timestamp": 1566462725620,
                                                             "userId": "123412341234123412341234",
@@ -82627,6 +82849,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 3,
                                                                   "multipleChoice": true,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -89280,7 +89504,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={
                                 [MockFunction] {
@@ -89356,6 +89580,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -89425,6 +89651,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -89475,6 +89703,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -89618,6 +89848,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -90038,6 +90270,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                               "maxSelectable": 3,
                                               "multipleChoice": true,
                                             },
+                                            "reported": false,
+                                            "reports": Array [],
                                             "text": "What's your favourite drink ?",
                                             "timestamp": 1566462725620,
                                             "userId": "123412341234123412341234",
@@ -99863,6 +100097,8 @@ exports[`QuestionModal methods onNavigate should run 1`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -99913,6 +100149,8 @@ exports[`QuestionModal methods onNavigate should run 1`] = `
               "maxSelectable": 3,
               "multipleChoice": true,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -99943,7 +100181,7 @@ exports[`QuestionModal methods onNavigate should run 1`] = `
         "userFilter": null,
       }
     }
-    closeAppModal={[Function]}
+    closeModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
     dispatch={
       [MockFunction] {
@@ -100009,6 +100247,8 @@ exports[`QuestionModal methods onNavigate should run 1`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -100078,6 +100318,8 @@ exports[`QuestionModal methods onNavigate should run 1`] = `
             "maxSelectable": 3,
             "multipleChoice": true,
           },
+          "reported": false,
+          "reports": Array [],
           "text": "What's your favourite drink ?",
           "timestamp": 1566462725620,
           "userId": "123412341234123412341234",
@@ -100128,6 +100370,8 @@ exports[`QuestionModal methods onNavigate should run 1`] = `
                 "maxSelectable": 3,
                 "multipleChoice": true,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -114407,7 +114651,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={
                                 [MockFunction] {
@@ -114473,6 +114717,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -114544,6 +114790,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -114594,6 +114842,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -114624,7 +114874,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userFilter": null,
                                   }
                                 }
-                                closeAppModal={[Function]}
+                                closeModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 dispatch={
                                   [MockFunction] {
@@ -114690,6 +114940,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -114766,6 +115018,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         "maxSelectable": 3,
                                         "multipleChoice": true,
                                       },
+                                      "reported": false,
+                                      "reports": Array [],
                                       "text": "What's your favourite drink ?",
                                       "timestamp": 1566462725620,
                                       "userId": "123412341234123412341234",
@@ -114816,6 +115070,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -114953,6 +115209,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                             "maxSelectable": 3,
                                                             "multipleChoice": true,
                                                           },
+                                                          "reported": false,
+                                                          "reports": Array [],
                                                           "text": "What's your favourite drink ?",
                                                           "timestamp": 1566462725620,
                                                           "userId": "123412341234123412341234",
@@ -115003,6 +115261,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                               "maxSelectable": 3,
                                                               "multipleChoice": true,
                                                             },
+                                                            "reported": false,
+                                                            "reports": Array [],
                                                             "text": "What's your favourite drink ?",
                                                             "timestamp": 1566462725620,
                                                             "userId": "123412341234123412341234",
@@ -115053,6 +115313,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 3,
                                                                   "multipleChoice": true,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -123338,7 +123600,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={
                                 [MockFunction] {
@@ -123404,6 +123666,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -123473,6 +123737,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -123523,6 +123789,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -123666,6 +123934,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -124086,6 +124356,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                               "maxSelectable": 3,
                                               "multipleChoice": true,
                                             },
+                                            "reported": false,
+                                            "reports": Array [],
                                             "text": "What's your favourite drink ?",
                                             "timestamp": 1566462725620,
                                             "userId": "123412341234123412341234",
@@ -133911,6 +134183,8 @@ exports[`QuestionModal methods onNavigate should run 2`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -133961,6 +134235,8 @@ exports[`QuestionModal methods onNavigate should run 2`] = `
               "maxSelectable": 3,
               "multipleChoice": true,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -134008,6 +134284,8 @@ exports[`QuestionModal methods onNavigate should run 2`] = `
               "maxSelectable": 3,
               "multipleChoice": true,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -134038,7 +134316,7 @@ exports[`QuestionModal methods onNavigate should run 2`] = `
         "userFilter": null,
       }
     }
-    closeAppModal={[Function]}
+    closeModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
     dispatch={
       [MockFunction] {
@@ -134104,6 +134382,8 @@ exports[`QuestionModal methods onNavigate should run 2`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -134173,6 +134453,8 @@ exports[`QuestionModal methods onNavigate should run 2`] = `
             "maxSelectable": 3,
             "multipleChoice": true,
           },
+          "reported": false,
+          "reports": Array [],
           "text": "What's your favourite drink ?",
           "timestamp": 1566462725620,
           "userId": "123412341234123412341234",
@@ -134223,6 +134505,8 @@ exports[`QuestionModal methods onNavigate should run 2`] = `
                 "maxSelectable": 3,
                 "multipleChoice": true,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -134270,6 +134554,8 @@ exports[`QuestionModal methods onNavigate should run 2`] = `
                 "maxSelectable": 3,
                 "multipleChoice": true,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -151141,7 +151427,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={
                                 [MockFunction] {
@@ -151207,6 +151493,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -151278,6 +151566,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -151328,6 +151618,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -151375,6 +151667,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -151405,7 +151699,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userFilter": null,
                                   }
                                 }
-                                closeAppModal={[Function]}
+                                closeModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 dispatch={
                                   [MockFunction] {
@@ -151471,6 +151765,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -151547,6 +151843,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         "maxSelectable": 3,
                                         "multipleChoice": true,
                                       },
+                                      "reported": false,
+                                      "reports": Array [],
                                       "text": "What's your favourite drink ?",
                                       "timestamp": 1566462725620,
                                       "userId": "123412341234123412341234",
@@ -151597,6 +151895,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -151644,6 +151944,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -151781,6 +152083,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                             "maxSelectable": 3,
                                                             "multipleChoice": true,
                                                           },
+                                                          "reported": false,
+                                                          "reports": Array [],
                                                           "text": "What's your favourite drink ?",
                                                           "timestamp": 1566462725620,
                                                           "userId": "123412341234123412341234",
@@ -151831,6 +152135,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                               "maxSelectable": 3,
                                                               "multipleChoice": true,
                                                             },
+                                                            "reported": false,
+                                                            "reports": Array [],
                                                             "text": "What's your favourite drink ?",
                                                             "timestamp": 1566462725620,
                                                             "userId": "123412341234123412341234",
@@ -151881,6 +152187,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 3,
                                                                   "multipleChoice": true,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -151928,6 +152236,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 3,
                                                                   "multipleChoice": true,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -162009,7 +162319,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={
                                 [MockFunction] {
@@ -162075,6 +162385,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -162144,6 +162456,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -162194,6 +162508,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -162241,6 +162557,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -162384,6 +162702,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -162804,6 +163124,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                               "maxSelectable": 3,
                                               "multipleChoice": true,
                                             },
+                                            "reported": false,
+                                            "reports": Array [],
                                             "text": "What's your favourite drink ?",
                                             "timestamp": 1566462725620,
                                             "userId": "123412341234123412341234",
@@ -172677,6 +172999,8 @@ exports[`QuestionModal methods onNavigate should run 3`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -172727,6 +173051,8 @@ exports[`QuestionModal methods onNavigate should run 3`] = `
               "maxSelectable": 3,
               "multipleChoice": true,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -172757,7 +173083,7 @@ exports[`QuestionModal methods onNavigate should run 3`] = `
         "userFilter": null,
       }
     }
-    closeAppModal={[Function]}
+    closeModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
     dispatch={
       [MockFunction] {
@@ -172823,6 +173149,8 @@ exports[`QuestionModal methods onNavigate should run 3`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -172892,6 +173220,8 @@ exports[`QuestionModal methods onNavigate should run 3`] = `
             "maxSelectable": 3,
             "multipleChoice": true,
           },
+          "reported": false,
+          "reports": Array [],
           "text": "What's your favourite drink ?",
           "timestamp": 1566462725620,
           "userId": "123412341234123412341234",
@@ -172942,6 +173272,8 @@ exports[`QuestionModal methods onNavigate should run 3`] = `
                 "maxSelectable": 3,
                 "multipleChoice": true,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -192189,7 +192521,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={
                                 [MockFunction] {
@@ -192255,6 +192587,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -192326,6 +192660,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -192376,6 +192712,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -192406,7 +192744,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userFilter": null,
                                   }
                                 }
-                                closeAppModal={[Function]}
+                                closeModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 dispatch={
                                   [MockFunction] {
@@ -192472,6 +192810,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -192548,6 +192888,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         "maxSelectable": 3,
                                         "multipleChoice": true,
                                       },
+                                      "reported": false,
+                                      "reports": Array [],
                                       "text": "What's your favourite drink ?",
                                       "timestamp": 1566462725620,
                                       "userId": "123412341234123412341234",
@@ -192598,6 +192940,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -192735,6 +193079,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                             "maxSelectable": 3,
                                                             "multipleChoice": true,
                                                           },
+                                                          "reported": false,
+                                                          "reports": Array [],
                                                           "text": "What's your favourite drink ?",
                                                           "timestamp": 1566462725620,
                                                           "userId": "123412341234123412341234",
@@ -192785,6 +193131,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                               "maxSelectable": 3,
                                                               "multipleChoice": true,
                                                             },
+                                                            "reported": false,
+                                                            "reports": Array [],
                                                             "text": "What's your favourite drink ?",
                                                             "timestamp": 1566462725620,
                                                             "userId": "123412341234123412341234",
@@ -192835,6 +193183,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 3,
                                                                   "multipleChoice": true,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -204432,7 +204782,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={
                                 [MockFunction] {
@@ -204498,6 +204848,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -204567,6 +204919,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -204617,6 +204971,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -204760,6 +205116,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -205180,6 +205538,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                               "maxSelectable": 3,
                                               "multipleChoice": true,
                                             },
+                                            "reported": false,
+                                            "reports": Array [],
                                             "text": "What's your favourite drink ?",
                                             "timestamp": 1566462725620,
                                             "userId": "123412341234123412341234",
@@ -215005,6 +215365,8 @@ exports[`QuestionModal methods onNavigate should run 4`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -215055,6 +215417,8 @@ exports[`QuestionModal methods onNavigate should run 4`] = `
               "maxSelectable": 3,
               "multipleChoice": true,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -215102,6 +215466,8 @@ exports[`QuestionModal methods onNavigate should run 4`] = `
               "maxSelectable": 3,
               "multipleChoice": true,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
@@ -215132,7 +215498,7 @@ exports[`QuestionModal methods onNavigate should run 4`] = `
         "userFilter": null,
       }
     }
-    closeAppModal={[Function]}
+    closeModal={[Function]}
     currentPageKey="BROWSE_QUESTIONS_PAGE"
     dispatch={
       [MockFunction] {
@@ -215198,6 +215564,8 @@ exports[`QuestionModal methods onNavigate should run 4`] = `
           "maxSelectable": 3,
           "multipleChoice": true,
         },
+        "reported": false,
+        "reports": Array [],
         "text": "What's your favourite drink ?",
         "timestamp": 1566462725620,
         "userId": "123412341234123412341234",
@@ -215267,6 +215635,8 @@ exports[`QuestionModal methods onNavigate should run 4`] = `
             "maxSelectable": 3,
             "multipleChoice": true,
           },
+          "reported": false,
+          "reports": Array [],
           "text": "What's your favourite drink ?",
           "timestamp": 1566462725620,
           "userId": "123412341234123412341234",
@@ -215317,6 +215687,8 @@ exports[`QuestionModal methods onNavigate should run 4`] = `
                 "maxSelectable": 3,
                 "multipleChoice": true,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -215364,6 +215736,8 @@ exports[`QuestionModal methods onNavigate should run 4`] = `
                 "maxSelectable": 3,
                 "multipleChoice": true,
               },
+              "reported": false,
+              "reports": Array [],
               "text": "What's your favourite drink ?",
               "timestamp": 1566462725620,
               "userId": "123412341234123412341234",
@@ -237203,7 +237577,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={
                                 [MockFunction] {
@@ -237269,6 +237643,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -237340,6 +237716,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -237390,6 +237768,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -237437,6 +237817,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -237467,7 +237849,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "userFilter": null,
                                   }
                                 }
-                                closeAppModal={[Function]}
+                                closeModal={[Function]}
                                 currentPageKey="BROWSE_QUESTIONS_PAGE"
                                 dispatch={
                                   [MockFunction] {
@@ -237533,6 +237915,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -237609,6 +237993,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                         "maxSelectable": 3,
                                         "multipleChoice": true,
                                       },
+                                      "reported": false,
+                                      "reports": Array [],
                                       "text": "What's your favourite drink ?",
                                       "timestamp": 1566462725620,
                                       "userId": "123412341234123412341234",
@@ -237659,6 +238045,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -237706,6 +238094,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                             "maxSelectable": 3,
                                             "multipleChoice": true,
                                           },
+                                          "reported": false,
+                                          "reports": Array [],
                                           "text": "What's your favourite drink ?",
                                           "timestamp": 1566462725620,
                                           "userId": "123412341234123412341234",
@@ -237843,6 +238233,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                             "maxSelectable": 3,
                                                             "multipleChoice": true,
                                                           },
+                                                          "reported": false,
+                                                          "reports": Array [],
                                                           "text": "What's your favourite drink ?",
                                                           "timestamp": 1566462725620,
                                                           "userId": "123412341234123412341234",
@@ -237893,6 +238285,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                               "maxSelectable": 3,
                                                               "multipleChoice": true,
                                                             },
+                                                            "reported": false,
+                                                            "reports": Array [],
                                                             "text": "What's your favourite drink ?",
                                                             "timestamp": 1566462725620,
                                                             "userId": "123412341234123412341234",
@@ -237943,6 +238337,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 3,
                                                                   "multipleChoice": true,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -237990,6 +238386,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                                                   "maxSelectable": 3,
                                                                   "multipleChoice": true,
                                                                 },
+                                                                "reported": false,
+                                                                "reports": Array [],
                                                                 "text": "What's your favourite drink ?",
                                                                 "timestamp": 1566462725620,
                                                                 "userId": "123412341234123412341234",
@@ -251383,7 +251781,7 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                   "userFilter": null,
                                 }
                               }
-                              closeAppModal={[Function]}
+                              closeModal={[Function]}
                               currentPageKey="BROWSE_QUESTIONS_PAGE"
                               dispatch={
                                 [MockFunction] {
@@ -251449,6 +251847,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                     "maxSelectable": 3,
                                     "multipleChoice": true,
                                   },
+                                  "reported": false,
+                                  "reports": Array [],
                                   "text": "What's your favourite drink ?",
                                   "timestamp": 1566462725620,
                                   "userId": "123412341234123412341234",
@@ -251518,6 +251918,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -251568,6 +251970,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -251615,6 +252019,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                           "maxSelectable": 3,
                                           "multipleChoice": true,
                                         },
+                                        "reported": false,
+                                        "reports": Array [],
                                         "text": "What's your favourite drink ?",
                                         "timestamp": 1566462725620,
                                         "userId": "123412341234123412341234",
@@ -251758,6 +252164,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                       "maxSelectable": 3,
                                       "multipleChoice": true,
                                     },
+                                    "reported": false,
+                                    "reports": Array [],
                                     "text": "What's your favourite drink ?",
                                     "timestamp": 1566462725620,
                                     "userId": "123412341234123412341234",
@@ -252178,6 +252586,8 @@ A 0 0 0 0 1, 287.30645161290323, 300
                                               "maxSelectable": 3,
                                               "multipleChoice": true,
                                             },
+                                            "reported": false,
+                                            "reports": Array [],
                                             "text": "What's your favourite drink ?",
                                             "timestamp": 1566462725620,
                                             "userId": "123412341234123412341234",

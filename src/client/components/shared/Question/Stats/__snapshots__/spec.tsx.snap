@@ -308,6 +308,8 @@ exports[`QuestionStats component should shallow render 1`] = `
               "maxSelectable": 3,
               "multipleChoice": true,
             },
+            "reported": false,
+            "reports": Array [],
             "text": "What's your favourite drink ?",
             "timestamp": 1566462725620,
             "userId": "123412341234123412341234",
