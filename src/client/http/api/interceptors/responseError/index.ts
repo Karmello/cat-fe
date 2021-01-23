@@ -1,6 +1,7 @@
 import { AxiosError } from 'axios'
 
-import { REQUEST_DELAY, PageKey, PageError, ModalName } from 'utils/index'
+import { AppError } from 'shared/utils/index'
+import { REQUEST_DELAY, PageKey, ModalName } from 'utils/index'
 import { getStore } from 'client/store/index'
 import { getHistory } from 'client/render/index'
 import { getPageByKey } from 'client/helpers/index'
@@ -21,15 +22,17 @@ export default (err: AxiosError) => {
       // making sure question modal is closed
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
 
+      console.log(err.response.status)
+      console.log(configuration.authToken)
+
       // setting error type
       if (err.response.status === 401 && configuration.authToken) {
-        dispatch(setError(PageError.TokenExpired))
+        dispatch(setError(AppError.TokenExpired))
+        push(getPageByKey(PageKey.ErrorPage).path)
       } else {
-        dispatch(setError(PageError.SomethingWentWrong))
+        // dispatch(setError(AppError.SomethingWentWrong))
+        // push(getPageByKey(PageKey.ErrorPage).path)
       }
-
-      // going to error page
-      push(getPageByKey(PageKey.ErrorPage).path)
 
       dispatch(httpResponseError(err))
       reject(err)

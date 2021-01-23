@@ -1,6 +1,6 @@
 import { AxiosError } from 'axios'
 
-import { Error } from 'shared/utils/index'
+import { AppError } from 'shared/utils/index'
 import { PageKey, REQUEST_DELAY } from 'utils/index'
 import { getStore } from 'client/store/index'
 import { toggleLoading, httpRequestError, setError } from 'client/store/actions/index'
@@ -17,7 +17,7 @@ export default (err: AxiosError) => {
       // turning off app loader
       dispatch(toggleLoading(false))
       // going to error page
-      dispatch(setError(Error.SomethingWentWrong))
+      dispatch(setError(AppError.SomethingWentWrong))
       push(getPageByKey(PageKey.ErrorPage).path)
 
       dispatch(httpRequestError(err))

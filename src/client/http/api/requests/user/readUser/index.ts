@@ -1,7 +1,7 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath } from 'shared/utils/index'
-import { PageKey, PageError } from 'utils/index'
+import { ApiUrlPath, AppError } from 'shared/utils/index'
+import { PageKey } from 'utils/index'
 import { getDelayReqPromise, getPageByKey } from 'client/helpers/index'
 import { getStore } from 'client/store/index'
 import { storeProfileUser, setError } from 'client/store/actions/index'
@@ -33,7 +33,7 @@ export default (_id: string): Promise<any> => {
       },
       err => {
         // going to error page
-        dispatch(setError(PageError.NoSuchUserError))
+        dispatch(setError(AppError.NoSuchUserError))
         push(getPageByKey(PageKey.ErrorPage).path)
 
         reject(err)

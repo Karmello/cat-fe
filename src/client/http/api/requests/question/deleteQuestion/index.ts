@@ -1,5 +1,5 @@
-import { ApiUrlPath } from 'shared/utils/index'
-import { PageKey, PageError, ModalName } from 'utils/index'
+import { ApiUrlPath, AppError } from 'shared/utils/index'
+import { PageKey, ModalName } from 'utils/index'
 import { getDelayReqPromise, getPageByKey } from 'client/helpers/index'
 import { api } from 'client/http/index'
 import { toggleModal, resetQuestionsData, setError } from 'client/store/actions/index'
@@ -33,7 +33,7 @@ export default (_id: string): Promise<any> =>
             break
           case PageKey.QuestionPage:
             dispatch(resetQuestionsData())
-            dispatch(setError(PageError.NoSuchQuestionError))
+            dispatch(setError(AppError.NoSuchQuestionError))
             push(getPageByKey(PageKey.ErrorPage).path)
             break
         }

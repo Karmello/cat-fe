@@ -3,14 +3,14 @@ import { connect } from 'react-redux'
 import { Dispatch } from 'redux'
 import { Message, Icon } from 'semantic-ui-react'
 
-import { Error } from 'shared/utils/index'
+import { AppError } from 'shared/utils/index'
 import { TStore, PageKey, ERROR_PAGE_RELOAD_DELAY } from 'utils/index'
 import { getPageByKey } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 type TProps = {
   dispatch: Dispatch
-  error: Error
+  error: AppError
 }
 
 const ErrorPage = (props: TProps) => {
@@ -29,6 +29,7 @@ const ErrorPage = (props: TProps) => {
   }, [dispatch, error, errorConfig])
 
   if (!error || !errorConfig) return null
+
   return (
     <Message icon error>
       <Icon name={errorConfig.icon} loading={errorConfig.reload} />

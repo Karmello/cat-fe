@@ -69,7 +69,6 @@ const RootPage = ({
             })
             .catch(() => {
               removeLocalItem(X_AUTH_TOKEN)
-              window.location.assign(getPageByKey(PageKey.RootPage).path)
               setInitialLoad(false)
             })
         }
