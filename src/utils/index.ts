@@ -12,7 +12,6 @@ export { default as Lang } from './enums/Lang'
 export { default as ModalName } from './enums/ModalName'
 export { default as PageError } from './enums/PageError'
 export { default as PageKey } from './enums/PageKey'
-export { default as ReportReason } from './enums/ReportReason'
 
 export * from './types/app'
 export * from './types/form'
