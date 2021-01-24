@@ -428,9 +428,20 @@ exports[`QuestionList component should match snapshot 1`] = `
                         }
                       }
                     >
-                      <HeaderSubheader>
+                      <HeaderSubheader
+                        style={
+                          Object {
+                            "fontWeight": "bold",
+                          }
+                        }
+                      >
                         <div
                           className="sub header"
+                          style={
+                            Object {
+                              "fontWeight": "bold",
+                            }
+                          }
                         >
                           Created a year ago
                           , answered 300 times
@@ -641,7 +652,9 @@ exports[`QuestionList component should match snapshot 1`] = `
                         }
                       }
                     >
-                      <Content>
+                      <Content
+                        marginRight="5px"
+                      >
                         <span>
                           <span
                             style={

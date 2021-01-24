@@ -29,33 +29,48 @@ const View = ({ profileUser, authUser, src, countryLabel, onUserQuestionsClick }
             {profileUser ? (
               <div style={{ maxWidth: '350px', margin: '0 auto' }}>
                 <Segment>
-                  <Header>
-                    {profileUser.username}
-                    {authUser._id === profileUser._id && profileUser.active && (
-                      <span style={{ marginLeft: '5px' }}>
-                        <Icon name="check circle outline" color="green" />
-                      </span>
-                    )}
-                  </Header>
-                  <Header.Subheader>
-                    <a href={'mailto:' + profileUser.email}>{profileUser.email}</a>
-                  </Header.Subheader>
-                  <Header.Subheader>
-                    {dict.profilePage.badge.userSinceInfo(profileUser.timestamp)}
-                  </Header.Subheader>
-                  <img
-                    src={src}
-                    title={countryLabel}
-                    alt={countryLabel}
-                    width={COUNTRY_FLAG_SIZE}
-                    height={COUNTRY_FLAG_SIZE}
-                  />
+                  <div style={{ display: 'flex' }}>
+                    <div style={{ flex: 1 }}>
+                      <Header>
+                        <span style={{ textDecoration: 'underline' }}>{profileUser.username}</span>
+                        {authUser._id === profileUser._id && profileUser.active && (
+                          <span
+                            style={{ marginLeft: '5px' }}
+                            title={dict.profilePage.badge.activatedIconTitle}
+                          >
+                            <Icon name="check circle outline" color="green" />
+                          </span>
+                        )}
+                      </Header>
+                      <Header.Subheader>
+                        <a href={'mailto:' + profileUser.email}>{profileUser.email}</a>
+                      </Header.Subheader>
+                      <Header.Subheader>
+                        {dict.profilePage.badge.userSinceInfo(profileUser.timestamp)}
+                      </Header.Subheader>
+                    </div>
+                    <div>
+                      <img
+                        src={src}
+                        title={countryLabel}
+                        alt={countryLabel}
+                        width={COUNTRY_FLAG_SIZE}
+                        height={COUNTRY_FLAG_SIZE}
+                        style={{ position: 'relative', top: '-8px' }}
+                      />
+                    </div>
+                  </div>
+                  {profileUser._id !== authUser._id && (
+                    <>
+                      <Divider />
+                      <div style={{ textAlign: 'center' }}>
+                        <Button color="blue" onClick={onUserQuestionsClick}>
+                          {dict.profilePage.buttons.usersQuestionsLabel(profileUser.username)}
+                        </Button>
+                      </div>
+                    </>
+                  )}
                 </Segment>
-                {profileUser._id !== authUser._id && (
-                  <Button color="blue" floated="right" onClick={onUserQuestionsClick}>
-                    {dict.profilePage.buttons.usersQuestionsLabel(profileUser.username)}
-                  </Button>
-                )}
               </div>
             ) : (
               <Placeholder style={{ height: '152px' }}>

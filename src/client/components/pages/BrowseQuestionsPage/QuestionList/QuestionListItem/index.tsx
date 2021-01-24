@@ -51,7 +51,7 @@ export default (props: TProps) => {
             onClick={onItemClick}
           >
             <Header as="h5" style={{ margin: '0 0 5px 0' }} dividing>
-              <Header.Subheader>
+              <Header.Subheader style={{ fontWeight: 'bold' }}>
                 {dict.browseQuestionsPage.list.item.creationDateInfo(item.timestamp)}
                 {dict.browseQuestionsPage.list.item.answeredTimesInfo(item.answeredTimes)}
               </Header.Subheader>

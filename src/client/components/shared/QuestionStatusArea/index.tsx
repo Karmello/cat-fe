@@ -7,10 +7,10 @@ import dict from 'dictionary/index'
 
 const QuestionStatusArea = ({ remoteData, currentQuestionId, inputData }) => {
   //
-  const Content = () => (
+  const Content = ({ marginRight }) => (
     <span>
       {remoteData.user && remoteData.user._id === inputData.userId && (
-        <span style={{ marginRight: '5px' }} title={dict.browseQuestionsPage.fields.filter.created}>
+        <span style={{ marginRight }} title={dict.browseQuestionsPage.fields.filter.created}>
           <Icon
             {...APP_ICONS.created}
             fitted
@@ -21,10 +21,7 @@ const QuestionStatusArea = ({ remoteData, currentQuestionId, inputData }) => {
         </span>
       )}
       {didVote(inputData) && (
-        <span
-          style={{ marginRight: '5px' }}
-          title={dict.browseQuestionsPage.fields.filter.answered}
-        >
+        <span style={{ marginRight }} title={dict.browseQuestionsPage.fields.filter.answered}>
           <Icon
             {...APP_ICONS.answered}
             fitted
@@ -51,13 +48,13 @@ const QuestionStatusArea = ({ remoteData, currentQuestionId, inputData }) => {
   if (currentQuestionId) {
     return (
       <span style={{ marginLeft: '15px' }}>
-        <Content />
+        <Content marginRight="5px" />
       </span>
     )
   } else {
     return (
       <div style={{ marginBottom: '10px' }}>
-        <Content />
+        <Content marginRight="3px" />
       </div>
     )
   }
