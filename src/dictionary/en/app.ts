@@ -1,6 +1,9 @@
 import { APP_NAME } from 'utils/index'
 
 export default {
+  appLoader: {
+    content: 'Authenticating ...',
+  },
   appBar: {
     menu: {
       item1: APP_NAME,

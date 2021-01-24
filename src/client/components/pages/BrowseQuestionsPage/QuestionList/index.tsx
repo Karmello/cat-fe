@@ -1,11 +1,10 @@
 import React from 'react'
 import { Dispatch } from 'redux'
-import { useHistory } from 'react-router-dom'
 
 import { IQuestion } from 'shared/utils/index'
 import { TRemoteData, PageKey, ModalName } from 'utils/index'
 import { toggleModal } from 'client/store/actions/index'
-import { getPageByKey } from 'client/helpers/index'
+import { navigateTo } from 'client/helpers/index'
 
 import QuestionListItem from './QuestionListItem'
 
@@ -19,8 +18,6 @@ let counter = 0
 
 const QuestionList = ({ dispatch, remoteData, currentQuestionId }: TProps) => {
   //
-  const { push } = useHistory()
-
   counter += 1
 
   return (
@@ -28,9 +25,7 @@ const QuestionList = ({ dispatch, remoteData, currentQuestionId }: TProps) => {
       {remoteData.questions.data.map((item: IQuestion, i) => {
         //
         const onItemClick = () => dispatch(toggleModal(ModalName.QuestionModal, true, item._id))
-
-        const onAvatarClick = () =>
-          push(`${getPageByKey(PageKey.ProfilePage).path}?_id=${item.userId}`)
+        const onAvatarClick = () => navigateTo(PageKey.ProfilePage, { _id: item.userId })
 
         return (
           <div key={counter + '_' + i} style={{ marginTop: '10px' }}>

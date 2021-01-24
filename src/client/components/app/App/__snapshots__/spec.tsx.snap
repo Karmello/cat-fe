@@ -19,6 +19,7 @@ exports[`App component should mount 1`] = `
           "currentPageKey": "ROOT_PAGE",
           "error": null,
           "isLoading": true,
+          "isMakingRequest": false,
           "snackBar": Object {
             "msg": "",
             "type": null,
@@ -96,6 +97,7 @@ exports[`App component should mount 2`] = `
           "currentPageKey": "ROOT_PAGE",
           "error": null,
           "isLoading": true,
+          "isMakingRequest": false,
           "snackBar": Object {
             "msg": "",
             "type": null,
@@ -161,11 +163,14 @@ exports[`App component should mount 2`] = `
           >
             <Loader
               active={true}
+              content="Authenticating ..."
               indeterminate={true}
             >
               <div
-                className="ui active indeterminate loader"
-              />
+                className="ui active indeterminate text loader"
+              >
+                Authenticating ...
+              </div>
             </Loader>
           </AppLoader>
         </Connect(AppLoader)>

@@ -31,6 +31,23 @@ jest.mock('client/http/index', () => ({
   authenticateUserRequest: () => promiseMock(),
 }))
 
+jest.mock('client/render/index', () => ({
+  getHistory: () => ({
+    push,
+  }),
+}))
+
+jest.mock('client/store/index', () => ({
+  getStore: () => ({
+    dispatch,
+    getState: () => ({
+      app: {
+        isMakingRequest: false,
+      },
+    }),
+  }),
+}))
+
 describe('RootPage component', () => {
   //
   beforeEach(() => jest.clearAllMocks())

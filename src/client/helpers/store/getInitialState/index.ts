@@ -30,6 +30,7 @@ export default (state: TStore) => {
     },
     app: {
       isLoading: true,
+      isMakingRequest: false,
       currentPageKey: PageKey.RootPage,
       snackBar: {
         type: null,

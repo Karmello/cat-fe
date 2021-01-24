@@ -25,6 +25,26 @@ jest.mock('react-redux', () => ({
   useDispatch: () => dispatch,
 }))
 
+jest.mock('client/store/index', () => ({
+  getStore: () => ({
+    dispatch,
+    getState: () => ({
+      environment: {
+        AWS_BUCKET_URL: '/url',
+      },
+      app: {
+        isMakingRequest: false,
+      },
+    }),
+  }),
+}))
+
+jest.mock('client/render/index', () => ({
+  getHistory: () => ({
+    push,
+  }),
+}))
+
 describe('AppBar component', () => {
   //
   let wrapper

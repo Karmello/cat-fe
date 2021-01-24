@@ -365,7 +365,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                       defaultImg=""
                       onClick={[Function]}
                       size="M"
-                      src=""
+                      src="http://localhost:8000/123412341234123412341234/avatar.png"
                     >
                       <Placeholder
                         style={

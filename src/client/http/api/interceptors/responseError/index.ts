@@ -1,17 +1,24 @@
 import { AxiosError } from 'axios'
+import get from 'lodash/get'
 
 import { AppError } from 'shared/utils/index'
 import { PageKey, ModalName } from 'utils/index'
 import { getStore } from 'client/store/index'
-import { getHistory } from 'client/render/index'
-import { getPageByKey, getDelayReqPromise } from 'client/helpers/index'
-import { httpResponseError, toggleLoading, toggleModal, setError } from 'client/store/actions/index'
+import { getDelayReqPromise, navigateTo } from 'client/helpers/index'
+
+import {
+  httpResponseError,
+  toggleLoading,
+  toggleMakingRequest,
+  toggleModal,
+  setError,
+} from 'client/store/actions/index'
 
 export default async (err: AxiosError) => {
   //
-  const { push } = getHistory()
   const { dispatch } = getStore()
 
+  dispatch(toggleMakingRequest(false))
   await getDelayReqPromise(err.response)
 
   // turning off app loader
@@ -21,9 +28,9 @@ export default async (err: AxiosError) => {
   dispatch(toggleModal(ModalName.QuestionModal, false, null))
 
   // checking for app error
-  if (Object.values(AppError).includes(err.response.data)) {
+  if (Object.values(AppError).includes(get(err, 'response.data', null))) {
     dispatch(setError(err.response.data))
-    push(getPageByKey(PageKey.ErrorPage).path)
+    navigateTo(PageKey.ErrorPage)
   }
 
   dispatch(httpResponseError(err))

@@ -1,15 +1,13 @@
 import { ApiUrlPath, AppError } from 'shared/utils/index'
 import { PageKey, ModalName } from 'utils/index'
-import { getPageByKey } from 'client/helpers/index'
+import { navigateTo } from 'client/helpers/index'
 import { api } from 'client/http/index'
 import { toggleModal, resetQuestionsData, setError } from 'client/store/actions/index'
 import { getStore } from 'client/store/index'
-import { getHistory } from 'client/render/index'
 
 export default (_id: string): Promise<any> =>
   new Promise(async (resolve, reject) => {
     //
-    const { push } = getHistory()
     const { dispatch, getState } = getStore()
     const { environment, app } = getState()
 
@@ -33,7 +31,7 @@ export default (_id: string): Promise<any> =>
             case PageKey.QuestionPage:
               dispatch(resetQuestionsData())
               dispatch(setError(AppError.NoSuchQuestionError))
-              push(getPageByKey(PageKey.ErrorPage).path)
+              navigateTo(PageKey.ErrorPage)
               break
           }
 

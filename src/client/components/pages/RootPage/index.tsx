@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { useLocation, useHistory } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { Container } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
 
 import { IUser, X_AUTH_TOKEN } from 'shared/utils/index'
 import { PageKey, TStore, TPage, REQUEST_DELAY } from 'utils/index'
-import { getPageByPath, getPageByKey, removeLocalItem } from 'client/helpers/index'
+import { getPageByPath, getPageByKey, removeLocalItem, navigateTo } from 'client/helpers/index'
 import { switchPage, toggleLoading } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/index'
 import { AppFooter } from 'client/components/index'
@@ -35,11 +35,10 @@ const RootPage = ({
 }: TProps & TStateProps) => {
   //
   const { pathname } = useLocation()
-  const { push } = useHistory()
   const dispatch = useDispatch()
 
-  const navigateTo = (page: TPage) => {
-    if (page.path !== pathname) push(page.path)
+  const _navigateTo = (page: TPage) => {
+    if (page.path !== pathname) navigateTo(page.key)
     if (page.key !== currentPageKey) dispatch(switchPage(page.key))
   }
 
@@ -52,7 +51,7 @@ const RootPage = ({
     if (initialLoad) {
       if (!authToken) {
         setTimeout(() => {
-          navigateTo(targetPage.allowWithoutAuth ? targetPage : getPageByKey(PageKey.AuthPage))
+          _navigateTo(targetPage.allowWithoutAuth ? targetPage : getPageByKey(PageKey.AuthPage))
           dispatch(toggleLoading(false))
           setInitialLoad(false)
         }, REQUEST_DELAY)
@@ -61,7 +60,7 @@ const RootPage = ({
           authenticateUserRequest()
             .then(() => {
               if (shouldNavigateHome(targetPage)) targetPage = getPageByKey(PageKey.HomePage)
-              navigateTo(targetPage)
+              _navigateTo(targetPage)
               dispatch(toggleLoading(false))
               setInitialLoad(false)
             })
@@ -73,7 +72,7 @@ const RootPage = ({
       }
     } else {
       if (isEmpty(targetPage)) targetPage = getPageByKey(PageKey.HomePage)
-      if (targetPage.key !== currentPageKey) navigateTo(targetPage)
+      if (targetPage.key !== currentPageKey) _navigateTo(targetPage)
     }
   })
 

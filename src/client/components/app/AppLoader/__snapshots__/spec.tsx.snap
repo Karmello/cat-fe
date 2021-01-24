@@ -5,6 +5,7 @@ exports[`AppLoader component should match snapshot when isLoading false and curr
 exports[`AppLoader component should match snapshot when isLoading true and currentQuestionId not passed 1`] = `
 <Loader
   active={true}
+  content="Authenticating ..."
   indeterminate={true}
 />
 `;

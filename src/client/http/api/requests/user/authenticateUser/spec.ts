@@ -42,7 +42,7 @@ describe('authenticateUser request', () => {
     authenticateUser({ username: 'username', password: 'password' }).then(res => {
       expect(res.status).toEqual(200)
       expect(res.data).toEqual(dbUserMock)
-      expect(dispatch).toHaveBeenCalledTimes(4)
+      expect(dispatch).toHaveBeenCalledTimes(6)
       done()
     })
   })

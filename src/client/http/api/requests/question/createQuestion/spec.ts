@@ -44,7 +44,7 @@ describe('createQuestion request', () => {
     createQuestion(newQuestionMock).then(res => {
       expect(res.status).toEqual(200)
       expect(res.data).toEqual(dbQuestionMock)
-      expect(dispatch).toHaveBeenCalledTimes(4)
+      expect(dispatch).toHaveBeenCalledTimes(6)
       done()
     })
   })

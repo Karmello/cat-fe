@@ -15,6 +15,7 @@ enum ActionName {
   StoreUser = 'STORE_USER',
   SwitchPage = 'SWITCH_PAGE',
   ToggleLoading = 'TOGGLE_LOADING',
+  ToggleMakingRequest = 'TOGGLE_MAKING_REQUEST',
   ToggleModal = 'TOGGLE_MODAL',
   ToggleSnackBar = 'TOGGLE_SNACK_BAR',
 }

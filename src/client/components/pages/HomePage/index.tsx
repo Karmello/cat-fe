@@ -1,20 +1,18 @@
 import React, { useEffect } from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { useHistory } from 'react-router-dom'
 import { Header, Button, Icon, Step, Divider, Statistic, Message, Segment } from 'semantic-ui-react'
 
 import { PageKey, TStore } from 'utils/index'
-import { getPageByKey, formatNumber } from 'client/helpers/index'
+import { formatNumber, navigateTo } from 'client/helpers/index'
 import { readStats } from 'client/http/index'
 import { storeStatsData } from 'client/store/actions'
 import dict from 'dictionary/index'
 
 const HomePage = ({ user, stats }) => {
   //
-  const { push } = useHistory()
   const dispatch = useDispatch()
 
-  const goToAuthPage = () => push(getPageByKey(PageKey.AuthPage).path)
+  const goToAuthPage = () => navigateTo(PageKey.AuthPage)
 
   useEffect(() => {
     readStats().then(res => dispatch(storeStatsData(res.data)))
@@ -31,16 +29,6 @@ const HomePage = ({ user, stats }) => {
         </Header>
       </Segment>
       <Divider hidden />
-      {!user && (
-        <>
-          <div style={{ height: '26px' }}>
-            <Button floated="right" color="blue" onClick={goToAuthPage}>
-              {dict.homePage.buttons.myAccount}
-            </Button>
-          </div>
-          <Divider hidden />
-        </>
-      )}
       <Step.Group fluid widths="3">
         <Step>
           <Step.Content>
@@ -80,7 +68,7 @@ const HomePage = ({ user, stats }) => {
           </Step.Content>
         </Step>
       </Step.Group>
-      <Divider hidden section />
+      <Divider hidden />
       <Statistic.Group size="tiny" widths="5" color="yellow">
         <Statistic>
           <Statistic.Value>{formatNumber(stats.count.answers)}</Statistic.Value>
@@ -119,10 +107,21 @@ const HomePage = ({ user, stats }) => {
         icon="idea"
         header={
           <Header as="h4">
-            <div style={{ marginBottom: '15px' }}>{dict.homePage.info.title}</div>
+            <div style={{ marginTop: '15px', marginBottom: '15px' }}>
+              {dict.homePage.info.title}
+            </div>
           </Header>
         }
-        content={<p style={{ textAlign: 'justify' }}>{dict.homePage.info.description}</p>}
+        content={
+          <div style={{ textAlign: 'justify' }}>
+            {dict.homePage.info.description}
+            <div style={{ height: '26px', marginTop: '25px', marginBottom: '15px' }}>
+              <Button floated="right" color="blue" disabled={Boolean(user)} onClick={goToAuthPage}>
+                {dict.homePage.buttons.myAccount}
+              </Button>
+            </div>
+          </div>
+        }
       />
     </>
   )

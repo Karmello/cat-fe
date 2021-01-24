@@ -26,6 +26,29 @@ jest.mock('client/http/index', () => ({
   readStats: () => Promise.resolve({ data: 'data' }),
 }))
 
+jest.mock('client/store/index', () => ({
+  getStore: () => ({
+    dispatch,
+    getState: () => ({
+      environment: {
+        API_URL: '/test',
+      },
+      configuration: {
+        authToken: 'abcd',
+      },
+      app: {
+        currentPageKey: PageKey.HomePage,
+      },
+    }),
+  }),
+}))
+
+jest.mock('client/render/index', () => ({
+  getHistory: () => ({
+    push,
+  }),
+}))
+
 describe('HomePage component', () => {
   //
   let basicWrapper

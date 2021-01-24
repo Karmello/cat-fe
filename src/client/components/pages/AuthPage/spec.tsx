@@ -20,6 +20,22 @@ jest.mock('react-redux', () => ({
   useDispatch: () => jest.fn(),
 }))
 
+jest.mock('client/render/index', () => ({
+  getHistory: () => ({
+    push,
+  }),
+}))
+
+jest.mock('client/store/index', () => ({
+  getStore: () => ({
+    getState: () => ({
+      app: {
+        isMakingRequest: false,
+      },
+    }),
+  }),
+}))
+
 describe('AuthPage component', () => {
   //
   let wrapper

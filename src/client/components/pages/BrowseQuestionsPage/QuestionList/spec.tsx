@@ -17,6 +17,26 @@ jest.mock('react-router-dom', () => ({
   }),
 }))
 
+jest.mock('client/store/index', () => ({
+  getStore: () => ({
+    dispatch,
+    getState: () => ({
+      environment: {
+        AWS_BUCKET_URL: 'http://localhost:8000',
+      },
+      app: {
+        isMakingRequest: false,
+      },
+    }),
+  }),
+}))
+
+jest.mock('client/render/index', () => ({
+  getHistory: () => ({
+    push,
+  }),
+}))
+
 describe('QuestionList component', () => {
   //
   let basicWrapper

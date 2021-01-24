@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { useHistory, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import qs from 'qs'
 
 import { Filter, COUNTRIES, IUser } from 'shared/utils/index'
 import { TStore, TBrowseQuestionsFormValues, PageKey, FormName } from 'utils/index'
 import { readUser } from 'client/http/index'
 import { storeFormState } from 'client/store/actions/index'
-import { getPageByKey, getCountryFlagUrl } from 'client/helpers/index'
+import { getPageByKey, getCountryFlagUrl, navigateTo } from 'client/helpers/index'
 
 import View from './View'
 
@@ -19,7 +19,6 @@ type TProps = {
 const ProfilePage = (props: TProps) => {
   //
   const dispatch = useDispatch()
-  const { push } = useHistory()
   const { pathname, search } = useLocation()
 
   const [user, setUser] = useState<IUser>(null)
@@ -50,7 +49,7 @@ const ProfilePage = (props: TProps) => {
         filter: Filter.Created,
       })
     )
-    push(getPageByKey(PageKey.BrowseQuestionsPage).path)
+    navigateTo(PageKey.BrowseQuestionsPage)
     setTimeout(() => document.getElementById('hiddenSearchQuestionsButton').click())
   }
 

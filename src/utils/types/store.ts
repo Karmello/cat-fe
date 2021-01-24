@@ -8,6 +8,7 @@ export type TAction = {
 
 export type TApp = {
   isLoading: boolean
+  isMakingRequest: boolean
   currentPageKey: PageKey
   snackBar: {
     type?: AppSnackBarType

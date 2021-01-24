@@ -60,58 +60,6 @@ exports[`HomePage component should mount when no user provider 1`] = `
       className="ui hidden divider"
     />
   </Divider>
-  <div
-    style={
-      Object {
-        "height": "26px",
-      }
-    }
-  >
-    <Button
-      as="button"
-      color="blue"
-      floated="right"
-      onClick={[Function]}
-    >
-      <Ref
-        innerRef={
-          Object {
-            "current": <button
-              class="ui blue right floated button"
-            >
-              My account
-            </button>,
-          }
-        }
-      >
-        <RefFindNode
-          innerRef={
-            Object {
-              "current": <button
-                class="ui blue right floated button"
-              >
-                My account
-              </button>,
-            }
-          }
-        >
-          <button
-            className="ui blue right floated button"
-            onClick={[Function]}
-          >
-            My account
-          </button>
-        </RefFindNode>
-      </Ref>
-    </Button>
-  </div>
-  <Divider
-    hidden={true}
-  >
-    <div
-      className="ui hidden divider"
-    />
-  </Divider>
   <StepGroup
     fluid={true}
     widths="3"
@@ -303,10 +251,9 @@ exports[`HomePage component should mount when no user provider 1`] = `
   </StepGroup>
   <Divider
     hidden={true}
-    section={true}
   >
     <div
-      className="ui hidden section divider"
+      className="ui hidden divider"
     />
   </Divider>
   <StatisticGroup
@@ -429,7 +376,7 @@ exports[`HomePage component should mount when no user provider 1`] = `
   </Divider>
   <Message
     content={
-      <p
+      <div
         style={
           Object {
             "textAlign": "justify",
@@ -437,7 +384,26 @@ exports[`HomePage component should mount when no user provider 1`] = `
         }
       >
         There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute.
-      </p>
+        <div
+          style={
+            Object {
+              "height": "26px",
+              "marginBottom": "15px",
+              "marginTop": "25px",
+            }
+          }
+        >
+          <Button
+            as="button"
+            color="blue"
+            disabled={false}
+            floated="right"
+            onClick={[Function]}
+          >
+            My account
+          </Button>
+        </div>
+      </div>
     }
     header={
       <Header
@@ -447,6 +413,7 @@ exports[`HomePage component should mount when no user provider 1`] = `
           style={
             Object {
               "marginBottom": "15px",
+              "marginTop": "15px",
             }
           }
         >
@@ -484,6 +451,7 @@ exports[`HomePage component should mount when no user provider 1`] = `
                 style={
                   Object {
                     "marginBottom": "15px",
+                    "marginTop": "15px",
                   }
                 }
               >
@@ -491,7 +459,7 @@ exports[`HomePage component should mount when no user provider 1`] = `
               </div>
             </h4>
           </Header>
-          <p
+          <div
             style={
               Object {
                 "textAlign": "justify",
@@ -499,7 +467,55 @@ exports[`HomePage component should mount when no user provider 1`] = `
             }
           >
             There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute.
-          </p>
+            <div
+              style={
+                Object {
+                  "height": "26px",
+                  "marginBottom": "15px",
+                  "marginTop": "25px",
+                }
+              }
+            >
+              <Button
+                as="button"
+                color="blue"
+                disabled={false}
+                floated="right"
+                onClick={[Function]}
+              >
+                <Ref
+                  innerRef={
+                    Object {
+                      "current": <button
+                        class="ui blue right floated button"
+                      >
+                        My account
+                      </button>,
+                    }
+                  }
+                >
+                  <RefFindNode
+                    innerRef={
+                      Object {
+                        "current": <button
+                          class="ui blue right floated button"
+                        >
+                          My account
+                        </button>,
+                      }
+                    }
+                  >
+                    <button
+                      className="ui blue right floated button"
+                      onClick={[Function]}
+                    >
+                      My account
+                    </button>
+                  </RefFindNode>
+                </Ref>
+              </Button>
+            </div>
+          </div>
         </div>
       </MessageContent>
     </div>
@@ -770,10 +786,9 @@ exports[`HomePage component should mount when user provider 1`] = `
   </StepGroup>
   <Divider
     hidden={true}
-    section={true}
   >
     <div
-      className="ui hidden section divider"
+      className="ui hidden divider"
     />
   </Divider>
   <StatisticGroup
@@ -896,7 +911,7 @@ exports[`HomePage component should mount when user provider 1`] = `
   </Divider>
   <Message
     content={
-      <p
+      <div
         style={
           Object {
             "textAlign": "justify",
@@ -904,7 +919,26 @@ exports[`HomePage component should mount when user provider 1`] = `
         }
       >
         There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute.
-      </p>
+        <div
+          style={
+            Object {
+              "height": "26px",
+              "marginBottom": "15px",
+              "marginTop": "25px",
+            }
+          }
+        >
+          <Button
+            as="button"
+            color="blue"
+            disabled={true}
+            floated="right"
+            onClick={[Function]}
+          >
+            My account
+          </Button>
+        </div>
+      </div>
     }
     header={
       <Header
@@ -914,6 +948,7 @@ exports[`HomePage component should mount when user provider 1`] = `
           style={
             Object {
               "marginBottom": "15px",
+              "marginTop": "15px",
             }
           }
         >
@@ -951,6 +986,7 @@ exports[`HomePage component should mount when user provider 1`] = `
                 style={
                   Object {
                     "marginBottom": "15px",
+                    "marginTop": "15px",
                   }
                 }
               >
@@ -958,7 +994,7 @@ exports[`HomePage component should mount when user provider 1`] = `
               </div>
             </h4>
           </Header>
-          <p
+          <div
             style={
               Object {
                 "textAlign": "justify",
@@ -966,7 +1002,61 @@ exports[`HomePage component should mount when user provider 1`] = `
             }
           >
             There's an information war going on in the World nowadays. People are being bombarded with propaganda news. The mainstream media wants to control what you think. The independent underground media tries to straighten their lies out. People often don't know who to trust and what the reality is really like. This is where the Ask The World application shines. It was created for collecting opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us. Please contribute.
-          </p>
+            <div
+              style={
+                Object {
+                  "height": "26px",
+                  "marginBottom": "15px",
+                  "marginTop": "25px",
+                }
+              }
+            >
+              <Button
+                as="button"
+                color="blue"
+                disabled={true}
+                floated="right"
+                onClick={[Function]}
+              >
+                <Ref
+                  innerRef={
+                    Object {
+                      "current": <button
+                        class="ui blue disabled right floated button"
+                        disabled=""
+                        tabindex="-1"
+                      >
+                        My account
+                      </button>,
+                    }
+                  }
+                >
+                  <RefFindNode
+                    innerRef={
+                      Object {
+                        "current": <button
+                          class="ui blue disabled right floated button"
+                          disabled=""
+                          tabindex="-1"
+                        >
+                          My account
+                        </button>,
+                      }
+                    }
+                  >
+                    <button
+                      className="ui blue disabled right floated button"
+                      disabled={true}
+                      onClick={[Function]}
+                      tabIndex={-1}
+                    >
+                      My account
+                    </button>
+                  </RefFindNode>
+                </Ref>
+              </Button>
+            </div>
+          </div>
         </div>
       </MessageContent>
     </div>
