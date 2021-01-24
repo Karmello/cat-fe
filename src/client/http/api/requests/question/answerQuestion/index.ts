@@ -1,6 +1,5 @@
 import { IQuestion, ApiUrlPath, Filter } from 'shared/utils/index'
 import { PageKey, FormName, ModalName, TAnswerQuestionFormValues } from 'utils/index'
-import { getDelayReqPromise } from 'client/helpers/index'
 import { getStore } from 'client/store/index'
 import { toggleModal, storeUpdatedQuestion, storeNewQuestionData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
@@ -26,27 +25,26 @@ export default async (
     selectedIndexes.push(Number(formValues.answer))
   }
 
-  await Promise.all([
-    api.put(environment.API_PATH + ApiUrlPath.AnswerQuestion, selectedIndexes, {
+  await api
+    .put(environment.API_PATH + ApiUrlPath.AnswerQuestion, selectedIndexes, {
       params: {
         questionId: inputData._id,
       },
-    }),
-    getDelayReqPromise(),
-  ]).then(res => {
-    // storing updated data
-    if (app.currentPageKey === PageKey.CreateQuestionPage) {
-      dispatch(storeNewQuestionData(res[0].data))
-    } else {
-      dispatch(storeUpdatedQuestion(res[0].data))
-    }
+    })
+    .then(res => {
+      // storing updated data
+      if (app.currentPageKey === PageKey.CreateQuestionPage) {
+        dispatch(storeNewQuestionData(res.data))
+      } else {
+        dispatch(storeUpdatedQuestion(res.data))
+      }
 
-    // refreshing list
-    if (
-      app.currentPageKey === PageKey.BrowseQuestionsPage &&
-      form[FormName.BrowseQuestionsForm].filter === Filter.NotAnswered
-    ) {
-      document.getElementById('hiddenSearchQuestionsButton').click()
-    }
-  })
+      // refreshing list
+      if (
+        app.currentPageKey === PageKey.BrowseQuestionsPage &&
+        form[FormName.BrowseQuestionsForm].filter === Filter.NotAnswered
+      ) {
+        document.getElementById('hiddenSearchQuestionsButton').click()
+      }
+    })
 }

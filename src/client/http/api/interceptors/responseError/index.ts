@@ -1,35 +1,31 @@
 import { AxiosError } from 'axios'
 
 import { AppError } from 'shared/utils/index'
-import { REQUEST_DELAY, PageKey, ModalName } from 'utils/index'
+import { PageKey, ModalName } from 'utils/index'
 import { getStore } from 'client/store/index'
 import { getHistory } from 'client/render/index'
-import { getPageByKey } from 'client/helpers/index'
+import { getPageByKey, getDelayReqPromise } from 'client/helpers/index'
 import { httpResponseError, toggleLoading, toggleModal, setError } from 'client/store/actions/index'
 
-export default (err: AxiosError) => {
+export default async (err: AxiosError) => {
   //
   const { push } = getHistory()
   const { dispatch } = getStore()
 
-  return new Promise((resolve, reject) => {
-    //
-    setTimeout(() => {
-      // turning off app loader
-      dispatch(toggleLoading(false))
+  await getDelayReqPromise(err.response)
 
-      // making sure question modal is closed
-      dispatch(toggleModal(ModalName.QuestionModal, false, null))
+  // turning off app loader
+  dispatch(toggleLoading(false))
 
-      // checking for app error
-      if (Object.values(AppError).includes(err.response.data)) {
-        dispatch(setError(err.response.data))
-        push(getPageByKey(PageKey.ErrorPage).path)
-      }
+  // making sure question modal is closed
+  dispatch(toggleModal(ModalName.QuestionModal, false, null))
 
-      dispatch(httpResponseError(err))
-      reject(err)
-      //
-    }, REQUEST_DELAY)
-  })
+  // checking for app error
+  if (Object.values(AppError).includes(err.response.data)) {
+    dispatch(setError(err.response.data))
+    push(getPageByKey(PageKey.ErrorPage).path)
+  }
+
+  dispatch(httpResponseError(err))
+  return Promise.reject(err)
 }

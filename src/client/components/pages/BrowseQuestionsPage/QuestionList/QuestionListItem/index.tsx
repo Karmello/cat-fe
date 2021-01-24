@@ -34,7 +34,7 @@ export default (props: TProps) => {
 
   return (
     <Transition visible={visible} animation="glow" duration={QUESTION_LIST_ITEM_SHOW_DELAY}>
-      <Segment tertiary raised>
+      <Segment raised secondary>
         <div style={{ display: 'flex' }}>
           <div style={{ paddingRight: '25px' }}>
             <UserAvatar
@@ -47,7 +47,7 @@ export default (props: TProps) => {
           </div>
           <div
             id="itemClickableContent"
-            style={{ flex: 1, cursor: 'pointer' }}
+            style={{ flex: 1, cursor: 'pointer', backgroundColor: 'transparent' }}
             onClick={onItemClick}
           >
             <Header as="h5" style={{ margin: '0 0 5px 0' }} dividing>

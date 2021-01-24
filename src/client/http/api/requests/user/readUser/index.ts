@@ -2,7 +2,7 @@ import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath } from 'shared/utils/index'
 import { PageKey } from 'utils/index'
-import { getDelayReqPromise, getPageByKey } from 'client/helpers/index'
+import { getPageByKey } from 'client/helpers/index'
 import { getStore } from 'client/store/index'
 import { storeProfileUser } from 'client/store/actions/index'
 import { api } from 'client/http/index'
@@ -17,20 +17,19 @@ export default (_id: string): Promise<any> => {
   if (!_id) return push(getPageByKey(PageKey.HomePage).path)
 
   return new Promise(async (resolve, reject) => {
-    await Promise.all([
-      api.get(API_PATH + ApiUrlPath.ReadUser, {
+    await api
+      .get(API_PATH + ApiUrlPath.ReadUser, {
         params: {
           _id,
         },
-      }),
-      getDelayReqPromise(),
-    ]).then(
-      res => {
-        // storing data
-        dispatch(storeProfileUser((res[0] as AxiosResponse).data))
-        resolve(res[0])
-      },
-      err => reject(err)
-    )
+      })
+      .then(
+        res => {
+          // storing data
+          dispatch(storeProfileUser((res as AxiosResponse).data))
+          resolve(res)
+        },
+        err => reject(err)
+      )
   })
 }

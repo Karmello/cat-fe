@@ -5,7 +5,7 @@ import interceptor from './index'
 
 describe('response interceptor', () => {
   //
-  it('should return response', () => {
+  it('should return response', async done => {
     //
     const res = {
       data: {},
@@ -18,6 +18,8 @@ describe('response interceptor', () => {
     }
 
     createStore({ configuration: { serverSideRendered: false } })
-    expect(interceptor(res)).toEqual(res)
+    const result = await interceptor(res)
+    expect(result).toEqual(res)
+    done()
   })
 })

@@ -327,15 +327,15 @@ exports[`QuestionList component should match snapshot 1`] = `
           <Segment
             className="glow"
             raised={true}
+            secondary={true}
             style={
               Object {
                 "animationDuration": undefined,
               }
             }
-            tertiary={true}
           >
             <div
-              className="ui raised tertiary segment glow"
+              className="ui raised secondary segment glow"
               style={
                 Object {
                   "animationDuration": undefined,
@@ -405,6 +405,7 @@ exports[`QuestionList component should match snapshot 1`] = `
                   onClick={[Function]}
                   style={
                     Object {
+                      "backgroundColor": "transparent",
                       "cursor": "pointer",
                       "flex": 1,
                     }

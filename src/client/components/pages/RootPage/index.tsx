@@ -55,17 +55,15 @@ const RootPage = ({
           navigateTo(targetPage.allowWithoutAuth ? targetPage : getPageByKey(PageKey.AuthPage))
           dispatch(toggleLoading(false))
           setInitialLoad(false)
-        }, REQUEST_DELAY * 2)
+        }, REQUEST_DELAY)
       } else {
         if (!userData && targetPage.key !== PageKey.ErrorPage) {
           authenticateUserRequest()
             .then(() => {
               if (shouldNavigateHome(targetPage)) targetPage = getPageByKey(PageKey.HomePage)
-              setTimeout(() => {
-                navigateTo(targetPage)
-                dispatch(toggleLoading(false))
-                setInitialLoad(false)
-              }, REQUEST_DELAY * 2)
+              navigateTo(targetPage)
+              dispatch(toggleLoading(false))
+              setInitialLoad(false)
             })
             .catch(() => {
               removeLocalItem(X_AUTH_TOKEN)

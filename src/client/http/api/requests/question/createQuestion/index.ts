@@ -2,7 +2,6 @@ import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath } from 'shared/utils/index'
 import { TCreateQuestionFormValues, ModalName } from 'utils/index'
-import { getDelayReqPromise } from 'client/helpers/index'
 import { getStore } from 'client/store/index'
 import { storeNewQuestionData, toggleModal } from 'client/store/actions/index'
 import { api } from 'client/http/index'
@@ -18,15 +17,12 @@ export default (formValues: TCreateQuestionFormValues): Promise<any> => {
   }
 
   return new Promise(async (resolve, reject) => {
-    await Promise.all([
-      api.post(environment.API_PATH + ApiUrlPath.CreateQuestion, formValues),
-      getDelayReqPromise(),
-    ]).then(
+    await api.post(environment.API_PATH + ApiUrlPath.CreateQuestion, formValues).then(
       res => {
         // storing new data
-        dispatch(storeNewQuestionData((res[0] as AxiosResponse).data))
-        dispatch(toggleModal(ModalName.QuestionModal, true, res[0].data._id))
-        resolve(res[0])
+        dispatch(storeNewQuestionData((res as AxiosResponse).data))
+        dispatch(toggleModal(ModalName.QuestionModal, true, res.data._id))
+        resolve(res)
       },
       err => reject(err)
     )

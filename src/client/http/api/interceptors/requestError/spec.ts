@@ -21,8 +21,8 @@ describe('requestError interceptor', () => {
   //
   it('should run properly and call certain methods', done => {
     interceptor({} as AxiosError).catch(() => {
-      expect(dispatch).toHaveBeenCalledTimes(3)
-      expect(push).toHaveBeenCalledTimes(1)
+      expect(dispatch).toHaveBeenCalledTimes(0)
+      expect(push).toHaveBeenCalledTimes(0)
       done()
     })
   })

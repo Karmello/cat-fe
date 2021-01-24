@@ -5,7 +5,21 @@ exports[`RootPage component should mount 1`] = `
   authToken={null}
   currentPageKey="ROOT_PAGE"
   initialLoad={true}
-  setInitialLoad={[MockFunction]}
+  setInitialLoad={
+    [MockFunction] {
+      "calls": Array [
+        Array [
+          false,
+        ],
+      ],
+      "results": Array [
+        Object {
+          "type": "return",
+          "value": undefined,
+        },
+      ],
+    }
+  }
   userData={
     Object {
       "_id": "123412341234123412341234",
@@ -147,15 +161,8 @@ exports[`RootPage component should mount 7`] = `
         Array [
           false,
         ],
-        Array [
-          false,
-        ],
       ],
       "results": Array [
-        Object {
-          "type": "return",
-          "value": undefined,
-        },
         Object {
           "type": "return",
           "value": undefined,

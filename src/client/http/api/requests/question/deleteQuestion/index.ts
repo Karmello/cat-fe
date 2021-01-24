@@ -1,6 +1,6 @@
 import { ApiUrlPath, AppError } from 'shared/utils/index'
 import { PageKey, ModalName } from 'utils/index'
-import { getDelayReqPromise, getPageByKey } from 'client/helpers/index'
+import { getPageByKey } from 'client/helpers/index'
 import { api } from 'client/http/index'
 import { toggleModal, resetQuestionsData, setError } from 'client/store/actions/index'
 import { getStore } from 'client/store/index'
@@ -13,33 +13,32 @@ export default (_id: string): Promise<any> =>
     const { dispatch, getState } = getStore()
     const { environment, app } = getState()
 
-    await Promise.all([
-      api.delete(environment.API_PATH + ApiUrlPath.DeleteQuestion, {
+    await api
+      .delete(environment.API_PATH + ApiUrlPath.DeleteQuestion, {
         params: { _id },
-      }),
-      getDelayReqPromise(),
-    ]).then(
-      res => {
-        //
-        dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
+      })
+      .then(
+        res => {
+          //
+          dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
 
-        switch (app.currentPageKey) {
-          case PageKey.BrowseQuestionsPage:
-            dispatch(toggleModal(ModalName.QuestionModal, false, null))
-            const hiddenSearchQuestionsButton = document.getElementById(
-              'hiddenSearchQuestionsButton'
-            )
-            if (hiddenSearchQuestionsButton) hiddenSearchQuestionsButton.click()
-            break
-          case PageKey.QuestionPage:
-            dispatch(resetQuestionsData())
-            dispatch(setError(AppError.NoSuchQuestionError))
-            push(getPageByKey(PageKey.ErrorPage).path)
-            break
-        }
+          switch (app.currentPageKey) {
+            case PageKey.BrowseQuestionsPage:
+              dispatch(toggleModal(ModalName.QuestionModal, false, null))
+              const hiddenSearchQuestionsButton = document.getElementById(
+                'hiddenSearchQuestionsButton'
+              )
+              if (hiddenSearchQuestionsButton) hiddenSearchQuestionsButton.click()
+              break
+            case PageKey.QuestionPage:
+              dispatch(resetQuestionsData())
+              dispatch(setError(AppError.NoSuchQuestionError))
+              push(getPageByKey(PageKey.ErrorPage).path)
+              break
+          }
 
-        resolve(res[0])
-      },
-      err => reject(err)
-    )
+          resolve(res)
+        },
+        err => reject(err)
+      )
   })

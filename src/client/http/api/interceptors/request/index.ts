@@ -7,6 +7,8 @@ import { getLocalItem } from 'client/helpers/index'
 
 export default (config: AxiosRequestConfig) => {
   //
+  config.start = Date.now()
+
   const { dispatch, getState } = getStore()
   const { API_PATH } = getState().environment
 

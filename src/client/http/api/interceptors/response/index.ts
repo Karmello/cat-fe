@@ -1,11 +1,11 @@
 import { AxiosResponse } from 'axios'
 
 import { X_AUTH_TOKEN } from 'shared/utils/index'
-import { setLocalItem } from 'client/helpers/index'
+import { setLocalItem, getDelayReqPromise } from 'client/helpers/index'
 import { getStore } from 'client/store/index'
 import { httpResponse } from 'client/store/actions/index'
 
-export default (res: AxiosResponse) => {
+export default async (res: AxiosResponse) => {
   //
   const { dispatch } = getStore()
 
@@ -16,5 +16,6 @@ export default (res: AxiosResponse) => {
   if (token) setLocalItem(X_AUTH_TOKEN, token)
 
   dispatch(httpResponse(res))
+  await getDelayReqPromise(res)
   return res
 }
