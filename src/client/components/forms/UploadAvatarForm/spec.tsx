@@ -132,6 +132,7 @@ describe('UploadAvatarForm component', () => {
         onChoose={() => null}
         onBrowseClick={() => null}
         onUploadClick={() => null}
+        onClearClick={() => null}
       />
     )
     expect(wrapper).toMatchSnapshot()

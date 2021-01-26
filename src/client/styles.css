@@ -14,11 +14,6 @@ body {
   display: block !important;
 }
 
-.reactEasyCrop_CropArea {
-  color: white !important;
-  border: 1px dashed black !important;
-}
-
 .ui.menu {
   margin: 0 !important;
 }

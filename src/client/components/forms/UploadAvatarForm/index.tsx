@@ -32,6 +32,11 @@ const UploadAvatarForm = ({ userId }: TProps) => {
 
   const onBrowseClick = () => imageInputElem.click()
 
+  const onClearClick = () => {
+    setCropper(cropperDefaults)
+    imageInputElem.value = ''
+  }
+
   const onChoose = e => {
     if (!/(\.jpg|\.jpeg|\.png)$/i.exec(imageInputElem.value)) {
       dispatch(toggleSnackBar(AppSnackBarType.Warning, dict.msgs.warning))
@@ -88,6 +93,7 @@ const UploadAvatarForm = ({ userId }: TProps) => {
       onChoose={onChoose}
       onBrowseClick={onBrowseClick}
       onUploadClick={onUploadClick}
+      onClearClick={onClearClick}
     />
   )
 }

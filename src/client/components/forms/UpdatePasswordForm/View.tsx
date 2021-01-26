@@ -1,6 +1,6 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Form, Loader, Button } from 'semantic-ui-react'
+import { Form, Loader, Button, Divider } from 'semantic-ui-react'
 
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils/index'
 import { handleError } from 'client/helpers/index'
@@ -90,6 +90,7 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
               autoComplete="off"
               error={handleError(errors, 'newPassword')}
             />
+            <Divider hidden />
             <Button
               type="submit"
               floated="right"
