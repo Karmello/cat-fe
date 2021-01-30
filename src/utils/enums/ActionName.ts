@@ -8,7 +8,7 @@ enum ActionName {
   StoreAuthToken = 'STORE_AUTH_TOKEN',
   StoreFormState = 'STORE_FORM_STATE',
   StoreNewQuestionData = 'STORE_NEW_QUESTION_DATA',
-  StoreProfileUser = 'STORE_PROFILE_USER',
+  StoreProfileData = 'STORE_PROFILE_DATA',
   StoreQuestionsData = 'STORE_QUESTIONS_DATA',
   StoreStatsData = 'STORE_STATS_DATA',
   StoreUpdatedQuestion = 'STORE_UPDATED_QUESTION',

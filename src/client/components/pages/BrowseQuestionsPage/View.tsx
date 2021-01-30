@@ -52,7 +52,7 @@ export default ({
             }}
           >
             <Label size="large">
-              {remoteData.profileUser && remoteData.profileUser.username}
+              {remoteData.profileData && remoteData.profileData.user.username}
               <Icon name="delete" onClick={onRemoveUsername} />
             </Label>
           </span>

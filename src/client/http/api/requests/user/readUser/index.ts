@@ -4,7 +4,7 @@ import { ApiUrlPath } from 'shared/utils/index'
 import { PageKey } from 'utils/index'
 import { navigateTo } from 'client/helpers/index'
 import { getStore } from 'client/store/index'
-import { storeProfileUser } from 'client/store/actions/index'
+import { storeProfileData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
 export default (_id: string): Promise<any> => {
@@ -27,7 +27,7 @@ export default (_id: string): Promise<any> => {
       .then(
         res => {
           // storing data
-          dispatch(storeProfileUser((res as AxiosResponse).data))
+          dispatch(storeProfileData((res as AxiosResponse).data))
           resolve(res)
         },
         err => reject(err)

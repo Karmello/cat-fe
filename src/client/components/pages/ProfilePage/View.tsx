@@ -11,12 +11,22 @@ import {
   Statistic,
 } from 'semantic-ui-react'
 
-import { COUNTRY_FLAG_SIZE } from 'utils/index'
+import { IUser } from 'shared/utils/index'
+import { COUNTRY_FLAG_SIZE, TProfileData } from 'utils/index'
 import { UserAvatar } from 'client/components/index'
 import dict from 'dictionary/index'
 
-const View = ({ profileUser, authUser, src, countryLabel, onUserQuestionsClick }) => {
+type TProps = {
+  profileData: TProfileData
+  authUser: IUser
+  src: string
+  countryLabel: string
+  onUserQuestionsClick: () => void
+}
+
+const View = (props: TProps) => {
   //
+  const { profileData, authUser, src, countryLabel, onUserQuestionsClick } = props
   if (!authUser) return null
 
   return (
@@ -33,17 +43,19 @@ const View = ({ profileUser, authUser, src, countryLabel, onUserQuestionsClick }
       <Segment padded>
         <Grid columns={2} stackable centered>
           <Grid.Column width={6}>
-            <UserAvatar customUserId={profileUser && profileUser._id} size="L" />
+            <UserAvatar customUserId={profileData && profileData.user._id} size="L" />
           </Grid.Column>
           <Grid.Column width={10}>
-            {profileUser ? (
+            {profileData ? (
               <div style={{ maxWidth: '350px', margin: '0 auto' }}>
                 <Segment>
                   <div style={{ display: 'flex' }}>
                     <div style={{ flex: 1 }}>
                       <Header>
-                        <span style={{ textDecoration: 'underline' }}>{profileUser.username}</span>
-                        {authUser._id === profileUser._id && profileUser.active && (
+                        <span style={{ textDecoration: 'underline' }}>
+                          {profileData.user.username}
+                        </span>
+                        {authUser._id === profileData.user._id && profileData.user.active && (
                           <span
                             style={{ marginLeft: '5px' }}
                             title={dict.profilePage.badge.activatedIconTitle}
@@ -53,10 +65,10 @@ const View = ({ profileUser, authUser, src, countryLabel, onUserQuestionsClick }
                         )}
                       </Header>
                       <Header.Subheader>
-                        <a href={'mailto:' + profileUser.email}>{profileUser.email}</a>
+                        <a href={'mailto:' + profileData.user.email}>{profileData.user.email}</a>
                       </Header.Subheader>
                       <Header.Subheader>
-                        {dict.profilePage.badge.userSinceInfo(profileUser.timestamp)}
+                        {dict.profilePage.badge.userSinceInfo(profileData.user.timestamp)}
                       </Header.Subheader>
                     </div>
                     <div>
@@ -70,12 +82,19 @@ const View = ({ profileUser, authUser, src, countryLabel, onUserQuestionsClick }
                       />
                     </div>
                   </div>
-                  {profileUser._id !== authUser._id && (
+                  <Divider />
+                  <Statistic.Group size="tiny" widths="5" color="yellow">
+                    <Statistic>
+                      <Statistic.Value>{profileData.count.questions}</Statistic.Value>
+                      <Statistic.Label>{dict.profilePage.stats.questions}</Statistic.Label>
+                    </Statistic>
+                  </Statistic.Group>
+                  {profileData.user._id !== authUser._id && (
                     <>
                       <Divider />
                       <div style={{ textAlign: 'center' }}>
                         <Button color="blue" onClick={onUserQuestionsClick}>
-                          {dict.profilePage.buttons.usersQuestionsLabel(profileUser.username)}
+                          {dict.profilePage.buttons.usersQuestionsLabel(profileData.user.username)}
                         </Button>
                       </div>
                     </>
@@ -89,14 +108,6 @@ const View = ({ profileUser, authUser, src, countryLabel, onUserQuestionsClick }
             )}
           </Grid.Column>
         </Grid>
-        {profileUser && (
-          <Statistic.Group size="tiny" widths="5" color="yellow">
-            <Statistic>
-              <Statistic.Value>100</Statistic.Value>
-              <Statistic.Label>{dict.profilePage.stats.questions}</Statistic.Label>
-            </Statistic>
-          </Statistic.Group>
-        )}
       </Segment>
     </>
   )

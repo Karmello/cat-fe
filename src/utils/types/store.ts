@@ -17,9 +17,16 @@ export type TApp = {
   error: AppError
 }
 
+export type TProfileData = {
+  count: {
+    questions: number
+  }
+  user: IUser
+}
+
 export type TRemoteData = {
   user?: IUser
-  profileUser?: IUser
+  profileData?: TProfileData
   newQuestion?: IQuestion
   questions: {
     count: number

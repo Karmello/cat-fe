@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 import qs from 'qs'
 
 import { Filter, COUNTRIES, IUser } from 'shared/utils/index'
-import { TStore, TBrowseQuestionsFormValues, PageKey, FormName } from 'utils/index'
+import { TStore, TProfileData, TBrowseQuestionsFormValues, PageKey, FormName } from 'utils/index'
 import { readUser } from 'client/http/index'
 import { storeFormState } from 'client/store/actions/index'
 import { getPageByKey, getCountryFlagUrl, navigateTo } from 'client/helpers/index'
@@ -21,7 +21,7 @@ const ProfilePage = (props: TProps) => {
   const dispatch = useDispatch()
   const { pathname, search } = useLocation()
 
-  const [data, setData] = useState<IUser>(null)
+  const [profileData, setProfileData] = useState<TProfileData>(null)
 
   const { authUser, browseQuestionsForm } = props
 
@@ -32,8 +32,8 @@ const ProfilePage = (props: TProps) => {
     if (pathname === pagePath) {
       const { _id } = qs.parse(search.substring(1))
       readUser(_id as string).then(
-        res => setData(res.data),
-        () => setData(null)
+        res => setProfileData(res.data),
+        () => setProfileData(null)
       )
     }
   }, [dispatch, pathname, search])
@@ -43,8 +43,8 @@ const ProfilePage = (props: TProps) => {
       storeFormState(FormName.BrowseQuestionsForm, {
         ...browseQuestionsForm,
         userFilter: {
-          _id: data.user._id,
-          username: data.user.username,
+          _id: profileData.user._id,
+          username: profileData.user.username,
         },
         filter: Filter.Created,
       })
@@ -56,9 +56,11 @@ const ProfilePage = (props: TProps) => {
   return (
     <View
       authUser={authUser}
-      profileUser={data && data.user}
-      src={data && getCountryFlagUrl(data.user)}
-      countryLabel={data && COUNTRIES.find(item => item.value === data.user.country).label}
+      profileData={profileData}
+      src={profileData && getCountryFlagUrl(profileData.user)}
+      countryLabel={
+        profileData && COUNTRIES.find(item => item.value === profileData.user.country).label
+      }
       onUserQuestionsClick={onUserQuestionsClick}
     />
   )

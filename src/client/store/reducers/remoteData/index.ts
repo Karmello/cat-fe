@@ -2,7 +2,7 @@ import { TAction, ActionName, TRemoteData } from 'utils/index'
 
 const {
   StoreUser,
-  StoreProfileUser,
+  StoreProfileData,
   StoreNewQuestionData,
   StoreQuestionsData,
   StoreStatsData,
@@ -40,10 +40,10 @@ export default (state: TRemoteData = initialState, action: TAction) => {
         user: payload,
       }
     //
-    case StoreProfileUser:
+    case StoreProfileData:
       return {
         ...state,
-        profileUser: payload,
+        profileData: payload,
       }
     //
     case StoreNewQuestionData:
