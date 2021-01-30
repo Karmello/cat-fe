@@ -56,7 +56,7 @@ exports[`App component should mount 1`] = `
       remoteData={
         Object {
           "newQuestion": null,
-          "profileUser": null,
+          "profileData": null,
           "questions": Object {
             "count": 0,
             "data": Array [],
@@ -134,7 +134,7 @@ exports[`App component should mount 2`] = `
       remoteData={
         Object {
           "newQuestion": null,
-          "profileUser": null,
+          "profileData": null,
           "questions": Object {
             "count": 0,
             "data": Array [],

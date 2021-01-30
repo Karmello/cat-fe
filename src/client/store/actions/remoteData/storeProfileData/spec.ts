@@ -1,12 +1,12 @@
 import { ActionName } from 'utils/index'
 import { dbUserMock } from 'mocks/index'
-import storeProfileUser from './index'
+import storeProfileData from './index'
 
-describe('storeProfileUser action', () => {
+describe('storeProfileData action', () => {
   //
   it('should return proper object', () => {
-    expect(storeProfileUser(dbUserMock)).toEqual({
-      type: ActionName.StoreProfileUser,
+    expect(storeProfileData(dbUserMock)).toEqual({
+      type: ActionName.StoreProfileData,
       payload: dbUserMock,
     })
   })

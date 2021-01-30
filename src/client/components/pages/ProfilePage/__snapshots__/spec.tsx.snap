@@ -41,7 +41,7 @@ exports[`ProfilePage component should match snapshot 1`] = `
     }
     countryLabel={null}
     onUserQuestionsClick={[Function]}
-    profileUser={null}
+    profileData={null}
     src={null}
   >
     <Segment
@@ -230,7 +230,7 @@ exports[`ProfilePage component should match snapshot 2`] = `
     }
     countryLabel={null}
     onUserQuestionsClick={[Function]}
-    profileUser={null}
+    profileData={null}
     src={null}
   >
     <Segment

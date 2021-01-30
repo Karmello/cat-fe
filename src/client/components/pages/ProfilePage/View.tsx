@@ -1,15 +1,5 @@
 import React from 'react'
-
-import {
-  Header,
-  Segment,
-  Icon,
-  Grid,
-  Placeholder,
-  Button,
-  Divider,
-  Statistic,
-} from 'semantic-ui-react'
+import { Header, Segment, Icon, Grid, Placeholder, Button, Divider } from 'semantic-ui-react'
 
 import { IUser } from 'shared/utils/index'
 import { COUNTRY_FLAG_SIZE, TProfileData } from 'utils/index'
@@ -82,20 +72,21 @@ const View = (props: TProps) => {
                       />
                     </div>
                   </div>
-                  <Divider />
-                  <Statistic.Group size="tiny" widths="5" color="yellow">
-                    <Statistic>
-                      <Statistic.Value>{profileData.count.questions}</Statistic.Value>
-                      <Statistic.Label>{dict.profilePage.stats.questions}</Statistic.Label>
-                    </Statistic>
-                  </Statistic.Group>
                   {profileData.user._id !== authUser._id && (
                     <>
                       <Divider />
                       <div style={{ textAlign: 'center' }}>
-                        <Button color="blue" onClick={onUserQuestionsClick}>
-                          {dict.profilePage.buttons.usersQuestionsLabel(profileData.user.username)}
-                        </Button>
+                        <Button
+                          color="blue"
+                          label={{
+                            basic: true,
+                            color: 'blue',
+                            pointing: 'left',
+                            content: profileData.count.questions,
+                          }}
+                          content={dict.profilePage.buttons.goToQuestions}
+                          onClick={onUserQuestionsClick}
+                        />
                       </div>
                     </>
                   )}
