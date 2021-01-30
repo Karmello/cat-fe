@@ -64,16 +64,16 @@ const SettingsPage = ({ remoteData }) => {
         <Grid.Column width="12">
           <Segment>
             {activeTabNo === 1 && (
-              <Grid stackable centered>
+              <Grid stackable centered padded>
                 <Grid.Row verticalAlign="top">
-                  <Grid.Column width="9">
+                  <Grid.Column width="12">
                     <SaveUserForm dispatch={dispatch} initialValues={remoteData.user} />
                   </Grid.Column>
                 </Grid.Row>
               </Grid>
             )}
             {activeTabNo === 2 && (
-              <Grid stackable centered>
+              <Grid stackable centered padded>
                 <Grid.Row verticalAlign="top">
                   <Grid.Column width="16">
                     <UploadAvatarForm userId={remoteData.user._id} />
@@ -82,9 +82,9 @@ const SettingsPage = ({ remoteData }) => {
               </Grid>
             )}
             {activeTabNo === 3 && (
-              <Grid stackable centered>
+              <Grid stackable centered padded>
                 <Grid.Row verticalAlign="top">
-                  <Grid.Column width="9">
+                  <Grid.Column width="12">
                     <UpdatePasswordForm dispatch={dispatch} />
                   </Grid.Column>
                 </Grid.Row>

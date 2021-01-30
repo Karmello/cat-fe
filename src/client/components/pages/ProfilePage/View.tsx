@@ -1,5 +1,15 @@
 import React from 'react'
-import { Header, Segment, Icon, Grid, Placeholder, Button, Divider } from 'semantic-ui-react'
+
+import {
+  Header,
+  Segment,
+  Icon,
+  Grid,
+  Placeholder,
+  Button,
+  Divider,
+  Statistic,
+} from 'semantic-ui-react'
 
 import { COUNTRY_FLAG_SIZE } from 'utils/index'
 import { UserAvatar } from 'client/components/index'
@@ -79,6 +89,14 @@ const View = ({ profileUser, authUser, src, countryLabel, onUserQuestionsClick }
             )}
           </Grid.Column>
         </Grid>
+        {profileUser && (
+          <Statistic.Group size="tiny" widths="5" color="yellow">
+            <Statistic>
+              <Statistic.Value>100</Statistic.Value>
+              <Statistic.Label>{dict.profilePage.stats.questions}</Statistic.Label>
+            </Statistic>
+          </Statistic.Group>
+        )}
       </Segment>
     </>
   )

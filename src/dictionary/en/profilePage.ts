@@ -9,4 +9,7 @@ export default {
   buttons: {
     usersQuestionsLabel: (username: string) => `${username}'s questions`,
   },
+  stats: {
+    questions: 'Questions',
+  },
 }

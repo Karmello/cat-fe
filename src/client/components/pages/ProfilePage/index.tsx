@@ -21,7 +21,7 @@ const ProfilePage = (props: TProps) => {
   const dispatch = useDispatch()
   const { pathname, search } = useLocation()
 
-  const [user, setUser] = useState<IUser>(null)
+  const [data, setData] = useState<IUser>(null)
 
   const { authUser, browseQuestionsForm } = props
 
@@ -32,8 +32,8 @@ const ProfilePage = (props: TProps) => {
     if (pathname === pagePath) {
       const { _id } = qs.parse(search.substring(1))
       readUser(_id as string).then(
-        res => setUser(res.data),
-        () => setUser(null)
+        res => setData(res.data),
+        () => setData(null)
       )
     }
   }, [dispatch, pathname, search])
@@ -43,8 +43,8 @@ const ProfilePage = (props: TProps) => {
       storeFormState(FormName.BrowseQuestionsForm, {
         ...browseQuestionsForm,
         userFilter: {
-          _id: user._id,
-          username: user.username,
+          _id: data.user._id,
+          username: data.user.username,
         },
         filter: Filter.Created,
       })
@@ -56,9 +56,9 @@ const ProfilePage = (props: TProps) => {
   return (
     <View
       authUser={authUser}
-      profileUser={user}
-      src={user && getCountryFlagUrl(user)}
-      countryLabel={user && COUNTRIES.find(item => item.value === user.country).label}
+      profileUser={data && data.user}
+      src={data && getCountryFlagUrl(data.user)}
+      countryLabel={data && COUNTRIES.find(item => item.value === data.user.country).label}
       onUserQuestionsClick={onUserQuestionsClick}
     />
   )
