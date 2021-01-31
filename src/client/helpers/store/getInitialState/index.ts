@@ -1,4 +1,5 @@
-import { TStore, PageKey } from 'utils/index'
+import { Filter, SortBy } from 'shared/utils/index'
+import { TStore, PageKey, FormName, ModalName } from 'utils/index'
 
 export default (state: TStore) => {
   //
@@ -28,19 +29,42 @@ export default (state: TStore) => {
       ...state.configuration,
     },
     app: {
-      currentPageKey: PageKey.RootPage,
       isLoading: true,
-      currentQuestionId: null,
-      showNoAccessModal: false,
+      isMakingRequest: false,
+      currentPageKey: PageKey.RootPage,
       snackBar: {
         type: null,
         msg: '',
       },
+      error: null,
     },
-    form: {},
+    modal: {
+      [ModalName.QuestionModal]: {
+        open: false,
+        questionId: null,
+      },
+      [ModalName.DeleteQuestionModal]: {
+        open: false,
+      },
+      [ModalName.ReportQuestionModal]: {
+        open: false,
+      },
+      [ModalName.NoAccessModal]: {
+        open: false,
+      },
+    },
+    form: {
+      [FormName.BrowseQuestionsForm]: {
+        userFilter: null,
+        filter: Filter.All,
+        sortBy: SortBy.DateCreated,
+        keywords: '',
+        keywordsMode: Filter.All,
+      },
+    },
     remoteData: {
       user: null,
-      profileUser: null,
+      profileData: null,
       newQuestion: null,
       questions: {
         data: [],

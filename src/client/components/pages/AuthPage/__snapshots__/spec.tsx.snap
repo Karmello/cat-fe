@@ -19,11 +19,10 @@ exports[`AuthPage component should match snapshot 1`] = `
             className="top aligned row"
           >
             <GridColumn
-              floated="left"
-              width="7"
+              width="8"
             >
               <div
-                className="left floated seven wide column"
+                className="eight wide column"
               >
                 <Segment
                   tertiary={true}
@@ -32,9 +31,9 @@ exports[`AuthPage component should match snapshot 1`] = `
                     className="ui tertiary segment"
                   >
                     <Header
-                      as="h3"
+                      as="h4"
                     >
-                      <h3
+                      <h4
                         className="ui header"
                       >
                         <div
@@ -58,7 +57,7 @@ exports[`AuthPage component should match snapshot 1`] = `
                           </Icon>
                           Register
                         </div>
-                      </h3>
+                      </h4>
                     </Header>
                   </div>
                 </Segment>
@@ -24021,6 +24020,7 @@ exports[`AuthPage component should match snapshot 1`] = `
                             </FormField>
                           </FormDropdown>
                           <FormField
+                            disabled={false}
                             label="Sex"
                             style={
                               Object {
@@ -24355,11 +24355,10 @@ exports[`AuthPage component should match snapshot 1`] = `
               </div>
             </GridColumn>
             <GridColumn
-              floated="right"
-              width="7"
+              width="8"
             >
               <div
-                className="right floated seven wide column"
+                className="eight wide column"
               >
                 <Segment
                   tertiary={true}
@@ -24368,9 +24367,9 @@ exports[`AuthPage component should match snapshot 1`] = `
                     className="ui tertiary segment"
                   >
                     <Header
-                      as="h3"
+                      as="h4"
                     >
-                      <h3
+                      <h4
                         className="ui header"
                       >
                         <div
@@ -24394,7 +24393,7 @@ exports[`AuthPage component should match snapshot 1`] = `
                           </Icon>
                           Login
                         </div>
-                      </h3>
+                      </h4>
                     </Header>
                   </div>
                 </Segment>

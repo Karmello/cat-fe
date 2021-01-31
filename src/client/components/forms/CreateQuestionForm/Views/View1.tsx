@@ -25,10 +25,71 @@ export default ({
   //
   const { multipleChoice, maxSelectable } = values.options
 
+  const optionCellStyle = {
+    display: 'flex',
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '40px',
+  }
+
   return (
-    <>
-      <Grid columns={2} stackable reversed="mobile vertically">
-        <Grid.Column>
+    <Form>
+      <Grid columns={2} stackable>
+        <Grid.Column width={6}>
+          <Message info content={dict.createQuestionPage.info} />
+          <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
+            <div style={optionCellStyle}>
+              <Form.Field
+                control={Checkbox}
+                name="options.multipleChoice"
+                label={dict.createQuestionPage.fields.multipleChoiceMode}
+                checked={multipleChoice}
+                onChange={onMultipleChoiceModeChange}
+                toggle
+                style={{ whiteSpace: 'nowrap' }}
+              />
+            </div>
+            <div style={optionCellStyle}>
+              <Form.Dropdown
+                name="options.maxSelectable"
+                label={dict.createQuestionPage.fields.maxSelectableAnswers}
+                text={String(maxSelectable)}
+                value={maxSelectable}
+                options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
+                  value: i + MIN_NUM_OF_ANSWERS,
+                  label: i + MIN_NUM_OF_ANSWERS,
+                }))}
+                onChange={onMaxSelectableChange}
+                disabled={
+                  /* istanbul ignore next */
+                  !multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS
+                }
+                inline
+              />
+            </div>
+          </div>
+          <Divider hidden />
+          <Button.Group fluid>
+            <Button
+              content={dict.createQuestionPage.buttons.remove}
+              disabled={currentNumOfAnswers <= MIN_NUM_OF_ANSWERS}
+              onClick={onRemoveAnswerBtnClick}
+            />
+            <Button
+              content={
+                <>
+                  {dict.createQuestionPage.buttons.add}
+                  {currentNumOfAnswers < MAX_NUM_OF_ANSWERS &&
+                    ' (' + (MAX_NUM_OF_ANSWERS - currentNumOfAnswers) + ')'}
+                </>
+              }
+              disabled={currentNumOfAnswers >= MAX_NUM_OF_ANSWERS}
+              onClick={onAddAnswerBtnClick}
+            />
+          </Button.Group>
+        </Grid.Column>
+        <Grid.Column width={10}>
           <Segment>
             <Form.TextArea
               name="text"
@@ -56,57 +117,6 @@ export default ({
             })}
           </Segment>
         </Grid.Column>
-        <Grid.Column>
-          <Grid centered columns={2}>
-            <Grid.Column>
-              <Form.Field
-                control={Checkbox}
-                name="options.multipleChoice"
-                label={dict.createQuestionPage.fields.multipleChoiceMode}
-                checked={multipleChoice}
-                onChange={onMultipleChoiceModeChange}
-                toggle
-              />
-            </Grid.Column>
-            <Grid.Column>
-              <Form.Dropdown
-                name="options.maxSelectable"
-                label={dict.createQuestionPage.fields.maxSelectableAnswers}
-                text={String(maxSelectable)}
-                value={maxSelectable}
-                options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
-                  value: i + MIN_NUM_OF_ANSWERS,
-                  label: i + MIN_NUM_OF_ANSWERS,
-                }))}
-                onChange={onMaxSelectableChange}
-                disabled={
-                  /* istanbul ignore next */
-                  !multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS
-                }
-              />
-            </Grid.Column>
-          </Grid>
-          <Divider hidden />
-          <Message info content={dict.createQuestionPage.info} />
-          <Button.Group fluid>
-            <Button
-              content={
-                <>
-                  {dict.createQuestionPage.buttons.add}
-                  {currentNumOfAnswers < MAX_NUM_OF_ANSWERS &&
-                    ' (' + (MAX_NUM_OF_ANSWERS - currentNumOfAnswers) + ')'}
-                </>
-              }
-              disabled={currentNumOfAnswers >= MAX_NUM_OF_ANSWERS}
-              onClick={onAddAnswerBtnClick}
-            />
-            <Button
-              content={dict.createQuestionPage.buttons.remove}
-              disabled={currentNumOfAnswers <= MIN_NUM_OF_ANSWERS}
-              onClick={onRemoveAnswerBtnClick}
-            />
-          </Button.Group>
-        </Grid.Column>
       </Grid>
       <Divider hidden />
       <Button
@@ -119,6 +129,6 @@ export default ({
         }
         onClick={onPreview}
       />
-    </>
+    </Form>
   )
 }

@@ -16,7 +16,7 @@ export default {
       dateCreated: 'Date created',
       mostPopular: 'Most popular',
     },
-    keywords: 'Keywords',
+    keywords: 'Filter by phrase(s)',
     mustInclude: {
       label: 'Must include',
       options: {
@@ -34,7 +34,7 @@ export default {
         [Filter.NotAnswered]: 'you not yet answered',
         [Filter.Watched]: 'you watching',
       }
-      return (count > 1 ? 'items ' : 'item ') + filterMap[filter]
+      return (count === 1 ? 'item ' : 'items ') + filterMap[filter]
     },
     pagination: {
       placeholder: 'Select ...',
@@ -42,11 +42,12 @@ export default {
     },
     item: {
       creationDateInfo: (timestamp: number) => `Created ${humanizeDateTime(timestamp)}`,
-      answeredTimesInfo: (votes: number) => `Answered ${votes} time${votes !== 1 ? 's' : ''}`,
+      answeredTimesInfo: (votes: number) => `, answered ${votes} time${votes !== 1 ? 's' : ''}`,
     },
   },
   buttons: {
     search: 'Search',
+    clear: 'Clear',
   },
   loader: 'Searching ...',
 }

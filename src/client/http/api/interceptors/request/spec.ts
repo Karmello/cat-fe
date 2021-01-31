@@ -16,19 +16,15 @@ describe('request interceptor', () => {
       configuration: { serverSideRendered: true },
       environment: { API_URL: url } as T_Env,
     })
-    expect(
-      interceptor({
-        url,
-        headers: {
-          [X_AUTH_TOKEN]: token,
-        },
-      })
-    ).toEqual({
+    const result = interceptor({
       url,
       headers: {
         [X_AUTH_TOKEN]: token,
       },
     })
+    expect(result.headers).toEqual({ [X_AUTH_TOKEN]: token })
+    expect(typeof result.start).toEqual('number')
+    expect(result.url).toEqual(url)
   })
 
   it('should return proper config', () => {
@@ -37,9 +33,9 @@ describe('request interceptor', () => {
       configuration: { serverSideRendered: true },
       environment: { API_URL: url } as T_Env,
     })
-    expect(interceptor({ url, headers: {} })).toEqual({
-      url,
-      headers: {},
-    })
+    const result = interceptor({ url, headers: {} })
+    expect(result.headers).toEqual({})
+    expect(typeof result.start).toEqual('number')
+    expect(result.url).toEqual(url)
   })
 })

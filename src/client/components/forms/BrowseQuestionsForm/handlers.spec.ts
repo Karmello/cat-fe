@@ -35,8 +35,6 @@ describe('BrowseQuestionsForm handler', () => {
     onFilterChangeHandler(setFieldValue, setActivePage, Filter.Created)
     expect(setFieldValue).toHaveBeenCalledWith('filter', Filter.Created)
     expect(setActivePage).toHaveBeenCalledWith(1)
-    expect(getElementById).toHaveBeenCalledWith('hiddenSearchQuestionsButton')
-    expect(click).toHaveBeenCalledTimes(1)
   })
 
   it('getOnSortByChangeHandler', () => {

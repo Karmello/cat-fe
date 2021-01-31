@@ -31,6 +31,23 @@ jest.mock('client/http/index', () => ({
   authenticateUserRequest: () => promiseMock(),
 }))
 
+jest.mock('client/render/index', () => ({
+  getHistory: () => ({
+    push,
+  }),
+}))
+
+jest.mock('client/store/index', () => ({
+  getStore: () => ({
+    dispatch,
+    getState: () => ({
+      app: {
+        isMakingRequest: false,
+      },
+    }),
+  }),
+}))
+
 describe('RootPage component', () => {
   //
   beforeEach(() => jest.clearAllMocks())
@@ -93,9 +110,9 @@ describe('RootPage component', () => {
     )
     setTimeout(() => {
       expect(wrapper).toMatchSnapshot()
-      expect(dispatch).toHaveBeenCalledTimes(0)
-      expect(push).toHaveBeenCalledTimes(0)
-      expect(push).not.toHaveBeenCalledWith(pageConfig[PageKey.AuthPage].path)
+      expect(dispatch).toHaveBeenCalledTimes(2)
+      expect(push).toHaveBeenCalledTimes(1)
+      expect(push).toHaveBeenCalledWith(pageConfig[PageKey.AuthPage].path)
       done()
     }, REQUEST_DELAY)
   })
@@ -185,7 +202,7 @@ describe('RootPage component', () => {
       expect(wrapper).toMatchSnapshot()
       expect(wrapper.text()).toEqual('')
       expect(dispatch).toHaveBeenCalledTimes(2)
-      expect(push).toHaveBeenCalledTimes(1)
+      expect(push).toHaveBeenCalledTimes(0)
       done()
     }, REQUEST_DELAY)
   })
@@ -205,7 +222,7 @@ describe('RootPage component', () => {
     setTimeout(() => {
       expect(wrapper).toMatchSnapshot()
       expect(wrapper.text()).toEqual('')
-      expect(dispatch).toHaveBeenCalledTimes(2)
+      expect(dispatch).toHaveBeenCalledTimes(0)
       expect(push).toHaveBeenCalledTimes(0)
       done()
     }, REQUEST_DELAY)

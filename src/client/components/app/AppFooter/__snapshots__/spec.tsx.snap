@@ -39,6 +39,7 @@ exports[`AppFooter component should shallow render 1`] = `
         </div>
       </GridColumn>
       <GridColumn
+        textAlign="center"
         width={4}
       >
         <div
@@ -47,7 +48,16 @@ exports[`AppFooter component should shallow render 1`] = `
               "height": "300px",
             }
           }
-        />
+        >
+          <Header
+            dividing={true}
+            inverted={true}
+          >
+            <HeaderSubheader
+              content="Donation"
+            />
+          </Header>
+        </div>
       </GridColumn>
       <GridColumn
         width={4}

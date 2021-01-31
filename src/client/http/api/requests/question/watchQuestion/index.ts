@@ -1,26 +1,39 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath } from 'shared/utils/index'
-import { storeUpdatedQuestion } from 'client/store/actions/index'
-import { getDelayReqPromise } from 'client/helpers/index'
+import { ApiUrlPath, Filter } from 'shared/utils/index'
+import { PageKey, FormName, ModalName } from 'utils/index'
+import { storeUpdatedQuestion, toggleModal } from 'client/store/actions/index'
 import { getStore } from 'client/store/index'
 import { api } from 'client/http/index'
 
-export default async (questionId: string): Promise<any> => {
-  //
-  const { dispatch, getState } = getStore()
-  const { API_PATH } = getState().environment
+export default (questionId: string): Promise<any> =>
+  new Promise(async (resolve, reject) => {
+    //
+    const { dispatch, getState } = getStore()
+    const { environment, app, form } = getState()
 
-  const res = await Promise.all([
-    api.put(API_PATH + ApiUrlPath.WatchQuestion, undefined, {
-      params: {
-        _id: questionId,
-      },
-    }),
-    getDelayReqPromise(),
-  ])
+    await api
+      .put(environment.API_PATH + ApiUrlPath.WatchQuestion, undefined, {
+        params: {
+          _id: questionId,
+        },
+      })
+      .then(
+        res => {
+          // storing updated data
+          dispatch(storeUpdatedQuestion((res as AxiosResponse).data))
 
-  dispatch(storeUpdatedQuestion((res[0] as AxiosResponse).data))
+          // refreshing list
+          if (
+            app.currentPageKey === PageKey.BrowseQuestionsPage &&
+            form[FormName.BrowseQuestionsForm].filter === Filter.Watched
+          ) {
+            if (!res.data.watched) dispatch(toggleModal(ModalName.QuestionModal, false, null))
+            document.getElementById('hiddenSearchQuestionsButton').click()
+          }
 
-  return res[0]
-}
+          resolve(res)
+        },
+        err => reject(err)
+      )
+  })

@@ -1,29 +1,38 @@
 import { AxiosError } from 'axios'
+import get from 'lodash/get'
 
-import { REQUEST_DELAY, PageKey } from 'utils/index'
-import { httpResponseError, toggleLoading, setCurrentQuestionId } from 'client/store/actions'
-import { getStore } from 'client/store'
-import { getHistory } from 'client/render'
-import { getPageByKey } from 'client/helpers'
+import { AppError } from 'shared/utils/index'
+import { PageKey, ModalName } from 'utils/index'
+import { getStore } from 'client/store/index'
+import { getDelayReqPromise, navigateTo } from 'client/helpers/index'
 
-export default (err: AxiosError) => {
+import {
+  httpResponseError,
+  toggleLoading,
+  toggleMakingRequest,
+  toggleModal,
+  setError,
+} from 'client/store/actions/index'
+
+export default async (err: AxiosError) => {
   //
   const { dispatch } = getStore()
-  const { push } = getHistory()
 
-  return new Promise((resolve, reject) => {
-    //
-    setTimeout(() => {
-      //
-      dispatch(httpResponseError(err))
-      dispatch(toggleLoading(false))
-      dispatch(setCurrentQuestionId(null))
+  dispatch(toggleMakingRequest(false))
+  await getDelayReqPromise(err.response)
 
-      if (err.response.status === 401) {
-        push(getPageByKey(PageKey.ErrorPage).path + '?code=401')
-      }
-      reject(err)
-      //
-    }, REQUEST_DELAY)
-  })
+  // turning off app loader
+  dispatch(toggleLoading(false))
+
+  // making sure question modal is closed
+  dispatch(toggleModal(ModalName.QuestionModal, false, null))
+
+  // checking for app error
+  if (Object.values(AppError).includes(get(err, 'response.data', null))) {
+    dispatch(setError(err.response.data))
+    navigateTo(PageKey.ErrorPage)
+  }
+
+  dispatch(httpResponseError(err))
+  return Promise.reject(err)
 }

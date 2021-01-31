@@ -15,6 +15,15 @@ exports[`ProfilePage component should match snapshot 1`] = `
       "username": "Karmello",
     }
   }
+  browseQuestionsForm={
+    Object {
+      "filter": "ALL",
+      "keywords": "",
+      "keywordsMode": "ALL",
+      "sortBy": "timestamp",
+      "userFilter": null,
+    }
+  }
 >
   <View
     authUser={
@@ -30,9 +39,10 @@ exports[`ProfilePage component should match snapshot 1`] = `
         "username": "Karmello",
       }
     }
-    displayNoUser={false}
+    countryLabel={null}
     onUserQuestionsClick={[Function]}
-    visibleUser={null}
+    profileData={null}
+    src={null}
   >
     <Segment
       tertiary={true}
@@ -41,9 +51,9 @@ exports[`ProfilePage component should match snapshot 1`] = `
         className="ui tertiary segment"
       >
         <Header
-          as="h3"
+          as="h4"
         >
-          <h3
+          <h4
             className="ui header"
           >
             <div
@@ -67,7 +77,7 @@ exports[`ProfilePage component should match snapshot 1`] = `
               </Icon>
               Profile
             </div>
-          </h3>
+          </h4>
         </Header>
       </div>
     </Segment>
@@ -93,10 +103,10 @@ exports[`ProfilePage component should match snapshot 1`] = `
             className="ui centered stackable two column grid"
           >
             <GridColumn
-              width={8}
+              width={6}
             >
               <div
-                className="eight wide column"
+                className="six wide column"
               >
                 <UserAvatar
                   customUserId={null}
@@ -112,6 +122,7 @@ exports[`ProfilePage component should match snapshot 1`] = `
                         Object {
                           "borderRadius": "50%",
                           "height": "200px",
+                          "margin": "0 auto",
                           "width": "200px",
                         }
                       }
@@ -122,6 +133,7 @@ exports[`ProfilePage component should match snapshot 1`] = `
                           Object {
                             "borderRadius": "50%",
                             "height": "200px",
+                            "margin": "0 auto",
                             "width": "200px",
                           }
                         }
@@ -138,10 +150,10 @@ exports[`ProfilePage component should match snapshot 1`] = `
               </div>
             </GridColumn>
             <GridColumn
-              width={8}
+              width={10}
             >
               <div
-                className="eight wide column"
+                className="ten wide column"
               >
                 <Placeholder
                   style={
@@ -192,6 +204,15 @@ exports[`ProfilePage component should match snapshot 2`] = `
       "username": "Karmello",
     }
   }
+  browseQuestionsForm={
+    Object {
+      "filter": "ALL",
+      "keywords": "",
+      "keywordsMode": "ALL",
+      "sortBy": "timestamp",
+      "userFilter": null,
+    }
+  }
 >
   <View
     authUser={
@@ -207,9 +228,10 @@ exports[`ProfilePage component should match snapshot 2`] = `
         "username": "Karmello",
       }
     }
-    displayNoUser={false}
+    countryLabel={null}
     onUserQuestionsClick={[Function]}
-    visibleUser={null}
+    profileData={null}
+    src={null}
   >
     <Segment
       tertiary={true}
@@ -218,9 +240,9 @@ exports[`ProfilePage component should match snapshot 2`] = `
         className="ui tertiary segment"
       >
         <Header
-          as="h3"
+          as="h4"
         >
-          <h3
+          <h4
             className="ui header"
           >
             <div
@@ -244,7 +266,7 @@ exports[`ProfilePage component should match snapshot 2`] = `
               </Icon>
               Profile
             </div>
-          </h3>
+          </h4>
         </Header>
       </div>
     </Segment>
@@ -270,10 +292,10 @@ exports[`ProfilePage component should match snapshot 2`] = `
             className="ui centered stackable two column grid"
           >
             <GridColumn
-              width={8}
+              width={6}
             >
               <div
-                className="eight wide column"
+                className="six wide column"
               >
                 <UserAvatar
                   customUserId={null}
@@ -289,6 +311,7 @@ exports[`ProfilePage component should match snapshot 2`] = `
                         Object {
                           "borderRadius": "50%",
                           "height": "200px",
+                          "margin": "0 auto",
                           "width": "200px",
                         }
                       }
@@ -299,6 +322,7 @@ exports[`ProfilePage component should match snapshot 2`] = `
                           Object {
                             "borderRadius": "50%",
                             "height": "200px",
+                            "margin": "0 auto",
                             "width": "200px",
                           }
                         }
@@ -315,10 +339,10 @@ exports[`ProfilePage component should match snapshot 2`] = `
               </div>
             </GridColumn>
             <GridColumn
-              width={8}
+              width={10}
             >
               <div
-                className="eight wide column"
+                className="ten wide column"
               >
                 <Placeholder
                   style={

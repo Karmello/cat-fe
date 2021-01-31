@@ -1,16 +1,5 @@
-import {
-  TAuthenticationFormValues,
-  TBrowseQuestionsFormValues,
-  TSaveUserFormValues,
-  TCreateQuestionFormValues,
-  TAnswerQuestionFormValues,
-  TUpdatePasswordFormValues,
-  FormName,
-  AppSnackBarType,
-  PageKey,
-} from 'utils/index'
-
-import { IQuestion, IUser, IStats } from 'shared/utils/index'
+import { IQuestion, IUser, IStats, AppError } from 'shared/utils/index'
+import { TBrowseQuestionsFormValues, FormName, AppSnackBarType, PageKey } from 'utils/index'
 
 export type TAction = {
   type: string
@@ -18,19 +7,26 @@ export type TAction = {
 }
 
 export type TApp = {
-  currentPageKey: PageKey
   isLoading: boolean
-  currentQuestionId: string
-  showNoAccessModal: boolean
+  isMakingRequest: boolean
+  currentPageKey: PageKey
   snackBar: {
     type?: AppSnackBarType
     msg?: string
   }
+  error: AppError
+}
+
+export type TProfileData = {
+  count: {
+    questions: number
+  }
+  user: IUser
 }
 
 export type TRemoteData = {
   user?: IUser
-  profileUser?: IUser
+  profileData?: TProfileData
   newQuestion?: IQuestion
   questions: {
     count: number
@@ -39,25 +35,15 @@ export type TRemoteData = {
   stats: IStats
 }
 
+export type TModal = {
+  [key: string]: {
+    open: boolean
+    questionId?: string
+  }
+}
+
 export type TForm = {
-  [FormName.AuthenticationForm]?: {
-    values: TAuthenticationFormValues
-  }
-  [FormName.BrowseQuestionsForm]?: {
-    values: TBrowseQuestionsFormValues
-  }
-  [FormName.AnswerQuestionForm]?: {
-    values: TAnswerQuestionFormValues
-  }
-  [FormName.CreateQuestionForm]?: {
-    values: TCreateQuestionFormValues
-  }
-  [FormName.SaveUserForm]?: {
-    values: TSaveUserFormValues
-  }
-  [FormName.UpdatePasswordForm]?: {
-    values: TUpdatePasswordFormValues
-  }
+  [FormName.BrowseQuestionsForm]?: TBrowseQuestionsFormValues
 }
 
 export type T_Env = {
@@ -80,6 +66,7 @@ export type TStore = {
     authToken?: string
   }
   app?: TApp
+  modal?: TModal
   form?: TForm
   remoteData?: TRemoteData
 }

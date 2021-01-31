@@ -1,7 +1,7 @@
 import React from 'react'
 import { Formik } from 'formik'
 import getValues from 'lodash/values'
-import { Button, Form, Loader, Icon, Grid, Divider } from 'semantic-ui-react'
+import { Button, Form, Loader, Icon, Grid, Divider, Header } from 'semantic-ui-react'
 
 import { Filter, SortBy } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
@@ -12,20 +12,16 @@ import styles from 'client/styles.module.css'
 import {
   onFilterChangeHandler,
   getOnSortByChangeHandler,
+  getOnKeywordsClearClickHandler,
   getOnKeywordsChangeHandler,
   getOnKeywordsModeChangeHandler,
   getOnSubmitClickHandler,
 } from './handlers'
 
-export default ({
-  onSubmit,
-  remoteData,
-  setActivePage,
-  initialValues,
-  filterByOtherUser,
-  children,
-}) => {
+export default ({ onSubmit, remoteData, setActivePage, browseQuestionsForm, children }) => {
   //
+  const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
+
   const filterConfig = [
     {
       filter: Filter.All,
@@ -61,23 +57,23 @@ export default ({
 
   return (
     <Formik
-      initialValues={initialValues}
+      initialValues={browseQuestionsForm}
       onSubmit={onSubmit}
       validateOnChange={false}
       validateOnBlur={false}
     >
-      {({ values, handleSubmit, isSubmitting, setFieldError, setFieldValue }) => {
+      {({ values, handleSubmit, isSubmitting, setFieldError, setFieldValue, setValues }) => {
         //
-        children(isSubmitting)
+        children(isSubmitting, setValues)
 
         return (
           <>
-            <Loader indeterminate active={isSubmitting}>
-              {dict.browseQuestionsPage.loader}
-            </Loader>
             <Form onSubmit={handleSubmit}>
+              <Loader indeterminate active={isSubmitting}>
+                {dict.browseQuestionsPage.loader}
+              </Loader>
               <Grid columns={2} centered stackable>
-                <Grid.Column width={4}>
+                <Grid.Column width={5}>
                   <div className={styles.fluidMenu}>
                     {filterConfig.map(({ filter, label, icon, disabled }, i) => (
                       <div key={i} className={styles.fluidMenuItem}>
@@ -100,17 +96,36 @@ export default ({
                     ))}
                   </div>
                 </Grid.Column>
-                <Grid.Column width={12}>
-                  <Form.Input
-                    name="keywords"
-                    label={dict.browseQuestionsPage.fields.keywords}
-                    value={values.keywords}
-                    onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
-                    disabled={isSubmitting}
-                    autoComplete="new-password"
-                  />
+                <Grid.Column width={11}>
+                  <div style={{ display: 'flex', alignItems: 'flex-end', marginBottom: '15px' }}>
+                    <div style={{ flex: 1 }}>
+                      <Form.Input
+                        name="keywords"
+                        label={dict.browseQuestionsPage.fields.keywords}
+                        value={values.keywords}
+                        onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
+                        disabled={isSubmitting}
+                        autoComplete="new-password"
+                      />
+                    </div>
+                    <div style={{ marginLeft: '5px' }}>
+                      <Button
+                        type="button"
+                        basic
+                        disabled={isSubmitting || !values.keywords}
+                        onClick={getOnKeywordsClearClickHandler(setFieldValue, setActivePage)}
+                        style={{ height: '38px' }}
+                      >
+                        {dict.browseQuestionsPage.buttons.clear}
+                      </Button>
+                    </div>
+                  </div>
                   <Form.Group inline>
-                    <label>{dict.browseQuestionsPage.fields.mustInclude.label}</label>
+                    <Header
+                      as="label"
+                      disabled={!values.keywords || isSubmitting}
+                      content={dict.browseQuestionsPage.fields.mustInclude.label}
+                    />
                     {[
                       dict.browseQuestionsPage.fields.mustInclude.options.all,
                       dict.browseQuestionsPage.fields.mustInclude.options.any,
@@ -134,7 +149,11 @@ export default ({
                   </Form.Group>
                   <Divider />
                   <Form.Group inline>
-                    <label>{dict.browseQuestionsPage.fields.sort.label}</label>
+                    <Header
+                      as="label"
+                      disabled={isSubmitting}
+                      content={dict.browseQuestionsPage.fields.sort.label}
+                    />
                     {[
                       dict.browseQuestionsPage.fields.sort.dateCreated,
                       dict.browseQuestionsPage.fields.sort.mostPopular,

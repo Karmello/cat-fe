@@ -19,7 +19,8 @@ export default {
   buttons: {
     submit: 'Submit',
     upload: 'Upload',
-    browse: 'Browse',
+    browse: 'Browse ...',
+    clear: 'Clear',
   },
   loader: 'Submitting ...',
   messages: {

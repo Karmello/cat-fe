@@ -1,7 +1,7 @@
 import React from 'react'
 import { shallow, mount } from 'enzyme'
 
-import { Filter } from 'shared/utils/index'
+import { Filter, SortBy } from 'shared/utils/index'
 import { PageKey } from 'utils/index'
 import { dbUserMock, dbQuestionMock, dbQuestionMock2 } from 'mocks/index'
 import pageConfig from 'client/components/pages/index'
@@ -49,6 +49,13 @@ describe('BrowseQuestionsPage component', () => {
       },
     },
     currentQuestionId: dbQuestionMock._id,
+    browseQuestionsForm: {
+      userFilter: null,
+      filter: Filter.All,
+      sortBy: SortBy.DateCreated,
+      keywords: '',
+      keywordsMode: Filter.All,
+    },
   }
 
   it('should shallow render', () => {

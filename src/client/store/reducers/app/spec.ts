@@ -20,18 +20,6 @@ describe('app reducer', () => {
   })
   //
   it('should properly update state', () => {
-    expect(reducer({}, { type: ActionName.ToggleNoAccessModal, payload: false })).toEqual({
-      showNoAccessModal: false,
-    })
-  })
-  //
-  it('should properly update state', () => {
-    expect(reducer({}, { type: ActionName.SetCurrentQuestionId, payload: '1234' })).toEqual({
-      currentQuestionId: '1234',
-    })
-  })
-
-  it('should properly update state', () => {
     expect(
       reducer(
         {},

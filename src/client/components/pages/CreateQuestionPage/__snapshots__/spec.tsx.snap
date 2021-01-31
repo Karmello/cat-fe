@@ -4,10 +4,9 @@ exports[`CreateQuestionPage variant should shallow render 1`] = `
 <Fragment>
   <Segment
     tertiary={true}
-    textAlign="center"
   >
     <Header
-      as="h3"
+      as="h4"
     >
       <div
         style={

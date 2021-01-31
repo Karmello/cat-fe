@@ -7,4 +7,6 @@ export type TPage = {
   path: string
   component: FunctionComponent
   disableInitialLoadEnter?: boolean
+  allowWithoutAuth?: boolean
+  wide?: boolean
 }

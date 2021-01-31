@@ -24,7 +24,7 @@ const ToolsSection = ({ cropper, setCropper, isLoading }) => {
 
   return (
     <Grid columns={3} stackable centered>
-      <Grid.Column>
+      <Grid.Column style={{ padding: 0 }}>
         <Header as="h5" content={dict.sliders.zoom} />
         <Slider
           value={cropper.zoom}
@@ -36,7 +36,7 @@ const ToolsSection = ({ cropper, setCropper, isLoading }) => {
           onChange={onZoomChange}
         />
       </Grid.Column>
-      <Grid.Column>
+      <Grid.Column style={{ padding: 0 }}>
         <Header as="h5" content={dict.sliders.rotation} />
         <Slider
           value={cropper.rotation}
@@ -48,7 +48,7 @@ const ToolsSection = ({ cropper, setCropper, isLoading }) => {
           onChange={onRotationChange}
         />
       </Grid.Column>
-      <Grid.Column>
+      <Grid.Column style={{ padding: 0 }}>
         <Button floated="right" disabled={isLoading || !cropper.image} onClick={onResetClick}>
           {dict.buttons.reset}
         </Button>

@@ -1,10 +1,7 @@
 import React, { useState } from 'react'
-import { useDispatch } from 'react-redux'
-import { AxiosResponse } from 'axios'
 
-import { IQuestion, IUser } from 'shared/utils/index'
-import { setCurrentQuestionId, toggleNoAccessModal } from 'client/store/actions'
-import { createQuestionRequest } from 'client/http'
+import { IUser } from 'shared/utils/index'
+import { createQuestionRequest } from 'client/http/index'
 
 import Views from './Views'
 
@@ -12,17 +9,15 @@ type TProps = {
   userData: IUser
   minNumOfAnswers: number
   maxNumOfAnswers: number
+  disableSubmit?: boolean
 }
 
 export const CreateQuestionForm = (props: TProps) => {
   //
-  const { userData, minNumOfAnswers, maxNumOfAnswers } = props
+  const { minNumOfAnswers, maxNumOfAnswers } = props
 
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
   const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(minNumOfAnswers)
-  const [currentPreviewAnswers, setCurrentPreviewAnswers] = useState<number[]>([])
-
-  const dispatch = useDispatch()
 
   const onAddAnswer = () => {
     if (currentNumOfAnswers < maxNumOfAnswers) setCurrentNumOfAnswers(currentNumOfAnswers + 1)
@@ -41,14 +36,16 @@ export const CreateQuestionForm = (props: TProps) => {
     window.scrollTo(0, 0)
   }
 
-  const onSubmit = (values, { resetForm }) => {
-    if (!userData || !userData.active) return dispatch(toggleNoAccessModal(true))
-    return createQuestionRequest(values).then((res: AxiosResponse<IQuestion>) => {
-      setCurrentViewNum(1)
-      resetForm({ values: '' })
-      dispatch(setCurrentQuestionId(res.data._id))
-    })
-  }
+  const onSubmit = (values, { resetForm }) =>
+    createQuestionRequest(values)
+      .then(() => {
+        setCurrentViewNum(1)
+        if (resetForm) resetForm({ values: '' })
+      })
+      .catch(() => {
+        setCurrentViewNum(1)
+        if (resetForm) resetForm({ values: '' })
+      })
 
   return (
     <Views
@@ -59,8 +56,6 @@ export const CreateQuestionForm = (props: TProps) => {
       onRemoveAnswer={onRemoveAnswer}
       currentViewNum={currentViewNum}
       currentNumOfAnswers={currentNumOfAnswers}
-      currentPreviewAnswers={currentPreviewAnswers}
-      setCurrentPreviewAnswers={setCurrentPreviewAnswers}
     />
   )
 }

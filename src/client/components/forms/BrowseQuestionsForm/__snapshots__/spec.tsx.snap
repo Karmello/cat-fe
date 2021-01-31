@@ -3,34 +3,22 @@
 exports[`BrowseQuestionsForm component should match snapshot 1`] = `
 <BrowseQuestionsForm
   activePage={1}
-  filterByOtherUser={false}
-  initialValues={true}
+  browseQuestionsForm={Object {}}
   remoteData={Object {}}
   setActivePage={[MockFunction]}
 >
   <Component
-    filterByOtherUser={false}
-    initialValues={true}
+    browseQuestionsForm={Object {}}
     onSubmit={[Function]}
     remoteData={Object {}}
     setActivePage={[MockFunction]}
   >
     <Formik
-      initialValues={true}
+      initialValues={Object {}}
       onSubmit={[Function]}
       validateOnBlur={false}
       validateOnChange={false}
     >
-      <Loader
-        active={false}
-        indeterminate={true}
-      >
-        <div
-          className="ui indeterminate text loader"
-        >
-          Searching ...
-        </div>
-      </Loader>
       <Form
         as="form"
         onSubmit={[Function]}
@@ -39,6 +27,16 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
           className="ui form"
           onSubmit={[Function]}
         >
+          <Loader
+            active={false}
+            indeterminate={true}
+          >
+            <div
+              className="ui indeterminate text loader"
+            >
+              Searching ...
+            </div>
+          </Loader>
           <Grid
             centered={true}
             columns={2}
@@ -48,10 +46,10 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
               className="ui centered stackable two column grid"
             >
               <GridColumn
-                width={4}
+                width={5}
               >
                 <div
-                  className="four wide column"
+                  className="five wide column"
                 >
                   <div
                     className="fluidMenu"
@@ -439,67 +437,160 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                 </div>
               </GridColumn>
               <GridColumn
-                width={12}
+                width={11}
               >
                 <div
-                  className="twelve wide column"
+                  className="eleven wide column"
                 >
-                  <FormInput
-                    as={[Function]}
-                    autoComplete="new-password"
-                    control={[Function]}
-                    disabled={false}
-                    label="Keywords"
-                    name="keywords"
-                    onChange={[Function]}
+                  <div
+                    style={
+                      Object {
+                        "alignItems": "flex-end",
+                        "display": "flex",
+                        "marginBottom": "15px",
+                      }
+                    }
                   >
-                    <FormField
-                      autoComplete="new-password"
-                      control={[Function]}
-                      disabled={false}
-                      label="Keywords"
-                      name="keywords"
-                      onChange={[Function]}
+                    <div
+                      style={
+                        Object {
+                          "flex": 1,
+                        }
+                      }
                     >
-                      <div
-                        className="field"
+                      <FormInput
+                        as={[Function]}
+                        autoComplete="new-password"
+                        control={[Function]}
+                        disabled={false}
+                        label="Filter by phrase(s)"
+                        name="keywords"
+                        onChange={[Function]}
                       >
-                        <label>
-                          Keywords
-                        </label>
-                        <Input
-                          aria-describedby={null}
+                        <FormField
                           autoComplete="new-password"
+                          control={[Function]}
                           disabled={false}
+                          label="Filter by phrase(s)"
                           name="keywords"
                           onChange={[Function]}
-                          type="text"
                         >
                           <div
-                            className="ui input"
+                            className="field"
                           >
-                            <input
+                            <label>
+                              Filter by phrase(s)
+                            </label>
+                            <Input
                               aria-describedby={null}
                               autoComplete="new-password"
                               disabled={false}
                               name="keywords"
                               onChange={[Function]}
                               type="text"
-                            />
+                            >
+                              <div
+                                className="ui input"
+                              >
+                                <input
+                                  aria-describedby={null}
+                                  autoComplete="new-password"
+                                  disabled={false}
+                                  name="keywords"
+                                  onChange={[Function]}
+                                  type="text"
+                                />
+                              </div>
+                            </Input>
                           </div>
-                        </Input>
-                      </div>
-                    </FormField>
-                  </FormInput>
+                        </FormField>
+                      </FormInput>
+                    </div>
+                    <div
+                      style={
+                        Object {
+                          "marginLeft": "5px",
+                        }
+                      }
+                    >
+                      <Button
+                        as="button"
+                        basic={true}
+                        disabled={true}
+                        onClick={[Function]}
+                        style={
+                          Object {
+                            "height": "38px",
+                          }
+                        }
+                        type="button"
+                      >
+                        <Ref
+                          innerRef={
+                            Object {
+                              "current": <button
+                                class="ui basic disabled button"
+                                disabled=""
+                                style="height: 38px;"
+                                tabindex="-1"
+                                type="button"
+                              >
+                                Clear
+                              </button>,
+                            }
+                          }
+                        >
+                          <RefFindNode
+                            innerRef={
+                              Object {
+                                "current": <button
+                                  class="ui basic disabled button"
+                                  disabled=""
+                                  style="height: 38px;"
+                                  tabindex="-1"
+                                  type="button"
+                                >
+                                  Clear
+                                </button>,
+                              }
+                            }
+                          >
+                            <button
+                              className="ui basic disabled button"
+                              disabled={true}
+                              onClick={[Function]}
+                              style={
+                                Object {
+                                  "height": "38px",
+                                }
+                              }
+                              tabIndex={-1}
+                              type="button"
+                            >
+                              Clear
+                            </button>
+                          </RefFindNode>
+                        </Ref>
+                      </Button>
+                    </div>
+                  </div>
                   <FormGroup
                     inline={true}
                   >
                     <div
                       className="inline fields"
                     >
-                      <label>
-                        Must include
-                      </label>
+                      <Header
+                        as="label"
+                        content="Must include"
+                        disabled={true}
+                      >
+                        <label
+                          className="ui disabled header"
+                        >
+                          Must include
+                        </label>
+                      </Header>
                       <FormRadio
                         as={[Function]}
                         checked={false}
@@ -759,9 +850,17 @@ exports[`BrowseQuestionsForm component should match snapshot 1`] = `
                     <div
                       className="inline fields"
                     >
-                      <label>
-                        Sort by
-                      </label>
+                      <Header
+                        as="label"
+                        content="Sort by"
+                        disabled={false}
+                      >
+                        <label
+                          className="ui header"
+                        >
+                          Sort by
+                        </label>
+                      </Header>
                       <FormRadio
                         as={[Function]}
                         checked={false}

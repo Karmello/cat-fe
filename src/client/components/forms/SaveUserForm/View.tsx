@@ -191,6 +191,7 @@ export default ({
               label={dict.authPage.register.fields.sex}
               error={handleError(errors, 'sex')}
               style={{ margin: 0 }}
+              disabled={isSubmitting}
             />
             <Grid>
               <Grid.Row columns={2}>

@@ -3,21 +3,23 @@ import { Form, Button, Header, Modal, Icon, Loader, Segment, Divider } from 'sem
 
 import dict from 'dictionary/index'
 
-export default ({
-  showDeleteModal,
-  makingRequest,
-  onModalClose,
-  onModalAcceptClick,
-  onModalCancelClick,
-}) => (
-  <Modal size="tiny" open={showDeleteModal} onClose={onModalClose}>
+type TProps = {
+  show: boolean
+  makingRequest: boolean
+  onModalClose: () => void
+  onModalCancelClick: () => void
+  onConfirmClick: () => void
+}
+
+export default (props: TProps) => (
+  <Modal size="tiny" open={props.show} onClose={props.onModalClose}>
     <Header
       icon={<Icon name="remove circle" color="red" />}
       content={dict.modals.deleteQuestion.header}
     />
     <Modal.Content>
       {dict.modals.deleteQuestion.description}
-      {makingRequest && (
+      {props.makingRequest && (
         /* istanbul ignore next */
         <Segment basic padded>
           <Divider hidden />
@@ -30,14 +32,14 @@ export default ({
     <Modal.Actions>
       <Button.Group>
         <Button
-          disabled={makingRequest}
+          disabled={props.makingRequest}
           content={dict.modals.buttons.back}
-          onClick={onModalCancelClick}
+          onClick={props.onModalCancelClick}
         />
         <Button
-          disabled={makingRequest}
+          disabled={props.makingRequest}
           content={dict.modals.buttons.delete}
-          onClick={onModalAcceptClick}
+          onClick={props.onConfirmClick}
           color="red"
         />
       </Button.Group>

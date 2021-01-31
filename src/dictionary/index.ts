@@ -12,6 +12,7 @@ const errorPage = require(`./${lang}/errorPage`).default
 const homePage = require(`./${lang}/homePage`).default
 const modals = require(`./${lang}/modals`).default
 const profilePage = require(`./${lang}/profilePage`).default
+const questionPage = require(`./${lang}/questionPage`).default
 const rootPage = require(`./${lang}/rootPage`).default
 const settingsPage = require(`./${lang}/settingsPage`).default
 
@@ -25,6 +26,7 @@ export default {
   homePage,
   modals,
   profilePage,
+  questionPage,
   rootPage,
   settingsPage,
 }

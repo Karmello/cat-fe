@@ -45,19 +45,24 @@
       "path": "src\\client\\validation"
     },
     {
-      "name": "forms",
-      "path": "src\\client\\components\\forms"
+      "name": "dictionary",
+      "path": "src\\dictionary"
     },
     {
       "name": "components",
       "path": "src\\client\\components"
     },
     {
-      "name": "pages",
-      "path": "src\\client\\components\\pages"
+      "name": "modals",
+      "path": "src\\client\\components\\modals"
     },
     {
-      "path": "src\\dictionary"
+      "name": "forms",
+      "path": "src\\client\\components\\forms"
+    },
+    {
+      "name": "pages",
+      "path": "src\\client\\components\\pages"
     }
   ],
   "settings": {

@@ -1,22 +1,41 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, IRequestQuery } from 'shared/utils/index'
-import { getDelayReqPromise } from 'client/helpers'
-import { getStore } from 'client/store'
-import { storeQuestionsData } from 'client/store/actions'
+import { ApiUrlPath } from 'shared/utils/index'
+import { FormName, TBrowseQuestionsFormValues } from 'utils/index'
+import { getQuestionsReqParams } from 'client/helpers/index'
+import { getStore } from 'client/store/index'
+import { storeQuestionsData, storeFormState } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
-export default async (params?: IRequestQuery): Promise<any> => {
+export default (values: TBrowseQuestionsFormValues, activePage: number): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
-  const { API_PATH } = getState().environment
+  const { environment, form, remoteData } = getState()
 
-  const res = await Promise.all([
-    api.get(API_PATH + ApiUrlPath.GetQuestions, { params }),
-    getDelayReqPromise(),
-  ])
+  const params = getQuestionsReqParams(
+    values,
+    activePage,
+    Boolean(form[FormName.BrowseQuestionsForm].userFilter),
+    remoteData
+  )
 
-  dispatch(storeQuestionsData((res[0] as AxiosResponse).data))
+  return new Promise(async (resolve, reject) => {
+    await api.get(environment.API_PATH + ApiUrlPath.GetQuestions, { params }).then(
+      res => {
+        // storing data
+        dispatch(storeQuestionsData((res as AxiosResponse).data))
+        dispatch(storeFormState(FormName.BrowseQuestionsForm, values))
 
-  return res[0]
+        if (res.data.count > 0) {
+          document.getElementById('questionListSection').scrollIntoView()
+        }
+
+        resolve(res)
+      },
+      err => {
+        dispatch(storeFormState(FormName.BrowseQuestionsForm, values))
+        reject(err)
+      }
+    )
+  })
 }

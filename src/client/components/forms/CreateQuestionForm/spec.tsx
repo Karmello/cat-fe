@@ -2,7 +2,6 @@ import React from 'react'
 import { shallow, mount } from 'enzyme'
 
 import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
-import { ActionName } from 'utils/index'
 import { dbUserMock } from 'mocks/index'
 
 import CreateQuestionForm from './index'
@@ -83,22 +82,19 @@ describe('CreateQuestionForm', () => {
     onGoBack()
   })
 
-  it('should run onSubmit method', () => {
+  it('should run onSubmit method', done => {
     const wrapper = shallow(<CreateQuestionForm {...props} userData={null} />)
     const onSubmit = wrapper.find(Views).prop('onSubmit')
-    onSubmit({}, {})
-    expect(dispatch).toHaveBeenCalledTimes(1)
-    expect(dispatch).toHaveBeenCalledWith({ payload: true, type: ActionName.ToggleNoAccessModal })
+    onSubmit({}, {}).then(() => {
+      expect(dispatch).toHaveBeenCalledTimes(0)
+      done()
+    })
   })
 
   it('should run onSubmit method', done => {
     const onSubmit = basicWrapper.find(Views).prop('onSubmit')
     onSubmit({}, { resetForm }).then(() => {
-      expect(dispatch).toHaveBeenCalledTimes(1)
-      expect(dispatch).toHaveBeenCalledWith({
-        payload: '1234',
-        type: ActionName.SetCurrentQuestionId,
-      })
+      expect(dispatch).toHaveBeenCalledTimes(0)
       expect(resetForm).toHaveBeenCalledTimes(1)
       done()
     })

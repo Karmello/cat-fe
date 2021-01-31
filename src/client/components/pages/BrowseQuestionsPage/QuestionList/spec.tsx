@@ -17,6 +17,26 @@ jest.mock('react-router-dom', () => ({
   }),
 }))
 
+jest.mock('client/store/index', () => ({
+  getStore: () => ({
+    dispatch,
+    getState: () => ({
+      environment: {
+        AWS_BUCKET_URL: 'http://localhost:8000',
+      },
+      app: {
+        isMakingRequest: false,
+      },
+    }),
+  }),
+}))
+
+jest.mock('client/render/index', () => ({
+  getHistory: () => ({
+    push,
+  }),
+}))
+
 describe('QuestionList component', () => {
   //
   let basicWrapper
@@ -30,7 +50,7 @@ describe('QuestionList component', () => {
             user: dbUserMock,
             questions: {
               count: 2,
-              data: [dbQuestionMock, dbQuestionMock],
+              data: [{ ...dbQuestionMock, visible: true }, dbQuestionMock],
             },
           } as TRemoteData
         }
@@ -54,7 +74,7 @@ describe('QuestionList component', () => {
   })
 
   it('should run item onClick method', () => {
-    const onItemClick = basicWrapper.find('div#itemContent').at(0).prop('onClick')
+    const onItemClick = basicWrapper.find('div#itemClickableContent').at(0).prop('onClick')
     onItemClick()
     expect(dispatch).toHaveBeenCalledTimes(1)
   })

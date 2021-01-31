@@ -1,21 +1,30 @@
 import { AxiosError } from 'axios'
-import { getStore } from 'client/store'
-import { toggleLoading, httpRequestError } from 'client/store/actions'
-import { getPageByKey } from 'client/helpers'
-import { getHistory } from 'client/render'
-import { PageKey, REQUEST_DELAY } from 'utils/index'
 
-export default (err: AxiosError) => {
+import { AppError } from 'shared/utils/index'
+import { PageKey } from 'utils/index'
+import { getStore } from 'client/store/index'
+import { getDelayReqPromise, navigateTo } from 'client/helpers/index'
+
+import {
+  toggleLoading,
+  toggleMakingRequest,
+  httpRequestError,
+  setError,
+} from 'client/store/actions/index'
+
+export default async (err: AxiosError) => {
   //
   const { dispatch } = getStore()
-  const { push } = getHistory()
 
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      dispatch(httpRequestError(err))
-      dispatch(toggleLoading(false))
-      push(getPageByKey(PageKey.ErrorPage).path)
-      reject(err)
-    }, REQUEST_DELAY)
-  })
+  dispatch(toggleMakingRequest(false))
+  await getDelayReqPromise(err.response)
+
+  // turning off app loader
+  dispatch(toggleLoading(false))
+  // going to error page
+  dispatch(setError(AppError.SomethingWentWrong))
+  navigateTo(PageKey.ErrorPage)
+
+  dispatch(httpRequestError(err))
+  return Promise.reject(err)
 }

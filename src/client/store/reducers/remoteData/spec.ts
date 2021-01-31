@@ -15,12 +15,12 @@ describe('remoteData reducer', () => {
     })
   })
   //
-  it('StoreProfileUser', () => {
+  it('StoreProfileData', () => {
     expect(
-      reducer(initialState, { type: ActionName.StoreProfileUser, payload: dbUserMock })
+      reducer(initialState, { type: ActionName.StoreProfileData, payload: dbUserMock })
     ).toEqual({
       ...initialState,
-      profileUser: dbUserMock,
+      profileData: dbUserMock,
     })
   })
   //

@@ -1,77 +1,43 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { act } from 'react-dom/test-utils'
-
-import { IQuestion, Filter } from 'shared/utils/index'
-import { TAnswerQuestionFormValues, Direction, PageKey, BROWSE_PAGE_CONFIG } from 'utils/index'
-import { storeNewQuestionData } from 'client/store/actions/index'
-import { getLocalItem } from 'client/helpers/index'
 
 import {
-  answerQuestionRequest,
-  deleteQuestionRequest,
-  watchQuestionRequest,
-} from 'client/http/index'
+  Direction,
+  PageKey,
+  ModalName,
+  TRemoteData,
+  TModal,
+  TBrowseQuestionsFormValues,
+} from 'utils/index'
 
-import {
-  toggleNoAccessModal,
-  setCurrentQuestionId,
-  storeUpdatedQuestion,
-} from 'client/store/actions'
+import { IQuestion } from 'shared/utils/index'
+import { storeNewQuestionData, toggleModal } from 'client/store/actions/index'
 
 import View from './View'
 
-const QuestionModal = props => {
+type TProps = {
+  currentPageKey: PageKey
+  remoteData: TRemoteData
+  modal: TModal
+  browseQuestionsForm: TBrowseQuestionsFormValues
+}
+
+const QuestionModal = (props: TProps) => {
   //
   const dispatch = useDispatch()
 
   const [currentData, setCurrentData] = useState<{ question: IQuestion; no: number }>(null)
-  const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
-  const [makingRequest, setMakingRequest] = useState<boolean>(false)
-  const [refreshListAfterClose, setRefreshListAfterClose] = useState<boolean>(false)
 
   const onClose = () => {
-    dispatch(setCurrentQuestionId(null))
+    dispatch(toggleModal(ModalName.QuestionModal, false, null))
     dispatch(storeNewQuestionData(null))
-    if (refreshListAfterClose) {
-      setRefreshListAfterClose(false)
-      document.getElementById('hiddenSearchQuestionsButton').click()
-    }
-  }
-
-  const onSubmit = (values: TAnswerQuestionFormValues) => {
-    const { remoteData, currentPageKey } = props
-    if (!remoteData.user || !remoteData.user.active) return dispatch(toggleNoAccessModal(true))
-    if (!values.answer && !values.answers.some(item => item.selected)) return
-    return answerQuestionRequest(currentData.question, values).then(res => {
-      dispatch(storeUpdatedQuestion(res.data))
-      const browsePageConfig = JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG))
-      if (
-        currentPageKey === PageKey.BrowseQuestionsPage &&
-        browsePageConfig &&
-        browsePageConfig.filter === Filter.NotAnswered
-      ) {
-        setRefreshListAfterClose(true)
-      }
-    })
-  }
-
-  const onDelete = (id: string) => {
-    act(() => setMakingRequest(true))
-    return deleteQuestionRequest(id).then(() => {
-      act(() => {
-        setMakingRequest(false)
-        setShowDeleteModal(false)
-      })
-      dispatch(setCurrentQuestionId(null))
-      const hiddenSearchQuestionsButton = document.getElementById('hiddenSearchQuestionsButton')
-      if (hiddenSearchQuestionsButton) hiddenSearchQuestionsButton.click()
-    })
   }
 
   const onNavigate = (direction: Direction) => {
-    const { remoteData, currentQuestionId } = props
-    const currentIndex = remoteData.questions.data.findIndex(q => q._id === currentQuestionId)
+    const { remoteData, modal } = props
+    const currentIndex = remoteData.questions.data.findIndex(
+      q => q._id === modal[ModalName.QuestionModal].questionId
+    )
     const newIndex =
       direction === Direction.Prev
         ? currentIndex > 0
@@ -80,50 +46,32 @@ const QuestionModal = props => {
         : currentIndex < remoteData.questions.data.length - 1
         ? currentIndex + 1
         : 0
-    dispatch(setCurrentQuestionId(remoteData.questions.data[newIndex]._id))
-  }
-
-  const onWatchClick = () => {
-    setMakingRequest(true)
-    watchQuestionRequest(currentData.question._id).then(() => {
-      if (
-        props.currentPageKey === PageKey.BrowseQuestionsPage &&
-        JSON.parse(getLocalItem(BROWSE_PAGE_CONFIG)).filter === Filter.Watched
-      ) {
-        setRefreshListAfterClose(true)
-      }
-      setMakingRequest(false)
-    })
+    dispatch(toggleModal(ModalName.QuestionModal, true, remoteData.questions.data[newIndex]._id))
   }
 
   useEffect(() => {
-    const { remoteData, currentQuestionId } = props
+    const { remoteData, modal } = props
     const { newQuestion, questions } = remoteData
-    if (newQuestion && newQuestion._id === currentQuestionId) {
+    if (newQuestion && newQuestion._id === modal[ModalName.QuestionModal].questionId) {
       setCurrentData({ question: newQuestion, no: null })
     } else if (questions.data.length > 0) {
       questions.data.find((item, i) => {
-        const result = item._id === currentQuestionId
+        const result = item._id === modal[ModalName.QuestionModal].questionId
         if (result) setCurrentData({ question: item, no: i + 1 })
         return result
       })
     }
   }, [props])
 
-  if (!currentData || !props.currentQuestionId) return null
+  if (!currentData || !props.modal[ModalName.QuestionModal].questionId) return null
 
   return (
     <View
+      dispatch={dispatch}
       no={currentData.no}
       inputData={currentData.question}
-      onSubmit={onSubmit}
-      onDelete={onDelete}
-      closeAppModal={onClose}
-      makingRequest={makingRequest}
-      showDeleteModal={showDeleteModal}
-      setShowDeleteModal={setShowDeleteModal}
+      closeModal={onClose}
       onNavigate={onNavigate}
-      onWatchClick={onWatchClick}
       {...props}
     />
   )

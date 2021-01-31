@@ -9,7 +9,7 @@ export default (
   filterByOtherUser: boolean,
   remoteData: TRemoteData
 ): IRequestQuery => ({
-  userId: filterByOtherUser ? get(remoteData, 'profileUser._id') : get(remoteData, 'user._id'),
+  userId: filterByOtherUser ? get(remoteData, 'profileData.user._id') : get(remoteData, 'user._id'),
   filter: values.filter,
   sortBy: values.sortBy,
   pageNo,

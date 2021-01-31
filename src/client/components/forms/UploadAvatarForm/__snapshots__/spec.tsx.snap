@@ -30,6 +30,7 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
     isLoading={false}
     onBrowseClick={[Function]}
     onChoose={[Function]}
+    onClearClick={[Function]}
     onUploadClick={[Function]}
     setCroppedAreaPixels={[MockFunction]}
     setCropper={[MockFunction]}
@@ -89,9 +90,20 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
                 <div
                   className="ui centered stackable three column grid"
                 >
-                  <GridColumn>
+                  <GridColumn
+                    style={
+                      Object {
+                        "padding": 0,
+                      }
+                    }
+                  >
                     <div
                       className="column"
+                      style={
+                        Object {
+                          "padding": 0,
+                        }
+                      }
                     >
                       <Header
                         as="h5"
@@ -187,9 +199,20 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
                       </withLocale(defaultProps(Slider))>
                     </div>
                   </GridColumn>
-                  <GridColumn>
+                  <GridColumn
+                    style={
+                      Object {
+                        "padding": 0,
+                      }
+                    }
+                  >
                     <div
                       className="column"
+                      style={
+                        Object {
+                          "padding": 0,
+                        }
+                      }
                     >
                       <Header
                         as="h5"
@@ -285,9 +308,20 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
                       </withLocale(defaultProps(Slider))>
                     </div>
                   </GridColumn>
-                  <GridColumn>
+                  <GridColumn
+                    style={
+                      Object {
+                        "padding": 0,
+                      }
+                    }
+                  >
                     <div
                       className="column"
+                      style={
+                        Object {
+                          "padding": 0,
+                        }
+                      }
                     >
                       <Button
                         as="button"
@@ -346,18 +380,73 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
             <Segment
               basic={true}
               loading={false}
+              secondary={true}
+              style={
+                Object {
+                  "padding": "10px",
+                }
+              }
             >
               <div
-                className="ui basic segment"
+                className="ui basic secondary segment"
+                style={
+                  Object {
+                    "padding": "10px",
+                  }
+                }
               >
                 <div
                   style={
                     Object {
-                      "minHeight": "350px",
+                      "alignItems": "center",
+                      "display": "flex",
+                      "height": "350px",
+                      "justifyContent": "center",
                       "visibility": "visible",
+                      "width": "350px",
                     }
                   }
                 >
+                  <div>
+                    <Button
+                      as="button"
+                      basic={true}
+                      color="blue"
+                      disabled={false}
+                      onClick={[Function]}
+                    >
+                      <Ref
+                        innerRef={
+                          Object {
+                            "current": <button
+                              class="ui blue basic button"
+                            >
+                              Browse ...
+                            </button>,
+                          }
+                        }
+                      >
+                        <RefFindNode
+                          innerRef={
+                            Object {
+                              "current": <button
+                                class="ui blue basic button"
+                              >
+                                Browse ...
+                              </button>,
+                            }
+                          }
+                        >
+                          <button
+                            className="ui blue basic button"
+                            onClick={[Function]}
+                          >
+                            Browse ...
+                          </button>
+                        </RefFindNode>
+                      </Ref>
+                    </Button>
+                  </div>
                   <CropperSection
                     cropper={
                       Object {
@@ -445,7 +534,7 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
                   as="button"
                   basic={true}
                   color="blue"
-                  disabled={false}
+                  disabled={true}
                   floated="right"
                   onClick={[Function]}
                 >
@@ -453,9 +542,11 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
                     innerRef={
                       Object {
                         "current": <button
-                          class="ui blue basic right floated button"
+                          class="ui blue basic disabled right floated button"
+                          disabled=""
+                          tabindex="-1"
                         >
-                          Browse
+                          Clear
                         </button>,
                       }
                     }
@@ -464,18 +555,22 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
                       innerRef={
                         Object {
                           "current": <button
-                            class="ui blue basic right floated button"
+                            class="ui blue basic disabled right floated button"
+                            disabled=""
+                            tabindex="-1"
                           >
-                            Browse
+                            Clear
                           </button>,
                         }
                       }
                     >
                       <button
-                        className="ui blue basic right floated button"
+                        className="ui blue basic disabled right floated button"
+                        disabled={true}
                         onClick={[Function]}
+                        tabIndex={-1}
                       >
-                        Browse
+                        Clear
                       </button>
                     </RefFindNode>
                   </Ref>
@@ -517,15 +612,36 @@ exports[`UploadAvatarForm component should shallow render View when isLoading is
       <Segment
         basic={true}
         loading={true}
+        secondary={true}
+        style={
+          Object {
+            "padding": "10px",
+          }
+        }
       >
         <div
           style={
             Object {
-              "minHeight": "350px",
+              "alignItems": "center",
+              "display": "flex",
+              "height": "350px",
+              "justifyContent": "center",
               "visibility": "hidden",
+              "width": "350px",
             }
           }
         >
+          <div>
+            <Button
+              as="button"
+              basic={true}
+              color="blue"
+              disabled={true}
+              onClick={[Function]}
+            >
+              Browse ...
+            </Button>
+          </div>
           <CropperSection
             cropper={Object {}}
             setCroppedAreaPixels={[Function]}
@@ -553,7 +669,7 @@ exports[`UploadAvatarForm component should shallow render View when isLoading is
           floated="right"
           onClick={[Function]}
         >
-          Browse
+          Clear
         </Button>
       </GridColumn>
     </GridRow>

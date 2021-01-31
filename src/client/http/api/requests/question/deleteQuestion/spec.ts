@@ -1,20 +1,24 @@
 import moxios from 'moxios'
 
+import { PageKey } from 'utils/index'
 import { api } from 'client/http/index'
 import deleteQuestion from './index'
 
-jest.mock('client/store', () => ({
+jest.mock('client/store/index', () => ({
   getStore: () => ({
     dispatch: jest.fn(),
     getState: () => ({
       environment: {
         API_URL: '/test',
       },
+      app: {
+        currentPageKey: PageKey.HomePage,
+      },
     }),
   }),
 }))
 
-jest.mock('client/render', () => ({
+jest.mock('client/render/index', () => ({
   getHistory: () => ({
     push: jest.fn(),
   }),
@@ -35,9 +39,7 @@ describe('deleteQuestion request', () => {
       })
     })
 
-    deleteQuestion('1234').then(res => {
-      expect(res.status).toEqual(200)
-      expect(res.data).toEqual('deleted')
+    deleteQuestion('1234').then(() => {
       done()
     })
   })

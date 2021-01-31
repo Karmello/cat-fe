@@ -6,7 +6,13 @@ exports[`ToolsSection component should shallow render 1`] = `
   columns={3}
   stackable={true}
 >
-  <GridColumn>
+  <GridColumn
+    style={
+      Object {
+        "padding": 0,
+      }
+    }
+  >
     <Header
       as="h5"
       content="Zoom"
@@ -20,7 +26,13 @@ exports[`ToolsSection component should shallow render 1`] = `
       tooltip={false}
     />
   </GridColumn>
-  <GridColumn>
+  <GridColumn
+    style={
+      Object {
+        "padding": 0,
+      }
+    }
+  >
     <Header
       as="h5"
       content="Rotation"
@@ -34,7 +46,13 @@ exports[`ToolsSection component should shallow render 1`] = `
       tooltip={false}
     />
   </GridColumn>
-  <GridColumn>
+  <GridColumn
+    style={
+      Object {
+        "padding": 0,
+      }
+    }
+  >
     <Button
       as="button"
       disabled={false}

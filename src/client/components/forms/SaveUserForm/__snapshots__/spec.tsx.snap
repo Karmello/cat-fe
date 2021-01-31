@@ -23871,6 +23871,7 @@ exports[`SaveUserForm component should run onSubmit method 1`] = `
             </FormField>
           </FormDropdown>
           <FormField
+            disabled={false}
             label="Sex"
             style={
               Object {
@@ -48167,6 +48168,7 @@ exports[`SaveUserForm component should run onSubmit method when isNew is true 1`
             </FormField>
           </FormDropdown>
           <FormField
+            disabled={false}
             label="Sex"
             style={
               Object {

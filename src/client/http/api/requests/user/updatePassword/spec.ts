@@ -20,7 +20,7 @@ jest.mock('client/store', () => ({
   }),
 }))
 
-jest.mock('client/render', () => ({
+jest.mock('client/render/index', () => ({
   getHistory: () => ({
     push: jest.fn(),
   }),
@@ -45,7 +45,7 @@ describe('updatePassword request', () => {
       res => {
         expect(res.status).toEqual(200)
         expect(res.data).toEqual(dbUserMock)
-        expect(dispatch).toHaveBeenCalledTimes(2)
+        expect(dispatch).toHaveBeenCalledTimes(4)
         done()
       }
     )

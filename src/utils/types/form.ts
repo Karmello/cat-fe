@@ -34,6 +34,10 @@ export type TAnswerQuestionFormValues = {
 }
 
 export type TBrowseQuestionsFormValues = {
+  userFilter: {
+    _id: string
+    username: string
+  }
   filter: Filter
   sortBy: SortBy
   keywords: string

@@ -1,24 +1,30 @@
 import moxios from 'moxios'
 
 import { Filter, SortBy } from 'shared/utils/index'
+import { FormName } from 'utils/index'
 import { api } from 'client/http/index'
 import { dbQuestionMock } from 'mocks/index'
 import getQuestions from './index'
 
 const dispatch = jest.fn()
 
-jest.mock('client/store', () => ({
+jest.mock('client/store/index', () => ({
   getStore: () => ({
     dispatch,
     getState: () => ({
       environment: {
         API_URL: '/test',
       },
+      form: {
+        [FormName.BrowseQuestionsForm]: {
+          userFilter: null,
+        },
+      },
     }),
   }),
 }))
 
-jest.mock('client/render', () => ({
+jest.mock('client/render/index', () => ({
   getHistory: () => ({
     push: jest.fn(),
   }),
@@ -39,14 +45,16 @@ describe('getQuestions request', () => {
       })
     })
 
-    getQuestions({
-      filter: Filter.All,
-      sortBy: SortBy.DateCreated,
-      pageNo: 1,
-    }).then(res => {
-      expect(res.status).toEqual(200)
-      expect(res.data).toEqual([dbQuestionMock])
-      expect(dispatch).toHaveBeenCalledTimes(3)
+    getQuestions(
+      {
+        userFilter: null,
+        filter: Filter.All,
+        sortBy: SortBy.DateCreated,
+        keywords: '',
+        keywordsMode: Filter.All,
+      },
+      1
+    ).then(res => {
       done()
     })
   })

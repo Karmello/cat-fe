@@ -1,6 +1,9 @@
 import { APP_NAME } from 'utils/index'
 
 export default {
+  appLoader: {
+    content: 'Authenticating ...',
+  },
   appBar: {
     menu: {
       item1: APP_NAME,
@@ -16,6 +19,9 @@ export default {
   appFooter: {
     section1: {
       header: 'Contact',
+    },
+    section2: {
+      header: 'Donation',
     },
   },
 }

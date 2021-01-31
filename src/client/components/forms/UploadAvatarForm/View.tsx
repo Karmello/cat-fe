@@ -15,6 +15,7 @@ export default ({
   onChoose,
   onBrowseClick,
   onUploadClick,
+  onClearClick,
 }) => (
   <>
     <input
@@ -25,20 +26,28 @@ export default ({
       onChange={onChoose}
     />
     <Grid centered>
-      {/* <Grid.Row verticalAlign="top">
-        <Message info content={dict.settingsPage.avatar.info} />
-      </Grid.Row> */}
       <Grid.Row>
         <ToolsSection cropper={cropper} setCropper={setCropper} isLoading={isLoading} />
       </Grid.Row>
       <Grid.Row>
-        <Segment basic loading={isLoading}>
+        <Segment basic secondary loading={isLoading} style={{ padding: '10px' }}>
           <div
             style={{
-              minHeight: AVATAR_SIZE + 'px',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              width: AVATAR_SIZE + 'px',
+              height: AVATAR_SIZE + 'px',
               visibility: isLoading ? 'hidden' : 'visible',
             }}
           >
+            {!cropper.image && (
+              <div>
+                <Button color="blue" onClick={onBrowseClick} disabled={isLoading} basic>
+                  {dict.settingsPage.buttons.browse}
+                </Button>
+              </div>
+            )}
             <CropperSection
               cropper={cropper}
               setCropper={setCropper}
@@ -57,8 +66,14 @@ export default ({
           >
             {dict.settingsPage.buttons.upload}
           </Button>
-          <Button floated="right" color="blue" onClick={onBrowseClick} disabled={isLoading} basic>
-            {dict.settingsPage.buttons.browse}
+          <Button
+            floated="right"
+            color="blue"
+            onClick={onClearClick}
+            disabled={!cropper.image || isLoading}
+            basic
+          >
+            {dict.settingsPage.buttons.clear}
           </Button>
         </Grid.Column>
       </Grid.Row>

@@ -17,20 +17,46 @@ exports[`App component should mount 1`] = `
       app={
         Object {
           "currentPageKey": "ROOT_PAGE",
-          "currentQuestionId": null,
+          "error": null,
           "isLoading": true,
-          "showNoAccessModal": false,
+          "isMakingRequest": false,
           "snackBar": Object {
             "msg": "",
             "type": null,
           },
         }
       }
+      browseQuestionsForm={
+        Object {
+          "filter": "ALL",
+          "keywords": "",
+          "keywordsMode": "ALL",
+          "sortBy": "timestamp",
+          "userFilter": null,
+        }
+      }
       dispatch={[Function]}
+      modal={
+        Object {
+          "delete-question-modal": Object {
+            "open": false,
+          },
+          "no-access-modal": Object {
+            "open": false,
+          },
+          "question-modal": Object {
+            "open": false,
+            "questionId": null,
+          },
+          "report-question-modal": Object {
+            "open": false,
+          },
+        }
+      }
       remoteData={
         Object {
           "newQuestion": null,
-          "profileUser": null,
+          "profileData": null,
           "questions": Object {
             "count": 0,
             "data": Array [],
@@ -69,20 +95,46 @@ exports[`App component should mount 2`] = `
       app={
         Object {
           "currentPageKey": "ROOT_PAGE",
-          "currentQuestionId": null,
+          "error": null,
           "isLoading": true,
-          "showNoAccessModal": false,
+          "isMakingRequest": false,
           "snackBar": Object {
             "msg": "",
             "type": null,
           },
         }
       }
+      browseQuestionsForm={
+        Object {
+          "filter": "ALL",
+          "keywords": "",
+          "keywordsMode": "ALL",
+          "sortBy": "timestamp",
+          "userFilter": null,
+        }
+      }
       dispatch={[Function]}
+      modal={
+        Object {
+          "delete-question-modal": Object {
+            "open": false,
+          },
+          "no-access-modal": Object {
+            "open": false,
+          },
+          "question-modal": Object {
+            "open": false,
+            "questionId": null,
+          },
+          "report-question-modal": Object {
+            "open": false,
+          },
+        }
+      }
       remoteData={
         Object {
           "newQuestion": null,
-          "profileUser": null,
+          "profileData": null,
           "questions": Object {
             "count": 0,
             "data": Array [],
@@ -111,11 +163,14 @@ exports[`App component should mount 2`] = `
           >
             <Loader
               active={true}
+              content="Authenticating ..."
               indeterminate={true}
             >
               <div
-                className="ui active indeterminate loader"
-              />
+                className="ui active indeterminate text loader"
+              >
+                Authenticating ...
+              </div>
             </Loader>
           </AppLoader>
         </Connect(AppLoader)>

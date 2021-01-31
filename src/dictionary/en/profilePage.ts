@@ -2,14 +2,11 @@ import { humanizeDateTime } from 'client/helpers'
 
 export default {
   header: 'Profile',
-  noUserInfo: {
-    header: 'Error',
-    description: 'No such user found.',
-  },
   badge: {
     userSinceInfo: (timestamp: number) => `Joined ${humanizeDateTime(timestamp)}`,
+    activatedIconTitle: 'Activated',
   },
   buttons: {
-    usersQuestionsLabel: (username: string) => `${username}'s questions`,
+    goToQuestions: 'Go to questions',
   },
 }
