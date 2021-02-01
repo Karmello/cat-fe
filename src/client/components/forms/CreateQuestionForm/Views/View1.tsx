@@ -1,6 +1,5 @@
 import React from 'react'
 import times from 'lodash/times'
-
 import { Form, Button, Grid, Message, Checkbox, Divider, Segment } from 'semantic-ui-react'
 
 import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
@@ -16,8 +15,7 @@ export default ({
   currentNumOfAnswers,
   onMultipleChoiceModeChange,
   onMaxSelectableChange,
-  onAddAnswerBtnClick,
-  onRemoveAnswerBtnClick,
+  onChangeNumOfAnswersBtnClick,
   onTextChange,
   onAnswerChange,
   onPreview,
@@ -27,68 +25,16 @@ export default ({
 
   const optionCellStyle = {
     display: 'flex',
-    flex: 1,
-    justifyContent: 'center',
     alignItems: 'center',
     height: '40px',
-  }
+    whiteSpace: 'nowrap',
+    paddingLeft: '10px',
+    paddingRight: '10px',
+  } as any
 
   return (
     <Form>
       <Grid columns={2} stackable>
-        <Grid.Column width={6}>
-          <Message info content={dict.createQuestionPage.info} />
-          <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
-            <div style={optionCellStyle}>
-              <Form.Field
-                control={Checkbox}
-                name="options.multipleChoice"
-                label={dict.createQuestionPage.fields.multipleChoiceMode}
-                checked={multipleChoice}
-                onChange={onMultipleChoiceModeChange}
-                toggle
-                style={{ whiteSpace: 'nowrap' }}
-              />
-            </div>
-            <div style={optionCellStyle}>
-              <Form.Dropdown
-                name="options.maxSelectable"
-                label={dict.createQuestionPage.fields.maxSelectableAnswers}
-                text={String(maxSelectable)}
-                value={maxSelectable}
-                options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
-                  value: i + MIN_NUM_OF_ANSWERS,
-                  label: i + MIN_NUM_OF_ANSWERS,
-                }))}
-                onChange={onMaxSelectableChange}
-                disabled={
-                  /* istanbul ignore next */
-                  !multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS
-                }
-                inline
-              />
-            </div>
-          </div>
-          <Divider hidden />
-          <Button.Group fluid>
-            <Button
-              content={dict.createQuestionPage.buttons.remove}
-              disabled={currentNumOfAnswers <= MIN_NUM_OF_ANSWERS}
-              onClick={onRemoveAnswerBtnClick}
-            />
-            <Button
-              content={
-                <>
-                  {dict.createQuestionPage.buttons.add}
-                  {currentNumOfAnswers < MAX_NUM_OF_ANSWERS &&
-                    ' (' + (MAX_NUM_OF_ANSWERS - currentNumOfAnswers) + ')'}
-                </>
-              }
-              disabled={currentNumOfAnswers >= MAX_NUM_OF_ANSWERS}
-              onClick={onAddAnswerBtnClick}
-            />
-          </Button.Group>
-        </Grid.Column>
         <Grid.Column width={10}>
           <Segment>
             <Form.TextArea
@@ -117,8 +63,54 @@ export default ({
             })}
           </Segment>
         </Grid.Column>
+        <Grid.Column width={6}>
+          <Message info content={dict.createQuestionPage.info} />
+          <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
+            <div style={optionCellStyle}>
+              <Form.Dropdown
+                label={dict.createQuestionPage.fields.numOfAnswers}
+                text={String(currentNumOfAnswers)}
+                options={times(MAX_NUM_OF_ANSWERS - 1, i => ({ value: i + 2, label: i + 2 }))}
+                value={currentNumOfAnswers}
+                onChange={onChangeNumOfAnswersBtnClick}
+                inline
+                pointing="top right"
+              />
+            </div>
+            <div style={optionCellStyle}>
+              <Form.Field
+                control={Checkbox}
+                name="options.multipleChoice"
+                label={dict.createQuestionPage.fields.multipleChoiceMode}
+                checked={multipleChoice}
+                onChange={onMultipleChoiceModeChange}
+                toggle
+                style={{ whiteSpace: 'nowrap' }}
+              />
+            </div>
+            <div style={optionCellStyle}>
+              <Form.Dropdown
+                name="options.maxSelectable"
+                label={dict.createQuestionPage.fields.maxSelectableAnswers}
+                text={String(maxSelectable)}
+                value={maxSelectable}
+                options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
+                  value: i + MIN_NUM_OF_ANSWERS,
+                  label: i + MIN_NUM_OF_ANSWERS,
+                }))}
+                onChange={onMaxSelectableChange}
+                disabled={
+                  /* istanbul ignore next */
+                  !multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS
+                }
+                inline
+                pointing="top right"
+              />
+            </div>
+          </div>
+        </Grid.Column>
       </Grid>
-      <Divider hidden />
+      <Divider section />
       <Button
         floated="right"
         color="blue"

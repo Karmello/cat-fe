@@ -8,29 +8,25 @@ import Views from './Views'
 type TProps = {
   userData: IUser
   minNumOfAnswers: number
-  maxNumOfAnswers: number
   disableSubmit?: boolean
 }
 
 export const CreateQuestionForm = (props: TProps) => {
   //
-  const { minNumOfAnswers, maxNumOfAnswers } = props
+  const { minNumOfAnswers } = props
 
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
   const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(minNumOfAnswers)
 
-  const onAddAnswer = () => {
-    if (currentNumOfAnswers < maxNumOfAnswers) setCurrentNumOfAnswers(currentNumOfAnswers + 1)
-  }
-
-  const onRemoveAnswer = () => {
-    if (currentNumOfAnswers > minNumOfAnswers) setCurrentNumOfAnswers(currentNumOfAnswers - 1)
+  const onChangeNumOfAnswers = (newNumOfAnswers: number) => {
+    setCurrentNumOfAnswers(newNumOfAnswers)
   }
 
   const onPreview = () => {
     setCurrentViewNum(2)
     window.scrollTo(0, 0)
   }
+
   const onGoBack = () => {
     setCurrentViewNum(1)
     window.scrollTo(0, 0)
@@ -52,8 +48,7 @@ export const CreateQuestionForm = (props: TProps) => {
       onPreview={onPreview}
       onGoBack={onGoBack}
       onSubmit={onSubmit}
-      onAddAnswer={onAddAnswer}
-      onRemoveAnswer={onRemoveAnswer}
+      onChangeNumOfAnswers={onChangeNumOfAnswers}
       currentViewNum={currentViewNum}
       currentNumOfAnswers={currentNumOfAnswers}
     />

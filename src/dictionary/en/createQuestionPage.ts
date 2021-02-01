@@ -5,6 +5,7 @@ export default {
   fields: {
     yourQuestion: 'Your question',
     maxSelectableAnswers: 'Max selectable answers',
+    numOfAnswers: 'Number of answers',
     multipleChoiceMode: 'Multiple choice mode',
     answerNumber: (no: number): string => `Answer ${no}`,
   },

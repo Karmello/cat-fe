@@ -1,10 +1,10 @@
 import React from 'react'
 import { Formik } from 'formik'
 import { Loader } from 'semantic-ui-react'
+import times from 'lodash/times'
 
 import {
   MIN_NUM_OF_ANSWERS,
-  MAX_NUM_OF_ANSWERS,
   QUESTION_INPUT_MIN_LENGTH,
   QUESTION_INPUT_MAX_LENGTH,
   ANSWER_INPUT_MAX_LENGTH,
@@ -23,8 +23,7 @@ const CreateQuestionForm = ({
   onPreview,
   onGoBack,
   onSubmit,
-  onAddAnswer,
-  onRemoveAnswer,
+  onChangeNumOfAnswers,
   currentViewNum,
   currentNumOfAnswers,
 }) => (
@@ -67,27 +66,29 @@ const CreateQuestionForm = ({
       }
 
       /* istanbul ignore next */
-      const onAddAnswerBtnClick = () => {
-        if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) {
-          if (multipleChoice && maxSelectable === 1)
-            setFieldValue('options.maxSelectable', MIN_NUM_OF_ANSWERS)
-          errors[`answer${currentNumOfAnswers + 1}`] = ''
-          onAddAnswer()
-        }
-      }
-
-      /* istanbul ignore next */
-      const onRemoveAnswerBtnClick = () => {
-        if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) {
-          if (multipleChoice && maxSelectable > MIN_NUM_OF_ANSWERS) {
-            setFieldValue('options.maxSelectable', maxSelectable - 1)
+      const onChangeNumOfAnswersBtnClick = (e, { value }) => {
+        if (value !== currentNumOfAnswers) {
+          if (multipleChoice) {
+            if (maxSelectable === 1) {
+              setFieldValue('options.maxSelectable', MIN_NUM_OF_ANSWERS)
+            } else if (maxSelectable > MIN_NUM_OF_ANSWERS) {
+              setFieldValue('options.maxSelectable', maxSelectable - 1)
+            }
           }
+          onChangeNumOfAnswers(value)
+        }
+        if (value > currentNumOfAnswers) {
+          times(value - currentNumOfAnswers, i => {
+            errors[`answer${currentNumOfAnswers + 1 + i}`] = ''
+          })
+        } else if (value < currentNumOfAnswers) {
           setFieldValue(
             'answers',
-            values.answers.filter((a, i) => i < currentNumOfAnswers - 1)
+            values.answers.filter((a, i) => i < value)
           )
-          delete errors[`answer${currentNumOfAnswers}`]
-          onRemoveAnswer()
+          times(currentNumOfAnswers - value, i => {
+            delete errors[`answer${currentNumOfAnswers - i}`]
+          })
         }
       }
 
@@ -118,8 +119,7 @@ const CreateQuestionForm = ({
               currentNumOfAnswers={currentNumOfAnswers}
               onMultipleChoiceModeChange={onMultipleChoiceModeChange}
               onMaxSelectableChange={onMaxSelectableChange}
-              onAddAnswerBtnClick={onAddAnswerBtnClick}
-              onRemoveAnswerBtnClick={onRemoveAnswerBtnClick}
+              onChangeNumOfAnswersBtnClick={onChangeNumOfAnswersBtnClick}
               onTextChange={onTextChange}
               onAnswerChange={onAnswerChange}
               onPreview={onPreview}
