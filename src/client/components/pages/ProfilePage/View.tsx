@@ -2,8 +2,8 @@ import React from 'react'
 import { Header, Segment, Icon, Grid, Placeholder, Button, Divider } from 'semantic-ui-react'
 
 import { IUser } from 'shared/utils/index'
-import { COUNTRY_FLAG_SIZE, TProfileData } from 'utils/index'
-import { UserAvatar } from 'client/components/index'
+import { COUNTRY_FLAG_SIZE, TProfileData, PageKey } from 'utils/index'
+import { UserAvatar, SectionHeader } from 'client/components/index'
 import dict from 'dictionary/index'
 
 type TProps = {
@@ -21,15 +21,7 @@ const View = (props: TProps) => {
 
   return (
     <>
-      <Segment tertiary>
-        <Header as="h4">
-          <div style={{ position: 'relative', top: '2px' }}>
-            <Icon name="user" color="blue" />
-            {dict.profilePage.header}
-          </div>
-        </Header>
-      </Segment>
-      <Divider hidden />
+      <SectionHeader componentName={PageKey.ProfilePage} />
       <Segment padded>
         <Grid columns={2} stackable centered>
           <Grid.Column width={6}>

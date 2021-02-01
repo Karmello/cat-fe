@@ -1,9 +1,15 @@
 import React, { useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { Header, Grid, Divider, Icon, Segment, Button } from 'semantic-ui-react'
+import { Grid, Segment, Button } from 'semantic-ui-react'
 
-import { SaveUserForm, UpdatePasswordForm, UploadAvatarForm } from 'client/components/index'
-import { TStore, APP_ICONS } from 'utils/index'
+import {
+  SaveUserForm,
+  UpdatePasswordForm,
+  UploadAvatarForm,
+  SectionHeader,
+} from 'client/components/index'
+import { TStore, APP_ICONS, PageKey } from 'utils/index'
+
 import dict from 'dictionary/index'
 
 import styles from 'client/styles.module.css'
@@ -17,15 +23,7 @@ const SettingsPage = ({ remoteData }) => {
 
   return (
     <>
-      <Segment tertiary>
-        <Header as="h4">
-          <div style={{ position: 'relative', top: '2px' }}>
-            <Icon name="settings" color="blue" />
-            {dict.settingsPage.header}
-          </div>
-        </Header>
-      </Segment>
-      <Divider hidden />
+      <SectionHeader componentName={PageKey.SettingsPage} />
       <Grid columns={2} stackable centered>
         <Grid.Column width="4">
           <div className={styles.fluidMenu}>

@@ -2,20 +2,17 @@ import React from 'react'
 import get from 'lodash/get'
 
 import {
-  Header,
   Icon,
   Divider,
   Pagination,
   Statistic,
   Button,
   Dropdown,
-  Label,
-  Segment,
   Placeholder,
 } from 'semantic-ui-react'
 
-import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'utils/index'
-import { BrowseQuestionsForm } from 'client/components/index'
+import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS, PageKey } from 'utils/index'
+import { BrowseQuestionsForm, SectionHeader } from 'client/components/index'
 import { formatNumber } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
@@ -37,29 +34,12 @@ export default ({
   browseQuestionsForm,
 }) => (
   <>
-    <Segment tertiary>
-      <Header as="h4">
-        <div style={{ position: 'relative', top: '2px' }}>
-          <Icon name="search" color="blue" />
-          <span style={{ marginLeft: '5px' }}>{dict.browseQuestionsPage.header}</span>
-          <span
-            style={{
-              float: 'right',
-              visibility: browseQuestionsForm.userFilter ? 'visible' : 'hidden',
-              marginLeft: '15px',
-              position: 'relative',
-              top: '-6px',
-            }}
-          >
-            <Label size="large">
-              {remoteData.profileData && remoteData.profileData.user.username}
-              <Icon name="delete" onClick={onRemoveUsername} />
-            </Label>
-          </span>
-        </div>
-      </Header>
-    </Segment>
-    <Divider hidden />
+    <SectionHeader
+      componentName={PageKey.BrowseQuestionsPage}
+      browseQuestionsForm={browseQuestionsForm}
+      remoteData={remoteData}
+      onRemoveUsername={onRemoveUsername}
+    />
     <BrowseQuestionsForm
       remoteData={remoteData}
       activePage={activePage}

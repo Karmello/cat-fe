@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { Header, Button, Icon, Step, Divider, Statistic, Message, Segment } from 'semantic-ui-react'
+import { Header, Button, Icon, Step, Divider, Statistic, Message } from 'semantic-ui-react'
 
 import { PageKey, TStore } from 'utils/index'
 import { formatNumber, navigateTo } from 'client/helpers/index'
 import { readStats } from 'client/http/index'
 import { storeStatsData } from 'client/store/actions'
+import { SectionHeader } from 'client/components/index'
 import dict from 'dictionary/index'
 
 const HomePage = ({ user, stats }) => {
@@ -20,15 +21,7 @@ const HomePage = ({ user, stats }) => {
 
   return (
     <>
-      <Segment tertiary textAlign="center">
-        <Header as="h4">
-          <div style={{ position: 'relative', top: '2px' }}>
-            <Icon name="handshake outline" color="blue" />
-            {dict.homePage.header}
-          </div>
-        </Header>
-      </Segment>
-      <Divider hidden />
+      <SectionHeader componentName={PageKey.HomePage} />
       <Step.Group fluid widths="3">
         <Step>
           <Step.Content>

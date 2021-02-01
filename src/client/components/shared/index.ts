@@ -1,4 +1,5 @@
 export { default as BucketImgLoader } from './BucketImgLoader/index'
+export { default as SectionHeader } from './SectionHeader/index'
 export { default as UserAvatar } from './UserAvatar/index'
 
 export { default as QuestionHeader } from './Question/Header/index'

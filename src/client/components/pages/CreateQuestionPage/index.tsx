@@ -1,11 +1,9 @@
 import React from 'react'
 import { connect } from 'react-redux'
-import { Header, Icon, Divider, Segment } from 'semantic-ui-react'
 
 import { IUser, MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
-import { CreateQuestionForm } from 'client/components/index'
-import dict from 'dictionary/index'
-import { TStore } from 'utils/index'
+import { TStore, PageKey } from 'utils/index'
+import { CreateQuestionForm, SectionHeader } from 'client/components/index'
 
 type TProps = {
   userData: IUser
@@ -13,15 +11,7 @@ type TProps = {
 
 export const CreateQuestionPage = ({ userData }: TProps) => (
   <>
-    <Segment tertiary>
-      <Header as="h4">
-        <div style={{ position: 'relative', top: '2px' }}>
-          <Icon name="write" color="blue" />
-          {dict.createQuestionPage.header}
-        </div>
-      </Header>
-    </Segment>
-    <Divider hidden />
+    <SectionHeader componentName={PageKey.CreateQuestionPage} />
     <CreateQuestionForm
       userData={userData}
       minNumOfAnswers={MIN_NUM_OF_ANSWERS}
