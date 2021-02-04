@@ -3,19 +3,20 @@ import { Formik } from 'formik'
 import { Form, Button, Loader, Message, Divider } from 'semantic-ui-react'
 
 import {
-  checkPresence,
-  checkMinLength,
-  checkMaxLength,
-  checkAlphaChars,
-} from 'client/validation/index'
-
-import {
   USERNAME_MIN_LENGTH,
   USERNAME_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,
 } from 'shared/utils/index'
 
+import {
+  checkPresence,
+  checkMinLength,
+  checkMaxLength,
+  checkAlphaChars,
+} from 'client/validation/index'
+
+import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 
 export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsyncErrMsg }) => (
@@ -66,6 +67,7 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
               disabled={isSubmitting}
               autoComplete="new-password"
             />
+            <MyDivider />
             <Form.Input
               name="password"
               type="password"

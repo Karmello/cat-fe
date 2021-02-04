@@ -1,5 +1,5 @@
 import React from 'react'
-import { Button, Grid, Segment } from 'semantic-ui-react'
+import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
 import { AVATAR_SIZE } from 'utils/index'
 import { CropperSection, ToolsSection } from './components/index'
@@ -13,9 +13,10 @@ export default ({
   setCroppedAreaPixels,
   isLoading,
   onChoose,
-  onBrowseClick,
+  onOpenClick,
   onUploadClick,
   onClearClick,
+  onResetClick,
 }) => (
   <>
     <input
@@ -25,12 +26,19 @@ export default ({
       style={{ display: 'none' }}
       onChange={onChoose}
     />
-    <Grid centered>
-      <Grid.Row>
-        <ToolsSection cropper={cropper} setCropper={setCropper} isLoading={isLoading} />
-      </Grid.Row>
-      <Grid.Row>
-        <Segment basic secondary loading={isLoading} style={{ padding: '10px' }}>
+    <Grid stackable centered columns={2}>
+      <Grid.Column width={11}>
+        <Segment
+          basic
+          secondary
+          loading={isLoading}
+          style={{
+            width: AVATAR_SIZE + 'px',
+            height: AVATAR_SIZE + 'px',
+            margin: '0 auto',
+            padding: 0,
+          }}
+        >
           <div
             style={{
               display: 'flex',
@@ -38,13 +46,13 @@ export default ({
               alignItems: 'center',
               width: AVATAR_SIZE + 'px',
               height: AVATAR_SIZE + 'px',
-              visibility: isLoading ? 'hidden' : 'visible',
+              margin: '0 auto',
             }}
           >
             {!cropper.image && (
-              <div>
-                <Button color="blue" onClick={onBrowseClick} disabled={isLoading} basic>
-                  {dict.settingsPage.buttons.browse}
+              <div style={{ visibility: isLoading ? 'hidden' : 'visible' }}>
+                <Button color="blue" onClick={onOpenClick} disabled={isLoading} basic>
+                  {dict.settingsPage.buttons.open}
                 </Button>
               </div>
             )}
@@ -55,28 +63,36 @@ export default ({
             />
           </div>
         </Segment>
-      </Grid.Row>
-      <Grid.Row>
-        <Grid.Column>
-          <Button
-            floated="right"
-            color="blue"
-            onClick={onUploadClick}
-            disabled={!cropper.image || isLoading}
-          >
-            {dict.settingsPage.buttons.upload}
-          </Button>
-          <Button
-            floated="right"
-            color="blue"
-            onClick={onClearClick}
-            disabled={!cropper.image || isLoading}
-            basic
-          >
-            {dict.settingsPage.buttons.clear}
-          </Button>
-        </Grid.Column>
-      </Grid.Row>
+        <Divider hidden />
+        <Grid centered>
+          <Grid.Row>
+            <Button.Group>
+              <Button
+                basic
+                color="blue"
+                disabled={isLoading || !cropper.image}
+                onClick={onResetClick}
+              >
+                {dict.settingsPage.buttons.reset}
+              </Button>
+              <Button
+                basic
+                color="blue"
+                onClick={onClearClick}
+                disabled={!cropper.image || isLoading}
+              >
+                {dict.settingsPage.buttons.clear}
+              </Button>
+              <Button color="blue" onClick={onUploadClick} disabled={!cropper.image || isLoading}>
+                {dict.settingsPage.buttons.upload}
+              </Button>
+            </Button.Group>
+          </Grid.Row>
+        </Grid>
+      </Grid.Column>
+      <Grid.Column width={5}>
+        <ToolsSection cropper={cropper} setCropper={setCropper} isLoading={isLoading} />
+      </Grid.Column>
     </Grid>
   </>
 )

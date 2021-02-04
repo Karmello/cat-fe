@@ -4,6 +4,7 @@ import { Form, Button, Loader, Grid, Divider } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 
 import { Sex } from 'shared/utils/index'
+import { MyDivider } from 'client/components/index'
 import { handleError } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
@@ -133,6 +134,7 @@ export default ({
               autoComplete="new-password"
               error={handleError(errors, 'email')}
             />
+            <MyDivider />
             <Form.Input
               name="username"
               label={dict.authPage.register.fields.username}
@@ -143,18 +145,22 @@ export default ({
               autoComplete="new-password"
               error={handleError(errors, 'username')}
             />
+            <MyDivider />
             {isNew && (
-              <Form.Input
-                name="password"
-                type="password"
-                label={dict.authPage.register.fields.password}
-                placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
-                value={values.password}
-                onChange={onPasswordChange}
-                disabled={isSubmitting}
-                autoComplete="off"
-                error={handleError(errors, 'password')}
-              />
+              <>
+                <Form.Input
+                  name="password"
+                  type="password"
+                  label={dict.authPage.register.fields.password}
+                  placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
+                  value={values.password}
+                  onChange={onPasswordChange}
+                  disabled={isSubmitting}
+                  autoComplete="off"
+                  error={handleError(errors, 'password')}
+                />
+                <MyDivider />
+              </>
             )}
             <Form.Field
               name="dateOfBirth"
@@ -175,6 +181,7 @@ export default ({
               icon={false}
               error={handleError(errors, 'dateOfBirth')}
             />
+            <MyDivider />
             <Form.Dropdown
               name="country"
               label={dict.authPage.register.fields.country.label}
@@ -187,6 +194,7 @@ export default ({
               selection
               error={handleError(errors, 'country')}
             />
+            <MyDivider />
             <Form.Field
               label={dict.authPage.register.fields.sex}
               error={handleError(errors, 'sex')}

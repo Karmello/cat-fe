@@ -21,7 +21,7 @@ type TStyle = {
 
 const sizes = {
   S: { width: '40px', height: '40px' },
-  M: { width: '100px', height: '100px' },
+  M: { width: '75px', height: '75px' },
   L: { width: '200px', height: '200px' },
 }
 

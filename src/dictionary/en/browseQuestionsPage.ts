@@ -8,8 +8,8 @@ export default {
       all: 'All',
       created: 'Created',
       answered: 'Answered',
-      notAnswered: 'Not answered',
-      watched: 'Watched',
+      notAnswered: 'Not yet answered',
+      watched: 'Watching',
     },
     sort: {
       label: 'Sort by',

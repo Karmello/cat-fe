@@ -43,6 +43,7 @@ const CreateQuestionForm = ({
       setFieldValue,
       dirty,
       isValid,
+      resetForm,
     }) => {
       /* istanbul ignore next */
       const onMultipleChoiceModeChange = (e, { checked }) => {
@@ -102,6 +103,9 @@ const CreateQuestionForm = ({
       /* istanbul ignore next */
       const onSubmitBtnClick = () => handleSubmit()
 
+      /* istanbul ignore next */
+      const onClearBtnClick = () => resetForm()
+
       const { multipleChoice, maxSelectable } = values.options
 
       return (
@@ -123,6 +127,7 @@ const CreateQuestionForm = ({
               onTextChange={onTextChange}
               onAnswerChange={onAnswerChange}
               onPreview={onPreview}
+              onClearBtnClick={onClearBtnClick}
             />
           )}
           {currentViewNum === 2 && (

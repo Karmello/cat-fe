@@ -1,5 +1,3 @@
-import { AVATAR_SIZE } from 'utils/index'
-
 export default {
   header: 'Settings',
   tabs: {
@@ -7,23 +5,37 @@ export default {
     password: 'Password',
     profilePicture: 'Avatar',
   },
+  userDetails: {
+    messages: {
+      saved: 'Saved !',
+    },
+  },
   password: {
     fields: {
       currentPassword: 'Current password',
       newPassword: 'New password',
     },
+    messages: {
+      saved: 'Saved !',
+    },
   },
   avatar: {
-    info: `Your avatar size will be ${AVATAR_SIZE} x ${AVATAR_SIZE} pixels.`,
+    sliders: {
+      zoom: 'Zoom',
+      rotation: 'Rotation',
+    },
+    messages: {
+      success: 'Uploaded !',
+      warning: 'Allowed formats: png, jpg, jpeg.',
+      error: 'Something went wrong :(',
+    },
   },
   buttons: {
     submit: 'Submit',
     upload: 'Upload',
-    browse: 'Browse ...',
+    open: 'Open ...',
     clear: 'Clear',
+    reset: 'Reset',
   },
   loader: 'Submitting ...',
-  messages: {
-    saved: 'Saved !',
-  },
 }

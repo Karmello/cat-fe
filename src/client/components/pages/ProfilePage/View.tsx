@@ -3,7 +3,7 @@ import { Header, Segment, Icon, Grid, Placeholder, Button, Divider } from 'seman
 
 import { IUser } from 'shared/utils/index'
 import { COUNTRY_FLAG_SIZE, TProfileData, PageKey } from 'utils/index'
-import { UserAvatar, SectionHeader } from 'client/components/index'
+import { UserAvatar, PageSection } from 'client/components/index'
 import dict from 'dictionary/index'
 
 type TProps = {
@@ -20,79 +20,76 @@ const View = (props: TProps) => {
   if (!authUser) return null
 
   return (
-    <>
-      <SectionHeader componentName={PageKey.ProfilePage} />
-      <Segment padded>
-        <Grid columns={2} stackable centered>
-          <Grid.Column width={6}>
-            <UserAvatar customUserId={profileData && profileData.user._id} size="L" />
-          </Grid.Column>
-          <Grid.Column width={10}>
+    <PageSection name={PageKey.ProfilePage}>
+      <Grid columns={2} stackable>
+        <Grid.Column width={6}>
+          <UserAvatar customUserId={profileData && profileData.user._id} size="L" />
+        </Grid.Column>
+        <Grid.Column width={10}>
+          <div style={{ maxWidth: '400px', margin: '0 auto' }}>
             {profileData ? (
-              <div style={{ maxWidth: '350px', margin: '0 auto' }}>
-                <Segment>
-                  <div style={{ display: 'flex' }}>
-                    <div style={{ flex: 1 }}>
-                      <Header>
-                        <span style={{ textDecoration: 'underline' }}>
-                          {profileData.user.username}
+              <Segment>
+                <div style={{ display: 'flex' }}>
+                  <div style={{ flex: 1 }}>
+                    <Header>
+                      <span style={{ textDecoration: 'underline' }}>
+                        {profileData.user.username}
+                      </span>
+                      {authUser._id === profileData.user._id && profileData.user.active && (
+                        <span
+                          style={{ marginLeft: '5px' }}
+                          title={dict.profilePage.badge.activatedIconTitle}
+                        >
+                          <Icon name="check circle outline" color="green" />
                         </span>
-                        {authUser._id === profileData.user._id && profileData.user.active && (
-                          <span
-                            style={{ marginLeft: '5px' }}
-                            title={dict.profilePage.badge.activatedIconTitle}
-                          >
-                            <Icon name="check circle outline" color="green" />
-                          </span>
-                        )}
-                      </Header>
-                      <Header.Subheader>
-                        <a href={'mailto:' + profileData.user.email}>{profileData.user.email}</a>
-                      </Header.Subheader>
-                      <Header.Subheader>
-                        {dict.profilePage.badge.userSinceInfo(profileData.user.timestamp)}
-                      </Header.Subheader>
-                    </div>
-                    <div>
-                      <img
-                        src={src}
-                        title={countryLabel}
-                        alt={countryLabel}
-                        width={COUNTRY_FLAG_SIZE}
-                        height={COUNTRY_FLAG_SIZE}
-                        style={{ position: 'relative', top: '-8px' }}
+                      )}
+                    </Header>
+                    <Header.Subheader>
+                      <a href={'mailto:' + profileData.user.email}>{profileData.user.email}</a>
+                    </Header.Subheader>
+                    <Header.Subheader>
+                      {dict.profilePage.badge.userSinceInfo(profileData.user.timestamp)}
+                    </Header.Subheader>
+                  </div>
+                  <div>
+                    <img
+                      src={src}
+                      title={countryLabel}
+                      alt={countryLabel}
+                      width={COUNTRY_FLAG_SIZE}
+                      height={COUNTRY_FLAG_SIZE}
+                      style={{ position: 'relative', top: '-8px' }}
+                    />
+                  </div>
+                </div>
+                {profileData.user._id !== authUser._id && (
+                  <>
+                    <Divider />
+                    <div style={{ textAlign: 'center' }}>
+                      <Button
+                        color="blue"
+                        label={{
+                          basic: true,
+                          color: 'blue',
+                          pointing: 'left',
+                          content: profileData.count.questions,
+                        }}
+                        content={dict.profilePage.buttons.goToQuestions}
+                        onClick={onUserQuestionsClick}
                       />
                     </div>
-                  </div>
-                  {profileData.user._id !== authUser._id && (
-                    <>
-                      <Divider />
-                      <div style={{ textAlign: 'center' }}>
-                        <Button
-                          color="blue"
-                          label={{
-                            basic: true,
-                            color: 'blue',
-                            pointing: 'left',
-                            content: profileData.count.questions,
-                          }}
-                          content={dict.profilePage.buttons.goToQuestions}
-                          onClick={onUserQuestionsClick}
-                        />
-                      </div>
-                    </>
-                  )}
-                </Segment>
-              </div>
+                  </>
+                )}
+              </Segment>
             ) : (
-              <Placeholder style={{ height: '152px' }}>
+              <Placeholder style={{ height: '50px' }}>
                 <Placeholder.Image square />
               </Placeholder>
             )}
-          </Grid.Column>
-        </Grid>
-      </Segment>
-    </>
+          </div>
+        </Grid.Column>
+      </Grid>
+    </PageSection>
   )
 }
 

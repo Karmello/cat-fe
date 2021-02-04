@@ -27,3 +27,7 @@ body {
 i.bordered.icon {
   padding: 0.52em 0 !important;
 }
+
+.reactEasyCrop_CropArea {
+  box-shadow: none !important;
+}

@@ -30,12 +30,20 @@ const UploadAvatarForm = ({ userId }: TProps) => {
     imageInputElem = document.getElementById(IMAGE_INPUT_ID) as HTMLInputElement
   }, [])
 
-  const onBrowseClick = () => imageInputElem.click()
+  const onOpenClick = () => imageInputElem.click()
 
   const onClearClick = () => {
     setCropper(cropperDefaults)
     imageInputElem.value = ''
   }
+
+  const onResetClick = () =>
+    setCropper({
+      ...cropper,
+      zoom: cropperDefaults.zoom,
+      rotation: cropperDefaults.rotation,
+      image: cropper.image,
+    })
 
   const onChoose = e => {
     if (!/(\.jpg|\.jpeg|\.png)$/i.exec(imageInputElem.value)) {
@@ -50,12 +58,12 @@ const UploadAvatarForm = ({ userId }: TProps) => {
           ...cropperDefaults,
           image: fileReader.result as any,
         })
-        setTimeout(() => setLoading(false))
+        setLoading(false)
       }, REQUEST_DELAY)
     }
     if (e.target.files[0]) {
       const file = e.target.files[0]
-      setTimeout(() => fileReader.readAsDataURL(file), REQUEST_DELAY)
+      fileReader.readAsDataURL(file)
     }
   }
 
@@ -91,9 +99,10 @@ const UploadAvatarForm = ({ userId }: TProps) => {
       setCroppedAreaPixels={setCroppedAreaPixels}
       isLoading={isLoading}
       onChoose={onChoose}
-      onBrowseClick={onBrowseClick}
+      onOpenClick={onOpenClick}
       onUploadClick={onUploadClick}
       onClearClick={onClearClick}
+      onResetClick={onResetClick}
     />
   )
 }

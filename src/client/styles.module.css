@@ -1,5 +1,5 @@
 .container {
-  max-width: 700px;
+  max-width: 850px;
   min-height: 70em;
   margin: 0 auto;
   padding-top: 3em;
@@ -21,7 +21,7 @@
 
 .fluidMenuItem {
   white-space: nowrap;
-  margin: 2px;
+  margin: 3px;
 }
 
 @media only screen and (min-width: 767px) {

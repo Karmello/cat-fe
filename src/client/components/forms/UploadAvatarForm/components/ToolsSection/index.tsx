@@ -1,20 +1,12 @@
 import React from 'react'
-import { Button, Header, Grid } from 'semantic-ui-react'
+import { Header, Segment, Grid } from 'semantic-ui-react'
 import { Slider } from 'rsuite'
 
-import dict from './../../dictionary'
+import { MyDivider } from 'client/components/index'
+import dict from 'dictionary/index'
 import cropperDefaults from './../../defaults'
 
 const ToolsSection = ({ cropper, setCropper, isLoading }) => {
-  /* istanbul ignore next */
-  const onResetClick = () =>
-    setCropper({
-      ...cropper,
-      zoom: cropperDefaults.zoom,
-      rotation: cropperDefaults.rotation,
-      image: cropper.image,
-    })
-
   /* istanbul ignore next */
   const onZoomChange = value => setCropper({ ...cropper, zoom: Number(value) })
   /* istanbul ignore next */
@@ -23,37 +15,45 @@ const ToolsSection = ({ cropper, setCropper, isLoading }) => {
   const { minZoom, maxZoom } = cropperDefaults
 
   return (
-    <Grid columns={3} stackable centered>
-      <Grid.Column style={{ padding: 0 }}>
-        <Header as="h5" content={dict.sliders.zoom} />
-        <Slider
-          value={cropper.zoom}
-          min={minZoom}
-          max={maxZoom}
-          step={0.001}
-          tooltip={false}
-          disabled={isLoading || !cropper.image}
-          onChange={onZoomChange}
-        />
-      </Grid.Column>
-      <Grid.Column style={{ padding: 0 }}>
-        <Header as="h5" content={dict.sliders.rotation} />
-        <Slider
-          value={cropper.rotation}
-          min={0}
-          max={360}
-          step={0.001}
-          tooltip={false}
-          disabled={isLoading || !cropper.image}
-          onChange={onRotationChange}
-        />
-      </Grid.Column>
-      <Grid.Column style={{ padding: 0 }}>
-        <Button floated="right" disabled={isLoading || !cropper.image} onClick={onResetClick}>
-          {dict.buttons.reset}
-        </Button>
-      </Grid.Column>
-    </Grid>
+    <>
+      <Grid centered columns={1}>
+        <Grid.Column width={16}>
+          <Grid.Row>
+            <Segment>
+              <Header as="h5" content={dict.settingsPage.avatar.sliders.zoom} />
+              <div style={{ marginLeft: '5px', marginRight: '5px' }}>
+                <Slider
+                  value={cropper.zoom}
+                  min={minZoom}
+                  max={maxZoom}
+                  step={0.001}
+                  tooltip={false}
+                  disabled={isLoading || !cropper.image}
+                  onChange={onZoomChange}
+                />
+              </div>
+            </Segment>
+          </Grid.Row>
+          <MyDivider />
+          <Grid.Row>
+            <Segment>
+              <Header as="h5" content={dict.settingsPage.avatar.sliders.rotation} />
+              <div style={{ marginLeft: '5px', marginRight: '5px' }}>
+                <Slider
+                  value={cropper.rotation}
+                  min={0}
+                  max={360}
+                  step={0.001}
+                  tooltip={false}
+                  disabled={isLoading || !cropper.image}
+                  onChange={onRotationChange}
+                />
+              </div>
+            </Segment>
+          </Grid.Row>
+        </Grid.Column>
+      </Grid>
+    </>
   )
 }
 

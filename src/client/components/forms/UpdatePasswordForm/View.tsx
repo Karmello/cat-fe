@@ -3,6 +3,7 @@ import { Formik } from 'formik'
 import { Form, Loader, Button, Divider } from 'semantic-ui-react'
 
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils/index'
+import { MyDivider } from 'client/components/index'
 import { handleError } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
@@ -79,6 +80,7 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
               autoComplete="off"
               error={handleError(errors, 'currentPassword')}
             />
+            <MyDivider />
             <Form.Input
               name="newPassword"
               type="password"

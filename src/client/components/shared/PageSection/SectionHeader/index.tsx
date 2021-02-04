@@ -1,11 +1,11 @@
 import React from 'react'
-import { Segment, Header, Icon, Divider, Label } from 'semantic-ui-react'
+import { Segment, Header, Icon, Label } from 'semantic-ui-react'
 
 import { TBrowseQuestionsFormValues, TRemoteData, PageKey, FormName } from 'utils/index'
 import dict from 'dictionary/index'
 
 type TProps = {
-  componentName: PageKey | FormName
+  name: PageKey | FormName
   browseQuestionsForm?: TBrowseQuestionsFormValues
   remoteData?: TRemoteData
   onRemoveUsername?: () => void
@@ -45,18 +45,16 @@ const config = {
 
 const height = '50px'
 
-export default ({ componentName, browseQuestionsForm, remoteData, onRemoveUsername }: TProps) => {
+export default ({ name, browseQuestionsForm, remoteData, onRemoveUsername }: TProps) => {
   //
-  const { iconName, header, headerAlign } = config[componentName]
+  const { iconName, header, headerAlign } = config[name]
 
   const showUserFilter =
-    browseQuestionsForm &&
-    browseQuestionsForm.userFilter &&
-    componentName === PageKey.BrowseQuestionsPage
+    browseQuestionsForm && browseQuestionsForm.userFilter && name === PageKey.BrowseQuestionsPage
 
   return (
     <>
-      <Segment tertiary style={{ height, padding: '0 20px 0 20px' }}>
+      <Segment tertiary style={{ height, padding: '0 20px 0 20px' }} attached="top">
         <Header as="h4" textAlign={headerAlign}>
           <div
             style={{
@@ -82,7 +80,6 @@ export default ({ componentName, browseQuestionsForm, remoteData, onRemoveUserna
           </div>
         </Header>
       </Segment>
-      <Divider hidden />
     </>
   )
 }
