@@ -10,9 +10,12 @@ export default {
       item2: 'Browse',
       item3: 'Create',
       item4: {
-        item1: 'Profile',
-        item2: 'Settings',
-        item3: 'Logout',
+        label: 'My account',
+        items: {
+          item1: 'Profile',
+          item2: 'Settings',
+          item3: 'Logout',
+        },
       },
     },
   },

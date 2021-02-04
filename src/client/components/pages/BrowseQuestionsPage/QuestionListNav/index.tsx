@@ -15,6 +15,8 @@ export default ({
   onPageNoChange,
 }) => (
   <div id="questionListSection">
+    <Divider hidden section />
+    <Divider hidden section />
     <Divider hidden />
     <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
       <div style={{ flex: 1, height: '50px' }}>

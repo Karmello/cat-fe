@@ -30,7 +30,7 @@ const QuestionList = ({
   counter += 1
 
   return (
-    <div style={{ width: '100%' }}>
+    <>
       {paginationDisabled ? (
         <div style={{ height: '30px' }}>
           <Placeholder fluid>
@@ -47,15 +47,24 @@ const QuestionList = ({
           const onAvatarClick = () => navigateTo(PageKey.ProfilePage, { _id: item.userId })
 
           return (
-            <div key={counter + '_' + i} style={{ flexBasis: '50%', padding: '5px' }}>
-              <QuestionListItem
-                index={i}
-                remoteData={remoteData}
-                currentQuestionId={currentQuestionId}
-                item={item}
-                onItemClick={onItemClick}
-                onAvatarClick={onAvatarClick}
-              />
+            <div
+              key={counter + '_' + i}
+              style={{
+                flexGrow: 1,
+                flexBasis: '33%',
+                minWidth: '250px',
+                padding: '5px',
+              }}
+            >
+              <div style={{ cursor: 'pointer', height: '100%' }} onClick={onItemClick}>
+                <QuestionListItem
+                  index={i}
+                  remoteData={remoteData}
+                  currentQuestionId={currentQuestionId}
+                  item={item}
+                  onAvatarClick={onAvatarClick}
+                />
+              </div>
             </div>
           )
         })}
@@ -66,7 +75,7 @@ const QuestionList = ({
           <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
         </>
       )}
-    </div>
+    </>
   )
 }
 

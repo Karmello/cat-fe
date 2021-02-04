@@ -10,7 +10,7 @@ export default ({ navigateTo, handleLogout, user, disabled }) => {
     pageKey ? () => navigateTo(pageKey) : () => handleLogout()
 
   return (
-    <Menu inverted fixed="top">
+    <Menu inverted fixed="top" style={{ paddingLeft: '1em', paddingRight: '1em' }}>
       <Menu.Item
         link
         header
@@ -26,21 +26,27 @@ export default ({ navigateTo, handleLogout, user, disabled }) => {
       <Menu.Item onClick={getOnClickHandler(PageKey.CreateQuestionPage)} disabled={disabled}>
         {dict.app.appBar.menu.item3}
       </Menu.Item>
-      {Boolean(user) && (
-        <Dropdown item text={user.username} disabled={disabled}>
-          <Dropdown.Menu>
-            <Dropdown.Item onClick={getOnClickHandler(PageKey.ProfilePage)}>
-              {dict.app.appBar.menu.item4.item1}
-            </Dropdown.Item>
-            <Dropdown.Item onClick={getOnClickHandler(PageKey.SettingsPage)}>
-              {dict.app.appBar.menu.item4.item2}
-            </Dropdown.Item>
-            <Dropdown.Item onClick={getOnClickHandler()}>
-              {dict.app.appBar.menu.item4.item3}
-            </Dropdown.Item>
-          </Dropdown.Menu>
-        </Dropdown>
-      )}
+      <Menu.Menu position="right">
+        {user && user.username ? (
+          <Dropdown item text={user.username} disabled={disabled}>
+            <Dropdown.Menu>
+              <Dropdown.Item onClick={getOnClickHandler(PageKey.ProfilePage)}>
+                {dict.app.appBar.menu.item4.items.item1}
+              </Dropdown.Item>
+              <Dropdown.Item onClick={getOnClickHandler(PageKey.SettingsPage)}>
+                {dict.app.appBar.menu.item4.items.item2}
+              </Dropdown.Item>
+              <Dropdown.Item onClick={getOnClickHandler()}>
+                {dict.app.appBar.menu.item4.items.item3}
+              </Dropdown.Item>
+            </Dropdown.Menu>
+          </Dropdown>
+        ) : (
+          <Menu.Item onClick={getOnClickHandler(PageKey.AuthPage)}>
+            {dict.app.appBar.menu.item4.label}
+          </Menu.Item>
+        )}
+      </Menu.Menu>
     </Menu>
   )
 }

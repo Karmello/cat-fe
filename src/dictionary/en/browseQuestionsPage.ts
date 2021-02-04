@@ -42,7 +42,7 @@ export default {
     },
     item: {
       creationDateInfo: (timestamp: number) => `Created ${humanizeDateTime(timestamp)}`,
-      answeredTimesInfo: (votes: number) => `, answered ${votes} time${votes !== 1 ? 's' : ''}`,
+      answeredTimesInfo: (votes: number) => `Answered ${votes} time${votes !== 1 ? 's' : ''}`,
     },
   },
   buttons: {

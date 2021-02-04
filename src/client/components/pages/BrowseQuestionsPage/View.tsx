@@ -1,5 +1,4 @@
 import React from 'react'
-import { Divider } from 'semantic-ui-react'
 
 import { PageKey } from 'utils/index'
 import { BrowseQuestionsForm, PageSection } from 'client/components/index'
@@ -44,7 +43,6 @@ export default props => {
           }}
         </BrowseQuestionsForm>
       </PageSection>
-      <Divider hidden section />
       <QuestionListNav {...props} />
       <QuestionList
         dispatch={dispatch}

@@ -10,7 +10,7 @@ import Steps from './Steps/index'
 import Stats from './Stats/index'
 import Info from './Info/index'
 
-const HomePage = ({ user, stats }) => {
+const HomePage = ({ stats }) => {
   //
   const dispatch = useDispatch()
 
@@ -21,11 +21,11 @@ const HomePage = ({ user, stats }) => {
   return (
     <div style={{ margin: '0 auto', maxWidth: '700px' }}>
       <Steps />
-      <Divider hidden />
+      <Divider hidden section />
       <Stats stats={stats} />
       <Divider hidden section />
       <div style={{ maxWidth: '700px', margin: '0 auto' }}>
-        <Info user={user} />
+        <Info />
       </div>
       <Divider hidden section />
     </div>
@@ -35,7 +35,6 @@ const HomePage = ({ user, stats }) => {
 export default connect(
   /* istanbul ignore next */
   (store: TStore) => ({
-    user: store.remoteData.user,
     stats: store.remoteData.stats,
   })
 )(HomePage)
