@@ -1,5 +1,5 @@
 import React from 'react'
-import { Menu, Container, Dropdown } from 'semantic-ui-react'
+import { Menu, Dropdown } from 'semantic-ui-react'
 
 import dict from 'dictionary/index'
 import { PageKey } from 'utils/index'
@@ -10,39 +10,37 @@ export default ({ navigateTo, handleLogout, user, disabled }) => {
     pageKey ? () => navigateTo(pageKey) : () => handleLogout()
 
   return (
-    <Menu>
-      <Container>
-        <Menu.Item
-          link
-          header
-          as="h3"
-          onClick={getOnClickHandler(PageKey.HomePage)}
-          disabled={disabled}
-        >
-          {dict.app.appBar.menu.item1}
-        </Menu.Item>
-        <Menu.Item onClick={getOnClickHandler(PageKey.BrowseQuestionsPage)} disabled={disabled}>
-          {dict.app.appBar.menu.item2}
-        </Menu.Item>
-        <Menu.Item onClick={getOnClickHandler(PageKey.CreateQuestionPage)} disabled={disabled}>
-          {dict.app.appBar.menu.item3}
-        </Menu.Item>
-        {Boolean(user) && (
-          <Dropdown item text={user.username} disabled={disabled}>
-            <Dropdown.Menu>
-              <Dropdown.Item onClick={getOnClickHandler(PageKey.ProfilePage)}>
-                {dict.app.appBar.menu.item4.item1}
-              </Dropdown.Item>
-              <Dropdown.Item onClick={getOnClickHandler(PageKey.SettingsPage)}>
-                {dict.app.appBar.menu.item4.item2}
-              </Dropdown.Item>
-              <Dropdown.Item onClick={getOnClickHandler()}>
-                {dict.app.appBar.menu.item4.item3}
-              </Dropdown.Item>
-            </Dropdown.Menu>
-          </Dropdown>
-        )}
-      </Container>
+    <Menu inverted fixed="top">
+      <Menu.Item
+        link
+        header
+        as="h3"
+        onClick={getOnClickHandler(PageKey.HomePage)}
+        disabled={disabled}
+      >
+        {dict.app.appBar.menu.item1}
+      </Menu.Item>
+      <Menu.Item onClick={getOnClickHandler(PageKey.BrowseQuestionsPage)} disabled={disabled}>
+        {dict.app.appBar.menu.item2}
+      </Menu.Item>
+      <Menu.Item onClick={getOnClickHandler(PageKey.CreateQuestionPage)} disabled={disabled}>
+        {dict.app.appBar.menu.item3}
+      </Menu.Item>
+      {Boolean(user) && (
+        <Dropdown item text={user.username} disabled={disabled}>
+          <Dropdown.Menu>
+            <Dropdown.Item onClick={getOnClickHandler(PageKey.ProfilePage)}>
+              {dict.app.appBar.menu.item4.item1}
+            </Dropdown.Item>
+            <Dropdown.Item onClick={getOnClickHandler(PageKey.SettingsPage)}>
+              {dict.app.appBar.menu.item4.item2}
+            </Dropdown.Item>
+            <Dropdown.Item onClick={getOnClickHandler()}>
+              {dict.app.appBar.menu.item4.item3}
+            </Dropdown.Item>
+          </Dropdown.Menu>
+        </Dropdown>
+      )}
     </Menu>
   )
 }

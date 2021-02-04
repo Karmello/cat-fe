@@ -9,7 +9,7 @@ import { PageKey, TStore, TPage, REQUEST_DELAY } from 'utils/index'
 import { getPageByPath, getPageByKey, removeLocalItem, navigateTo } from 'client/helpers/index'
 import { switchPage, toggleLoading } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/index'
-import { AppFooter } from 'client/components/index'
+import { AppBar, AppFooter } from 'client/components/index'
 
 import AccountActivationMsg from './AccountActivationMsg/index'
 
@@ -83,6 +83,7 @@ const RootPage = ({
 
   return (
     <>
+      <AppBar />
       <div className={currentPage.wide ? styles.wideContainer : styles.container}>
         <Container fluid>
           <AccountActivationMsg user={userData} />

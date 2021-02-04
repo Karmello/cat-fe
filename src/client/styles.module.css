@@ -2,16 +2,14 @@
   max-width: 850px;
   min-height: 70em;
   margin: 0 auto;
-  padding-top: 3em;
-  padding-bottom: 8em;
+  padding: 8em 1em 8em 1em;
 }
 
 .wideContainer {
   max-width: 1000px;
   min-height: 70em;
   margin: 0 auto;
-  padding-top: 3em;
-  padding-bottom: 8em;
+  padding: 8em 1em 8em 1em;
 }
 
 .fluidMenu {

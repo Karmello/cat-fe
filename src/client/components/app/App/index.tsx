@@ -12,17 +12,10 @@ import {
 } from 'utils/index'
 
 import { Env, X_AUTH_TOKEN } from 'shared/utils/index'
+import { AppSnackBar, AppLoader, NoAccessModal, QuestionModal } from 'client/components/index'
 import { toggleModal } from 'client/store/actions'
 import { getLocalItem } from 'client/helpers/index'
 import RootPage from 'client/components/pages/RootPage/index'
-
-import {
-  AppSnackBar,
-  AppBar,
-  AppLoader,
-  NoAccessModal,
-  QuestionModal,
-} from 'client/components/index'
 
 type TProps = {
   app?: TApp
@@ -65,7 +58,6 @@ const App = ({ app, modal, remoteData, browseQuestionsForm }: TProps) => {
         !initialLoad && (
           <>
             <AppSnackBar />
-            <AppBar />
             <NoAccessModal
               isOpen={modal[ModalName.NoAccessModal].open}
               doClose={handleNoAccessModalClose}

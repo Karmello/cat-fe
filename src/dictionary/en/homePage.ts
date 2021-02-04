@@ -1,5 +1,4 @@
 export default {
-  header: 'Welcome to the Ask The World app',
   steps: {
     browse: {
       title: 'Browse',
