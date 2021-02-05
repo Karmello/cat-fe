@@ -47,8 +47,9 @@ const View = (props: TProps) => {
   return (
     <Modal
       open={props.modal[ModalName.QuestionModal].open}
-      onClose={props.closeModal}
       size={_didVote ? 'large' : undefined}
+      centered={false}
+      onClose={props.closeModal}
     >
       <Modal.Header>
         <QuestionHeader
