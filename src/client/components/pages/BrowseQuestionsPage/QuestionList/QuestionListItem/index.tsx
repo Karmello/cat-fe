@@ -35,16 +35,7 @@ export default (props: TProps) => {
     <Transition visible={visible} animation="glow" duration={QUESTION_LIST_ITEM_SHOW_DELAY}>
       <Segment raised secondary style={{ height: '100%' }}>
         <div style={{ display: 'flex' }}>
-          <div style={{ paddingRight: '15px', paddingBottom: '15px' }}>
-            <UserAvatar
-              customUserId={item.userId}
-              size="M"
-              onClick={
-                Boolean(remoteData.user && remoteData.user.active) ? onAvatarClick : undefined
-              }
-            />
-          </div>
-          <div>
+          <div style={{ flex: 1 }}>
             <Header as="h5">
               <Header.Subheader style={{ fontWeight: 'bold' }}>#{index + 1}</Header.Subheader>
               <Header.Subheader style={{ fontWeight: 'bold' }}>
@@ -60,6 +51,15 @@ export default (props: TProps) => {
                 inputData={item}
               />
             </Header>
+          </div>
+          <div style={{ paddingLeft: '15px', paddingBottom: '15px' }}>
+            <UserAvatar
+              customUserId={item.userId}
+              size="M"
+              onClick={
+                Boolean(remoteData.user && remoteData.user.active) ? onAvatarClick : undefined
+              }
+            />
           </div>
         </div>
         <Header as="h4" style={{ margin: 0, fontStyle: 'italic' }} content={item.text} />

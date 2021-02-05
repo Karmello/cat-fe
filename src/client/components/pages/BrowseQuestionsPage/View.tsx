@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { PageKey } from 'utils/index'
-import { BrowseQuestionsForm, PageSection } from 'client/components/index'
+import { BrowseQuestionsForm, MySection } from 'client/components/index'
 
 import QuestionList from './QuestionList'
 import QuestionListNav from './QuestionListNav/index'
@@ -24,11 +24,12 @@ export default props => {
 
   return (
     <>
-      <PageSection
+      <MySection
         name={PageKey.BrowseQuestionsPage}
         browseQuestionsForm={browseQuestionsForm}
         remoteData={remoteData}
         onRemoveUsername={onRemoveUsername}
+        expandable
       >
         <BrowseQuestionsForm
           remoteData={remoteData}
@@ -42,7 +43,7 @@ export default props => {
             children(setValues)
           }}
         </BrowseQuestionsForm>
-      </PageSection>
+      </MySection>
       <QuestionListNav {...props} />
       <QuestionList
         dispatch={dispatch}

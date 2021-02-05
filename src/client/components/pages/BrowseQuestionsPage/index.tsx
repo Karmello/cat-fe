@@ -5,6 +5,7 @@ import { Dispatch } from 'redux'
 import { READ_QUESTIONS_MAX, Filter } from 'shared/utils/index'
 import { FormName, ModalName, TStore, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
 import { storeFormState } from 'client/store/actions/index'
+import { scrollToQuestionList } from 'client/helpers/index'
 
 import View from './View'
 
@@ -35,7 +36,7 @@ const BrowseQuestionsPage = (props: TProps) => {
   }
 
   /* istanbul ignore next */
-  const onScrollUpBtnClick = () => document.getElementById('questionListSection').scrollIntoView()
+  const onScrollUpBtnClick = () => scrollToQuestionList()
 
   /* istanbul ignore next */
   const onRemoveUsername = () => {

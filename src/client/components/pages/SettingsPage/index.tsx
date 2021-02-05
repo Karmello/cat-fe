@@ -7,7 +7,7 @@ import {
   SaveUserForm,
   UpdatePasswordForm,
   UploadAvatarForm,
-  PageSection,
+  MySection,
 } from 'client/components/index'
 import dict from 'dictionary/index'
 
@@ -21,7 +21,7 @@ const SettingsPage = ({ remoteData }) => {
   if (!remoteData.user) return null
 
   return (
-    <PageSection name={PageKey.SettingsPage}>
+    <MySection name={PageKey.SettingsPage}>
       <Grid columns={2} stackable centered divided>
         <Grid.Column width={5}>
           <Grid centered>
@@ -91,7 +91,7 @@ const SettingsPage = ({ remoteData }) => {
           )}
         </Grid.Column>
       </Grid>
-    </PageSection>
+    </MySection>
   )
 }
 

@@ -40,7 +40,7 @@ const QuestionList = ({
       ) : (
         <Divider hidden />
       )}
-      <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
+      <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'center' }}>
         {remoteData.questions.data.map((item: IQuestion, i) => {
           //
           const onItemClick = () => dispatch(toggleModal(ModalName.QuestionModal, true, item._id))
@@ -53,6 +53,7 @@ const QuestionList = ({
                 flexGrow: 1,
                 flexBasis: '33%',
                 minWidth: '250px',
+                maxWidth: '425px',
                 padding: '5px',
               }}
             >

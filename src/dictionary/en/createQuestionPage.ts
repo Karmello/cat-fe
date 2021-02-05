@@ -16,10 +16,4 @@ export default {
     clear: 'Clear',
   },
   loader: 'Submitting ...',
-  preview: {
-    info: (maxSelectable: number) =>
-      `This is how your question will look like. It will be possible to select ${maxSelectable} answer${
-        maxSelectable > 1 ? 's.' : '.'
-      }`,
-  },
 }

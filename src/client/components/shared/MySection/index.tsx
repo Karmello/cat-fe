@@ -1,11 +1,14 @@
-import React from 'react'
-import { Segment, Header, Icon, Label } from 'semantic-ui-react'
+import React, { ReactChild, useState } from 'react'
+import { Segment, Divider, Header, Icon, Label } from 'semantic-ui-react'
 
 import { TBrowseQuestionsFormValues, TRemoteData, PageKey, FormName } from 'utils/index'
 import dict from 'dictionary/index'
 
 type TProps = {
   name: PageKey | FormName
+  children: ReactChild | ReactChild[]
+  expandable?: boolean
+  noTopSpacing?: boolean
   browseQuestionsForm?: TBrowseQuestionsFormValues
   remoteData?: TRemoteData
   onRemoveUsername?: () => void
@@ -15,7 +18,6 @@ const config = {
   [PageKey.HomePage]: {
     iconName: 'handshake outline',
     header: dict.homePage.header,
-    headerAlign: 'center',
   },
   [PageKey.BrowseQuestionsPage]: {
     iconName: 'search',
@@ -45,17 +47,26 @@ const config = {
 
 const height = '50px'
 
-export default ({ name, browseQuestionsForm, remoteData, onRemoveUsername }: TProps) => {
+export default (props: TProps) => {
   //
-  const { iconName, header, headerAlign } = config[name]
+  const [isExpanded, setIsExpanded] = useState<boolean>(true)
+
+  const { name, expandable, browseQuestionsForm, remoteData, onRemoveUsername } = props
+  const { iconName, header } = config[name]
 
   const showUserFilter =
     browseQuestionsForm && browseQuestionsForm.userFilter && name === PageKey.BrowseQuestionsPage
 
+  const toggleExpansion = () => setIsExpanded(!isExpanded)
+
   return (
     <>
-      <Segment tertiary style={{ height, padding: '0 20px 0 20px' }} attached="top">
-        <Header as="h4" textAlign={headerAlign}>
+      <Segment
+        tertiary
+        style={{ height, padding: '0 20px 0 20px' }}
+        attached={!expandable || isExpanded ? 'top' : undefined}
+      >
+        <Header as="h4">
           <div
             style={{
               display: 'flex',
@@ -66,8 +77,24 @@ export default ({ name, browseQuestionsForm, remoteData, onRemoveUsername }: TPr
             }}
           >
             <div style={{ flex: 1 }}>
-              <Icon name={iconName} color="blue" />
-              {header}
+              <span>
+                <Icon name={iconName} color="blue" />
+              </span>
+              <span
+                style={{ cursor: expandable ? 'pointer' : undefined }}
+                onClick={expandable ? toggleExpansion : undefined}
+              >
+                <span>{header}</span>
+                {expandable && (
+                  <span>
+                    <Icon
+                      name={isExpanded ? 'angle down' : 'angle up'}
+                      color="blue"
+                      style={{ width: '2px', marginLeft: '7px' }}
+                    />
+                  </span>
+                )}
+              </span>
             </div>
             {showUserFilter && (
               <div>
@@ -80,6 +107,19 @@ export default ({ name, browseQuestionsForm, remoteData, onRemoveUsername }: TPr
           </div>
         </Header>
       </Segment>
+      <div
+        style={
+          expandable && !isExpanded
+            ? { visibility: 'hidden', height: 0 }
+            : { visibility: 'visible', height: 'initial' }
+        }
+      >
+        <Segment attached="bottom">
+          {!props.noTopSpacing && <Divider hidden />}
+          {props.children}
+          <Divider hidden />
+        </Segment>
+      </div>
     </>
   )
 }

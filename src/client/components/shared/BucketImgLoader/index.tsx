@@ -69,7 +69,14 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
 
   return src && blobUrl ? (
     <div style={style}>
-      <SemanticImage circular src={blobUrl} onClick={onClick} />
+      <SemanticImage
+        circular
+        src={blobUrl}
+        onClick={e => {
+          e.stopPropagation()
+          onClick()
+        }}
+      />
     </div>
   ) : (
     <Placeholder style={style}>
