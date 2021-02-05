@@ -1,15 +1,21 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
 
-import { X_AUTH_TOKEN } from 'shared/utils/index'
-import { TStore, PageKey } from 'utils/index'
+import { X_AUTH_TOKEN, Filter } from 'shared/utils/index'
+import { TStore, PageKey, FormName } from 'utils/index'
 import { removeLocalItem, navigateTo } from 'client/helpers/index'
-import { storeUser, storeAuthToken, resetQuestionsData } from 'client/store/actions/index'
 import dict from 'dictionary/index'
+
+import {
+  storeUser,
+  storeAuthToken,
+  resetQuestionsData,
+  storeFormState,
+} from 'client/store/actions/index'
 
 import View from './View'
 
-const AppBar = ({ currentPageKey, error, user }) => {
+const AppBar = ({ currentPageKey, error, user, browseQuestionsForm }) => {
   //
   const dispatch = useDispatch()
 
@@ -22,6 +28,13 @@ const AppBar = ({ currentPageKey, error, user }) => {
     dispatch(storeUser(null))
     dispatch(storeAuthToken(null))
     dispatch(resetQuestionsData())
+    dispatch(
+      storeFormState(FormName.BrowseQuestionsForm, {
+        ...browseQuestionsForm,
+        filter: Filter.All,
+        userFilter: null,
+      })
+    )
     navigateTo(PageKey.HomePage)
   }
 
@@ -43,5 +56,6 @@ export default connect(
     currentPageKey: store.app.currentPageKey,
     error: store.app.error,
     user: store.remoteData.user,
+    browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
   })
 )(AppBar)

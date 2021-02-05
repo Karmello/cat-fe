@@ -63,8 +63,12 @@ export default (props: TProps) => {
     <>
       <Segment
         tertiary
-        style={{ height, padding: '0 20px 0 20px' }}
-        attached={!expandable || isExpanded ? 'top' : undefined}
+        style={{
+          height,
+          padding: '0 20px 0 20px',
+          borderRadius: expandable && !isExpanded ? '4px' : undefined,
+        }}
+        attached="top"
       >
         <Header as="h4">
           <div
