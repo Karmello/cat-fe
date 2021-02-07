@@ -19,3 +19,9 @@ export const APP_ICONS = {
 } as {
   [key: string]: { name: any; color?: any }
 }
+
+export const AVATAR_DISPLAY_SIZE = {
+  S: { width: '40px', height: '40px' },
+  M: { width: '70px', height: '70px' },
+  L: { width: '200px', height: '200px' },
+}

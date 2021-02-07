@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Dispatch } from 'redux'
 import { Segment, Divider, Placeholder } from 'semantic-ui-react'
 import get from 'lodash/get'
@@ -16,6 +16,8 @@ type TProps = {
 
 export default (props: TProps) => {
   //
+  const [makingRequest, setMakingRequest] = useState<boolean>(false)
+
   const question = get(props.remoteData, 'questions.data[0]', null)
 
   if (!question) {
@@ -33,6 +35,8 @@ export default (props: TProps) => {
           remoteData={props.remoteData}
           modal={props.modal}
           currentPageKey={props.currentPageKey}
+          makingRequest={makingRequest}
+          setMakingRequest={setMakingRequest}
         />
         <Divider />
         <QuestionContent inputData={question} />

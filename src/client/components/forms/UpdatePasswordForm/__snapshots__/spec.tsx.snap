@@ -130,6 +130,15 @@ exports[`UpdatePasswordForm component should mount View component 1`] = `
             </div>
           </FormField>
         </FormInput>
+        <Component>
+          <div
+            style={
+              Object {
+                "height": "10px",
+              }
+            }
+          />
+        </Component>
         <FormInput
           as={[Function]}
           autoComplete="off"
@@ -188,10 +197,10 @@ exports[`UpdatePasswordForm component should mount View component 1`] = `
           </FormField>
         </FormInput>
         <Divider
-          hidden={true}
+          section={true}
         >
           <div
-            className="ui hidden divider"
+            className="ui section divider"
           />
         </Divider>
         <Button

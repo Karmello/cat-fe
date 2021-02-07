@@ -3,134 +3,116 @@
 exports[`SettingsPage component should shallow render when no user 1`] = `""`;
 
 exports[`SettingsPage component should shallow render when user data provided 1`] = `
-<Fragment>
-  <Segment
-    tertiary={true}
-  >
-    <Header
-      as="h4"
-    >
-      <div
-        style={
-          Object {
-            "position": "relative",
-            "top": "2px",
-          }
-        }
-      >
-        <Icon
-          as="i"
-          color="blue"
-          name="settings"
-        />
-        Settings
-      </div>
-    </Header>
-  </Segment>
-  <Divider
-    hidden={true}
-  />
+<Component
+  name="SETTINGS_PAGE"
+>
   <Grid
     centered={true}
     columns={2}
+    divided={true}
     stackable={true}
   >
     <GridColumn
-      width="4"
+      width={5}
     >
-      <div
-        className="fluidMenu"
+      <Grid
+        centered={true}
       >
-        <div
-          className="fluidMenuItem"
+        <GridColumn
+          width={13}
         >
-          <Button
-            as="button"
-            basic={true}
-            color="blue"
-            content="User details"
-            fluid={true}
-            icon={
-              Object {
-                "color": "violet",
-                "name": "user",
-              }
-            }
-            onClick={[Function]}
-          />
-        </div>
-        <div
-          className="fluidMenuItem"
-        >
-          <Button
-            as="button"
-            basic={true}
-            content="Avatar"
-            fluid={true}
-            icon={
-              Object {
-                "color": "violet",
-                "name": "picture",
-              }
-            }
-            onClick={[Function]}
-          />
-        </div>
-        <div
-          className="fluidMenuItem"
-        >
-          <Button
-            as="button"
-            basic={true}
-            content="Password"
-            fluid={true}
-            icon={
-              Object {
-                "color": "violet",
-                "name": "lock",
-              }
-            }
-            onClick={[Function]}
-          />
-        </div>
-      </div>
-    </GridColumn>
-    <GridColumn
-      width="12"
-    >
-      <Segment>
-        <Grid
-          centered={true}
-          padded={true}
-          stackable={true}
-        >
-          <GridRow
-            verticalAlign="top"
+          <div
+            className="fluidMenu"
           >
-            <GridColumn
-              width="12"
+            <div
+              className="fluidMenuItem"
             >
-              <SaveUserForm
-                dispatch={[MockFunction]}
-                initialValues={
+              <Button
+                as="button"
+                basic={true}
+                color="blue"
+                content="User details"
+                fluid={true}
+                icon={
                   Object {
-                    "_id": "123412341234123412341234",
-                    "active": true,
-                    "country": "PL",
-                    "dateOfBirth": "1984-09-24",
-                    "email": "nogakamil@gmail.com",
-                    "password": "thisismysuperstrongpassword",
-                    "sex": "M",
-                    "timestamp": 1566462725620,
-                    "username": "Karmello",
+                    "color": "violet",
+                    "name": "user",
                   }
                 }
+                onClick={[Function]}
               />
-            </GridColumn>
-          </GridRow>
-        </Grid>
-      </Segment>
+            </div>
+            <div
+              className="fluidMenuItem"
+            >
+              <Button
+                as="button"
+                basic={true}
+                content="Avatar"
+                fluid={true}
+                icon={
+                  Object {
+                    "color": "violet",
+                    "name": "picture",
+                  }
+                }
+                onClick={[Function]}
+              />
+            </div>
+            <div
+              className="fluidMenuItem"
+            >
+              <Button
+                as="button"
+                basic={true}
+                content="Password"
+                fluid={true}
+                icon={
+                  Object {
+                    "color": "violet",
+                    "name": "lock",
+                  }
+                }
+                onClick={[Function]}
+              />
+            </div>
+          </div>
+        </GridColumn>
+      </Grid>
+    </GridColumn>
+    <GridColumn
+      width={11}
+    >
+      <Grid
+        centered={true}
+        stackable={true}
+      >
+        <GridRow
+          verticalAlign="top"
+        >
+          <GridColumn
+            width={9}
+          >
+            <SaveUserForm
+              dispatch={[MockFunction]}
+              initialValues={
+                Object {
+                  "_id": "123412341234123412341234",
+                  "active": true,
+                  "country": "PL",
+                  "dateOfBirth": "1984-09-24",
+                  "email": "nogakamil@gmail.com",
+                  "password": "thisismysuperstrongpassword",
+                  "sex": "M",
+                  "timestamp": 1566462725620,
+                  "username": "Karmello",
+                }
+              }
+            />
+          </GridColumn>
+        </GridRow>
+      </Grid>
     </GridColumn>
   </Grid>
-</Fragment>
+</Component>
 `;

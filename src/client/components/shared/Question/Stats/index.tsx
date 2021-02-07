@@ -16,7 +16,7 @@ const QuestionStats = ({ inputData }: TProps) => (
     style={{
       display: 'flex',
       flexFlow: 'row wrap',
-      justifyContent: 'left',
+      justifyContent: 'center',
       alignItems: 'top',
     }}
   >

@@ -13,8 +13,8 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
           "y": 0,
         },
         "cropSize": Object {
-          "height": 350,
-          "width": 350,
+          "height": 300,
+          "width": 300,
           "x": 0,
           "y": 0,
         },
@@ -28,9 +28,10 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
       }
     }
     isLoading={false}
-    onBrowseClick={[Function]}
     onChoose={[Function]}
     onClearClick={[Function]}
+    onOpenClick={[Function]}
+    onResetClick={[Function]}
     onUploadClick={[Function]}
     setCroppedAreaPixels={[MockFunction]}
     setCropper={[MockFunction]}
@@ -48,334 +49,17 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
     />
     <Grid
       centered={true}
+      columns={2}
+      stackable={true}
     >
       <div
-        className="ui centered grid"
+        className="ui centered stackable two column grid"
       >
-        <GridRow>
+        <GridColumn
+          width={11}
+        >
           <div
-            className="row"
-          >
-            <ToolsSection
-              cropper={
-                Object {
-                  "aspect": 1,
-                  "crop": Object {
-                    "x": 0,
-                    "y": 0,
-                  },
-                  "cropSize": Object {
-                    "height": 350,
-                    "width": 350,
-                    "x": 0,
-                    "y": 0,
-                  },
-                  "image": "",
-                  "maxZoom": 6,
-                  "minZoom": 1,
-                  "rotation": 0,
-                  "showGrid": false,
-                  "zoom": 1,
-                  "zoomWithScroll": false,
-                }
-              }
-              isLoading={false}
-              setCropper={[MockFunction]}
-            >
-              <Grid
-                centered={true}
-                columns={3}
-                stackable={true}
-              >
-                <div
-                  className="ui centered stackable three column grid"
-                >
-                  <GridColumn
-                    style={
-                      Object {
-                        "padding": 0,
-                      }
-                    }
-                  >
-                    <div
-                      className="column"
-                      style={
-                        Object {
-                          "padding": 0,
-                        }
-                      }
-                    >
-                      <Header
-                        as="h5"
-                        content="Zoom"
-                      >
-                        <h5
-                          className="ui header"
-                        >
-                          Zoom
-                        </h5>
-                      </Header>
-                      <withLocale(defaultProps(Slider))
-                        disabled={true}
-                        max={6}
-                        min={1}
-                        onChange={[Function]}
-                        step={0.001}
-                        tooltip={false}
-                        value={1}
-                      >
-                        <defaultProps(Slider)
-                          classPrefix="rs-slider"
-                          defaultValue={0}
-                          disabled={true}
-                          locale={
-                            Object {
-                              "formatDate": [Function],
-                            }
-                          }
-                          max={6}
-                          min={1}
-                          onChange={[Function]}
-                          step={0.001}
-                          tooltip={false}
-                          value={1}
-                        >
-                          <Slider
-                            classPrefix="rs-slider"
-                            defaultValue={0}
-                            disabled={true}
-                            locale={
-                              Object {
-                                "formatDate": [Function],
-                              }
-                            }
-                            max={6}
-                            min={1}
-                            onChange={[Function]}
-                            step={0.001}
-                            tooltip={false}
-                            value={1}
-                          >
-                            <div
-                              className="rs-slider rs-slider-disabled"
-                              role="presentation"
-                            >
-                              <div
-                                className="rs-slider-bar"
-                                onClick={[Function]}
-                              />
-                              <defaultProps(Handle)
-                                classPrefix="rs-slider"
-                                disabled={true}
-                                onDragMove={[Function]}
-                                position={0}
-                                tooltip={false}
-                                value={1}
-                              >
-                                <Handle
-                                  classPrefix="rs-slider"
-                                  disabled={true}
-                                  onDragMove={[Function]}
-                                  position={0}
-                                  tooltip={false}
-                                  value={1}
-                                >
-                                  <div
-                                    className="rs-slider-handle"
-                                    onMouseDown={[Function]}
-                                    onMouseEnter={[Function]}
-                                    role="presentation"
-                                    style={
-                                      Object {
-                                        "left": "0%",
-                                      }
-                                    }
-                                  />
-                                </Handle>
-                              </defaultProps(Handle)>
-                            </div>
-                          </Slider>
-                        </defaultProps(Slider)>
-                      </withLocale(defaultProps(Slider))>
-                    </div>
-                  </GridColumn>
-                  <GridColumn
-                    style={
-                      Object {
-                        "padding": 0,
-                      }
-                    }
-                  >
-                    <div
-                      className="column"
-                      style={
-                        Object {
-                          "padding": 0,
-                        }
-                      }
-                    >
-                      <Header
-                        as="h5"
-                        content="Rotation"
-                      >
-                        <h5
-                          className="ui header"
-                        >
-                          Rotation
-                        </h5>
-                      </Header>
-                      <withLocale(defaultProps(Slider))
-                        disabled={true}
-                        max={360}
-                        min={0}
-                        onChange={[Function]}
-                        step={0.001}
-                        tooltip={false}
-                        value={0}
-                      >
-                        <defaultProps(Slider)
-                          classPrefix="rs-slider"
-                          defaultValue={0}
-                          disabled={true}
-                          locale={
-                            Object {
-                              "formatDate": [Function],
-                            }
-                          }
-                          max={360}
-                          min={0}
-                          onChange={[Function]}
-                          step={0.001}
-                          tooltip={false}
-                          value={0}
-                        >
-                          <Slider
-                            classPrefix="rs-slider"
-                            defaultValue={0}
-                            disabled={true}
-                            locale={
-                              Object {
-                                "formatDate": [Function],
-                              }
-                            }
-                            max={360}
-                            min={0}
-                            onChange={[Function]}
-                            step={0.001}
-                            tooltip={false}
-                            value={0}
-                          >
-                            <div
-                              className="rs-slider rs-slider-disabled"
-                              role="presentation"
-                            >
-                              <div
-                                className="rs-slider-bar"
-                                onClick={[Function]}
-                              />
-                              <defaultProps(Handle)
-                                classPrefix="rs-slider"
-                                disabled={true}
-                                onDragMove={[Function]}
-                                position={0}
-                                tooltip={false}
-                                value={0}
-                              >
-                                <Handle
-                                  classPrefix="rs-slider"
-                                  disabled={true}
-                                  onDragMove={[Function]}
-                                  position={0}
-                                  tooltip={false}
-                                  value={0}
-                                >
-                                  <div
-                                    className="rs-slider-handle"
-                                    onMouseDown={[Function]}
-                                    onMouseEnter={[Function]}
-                                    role="presentation"
-                                    style={
-                                      Object {
-                                        "left": "0%",
-                                      }
-                                    }
-                                  />
-                                </Handle>
-                              </defaultProps(Handle)>
-                            </div>
-                          </Slider>
-                        </defaultProps(Slider)>
-                      </withLocale(defaultProps(Slider))>
-                    </div>
-                  </GridColumn>
-                  <GridColumn
-                    style={
-                      Object {
-                        "padding": 0,
-                      }
-                    }
-                  >
-                    <div
-                      className="column"
-                      style={
-                        Object {
-                          "padding": 0,
-                        }
-                      }
-                    >
-                      <Button
-                        as="button"
-                        disabled={true}
-                        floated="right"
-                        onClick={[Function]}
-                      >
-                        <Ref
-                          innerRef={
-                            Object {
-                              "current": <button
-                                class="ui disabled right floated button"
-                                disabled=""
-                                tabindex="-1"
-                              >
-                                Reset
-                              </button>,
-                            }
-                          }
-                        >
-                          <RefFindNode
-                            innerRef={
-                              Object {
-                                "current": <button
-                                  class="ui disabled right floated button"
-                                  disabled=""
-                                  tabindex="-1"
-                                >
-                                  Reset
-                                </button>,
-                              }
-                            }
-                          >
-                            <button
-                              className="ui disabled right floated button"
-                              disabled={true}
-                              onClick={[Function]}
-                              tabIndex={-1}
-                            >
-                              Reset
-                            </button>
-                          </RefFindNode>
-                        </Ref>
-                      </Button>
-                    </div>
-                  </GridColumn>
-                </div>
-              </Grid>
-            </ToolsSection>
-          </div>
-        </GridRow>
-        <GridRow>
-          <div
-            className="row"
+            className="eleven wide column"
           >
             <Segment
               basic={true}
@@ -383,7 +67,10 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
               secondary={true}
               style={
                 Object {
-                  "padding": "10px",
+                  "height": "300px",
+                  "margin": "0 auto",
+                  "padding": 0,
+                  "width": "300px",
                 }
               }
             >
@@ -391,7 +78,10 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
                 className="ui basic secondary segment"
                 style={
                   Object {
-                    "padding": "10px",
+                    "height": "300px",
+                    "margin": "0 auto",
+                    "padding": 0,
+                    "width": "300px",
                   }
                 }
               >
@@ -400,14 +90,20 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
                     Object {
                       "alignItems": "center",
                       "display": "flex",
-                      "height": "350px",
+                      "height": "300px",
                       "justifyContent": "center",
-                      "visibility": "visible",
-                      "width": "350px",
+                      "margin": "0 auto",
+                      "width": "300px",
                     }
                   }
                 >
-                  <div>
+                  <div
+                    style={
+                      Object {
+                        "visibility": "visible",
+                      }
+                    }
+                  >
                     <Button
                       as="button"
                       basic={true}
@@ -421,7 +117,7 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
                             "current": <button
                               class="ui blue basic button"
                             >
-                              Browse ...
+                              Open ...
                             </button>,
                           }
                         }
@@ -432,7 +128,7 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
                               "current": <button
                                 class="ui blue basic button"
                               >
-                                Browse ...
+                                Open ...
                               </button>,
                             }
                           }
@@ -441,7 +137,7 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
                             className="ui blue basic button"
                             onClick={[Function]}
                           >
-                            Browse ...
+                            Open ...
                           </button>
                         </RefFindNode>
                       </Ref>
@@ -456,8 +152,8 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
                           "y": 0,
                         },
                         "cropSize": Object {
-                          "height": 350,
-                          "width": 350,
+                          "height": 300,
+                          "width": 300,
                           "x": 0,
                           "y": 0,
                         },
@@ -477,110 +173,442 @@ exports[`UploadAvatarForm component should match snapshot 1`] = `
               </div>
             </Segment>
           </div>
-        </GridRow>
-        <GridRow>
+        </GridColumn>
+        <GridColumn
+          width={5}
+        >
           <div
-            className="row"
+            className="five wide column"
           >
-            <GridColumn>
-              <div
-                className="column"
+            <ToolsSection
+              cropper={
+                Object {
+                  "aspect": 1,
+                  "crop": Object {
+                    "x": 0,
+                    "y": 0,
+                  },
+                  "cropSize": Object {
+                    "height": 300,
+                    "width": 300,
+                    "x": 0,
+                    "y": 0,
+                  },
+                  "image": "",
+                  "maxZoom": 6,
+                  "minZoom": 1,
+                  "rotation": 0,
+                  "showGrid": false,
+                  "zoom": 1,
+                  "zoomWithScroll": false,
+                }
+              }
+              isLoading={false}
+              setCropper={[MockFunction]}
+            >
+              <Grid
+                centered={true}
+                columns={1}
               >
-                <Button
-                  as="button"
-                  color="blue"
-                  disabled={true}
-                  floated="right"
-                  onClick={[Function]}
+                <div
+                  className="ui centered one column grid"
                 >
-                  <Ref
-                    innerRef={
-                      Object {
-                        "current": <button
-                          class="ui blue disabled right floated button"
-                          disabled=""
-                          tabindex="-1"
-                        >
-                          Upload
-                        </button>,
-                      }
-                    }
+                  <GridColumn
+                    width={16}
                   >
-                    <RefFindNode
-                      innerRef={
-                        Object {
-                          "current": <button
-                            class="ui blue disabled right floated button"
-                            disabled=""
-                            tabindex="-1"
-                          >
-                            Upload
-                          </button>,
-                        }
-                      }
+                    <div
+                      className="sixteen wide column"
                     >
-                      <button
-                        className="ui blue disabled right floated button"
-                        disabled={true}
-                        onClick={[Function]}
-                        tabIndex={-1}
-                      >
-                        Upload
-                      </button>
-                    </RefFindNode>
-                  </Ref>
-                </Button>
-                <Button
-                  as="button"
-                  basic={true}
-                  color="blue"
-                  disabled={true}
-                  floated="right"
-                  onClick={[Function]}
-                >
-                  <Ref
-                    innerRef={
-                      Object {
-                        "current": <button
-                          class="ui blue basic disabled right floated button"
-                          disabled=""
-                          tabindex="-1"
+                      <GridRow>
+                        <div
+                          className="row"
                         >
-                          Clear
-                        </button>,
-                      }
-                    }
-                  >
-                    <RefFindNode
-                      innerRef={
-                        Object {
-                          "current": <button
-                            class="ui blue basic disabled right floated button"
-                            disabled=""
-                            tabindex="-1"
-                          >
-                            Clear
-                          </button>,
-                        }
-                      }
-                    >
-                      <button
-                        className="ui blue basic disabled right floated button"
-                        disabled={true}
-                        onClick={[Function]}
-                        tabIndex={-1}
-                      >
-                        Clear
-                      </button>
-                    </RefFindNode>
-                  </Ref>
-                </Button>
-              </div>
-            </GridColumn>
+                          <Segment>
+                            <div
+                              className="ui segment"
+                            >
+                              <Header
+                                as="h5"
+                                content="Zoom"
+                              >
+                                <h5
+                                  className="ui header"
+                                >
+                                  Zoom
+                                </h5>
+                              </Header>
+                              <div
+                                style={
+                                  Object {
+                                    "marginLeft": "5px",
+                                    "marginRight": "5px",
+                                  }
+                                }
+                              >
+                                <withLocale(defaultProps(Slider))
+                                  disabled={true}
+                                  max={6}
+                                  min={1}
+                                  onChange={[Function]}
+                                  step={0.001}
+                                  tooltip={false}
+                                  value={1}
+                                >
+                                  <defaultProps(Slider)
+                                    classPrefix="rs-slider"
+                                    defaultValue={0}
+                                    disabled={true}
+                                    locale={
+                                      Object {
+                                        "formatDate": [Function],
+                                      }
+                                    }
+                                    max={6}
+                                    min={1}
+                                    onChange={[Function]}
+                                    step={0.001}
+                                    tooltip={false}
+                                    value={1}
+                                  >
+                                    <Slider
+                                      classPrefix="rs-slider"
+                                      defaultValue={0}
+                                      disabled={true}
+                                      locale={
+                                        Object {
+                                          "formatDate": [Function],
+                                        }
+                                      }
+                                      max={6}
+                                      min={1}
+                                      onChange={[Function]}
+                                      step={0.001}
+                                      tooltip={false}
+                                      value={1}
+                                    >
+                                      <div
+                                        className="rs-slider rs-slider-disabled"
+                                        role="presentation"
+                                      >
+                                        <div
+                                          className="rs-slider-bar"
+                                          onClick={[Function]}
+                                        />
+                                        <defaultProps(Handle)
+                                          classPrefix="rs-slider"
+                                          disabled={true}
+                                          onDragMove={[Function]}
+                                          position={0}
+                                          tooltip={false}
+                                          value={1}
+                                        >
+                                          <Handle
+                                            classPrefix="rs-slider"
+                                            disabled={true}
+                                            onDragMove={[Function]}
+                                            position={0}
+                                            tooltip={false}
+                                            value={1}
+                                          >
+                                            <div
+                                              className="rs-slider-handle"
+                                              onMouseDown={[Function]}
+                                              onMouseEnter={[Function]}
+                                              role="presentation"
+                                              style={
+                                                Object {
+                                                  "left": "0%",
+                                                }
+                                              }
+                                            />
+                                          </Handle>
+                                        </defaultProps(Handle)>
+                                      </div>
+                                    </Slider>
+                                  </defaultProps(Slider)>
+                                </withLocale(defaultProps(Slider))>
+                              </div>
+                            </div>
+                          </Segment>
+                        </div>
+                      </GridRow>
+                      <Component>
+                        <div
+                          style={
+                            Object {
+                              "height": "10px",
+                            }
+                          }
+                        />
+                      </Component>
+                      <GridRow>
+                        <div
+                          className="row"
+                        >
+                          <Segment>
+                            <div
+                              className="ui segment"
+                            >
+                              <Header
+                                as="h5"
+                                content="Rotation"
+                              >
+                                <h5
+                                  className="ui header"
+                                >
+                                  Rotation
+                                </h5>
+                              </Header>
+                              <div
+                                style={
+                                  Object {
+                                    "marginLeft": "5px",
+                                    "marginRight": "5px",
+                                  }
+                                }
+                              >
+                                <withLocale(defaultProps(Slider))
+                                  disabled={true}
+                                  max={360}
+                                  min={0}
+                                  onChange={[Function]}
+                                  step={0.001}
+                                  tooltip={false}
+                                  value={0}
+                                >
+                                  <defaultProps(Slider)
+                                    classPrefix="rs-slider"
+                                    defaultValue={0}
+                                    disabled={true}
+                                    locale={
+                                      Object {
+                                        "formatDate": [Function],
+                                      }
+                                    }
+                                    max={360}
+                                    min={0}
+                                    onChange={[Function]}
+                                    step={0.001}
+                                    tooltip={false}
+                                    value={0}
+                                  >
+                                    <Slider
+                                      classPrefix="rs-slider"
+                                      defaultValue={0}
+                                      disabled={true}
+                                      locale={
+                                        Object {
+                                          "formatDate": [Function],
+                                        }
+                                      }
+                                      max={360}
+                                      min={0}
+                                      onChange={[Function]}
+                                      step={0.001}
+                                      tooltip={false}
+                                      value={0}
+                                    >
+                                      <div
+                                        className="rs-slider rs-slider-disabled"
+                                        role="presentation"
+                                      >
+                                        <div
+                                          className="rs-slider-bar"
+                                          onClick={[Function]}
+                                        />
+                                        <defaultProps(Handle)
+                                          classPrefix="rs-slider"
+                                          disabled={true}
+                                          onDragMove={[Function]}
+                                          position={0}
+                                          tooltip={false}
+                                          value={0}
+                                        >
+                                          <Handle
+                                            classPrefix="rs-slider"
+                                            disabled={true}
+                                            onDragMove={[Function]}
+                                            position={0}
+                                            tooltip={false}
+                                            value={0}
+                                          >
+                                            <div
+                                              className="rs-slider-handle"
+                                              onMouseDown={[Function]}
+                                              onMouseEnter={[Function]}
+                                              role="presentation"
+                                              style={
+                                                Object {
+                                                  "left": "0%",
+                                                }
+                                              }
+                                            />
+                                          </Handle>
+                                        </defaultProps(Handle)>
+                                      </div>
+                                    </Slider>
+                                  </defaultProps(Slider)>
+                                </withLocale(defaultProps(Slider))>
+                              </div>
+                            </div>
+                          </Segment>
+                        </div>
+                      </GridRow>
+                    </div>
+                  </GridColumn>
+                </div>
+              </Grid>
+            </ToolsSection>
           </div>
-        </GridRow>
+        </GridColumn>
       </div>
     </Grid>
+    <Divider
+      section={true}
+    >
+      <div
+        className="ui section divider"
+      />
+    </Divider>
+    <ButtonGroup
+      floated="right"
+    >
+      <div
+        className="ui right floated buttons"
+      >
+        <Button
+          as="button"
+          basic={true}
+          color="blue"
+          disabled={true}
+          onClick={[Function]}
+        >
+          <Ref
+            innerRef={
+              Object {
+                "current": <button
+                  class="ui blue basic disabled button"
+                  disabled=""
+                  tabindex="-1"
+                >
+                  Reset
+                </button>,
+              }
+            }
+          >
+            <RefFindNode
+              innerRef={
+                Object {
+                  "current": <button
+                    class="ui blue basic disabled button"
+                    disabled=""
+                    tabindex="-1"
+                  >
+                    Reset
+                  </button>,
+                }
+              }
+            >
+              <button
+                className="ui blue basic disabled button"
+                disabled={true}
+                onClick={[Function]}
+                tabIndex={-1}
+              >
+                Reset
+              </button>
+            </RefFindNode>
+          </Ref>
+        </Button>
+        <Button
+          as="button"
+          basic={true}
+          color="blue"
+          disabled={true}
+          onClick={[Function]}
+        >
+          <Ref
+            innerRef={
+              Object {
+                "current": <button
+                  class="ui blue basic disabled button"
+                  disabled=""
+                  tabindex="-1"
+                >
+                  Clear
+                </button>,
+              }
+            }
+          >
+            <RefFindNode
+              innerRef={
+                Object {
+                  "current": <button
+                    class="ui blue basic disabled button"
+                    disabled=""
+                    tabindex="-1"
+                  >
+                    Clear
+                  </button>,
+                }
+              }
+            >
+              <button
+                className="ui blue basic disabled button"
+                disabled={true}
+                onClick={[Function]}
+                tabIndex={-1}
+              >
+                Clear
+              </button>
+            </RefFindNode>
+          </Ref>
+        </Button>
+        <Button
+          as="button"
+          color="blue"
+          disabled={true}
+          onClick={[Function]}
+        >
+          <Ref
+            innerRef={
+              Object {
+                "current": <button
+                  class="ui blue disabled button"
+                  disabled=""
+                  tabindex="-1"
+                >
+                  Upload
+                </button>,
+              }
+            }
+          >
+            <RefFindNode
+              innerRef={
+                Object {
+                  "current": <button
+                    class="ui blue disabled button"
+                    disabled=""
+                    tabindex="-1"
+                  >
+                    Upload
+                  </button>,
+                }
+              }
+            >
+              <button
+                className="ui blue disabled button"
+                disabled={true}
+                onClick={[Function]}
+                tabIndex={-1}
+              >
+                Upload
+              </button>
+            </RefFindNode>
+          </Ref>
+        </Button>
+      </div>
+    </ButtonGroup>
   </Component>
 </UploadAvatarForm>
 `;
@@ -600,22 +628,22 @@ exports[`UploadAvatarForm component should shallow render View when isLoading is
   />
   <Grid
     centered={true}
+    columns={2}
+    stackable={true}
   >
-    <GridRow>
-      <ToolsSection
-        cropper={Object {}}
-        isLoading={true}
-        setCropper={[Function]}
-      />
-    </GridRow>
-    <GridRow>
+    <GridColumn
+      width={11}
+    >
       <Segment
         basic={true}
         loading={true}
         secondary={true}
         style={
           Object {
-            "padding": "10px",
+            "height": "300px",
+            "margin": "0 auto",
+            "padding": 0,
+            "width": "300px",
           }
         }
       >
@@ -624,22 +652,27 @@ exports[`UploadAvatarForm component should shallow render View when isLoading is
             Object {
               "alignItems": "center",
               "display": "flex",
-              "height": "350px",
+              "height": "300px",
               "justifyContent": "center",
-              "visibility": "hidden",
-              "width": "350px",
+              "margin": "0 auto",
+              "width": "300px",
             }
           }
         >
-          <div>
+          <div
+            style={
+              Object {
+                "visibility": "hidden",
+              }
+            }
+          >
             <Button
               as="button"
               basic={true}
               color="blue"
               disabled={true}
-              onClick={[Function]}
             >
-              Browse ...
+              Open ...
             </Button>
           </div>
           <CropperSection
@@ -649,30 +682,48 @@ exports[`UploadAvatarForm component should shallow render View when isLoading is
           />
         </div>
       </Segment>
-    </GridRow>
-    <GridRow>
-      <GridColumn>
-        <Button
-          as="button"
-          color="blue"
-          disabled={true}
-          floated="right"
-          onClick={[Function]}
-        >
-          Upload
-        </Button>
-        <Button
-          as="button"
-          basic={true}
-          color="blue"
-          disabled={true}
-          floated="right"
-          onClick={[Function]}
-        >
-          Clear
-        </Button>
-      </GridColumn>
-    </GridRow>
+    </GridColumn>
+    <GridColumn
+      width={5}
+    >
+      <ToolsSection
+        cropper={Object {}}
+        isLoading={true}
+        setCropper={[Function]}
+      />
+    </GridColumn>
   </Grid>
+  <Divider
+    section={true}
+  />
+  <ButtonGroup
+    floated="right"
+  >
+    <Button
+      as="button"
+      basic={true}
+      color="blue"
+      disabled={true}
+    >
+      Reset
+    </Button>
+    <Button
+      as="button"
+      basic={true}
+      color="blue"
+      disabled={true}
+      onClick={[Function]}
+    >
+      Clear
+    </Button>
+    <Button
+      as="button"
+      color="blue"
+      disabled={true}
+      onClick={[Function]}
+    >
+      Upload
+    </Button>
+  </ButtonGroup>
 </Fragment>
 `;

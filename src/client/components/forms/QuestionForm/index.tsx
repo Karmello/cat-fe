@@ -1,6 +1,6 @@
 import React from 'react'
 import { Formik } from 'formik'
-import { Form, Button, Checkbox, Divider, Segment } from 'semantic-ui-react'
+import { Form, Button, Checkbox, Divider, Segment, Grid } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { TAnswerQuestionFormValues } from 'utils/index'
@@ -38,7 +38,7 @@ const QuestionForm = (props: TProps) => {
 
         return (
           <Segment basic padded>
-            <Form size="big" loading={isSubmitting}>
+            <Form loading={isSubmitting}>
               {answers.map((answer, i) => {
                 const name = multipleChoice ? `answers[${i}].selected` : 'answer'
                 /* istanbul ignore next */
@@ -70,23 +70,24 @@ const QuestionForm = (props: TProps) => {
                 )
               })}
             </Form>
+            <Divider section />
             {inputData._id && (
-              <>
-                <Divider hidden />
-                <Button
-                  floated="right"
-                  content={dict.modals.buttons.answer}
-                  labelPosition="right"
-                  icon="checkmark"
-                  positive
-                  disabled={
-                    /* istanbul ignore next */
-                    !dirty || !isValid || isSubmitting
-                  }
-                  type="submit"
-                  onClick={onQuestionSubmitClick}
-                />
-              </>
+              <Grid centered stretched>
+                <Grid.Column width={8}>
+                  <Button
+                    content={dict.modals.buttons.answer}
+                    labelPosition="right"
+                    icon="checkmark"
+                    positive
+                    disabled={
+                      /* istanbul ignore next */
+                      !dirty || !isValid || isSubmitting
+                    }
+                    type="submit"
+                    onClick={onQuestionSubmitClick}
+                  />
+                </Grid.Column>
+              </Grid>
             )}
           </Segment>
         )

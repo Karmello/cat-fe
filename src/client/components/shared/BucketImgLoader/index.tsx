@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Image as SemanticImage, Placeholder } from 'semantic-ui-react'
 
+import { AVATAR_DISPLAY_SIZE } from 'utils/index'
 import { readFromBucket } from 'client/http/index'
 import { Imgs } from 'client/helpers/index'
 
@@ -17,12 +18,6 @@ type TStyle = {
   width: string
   height: string
   cursor: string
-}
-
-const sizes = {
-  S: { width: '40px', height: '40px' },
-  M: { width: '75px', height: '75px' },
-  L: { width: '200px', height: '200px' },
 }
 
 const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
@@ -62,7 +57,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
   const style = {
     margin: '0 auto',
     borderRadius: '50%',
-    ...sizes[size],
+    ...AVATAR_DISPLAY_SIZE[size],
   } as TStyle
 
   if (onClick) style.cursor = 'pointer'

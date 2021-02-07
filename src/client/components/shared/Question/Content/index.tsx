@@ -1,5 +1,5 @@
 import React from 'react'
-import { Message, Icon, Header } from 'semantic-ui-react'
+import { Message, Icon, Header, Divider } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { QuestionForm, QuestionStats } from 'client/components/index'
@@ -30,6 +30,7 @@ export default (props: TProps) => {
           </div>
         }
       />
+      <Divider hidden />
       {!_didVote ? (
         <QuestionForm {...props}>
           {resetForm => {

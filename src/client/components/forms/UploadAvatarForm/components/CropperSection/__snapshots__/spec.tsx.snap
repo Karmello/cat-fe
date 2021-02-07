@@ -10,8 +10,8 @@ exports[`CropperSection component should match snapshot 1`] = `
         "y": 0,
       },
       "cropSize": Object {
-        "height": 350,
-        "width": 350,
+        "height": 300,
+        "width": 300,
         "x": 0,
         "y": 0,
       },
@@ -39,8 +39,8 @@ exports[`CropperSection component should match snapshot 1`] = `
     cropShape="rect"
     cropSize={
       Object {
-        "height": 350,
-        "width": 350,
+        "height": 300,
+        "width": 300,
         "x": 0,
         "y": 0,
       }
@@ -57,10 +57,10 @@ exports[`CropperSection component should match snapshot 1`] = `
     style={
       Object {
         "containerStyle": Object {
-          "height": "350px",
+          "height": "300px",
           "margin": "0 auto",
           "position": "relative",
-          "width": "350px",
+          "width": "300px",
         },
       }
     }
@@ -75,10 +75,10 @@ exports[`CropperSection component should match snapshot 1`] = `
       onTouchStart={[Function]}
       style={
         Object {
-          "height": "350px",
+          "height": "300px",
           "margin": "0 auto",
           "position": "relative",
-          "width": "350px",
+          "width": "300px",
         }
       }
     >

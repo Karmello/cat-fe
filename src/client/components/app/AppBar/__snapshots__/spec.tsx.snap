@@ -36,50 +36,67 @@ exports[`AppBar component should match snapshot 1`] = `
       }
     }
   >
-    <Menu>
+    <Menu
+      fixed="top"
+      inverted={true}
+      style={
+        Object {
+          "paddingLeft": "1em",
+          "paddingRight": "1em",
+        }
+      }
+    >
       <div
-        className="ui menu"
+        className="ui inverted top fixed menu"
+        style={
+          Object {
+            "paddingLeft": "1em",
+            "paddingRight": "1em",
+          }
+        }
       >
-        <Container>
-          <div
-            className="ui container"
+        <MenuItem
+          as="h3"
+          disabled={false}
+          header={true}
+          link={true}
+          onClick={[Function]}
+        >
+          <h3
+            className="header link item"
+            onClick={[Function]}
           >
-            <MenuItem
-              as="h3"
-              disabled={false}
-              header={true}
-              link={true}
-              onClick={[Function]}
-            >
-              <h3
-                className="header link item"
-                onClick={[Function]}
-              >
-                Ask The World
-              </h3>
-            </MenuItem>
-            <MenuItem
-              disabled={false}
-              onClick={[Function]}
-            >
-              <a
-                className="item"
-                onClick={[Function]}
-              >
-                Browse
-              </a>
-            </MenuItem>
-            <MenuItem
-              disabled={false}
-              onClick={[Function]}
-            >
-              <a
-                className="item"
-                onClick={[Function]}
-              >
-                Create
-              </a>
-            </MenuItem>
+            Ask The World
+          </h3>
+        </MenuItem>
+        <MenuItem
+          disabled={false}
+          onClick={[Function]}
+        >
+          <a
+            className="item"
+            onClick={[Function]}
+          >
+            Browse
+          </a>
+        </MenuItem>
+        <MenuItem
+          disabled={false}
+          onClick={[Function]}
+        >
+          <a
+            className="item"
+            onClick={[Function]}
+          >
+            Create
+          </a>
+        </MenuItem>
+        <MenuMenu
+          position="right"
+        >
+          <div
+            className="right menu"
+          >
             <Dropdown
               additionLabel="Add "
               additionPosition="top"
@@ -280,7 +297,7 @@ exports[`AppBar component should match snapshot 1`] = `
               </Ref>
             </Dropdown>
           </div>
-        </Container>
+        </MenuMenu>
       </div>
     </Menu>
   </Component>

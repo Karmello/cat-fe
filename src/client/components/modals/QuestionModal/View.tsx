@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Dispatch } from 'redux'
 import { Modal } from 'semantic-ui-react'
 
@@ -12,8 +12,7 @@ import {
 } from 'utils/index'
 
 import { IQuestion } from 'shared/utils/index'
-import { QuestionHeader, QuestionContent } from 'client/components/index'
-import { didVote } from 'client/helpers/index'
+import { QuestionHeader, QuestionContent, QuestionOptionsDropdown } from 'client/components/index'
 
 type TProps = {
   dispatch: Dispatch
@@ -29,7 +28,7 @@ type TProps = {
 
 const View = (props: TProps) => {
   //
-  const _didVote = didVote(props.inputData)
+  const [makingRequest, setMakingRequest] = useState<boolean>(false)
 
   let _resetForm
 
@@ -47,7 +46,7 @@ const View = (props: TProps) => {
   return (
     <Modal
       open={props.modal[ModalName.QuestionModal].open}
-      size={_didVote ? 'large' : undefined}
+      size="tiny"
       centered={false}
       onClose={props.closeModal}
     >
@@ -55,12 +54,21 @@ const View = (props: TProps) => {
         <QuestionHeader
           onNavPrevClick={onNavPrevClick}
           onNavNextClick={onNavNextClick}
+          makingRequest={makingRequest}
+          setMakingRequest={setMakingRequest}
           {...props}
         />
       </Modal.Header>
       <Modal.Content scrolling>
         <QuestionContent {...props}>{resetForm => (_resetForm = resetForm)}</QuestionContent>
       </Modal.Content>
+      <Modal.Actions>
+        <QuestionOptionsDropdown
+          makingRequest={makingRequest}
+          setMakingRequest={setMakingRequest}
+          {...props}
+        />
+      </Modal.Actions>
     </Modal>
   )
 }

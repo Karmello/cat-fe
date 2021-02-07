@@ -63,36 +63,22 @@ export default ({
             />
           </div>
         </Segment>
-        <Divider hidden />
-        <Grid centered>
-          <Grid.Row>
-            <Button.Group>
-              <Button
-                basic
-                color="blue"
-                disabled={isLoading || !cropper.image}
-                onClick={onResetClick}
-              >
-                {dict.settingsPage.buttons.reset}
-              </Button>
-              <Button
-                basic
-                color="blue"
-                onClick={onClearClick}
-                disabled={!cropper.image || isLoading}
-              >
-                {dict.settingsPage.buttons.clear}
-              </Button>
-              <Button color="blue" onClick={onUploadClick} disabled={!cropper.image || isLoading}>
-                {dict.settingsPage.buttons.upload}
-              </Button>
-            </Button.Group>
-          </Grid.Row>
-        </Grid>
       </Grid.Column>
       <Grid.Column width={5}>
         <ToolsSection cropper={cropper} setCropper={setCropper} isLoading={isLoading} />
       </Grid.Column>
     </Grid>
+    <Divider section />
+    <Button.Group floated="right">
+      <Button basic color="blue" disabled={isLoading || !cropper.image} onClick={onResetClick}>
+        {dict.settingsPage.buttons.reset}
+      </Button>
+      <Button basic color="blue" onClick={onClearClick} disabled={!cropper.image || isLoading}>
+        {dict.settingsPage.buttons.clear}
+      </Button>
+      <Button color="blue" onClick={onUploadClick} disabled={!cropper.image || isLoading}>
+        {dict.settingsPage.buttons.upload}
+      </Button>
+    </Button.Group>
   </>
 )

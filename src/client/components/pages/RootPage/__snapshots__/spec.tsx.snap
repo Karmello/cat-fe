@@ -202,6 +202,7 @@ exports[`RootPage component should shallow render 2`] = `""`;
 
 exports[`RootPage component should shallow render 3`] = `
 <Fragment>
+  <Connect(AppBar) />
   <div
     className="container"
   >

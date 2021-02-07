@@ -1,35 +1,10 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`CreateQuestionPage variant should shallow render 1`] = `
-<Fragment>
-  <Segment
-    tertiary={true}
-  >
-    <Header
-      as="h4"
-    >
-      <div
-        style={
-          Object {
-            "position": "relative",
-            "top": "2px",
-          }
-        }
-      >
-        <Icon
-          as="i"
-          color="blue"
-          name="write"
-        />
-        Create new question
-      </div>
-    </Header>
-  </Segment>
-  <Divider
-    hidden={true}
-  />
+<Component
+  name="CREATE_QUESTION_PAGE"
+>
   <Component
-    maxNumOfAnswers={8}
     minNumOfAnswers={2}
     userData={
       Object {
@@ -45,5 +20,9 @@ exports[`CreateQuestionPage variant should shallow render 1`] = `
       }
     }
   />
-</Fragment>
+  <Divider
+    hidden={true}
+    section={true}
+  />
+</Component>
 `;

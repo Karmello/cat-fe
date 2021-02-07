@@ -1,27 +1,17 @@
 import React from 'react'
-import { Button, Header, Dropdown, Grid, Icon } from 'semantic-ui-react'
+import { Button, Header, Grid } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { APP_ICONS, TRemoteData } from 'utils/index'
+import { TRemoteData } from 'utils/index'
 import { UserAvatar, QuestionStatusArea } from 'client/components/index'
-import dict from 'dictionary/index'
 
 type TProps = {
   remoteData: TRemoteData
   inputData: IQuestion
   no?: number
   showQuickNavigation: boolean
-  makingRequest: boolean
-  deletable: boolean
-  watchable: boolean
-  reportable: boolean
-  onDropdownShareClick: (id: string) => void
-  onDropdownDeleteClick: () => void
-  onDropdownReportClick: () => void
-  onDropdownWatchClick: () => void
   onNavPrevClick?: () => void
   onNavNextClick?: () => void
-  closeModal?: () => void
 }
 
 const View = (props: TProps) => (
@@ -56,60 +46,6 @@ const View = (props: TProps) => (
               </Button.Group>
             </div>
           )}
-          <div style={{ height: '38px' }}>
-            <Dropdown
-              button
-              icon="dropdown"
-              text={dict.modals.question.header.dropdown.label}
-              pointing="top right"
-              loading={props.makingRequest}
-              disabled={props.makingRequest}
-              style={{ width: '114px' }}
-            >
-              <Dropdown.Menu>
-                <Dropdown.Item onClick={() => props.onDropdownShareClick(props.inputData._id)}>
-                  <Icon {...APP_ICONS.share} />
-                  <b style={{ position: 'relative', left: '-5px' }}>
-                    {dict.modals.question.header.dropdown.items.share}
-                  </b>
-                </Dropdown.Item>
-                {props.watchable && (
-                  <Dropdown.Item onClick={props.onDropdownWatchClick}>
-                    <Icon {...APP_ICONS.watched} />
-                    <b style={{ position: 'relative', left: '-5px' }}>
-                      {props.inputData.watched
-                        ? dict.modals.question.header.dropdown.items.unwatch
-                        : dict.modals.question.header.dropdown.items.watch}
-                    </b>
-                  </Dropdown.Item>
-                )}
-                {props.reportable && (
-                  <Dropdown.Item onClick={props.onDropdownReportClick}>
-                    <Icon {...APP_ICONS.ban} />
-                    <b style={{ position: 'relative', left: '-5px' }}>
-                      {dict.modals.question.header.dropdown.items.report}
-                    </b>
-                  </Dropdown.Item>
-                )}
-                {props.deletable && (
-                  <Dropdown.Item onClick={props.onDropdownDeleteClick}>
-                    <Icon {...APP_ICONS.delete} />
-                    <b style={{ position: 'relative', left: '-5px' }}>
-                      {dict.modals.question.header.dropdown.items.delete}
-                    </b>
-                  </Dropdown.Item>
-                )}
-                {props.closeModal && (
-                  <Dropdown.Item onClick={props.closeModal}>
-                    <Icon {...APP_ICONS.back} />
-                    <b style={{ position: 'relative', left: '-5px' }}>
-                      {dict.modals.question.header.dropdown.items.back}
-                    </b>
-                  </Dropdown.Item>
-                )}
-              </Dropdown.Menu>
-            </Dropdown>
-          </div>
         </Button.Group>
       </Grid.Column>
     </Grid.Row>

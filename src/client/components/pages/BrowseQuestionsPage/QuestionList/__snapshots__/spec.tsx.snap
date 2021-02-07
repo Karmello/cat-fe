@@ -124,10 +124,19 @@ exports[`QuestionList component should match snapshot 1`] = `
     }
   }
 >
+  <Divider
+    hidden={true}
+  >
+    <div
+      className="ui hidden divider"
+    />
+  </Divider>
   <div
     style={
       Object {
-        "width": "100%",
+        "display": "flex",
+        "flexFlow": "row wrap",
+        "justifyContent": "center",
       }
     }
   >
@@ -135,401 +144,314 @@ exports[`QuestionList component should match snapshot 1`] = `
       key="1_0"
       style={
         Object {
-          "marginTop": "10px",
+          "flexBasis": "33%",
+          "flexGrow": 1,
+          "maxWidth": "425px",
+          "minWidth": "250px",
+          "padding": "5px",
         }
       }
     >
-      <Component
-        currentQuestionId="123412341234123412341234"
-        index={0}
-        item={
+      <div
+        onClick={[Function]}
+        style={
           Object {
-            "_id": "123412341234123412341234",
-            "answeredTimes": 300,
-            "answers": Array [
-              Object {
-                "text": "Water",
-                "votes": Array [],
-                "votesInfo": Object {
-                  "didVote": true,
-                  "length": 200,
-                },
-              },
-              Object {
-                "text": "Tea",
-                "votes": Array [],
-                "votesInfo": Object {
-                  "didVote": false,
-                  "length": 99,
-                },
-              },
-              Object {
-                "text": "Coffee",
-                "votes": Array [],
-                "votesInfo": Object {
-                  "didVote": true,
-                  "length": 50,
-                },
-              },
-              Object {
-                "text": "Beer",
-                "votes": Array [],
-                "votesInfo": Object {
-                  "didVote": true,
-                  "length": 37,
-                },
-              },
-            ],
-            "options": Object {
-              "maxSelectable": 3,
-              "multipleChoice": true,
-            },
-            "reported": false,
-            "reports": Array [],
-            "text": "What's your favourite drink ?",
-            "timestamp": 1566462725620,
-            "userId": "123412341234123412341234",
-            "visible": true,
-            "watched": false,
-            "watchers": Array [],
-          }
-        }
-        onAvatarClick={[Function]}
-        onItemClick={[Function]}
-        remoteData={
-          Object {
-            "questions": Object {
-              "count": 2,
-              "data": Array [
-                Object {
-                  "_id": "123412341234123412341234",
-                  "answeredTimes": 300,
-                  "answers": Array [
-                    Object {
-                      "text": "Water",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 200,
-                      },
-                    },
-                    Object {
-                      "text": "Tea",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": false,
-                        "length": 99,
-                      },
-                    },
-                    Object {
-                      "text": "Coffee",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 50,
-                      },
-                    },
-                    Object {
-                      "text": "Beer",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 37,
-                      },
-                    },
-                  ],
-                  "options": Object {
-                    "maxSelectable": 3,
-                    "multipleChoice": true,
-                  },
-                  "reported": false,
-                  "reports": Array [],
-                  "text": "What's your favourite drink ?",
-                  "timestamp": 1566462725620,
-                  "userId": "123412341234123412341234",
-                  "visible": true,
-                  "watched": false,
-                  "watchers": Array [],
-                },
-                Object {
-                  "_id": "123412341234123412341234",
-                  "answeredTimes": 300,
-                  "answers": Array [
-                    Object {
-                      "text": "Water",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 200,
-                      },
-                    },
-                    Object {
-                      "text": "Tea",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": false,
-                        "length": 99,
-                      },
-                    },
-                    Object {
-                      "text": "Coffee",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 50,
-                      },
-                    },
-                    Object {
-                      "text": "Beer",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 37,
-                      },
-                    },
-                  ],
-                  "options": Object {
-                    "maxSelectable": 3,
-                    "multipleChoice": true,
-                  },
-                  "reported": false,
-                  "reports": Array [],
-                  "text": "What's your favourite drink ?",
-                  "timestamp": 1566462725620,
-                  "userId": "123412341234123412341234",
-                  "watched": false,
-                  "watchers": Array [],
-                },
-              ],
-            },
-            "user": Object {
-              "_id": "123412341234123412341234",
-              "active": true,
-              "country": "PL",
-              "dateOfBirth": "1984-09-24",
-              "email": "nogakamil@gmail.com",
-              "password": "thisismysuperstrongpassword",
-              "sex": "M",
-              "timestamp": 1566462725620,
-              "username": "Karmello",
-            },
+            "cursor": "pointer",
+            "height": "100%",
           }
         }
       >
-        <Transition
-          animation="glow"
-          duration={50}
-          mountOnShow={true}
-          transitionOnMount={false}
-          unmountOnHide={false}
-          visible={true}
-        >
-          <Segment
-            className="glow"
-            raised={true}
-            secondary={true}
-            style={
-              Object {
-                "animationDuration": undefined,
-              }
+        <Component
+          currentQuestionId="123412341234123412341234"
+          index={0}
+          item={
+            Object {
+              "_id": "123412341234123412341234",
+              "answeredTimes": 300,
+              "answers": Array [
+                Object {
+                  "text": "Water",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": true,
+                    "length": 200,
+                  },
+                },
+                Object {
+                  "text": "Tea",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": false,
+                    "length": 99,
+                  },
+                },
+                Object {
+                  "text": "Coffee",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": true,
+                    "length": 50,
+                  },
+                },
+                Object {
+                  "text": "Beer",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": true,
+                    "length": 37,
+                  },
+                },
+              ],
+              "options": Object {
+                "maxSelectable": 3,
+                "multipleChoice": true,
+              },
+              "reported": false,
+              "reports": Array [],
+              "text": "What's your favourite drink ?",
+              "timestamp": 1566462725620,
+              "userId": "123412341234123412341234",
+              "visible": true,
+              "watched": false,
+              "watchers": Array [],
             }
+          }
+          onAvatarClick={[Function]}
+          remoteData={
+            Object {
+              "questions": Object {
+                "count": 2,
+                "data": Array [
+                  Object {
+                    "_id": "123412341234123412341234",
+                    "answeredTimes": 300,
+                    "answers": Array [
+                      Object {
+                        "text": "Water",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 200,
+                        },
+                      },
+                      Object {
+                        "text": "Tea",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": false,
+                          "length": 99,
+                        },
+                      },
+                      Object {
+                        "text": "Coffee",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 50,
+                        },
+                      },
+                      Object {
+                        "text": "Beer",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 37,
+                        },
+                      },
+                    ],
+                    "options": Object {
+                      "maxSelectable": 3,
+                      "multipleChoice": true,
+                    },
+                    "reported": false,
+                    "reports": Array [],
+                    "text": "What's your favourite drink ?",
+                    "timestamp": 1566462725620,
+                    "userId": "123412341234123412341234",
+                    "visible": true,
+                    "watched": false,
+                    "watchers": Array [],
+                  },
+                  Object {
+                    "_id": "123412341234123412341234",
+                    "answeredTimes": 300,
+                    "answers": Array [
+                      Object {
+                        "text": "Water",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 200,
+                        },
+                      },
+                      Object {
+                        "text": "Tea",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": false,
+                          "length": 99,
+                        },
+                      },
+                      Object {
+                        "text": "Coffee",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 50,
+                        },
+                      },
+                      Object {
+                        "text": "Beer",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 37,
+                        },
+                      },
+                    ],
+                    "options": Object {
+                      "maxSelectable": 3,
+                      "multipleChoice": true,
+                    },
+                    "reported": false,
+                    "reports": Array [],
+                    "text": "What's your favourite drink ?",
+                    "timestamp": 1566462725620,
+                    "userId": "123412341234123412341234",
+                    "watched": false,
+                    "watchers": Array [],
+                  },
+                ],
+              },
+              "user": Object {
+                "_id": "123412341234123412341234",
+                "active": true,
+                "country": "PL",
+                "dateOfBirth": "1984-09-24",
+                "email": "nogakamil@gmail.com",
+                "password": "thisismysuperstrongpassword",
+                "sex": "M",
+                "timestamp": 1566462725620,
+                "username": "Karmello",
+              },
+            }
+          }
+        >
+          <Transition
+            animation="glow"
+            duration={50}
+            mountOnShow={true}
+            transitionOnMount={false}
+            unmountOnHide={false}
+            visible={true}
           >
-            <div
-              className="ui raised secondary segment glow"
+            <Segment
+              className="glow"
+              raised={true}
+              secondary={true}
               style={
                 Object {
                   "animationDuration": undefined,
+                  "height": "100%",
                 }
               }
             >
               <div
+                className="ui raised secondary segment glow"
                 style={
                   Object {
-                    "display": "flex",
+                    "animationDuration": undefined,
+                    "height": "100%",
                   }
                 }
               >
                 <div
                   style={
                     Object {
-                      "paddingRight": "25px",
+                      "display": "flex",
                     }
                   }
                 >
-                  <UserAvatar
-                    customUserId="123412341234123412341234"
-                    onClick={[Function]}
-                    size="M"
-                  >
-                    <BucketImgLoader
-                      defaultImg=""
-                      onClick={[Function]}
-                      size="M"
-                      src="http://localhost:8000/123412341234123412341234/avatar.png"
-                    >
-                      <Placeholder
-                        style={
-                          Object {
-                            "borderRadius": "50%",
-                            "cursor": "pointer",
-                            "height": "100px",
-                            "margin": "0 auto",
-                            "width": "100px",
-                          }
-                        }
-                      >
-                        <div
-                          className="ui placeholder"
-                          style={
-                            Object {
-                              "borderRadius": "50%",
-                              "cursor": "pointer",
-                              "height": "100px",
-                              "margin": "0 auto",
-                              "width": "100px",
-                            }
-                          }
-                        >
-                          <PlaceholderImage>
-                            <div
-                              className="image"
-                            />
-                          </PlaceholderImage>
-                        </div>
-                      </Placeholder>
-                    </BucketImgLoader>
-                  </UserAvatar>
-                </div>
-                <div
-                  id="itemClickableContent"
-                  onClick={[Function]}
-                  style={
-                    Object {
-                      "backgroundColor": "transparent",
-                      "cursor": "pointer",
-                      "flex": 1,
-                    }
-                  }
-                >
-                  <Header
-                    as="h5"
-                    dividing={true}
+                  <div
                     style={
                       Object {
-                        "margin": "0 0 5px 0",
+                        "flex": 1,
                       }
                     }
                   >
-                    <h5
-                      className="ui dividing header"
-                      style={
-                        Object {
-                          "margin": "0 0 5px 0",
-                        }
-                      }
+                    <Header
+                      as="h5"
                     >
-                      <HeaderSubheader
-                        style={
-                          Object {
-                            "fontWeight": "bold",
-                          }
-                        }
+                      <h5
+                        className="ui header"
                       >
-                        <div
-                          className="sub header"
+                        <HeaderSubheader
                           style={
                             Object {
                               "fontWeight": "bold",
                             }
                           }
                         >
-                          Created a year ago
-                          , answered 300 times
-                        </div>
-                      </HeaderSubheader>
-                    </h5>
-                  </Header>
-                  <Header
-                    as="h4"
-                    content="What's your favourite drink ?"
-                    style={
-                      Object {
-                        "fontStyle": "italic",
-                        "margin": "0 0 10px 0",
-                      }
-                    }
-                  >
-                    <h4
-                      className="ui header"
-                      style={
-                        Object {
-                          "fontStyle": "italic",
-                          "margin": "0 0 10px 0",
-                        }
-                      }
-                    >
-                      What's your favourite drink ?
-                    </h4>
-                  </Header>
-                  <QuestionStatusArea
-                    currentQuestionId="123412341234123412341234"
-                    inputData={
-                      Object {
-                        "_id": "123412341234123412341234",
-                        "answeredTimes": 300,
-                        "answers": Array [
-                          Object {
-                            "text": "Water",
-                            "votes": Array [],
-                            "votesInfo": Object {
-                              "didVote": true,
-                              "length": 200,
-                            },
-                          },
-                          Object {
-                            "text": "Tea",
-                            "votes": Array [],
-                            "votesInfo": Object {
-                              "didVote": false,
-                              "length": 99,
-                            },
-                          },
-                          Object {
-                            "text": "Coffee",
-                            "votes": Array [],
-                            "votesInfo": Object {
-                              "didVote": true,
-                              "length": 50,
-                            },
-                          },
-                          Object {
-                            "text": "Beer",
-                            "votes": Array [],
-                            "votesInfo": Object {
-                              "didVote": true,
-                              "length": 37,
-                            },
-                          },
-                        ],
-                        "options": Object {
-                          "maxSelectable": 3,
-                          "multipleChoice": true,
-                        },
-                        "reported": false,
-                        "reports": Array [],
-                        "text": "What's your favourite drink ?",
-                        "timestamp": 1566462725620,
-                        "userId": "123412341234123412341234",
-                        "visible": true,
-                        "watched": false,
-                        "watchers": Array [],
-                      }
-                    }
-                    remoteData={
-                      Object {
-                        "questions": Object {
-                          "count": 2,
-                          "data": Array [
+                          <div
+                            className="sub header"
+                            style={
+                              Object {
+                                "fontWeight": "bold",
+                              }
+                            }
+                          >
+                            #
+                            1
+                          </div>
+                        </HeaderSubheader>
+                        <HeaderSubheader
+                          style={
+                            Object {
+                              "fontWeight": "bold",
+                            }
+                          }
+                        >
+                          <div
+                            className="sub header"
+                            style={
+                              Object {
+                                "fontWeight": "bold",
+                              }
+                            }
+                          >
+                            Created a year ago
+                          </div>
+                        </HeaderSubheader>
+                        <HeaderSubheader
+                          style={
+                            Object {
+                              "fontWeight": "bold",
+                            }
+                          }
+                        >
+                          <div
+                            className="sub header"
+                            style={
+                              Object {
+                                "fontWeight": "bold",
+                              }
+                            }
+                          >
+                            Answered 300 times
+                          </div>
+                        </HeaderSubheader>
+                        <Component>
+                          <div
+                            style={
+                              Object {
+                                "height": "10px",
+                              }
+                            }
+                          />
+                        </Component>
+                        <QuestionStatusArea
+                          currentQuestionId="123412341234123412341234"
+                          inputData={
                             Object {
                               "_id": "123412341234123412341234",
                               "answeredTimes": 300,
@@ -579,366 +501,499 @@ exports[`QuestionList component should match snapshot 1`] = `
                               "visible": true,
                               "watched": false,
                               "watchers": Array [],
-                            },
+                            }
+                          }
+                          remoteData={
                             Object {
-                              "_id": "123412341234123412341234",
-                              "answeredTimes": 300,
-                              "answers": Array [
-                                Object {
-                                  "text": "Water",
-                                  "votes": Array [],
-                                  "votesInfo": Object {
-                                    "didVote": true,
-                                    "length": 200,
+                              "questions": Object {
+                                "count": 2,
+                                "data": Array [
+                                  Object {
+                                    "_id": "123412341234123412341234",
+                                    "answeredTimes": 300,
+                                    "answers": Array [
+                                      Object {
+                                        "text": "Water",
+                                        "votes": Array [],
+                                        "votesInfo": Object {
+                                          "didVote": true,
+                                          "length": 200,
+                                        },
+                                      },
+                                      Object {
+                                        "text": "Tea",
+                                        "votes": Array [],
+                                        "votesInfo": Object {
+                                          "didVote": false,
+                                          "length": 99,
+                                        },
+                                      },
+                                      Object {
+                                        "text": "Coffee",
+                                        "votes": Array [],
+                                        "votesInfo": Object {
+                                          "didVote": true,
+                                          "length": 50,
+                                        },
+                                      },
+                                      Object {
+                                        "text": "Beer",
+                                        "votes": Array [],
+                                        "votesInfo": Object {
+                                          "didVote": true,
+                                          "length": 37,
+                                        },
+                                      },
+                                    ],
+                                    "options": Object {
+                                      "maxSelectable": 3,
+                                      "multipleChoice": true,
+                                    },
+                                    "reported": false,
+                                    "reports": Array [],
+                                    "text": "What's your favourite drink ?",
+                                    "timestamp": 1566462725620,
+                                    "userId": "123412341234123412341234",
+                                    "visible": true,
+                                    "watched": false,
+                                    "watchers": Array [],
                                   },
-                                },
-                                Object {
-                                  "text": "Tea",
-                                  "votes": Array [],
-                                  "votesInfo": Object {
-                                    "didVote": false,
-                                    "length": 99,
+                                  Object {
+                                    "_id": "123412341234123412341234",
+                                    "answeredTimes": 300,
+                                    "answers": Array [
+                                      Object {
+                                        "text": "Water",
+                                        "votes": Array [],
+                                        "votesInfo": Object {
+                                          "didVote": true,
+                                          "length": 200,
+                                        },
+                                      },
+                                      Object {
+                                        "text": "Tea",
+                                        "votes": Array [],
+                                        "votesInfo": Object {
+                                          "didVote": false,
+                                          "length": 99,
+                                        },
+                                      },
+                                      Object {
+                                        "text": "Coffee",
+                                        "votes": Array [],
+                                        "votesInfo": Object {
+                                          "didVote": true,
+                                          "length": 50,
+                                        },
+                                      },
+                                      Object {
+                                        "text": "Beer",
+                                        "votes": Array [],
+                                        "votesInfo": Object {
+                                          "didVote": true,
+                                          "length": 37,
+                                        },
+                                      },
+                                    ],
+                                    "options": Object {
+                                      "maxSelectable": 3,
+                                      "multipleChoice": true,
+                                    },
+                                    "reported": false,
+                                    "reports": Array [],
+                                    "text": "What's your favourite drink ?",
+                                    "timestamp": 1566462725620,
+                                    "userId": "123412341234123412341234",
+                                    "watched": false,
+                                    "watchers": Array [],
                                   },
-                                },
-                                Object {
-                                  "text": "Coffee",
-                                  "votes": Array [],
-                                  "votesInfo": Object {
-                                    "didVote": true,
-                                    "length": 50,
-                                  },
-                                },
-                                Object {
-                                  "text": "Beer",
-                                  "votes": Array [],
-                                  "votesInfo": Object {
-                                    "didVote": true,
-                                    "length": 37,
-                                  },
-                                },
-                              ],
-                              "options": Object {
-                                "maxSelectable": 3,
-                                "multipleChoice": true,
+                                ],
                               },
-                              "reported": false,
-                              "reports": Array [],
-                              "text": "What's your favourite drink ?",
-                              "timestamp": 1566462725620,
-                              "userId": "123412341234123412341234",
-                              "watched": false,
-                              "watchers": Array [],
-                            },
-                          ],
-                        },
-                        "user": Object {
-                          "_id": "123412341234123412341234",
-                          "active": true,
-                          "country": "PL",
-                          "dateOfBirth": "1984-09-24",
-                          "email": "nogakamil@gmail.com",
-                          "password": "thisismysuperstrongpassword",
-                          "sex": "M",
-                          "timestamp": 1566462725620,
-                          "username": "Karmello",
-                        },
+                              "user": Object {
+                                "_id": "123412341234123412341234",
+                                "active": true,
+                                "country": "PL",
+                                "dateOfBirth": "1984-09-24",
+                                "email": "nogakamil@gmail.com",
+                                "password": "thisismysuperstrongpassword",
+                                "sex": "M",
+                                "timestamp": 1566462725620,
+                                "username": "Karmello",
+                              },
+                            }
+                          }
+                        >
+                          <span
+                            style={
+                              Object {
+                                "marginLeft": "15px",
+                              }
+                            }
+                          >
+                            <Content
+                              marginRight="5px"
+                            >
+                              <span>
+                                <span
+                                  style={
+                                    Object {
+                                      "marginRight": "5px",
+                                    }
+                                  }
+                                  title="Created"
+                                >
+                                  <Icon
+                                    as="i"
+                                    bordered={true}
+                                    color="blue"
+                                    fitted={true}
+                                    name="user"
+                                    size="small"
+                                    style={
+                                      Object {
+                                        "backgroundColor": "white",
+                                      }
+                                    }
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      className="blue user small bordered fitted icon"
+                                      onClick={[Function]}
+                                      style={
+                                        Object {
+                                          "backgroundColor": "white",
+                                        }
+                                      }
+                                    />
+                                  </Icon>
+                                </span>
+                                <span
+                                  style={
+                                    Object {
+                                      "marginRight": "5px",
+                                    }
+                                  }
+                                  title="Answered"
+                                >
+                                  <Icon
+                                    as="i"
+                                    bordered={true}
+                                    color="green"
+                                    fitted={true}
+                                    name="check"
+                                    size="small"
+                                    style={
+                                      Object {
+                                        "backgroundColor": "white",
+                                      }
+                                    }
+                                  >
+                                    <i
+                                      aria-hidden="true"
+                                      className="green check small bordered fitted icon"
+                                      onClick={[Function]}
+                                      style={
+                                        Object {
+                                          "backgroundColor": "white",
+                                        }
+                                      }
+                                    />
+                                  </Icon>
+                                </span>
+                              </span>
+                            </Content>
+                          </span>
+                        </QuestionStatusArea>
+                      </h5>
+                    </Header>
+                  </div>
+                  <div
+                    style={
+                      Object {
+                        "paddingBottom": "15px",
+                        "paddingLeft": "15px",
                       }
                     }
                   >
-                    <span
-                      style={
-                        Object {
-                          "marginLeft": "15px",
-                        }
-                      }
+                    <UserAvatar
+                      customUserId="123412341234123412341234"
+                      onClick={[Function]}
+                      size="M"
                     >
-                      <Content
-                        marginRight="5px"
+                      <BucketImgLoader
+                        defaultImg=""
+                        onClick={[Function]}
+                        size="M"
+                        src="http://localhost:8000/123412341234123412341234/avatar.png"
                       >
-                        <span>
-                          <span
+                        <Placeholder
+                          style={
+                            Object {
+                              "borderRadius": "50%",
+                              "cursor": "pointer",
+                              "height": "75px",
+                              "margin": "0 auto",
+                              "width": "75px",
+                            }
+                          }
+                        >
+                          <div
+                            className="ui placeholder"
                             style={
                               Object {
-                                "marginRight": "5px",
+                                "borderRadius": "50%",
+                                "cursor": "pointer",
+                                "height": "75px",
+                                "margin": "0 auto",
+                                "width": "75px",
                               }
                             }
-                            title="Created"
                           >
-                            <Icon
-                              as="i"
-                              bordered={true}
-                              color="blue"
-                              fitted={true}
-                              name="user"
-                              size="small"
-                              style={
-                                Object {
-                                  "backgroundColor": "white",
-                                }
-                              }
-                            >
-                              <i
-                                aria-hidden="true"
-                                className="blue user small bordered fitted icon"
-                                onClick={[Function]}
-                                style={
-                                  Object {
-                                    "backgroundColor": "white",
-                                  }
-                                }
+                            <PlaceholderImage>
+                              <div
+                                className="image"
                               />
-                            </Icon>
-                          </span>
-                          <span
-                            style={
-                              Object {
-                                "marginRight": "5px",
-                              }
-                            }
-                            title="Answered"
-                          >
-                            <Icon
-                              as="i"
-                              bordered={true}
-                              color="green"
-                              fitted={true}
-                              name="check"
-                              size="small"
-                              style={
-                                Object {
-                                  "backgroundColor": "white",
-                                }
-                              }
-                            >
-                              <i
-                                aria-hidden="true"
-                                className="green check small bordered fitted icon"
-                                onClick={[Function]}
-                                style={
-                                  Object {
-                                    "backgroundColor": "white",
-                                  }
-                                }
-                              />
-                            </Icon>
-                          </span>
-                        </span>
-                      </Content>
-                    </span>
-                  </QuestionStatusArea>
+                            </PlaceholderImage>
+                          </div>
+                        </Placeholder>
+                      </BucketImgLoader>
+                    </UserAvatar>
+                  </div>
                 </div>
-                <div
-                  onClick={[Function]}
+                <Header
+                  as="h4"
+                  content="What's your favourite drink ?"
                   style={
                     Object {
-                      "cursor": "pointer",
-                      "paddingLeft": "25px",
-                      "textAlign": "right",
+                      "fontStyle": "italic",
+                      "margin": 0,
                     }
                   }
                 >
-                  #
-                  1
-                </div>
+                  <h4
+                    className="ui header"
+                    style={
+                      Object {
+                        "fontStyle": "italic",
+                        "margin": 0,
+                      }
+                    }
+                  >
+                    What's your favourite drink ?
+                  </h4>
+                </Header>
               </div>
-            </div>
-          </Segment>
-        </Transition>
-      </Component>
+            </Segment>
+          </Transition>
+        </Component>
+      </div>
     </div>
     <div
       key="1_1"
       style={
         Object {
-          "marginTop": "10px",
+          "flexBasis": "33%",
+          "flexGrow": 1,
+          "maxWidth": "425px",
+          "minWidth": "250px",
+          "padding": "5px",
         }
       }
     >
-      <Component
-        currentQuestionId="123412341234123412341234"
-        index={1}
-        item={
+      <div
+        onClick={[Function]}
+        style={
           Object {
-            "_id": "123412341234123412341234",
-            "answeredTimes": 300,
-            "answers": Array [
-              Object {
-                "text": "Water",
-                "votes": Array [],
-                "votesInfo": Object {
-                  "didVote": true,
-                  "length": 200,
-                },
-              },
-              Object {
-                "text": "Tea",
-                "votes": Array [],
-                "votesInfo": Object {
-                  "didVote": false,
-                  "length": 99,
-                },
-              },
-              Object {
-                "text": "Coffee",
-                "votes": Array [],
-                "votesInfo": Object {
-                  "didVote": true,
-                  "length": 50,
-                },
-              },
-              Object {
-                "text": "Beer",
-                "votes": Array [],
-                "votesInfo": Object {
-                  "didVote": true,
-                  "length": 37,
-                },
-              },
-            ],
-            "options": Object {
-              "maxSelectable": 3,
-              "multipleChoice": true,
-            },
-            "reported": false,
-            "reports": Array [],
-            "text": "What's your favourite drink ?",
-            "timestamp": 1566462725620,
-            "userId": "123412341234123412341234",
-            "watched": false,
-            "watchers": Array [],
-          }
-        }
-        onAvatarClick={[Function]}
-        onItemClick={[Function]}
-        remoteData={
-          Object {
-            "questions": Object {
-              "count": 2,
-              "data": Array [
-                Object {
-                  "_id": "123412341234123412341234",
-                  "answeredTimes": 300,
-                  "answers": Array [
-                    Object {
-                      "text": "Water",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 200,
-                      },
-                    },
-                    Object {
-                      "text": "Tea",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": false,
-                        "length": 99,
-                      },
-                    },
-                    Object {
-                      "text": "Coffee",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 50,
-                      },
-                    },
-                    Object {
-                      "text": "Beer",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 37,
-                      },
-                    },
-                  ],
-                  "options": Object {
-                    "maxSelectable": 3,
-                    "multipleChoice": true,
-                  },
-                  "reported": false,
-                  "reports": Array [],
-                  "text": "What's your favourite drink ?",
-                  "timestamp": 1566462725620,
-                  "userId": "123412341234123412341234",
-                  "visible": true,
-                  "watched": false,
-                  "watchers": Array [],
-                },
-                Object {
-                  "_id": "123412341234123412341234",
-                  "answeredTimes": 300,
-                  "answers": Array [
-                    Object {
-                      "text": "Water",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 200,
-                      },
-                    },
-                    Object {
-                      "text": "Tea",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": false,
-                        "length": 99,
-                      },
-                    },
-                    Object {
-                      "text": "Coffee",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 50,
-                      },
-                    },
-                    Object {
-                      "text": "Beer",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 37,
-                      },
-                    },
-                  ],
-                  "options": Object {
-                    "maxSelectable": 3,
-                    "multipleChoice": true,
-                  },
-                  "reported": false,
-                  "reports": Array [],
-                  "text": "What's your favourite drink ?",
-                  "timestamp": 1566462725620,
-                  "userId": "123412341234123412341234",
-                  "watched": false,
-                  "watchers": Array [],
-                },
-              ],
-            },
-            "user": Object {
-              "_id": "123412341234123412341234",
-              "active": true,
-              "country": "PL",
-              "dateOfBirth": "1984-09-24",
-              "email": "nogakamil@gmail.com",
-              "password": "thisismysuperstrongpassword",
-              "sex": "M",
-              "timestamp": 1566462725620,
-              "username": "Karmello",
-            },
+            "cursor": "pointer",
+            "height": "100%",
           }
         }
       >
-        <Transition
-          animation="glow"
-          duration={50}
-          mountOnShow={true}
-          transitionOnMount={false}
-          unmountOnHide={false}
-          visible={false}
-        />
-      </Component>
+        <Component
+          currentQuestionId="123412341234123412341234"
+          index={1}
+          item={
+            Object {
+              "_id": "123412341234123412341234",
+              "answeredTimes": 300,
+              "answers": Array [
+                Object {
+                  "text": "Water",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": true,
+                    "length": 200,
+                  },
+                },
+                Object {
+                  "text": "Tea",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": false,
+                    "length": 99,
+                  },
+                },
+                Object {
+                  "text": "Coffee",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": true,
+                    "length": 50,
+                  },
+                },
+                Object {
+                  "text": "Beer",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": true,
+                    "length": 37,
+                  },
+                },
+              ],
+              "options": Object {
+                "maxSelectable": 3,
+                "multipleChoice": true,
+              },
+              "reported": false,
+              "reports": Array [],
+              "text": "What's your favourite drink ?",
+              "timestamp": 1566462725620,
+              "userId": "123412341234123412341234",
+              "watched": false,
+              "watchers": Array [],
+            }
+          }
+          onAvatarClick={[Function]}
+          remoteData={
+            Object {
+              "questions": Object {
+                "count": 2,
+                "data": Array [
+                  Object {
+                    "_id": "123412341234123412341234",
+                    "answeredTimes": 300,
+                    "answers": Array [
+                      Object {
+                        "text": "Water",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 200,
+                        },
+                      },
+                      Object {
+                        "text": "Tea",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": false,
+                          "length": 99,
+                        },
+                      },
+                      Object {
+                        "text": "Coffee",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 50,
+                        },
+                      },
+                      Object {
+                        "text": "Beer",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 37,
+                        },
+                      },
+                    ],
+                    "options": Object {
+                      "maxSelectable": 3,
+                      "multipleChoice": true,
+                    },
+                    "reported": false,
+                    "reports": Array [],
+                    "text": "What's your favourite drink ?",
+                    "timestamp": 1566462725620,
+                    "userId": "123412341234123412341234",
+                    "visible": true,
+                    "watched": false,
+                    "watchers": Array [],
+                  },
+                  Object {
+                    "_id": "123412341234123412341234",
+                    "answeredTimes": 300,
+                    "answers": Array [
+                      Object {
+                        "text": "Water",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 200,
+                        },
+                      },
+                      Object {
+                        "text": "Tea",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": false,
+                          "length": 99,
+                        },
+                      },
+                      Object {
+                        "text": "Coffee",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 50,
+                        },
+                      },
+                      Object {
+                        "text": "Beer",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 37,
+                        },
+                      },
+                    ],
+                    "options": Object {
+                      "maxSelectable": 3,
+                      "multipleChoice": true,
+                    },
+                    "reported": false,
+                    "reports": Array [],
+                    "text": "What's your favourite drink ?",
+                    "timestamp": 1566462725620,
+                    "userId": "123412341234123412341234",
+                    "watched": false,
+                    "watchers": Array [],
+                  },
+                ],
+              },
+              "user": Object {
+                "_id": "123412341234123412341234",
+                "active": true,
+                "country": "PL",
+                "dateOfBirth": "1984-09-24",
+                "email": "nogakamil@gmail.com",
+                "password": "thisismysuperstrongpassword",
+                "sex": "M",
+                "timestamp": 1566462725620,
+                "username": "Karmello",
+              },
+            }
+          }
+        >
+          <Transition
+            animation="glow"
+            duration={50}
+            mountOnShow={true}
+            transitionOnMount={false}
+            unmountOnHide={false}
+            visible={false}
+          />
+        </Component>
+      </div>
     </div>
   </div>
 </QuestionList>
@@ -1018,10 +1073,19 @@ exports[`QuestionList component should match snapshot when no user remote data 1
     }
   }
 >
+  <Divider
+    hidden={true}
+  >
+    <div
+      className="ui hidden divider"
+    />
+  </Divider>
   <div
     style={
       Object {
-        "width": "100%",
+        "display": "flex",
+        "flexFlow": "row wrap",
+        "justifyContent": "center",
       }
     }
   >
@@ -1029,145 +1093,158 @@ exports[`QuestionList component should match snapshot when no user remote data 1
       key="2_0"
       style={
         Object {
-          "marginTop": "10px",
+          "flexBasis": "33%",
+          "flexGrow": 1,
+          "maxWidth": "425px",
+          "minWidth": "250px",
+          "padding": "5px",
         }
       }
     >
-      <Component
-        currentQuestionId="123412341234123412341234"
-        index={0}
-        item={
+      <div
+        onClick={[Function]}
+        style={
           Object {
-            "_id": "123412341234123412341234",
-            "answeredTimes": 300,
-            "answers": Array [
-              Object {
-                "text": "Water",
-                "votes": Array [],
-                "votesInfo": Object {
-                  "didVote": true,
-                  "length": 200,
-                },
-              },
-              Object {
-                "text": "Tea",
-                "votes": Array [],
-                "votesInfo": Object {
-                  "didVote": false,
-                  "length": 99,
-                },
-              },
-              Object {
-                "text": "Coffee",
-                "votes": Array [],
-                "votesInfo": Object {
-                  "didVote": true,
-                  "length": 50,
-                },
-              },
-              Object {
-                "text": "Beer",
-                "votes": Array [],
-                "votesInfo": Object {
-                  "didVote": true,
-                  "length": 37,
-                },
-              },
-            ],
-            "options": Object {
-              "maxSelectable": 3,
-              "multipleChoice": true,
-            },
-            "reported": false,
-            "reports": Array [],
-            "text": "What's your favourite drink ?",
-            "timestamp": 1566462725620,
-            "userId": "123412341234123412341234",
-            "watched": false,
-            "watchers": Array [],
-          }
-        }
-        onAvatarClick={[Function]}
-        onItemClick={[Function]}
-        remoteData={
-          Object {
-            "questions": Object {
-              "count": 1,
-              "data": Array [
-                Object {
-                  "_id": "123412341234123412341234",
-                  "answeredTimes": 300,
-                  "answers": Array [
-                    Object {
-                      "text": "Water",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 200,
-                      },
-                    },
-                    Object {
-                      "text": "Tea",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": false,
-                        "length": 99,
-                      },
-                    },
-                    Object {
-                      "text": "Coffee",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 50,
-                      },
-                    },
-                    Object {
-                      "text": "Beer",
-                      "votes": Array [],
-                      "votesInfo": Object {
-                        "didVote": true,
-                        "length": 37,
-                      },
-                    },
-                  ],
-                  "options": Object {
-                    "maxSelectable": 3,
-                    "multipleChoice": true,
-                  },
-                  "reported": false,
-                  "reports": Array [],
-                  "text": "What's your favourite drink ?",
-                  "timestamp": 1566462725620,
-                  "userId": "123412341234123412341234",
-                  "watched": false,
-                  "watchers": Array [],
-                },
-              ],
-            },
-            "user": Object {
-              "_id": "123412341234123412341234",
-              "active": true,
-              "country": "PL",
-              "dateOfBirth": "1984-09-24",
-              "email": "nogakamil@gmail.com",
-              "password": "thisismysuperstrongpassword",
-              "sex": "M",
-              "timestamp": 1566462725620,
-              "username": "Karmello",
-            },
+            "cursor": "pointer",
+            "height": "100%",
           }
         }
       >
-        <Transition
-          animation="glow"
-          duration={50}
-          mountOnShow={true}
-          transitionOnMount={false}
-          unmountOnHide={false}
-          visible={false}
-        />
-      </Component>
+        <Component
+          currentQuestionId="123412341234123412341234"
+          index={0}
+          item={
+            Object {
+              "_id": "123412341234123412341234",
+              "answeredTimes": 300,
+              "answers": Array [
+                Object {
+                  "text": "Water",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": true,
+                    "length": 200,
+                  },
+                },
+                Object {
+                  "text": "Tea",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": false,
+                    "length": 99,
+                  },
+                },
+                Object {
+                  "text": "Coffee",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": true,
+                    "length": 50,
+                  },
+                },
+                Object {
+                  "text": "Beer",
+                  "votes": Array [],
+                  "votesInfo": Object {
+                    "didVote": true,
+                    "length": 37,
+                  },
+                },
+              ],
+              "options": Object {
+                "maxSelectable": 3,
+                "multipleChoice": true,
+              },
+              "reported": false,
+              "reports": Array [],
+              "text": "What's your favourite drink ?",
+              "timestamp": 1566462725620,
+              "userId": "123412341234123412341234",
+              "watched": false,
+              "watchers": Array [],
+            }
+          }
+          onAvatarClick={[Function]}
+          remoteData={
+            Object {
+              "questions": Object {
+                "count": 1,
+                "data": Array [
+                  Object {
+                    "_id": "123412341234123412341234",
+                    "answeredTimes": 300,
+                    "answers": Array [
+                      Object {
+                        "text": "Water",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 200,
+                        },
+                      },
+                      Object {
+                        "text": "Tea",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": false,
+                          "length": 99,
+                        },
+                      },
+                      Object {
+                        "text": "Coffee",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 50,
+                        },
+                      },
+                      Object {
+                        "text": "Beer",
+                        "votes": Array [],
+                        "votesInfo": Object {
+                          "didVote": true,
+                          "length": 37,
+                        },
+                      },
+                    ],
+                    "options": Object {
+                      "maxSelectable": 3,
+                      "multipleChoice": true,
+                    },
+                    "reported": false,
+                    "reports": Array [],
+                    "text": "What's your favourite drink ?",
+                    "timestamp": 1566462725620,
+                    "userId": "123412341234123412341234",
+                    "watched": false,
+                    "watchers": Array [],
+                  },
+                ],
+              },
+              "user": Object {
+                "_id": "123412341234123412341234",
+                "active": true,
+                "country": "PL",
+                "dateOfBirth": "1984-09-24",
+                "email": "nogakamil@gmail.com",
+                "password": "thisismysuperstrongpassword",
+                "sex": "M",
+                "timestamp": 1566462725620,
+                "username": "Karmello",
+              },
+            }
+          }
+        >
+          <Transition
+            animation="glow"
+            duration={50}
+            mountOnShow={true}
+            transitionOnMount={false}
+            unmountOnHide={false}
+            visible={false}
+          />
+        </Component>
+      </div>
     </div>
   </div>
 </QuestionList>

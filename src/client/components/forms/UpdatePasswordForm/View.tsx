@@ -92,7 +92,7 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
               autoComplete="off"
               error={handleError(errors, 'newPassword')}
             />
-            <Divider hidden />
+            <Divider section />
             <Button
               type="submit"
               floated="right"

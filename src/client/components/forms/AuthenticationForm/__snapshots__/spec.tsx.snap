@@ -102,6 +102,15 @@ exports[`AuthenticationForm component should mount 1`] = `
               </div>
             </FormField>
           </FormInput>
+          <Component>
+            <div
+              style={
+                Object {
+                  "height": "10px",
+                }
+              }
+            />
+          </Component>
           <FormInput
             as={[Function]}
             autoComplete="off"
@@ -156,10 +165,10 @@ exports[`AuthenticationForm component should mount 1`] = `
             </FormField>
           </FormInput>
           <Divider
-            hidden={true}
+            section={true}
           >
             <div
-              className="ui hidden divider"
+              className="ui section divider"
             />
           </Divider>
           <Button
@@ -334,6 +343,15 @@ exports[`AuthenticationForm component should mount View component 1`] = `
             </div>
           </FormField>
         </FormInput>
+        <Component>
+          <div
+            style={
+              Object {
+                "height": "10px",
+              }
+            }
+          />
+        </Component>
         <FormInput
           as={[Function]}
           autoComplete="off"
@@ -388,10 +406,10 @@ exports[`AuthenticationForm component should mount View component 1`] = `
           </FormField>
         </FormInput>
         <Divider
-          hidden={true}
+          section={true}
         >
           <div
-            className="ui hidden divider"
+            className="ui section divider"
           />
         </Divider>
         <Button

@@ -113,36 +113,32 @@ export default ({
                   />
                 </div>
               </div>
-              <Divider section />
-              <Grid centered>
-                <Grid.Row>
-                  <Button.Group>
-                    <Button
-                      basic
-                      color="blue"
-                      content={dict.createQuestionPage.buttons.clear}
-                      disabled={
-                        /* istanbul ignore next */
-                        !dirty
-                      }
-                      onClick={onClearBtnClick}
-                    />
-                    <Button
-                      color="blue"
-                      content={dict.createQuestionPage.buttons.preview}
-                      disabled={
-                        /* istanbul ignore next */
-                        !dirty || !isValid || isSubmitting
-                      }
-                      onClick={onPreview}
-                    />
-                  </Button.Group>
-                </Grid.Row>
-              </Grid>
             </Grid.Column>
           </Grid>
         </Grid.Column>
       </Grid>
+      <Divider section />
+      <Button.Group floated="right">
+        <Button
+          basic
+          color="blue"
+          content={dict.createQuestionPage.buttons.clear}
+          disabled={
+            /* istanbul ignore next */
+            !dirty
+          }
+          onClick={onClearBtnClick}
+        />
+        <Button
+          color="blue"
+          content={dict.createQuestionPage.buttons.preview}
+          disabled={
+            /* istanbul ignore next */
+            !dirty || !isValid || isSubmitting
+          }
+          onClick={onPreview}
+        />
+      </Button.Group>
     </Form>
   )
 }

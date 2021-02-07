@@ -51,13 +51,13 @@ exports[`BucketImgLoader component should run no fetch image scenario 1`] = `
     <Image
       as="img"
       circular={true}
-      onClick={[MockFunction]}
+      onClick={[Function]}
       src="blob://file.png"
       ui={true}
     >
       <img
         className="ui circular image"
-        onClick={[MockFunction]}
+        onClick={[Function]}
         src="blob://file.png"
       />
     </Image>
