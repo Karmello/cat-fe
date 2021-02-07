@@ -34,6 +34,8 @@ export default (props: TProps) => {
   return (
     <Transition visible={visible} animation="glow" duration={QUESTION_LIST_ITEM_SHOW_DELAY}>
       <Segment raised secondary style={{ height: '100%' }}>
+        <Header as="h4" style={{ margin: 0, fontStyle: 'italic' }} content={item.text} />
+        <MyDivider />
         <div style={{ display: 'flex' }}>
           <div style={{ flex: 1 }}>
             <Header as="h5">
@@ -52,7 +54,7 @@ export default (props: TProps) => {
               />
             </Header>
           </div>
-          <div style={{ paddingLeft: '15px', paddingBottom: '15px' }}>
+          <div style={{ paddingLeft: '15px' }}>
             <UserAvatar
               customUserId={item.userId}
               size="M"
@@ -62,7 +64,6 @@ export default (props: TProps) => {
             />
           </div>
         </div>
-        <Header as="h4" style={{ margin: 0, fontStyle: 'italic' }} content={item.text} />
       </Segment>
     </Transition>
   )

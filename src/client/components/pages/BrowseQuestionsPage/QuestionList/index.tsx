@@ -17,8 +17,6 @@ type TProps = {
   onScrollUpBtnClick: () => void
 }
 
-let counter = 0
-
 const QuestionList = ({
   dispatch,
   remoteData,
@@ -27,8 +25,6 @@ const QuestionList = ({
   onScrollUpBtnClick,
 }: TProps) => {
   //
-  counter += 1
-
   return (
     <>
       {paginationDisabled ? (
@@ -48,7 +44,7 @@ const QuestionList = ({
 
           return (
             <div
-              key={counter + '_' + i}
+              key={item._id}
               style={{
                 flexGrow: 1,
                 flexBasis: '33%',
