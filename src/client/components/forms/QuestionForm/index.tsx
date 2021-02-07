@@ -39,36 +39,38 @@ const QuestionForm = (props: TProps) => {
         return (
           <Segment basic padded>
             <Form size="huge" loading={isSubmitting}>
-              {answers.map((answer, i) => {
-                const name = multipleChoice ? `answers[${i}].selected` : 'answer'
-                /* istanbul ignore next */
-                const onAnswerChange = (e, { value }) => {
-                  if (multipleChoice) {
-                    const numOfSelected = values.answers.filter(item => item.selected).length
-                    setFieldValue(
-                      name,
-                      numOfSelected < maxSelectable ? !values.answers[i].selected : false
-                    )
-                  } else {
-                    setFieldValue(name, value)
-                  }
-                }
-                return (
-                  <Form.Field
-                    key={i}
-                    control={Checkbox}
-                    name={name}
-                    label={answer.text}
-                    value={String(i)}
-                    checked={
-                      multipleChoice ? values.answers[i].selected : values.answer === String(i)
+              {answers
+                .filter(({ text }) => text)
+                .map((answer, i) => {
+                  const name = multipleChoice ? `answers[${i}].selected` : 'answer'
+                  /* istanbul ignore next */
+                  const onAnswerChange = (e, { value }) => {
+                    if (multipleChoice) {
+                      const numOfSelected = values.answers.filter(item => item.selected).length
+                      setFieldValue(
+                        name,
+                        numOfSelected < maxSelectable ? !values.answers[i].selected : false
+                      )
+                    } else {
+                      setFieldValue(name, value)
                     }
-                    onChange={onAnswerChange}
-                    radio={!multipleChoice}
-                    disabled={disableForm || isSubmitting}
-                  />
-                )
-              })}
+                  }
+                  return (
+                    <Form.Field
+                      key={i}
+                      control={Checkbox}
+                      name={name}
+                      label={answer.text}
+                      value={String(i)}
+                      checked={
+                        multipleChoice ? values.answers[i].selected : values.answer === String(i)
+                      }
+                      onChange={onAnswerChange}
+                      radio={!multipleChoice}
+                      disabled={disableForm || isSubmitting}
+                    />
+                  )
+                })}
             </Form>
             <Divider section />
             {inputData._id && (

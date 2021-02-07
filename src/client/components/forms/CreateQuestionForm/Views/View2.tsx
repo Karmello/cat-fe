@@ -5,7 +5,7 @@ import { QuestionContent } from 'client/components/index'
 import dict from 'dictionary/index'
 
 export default ({ values, isSubmitting, onSubmitBtnClick, onGoBack }) => (
-  <div style={{ maxWidth: '650px', margin: ' 0 auto' }}>
+  <div style={{ maxWidth: '450px', margin: ' 0 auto' }}>
     <QuestionContent disableForm={isSubmitting} inputData={values} />
     <Divider hidden />
     <Button.Group floated="right">

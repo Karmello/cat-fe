@@ -33,7 +33,7 @@ export const CreateQuestionForm = (props: TProps) => {
   }
 
   const onSubmit = (values, { resetForm }) =>
-    createQuestionRequest(values)
+    createQuestionRequest({ ...values, answers: values.answers.filter(({ text }) => text) })
       .then(() => {
         setCurrentViewNum(1)
         if (resetForm) resetForm({ values: '' })

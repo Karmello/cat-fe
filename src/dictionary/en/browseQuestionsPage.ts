@@ -6,9 +6,9 @@ export default {
   fields: {
     filter: {
       all: 'All',
-      created: 'Created',
+      created: 'By creator',
       answered: 'Answered',
-      notAnswered: 'Not yet answered',
+      notAnswered: 'Unanswered',
       watched: 'Watching',
     },
     sort: {
