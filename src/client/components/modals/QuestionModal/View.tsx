@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Dispatch } from 'redux'
-import { Modal } from 'semantic-ui-react'
+import { Modal, Button, Icon } from 'semantic-ui-react'
 
 import {
   PageKey,
@@ -13,6 +13,7 @@ import {
 
 import { IQuestion } from 'shared/utils/index'
 import { QuestionHeader, QuestionContent, QuestionOptionsDropdown } from 'client/components/index'
+import { didVote } from 'client/helpers/index'
 
 type TProps = {
   dispatch: Dispatch
@@ -24,12 +25,14 @@ type TProps = {
   no: number
   onNavigate: (direction: Direction) => void
   closeModal: () => void
+  makingRequest: boolean
+  setMakingRequest: (makingRequest: boolean) => void
+  showStats: boolean
+  setShowStats: (showStats: boolean) => void
 }
 
 const View = (props: TProps) => {
   //
-  const [makingRequest, setMakingRequest] = useState<boolean>(false)
-
   let _resetForm
 
   /* istanbul ignore next */
@@ -37,11 +40,19 @@ const View = (props: TProps) => {
     if (_resetForm) _resetForm()
     props.onNavigate(Direction.Prev)
   }
+
   /* istanbul ignore next */
   const onNavNextClick = () => {
     if (_resetForm) _resetForm()
     props.onNavigate(Direction.Next)
   }
+
+  /* istanbul ignore next */
+  const onToggleStatsClick = () => {
+    props.setShowStats(!props.showStats)
+  }
+
+  const _didVote = didVote(props.inputData)
 
   return (
     <Modal
@@ -54,20 +65,25 @@ const View = (props: TProps) => {
         <QuestionHeader
           onNavPrevClick={onNavPrevClick}
           onNavNextClick={onNavNextClick}
-          makingRequest={makingRequest}
-          setMakingRequest={setMakingRequest}
           {...props}
         />
       </Modal.Header>
-      <Modal.Content scrolling>
+      <Modal.Content>
         <QuestionContent {...props}>{resetForm => (_resetForm = resetForm)}</QuestionContent>
       </Modal.Content>
       <Modal.Actions>
-        <QuestionOptionsDropdown
-          makingRequest={makingRequest}
-          setMakingRequest={setMakingRequest}
-          {...props}
-        />
+        <div style={{ display: 'flex' }}>
+          {_didVote && (
+            <div>
+              <Button icon onClick={onToggleStatsClick}>
+                {props.showStats ? <Icon name="unordered list" /> : <Icon name="chart bar" />}
+              </Button>
+            </div>
+          )}
+          <div style={{ flex: 1 }}>
+            <QuestionOptionsDropdown {...props} />
+          </div>
+        </div>
       </Modal.Actions>
     </Modal>
   )

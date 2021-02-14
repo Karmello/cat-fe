@@ -1,26 +1,22 @@
-import times from 'lodash/times'
-
 import { IQuestion } from 'shared/utils/index'
-import dict from 'dictionary/index'
+import { TQuestionStatsData } from 'utils/index'
 
-export const transformData = (inputData: IQuestion, totalVotesNum: number) => {
-  const data = inputData.answers.map((item, i) => {
-    if (item.votesInfo.length > 0) {
-      return {
-        x: dict.modals.question.header.title.questionNo(i),
-        y: String(item.votesInfo.length) + 'x',
-        label: Number(((item.votesInfo.length / totalVotesNum) * 100).toFixed(1)) + '%',
-      }
-    } else return null
+export const getStatsData = (inputData: IQuestion, totalVotesNum: number): TQuestionStatsData =>
+  inputData.answers.map((item, i) => {
+    const percentage = Number(((item.votesInfo.length / totalVotesNum) * 100).toFixed(1))
+    return {
+      no: Number(i + 1),
+      votes: item.votesInfo.length,
+      percentage,
+      chart: {
+        x: String(i + 1),
+        y: item.votesInfo.length + 'x',
+        label: percentage + '%',
+      },
+    }
   })
 
-  return data.filter(item => item)
-}
-
-export const getColumnsLabels = transformedData => ({
-  x: times(transformedData.length, i => dict.modals.question.header.title.questionNo(i)),
-  y: transformedData
-    .map(item => item.y.substring(0, item.y.length - 1))
-    .sort((a, b) => Number(a) - Number(b))
-    .map(item => String(item) + 'x'),
+export const getColumnsLabels = (filteredData: TQuestionStatsData) => ({
+  x: filteredData.map(item => item.chart.x),
+  y: filteredData.sort((a, b) => Number(a.votes) - Number(b.votes)).map(item => item.chart.y),
 })

@@ -10,3 +10,14 @@ export type TPage = {
   allowWithoutAuth?: boolean
   wide?: boolean
 }
+
+export type TQuestionStatsData = {
+  no: number
+  votes: number
+  percentage: number
+  chart: {
+    x: string
+    y: string
+    label: string
+  }
+}[]

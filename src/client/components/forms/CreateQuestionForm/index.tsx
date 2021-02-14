@@ -8,7 +8,6 @@ import Views from './Views'
 type TProps = {
   userData: IUser
   minNumOfAnswers: number
-  disableSubmit?: boolean
 }
 
 export const CreateQuestionForm = (props: TProps) => {

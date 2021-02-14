@@ -1,28 +1,27 @@
 import React from 'react'
-import { Segment, Header, Divider, Icon } from 'semantic-ui-react'
+import { Header, Divider, Icon } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
 import { getTotalVotes } from 'client/helpers'
 
 import ColumnChart from './ColumnChart'
+import { getStatsData } from './ColumnChart/helpers'
 
 type TProps = {
   inputData: IQuestion
+  showStats: boolean
 }
 
-const QuestionStats = ({ inputData }: TProps) => (
-  <div
-    style={{
-      display: 'flex',
-      flexFlow: 'row wrap',
-      justifyContent: 'center',
-      alignItems: 'top',
-    }}
-  >
-    <div>
-      <Segment>
-        {inputData.answers.map((item, i) => (
+const QuestionStats = ({ inputData, showStats }: TProps) => {
+  //
+  const totalVotes = getTotalVotes(inputData)
+  const statsData = getStatsData(inputData, totalVotes)
+
+  return (
+    <>
+      {!showStats &&
+        inputData.answers.map((item, i) => (
           <div key={i}>
             <div style={{ display: 'flex', alignItems: 'center', minWidth: '200px' }}>
               <div>
@@ -37,6 +36,7 @@ const QuestionStats = ({ inputData }: TProps) => (
                   {item.text}
                 </Header>
               </div>
+              <div style={{ width: '60px' }}>{statsData[i].percentage + '%'}</div>
               <div style={{ width: '18px' }}>
                 {item.votesInfo.didVote && <Icon {...APP_ICONS.answered} />}
               </div>
@@ -44,14 +44,21 @@ const QuestionStats = ({ inputData }: TProps) => (
             {i < inputData.answers.length - 1 && <Divider style={{ margin: '7px 0 7px 0' }} />}
           </div>
         ))}
-      </Segment>
-    </div>
-    <div style={{ display: 'flex', flex: 1 }}>
-      <div style={{ width: '425px', margin: '0 auto' }}>
-        <ColumnChart inputData={inputData} totalVotes={getTotalVotes(inputData)} />
-      </div>
-    </div>
-  </div>
-)
+      {showStats && (
+        <div
+          style={{
+            width: '425px',
+            height: '400px',
+            margin: '0 auto',
+            position: 'relative',
+            top: '-15px',
+          }}
+        >
+          <ColumnChart data={statsData.filter(item => item.votes > 0)} totalVotes={totalVotes} />
+        </div>
+      )}
+    </>
+  )
+}
 
 export default QuestionStats

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Message, Icon, Header, Divider } from 'semantic-ui-react'
+import { Message, Icon, Header, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { QuestionForm, QuestionStats } from 'client/components/index'
@@ -8,8 +8,8 @@ import { didVote } from 'client/helpers/index'
 type TProps = {
   children?: any
   inputData: IQuestion
-  disableSubmit?: boolean
   disableForm?: boolean
+  showStats?: boolean
 }
 
 export default (props: TProps) => {
@@ -29,17 +29,19 @@ export default (props: TProps) => {
             </Header>
           </div>
         }
+        attached
       />
-      <Divider hidden />
-      {!_didVote ? (
-        <QuestionForm {...props}>
-          {resetForm => {
-            if (props.children) props.children(resetForm)
-          }}
-        </QuestionForm>
-      ) : (
-        <QuestionStats inputData={props.inputData} />
-      )}
+      <Segment attached="bottom">
+        {!_didVote ? (
+          <QuestionForm {...props}>
+            {resetForm => {
+              if (props.children) props.children(resetForm)
+            }}
+          </QuestionForm>
+        ) : (
+          <QuestionStats inputData={props.inputData} showStats={props.showStats} />
+        )}
+      </Segment>
     </>
   )
 }

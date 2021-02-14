@@ -43,10 +43,10 @@ export default {
     },
   },
   buttons: {
-    answer: 'Answer the question',
+    answer: 'Answer',
     back: 'Back',
     delete: 'Delete',
     close: 'Close',
-    submit: 'Submit',
+    report: 'Report',
   },
 }

@@ -12,7 +12,7 @@ type TProps = {
 }
 
 export default (props: TProps) => (
-  <Modal size="tiny" open={props.show} onClose={props.onModalClose}>
+  <Modal size="mini" open={props.show} onClose={props.onModalClose}>
     <Header
       icon={<Icon name="remove circle" color="red" />}
       content={dict.modals.deleteQuestion.header}

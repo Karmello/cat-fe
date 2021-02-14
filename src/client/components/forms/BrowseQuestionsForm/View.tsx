@@ -30,10 +30,10 @@ export default ({ onSubmit, remoteData, setActivePage, browseQuestionsForm, chil
       disabled: filterByOtherUser,
     },
     {
-      filter: Filter.Created,
-      label: dict.browseQuestionsPage.fields.filter.created,
-      icon: APP_ICONS.created,
-      disabled: !remoteData.user || !remoteData.user.active,
+      filter: Filter.NotAnswered,
+      label: dict.browseQuestionsPage.fields.filter.notAnswered,
+      icon: APP_ICONS.notAnswered,
+      disabled: !remoteData.user || !remoteData.user.active || filterByOtherUser,
     },
     {
       filter: Filter.Answered,
@@ -42,10 +42,10 @@ export default ({ onSubmit, remoteData, setActivePage, browseQuestionsForm, chil
       disabled: !remoteData.user || !remoteData.user.active || filterByOtherUser,
     },
     {
-      filter: Filter.NotAnswered,
-      label: dict.browseQuestionsPage.fields.filter.notAnswered,
-      icon: APP_ICONS.notAnswered,
-      disabled: !remoteData.user || !remoteData.user.active || filterByOtherUser,
+      filter: Filter.Created,
+      label: dict.browseQuestionsPage.fields.filter.created,
+      icon: APP_ICONS.created,
+      disabled: !remoteData.user || !remoteData.user.active,
     },
     {
       filter: Filter.Watched,

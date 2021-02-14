@@ -2,31 +2,25 @@ import React from 'react'
 import { VictoryChart, VictoryBar, VictoryLabel, VictoryTheme } from 'victory'
 import { fade } from '@material-ui/core/styles/colorManipulator'
 
-import { IQuestion } from 'shared/utils/index'
-import { BLACK, DARK_BROWN } from 'utils/index'
+import { BLACK, DARK_BROWN, TQuestionStatsData } from 'utils/index'
 
-import { transformData, getColumnsLabels } from './helpers'
+import { getColumnsLabels } from './helpers'
 
 type TProps = {
-  inputData: IQuestion
+  data: TQuestionStatsData
   totalVotes: number
 }
 
-const ColumnChart = ({ inputData, totalVotes }: TProps) => {
+const ColumnChart = ({ data, totalVotes }: TProps) => {
   //
-  const transformedData = transformData(inputData, totalVotes)
-  const columnLabels = getColumnsLabels(transformedData)
-
-  const getColumnColor = ({ index }: any) => {
-    const y = transformedData[index].y
-    return fade(DARK_BROWN, Number(y.substr(0, y.length - 1)) / totalVotes)
-  }
+  const getColumnColor = ({ index }: any) =>
+    fade(DARK_BROWN, Number(data[index].votes / totalVotes))
 
   return (
     <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }}>
       <VictoryBar
         barWidth={23}
-        categories={columnLabels}
+        categories={getColumnsLabels(data)}
         labelComponent={<VictoryLabel />}
         style={{
           data: {
@@ -39,7 +33,7 @@ const ColumnChart = ({ inputData, totalVotes }: TProps) => {
             fontSize: '10px',
           },
         }}
-        data={transformedData}
+        data={data.map(item => item.chart)}
       />
     </VictoryChart>
   )

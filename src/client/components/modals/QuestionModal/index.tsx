@@ -27,13 +27,17 @@ const QuestionModal = (props: TProps) => {
   const dispatch = useDispatch()
 
   const [currentData, setCurrentData] = useState<{ question: IQuestion; no: number }>(null)
+  const [makingRequest, setMakingRequest] = useState<boolean>(false)
+  const [showStats, setShowStats] = useState<boolean>(false)
 
   const onClose = () => {
     dispatch(toggleModal(ModalName.QuestionModal, false, null))
     dispatch(storeNewQuestionData(null))
+    setShowStats(false)
   }
 
   const onNavigate = (direction: Direction) => {
+    setShowStats(false)
     const { remoteData, modal } = props
     const currentIndex = remoteData.questions.data.findIndex(
       q => q._id === modal[ModalName.QuestionModal].questionId
@@ -72,6 +76,10 @@ const QuestionModal = (props: TProps) => {
       inputData={currentData.question}
       closeModal={onClose}
       onNavigate={onNavigate}
+      makingRequest={makingRequest}
+      setMakingRequest={setMakingRequest}
+      showStats={showStats}
+      setShowStats={setShowStats}
       {...props}
     />
   )
