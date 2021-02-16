@@ -15,40 +15,32 @@ type TProps = {
 }
 
 const View = (props: TProps) => (
-  <Grid>
-    <Grid.Row columns={2}>
-      <Grid.Column verticalAlign="middle">
-        <Header as="h3">
-          <div style={{ display: 'flex', alignItems: 'center' }}>
-            <div>
-              <UserAvatar customUserId={props.inputData.userId} size="S" />
-            </div>
-            {props.no && (
-              <div style={{ textDecoration: 'underline', marginLeft: '15px' }}>#{props.no}</div>
-            )}
-            <div>
-              <QuestionStatusArea
-                remoteData={props.remoteData}
-                currentQuestionId={props.inputData._id}
-                inputData={props.inputData}
-              />
-            </div>
+  <Grid columns={props.showQuickNavigation ? 2 : 1}>
+    <Grid.Column verticalAlign="middle">
+      <Header as="h3">
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <div>
+            <UserAvatar customUserId={props.inputData.userId} size="S" />
           </div>
-        </Header>
-      </Grid.Column>
+          <div>
+            <QuestionStatusArea
+              remoteData={props.remoteData}
+              currentQuestionId={props.inputData._id}
+              inputData={props.inputData}
+            />
+          </div>
+        </div>
+      </Header>
+    </Grid.Column>
+    {props.showQuickNavigation && (
       <Grid.Column verticalAlign="middle">
         <Button.Group floated="right">
-          {props.showQuickNavigation && (
-            <div style={{ marginRight: '7px' }}>
-              <Button.Group>
-                <Button icon="left chevron" onClick={props.onNavPrevClick} />
-                <Button icon="right chevron" onClick={props.onNavNextClick} />
-              </Button.Group>
-            </div>
-          )}
+          <Button icon="left chevron" onClick={props.onNavPrevClick} />
+          <Button.Or text={props.no} />
+          <Button icon="right chevron" onClick={props.onNavNextClick} />
         </Button.Group>
       </Grid.Column>
-    </Grid.Row>
+    )}
   </Grid>
 )
 

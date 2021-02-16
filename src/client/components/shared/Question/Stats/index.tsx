@@ -30,13 +30,17 @@ const QuestionStats = ({ inputData, showStats }: TProps) => {
               <div style={{ flex: 1 }}>
                 <Header
                   size="small"
-                  color={item.votesInfo.didVote ? 'blue' : undefined}
+                  color="grey"
                   style={{ fontStyle: 'italic', padding: '0 15px 0 15px' }}
                 >
                   {item.text}
                 </Header>
               </div>
-              <div style={{ width: '60px' }}>{statsData[i].percentage + '%'}</div>
+              <div style={{ width: '60px' }}>
+                <Header size="small" color="blue">
+                  {statsData[i].percentage + '%'}
+                </Header>
+              </div>
               <div style={{ width: '18px' }}>
                 {item.votesInfo.didVote && <Icon {...APP_ICONS.answered} />}
               </div>

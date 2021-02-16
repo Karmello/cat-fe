@@ -1,6 +1,6 @@
 import React from 'react'
 import { Dispatch } from 'redux'
-import { Modal, Button, Icon } from 'semantic-ui-react'
+import { Modal, Button, Icon, Divider } from 'semantic-ui-react'
 
 import {
   PageKey,
@@ -61,30 +61,28 @@ const View = (props: TProps) => {
       centered={false}
       onClose={props.closeModal}
     >
-      <Modal.Header>
+      <Modal.Content>
         <QuestionHeader
           onNavPrevClick={onNavPrevClick}
           onNavNextClick={onNavNextClick}
           {...props}
         />
-      </Modal.Header>
-      <Modal.Content>
+        <Divider hidden />
         <QuestionContent {...props}>{resetForm => (_resetForm = resetForm)}</QuestionContent>
-      </Modal.Content>
-      <Modal.Actions>
+        <Divider hidden />
         <div style={{ display: 'flex' }}>
+          <div>
+            <QuestionOptionsDropdown {...props} />
+          </div>
           {_didVote && (
-            <div>
+            <div style={{ flex: 1, paddingLeft: '2px' }}>
               <Button icon onClick={onToggleStatsClick}>
                 {props.showStats ? <Icon name="unordered list" /> : <Icon name="chart bar" />}
               </Button>
             </div>
           )}
-          <div style={{ flex: 1 }}>
-            <QuestionOptionsDropdown {...props} />
-          </div>
         </div>
-      </Modal.Actions>
+      </Modal.Content>
     </Modal>
   )
 }
