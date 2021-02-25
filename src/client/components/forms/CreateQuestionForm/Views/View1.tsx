@@ -64,15 +64,18 @@ export default ({
                   />
                 )
               })}
+              <Divider hidden />
             </Grid.Column>
           </Grid>
         </Grid.Column>
         <Grid.Column width={6}>
           <Grid centered>
             <Grid.Column width="14">
-              <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'center' }}>
+              <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
                 <div style={optionCellStyle}>
-                  <label>{dict.createQuestionPage.fields.multipleChoiceMode}</label>
+                  <label style={{ fontSize: '13px', fontWeight: 'bold' }}>
+                    {dict.createQuestionPage.fields.multipleChoiceMode}
+                  </label>
                   <Form.Field
                     control={Checkbox}
                     name="options.multipleChoice"
