@@ -49,6 +49,7 @@ const RootPage = ({
   useEffect(() => {
     let targetPage = getPageByPath(pathname) || ({} as TPage)
     if (initialLoad) {
+      dispatch(toggleLoading(true))
       if (!authToken) {
         setTimeout(() => {
           _navigateTo(targetPage.allowWithoutAuth ? targetPage : getPageByKey(PageKey.AuthPage))
@@ -71,6 +72,7 @@ const RootPage = ({
         }
       }
     } else {
+      dispatch(toggleLoading(false))
       if (isEmpty(targetPage)) targetPage = getPageByKey(PageKey.HomePage)
       if (targetPage.key !== currentPageKey) _navigateTo(targetPage)
     }
