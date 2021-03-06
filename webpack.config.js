@@ -8,6 +8,7 @@ const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
 const { HotModuleReplacementPlugin, ProvidePlugin } = webpack
 
 module.exports = {
+  name: 'client',
   mode: 'development',
   target: 'web',
   entry: {
@@ -16,6 +17,20 @@ module.exports = {
   output: {
     path: path.resolve(__dirname, 'build/client'),
     filename: '[name].bundle.js',
+  },
+  optimization: {
+    runtimeChunk: {
+      name: 'runtime',
+    },
+    splitChunks: {
+      cacheGroups: {
+        vendor: {
+          test: /[\\/]node_modules[\\/]/,
+          name: 'vendor',
+          chunks: 'all',
+        },
+      },
+    },
   },
   devtool: 'inline-source-map',
   devServer: {
