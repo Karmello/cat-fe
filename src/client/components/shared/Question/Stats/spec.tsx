@@ -7,7 +7,7 @@ import QuestionStats from './index'
 describe('QuestionStats component', () => {
   //
   it('should shallow render', () => {
-    const wrapper = shallow(<QuestionStats inputData={dbQuestionMock} />)
+    const wrapper = shallow(<QuestionStats inputData={dbQuestionMock} showStats={true} />)
     expect(wrapper).toMatchSnapshot()
   })
 })

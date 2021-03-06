@@ -41,7 +41,9 @@ const QuestionPage = (props: TProps) => {
       const { _id } = qs.parse(search.substring(1))
       if (_id) getQuestionRequest(_id.toString())
     }
-    return () => dispatch(resetQuestionsData())
+    return () => {
+      dispatch(resetQuestionsData())
+    }
   }, [dispatch, pathname, search])
 
   return (

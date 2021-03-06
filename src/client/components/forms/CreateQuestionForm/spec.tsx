@@ -1,7 +1,7 @@
 import React from 'react'
 import { shallow, mount } from 'enzyme'
 
-import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
+import { MIN_NUM_OF_ANSWERS } from 'shared/utils/index'
 import { dbUserMock } from 'mocks/index'
 
 import CreateQuestionForm from './index'
@@ -26,7 +26,6 @@ describe('CreateQuestionForm', () => {
   const props = {
     userData: dbUserMock,
     minNumOfAnswers: MIN_NUM_OF_ANSWERS,
-    maxNumOfAnswers: MAX_NUM_OF_ANSWERS,
   }
 
   beforeAll(() => {
@@ -48,28 +47,6 @@ describe('CreateQuestionForm', () => {
 
   it('should match snapshot', () => {
     expect(basicWrapper).toMatchSnapshot()
-  })
-
-  it('should run onAddAnswer method', () => {
-    const onAddAnswer = basicWrapper.find(Views).prop('onAddAnswer')
-    onAddAnswer()
-  })
-
-  it('should run onAddAnswer method', () => {
-    const wrapper = shallow(<CreateQuestionForm {...props} minNumOfAnswers={MAX_NUM_OF_ANSWERS} />)
-    const onAddAnswer = wrapper.find(Views).prop('onAddAnswer')
-    onAddAnswer()
-  })
-
-  it('should run onRemoveAnswer method', () => {
-    const onRemoveAnswer = basicWrapper.find(Views).prop('onRemoveAnswer')
-    onRemoveAnswer()
-  })
-
-  it('should run onRemoveAnswer method', () => {
-    const wrapper = shallow(<CreateQuestionForm {...props} maxNumOfAnswers={MIN_NUM_OF_ANSWERS} />)
-    const onRemoveAnswer = wrapper.find(Views).prop('onRemoveAnswer')
-    onRemoveAnswer()
   })
 
   it('should run onPreview method', () => {

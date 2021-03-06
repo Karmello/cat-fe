@@ -55,6 +55,8 @@ describe('QuestionList component', () => {
           } as TRemoteData
         }
         currentQuestionId={dbQuestionMock._id}
+        paginationDisabled={false}
+        onScrollUpBtnClick={() => null}
       />
     )
   })
@@ -93,6 +95,8 @@ describe('QuestionList component', () => {
           } as TRemoteData
         }
         currentQuestionId={dbQuestionMock._id}
+        paginationDisabled={false}
+        onScrollUpBtnClick={() => null}
       />
     )
     expect(wrapper).toMatchSnapshot()

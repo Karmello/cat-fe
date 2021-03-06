@@ -5,15 +5,15 @@ import { readFileSync } from 'fs'
 import path from 'path'
 import { createProxyMiddleware } from 'http-proxy-middleware'
 import helmet from 'helmet'
+import dotenv from 'dotenv'
 
 import { Env } from 'shared/utils/index'
 import { RootController, InfoController } from 'server/controllers/index'
 
-require('../../config/env')
+const isRemoteEnv = process.env.REACT_APP_ENV !== Env.Local
+if (!isRemoteEnv) dotenv.config({ path: 'env/.env.local' })
 
-const { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_PATH, API_URL } = process.env
-const isRemoteEnv = REACT_APP_ENV && REACT_APP_ENV !== Env.Local
-const PORT = isRemoteEnv ? process.env.PORT : 8000
+const { NODE_ENV, REACT_APP_ENV, PORT, PUBLIC_URL, API_PATH, API_URL } = process.env
 
 const app = express()
 
@@ -34,7 +34,7 @@ app.use(helmet.hidePoweredBy())
 
 app.get('/info', InfoController)
 app.get('/', RootController)
-app.use(express.static(REACT_APP_ENV === Env.Local ? 'build/client' : 'client'))
+app.use(express.static(!isRemoteEnv ? 'build/client' : 'client'))
 
 app.get('*', RootController)
 

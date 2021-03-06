@@ -1,6 +1,5 @@
 const webpack = require('webpack')
 const path = require('path')
-const paths = require('./paths')
 
 module.exports = {
   name: 'server',
@@ -8,7 +7,7 @@ module.exports = {
   mode: 'production',
   entry: './src/server/index.ts',
   output: {
-    path: path.resolve(__dirname, './../build/server'),
+    path: path.resolve(__dirname, './build/server'),
     filename: 'index.js',
   },
   devtool: 'source-map',
@@ -19,22 +18,22 @@ module.exports = {
     rules: [
       {
         test: /\.(ts|tsx)$/,
-        include: paths.appSrc,
-        loader: ['babel-loader', 'ts-loader'],
+        include: path.resolve('./src'),
+        use: [{ loader: 'babel-loader' }, { loader: 'ts-loader' }],
       },
       {
         test: /\.(js|jsx)$/,
-        include: paths.appSrc,
+        include: path.resolve('./src'),
         loader: 'babel-loader',
       },
       {
         test: /\.css$/,
-        include: paths.appSrc,
+        include: path.resolve('./src'),
         loader: 'ignore-loader',
       },
       {
         test: /\.(png|jpe?g|gif)$/i,
-        include: paths.appSrc,
+        include: path.resolve('./src'),
         loader: 'file-loader',
       },
     ],

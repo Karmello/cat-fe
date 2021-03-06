@@ -9,7 +9,21 @@ describe('ColumnChart component', () => {
   //
   it('should match snapshot', () => {
     const wrapper = mount(
-      <ColumnChart inputData={dbQuestionMock} totalVotes={getTotalVotes(dbQuestionMock)} />
+      <ColumnChart
+        data={[
+          {
+            no: 1,
+            votes: 23,
+            percentage: 5,
+            chart: {
+              x: '5',
+              y: '10',
+              label: 'label',
+            },
+          },
+        ]}
+        totalVotes={getTotalVotes(dbQuestionMock)}
+      />
     )
     expect(wrapper).toMatchSnapshot()
   })
@@ -17,10 +31,18 @@ describe('ColumnChart component', () => {
   it('should match snapshot', () => {
     const wrapper = mount(
       <ColumnChart
-        inputData={{
-          ...dbQuestionMock,
-          answers: [{ text: 'Water', votesInfo: { length: 0, didVote: false }, votes: [] }],
-        }}
+        data={[
+          {
+            no: 1,
+            votes: 23,
+            percentage: 5,
+            chart: {
+              x: '5',
+              y: '10',
+              label: 'label',
+            },
+          },
+        ]}
         totalVotes={getTotalVotes(dbQuestionMock)}
       />
     )

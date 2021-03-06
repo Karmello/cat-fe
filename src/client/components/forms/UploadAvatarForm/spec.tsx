@@ -130,9 +130,10 @@ describe('UploadAvatarForm component', () => {
         setCroppedAreaPixels={() => null}
         isLoading={true}
         onChoose={() => null}
-        onBrowseClick={() => null}
+        onOpenClick={() => null}
         onUploadClick={() => null}
         onClearClick={() => null}
+        onResetClick={() => null}
       />
     )
     expect(wrapper).toMatchSnapshot()
