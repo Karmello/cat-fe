@@ -1,7 +1,7 @@
 import fs from 'fs'
 
 import React from 'react'
-import ReactDOMServer from 'react-dom/server'
+import ReactDOMServer from '@hot-loader/react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { Provider } from 'react-redux'
 import axios from 'axios'

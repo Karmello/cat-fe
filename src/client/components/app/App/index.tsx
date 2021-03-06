@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
+import { hot } from 'react-hot-loader'
 
 import {
   TApp,
@@ -85,4 +86,4 @@ export default connect<any>(
     remoteData: store.remoteData,
     browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
   })
-)(App)
+)(hot(module)(App))

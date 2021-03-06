@@ -2,15 +2,44 @@ const path = require('path')
 const webpack = require('webpack')
 const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
+const Dotenv = require('dotenv-webpack')
+const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
+
+const { HotModuleReplacementPlugin, ProvidePlugin } = webpack
 
 module.exports = {
-  entry: './src/client/index.ts',
   mode: 'development',
+  target: 'web',
+  entry: {
+    main: 'src/client/index.ts',
+  },
+  output: {
+    path: path.resolve(__dirname, 'build/client'),
+    filename: '[name].bundle.js',
+  },
+  devtool: 'inline-source-map',
+  devServer: {
+    contentBase: path.resolve(__dirname, 'public'),
+    port: 3000,
+    hot: true,
+    historyApiFallback: true,
+    proxy: {
+      '/api': 'http://localhost:8000',
+    },
+  },
+  resolve: {
+    plugins: [new TsconfigPathsPlugin()],
+    extensions: ['.js', '.ts', '.tsx'],
+    alias: {
+      'react-dom': '@hot-loader/react-dom',
+    },
+  },
   plugins: [
-    new webpack.HotModuleReplacementPlugin(),
-    new MiniCssExtractPlugin({
-      filename: './build/client/styles.css',
-    }),
+    new NodePolyfillPlugin(),
+    new Dotenv({ path: './env/.env.local' }),
+    new HotModuleReplacementPlugin(),
+    new MiniCssExtractPlugin({ filename: 'styles.css' }),
+    new ProvidePlugin({ process: 'process/browser' }),
   ],
   module: {
     rules: [
@@ -26,7 +55,7 @@ module.exports = {
       },
       {
         test: /\.css$/,
-        include: /[/\\]node_modules[/\\]semantic-ui-css[/\\]/,
+        include: /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite|)[/\\]/,
         use: [MiniCssExtractPlugin.loader, 'css-loader'],
       },
       {
@@ -43,20 +72,5 @@ module.exports = {
         loader: 'file-loader',
       },
     ],
-  },
-  resolve: {
-    plugins: [new TsconfigPathsPlugin()],
-    extensions: ['.js', '.ts', '.tsx'],
-  },
-  output: {
-    path: path.resolve(__dirname, 'build/client/'),
-    publicPath: '/build/',
-    filename: 'bundle.js',
-  },
-  devServer: {
-    contentBase: path.join(__dirname, 'public/'),
-    port: 3000,
-    publicPath: 'http://localhost:3000/build/',
-    hotOnly: true,
   },
 }

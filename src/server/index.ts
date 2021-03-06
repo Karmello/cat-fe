@@ -22,9 +22,7 @@ app.use(
   createProxyMiddleware({
     target: API_URL,
     changeOrigin: true,
-    pathRewrite: {
-      '^/api': '',
-    },
+    pathRewrite: { '^/api': '' },
     secure: false,
   })
 )
