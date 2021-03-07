@@ -4,21 +4,29 @@ const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const Dotenv = require('dotenv-webpack')
 const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
+const TerserPlugin = require('terser-webpack-plugin')
+const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
+const CopyPlugin = require('copy-webpack-plugin')
 
 const { HotModuleReplacementPlugin, ProvidePlugin } = webpack
 
+const { NODE_ENV } = process.env
+const isDevMode = NODE_ENV === 'development'
+
 module.exports = {
   name: 'client',
-  mode: 'development',
+  mode: NODE_ENV,
   target: 'web',
+  devtool: false,
   entry: {
     main: 'src/client/index.ts',
   },
   output: {
-    path: path.resolve(__dirname, 'build/client'),
-    filename: '[name].bundle.js',
+    path: path.resolve(__dirname, '../build/client'),
+    filename: 'js/[name].js',
   },
   optimization: {
+    minimizer: [new TerserPlugin({ extractComments: false })],
     runtimeChunk: {
       name: 'runtime',
     },
@@ -32,9 +40,8 @@ module.exports = {
       },
     },
   },
-  devtool: 'inline-source-map',
   devServer: {
-    contentBase: path.resolve(__dirname, 'public'),
+    contentBase: path.resolve(__dirname, '../public'),
     port: 3000,
     hot: true,
     historyApiFallback: true,
@@ -51,10 +58,22 @@ module.exports = {
   },
   plugins: [
     new NodePolyfillPlugin(),
-    new Dotenv({ path: './env/.env.local' }),
-    new HotModuleReplacementPlugin(),
-    new MiniCssExtractPlugin({ filename: 'styles.css' }),
     new ProvidePlugin({ process: 'process/browser' }),
+    new MiniCssExtractPlugin({ filename: 'styles.css' }),
+    new Dotenv({ path: path.resolve(__dirname, '../env/.env.local') }),
+    new HotModuleReplacementPlugin(),
+    ...(isDevMode
+      ? [new BundleAnalyzerPlugin({ openAnalyzer: false })]
+      : [
+          new CopyPlugin({
+            patterns: [
+              {
+                from: path.resolve(__dirname, '../public'),
+                to: path.resolve(__dirname, '../build/client'),
+              },
+            ],
+          }),
+        ]),
   ],
   module: {
     rules: [
@@ -74,17 +93,25 @@ module.exports = {
         use: [MiniCssExtractPlugin.loader, 'css-loader'],
       },
       {
-        test: /\.(ttf|svg|eot|woff|woff2)$/,
+        test: /\.(ttf|eot|woff|woff2)$/,
         use: {
           loader: 'file-loader',
-          options: {
-            esModule: false,
-          },
+          options: { esModule: false, outputPath: 'assets/fonts' },
         },
       },
       {
         test: /\.(png|jpe?g|gif)$/,
-        loader: 'file-loader',
+        use: {
+          loader: 'file-loader',
+          options: { esModule: false, outputPath: 'assets/imgs' },
+        },
+      },
+      {
+        test: /\.svg$/,
+        use: {
+          loader: 'file-loader',
+          options: { esModule: false, outputPath: 'assets/svgs' },
+        },
       },
     ],
   },

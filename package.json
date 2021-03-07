@@ -3,19 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "start-server": "cross-env NODE_ENV=development REACT_APP_ENV=local nodemon --watch src/server --exec ts-node -r tsconfig-paths/register -r ignore-styles src/server/index.ts",
-    "start-client": "webpack serve",
-    "start-local-prod": "cross-env NODE_ENV=production REACT_APP_ENV=remote-prod PORT=10000 node build/server/index.js",
-    "start": "cross-env NODE_ENV=production node build/server/index.js",
-    "build": "yarn build-server && yarn build-client",
-    "build-server": "webpack --config webpack.config.server --progress",
-    "build-client": "webpack --progress",
-    "clean": "rd /s /q build",
+    "dev-server": "cross-env dotenv_config_path=env/.env.local NODE_ENV=development nodemon --exec ts-node -r dotenv/config -r tsconfig-paths/register -r ignore-styles src/server/index.ts",
+    "dev-client": "cross-env NODE_ENV=development webpack serve --config webpack/webpack.client.config",
+    "start-prod": "cross-env dotenv_config_path=env/.env.local NODE_ENV=production PORT=10000 node -r dotenv/config build/server.js",
+    "build": "rimraf build & yarn build-server & yarn build-client",
+    "build-server": "webpack --config webpack/webpack.server.config --progress",
+    "build-client": "cross-env NODE_ENV=production webpack --config webpack/webpack.client.config --progress",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "tslint": "tslint src/**/*.{ts,tsx}",
     "test": "node scripts/test.js",
     "coverage": "node scripts/test.js --coverage",
-    "pull-shared": "git subtree pull --prefix src/lib/ask-the-world-shared https://gitlab.com/Karmello/ask-the-world-shared.git master --squash"
+    "pull-shared": "git subtree pull --prefix src/lib/ask-the-world-shared https://gitlab.com/Karmello/ask-the-world-shared.git master --squash",
+    "clean": "rimraf build"
   },
   "browserslist": {
     "production": [
@@ -28,15 +27,6 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "devDependencies": {
-    "dotenv-webpack": "^7.0.1",
-    "ignore-styles": "^5.0.1",
-    "process": "^0.11.10",
-    "react-hot-loader": "^4.13.0",
-    "ts-node": "^9.1.1",
-    "tsconfig-paths": "^3.9.0",
-    "webpack-dev-server": "^3.11.2"
   },
   "dependencies": {
     "@babel/core": "^7.13.8",
@@ -54,9 +44,11 @@
     "aws4": "^1.11.0",
     "axios": "^0.21.1",
     "babel-loader": "^8.2.2",
+    "copy-webpack-plugin": "^8.0.0",
     "cross-env": "^7.0.3",
     "css-loader": "^5.1.1",
     "dotenv": "^8.2.0",
+    "dotenv-webpack": "^7.0.1",
     "enzyme": "^3.11.0",
     "express": "^4.17.1",
     "file-loader": "^6.2.0",
@@ -64,14 +56,17 @@
     "helmet": "^4.4.1",
     "http-proxy-middleware": "^1.0.6",
     "ignore-loader": "^0.1.2",
+    "ignore-styles": "^5.0.1",
     "jest": "^26.6.3",
     "mini-css-extract-plugin": "^1.3.9",
     "moment": "^2.29.1",
     "moxios": "^0.4.0",
     "node-polyfill-webpack-plugin": "^1.0.3",
+    "process": "^0.11.10",
     "react": "^17.0.1",
     "react-dom": "^17.0.1",
     "react-easy-crop": "^3.3.1",
+    "react-hot-loader": "^4.13.0",
     "react-redux": "^7.2.2",
     "react-router-dom": "^5.2.0",
     "react-semantic-ui-datepickers": "^2.13.0",
@@ -79,15 +74,21 @@
     "redux-devtools-extension": "^2.13.8",
     "redux-logger": "^3.0.6",
     "redux-thunk": "^2.3.0",
+    "rimraf": "^3.0.2",
     "rsuite": "^4.9.2",
     "semantic-ui-css": "^2.4.1",
     "semantic-ui-react": "^2.0.3",
     "style-loader": "^2.0.0",
+    "terser-webpack-plugin": "^5.1.1",
     "ts-loader": "^8.0.17",
+    "ts-node": "^9.1.1",
+    "tsconfig-paths": "^3.9.0",
     "tsconfig-paths-webpack-plugin": "^3.3.0",
     "typescript": "^4.2.3",
     "victory": "^35.4.11",
     "webpack": "^5.24.3",
-    "webpack-cli": "^4.5.0"
+    "webpack-bundle-analyzer": "^4.4.0",
+    "webpack-cli": "^4.5.0",
+    "webpack-dev-server": "^3.11.2"
   }
 }

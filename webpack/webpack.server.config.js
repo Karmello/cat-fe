@@ -1,6 +1,7 @@
 const path = require('path')
 const webpack = require('webpack')
 const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin')
+const TerserPlugin = require('terser-webpack-plugin')
 
 const { CI_COMMIT_REF_NAME, CI_COMMIT_SHA } = process.env
 
@@ -8,12 +9,14 @@ module.exports = {
   name: 'server',
   mode: 'production',
   target: 'node',
-  entry: './src/server/index.ts',
+  entry: 'src/server/index.ts',
   output: {
-    path: path.resolve(__dirname, 'build/server'),
-    filename: 'index.js',
+    path: path.resolve(__dirname, '../build'),
+    filename: 'server.js',
   },
-  devtool: 'source-map',
+  optimization: {
+    minimizer: [new TerserPlugin({ extractComments: false })],
+  },
   resolve: {
     plugins: [new TsconfigPathsPlugin()],
     extensions: ['.ts', '.tsx', '.js'],
@@ -23,7 +26,7 @@ module.exports = {
       {
         test: /\.(ts|tsx)$/,
         include: path.resolve('src'),
-        use: [{ loader: 'babel-loader' }, { loader: 'ts-loader' }],
+        loader: 'ts-loader',
       },
       {
         test: /\.(js|jsx)$/,
@@ -31,14 +34,9 @@ module.exports = {
         loader: 'babel-loader',
       },
       {
-        test: /\.css$/,
+        test: /\.(css|png)$/,
         include: path.resolve('src'),
         loader: 'ignore-loader',
-      },
-      {
-        test: /\.(png|jpe?g|gif)$/i,
-        include: path.resolve('src'),
-        loader: 'file-loader',
       },
     ],
   },

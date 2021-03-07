@@ -1,5 +1,6 @@
 import { Filter, SortBy } from 'shared/utils/index'
 import { TStore, PageKey, FormName, ModalName } from 'utils/index'
+import { getEnv } from 'client/helpers/index'
 
 export default (state: TStore) => {
   //
@@ -9,18 +10,7 @@ export default (state: TStore) => {
   if (configuration && configuration.serverSideRendered) {
     environment = state.environment
   } else {
-    environment = {
-      NODE_ENV: process.env.NODE_ENV,
-      REACT_APP_ENV: process.env.REACT_APP_ENV,
-      PUBLIC_URL: process.env.PUBLIC_URL,
-      API_PATH: process.env.API_PATH,
-      API_URL: process.env.API_URL,
-      AWS_BUCKET_URL: process.env.AWS_BUCKET_URL,
-      AWS_BUCKET_NAME: process.env.AWS_BUCKET_NAME,
-      AWS_REGION: process.env.AWS_REGION,
-      AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
-      AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
-    }
+    environment = getEnv()
   }
 
   return {

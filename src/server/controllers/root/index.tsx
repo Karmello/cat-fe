@@ -1,0 +1,56 @@
+import fs from 'fs'
+import React from 'react'
+import ReactDOMServer from '@hot-loader/react-dom/server'
+import { StaticRouter } from 'react-router-dom'
+import { Provider } from 'react-redux'
+import { ServerStyleSheets } from '@material-ui/core/styles'
+
+import createStore from 'client/store/index'
+import { App } from 'client/components/index'
+import { getEnv } from 'client/helpers/index'
+
+export default (req, res) => {
+  const store = createStore({
+    environment: getEnv(),
+    configuration: {
+      serverSideRendered: true,
+    },
+  })
+
+  const sheets = new ServerStyleSheets()
+
+  const app = ReactDOMServer.renderToString(
+    sheets.collect(
+      <Provider store={store}>
+        <StaticRouter>
+          <App />
+        </StaticRouter>
+      </Provider>
+    )
+  )
+
+  const css = sheets.toString()
+
+  fs.readFile('build/client/index.html', 'utf8', (err, file) => {
+    if (!err && file) {
+      res.send(
+        file
+          .replace(
+            '<style id="jss-server-side"></style>',
+            `<style id="jss-server-side">${css}</style>`
+          )
+          .replace(
+            '<div id="root"></div>',
+            `
+            <div id="root">${app}</div>
+            <div id="initialState" style="display:none">
+              ${encodeURIComponent(JSON.stringify(store.getState()))}
+            </div>
+          `
+          )
+      )
+    } else {
+      return res.status(404).end(JSON.stringify(err))
+    }
+  })
+}

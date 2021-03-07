@@ -1,4 +1,4 @@
-import rootController from './index'
+import rootController from 'server/controllers/root/index'
 
 const promiseMock = jest.fn()
 const end = jest.fn()
@@ -16,7 +16,7 @@ describe('root controller', () => {
   //
   beforeEach(() => jest.clearAllMocks())
 
-  it('should run success callback', done => {
+  it('should run success callbacks', done => {
     promiseMock.mockImplementationOnce(() => Promise.resolve('data'))
     rootController({}, res)
     setTimeout(() => {
