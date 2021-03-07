@@ -13,6 +13,9 @@ const { NODE_ENV, REACT_APP_ENV, PORT, API_PATH, API_URL } = process.env
 
 const app = express()
 
+app.use(helmet.frameguard())
+app.use(helmet.hidePoweredBy())
+
 app.use(
   API_PATH,
   createProxyMiddleware({
@@ -22,9 +25,6 @@ app.use(
     secure: false,
   })
 )
-
-app.use(helmet.frameguard())
-app.use(helmet.hidePoweredBy())
 
 app.get('/info', InfoController)
 
