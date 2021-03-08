@@ -1,7 +1,7 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { Snackbar } from '@material-ui/core'
-import { Alert } from '@material-ui/lab'
+import Snackbar from '@material-ui/core/Snackbar'
+import Alert from '@material-ui/lab/Alert'
 
 import { AppSnackBarType, TStore, SNACK_BAR_VISIBLE_FOR } from 'utils/index'
 import { toggleSnackBar } from 'client/store/actions/index'

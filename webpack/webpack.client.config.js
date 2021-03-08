@@ -7,6 +7,8 @@ const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
 const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
 const CopyPlugin = require('copy-webpack-plugin')
+const MomentLocalesPlugin = require('moment-locales-webpack-plugin')
+const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 
 const { HotModuleReplacementPlugin, ProvidePlugin } = webpack
 
@@ -18,15 +20,17 @@ module.exports = {
   mode: NODE_ENV,
   target: 'web',
   devtool: false,
+  cache: true,
   entry: {
     main: 'src/client/index.ts',
   },
   output: {
     path: path.resolve(__dirname, '../build/client'),
     filename: 'js/[name].js',
+    pathinfo: false,
   },
   optimization: {
-    minimizer: [new TerserPlugin({ extractComments: false })],
+    minimizer: [new TerserPlugin({ extractComments: false }), new CssMinimizerPlugin()],
     runtimeChunk: {
       name: 'runtime',
     },
@@ -59,11 +63,12 @@ module.exports = {
   plugins: [
     new NodePolyfillPlugin(),
     new ProvidePlugin({ process: 'process/browser' }),
-    new Dotenv({ path: path.resolve(__dirname, '../env/.env.local') }),
-    new HotModuleReplacementPlugin(),
+    new MomentLocalesPlugin(),
+    new MiniCssExtractPlugin(),
     ...(isDevMode
       ? [
-          new MiniCssExtractPlugin({ filename: 'styles.css' }),
+          new Dotenv({ path: path.resolve(__dirname, '../env/.env.local') }),
+          new HotModuleReplacementPlugin(),
           new BundleAnalyzerPlugin({ openAnalyzer: false }),
         ]
       : [
@@ -87,12 +92,12 @@ module.exports = {
       {
         test: /\.css$/,
         include: path.resolve(__dirname, '../src'),
-        use: [isDevMode ? 'style-loader' : MiniCssExtractPlugin.loader, 'css-loader'],
+        use: [MiniCssExtractPlugin.loader, 'css-loader'],
       },
       {
         test: /\.css$/,
         include: /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite|)[/\\]/,
-        use: [isDevMode ? 'style-loader' : MiniCssExtractPlugin.loader, 'css-loader'],
+        use: [MiniCssExtractPlugin.loader, 'css-loader'],
       },
       {
         test: /\.(ttf|eot|woff|woff2)$/,
