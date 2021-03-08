@@ -1,19 +1,22 @@
 import React from 'react'
-import { Message, Segment, Header } from 'semantic-ui-react'
+import { Message, Header } from 'semantic-ui-react'
+import { hot } from 'react-hot-loader'
 
 import dict from 'dictionary/index'
 
-export default () => (
+const Info = () => (
   <Message
     info
     icon="idea"
     header={
-      <Segment
-        basic
-        content={<Header as="h4" content={dict.homePage.info.title} />}
-        style={{ paddingBottom: 0 }}
+      <Header
+        style={{ marginTop: '10px', marginBottom: '10px' }}
+        as="h4"
+        content={dict.homePage.info.title}
       />
     }
-    content={<Segment basic content={dict.homePage.info.description} style={{ paddingTop: 0 }} />}
+    content={<div style={{ marginBottom: '10px' }}>{dict.homePage.info.description}</div>}
   />
 )
+
+export default hot(module)(Info)

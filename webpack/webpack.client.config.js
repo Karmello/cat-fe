@@ -59,11 +59,13 @@ module.exports = {
   plugins: [
     new NodePolyfillPlugin(),
     new ProvidePlugin({ process: 'process/browser' }),
-    new MiniCssExtractPlugin({ filename: 'styles.css' }),
     new Dotenv({ path: path.resolve(__dirname, '../env/.env.local') }),
     new HotModuleReplacementPlugin(),
     ...(isDevMode
-      ? [new BundleAnalyzerPlugin({ openAnalyzer: false })]
+      ? [
+          new MiniCssExtractPlugin({ filename: 'styles.css' }),
+          new BundleAnalyzerPlugin({ openAnalyzer: false }),
+        ]
       : [
           new CopyPlugin({
             patterns: [
@@ -85,12 +87,12 @@ module.exports = {
       {
         test: /\.css$/,
         include: path.resolve(__dirname, '../src'),
-        use: ['style-loader', 'css-loader'],
+        use: [isDevMode ? 'style-loader' : MiniCssExtractPlugin.loader, 'css-loader'],
       },
       {
         test: /\.css$/,
         include: /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite|)[/\\]/,
-        use: [MiniCssExtractPlugin.loader, 'css-loader'],
+        use: [isDevMode ? 'style-loader' : MiniCssExtractPlugin.loader, 'css-loader'],
       },
       {
         test: /\.(ttf|eot|woff|woff2)$/,
