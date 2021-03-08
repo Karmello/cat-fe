@@ -48,7 +48,7 @@ export type TForm = {
 
 export type T_Env = {
   NODE_ENV: string
-  REACT_APP_ENV: string
+  APP_ENV: string
   API_PATH: string
   API_URL: string
   AWS_BUCKET_URL: string

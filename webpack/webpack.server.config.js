@@ -9,6 +9,7 @@ module.exports = {
   name: 'server',
   mode: 'production',
   target: 'node',
+  devtool: false,
   entry: 'src/server/index.ts',
   output: {
     path: path.resolve(__dirname, '../build'),
@@ -25,17 +26,17 @@ module.exports = {
     rules: [
       {
         test: /\.(ts|tsx)$/,
-        include: path.resolve('src'),
+        include: path.resolve(__dirname, '../src'),
         loader: 'ts-loader',
       },
       {
         test: /\.(js|jsx)$/,
-        include: path.resolve('src'),
+        include: path.resolve(__dirname, '../src'),
         loader: 'babel-loader',
       },
       {
         test: /\.(css|png)$/,
-        include: path.resolve('src'),
+        include: path.resolve(__dirname, '../src'),
         loader: 'ignore-loader',
       },
     ],

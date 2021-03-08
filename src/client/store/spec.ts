@@ -34,7 +34,7 @@ describe('createStore', () => {
     createStore({
       environment: {
         NODE_ENV: Env.Test,
-        REACT_APP_ENV: Env.RemoteProd,
+        APP_ENV: Env.RemoteProd,
       } as T_Env,
       configuration: {
         serverSideRendered: true,
@@ -43,7 +43,7 @@ describe('createStore', () => {
     const store = getStore()
     const state = store.getState()
     expect(state.environment.NODE_ENV).toEqual(Env.Test)
-    expect(state.environment.REACT_APP_ENV).toEqual(Env.RemoteProd)
+    expect(state.environment.APP_ENV).toEqual(Env.RemoteProd)
     expect(state.configuration.serverSideRendered).toBeTruthy()
   })
 })

@@ -1,32 +1,20 @@
 {
   "name": "ask-the-world-fe",
-  "version": "0.1.0",
+  "version": "0.17.0",
   "private": true,
   "scripts": {
     "dev-server": "cross-env dotenv_config_path=env/.env.local NODE_ENV=development nodemon --exec ts-node -r dotenv/config -r tsconfig-paths/register -r ignore-styles src/server/index.ts",
     "dev-client": "cross-env NODE_ENV=development webpack serve --config webpack/webpack.client.config",
-    "start-prod": "cross-env dotenv_config_path=env/.env.local NODE_ENV=production PORT=10000 node -r dotenv/config build/server.js",
-    "build": "rimraf build & yarn build-server & yarn build-client",
+    "start-prod": "cross-env dotenv_config_path=env/.env.local NODE_ENV=production SERVER_PORT=10000 node -r dotenv/config build/server.js",
+    "build": "rimraf build & cross-env NODE_ENV=production parallel-webpack --config webpack/index.js",
     "build-server": "webpack --config webpack/webpack.server.config --progress",
     "build-client": "cross-env NODE_ENV=production webpack --config webpack/webpack.client.config --progress",
+    "clean": "rimraf build",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "tslint": "tslint src/**/*.{ts,tsx}",
-    "test": "node scripts/test.js",
-    "coverage": "node scripts/test.js --coverage",
-    "pull-shared": "git subtree pull --prefix src/lib/ask-the-world-shared https://gitlab.com/Karmello/ask-the-world-shared.git master --squash",
-    "clean": "rimraf build"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "test": "jest",
+    "coverage": "jest --coverage",
+    "pull-shared": "git subtree pull --prefix src/lib/ask-the-world-shared https://gitlab.com/Karmello/ask-the-world-shared.git master --squash"
   },
   "dependencies": {
     "@babel/core": "^7.13.8",
@@ -65,6 +53,7 @@
     "moment": "^2.29.1",
     "moxios": "^0.4.0",
     "node-polyfill-webpack-plugin": "^1.0.3",
+    "parallel-webpack": "^2.6.0",
     "process": "^0.11.10",
     "react": "^17.0.1",
     "react-dom": "^17.0.1",
@@ -93,5 +82,17 @@
     "webpack-bundle-analyzer": "^4.4.0",
     "webpack-cli": "^4.5.0",
     "webpack-dev-server": "^3.11.2"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
   }
 }

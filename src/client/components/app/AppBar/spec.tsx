@@ -1,7 +1,7 @@
 import React from 'react'
 import { mount } from 'enzyme'
 
-import { X_AUTH_TOKEN, AppError } from 'shared/utils/index'
+import { X_AUTH_TOKEN, AppError, Filter, SortBy } from 'shared/utils/index'
 import { PageKey } from 'utils/index'
 import { dbUserMock } from 'mocks/index'
 import pageConfig from 'client/components/pages/index'
@@ -55,6 +55,13 @@ describe('AppBar component', () => {
         currentPageKey={PageKey.HomePage}
         error={AppError.NoSuchQuestionError}
         user={dbUserMock}
+        browseQuestionsForm={{
+          userFilter: null,
+          filter: Filter.All,
+          sortBy: SortBy.DateCreated,
+          keywords: '',
+          keywordsMode: Filter.All,
+        }}
       />
     )
   })

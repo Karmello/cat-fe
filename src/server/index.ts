@@ -9,7 +9,7 @@ import helmet from 'helmet'
 import { Env } from 'shared/utils/index'
 import { RootController, InfoController } from 'server/controllers/index'
 
-const { NODE_ENV, REACT_APP_ENV, PORT, API_PATH, API_URL } = process.env
+const { NODE_ENV, APP_ENV, SERVER_PORT, API_PATH, API_URL } = process.env
 
 const app = express()
 
@@ -37,9 +37,9 @@ if (NODE_ENV === Env.Prod) {
 if (NODE_ENV !== Env.Test) {
   const onStarted = (err?) => {
     if (err) return console.log(err)
-    console.log(`Server listening on port ${PORT}`, { NODE_ENV, REACT_APP_ENV, API_URL }, '\n')
+    console.log(`Server listening on port ${SERVER_PORT}`, { NODE_ENV, APP_ENV, API_URL }, '\n')
   }
-  if (REACT_APP_ENV !== Env.Local) {
+  if (APP_ENV !== Env.Local) {
     createServer(
       {
         key: readFileSync(path.resolve('./../ssl/key.pem'), { encoding: 'utf-8' }),
@@ -48,9 +48,9 @@ if (NODE_ENV !== Env.Test) {
         passphrase: 'zH3N3K4DKY',
       },
       app
-    ).listen(PORT, onStarted)
+    ).listen(SERVER_PORT, onStarted)
   } else {
-    app.listen(PORT, onStarted)
+    app.listen(SERVER_PORT, onStarted)
   }
 }
 

@@ -1,6 +1,6 @@
 export default () => ({
   NODE_ENV: process.env.NODE_ENV,
-  REACT_APP_ENV: process.env.REACT_APP_ENV,
+  APP_ENV: process.env.APP_ENV,
   API_PATH: process.env.API_PATH,
   API_URL: process.env.API_URL,
   AWS_REGION: process.env.AWS_REGION,

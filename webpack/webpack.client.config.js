@@ -79,12 +79,12 @@ module.exports = {
     rules: [
       {
         test: /\.(ts|tsx)$/,
-        exclude: /node_modules/,
+        include: path.resolve(__dirname, '../src'),
         loader: 'ts-loader',
       },
       {
         test: /\.css$/,
-        exclude: /node_modules/,
+        include: path.resolve(__dirname, '../src'),
         use: ['style-loader', 'css-loader'],
       },
       {

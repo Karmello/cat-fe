@@ -2,7 +2,7 @@ import React from 'react'
 import { mount } from 'enzyme'
 import { Button } from 'semantic-ui-react'
 
-import { dbUserMock, dbStatsMock, dbStatsMock2 } from 'mocks/index'
+import { dbStatsMock, dbStatsMock2 } from 'mocks/index'
 import pageConfig from 'client/components/pages/index'
 import { PageKey } from 'utils/index'
 import HomePage from './index'
@@ -56,7 +56,7 @@ describe('HomePage component', () => {
   beforeEach(() => jest.clearAllMocks())
 
   it('should mount when user provider', done => {
-    const wrapper = mount(<HomePage.WrappedComponent user={dbUserMock} stats={dbStatsMock} />)
+    const wrapper = mount(<HomePage.WrappedComponent stats={dbStatsMock} />)
     setTimeout(() => {
       expect(wrapper).toMatchSnapshot()
       expect(dispatch).toHaveBeenCalledTimes(1)
@@ -65,7 +65,7 @@ describe('HomePage component', () => {
   })
 
   it('should mount when no user provider', done => {
-    basicWrapper = mount(<HomePage.WrappedComponent user={null} stats={dbStatsMock2} />)
+    basicWrapper = mount(<HomePage.WrappedComponent stats={dbStatsMock2} />)
     setTimeout(() => {
       expect(basicWrapper).toMatchSnapshot()
       done()
