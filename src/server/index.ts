@@ -1,4 +1,3 @@
-/* istanbul ignore file */
 import express from 'express'
 import { createServer } from 'https'
 import { readFileSync } from 'fs'

@@ -42,21 +42,17 @@ export default (props: TProps) => {
   const watchable = user && user._id !== inputData.userId
   const reportable = user && user._id !== inputData.userId && !inputData.reported
 
-  /* istanbul ignore next */
   const onDropdownShareClick = (id: string) => {
     copyToClipboard(window.location.origin + getPageByKey(PageKey.QuestionPage).path + '?_id=' + id)
     dispatch(
       toggleSnackBar(AppSnackBarType.Success, dict.questionPage.header.dropdown.linkCopiedMsg)
     )
   }
-  /* istanbul ignore next */
   const onDropdownDeleteClick = () => dispatch(toggleModal(ModalName.DeleteQuestionModal, true))
-  /* istanbul ignore next */
 
   const onDropdownReportClick = () =>
     props.dispatch(toggleModal(ModalName.ReportQuestionModal, true))
 
-  /* istanbul ignore next */
   const onDropdownWatchClick = () => {
     setMakingRequest(true)
     watchQuestionRequest(props.inputData._id).then(() => {
@@ -72,7 +68,6 @@ export default (props: TProps) => {
     )
   }
 
-  /* istanbul ignore next */
   const onReport = (_id: string, reason: ReportReason) => {
     setMakingRequest(true)
     reportQuestionRequest(_id, reason).then(
@@ -99,13 +94,11 @@ export default (props: TProps) => {
     )
   }
 
-  /* istanbul ignore next */
   const onModalCancelClick = () => {
     dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
     dispatch(toggleModal(ModalName.ReportQuestionModal, false))
   }
 
-  /* istanbul ignore next */
   const onModalClose = () => {
     dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
     dispatch(toggleModal(ModalName.ReportQuestionModal, false))

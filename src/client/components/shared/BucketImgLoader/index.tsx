@@ -24,7 +24,6 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
   //
   const [blobUrl, setBlobUrl] = useState(null)
 
-  /* istanbul ignore next */
   const loadImg = (imgSrc: string) => {
     const img = new Image()
     img.onload = () => setTimeout(() => setBlobUrl(imgSrc), 500)

@@ -1,4 +1,3 @@
-/* istanbul ignore file */
 import { Lang } from 'utils/index'
 
 const lang = Lang.EN

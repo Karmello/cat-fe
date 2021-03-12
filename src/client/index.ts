@@ -1,4 +1,3 @@
-/* istanbul ignore file */
 import 'core-js/stable'
 import 'regenerator-runtime/runtime.js'
 

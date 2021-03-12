@@ -1,6 +1,4 @@
-/* istanbul ignore file */
-
-export { default as App } from './app/App'
+export { default as App } from './app/App/App'
 
 export * from './app/index'
 export * from './forms/index'

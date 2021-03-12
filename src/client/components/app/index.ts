@@ -1,6 +1,4 @@
-/* istanbul ignore file */
-
-export { default as AppBar } from './AppBar'
-export { default as AppFooter } from './AppFooter'
-export { default as AppLoader } from './AppLoader/index'
-export { default as AppSnackBar } from './AppSnackBar/index'
+export { default as AppBar } from './AppBar/AppBar'
+export { default as AppFooter } from './AppFooter/AppFooter'
+export { default as AppLoader } from './AppLoader/AppLoader'
+export { default as AppSnackBar } from './AppSnackBar/AppSnackBar'

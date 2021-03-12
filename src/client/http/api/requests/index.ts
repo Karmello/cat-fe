@@ -1,5 +1,3 @@
-/* istanbul ignore file */
-
 // common
 export { default as getActivationLink } from './common/getActivationLink/index'
 export { default as readStats } from './common/readStats/index'

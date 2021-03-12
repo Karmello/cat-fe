@@ -1,5 +1,3 @@
-/* istanbul ignore file */
-
 // axios instances
 export { default as api } from './api/index'
 export { default as bucket } from './aws/index'
