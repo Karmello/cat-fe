@@ -1,2 +1,2 @@
-export { default as RootController } from './root'
-export { default as InfoController } from './info'
+export { default as RootController } from './root/RootController'
+export { default as InfoController } from './info/InfoController'
