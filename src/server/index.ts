@@ -30,7 +30,7 @@ app.get('/info', InfoController)
 
 if (NODE_ENV === Env.Prod) {
   app.get('/', RootController)
-  app.use(express.static('build/client'))
+  app.use(express.static(APP_ENV !== Env.Local ? 'client' : 'build/client'))
   app.get('*', RootController)
 }
 

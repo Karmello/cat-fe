@@ -5,6 +5,14 @@
       "path": "."
     },
     {
+      "name": "aws",
+      "path": "aws"
+    },
+    {
+      "name": "env",
+      "path": "env"
+    },
+    {
       "name": "src",
       "path": "src"
     },
