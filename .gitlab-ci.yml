@@ -17,7 +17,6 @@ Bundle:
     - yarn install
     - yarn prettier
     - yarn tslint
-    - yarn test --silent
     - CI_COMMIT_SHA=$CI_COMMIT_SHA CI_COMMIT_REF_NAME=$CI_COMMIT_REF_NAME yarn build-server
     - yarn build-client
     - mkdir fe

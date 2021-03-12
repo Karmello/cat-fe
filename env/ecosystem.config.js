@@ -2,7 +2,7 @@ module.exports = {
   apps: [
     {
       name: 'ask-the-world-fe',
-      script: 'server/index.js',
+      script: 'server.js',
       env: {
         NODE_ENV: 'production',
         APP_ENV: 'remote-dev',
