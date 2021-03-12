@@ -2,8 +2,7 @@ import ReactDOM from '@hot-loader/react-dom'
 import { createBrowserHistory } from 'history'
 
 import createStore from 'client/store/index'
-import { parseDomInitState } from 'client/helpers/index'
-import getRootComponent from './getRootComponent'
+import { parseDomInitState, getRootComponent } from 'client/helpers/index'
 
 let history
 

@@ -1,7 +1,7 @@
 import 'core-js/stable'
 import 'regenerator-runtime/runtime.js'
 
-import render from 'client/render/index'
+import render from './render'
 
 import 'rsuite/dist/styles/rsuite-default.css'
 import 'semantic-ui-css/semantic.min.css'

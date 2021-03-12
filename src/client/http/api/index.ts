@@ -2,12 +2,10 @@ import axios from 'axios'
 
 import { REQUEST_TIMEOUT } from 'utils/index'
 
-import {
-  requestInterceptor,
-  requestErrorInterceptor,
-  responseInterceptor,
-  responseErrorInterceptor,
-} from './interceptors/index'
+import requestInterceptor from './interceptors/request.interceptor'
+import requestErrorInterceptor from './interceptors/requestError.interceptor'
+import responseInterceptor from './interceptors/response.interceptor'
+import responseErrorInterceptor from './interceptors/responseError.interceptor'
 
 const instance = axios.create({ timeout: REQUEST_TIMEOUT })
 
