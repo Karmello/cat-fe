@@ -6,7 +6,7 @@ import { APP_ICONS } from 'utils/index'
 import dict from 'dictionary/index'
 
 type TProps = {
-  makingRequest: boolean
+  makingRequest?: boolean
   deletable: boolean
   watchable: boolean
   reportable: boolean

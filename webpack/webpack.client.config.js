@@ -19,7 +19,7 @@ module.exports = {
   name: 'client',
   mode: NODE_ENV,
   target: 'web',
-  devtool: false,
+  devtool: isDevMode ? 'eval-cheap-module-source-map' : false,
   cache: true,
   entry: {
     main: 'src/client/index.ts',

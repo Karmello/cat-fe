@@ -5,3 +5,5 @@ export { default as QuestionForm } from './QuestionForm/QuestionForm'
 export { default as SaveUserForm } from './SaveUserForm/SaveUserForm'
 export { default as UpdatePasswordForm } from './UpdatePasswordForm/UpdatePasswordForm'
 export { default as UploadAvatarForm } from './UploadAvatarForm/UploadAvatarForm'
+
+export { default as QuestionStatusArea } from './QuestionForm/StatusArea/QuestionStatusArea'

@@ -1,94 +1,96 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Formik } from 'formik'
-import { Form, Button, Checkbox, Divider, Segment } from 'semantic-ui-react'
+import { Message, Header, Segment } from 'semantic-ui-react'
 
-import { IQuestion } from 'shared/utils/index'
-import { TAnswerQuestionFormValues } from 'utils/index'
+import { TAnswerQuestionFormValues, TQuestionProps, Direction } from 'utils/index'
+import { UserAvatar } from 'client/components/index'
+import { didVote } from 'client/helpers/index'
 import { answerQuestionRequest } from 'client/http/index'
-import dict from 'dictionary/index'
 
-import initialValues from './questionForm.initialValues'
+import QuestionHeader from './Header/QuestionHeader'
+import QuestionFooter from './Footer/QuestionFooter'
+import QuestionStats from './Stats/QuestionStats'
+import QuestionForm from './Form/QuestionForm'
 
-type TProps = {
-  inputData: IQuestion
-  disableForm?: boolean
-  children?: (resetForm: () => void) => void
-}
+import initialValues from './initialValues'
 
-const QuestionForm = (props: TProps) => {
+export default (props: TQuestionProps) => {
   //
-  const { inputData, disableForm, children } = props
+  const [makingRequest, setMakingRequest] = useState<boolean>(false)
+  const [showStats, setShowStats] = useState<boolean>(false)
 
-  const { answers } = inputData
-  const { multipleChoice, maxSelectable } = inputData.options
+  let _didVote = false
+  if (props.inputData && props.inputData._id) _didVote = didVote(props.inputData)
 
   const onSubmit = (values: TAnswerQuestionFormValues): Promise<any> | any => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
-    return answerQuestionRequest(inputData, values)
+    return answerQuestionRequest(props.inputData, values)
   }
 
   return (
     <Formik initialValues={initialValues} onSubmit={onSubmit}>
       {({ values, handleSubmit, dirty, isValid, isSubmitting, setFieldValue, resetForm }) => {
         //
-        if (children) children(resetForm)
+        const onNavPrevClick = () => {
+          resetForm()
+          props.onNavigate(Direction.Prev)
+        }
+
+        const onNavNextClick = () => {
+          resetForm()
+          props.onNavigate(Direction.Next)
+        }
+
+        const onToggleStatsClick = () => setShowStats(!showStats)
 
         const onQuestionSubmitClick = () => handleSubmit()
 
         return (
-          <Segment basic padded>
-            <Form size="huge" loading={isSubmitting}>
-              {answers
-                .filter(({ text }) => text)
-                .map((answer, i) => {
-                  const name = multipleChoice ? `answers[${i}].selected` : 'answer'
-                  const onAnswerChange = (e, { value }) => {
-                    if (multipleChoice) {
-                      const numOfSelected = values.answers.filter(item => item.selected).length
-                      setFieldValue(
-                        name,
-                        numOfSelected < maxSelectable ? !values.answers[i].selected : false
-                      )
-                    } else {
-                      setFieldValue(name, value)
-                    }
-                  }
-                  return (
-                    <Form.Field
-                      key={i}
-                      control={Checkbox}
-                      name={name}
-                      label={answer.text}
-                      value={String(i)}
-                      checked={
-                        multipleChoice ? values.answers[i].selected : values.answer === String(i)
-                      }
-                      onChange={onAnswerChange}
-                      radio={!multipleChoice}
-                      disabled={disableForm || isSubmitting}
-                    />
-                  )
-                })}
-            </Form>
-            <Divider section />
-            {inputData._id && (
-              <div style={{ textAlign: 'center' }}>
-                <Button
-                  content={dict.modals.buttons.answer}
-                  labelPosition="right"
-                  icon="checkmark"
-                  positive
-                  disabled={!dirty || !isValid || isSubmitting}
-                  type="submit"
-                  onClick={onQuestionSubmitClick}
+          <>
+            <QuestionHeader
+              {...props}
+              onNavPrevClick={onNavPrevClick}
+              onNavNextClick={onNavNextClick}
+            />
+            <Message
+              info
+              content={
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <div>
+                    <UserAvatar customUserId={props.inputData.userId} size="S" />
+                  </div>
+                  <div style={{ fontStyle: 'italic', paddingLeft: '15px' }}>
+                    <Header>{props.inputData.text}</Header>
+                  </div>
+                </div>
+              }
+              attached
+            />
+            <Segment attached="bottom">
+              {!_didVote ? (
+                <QuestionForm
+                  isSubmitting={isSubmitting}
+                  setFieldValue={setFieldValue}
+                  values={values}
+                  {...props}
                 />
-              </div>
-            )}
-          </Segment>
+              ) : (
+                <QuestionStats inputData={props.inputData} showStats={showStats} />
+              )}
+              <QuestionFooter
+                {...props}
+                makingRequest={makingRequest}
+                setMakingRequest={setMakingRequest}
+                showStats={showStats}
+                didVote={_didVote}
+                onToggleStatsClick={onToggleStatsClick}
+                onQuestionSubmitClick={onQuestionSubmitClick}
+                disabled={isSubmitting || makingRequest}
+              />
+            </Segment>
+          </>
         )
       }}
     </Formik>
   )
 }
-
-export default QuestionForm

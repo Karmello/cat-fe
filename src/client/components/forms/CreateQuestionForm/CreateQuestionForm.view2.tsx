@@ -1,12 +1,12 @@
 import React from 'react'
 import { Button, Divider } from 'semantic-ui-react'
 
-import { QuestionContent } from 'client/components/index'
+import { QuestionForm } from 'client/components/index'
 import dict from 'dictionary/index'
 
 export default ({ values, isSubmitting, onSubmitBtnClick, onGoBack }) => (
   <div style={{ maxWidth: '450px', margin: ' 0 auto' }}>
-    <QuestionContent disableForm={isSubmitting} inputData={values} />
+    <QuestionForm disableForm={isSubmitting} inputData={values} />
     <Divider hidden />
     <Button.Group floated="right">
       <Button color="blue" disabled={isSubmitting} onClick={onGoBack} basic>

@@ -10,7 +10,7 @@
     "target": "es5",
     "esModuleInterop": true,
     "lib": ["dom", "esnext", "es6"],
-    "sourceMap": false,
+    "sourceMap": true,
     "jsx": "react",
     "allowJs": true,
     "allowSyntheticDefaultImports": true,

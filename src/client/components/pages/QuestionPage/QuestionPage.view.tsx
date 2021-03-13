@@ -1,10 +1,10 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Dispatch } from 'redux'
-import { Segment, Divider, Placeholder } from 'semantic-ui-react'
+import { Segment, Placeholder } from 'semantic-ui-react'
 import get from 'lodash/get'
 
 import { PageKey, TBrowseQuestionsFormValues, TRemoteData, TModal } from 'utils/index'
-import { QuestionHeader, QuestionContent } from 'client/components/index'
+import { QuestionForm } from 'client/components/index'
 
 type TProps = {
   dispatch: Dispatch
@@ -16,8 +16,6 @@ type TProps = {
 
 export default (props: TProps) => {
   //
-  const [makingRequest, setMakingRequest] = useState<boolean>(false)
-
   const question = get(props.remoteData, 'questions.data[0]', null)
 
   if (!question) {
@@ -29,17 +27,7 @@ export default (props: TProps) => {
   } else {
     return (
       <Segment raised>
-        <QuestionHeader
-          dispatch={props.dispatch}
-          inputData={question}
-          remoteData={props.remoteData}
-          modal={props.modal}
-          currentPageKey={props.currentPageKey}
-          makingRequest={makingRequest}
-          setMakingRequest={setMakingRequest}
-        />
-        <Divider />
-        <QuestionContent inputData={question} />
+        <QuestionForm inputData={question} />
       </Segment>
     )
   }

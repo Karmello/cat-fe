@@ -1,8 +1,7 @@
 import React from 'react'
-import { Dispatch } from 'redux'
 
-import { IQuestion, ReportReason } from 'shared/utils/index'
-import { TRemoteData, TModal, PageKey, ModalName, AppSnackBarType } from 'utils/index'
+import { ReportReason } from 'shared/utils/index'
+import { PageKey, ModalName, AppSnackBarType, TQuestionProps } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
 import { copyToClipboard, getPageByKey } from 'client/helpers/index'
 import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
@@ -14,20 +13,9 @@ import {
   reportQuestionRequest,
 } from 'client/http/index'
 
-import View from './View'
+import View from './QuestionOptionsDropdown.view'
 
-type TProps = {
-  dispatch: Dispatch
-  remoteData: TRemoteData
-  inputData: IQuestion
-  no?: number
-  modal: TModal
-  makingRequest: boolean
-  setMakingRequest: (makingRequest: boolean) => void
-  closeModal?: () => void
-}
-
-export default (props: TProps) => {
+export default (props: TQuestionProps) => {
   //
   const {
     dispatch,

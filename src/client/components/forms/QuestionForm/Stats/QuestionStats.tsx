@@ -5,7 +5,7 @@ import { IQuestion } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
 import { getTotalVotes } from 'client/helpers'
 
-import ColumnChart from './ColumnChart'
+import ColumnChart from './ColumnChart/ColumnChart'
 import { getStatsData } from './ColumnChart/helpers'
 
 type TProps = {
