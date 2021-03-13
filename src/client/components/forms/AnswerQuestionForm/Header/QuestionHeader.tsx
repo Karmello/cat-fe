@@ -1,10 +1,10 @@
 import React from 'react'
 
-import { PageKey, TQuestionProps } from 'utils/index'
+import { PageKey, TAnswerQuestionFormProps } from 'utils/index'
 
 import View from './QuestionHeader.view'
 
-const QuestionHeader = (props: TQuestionProps) => {
+const QuestionHeader = (props: TAnswerQuestionFormProps) => {
   //
   const {
     remoteData: { questions },

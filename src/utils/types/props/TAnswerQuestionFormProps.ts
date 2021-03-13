@@ -1,9 +1,17 @@
 import { Dispatch } from 'redux'
 
 import { IQuestion } from 'shared/utils/index'
-import { PageKey, Direction, TRemoteData, TModal, TBrowseQuestionsFormValues } from 'utils/index'
 
-type TQuestionProps = {
+import {
+  PageKey,
+  Direction,
+  TRemoteData,
+  TModal,
+  TBrowseQuestionsFormValues,
+  TAnswerQuestionFormValues,
+} from 'utils/index'
+
+type TAnswerQuestionFormProps = {
   dispatch?: Dispatch
   no?: number
   inputData: IQuestion
@@ -24,6 +32,9 @@ type TQuestionProps = {
   onNavPrevClick?: () => void
   onNavNextClick?: () => void
   showQuickNavigation?: boolean
+  isSubmitting?: boolean
+  setFieldValue?: (fieldName: string, value: any) => void
+  values?: TAnswerQuestionFormValues
 }
 
-export default TQuestionProps
+export default TAnswerQuestionFormProps

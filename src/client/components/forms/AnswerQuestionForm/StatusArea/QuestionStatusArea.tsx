@@ -47,9 +47,9 @@ const QuestionStatusArea = ({ remoteData, currentQuestionId, inputData }) => {
 
   if (currentQuestionId) {
     return (
-      <span>
+      <div style={{ marginTop: '5px' }}>
         <Content marginRight="5px" />
-      </span>
+      </div>
     )
   } else {
     return (

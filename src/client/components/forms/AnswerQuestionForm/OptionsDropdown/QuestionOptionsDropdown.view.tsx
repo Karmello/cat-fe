@@ -28,7 +28,7 @@ export default (props: TProps) => {
         button
         icon="dropdown"
         text={dict.modals.question.header.dropdown.label}
-        pointing="bottom right"
+        pointing="top right"
         loading={props.makingRequest}
         disabled={props.makingRequest}
         style={{ width: '114px' }}

@@ -1,18 +1,10 @@
 import React from 'react'
-import { Form, Checkbox, Segment } from 'semantic-ui-react'
+import { Form, Checkbox, Segment, Button, Divider } from 'semantic-ui-react'
 
-import { IQuestion } from 'shared/utils/index'
-import { TAnswerQuestionFormValues } from 'utils/index'
+import { TAnswerQuestionFormProps } from 'utils/index'
+import dict from 'dictionary/index'
 
-type TProps = {
-  inputData: IQuestion
-  disableForm?: boolean
-  isSubmitting: boolean
-  setFieldValue: (fieldName: string, value: any) => void
-  values: TAnswerQuestionFormValues
-}
-
-const QuestionForm = (props: TProps) => {
+const QuestionForm = (props: TAnswerQuestionFormProps) => {
   //
   const { inputData, disableForm, isSubmitting, setFieldValue, values } = props
 
@@ -52,6 +44,19 @@ const QuestionForm = (props: TProps) => {
             )
           })}
       </Form>
+      <Divider section />
+      <div style={{ textAlign: 'center' }}>
+        <Button
+          content={dict.modals.buttons.answer}
+          labelPosition="right"
+          icon="checkmark"
+          positive
+          disabled={props.disabled}
+          type="submit"
+          onClick={props.onQuestionSubmitClick}
+          style={{ margin: 0 }}
+        />
+      </div>
     </Segment>
   )
 }

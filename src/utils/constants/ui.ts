@@ -21,7 +21,7 @@ export const APP_ICONS = {
 }
 
 export const AVATAR_DISPLAY_SIZE = {
-  S: { width: '40px', height: '40px' },
+  S: { width: '50px', height: '50px' },
   M: { width: '70px', height: '70px' },
   L: { width: '200px', height: '200px' },
 }

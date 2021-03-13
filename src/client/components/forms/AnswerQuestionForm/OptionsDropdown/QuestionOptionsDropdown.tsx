@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { ReportReason } from 'shared/utils/index'
-import { PageKey, ModalName, AppSnackBarType, TQuestionProps } from 'utils/index'
+import { PageKey, ModalName, AppSnackBarType, TAnswerQuestionFormProps } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
 import { copyToClipboard, getPageByKey } from 'client/helpers/index'
 import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
@@ -15,7 +15,7 @@ import {
 
 import View from './QuestionOptionsDropdown.view'
 
-export default (props: TQuestionProps) => {
+export default (props: TAnswerQuestionFormProps) => {
   //
   const {
     dispatch,

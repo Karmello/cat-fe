@@ -1,10 +1,10 @@
 import React from 'react'
 import { Modal } from 'semantic-ui-react'
 
-import { ModalName, TQuestionProps } from 'utils/index'
-import { QuestionForm } from 'client/components/index'
+import { ModalName, TAnswerQuestionFormProps } from 'utils/index'
+import { AnswerQuestionForm } from 'client/components/index'
 
-const View = (props: TQuestionProps) => {
+const View = (props: TAnswerQuestionFormProps) => {
   //
   return (
     <Modal
@@ -14,7 +14,7 @@ const View = (props: TQuestionProps) => {
       onClose={props.closeModal}
     >
       <Modal.Content>
-        <QuestionForm {...props} />
+        <AnswerQuestionForm {...props} />
       </Modal.Content>
     </Modal>
   )

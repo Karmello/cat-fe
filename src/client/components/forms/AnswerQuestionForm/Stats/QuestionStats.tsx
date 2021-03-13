@@ -52,10 +52,8 @@ const QuestionStats = ({ inputData, showStats }: TProps) => {
         <div
           style={{
             width: '425px',
-            height: '400px',
+            height: '425px',
             margin: '0 auto',
-            position: 'relative',
-            top: '-15px',
           }}
         >
           <ColumnChart data={statsData.filter(item => item.votes > 0)} totalVotes={totalVotes} />

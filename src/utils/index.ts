@@ -11,7 +11,6 @@ export { default as ModalName } from './enums/ModalName'
 export { default as PageKey } from './enums/PageKey'
 
 export { default as TPage } from './types/app/TPage'
-export { default as TQuestionProps } from './types/app/TQuestionProps'
 export { default as TQuestionStatsData } from './types/app/TQuestionStatsData'
 
 export { default as TAnswerQuestionFormValues } from './types/form/TAnswerQuestionFormValues'
@@ -20,6 +19,8 @@ export { default as TBrowseQuestionsFormValues } from './types/form/TBrowseQuest
 export { default as TCreateQuestionFormValues } from './types/form/TCreateQuestionFormValues'
 export { default as TSaveUserFormValues } from './types/form/TSaveUserFormValues'
 export { default as TUpdatePasswordFormValues } from './types/form/TUpdatePasswordFormValues'
+
+export { default as TAnswerQuestionFormProps } from './types/props/TAnswerQuestionFormProps'
 
 export { default as TAction } from './types/store/TAction'
 export { default as TApp } from './types/store/TApp'

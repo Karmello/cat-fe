@@ -4,7 +4,7 @@ import { Segment, Placeholder } from 'semantic-ui-react'
 import get from 'lodash/get'
 
 import { PageKey, TBrowseQuestionsFormValues, TRemoteData, TModal } from 'utils/index'
-import { QuestionForm } from 'client/components/index'
+import { AnswerQuestionForm } from 'client/components/index'
 
 type TProps = {
   dispatch: Dispatch
@@ -27,7 +27,7 @@ export default (props: TProps) => {
   } else {
     return (
       <Segment raised>
-        <QuestionForm inputData={question} />
+        <AnswerQuestionForm inputData={question} />
       </Segment>
     )
   }
