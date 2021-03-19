@@ -1,5 +1,5 @@
 import React from 'react'
-import { Header, Divider, Icon } from 'semantic-ui-react'
+import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
@@ -20,34 +20,37 @@ const QuestionStats = ({ inputData, showStats }: TProps) => {
 
   return (
     <>
-      {!showStats &&
-        inputData.answers.map((item, i) => (
-          <div key={i}>
-            <div style={{ display: 'flex', alignItems: 'center', minWidth: '200px' }}>
-              <div>
-                <Header size="small">{i + 1})</Header>
+      {!showStats && (
+        <Segment basic>
+          {inputData.answers.map((item, i) => (
+            <div key={i}>
+              <div style={{ display: 'flex', alignItems: 'center', minWidth: '200px' }}>
+                <div>
+                  <Header size="small">{i + 1})</Header>
+                </div>
+                <div style={{ flex: 1 }}>
+                  <Header
+                    size="small"
+                    color="grey"
+                    style={{ fontStyle: 'italic', padding: '0 15px 0 15px' }}
+                  >
+                    {item.text}
+                  </Header>
+                </div>
+                <div style={{ width: '60px' }}>
+                  <Header size="small" color="blue">
+                    {statsData[i].percentage + '%'}
+                  </Header>
+                </div>
+                <div style={{ width: '18px' }}>
+                  {item.votesInfo.didVote && <Icon {...APP_ICONS.answered} />}
+                </div>
               </div>
-              <div style={{ flex: 1 }}>
-                <Header
-                  size="small"
-                  color="grey"
-                  style={{ fontStyle: 'italic', padding: '0 15px 0 15px' }}
-                >
-                  {item.text}
-                </Header>
-              </div>
-              <div style={{ width: '60px' }}>
-                <Header size="small" color="blue">
-                  {statsData[i].percentage + '%'}
-                </Header>
-              </div>
-              <div style={{ width: '18px' }}>
-                {item.votesInfo.didVote && <Icon {...APP_ICONS.answered} />}
-              </div>
+              {i < inputData.answers.length - 1 && <Divider style={{ margin: '7px 0 7px 0' }} />}
             </div>
-            {i < inputData.answers.length - 1 && <Divider style={{ margin: '7px 0 7px 0' }} />}
-          </div>
-        ))}
+          ))}
+        </Segment>
+      )}
       {showStats && (
         <div
           style={{

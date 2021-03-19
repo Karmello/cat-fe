@@ -20,8 +20,6 @@ export { default as TCreateQuestionFormValues } from './types/form/TCreateQuesti
 export { default as TSaveUserFormValues } from './types/form/TSaveUserFormValues'
 export { default as TUpdatePasswordFormValues } from './types/form/TUpdatePasswordFormValues'
 
-export { default as TAnswerQuestionFormProps } from './types/props/TAnswerQuestionFormProps'
-
 export { default as TAction } from './types/store/TAction'
 export { default as TApp } from './types/store/TApp'
 export { default as TEnv } from './types/store/TEnv'

@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
+import { hot } from 'react-hot-loader'
 import { Formik } from 'formik'
-import { Message, Header, Segment } from 'semantic-ui-react'
+import { Header, Divider } from 'semantic-ui-react'
 
-import { TAnswerQuestionFormValues, TAnswerQuestionFormProps, Direction } from 'utils/index'
+import { IQuestion } from 'shared/utils'
+import { TAnswerQuestionFormValues, Direction, TRemoteData, PageKey, TModal } from 'utils/index'
 import { UserAvatar, QuestionStatusArea } from 'client/components/index'
 import { didVote } from 'client/helpers/index'
 import { answerQuestionRequest } from 'client/http/index'
@@ -13,7 +15,17 @@ import QuestionForm from './Form/QuestionForm'
 
 import initialValues from './initialValues'
 
-export default (props: TAnswerQuestionFormProps) => {
+type TProps = {
+  no?: number
+  disableForm?: boolean
+  inputData: IQuestion
+  remoteData?: TRemoteData
+  modal?: TModal
+  currentPageKey?: PageKey
+  onNavigate?: (direction: Direction) => void
+}
+
+const AnswerQuestionForm = (props: TProps) => {
   //
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
   const [showStats, setShowStats] = useState<boolean>(false)
@@ -46,46 +58,49 @@ export default (props: TAnswerQuestionFormProps) => {
 
         return (
           <>
-            <Segment attached="top">
-              <QuestionHeader
-                {...props}
-                onNavPrevClick={onNavPrevClick}
-                onNavNextClick={onNavNextClick}
-                onToggleStatsClick={onToggleStatsClick}
-                didVote={_didVote}
-              />
-            </Segment>
-            <Segment attached>
-              <div style={{ display: 'flex', alignItems: 'top' }}>
-                <div style={{ flex: 1, fontStyle: 'italic', paddingRight: '15px' }}>
-                  <Header>{props.inputData.text}</Header>
-                  <QuestionStatusArea
-                    remoteData={props.remoteData}
-                    currentQuestionId={props.inputData._id}
-                    inputData={props.inputData}
-                  />
-                </div>
-                <div>
-                  <UserAvatar customUserId={props.inputData.userId} size="S" />
-                </div>
-              </div>
-            </Segment>
-            <Segment attached="bottom">
-              {!_didVote ? (
-                <QuestionForm
-                  isSubmitting={isSubmitting}
-                  setFieldValue={setFieldValue}
-                  values={values}
-                  onQuestionSubmitClick={onQuestionSubmitClick}
-                  {...props}
+            <QuestionHeader
+              didVote={_didVote}
+              showStats={showStats}
+              makingRequest={makingRequest}
+              setMakingRequest={setMakingRequest}
+              onNavPrevClick={onNavPrevClick}
+              onNavNextClick={onNavNextClick}
+              onToggleStatsClick={onToggleStatsClick}
+              {...props}
+            />
+            <Divider />
+            <div style={{ display: 'flex', alignItems: 'top' }}>
+              <div style={{ flex: 1, fontStyle: 'italic', paddingRight: '15px' }}>
+                <Header>{props.inputData.text}</Header>
+                <QuestionStatusArea
+                  remoteData={props.remoteData}
+                  currentQuestionId={props.inputData._id}
+                  inputData={props.inputData}
                 />
-              ) : (
-                <QuestionStats inputData={props.inputData} showStats={showStats} />
-              )}
-            </Segment>
+              </div>
+              <div>
+                <UserAvatar customUserId={props.inputData.userId} size="S" />
+              </div>
+            </div>
+            <Divider />
+            {!_didVote ? (
+              <QuestionForm
+                isSubmitting={isSubmitting}
+                dirty={dirty}
+                isValid={isValid}
+                setFieldValue={setFieldValue}
+                values={values}
+                onQuestionSubmitClick={onQuestionSubmitClick}
+                {...props}
+              />
+            ) : (
+              <QuestionStats inputData={props.inputData} showStats={showStats} />
+            )}
           </>
         )
       }}
     </Formik>
   )
 }
+
+export default hot(module)(AnswerQuestionForm)

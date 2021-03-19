@@ -1,7 +1,8 @@
 import React from 'react'
+import { useDispatch } from 'react-redux'
 
-import { ReportReason } from 'shared/utils/index'
-import { PageKey, ModalName, AppSnackBarType, TAnswerQuestionFormProps } from 'utils/index'
+import { IQuestion, ReportReason } from 'shared/utils/index'
+import { PageKey, ModalName, AppSnackBarType, TRemoteData, TModal } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
 import { copyToClipboard, getPageByKey } from 'client/helpers/index'
 import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
@@ -15,10 +16,19 @@ import {
 
 import View from './QuestionOptionsDropdown.view'
 
-export default (props: TAnswerQuestionFormProps) => {
+type TProps = {
+  inputData: IQuestion
+  remoteData?: TRemoteData
+  modal?: TModal
+  makingRequest: boolean
+  setMakingRequest: (isMaking: boolean) => void
+}
+
+export default (props: TProps) => {
   //
+  const dispatch = useDispatch()
+
   const {
-    dispatch,
     inputData,
     remoteData: { user },
     modal,
@@ -38,8 +48,7 @@ export default (props: TAnswerQuestionFormProps) => {
   }
   const onDropdownDeleteClick = () => dispatch(toggleModal(ModalName.DeleteQuestionModal, true))
 
-  const onDropdownReportClick = () =>
-    props.dispatch(toggleModal(ModalName.ReportQuestionModal, true))
+  const onDropdownReportClick = () => dispatch(toggleModal(ModalName.ReportQuestionModal, true))
 
   const onDropdownWatchClick = () => {
     setMakingRequest(true)

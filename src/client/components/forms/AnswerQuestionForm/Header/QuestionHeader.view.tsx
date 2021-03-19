@@ -1,10 +1,26 @@
 import React from 'react'
 import { Button, Icon, Grid } from 'semantic-ui-react'
 
-import { TAnswerQuestionFormProps } from 'utils/index'
+import { IQuestion } from 'shared/utils'
+import { TRemoteData, TModal } from 'utils/index'
 import QuestionOptionsDropdown from './../OptionsDropdown/QuestionOptionsDropdown'
 
-const View = (props: TAnswerQuestionFormProps) => (
+type TProps = {
+  no?: number
+  didVote: boolean
+  showStats: boolean
+  showQuickNavigation: boolean
+  makingRequest: boolean
+  setMakingRequest: (isMaking: boolean) => void
+  inputData: IQuestion
+  remoteData?: TRemoteData
+  modal?: TModal
+  onNavPrevClick: () => void
+  onNavNextClick: () => void
+  onToggleStatsClick: () => void
+}
+
+const View = (props: TProps) => (
   <div style={{ display: 'flex' }}>
     <div>
       <QuestionOptionsDropdown {...props} />

@@ -1,10 +1,25 @@
 import React from 'react'
+import { IQuestion } from 'shared/utils'
 
-import { PageKey, TAnswerQuestionFormProps } from 'utils/index'
-
+import { PageKey, TModal, TRemoteData } from 'utils/index'
 import View from './QuestionHeader.view'
 
-const QuestionHeader = (props: TAnswerQuestionFormProps) => {
+type TProps = {
+  no?: number
+  didVote: boolean
+  showStats: boolean
+  makingRequest: boolean
+  setMakingRequest: (isMaking: boolean) => void
+  remoteData?: TRemoteData
+  inputData: IQuestion
+  modal?: TModal
+  currentPageKey?: PageKey
+  onNavPrevClick: () => void
+  onNavNextClick: () => void
+  onToggleStatsClick: () => void
+}
+
+const QuestionHeader = (props: TProps) => {
   //
   const {
     remoteData: { questions },

@@ -67,7 +67,6 @@ const QuestionModal = (props: TProps) => {
 
   return (
     <View
-      dispatch={dispatch}
       no={currentData.no}
       inputData={currentData.question}
       closeModal={onClose}
