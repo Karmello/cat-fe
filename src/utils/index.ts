@@ -9,6 +9,7 @@ export { default as FormName } from './enums/FormName'
 export { default as Lang } from './enums/Lang'
 export { default as ModalName } from './enums/ModalName'
 export { default as PageKey } from './enums/PageKey'
+export { default as Status } from './enums/Status'
 
 export { default as TPage } from './types/app/TPage'
 export { default as TQuestionStatsData } from './types/app/TQuestionStatsData'
