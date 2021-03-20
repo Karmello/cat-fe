@@ -6,15 +6,17 @@ export default {
   },
   appBar: {
     menu: {
-      item1: APP_NAME,
-      item2: 'Browse',
-      item3: 'Create',
-      item4: {
-        label: 'My account',
+      appName: APP_NAME,
+      browse: 'Browse',
+      create: 'Create',
+      options: {
+        label: 'Options',
         items: {
-          item1: 'Profile',
-          item2: 'Settings',
-          item3: 'Logout',
+          profile: 'Profile',
+          settings: 'Settings',
+          donation: 'Donation',
+          logout: 'Logout',
+          login: 'Login',
         },
       },
     },
@@ -22,9 +24,6 @@ export default {
   appFooter: {
     section1: {
       header: 'Contact',
-    },
-    section2: {
-      header: 'Donation',
     },
   },
 }

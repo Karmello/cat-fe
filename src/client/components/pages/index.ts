@@ -3,6 +3,7 @@ import AuthPage from './AuthPage/AuthPage'
 import HomePage from './HomePage/HomePage'
 import ProfilePage from './ProfilePage/ProfilePage'
 import SettingsPage from './SettingsPage/SettingsPage'
+import DonationPage from './DonationPage/DonationPage'
 import CreateQuestionPage from './CreateQuestionPage/CreateQuestionPage'
 import BrowseQuestionsPage from './BrowseQuestionsPage/BrowseQuestionsPage'
 import QuestionPage from './QuestionPage/QuestionPage'
@@ -35,6 +36,12 @@ const config = {
     key: PageKey.SettingsPage,
     path: '/settings',
     component: SettingsPage,
+  },
+  [PageKey.DonationPage]: {
+    key: PageKey.DonationPage,
+    path: '/donation',
+    component: DonationPage,
+    allowWithoutAuth: true,
   },
   [PageKey.CreateQuestionPage]: {
     key: PageKey.CreateQuestionPage,

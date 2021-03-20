@@ -35,6 +35,10 @@ const config = {
     iconName: 'settings',
     header: dict.settingsPage.header,
   },
+  [PageKey.DonationPage]: {
+    iconName: 'money bill alternate outline',
+    header: dict.donationPage.header,
+  },
   [FormName.SaveUserForm]: {
     iconName: 'user plus',
     header: dict.authPage.register.header,

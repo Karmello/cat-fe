@@ -14,6 +14,7 @@ const profilePage = require(`./${lang}/profilePage`).default
 const questionPage = require(`./${lang}/questionPage`).default
 const rootPage = require(`./${lang}/rootPage`).default
 const settingsPage = require(`./${lang}/settingsPage`).default
+const donationPage = require(`./${lang}/donationPage`).default
 
 export default {
   app,
@@ -28,4 +29,5 @@ export default {
   questionPage,
   rootPage,
   settingsPage,
+  donationPage,
 }
