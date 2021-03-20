@@ -5,12 +5,9 @@ export default {
       amount: {
         label: 'Amount (USD)',
       },
-      message: {
-        label: 'Message',
-      },
     },
-    buttons: {
-      clear: 'Clear',
-    },
+  },
+  buttons: {
+    close: 'Close',
   },
 }

@@ -1,9 +1,9 @@
-import { humanizeDateTime } from 'client/helpers'
+import { passedSince } from 'client/helpers'
 
 export default {
   header: 'Profile',
   badge: {
-    userSinceInfo: (timestamp: number) => `Joined ${humanizeDateTime(timestamp)}`,
+    userSinceInfo: (timestamp: number) => `Joined ${passedSince(timestamp)}`,
     activatedIconTitle: 'Activated',
   },
   buttons: {

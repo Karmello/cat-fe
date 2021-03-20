@@ -3,13 +3,14 @@ import { connect, useDispatch } from 'react-redux'
 import { Grid, Button } from 'semantic-ui-react'
 
 import { TStore, APP_ICONS, PageKey } from 'utils/index'
+import dict from 'dictionary/index'
+
 import {
   SaveUserForm,
   UpdatePasswordForm,
   UploadAvatarForm,
   MySection,
 } from 'client/components/index'
-import dict from 'dictionary/index'
 
 import styles from 'client/styles.module.css'
 

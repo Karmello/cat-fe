@@ -7,7 +7,8 @@ export { default as copyToClipboard } from './data/copyToClipboard'
 export { default as formatNumber } from './data/formatNumber'
 
 export { default as dateToAge } from './date/dateToAge'
-export { default as humanizeDateTime } from './date/humanizeDateTime'
+export { default as formatDateTime } from './date/formatDateTime'
+export { default as passedSince } from './date/passedSince'
 export { default as timestampToDate } from './date/timestampToDate'
 export { default as timestampToDateTime } from './date/timestampToDateTime'
 

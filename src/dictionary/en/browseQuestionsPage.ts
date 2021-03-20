@@ -1,5 +1,5 @@
 import { Filter } from 'shared/utils/index'
-import { humanizeDateTime } from 'client/helpers/index'
+import { passedSince } from 'client/helpers/index'
 
 export default {
   header: 'Browse questions',
@@ -41,7 +41,7 @@ export default {
       pageNo: (pageNo: number) => `Page #${pageNo}`,
     },
     item: {
-      creationDateInfo: (timestamp: number) => `Created ${humanizeDateTime(timestamp)}`,
+      creationDateInfo: (timestamp: number) => `Created ${passedSince(timestamp)}`,
       answeredTimesInfo: (votes: number) => `Answered ${votes} time${votes !== 1 ? 's' : ''}`,
     },
   },
