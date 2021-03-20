@@ -1,13 +1,15 @@
 import React, { useState } from 'react'
+import { connect } from 'react-redux'
 import { hot } from 'react-hot-loader'
 import { PayPalButton } from 'react-paypal-button-v2'
 import { Form, Divider, Icon, Table, Header, Button } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
+import { Env } from 'shared/utils/index'
+import { PageKey, REQUEST_DELAY, TStore } from 'utils/index'
 import { MySection } from 'client/components/index'
 import { handleError, formatDateTime } from 'client/helpers/index'
 import { checkPresence } from 'client/validation/index'
-import { PageKey, REQUEST_DELAY } from 'utils/index'
 import dict from 'dictionary/index'
 
 type TransactionData = {
@@ -21,10 +23,10 @@ type TransactionData = {
   }
 }
 
-const maxWidth = '350px'
+const maxWidth = '325px'
 const DEFAULT_AMOUNT = 1
 
-const DonationPage = () => {
+const DonationPage = ({ environment }) => {
   //
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const [transactionData, setTransactionData] = useState<TransactionData>(null)
@@ -37,6 +39,8 @@ const DonationPage = () => {
   }
 
   const onCloseBtnClick = () => setTransactionData(null)
+
+  const { APP_ENV, PAYPAL_CLIENT_ID } = environment
 
   return (
     <MySection name={PageKey.DonationPage}>
@@ -99,6 +103,8 @@ const DonationPage = () => {
                     onCancel={onCancel}
                     onApprove={onApprove}
                     onError={onError}
+                    style={{ height: 42 }}
+                    options={APP_ENV !== Env.Local ? { clientId: PAYPAL_CLIENT_ID } : undefined}
                   />
                 </div>
               </div>
@@ -151,4 +157,8 @@ const DonationPage = () => {
   )
 }
 
-export default hot(module)(DonationPage)
+export default hot(module)(
+  connect((store: TStore) => ({
+    environment: store.environment,
+  }))(DonationPage)
+)

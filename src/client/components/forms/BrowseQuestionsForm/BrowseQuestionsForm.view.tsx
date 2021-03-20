@@ -113,7 +113,7 @@ export default ({ onSubmit, remoteData, setActivePage, browseQuestionsForm, chil
                             autoComplete="new-password"
                           />
                         </div>
-                        <div style={{ marginLeft: '5px' }}>
+                        <div style={{ marginLeft: '10px' }}>
                           <Button
                             type="button"
                             basic

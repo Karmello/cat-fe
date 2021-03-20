@@ -8,4 +8,5 @@ export default () => ({
   AWS_BUCKET_URL: process.env.AWS_BUCKET_URL,
   AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
   AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
+  PAYPAL_CLIENT_ID: process.env.PAYPAL_CLIENT_ID,
 })
