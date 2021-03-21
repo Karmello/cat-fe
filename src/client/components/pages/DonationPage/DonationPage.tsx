@@ -54,7 +54,7 @@ const DonationPage = ({ environment }) => {
     <MySection name={PageKey.DonationPage}>
       <Grid columns={2} stackable divided>
         <Grid.Column width={6}>
-          <Image src={paypalImage} size="medium" style={{ margin: '0 auto', maxWidth: '225px' }} />
+          <Image src={paypalImage} size="medium" style={{ margin: '0 auto', maxWidth: '200px' }} />
         </Grid.Column>
         <Grid.Column width={10}>
           <div style={{ width: '250px', margin: '0 auto' }}>
