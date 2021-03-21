@@ -41,7 +41,7 @@ export default ({ navigateTo, handleLogout, user, disabled }) => {
             <Dropdown.Item onClick={getOnClickHandler(PageKey.DonationPage)}>
               {dict.app.appBar.menu.options.items.donation}
             </Dropdown.Item>
-            <Divider />
+            <Dropdown.Divider />
             {user && user.username ? (
               <Dropdown.Item onClick={getOnClickHandler()}>
                 {dict.app.appBar.menu.options.items.logout}
