@@ -24,7 +24,7 @@ type TransactionData = {
 }
 
 const MIN_AMOUNT = 1
-const MAX_AMOUNT = 10000
+const MAX_AMOUNT = 99999
 
 const DonationPage = ({ environment }) => {
   //
@@ -44,7 +44,7 @@ const DonationPage = ({ environment }) => {
 
   return (
     <MySection name={PageKey.DonationPage}>
-      <div style={{ maxWidth: '325px', margin: '0 auto' }}>
+      <div style={{ maxWidth: '250px', margin: '0 auto' }}>
         {!transactionData && (
           <Formik
             initialValues={{ amount: MIN_AMOUNT }}
@@ -98,7 +98,6 @@ const DonationPage = ({ environment }) => {
                         )
                       }}
                       error={handleError(errors, 'amount')}
-                      style={{ width: '130px' }}
                     />
                   </Form>
                   <Divider section />
