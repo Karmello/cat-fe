@@ -26,6 +26,7 @@ type TransactionData = {
 
 const MIN_AMOUNT = 1
 const MAX_AMOUNT = 99999
+const DEFAULT_AMOUNT = 10
 
 const DonationPage = ({ environment }) => {
   //
@@ -61,7 +62,7 @@ const DonationPage = ({ environment }) => {
             {!transactionData && (
               <div id="donationForm">
                 <Formik
-                  initialValues={{ amount: MIN_AMOUNT }}
+                  initialValues={{ amount: DEFAULT_AMOUNT }}
                   initialErrors={{ amount: '' }}
                   onSubmit={() => null}
                   validateOnChange={false}
@@ -117,7 +118,7 @@ const DonationPage = ({ environment }) => {
                         <Divider section />
                         <div style={{ pointerEvents: isLoading || !isValid ? 'none' : 'initial' }}>
                           <PayPalButton
-                            amount={values.amount || MIN_AMOUNT}
+                            amount={values.amount}
                             onButtonReady={onButtonReady}
                             onClick={onClick}
                             onCancel={onCancel}
