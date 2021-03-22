@@ -44,11 +44,13 @@ const AnswerQuestionForm = (props: TProps) => {
         //
         const onNavPrevClick = () => {
           resetForm()
+          setShowStats(false)
           props.onNavigate(Direction.Prev)
         }
 
         const onNavNextClick = () => {
           resetForm()
+          setShowStats(false)
           props.onNavigate(Direction.Next)
         }
 

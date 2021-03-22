@@ -59,6 +59,7 @@ const QuestionList = ({
                   remoteData={remoteData}
                   currentQuestionId={currentQuestionId}
                   item={item}
+                  onItemClick={onItemClick}
                   onAvatarClick={onAvatarClick}
                 />
               </div>

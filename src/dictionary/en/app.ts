@@ -5,19 +5,17 @@ export default {
     content: 'Authenticating ...',
   },
   appBar: {
+    appName: APP_NAME,
+    browse: 'Browse',
+    create: 'Create',
     menu: {
-      appName: APP_NAME,
-      browse: 'Browse',
-      create: 'Create',
-      options: {
-        label: 'Options',
-        items: {
-          profile: 'Profile',
-          settings: 'Settings',
-          donation: 'Donation',
-          logout: 'Logout',
-          login: 'Login',
-        },
+      label: 'Menu',
+      items: {
+        profile: 'Profile',
+        settings: 'Settings',
+        donation: 'Donation',
+        logout: 'Logout',
+        login: 'Login',
       },
     },
   },

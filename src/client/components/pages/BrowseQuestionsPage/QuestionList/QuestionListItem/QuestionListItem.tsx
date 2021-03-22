@@ -11,12 +11,13 @@ type TProps = {
   remoteData: TRemoteData
   currentQuestionId: string
   item: IQuestion
+  onItemClick: () => void
   onAvatarClick: () => void
 }
 
 export default (props: TProps) => {
   //
-  const { index, remoteData, currentQuestionId, item, onAvatarClick } = props
+  const { index, remoteData, currentQuestionId, item, onItemClick, onAvatarClick } = props
 
   const [visible, setVisibility] = useState<boolean>(
     (remoteData.questions.data[index] as any).visible || false
@@ -59,7 +60,7 @@ export default (props: TProps) => {
               customUserId={item.userId}
               size="M"
               onClick={
-                Boolean(remoteData.user && remoteData.user.active) ? onAvatarClick : undefined
+                Boolean(remoteData.user && remoteData.user.active) ? onAvatarClick : onItemClick
               }
             />
           </div>
