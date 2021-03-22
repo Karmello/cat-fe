@@ -5,8 +5,16 @@ import { PayPalButton } from 'react-paypal-button-v2'
 import { Form, Divider, Icon, Table, Header, Button, Image, Grid, Message } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
+import {
+  PageKey,
+  REQUEST_DELAY,
+  TStore,
+  DONATION_DEFAULT_AMOUNT,
+  DONATION_MIN_AMOUNT,
+  DONATION_MAX_AMOUNT,
+} from 'utils/index'
+
 import { Env } from 'shared/utils/index'
-import { PageKey, REQUEST_DELAY, TStore } from 'utils/index'
 import { MySection } from 'client/components/index'
 import { handleError, formatDateTime } from 'client/helpers/index'
 import { checkPresence, checkNumber } from 'client/validation/index'
@@ -23,10 +31,6 @@ type TransactionData = {
     currency_code: string
   }
 }
-
-const MIN_AMOUNT = 1
-const MAX_AMOUNT = 99999
-const DEFAULT_AMOUNT = 10
 
 const DonationPage = ({ environment }) => {
   //
@@ -74,7 +78,7 @@ const DonationPage = ({ environment }) => {
           {!transactionData && (
             <div id="donationForm" style={{ maxWidth: '250px', margin: '0 auto' }}>
               <Formik
-                initialValues={{ amount: DEFAULT_AMOUNT }}
+                initialValues={{ amount: DONATION_DEFAULT_AMOUNT }}
                 initialErrors={{ amount: '' }}
                 onSubmit={() => null}
                 validateOnChange={false}
@@ -111,16 +115,16 @@ const DonationPage = ({ environment }) => {
                           label={dict.donationPage.form.fields.amount.label}
                           type="number"
                           control={Form.Input}
-                          min={MIN_AMOUNT}
-                          max={MAX_AMOUNT}
-                          placeholder={`${MIN_AMOUNT} - ${MAX_AMOUNT}`}
+                          min={DONATION_MIN_AMOUNT}
+                          max={DONATION_MAX_AMOUNT}
+                          placeholder={`${DONATION_MIN_AMOUNT} - ${DONATION_MAX_AMOUNT}`}
                           value={values.amount}
                           onChange={(e, data) => {
                             setFieldValue('amount', data.value)
                             setFieldError(
                               'amount',
                               checkPresence(data.value) ||
-                                checkNumber(MIN_AMOUNT, MAX_AMOUNT)(data.value) ||
+                                checkNumber(DONATION_MIN_AMOUNT, DONATION_MAX_AMOUNT)(data.value) ||
                                 undefined
                             )
                           }}

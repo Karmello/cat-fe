@@ -20,5 +20,5 @@ export default {
     status: 'status',
   },
   info:
-    'This application is free of any charges and has no stupid, ugly ads. Any financial support from your side is very welcome.',
+    'This application is 100% free of charges and ads, thus any voluntary financial support from your side would be very welcome.',
 }
