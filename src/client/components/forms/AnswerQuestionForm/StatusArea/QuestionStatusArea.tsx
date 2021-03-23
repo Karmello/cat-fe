@@ -1,15 +1,23 @@
 import React from 'react'
+import { connect } from 'react-redux'
 import { Icon } from 'semantic-ui-react'
 
-import { APP_ICONS } from 'utils/index'
+import { IUser, IQuestion } from 'shared/utils/index'
+import { APP_ICONS, TStore } from 'utils/index'
 import { didVote } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
-const QuestionStatusArea = ({ remoteData, currentQuestionId, inputData }) => {
+type TProps = {
+  user: IUser
+  inputData: IQuestion
+  currentQuestionId: string
+}
+
+const QuestionStatusArea = ({ user, currentQuestionId, inputData }: TProps) => {
   //
   const Content = ({ marginRight }) => (
     <span>
-      {remoteData.user && remoteData.user._id === inputData.userId && (
+      {user && user._id === inputData.userId && (
         <span style={{ marginRight }} title={dict.browseQuestionsPage.fields.filter.created}>
           <Icon
             {...APP_ICONS.created}
@@ -60,4 +68,6 @@ const QuestionStatusArea = ({ remoteData, currentQuestionId, inputData }) => {
   }
 }
 
-export default QuestionStatusArea
+export default connect((store: TStore) => ({
+  user: store.remoteData.user,
+}))(QuestionStatusArea)

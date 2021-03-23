@@ -1,8 +1,6 @@
 type TModal = {
-  [key: string]: {
-    open: boolean
-    questionId?: string
-  }
+  open: boolean
+  questionId?: string
 }
 
 export default TModal

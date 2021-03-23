@@ -1,8 +1,8 @@
 import React from 'react'
-import { useDispatch } from 'react-redux'
+import { connect, useDispatch } from 'react-redux'
 
-import { IQuestion, ReportReason } from 'shared/utils/index'
-import { PageKey, ModalName, AppSnackBarType, TRemoteData, TModal } from 'utils/index'
+import { IUser, IQuestion, ReportReason } from 'shared/utils/index'
+import { PageKey, ModalName, AppSnackBarType, TRemoteData, TStore } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
 import { copyToClipboard, getPageByKey } from 'client/helpers/index'
 import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
@@ -14,31 +14,30 @@ import {
   reportQuestionRequest,
 } from 'client/http/index'
 
-import View from './QuestionOptionsDropdown.view'
+import QuestionOptionsDropdownView from './QuestionOptionsDropdownView'
 
 type TProps = {
+  user: IUser
   inputData: IQuestion
-  remoteData?: TRemoteData
-  modal?: TModal
   makingRequest: boolean
   setMakingRequest: (isMaking: boolean) => void
 }
 
-export default (props: TProps) => {
+const QuestionOptionsDropdown = (props: TProps) => {
   //
   const dispatch = useDispatch()
 
-  const {
-    inputData,
-    remoteData: { user },
-    modal,
-    makingRequest,
-    setMakingRequest,
-  } = props
+  const { user, inputData, makingRequest, setMakingRequest } = props
 
-  const deletable = user && user._id === inputData.userId
-  const watchable = user && user._id !== inputData.userId
-  const reportable = user && user._id !== inputData.userId && !inputData.reported
+  let deletable = false
+  let watchable = false
+  let reportable = false
+
+  if (user) {
+    deletable = user._id === inputData.userId
+    watchable = user._id !== inputData.userId
+    reportable = user._id !== inputData.userId && !inputData.reported
+  }
 
   const onDropdownShareClick = (id: string) => {
     copyToClipboard(window.location.origin + getPageByKey(PageKey.QuestionPage).path + '?_id=' + id)
@@ -103,7 +102,7 @@ export default (props: TProps) => {
 
   return (
     <>
-      <View
+      <QuestionOptionsDropdownView
         deletable={deletable}
         watchable={watchable}
         reportable={reportable}
@@ -114,14 +113,12 @@ export default (props: TProps) => {
         {...props}
       />
       <DeleteQuestionModal
-        show={modal[ModalName.DeleteQuestionModal].open}
         makingRequest={makingRequest}
         onModalClose={onModalClose}
         onModalCancelClick={onModalCancelClick}
         onConfirmClick={() => onDelete(inputData._id)}
       />
       <ReportQuestionModal
-        show={modal[ModalName.ReportQuestionModal].open}
         makingRequest={makingRequest}
         onModalClose={onModalClose}
         onModalCancelClick={onModalCancelClick}
@@ -130,3 +127,7 @@ export default (props: TProps) => {
     </>
   )
 }
+
+export default connect((store: TStore) => ({
+  user: store.remoteData.user,
+}))(QuestionOptionsDropdown)

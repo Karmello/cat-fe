@@ -1,10 +1,11 @@
 import React from 'react'
-import { Menu, Dropdown, Divider } from 'semantic-ui-react'
+import { Menu, Dropdown } from 'semantic-ui-react'
 
 import dict from 'dictionary/index'
 import { PageKey } from 'utils/index'
 
 export default ({ navigateTo, handleLogout, user, disabled }) => {
+  //
   const getOnClickHandler = (pageKey?: PageKey) =>
     pageKey ? () => navigateTo(pageKey) : () => handleLogout()
 
@@ -43,7 +44,7 @@ export default ({ navigateTo, handleLogout, user, disabled }) => {
             </Dropdown.Item>
             <Dropdown.Divider />
             {user && user.username ? (
-              <Dropdown.Item onClick={getOnClickHandler(PageKey.AuthPage)}>
+              <Dropdown.Item onClick={getOnClickHandler()}>
                 {dict.app.appBar.menu.items.logout}
               </Dropdown.Item>
             ) : (

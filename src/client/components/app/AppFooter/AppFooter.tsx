@@ -1,5 +1,5 @@
 import React from 'react'
-import { Segment, Container, Grid, Header } from 'semantic-ui-react'
+import { Segment, Grid, Header } from 'semantic-ui-react'
 
 import { APP_EMAIL } from 'utils/index'
 import dict from 'dictionary/index'

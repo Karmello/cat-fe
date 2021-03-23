@@ -11,7 +11,9 @@ type TStore = {
     authToken?: string
   }
   app?: TApp
-  modal?: TModal
+  modal?: {
+    [key: string]: TModal
+  }
   form?: TForm
   remoteData?: TRemoteData
 }

@@ -1,17 +1,19 @@
 import React, { ReactChild, useState } from 'react'
+import { connect } from 'react-redux'
 import { Segment, Divider, Header, Icon, Label } from 'semantic-ui-react'
 
-import { TBrowseQuestionsFormValues, TRemoteData, PageKey, FormName } from 'utils/index'
+import { IUser } from 'shared/utils/index'
+import { TStore, PageKey, FormName } from 'utils/index'
 import dict from 'dictionary/index'
 
 type TProps = {
   name: PageKey | FormName
-  children: ReactChild | ReactChild[]
   expandable?: boolean
   noTopSpacing?: boolean
-  browseQuestionsForm?: TBrowseQuestionsFormValues
-  remoteData?: TRemoteData
   onRemoveUsername?: () => void
+  children: ReactChild | ReactChild[]
+  profileData: { user: IUser }
+  userFilter: {}
 }
 
 const config = {
@@ -51,15 +53,14 @@ const config = {
 
 const height = '50px'
 
-export default (props: TProps) => {
+const MyPageSection = (props: TProps) => {
   //
   const [isExpanded, setIsExpanded] = useState<boolean>(true)
 
-  const { name, expandable, browseQuestionsForm, remoteData, onRemoveUsername } = props
+  const { name, expandable, onRemoveUsername, profileData, userFilter } = props
   const { iconName, header } = config[name]
 
-  const showUserFilter =
-    browseQuestionsForm && browseQuestionsForm.userFilter && name === PageKey.BrowseQuestionsPage
+  const showUserFilter = userFilter && name === PageKey.BrowseQuestionsPage
 
   const toggleExpansion = () => setIsExpanded(!isExpanded)
 
@@ -107,7 +108,7 @@ export default (props: TProps) => {
             {showUserFilter && (
               <div>
                 <Label size="large">
-                  {remoteData.profileData && remoteData.profileData.user.username}
+                  {profileData && profileData.user.username}
                   <Icon name="delete" onClick={onRemoveUsername} />
                 </Label>
               </div>
@@ -131,3 +132,8 @@ export default (props: TProps) => {
     </>
   )
 }
+
+export default connect((store: TStore) => ({
+  profileData: store.remoteData.profileData,
+  userFilter: store.form[FormName.BrowseQuestionsForm].userFilter,
+}))(MyPageSection)

@@ -13,7 +13,7 @@ import {
   storeFormState,
 } from 'client/store/actions/index'
 
-import View from './AppBar.view'
+import AppBarView from './AppBarView'
 
 const AppBar = ({ currentPageKey, error, user, browseQuestionsForm }) => {
   //
@@ -35,13 +35,13 @@ const AppBar = ({ currentPageKey, error, user, browseQuestionsForm }) => {
         userFilter: null,
       })
     )
-    navigateTo(PageKey.HomePage)
+    navigateTo(PageKey.AuthPage)
   }
 
   if (currentPageKey === PageKey.RootPage) return null
 
   return (
-    <View
+    <AppBarView
       navigateTo={_navigateTo}
       handleLogout={handleLogout}
       user={user}

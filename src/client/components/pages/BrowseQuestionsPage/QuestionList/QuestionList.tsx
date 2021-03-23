@@ -1,30 +1,24 @@
 import React from 'react'
-import { Dispatch } from 'redux'
+import { connect, useDispatch } from 'react-redux'
 import { Placeholder, Divider, Button } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS, TRemoteData, PageKey, ModalName } from 'utils/index'
+import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS, PageKey, ModalName, TStore } from 'utils/index'
 import { toggleModal } from 'client/store/actions/index'
 import { navigateTo } from 'client/helpers/index'
 
 import QuestionListItem from './QuestionListItem/QuestionListItem'
 
 type TProps = {
-  dispatch: Dispatch
-  remoteData: TRemoteData
-  currentQuestionId: string
+  questions: { count: number; data: IQuestion[] }
   paginationDisabled: boolean
   onScrollUpBtnClick: () => void
 }
 
-const QuestionList = ({
-  dispatch,
-  remoteData,
-  currentQuestionId,
-  paginationDisabled,
-  onScrollUpBtnClick,
-}: TProps) => {
+const QuestionList = ({ questions, paginationDisabled, onScrollUpBtnClick }: TProps) => {
   //
+  const dispatch = useDispatch()
+
   return (
     <>
       {paginationDisabled ? (
@@ -37,7 +31,7 @@ const QuestionList = ({
         <Divider hidden />
       )}
       <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'center' }}>
-        {remoteData.questions.data.map((item: IQuestion, i) => {
+        {questions.data.map((item: IQuestion, i) => {
           //
           const onItemClick = () => dispatch(toggleModal(ModalName.QuestionModal, true, item._id))
           const onAvatarClick = () => navigateTo(PageKey.ProfilePage, { _id: item.userId })
@@ -56,8 +50,6 @@ const QuestionList = ({
               <div style={{ cursor: 'pointer', height: '100%' }} onClick={onItemClick}>
                 <QuestionListItem
                   index={i}
-                  remoteData={remoteData}
-                  currentQuestionId={currentQuestionId}
                   item={item}
                   onItemClick={onItemClick}
                   onAvatarClick={onAvatarClick}
@@ -67,7 +59,7 @@ const QuestionList = ({
           )
         })}
       </div>
-      {remoteData.questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
+      {questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
         <>
           <Divider hidden />
           <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
@@ -77,4 +69,6 @@ const QuestionList = ({
   )
 }
 
-export default QuestionList
+export default connect((store: TStore) => ({
+  questions: store.remoteData.questions,
+}))(QuestionList)

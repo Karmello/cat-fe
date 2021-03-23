@@ -9,7 +9,7 @@ import {
   SaveUserForm,
   UpdatePasswordForm,
   UploadAvatarForm,
-  MySection,
+  MyPageSection,
 } from 'client/components/index'
 
 import styles from 'client/styles.module.css'
@@ -22,7 +22,7 @@ const SettingsPage = ({ remoteData }) => {
   if (!remoteData.user) return null
 
   return (
-    <MySection name={PageKey.SettingsPage}>
+    <MyPageSection name={PageKey.SettingsPage}>
       <Grid columns={2} stackable centered divided>
         <Grid.Column width={5}>
           <Grid centered>
@@ -92,7 +92,7 @@ const SettingsPage = ({ remoteData }) => {
           )}
         </Grid.Column>
       </Grid>
-    </MySection>
+    </MyPageSection>
   )
 }
 

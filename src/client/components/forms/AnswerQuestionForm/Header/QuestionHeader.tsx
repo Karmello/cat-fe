@@ -1,19 +1,20 @@
 import React from 'react'
-import { IQuestion } from 'shared/utils'
+import { connect } from 'react-redux'
+import { Button, Icon, Grid } from 'semantic-ui-react'
 
-import { PageKey, TModal, TRemoteData } from 'utils/index'
-import View from './QuestionHeader.view'
+import { IQuestion } from 'shared/utils'
+import { TStore, PageKey } from 'utils/index'
+import QuestionOptionsDropdown from './../OptionsDropdown/QuestionOptionsDropdown'
 
 type TProps = {
+  currentPageKey: PageKey
+  questions: { count: number }
   no?: number
   didVote: boolean
   showStats: boolean
   makingRequest: boolean
   setMakingRequest: (isMaking: boolean) => void
-  remoteData?: TRemoteData
   inputData: IQuestion
-  modal?: TModal
-  currentPageKey?: PageKey
   onNavPrevClick: () => void
   onNavNextClick: () => void
   onToggleStatsClick: () => void
@@ -21,14 +22,39 @@ type TProps = {
 
 const QuestionHeader = (props: TProps) => {
   //
-  const {
-    remoteData: { questions },
-    currentPageKey,
-  } = props
+  const showQuickNavigation =
+    props.questions.count > 1 && props.currentPageKey === PageKey.BrowseQuestionsPage
 
-  const showQuickNavigation = questions.count > 1 && currentPageKey === PageKey.BrowseQuestionsPage
-
-  return <View showQuickNavigation={showQuickNavigation} {...props} />
+  return (
+    <div style={{ display: 'flex' }}>
+      <div>
+        <QuestionOptionsDropdown {...props} />
+      </div>
+      <div>
+        {props.didVote && (
+          <div style={{ paddingLeft: '2px' }}>
+            <Button icon onClick={props.onToggleStatsClick}>
+              {props.showStats ? <Icon name="unordered list" /> : <Icon name="chart bar" />}
+            </Button>
+          </div>
+        )}
+      </div>
+      <div style={{ flex: 1 }}>
+        {showQuickNavigation && (
+          <Grid.Column verticalAlign="middle">
+            <Button.Group floated="right">
+              <Button icon="left chevron" onClick={props.onNavPrevClick} />
+              <Button.Or text={props.no} />
+              <Button icon="right chevron" onClick={props.onNavNextClick} />
+            </Button.Group>
+          </Grid.Column>
+        )}
+      </div>
+    </div>
+  )
 }
 
-export default QuestionHeader
+export default connect((store: TStore) => ({
+  currentPageKey: store.app.currentPageKey,
+  questions: store.remoteData.questions,
+}))(QuestionHeader)

@@ -1,22 +1,18 @@
 import React from 'react'
-import { Dispatch } from 'redux'
+import { connect } from 'react-redux'
 import { Segment, Placeholder } from 'semantic-ui-react'
 import get from 'lodash/get'
 
-import { PageKey, TBrowseQuestionsFormValues, TRemoteData, TModal } from 'utils/index'
+import { TRemoteData, TStore } from 'utils/index'
 import { AnswerQuestionForm } from 'client/components/index'
 
 type TProps = {
-  dispatch: Dispatch
   remoteData: TRemoteData
-  modal: TModal
-  currentPageKey: PageKey
-  browseQuestionsForm: TBrowseQuestionsFormValues
 }
 
-export default (props: TProps) => {
+const QuestionPageView = ({ remoteData }: TProps) => {
   //
-  const question = get(props.remoteData, 'questions.data[0]', null)
+  const question = get(remoteData, 'questions.data[0]', null)
 
   if (!question) {
     return (
@@ -32,3 +28,7 @@ export default (props: TProps) => {
     )
   }
 }
+
+export default connect((store: TStore) => ({
+  remoteData: store.remoteData,
+}))(QuestionPageView)

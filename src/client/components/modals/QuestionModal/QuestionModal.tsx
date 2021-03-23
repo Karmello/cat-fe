@@ -1,31 +1,22 @@
 import React, { useEffect, useState } from 'react'
-import { useDispatch } from 'react-redux'
-
-import {
-  Direction,
-  PageKey,
-  ModalName,
-  TRemoteData,
-  TModal,
-  TBrowseQuestionsFormValues,
-} from 'utils/index'
+import { connect, useDispatch } from 'react-redux'
 
 import { IQuestion } from 'shared/utils/index'
+import { Direction, ModalName, TStore } from 'utils/index'
 import { storeNewQuestionData, toggleModal } from 'client/store/actions/index'
 
-import View from './QuestionModal.view'
+import QuestionModalView from './QuestionModalView'
 
 type TProps = {
-  currentPageKey: PageKey
-  remoteData: TRemoteData
-  modal: TModal
-  browseQuestionsForm: TBrowseQuestionsFormValues
+  questions: { data: IQuestion[] }
+  newQuestion: IQuestion
+  questionModal: { questionId: string; open: boolean }
 }
 
 const QuestionModal = (props: TProps) => {
   //
+  const { questions, newQuestion, questionModal } = props
   const dispatch = useDispatch()
-
   const [currentData, setCurrentData] = useState<{ question: IQuestion; no: number }>(null)
 
   const onClose = () => {
@@ -34,46 +25,45 @@ const QuestionModal = (props: TProps) => {
   }
 
   const onNavigate = (direction: Direction) => {
-    const { remoteData, modal } = props
-    const currentIndex = remoteData.questions.data.findIndex(
-      q => q._id === modal[ModalName.QuestionModal].questionId
-    )
+    const currentIndex = questions.data.findIndex(q => q._id === questionModal.questionId)
     const newIndex =
       direction === Direction.Prev
         ? currentIndex > 0
           ? currentIndex - 1
-          : remoteData.questions.data.length - 1
-        : currentIndex < remoteData.questions.data.length - 1
+          : questions.data.length - 1
+        : currentIndex < questions.data.length - 1
         ? currentIndex + 1
         : 0
-    dispatch(toggleModal(ModalName.QuestionModal, true, remoteData.questions.data[newIndex]._id))
+    dispatch(toggleModal(ModalName.QuestionModal, true, questions.data[newIndex]._id))
   }
 
   useEffect(() => {
-    const { remoteData, modal } = props
-    const { newQuestion, questions } = remoteData
-    if (newQuestion && newQuestion._id === modal[ModalName.QuestionModal].questionId) {
+    if (newQuestion && newQuestion._id === questionModal.questionId) {
       setCurrentData({ question: newQuestion, no: null })
     } else if (questions.data.length > 0) {
       questions.data.find((item, i) => {
-        const result = item._id === modal[ModalName.QuestionModal].questionId
+        const result = item._id === questionModal.questionId
         if (result) setCurrentData({ question: item, no: i + 1 })
         return result
       })
     }
-  }, [props])
+  }, [questionModal])
 
-  if (!currentData || !props.modal[ModalName.QuestionModal].questionId) return null
+  if (!currentData || !questionModal.questionId) return null
 
   return (
-    <View
+    <QuestionModalView
+      open={questionModal.open}
       no={currentData.no}
       inputData={currentData.question}
       closeModal={onClose}
       onNavigate={onNavigate}
-      {...props}
     />
   )
 }
 
-export default QuestionModal
+export default connect((store: TStore) => ({
+  questionModal: store.modal[ModalName.QuestionModal],
+  questions: store.remoteData.questions,
+  newQuestion: store.remoteData.newQuestion,
+}))(QuestionModal)

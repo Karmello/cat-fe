@@ -4,7 +4,7 @@ import { Formik } from 'formik'
 import { Header, Divider } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils'
-import { TAnswerQuestionFormValues, Direction, TRemoteData, PageKey, TModal } from 'utils/index'
+import { TAnswerQuestionFormValues, Direction, PageKey } from 'utils/index'
 import { UserAvatar, QuestionStatusArea } from 'client/components/index'
 import { didVote } from 'client/helpers/index'
 import { answerQuestionRequest } from 'client/http/index'
@@ -19,8 +19,6 @@ type TProps = {
   no?: number
   disableForm?: boolean
   inputData: IQuestion
-  remoteData?: TRemoteData
-  modal?: TModal
   currentPageKey?: PageKey
   onNavigate?: (direction: Direction) => void
 }
@@ -75,7 +73,6 @@ const AnswerQuestionForm = (props: TProps) => {
               <div style={{ flex: 1, fontStyle: 'italic', paddingRight: '15px' }}>
                 <Header>{props.inputData.text}</Header>
                 <QuestionStatusArea
-                  remoteData={props.remoteData}
                   currentQuestionId={props.inputData._id}
                   inputData={props.inputData}
                 />

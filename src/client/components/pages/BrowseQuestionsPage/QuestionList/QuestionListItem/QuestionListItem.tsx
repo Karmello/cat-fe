@@ -1,23 +1,24 @@
 import React, { useEffect, useState } from 'react'
+import { connect } from 'react-redux'
 import { Header, Segment, Transition } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { TRemoteData, QUESTION_LIST_ITEM_SHOW_DELAY } from 'utils/index'
+import { TRemoteData, TStore, QUESTION_LIST_ITEM_SHOW_DELAY, ModalName } from 'utils/index'
 import { UserAvatar, QuestionStatusArea, MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 
 type TProps = {
-  index: number
   remoteData: TRemoteData
-  currentQuestionId: string
+  questionId: string
+  index: number
   item: IQuestion
   onItemClick: () => void
   onAvatarClick: () => void
 }
 
-export default (props: TProps) => {
+const QuestionListItem = (props: TProps) => {
   //
-  const { index, remoteData, currentQuestionId, item, onItemClick, onAvatarClick } = props
+  const { index, remoteData, questionId, item, onItemClick, onAvatarClick } = props
 
   const [visible, setVisibility] = useState<boolean>(
     (remoteData.questions.data[index] as any).visible || false
@@ -48,11 +49,7 @@ export default (props: TProps) => {
                 {dict.browseQuestionsPage.list.item.answeredTimesInfo(item.answeredTimes)}
               </Header.Subheader>
               <MyDivider />
-              <QuestionStatusArea
-                remoteData={remoteData}
-                currentQuestionId={currentQuestionId}
-                inputData={item}
-              />
+              <QuestionStatusArea currentQuestionId={questionId} inputData={item} />
             </Header>
           </div>
           <div style={{ paddingLeft: '15px' }}>
@@ -69,3 +66,8 @@ export default (props: TProps) => {
     </Transition>
   )
 }
+
+export default connect((store: TStore) => ({
+  remoteData: store.remoteData,
+  questionId: store.modal[ModalName.QuestionModal].questionId,
+}))(QuestionListItem)

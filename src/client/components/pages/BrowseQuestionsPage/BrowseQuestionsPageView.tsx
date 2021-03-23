@@ -1,22 +1,19 @@
 import React from 'react'
 
 import { PageKey } from 'utils/index'
-import { BrowseQuestionsForm, MySection } from 'client/components/index'
+import { BrowseQuestionsForm, MyPageSection } from 'client/components/index'
 
 import QuestionList from './QuestionList/QuestionList'
 import QuestionListNav from './QuestionListNav/QuestionListNav'
 
-export default props => {
+const BrowseQuestionsPageView = props => {
   //
   const {
     children,
-    dispatch,
     activePage,
     setActivePage,
     paginationDisabled,
     setPaginationDisabled,
-    remoteData,
-    currentQuestionId,
     onScrollUpBtnClick,
     onRemoveUsername,
     browseQuestionsForm,
@@ -24,15 +21,12 @@ export default props => {
 
   return (
     <>
-      <MySection
+      <MyPageSection
         name={PageKey.BrowseQuestionsPage}
-        browseQuestionsForm={browseQuestionsForm}
-        remoteData={remoteData}
         onRemoveUsername={onRemoveUsername}
         expandable
       >
         <BrowseQuestionsForm
-          remoteData={remoteData}
           activePage={activePage}
           setActivePage={setActivePage}
           browseQuestionsForm={browseQuestionsForm}
@@ -42,15 +36,14 @@ export default props => {
             children(setValues)
           }}
         </BrowseQuestionsForm>
-      </MySection>
+      </MyPageSection>
       <QuestionListNav {...props} />
       <QuestionList
-        dispatch={dispatch}
-        remoteData={remoteData}
-        currentQuestionId={currentQuestionId}
         paginationDisabled={paginationDisabled}
         onScrollUpBtnClick={onScrollUpBtnClick}
       />
     </>
   )
 }
+
+export default BrowseQuestionsPageView

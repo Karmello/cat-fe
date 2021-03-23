@@ -3,7 +3,7 @@ import { Header, Segment, Icon, Grid, Placeholder, Button, Divider } from 'seman
 
 import { IUser } from 'shared/utils/index'
 import { COUNTRY_FLAG_SIZE, TProfileData, PageKey } from 'utils/index'
-import { UserAvatar, MySection } from 'client/components/index'
+import { UserAvatar, MyPageSection } from 'client/components/index'
 import dict from 'dictionary/index'
 
 type TProps = {
@@ -20,7 +20,7 @@ const View = (props: TProps) => {
   if (!authUser) return null
 
   return (
-    <MySection name={PageKey.ProfilePage}>
+    <MyPageSection name={PageKey.ProfilePage}>
       <Grid columns={2} stackable>
         <Grid.Column width={6}>
           <UserAvatar customUserId={profileData && profileData.user._id} size="L" />
@@ -89,7 +89,7 @@ const View = (props: TProps) => {
           </div>
         </Grid.Column>
       </Grid>
-    </MySection>
+    </MyPageSection>
   )
 }
 

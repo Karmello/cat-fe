@@ -1,27 +1,24 @@
 import React, { useState } from 'react'
-import { connect } from 'react-redux'
-import { Dispatch } from 'redux'
+import { connect, useDispatch } from 'react-redux'
 
 import { READ_QUESTIONS_MAX, Filter } from 'shared/utils/index'
-import { FormName, ModalName, TStore, TRemoteData, TBrowseQuestionsFormValues } from 'utils/index'
+import { FormName, TStore, TBrowseQuestionsFormValues } from 'utils/index'
 import { storeFormState } from 'client/store/actions/index'
 import { scrollToQuestionList } from 'client/helpers/index'
 
-import View from './BrowseQuestionsPage.view'
+import BrowseQuestionsPageView from './BrowseQuestionsPageView'
 
 let setFormValues
 
 type TProps = {
-  dispatch: Dispatch
-  remoteData: TRemoteData
-  currentQuestionId: string
+  questions: { count: number }
   browseQuestionsForm: TBrowseQuestionsFormValues
 }
 
 const BrowseQuestionsPage = (props: TProps) => {
   //
-  const { dispatch, remoteData, browseQuestionsForm } = props
-  const { questions } = remoteData
+  const dispatch = useDispatch()
+  const { questions, browseQuestionsForm } = props
 
   const [activePage, setActivePage] = useState<number>(1)
   const [paginationDisabled, setPaginationDisabled] = useState<boolean>(false)
@@ -45,7 +42,7 @@ const BrowseQuestionsPage = (props: TProps) => {
   }
 
   return (
-    <View
+    <BrowseQuestionsPageView
       totalPages={totalPages}
       activePage={activePage}
       setActivePage={setActivePage}
@@ -57,12 +54,11 @@ const BrowseQuestionsPage = (props: TProps) => {
       {...props}
     >
       {setValues => (setFormValues = setValues)}
-    </View>
+    </BrowseQuestionsPageView>
   )
 }
 
 export default connect((store: TStore) => ({
-  remoteData: store.remoteData,
-  currentQuestionId: store.modal[ModalName.QuestionModal].questionId,
+  questions: store.remoteData.questions,
   browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
 }))(BrowseQuestionsPage)

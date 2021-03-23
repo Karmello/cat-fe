@@ -1,10 +1,11 @@
 import React from 'react'
+import { connect } from 'react-redux'
+import { Button, Form, Loader, Icon, Grid, Divider, Header } from 'semantic-ui-react'
 import { Formik } from 'formik'
 import getValues from 'lodash/values'
-import { Button, Form, Loader, Icon, Grid, Divider, Header } from 'semantic-ui-react'
 
 import { Filter, SortBy } from 'shared/utils/index'
-import { APP_ICONS } from 'utils/index'
+import { APP_ICONS, TStore } from 'utils/index'
 import dict from 'dictionary/index'
 
 import styles from 'client/styles.module.css'
@@ -16,9 +17,15 @@ import {
   getOnKeywordsChangeHandler,
   getOnKeywordsModeChangeHandler,
   getOnSubmitClickHandler,
-} from './browseQuestionsForm.handlers'
+} from './handlers'
 
-export default ({ onSubmit, remoteData, setActivePage, browseQuestionsForm, children }) => {
+const BrowseQuestionsFormView = ({
+  children,
+  onSubmit,
+  setActivePage,
+  browseQuestionsForm,
+  user,
+}) => {
   //
   const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
 
@@ -33,25 +40,25 @@ export default ({ onSubmit, remoteData, setActivePage, browseQuestionsForm, chil
       filter: Filter.NotAnswered,
       label: dict.browseQuestionsPage.fields.filter.notAnswered,
       icon: APP_ICONS.notAnswered,
-      disabled: !remoteData.user || !remoteData.user.active || filterByOtherUser,
+      disabled: !user || !user.active || filterByOtherUser,
     },
     {
       filter: Filter.Answered,
       label: dict.browseQuestionsPage.fields.filter.answered,
       icon: APP_ICONS.answered,
-      disabled: !remoteData.user || !remoteData.user.active || filterByOtherUser,
+      disabled: !user || !user.active || filterByOtherUser,
     },
     {
       filter: Filter.Created,
       label: dict.browseQuestionsPage.fields.filter.created,
       icon: APP_ICONS.created,
-      disabled: !remoteData.user || !remoteData.user.active,
+      disabled: !user || !user.active,
     },
     {
       filter: Filter.Watched,
       label: dict.browseQuestionsPage.fields.filter.watched,
       icon: APP_ICONS.watched,
-      disabled: !remoteData.user || !remoteData.user.active || filterByOtherUser,
+      disabled: !user || !user.active || filterByOtherUser,
     },
   ]
 
@@ -203,3 +210,7 @@ export default ({ onSubmit, remoteData, setActivePage, browseQuestionsForm, chil
     </Formik>
   )
 }
+
+export default connect((store: TStore) => ({
+  user: store.remoteData.user,
+}))(BrowseQuestionsFormView)

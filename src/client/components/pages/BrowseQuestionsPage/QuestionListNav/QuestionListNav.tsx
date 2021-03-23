@@ -1,13 +1,15 @@
 import React from 'react'
+import { connect } from 'react-redux'
 import get from 'lodash/get'
 
 import { Icon, Divider, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 
+import { TStore, FormName } from 'utils/index'
 import { formatNumber } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
-export default ({
-  remoteData,
+const QuestionListNav = ({
+  questions,
   browseQuestionsForm,
   totalPages,
   paginationDisabled,
@@ -22,11 +24,11 @@ export default ({
           horizontal
           size="tiny"
           label={dict.browseQuestionsPage.list.itemsFoundText(
-            remoteData.questions.count,
+            questions.count,
             get(browseQuestionsForm, 'userFilter.username', null),
             browseQuestionsForm.filter
           )}
-          value={formatNumber(remoteData.questions.count)}
+          value={formatNumber(questions.count)}
           style={{ whiteSpace: 'nowrap' }}
         />
       </div>
@@ -80,3 +82,8 @@ export default ({
     </div>
   </div>
 )
+
+export default connect((store: TStore) => ({
+  questions: store.remoteData.questions,
+  browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
+}))(QuestionListNav)

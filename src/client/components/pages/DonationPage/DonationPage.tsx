@@ -15,7 +15,7 @@ import {
 } from 'utils/index'
 
 import { Env } from 'shared/utils/index'
-import { MySection } from 'client/components/index'
+import { MyPageSection } from 'client/components/index'
 import { handleError, formatDateTime } from 'client/helpers/index'
 import { checkPresence, checkNumber } from 'client/validation/index'
 import dict from 'dictionary/index'
@@ -56,7 +56,7 @@ const DonationPage = ({ environment }) => {
   const { APP_ENV, PAYPAL_CLIENT_ID } = environment
 
   return (
-    <MySection name={PageKey.DonationPage}>
+    <MyPageSection name={PageKey.DonationPage}>
       <Grid columns={2} stackable divided>
         <Grid.Column width={6}>
           <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-evenly' }}>
@@ -203,7 +203,7 @@ const DonationPage = ({ environment }) => {
           )}
         </Grid.Column>
       </Grid>
-    </MySection>
+    </MyPageSection>
   )
 }
 

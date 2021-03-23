@@ -1,18 +1,20 @@
 import React from 'react'
+import { connect } from 'react-redux'
 import { Form, Button, Header, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
 
+import { TStore, ModalName, TModal } from 'utils/index'
 import dict from 'dictionary/index'
 
 type TProps = {
-  show: boolean
+  modal: TModal
   makingRequest: boolean
   onModalClose: () => void
   onModalCancelClick: () => void
   onConfirmClick: () => void
 }
 
-export default (props: TProps) => (
-  <Modal size="mini" open={props.show} onClose={props.onModalClose}>
+const DeleteQuestionModal = (props: TProps) => (
+  <Modal size="mini" open={props.modal.open} onClose={props.onModalClose}>
     <Header
       icon={<Icon name="remove circle" color="red" />}
       content={dict.modals.deleteQuestion.header}
@@ -45,3 +47,7 @@ export default (props: TProps) => (
     </Modal.Actions>
   </Modal>
 )
+
+export default connect((store: TStore) => ({
+  modal: store.modal[ModalName.DeleteQuestionModal],
+}))(DeleteQuestionModal)

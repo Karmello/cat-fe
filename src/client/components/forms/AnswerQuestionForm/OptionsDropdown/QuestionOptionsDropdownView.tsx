@@ -18,7 +18,7 @@ type TProps = {
   closeModal?: () => void
 }
 
-export default (props: TProps) => {
+const QuestionOptionsDropdownView = (props: TProps) => {
   //
   const { deletable, watchable, reportable, inputData, closeModal } = props
 
@@ -79,3 +79,5 @@ export default (props: TProps) => {
     </div>
   )
 }
+
+export default QuestionOptionsDropdownView
