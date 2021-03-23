@@ -43,7 +43,7 @@ export default ({ navigateTo, handleLogout, user, disabled }) => {
             </Dropdown.Item>
             <Dropdown.Divider />
             {user && user.username ? (
-              <Dropdown.Item onClick={getOnClickHandler()}>
+              <Dropdown.Item onClick={getOnClickHandler(PageKey.AuthPage)}>
                 {dict.app.appBar.menu.items.logout}
               </Dropdown.Item>
             ) : (

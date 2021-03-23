@@ -57,20 +57,20 @@
       "path": "src\\dictionary"
     },
     {
-      "name": "components",
-      "path": "src\\client\\components"
-    },
-    {
-      "name": "modals",
-      "path": "src\\client\\components\\modals"
+      "name": "pages",
+      "path": "src\\client\\components\\pages"
     },
     {
       "name": "forms",
       "path": "src\\client\\components\\forms"
     },
     {
-      "name": "pages",
-      "path": "src\\client\\components\\pages"
+      "name": "modals",
+      "path": "src\\client\\components\\modals"
+    },
+    {
+      "name": "components",
+      "path": "src\\client\\components"
     }
   ],
   "settings": {

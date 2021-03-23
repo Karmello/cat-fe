@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
-import { Message, Button, Icon } from 'semantic-ui-react'
+import { Message, Button, Icon, Divider } from 'semantic-ui-react'
 
+import { MyDivider } from 'client/components/index'
 import { getActivationLink } from 'client/http/index'
 import dict from 'dictionary/index'
 
@@ -26,26 +27,30 @@ export default ({ user }) => {
   if (!user || user.active) return null
 
   return (
-    <Message
-      error
-      icon="mail"
-      content={() => (
-        <>
-          {dict.rootPage.activationBox.description}
-          <Button
-            floated="right"
-            loading={isLoading}
-            icon={done ? <Icon name="check circle outline" /> : undefined}
-            content={
-              !done
-                ? dict.rootPage.activationBox.buttons.send
-                : dict.rootPage.activationBox.buttons.sent
-            }
-            onClick={onClick}
-            disabled={isLoading || done}
-          />
-        </>
-      )}
-    />
+    <div style={{ maxWidth: '400px', margin: '0 auto' }}>
+      <Message
+        error
+        icon="mail"
+        content={() => (
+          <>
+            {dict.rootPage.activationBox.description}
+            <MyDivider />
+            <Button
+              floated="right"
+              loading={isLoading}
+              icon={done ? <Icon name="check circle outline" /> : undefined}
+              content={
+                !done
+                  ? dict.rootPage.activationBox.buttons.send
+                  : dict.rootPage.activationBox.buttons.sent
+              }
+              onClick={onClick}
+              disabled={isLoading || done}
+            />
+          </>
+        )}
+      />
+      <Divider section hidden />
+    </div>
   )
 }
