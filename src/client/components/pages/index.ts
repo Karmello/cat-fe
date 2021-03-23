@@ -58,7 +58,6 @@ const config = {
     path: '/question',
     component: QuestionPage,
     allowWithoutAuth: true,
-    wide: true,
   },
   [PageKey.ErrorPage]: {
     key: PageKey.ErrorPage,

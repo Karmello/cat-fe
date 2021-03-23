@@ -7,6 +7,7 @@ import dict from 'dictionary/index'
 
 type TProps = {
   inputData: IQuestion
+  previewMode?: boolean
   isSubmitting: boolean
   dirty: boolean
   isValid: boolean
@@ -17,7 +18,7 @@ type TProps = {
 
 const QuestionForm = (props: TProps) => {
   //
-  const { inputData, isSubmitting, isValid, dirty, setFieldValue, values } = props
+  const { inputData, previewMode, isSubmitting, isValid, dirty, setFieldValue, values } = props
 
   const { answers } = inputData
   const { multipleChoice, maxSelectable } = inputData.options
@@ -60,17 +61,19 @@ const QuestionForm = (props: TProps) => {
         </Form>
       </Segment>
       <Divider section />
-      <div style={{ textAlign: 'right' }}>
-        <Button
-          content={dict.modals.buttons.answer}
-          labelPosition="right"
-          icon="checkmark"
-          positive
-          disabled={isSubmitting || !isValid || !dirty}
-          type="submit"
-          onClick={props.onQuestionSubmitClick}
-        />
-      </div>
+      {!previewMode && (
+        <div style={{ textAlign: 'right' }}>
+          <Button
+            content={dict.modals.buttons.answer}
+            labelPosition="right"
+            icon="checkmark"
+            positive
+            disabled={isSubmitting || !isValid || !dirty}
+            type="submit"
+            onClick={props.onQuestionSubmitClick}
+          />
+        </div>
+      )}
     </>
   )
 }

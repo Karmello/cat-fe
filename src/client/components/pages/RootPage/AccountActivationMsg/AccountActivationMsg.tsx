@@ -1,11 +1,16 @@
 import React, { useState } from 'react'
 import { Message, Button, Icon, Divider } from 'semantic-ui-react'
 
+import { IUser } from 'shared/utils/index'
 import { MyDivider } from 'client/components/index'
 import { getActivationLink } from 'client/http/index'
 import dict from 'dictionary/index'
 
-export default ({ user }) => {
+type TProps = {
+  user: IUser
+}
+
+export default ({ user }: TProps) => {
   //
   const [isLoading, setIsLoading] = useState(false)
   const [done, setDone] = useState(false)

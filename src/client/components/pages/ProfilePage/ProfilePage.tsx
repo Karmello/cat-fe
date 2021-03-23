@@ -9,7 +9,7 @@ import { readUser } from 'client/http/index'
 import { storeFormState } from 'client/store/actions/index'
 import { getPageByKey, getCountryFlagUrl, navigateTo } from 'client/helpers/index'
 
-import View from './ProfilePage.view'
+import ProfilePageView from './ProfilePageView'
 
 type TProps = {
   authUser: IUser
@@ -54,7 +54,7 @@ const ProfilePage = (props: TProps) => {
   }
 
   return (
-    <View
+    <ProfilePageView
       authUser={authUser}
       profileData={profileData}
       src={profileData && getCountryFlagUrl(profileData.user)}

@@ -5,13 +5,6 @@
   padding: 8em 1em 8em 1em;
 }
 
-.wideContainer {
-  max-width: 1000px;
-  min-height: 70em;
-  margin: 0 auto;
-  padding: 8em 1em 8em 1em;
-}
-
 .fluidMenu {
   display: flex;
   flex-flow: row wrap;

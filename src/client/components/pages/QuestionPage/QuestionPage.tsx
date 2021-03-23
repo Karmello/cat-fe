@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { Dispatch } from 'redux'
+import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import qs from 'qs'
 
@@ -10,13 +10,9 @@ import { resetQuestionsData } from 'client/store/actions/index'
 
 import QuestionPageView from './QuestionPageView'
 
-type TProps = {
-  dispatch: Dispatch
-}
-
-const QuestionPage = (props: TProps) => {
+const QuestionPage = () => {
   //
-  const { dispatch } = props
+  const dispatch = useDispatch()
 
   const { pathname, search } = useLocation()
 
@@ -29,7 +25,7 @@ const QuestionPage = (props: TProps) => {
     return () => {
       dispatch(resetQuestionsData())
     }
-  }, [dispatch, pathname, search])
+  }, [pathname, search])
 
   return <QuestionPageView />
 }

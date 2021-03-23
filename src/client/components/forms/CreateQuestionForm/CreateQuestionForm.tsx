@@ -1,21 +1,14 @@
 import React, { useState } from 'react'
 
-import { IUser } from 'shared/utils/index'
+import { MIN_NUM_OF_ANSWERS } from 'shared/utils/index'
 import { createQuestionRequest } from 'client/http/index'
 
-import Views from './CreateQuestionForm.view'
+import CreateQuestionFormView from './CreateQuestionFormView'
 
-type TProps = {
-  userData: IUser
-  minNumOfAnswers: number
-}
-
-export const CreateQuestionForm = (props: TProps) => {
+export const CreateQuestionForm = () => {
   //
-  const { minNumOfAnswers } = props
-
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
-  const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(minNumOfAnswers)
+  const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(MIN_NUM_OF_ANSWERS)
 
   const onChangeNumOfAnswers = (newNumOfAnswers: number) => {
     setCurrentNumOfAnswers(newNumOfAnswers)
@@ -34,16 +27,16 @@ export const CreateQuestionForm = (props: TProps) => {
   const onSubmit = (values, { resetForm }) =>
     createQuestionRequest({ ...values, answers: values.answers.filter(({ text }) => text) })
       .then(() => {
+        resetForm({ values: '' })
         setCurrentViewNum(1)
-        if (resetForm) resetForm({ values: '' })
       })
       .catch(() => {
+        resetForm({ values: '' })
         setCurrentViewNum(1)
-        if (resetForm) resetForm({ values: '' })
       })
 
   return (
-    <Views
+    <CreateQuestionFormView
       onPreview={onPreview}
       onGoBack={onGoBack}
       onSubmit={onSubmit}

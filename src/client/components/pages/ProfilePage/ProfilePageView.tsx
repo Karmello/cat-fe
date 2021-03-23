@@ -14,7 +14,7 @@ type TProps = {
   onUserQuestionsClick: () => void
 }
 
-const View = (props: TProps) => {
+const ProfilePageView = (props: TProps) => {
   //
   const { profileData, authUser, src, countryLabel, onUserQuestionsClick } = props
   if (!authUser) return null
@@ -93,4 +93,4 @@ const View = (props: TProps) => {
   )
 }
 
-export default View
+export default ProfilePageView

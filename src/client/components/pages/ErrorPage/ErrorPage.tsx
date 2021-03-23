@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
 import { connect } from 'react-redux'
-import { Dispatch } from 'redux'
 import { Message, Icon } from 'semantic-ui-react'
 
 import { AppError } from 'shared/utils/index'
@@ -9,13 +8,12 @@ import { getPageByKey } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 type TProps = {
-  dispatch: Dispatch
   error: AppError
 }
 
 const ErrorPage = (props: TProps) => {
   //
-  const { dispatch, error } = props
+  const { error } = props
   const errorConfig = dict.errorPage.errors[error]
 
   useEffect(() => {
@@ -26,7 +24,7 @@ const ErrorPage = (props: TProps) => {
         }, ERROR_PAGE_RELOAD_DELAY)
       }
     }
-  }, [dispatch, error, errorConfig])
+  }, [error, errorConfig])
 
   if (!error || !errorConfig) return null
 

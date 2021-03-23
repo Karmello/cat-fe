@@ -10,17 +10,17 @@ import { getStatsData } from './ColumnChart/helpers'
 
 type TProps = {
   inputData: IQuestion
-  showStats: boolean
+  showColumnChart: boolean
 }
 
-const QuestionStats = ({ inputData, showStats }: TProps) => {
+const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
   //
   const totalVotes = getTotalVotes(inputData)
   const statsData = getStatsData(inputData, totalVotes)
 
   return (
     <>
-      {!showStats && (
+      {!showColumnChart && (
         <Segment basic>
           {inputData.answers.map((item, i) => (
             <div key={i}>
@@ -51,7 +51,7 @@ const QuestionStats = ({ inputData, showStats }: TProps) => {
           ))}
         </Segment>
       )}
-      {showStats && (
+      {showColumnChart && (
         <div
           style={{
             width: '425px',

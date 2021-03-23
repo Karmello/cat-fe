@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { AxiosResponse } from 'axios'
+import { useDispatch } from 'react-redux'
 
 import { TUpdatePasswordFormValues, AppSnackBarType } from 'utils/index'
 import { updatePasswordRequest } from 'client/http/index'
@@ -14,13 +14,14 @@ const initialValues = {
   newPassword: '',
 }
 
-const UpdatePasswordForm = ({ dispatch }) => {
+const UpdatePasswordForm = () => {
   //
+  const dispatch = useDispatch()
   const [apiErrors, setApiErrors] = useState(null)
 
   const onUpdatePassword = (values: TUpdatePasswordFormValues, { resetForm }) =>
     updatePasswordRequest(values)
-      .then((res: AxiosResponse) => {
+      .then(() => {
         resetForm(initialValues)
         dispatch(toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.messages.saved))
       })

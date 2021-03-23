@@ -9,7 +9,6 @@ import dict from 'dictionary/index'
 
 type TProps = {
   remoteData: TRemoteData
-  questionId: string
   index: number
   item: IQuestion
   onItemClick: () => void
@@ -18,7 +17,7 @@ type TProps = {
 
 const QuestionListItem = (props: TProps) => {
   //
-  const { index, remoteData, questionId, item, onItemClick, onAvatarClick } = props
+  const { index, remoteData, item, onItemClick, onAvatarClick } = props
 
   const [visible, setVisibility] = useState<boolean>(
     (remoteData.questions.data[index] as any).visible || false
@@ -49,7 +48,7 @@ const QuestionListItem = (props: TProps) => {
                 {dict.browseQuestionsPage.list.item.answeredTimesInfo(item.answeredTimes)}
               </Header.Subheader>
               <MyDivider />
-              <QuestionStatusArea currentQuestionId={questionId} inputData={item} />
+              <QuestionStatusArea inputData={item} />
             </Header>
           </div>
           <div style={{ paddingLeft: '15px' }}>
@@ -69,5 +68,4 @@ const QuestionListItem = (props: TProps) => {
 
 export default connect((store: TStore) => ({
   remoteData: store.remoteData,
-  questionId: store.modal[ModalName.QuestionModal].questionId,
 }))(QuestionListItem)

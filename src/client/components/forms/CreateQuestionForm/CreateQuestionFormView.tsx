@@ -13,11 +13,11 @@ import {
 import { checkPresence, checkMinLength, checkMaxLength } from 'client/validation/index'
 import dict from 'dictionary/index'
 
-import initialValues from './createQuestionForm.initialValues'
-import initialErrors from './createQuestionForm.initialErrors'
+import initialValues from './initialValues'
+import initialErrors from './initialErrors'
 
-import View1 from './CreateQuestionForm.view1'
-import View2 from './CreateQuestionForm.view2'
+import CreateQuestionFormView1 from './CreateQuestionFormView1'
+import CreateQuestionFormView2 from './CreateQuestionFormView2'
 
 const CreateQuestionForm = ({
   onPreview,
@@ -45,6 +45,7 @@ const CreateQuestionForm = ({
       isValid,
       resetForm,
     }) => {
+      //
       const onMultipleChoiceModeChange = (e, { checked }) => {
         setFieldValue('options.multipleChoice', checked)
         setFieldValue('options.maxSelectable', checked ? MIN_NUM_OF_ANSWERS : 1)
@@ -107,7 +108,7 @@ const CreateQuestionForm = ({
             {dict.createQuestionPage.loader}
           </Loader>
           {currentViewNum === 1 && (
-            <View1
+            <CreateQuestionFormView1
               dirty={dirty}
               isValid={isValid}
               isSubmitting={isSubmitting}
@@ -124,7 +125,7 @@ const CreateQuestionForm = ({
             />
           )}
           {currentViewNum === 2 && (
-            <View2
+            <CreateQuestionFormView2
               values={values}
               isSubmitting={isSubmitting}
               onSubmitBtnClick={onSubmitBtnClick}

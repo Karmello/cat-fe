@@ -11,7 +11,7 @@ type TProps = {
   questions: { count: number }
   no?: number
   didVote: boolean
-  showStats: boolean
+  showColumnChart: boolean
   makingRequest: boolean
   setMakingRequest: (isMaking: boolean) => void
   inputData: IQuestion
@@ -34,7 +34,7 @@ const QuestionHeader = (props: TProps) => {
         {props.didVote && (
           <div style={{ paddingLeft: '2px' }}>
             <Button icon onClick={props.onToggleStatsClick}>
-              {props.showStats ? <Icon name="unordered list" /> : <Icon name="chart bar" />}
+              {props.showColumnChart ? <Icon name="unordered list" /> : <Icon name="chart bar" />}
             </Button>
           </div>
         )}

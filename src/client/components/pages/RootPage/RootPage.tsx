@@ -23,7 +23,7 @@ type TProps = {
 
 type TStateProps = {
   currentPageKey: PageKey
-  userData: IUser
+  user: IUser
 }
 
 const RootPage = ({
@@ -31,7 +31,7 @@ const RootPage = ({
   initialLoad,
   setInitialLoad,
   currentPageKey,
-  userData,
+  user,
 }: TProps & TStateProps) => {
   //
   const { pathname } = useLocation()
@@ -57,7 +57,7 @@ const RootPage = ({
           setInitialLoad(false)
         }, REQUEST_DELAY)
       } else {
-        if (!userData && targetPage.key !== PageKey.ErrorPage) {
+        if (!user && targetPage.key !== PageKey.ErrorPage) {
           authenticateUserRequest()
             .then(() => {
               if (shouldNavigateHome(targetPage)) targetPage = getPageByKey(PageKey.HomePage)
@@ -86,9 +86,9 @@ const RootPage = ({
   return (
     <>
       <AppBar />
-      <div className={currentPage.wide ? styles.wideContainer : styles.container}>
+      <div className={styles.container}>
         <Container fluid>
-          <AccountActivationMsg user={userData} />
+          <AccountActivationMsg user={user} />
           <currentPage.component />
         </Container>
       </div>
@@ -99,5 +99,5 @@ const RootPage = ({
 
 export default connect<any, any, any>((store: TStore) => ({
   currentPageKey: store.app.currentPageKey,
-  userData: store.remoteData.user,
+  user: store.remoteData.user,
 }))(RootPage)

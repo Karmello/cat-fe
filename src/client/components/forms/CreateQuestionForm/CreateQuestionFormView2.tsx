@@ -6,7 +6,7 @@ import dict from 'dictionary/index'
 
 export default ({ values, isSubmitting, onSubmitBtnClick, onGoBack }) => (
   <div style={{ maxWidth: '450px', margin: ' 0 auto' }}>
-    <AnswerQuestionForm disableForm={isSubmitting} inputData={values} />
+    <AnswerQuestionForm previewMode={true} inputData={values} />
     <Divider hidden />
     <Button.Group floated="right">
       <Button color="blue" disabled={isSubmitting} onClick={onGoBack} basic>

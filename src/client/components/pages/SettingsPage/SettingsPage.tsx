@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
-import { connect, useDispatch } from 'react-redux'
+import { connect } from 'react-redux'
 import { Grid, Button } from 'semantic-ui-react'
 
+import { IUser } from 'shared/utils/index'
 import { TStore, APP_ICONS, PageKey } from 'utils/index'
 import dict from 'dictionary/index'
 
@@ -14,12 +15,15 @@ import {
 
 import styles from 'client/styles.module.css'
 
-const SettingsPage = ({ remoteData }) => {
+type TProps = {
+  user: IUser
+}
+
+const SettingsPage = ({ user }: TProps) => {
   //
   const [activeTabNo, setActiveTabNo] = useState<number>(1)
-  const dispatch = useDispatch()
 
-  if (!remoteData.user) return null
+  if (!user) return null
 
   return (
     <MyPageSection name={PageKey.SettingsPage}>
@@ -67,7 +71,7 @@ const SettingsPage = ({ remoteData }) => {
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={9}>
-                  <SaveUserForm dispatch={dispatch} initialValues={remoteData.user} />
+                  <SaveUserForm initialValues={user} />
                 </Grid.Column>
               </Grid.Row>
             </Grid>
@@ -76,7 +80,7 @@ const SettingsPage = ({ remoteData }) => {
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={15}>
-                  <UploadAvatarForm userId={remoteData.user._id} />
+                  <UploadAvatarForm userId={user._id} />
                 </Grid.Column>
               </Grid.Row>
             </Grid>
@@ -85,7 +89,7 @@ const SettingsPage = ({ remoteData }) => {
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={9}>
-                  <UpdatePasswordForm dispatch={dispatch} />
+                  <UpdatePasswordForm />
                 </Grid.Column>
               </Grid.Row>
             </Grid>
@@ -97,5 +101,5 @@ const SettingsPage = ({ remoteData }) => {
 }
 
 export default connect((store: TStore) => ({
-  remoteData: store.remoteData,
+  user: store.remoteData.user,
 }))(SettingsPage)

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useDispatch } from 'react-redux'
 import { AxiosResponse } from 'axios'
 
 import { COUNTRIES, USER_MIN_AGE, Env } from 'shared/utils/index'
@@ -35,7 +36,8 @@ const initialValues = {
 
 const SaveUserForm = props => {
   //
-  const { dispatch, isNew, onAuthSuccess } = props
+  const dispatch = useDispatch()
+  const { isNew, onAuthSuccess } = props
   const [apiErrors, setApiErrors] = useState(null)
 
   const onRegisterNewUser = (values: TSaveUserFormValues) =>
