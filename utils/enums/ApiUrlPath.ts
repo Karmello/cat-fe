@@ -15,6 +15,7 @@ enum ApiUrlPath {
   UpdatePassword = '/update-password',
   UpdateUser = '/update-user',
   WatchQuestion = '/watch-question',
+  GetLogs = '/logs',
 }
 
 export default ApiUrlPath
