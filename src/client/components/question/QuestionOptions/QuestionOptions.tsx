@@ -105,6 +105,7 @@ const QuestionOptions = (props: TProps) => {
   return (
     <>
       <QuestionOptionsView
+        makingRequest={makingRequest}
         showColumnChart={showColumnChart}
         deletable={deletable}
         watchable={watchable}

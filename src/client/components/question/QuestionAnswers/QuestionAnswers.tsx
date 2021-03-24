@@ -14,6 +14,7 @@ type TProps = {
   values: TAnswerQuestionFormValues
   setFieldValue: (fieldName: string, value: any) => void
   onQuestionSubmitClick: () => void
+  makingRequest: boolean
 }
 
 const QuestionAnswers = ({
@@ -25,6 +26,7 @@ const QuestionAnswers = ({
   values,
   setFieldValue,
   onQuestionSubmitClick,
+  makingRequest,
 }: TProps) => {
   //
   const { answers } = inputData
@@ -71,12 +73,12 @@ const QuestionAnswers = ({
       {!previewMode && (
         <div style={{ textAlign: 'right' }}>
           <Button
-            content={dict.modals.buttons.answer}
+            positive
+            type="submit"
             labelPosition="right"
             icon="checkmark"
-            positive
-            disabled={isSubmitting || !isValid || !dirty}
-            type="submit"
+            content={dict.modals.buttons.answer}
+            disabled={isSubmitting || !isValid || !dirty || makingRequest}
             onClick={onQuestionSubmitClick}
           />
         </div>

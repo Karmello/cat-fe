@@ -103,6 +103,7 @@ const AnswerQuestionForm = ({ inputData, no, previewMode, onNavigate }: TProps) 
                 setFieldValue={setFieldValue}
                 values={values}
                 onQuestionSubmitClick={onQuestionSubmitClick}
+                makingRequest={makingRequest}
               />
             ) : (
               <QuestionStats inputData={inputData} showColumnChart={showColumnChart} />

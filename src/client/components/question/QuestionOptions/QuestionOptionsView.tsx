@@ -7,7 +7,7 @@ import { isQuestionAnswered } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 type TProps = {
-  makingRequest?: boolean
+  makingRequest: boolean
   showColumnChart: boolean
   deletable: boolean
   watchable: boolean
