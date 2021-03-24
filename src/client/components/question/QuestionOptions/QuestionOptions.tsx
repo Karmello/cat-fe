@@ -19,15 +19,17 @@ import QuestionOptionsView from './QuestionOptionsView'
 type TProps = {
   user: IUser
   inputData: IQuestion
+  showColumnChart: boolean
   makingRequest: boolean
   setMakingRequest: (isMaking: boolean) => void
+  onToggleStatsClick: () => void
 }
 
 const QuestionOptions = (props: TProps) => {
   //
   const dispatch = useDispatch()
 
-  const { user, inputData, makingRequest, setMakingRequest } = props
+  const { user, inputData, showColumnChart, makingRequest, setMakingRequest } = props
 
   let deletable = false
   let watchable = false
@@ -103,6 +105,7 @@ const QuestionOptions = (props: TProps) => {
   return (
     <>
       <QuestionOptionsView
+        showColumnChart={showColumnChart}
         deletable={deletable}
         watchable={watchable}
         reportable={reportable}

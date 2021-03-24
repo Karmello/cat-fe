@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
+import { Modal } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { Direction, ModalName, TStore } from 'utils/index'
 import { storeNewQuestionData, toggleModal } from 'client/store/actions/index'
-
-import QuestionModalView from './QuestionModalView'
+import { AnswerQuestionForm } from 'client/components/index'
 
 type TProps = {
   questions: { data: IQuestion[] }
@@ -13,9 +13,8 @@ type TProps = {
   questionModal: { questionId: string; open: boolean }
 }
 
-const QuestionModal = (props: TProps) => {
+const QuestionModal = ({ questions, newQuestion, questionModal }: TProps) => {
   //
-  const { questions, newQuestion, questionModal } = props
   const dispatch = useDispatch()
   const [currentData, setCurrentData] = useState<{ question: IQuestion; no: number }>(null)
 
@@ -47,18 +46,20 @@ const QuestionModal = (props: TProps) => {
         return result
       })
     }
-  }, [questionModal])
+  }, [questionModal, questions])
 
   if (!currentData || !questionModal.questionId) return null
 
   return (
-    <QuestionModalView
-      open={questionModal.open}
-      no={currentData.no}
-      inputData={currentData.question}
-      closeModal={onClose}
-      onNavigate={onNavigate}
-    />
+    <Modal open={questionModal.open} size="tiny" centered={false} onClose={onClose}>
+      <Modal.Content>
+        <AnswerQuestionForm
+          no={currentData.no}
+          inputData={currentData.question}
+          onNavigate={onNavigate}
+        />
+      </Modal.Content>
+    </Modal>
   )
 }
 

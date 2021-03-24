@@ -1,12 +1,14 @@
 import React from 'react'
-import { Dropdown, Icon } from 'semantic-ui-react'
+import { Dropdown, Icon, Button } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
+import { isQuestionAnswered } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 type TProps = {
   makingRequest?: boolean
+  showColumnChart: boolean
   deletable: boolean
   watchable: boolean
   reportable: boolean
@@ -15,33 +17,44 @@ type TProps = {
   onDropdownDeleteClick: () => void
   onDropdownReportClick: () => void
   onDropdownWatchClick: () => void
+  onToggleStatsClick: () => void
   closeModal?: () => void
 }
 
-const QuestionOptionsView = (props: TProps) => {
-  //
-  const { deletable, watchable, reportable, inputData, closeModal } = props
-
-  return (
-    <div style={{ height: '38px' }}>
+const QuestionOptionsView = ({
+  makingRequest,
+  showColumnChart,
+  deletable,
+  watchable,
+  reportable,
+  inputData,
+  onDropdownShareClick,
+  onDropdownDeleteClick,
+  onDropdownReportClick,
+  onDropdownWatchClick,
+  onToggleStatsClick,
+  closeModal,
+}: TProps) => (
+  <div style={{ display: 'flex', height: '38px' }}>
+    <div>
       <Dropdown
         button
         icon="dropdown"
         text={dict.modals.question.header.dropdown.label}
         pointing="top right"
-        loading={props.makingRequest}
-        disabled={props.makingRequest}
+        loading={makingRequest}
+        disabled={makingRequest}
         style={{ width: '114px' }}
       >
         <Dropdown.Menu>
-          <Dropdown.Item onClick={() => props.onDropdownShareClick(props.inputData._id)}>
+          <Dropdown.Item onClick={() => onDropdownShareClick(inputData._id)}>
             <Icon {...APP_ICONS.share} />
             <b style={{ position: 'relative', left: '-5px' }}>
               {dict.modals.question.header.dropdown.items.share}
             </b>
           </Dropdown.Item>
           {watchable && (
-            <Dropdown.Item onClick={props.onDropdownWatchClick}>
+            <Dropdown.Item onClick={onDropdownWatchClick}>
               <Icon {...APP_ICONS.watched} />
               <b style={{ position: 'relative', left: '-5px' }}>
                 {inputData.watched
@@ -51,7 +64,7 @@ const QuestionOptionsView = (props: TProps) => {
             </Dropdown.Item>
           )}
           {reportable && (
-            <Dropdown.Item onClick={props.onDropdownReportClick}>
+            <Dropdown.Item onClick={onDropdownReportClick}>
               <Icon {...APP_ICONS.ban} />
               <b style={{ position: 'relative', left: '-5px' }}>
                 {dict.modals.question.header.dropdown.items.report}
@@ -59,7 +72,7 @@ const QuestionOptionsView = (props: TProps) => {
             </Dropdown.Item>
           )}
           {deletable && (
-            <Dropdown.Item onClick={props.onDropdownDeleteClick}>
+            <Dropdown.Item onClick={onDropdownDeleteClick}>
               <Icon {...APP_ICONS.delete} />
               <b style={{ position: 'relative', left: '-5px' }}>
                 {dict.modals.question.header.dropdown.items.delete}
@@ -77,7 +90,14 @@ const QuestionOptionsView = (props: TProps) => {
         </Dropdown.Menu>
       </Dropdown>
     </div>
-  )
-}
+    {isQuestionAnswered(inputData) && (
+      <div style={{ paddingLeft: '2px' }}>
+        <Button icon onClick={onToggleStatsClick}>
+          {showColumnChart ? <Icon name="unordered list" /> : <Icon name="chart bar" />}
+        </Button>
+      </div>
+    )}
+  </div>
+)
 
 export default QuestionOptionsView

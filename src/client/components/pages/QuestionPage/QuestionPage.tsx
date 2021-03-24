@@ -1,19 +1,23 @@
 import React, { useEffect } from 'react'
-import { useDispatch } from 'react-redux'
+import { connect, useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
+import { Segment, Placeholder } from 'semantic-ui-react'
+import get from 'lodash/get'
 import qs from 'qs'
 
-import { PageKey } from 'utils/index'
+import { PageKey, TStore, TRemoteData } from 'utils/index'
 import { getQuestionRequest } from 'client/http/index'
 import { getPageByKey } from 'client/helpers/index'
 import { resetQuestionsData } from 'client/store/actions/index'
+import { AnswerQuestionForm } from 'client/components/index'
 
-import QuestionPageView from './QuestionPageView'
+type TProps = {
+  remoteData: TRemoteData
+}
 
-const QuestionPage = () => {
+const QuestionPage = ({ remoteData }: TProps) => {
   //
   const dispatch = useDispatch()
-
   const { pathname, search } = useLocation()
 
   useEffect(() => {
@@ -27,7 +31,23 @@ const QuestionPage = () => {
     }
   }, [pathname, search])
 
-  return <QuestionPageView />
+  const question = get(remoteData, 'questions.data[0]', null)
+
+  if (!question) {
+    return (
+      <Placeholder fluid style={{ height: '75px' }}>
+        <Placeholder.Image rectangular />
+      </Placeholder>
+    )
+  } else {
+    return (
+      <Segment raised>
+        <AnswerQuestionForm inputData={question} />
+      </Segment>
+    )
+  }
 }
 
-export default QuestionPage
+export default connect((store: TStore) => ({
+  remoteData: store.remoteData,
+}))(QuestionPage)
