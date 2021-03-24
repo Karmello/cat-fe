@@ -5,11 +5,11 @@ import { Button, Grid } from 'semantic-ui-react'
 import { TStore, PageKey } from 'utils/index'
 
 type TProps = {
-  no?: number
-  currentPageKey: PageKey
-  questions: { count: number }
+  no: number
   onNavPrevClick: () => void
   onNavNextClick: () => void
+  currentPageKey: PageKey
+  questions: { count: number }
 }
 
 const QuestionNavigation = ({

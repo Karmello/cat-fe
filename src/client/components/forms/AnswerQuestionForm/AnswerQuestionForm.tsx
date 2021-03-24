@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { hot } from 'react-hot-loader'
 import { Formik } from 'formik'
 import { Header, Divider, Segment } from 'semantic-ui-react'
@@ -19,18 +19,18 @@ import {
 import initialValues from './initialValues'
 
 type TProps = {
-  no?: number
   inputData: IQuestion
+  no?: number
   previewMode?: boolean
   onNavigate?: (direction: Direction) => void
 }
 
-const AnswerQuestionForm = (props: TProps) => {
+const AnswerQuestionForm = ({ inputData, no, previewMode, onNavigate }: TProps) => {
   //
-  const { inputData, previewMode, onNavigate } = props
-
   const [showColumnChart, setShowColumnChart] = useState<boolean>(false)
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
+
+  const onToggleStatsClick = () => setShowColumnChart(!showColumnChart)
 
   const onSubmit = (values: TAnswerQuestionFormValues): Promise<any> | any => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
@@ -41,6 +41,8 @@ const AnswerQuestionForm = (props: TProps) => {
     <Formik initialValues={initialValues} onSubmit={onSubmit}>
       {({ values, handleSubmit, dirty, isValid, isSubmitting, setFieldValue, resetForm }) => {
         //
+        const onQuestionSubmitClick = () => handleSubmit()
+
         const onNavPrevClick = () => {
           resetForm()
           setShowColumnChart(false)
@@ -53,10 +55,6 @@ const AnswerQuestionForm = (props: TProps) => {
           onNavigate(Direction.Next)
         }
 
-        const onToggleStatsClick = () => setShowColumnChart(!showColumnChart)
-
-        const onQuestionSubmitClick = () => handleSubmit()
-
         return (
           <>
             {!previewMode && (
@@ -64,18 +62,18 @@ const AnswerQuestionForm = (props: TProps) => {
                 <div style={{ display: 'flex' }}>
                   <div>
                     <QuestionOptions
+                      inputData={inputData}
                       showColumnChart={showColumnChart}
                       makingRequest={makingRequest}
                       setMakingRequest={setMakingRequest}
                       onToggleStatsClick={onToggleStatsClick}
-                      {...props}
                     />
                   </div>
                   <div style={{ flex: 1 }}>
                     <QuestionNavigation
+                      no={no}
                       onNavPrevClick={onNavPrevClick}
                       onNavNextClick={onNavNextClick}
-                      {...props}
                     />
                   </div>
                 </div>
@@ -98,13 +96,13 @@ const AnswerQuestionForm = (props: TProps) => {
             <Divider />
             {!isQuestionAnswered(inputData) ? (
               <QuestionAnswers
+                inputData={inputData}
                 isSubmitting={isSubmitting}
                 dirty={dirty}
                 isValid={isValid}
                 setFieldValue={setFieldValue}
                 values={values}
                 onQuestionSubmitClick={onQuestionSubmitClick}
-                {...props}
               />
             ) : (
               <QuestionStats inputData={inputData} showColumnChart={showColumnChart} />

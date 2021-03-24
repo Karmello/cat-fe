@@ -113,7 +113,8 @@ const QuestionOptions = (props: TProps) => {
         onDropdownDeleteClick={onDropdownDeleteClick}
         onDropdownReportClick={onDropdownReportClick}
         onDropdownWatchClick={onDropdownWatchClick}
-        {...props}
+        onToggleStatsClick={props.onToggleStatsClick}
+        inputData={props.inputData}
       />
       <DeleteQuestionModal
         makingRequest={makingRequest}

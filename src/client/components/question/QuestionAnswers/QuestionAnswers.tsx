@@ -9,17 +9,24 @@ type TProps = {
   inputData: IQuestion
   previewMode?: boolean
   isSubmitting: boolean
-  dirty: boolean
   isValid: boolean
+  dirty: boolean
   values: TAnswerQuestionFormValues
   setFieldValue: (fieldName: string, value: any) => void
   onQuestionSubmitClick: () => void
 }
 
-const QuestionAnswers = (props: TProps) => {
+const QuestionAnswers = ({
+  inputData,
+  previewMode,
+  isSubmitting,
+  isValid,
+  dirty,
+  values,
+  setFieldValue,
+  onQuestionSubmitClick,
+}: TProps) => {
   //
-  const { inputData, previewMode, isSubmitting, isValid, dirty, setFieldValue, values } = props
-
   const { answers } = inputData
   const { multipleChoice, maxSelectable } = inputData.options
 
@@ -70,7 +77,7 @@ const QuestionAnswers = (props: TProps) => {
             positive
             disabled={isSubmitting || !isValid || !dirty}
             type="submit"
-            onClick={props.onQuestionSubmitClick}
+            onClick={onQuestionSubmitClick}
           />
         </div>
       )}
