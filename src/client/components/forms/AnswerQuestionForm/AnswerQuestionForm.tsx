@@ -97,6 +97,7 @@ const AnswerQuestionForm = ({ inputData, no, previewMode, onNavigate }: TProps) 
             {!isQuestionAnswered(inputData) ? (
               <QuestionAnswers
                 inputData={inputData}
+                previewMode={previewMode}
                 isSubmitting={isSubmitting}
                 dirty={dirty}
                 isValid={isValid}

@@ -97,7 +97,7 @@ const MyPageSection = (props: TProps) => {
                 {expandable && (
                   <span>
                     <Icon
-                      name={isExpanded ? 'angle down' : 'angle up'}
+                      name={isExpanded ? 'angle up' : 'angle down'}
                       color="blue"
                       style={{ width: '2px', marginLeft: '7px' }}
                     />
