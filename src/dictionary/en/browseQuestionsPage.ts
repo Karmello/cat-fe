@@ -9,7 +9,7 @@ export default {
       created: 'You created',
       answered: 'You answered',
       notAnswered: 'You not answered',
-      watched: 'You watched',
+      watched: 'You watching',
     },
     sort: {
       label: 'Sort by',
