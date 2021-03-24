@@ -28,7 +28,7 @@ const ProfilePageView = (props: TProps) => {
         <Grid.Column width={10}>
           <div style={{ maxWidth: '400px', margin: '0 auto' }}>
             {profileData ? (
-              <Segment>
+              <Segment padded>
                 <div style={{ display: 'flex' }}>
                   <div style={{ flex: 1 }}>
                     <Header>
@@ -64,7 +64,7 @@ const ProfilePageView = (props: TProps) => {
                 </div>
                 {profileData.user._id !== authUser._id && (
                   <>
-                    <Divider />
+                    <Divider section />
                     <div style={{ textAlign: 'center' }}>
                       <Button
                         color="blue"

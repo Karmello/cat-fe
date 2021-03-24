@@ -4,7 +4,7 @@ import { connect, useDispatch } from 'react-redux'
 import { READ_QUESTIONS_MAX, Filter } from 'shared/utils/index'
 import { FormName, TStore, TBrowseQuestionsFormValues } from 'utils/index'
 import { storeFormState } from 'client/store/actions/index'
-import { scrollToQuestionList } from 'client/helpers/index'
+import { scrollToQuestionsList } from 'client/helpers/index'
 
 import BrowseQuestionsPageView from './BrowseQuestionsPageView'
 
@@ -31,7 +31,7 @@ const BrowseQuestionsPage = (props: TProps) => {
     document.getElementById('hiddenSearchQuestionsButton').click()
   }
 
-  const onScrollUpBtnClick = () => scrollToQuestionList()
+  const onScrollUpBtnClick = () => scrollToQuestionsList()
 
   const onRemoveUsername = () => {
     const formState = { ...browseQuestionsForm, filter: Filter.All, userFilter: null }

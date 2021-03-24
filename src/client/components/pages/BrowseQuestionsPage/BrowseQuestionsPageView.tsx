@@ -1,4 +1,5 @@
 import React from 'react'
+import { Divider } from 'semantic-ui-react'
 
 import { PageKey } from 'utils/index'
 
@@ -23,11 +24,7 @@ const BrowseQuestionsPageView = props => {
 
   return (
     <>
-      <MyPageSection
-        name={PageKey.BrowseQuestionsPage}
-        onRemoveUsername={onRemoveUsername}
-        expandable
-      >
+      <MyPageSection name={PageKey.BrowseQuestionsPage} onRemoveUsername={onRemoveUsername}>
         <BrowseQuestionsForm activePage={activePage} setActivePage={setActivePage}>
           {(isSubmitting, setValues) => {
             if (isSubmitting !== paginationDisabled) setPaginationDisabled(isSubmitting)
@@ -35,11 +32,14 @@ const BrowseQuestionsPageView = props => {
           }}
         </BrowseQuestionsForm>
       </MyPageSection>
-      <QuestionsListNav {...props} />
-      <QuestionsList
-        paginationDisabled={paginationDisabled}
-        onScrollUpBtnClick={onScrollUpBtnClick}
-      />
+      <div id="questionListSection">
+        <Divider hidden />
+        <QuestionsListNav {...props} />
+        <QuestionsList
+          paginationDisabled={paginationDisabled}
+          onScrollUpBtnClick={onScrollUpBtnClick}
+        />
+      </div>
     </>
   )
 }

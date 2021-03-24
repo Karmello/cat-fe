@@ -2,7 +2,7 @@ import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath } from 'shared/utils/index'
 import { FormName, TBrowseQuestionsFormValues } from 'utils/index'
-import { getQuestionsReqParams, scrollToQuestionList } from 'client/helpers/index'
+import { getQuestionsReqParams } from 'client/helpers/index'
 import { getStore } from 'client/store/index'
 import { storeQuestionsData, storeFormState } from 'client/store/actions/index'
 import { api } from 'client/http/index'
@@ -25,8 +25,6 @@ export default (values: TBrowseQuestionsFormValues, activePage: number): Promise
         // storing data
         dispatch(storeQuestionsData((res as AxiosResponse).data))
         dispatch(storeFormState(FormName.BrowseQuestionsForm, values))
-
-        if (res.data.count > 0) scrollToQuestionList()
         resolve(res)
       },
       err => {

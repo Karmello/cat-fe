@@ -6,10 +6,10 @@ export default {
   fields: {
     filter: {
       all: 'All',
-      created: 'Created',
-      answered: 'Answered',
-      notAnswered: 'Unanswered',
-      watched: 'Watching',
+      created: 'You created',
+      answered: 'You answered',
+      notAnswered: 'You not answered',
+      watched: 'You watched',
     },
     sort: {
       label: 'Sort by',

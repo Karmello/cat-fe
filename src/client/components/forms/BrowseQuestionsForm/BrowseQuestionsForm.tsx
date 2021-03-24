@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { connect } from 'react-redux'
 import { Form, Loader, Grid } from 'semantic-ui-react'
 import { Formik } from 'formik'
@@ -10,8 +10,21 @@ import dict from 'dictionary/index'
 import Menu from './Menu'
 import Options from './Options'
 
-const BrowseQuestionsForm = ({ children, activePage, setActivePage, browseQuestionsForm }) => {
+const BrowseQuestionsForm = ({
+  children,
+  activePage,
+  setActivePage,
+  user,
+  browseQuestionsForm,
+}) => {
   //
+  useEffect(() => {
+    document.getElementById('hiddenSearchQuestionsButton').click()
+  }, [])
+
+  const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
+  const showMenu = user && user.active && !filterByOtherUser
+
   const onSubmit = (values: TBrowseQuestionsFormValues) => getQuestionsRequest(values, activePage)
 
   return (
@@ -30,19 +43,21 @@ const BrowseQuestionsForm = ({ children, activePage, setActivePage, browseQuesti
             <Loader indeterminate active={isSubmitting}>
               {dict.browseQuestionsPage.loader}
             </Loader>
-            <Grid columns={2} centered stackable divided>
-              <Grid.Column width={5}>
-                <Grid centered>
-                  <Grid.Column width={14}>
-                    <Menu
-                      values={values}
-                      isSubmitting={isSubmitting}
-                      setFieldValue={setFieldValue}
-                      setActivePage={setActivePage}
-                    />
-                  </Grid.Column>
-                </Grid>
-              </Grid.Column>
+            <Grid columns={showMenu ? 1 : 2} centered stackable divided>
+              {showMenu && (
+                <Grid.Column width={5}>
+                  <Grid centered>
+                    <Grid.Column width={14}>
+                      <Menu
+                        values={values}
+                        isSubmitting={isSubmitting}
+                        setFieldValue={setFieldValue}
+                        setActivePage={setActivePage}
+                      />
+                    </Grid.Column>
+                  </Grid>
+                </Grid.Column>
+              )}
               <Grid.Column width={11}>
                 <Grid centered>
                   <Grid.Column width={14}>
@@ -65,5 +80,6 @@ const BrowseQuestionsForm = ({ children, activePage, setActivePage, browseQuesti
 }
 
 export default connect((store: TStore) => ({
+  user: store.remoteData.user,
   browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
 }))(BrowseQuestionsForm)

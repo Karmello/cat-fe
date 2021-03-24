@@ -50,7 +50,6 @@ const ProfilePage = (props: TProps) => {
       })
     )
     navigateTo(PageKey.BrowseQuestionsPage)
-    setTimeout(() => document.getElementById('hiddenSearchQuestionsButton').click())
   }
 
   return (

@@ -7,6 +7,6 @@ export default {
     activatedIconTitle: 'Activated',
   },
   buttons: {
-    goToQuestions: 'Go to questions',
+    goToQuestions: 'Browse questions',
   },
 }

@@ -8,7 +8,6 @@ import dict from 'dictionary/index'
 
 type TProps = {
   name: PageKey | FormName
-  expandable?: boolean
   noTopSpacing?: boolean
   onRemoveUsername?: () => void
   children: ReactChild | ReactChild[]
@@ -24,6 +23,7 @@ const config = {
   [PageKey.BrowseQuestionsPage]: {
     iconName: 'search',
     header: dict.browseQuestionsPage.header,
+    expanded: true,
   },
   [PageKey.CreateQuestionPage]: {
     iconName: 'write',
@@ -55,14 +55,18 @@ const height = '50px'
 
 const MyPageSection = (props: TProps) => {
   //
-  const [isExpanded, setIsExpanded] = useState<boolean>(true)
-
-  const { name, expandable, onRemoveUsername, profileData, userFilter } = props
+  const { name, onRemoveUsername, profileData, userFilter } = props
   const { iconName, header } = config[name]
 
   const showUserFilter = userFilter && name === PageKey.BrowseQuestionsPage
+  const expandable = config[name].expanded !== undefined
 
-  const toggleExpansion = () => setIsExpanded(!isExpanded)
+  const [isExpanded, setIsExpanded] = useState<boolean>(config[name].expanded)
+
+  const toggleExpansion = () => {
+    config[name].expanded = !isExpanded
+    setIsExpanded(!isExpanded)
+  }
 
   return (
     <>
@@ -82,7 +86,7 @@ const MyPageSection = (props: TProps) => {
               alignItems: 'center',
               height,
               position: 'relative',
-              top: '1px',
+              top: '2px',
             }}
           >
             <div style={{ flex: 1 }}>
@@ -119,11 +123,11 @@ const MyPageSection = (props: TProps) => {
       <div
         style={
           expandable && !isExpanded
-            ? { visibility: 'hidden', height: 0 }
+            ? { visibility: 'hidden', height: '0px' }
             : { visibility: 'visible', height: 'initial' }
         }
       >
-        <Segment attached="bottom">
+        <Segment attached="bottom" style={{ position: 'relative', top: '-1px' }}>
           {!props.noTopSpacing && <Divider hidden />}
           {props.children}
           <Divider hidden />

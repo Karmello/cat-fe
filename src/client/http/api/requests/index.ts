@@ -1,18 +1,18 @@
 // common
-export { default as getActivationLink } from './common/getActivationLink.request'
-export { default as readStats } from './common/readStats.request'
+export { default as getActivationLink } from './common/getActivationLink'
+export { default as readStats } from './common/readStats'
 
 // user
-export { default as authenticateUserRequest } from './user/authenticateUser.request'
-export { default as readUser } from './user/readUser.request'
-export { default as saveUserRequest } from './user/saveUser.request'
-export { default as updatePasswordRequest } from './user/updatePassword.request'
+export { default as authenticateUserRequest } from './user/authenticateUser'
+export { default as readUser } from './user/readUser'
+export { default as saveUserRequest } from './user/saveUser'
+export { default as updatePasswordRequest } from './user/updatePassword'
 
 // question
-export { default as answerQuestionRequest } from './question/answerQuestion.request'
-export { default as createQuestionRequest } from './question/createQuestion.request'
-export { default as deleteQuestionRequest } from './question/deleteQuestion.request'
-export { default as getQuestionRequest } from './question/getQuestion.request'
-export { default as getQuestionsRequest } from './question/getQuestions.request'
-export { default as reportQuestionRequest } from './question/reportQuestion.request'
-export { default as watchQuestionRequest } from './question/watchQuestion.request'
+export { default as answerQuestionRequest } from './question/answerQuestion'
+export { default as createQuestionRequest } from './question/createQuestion'
+export { default as deleteQuestionRequest } from './question/deleteQuestion'
+export { default as getQuestionRequest } from './question/getQuestion'
+export { default as getQuestionsRequest } from './question/getQuestions'
+export { default as reportQuestionRequest } from './question/reportQuestion'
+export { default as watchQuestionRequest } from './question/watchQuestion'

@@ -25,7 +25,7 @@ export { default as removeLocalItem } from './localStorage/removeItem'
 export { default as getPageByKey } from './page/getPageByKey'
 export { default as getPageByPath } from './page/getPageByPath'
 export { default as navigateTo } from './page/navigateTo'
-export { default as scrollToQuestionList } from './page/scrollToQuestionList'
+export { default as scrollToQuestionsList } from './page/scrollToQuestionsList'
 
 export { default as getCountryFlagUrl } from './remoteData/getCountryFlagUrl'
 export { default as getQuestionsReqParams } from './remoteData/getQuestionsReqParams'
