@@ -17,7 +17,7 @@ const QuestionsListNav = ({
   onPageNoChange,
 }) => (
   <div id="questionListSection">
-    <Divider hidden />
+    <Divider hidden section />
     <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
       <div style={{ flex: 1, height: '50px' }}>
         <Statistic

@@ -19,7 +19,6 @@ const BrowseQuestionsPageView = props => {
     setPaginationDisabled,
     onScrollUpBtnClick,
     onRemoveUsername,
-    browseQuestionsForm,
   } = props
 
   return (
@@ -29,11 +28,7 @@ const BrowseQuestionsPageView = props => {
         onRemoveUsername={onRemoveUsername}
         expandable
       >
-        <BrowseQuestionsForm
-          activePage={activePage}
-          setActivePage={setActivePage}
-          browseQuestionsForm={browseQuestionsForm}
-        >
+        <BrowseQuestionsForm activePage={activePage} setActivePage={setActivePage}>
           {(isSubmitting, setValues) => {
             if (isSubmitting !== paginationDisabled) setPaginationDisabled(isSubmitting)
             children(setValues)

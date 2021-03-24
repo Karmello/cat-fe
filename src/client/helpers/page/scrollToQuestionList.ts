@@ -1,4 +1,4 @@
 export default () => {
   document.getElementById('questionListSection').scrollIntoView()
-  window.scrollBy(0, -60)
+  window.scrollBy(0, 0)
 }

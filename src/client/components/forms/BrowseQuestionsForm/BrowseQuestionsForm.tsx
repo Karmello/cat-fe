@@ -1,23 +1,69 @@
 import React from 'react'
+import { connect } from 'react-redux'
+import { Form, Loader, Grid } from 'semantic-ui-react'
+import { Formik } from 'formik'
 
-import { TBrowseQuestionsFormValues } from 'utils/index'
+import { TBrowseQuestionsFormValues, TStore, FormName } from 'utils/index'
 import { getQuestionsRequest } from 'client/http/index'
+import dict from 'dictionary/index'
 
-import BrowseQuestionsFormView from './BrowseQuestionsFormView'
+import Menu from './Menu'
+import Options from './Options'
 
-const BrowseQuestionsForm = ({ activePage, setActivePage, browseQuestionsForm, children }) => {
+const BrowseQuestionsForm = ({ children, activePage, setActivePage, browseQuestionsForm }) => {
   //
   const onSubmit = (values: TBrowseQuestionsFormValues) => getQuestionsRequest(values, activePage)
 
   return (
-    <BrowseQuestionsFormView
+    <Formik
+      initialValues={browseQuestionsForm}
       onSubmit={onSubmit}
-      setActivePage={setActivePage}
-      browseQuestionsForm={browseQuestionsForm}
+      validateOnChange={false}
+      validateOnBlur={false}
     >
-      {(isSubmitting, setValues) => children(isSubmitting, setValues)}
-    </BrowseQuestionsFormView>
+      {({ values, handleSubmit, isSubmitting, setFieldError, setFieldValue, setValues }) => {
+        //
+        children(isSubmitting, setValues)
+
+        return (
+          <Form onSubmit={handleSubmit}>
+            <Loader indeterminate active={isSubmitting}>
+              {dict.browseQuestionsPage.loader}
+            </Loader>
+            <Grid columns={2} centered stackable divided>
+              <Grid.Column width={5}>
+                <Grid centered>
+                  <Grid.Column width={14}>
+                    <Menu
+                      values={values}
+                      isSubmitting={isSubmitting}
+                      setFieldValue={setFieldValue}
+                      setActivePage={setActivePage}
+                    />
+                  </Grid.Column>
+                </Grid>
+              </Grid.Column>
+              <Grid.Column width={11}>
+                <Grid centered>
+                  <Grid.Column width={14}>
+                    <Options
+                      values={values}
+                      isSubmitting={isSubmitting}
+                      setFieldValue={setFieldValue}
+                      setFieldError={setFieldError}
+                      setActivePage={setActivePage}
+                    />
+                  </Grid.Column>
+                </Grid>
+              </Grid.Column>
+            </Grid>
+          </Form>
+        )
+      }}
+    </Formik>
   )
 }
 
-export default BrowseQuestionsForm
+export default connect((store: TStore) => ({
+  browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
+}))(BrowseQuestionsForm)

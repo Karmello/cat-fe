@@ -51,7 +51,8 @@ const BrowseQuestionsPage = (props: TProps) => {
       onPageNoChange={onPageNoChange}
       onScrollUpBtnClick={onScrollUpBtnClick}
       onRemoveUsername={onRemoveUsername}
-      {...props}
+      questions={questions}
+      browseQuestionsForm={browseQuestionsForm}
     >
       {setValues => (setFormValues = setValues)}
     </BrowseQuestionsPageView>
