@@ -1,17 +1,21 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import { connect } from 'react-redux'
 import { hot } from 'react-hot-loader'
 import { Formik } from 'formik'
-import { Header, Divider } from 'semantic-ui-react'
+import { Header, Divider, Button, Icon } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils'
-import { TAnswerQuestionFormValues, Direction, PageKey } from 'utils/index'
-import { UserAvatar, QuestionStatusArea } from 'client/components/index'
-import { didVote as _didVote } from 'client/helpers/index'
+import { TStore, TAnswerQuestionFormValues, Direction, PageKey } from 'utils/index'
+import { isQuestionAnswered } from 'client/helpers/index'
 import { answerQuestionRequest } from 'client/http/index'
+import { QuestionOptions, QuestionNavigation } from 'client/components/index'
 
-import QuestionHeader from './Header/QuestionHeader'
-import QuestionStats from './Stats/QuestionStats'
-import QuestionForm from './Form/QuestionForm'
+import {
+  UserAvatar,
+  QuestionStatusIcons,
+  QuestionStats,
+  QuestionAnswers,
+} from 'client/components/index'
 
 import initialValues from './initialValues'
 
@@ -20,31 +24,23 @@ type TProps = {
   previewMode?: boolean
   inputData: IQuestion
   currentPageKey?: PageKey
+  questions?: { count: number }
   onNavigate?: (direction: Direction) => void
 }
 
 const AnswerQuestionForm = (props: TProps) => {
   //
-  const [makingRequest, setMakingRequest] = useState<boolean>(false)
+  const [isAnswered, setIsAnswered] = useState<boolean>(false)
   const [showColumnChart, setShowColumnChart] = useState<boolean>(false)
-  const [didVote, setDidVote] = useState<boolean>(
-    props.inputData && props.inputData._id ? _didVote(props.inputData) : false
-  )
+  const [makingRequest, setMakingRequest] = useState<boolean>(false)
+
+  useEffect(() => {
+    setIsAnswered(isQuestionAnswered(props.inputData))
+  }, [props.inputData])
 
   const onSubmit = (values: TAnswerQuestionFormValues): Promise<any> | any => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
-    return new Promise((resolve, reject) => {
-      answerQuestionRequest(props.inputData, values).then(
-        res => {
-          setDidVote(true)
-          resolve(res)
-        },
-        err => {
-          setDidVote(false)
-          reject(err)
-        }
-      )
-    })
+    return answerQuestionRequest(props.inputData, values)
   }
 
   return (
@@ -71,23 +67,42 @@ const AnswerQuestionForm = (props: TProps) => {
           <>
             {!props.previewMode && (
               <>
-                <QuestionHeader
-                  didVote={didVote}
-                  showColumnChart={showColumnChart}
-                  makingRequest={makingRequest}
-                  setMakingRequest={setMakingRequest}
-                  onNavPrevClick={onNavPrevClick}
-                  onNavNextClick={onNavNextClick}
-                  onToggleStatsClick={onToggleStatsClick}
-                  {...props}
-                />
+                <div style={{ display: 'flex' }}>
+                  <div>
+                    <QuestionOptions
+                      makingRequest={makingRequest}
+                      setMakingRequest={setMakingRequest}
+                      {...props}
+                    />
+                  </div>
+                  <div>
+                    {isAnswered && (
+                      <div style={{ paddingLeft: '2px' }}>
+                        <Button icon onClick={onToggleStatsClick}>
+                          {showColumnChart ? (
+                            <Icon name="unordered list" />
+                          ) : (
+                            <Icon name="chart bar" />
+                          )}
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <QuestionNavigation
+                      onNavPrevClick={onNavPrevClick}
+                      onNavNextClick={onNavNextClick}
+                      {...props}
+                    />
+                  </div>
+                </div>
                 <Divider />
               </>
             )}
             <div style={{ display: 'flex', alignItems: 'top' }}>
               <div style={{ flex: 1, fontStyle: 'italic' }}>
                 <Header>{props.inputData.text}</Header>
-                <QuestionStatusArea inputData={props.inputData} />
+                <QuestionStatusIcons inputData={props.inputData} />
               </div>
               {!props.previewMode && (
                 <div style={{ paddingLeft: '15px' }}>
@@ -96,8 +111,8 @@ const AnswerQuestionForm = (props: TProps) => {
               )}
             </div>
             <Divider />
-            {!didVote ? (
-              <QuestionForm
+            {!isAnswered ? (
+              <QuestionAnswers
                 isSubmitting={isSubmitting}
                 dirty={dirty}
                 isValid={isValid}
@@ -116,4 +131,9 @@ const AnswerQuestionForm = (props: TProps) => {
   )
 }
 
-export default hot(module)(AnswerQuestionForm)
+export default hot(module)(
+  connect((store: TStore) => ({
+    currentPageKey: store.app.currentPageKey,
+    questions: store.remoteData.questions,
+  }))(AnswerQuestionForm)
+)

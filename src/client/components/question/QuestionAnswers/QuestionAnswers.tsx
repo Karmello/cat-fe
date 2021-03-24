@@ -16,7 +16,7 @@ type TProps = {
   onQuestionSubmitClick: () => void
 }
 
-const QuestionForm = (props: TProps) => {
+const QuestionAnswers = (props: TProps) => {
   //
   const { inputData, previewMode, isSubmitting, isValid, dirty, setFieldValue, values } = props
 
@@ -78,4 +78,4 @@ const QuestionForm = (props: TProps) => {
   )
 }
 
-export default QuestionForm
+export default QuestionAnswers

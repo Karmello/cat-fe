@@ -8,7 +8,7 @@ import { TStore, FormName } from 'utils/index'
 import { formatNumber } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
-const QuestionListNav = ({
+const QuestionsListNav = ({
   questions,
   browseQuestionsForm,
   totalPages,
@@ -86,4 +86,4 @@ const QuestionListNav = ({
 export default connect((store: TStore) => ({
   questions: store.remoteData.questions,
   browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
-}))(QuestionListNav)
+}))(QuestionsListNav)

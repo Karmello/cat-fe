@@ -27,10 +27,10 @@ export { default as getPageByPath } from './page/getPageByPath'
 export { default as navigateTo } from './page/navigateTo'
 export { default as scrollToQuestionList } from './page/scrollToQuestionList'
 
-export { default as didVote } from './remoteData/didVote'
 export { default as getCountryFlagUrl } from './remoteData/getCountryFlagUrl'
 export { default as getQuestionsReqParams } from './remoteData/getQuestionsReqParams'
 export { default as getTotalVotes } from './remoteData/getTotalVotes'
+export { default as isQuestionAnswered } from './remoteData/isQuestionAnswered'
 
 export { default as getEnv } from './store/getEnv'
 export { default as getInitialState } from './store/getInitialState'

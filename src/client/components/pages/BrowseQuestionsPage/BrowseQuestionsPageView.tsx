@@ -1,10 +1,13 @@
 import React from 'react'
 
 import { PageKey } from 'utils/index'
-import { BrowseQuestionsForm, MyPageSection } from 'client/components/index'
 
-import QuestionList from './QuestionList/QuestionList'
-import QuestionListNav from './QuestionListNav/QuestionListNav'
+import {
+  BrowseQuestionsForm,
+  MyPageSection,
+  QuestionsList,
+  QuestionsListNav,
+} from 'client/components/index'
 
 const BrowseQuestionsPageView = props => {
   //
@@ -37,8 +40,8 @@ const BrowseQuestionsPageView = props => {
           }}
         </BrowseQuestionsForm>
       </MyPageSection>
-      <QuestionListNav {...props} />
-      <QuestionList
+      <QuestionsListNav {...props} />
+      <QuestionsList
         paginationDisabled={paginationDisabled}
         onScrollUpBtnClick={onScrollUpBtnClick}
       />

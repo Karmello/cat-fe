@@ -2,7 +2,7 @@ import React from 'react'
 import { connect, useDispatch } from 'react-redux'
 
 import { IUser, IQuestion, ReportReason } from 'shared/utils/index'
-import { PageKey, ModalName, AppSnackBarType, TRemoteData, TStore } from 'utils/index'
+import { PageKey, ModalName, AppSnackBarType, TStore } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
 import { copyToClipboard, getPageByKey } from 'client/helpers/index'
 import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
@@ -14,7 +14,7 @@ import {
   reportQuestionRequest,
 } from 'client/http/index'
 
-import QuestionOptionsDropdownView from './QuestionOptionsDropdownView'
+import QuestionOptionsView from './QuestionOptionsView'
 
 type TProps = {
   user: IUser
@@ -23,7 +23,7 @@ type TProps = {
   setMakingRequest: (isMaking: boolean) => void
 }
 
-const QuestionOptionsDropdown = (props: TProps) => {
+const QuestionOptions = (props: TProps) => {
   //
   const dispatch = useDispatch()
 
@@ -102,7 +102,7 @@ const QuestionOptionsDropdown = (props: TProps) => {
 
   return (
     <>
-      <QuestionOptionsDropdownView
+      <QuestionOptionsView
         deletable={deletable}
         watchable={watchable}
         reportable={reportable}
@@ -130,4 +130,4 @@ const QuestionOptionsDropdown = (props: TProps) => {
 
 export default connect((store: TStore) => ({
   user: store.remoteData.user,
-}))(QuestionOptionsDropdown)
+}))(QuestionOptions)

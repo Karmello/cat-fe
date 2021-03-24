@@ -6,8 +6,7 @@ import { IQuestion } from 'shared/utils/index'
 import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS, PageKey, ModalName, TStore } from 'utils/index'
 import { toggleModal } from 'client/store/actions/index'
 import { navigateTo } from 'client/helpers/index'
-
-import QuestionListItem from './QuestionListItem/QuestionListItem'
+import { QuestionsListItem } from 'client/components/index'
 
 type TProps = {
   questions: { count: number; data: IQuestion[] }
@@ -15,7 +14,7 @@ type TProps = {
   onScrollUpBtnClick: () => void
 }
 
-const QuestionList = ({ questions, paginationDisabled, onScrollUpBtnClick }: TProps) => {
+const QuestionsList = ({ questions, paginationDisabled, onScrollUpBtnClick }: TProps) => {
   //
   const dispatch = useDispatch()
 
@@ -48,7 +47,7 @@ const QuestionList = ({ questions, paginationDisabled, onScrollUpBtnClick }: TPr
               }}
             >
               <div style={{ cursor: 'pointer', height: '100%' }} onClick={onItemClick}>
-                <QuestionListItem
+                <QuestionsListItem
                   index={i}
                   item={item}
                   onItemClick={onItemClick}
@@ -71,4 +70,4 @@ const QuestionList = ({ questions, paginationDisabled, onScrollUpBtnClick }: TPr
 
 export default connect((store: TStore) => ({
   questions: store.remoteData.questions,
-}))(QuestionList)
+}))(QuestionsList)

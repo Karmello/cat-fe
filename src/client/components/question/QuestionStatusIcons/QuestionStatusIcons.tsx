@@ -4,7 +4,7 @@ import { Icon } from 'semantic-ui-react'
 
 import { IUser, IQuestion } from 'shared/utils/index'
 import { APP_ICONS, TStore } from 'utils/index'
-import { didVote } from 'client/helpers/index'
+import { isQuestionAnswered } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 type TProps = {
@@ -12,7 +12,7 @@ type TProps = {
   inputData: IQuestion
 }
 
-const QuestionStatusArea = ({ user, inputData }: TProps) => (
+const QuestionStatusIcons = ({ user, inputData }: TProps) => (
   <span>
     {user && user._id === inputData.userId && (
       <span title={dict.browseQuestionsPage.fields.filter.created}>
@@ -25,7 +25,7 @@ const QuestionStatusArea = ({ user, inputData }: TProps) => (
         />
       </span>
     )}
-    {/* {didVote(inputData) && (
+    {isQuestionAnswered(inputData) && (
       <span title={dict.browseQuestionsPage.fields.filter.answered}>
         <Icon
           {...APP_ICONS.answered}
@@ -35,7 +35,7 @@ const QuestionStatusArea = ({ user, inputData }: TProps) => (
           style={{ backgroundColor: 'white' }}
         />
       </span>
-    )} */}
+    )}
     {inputData.watched && (
       <span title={dict.browseQuestionsPage.fields.filter.watched}>
         <Icon
@@ -52,4 +52,4 @@ const QuestionStatusArea = ({ user, inputData }: TProps) => (
 
 export default connect((store: TStore) => ({
   user: store.remoteData.user,
-}))(QuestionStatusArea)
+}))(QuestionStatusIcons)

@@ -3,8 +3,8 @@ import { connect } from 'react-redux'
 import { Header, Segment, Transition } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { TRemoteData, TStore, QUESTION_LIST_ITEM_SHOW_DELAY, ModalName } from 'utils/index'
-import { UserAvatar, QuestionStatusArea, MyDivider } from 'client/components/index'
+import { TRemoteData, TStore, QUESTION_LIST_ITEM_SHOW_DELAY } from 'utils/index'
+import { UserAvatar, QuestionStatusIcons, MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 
 type TProps = {
@@ -15,7 +15,7 @@ type TProps = {
   onAvatarClick: () => void
 }
 
-const QuestionListItem = (props: TProps) => {
+const QuestionsListItem = (props: TProps) => {
   //
   const { index, remoteData, item, onItemClick, onAvatarClick } = props
 
@@ -48,7 +48,7 @@ const QuestionListItem = (props: TProps) => {
                 {dict.browseQuestionsPage.list.item.answeredTimesInfo(item.answeredTimes)}
               </Header.Subheader>
               <MyDivider />
-              <QuestionStatusArea inputData={item} />
+              <QuestionStatusIcons inputData={item} />
             </Header>
           </div>
           <div style={{ paddingLeft: '15px' }}>
@@ -68,4 +68,4 @@ const QuestionListItem = (props: TProps) => {
 
 export default connect((store: TStore) => ({
   remoteData: store.remoteData,
-}))(QuestionListItem)
+}))(QuestionsListItem)
