@@ -86,7 +86,7 @@ const AnswerQuestionForm = (props: TProps) => {
               <div style={{ display: 'flex', alignItems: 'top' }}>
                 <div style={{ flex: 1, fontStyle: 'italic' }}>
                   <Header>{inputData.text}</Header>
-                  <QuestionStatusIcons inputData={inputData} />
+                  {!previewMode && <QuestionStatusIcons inputData={inputData} />}
                 </div>
                 {!previewMode && (
                   <div style={{ paddingLeft: '15px' }}>

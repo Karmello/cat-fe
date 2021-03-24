@@ -46,7 +46,7 @@ const QuestionModal = ({ questions, newQuestion, questionModal }: TProps) => {
         return result
       })
     }
-  }, [questionModal, questions])
+  }, [questionModal, questions, newQuestion])
 
   if (!currentData || !questionModal.questionId) return null
 
