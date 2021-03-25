@@ -54,7 +54,7 @@ const BrowseQuestionsFormOptions = ({
           value={values.keywords}
           onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
           disabled={isSubmitting}
-          autoComplete="new-password"
+          autoComplete="off"
         />
       </div>
       <div style={{ marginLeft: '10px' }}>

@@ -1,5 +1,5 @@
 import { Filter } from 'shared/utils/index'
-import { passedSince } from 'client/helpers/index'
+import { passedSince, timestampToDateTime } from 'client/helpers/index'
 
 export default {
   header: 'Browse questions',
@@ -41,7 +41,10 @@ export default {
       pageNo: (pageNo: number) => `Page #${pageNo}`,
     },
     item: {
-      creationDateInfo: (timestamp: number) => `Created ${passedSince(timestamp)}`,
+      creationDateInfo: (timestamp: number): string => {
+        const [date, time] = timestampToDateTime(timestamp).split(' ')
+        return `Created on ${date} at ${time} (${passedSince(timestamp)})`
+      },
       answeredTimesInfo: (votes: number) => `Answered ${votes} time${votes !== 1 ? 's' : ''}`,
     },
   },

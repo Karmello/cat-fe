@@ -12,7 +12,6 @@ export const APP_ICONS = {
   delete: { name: 'remove circle', color: 'red' },
   ban: { name: 'ban', color: 'red' },
   share: { name: 'share square', color: 'blue' },
-  back: { name: 'step backward', color: 'green' },
   personalDetails: { name: 'user', color: 'violet' },
   profilePicture: { name: 'picture', color: 'violet' },
   password: { name: 'lock', color: 'violet' },

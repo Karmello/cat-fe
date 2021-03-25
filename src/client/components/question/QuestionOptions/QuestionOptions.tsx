@@ -25,11 +25,16 @@ type TProps = {
   onToggleStatsClick: () => void
 }
 
-const QuestionOptions = (props: TProps) => {
+const QuestionOptions = ({
+  user,
+  inputData,
+  showColumnChart,
+  makingRequest,
+  setMakingRequest,
+  onToggleStatsClick,
+}: TProps) => {
   //
   const dispatch = useDispatch()
-
-  const { user, inputData, showColumnChart, makingRequest, setMakingRequest } = props
 
   let deletable = false
   let watchable = false
@@ -53,7 +58,7 @@ const QuestionOptions = (props: TProps) => {
 
   const onDropdownWatchClick = () => {
     setMakingRequest(true)
-    watchQuestionRequest(props.inputData._id).then(() => {
+    watchQuestionRequest(inputData._id).then(() => {
       setMakingRequest(false)
     })
   }
@@ -114,8 +119,8 @@ const QuestionOptions = (props: TProps) => {
         onDropdownDeleteClick={onDropdownDeleteClick}
         onDropdownReportClick={onDropdownReportClick}
         onDropdownWatchClick={onDropdownWatchClick}
-        onToggleStatsClick={props.onToggleStatsClick}
-        inputData={props.inputData}
+        onToggleStatsClick={onToggleStatsClick}
+        inputData={inputData}
       />
       <DeleteQuestionModal
         makingRequest={makingRequest}

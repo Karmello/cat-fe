@@ -12,7 +12,6 @@ export default {
           unwatch: 'Unwatch',
           report: 'Report',
           delete: 'Delete',
-          back: 'Back',
         },
       },
     },

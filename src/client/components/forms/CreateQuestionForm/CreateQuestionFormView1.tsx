@@ -4,6 +4,7 @@ import { Form, Button, Grid, Checkbox, Divider } from 'semantic-ui-react'
 
 import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
 import { handleError } from 'client/helpers/index'
+import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 
 export default ({
@@ -45,7 +46,7 @@ export default ({
                 value={values.text}
                 onChange={onTextChange}
                 disabled={isSubmitting}
-                autoComplete="new-password"
+                autoComplete="off"
                 error={handleError(errors, 'text')}
               />
               <Divider hidden />
@@ -53,15 +54,18 @@ export default ({
                 const name = `answers[${n - 1}].text`
                 const errorFieldName = `answer${n}`
                 return (
-                  <Form.Input
-                    key={n}
-                    name={name}
-                    label={dict.createQuestionPage.fields.answerNumber(n)}
-                    value={values.answers[n - 1] && values.answers[n - 1].text}
-                    onChange={onAnswerChange(name, errorFieldName)}
-                    autoComplete="new-password"
-                    error={handleError(errors, errorFieldName)}
-                  />
+                  <>
+                    <Form.Input
+                      key={n}
+                      name={name}
+                      label={dict.createQuestionPage.fields.answerNumber(n)}
+                      value={values.answers[n - 1] && values.answers[n - 1].text}
+                      onChange={onAnswerChange(name, errorFieldName)}
+                      autoComplete="off"
+                      error={handleError(errors, errorFieldName)}
+                    />
+                    <MyDivider />
+                  </>
                 )
               })}
               <Divider hidden />

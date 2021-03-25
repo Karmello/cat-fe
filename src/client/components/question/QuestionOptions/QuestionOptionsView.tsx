@@ -18,7 +18,6 @@ type TProps = {
   onDropdownReportClick: () => void
   onDropdownWatchClick: () => void
   onToggleStatsClick: () => void
-  closeModal?: () => void
 }
 
 const QuestionOptionsView = ({
@@ -33,7 +32,6 @@ const QuestionOptionsView = ({
   onDropdownReportClick,
   onDropdownWatchClick,
   onToggleStatsClick,
-  closeModal,
 }: TProps) => (
   <div style={{ display: 'flex', height: '38px' }}>
     <div>
@@ -76,14 +74,6 @@ const QuestionOptionsView = ({
               <Icon {...APP_ICONS.delete} />
               <b style={{ position: 'relative', left: '-5px' }}>
                 {dict.modals.question.header.dropdown.items.delete}
-              </b>
-            </Dropdown.Item>
-          )}
-          {closeModal && (
-            <Dropdown.Item onClick={closeModal}>
-              <Icon {...APP_ICONS.back} />
-              <b style={{ position: 'relative', left: '-5px' }}>
-                {dict.modals.question.header.dropdown.items.back}
               </b>
             </Dropdown.Item>
           )}

@@ -5,7 +5,7 @@ import { Formik } from 'formik'
 
 import { TBrowseQuestionsFormValues, TStore, FormName } from 'utils/index'
 import { getQuestionsRequest } from 'client/http/index'
-import { scrollToQuestionListSection, submitBrowseQuestionsForm } from 'client/helpers/index'
+import { submitBrowseQuestionsForm } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 import Menu from './Menu'
@@ -26,10 +26,7 @@ const BrowseQuestionsForm = ({
   const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
   const showMenu = user && user.active && !filterByOtherUser
 
-  const onSubmit = (values: TBrowseQuestionsFormValues) => {
-    scrollToQuestionListSection()
-    return getQuestionsRequest(values, activePage)
-  }
+  const onSubmit = (values: TBrowseQuestionsFormValues) => getQuestionsRequest(values, activePage)
 
   return (
     <Formik

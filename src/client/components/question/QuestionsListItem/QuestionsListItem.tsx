@@ -41,9 +41,11 @@ const QuestionsListItem = (props: TProps) => {
           <div style={{ flex: 1 }}>
             <Header as="h5">
               <Header.Subheader style={{ fontWeight: 'bold' }}>#{index + 1}</Header.Subheader>
+              <MyDivider />
               <Header.Subheader style={{ fontWeight: 'bold' }}>
                 {dict.browseQuestionsPage.list.item.creationDateInfo(item.timestamp)}
               </Header.Subheader>
+              <MyDivider />
               <Header.Subheader style={{ fontWeight: 'bold' }}>
                 {dict.browseQuestionsPage.list.item.answeredTimesInfo(item.answeredTimes)}
               </Header.Subheader>
