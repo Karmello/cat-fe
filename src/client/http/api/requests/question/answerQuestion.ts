@@ -3,6 +3,7 @@ import { PageKey, FormName, ModalName, TAnswerQuestionFormValues } from 'utils/i
 import { getStore } from 'client/store/index'
 import { toggleModal, storeUpdatedQuestion, storeNewQuestionData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
+import { submitBrowseQuestionsForm } from 'client/helpers/index'
 
 export default async (
   inputData: IQuestion,
@@ -44,7 +45,7 @@ export default async (
         app.currentPageKey === PageKey.BrowseQuestionsPage &&
         form[FormName.BrowseQuestionsForm].filter === Filter.NotAnswered
       ) {
-        document.getElementById('hiddenSearchQuestionsButton').click()
+        submitBrowseQuestionsForm()
       }
     })
 }

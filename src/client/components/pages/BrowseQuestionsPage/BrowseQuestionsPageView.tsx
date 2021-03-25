@@ -32,8 +32,8 @@ const BrowseQuestionsPageView = props => {
           }}
         </BrowseQuestionsForm>
       </MyPageSection>
-      <div id="questionListSection">
-        <Divider hidden />
+      <div id="questionListSection" style={{ minHeight: '700px' }}>
+        <Divider hidden section />
         <QuestionsListNav {...props} />
         <QuestionsList
           paginationDisabled={paginationDisabled}

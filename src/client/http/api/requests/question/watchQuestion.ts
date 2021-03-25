@@ -5,6 +5,7 @@ import { PageKey, FormName, ModalName } from 'utils/index'
 import { storeUpdatedQuestion, toggleModal } from 'client/store/actions/index'
 import { getStore } from 'client/store/index'
 import { api } from 'client/http/index'
+import { submitBrowseQuestionsForm } from 'client/helpers/index'
 
 export default (questionId: string): Promise<any> =>
   new Promise(async (resolve, reject) => {
@@ -29,7 +30,7 @@ export default (questionId: string): Promise<any> =>
             form[FormName.BrowseQuestionsForm].filter === Filter.Watched
           ) {
             if (!res.data.watched) dispatch(toggleModal(ModalName.QuestionModal, false, null))
-            document.getElementById('hiddenSearchQuestionsButton').click()
+            submitBrowseQuestionsForm()
           }
 
           resolve(res)

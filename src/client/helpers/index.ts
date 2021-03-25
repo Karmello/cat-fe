@@ -1,4 +1,6 @@
 export { default as getRootComponent } from './app/getRootComponent'
+export { default as scrollToQuestionListSection } from './app/scrollToQuestionListSection'
+export { default as submitBrowseQuestionsForm } from './app/submitBrowseQuestionsForm'
 
 export { default as Imgs } from './classes/Imgs'
 
