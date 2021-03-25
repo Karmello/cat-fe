@@ -1,5 +1,5 @@
 import React from 'react'
-import { Form, Checkbox, Segment, Button, Divider } from 'semantic-ui-react'
+import { Form, Checkbox, Segment, Button, Divider, Header } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils'
 import { TAnswerQuestionFormValues } from 'utils/index'
@@ -35,6 +35,13 @@ const QuestionAnswers = ({
   return (
     <>
       <Segment basic>
+        {multipleChoice && maxSelectable < answers.length && (
+          <Header
+            as="h5"
+            color="blue"
+            content={dict.forms.answerQuestionForm.maxSelectableInfo(maxSelectable)}
+          />
+        )}
         <Form size="huge" loading={isSubmitting}>
           {answers
             .filter(({ text }) => text)

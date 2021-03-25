@@ -28,10 +28,12 @@ export const CreateQuestionForm = () => {
     createQuestionRequest({ ...values, answers: values.answers.filter(({ text }) => text) })
       .then(() => {
         resetForm({ values: '' })
+        setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
         setCurrentViewNum(1)
       })
       .catch(() => {
         resetForm({ values: '' })
+        setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
         setCurrentViewNum(1)
       })
 
