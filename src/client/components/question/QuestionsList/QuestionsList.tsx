@@ -32,8 +32,11 @@ const QuestionsList = ({ questions, paginationDisabled, onScrollUpBtnClick }: TP
       <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'center' }}>
         {questions.data.map((item: IQuestion, i) => {
           //
-          const onItemClick = () => dispatch(toggleModal(ModalName.QuestionModal, true, item._id))
-          const onAvatarClick = () => navigateTo(PageKey.ProfilePage, { _id: item.userId })
+          const onItemClick = () =>
+            !paginationDisabled && dispatch(toggleModal(ModalName.QuestionModal, true, item._id))
+
+          const onAvatarClick = () =>
+            !paginationDisabled && navigateTo(PageKey.ProfilePage, { _id: item.userId })
 
           return (
             <div
