@@ -48,7 +48,7 @@ const ProfilePageView = (props: TProps) => {
                       <a href={'mailto:' + profileData.user.email}>{profileData.user.email}</a>
                     </Header.Subheader>
                     <Header.Subheader>
-                      {dict.profilePage.badge.userSinceInfo(profileData.user.timestamp)}
+                      {dict.profilePage.badge.userSinceInfo(profileData.user.registeredAt)}
                     </Header.Subheader>
                   </div>
                   <div>
