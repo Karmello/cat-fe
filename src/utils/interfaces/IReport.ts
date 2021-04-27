@@ -1,7 +1,9 @@
 import { ReportReason } from './../index'
 
 interface IReport {
-  userId: any
+  _id: any
+  questionId: any
+  reporterId: any
   reason: ReportReason
 }
 
