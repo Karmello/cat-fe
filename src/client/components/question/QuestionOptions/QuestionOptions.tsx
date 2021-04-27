@@ -41,9 +41,9 @@ const QuestionOptions = ({
   let reportable = false
 
   if (user) {
-    deletable = user._id === inputData.userId
-    watchable = user._id !== inputData.userId
-    reportable = user._id !== inputData.userId && !inputData.reported
+    deletable = user._id === inputData.creatorId
+    watchable = user._id !== inputData.creatorId
+    // TODO reportable = user._id !== inputData.creatorId && !inputData.reported
   }
 
   const onDropdownShareClick = (id: string) => {

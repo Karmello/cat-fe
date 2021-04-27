@@ -36,7 +36,7 @@ const QuestionsList = ({ questions, paginationDisabled, onScrollUpBtnClick }: TP
             !paginationDisabled && dispatch(toggleModal(ModalName.QuestionModal, true, item._id))
 
           const onAvatarClick = () =>
-            !paginationDisabled && navigateTo(PageKey.ProfilePage, { _id: item.userId })
+            !paginationDisabled && navigateTo(PageKey.ProfilePage, { _id: item.creatorId })
 
           return (
             <div

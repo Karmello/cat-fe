@@ -88,7 +88,7 @@ const AnswerQuestionForm = ({ inputData, no, previewMode, onNavigate }: TProps) 
                 </div>
                 {!previewMode && (
                   <div style={{ paddingLeft: '15px' }}>
-                    <UserAvatar customUserId={inputData.userId} size="S" />
+                    <UserAvatar customUserId={inputData.creatorId} size="S" />
                   </div>
                 )}
               </div>

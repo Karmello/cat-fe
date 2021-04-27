@@ -43,11 +43,12 @@ const QuestionsListItem = (props: TProps) => {
               <Header.Subheader style={{ fontWeight: 'bold' }}>#{index + 1}</Header.Subheader>
               <MyDivider />
               <Header.Subheader style={{ fontWeight: 'bold' }}>
-                {dict.browseQuestionsPage.list.item.creationDateInfo(item.timestamp)}
+                {dict.browseQuestionsPage.list.item.creationDateInfo(item.createdAt)}
               </Header.Subheader>
               <MyDivider />
               <Header.Subheader style={{ fontWeight: 'bold' }}>
-                {dict.browseQuestionsPage.list.item.answeredTimesInfo(item.answeredTimes)}
+                {/* {dict.browseQuestionsPage.list.item.answeredTimesInfo(item.answeredTimes)} */}
+                TODO
               </Header.Subheader>
               <MyDivider />
               <QuestionStatusIcons inputData={item} />
@@ -55,7 +56,7 @@ const QuestionsListItem = (props: TProps) => {
           </div>
           <div style={{ paddingLeft: '15px' }}>
             <UserAvatar
-              customUserId={item.userId}
+              customUserId={item.creatorId}
               size="M"
               onClick={
                 Boolean(remoteData.user && remoteData.user.active) ? onAvatarClick : onItemClick

@@ -1,5 +1,5 @@
 import dict from 'shared/validation/dictionary'
-import { isDateSameOrBefore } from 'shared/validation/index'
+import { isDateLessOrEqualMax } from 'shared/validation/index'
 
 export default (maxDate: string) => (value: string): string =>
-  !isDateSameOrBefore(value, maxDate) && dict.incorrectMsg
+  !isDateLessOrEqualMax(value, maxDate) && dict.incorrectMsg

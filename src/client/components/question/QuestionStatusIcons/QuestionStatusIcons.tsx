@@ -14,7 +14,7 @@ type TProps = {
 
 const QuestionStatusIcons = ({ user, inputData }: TProps) => (
   <span>
-    {user && user._id === inputData.userId && (
+    {user && user._id === inputData.creatorId && (
       <span title={dict.browseQuestionsPage.fields.filter.created}>
         <Icon
           {...APP_ICONS.created}
@@ -36,7 +36,8 @@ const QuestionStatusIcons = ({ user, inputData }: TProps) => (
         />
       </span>
     )}
-    {inputData.watched && (
+    {/* TODO */}
+    {/* {inputData.watched && (
       <span title={dict.browseQuestionsPage.fields.filter.watched}>
         <Icon
           {...APP_ICONS.watched}
@@ -46,7 +47,7 @@ const QuestionStatusIcons = ({ user, inputData }: TProps) => (
           style={{ backgroundColor: 'white' }}
         />
       </span>
-    )}
+    )} */}
   </span>
 )
 

@@ -1,4 +1,4 @@
 import dict from 'shared/validation/dictionary'
-import { isValidEmail } from 'shared/validation/index'
+import { isEmailValid } from 'shared/validation/index'
 
-export default (value: string): string => !isValidEmail(value) && dict.invalidMsg
+export default (value: string): string => !isEmailValid(value) && dict.invalidMsg

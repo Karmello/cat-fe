@@ -55,9 +55,10 @@ const QuestionOptionsView = ({
             <Dropdown.Item onClick={onDropdownWatchClick}>
               <Icon {...APP_ICONS.watched} />
               <b style={{ position: 'relative', left: '-5px' }}>
-                {inputData.watched
+                TODO
+                {/* {inputData.watched
                   ? dict.modals.question.header.dropdown.items.unwatch
-                  : dict.modals.question.header.dropdown.items.watch}
+                  : dict.modals.question.header.dropdown.items.watch} */}
               </b>
             </Dropdown.Item>
           )}
