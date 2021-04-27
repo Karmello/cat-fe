@@ -44,7 +44,8 @@ const QuestionAnswers = ({
         )}
         <Form size="huge" loading={isSubmitting}>
           {answers
-            .filter(({ text }) => text)
+            // .filter(({ text }) => text)
+            // TODO
             .map((answer, i) => {
               const name = multipleChoice ? `answers[${i}].selected` : 'answer'
               const onAnswerChange = (e, { value }) => {
@@ -63,7 +64,8 @@ const QuestionAnswers = ({
                   key={i}
                   control={Checkbox}
                   name={name}
-                  label={answer.text}
+                  // label={answer.text}
+                  label={'TODO'}
                   value={String(i)}
                   checked={
                     multipleChoice ? values.answers[i].selected : values.answer === String(i)

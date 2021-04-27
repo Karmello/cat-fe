@@ -34,7 +34,8 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
                     color="grey"
                     style={{ fontStyle: 'italic', padding: '0 15px 0 15px' }}
                   >
-                    {item.text}
+                    {/* {item.text} */}
+                    TODO
                   </Header>
                 </div>
                 <div style={{ width: '60px' }}>
@@ -43,7 +44,8 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
                   </Header>
                 </div>
                 <div style={{ width: '18px' }}>
-                  {item.votesInfo.didVote && <Icon {...APP_ICONS.answered} />}
+                  {/* {item.votesInfo.didVote && <Icon {...APP_ICONS.answered} />} */}
+                  TODO
                 </div>
               </div>
               {i < inputData.answers.length - 1 && <Divider style={{ margin: '7px 0 7px 0' }} />}
