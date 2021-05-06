@@ -55,7 +55,7 @@ module.exports = {
   },
   resolve: {
     plugins: [new TsconfigPathsPlugin()],
-    extensions: ['.js', '.ts', '.tsx'],
+    extensions: ['.ts', '.tsx', '.js', '.jsx'],
     alias: {
       'react-dom': '@hot-loader/react-dom',
     },

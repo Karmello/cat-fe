@@ -23,9 +23,9 @@
     "skipLibCheck": true,
     "paths": {
       "shared/*": ["src/lib/ask-the-world-shared/src/*"],
+      "utils/*": ["src/utils/*"],
       "client/*": ["src/client/*"],
       "server/*": ["src/server/*"],
-      "utils/*": ["src/utils/*"],
       "mocks/*": ["src/mocks/*"],
       "dictionary/*": ["src/dictionary/*"]
     }

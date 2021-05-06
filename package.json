@@ -13,7 +13,7 @@
     "clean": "rimraf build",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "tslint": "tslint src/**/*.{ts,tsx}",
-    "pull-shared": "git subtree pull --prefix src/lib/ask-the-world-shared https://gitlab.com/Karmello/ask-the-world-shared.git master --squash"
+    "pull-shared": "git subtree pull --prefix lib/ask-the-world-shared https://gitlab.com/Karmello/ask-the-world-shared.git master --squash"
   },
   "dependencies": {
     "@babel/core": "^7.13.8",
