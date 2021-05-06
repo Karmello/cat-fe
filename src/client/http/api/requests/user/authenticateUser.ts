@@ -13,6 +13,8 @@ export default async (formValues?: TAuthenticationFormValues): Promise<any> => {
 
   const res = await api.post(API_PATH + ApiUrlPath.AuthenticateUser, formValues)
 
+  console.log(ApiUrlPath, X_AUTH_TOKEN)
+
   dispatch(storeUser((res as AxiosResponse).data))
   dispatch(storeAuthToken((res as AxiosResponse).headers[X_AUTH_TOKEN]))
 
