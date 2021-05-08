@@ -8,6 +8,9 @@ interface IQuestion {
     multipleChoice: boolean
     maxSelectable: number
   }
+  meta: {
+    answeredTimes: number
+  }
 }
 
 export default IQuestion
