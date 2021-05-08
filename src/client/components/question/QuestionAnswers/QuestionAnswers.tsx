@@ -43,39 +43,33 @@ const QuestionAnswers = ({
           />
         )}
         <Form size="huge" loading={isSubmitting}>
-          {answers
-            // .filter(({ text }) => text)
-            // TODO
-            .map((answer, i) => {
-              const name = multipleChoice ? `answers[${i}].selected` : 'answer'
-              const onAnswerChange = (e, { value }) => {
-                if (multipleChoice) {
-                  const numOfSelected = values.answers.filter(item => item.selected).length
-                  setFieldValue(
-                    name,
-                    numOfSelected < maxSelectable ? !values.answers[i].selected : false
-                  )
-                } else {
-                  setFieldValue(name, value)
-                }
+          {answers.map((answer, i) => {
+            const name = multipleChoice ? `answers[${i}].selected` : 'answer'
+            const onAnswerChange = (e, { value }) => {
+              if (multipleChoice) {
+                const numOfSelected = values.answers.filter(item => item.selected).length
+                setFieldValue(
+                  name,
+                  numOfSelected < maxSelectable ? !values.answers[i].selected : false
+                )
+              } else {
+                setFieldValue(name, value)
               }
-              return (
-                <Form.Field
-                  key={i}
-                  control={Checkbox}
-                  name={name}
-                  // label={answer.text}
-                  label={'TODO'}
-                  value={String(i)}
-                  checked={
-                    multipleChoice ? values.answers[i].selected : values.answer === String(i)
-                  }
-                  onChange={onAnswerChange}
-                  radio={!multipleChoice}
-                  disabled={isSubmitting}
-                />
-              )
-            })}
+            }
+            return (
+              <Form.Field
+                key={i}
+                control={Checkbox}
+                name={name}
+                label={answer}
+                value={String(i)}
+                checked={multipleChoice ? values.answers[i].selected : values.answer === String(i)}
+                onChange={onAnswerChange}
+                radio={!multipleChoice}
+                disabled={isSubmitting}
+              />
+            )
+          })}
         </Form>
       </Segment>
       <Divider section />
