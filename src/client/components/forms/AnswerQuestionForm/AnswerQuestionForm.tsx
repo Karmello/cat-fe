@@ -5,7 +5,6 @@ import { Header, Divider, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils'
 import { TAnswerQuestionFormValues, Direction } from 'utils/index'
-import { isQuestionAnswered } from 'client/helpers/index'
 import { answerQuestionRequest } from 'client/http/index'
 import { QuestionOptions, QuestionNavigation } from 'client/components/index'
 
@@ -94,7 +93,7 @@ const AnswerQuestionForm = ({ inputData, no, previewMode, onNavigate }: TProps) 
               </div>
             </Segment>
             <Divider />
-            {!isQuestionAnswered(inputData) ? (
+            {!inputData.meta.selfAnswered ? (
               <QuestionAnswers
                 inputData={inputData}
                 previewMode={previewMode}

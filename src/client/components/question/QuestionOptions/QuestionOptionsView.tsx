@@ -3,7 +3,6 @@ import { Dropdown, Icon, Button } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
-import { isQuestionAnswered } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 type TProps = {
@@ -81,7 +80,7 @@ const QuestionOptionsView = ({
         </Dropdown.Menu>
       </Dropdown>
     </div>
-    {isQuestionAnswered(inputData) && (
+    {inputData.meta.selfAnswered && (
       <div style={{ paddingLeft: '2px' }}>
         <Button icon onClick={onToggleStatsClick}>
           {showColumnChart ? <Icon name="unordered list" /> : <Icon name="chart bar" />}
