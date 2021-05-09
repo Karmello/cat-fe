@@ -10,6 +10,7 @@ interface IQuestion {
   }
   meta: {
     answeredTimes: number
+    selfAnswered: number
   }
 }
 
