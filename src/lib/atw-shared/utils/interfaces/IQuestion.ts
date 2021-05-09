@@ -9,8 +9,8 @@ interface IQuestion {
     maxSelectable: number
   }
   meta: {
-    answeredTimes: number
-    selfAnswered: number
+    totalSubmissions: number
+    didAuthUserSubmitted: number
   }
 }
 
