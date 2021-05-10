@@ -45,7 +45,7 @@ export default {
         const [date, time] = timestampToDateTime(timestamp).split(' ')
         return `Created on ${date} at ${time} (${passedSince(timestamp)})`
       },
-      answeredTimesInfo: (votes: number) => `Answered ${votes} time${votes !== 1 ? 's' : ''}`,
+      totalSubmissionsInfo: (votes: number) => `Answered ${votes} time${votes !== 1 ? 's' : ''}`,
     },
   },
   buttons: {

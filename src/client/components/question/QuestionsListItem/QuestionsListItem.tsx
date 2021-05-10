@@ -47,7 +47,9 @@ const QuestionsListItem = (props: TProps) => {
               </Header.Subheader>
               <MyDivider />
               <Header.Subheader style={{ fontWeight: 'bold' }}>
-                {dict.browseQuestionsPage.list.item.answeredTimesInfo(item.meta.answeredTimes)}
+                {dict.browseQuestionsPage.list.item.totalSubmissionsInfo(
+                  item.meta.totalSubmissions
+                )}
               </Header.Subheader>
               <MyDivider />
               <QuestionStatusIcons inputData={item} />
