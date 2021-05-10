@@ -5,11 +5,11 @@ import { formatNumber } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 export default ({ stats }) => (
-  <Statistic.Group size="tiny" widths="5" color="yellow">
+  <Statistic.Group size="tiny" widths="3" color="yellow">
     <Statistic>
-      <Statistic.Value>{formatNumber(stats.count.answers)}</Statistic.Value>
+      <Statistic.Value>{formatNumber(stats.count.users)}</Statistic.Value>
       <Statistic.Label>
-        {dict.homePage.stats.answer[stats.count.answers === 1 ? 'singular' : 'plural']}
+        {dict.homePage.stats.user[stats.count.users === 1 ? 'singular' : 'plural']}
       </Statistic.Label>
     </Statistic>
     <Statistic>
@@ -19,21 +19,9 @@ export default ({ stats }) => (
       </Statistic.Label>
     </Statistic>
     <Statistic>
-      <Statistic.Value>{formatNumber(stats.count.users)}</Statistic.Value>
+      <Statistic.Value>{formatNumber(stats.count.answers)}</Statistic.Value>
       <Statistic.Label>
-        {dict.homePage.stats.user[stats.count.users === 1 ? 'singular' : 'plural']}
-      </Statistic.Label>
-    </Statistic>
-    <Statistic>
-      <Statistic.Value>{formatNumber(stats.count.males)}</Statistic.Value>
-      <Statistic.Label>
-        {dict.homePage.stats.male[stats.count.males === 1 ? 'singular' : 'plural']}
-      </Statistic.Label>
-    </Statistic>
-    <Statistic>
-      <Statistic.Value>{formatNumber(stats.count.females)}</Statistic.Value>
-      <Statistic.Label>
-        {dict.homePage.stats.female[stats.count.females === 1 ? 'singular' : 'plural']}
+        {dict.homePage.stats.answer[stats.count.answers === 1 ? 'singular' : 'plural']}
       </Statistic.Label>
     </Statistic>
   </Statistic.Group>

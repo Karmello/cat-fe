@@ -26,14 +26,6 @@ export default {
       singular: 'User',
       plural: 'Users',
     },
-    male: {
-      singular: 'Male',
-      plural: 'Males',
-    },
-    female: {
-      singular: 'Female',
-      plural: 'Females',
-    },
   },
   info: {
     title: "What's the idea behind creating the app ?",
