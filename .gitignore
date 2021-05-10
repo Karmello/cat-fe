@@ -3,7 +3,7 @@
 /build
 /src/lib/temp
 
-.env.local
+env/.env.local
 
 npm-debug.log*
 yarn-debug.log*
