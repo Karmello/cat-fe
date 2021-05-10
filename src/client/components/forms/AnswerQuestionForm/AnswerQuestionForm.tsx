@@ -7,6 +7,7 @@ import { IQuestion } from 'shared/utils'
 import { TAnswerQuestionFormValues, Direction } from 'utils/index'
 import { answerQuestionRequest } from 'client/http/index'
 import { QuestionOptions, QuestionNavigation } from 'client/components/index'
+import { wasQuestionAnsweredByAuthUser } from 'client/helpers/index'
 
 import {
   UserAvatar,
@@ -93,7 +94,7 @@ const AnswerQuestionForm = ({ inputData, no, previewMode, onNavigate }: TProps) 
               </div>
             </Segment>
             <Divider />
-            {!inputData.meta.selfAnswered ? (
+            {!wasQuestionAnsweredByAuthUser(inputData) ? (
               <QuestionAnswers
                 inputData={inputData}
                 previewMode={previewMode}

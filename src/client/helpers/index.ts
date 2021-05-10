@@ -30,7 +30,8 @@ export { default as navigateTo } from './page/navigateTo'
 
 export { default as getCountryFlagUrl } from './remoteData/getCountryFlagUrl'
 export { default as getQuestionsReqParams } from './remoteData/getQuestionsReqParams'
-export { default as getTotalVotes } from './remoteData/getTotalVotes'
+export { default as getVotesData } from './remoteData/getVotesData'
+export { default as wasQuestionAnsweredByAuthUser } from './remoteData/wasQuestionAnsweredByAuthUser'
 
 export { default as getEnv } from './store/getEnv'
 export { default as getInitialState } from './store/getInitialState'

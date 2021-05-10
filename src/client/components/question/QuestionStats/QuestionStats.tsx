@@ -3,7 +3,7 @@ import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
-import { getTotalVotes } from 'client/helpers'
+import { getVotesData } from 'client/helpers/index'
 
 import { ColumnChart } from 'client/components/index'
 import { getStatsData } from './helpers'
@@ -15,14 +15,15 @@ type TProps = {
 
 const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
   //
-  const totalVotes = getTotalVotes(inputData)
-  const statsData = getStatsData(inputData, totalVotes)
+  const votesData = getVotesData(inputData)
+  const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
+  const statsData = getStatsData(votesData, totalVotesNum)
 
   return (
     <>
       {!showColumnChart && (
         <Segment basic>
-          {inputData.answers.map((item, i) => (
+          {inputData.answers.map((text, i) => (
             <div key={i}>
               <div style={{ display: 'flex', alignItems: 'center', minWidth: '200px' }}>
                 <div>
@@ -34,8 +35,7 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
                     color="grey"
                     style={{ fontStyle: 'italic', padding: '0 15px 0 15px' }}
                   >
-                    {/* {item.text} */}
-                    TODO
+                    {text}
                   </Header>
                 </div>
                 <div style={{ width: '60px' }}>
@@ -44,8 +44,7 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
                   </Header>
                 </div>
                 <div style={{ width: '18px' }}>
-                  {/* {item.votesInfo.didVote && <Icon {...APP_ICONS.answered} />} */}
-                  TODO
+                  {votesData[i].didAuthUserVote && <Icon {...APP_ICONS.answered} />}
                 </div>
               </div>
               {i < inputData.answers.length - 1 && <Divider style={{ margin: '7px 0 7px 0' }} />}
@@ -61,7 +60,7 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
             margin: '0 auto',
           }}
         >
-          <ColumnChart data={statsData.filter(item => item.votes > 0)} totalVotes={totalVotes} />
+          <ColumnChart data={statsData.filter(item => item.votes > 0)} totalVotes={totalVotesNum} />
         </div>
       )}
     </>

@@ -4,6 +4,7 @@ import { Icon } from 'semantic-ui-react'
 
 import { IUser, IQuestion } from 'shared/utils/index'
 import { APP_ICONS, TStore } from 'utils/index'
+import { wasQuestionAnsweredByAuthUser } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 type TProps = {
@@ -24,7 +25,7 @@ const QuestionStatusIcons = ({ user, inputData }: TProps) => (
         />
       </span>
     )}
-    {inputData.meta.selfAnswered && (
+    {wasQuestionAnsweredByAuthUser(inputData) && (
       <span title={dict.browseQuestionsPage.fields.filter.answered}>
         <Icon
           {...APP_ICONS.answered}
