@@ -1,3 +1,5 @@
+import IAnswer from './IAnswer'
+
 interface IQuestion {
   _id: any
   creatorId: any
@@ -8,10 +10,7 @@ interface IQuestion {
     multipleChoice: boolean
     maxSelectable: number
   }
-  meta: {
-    totalSubmissions: number
-    didAuthUserSubmitted: number
-  }
+  answersCollection?: IAnswer[]
 }
 
 export default IQuestion
