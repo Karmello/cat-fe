@@ -36,8 +36,7 @@ const QuestionStatusIcons = ({ user, inputData }: TProps) => (
         />
       </span>
     )}
-    {/* TODO */}
-    {/* {inputData.watched && (
+    {inputData.meta.isFollowedByAuthUser && (
       <span title={dict.browseQuestionsPage.fields.filter.watched}>
         <Icon
           {...APP_ICONS.watched}
@@ -47,7 +46,7 @@ const QuestionStatusIcons = ({ user, inputData }: TProps) => (
           style={{ backgroundColor: 'white' }}
         />
       </span>
-    )} */}
+    )}
   </span>
 )
 
