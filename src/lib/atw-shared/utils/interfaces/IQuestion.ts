@@ -11,6 +11,9 @@ interface IQuestion {
     maxSelectable: number
   }
   answersCollection?: IAnswer[]
+  meta?: {
+    isFollowedByAuthUser: boolean
+  }
 }
 
 export default IQuestion
