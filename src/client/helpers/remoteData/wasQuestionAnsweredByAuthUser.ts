@@ -6,7 +6,7 @@ export default (question: IQuestion): boolean => {
   const state = getStore().getState()
   const user = state.remoteData.user
 
-  if (!user) return false
+  if (!user || !question.answersCollection) return false
 
   return question.answersCollection.some((answer: IAnswer) => answer.answererId === user._id)
 }

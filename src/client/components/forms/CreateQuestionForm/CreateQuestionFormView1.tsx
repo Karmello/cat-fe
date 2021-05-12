@@ -54,9 +54,8 @@ export default ({
                 const name = `answers[${n - 1}].text`
                 const errorFieldName = `answer${n}`
                 return (
-                  <>
+                  <div key={n}>
                     <Form.Input
-                      key={n}
                       name={name}
                       label={dict.createQuestionPage.fields.answerNumber(n)}
                       value={values.answers[n - 1] && values.answers[n - 1].text}
@@ -65,7 +64,7 @@ export default ({
                       error={handleError(errors, errorFieldName)}
                     />
                     <MyDivider />
-                  </>
+                  </div>
                 )
               })}
               <Divider hidden />
