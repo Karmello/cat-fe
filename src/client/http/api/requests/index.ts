@@ -9,10 +9,12 @@ export { default as saveUserRequest } from './user/saveUser'
 export { default as updatePasswordRequest } from './user/updatePassword'
 
 // question
-export { default as answerQuestionRequest } from './question/answerQuestion'
 export { default as createQuestionRequest } from './question/createQuestion'
 export { default as deleteQuestionRequest } from './question/deleteQuestion'
 export { default as getQuestionRequest } from './question/getQuestion'
 export { default as getQuestionsRequest } from './question/getQuestions'
 export { default as reportQuestionRequest } from './question/reportQuestion'
 export { default as watchQuestionRequest } from './question/watchQuestion'
+
+// answer
+export { default as createAnswerRequest } from './answer/createAnswer'

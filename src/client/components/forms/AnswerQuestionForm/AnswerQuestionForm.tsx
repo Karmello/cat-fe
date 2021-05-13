@@ -5,7 +5,7 @@ import { Header, Divider, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils'
 import { TAnswerQuestionFormValues, Direction } from 'utils/index'
-import { answerQuestionRequest } from 'client/http/index'
+import { createAnswerRequest } from 'client/http/index'
 import { QuestionOptions, QuestionNavigation } from 'client/components/index'
 import { wasQuestionAnsweredByAuthUser } from 'client/helpers/index'
 
@@ -34,7 +34,7 @@ const AnswerQuestionForm = ({ inputData, no, previewMode, onNavigate }: TProps) 
 
   const onSubmit = (values: TAnswerQuestionFormValues): Promise<any> | any => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
-    return answerQuestionRequest(inputData, values)
+    return createAnswerRequest(inputData, values)
   }
 
   return (

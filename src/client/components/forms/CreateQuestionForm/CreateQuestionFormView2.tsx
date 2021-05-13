@@ -1,12 +1,29 @@
 import React from 'react'
 import { Button, Divider } from 'semantic-ui-react'
 
+import { TCreateQuestionFormValues } from 'utils/index'
 import { AnswerQuestionForm } from 'client/components/index'
 import dict from 'dictionary/index'
+import { IQuestion } from 'shared/utils'
 
-export default ({ values, isSubmitting, onSubmitBtnClick, onGoBack }) => (
+type TProps = {
+  values: TCreateQuestionFormValues
+  isSubmitting: boolean
+  onSubmitBtnClick: () => void
+  onGoBack: () => void
+}
+
+export default ({ values, isSubmitting, onSubmitBtnClick, onGoBack }: TProps) => (
   <div style={{ maxWidth: '450px', margin: ' 0 auto' }}>
-    <AnswerQuestionForm previewMode={true} inputData={values} />
+    <AnswerQuestionForm
+      previewMode={true}
+      inputData={
+        {
+          ...values,
+          answers: values.answers.filter(({ text }) => text).map(item => item.text),
+        } as IQuestion
+      }
+    />
     <Divider hidden />
     <Button.Group floated="right">
       <Button color="blue" disabled={isSubmitting} onClick={onGoBack} basic>

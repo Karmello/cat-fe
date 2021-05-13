@@ -1,5 +1,6 @@
 import React from 'react'
 import { Dropdown, Icon, Button } from 'semantic-ui-react'
+import get from 'lodash/get'
 
 import { IQuestion } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
@@ -55,7 +56,7 @@ const QuestionOptionsView = ({
             <Dropdown.Item onClick={onDropdownWatchClick}>
               <Icon {...APP_ICONS.watched} />
               <b style={{ position: 'relative', left: '-5px' }}>
-                {inputData.meta.isFollowedByAuthUser
+                {get(inputData, 'meta.isFollowedByAuthUser', false)
                   ? dict.modals.question.header.dropdown.items.unwatch
                   : dict.modals.question.header.dropdown.items.watch}
               </b>

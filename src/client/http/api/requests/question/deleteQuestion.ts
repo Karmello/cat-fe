@@ -37,6 +37,9 @@ export default (_id: string): Promise<any> =>
 
           resolve(res)
         },
-        err => reject(err)
+        err => {
+          dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
+          reject(err)
+        }
       )
   })

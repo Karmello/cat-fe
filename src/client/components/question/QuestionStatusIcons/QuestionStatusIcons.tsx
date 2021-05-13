@@ -1,6 +1,7 @@
 import React from 'react'
 import { connect } from 'react-redux'
 import { Icon } from 'semantic-ui-react'
+import get from 'lodash/get'
 
 import { IUser, IQuestion } from 'shared/utils/index'
 import { APP_ICONS, TStore } from 'utils/index'
@@ -36,7 +37,7 @@ const QuestionStatusIcons = ({ user, inputData }: TProps) => (
         />
       </span>
     )}
-    {inputData.meta.isFollowedByAuthUser && (
+    {get(inputData, 'meta.isFollowedByAuthUser', false) && (
       <span title={dict.browseQuestionsPage.fields.filter.watched}>
         <Icon
           {...APP_ICONS.watched}

@@ -27,7 +27,7 @@ export default async (
   }
 
   await api
-    .put(environment.API_PATH + ApiUrlPath.AnswerQuestion, selectedIndexes, {
+    .post(environment.API_PATH + ApiUrlPath.CreateAnswer, selectedIndexes, {
       params: {
         questionId: inputData._id,
       },
@@ -37,7 +37,8 @@ export default async (
       if (app.currentPageKey === PageKey.CreateQuestionPage) {
         dispatch(storeNewQuestionData(res.data))
       } else {
-        dispatch(storeUpdatedQuestion(res.data))
+        inputData.answersCollection.push(res.data)
+        dispatch(storeUpdatedQuestion(inputData))
       }
 
       // refreshing list

@@ -25,7 +25,10 @@ export const CreateQuestionForm = () => {
   }
 
   const onSubmit = (values, { resetForm }) =>
-    createQuestionRequest({ ...values, answers: values.answers.filter(({ text }) => text) })
+    createQuestionRequest({
+      ...values,
+      answers: values.answers.filter(({ text }) => text).map(item => item.text),
+    })
       .then(() => {
         resetForm({ values: '' })
         setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
