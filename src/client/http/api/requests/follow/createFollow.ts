@@ -22,7 +22,7 @@ export default (inputData: IQuestion): Promise<any> =>
       .then(
         res => {
           // storing updated data
-          inputData.followsCollection.push(res.data)
+          inputData.meta.isFollowedByAuthUser = true
           dispatch(storeUpdatedQuestion(inputData))
 
           // refreshing list
