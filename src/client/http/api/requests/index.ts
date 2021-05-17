@@ -14,7 +14,9 @@ export { default as deleteQuestionRequest } from './question/deleteQuestion'
 export { default as getQuestionRequest } from './question/getQuestion'
 export { default as getQuestionsRequest } from './question/getQuestions'
 export { default as reportQuestionRequest } from './question/reportQuestion'
-export { default as watchQuestionRequest } from './question/watchQuestion'
 
 // answer
 export { default as createAnswerRequest } from './answer/createAnswer'
+
+// follow
+export { default as createFollowRequest } from './follow/createFollow'

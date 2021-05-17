@@ -9,9 +9,9 @@ import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
 import dict from 'dictionary/index'
 
 import {
-  watchQuestionRequest,
   deleteQuestionRequest,
   reportQuestionRequest,
+  createFollowRequest,
 } from 'client/http/index'
 
 import QuestionOptionsView from './QuestionOptionsView'
@@ -58,9 +58,7 @@ const QuestionOptions = ({
 
   const onDropdownWatchClick = () => {
     setMakingRequest(true)
-    watchQuestionRequest(inputData._id).then(() => {
-      setMakingRequest(false)
-    })
+    createFollowRequest(inputData).then(() => setMakingRequest(false))
   }
 
   const onDelete = (id: string) => {
