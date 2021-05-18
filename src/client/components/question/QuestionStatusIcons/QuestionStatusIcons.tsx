@@ -11,9 +11,10 @@ import dict from 'dictionary/index'
 type TProps = {
   user: IUser
   inputData: IQuestion
+  isFollowedByAuthUser: boolean
 }
 
-const QuestionStatusIcons = ({ user, inputData }: TProps) => (
+const QuestionStatusIcons = ({ user, inputData, isFollowedByAuthUser }: TProps) => (
   <span>
     {user && user._id === inputData.creatorId && (
       <span title={dict.browseQuestionsPage.fields.filter.created}>
@@ -37,7 +38,7 @@ const QuestionStatusIcons = ({ user, inputData }: TProps) => (
         />
       </span>
     )}
-    {get(inputData, 'meta.isFollowedByAuthUser', false) && (
+    {isFollowedByAuthUser && (
       <span title={dict.browseQuestionsPage.fields.filter.watched}>
         <Icon
           {...APP_ICONS.watched}

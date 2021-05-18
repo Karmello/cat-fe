@@ -20,3 +20,4 @@ export { default as createAnswerRequest } from './answer/createAnswer'
 
 // follow
 export { default as createFollowRequest } from './follow/createFollow'
+export { default as deleteFollowRequest } from './follow/deleteFollow'

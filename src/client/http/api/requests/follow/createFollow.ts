@@ -1,5 +1,3 @@
-import { AxiosResponse } from 'axios'
-
 import { ApiUrlPath, Filter, IQuestion } from 'shared/utils/index'
 import { PageKey, FormName, ModalName } from 'utils/index'
 import { storeUpdatedQuestion, toggleModal } from 'client/store/actions/index'
@@ -30,7 +28,6 @@ export default (inputData: IQuestion): Promise<any> =>
             app.currentPageKey === PageKey.BrowseQuestionsPage &&
             form[FormName.BrowseQuestionsForm].filter === Filter.Watched
           ) {
-            if (!res.data.watched) dispatch(toggleModal(ModalName.QuestionModal, false, null))
             submitBrowseQuestionsForm()
           }
 

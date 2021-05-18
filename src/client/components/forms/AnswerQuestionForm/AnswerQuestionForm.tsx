@@ -84,7 +84,12 @@ const AnswerQuestionForm = ({ inputData, no, previewMode, onNavigate }: TProps) 
               <div style={{ display: 'flex', alignItems: 'top' }}>
                 <div style={{ flex: 1, fontStyle: 'italic' }}>
                   <Header>{inputData.text}</Header>
-                  {!previewMode && <QuestionStatusIcons inputData={inputData} />}
+                  {!previewMode && (
+                    <QuestionStatusIcons
+                      inputData={inputData}
+                      isFollowedByAuthUser={inputData.meta.isFollowedByAuthUser}
+                    />
+                  )}
                 </div>
                 {!previewMode && (
                   <div style={{ paddingLeft: '15px' }}>

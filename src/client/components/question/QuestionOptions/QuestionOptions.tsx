@@ -12,6 +12,7 @@ import {
   deleteQuestionRequest,
   reportQuestionRequest,
   createFollowRequest,
+  deleteFollowRequest,
 } from 'client/http/index'
 
 import QuestionOptionsView from './QuestionOptionsView'
@@ -58,7 +59,11 @@ const QuestionOptions = ({
 
   const onDropdownWatchClick = () => {
     setMakingRequest(true)
-    createFollowRequest(inputData).then(() => setMakingRequest(false))
+    if (!inputData.meta.isFollowedByAuthUser) {
+      createFollowRequest(inputData).then(() => setMakingRequest(false))
+    } else {
+      deleteFollowRequest(inputData).then(() => setMakingRequest(false))
+    }
   }
 
   const onDelete = (id: string) => {

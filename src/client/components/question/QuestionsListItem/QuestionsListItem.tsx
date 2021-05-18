@@ -52,7 +52,10 @@ const QuestionsListItem = (props: TProps) => {
                 )}
               </Header.Subheader>
               <MyDivider />
-              <QuestionStatusIcons inputData={item} />
+              <QuestionStatusIcons
+                inputData={item}
+                isFollowedByAuthUser={item.meta.isFollowedByAuthUser}
+              />
             </Header>
           </div>
           <div style={{ paddingLeft: '15px' }}>
