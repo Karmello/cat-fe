@@ -38,12 +38,12 @@ const QuestionOptions = ({
   const dispatch = useDispatch()
 
   let deletable = false
-  let watchable = false
+  let followable = false
   let reportable = false
 
   if (user) {
     deletable = user._id === inputData.creatorId
-    watchable = user._id !== inputData.creatorId
+    followable = user._id !== inputData.creatorId
     reportable = user._id !== inputData.creatorId
   }
 
@@ -57,7 +57,7 @@ const QuestionOptions = ({
 
   const onDropdownReportClick = () => dispatch(toggleModal(ModalName.ReportQuestionModal, true))
 
-  const onDropdownWatchClick = () => {
+  const onDropdownFollowClick = () => {
     setMakingRequest(true)
     if (!inputData.meta.isFollowedByAuthUser) {
       createFollowRequest(inputData).then(() => setMakingRequest(false))
@@ -116,12 +116,12 @@ const QuestionOptions = ({
         makingRequest={makingRequest}
         showColumnChart={showColumnChart}
         deletable={deletable}
-        watchable={watchable}
+        followable={followable}
         reportable={reportable}
         onDropdownShareClick={onDropdownShareClick}
         onDropdownDeleteClick={onDropdownDeleteClick}
         onDropdownReportClick={onDropdownReportClick}
-        onDropdownWatchClick={onDropdownWatchClick}
+        onDropdownFollowClick={onDropdownFollowClick}
         onToggleStatsClick={onToggleStatsClick}
         inputData={inputData}
       />

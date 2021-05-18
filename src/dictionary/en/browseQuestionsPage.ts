@@ -9,7 +9,7 @@ export default {
       created: 'You created',
       answered: 'You answered',
       notAnswered: 'You not answered',
-      watched: 'You watching',
+      followed: 'You following',
     },
     sort: {
       label: 'Sort by',
@@ -32,7 +32,7 @@ export default {
         [Filter.Created]: `${username || 'you'} created`,
         [Filter.Answered]: 'you answered',
         [Filter.NotAnswered]: 'you not yet answered',
-        [Filter.Watched]: 'you watching',
+        [Filter.Followed]: 'you following',
       }
       return (count === 1 ? 'item ' : 'items ') + filterMap[filter]
     },

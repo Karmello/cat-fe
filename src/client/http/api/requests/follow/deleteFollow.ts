@@ -26,7 +26,7 @@ export default (inputData: IQuestion): Promise<any> =>
           // refreshing list
           if (
             app.currentPageKey === PageKey.BrowseQuestionsPage &&
-            form[FormName.BrowseQuestionsForm].filter === Filter.Watched
+            form[FormName.BrowseQuestionsForm].filter === Filter.Followed
           ) {
             dispatch(toggleModal(ModalName.QuestionModal, false, null))
             submitBrowseQuestionsForm()

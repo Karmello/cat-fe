@@ -8,7 +8,7 @@ export const APP_ICONS = {
   created: { name: 'user', color: 'blue' },
   answered: { name: 'check', color: 'green' },
   notAnswered: { name: 'minus', color: 'red' },
-  watched: { name: 'eye', color: 'yellow' },
+  followed: { name: 'eye', color: 'yellow' },
   delete: { name: 'remove circle', color: 'red' },
   ban: { name: 'ban', color: 'red' },
   share: { name: 'share square', color: 'blue' },

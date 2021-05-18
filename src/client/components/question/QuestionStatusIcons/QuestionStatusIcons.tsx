@@ -39,9 +39,9 @@ const QuestionStatusIcons = ({ user, inputData, isFollowedByAuthUser }: TProps) 
       </span>
     )}
     {isFollowedByAuthUser && (
-      <span title={dict.browseQuestionsPage.fields.filter.watched}>
+      <span title={dict.browseQuestionsPage.fields.filter.followed}>
         <Icon
-          {...APP_ICONS.watched}
+          {...APP_ICONS.followed}
           fitted
           bordered
           size="small"

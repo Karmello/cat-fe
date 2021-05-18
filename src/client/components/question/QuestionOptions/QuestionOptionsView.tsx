@@ -11,13 +11,13 @@ type TProps = {
   makingRequest: boolean
   showColumnChart: boolean
   deletable: boolean
-  watchable: boolean
+  followable: boolean
   reportable: boolean
   inputData: IQuestion
   onDropdownShareClick: (id: string) => void
   onDropdownDeleteClick: () => void
   onDropdownReportClick: () => void
-  onDropdownWatchClick: () => void
+  onDropdownFollowClick: () => void
   onToggleStatsClick: () => void
 }
 
@@ -25,13 +25,13 @@ const QuestionOptionsView = ({
   makingRequest,
   showColumnChart,
   deletable,
-  watchable,
+  followable,
   reportable,
   inputData,
   onDropdownShareClick,
   onDropdownDeleteClick,
   onDropdownReportClick,
-  onDropdownWatchClick,
+  onDropdownFollowClick,
   onToggleStatsClick,
 }: TProps) => (
   <div style={{ display: 'flex', height: '38px' }}>
@@ -52,13 +52,13 @@ const QuestionOptionsView = ({
               {dict.modals.question.header.dropdown.items.share}
             </b>
           </Dropdown.Item>
-          {watchable && (
-            <Dropdown.Item onClick={onDropdownWatchClick}>
-              <Icon {...APP_ICONS.watched} />
+          {followable && (
+            <Dropdown.Item onClick={onDropdownFollowClick}>
+              <Icon {...APP_ICONS.followed} />
               <b style={{ position: 'relative', left: '-5px' }}>
                 {get(inputData, 'meta.isFollowedByAuthUser', false)
-                  ? dict.modals.question.header.dropdown.items.unwatch
-                  : dict.modals.question.header.dropdown.items.watch}
+                  ? dict.modals.question.header.dropdown.items.unfollow
+                  : dict.modals.question.header.dropdown.items.follow}
               </b>
             </Dropdown.Item>
           )}

@@ -32,9 +32,9 @@ const BrowseQuestionsFormMenu = ({ values, isSubmitting, setFieldValue, setActiv
       icon: APP_ICONS.notAnswered,
     },
     {
-      filter: Filter.Watched,
-      label: dict.browseQuestionsPage.fields.filter.watched,
-      icon: APP_ICONS.watched,
+      filter: Filter.Followed,
+      label: dict.browseQuestionsPage.fields.filter.followed,
+      icon: APP_ICONS.followed,
     },
   ]
 

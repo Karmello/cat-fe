@@ -8,8 +8,8 @@ export default {
         label: 'Options',
         items: {
           share: 'Share',
-          watch: 'Watch',
-          unwatch: 'Unwatch',
+          follow: 'Follow',
+          unfollow: 'Unfollow',
           report: 'Report',
           delete: 'Delete',
         },
