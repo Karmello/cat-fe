@@ -20,7 +20,7 @@ export default (values: TBrowseQuestionsFormValues, activePage: number): Promise
   )
 
   return new Promise(async (resolve, reject) => {
-    await api.get(environment.API_PATH + ApiUrlPath.GetQuestions, { params }).then(
+    await api.get(environment.API_PATH + ApiUrlPath.ReadQuestions, { params }).then(
       res => {
         // storing data
         dispatch(storeQuestionsData((res as AxiosResponse).data))

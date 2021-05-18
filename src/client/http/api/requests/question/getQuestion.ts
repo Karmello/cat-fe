@@ -11,7 +11,7 @@ export default async (_id: string): Promise<any> => {
   const { API_PATH } = getState().environment
 
   await api
-    .get(API_PATH + ApiUrlPath.GetQuestion, {
+    .get(API_PATH + ApiUrlPath.ReadQuestion, {
       params: {
         _id,
       },
