@@ -47,8 +47,10 @@ const SaveUserForm = props => {
 
   const onUpdateExistingUser = (values: TSaveUserFormValues) =>
     saveUserRequest(values, false)
-      .then((res: AxiosResponse) =>
-        dispatch(toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.messages.saved))
+      .then(() =>
+        dispatch(
+          toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.userDetails.messages.saved)
+        )
       )
       .catch(getHandleApiErrorMethod(setApiErrors))
 

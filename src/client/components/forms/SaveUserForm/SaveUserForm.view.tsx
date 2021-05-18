@@ -39,6 +39,7 @@ export default ({
     onSubmit={onSubmit}
     validateOnChange={false}
     validateOnBlur={false}
+    enableReinitialize={true}
   >
     {formik => {
       //
