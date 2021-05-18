@@ -10,9 +10,9 @@ import dict from 'dictionary/index'
 
 import {
   deleteQuestionRequest,
-  reportQuestionRequest,
   createFollowRequest,
   deleteFollowRequest,
+  createQuestionReportRequest,
 } from 'client/http/index'
 
 import QuestionOptionsView from './QuestionOptionsView'
@@ -74,9 +74,9 @@ const QuestionOptions = ({
     )
   }
 
-  const onReport = (_id: string, reason: ReportReason) => {
+  const onReport = (inputData: IQuestion, reason: ReportReason) => {
     setMakingRequest(true)
-    reportQuestionRequest(_id, reason).then(
+    createQuestionReportRequest(inputData, reason).then(
       () => {
         setMakingRequest(false)
         dispatch(toggleModal(ModalName.ReportQuestionModal, false))
@@ -135,7 +135,7 @@ const QuestionOptions = ({
         makingRequest={makingRequest}
         onModalClose={onModalClose}
         onModalCancelClick={onModalCancelClick}
-        onConfirmClick={({ reason }) => onReport(inputData._id, reason)}
+        onConfirmClick={({ reason }) => onReport(inputData, reason)}
       />
     </>
   )

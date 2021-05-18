@@ -13,7 +13,6 @@ export { default as createQuestionRequest } from './question/createQuestion'
 export { default as deleteQuestionRequest } from './question/deleteQuestion'
 export { default as getQuestionRequest } from './question/getQuestion'
 export { default as getQuestionsRequest } from './question/getQuestions'
-export { default as reportQuestionRequest } from './question/reportQuestion'
 
 // answer
 export { default as createAnswerRequest } from './answer/createAnswer'
@@ -21,3 +20,6 @@ export { default as createAnswerRequest } from './answer/createAnswer'
 // follow
 export { default as createFollowRequest } from './follow/createFollow'
 export { default as deleteFollowRequest } from './follow/deleteFollow'
+
+// report
+export { default as createQuestionReportRequest } from './report/createReport'
