@@ -14,6 +14,7 @@ export default {
     sort: {
       label: 'Sort by',
       dateCreated: 'Date created',
+      dateAnswered: 'Date answered',
       mostPopular: 'Most popular',
     },
     keywords: 'Filter by phrase(s)',
