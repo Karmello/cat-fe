@@ -1,12 +1,13 @@
-import RootPage from './RootPage/index'
-import AuthPage from './AuthPage/index'
-import HomePage from './HomePage/index'
-import ProfilePage from './ProfilePage/index'
-import SettingsPage from './SettingsPage/index'
-import CreateQuestionPage from './CreateQuestionPage/index'
-import BrowseQuestionsPage from './BrowseQuestionsPage/index'
-import QuestionPage from './QuestionPage/index'
-import ErrorPage from './ErrorPage/index'
+import RootPage from './RootPage/RootPage'
+import AuthPage from './AuthPage/AuthPage'
+import HomePage from './HomePage/HomePage'
+import ProfilePage from './ProfilePage/ProfilePage'
+import SettingsPage from './SettingsPage/SettingsPage'
+import DonationPage from './DonationPage/DonationPage'
+import CreateQuestionPage from './CreateQuestionPage/CreateQuestionPage'
+import BrowseQuestionsPage from './BrowseQuestionsPage/BrowseQuestionsPage'
+import QuestionPage from './QuestionPage/QuestionPage'
+import ErrorPage from './ErrorPage/ErrorPage'
 
 import { PageKey, TPage } from 'utils/index'
 
@@ -36,6 +37,12 @@ const config = {
     path: '/settings',
     component: SettingsPage,
   },
+  [PageKey.DonationPage]: {
+    key: PageKey.DonationPage,
+    path: '/donation',
+    component: DonationPage,
+    allowWithoutAuth: true,
+  },
   [PageKey.CreateQuestionPage]: {
     key: PageKey.CreateQuestionPage,
     path: '/create',
@@ -51,7 +58,6 @@ const config = {
     path: '/question',
     component: QuestionPage,
     allowWithoutAuth: true,
-    wide: true,
   },
   [PageKey.ErrorPage]: {
     key: PageKey.ErrorPage,

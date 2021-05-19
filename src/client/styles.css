@@ -2,12 +2,21 @@ body {
   overflow-y: scroll;
 }
 
+.reactEasyCrop_CropArea {
+  box-shadow: none !important;
+}
+
 .field {
   display: block !important;
 }
 
+.ui.container {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
 .ui.form .field {
-  margin: 0 0 0.5em;
+  margin: 0 0 0.1em;
 }
 
 .hidden {
@@ -18,12 +27,12 @@ body {
   margin: 0 !important;
 }
 
+i.bordered.icon {
+  padding: 0.52em 0 !important;
+}
+
 @media only screen and (min-width: 768px) {
   .ui.steps .step {
     align-items: flex-start !important;
   }
-}
-
-i.bordered.icon {
-  padding: 0.52em 0 !important;
 }

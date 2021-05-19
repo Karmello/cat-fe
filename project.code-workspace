@@ -5,6 +5,14 @@
       "path": "."
     },
     {
+      "name": "aws",
+      "path": "aws"
+    },
+    {
+      "name": "env",
+      "path": "env"
+    },
+    {
       "name": "src",
       "path": "src"
     },
@@ -49,10 +57,6 @@
       "path": "src\\dictionary"
     },
     {
-      "name": "components",
-      "path": "src\\client\\components"
-    },
-    {
       "name": "modals",
       "path": "src\\client\\components\\modals"
     },
@@ -63,6 +67,13 @@
     {
       "name": "pages",
       "path": "src\\client\\components\\pages"
+    },
+    {
+      "name": "components",
+      "path": "src\\client\\components"
+    },
+    {
+      "path": "src\\client\\components\\question"
     }
   ],
   "settings": {

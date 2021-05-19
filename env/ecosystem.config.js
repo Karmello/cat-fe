@@ -2,11 +2,11 @@ module.exports = {
   apps: [
     {
       name: 'ask-the-world-fe',
-      script: 'server/index.js',
+      script: 'server.js',
       env: {
-        PORT: 8000,
         NODE_ENV: 'production',
-        REACT_APP_ENV: 'remote-dev',
+        APP_ENV: 'remote-dev',
+        SERVER_PORT: 8000,
         API_PATH: '/api',
         API_URL: 'https://localhost:9000',
         AWS_REGION: 'eu-central-1',

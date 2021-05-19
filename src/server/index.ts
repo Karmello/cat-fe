@@ -1,4 +1,3 @@
-/* istanbul ignore file */
 import express from 'express'
 import { createServer } from 'https'
 import { readFileSync } from 'fs'
@@ -9,45 +8,37 @@ import helmet from 'helmet'
 import { Env } from 'shared/utils/index'
 import { RootController, InfoController } from 'server/controllers/index'
 
-require('../../config/env')
-
-const { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_PATH, API_URL } = process.env
-const isRemoteEnv = REACT_APP_ENV && REACT_APP_ENV !== Env.Local
-const PORT = isRemoteEnv ? process.env.PORT : 8000
+const { NODE_ENV, APP_ENV, SERVER_PORT, API_PATH, API_URL } = process.env
 
 const app = express()
+
+app.use(helmet.frameguard())
+app.use(helmet.hidePoweredBy())
 
 app.use(
   API_PATH,
   createProxyMiddleware({
     target: API_URL,
     changeOrigin: true,
-    pathRewrite: {
-      '^/api': '',
-    },
+    pathRewrite: { '^/api': '' },
     secure: false,
   })
 )
 
-app.use(helmet.frameguard())
-app.use(helmet.hidePoweredBy())
-
 app.get('/info', InfoController)
-app.get('/', RootController)
-app.use(express.static(REACT_APP_ENV === Env.Local ? 'build/client' : 'client'))
 
-app.get('*', RootController)
+if (NODE_ENV === Env.Prod) {
+  app.get('/', RootController)
+  app.use(express.static(APP_ENV !== Env.Local ? 'client' : 'build/client'))
+  app.get('*', RootController)
+}
 
-if (NODE_ENV !== 'test') {
+if (NODE_ENV !== Env.Test) {
   const onStarted = (err?) => {
     if (err) return console.log(err)
-    console.log(
-      `Server listening on port ${PORT}`,
-      { NODE_ENV, REACT_APP_ENV, PUBLIC_URL, API_URL },
-      '\n'
-    )
+    console.log(`Server listening on port ${SERVER_PORT}`, { NODE_ENV, APP_ENV, API_URL }, '\n')
   }
-  if (isRemoteEnv) {
+  if (APP_ENV !== Env.Local) {
     createServer(
       {
         key: readFileSync(path.resolve('./../ssl/key.pem'), { encoding: 'utf-8' }),
@@ -56,9 +47,9 @@ if (NODE_ENV !== 'test') {
         passphrase: 'zH3N3K4DKY',
       },
       app
-    ).listen(PORT, onStarted)
+    ).listen(SERVER_PORT, onStarted)
   } else {
-    app.listen(PORT, onStarted)
+    app.listen(SERVER_PORT, onStarted)
   }
 }
 

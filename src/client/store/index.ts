@@ -12,9 +12,9 @@ let store
 
 export default (state: TStore) => {
   const initialState = getInitialState(state)
-  const { NODE_ENV, REACT_APP_ENV } = initialState.environment
+  const { NODE_ENV, APP_ENV } = initialState.environment
 
-  if (NODE_ENV === Env.Test || REACT_APP_ENV === Env.RemoteProd) {
+  if (NODE_ENV === Env.Test || APP_ENV === Env.RemoteProd) {
     store = createStore(reducer, initialState, applyMiddleware(thunk))
   } else {
     const composeEnhancers = composeWithDevTools({ name: APP_NAME })

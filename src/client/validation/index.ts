@@ -1,9 +1,7 @@
-/* istanbul ignore file */
-
-export { default as checkAlphaChars } from './checkAlphaChars/index'
-export { default as checkDate } from './checkDate/index'
-export { default as checkEmail } from './checkEmail/index'
-export { default as checkMaxLength } from './checkMaxLength/index'
-export { default as checkMinLength } from './checkMinLength/index'
-export { default as checkNumber } from './checkNumber/index'
-export { default as checkPresence } from './checkPresence/index'
+export { default as checkAlphaChars } from './checkAlphaChars'
+export { default as checkDate } from './checkDate'
+export { default as checkEmail } from './checkEmail'
+export { default as checkMaxLength } from './checkMaxLength'
+export { default as checkMinLength } from './checkMinLength'
+export { default as checkNumber } from './checkNumber'
+export { default as checkPresence } from './checkPresence'

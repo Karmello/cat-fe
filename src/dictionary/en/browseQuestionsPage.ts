@@ -1,19 +1,20 @@
 import { Filter } from 'shared/utils/index'
-import { humanizeDateTime } from 'client/helpers/index'
+import { passedSince, timestampToDateTime } from 'client/helpers/index'
 
 export default {
   header: 'Browse questions',
   fields: {
     filter: {
       all: 'All',
-      created: 'Created',
-      answered: 'Answered',
-      notAnswered: 'Not answered',
-      watched: 'Watched',
+      created: 'You created',
+      answered: 'You answered',
+      notAnswered: 'You not answered',
+      followed: 'You following',
     },
     sort: {
       label: 'Sort by',
       dateCreated: 'Date created',
+      dateAnswered: 'Date answered',
       mostPopular: 'Most popular',
     },
     keywords: 'Filter by phrase(s)',
@@ -32,7 +33,7 @@ export default {
         [Filter.Created]: `${username || 'you'} created`,
         [Filter.Answered]: 'you answered',
         [Filter.NotAnswered]: 'you not yet answered',
-        [Filter.Watched]: 'you watching',
+        [Filter.Followed]: 'you following',
       }
       return (count === 1 ? 'item ' : 'items ') + filterMap[filter]
     },
@@ -41,8 +42,11 @@ export default {
       pageNo: (pageNo: number) => `Page #${pageNo}`,
     },
     item: {
-      creationDateInfo: (timestamp: number) => `Created ${humanizeDateTime(timestamp)}`,
-      answeredTimesInfo: (votes: number) => `, answered ${votes} time${votes !== 1 ? 's' : ''}`,
+      creationDateInfo: (timestamp: number): string => {
+        const [date, time] = timestampToDateTime(timestamp).split(' ')
+        return `Created on ${date} at ${time} (${passedSince(timestamp)})`
+      },
+      answeredTimesInfo: (votes: number) => `Answered ${votes} time${votes !== 1 ? 's' : ''}`,
     },
   },
   buttons: {

@@ -8,11 +8,10 @@ export default {
         label: 'Options',
         items: {
           share: 'Share',
-          watch: 'Watch',
-          unwatch: 'Unwatch',
+          follow: 'Follow',
+          unfollow: 'Unfollow',
           report: 'Report',
           delete: 'Delete',
-          back: 'Back',
         },
       },
     },
@@ -43,10 +42,10 @@ export default {
     },
   },
   buttons: {
-    answer: 'Answer the question',
+    answer: 'Answer',
     back: 'Back',
     delete: 'Delete',
     close: 'Close',
-    submit: 'Submit',
+    report: 'Report',
   },
 }

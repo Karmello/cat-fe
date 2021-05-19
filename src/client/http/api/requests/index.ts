@@ -1,20 +1,25 @@
-/* istanbul ignore file */
-
 // common
-export { default as getActivationLink } from './common/getActivationLink/index'
-export { default as readStats } from './common/readStats/index'
+export { default as getActivationLink } from './common/getActivationLink'
+export { default as readStats } from './common/readStats'
 
 // user
-export { default as authenticateUserRequest } from './user/authenticateUser/index'
-export { default as readUser } from './user/readUser/index'
-export { default as saveUserRequest } from './user/saveUser/index'
-export { default as updatePasswordRequest } from './user/updatePassword/index'
+export { default as authenticateUserRequest } from './user/authenticateUser'
+export { default as readUser } from './user/readUser'
+export { default as saveUserRequest } from './user/saveUser'
+export { default as updatePasswordRequest } from './user/updatePassword'
 
 // question
-export { default as answerQuestionRequest } from './question/answerQuestion/index'
-export { default as createQuestionRequest } from './question/createQuestion/index'
-export { default as deleteQuestionRequest } from './question/deleteQuestion/index'
-export { default as getQuestionRequest } from './question/getQuestion/index'
-export { default as getQuestionsRequest } from './question/getQuestions/index'
-export { default as reportQuestionRequest } from './question/reportQuestion/index'
-export { default as watchQuestionRequest } from './question/watchQuestion/index'
+export { default as createQuestionRequest } from './question/createQuestion'
+export { default as deleteQuestionRequest } from './question/deleteQuestion'
+export { default as getQuestionRequest } from './question/getQuestion'
+export { default as getQuestionsRequest } from './question/getQuestions'
+
+// answer
+export { default as createAnswerRequest } from './answer/createAnswer'
+
+// follow
+export { default as createFollowRequest } from './follow/createFollow'
+export { default as deleteFollowRequest } from './follow/deleteFollow'
+
+// report
+export { default as createQuestionReportRequest } from './report/createReport'

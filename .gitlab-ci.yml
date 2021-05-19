@@ -2,17 +2,9 @@ image: node:14.5.0
 cache:
   paths:
     - node_modules/
-# include:
-#   - template: Security/SAST.gitlab-ci.yml
 stages:
-  # - Security scans
   - Node.js image
   - AWS image
-# sast:
-#   stage: Security scans
-#   variables:
-#     SAST_DEFAULT_ANALYZERS: eslint, nodejs-scan
-#     SAST_EXCLUDED_PATHS: spec, test, config, scripts
 Bundle:
   only:
     - master
@@ -25,7 +17,6 @@ Bundle:
     - yarn install
     - yarn prettier
     - yarn tslint
-    - yarn test --silent
     - CI_COMMIT_SHA=$CI_COMMIT_SHA CI_COMMIT_REF_NAME=$CI_COMMIT_REF_NAME yarn build-server
     - yarn build-client
     - mkdir fe

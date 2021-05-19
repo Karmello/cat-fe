@@ -1,10 +1,11 @@
 import { CSSProperties } from 'react'
+import { AVATAR_SIZE } from 'utils/index'
 
 export default {
   containerStyle: {
     position: 'relative',
     margin: '0 auto',
-    width: '350px',
-    height: '350px',
+    width: `${AVATAR_SIZE}px`,
+    height: `${AVATAR_SIZE}px`,
   } as CSSProperties,
 }

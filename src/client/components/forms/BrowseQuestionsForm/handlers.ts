@@ -1,5 +1,6 @@
 import { QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
 import { checkMaxLength } from 'client/validation/index'
+import { submitBrowseQuestionsForm } from 'client/helpers/index'
 
 export const onFilterChangeHandler = (setFieldValue, setActivePage, value) => {
   setFieldValue('filter', value)
@@ -9,13 +10,13 @@ export const onFilterChangeHandler = (setFieldValue, setActivePage, value) => {
 export const getOnSortByChangeHandler = (setFieldValue, setActivePage) => (e, { value }) => {
   setFieldValue('sortBy', value)
   setActivePage(1)
-  document.getElementById('hiddenSearchQuestionsButton').click()
+  submitBrowseQuestionsForm()
 }
 
 export const getOnKeywordsClearClickHandler = (setFieldValue, setActivePage) => (e, { value }) => {
   setFieldValue('keywords', '')
   setActivePage(1)
-  document.getElementById('hiddenSearchQuestionsButton').click()
+  submitBrowseQuestionsForm()
 }
 
 export const getOnKeywordsChangeHandler = (setFieldValue, setFieldError) => (e, { value }) => {
@@ -27,7 +28,7 @@ export const getOnKeywordsChangeHandler = (setFieldValue, setFieldError) => (e, 
 export const getOnKeywordsModeChangeHandler = (setFieldValue, setActivePage) => (e, { value }) => {
   setFieldValue('keywordsMode', value)
   setActivePage(1)
-  document.getElementById('hiddenSearchQuestionsButton').click()
+  submitBrowseQuestionsForm()
 }
 
 export const getOnSubmitClickHandler = setActivePage => () => setActivePage(1)
