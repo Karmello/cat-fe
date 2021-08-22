@@ -9,19 +9,25 @@ export default ({ stats }) => (
     <Statistic>
       <Statistic.Value>{formatNumber(stats.count.users)}</Statistic.Value>
       <Statistic.Label>
-        {dict.homePage.stats.user[stats.count.users === 1 ? 'singular' : 'plural']}
+        <div style={{ marginTop: '10px' }}>
+          {dict.homePage.stats.user[stats.count.users === 1 ? 'singular' : 'plural']}
+        </div>
       </Statistic.Label>
     </Statistic>
     <Statistic>
       <Statistic.Value>{formatNumber(stats.count.questions)}</Statistic.Value>
       <Statistic.Label>
-        {dict.homePage.stats.question[stats.count.questions === 1 ? 'singular' : 'plural']}
+        <div style={{ marginTop: '10px' }}>
+          {dict.homePage.stats.question[stats.count.questions === 1 ? 'singular' : 'plural']}
+        </div>
       </Statistic.Label>
     </Statistic>
     <Statistic>
       <Statistic.Value>{formatNumber(stats.count.answers)}</Statistic.Value>
       <Statistic.Label>
-        {dict.homePage.stats.answer[stats.count.answers === 1 ? 'singular' : 'plural']}
+        <div style={{ marginTop: '10px' }}>
+          {dict.homePage.stats.answer[stats.count.answers === 1 ? 'singular' : 'plural']}
+        </div>
       </Statistic.Label>
     </Statistic>
   </Statistic.Group>

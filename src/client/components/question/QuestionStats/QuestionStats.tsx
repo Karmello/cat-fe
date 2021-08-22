@@ -21,45 +21,48 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
 
   return (
     <>
-      {!showColumnChart && (
-        <Segment basic>
-          {inputData.answers.map((text, i) => (
-            <div key={i}>
-              <div style={{ display: 'flex', alignItems: 'center', minWidth: '200px' }}>
-                <div>
-                  <Header size="small">{i + 1})</Header>
-                </div>
-                <div style={{ flex: 1 }}>
-                  <Header
-                    size="small"
-                    color="grey"
-                    style={{ fontStyle: 'italic', padding: '0 15px 0 15px' }}
-                  >
-                    {text}
-                  </Header>
-                </div>
-                <div style={{ width: '60px' }}>
-                  <Header size="small" color="blue">
-                    {statsData[i].percentage + '%'}
-                  </Header>
-                </div>
-                <div style={{ width: '18px' }}>
-                  {votesData[i].didAuthUserVote && <Icon {...APP_ICONS.answered} />}
-                </div>
+      <Segment basic>
+        {inputData.answers.map((text, i) => (
+          <div key={i}>
+            <div style={{ display: 'flex', alignItems: 'center', minWidth: '200px' }}>
+              <div style={{ paddingRight: '15px' }}>
+                <Header size="small">{i + 1})</Header>
               </div>
-              {i < inputData.answers.length - 1 && <Divider style={{ margin: '7px 0 7px 0' }} />}
+              <div style={{ flex: 3 }}>
+                <Header size="small" color="grey" style={{ fontStyle: 'italic' }}>
+                  {text}
+                </Header>
+              </div>
+              <div
+                style={{
+                  flex: 1,
+                  textAlign: 'center',
+                }}
+              >
+                <Header size="small" color="blue">
+                  {statsData[i].votes > 0 ? `${statsData[i].votes}x` : ''}
+                </Header>
+              </div>
+              <div
+                style={{
+                  flex: 1,
+                  textAlign: 'center',
+                }}
+              >
+                <Header size="small" color="blue">
+                  {statsData[i].votes > 0 ? `${statsData[i].percentage}%` : '-'}
+                </Header>
+              </div>
+              <div style={{ width: '18px' }}>
+                {votesData[i].didAuthUserVote && <Icon {...APP_ICONS.answered} />}
+              </div>
             </div>
-          ))}
-        </Segment>
-      )}
+            {i < inputData.answers.length - 1 && <Divider style={{ margin: '7px 0 8px 0' }} />}
+          </div>
+        ))}
+      </Segment>
       {showColumnChart && (
-        <div
-          style={{
-            width: '425px',
-            height: '425px',
-            margin: '0 auto',
-          }}
-        >
+        <div style={{ margin: '0 auto' }}>
           <ColumnChart data={statsData.filter(item => item.votes > 0)} totalVotes={totalVotesNum} />
         </div>
       )}

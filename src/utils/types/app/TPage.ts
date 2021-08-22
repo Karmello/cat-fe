@@ -6,8 +6,9 @@ type TPage = {
   key: PageKey
   path: string
   component: FunctionComponent
-  disableInitialLoadEnter?: boolean
-  allowWithoutAuth?: boolean
+  authRequired?: boolean
+  disableOnInitEnter?: boolean
+  disableRedirectToAuth?: boolean
 }
 
 export default TPage

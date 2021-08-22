@@ -16,9 +16,11 @@ const Info = () => (
       />
     }
     content={
-      <div style={{ marginBottom: '10px', textAlign: 'justify' }}>
-        {dict.homePage.info.description}
-      </div>
+      <>
+        <div style={{ marginBottom: '10px' }}>{dict.homePage.info.description.para1}</div>
+        <div style={{ marginBottom: '10px' }}>{dict.homePage.info.description.para2}</div>
+        <div style={{ marginBottom: '10px' }}>{dict.homePage.info.description.para3}</div>
+      </>
     }
   />
 )

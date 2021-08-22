@@ -7,12 +7,11 @@ const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
 const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
 const CopyPlugin = require('copy-webpack-plugin')
-const MomentLocalesPlugin = require('moment-locales-webpack-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 
 const { HotModuleReplacementPlugin, ProvidePlugin } = webpack
 
-const { NODE_ENV } = process.env
+const { NODE_ENV, APP_LANG = 'PL' } = process.env
 const isDevMode = NODE_ENV === 'development'
 
 module.exports = {
@@ -63,7 +62,6 @@ module.exports = {
   plugins: [
     new NodePolyfillPlugin(),
     new ProvidePlugin({ process: 'process/browser' }),
-    new MomentLocalesPlugin(),
     new MiniCssExtractPlugin(),
     ...(isDevMode
       ? [
@@ -81,6 +79,9 @@ module.exports = {
             ],
           }),
         ]),
+    new webpack.DefinePlugin({
+      'process.env.APP_LANG': JSON.stringify(APP_LANG),
+    }),
   ],
   module: {
     rules: [

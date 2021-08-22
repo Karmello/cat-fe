@@ -1,5 +1,6 @@
 // common
 export { default as getActivationLink } from './common/getActivationLink'
+export { default as getDeactivationLink } from './common/getDeactivationLink'
 export { default as readStats } from './common/readStats'
 
 // user
@@ -7,15 +8,17 @@ export { default as authenticateUserRequest } from './user/authenticateUser'
 export { default as readUser } from './user/readUser'
 export { default as saveUserRequest } from './user/saveUser'
 export { default as updatePasswordRequest } from './user/updatePassword'
+export { default as updatePaymentRequest } from './user/updatePayment'
 
 // question
 export { default as createQuestionRequest } from './question/createQuestion'
 export { default as deleteQuestionRequest } from './question/deleteQuestion'
-export { default as getQuestionRequest } from './question/getQuestion'
-export { default as getQuestionsRequest } from './question/getQuestions'
+export { default as readQuestionRequest } from './question/readQuestion'
+export { default as readQuestionsRequest } from './question/readQuestions'
 
 // answer
 export { default as createAnswerRequest } from './answer/createAnswer'
+export { default as updateAnswerRequest } from './answer/updateAnswer'
 
 // follow
 export { default as createFollowRequest } from './follow/createFollow'

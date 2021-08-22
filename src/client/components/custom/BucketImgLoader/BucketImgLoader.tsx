@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Image as SemanticImage, Placeholder } from 'semantic-ui-react'
+import { Image as SemanticImage } from 'semantic-ui-react'
 
 import { AVATAR_DISPLAY_SIZE } from 'utils/index'
 import { readFromBucket } from 'client/http/index'
@@ -34,7 +34,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
   useEffect(() => {
     if (src) {
       const blobToSet = Imgs.get(src)
-      if (!blobToSet) {
+      if (blobToSet === undefined) {
         setBlobUrl(null)
         readFromBucket(src).then(
           res => {
@@ -43,9 +43,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
             Imgs.set(src, url)
             loadImg(url)
           },
-          err => {
-            loadImg(defaultImg)
-          }
+          () => Imgs.set(src, null)
         )
       } else {
         setBlobUrl(blobToSet)
@@ -73,9 +71,16 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
       />
     </div>
   ) : (
-    <Placeholder style={style}>
-      <Placeholder.Image />
-    </Placeholder>
+    <div style={style}>
+      <SemanticImage
+        circular
+        src={defaultImg}
+        onClick={e => {
+          e.stopPropagation()
+          onClick()
+        }}
+      />
+    </div>
   )
 }
 

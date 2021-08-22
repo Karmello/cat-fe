@@ -1,20 +1,24 @@
 import React from 'react'
 import { connect } from 'react-redux'
 import { Icon } from 'semantic-ui-react'
-import get from 'lodash/get'
 
 import { IUser, IQuestion } from 'shared/utils/index'
 import { APP_ICONS, TStore } from 'utils/index'
-import { wasQuestionAnsweredByAuthUser } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 type TProps = {
   user: IUser
   inputData: IQuestion
-  isFollowedByAuthUser: boolean
+  isFollowedByRequestor: boolean
+  wasAnsweredByAuthUser: boolean
 }
 
-const QuestionStatusIcons = ({ user, inputData, isFollowedByAuthUser }: TProps) => (
+const QuestionStatusIcons = ({
+  user,
+  inputData,
+  isFollowedByRequestor,
+  wasAnsweredByAuthUser,
+}: TProps) => (
   <span>
     {user && user._id === inputData.creatorId && (
       <span title={dict.browseQuestionsPage.fields.filter.created}>
@@ -27,7 +31,7 @@ const QuestionStatusIcons = ({ user, inputData, isFollowedByAuthUser }: TProps) 
         />
       </span>
     )}
-    {wasQuestionAnsweredByAuthUser(inputData) && (
+    {wasAnsweredByAuthUser && (
       <span title={dict.browseQuestionsPage.fields.filter.answered}>
         <Icon
           {...APP_ICONS.answered}
@@ -38,7 +42,7 @@ const QuestionStatusIcons = ({ user, inputData, isFollowedByAuthUser }: TProps) 
         />
       </span>
     )}
-    {isFollowedByAuthUser && (
+    {isFollowedByRequestor && (
       <span title={dict.browseQuestionsPage.fields.filter.followed}>
         <Icon
           {...APP_ICONS.followed}

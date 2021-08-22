@@ -1,6 +1,13 @@
 import { TAction, ActionName } from 'utils/index'
 
-const { SwitchPage, ToggleLoading, ToggleMakingRequest, ToggleSnackBar, SetError } = ActionName
+const {
+  SwitchPage,
+  ToggleLoading,
+  ToggleMakingRequest,
+  ToggleSnackBar,
+  SetError,
+  SetCurrentAccountStatus,
+} = ActionName
 
 export default (state = {}, action: TAction) => {
   //
@@ -36,6 +43,12 @@ export default (state = {}, action: TAction) => {
       return {
         ...state,
         error: payload,
+      }
+    //
+    case SetCurrentAccountStatus:
+      return {
+        ...state,
+        currentAccountStatus: payload,
       }
     //
     default:

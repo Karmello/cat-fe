@@ -26,7 +26,7 @@ const QuestionNavigation = ({
 
   return (
     <Grid.Column verticalAlign="middle">
-      <Button.Group floated="right">
+      <Button.Group>
         <Button icon="left chevron" onClick={onNavPrevClick} />
         <Button.Or text={no} />
         <Button icon="right chevron" onClick={onNavNextClick} />

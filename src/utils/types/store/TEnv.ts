@@ -1,6 +1,7 @@
 type TEnv = {
   NODE_ENV: string
   APP_ENV: string
+  APP_LANG: string
   API_PATH: string
   API_URL: string
   AWS_BUCKET_URL: string

@@ -1,10 +1,8 @@
 import React from 'react'
 import { Dropdown, Icon, Button } from 'semantic-ui-react'
-import get from 'lodash/get'
 
 import { IQuestion } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
-import { wasQuestionAnsweredByAuthUser } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 type TProps = {
@@ -13,11 +11,15 @@ type TProps = {
   deletable: boolean
   followable: boolean
   reportable: boolean
+  reanswerable: boolean
+  reanswerMode: boolean
   inputData: IQuestion
   onDropdownShareClick: (id: string) => void
   onDropdownDeleteClick: () => void
   onDropdownReportClick: () => void
   onDropdownFollowClick: () => void
+  onDropdownReanswerClick: () => void
+  onDropdownCloseClick: () => void
   onToggleStatsClick: () => void
 }
 
@@ -27,14 +29,25 @@ const QuestionOptionsView = ({
   deletable,
   followable,
   reportable,
+  reanswerable,
+  reanswerMode,
   inputData,
   onDropdownShareClick,
   onDropdownDeleteClick,
   onDropdownReportClick,
   onDropdownFollowClick,
+  onDropdownReanswerClick,
+  onDropdownCloseClick,
   onToggleStatsClick,
 }: TProps) => (
   <div style={{ display: 'flex', height: '38px' }}>
+    {reanswerable && !reanswerMode && (
+      <div style={{ paddingRight: '2px' }}>
+        <Button icon onClick={onToggleStatsClick}>
+          <Icon name="chart bar" />
+        </Button>
+      </div>
+    )}
     <div>
       <Dropdown
         button
@@ -43,30 +56,23 @@ const QuestionOptionsView = ({
         pointing="top right"
         loading={makingRequest}
         disabled={makingRequest}
-        style={{ width: '114px' }}
       >
         <Dropdown.Menu>
-          <Dropdown.Item onClick={() => onDropdownShareClick(inputData._id)}>
-            <Icon {...APP_ICONS.share} />
-            <b style={{ position: 'relative', left: '-5px' }}>
-              {dict.modals.question.header.dropdown.items.share}
-            </b>
-          </Dropdown.Item>
+          {reanswerable && !reanswerMode && (
+            <Dropdown.Item onClick={onDropdownReanswerClick}>
+              <Icon {...APP_ICONS.reanswer} />
+              <b style={{ position: 'relative', left: '-5px' }}>
+                {dict.modals.question.header.dropdown.items.reanswer}
+              </b>
+            </Dropdown.Item>
+          )}
           {followable && (
             <Dropdown.Item onClick={onDropdownFollowClick}>
               <Icon {...APP_ICONS.followed} />
               <b style={{ position: 'relative', left: '-5px' }}>
-                {get(inputData, 'meta.isFollowedByAuthUser', false)
+                {inputData.isFollowedByRequestor
                   ? dict.modals.question.header.dropdown.items.unfollow
                   : dict.modals.question.header.dropdown.items.follow}
-              </b>
-            </Dropdown.Item>
-          )}
-          {reportable && (
-            <Dropdown.Item onClick={onDropdownReportClick}>
-              <Icon {...APP_ICONS.ban} />
-              <b style={{ position: 'relative', left: '-5px' }}>
-                {dict.modals.question.header.dropdown.items.report}
               </b>
             </Dropdown.Item>
           )}
@@ -78,16 +84,29 @@ const QuestionOptionsView = ({
               </b>
             </Dropdown.Item>
           )}
+          <Dropdown.Item onClick={() => onDropdownShareClick(inputData._id)}>
+            <Icon {...APP_ICONS.share} />
+            <b style={{ position: 'relative', left: '-5px' }}>
+              {dict.modals.question.header.dropdown.items.share}
+            </b>
+          </Dropdown.Item>
+          {reportable && (
+            <Dropdown.Item onClick={onDropdownReportClick}>
+              <Icon {...APP_ICONS.ban} />
+              <b style={{ position: 'relative', left: '-5px' }}>
+                {dict.modals.question.header.dropdown.items.report}
+              </b>
+            </Dropdown.Item>
+          )}
+          <Dropdown.Item onClick={onDropdownCloseClick}>
+            <Icon {...APP_ICONS.close} />
+            <b style={{ position: 'relative', left: '-5px' }}>
+              {dict.modals.question.header.dropdown.items.close}
+            </b>
+          </Dropdown.Item>
         </Dropdown.Menu>
       </Dropdown>
     </div>
-    {wasQuestionAnsweredByAuthUser(inputData) && (
-      <div style={{ paddingLeft: '2px' }}>
-        <Button icon onClick={onToggleStatsClick}>
-          {showColumnChart ? <Icon name="unordered list" /> : <Icon name="chart bar" />}
-        </Button>
-      </div>
-    )}
   </div>
 )
 

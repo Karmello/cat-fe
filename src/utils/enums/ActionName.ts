@@ -4,6 +4,7 @@ enum ActionName {
   HttpResponse = 'HTTP_RESPONSE',
   HttpResponseError = 'HTTP_RESPONSE_ERROR',
   ResetQuestionsData = 'RESET_QUESTIONS_DATA',
+  SetCurrentAccountStatus = 'SET_CURRENT_ACCOUNT_STATUS',
   SetError = 'SET_ERROR',
   StoreAuthToken = 'STORE_AUTH_TOKEN',
   StoreFormState = 'STORE_FORM_STATE',

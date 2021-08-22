@@ -2,69 +2,32 @@ import React, { ReactChild, useState } from 'react'
 import { connect } from 'react-redux'
 import { Segment, Divider, Header, Icon, Label } from 'semantic-ui-react'
 
-import { IUser } from 'shared/utils/index'
-import { TStore, PageKey, FormName } from 'utils/index'
-import dict from 'dictionary/index'
+import { TStore, PageKey, FormName, MY_PAGE_SECTION_CONFIG } from 'utils/index'
 
 type TProps = {
   name: PageKey | FormName
   noTopSpacing?: boolean
   onRemoveUsername?: () => void
   children: ReactChild | ReactChild[]
-  profileData: { user: IUser }
-  userFilter: {}
-}
-
-const config = {
-  [PageKey.HomePage]: {
-    iconName: 'handshake outline',
-    header: dict.homePage.header,
-  },
-  [PageKey.BrowseQuestionsPage]: {
-    iconName: 'search',
-    header: dict.browseQuestionsPage.header,
-    expanded: true,
-  },
-  [PageKey.CreateQuestionPage]: {
-    iconName: 'write',
-    header: dict.createQuestionPage.header,
-  },
-  [PageKey.ProfilePage]: {
-    iconName: 'user',
-    header: dict.profilePage.header,
-  },
-  [PageKey.SettingsPage]: {
-    iconName: 'settings',
-    header: dict.settingsPage.header,
-  },
-  [PageKey.DonationPage]: {
-    iconName: 'money bill alternate outline',
-    header: dict.donationPage.header,
-  },
-  [FormName.SaveUserForm]: {
-    iconName: 'user plus',
-    header: dict.authPage.register.header,
-  },
-  [FormName.AuthenticationForm]: {
-    iconName: 'user circle',
-    header: dict.authPage.login.header,
-  },
+  userFilter: {
+    username: string
+  }
 }
 
 const height = '50px'
 
 const MyPageSection = (props: TProps) => {
   //
-  const { name, onRemoveUsername, profileData, userFilter } = props
-  const { iconName, header } = config[name]
+  const { name, onRemoveUsername, userFilter } = props
+  const { iconName, header } = MY_PAGE_SECTION_CONFIG[name]
 
   const showUserFilter = userFilter && name === PageKey.BrowseQuestionsPage
-  const expandable = config[name].expanded !== undefined
+  const expandable = MY_PAGE_SECTION_CONFIG[name].expanded !== undefined
 
-  const [isExpanded, setIsExpanded] = useState<boolean>(config[name].expanded)
+  const [isExpanded, setIsExpanded] = useState<boolean>(MY_PAGE_SECTION_CONFIG[name].expanded)
 
   const toggleExpansion = () => {
-    config[name].expanded = !isExpanded
+    MY_PAGE_SECTION_CONFIG[name].expanded = !isExpanded
     setIsExpanded(!isExpanded)
   }
 
@@ -112,7 +75,7 @@ const MyPageSection = (props: TProps) => {
             {showUserFilter && (
               <div>
                 <Label size="large">
-                  {profileData && profileData.user.username}
+                  {userFilter.username}
                   <Icon name="delete" onClick={onRemoveUsername} />
                 </Label>
               </div>
@@ -138,6 +101,5 @@ const MyPageSection = (props: TProps) => {
 }
 
 export default connect((store: TStore) => ({
-  profileData: store.remoteData.profileData,
   userFilter: store.form[FormName.BrowseQuestionsForm].userFilter,
 }))(MyPageSection)

@@ -1,12 +1,14 @@
+import { Currency } from 'utils/index'
+
 export default {
   header: 'Donation',
   paragraphs: {
-    thankYou: (name: string) => `Thank you ${name} !`,
+    thankYou: 'Thank you !',
   },
   form: {
     fields: {
       amount: {
-        label: 'Amount (USD)',
+        label: (currency: Currency) => `Amount (${currency})`,
       },
     },
   },
@@ -19,6 +21,5 @@ export default {
     amount: 'amount',
     status: 'status',
   },
-  info:
-    'This application is 100% free of charges and ads, thus any voluntary financial support from your side would be very welcome.',
+  info: 'Thank you for any voluntary financial support from your side !',
 }

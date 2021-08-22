@@ -115,7 +115,7 @@ export default ({
       return (
         <>
           <Loader indeterminate active={isSubmitting}>
-            {dict.authPage.register.loader}
+            {isNew ? dict.authPage.register.loader : dict.settingsPage.loader}
           </Loader>
           <Form onSubmit={handleSubmit}>
             <Form.Input
@@ -225,7 +225,7 @@ export default ({
               color="blue"
               disabled={!dirty || !isValid || isSubmitting}
             >
-              {dict.authPage.register.submit}
+              {isNew ? dict.authPage.register.submit : dict.settingsPage.buttons.save}
             </Button>
           </Form>
         </>

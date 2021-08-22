@@ -12,11 +12,10 @@ export default {
           unfollow: 'Unfollow',
           report: 'Report',
           delete: 'Delete',
+          reanswer: 'Reanswer',
+          close: 'Close',
         },
       },
-    },
-    content: {
-      totalVotes: (total: number) => `${total}x in total`,
     },
   },
   deleteQuestion: {
@@ -33,13 +32,16 @@ export default {
     },
   },
   noAccess: {
-    header: 'Info',
+    header: 'Stop',
     description: {
-      actionNotAllowedReasonOne:
-        "Sorry, you're not allowed to do this. Please register or log in first.",
-      actionNotAllowedReasonTwo:
-        "Sorry, you're not allowed to do this. Please activate your account first.",
+      actionNotAllowedReasonOne: 'You need to be logged in.',
+      actionNotAllowedReasonTwo: 'You need to confirm your e-mail.',
+      actionNotAllowedReasonThree:
+        'To activate all the features for good, please go to settings and make one time payment.',
     },
+  },
+  confirm: {
+    content: 'Are you sure you want to proceed with this action ?',
   },
   buttons: {
     answer: 'Answer',
@@ -47,5 +49,8 @@ export default {
     delete: 'Delete',
     close: 'Close',
     report: 'Report',
+    proceed: 'Proceed',
+    cancel: 'Cancel',
+    clear: 'Clear',
   },
 }

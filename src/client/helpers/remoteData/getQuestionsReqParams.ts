@@ -6,10 +6,10 @@ import { TBrowseQuestionsFormValues, TRemoteData } from 'utils/index'
 export default (
   values: TBrowseQuestionsFormValues,
   pageNo: number,
-  filterByOtherUser: boolean,
+  userFilter: { _id: string },
   remoteData: TRemoteData
 ): IRequestQuery => ({
-  userId: filterByOtherUser ? get(remoteData, 'profileData.user._id') : get(remoteData, 'user._id'),
+  userId: userFilter ? userFilter._id : get(remoteData, 'user._id'),
   filter: values.filter,
   sortBy: values.sortBy,
   pageNo,

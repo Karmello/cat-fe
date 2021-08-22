@@ -1,3 +1,4 @@
-import moment from 'moment/moment'
+import { format } from 'date-fns'
+import { DATE_TIME_FORMAT } from 'shared/utils/index'
 
-export default (timestamp: number) => moment.utc(timestamp).format('YYYY-MM-DD hh:mm:ss')
+export default (timestamp: number) => format(timestamp, DATE_TIME_FORMAT)

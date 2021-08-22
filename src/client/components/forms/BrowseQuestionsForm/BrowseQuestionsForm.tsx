@@ -3,8 +3,8 @@ import { connect } from 'react-redux'
 import { Form, Loader, Grid } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
-import { TBrowseQuestionsFormValues, TStore, FormName } from 'utils/index'
-import { getQuestionsRequest } from 'client/http/index'
+import { TBrowseQuestionsFormValues, TStore, FormName, AccountStatus } from 'utils/index'
+import { readQuestionsRequest } from 'client/http/index'
 import { submitBrowseQuestionsForm } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
@@ -15,7 +15,7 @@ const BrowseQuestionsForm = ({
   children,
   activePage,
   setActivePage,
-  user,
+  currentAccountStatus,
   browseQuestionsForm,
 }) => {
   //
@@ -24,9 +24,9 @@ const BrowseQuestionsForm = ({
   }, [])
 
   const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
-  const showMenu = user && user.active && !filterByOtherUser
+  const showMenu = currentAccountStatus === AccountStatus.PAID && !filterByOtherUser
 
-  const onSubmit = (values: TBrowseQuestionsFormValues) => getQuestionsRequest(values, activePage)
+  const onSubmit = (values: TBrowseQuestionsFormValues) => readQuestionsRequest(values, activePage)
 
   return (
     <Formik
@@ -37,7 +37,7 @@ const BrowseQuestionsForm = ({
     >
       {({ values, handleSubmit, isSubmitting, setFieldError, setFieldValue, setValues }) => {
         //
-        children(isSubmitting, setValues)
+        children(setValues)
 
         return (
           <Form onSubmit={handleSubmit}>
@@ -81,6 +81,6 @@ const BrowseQuestionsForm = ({
 }
 
 export default connect((store: TStore) => ({
-  user: store.remoteData.user,
+  currentAccountStatus: store.app.currentAccountStatus,
   browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
 }))(BrowseQuestionsForm)

@@ -7,22 +7,18 @@
 
 .fluidMenu {
   display: flex;
-  flex-flow: row wrap;
+  flex-flow: column nowrap;
+  align-items: center;
 }
 
 .fluidMenuItem {
   white-space: nowrap;
   margin: 3px;
+  flex: 1;
+  width: 100%;
+  max-width: 350px;
 }
 
-@media only screen and (min-width: 767px) {
-  .fluidMenuItem {
-    flex: 1;
-  }
-}
-
-@media only screen and (min-width: 767px) {
-  .fluidMenuItem > * {
-    text-align: left !important;
-  }
+.fluidMenuItem > * {
+  text-align: left !important;
 }

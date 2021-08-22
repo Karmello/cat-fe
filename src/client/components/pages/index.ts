@@ -16,6 +16,7 @@ const config = {
     key: PageKey.RootPage,
     path: '/',
     component: RootPage,
+    disableOnInitEnter: true,
   },
   [PageKey.AuthPage]: {
     key: PageKey.AuthPage,
@@ -31,17 +32,18 @@ const config = {
     key: PageKey.ProfilePage,
     path: '/profile',
     component: ProfilePage,
+    authRequired: true,
   },
   [PageKey.SettingsPage]: {
     key: PageKey.SettingsPage,
     path: '/settings',
     component: SettingsPage,
+    authRequired: true,
   },
   [PageKey.DonationPage]: {
     key: PageKey.DonationPage,
     path: '/donation',
     component: DonationPage,
-    allowWithoutAuth: true,
   },
   [PageKey.CreateQuestionPage]: {
     key: PageKey.CreateQuestionPage,
@@ -57,13 +59,13 @@ const config = {
     key: PageKey.QuestionPage,
     path: '/question',
     component: QuestionPage,
-    allowWithoutAuth: true,
+    disableRedirectToAuth: true,
   },
   [PageKey.ErrorPage]: {
     key: PageKey.ErrorPage,
     path: '/error',
     component: ErrorPage,
-    disableInitialLoadEnter: true,
+    disableOnInitEnter: true,
   },
 }
 

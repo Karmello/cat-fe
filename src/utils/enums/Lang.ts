@@ -1,6 +1,6 @@
 enum Lang {
-  EN = 'en',
-  PL = 'pl',
+  EN = 'EN',
+  PL = 'PL',
 }
 
 export default Lang

@@ -27,6 +27,11 @@ body {
   margin: 0 !important;
 }
 
+.ui.pagination.menu .item {
+  padding-left: 0;
+  padding-right: 0;
+}
+
 i.bordered.icon {
   padding: 0.52em 0 !important;
 }

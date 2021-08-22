@@ -17,7 +17,6 @@ const BrowseQuestionsPageView = props => {
     activePage,
     setActivePage,
     paginationDisabled,
-    setPaginationDisabled,
     onScrollUpBtnClick,
     onRemoveUsername,
   } = props
@@ -26,8 +25,7 @@ const BrowseQuestionsPageView = props => {
     <>
       <MyPageSection name={PageKey.BrowseQuestionsPage} onRemoveUsername={onRemoveUsername}>
         <BrowseQuestionsForm activePage={activePage} setActivePage={setActivePage}>
-          {(isSubmitting, setValues) => {
-            if (isSubmitting !== paginationDisabled) setPaginationDisabled(isSubmitting)
+          {setValues => {
             children(setValues)
           }}
         </BrowseQuestionsForm>
@@ -36,6 +34,7 @@ const BrowseQuestionsPageView = props => {
         <Divider hidden section />
         <QuestionsListNav {...props} />
         <QuestionsList
+          activePage={activePage}
           paginationDisabled={paginationDisabled}
           onScrollUpBtnClick={onScrollUpBtnClick}
         />

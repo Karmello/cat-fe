@@ -2,8 +2,9 @@ import { QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
 import { checkMaxLength } from 'client/validation/index'
 import { submitBrowseQuestionsForm } from 'client/helpers/index'
 
-export const onFilterChangeHandler = (setFieldValue, setActivePage, value) => {
-  setFieldValue('filter', value)
+export const onFilterChangeHandler = (setFieldValue, setActivePage, filter, sortBy) => {
+  setFieldValue('filter', filter)
+  setFieldValue('sortBy', sortBy)
   setActivePage(1)
 }
 

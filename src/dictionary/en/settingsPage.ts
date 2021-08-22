@@ -2,19 +2,12 @@ export default {
   header: 'Settings',
   tabs: {
     personalDetails: 'User details',
-    password: 'Password',
     profilePicture: 'Avatar',
+    password: 'Password',
+    payment: 'Payment',
+    deactivation: 'Deactivation',
   },
   userDetails: {
-    messages: {
-      saved: 'Saved !',
-    },
-  },
-  password: {
-    fields: {
-      currentPassword: 'Current password',
-      newPassword: 'New password',
-    },
     messages: {
       saved: 'Saved !',
     },
@@ -30,12 +23,31 @@ export default {
       error: 'Something went wrong :(',
     },
   },
+  password: {
+    fields: {
+      currentPassword: 'Current password',
+      newPassword: 'New password',
+    },
+    messages: {
+      saved: 'Saved !',
+    },
+  },
+  deactivation: {
+    info:
+      "You can use this form to completely deactivate your account. Deactivation means your profile, all questions you ever created and all your answers to questions created by others will be removed. After submitting this form, you'll receive an email with deactivation link which you have to click to confirm your decision and finalize deactivation. You'll be able to use the same email to register with us again, but your content will never be restored.",
+    label: 'I would like to deactivate my account.',
+    confirmModal: {
+      header: 'Deactivation',
+      snackBarMsg: 'Please check your mailbox for deactivation link.',
+    },
+  },
   buttons: {
     submit: 'Submit',
     upload: 'Upload',
     open: 'Open ...',
     clear: 'Clear',
     reset: 'Reset',
+    deactivate: 'Deactivate',
   },
   loader: 'Submitting ...',
 }

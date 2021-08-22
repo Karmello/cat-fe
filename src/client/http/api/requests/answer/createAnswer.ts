@@ -1,9 +1,8 @@
-import { IQuestion, ApiUrlPath, Filter } from 'shared/utils/index'
-import { PageKey, FormName, ModalName, TAnswerQuestionFormValues } from 'utils/index'
+import { IQuestion, ApiUrlPath } from 'shared/utils/index'
+import { PageKey, ModalName, TAnswerQuestionFormValues, AccountStatus } from 'utils/index'
 import { getStore } from 'client/store/index'
 import { toggleModal, storeUpdatedQuestion, storeNewQuestionData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
-import { submitBrowseQuestionsForm } from 'client/helpers/index'
 
 export default async (
   inputData: IQuestion,
@@ -11,11 +10,11 @@ export default async (
 ): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
-  const { environment, app, form, remoteData } = getState()
+  const { environment, app } = getState()
   const selectedIndexes = []
 
-  // checking if logged in
-  if (!remoteData.user || !remoteData.user.active) {
+  // account status check
+  if (![AccountStatus.CONFIRMED, AccountStatus.PAID].includes(app.currentAccountStatus)) {
     return dispatch(toggleModal(ModalName.NoAccessModal, true))
   }
 
@@ -37,16 +36,7 @@ export default async (
       if (app.currentPageKey === PageKey.CreateQuestionPage) {
         dispatch(storeNewQuestionData(res.data))
       } else {
-        inputData.answersCollection.push(res.data)
-        dispatch(storeUpdatedQuestion(inputData))
-      }
-
-      // refreshing list
-      if (
-        app.currentPageKey === PageKey.BrowseQuestionsPage &&
-        form[FormName.BrowseQuestionsForm].filter === Filter.NotAnswered
-      ) {
-        submitBrowseQuestionsForm()
+        dispatch(storeUpdatedQuestion(res.data.data[0]))
       }
     })
 }

@@ -20,7 +20,7 @@ export default (inputData: IQuestion): Promise<any> =>
       .then(
         res => {
           // storing updated data
-          inputData.meta.isFollowedByAuthUser = false
+          inputData.isFollowedByRequestor = false
           dispatch(storeUpdatedQuestion(inputData))
 
           // refreshing list

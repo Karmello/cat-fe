@@ -17,9 +17,9 @@ const ColumnChart = ({ data, totalVotes }: TProps) => {
     fade(DARK_BROWN, Number(data[index].votes / totalVotes))
 
   return (
-    <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }}>
+    <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }} width={650} height={250}>
       <VictoryBar
-        barWidth={23}
+        barWidth={50}
         categories={getColumnsLabels(data)}
         labelComponent={<VictoryLabel />}
         style={{

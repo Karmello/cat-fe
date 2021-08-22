@@ -6,9 +6,9 @@ import { TStore } from 'utils/index'
 import { readStats } from 'client/http/index'
 import { storeStatsData } from 'client/store/actions'
 
-import Steps from './Steps/HomePage.steps'
-import Stats from './Stats/HomePage.stats'
-import Info from './Info/HomePage.info'
+import Steps from './Steps/HomePageSteps'
+import Stats from './Stats/HomePageStats'
+import Info from './Info/HomePageInfo'
 
 const HomePage = ({ stats }) => {
   //
