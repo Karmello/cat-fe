@@ -2,93 +2,137 @@ import React, { useEffect } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { Container } from 'semantic-ui-react'
-import isEmpty from 'lodash/isEmpty'
+import qs from 'qs'
 
 import { IUser, X_AUTH_TOKEN } from 'shared/utils/index'
-import { PageKey, TStore, TPage, REQUEST_DELAY } from 'utils/index'
-import { getPageByPath, getPageByKey, removeLocalItem, navigateTo } from 'client/helpers/index'
+import { PageKey, TStore, AccountStatus } from 'utils/index'
 import { switchPage, toggleLoading } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/index'
 import { AppBar, AppFooter } from 'client/components/index'
 
-import AccountActivationMsg from './AccountActivationMsg/AccountActivationMsg'
+import {
+  getPageByPath,
+  getPageByKey,
+  getLocalItem,
+  removeLocalItem,
+  navigateTo,
+} from 'client/helpers/index'
 
+import AccountActivationMsg from './AccountActivationMsg/AccountActivationMsg'
 import styles from 'client/styles.module.css'
 
 type TProps = {
-  authToken: string
-  initialLoad: boolean
-  setInitialLoad: (initialLoad: boolean) => void
-}
-
-type TStateProps = {
+  currentAccountStatus: AccountStatus
   currentPageKey: PageKey
   user: IUser
 }
 
-const RootPage = ({
-  authToken,
-  initialLoad,
-  setInitialLoad,
-  currentPageKey,
-  user,
-}: TProps & TStateProps) => {
+const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
   //
-  const { pathname } = useLocation()
   const dispatch = useDispatch()
+  const { pathname, search } = useLocation()
 
-  const _navigateTo = (page: TPage) => {
-    if (page.path !== pathname) navigateTo(page.key)
-    if (page.key !== currentPageKey) dispatch(switchPage(page.key))
+  const updateCurrentPageKey = (targetPageKey: PageKey) => {
+    if (targetPageKey !== currentPageKey) {
+      dispatch(switchPage(targetPageKey))
+    }
   }
 
-  const shouldNavigateHome = (targetPage: TPage) =>
-    targetPage.disableInitialLoadEnter ||
-    [PageKey.RootPage, PageKey.AuthPage].includes(targetPage.key)
-
+  // checking for logout query param
   useEffect(() => {
-    let targetPage = getPageByPath(pathname) || ({} as TPage)
-    if (initialLoad) {
-      dispatch(toggleLoading(true))
-      if (!authToken) {
-        setTimeout(() => {
-          _navigateTo(targetPage.allowWithoutAuth ? targetPage : getPageByKey(PageKey.AuthPage))
-          dispatch(toggleLoading(false))
-          setInitialLoad(false)
-        }, REQUEST_DELAY)
+    if (qs.parse(search.substring(1)).hasOwnProperty('logout')) {
+      removeLocalItem(X_AUTH_TOKEN)
+      window.location.assign('/')
+    }
+  }, [])
+
+  // redirecting unknown user to authorization page on initial app enter
+  useEffect(() => {
+    const authToken = getLocalItem(X_AUTH_TOKEN)
+    if (!authToken) {
+      let targetPage = getPageByPath(pathname)
+      if (targetPage.disableRedirectToAuth) {
+        updateCurrentPageKey(targetPage.key)
       } else {
-        if (!user && targetPage.key !== PageKey.ErrorPage) {
-          authenticateUserRequest()
-            .then(() => {
-              if (shouldNavigateHome(targetPage)) targetPage = getPageByKey(PageKey.HomePage)
-              _navigateTo(targetPage)
-              dispatch(toggleLoading(false))
-              setInitialLoad(false)
-            })
-            .catch(() => {
-              removeLocalItem(X_AUTH_TOKEN)
-              setInitialLoad(false)
-            })
+        navigateTo(PageKey.AuthPage, undefined, true)
+        updateCurrentPageKey(PageKey.AuthPage)
+      }
+    }
+  }, [])
+
+  // authenticating user on initial app enter when token available
+  useEffect(() => {
+    const authToken = getLocalItem(X_AUTH_TOKEN)
+    if (authToken) {
+      dispatch(toggleLoading(true))
+      let targetPage = getPageByPath(pathname)
+      authenticateUserRequest()
+        .then(() => {
+          if (!targetPage || targetPage.disableOnInitEnter) {
+            navigateTo(PageKey.HomePage)
+            updateCurrentPageKey(PageKey.HomePage)
+          } else {
+            updateCurrentPageKey(targetPage.key)
+          }
+          dispatch(toggleLoading(false))
+        })
+        .catch(() => {
+          removeLocalItem(X_AUTH_TOKEN)
+          if (targetPage.key !== PageKey.AuthPage) {
+            navigateTo(PageKey.AuthPage)
+          }
+          updateCurrentPageKey(PageKey.AuthPage)
+        })
+    }
+  }, [])
+
+  // handling unknown user page change
+  useEffect(() => {
+    const authToken = getLocalItem(X_AUTH_TOKEN)
+    // making sure it's unknown user and it's not an initial app enter
+    if (!authToken && currentPageKey !== PageKey.RootPage) {
+      let targetPage = getPageByPath(pathname)
+      // when navigating to any other page then root
+      if (![PageKey.RootPage].includes(targetPage.key)) {
+        // when target page requires authentication
+        if (targetPage.authRequired) {
+          navigateTo(PageKey.AuthPage, undefined, true)
+          updateCurrentPageKey(PageKey.AuthPage)
+        } else {
+          updateCurrentPageKey(targetPage.key)
         }
       }
-    } else {
-      dispatch(toggleLoading(false))
-      if (isEmpty(targetPage)) targetPage = getPageByKey(PageKey.HomePage)
-      if (targetPage.key !== currentPageKey) _navigateTo(targetPage)
     }
-  })
+  }, [pathname])
 
+  // handling authenticated user page change
+  useEffect(() => {
+    const authToken = getLocalItem(X_AUTH_TOKEN)
+    // making sure it's authenticated user and it's not an initial app enter
+    if (authToken && currentPageKey !== PageKey.RootPage) {
+      let targetPage = getPageByPath(pathname)
+      // when trying to navigate to authorization page
+      if (targetPage.key === PageKey.AuthPage) {
+        navigateTo(PageKey.HomePage, undefined, true)
+        updateCurrentPageKey(PageKey.HomePage)
+      } else {
+        // navigating to any other page then auth page
+        updateCurrentPageKey(targetPage.key)
+      }
+    }
+  }, [pathname])
+
+  // Showing white empty page when root page as current page
   if (currentPageKey === PageKey.RootPage) return null
 
   const currentPage = getPageByKey(currentPageKey)
-  if (!currentPage || (initialLoad && currentPage.disableInitialLoadEnter)) return null
 
   return (
     <>
       <AppBar />
       <div className={styles.container}>
         <Container fluid>
-          <AccountActivationMsg user={user} />
+          <AccountActivationMsg user={user} currentAccountStatus={currentAccountStatus} />
           <currentPage.component />
         </Container>
       </div>
@@ -98,6 +142,7 @@ const RootPage = ({
 }
 
 export default connect<any, any, any>((store: TStore) => ({
+  currentAccountStatus: store.app.currentAccountStatus,
   currentPageKey: store.app.currentPageKey,
   user: store.remoteData.user,
 }))(RootPage)

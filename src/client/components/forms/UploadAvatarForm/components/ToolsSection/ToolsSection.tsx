@@ -6,7 +6,7 @@ import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 import cropperDefaults from './../../defaults'
 
-const ToolsSection = ({ cropper, setCropper, isLoading }) => {
+const ToolsSection = ({ cropper, setCropper, disabled }) => {
   const onZoomChange = value => setCropper({ ...cropper, zoom: Number(value) })
   const onRotationChange = value => setCropper({ ...cropper, rotation: Number(value) })
 
@@ -26,7 +26,7 @@ const ToolsSection = ({ cropper, setCropper, isLoading }) => {
                   max={maxZoom}
                   step={0.001}
                   tooltip={false}
-                  disabled={isLoading || !cropper.image}
+                  disabled={disabled}
                   onChange={onZoomChange}
                 />
               </div>
@@ -43,7 +43,7 @@ const ToolsSection = ({ cropper, setCropper, isLoading }) => {
                   max={360}
                   step={0.001}
                   tooltip={false}
-                  disabled={isLoading || !cropper.image}
+                  disabled={disabled}
                   onChange={onRotationChange}
                 />
               </div>

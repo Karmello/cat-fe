@@ -1,6 +1,6 @@
 import { Lang } from 'utils/index'
 
-const lang = Lang.EN
+const lang = Lang[process.env.APP_LANG].toLowerCase()
 
 const app = require(`./${lang}/app`).default
 const authPage = require(`./${lang}/authPage`).default

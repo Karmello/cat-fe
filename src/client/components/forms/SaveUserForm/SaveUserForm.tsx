@@ -9,7 +9,7 @@ import { toggleSnackBar } from 'client/store/actions'
 import { getHandleApiErrorMethod } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
-import View from './SaveUserForm.view'
+import View from './SaveUserFormView'
 
 const countries = COUNTRIES.map(c => ({
   key: c.value,

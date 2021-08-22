@@ -2,11 +2,12 @@ import React from 'react'
 import { Header, Segment, Icon, Grid, Placeholder, Button, Divider } from 'semantic-ui-react'
 
 import { IUser } from 'shared/utils/index'
-import { COUNTRY_FLAG_SIZE, TProfileData, PageKey } from 'utils/index'
+import { COUNTRY_FLAG_SIZE, TProfileData, PageKey, AccountStatus } from 'utils/index'
 import { UserAvatar, MyPageSection } from 'client/components/index'
 import dict from 'dictionary/index'
 
 type TProps = {
+  currentAccountStatus: AccountStatus
   profileData: TProfileData
   authUser: IUser
   src: string
@@ -16,8 +17,19 @@ type TProps = {
 
 const ProfilePageView = (props: TProps) => {
   //
-  const { profileData, authUser, src, countryLabel, onUserQuestionsClick } = props
+  const {
+    currentAccountStatus,
+    profileData,
+    authUser,
+    src,
+    countryLabel,
+    onUserQuestionsClick,
+  } = props
+
   if (!authUser) return null
+
+  const showGoToQuestionsButton =
+    currentAccountStatus === AccountStatus.PAID && profileData?.count.questions > 0
 
   return (
     <MyPageSection name={PageKey.ProfilePage}>
@@ -35,20 +47,50 @@ const ProfilePageView = (props: TProps) => {
                       <span style={{ textDecoration: 'underline' }}>
                         {profileData.user.username}
                       </span>
-                      {authUser._id === profileData.user._id && profileData.user.active && (
-                        <span
-                          style={{ marginLeft: '5px' }}
-                          title={dict.profilePage.badge.activatedIconTitle}
-                        >
-                          <Icon name="check circle outline" color="green" />
+                      {authUser._id === profileData.user._id && authUser.config.payment && (
+                        <span style={{ marginLeft: '5px', position: 'relative', bottom: '1px' }}>
+                          <Icon
+                            title={dict.profilePage.badge.fullAccount}
+                            name="star"
+                            color="yellow"
+                          />
                         </span>
                       )}
                     </Header>
                     <Header.Subheader>
-                      <a href={'mailto:' + profileData.user.email}>{profileData.user.email}</a>
+                      <div style={{ display: 'flex', alignItems: 'flex-end' }}>
+                        <div>
+                          <a href={'mailto:' + profileData.user.email}>{profileData.user.email}</a>
+                        </div>
+                        <div>
+                          {authUser._id === profileData.user._id && (
+                            <span
+                              style={{ marginLeft: '5px', position: 'relative', bottom: '3px' }}
+                            >
+                              {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
+                                currentAccountStatus
+                              ) ? (
+                                <Icon
+                                  title={dict.profilePage.badge.emailStatus.confirmed}
+                                  name="check circle outline"
+                                  color="green"
+                                  size="large"
+                                />
+                              ) : (
+                                <Icon
+                                  title={dict.profilePage.badge.emailStatus.notConfirmed}
+                                  name="ban"
+                                  color="red"
+                                  size="large"
+                                />
+                              )}
+                            </span>
+                          )}
+                        </div>
+                      </div>
                     </Header.Subheader>
                     <Header.Subheader>
-                      {dict.profilePage.badge.userSinceInfo(profileData.user.registeredAt)}
+                      {dict.profilePage.badge.userSinceInfo(profileData.user.config.registeredAt)}
                     </Header.Subheader>
                   </div>
                   <div>
@@ -62,7 +104,7 @@ const ProfilePageView = (props: TProps) => {
                     />
                   </div>
                 </div>
-                {profileData.user._id !== authUser._id && (
+                {showGoToQuestionsButton && (
                   <>
                     <Divider section />
                     <div style={{ textAlign: 'center' }}>

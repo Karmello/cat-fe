@@ -7,14 +7,18 @@ export const APP_ICONS = {
   all: { name: 'database', color: 'brown' },
   created: { name: 'user', color: 'blue' },
   answered: { name: 'check', color: 'green' },
-  notAnswered: { name: 'minus', color: 'red' },
+  notAnswered: { name: 'question', color: 'red' },
   followed: { name: 'eye', color: 'yellow' },
   delete: { name: 'remove circle', color: 'red' },
+  reanswer: { name: 'edit outline', color: 'green' },
   ban: { name: 'ban', color: 'red' },
   share: { name: 'share square', color: 'blue' },
   personalDetails: { name: 'user', color: 'violet' },
   profilePicture: { name: 'picture', color: 'violet' },
   password: { name: 'lock', color: 'violet' },
+  payment: { name: 'payment', color: 'blue' },
+  deactivation: { name: 'user delete', color: 'red' },
+  close: { name: 'window close outline', color: 'black' },
 } as {
   [key: string]: { name: any; color?: any }
 }

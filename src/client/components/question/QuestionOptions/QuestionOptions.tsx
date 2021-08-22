@@ -2,7 +2,7 @@ import React from 'react'
 import { connect, useDispatch } from 'react-redux'
 
 import { IUser, IQuestion, ReportReason } from 'shared/utils/index'
-import { PageKey, ModalName, AppSnackBarType, TStore } from 'utils/index'
+import { PageKey, ModalName, AppSnackBarType, TStore, AccountStatus } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
 import { copyToClipboard, getPageByKey } from 'client/helpers/index'
 import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
@@ -18,21 +18,29 @@ import {
 import QuestionOptionsView from './QuestionOptionsView'
 
 type TProps = {
+  currentAccountStatus: AccountStatus
   user: IUser
   inputData: IQuestion
   showColumnChart: boolean
   makingRequest: boolean
+  reanswerMode: boolean
   setMakingRequest: (isMaking: boolean) => void
+  setReanswerMode: (modeOn: boolean) => void
   onToggleStatsClick: () => void
+  onModalClose?: () => void
 }
 
 const QuestionOptions = ({
+  currentAccountStatus,
   user,
   inputData,
   showColumnChart,
   makingRequest,
+  reanswerMode,
   setMakingRequest,
+  setReanswerMode,
   onToggleStatsClick,
+  onModalClose,
 }: TProps) => {
   //
   const dispatch = useDispatch()
@@ -40,17 +48,25 @@ const QuestionOptions = ({
   let deletable = false
   let followable = false
   let reportable = false
+  let reanswerable = false
 
   if (user) {
-    deletable = user._id === inputData.creatorId
-    followable = user._id !== inputData.creatorId
-    reportable = user._id !== inputData.creatorId
+    if (currentAccountStatus === AccountStatus.PAID) {
+      deletable = user._id === inputData.creatorId
+      followable = user._id !== inputData.creatorId
+      reportable = user._id !== inputData.creatorId
+    }
+    reanswerable = Boolean(inputData.voting)
   }
 
   const onDropdownShareClick = (id: string) => {
-    copyToClipboard(window.location.origin + getPageByKey(PageKey.QuestionPage).path + '?_id=' + id)
+    const href = window.location.origin + getPageByKey(PageKey.QuestionPage).path + '?_id=' + id
+    copyToClipboard(href)
     dispatch(
-      toggleSnackBar(AppSnackBarType.Success, dict.questionPage.header.dropdown.linkCopiedMsg)
+      toggleSnackBar(AppSnackBarType.Success, dict.questionPage.header.dropdown.linkCopiedMsg, {
+        text: dict.questionPage.header.dropdown.open,
+        href,
+      })
     )
   }
   const onDropdownDeleteClick = () => dispatch(toggleModal(ModalName.DeleteQuestionModal, true))
@@ -59,11 +75,15 @@ const QuestionOptions = ({
 
   const onDropdownFollowClick = () => {
     setMakingRequest(true)
-    if (!inputData.meta.isFollowedByAuthUser) {
+    if (!inputData.isFollowedByRequestor) {
       createFollowRequest(inputData).then(() => setMakingRequest(false))
     } else {
       deleteFollowRequest(inputData).then(() => setMakingRequest(false))
     }
+  }
+
+  const onDropdownReanswerClick = () => {
+    setReanswerMode(!reanswerMode)
   }
 
   const onDelete = (id: string) => {
@@ -105,11 +125,6 @@ const QuestionOptions = ({
     dispatch(toggleModal(ModalName.ReportQuestionModal, false))
   }
 
-  const onModalClose = () => {
-    dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
-    dispatch(toggleModal(ModalName.ReportQuestionModal, false))
-  }
-
   return (
     <>
       <QuestionOptionsView
@@ -118,10 +133,14 @@ const QuestionOptions = ({
         deletable={deletable}
         followable={followable}
         reportable={reportable}
+        reanswerable={reanswerable}
+        reanswerMode={reanswerMode}
         onDropdownShareClick={onDropdownShareClick}
         onDropdownDeleteClick={onDropdownDeleteClick}
         onDropdownReportClick={onDropdownReportClick}
         onDropdownFollowClick={onDropdownFollowClick}
+        onDropdownReanswerClick={onDropdownReanswerClick}
+        onDropdownCloseClick={onModalClose}
         onToggleStatsClick={onToggleStatsClick}
         inputData={inputData}
       />
@@ -142,5 +161,6 @@ const QuestionOptions = ({
 }
 
 export default connect((store: TStore) => ({
+  currentAccountStatus: store.app.currentAccountStatus,
   user: store.remoteData.user,
 }))(QuestionOptions)

@@ -6,7 +6,7 @@ import get from 'lodash/get'
 import qs from 'qs'
 
 import { PageKey, TStore, TRemoteData } from 'utils/index'
-import { getQuestionRequest } from 'client/http/index'
+import { readQuestionRequest } from 'client/http/index'
 import { getPageByKey } from 'client/helpers/index'
 import { resetQuestionsData } from 'client/store/actions/index'
 import { AnswerQuestionForm } from 'client/components/index'
@@ -24,7 +24,7 @@ const QuestionPage = ({ remoteData }: TProps) => {
     const pagePath = getPageByKey(PageKey.QuestionPage)
     if (pathname === pagePath.path) {
       const { _id } = qs.parse(search.substring(1))
-      if (_id) getQuestionRequest(_id.toString())
+      if (_id) readQuestionRequest(_id.toString())
     }
     return () => {
       dispatch(resetQuestionsData())

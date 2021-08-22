@@ -3,13 +3,13 @@ import { connect, useDispatch } from 'react-redux'
 
 import { uploadToBucket } from 'client/http/index'
 import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers/index'
-import { toggleLoading, toggleSnackBar } from 'client/store/actions/index'
+import { toggleSnackBar } from 'client/store/actions/index'
 import { REQUEST_DELAY, AppSnackBarType } from 'utils/index'
 
 import { getCroppedImg } from './helpers/index'
 import dict from './dictionary'
 import cropperDefaults from './defaults'
-import View from './UploadAvatarForm.view'
+import View from './UploadAvatarFormView'
 
 const IMAGE_INPUT_ID = 'imageInput'
 
@@ -68,7 +68,7 @@ const UploadAvatarForm = ({ userId }: TProps) => {
   }
 
   const onUploadClick = () => {
-    dispatch(toggleLoading(true))
+    setLoading(true)
     setTimeout(() => {
       const url = getUserAvatarUrl(userId)
       const file = base64ToFile(cropper.image, 'avatar.png')
@@ -79,12 +79,12 @@ const UploadAvatarForm = ({ userId }: TProps) => {
           .then(() => {
             Imgs.remove(url)
             setCropper(cropperDefaults)
-            dispatch(toggleLoading(false))
+            setLoading(false)
             dispatch(toggleSnackBar(AppSnackBarType.Success, dict.msgs.success))
             imageInputElem.value = ''
           })
           .catch(() => {
-            dispatch(toggleLoading(false))
+            setLoading(false)
             dispatch(toggleSnackBar(AppSnackBarType.Error, dict.msgs.error))
             imageInputElem.value = ''
           })

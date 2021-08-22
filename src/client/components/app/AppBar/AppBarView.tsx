@@ -2,9 +2,11 @@ import React from 'react'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
 import dict from 'dictionary/index'
-import { PageKey } from 'utils/index'
+import { PageKey, AccountStatus } from 'utils/index'
 
-export default ({ navigateTo, handleLogout, user, disabled }) => {
+import styles from './AppBar.module.css'
+
+export default ({ navigateTo, handleLogout, user, currentAccountStatus, disabled }) => {
   //
   const getOnClickHandler = (pageKey?: PageKey) =>
     pageKey ? () => navigateTo(pageKey) : () => handleLogout()
@@ -12,6 +14,7 @@ export default ({ navigateTo, handleLogout, user, disabled }) => {
   return (
     <Menu inverted fixed="top" style={{ paddingLeft: '1em', paddingRight: '1em' }}>
       <Menu.Item
+        className={styles.appNameContainer}
         link
         header
         as="h3"
@@ -29,7 +32,7 @@ export default ({ navigateTo, handleLogout, user, disabled }) => {
       <Menu.Menu position="right">
         <Dropdown item text={dict.app.appBar.menu.label} disabled={disabled}>
           <Dropdown.Menu>
-            {user && user.username && (
+            {currentAccountStatus !== AccountStatus.UNKNOWN && (
               <>
                 <Dropdown.Item onClick={getOnClickHandler(PageKey.ProfilePage)}>
                   {dict.app.appBar.menu.items.profile}
@@ -39,11 +42,13 @@ export default ({ navigateTo, handleLogout, user, disabled }) => {
                 </Dropdown.Item>
               </>
             )}
-            <Dropdown.Item onClick={getOnClickHandler(PageKey.DonationPage)}>
-              {dict.app.appBar.menu.items.donation}
-            </Dropdown.Item>
-            <Dropdown.Divider />
-            {user && user.username ? (
+            {currentAccountStatus === AccountStatus.PAID && (
+              <Dropdown.Item onClick={getOnClickHandler(PageKey.DonationPage)}>
+                {dict.app.appBar.menu.items.donation}
+              </Dropdown.Item>
+            )}
+            {currentAccountStatus !== AccountStatus.UNKNOWN && <Dropdown.Divider />}
+            {currentAccountStatus !== AccountStatus.UNKNOWN ? (
               <Dropdown.Item onClick={getOnClickHandler()}>
                 {dict.app.appBar.menu.items.logout}
               </Dropdown.Item>

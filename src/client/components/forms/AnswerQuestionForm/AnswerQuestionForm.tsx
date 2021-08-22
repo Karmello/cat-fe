@@ -5,54 +5,71 @@ import { Header, Divider, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils'
 import { TAnswerQuestionFormValues, Direction } from 'utils/index'
-import { createAnswerRequest } from 'client/http/index'
+import { createAnswerRequest, updateAnswerRequest } from 'client/http/index'
 import { QuestionOptions, QuestionNavigation } from 'client/components/index'
-import { wasQuestionAnsweredByAuthUser } from 'client/helpers/index'
+import { timestampToDateTime } from 'client/helpers/index'
 
-import {
-  UserAvatar,
-  QuestionStatusIcons,
-  QuestionStats,
-  QuestionAnswers,
-} from 'client/components/index'
+import { UserAvatar, QuestionStats, QuestionAnswers } from 'client/components/index'
 
 import initialValues from './initialValues'
 
 type TProps = {
   inputData: IQuestion
-  no?: number
   previewMode?: boolean
   onNavigate?: (direction: Direction) => void
+  onModalClose?: () => void
+  isFetchingVoting?: boolean
 }
 
-const AnswerQuestionForm = ({ inputData, no, previewMode, onNavigate }: TProps) => {
+let _resetForm
+
+const AnswerQuestionForm = ({
+  inputData,
+  previewMode,
+  onNavigate,
+  onModalClose,
+  isFetchingVoting,
+}: TProps) => {
   //
   const [showColumnChart, setShowColumnChart] = useState<boolean>(false)
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
+  const [reanswerMode, setReanswerMode] = useState<boolean>(false)
 
   const onToggleStatsClick = () => setShowColumnChart(!showColumnChart)
 
   const onSubmit = (values: TAnswerQuestionFormValues): Promise<any> | any => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
-    return createAnswerRequest(inputData, values)
+    return !reanswerMode
+      ? createAnswerRequest(inputData, values)
+      : updateAnswerRequest(inputData, values).then(() => {
+          setReanswerMode(false)
+          _resetForm()
+        })
   }
 
   return (
     <Formik initialValues={initialValues} onSubmit={onSubmit}>
       {({ values, handleSubmit, dirty, isValid, isSubmitting, setFieldValue, resetForm }) => {
         //
+        _resetForm = resetForm
+
         const onQuestionSubmitClick = () => handleSubmit()
 
         const onNavPrevClick = () => {
           resetForm()
-          setShowColumnChart(false)
           onNavigate(Direction.Prev)
         }
 
         const onNavNextClick = () => {
           resetForm()
-          setShowColumnChart(false)
           onNavigate(Direction.Next)
+        }
+
+        let date
+        let time
+
+        if (!previewMode) {
+          ;[date, time] = timestampToDateTime(inputData.createdAt).split(' ')
         }
 
         return (
@@ -60,20 +77,23 @@ const AnswerQuestionForm = ({ inputData, no, previewMode, onNavigate }: TProps) 
             {!previewMode && (
               <>
                 <div style={{ display: 'flex' }}>
+                  <div style={{ flex: 1 }}>
+                    <QuestionNavigation
+                      no={inputData.ui?.no}
+                      onNavPrevClick={onNavPrevClick}
+                      onNavNextClick={onNavNextClick}
+                    />
+                  </div>
                   <div>
                     <QuestionOptions
                       inputData={inputData}
                       showColumnChart={showColumnChart}
                       makingRequest={makingRequest}
+                      reanswerMode={reanswerMode}
                       setMakingRequest={setMakingRequest}
+                      setReanswerMode={setReanswerMode}
                       onToggleStatsClick={onToggleStatsClick}
-                    />
-                  </div>
-                  <div style={{ flex: 1 }}>
-                    <QuestionNavigation
-                      no={no}
-                      onNavPrevClick={onNavPrevClick}
-                      onNavNextClick={onNavNextClick}
+                      onModalClose={onModalClose}
                     />
                   </div>
                 </div>
@@ -82,37 +102,45 @@ const AnswerQuestionForm = ({ inputData, no, previewMode, onNavigate }: TProps) 
             )}
             <Segment basic>
               <div style={{ display: 'flex', alignItems: 'top' }}>
-                <div style={{ flex: 1, fontStyle: 'italic' }}>
-                  <Header>{inputData.text}</Header>
-                  {!previewMode && (
-                    <QuestionStatusIcons
-                      inputData={inputData}
-                      isFollowedByAuthUser={inputData.meta.isFollowedByAuthUser}
-                    />
-                  )}
+                <div style={{ flex: 1 }}>
+                  <Header as="h5">
+                    <Header style={{ fontStyle: 'italic' }}>{inputData.text}</Header>
+                    {!previewMode && (
+                      <Header.Subheader>
+                        {date}, {time}
+                      </Header.Subheader>
+                    )}
+                  </Header>
                 </div>
                 {!previewMode && (
                   <div style={{ paddingLeft: '15px' }}>
-                    <UserAvatar customUserId={inputData.creatorId} size="S" />
+                    <UserAvatar customUserId={inputData.creatorId} size="M" />
                   </div>
                 )}
               </div>
             </Segment>
-            <Divider />
-            {!wasQuestionAnsweredByAuthUser(inputData) ? (
-              <QuestionAnswers
-                inputData={inputData}
-                previewMode={previewMode}
-                isSubmitting={isSubmitting}
-                dirty={dirty}
-                isValid={isValid}
-                setFieldValue={setFieldValue}
-                values={values}
-                onQuestionSubmitClick={onQuestionSubmitClick}
-                makingRequest={makingRequest}
-              />
-            ) : (
-              <QuestionStats inputData={inputData} showColumnChart={showColumnChart} />
+            {!isFetchingVoting && (
+              <>
+                <Divider />
+                {!inputData.voting || reanswerMode ? (
+                  <QuestionAnswers
+                    inputData={inputData}
+                    previewMode={previewMode}
+                    reanswerMode={reanswerMode}
+                    isSubmitting={isSubmitting}
+                    dirty={dirty}
+                    isValid={isValid}
+                    setFieldValue={setFieldValue}
+                    values={values}
+                    onQuestionSubmitClick={onQuestionSubmitClick}
+                    onClearClick={_resetForm}
+                    makingRequest={makingRequest}
+                    setReanswerMode={setReanswerMode}
+                  />
+                ) : (
+                  <QuestionStats inputData={inputData} showColumnChart={showColumnChart} />
+                )}
+              </>
             )}
           </>
         )

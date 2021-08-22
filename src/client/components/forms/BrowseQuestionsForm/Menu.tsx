@@ -1,46 +1,14 @@
 import React from 'react'
 import { Button, Icon } from 'semantic-ui-react'
 
-import { Filter } from 'shared/utils/index'
-import { APP_ICONS } from 'utils/index'
-import dict from 'dictionary/index'
-
+import { BROWSE_QUESTIONS_FORM_CONFIG } from 'utils/index'
 import { onFilterChangeHandler } from './handlers'
 import styles from 'client/styles.module.css'
 
-const BrowseQuestionsFormMenu = ({ values, isSubmitting, setFieldValue, setActivePage }) => {
-  //
-  const filterConfig = [
-    {
-      filter: Filter.All,
-      label: dict.browseQuestionsPage.fields.filter.all,
-      icon: APP_ICONS.all,
-    },
-    {
-      filter: Filter.Created,
-      label: dict.browseQuestionsPage.fields.filter.created,
-      icon: APP_ICONS.created,
-    },
-    {
-      filter: Filter.Answered,
-      label: dict.browseQuestionsPage.fields.filter.answered,
-      icon: APP_ICONS.answered,
-    },
-    {
-      filter: Filter.NotAnswered,
-      label: dict.browseQuestionsPage.fields.filter.notAnswered,
-      icon: APP_ICONS.notAnswered,
-    },
-    {
-      filter: Filter.Followed,
-      label: dict.browseQuestionsPage.fields.filter.followed,
-      icon: APP_ICONS.followed,
-    },
-  ]
-
-  return (
-    <div className={styles.fluidMenu}>
-      {filterConfig.map(({ filter, label, icon }, i) => (
+const BrowseQuestionsFormMenu = ({ values, isSubmitting, setFieldValue, setActivePage }) => (
+  <div className={styles.fluidMenu}>
+    {BROWSE_QUESTIONS_FORM_CONFIG.filter(({ label }) => label).map(
+      ({ filter, label, icon, sortOptions }, i) => (
         <div key={i} className={styles.fluidMenuItem}>
           <Button
             key={i}
@@ -49,13 +17,15 @@ const BrowseQuestionsFormMenu = ({ values, isSubmitting, setFieldValue, setActiv
             color={values.filter !== filter ? undefined : 'blue'}
             content={label}
             icon={<Icon {...icon} />}
-            onClick={() => onFilterChangeHandler(setFieldValue, setActivePage, filter)}
+            onClick={() =>
+              onFilterChangeHandler(setFieldValue, setActivePage, filter, sortOptions[0])
+            }
             disabled={isSubmitting}
           />
         </div>
-      ))}
-    </div>
-  )
-}
+      )
+    )}
+  </div>
+)
 
 export default BrowseQuestionsFormMenu

@@ -1,13 +1,16 @@
 import { Sex } from 'shared/utils/index'
 
 export const newUserMock = {
-  active: true,
   email: 'nogakamil@gmail.com',
   username: 'Karmello',
   password: 'thisismysuperstrongpassword',
   dateOfBirth: '1984-09-24',
   country: 'PL',
   sex: 'M' as Sex,
+  config: {
+    registeredAt: 1566462725620,
+    confirmed: true,
+  },
 }
 
 export const dbUserMock = {
@@ -18,6 +21,8 @@ export const dbUserMock = {
   dateOfBirth: '1984-09-24',
   country: 'PL',
   sex: 'M' as Sex,
-  registeredAt: 1566462725620,
-  active: true,
+  config: {
+    registeredAt: 1566462725620,
+    confirmed: true,
+  },
 }

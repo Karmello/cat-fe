@@ -1,4 +1,6 @@
+export { default as getAccountStatus } from './app/getAccountStatus'
 export { default as getRootComponent } from './app/getRootComponent'
+export { default as handleLogout } from './app/handleLogout'
 export { default as scrollToQuestionListSection } from './app/scrollToQuestionListSection'
 export { default as submitBrowseQuestionsForm } from './app/submitBrowseQuestionsForm'
 
@@ -8,10 +10,7 @@ export { default as base64ToFile } from './data/base64ToFile'
 export { default as copyToClipboard } from './data/copyToClipboard'
 export { default as formatNumber } from './data/formatNumber'
 
-export { default as dateToAge } from './date/dateToAge'
-export { default as formatDateTime } from './date/formatDateTime'
 export { default as passedSince } from './date/passedSince'
-export { default as timestampToDate } from './date/timestampToDate'
 export { default as timestampToDateTime } from './date/timestampToDateTime'
 
 export { default as getHandleApiErrorMethod } from './form/getHandleApiErrorMethod'
@@ -31,7 +30,6 @@ export { default as navigateTo } from './page/navigateTo'
 export { default as getCountryFlagUrl } from './remoteData/getCountryFlagUrl'
 export { default as getQuestionsReqParams } from './remoteData/getQuestionsReqParams'
 export { default as getVotesData } from './remoteData/getVotesData'
-export { default as wasQuestionAnsweredByAuthUser } from './remoteData/wasQuestionAnsweredByAuthUser'
 
 export { default as getEnv } from './store/getEnv'
 export { default as getInitialState } from './store/getInitialState'

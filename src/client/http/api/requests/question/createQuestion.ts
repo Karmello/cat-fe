@@ -1,22 +1,23 @@
 import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath } from 'shared/utils/index'
-import { TCreateQuestionFormValues, ModalName } from 'utils/index'
+import { TCreateQuestionFormValues, ModalName, AccountStatus } from 'utils/index'
 import { getStore } from 'client/store/index'
 import { storeNewQuestionData, toggleModal } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
-export default (formValues: TCreateQuestionFormValues): Promise<any> => {
-  //
-  const { dispatch, getState } = getStore()
-  const { environment, remoteData } = getState()
+export default (formValues: TCreateQuestionFormValues): Promise<any> =>
+  new Promise(async (resolve, reject) => {
+    //
+    const { dispatch, getState } = getStore()
+    const { app, environment } = getState()
 
-  // checking if logged in
-  if (!remoteData.user || !remoteData.user.active) {
-    return dispatch(toggleModal(ModalName.NoAccessModal, true))
-  }
+    // account status check
+    if (app.currentAccountStatus !== AccountStatus.PAID) {
+      dispatch(toggleModal(ModalName.NoAccessModal, true))
+      return reject()
+    }
 
-  return new Promise(async (resolve, reject) => {
     await api.post(environment.API_PATH + ApiUrlPath.CreateQuestion, formValues).then(
       res => {
         // storing new data
@@ -27,4 +28,3 @@ export default (formValues: TCreateQuestionFormValues): Promise<any> => {
       err => reject(err)
     )
   })
-}

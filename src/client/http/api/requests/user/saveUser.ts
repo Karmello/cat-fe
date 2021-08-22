@@ -3,7 +3,8 @@ import { AxiosResponse } from 'axios'
 import { ApiUrlPath, HttpMethod } from 'shared/utils/index'
 import { TSaveUserFormValues } from 'utils/index'
 import { getStore } from 'client/store'
-import { storeUser } from 'client/store/actions'
+import { storeUser, setCurrentAccountStatus } from 'client/store/actions'
+import { getAccountStatus } from 'client/helpers/index'
 import { api } from 'client/http/index'
 
 export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Promise<any> => {
@@ -16,7 +17,12 @@ export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Prom
     formValues
   )
 
-  dispatch(storeUser((res as AxiosResponse).data))
+  if (res.statusText === 'OK') {
+    dispatch(storeUser((res as AxiosResponse).data))
+
+    const accountStatus = getAccountStatus(res.data)
+    dispatch(setCurrentAccountStatus(accountStatus))
+  }
 
   return res
 }

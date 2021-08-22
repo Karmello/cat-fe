@@ -97,7 +97,6 @@ const CreateQuestionForm = ({
       }
 
       const onSubmitBtnClick = () => handleSubmit()
-
       const onClearBtnClick = () => resetForm()
 
       const { multipleChoice, maxSelectable } = values.options

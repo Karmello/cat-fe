@@ -4,7 +4,11 @@ export default {
   header: 'Profile',
   badge: {
     userSinceInfo: (registeredAt: number) => `Joined ${passedSince(registeredAt)}`,
-    activatedIconTitle: 'Activated',
+    emailStatus: {
+      confirmed: 'Confirmed',
+      notConfirmed: 'Not confirmed',
+    },
+    fullAccount: 'Full account',
   },
   buttons: {
     goToQuestions: 'Browse questions',

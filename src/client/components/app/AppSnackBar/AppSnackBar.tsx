@@ -9,9 +9,10 @@ import { toggleSnackBar } from 'client/store/actions/index'
 type TProps = {
   type: AppSnackBarType
   msg: string
+  link?: { text: string; href: string }
 }
 
-const AppSnackBar = ({ type, msg }: TProps) => {
+const AppSnackBar = ({ type, msg, link }: TProps) => {
   //
   const dispatch = useDispatch()
 
@@ -26,7 +27,14 @@ const AppSnackBar = ({ type, msg }: TProps) => {
       onClose={handleClose}
     >
       <Alert elevation={6} severity={type} variant="filled">
-        <span style={{ fontSize: '15px' }}>{msg}</span>
+        <div style={{ fontSize: '14px' }}>{msg}</div>
+        {link && (
+          <div style={{ paddingTop: '3px' }}>
+            <a href={link.href} target="_new" style={{ fontSize: '14px', color: 'black' }}>
+              {link.text}
+            </a>
+          </div>
+        )}
       </Alert>
     </Snackbar>
   )
@@ -35,4 +43,5 @@ const AppSnackBar = ({ type, msg }: TProps) => {
 export default connect((store: TStore) => ({
   type: store.app.snackBar.type,
   msg: store.app.snackBar.msg,
+  link: store.app.snackBar.link,
 }))(AppSnackBar)

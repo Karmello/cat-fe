@@ -2,8 +2,8 @@ export default {
   activationBox: {
     description: 'Please confirm your email address in order to activate your account.',
     buttons: {
-      send: 'Send',
-      sent: 'Sent',
+      send: 'Send activation link',
+      sent: 'Activation link sent',
     },
   },
 }

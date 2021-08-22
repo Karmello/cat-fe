@@ -1,9 +1,9 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 
-import { READ_QUESTIONS_MAX, Filter } from 'shared/utils/index'
+import { Filter, READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { FormName, TStore, TBrowseQuestionsFormValues } from 'utils/index'
-import { storeFormState } from 'client/store/actions/index'
+import { storeFormState, resetQuestionsData } from 'client/store/actions/index'
 import { scrollToQuestionListSection, submitBrowseQuestionsForm } from 'client/helpers/index'
 
 import BrowseQuestionsPageView from './BrowseQuestionsPageView'
@@ -11,6 +11,7 @@ import BrowseQuestionsPageView from './BrowseQuestionsPageView'
 let setFormValues
 
 type TProps = {
+  isMakingRequest: boolean
   questions: { count: number }
   browseQuestionsForm: TBrowseQuestionsFormValues
 }
@@ -18,15 +19,13 @@ type TProps = {
 const BrowseQuestionsPage = (props: TProps) => {
   //
   const dispatch = useDispatch()
-  const { questions, browseQuestionsForm } = props
+  const { isMakingRequest, questions, browseQuestionsForm } = props
 
   const [activePage, setActivePage] = useState<number>(1)
-  const [paginationDisabled, setPaginationDisabled] = useState<boolean>(false)
 
   const totalPages = Math.ceil(questions.count / READ_QUESTIONS_MAX)
 
   const onPageNoChange = pageNo => {
-    setPaginationDisabled(true)
     setActivePage(Number(pageNo))
     submitBrowseQuestionsForm()
   }
@@ -34,20 +33,29 @@ const BrowseQuestionsPage = (props: TProps) => {
   const onScrollUpBtnClick = () => scrollToQuestionListSection()
 
   const onRemoveUsername = () => {
-    const formState = { ...browseQuestionsForm, filter: Filter.All, userFilter: null }
+    const formState = {
+      ...browseQuestionsForm,
+      filter: Filter.NotAnswered,
+      userFilter: null,
+    }
     setActivePage(1)
     setFormValues(formState)
     dispatch(storeFormState(FormName.BrowseQuestionsForm, formState))
     submitBrowseQuestionsForm()
   }
 
+  useEffect(() => {
+    return () => {
+      dispatch(resetQuestionsData())
+    }
+  }, [])
+
   return (
     <BrowseQuestionsPageView
       totalPages={totalPages}
       activePage={activePage}
       setActivePage={setActivePage}
-      paginationDisabled={paginationDisabled}
-      setPaginationDisabled={setPaginationDisabled}
+      paginationDisabled={isMakingRequest}
       onPageNoChange={onPageNoChange}
       onScrollUpBtnClick={onScrollUpBtnClick}
       onRemoveUsername={onRemoveUsername}
@@ -60,6 +68,7 @@ const BrowseQuestionsPage = (props: TProps) => {
 }
 
 export default connect((store: TStore) => ({
+  isMakingRequest: store.app.isMakingRequest,
   questions: store.remoteData.questions,
   browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
 }))(BrowseQuestionsPage)

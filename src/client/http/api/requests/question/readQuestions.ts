@@ -4,7 +4,7 @@ import { ApiUrlPath } from 'shared/utils/index'
 import { FormName, TBrowseQuestionsFormValues } from 'utils/index'
 import { getQuestionsReqParams, scrollToQuestionListSection } from 'client/helpers/index'
 import { getStore } from 'client/store/index'
-import { storeQuestionsData, storeFormState } from 'client/store/actions/index'
+import { storeQuestionsData, storeFormState, resetQuestionsData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
 export default (values: TBrowseQuestionsFormValues, activePage: number): Promise<any> => {
@@ -15,7 +15,7 @@ export default (values: TBrowseQuestionsFormValues, activePage: number): Promise
   const params = getQuestionsReqParams(
     values,
     activePage,
-    Boolean(form[FormName.BrowseQuestionsForm].userFilter),
+    form[FormName.BrowseQuestionsForm].userFilter,
     remoteData
   )
 
@@ -31,6 +31,7 @@ export default (values: TBrowseQuestionsFormValues, activePage: number): Promise
       },
       err => {
         dispatch(storeFormState(FormName.BrowseQuestionsForm, values))
+        dispatch(resetQuestionsData())
         reject(err)
       }
     )

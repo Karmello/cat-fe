@@ -10,11 +10,17 @@ import { QuestionsListItem } from 'client/components/index'
 
 type TProps = {
   questions: { count: number; data: IQuestion[] }
+  activePage: number
   paginationDisabled: boolean
   onScrollUpBtnClick: () => void
 }
 
-const QuestionsList = ({ questions, paginationDisabled, onScrollUpBtnClick }: TProps) => {
+const QuestionsList = ({
+  questions,
+  activePage,
+  paginationDisabled,
+  onScrollUpBtnClick,
+}: TProps) => {
   //
   const dispatch = useDispatch()
 
@@ -52,6 +58,7 @@ const QuestionsList = ({ questions, paginationDisabled, onScrollUpBtnClick }: TP
               <div style={{ cursor: 'pointer', height: '100%' }} onClick={onItemClick}>
                 <QuestionsListItem
                   index={i}
+                  activePage={activePage}
                   item={item}
                   onItemClick={onItemClick}
                   onAvatarClick={onAvatarClick}

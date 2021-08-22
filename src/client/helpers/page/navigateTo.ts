@@ -5,13 +5,18 @@ import { getPageByKey } from 'client/helpers/index'
 import { getHistory } from 'client/render'
 import { getStore } from 'client/store/index'
 
-export default (pageKey: PageKey, query?: { [key: string]: string }) => {
+export default (pageKey: PageKey, query?: { [key: string]: string }, replaceInHistory?) => {
   //
   const { app } = getStore().getState()
   if (app && app.isMakingRequest) return
 
-  const { push } = getHistory()
+  const { push, replace } = getHistory()
   let path = getPageByKey(pageKey).path
   if (query) path += `?${qs.stringify(query)}`
-  push(path)
+
+  if ((app && app.currentPageKey === pageKey) || replaceInHistory) {
+    replace(path)
+  } else {
+    push(path)
+  }
 }

@@ -1,6 +1,7 @@
 import { Filter, SortBy } from 'shared/utils/index'
-import { TStore, PageKey, FormName, ModalName } from 'utils/index'
 import { getEnv } from 'client/helpers/index'
+
+import { TStore, PageKey, FormName, ModalName, AccountStatus } from 'utils/index'
 
 export default (state: TStore) => {
   //
@@ -21,6 +22,7 @@ export default (state: TStore) => {
     app: {
       isLoading: false,
       isMakingRequest: false,
+      currentAccountStatus: AccountStatus.UNKNOWN,
       currentPageKey: PageKey.RootPage,
       snackBar: {
         type: null,
@@ -40,6 +42,9 @@ export default (state: TStore) => {
         open: false,
       },
       [ModalName.NoAccessModal]: {
+        open: false,
+      },
+      [ModalName.ConfirmModal]: {
         open: false,
       },
     },

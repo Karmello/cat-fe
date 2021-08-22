@@ -1,3 +1,4 @@
+export { default as setCurrentAccountStatus } from './app/setCurrentAccountStatus'
 export { default as setError } from './app/setError'
 export { default as switchPage } from './app/switchPage'
 export { default as toggleLoading } from './app/toggleLoading'

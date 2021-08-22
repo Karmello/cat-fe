@@ -3,7 +3,7 @@ import { USER_MIN_AGE } from 'shared/utils/index'
 export default {
   register: {
     header: 'Register',
-    info: `You must be at least ${USER_MIN_AGE} years old.`,
+    info: `You must be at least ${USER_MIN_AGE} years old to create an account.`,
     fields: {
       email: {
         label: 'Email',
