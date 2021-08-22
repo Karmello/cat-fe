@@ -8,6 +8,10 @@ module.exports = function (api) {
       ['@babel/preset-env', { modules: NODE_ENV === 'test' ? 'auto' : false, loose: true }],
       '@babel/preset-typescript',
     ],
-    plugins: ['@babel/plugin-proposal-class-properties'],
+    plugins: [
+      ['@babel/plugin-proposal-class-properties', { loose: true }],
+      ['@babel/plugin-proposal-private-methods', { loose: true }],
+      ['@babel/plugin-proposal-private-property-in-object', { loose: true }],
+    ],
   }
 }

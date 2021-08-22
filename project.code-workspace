@@ -74,6 +74,9 @@
     },
     {
       "path": "src\\client\\components\\question"
+    },
+    {
+      "path": "src\\stories"
     }
   ],
   "settings": {

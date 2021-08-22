@@ -11,7 +11,7 @@ type TProps = {
   totalVotes: number
 }
 
-const ColumnChart = ({ data, totalVotes }: TProps) => {
+const ColumnChart = ({ data = [], totalVotes = 0 }: TProps) => {
   //
   const getColumnColor = ({ index }: any) =>
     fade(DARK_BROWN, Number(data[index].votes / totalVotes))
