@@ -1,13 +1,13 @@
 import React from 'react'
-import { Dropdown, Icon, Button } from 'semantic-ui-react'
+import { Icon, Button } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
+import { ContextMenu } from 'client/components/index'
 import dict from 'dictionary/index'
 
 type TProps = {
   makingRequest: boolean
-  showColumnChart: boolean
   deletable: boolean
   followable: boolean
   reportable: boolean
@@ -25,7 +25,6 @@ type TProps = {
 
 const QuestionOptionsView = ({
   makingRequest,
-  showColumnChart,
   deletable,
   followable,
   reportable,
@@ -49,63 +48,49 @@ const QuestionOptionsView = ({
       </div>
     )}
     <div>
-      <Dropdown
-        button
-        icon="dropdown"
-        text={dict.modals.question.header.dropdown.label}
-        pointing="top right"
-        loading={makingRequest}
-        disabled={makingRequest}
-      >
-        <Dropdown.Menu>
-          {reanswerable && !reanswerMode && (
-            <Dropdown.Item onClick={onDropdownReanswerClick}>
-              <Icon {...APP_ICONS.reanswer} />
-              <b style={{ position: 'relative', left: '-5px' }}>
-                {dict.modals.question.header.dropdown.items.reanswer}
-              </b>
-            </Dropdown.Item>
-          )}
-          {followable && (
-            <Dropdown.Item onClick={onDropdownFollowClick}>
-              <Icon {...APP_ICONS.followed} />
-              <b style={{ position: 'relative', left: '-5px' }}>
-                {inputData.isFollowedByRequestor
-                  ? dict.modals.question.header.dropdown.items.unfollow
-                  : dict.modals.question.header.dropdown.items.follow}
-              </b>
-            </Dropdown.Item>
-          )}
-          {deletable && (
-            <Dropdown.Item onClick={onDropdownDeleteClick}>
-              <Icon {...APP_ICONS.delete} />
-              <b style={{ position: 'relative', left: '-5px' }}>
-                {dict.modals.question.header.dropdown.items.delete}
-              </b>
-            </Dropdown.Item>
-          )}
-          <Dropdown.Item onClick={() => onDropdownShareClick(inputData._id)}>
-            <Icon {...APP_ICONS.share} />
-            <b style={{ position: 'relative', left: '-5px' }}>
-              {dict.modals.question.header.dropdown.items.share}
-            </b>
-          </Dropdown.Item>
-          {reportable && (
-            <Dropdown.Item onClick={onDropdownReportClick}>
-              <Icon {...APP_ICONS.ban} />
-              <b style={{ position: 'relative', left: '-5px' }}>
-                {dict.modals.question.header.dropdown.items.report}
-              </b>
-            </Dropdown.Item>
-          )}
-          <Dropdown.Item onClick={onDropdownCloseClick}>
-            <Icon {...APP_ICONS.close} />
-            <b style={{ position: 'relative', left: '-5px' }}>
-              {dict.modals.question.header.dropdown.items.close}
-            </b>
-          </Dropdown.Item>
-        </Dropdown.Menu>
-      </Dropdown>
+      <ContextMenu
+        label={dict.modals.question.header.dropdown.label}
+        isLoading={makingRequest}
+        isDisabled={makingRequest}
+        items={[
+          {
+            label: dict.modals.question.header.dropdown.items.reanswer,
+            icon: APP_ICONS.reanswer,
+            onClick: onDropdownReanswerClick,
+            hide: !reanswerable || reanswerMode,
+          },
+          {
+            label: inputData.isFollowedByRequestor
+              ? dict.modals.question.header.dropdown.items.unfollow
+              : dict.modals.question.header.dropdown.items.follow,
+            icon: APP_ICONS.followed,
+            onClick: onDropdownFollowClick,
+            hide: !followable,
+          },
+          {
+            label: dict.modals.question.header.dropdown.items.delete,
+            icon: APP_ICONS.delete,
+            onClick: onDropdownDeleteClick,
+            hide: !deletable,
+          },
+          {
+            label: dict.modals.question.header.dropdown.items.share,
+            icon: APP_ICONS.share,
+            onClick: () => onDropdownShareClick(inputData._id),
+          },
+          {
+            label: dict.modals.question.header.dropdown.items.report,
+            icon: APP_ICONS.ban,
+            onClick: onDropdownReportClick,
+            hide: !reportable,
+          },
+          {
+            label: dict.modals.question.header.dropdown.items.close,
+            icon: APP_ICONS.close,
+            onClick: onDropdownCloseClick,
+          },
+        ]}
+      />
     </div>
   </div>
 )

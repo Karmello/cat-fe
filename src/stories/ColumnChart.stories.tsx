@@ -4,7 +4,7 @@ import { ComponentStory, ComponentMeta } from '@storybook/react'
 import { ColumnChart } from 'client/components/index'
 
 export default {
-  title: 'Components/ColumnChart',
+  title: 'Standalone/ColumnChart',
   component: ColumnChart,
   argTypes: {},
 } as ComponentMeta<typeof ColumnChart>

@@ -34,7 +34,6 @@ const QuestionOptions = ({
   currentAccountStatus,
   user,
   inputData,
-  showColumnChart,
   makingRequest,
   reanswerMode,
   setMakingRequest,
@@ -129,7 +128,6 @@ const QuestionOptions = ({
     <>
       <QuestionOptionsView
         makingRequest={makingRequest}
-        showColumnChart={showColumnChart}
         deletable={deletable}
         followable={followable}
         reportable={reportable}

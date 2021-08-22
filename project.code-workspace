@@ -73,9 +73,11 @@
       "path": "src\\client\\components"
     },
     {
+      "name": "question",
       "path": "src\\client\\components\\question"
     },
     {
+      "name": "stories",
       "path": "src\\stories"
     }
   ],
