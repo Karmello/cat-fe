@@ -12,7 +12,7 @@ export default (_id: string): Promise<any> =>
     const { environment, app } = getState()
 
     await api
-      .delete(environment.API_PATH + ApiUrlPath.DeleteQuestion, {
+      .delete(environment.API_PATH + ApiUrlPath.Question, {
         params: { _id },
       })
       .then(

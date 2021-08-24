@@ -9,7 +9,7 @@ export default (question: IQuestion, reportReason: ReportReason): Promise<any> =
     const { environment } = getState()
 
     await api
-      .post(environment.API_PATH + ApiUrlPath.ReportQuestion, undefined, {
+      .post(environment.API_PATH + ApiUrlPath.Report, undefined, {
         params: { questionId: question._id, reportReason },
       })
       .then(

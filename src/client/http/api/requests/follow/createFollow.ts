@@ -12,7 +12,7 @@ export default (inputData: IQuestion): Promise<any> =>
     const { environment, app, form } = getState()
 
     await api
-      .post(environment.API_PATH + ApiUrlPath.FollowQuestion, undefined, {
+      .post(environment.API_PATH + ApiUrlPath.Follow, undefined, {
         params: {
           _id: inputData._id,
         },

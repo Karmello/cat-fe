@@ -11,7 +11,7 @@ export default async (details): Promise<any> => {
   const { dispatch, getState } = getStore()
   const { environment } = getState()
 
-  const res = await api.put(environment.API_PATH + ApiUrlPath.UpdateUserPayment, details)
+  const res = await api.put(environment.API_PATH + ApiUrlPath.UserPayment, details)
 
   if (res.statusText === 'OK') {
     dispatch(storeUser((res as AxiosResponse).data))

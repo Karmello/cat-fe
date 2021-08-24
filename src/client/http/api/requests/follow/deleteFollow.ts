@@ -12,7 +12,7 @@ export default (inputData: IQuestion): Promise<any> =>
     const { environment, app, form } = getState()
 
     await api
-      .delete(environment.API_PATH + ApiUrlPath.UnfollowQuestion, {
+      .delete(environment.API_PATH + ApiUrlPath.Follow, {
         params: {
           _id: inputData._id,
         },

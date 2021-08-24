@@ -9,13 +9,9 @@ import { api } from 'client/http/index'
 
 export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Promise<any> => {
   //
-  const { dispatch, getState } = getStore()
-  const { API_PATH } = getState().environment
+  const { dispatch } = getStore()
 
-  const res = await api[isUserNew ? HttpMethod.Post : HttpMethod.Put](
-    `${API_PATH}${isUserNew ? ApiUrlPath.RegisterUser : ApiUrlPath.UpdateUser}`,
-    formValues
-  )
+  const res = await api[isUserNew ? HttpMethod.Post : HttpMethod.Put](ApiUrlPath.User, formValues)
 
   if (res.statusText === 'OK') {
     dispatch(storeUser((res as AxiosResponse).data))

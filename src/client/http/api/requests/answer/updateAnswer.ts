@@ -19,7 +19,7 @@ export default (inputData: IQuestion, formValues: TAnswerQuestionFormValues): Pr
     }
 
     await api
-      .put(environment.API_PATH + ApiUrlPath.UpdateAnswer, selectedIndexes, {
+      .put(environment.API_PATH + ApiUrlPath.Answer, selectedIndexes, {
         params: {
           questionId: inputData._id,
         },

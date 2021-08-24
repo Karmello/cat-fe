@@ -26,7 +26,7 @@ export default async (
   }
 
   await api
-    .post(environment.API_PATH + ApiUrlPath.CreateAnswer, selectedIndexes, {
+    .post(environment.API_PATH + ApiUrlPath.Answer, selectedIndexes, {
       params: {
         questionId: inputData._id,
       },

@@ -18,7 +18,7 @@ export default (formValues: TCreateQuestionFormValues): Promise<any> =>
       return reject()
     }
 
-    await api.post(environment.API_PATH + ApiUrlPath.CreateQuestion, formValues).then(
+    await api.post(environment.API_PATH + ApiUrlPath.Question, formValues).then(
       res => {
         // storing new data
         dispatch(storeNewQuestionData((res as AxiosResponse).data))

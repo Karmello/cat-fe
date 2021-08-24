@@ -18,7 +18,7 @@ export default async (formValues?: TAuthenticationFormValues): Promise<any> => {
   const { dispatch, getState } = getStore()
   const { environment, form } = getState()
 
-  const res = await api.post(environment.API_PATH + ApiUrlPath.AuthenticateUser, formValues)
+  const res = await api.post(environment.API_PATH + ApiUrlPath.UserAuthenticate, formValues)
 
   if (res.statusText === 'OK') {
     //

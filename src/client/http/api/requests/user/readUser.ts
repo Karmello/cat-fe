@@ -19,7 +19,7 @@ export default (_id: string): Promise<any> => {
 
   return new Promise(async (resolve, reject) => {
     await api
-      .get(API_PATH + ApiUrlPath.ReadUser, {
+      .get(API_PATH + ApiUrlPath.User, {
         params: {
           _id,
         },
