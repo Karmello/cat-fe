@@ -7,11 +7,9 @@ export default async (formValues: TUpdatePasswordFormValues): Promise<any> => {
   //
   const {
     environment: { API_PATH },
-    remoteData: { user },
   } = getStore().getState()
 
   return await api.put(API_PATH + ApiUrlPath.UserPassword, {
-    _id: user._id,
     ...formValues,
   })
 }
