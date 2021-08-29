@@ -13,10 +13,8 @@ export default async (details): Promise<any> => {
 
   const res = await api.put(environment.API_PATH + ApiUrlPath.UserPayment, details)
 
-  if (res.statusText === 'OK') {
-    dispatch(storeUser((res as AxiosResponse).data))
-    dispatch(setCurrentAccountStatus(AccountStatus.PAID))
-  }
+  dispatch(storeUser((res as AxiosResponse).data))
+  dispatch(setCurrentAccountStatus(AccountStatus.PAID))
 
   return res
 }

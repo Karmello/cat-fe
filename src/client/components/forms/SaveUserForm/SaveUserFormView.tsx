@@ -58,14 +58,14 @@ export default ({
       if (apiErrors) errors = apiErrors
 
       const onEmailChange = (e, { value }) => {
-        setApiErrors(null)
+        setApiErrors({ ...apiErrors, email: null })
         const err = checkPresence(value) || checkEmail(value)
         setFieldError('email', err || undefined)
         setFieldValue('email', value)
       }
 
       const onUsernameChange = (e, { value }) => {
-        setApiErrors(null)
+        setApiErrors({ ...apiErrors, username: null })
         const err =
           checkPresence(value) ||
           checkAlphaChars()(value) ||
@@ -76,7 +76,7 @@ export default ({
       }
 
       const onPasswordChange = (e, { value }) => {
-        setApiErrors(null)
+        setApiErrors({ ...apiErrors, password: null })
         const err =
           checkPresence(value) ||
           checkAlphaChars(true)(value) ||
@@ -87,7 +87,7 @@ export default ({
       }
 
       const onDateOfBirthChange = (e, { value }) => {
-        setApiErrors(null)
+        setApiErrors({ ...apiErrors, dateOfBirth: null })
         const err = checkPresence(value)
         setFieldError('dateOfBirth', err || undefined)
         if (value) {
@@ -97,7 +97,7 @@ export default ({
       }
 
       const onCountryChange = (e, { value }) => {
-        setApiErrors(null)
+        setApiErrors({ ...apiErrors, country: null })
         const err = checkPresence(String(value))
         setFieldError('country', err || undefined)
         ;(e.target as any).name = 'country'
@@ -105,7 +105,7 @@ export default ({
       }
 
       const onSexChange = (e, { value }) => {
-        setApiErrors(null)
+        setApiErrors({ ...apiErrors, sex: null })
         const err = checkPresence(String(value))
         setFieldError('sex', err || undefined)
         ;(e.target as any).name = 'sex'
@@ -118,17 +118,21 @@ export default ({
             {isNew ? dict.authPage.register.loader : dict.settingsPage.loader}
           </Loader>
           <Form onSubmit={handleSubmit}>
-            <Form.Input
-              name="email"
-              label={dict.authPage.register.fields.email.label}
-              placeholder={dict.authPage.register.fields.email.placeholder}
-              value={values.email}
-              onChange={onEmailChange}
-              disabled={isSubmitting}
-              autoComplete="new-password"
-              error={handleError(errors, 'email')}
-            />
-            <MyDivider />
+            {isNew && (
+              <>
+                <Form.Input
+                  name="email"
+                  label={dict.authPage.register.fields.email.label}
+                  placeholder={dict.authPage.register.fields.email.placeholder}
+                  value={values.email}
+                  onChange={onEmailChange}
+                  disabled={isSubmitting}
+                  autoComplete="new-password"
+                  error={handleError(errors, 'email')}
+                />
+                <MyDivider />
+              </>
+            )}
             <Form.Input
               name="username"
               label={dict.authPage.register.fields.username}

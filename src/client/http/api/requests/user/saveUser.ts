@@ -1,24 +1,46 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, HttpMethod } from 'shared/utils/index'
-import { TSaveUserFormValues } from 'utils/index'
+import { ApiUrlPath, HttpMethod, X_AUTH_TOKEN, Filter } from 'shared/utils/index'
+import { TSaveUserFormValues, FormName } from 'utils/index'
 import { getStore } from 'client/store'
-import { storeUser, setCurrentAccountStatus } from 'client/store/actions'
 import { getAccountStatus } from 'client/helpers/index'
 import { api } from 'client/http/index'
 
+import {
+  storeUser,
+  setCurrentAccountStatus,
+  storeAuthToken,
+  storeFormState,
+} from 'client/store/actions/index'
+
 export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Promise<any> => {
   //
-  const { dispatch } = getStore()
+  const { dispatch, getState } = getStore()
 
-  const res = await api[isUserNew ? HttpMethod.Post : HttpMethod.Put](ApiUrlPath.User, formValues)
+  const {
+    environment: { API_PATH },
+    form,
+  } = getState()
 
-  if (res.statusText === 'OK') {
-    dispatch(storeUser((res as AxiosResponse).data))
+  const res = await api[isUserNew ? HttpMethod.Post : HttpMethod.Put](
+    API_PATH + ApiUrlPath.User,
+    formValues
+  )
 
-    const accountStatus = getAccountStatus(res.data)
-    dispatch(setCurrentAccountStatus(accountStatus))
-  }
+  dispatch(storeUser((res as AxiosResponse).data))
+  dispatch(storeAuthToken((res as AxiosResponse).headers[X_AUTH_TOKEN]))
+
+  const accountStatus = getAccountStatus(res.data)
+  dispatch(setCurrentAccountStatus(accountStatus))
+
+  const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
+
+  dispatch(
+    storeFormState(FormName.BrowseQuestionsForm, {
+      ...browseQuestionsForm,
+      filter: Filter.NotAnswered,
+    })
+  )
 
   return res
 }

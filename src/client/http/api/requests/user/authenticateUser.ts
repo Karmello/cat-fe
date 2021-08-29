@@ -20,23 +20,20 @@ export default async (formValues?: TAuthenticationFormValues): Promise<any> => {
 
   const res = await api.post(environment.API_PATH + ApiUrlPath.UserAuthenticate, formValues)
 
-  if (res.statusText === 'OK') {
-    //
-    dispatch(storeUser((res as AxiosResponse).data))
-    dispatch(storeAuthToken((res as AxiosResponse).headers[X_AUTH_TOKEN]))
+  dispatch(storeUser((res as AxiosResponse).data))
+  dispatch(storeAuthToken((res as AxiosResponse).headers[X_AUTH_TOKEN]))
 
-    const accountStatus = getAccountStatus(res.data)
-    dispatch(setCurrentAccountStatus(accountStatus))
+  const accountStatus = getAccountStatus(res.data)
+  dispatch(setCurrentAccountStatus(accountStatus))
 
-    const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
+  const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
-    dispatch(
-      storeFormState(FormName.BrowseQuestionsForm, {
-        ...browseQuestionsForm,
-        filter: Filter.NotAnswered,
-      })
-    )
-  }
+  dispatch(
+    storeFormState(FormName.BrowseQuestionsForm, {
+      ...browseQuestionsForm,
+      filter: Filter.NotAnswered,
+    })
+  )
 
   return res
 }
