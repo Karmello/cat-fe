@@ -139,7 +139,7 @@ const PaymentForm = ({
                   onError={onError}
                   style={{ height: 42, color: 'silver' }}
                   options={{
-                    clientId: APP_ENV !== Env.Local ? PAYPAL_CLIENT_ID : 'sb',
+                    clientId: PAYPAL_CLIENT_ID,
                     disableFunding: 'card',
                     currency: CURRENCIES[APP_LANG],
                   }}
