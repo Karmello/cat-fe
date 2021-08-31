@@ -5,10 +5,10 @@ import { PayPalButton } from 'react-paypal-button-v2'
 import { Form, Divider } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
-import { Env } from 'shared/utils/index'
 import { TPaymentData, TStore, REQUEST_DELAY, TEnv, CURRENCIES } from 'utils/index'
 import { handleError } from 'client/helpers/index'
 import { checkPresence, checkNumber } from 'client/validation/index'
+import { makePaymentRequest } from 'client/http/index'
 import dict from 'dictionary/index'
 
 import PaymentDetails from './PaymentDetails'
@@ -30,10 +30,9 @@ const PaymentForm = ({
   maxAmount,
   defaultPaymentData,
   showCloseButton = true,
-  onSuccess,
 }: TProps) => {
   //
-  const { APP_ENV, APP_LANG, PAYPAL_CLIENT_ID } = environment
+  const { APP_LANG, PAYPAL_CLIENT_ID } = environment
   const currency = CURRENCIES[APP_LANG]
   const editable = minAmount !== undefined && maxAmount !== undefined
 
@@ -81,19 +80,12 @@ const PaymentForm = ({
 
           const onCancel = () => setIsLoading(false)
 
-          const onApprove = (data, actions) => {
+          const onApprove = data => {
             setIsLoading(true)
-            return actions.order.capture().then(details => {
+            makePaymentRequest(data).then(res => {
               resetForm()
               setIsLoading(false)
-              const paymentData = {
-                orderID: data.orderID,
-                update_time: details.update_time,
-                status: details.status,
-                amount: details.purchase_units[0].amount,
-              }
-              setPaymentData(paymentData)
-              if (onSuccess) onSuccess(paymentData)
+              setPaymentData(res.data)
             })
           }
 

@@ -4,7 +4,6 @@ import { Grid, Button, Image } from 'semantic-ui-react'
 
 import { IUser } from 'shared/utils/index'
 import { TStore, APP_ICONS, PageKey, PAYMENT_AMOUNT, AccountStatus } from 'utils/index'
-import { updatePaymentRequest } from 'client/http/index'
 import dict from 'dictionary/index'
 
 import {
@@ -29,8 +28,6 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
   const [activeTabNo, setActiveTabNo] = useState<number>(1)
 
   if (!user) return null
-
-  const onPaymentSuccess = details => updatePaymentRequest(details)
 
   return (
     <MyPageSection name={PageKey.SettingsPage}>
@@ -140,7 +137,6 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
                     defaultAmount={PAYMENT_AMOUNT}
                     defaultPaymentData={user.config.payment}
                     showCloseButton={false}
-                    onSuccess={onPaymentSuccess}
                   />
                 </Grid.Column>
               </Grid.Row>

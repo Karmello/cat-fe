@@ -6,12 +6,12 @@ import { getStore } from 'client/store/index'
 import { storeUser, setCurrentAccountStatus } from 'client/store/actions'
 import { api } from 'client/http/index'
 
-export default async (details): Promise<any> => {
+export default async (data: string): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
   const { environment } = getState()
 
-  const res = await api.put(environment.API_PATH + ApiUrlPath.UserPayment, details)
+  const res = await api.post(environment.API_PATH + ApiUrlPath.UserPayment, data)
 
   dispatch(storeUser((res as AxiosResponse).data))
   dispatch(setCurrentAccountStatus(AccountStatus.PAID))
