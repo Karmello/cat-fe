@@ -2,13 +2,12 @@ import React from 'react'
 import { Divider, Icon, Table, Header, Button } from 'semantic-ui-react'
 import { format } from 'date-fns'
 
-import { DATE_TIME_FORMAT } from 'shared/utils/index'
-import { TPaymentData } from 'utils/index'
+import { DATE_TIME_FORMAT, IPayment } from 'shared/utils/index'
 import dict from 'dictionary/index'
 
 type TProps = {
-  paymentData: TPaymentData
-  setPaymentData: (data: TPaymentData) => void
+  paymentData: IPayment
+  setPaymentData: (data: IPayment) => void
   showCloseButton: boolean
 }
 
@@ -27,7 +26,7 @@ export default ({ paymentData, setPaymentData, showCloseButton }: TProps) => {
             <Table.Cell>
               <b>{dict.donationPage.summaryTable.orderID}</b>
             </Table.Cell>
-            <Table.Cell>{paymentData.orderID}</Table.Cell>
+            <Table.Cell>{paymentData.id}</Table.Cell>
           </Table.Row>
           <Table.Row>
             <Table.Cell>
@@ -35,7 +34,10 @@ export default ({ paymentData, setPaymentData, showCloseButton }: TProps) => {
             </Table.Cell>
             <Table.Cell>
               <span style={{ whiteSpace: 'nowrap' }}>
-                {format(new Date(paymentData.update_time), DATE_TIME_FORMAT)}
+                {format(
+                  new Date(paymentData.purchase_units[0].payments.captures[0].update_time),
+                  DATE_TIME_FORMAT
+                )}
               </span>
             </Table.Cell>
           </Table.Row>
@@ -44,7 +46,7 @@ export default ({ paymentData, setPaymentData, showCloseButton }: TProps) => {
               <b>{dict.donationPage.summaryTable.amount}</b>
             </Table.Cell>
             <Table.Cell>
-              {`${paymentData.amount.value} ${paymentData.amount.currency_code}`}
+              {`${paymentData.purchase_units[0].payments.captures[0].amount.value} ${paymentData.purchase_units[0].payments.captures[0].amount.currency_code}`}
             </Table.Cell>
           </Table.Row>
           <Table.Row>

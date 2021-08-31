@@ -10,7 +10,6 @@ export { default as PageKey } from './enums/PageKey'
 export { default as Status } from './enums/Status'
 
 export { default as TPage } from './types/app/TPage'
-export { default as TPaymentData } from './types/app/TPaymentData'
 export { default as TQuestionStatsData } from './types/app/TQuestionStatsData'
 
 export { default as TAnswerQuestionFormValues } from './types/form/TAnswerQuestionFormValues'

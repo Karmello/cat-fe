@@ -5,7 +5,8 @@ import { PayPalButton } from 'react-paypal-button-v2'
 import { Form, Divider } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
-import { TPaymentData, TStore, REQUEST_DELAY, TEnv, CURRENCIES } from 'utils/index'
+import { IPayment } from 'shared/utils/index'
+import { TStore, REQUEST_DELAY, TEnv, CURRENCIES } from 'utils/index'
 import { handleError } from 'client/helpers/index'
 import { checkPresence, checkNumber } from 'client/validation/index'
 import { makePaymentRequest } from 'client/http/index'
@@ -18,9 +19,8 @@ type TProps = {
   defaultAmount: number
   minAmount?: number
   maxAmount?: number
-  defaultPaymentData?: object
+  defaultPaymentData?: IPayment
   showCloseButton?: boolean
-  onSuccess?: (paymentData) => void
 }
 
 const PaymentForm = ({
@@ -46,9 +46,7 @@ const PaymentForm = ({
   }, [])
 
   const [isLoading, setIsLoading] = useState<boolean>(true)
-  const [paymentData, setPaymentData] = useState<TPaymentData>(
-    (defaultPaymentData as TPaymentData) || null
-  )
+  const [paymentData, setPaymentData] = useState<IPayment>((defaultPaymentData as IPayment) || null)
 
   const onButtonReady = () => setTimeout(() => setIsLoading(false), REQUEST_DELAY)
   const onError = () => setIsLoading(false)
@@ -82,11 +80,17 @@ const PaymentForm = ({
 
           const onApprove = data => {
             setIsLoading(true)
-            makePaymentRequest(data).then(res => {
-              resetForm()
-              setIsLoading(false)
-              setPaymentData(res.data)
-            })
+            makePaymentRequest(data)
+              .then(res => {
+                resetForm()
+                setIsLoading(false)
+                setPaymentData(res.data.config.payment)
+              })
+              .catch(() => {
+                resetForm()
+                setIsLoading(false)
+                setPaymentData(null)
+              })
           }
 
           return (
