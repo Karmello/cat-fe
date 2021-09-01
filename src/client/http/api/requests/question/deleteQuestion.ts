@@ -30,7 +30,7 @@ export default (_id: string): Promise<any> =>
               break
             case PageKey.QuestionPage:
               dispatch(resetQuestionsData())
-              dispatch(setError(AppError.NoSuchQuestionError))
+              dispatch(setError(AppError.NoSuchQuestion))
               navigateTo(PageKey.ErrorPage)
               break
           }

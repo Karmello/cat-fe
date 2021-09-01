@@ -1,6 +1,6 @@
 import { AppError } from 'shared/utils/index'
 
-const { SessionExpired, NoSuchUserError, NoSuchQuestionError, SomethingWentWrong } = AppError
+const { SessionExpired, NoSuchUser, NoSuchQuestion, SomethingWentWrong } = AppError
 
 export default {
   errors: {
@@ -17,12 +17,12 @@ export default {
       content: 'Looks like something went wrong. The app will reload now ...',
       reload: true,
     },
-    [NoSuchUserError]: {
+    [NoSuchUser]: {
       icon: 'user',
       header: 'Error',
       content: 'No such user found.',
     },
-    [NoSuchQuestionError]: {
+    [NoSuchQuestion]: {
       icon: 'question circle outline',
       header: 'Error',
       content: 'No such question found.',
