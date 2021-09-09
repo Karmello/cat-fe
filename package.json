@@ -4,6 +4,7 @@
   "private": true,
   "sideEffects": false,
   "scripts": {
+    "preinstall": "npm i -g nodemon",
     "dev-server": "cross-env dotenv_config_path=env/.env.local NODE_ENV=development nodemon --exec ts-node -r dotenv/config -r tsconfig-paths/register -r ignore-styles src/server/index.ts",
     "dev-client": "cross-env NODE_ENV=development webpack serve --config webpack/webpack.client.config",
     "start-prod": "cross-env dotenv_config_path=env/.env.local NODE_ENV=production SERVER_PORT=10000 node -r dotenv/config build/server.js",
