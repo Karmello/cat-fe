@@ -6,4 +6,5 @@ export default {
       sent: 'Link aktywacyjny wysłany',
     },
   },
+  sessionExpired: 'Twoja sesja wygasła. Musisz zalogować się ponownie.',
 }

@@ -19,8 +19,8 @@ export default {
     },
     [NoSuchUser]: {
       icon: 'user',
-      header: 'Error',
-      content: 'No such user found.',
+      header: 'Błąd',
+      content: 'Użytkownik nie istnieje.',
     },
     [NoSuchQuestion]: {
       icon: 'question circle outline',

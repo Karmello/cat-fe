@@ -30,7 +30,7 @@ export default async (err: AxiosError) => {
   // checking for app error
   if (Object.values(AppError).includes(get(err, 'response.data', null))) {
     dispatch(setError(err.response.data))
-    navigateTo(PageKey.ErrorPage)
+    navigateTo(PageKey.ErrorPage, null, true)
   }
 
   dispatch(httpResponseError(err))

@@ -1,87 +1,88 @@
 {
   "folders": [
-	{
-		"name": "ask-the-world-fe",
-		"path": "."
-	},
-	{
-		"name": "aws",
-		"path": "aws"
-	},
-	{
-		"name": "env",
-		"path": "env"
-	},
-	{
-		"name": "src",
-		"path": "src"
-	},
-	{
-		"name": "lib",
-		"path": "src\\lib"
-	},
-	{
-		"name": "server",
-		"path": "src\\server"
-	},
-	{
-		"name": "client",
-		"path": "src\\client"
-	},
-	{
-		"name": "mocks",
-		"path": "src\\mocks"
-	},
-	{
-		"name": "utils",
-		"path": "src\\utils"
-	},
-	{
-		"name": "store",
-		"path": "src\\client\\store"
-	},
-	{
-		"name": "http",
-		"path": "src\\client\\http"
-	},
-	{
-		"name": "helpers",
-		"path": "src\\client\\helpers"
-	},
-	{
-		"name": "validation",
-		"path": "src\\client\\validation"
-	},
-	{
-		"name": "dictionary",
-		"path": "src\\dictionary"
-	},
-	{
-		"name": "modals",
-		"path": "src\\client\\components\\modals"
-	},
-	{
-		"name": "forms",
-		"path": "src\\client\\components\\forms"
-	},
-	{
-		"name": "pages",
-		"path": "src\\client\\components\\pages"
-	},
-	{
-		"name": "components",
-		"path": "src\\client\\components"
-	},
-	{
-		"name": "question",
-		"path": "src\\client\\components\\question"
-	},
-	{
-		"name": "stories",
-		"path": "src\\stories"
-	}
-],
+    {
+      "name": "ask-the-world-fe",
+      "path": "."
+    },
+    {
+      "name": "aws",
+      "path": "aws"
+    },
+    {
+      "name": "env",
+      "path": "env"
+    },
+    {
+      "name": "src",
+      "path": "src"
+    },
+    {
+      "name": "lib",
+      "path": "src\\lib"
+    },
+    {
+      "name": "server",
+      "path": "src\\server"
+    },
+    {
+      "name": "client",
+      "path": "src\\client"
+    },
+    {
+      "name": "mocks",
+      "path": "src\\mocks"
+    },
+    {
+      "name": "utils",
+      "path": "src\\utils"
+    },
+    {
+      "name": "store",
+      "path": "src\\client\\store"
+    },
+    {
+      "name": "http",
+      "path": "src\\client\\http"
+    },
+    {
+      "name": "helpers",
+      "path": "src\\client\\helpers"
+    },
+    {
+      "name": "validation",
+      "path": "src\\client\\validation"
+    },
+    {
+      "name": "dictionary",
+      "path": "src\\dictionary"
+    },
+    {
+      "name": "modals",
+      "path": "src\\client\\components\\modals"
+    },
+    {
+      "name": "forms",
+      "path": "src\\client\\components\\forms"
+    },
+    {
+      "name": "pages",
+      "path": "src\\client\\components\\pages"
+    },
+    {
+      "name": "components",
+      "path": "src\\client\\components"
+    },
+    {
+      "name": "question",
+      "path": "src\\client\\components\\question"
+    },
+    {
+      "name": "stories",
+      "path": "src\\stories"
+    }
+  ],
   "settings": {
-    "editor.fontFamily": "Monaco"
+    "editor.fontFamily": "Consolas",
+    "editor.fontSize": 17
   }
 }

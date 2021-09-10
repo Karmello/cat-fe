@@ -5,10 +5,11 @@ import { Container } from 'semantic-ui-react'
 import qs from 'qs'
 
 import { IUser, X_AUTH_TOKEN } from 'shared/utils/index'
-import { PageKey, TStore, AccountStatus } from 'utils/index'
-import { switchPage, toggleLoading } from 'client/store/actions/index'
+import { PageKey, TStore, AccountStatus, AppSnackBarType } from 'utils/index'
+import { switchPage, toggleLoading, toggleSnackBar } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/index'
 import { AppBar, AppFooter } from 'client/components/index'
+import dict from 'src/dictionary/index'
 
 import {
   getPageByPath,
@@ -50,7 +51,7 @@ const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
   useEffect(() => {
     const authToken = getLocalItem(X_AUTH_TOKEN)
     if (!authToken) {
-      let targetPage = getPageByPath(pathname)
+      const targetPage = getPageByPath(pathname)
       if (targetPage.disableRedirectToAuth) {
         updateCurrentPageKey(targetPage.key)
       } else {
@@ -65,7 +66,7 @@ const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
     const authToken = getLocalItem(X_AUTH_TOKEN)
     if (authToken) {
       dispatch(toggleLoading(true))
-      let targetPage = getPageByPath(pathname)
+      const targetPage = getPageByPath(pathname)
       authenticateUserRequest()
         .then(() => {
           if (!targetPage || targetPage.disableOnInitEnter) {
@@ -82,6 +83,7 @@ const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
             navigateTo(PageKey.AuthPage)
           }
           updateCurrentPageKey(PageKey.AuthPage)
+          dispatch(toggleSnackBar(AppSnackBarType.Info, dict.rootPage.sessionExpired))
         })
     }
   }, [])
@@ -91,7 +93,7 @@ const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
     const authToken = getLocalItem(X_AUTH_TOKEN)
     // making sure it's unknown user and it's not an initial app enter
     if (!authToken && currentPageKey !== PageKey.RootPage) {
-      let targetPage = getPageByPath(pathname)
+      const targetPage = getPageByPath(pathname)
       // when navigating to any other page then root
       if (![PageKey.RootPage].includes(targetPage.key)) {
         // when target page requires authentication
@@ -110,7 +112,7 @@ const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
     const authToken = getLocalItem(X_AUTH_TOKEN)
     // making sure it's authenticated user and it's not an initial app enter
     if (authToken && currentPageKey !== PageKey.RootPage) {
-      let targetPage = getPageByPath(pathname)
+      const targetPage = getPageByPath(pathname)
       // when trying to navigate to authorization page
       if (targetPage.key === PageKey.AuthPage) {
         navigateTo(PageKey.HomePage, undefined, true)

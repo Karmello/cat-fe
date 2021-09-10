@@ -15,7 +15,7 @@ export default (config: AxiosRequestConfig) => {
   dispatch(toggleMakingRequest(true))
   config.start = Date.now()
 
-  // readint current token
+  // reading current token
   const token = getLocalItem(X_AUTH_TOKEN)
 
   // sending token as header if api call
