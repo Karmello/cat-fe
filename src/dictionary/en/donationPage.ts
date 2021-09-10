@@ -22,4 +22,5 @@ export default {
     status: 'status',
   },
   info: 'Thank you for any voluntary financial support from your side !',
+  errorMsg: 'Something went wrong. Please contact us via email as soon as possible.',
 }

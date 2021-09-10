@@ -22,4 +22,5 @@ export default {
     status: 'status',
   },
   info: 'Wielkie dzięki za każde dodatkowe wsparcie z waszej strony !',
+  errorMsg: 'Coś poszło nie tak. Skontaktuj się z nami przez maila.',
 }

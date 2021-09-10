@@ -3,7 +3,7 @@ import { connect, useDispatch } from 'react-redux'
 import Snackbar from '@material-ui/core/Snackbar'
 import Alert from '@material-ui/lab/Alert'
 
-import { AppSnackBarType, TStore, SNACK_BAR_VISIBLE_FOR } from 'utils/index'
+import { AppSnackBarType, TStore } from 'utils/index'
 import { toggleSnackBar } from 'client/store/actions/index'
 
 type TProps = {
@@ -22,7 +22,6 @@ const AppSnackBar = ({ type, msg, link }: TProps) => {
   return (
     <Snackbar
       anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-      autoHideDuration={SNACK_BAR_VISIBLE_FOR}
       open={true}
       onClose={handleClose}
     >

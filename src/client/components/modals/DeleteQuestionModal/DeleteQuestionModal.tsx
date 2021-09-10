@@ -43,7 +43,7 @@ const DeleteQuestionModal = (props: TProps) => {
         <Button.Group>
           <Button
             disabled={props.makingRequest}
-            content={dict.modals.buttons.back}
+            content={dict.modals.buttons.cancel}
             onClick={props.onModalCancelClick}
           />
           <Button

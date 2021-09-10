@@ -19,7 +19,7 @@ export default {
     },
   },
   deleteQuestion: {
-    header: 'Warning',
+    header: 'Uwaga',
     description: "You're about to delete your question. Are you sure you wanna do this ?",
   },
   reportQuestion: {
@@ -41,16 +41,16 @@ export default {
     },
   },
   confirm: {
-    content: 'Are you sure you want to proceed with this action ?',
+    content: 'Czy napewno chcesz kontynuować ?',
   },
   buttons: {
     answer: 'Odpowiedź',
-    back: 'Back',
-    delete: 'Delete',
+    back: 'Nie ',
+    delete: 'Usuń',
     close: 'Zamknij',
-    report: 'Report',
-    proceed: 'Proceed',
-    cancel: 'Cancel',
+    report: 'Zgłoś',
+    proceed: 'Tak',
+    cancel: 'Anuluj',
     clear: 'Wyczyść',
   },
 }

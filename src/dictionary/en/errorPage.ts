@@ -1,16 +1,9 @@
 import { AppError } from 'shared/utils/index'
 
-const { SessionExpired, NoSuchUser, NoSuchQuestion, SomethingWentWrong } = AppError
+const { NoSuchUser, NoSuchQuestion, SomethingWentWrong } = AppError
 
 export default {
   errors: {
-    [SessionExpired]: {
-      icon: 'circle notched',
-      header: 'Error',
-      content:
-        'Looks like your session expired. You will have to log in again. The app will reload now ...',
-      reload: true,
-    },
     [SomethingWentWrong]: {
       icon: 'circle notched',
       header: 'Error',

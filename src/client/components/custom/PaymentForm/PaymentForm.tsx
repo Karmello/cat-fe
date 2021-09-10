@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react'
-import { connect } from 'react-redux'
+import { connect, useDispatch } from 'react-redux'
 import { hot } from 'react-hot-loader'
 import { PayPalButton } from 'react-paypal-button-v2'
 import { Form, Divider } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
 import { IPayment } from 'shared/utils/index'
-import { TStore, REQUEST_DELAY, TEnv, CURRENCIES } from 'utils/index'
+import { TStore, REQUEST_DELAY, TEnv, CURRENCIES, AppSnackBarType } from 'utils/index'
 import { handleError } from 'client/helpers/index'
 import { checkPresence, checkNumber } from 'client/validation/index'
 import { makePaymentRequest } from 'client/http/index'
+import { toggleSnackBar } from 'client/store/actions/index'
 import dict from 'dictionary/index'
 
 import PaymentDetails from './PaymentDetails'
@@ -35,6 +36,8 @@ const PaymentForm = ({
   const { APP_LANG, PAYPAL_CLIENT_ID } = environment
   const currency = CURRENCIES[APP_LANG]
   const editable = minAmount !== undefined && maxAmount !== undefined
+
+  const dispatch = useDispatch()
 
   useEffect(() => {
     if (editable) {
@@ -90,6 +93,7 @@ const PaymentForm = ({
                 resetForm()
                 setIsLoading(false)
                 setPaymentData(null)
+                dispatch(toggleSnackBar(AppSnackBarType.Error, dict.donationPage.errorMsg))
               })
           }
 
