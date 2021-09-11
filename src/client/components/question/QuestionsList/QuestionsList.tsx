@@ -35,7 +35,7 @@ const QuestionsList = ({
   const dispatch = useDispatch()
 
   return (
-    <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
+    <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
       {paginationDisabled ? (
         <div style={{ height: '30px' }}>
           <Placeholder fluid>
@@ -63,8 +63,8 @@ const QuestionsList = ({
               style={{
                 flexGrow: 1,
                 flexBasis: '33%',
-                minWidth: '250px',
-                maxWidth: '425px',
+                minWidth: '300px',
+                // maxWidth: '350px',
                 padding: '5px',
               }}
             >
