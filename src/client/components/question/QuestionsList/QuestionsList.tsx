@@ -3,13 +3,22 @@ import { connect, useDispatch } from 'react-redux'
 import { Placeholder, Divider, Button } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS, PageKey, ModalName, TStore } from 'utils/index'
+import { TBrowseQuestionsFormValues } from 'utils/index'
 import { toggleModal } from 'client/store/actions/index'
 import { navigateTo } from 'client/helpers/index'
 import { QuestionsListItem } from 'client/components/index'
 
+import {
+  SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
+  PageKey,
+  ModalName,
+  TStore,
+  FormName,
+} from 'utils/index'
+
 type TProps = {
   questions: { count: number; data: IQuestion[] }
+  browseQuestionsForm: TBrowseQuestionsFormValues
   activePage: number
   paginationDisabled: boolean
   onScrollUpBtnClick: () => void
@@ -17,6 +26,7 @@ type TProps = {
 
 const QuestionsList = ({
   questions,
+  browseQuestionsForm,
   activePage,
   paginationDisabled,
   onScrollUpBtnClick,
@@ -25,7 +35,7 @@ const QuestionsList = ({
   const dispatch = useDispatch()
 
   return (
-    <>
+    <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
       {paginationDisabled ? (
         <div style={{ height: '30px' }}>
           <Placeholder fluid>
@@ -44,9 +54,12 @@ const QuestionsList = ({
           const onAvatarClick = () =>
             !paginationDisabled && navigateTo(PageKey.ProfilePage, { _id: item.creatorId })
 
+          let key = `${browseQuestionsForm.filter}_${item._id}`
+          if (browseQuestionsForm.userFilter) key += `_${browseQuestionsForm.userFilter._id}`
+
           return (
             <div
-              key={item._id}
+              key={key}
               style={{
                 flexGrow: 1,
                 flexBasis: '33%',
@@ -74,10 +87,11 @@ const QuestionsList = ({
           <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
         </>
       )}
-    </>
+    </div>
   )
 }
 
 export default connect((store: TStore) => ({
   questions: store.remoteData.questions,
+  browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
 }))(QuestionsList)

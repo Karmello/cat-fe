@@ -2,6 +2,8 @@ import React, { ReactChild, useState } from 'react'
 import { connect } from 'react-redux'
 import { Segment, Divider, Header, Icon, Label } from 'semantic-ui-react'
 
+import { MediumContainer } from 'client/components/index'
+
 import { TStore, PageKey, FormName, MY_PAGE_SECTION_CONFIG } from 'utils/index'
 
 type TProps = {
@@ -32,7 +34,7 @@ const MyPageSection = (props: TProps) => {
   }
 
   return (
-    <>
+    <MediumContainer>
       <Segment
         tertiary
         style={{
@@ -96,7 +98,7 @@ const MyPageSection = (props: TProps) => {
           <Divider hidden />
         </Segment>
       </div>
-    </>
+    </MediumContainer>
   )
 }
 

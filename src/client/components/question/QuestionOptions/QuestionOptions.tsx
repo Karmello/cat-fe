@@ -19,6 +19,7 @@ import QuestionOptionsView from './QuestionOptionsView'
 
 type TProps = {
   currentAccountStatus: AccountStatus
+  currentPageKey: PageKey
   user: IUser
   inputData: IQuestion
   showColumnChart: boolean
@@ -32,6 +33,7 @@ type TProps = {
 
 const QuestionOptions = ({
   currentAccountStatus,
+  currentPageKey,
   user,
   inputData,
   makingRequest,
@@ -93,9 +95,9 @@ const QuestionOptions = ({
     )
   }
 
-  const onReport = (inputData: IQuestion, reason: ReportReason) => {
+  const onReport = (question: IQuestion, reason: ReportReason) => {
     setMakingRequest(true)
-    createQuestionReportRequest(inputData, reason).then(
+    createQuestionReportRequest(question, reason).then(
       () => {
         setMakingRequest(false)
         dispatch(toggleModal(ModalName.ReportQuestionModal, false))
@@ -141,6 +143,7 @@ const QuestionOptions = ({
         onDropdownCloseClick={onModalClose}
         onToggleStatsClick={onToggleStatsClick}
         inputData={inputData}
+        currentPageKey={currentPageKey}
       />
       <DeleteQuestionModal
         makingRequest={makingRequest}
@@ -160,5 +163,6 @@ const QuestionOptions = ({
 
 export default connect((store: TStore) => ({
   currentAccountStatus: store.app.currentAccountStatus,
+  currentPageKey: store.app.currentPageKey,
   user: store.remoteData.user,
 }))(QuestionOptions)

@@ -21,9 +21,10 @@ export default (values: TBrowseQuestionsFormValues, activePage: number): Promise
 
   return new Promise(async (resolve, reject) => {
     await api.get(environment.API_PATH + ApiUrlPath.Questions, { params }).then(
-      res => {
+      (res: AxiosResponse) => {
+        dispatch(resetQuestionsData())
         // storing data
-        dispatch(storeQuestionsData((res as AxiosResponse).data))
+        dispatch(storeQuestionsData(res.data))
         dispatch(storeFormState(FormName.BrowseQuestionsForm, values))
 
         if (res.data.count > 0) scrollToQuestionListSection()

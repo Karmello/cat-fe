@@ -1,5 +1,3 @@
-import { passedSince } from 'client/helpers/index'
-
 export default {
   header: 'Baza ankiet',
   fields: {
@@ -30,10 +28,6 @@ export default {
     pagination: {
       placeholder: 'Wybierz ...',
       pageNo: (pageNo: number) => `Strona #${pageNo}`,
-    },
-    item: {
-      creationDateInfo: (timestamp: number): string => `Utworzono ${passedSince(timestamp)}`,
-      answeredTimesInfo: (votes: number) => `Odpowiedziano ${votes} raz${votes !== 1 ? 'y' : ''}`,
     },
   },
   buttons: {

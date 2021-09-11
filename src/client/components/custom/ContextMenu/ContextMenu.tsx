@@ -33,10 +33,10 @@ const ContextMenu = ({
     <Dropdown.Menu>
       {items
         .filter(item => !item.hide)
-        .map(({ label, icon, onClick }, i) => (
-          <Dropdown.Item key={i} onClick={onClick}>
-            <Icon {...icon} />
-            <b style={{ position: 'relative', left: '-5px' }}>{label}</b>
+        .map((item, i) => (
+          <Dropdown.Item key={i} onClick={item.onClick}>
+            <Icon {...item.icon} />
+            <b style={{ position: 'relative', left: '-5px' }}>{item.label}</b>
           </Dropdown.Item>
         ))}
     </Dropdown.Menu>

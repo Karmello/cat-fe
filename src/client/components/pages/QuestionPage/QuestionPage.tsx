@@ -9,7 +9,7 @@ import { PageKey, TStore, TRemoteData } from 'utils/index'
 import { readQuestionRequest } from 'client/http/index'
 import { getPageByKey } from 'client/helpers/index'
 import { resetQuestionsData } from 'client/store/actions/index'
-import { AnswerQuestionForm } from 'client/components/index'
+import { AnswerQuestionForm, MediumContainer } from 'client/components/index'
 
 type TProps = {
   remoteData: TRemoteData
@@ -33,19 +33,19 @@ const QuestionPage = ({ remoteData }: TProps) => {
 
   const question = get(remoteData, 'questions.data[0]', null)
 
-  if (!question) {
-    return (
-      <Placeholder fluid style={{ height: '75px' }}>
-        <Placeholder.Image rectangular />
-      </Placeholder>
-    )
-  } else {
-    return (
-      <Segment raised>
-        <AnswerQuestionForm inputData={question} />
-      </Segment>
-    )
-  }
+  return (
+    <MediumContainer>
+      {question ? (
+        <Segment raised>
+          <AnswerQuestionForm inputData={question} />
+        </Segment>
+      ) : (
+        <Placeholder fluid style={{ height: '75px' }}>
+          <Placeholder.Image rectangular />
+        </Placeholder>
+      )}
+    </MediumContainer>
+  )
 }
 
 export default connect((store: TStore) => ({

@@ -7,9 +7,8 @@ import { IQuestion } from 'shared/utils'
 import { TAnswerQuestionFormValues, Direction } from 'utils/index'
 import { createAnswerRequest, updateAnswerRequest } from 'client/http/index'
 import { QuestionOptions, QuestionNavigation } from 'client/components/index'
-import { timestampToDateTime } from 'client/helpers/index'
-
 import { UserAvatar, QuestionStats, QuestionAnswers } from 'client/components/index'
+import dict from 'dictionary/index'
 
 import initialValues from './initialValues'
 
@@ -31,7 +30,7 @@ const AnswerQuestionForm = ({
   isFetchingVoting,
 }: TProps) => {
   //
-  const [showColumnChart, setShowColumnChart] = useState<boolean>(false)
+  const [showColumnChart, setShowColumnChart] = useState<boolean>(true)
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
   const [reanswerMode, setReanswerMode] = useState<boolean>(false)
 
@@ -63,13 +62,6 @@ const AnswerQuestionForm = ({
         const onNavNextClick = () => {
           resetForm()
           onNavigate(Direction.Next)
-        }
-
-        let date
-        let time
-
-        if (!previewMode) {
-          ;[date, time] = timestampToDateTime(inputData.createdAt).split(' ')
         }
 
         return (
@@ -107,7 +99,7 @@ const AnswerQuestionForm = ({
                     <Header style={{ fontStyle: 'italic' }}>{inputData.text}</Header>
                     {!previewMode && (
                       <Header.Subheader>
-                        {date}, {time}
+                        {dict.modals.question.content.creationDateInfo(inputData.createdAt)}
                       </Header.Subheader>
                     )}
                   </Header>

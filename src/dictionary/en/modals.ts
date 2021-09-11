@@ -1,3 +1,5 @@
+import { passedSince } from 'client/helpers/index'
+
 export default {
   question: {
     header: {
@@ -16,6 +18,9 @@ export default {
           close: 'Close',
         },
       },
+    },
+    content: {
+      creationDateInfo: (timestamp: number): string => `Created ${passedSince(timestamp)}`,
     },
   },
   deleteQuestion: {

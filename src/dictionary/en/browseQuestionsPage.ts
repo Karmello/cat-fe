@@ -1,5 +1,3 @@
-import { passedSince } from 'client/helpers/index'
-
 export default {
   header: 'Browse questions',
   fields: {
@@ -30,10 +28,6 @@ export default {
     pagination: {
       placeholder: 'Select ...',
       pageNo: (pageNo: number) => `Page #${pageNo}`,
-    },
-    item: {
-      creationDateInfo: (timestamp: number): string => `Created ${passedSince(timestamp)}`,
-      answeredTimesInfo: (votes: number) => `Answered ${votes} time${votes !== 1 ? 's' : ''}`,
     },
   },
   buttons: {

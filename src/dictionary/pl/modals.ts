@@ -1,3 +1,5 @@
+import { passedSince } from 'client/helpers/index'
+
 export default {
   question: {
     header: {
@@ -9,13 +11,16 @@ export default {
         items: {
           share: 'Udostępnij',
           follow: 'Obserwuj',
-          unfollow: 'Przestań obserwować',
+          unfollow: 'Odobserwuj',
           report: 'Zgłoś',
           delete: 'Usuń',
           reanswer: 'Zmień odpowiedź',
           close: 'Zamknij',
         },
       },
+    },
+    content: {
+      creationDateInfo: (timestamp: number): string => `Utworzono ${passedSince(timestamp)}`,
     },
   },
   deleteQuestion: {
