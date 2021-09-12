@@ -2,39 +2,20 @@ import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { Modal, Form } from 'semantic-ui-react'
 
-import { IQuestion, Filter } from 'shared/utils/index'
-import { AccountStatus } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
+import { Direction, ModalName, FormName, TStore, AccountStatus } from 'utils/index'
 import { storeNewQuestionData, toggleModal } from 'client/store/actions/index'
 import { AnswerQuestionForm } from 'client/components/index'
-import { submitBrowseQuestionsForm } from 'client/helpers/index'
 import { readQuestionRequest } from 'client/http/index'
-
-import {
-  Direction,
-  ModalName,
-  FormName,
-  PageKey,
-  TStore,
-  TBrowseQuestionsFormValues,
-} from 'utils/index'
 
 type TProps = {
   currentAccountStatus: AccountStatus
-  currentPageKey: PageKey
-  browseQuestionsForm: TBrowseQuestionsFormValues
   questions: { data: IQuestion[] }
   newQuestion: IQuestion
   questionModal: { questionId: string; open: boolean }
 }
 
-const QuestionModal = ({
-  currentAccountStatus,
-  currentPageKey,
-  browseQuestionsForm,
-  questions,
-  newQuestion,
-  questionModal,
-}: TProps) => {
+const QuestionModal = ({ currentAccountStatus, questions, newQuestion, questionModal }: TProps) => {
   //
   const dispatch = useDispatch()
   const [currentData, setCurrentData] = useState<{ question: IQuestion }>(null)
@@ -44,15 +25,6 @@ const QuestionModal = ({
     if (!isFetchingVoting) {
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
       dispatch(storeNewQuestionData(null))
-
-      // refreshing list
-      if (
-        currentPageKey === PageKey.BrowseQuestionsPage &&
-        browseQuestionsForm.filter === Filter.NotAnswered &&
-        questions.data.some(q => q.voting)
-      ) {
-        submitBrowseQuestionsForm()
-      }
     }
   }
 
@@ -114,9 +86,7 @@ const QuestionModal = ({
 
 export default connect((store: TStore) => ({
   currentAccountStatus: store.app.currentAccountStatus,
-  currentPageKey: store.app.currentPageKey,
-  browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
-  questionModal: store.modal[ModalName.QuestionModal],
   questions: store.remoteData.questions,
   newQuestion: store.remoteData.newQuestion,
+  questionModal: store.modal[ModalName.QuestionModal],
 }))(QuestionModal)

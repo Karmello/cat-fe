@@ -86,13 +86,13 @@ const QuestionOptionsView = ({
 
   return (
     <div style={{ display: 'flex', height: '38px' }}>
-      {reanswerable && !reanswerMode && (
+      {/* {reanswerable && !reanswerMode && (
         <div style={{ paddingRight: '2px' }}>
           <Button icon onClick={onToggleStatsClick}>
             <Icon name="chart bar" />
           </Button>
         </div>
-      )}
+      )} */}
       <div>
         <ContextMenu
           label={dict.modals.question.header.dropdown.label}

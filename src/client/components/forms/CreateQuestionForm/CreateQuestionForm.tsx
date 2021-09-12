@@ -1,7 +1,11 @@
 import React, { useState } from 'react'
+import { useDispatch } from 'react-redux'
 
 import { MIN_NUM_OF_ANSWERS } from 'shared/utils/index'
+import { AppSnackBarType } from 'utils/index'
 import { createQuestionRequest } from 'client/http/index'
+import { toggleSnackBar } from 'client/store/actions/index'
+import dict from 'dictionary/index'
 
 import CreateQuestionFormView from './CreateQuestionFormView'
 
@@ -9,6 +13,8 @@ export const CreateQuestionForm = () => {
   //
   const [currentViewNum, setCurrentViewNum] = useState<number>(1)
   const [currentNumOfAnswers, setCurrentNumOfAnswers] = useState<number>(MIN_NUM_OF_ANSWERS)
+
+  const dispatch = useDispatch()
 
   const onChangeNumOfAnswers = (newNumOfAnswers: number) => {
     setCurrentNumOfAnswers(newNumOfAnswers)
@@ -38,6 +44,7 @@ export const CreateQuestionForm = () => {
         resetForm({ values: '' })
         setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
         setCurrentViewNum(1)
+        dispatch(toggleSnackBar(AppSnackBarType.Error, dict.createQuestionPage.error))
       })
 
   return (

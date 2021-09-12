@@ -16,4 +16,5 @@ export default {
     clear: 'Clear',
   },
   loader: 'Submitting ...',
+  error: 'Could not create new question. Please try again.',
 }

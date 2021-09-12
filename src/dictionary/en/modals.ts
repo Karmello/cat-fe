@@ -21,6 +21,7 @@ export default {
     },
     content: {
       creationDateInfo: (timestamp: number): string => `Created ${passedSince(timestamp)}`,
+      numOfVotesInfo: (numOfVotes: number): string => `Answered: ${numOfVotes}x`,
     },
   },
   deleteQuestion: {

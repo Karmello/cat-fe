@@ -1,7 +1,7 @@
 import React from 'react'
-import { Divider } from 'semantic-ui-react'
+import { Divider, Button } from 'semantic-ui-react'
 
-import { PageKey } from 'utils/index'
+import { PageKey, SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'utils/index'
 
 import {
   BrowseQuestionsForm,
@@ -14,6 +14,7 @@ const BrowseQuestionsPageView = props => {
   //
   const {
     children,
+    questions,
     activePage,
     setActivePage,
     paginationDisabled,
@@ -30,14 +31,21 @@ const BrowseQuestionsPageView = props => {
           }}
         </BrowseQuestionsForm>
       </MyPageSection>
-      <div id="questionListSection" style={{ minHeight: '700px' }}>
+      <div
+        id="questionListSection"
+        style={{ minHeight: '700px', maxWidth: '1100px', margin: '0 auto' }}
+      >
         <Divider hidden section />
         <QuestionsListNav {...props} />
-        <QuestionsList
-          activePage={activePage}
-          paginationDisabled={paginationDisabled}
-          onScrollUpBtnClick={onScrollUpBtnClick}
-        />
+        <QuestionsList activePage={activePage} paginationDisabled={paginationDisabled} />
+        {questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
+          <>
+            <Divider hidden section />
+            <QuestionsListNav {...props} hideTotal />
+            <Divider hidden />
+            <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
+          </>
+        )}
       </div>
     </>
   )

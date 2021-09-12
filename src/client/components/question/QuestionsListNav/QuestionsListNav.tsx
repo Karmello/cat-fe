@@ -12,9 +12,29 @@ const QuestionsListNav = ({
   totalPages,
   paginationDisabled,
   activePage,
+  hideTotal,
   onPageNoChange,
 }) => (
-  <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'center' }}>
+  <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-evenly' }}>
+    {!hideTotal && (
+      <div style={{ display: 'flex', alignItems: 'flex-end', margin: '7px 15px 7px 15px' }}>
+        <div>
+          <Statistic
+            size="tiny"
+            label={dict.browseQuestionsPage.list.found}
+            style={{ whiteSpace: 'nowrap', paddingRight: '10px' }}
+          />
+        </div>
+        <div>
+          <Statistic
+            size="tiny"
+            color="yellow"
+            value={formatNumber(questions.count)}
+            style={{ whiteSpace: 'nowrap' }}
+          />
+        </div>
+      </div>
+    )}
     {totalPages > 1 && (
       <div style={{ margin: '7px 15px 7px 15px' }}>
         <Pagination
@@ -82,23 +102,6 @@ const QuestionsListNav = ({
         />
       </div>
     )}
-    <div style={{ display: 'flex', alignItems: 'flex-end', margin: '7px 15px 7px 15px' }}>
-      <div>
-        <Statistic
-          size="tiny"
-          label={dict.browseQuestionsPage.list.found}
-          style={{ whiteSpace: 'nowrap', paddingRight: '10px' }}
-        />
-      </div>
-      <div>
-        <Statistic
-          size="tiny"
-          color="yellow"
-          value={formatNumber(questions.count)}
-          style={{ whiteSpace: 'nowrap' }}
-        />
-      </div>
-    </div>
   </div>
 )
 

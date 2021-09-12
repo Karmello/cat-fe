@@ -40,7 +40,7 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
                 }}
               >
                 <Header size="small" color="blue">
-                  {statsData[i].votes > 0 ? `${statsData[i].votes}x` : ''}
+                  {statsData[i].votes > 0 ? `${statsData[i].votes}x` : '-'}
                 </Header>
               </div>
               <div

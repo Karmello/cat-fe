@@ -47,7 +47,7 @@ const QuestionsListItem = (props: TProps) => {
   return (
     <Transition visible={visible} animation="glow" duration={QUESTION_LIST_ITEM_SHOW_DELAY}>
       <Segment basic style={{ height: '100%' }}>
-        <div style={{ display: 'flex' }}>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
           <div style={{ paddingRight: '15px' }}>
             <UserAvatar
               customUserId={item.creatorId}

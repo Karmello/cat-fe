@@ -2,11 +2,12 @@ import React, { useState } from 'react'
 import { hot } from 'react-hot-loader'
 import { Formik } from 'formik'
 import { Header, Divider, Segment } from 'semantic-ui-react'
+import sum from 'lodash/sum'
 
 import { IQuestion } from 'shared/utils'
 import { TAnswerQuestionFormValues, Direction } from 'utils/index'
 import { createAnswerRequest, updateAnswerRequest } from 'client/http/index'
-import { QuestionOptions, QuestionNavigation } from 'client/components/index'
+import { QuestionOptions, QuestionNavigation, MyDivider } from 'client/components/index'
 import { UserAvatar, QuestionStats, QuestionAnswers } from 'client/components/index'
 import dict from 'dictionary/index'
 
@@ -93,22 +94,34 @@ const AnswerQuestionForm = ({
               </>
             )}
             <Segment basic>
-              <div style={{ display: 'flex', alignItems: 'top' }}>
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {!previewMode && (
+                  <div style={{ paddingRight: '25px' }}>
+                    <UserAvatar customUserId={inputData.creatorId} size="M" />
+                  </div>
+                )}
                 <div style={{ flex: 1 }}>
                   <Header as="h5">
                     <Header style={{ fontStyle: 'italic' }}>{inputData.text}</Header>
                     {!previewMode && (
-                      <Header.Subheader>
-                        {dict.modals.question.content.creationDateInfo(inputData.createdAt)}
-                      </Header.Subheader>
+                      <>
+                        <Header.Subheader>
+                          {dict.modals.question.content.creationDateInfo(inputData.createdAt)}
+                        </Header.Subheader>
+                        {inputData.voting && (
+                          <>
+                            <MyDivider height="5px" />
+                            <Header.Subheader>
+                              {dict.modals.question.content.numOfVotesInfo(
+                                sum(Object.values(inputData.voting.all))
+                              )}
+                            </Header.Subheader>
+                          </>
+                        )}
+                      </>
                     )}
                   </Header>
                 </div>
-                {!previewMode && (
-                  <div style={{ paddingLeft: '15px' }}>
-                    <UserAvatar customUserId={inputData.creatorId} size="M" />
-                  </div>
-                )}
               </div>
             </Segment>
             {!isFetchingVoting && (

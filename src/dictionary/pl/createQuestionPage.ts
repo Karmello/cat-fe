@@ -14,4 +14,5 @@ export default {
     clear: 'Wyczyść',
   },
   loader: 'Trwa dodawanie ...',
+  error: 'Nie udało się utworzyć ankiety. Spróbuj jeszcze raz.',
 }
