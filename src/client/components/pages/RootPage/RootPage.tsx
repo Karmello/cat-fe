@@ -8,7 +8,7 @@ import { IUser, X_AUTH_TOKEN } from 'shared/utils/index'
 import { PageKey, TStore, AccountStatus, AppSnackBarType } from 'utils/index'
 import { switchPage, toggleLoading, toggleSnackBar } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/index'
-import { AppBar, AppFooter } from 'client/components/index'
+import { AppBar, AppFooter, PageContainer } from 'client/components/index'
 import dict from 'src/dictionary/index'
 
 import {
@@ -132,12 +132,12 @@ const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
   return (
     <>
       <AppBar />
-      <div className={styles.container}>
-        <Container fluid>
+      <Container fluid>
+        <PageContainer>
           <AccountActivationMsg user={user} currentAccountStatus={currentAccountStatus} />
           <currentPage.component />
-        </Container>
-      </div>
+        </PageContainer>
+      </Container>
       <AppFooter />
     </>
   )

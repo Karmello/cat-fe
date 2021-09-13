@@ -4,19 +4,12 @@ import { AppError } from 'shared/utils/index'
 import { PageKey } from 'utils/index'
 import { getStore } from 'client/store/index'
 import { getDelayReqPromise, navigateTo } from 'client/helpers/index'
-
-import {
-  toggleLoading,
-  toggleMakingRequest,
-  httpRequestError,
-  setError,
-} from 'client/store/actions/index'
+import { toggleLoading, httpRequestError, setError } from 'client/store/actions/index'
 
 export default async (err: AxiosError) => {
   //
   const { dispatch } = getStore()
 
-  dispatch(toggleMakingRequest(false))
   await getDelayReqPromise(err.response)
 
   // turning off app loader

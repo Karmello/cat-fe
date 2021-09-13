@@ -3,7 +3,7 @@ import { connect } from 'react-redux'
 import { Header, Segment, Transition } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'shared/utils/index'
-import { TRemoteData, TStore, QUESTION_LIST_ITEM_SHOW_DELAY, AccountStatus } from 'utils/index'
+import { TRemoteData, TStore, AccountStatus } from 'utils/index'
 import { UserAvatar } from 'client/components/index'
 
 type TProps = {
@@ -11,6 +11,7 @@ type TProps = {
   remoteData: TRemoteData
   index: number
   activePage: number
+  animationDelay: number
   item: IQuestion
   onItemClick: () => void
   onAvatarClick: () => void
@@ -23,6 +24,7 @@ const QuestionsListItem = (props: TProps) => {
     remoteData,
     index,
     activePage,
+    animationDelay,
     item,
     onItemClick,
     onAvatarClick,
@@ -40,12 +42,12 @@ const QuestionsListItem = (props: TProps) => {
         item.ui.no = index + 1 + (activePage - 1) * READ_QUESTIONS_MAX
         item.ui.visible = true
         setVisibility(true)
-      }, index * QUESTION_LIST_ITEM_SHOW_DELAY)
+      }, index * animationDelay)
     }
   }, [index, visible, remoteData.questions.data])
 
   return (
-    <Transition visible={visible} animation="glow" duration={QUESTION_LIST_ITEM_SHOW_DELAY}>
+    <Transition visible={visible} animation="glow" duration={animationDelay}>
       <Segment basic style={{ height: '100%' }}>
         <div style={{ display: 'flex', alignItems: 'center' }}>
           <div style={{ paddingRight: '15px' }}>

@@ -10,6 +10,10 @@ type TRemoteData = {
     count: number
     data: IQuestion[]
   }
+  topQuestions: {
+    count: number
+    data: IQuestion[]
+  }
   stats: IStats
 }
 

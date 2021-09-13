@@ -5,25 +5,32 @@ import { Filter, READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { FormName, TStore, TBrowseQuestionsFormValues } from 'utils/index'
 import { storeFormState, resetQuestionsData } from 'client/store/actions/index'
 import { scrollToQuestionListSection, submitBrowseQuestionsForm } from 'client/helpers/index'
+import { readQuestionsRequest } from 'client/http/index'
 
 import BrowseQuestionsPageView from './BrowseQuestionsPageView'
 
 let setFormValues
 
 type TProps = {
-  isMakingRequest: boolean
   questions: { count: number }
   browseQuestionsForm: TBrowseQuestionsFormValues
 }
 
-const BrowseQuestionsPage = (props: TProps) => {
+const BrowseQuestionsPage = ({ questions, browseQuestionsForm }: TProps) => {
   //
-  const dispatch = useDispatch()
-  const { isMakingRequest, questions, browseQuestionsForm } = props
-
   const [activePage, setActivePage] = useState<number>(1)
+  const [isLoading, setLoading] = useState<boolean>(false)
+  const dispatch = useDispatch()
 
   const totalPages = Math.ceil(questions.count / READ_QUESTIONS_MAX)
+
+  const onSubmit = (values: TBrowseQuestionsFormValues) => {
+    setLoading(true)
+    readQuestionsRequest(values, activePage).then(
+      () => setLoading(false),
+      () => setLoading(false)
+    )
+  }
 
   const onPageNoChange = pageNo => {
     setActivePage(Number(pageNo))
@@ -55,7 +62,8 @@ const BrowseQuestionsPage = (props: TProps) => {
       totalPages={totalPages}
       activePage={activePage}
       setActivePage={setActivePage}
-      paginationDisabled={isMakingRequest}
+      isLoading={isLoading}
+      onSubmit={onSubmit}
       onPageNoChange={onPageNoChange}
       onScrollUpBtnClick={onScrollUpBtnClick}
       onRemoveUsername={onRemoveUsername}
@@ -68,7 +76,6 @@ const BrowseQuestionsPage = (props: TProps) => {
 }
 
 export default connect((store: TStore) => ({
-  isMakingRequest: store.app.isMakingRequest,
   questions: store.remoteData.questions,
   browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
 }))(BrowseQuestionsPage)

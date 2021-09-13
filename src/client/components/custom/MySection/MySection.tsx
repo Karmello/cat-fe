@@ -2,8 +2,6 @@ import React, { ReactChild, useState } from 'react'
 import { connect } from 'react-redux'
 import { Segment, Divider, Header, Icon, Label } from 'semantic-ui-react'
 
-import { MediumContainer } from 'client/components/index'
-
 import { TStore, PageKey, FormName, MY_PAGE_SECTION_CONFIG } from 'utils/index'
 
 type TProps = {
@@ -18,7 +16,7 @@ type TProps = {
 
 const height = '50px'
 
-const MyPageSection = (props: TProps) => {
+const MySection = (props: TProps) => {
   //
   const { name, onRemoveUsername, userFilter } = props
   const { iconName, header } = MY_PAGE_SECTION_CONFIG[name]
@@ -34,7 +32,7 @@ const MyPageSection = (props: TProps) => {
   }
 
   return (
-    <MediumContainer>
+    <>
       <Segment
         tertiary
         style={{
@@ -98,10 +96,10 @@ const MyPageSection = (props: TProps) => {
           <Divider hidden />
         </Segment>
       </div>
-    </MediumContainer>
+    </>
   )
 }
 
 export default connect((store: TStore) => ({
   userFilter: store.form[FormName.BrowseQuestionsForm].userFilter,
-}))(MyPageSection)
+}))(MySection)

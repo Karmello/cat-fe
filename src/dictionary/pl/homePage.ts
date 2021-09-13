@@ -37,4 +37,7 @@ export default {
       para3: 'Bądź częścią tego projektu !',
     },
   },
+  topQuestions: {
+    header: 'Najpopularniejsze ankiety',
+  },
 }

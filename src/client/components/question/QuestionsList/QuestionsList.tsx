@@ -12,22 +12,24 @@ import { QuestionsListItem } from 'client/components/index'
 type TProps = {
   questions: { count: number; data: IQuestion[] }
   browseQuestionsForm: TBrowseQuestionsFormValues
-  activePage: number
-  paginationDisabled: boolean
+  activePage?: number
+  isLoading?: boolean
+  animationDelay?: number
 }
 
 const QuestionsList = ({
   questions,
   browseQuestionsForm,
-  activePage,
-  paginationDisabled,
+  activePage = 1,
+  isLoading = false,
+  animationDelay = 0,
 }: TProps) => {
   //
   const dispatch = useDispatch()
 
   return (
     <div>
-      {paginationDisabled ? (
+      {isLoading ? (
         <div style={{ height: '30px' }}>
           <Placeholder fluid>
             <Placeholder.Line />
@@ -40,10 +42,10 @@ const QuestionsList = ({
         {questions.data.map((item: IQuestion, i) => {
           //
           const onItemClick = () =>
-            !paginationDisabled && dispatch(toggleModal(ModalName.QuestionModal, true, item._id))
+            !isLoading && dispatch(toggleModal(ModalName.QuestionModal, true, item._id))
 
           const onAvatarClick = () =>
-            !paginationDisabled && navigateTo(PageKey.ProfilePage, { _id: item.creatorId })
+            !isLoading && navigateTo(PageKey.ProfilePage, { _id: item.creatorId })
 
           let key = `${browseQuestionsForm.filter}_${item._id}`
           if (browseQuestionsForm.userFilter) key += `_${browseQuestionsForm.userFilter._id}`
@@ -56,13 +58,13 @@ const QuestionsList = ({
                 flexBasis: '33%',
                 minWidth: '300px',
                 maxWidth: '500px',
-                padding: '5px',
               }}
             >
               <div style={{ cursor: 'pointer', height: '100%' }} onClick={onItemClick}>
                 <QuestionsListItem
                   index={i}
                   activePage={activePage}
+                  animationDelay={animationDelay}
                   item={item}
                   onItemClick={onItemClick}
                   onAvatarClick={onAvatarClick}
@@ -77,6 +79,5 @@ const QuestionsList = ({
 }
 
 export default connect((store: TStore) => ({
-  questions: store.remoteData.questions,
   browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
 }))(QuestionsList)

@@ -3,10 +3,10 @@ export default {
   fields: {
     filter: {
       all: 'Wszystkie',
-      created: 'Dodane',
-      answered: 'Z odpowiedzią',
+      created: 'Moje',
+      answered: 'Zagłosowałem',
       notAnswered: 'Oczekujące',
-      followed: 'Obserwowane',
+      followed: 'Obserwuję',
     },
     sort: {
       label: 'Sortuj według',

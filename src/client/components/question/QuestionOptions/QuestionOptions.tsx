@@ -53,7 +53,7 @@ const QuestionOptions = ({
 
   if (user) {
     if (currentAccountStatus === AccountStatus.PAID) {
-      deletable = user._id === inputData.creatorId
+      deletable = user._id === inputData.creatorId && currentPageKey !== PageKey.HomePage
       followable = user._id !== inputData.creatorId
       reportable = user._id !== inputData.creatorId
     }
@@ -145,18 +145,22 @@ const QuestionOptions = ({
         inputData={inputData}
         currentPageKey={currentPageKey}
       />
-      <DeleteQuestionModal
-        makingRequest={makingRequest}
-        onModalClose={onModalClose}
-        onModalCancelClick={onModalCancelClick}
-        onConfirmClick={() => onDelete(inputData._id)}
-      />
-      <ReportQuestionModal
-        makingRequest={makingRequest}
-        onModalClose={onModalClose}
-        onModalCancelClick={onModalCancelClick}
-        onConfirmClick={({ reason }) => onReport(inputData, reason)}
-      />
+      {deletable && (
+        <DeleteQuestionModal
+          makingRequest={makingRequest}
+          onModalClose={onModalClose}
+          onModalCancelClick={onModalCancelClick}
+          onConfirmClick={() => onDelete(inputData._id)}
+        />
+      )}
+      {reportable && (
+        <ReportQuestionModal
+          makingRequest={makingRequest}
+          onModalClose={onModalClose}
+          onModalCancelClick={onModalCancelClick}
+          onConfirmClick={({ reason }) => onReport(inputData, reason)}
+        />
+      )}
     </>
   )
 }

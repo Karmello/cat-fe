@@ -13,7 +13,7 @@ import {
 export default async (_id: string, update = false): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
-  const { environment } = getState()
+  const { environment, app } = getState()
 
   await api
     .get(environment.API_PATH + ApiUrlPath.Question, {
@@ -21,11 +21,11 @@ export default async (_id: string, update = false): Promise<any> => {
         _id,
       },
     })
-    .then(res => {
+    .then((res: AxiosResponse) => {
       if (update) {
-        dispatch(storeUpdatedQuestion(res.data.data[0]))
+        dispatch(storeUpdatedQuestion(res.data.data[0], app.currentPageKey))
       } else {
-        dispatch(storeQuestionsData((res as AxiosResponse).data))
+        dispatch(storeQuestionsData(res.data, app.currentPageKey))
       }
     })
     .catch(() => dispatch(resetQuestionsData()))

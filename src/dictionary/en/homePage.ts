@@ -37,4 +37,7 @@ export default {
       para3: 'Please contribute.',
     },
   },
+  topQuestions: {
+    header: 'Most popular questions',
+  },
 }

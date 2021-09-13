@@ -8,7 +8,6 @@ import { getStore } from 'client/store/index'
 export default (pageKey: PageKey, query?: { [key: string]: string }, replaceInHistory?) => {
   //
   const { app } = getStore().getState()
-  if (app && app.isMakingRequest) return
 
   const { push, replace } = getHistory()
   let path = getPageByKey(pageKey).path

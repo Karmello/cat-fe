@@ -21,7 +21,6 @@ export default (state: TStore) => {
     },
     app: {
       isLoading: false,
-      isMakingRequest: false,
       currentAccountStatus: AccountStatus.UNKNOWN,
       currentPageKey: PageKey.RootPage,
       snackBar: {
@@ -62,6 +61,10 @@ export default (state: TStore) => {
       profileData: null,
       newQuestion: null,
       questions: {
+        data: [],
+        count: 0,
+      },
+      topQuestions: {
         data: [],
         count: 0,
       },

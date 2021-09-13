@@ -10,8 +10,8 @@ import dict from 'dictionary/index'
 const QuestionsListNav = ({
   questions,
   totalPages,
-  paginationDisabled,
   activePage,
+  isLoading,
   hideTotal,
   onPageNoChange,
 }) => (
@@ -39,7 +39,7 @@ const QuestionsListNav = ({
       <div style={{ margin: '7px 15px 7px 15px' }}>
         <Pagination
           style={{ height: '40px' }}
-          disabled={paginationDisabled}
+          disabled={isLoading}
           siblingRange={0}
           boundaryRange={0}
           ellipsisItem={null}
@@ -47,28 +47,21 @@ const QuestionsListNav = ({
           totalPages={totalPages}
           onPageChange={(e, data) => onPageNoChange(data.activePage)}
           firstItem={{
-            content: (
-              <Icon name="angle double left" disabled={paginationDisabled || activePage === 1} />
-            ),
+            content: <Icon name="angle double left" disabled={isLoading || activePage === 1} />,
             icon: true,
           }}
           lastItem={{
             content: (
-              <Icon
-                name="angle double right"
-                disabled={paginationDisabled || activePage === totalPages}
-              />
+              <Icon name="angle double right" disabled={isLoading || activePage === totalPages} />
             ),
             icon: true,
           }}
           prevItem={{
-            content: <Icon name="angle left" disabled={paginationDisabled || activePage === 1} />,
+            content: <Icon name="angle left" disabled={isLoading || activePage === 1} />,
             icon: true,
           }}
           nextItem={{
-            content: (
-              <Icon name="angle right" disabled={paginationDisabled || activePage === totalPages} />
-            ),
+            content: <Icon name="angle right" disabled={isLoading || activePage === totalPages} />,
             icon: true,
           }}
           pageItem={{

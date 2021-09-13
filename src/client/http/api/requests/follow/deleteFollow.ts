@@ -21,7 +21,7 @@ export default (inputData: IQuestion): Promise<any> =>
         res => {
           // storing updated data
           inputData.isFollowedByRequestor = false
-          dispatch(storeUpdatedQuestion(inputData))
+          dispatch(storeUpdatedQuestion(inputData, app.currentPageKey))
 
           // refreshing list
           if (

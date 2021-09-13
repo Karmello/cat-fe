@@ -11,7 +11,7 @@ import {
   UpdatePasswordForm,
   UploadAvatarForm,
   DeactivationForm,
-  MyPageSection,
+  MySection,
   PaymentForm,
 } from 'client/components/index'
 
@@ -30,7 +30,7 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
   if (!user) return null
 
   return (
-    <MyPageSection name={PageKey.SettingsPage}>
+    <MySection name={PageKey.SettingsPage}>
       <Grid columns={2} stackable centered divided>
         <Grid.Column width={5}>
           <Grid centered>
@@ -153,7 +153,7 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
           )}
         </Grid.Column>
       </Grid>
-    </MyPageSection>
+    </MySection>
   )
 }
 

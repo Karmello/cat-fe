@@ -34,9 +34,9 @@ export default async (
     .then(res => {
       // storing updated data
       if (app.currentPageKey === PageKey.CreateQuestionPage) {
-        dispatch(storeNewQuestionData(res.data))
+        dispatch(storeNewQuestionData(res.data.data[0]))
       } else {
-        dispatch(storeUpdatedQuestion(res.data.data[0]))
+        dispatch(storeUpdatedQuestion(res.data.data[0], app.currentPageKey))
       }
     })
 }

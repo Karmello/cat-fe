@@ -3,23 +3,71 @@ import { connect, useDispatch } from 'react-redux'
 import { Modal, Form } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { Direction, ModalName, FormName, TStore, AccountStatus } from 'utils/index'
+import { Direction, ModalName, PageKey, TStore, AccountStatus } from 'utils/index'
 import { storeNewQuestionData, toggleModal } from 'client/store/actions/index'
 import { AnswerQuestionForm } from 'client/components/index'
 import { readQuestionRequest } from 'client/http/index'
 
 type TProps = {
-  currentAccountStatus: AccountStatus
-  questions: { data: IQuestion[] }
-  newQuestion: IQuestion
   questionModal: { questionId: string; open: boolean }
+  currentPageKey: PageKey
+  currentAccountStatus: AccountStatus
+  newQuestion: IQuestion
+  questions: { data: IQuestion[] }
+  topQuestions: { data: IQuestion[] }
 }
 
-const QuestionModal = ({ currentAccountStatus, questions, newQuestion, questionModal }: TProps) => {
+const QuestionModal = ({
+  questionModal,
+  currentPageKey,
+  currentAccountStatus,
+  newQuestion,
+  questions,
+  topQuestions,
+}: TProps) => {
   //
   const dispatch = useDispatch()
   const [currentData, setCurrentData] = useState<{ question: IQuestion }>(null)
   const [isFetchingVoting, setFetchingVoting] = useState<boolean>(false)
+
+  useEffect(() => {
+    if (questionModal.questionId) {
+      if (currentPageKey === PageKey.CreateQuestionPage) {
+        if (newQuestion && newQuestion._id === questionModal.questionId) {
+          setCurrentData({ question: newQuestion })
+        }
+      } else if (currentPageKey === PageKey.BrowseQuestionsPage) {
+        if (questions.data.length > 0) {
+          questions.data.find(item => {
+            const result = item._id === questionModal.questionId
+            if (result) setCurrentData({ question: item })
+            return result
+          })
+        }
+      } else if (currentPageKey === PageKey.HomePage) {
+        if (topQuestions.data.length > 0) {
+          topQuestions.data.find(item => {
+            const result = item._id === questionModal.questionId
+            if (result) setCurrentData({ question: item })
+            return result
+          })
+        }
+      }
+    }
+    return () => setCurrentData(null)
+  }, [questionModal, questions, topQuestions, newQuestion])
+
+  const onFetchingVotingEnd = () => setFetchingVoting(false)
+
+  useEffect(() => {
+    if (currentAccountStatus !== AccountStatus.UNKNOWN && currentData && currentData.question) {
+      setFetchingVoting(true)
+      readQuestionRequest(currentData.question._id, true).then(
+        onFetchingVotingEnd,
+        onFetchingVotingEnd
+      )
+    }
+  }, [currentData?.question._id])
 
   const onClose = () => {
     if (!isFetchingVoting) {
@@ -41,31 +89,6 @@ const QuestionModal = ({ currentAccountStatus, questions, newQuestion, questionM
     dispatch(toggleModal(ModalName.QuestionModal, true, questions.data[newIndex]._id))
   }
 
-  useEffect(() => {
-    if (newQuestion && newQuestion._id === questionModal.questionId) {
-      setCurrentData({ question: newQuestion })
-    } else if (questions.data.length > 0) {
-      questions.data.find((item, i) => {
-        const result = item._id === questionModal.questionId
-        if (result) setCurrentData({ question: item })
-        return result
-      })
-    }
-    return () => setCurrentData(null)
-  }, [questionModal, questions, newQuestion])
-
-  const onFetchingVotingEnd = () => setFetchingVoting(false)
-
-  useEffect(() => {
-    if (currentAccountStatus !== AccountStatus.UNKNOWN && currentData && currentData.question) {
-      setFetchingVoting(true)
-      readQuestionRequest(currentData.question._id, true).then(
-        onFetchingVotingEnd,
-        onFetchingVotingEnd
-      )
-    }
-  }, [currentData?.question._id])
-
   if (!currentData || !questionModal.questionId) return null
 
   return (
@@ -85,8 +108,10 @@ const QuestionModal = ({ currentAccountStatus, questions, newQuestion, questionM
 }
 
 export default connect((store: TStore) => ({
-  currentAccountStatus: store.app.currentAccountStatus,
-  questions: store.remoteData.questions,
-  newQuestion: store.remoteData.newQuestion,
   questionModal: store.modal[ModalName.QuestionModal],
+  currentPageKey: store.app.currentPageKey,
+  currentAccountStatus: store.app.currentAccountStatus,
+  newQuestion: store.remoteData.newQuestion,
+  questions: store.remoteData.questions,
+  topQuestions: store.remoteData.topQuestions,
 }))(QuestionModal)

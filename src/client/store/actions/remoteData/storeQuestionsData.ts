@@ -1,12 +1,15 @@
 import { IQuestion } from 'shared/utils/index'
-import { ActionName } from 'utils/index'
+import { ActionName, PageKey } from 'utils/index'
 
-type TRes = {
+type TData = {
   count: number
   data: IQuestion[]
 }
 
-export default (res: TRes) => ({
+export default (data: TData, currentPageKey: PageKey) => ({
   type: ActionName.StoreQuestionsData,
-  payload: res,
+  payload: {
+    data,
+    currentPageKey,
+  },
 })

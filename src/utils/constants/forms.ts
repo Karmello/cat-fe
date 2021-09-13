@@ -25,6 +25,12 @@ export const BROWSE_QUESTIONS_FORM_CONFIG = [
     sortOptions: [SortBy.DateCreated],
   },
   {
+    filter: Filter.Answered,
+    label: dict.browseQuestionsPage.fields.filter.answered,
+    icon: APP_ICONS.answered,
+    sortOptions: [SortBy.DateCreated],
+  },
+  {
     filter: Filter.Created,
     label: dict.browseQuestionsPage.fields.filter.created,
     icon: APP_ICONS.created,
@@ -34,12 +40,6 @@ export const BROWSE_QUESTIONS_FORM_CONFIG = [
     filter: Filter.Followed,
     label: dict.browseQuestionsPage.fields.filter.followed,
     icon: APP_ICONS.followed,
-    sortOptions: [SortBy.DateCreated],
-  },
-  {
-    filter: Filter.Answered,
-    label: dict.browseQuestionsPage.fields.filter.answered,
-    icon: APP_ICONS.answered,
     sortOptions: [SortBy.DateCreated],
   },
   {
