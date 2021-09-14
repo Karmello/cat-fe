@@ -50,7 +50,7 @@ export default ({ navigateTo, handleLogout, currentAccountStatus, disabled }) =>
             <Dropdown.Item onClick={getOnClickHandler(PageKey.AboutPage)}>
               {dict.app.appBar.menu.items.about}
             </Dropdown.Item>
-            {currentAccountStatus !== AccountStatus.UNKNOWN && <Dropdown.Divider />}
+            <Dropdown.Divider />
             {currentAccountStatus !== AccountStatus.UNKNOWN ? (
               <Dropdown.Item onClick={getOnClickHandler()}>
                 {dict.app.appBar.menu.items.logout}

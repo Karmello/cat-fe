@@ -25,7 +25,7 @@ const DeleteQuestionModal = (props: TProps) => {
   return (
     <Modal size="mini" open={props.modal.open} onClose={onClose}>
       <Header
-        icon={<Icon name="remove circle" color="red" />}
+        icon={<Icon name="remove" color="red" />}
         content={dict.modals.deleteQuestion.header}
       />
       <Modal.Content>

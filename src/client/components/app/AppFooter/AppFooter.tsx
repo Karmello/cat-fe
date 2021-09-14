@@ -8,7 +8,7 @@ const AppFooter = () => (
   <Segment inverted vertical>
     <Grid stackable centered inverted divided columns={1}>
       <Grid.Column width={4} textAlign="center">
-        <div style={{ height: '200px' }}>
+        <div style={{ height: '350px' }}>
           <Header inverted dividing>
             <Header.Subheader content={dict.app.appFooter.section1.header} />
           </Header>

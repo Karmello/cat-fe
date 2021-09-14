@@ -26,15 +26,15 @@ export default {
   },
   deleteQuestion: {
     header: 'Uwaga',
-    description: "You're about to delete your question. Are you sure you wanna do this ?",
+    description: 'Czy napewno chcesz usunąć tą ankietę ?',
   },
   reportQuestion: {
-    header: 'Reporting the question',
-    description: "What's the reason you're reporting the question ?",
+    header: 'Zgłoszenie ankiety',
+    description: 'Jaki jest powód zgłoszenia ?',
     reasons: {
-      duplicate: "It's a duplicate",
-      badContent: "It's got an inappropriate content",
-      wrongLanguage: "It's written in a wrong language",
+      duplicate: 'Duplikat',
+      badContent: 'Niestosowna treść',
+      wrongLanguage: 'Inny język',
     },
   },
   noAccess: {

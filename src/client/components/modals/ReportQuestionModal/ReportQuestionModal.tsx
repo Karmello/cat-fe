@@ -39,7 +39,7 @@ const ReportQuestionModal = (props: TProps) => {
         return (
           <Modal size="mini" open={props.modal.open} onClose={onClose} centered>
             <Header
-              icon={<Icon name="ban" color="red" />}
+              icon={<Icon name="bug" color="red" />}
               content={dict.modals.reportQuestion.header}
             />
             <Modal.Content>

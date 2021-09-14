@@ -15,7 +15,7 @@ export const APP_ICONS = {
   unfollow: { name: 'eye slash', color: 'yellow' },
   delete: { name: 'remove circle', color: 'red' },
   reanswer: { name: 'edit outline', color: 'green' },
-  ban: { name: 'ban', color: 'red' },
+  ban: { name: 'bug', color: 'red' },
   share: { name: 'share square', color: 'blue' },
   personalDetails: { name: 'user', color: 'violet' },
   profilePicture: { name: 'picture', color: 'violet' },
