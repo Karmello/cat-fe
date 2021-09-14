@@ -4,7 +4,7 @@ import { Button, Divider } from 'semantic-ui-react'
 import { TCreateQuestionFormValues } from 'utils/index'
 import { AnswerQuestionForm } from 'client/components/index'
 import dict from 'dictionary/index'
-import { IQuestion } from 'shared/utils'
+import { IQuestion } from 'shared/utils/index'
 
 type TProps = {
   values: TCreateQuestionFormValues

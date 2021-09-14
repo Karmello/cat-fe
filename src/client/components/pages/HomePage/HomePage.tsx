@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { Divider, Header } from 'semantic-ui-react'
 
-import { Filter } from 'shared/utils'
+import { Filter } from 'shared/utils/index'
 import { TStore, TOP_QUESTION_LIST_ITEM_SHOW_DELAY } from 'utils/index'
 import { readStats, readQuestionsRequest } from 'client/http/index'
 import { storeStatsData, resetQuestionsData } from 'client/store/actions'

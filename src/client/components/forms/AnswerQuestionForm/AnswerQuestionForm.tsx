@@ -4,7 +4,7 @@ import { Formik } from 'formik'
 import { Header, Divider, Segment } from 'semantic-ui-react'
 import sum from 'lodash/sum'
 
-import { IQuestion } from 'shared/utils'
+import { IQuestion } from 'shared/utils/index'
 import { TAnswerQuestionFormValues, Direction } from 'utils/index'
 import { createAnswerRequest, updateAnswerRequest } from 'client/http/index'
 import { QuestionOptions, QuestionNavigation, MyDivider } from 'client/components/index'
