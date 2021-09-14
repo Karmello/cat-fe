@@ -3,7 +3,7 @@ import { connect, useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import qs from 'qs'
 
-import { Filter, SortBy, COUNTRIES, IUser } from 'shared/utils/index'
+import { Filter, COUNTRIES, IUser } from 'shared/utils/index'
 import { readUser } from 'client/http/index'
 import { storeFormState } from 'client/store/actions/index'
 
