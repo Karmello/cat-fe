@@ -2,7 +2,6 @@ import React, { useEffect } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { Container } from 'semantic-ui-react'
-import qs from 'qs'
 
 import { IUser, X_AUTH_TOKEN } from 'shared/utils/index'
 import { PageKey, TStore, AccountStatus, AppSnackBarType } from 'utils/index'
@@ -37,14 +36,6 @@ const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
       dispatch(switchPage(targetPageKey))
     }
   }
-
-  // checking for logout query param
-  useEffect(() => {
-    if (qs.parse(search.substring(1)).hasOwnProperty('logout')) {
-      removeLocalItem(X_AUTH_TOKEN)
-      window.location.assign('/')
-    }
-  }, [])
 
   // redirecting unknown user to authorization page on initial app enter
   useEffect(() => {

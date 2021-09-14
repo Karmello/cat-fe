@@ -17,7 +17,7 @@ export default {
         format: 'DD-MM-YYYY',
       },
       country: {
-        label: 'Country',
+        label: 'Country of residence',
         placeholder: 'Select ...',
       },
       sex: 'Sex',
