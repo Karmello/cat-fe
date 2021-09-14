@@ -35,20 +35,29 @@ export default ({ user, currentAccountStatus }: TProps) => {
   if (!user || currentAccountStatus !== AccountStatus.CREATED) return null
 
   return (
-    <div style={{ textAlign: 'center' }}>
+    <>
       <Message
-        error
+        warning
         compact
+        style={{ width: '100%' }}
         content={
           <div
             style={{
               display: 'flex',
               flexFlow: 'row wrap',
-              justifyContent: 'center',
+              justifyContent: 'space-evenly',
               alignItems: 'center',
             }}
           >
-            <div style={{ whiteSpace: 'nowrap', margin: '5px 15px 5px 15px' }}>
+            <div
+              style={{
+                flex: 1,
+                whiteSpace: 'nowrap',
+                textAlign: 'center',
+                lineHeight: '50px',
+                paddingRight: '15px',
+              }}
+            >
               {dict.rootPage.activationBox.description}
             </div>
             <div>
@@ -68,6 +77,6 @@ export default ({ user, currentAccountStatus }: TProps) => {
         }
       />
       <Divider section hidden />
-    </div>
+    </>
   )
 }

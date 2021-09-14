@@ -1,10 +1,9 @@
 import React from 'react'
 import { Message, Header } from 'semantic-ui-react'
-import { hot } from 'react-hot-loader'
 
 import dict from 'dictionary/index'
 
-const Info = () => (
+export default () => (
   <Message
     info
     icon="idea"
@@ -24,5 +23,3 @@ const Info = () => (
     }
   />
 )
-
-export default hot(module)(Info)

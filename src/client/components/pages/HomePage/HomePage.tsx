@@ -10,7 +10,6 @@ import { QuestionsList } from 'client/components/index'
 
 import Steps from './Steps/HomePageSteps'
 import Stats from './Stats/HomePageStats'
-import Info from './Info/HomePageInfo'
 import dict from 'dictionary/index'
 
 const HomePage = ({ stats, topQuestions }) => {
@@ -50,8 +49,6 @@ const HomePage = ({ stats, topQuestions }) => {
         isLoading={isLoading}
         animationDelay={TOP_QUESTION_LIST_ITEM_SHOW_DELAY}
       />
-      <Divider hidden section />
-      <Info />
       <Divider hidden section />
     </>
   )

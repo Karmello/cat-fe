@@ -1,4 +1,4 @@
-import { Lang } from 'utils/index'
+import { Lang } from 'shared/utils/index'
 
 const lang = Lang[process.env.APP_LANG].toLowerCase()
 

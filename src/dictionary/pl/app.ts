@@ -14,6 +14,7 @@ export default {
         profile: 'Profil',
         settings: 'Ustawienia',
         donation: 'Wsparcie',
+        about: 'Projekt',
         logout: 'Wyloguj',
         login: 'Zaloguj',
       },

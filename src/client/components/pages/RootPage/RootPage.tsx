@@ -20,7 +20,6 @@ import {
 } from 'client/helpers/index'
 
 import AccountActivationMsg from './AccountActivationMsg/AccountActivationMsg'
-import styles from 'client/styles.module.css'
 
 type TProps = {
   currentAccountStatus: AccountStatus
@@ -134,7 +133,9 @@ const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
       <AppBar />
       <Container fluid>
         <PageContainer>
-          <AccountActivationMsg user={user} currentAccountStatus={currentAccountStatus} />
+          {currentPageKey !== PageKey.ErrorPage && (
+            <AccountActivationMsg user={user} currentAccountStatus={currentAccountStatus} />
+          )}
           <currentPage.component />
         </PageContainer>
       </Container>

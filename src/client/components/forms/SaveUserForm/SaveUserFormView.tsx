@@ -127,7 +127,7 @@ export default ({
                   value={values.email}
                   onChange={onEmailChange}
                   disabled={isSubmitting}
-                  autoComplete="new-password"
+                  autoComplete="off"
                   error={handleError(errors, 'email')}
                 />
                 <MyDivider />
@@ -140,7 +140,7 @@ export default ({
               value={values.username}
               onChange={onUsernameChange}
               disabled={isSubmitting}
-              autoComplete="new-password"
+              autoComplete="off"
               error={handleError(errors, 'username')}
             />
             <MyDivider />
