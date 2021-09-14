@@ -38,7 +38,7 @@ const QuestionsList = ({
       ) : (
         <Divider hidden />
       )}
-      <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'center' }}>
+      <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}>
         {questions.data.map((item: IQuestion, i) => {
           //
           const onItemClick = () =>
@@ -57,7 +57,7 @@ const QuestionsList = ({
                 flexGrow: 1,
                 flexBasis: '33%',
                 minWidth: '300px',
-                maxWidth: '500px',
+                maxWidth: '400px',
               }}
             >
               <div style={{ cursor: 'pointer', height: '100%' }} onClick={onItemClick}>
