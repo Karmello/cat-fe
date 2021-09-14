@@ -16,7 +16,7 @@ const dict = {
   },
   [Lang.PL]: {
     requiredMsg: 'jest polem wymaganym',
-    invalidCharMsg: 'contains invalid character(s)',
+    invalidCharMsg: 'ma niedozwolone znaki',
     invalidMsg: 'is invalid',
     incorrectMsg: 'is incorrect',
     incorrectCredentialsMsg: 'Niepoprawne dane',
