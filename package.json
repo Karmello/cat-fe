@@ -14,7 +14,7 @@
     "clean": "rimraf build",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "tslint": "tslint src/**/*.{ts,tsx}",
-    "pull-shared": "cmd/pull-shared.cmd",
+    "ps": "cmd/pull-shared.cmd",
     "storybook": "start-storybook -p 6006",
     "build-storybook": "build-storybook"
   },
