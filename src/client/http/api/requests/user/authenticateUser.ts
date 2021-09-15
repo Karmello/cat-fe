@@ -16,7 +16,7 @@ import {
 export default async (formValues?: TAuthenticationFormValues): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
-  const { environment, form } = getState()
+  const { environment } = getState()
 
   const res = await api.post(environment.API_PATH + ApiUrlPath.UserAuthenticate, formValues)
 
@@ -26,11 +26,8 @@ export default async (formValues?: TAuthenticationFormValues): Promise<any> => {
   const accountStatus = getAccountStatus(res.data)
   dispatch(setCurrentAccountStatus(accountStatus))
 
-  const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
-
   dispatch(
     storeFormState(FormName.BrowseQuestionsForm, {
-      ...browseQuestionsForm,
       filter: Filter.NotAnswered,
     })
   )

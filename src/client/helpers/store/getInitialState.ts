@@ -3,6 +3,16 @@ import { getEnv } from 'client/helpers/index'
 
 import { TStore, PageKey, FormName, ModalName, AccountStatus } from 'utils/index'
 
+export const formDefaultState = {
+  [FormName.BrowseQuestionsForm]: {
+    userFilter: null,
+    filter: Filter.All,
+    sortBy: SortBy.DateCreated,
+    keywords: '',
+    keywordsMode: Filter.All,
+  },
+}
+
 export default (state: TStore) => {
   //
   const { configuration } = state
@@ -47,15 +57,7 @@ export default (state: TStore) => {
         open: false,
       },
     },
-    form: {
-      [FormName.BrowseQuestionsForm]: {
-        userFilter: null,
-        filter: Filter.All,
-        sortBy: SortBy.DateCreated,
-        keywords: '',
-        keywordsMode: Filter.All,
-      },
-    },
+    form: formDefaultState,
     page: {
       [PageKey.SettingsPage]: {
         activeTabNo: 1,

@@ -7,7 +7,7 @@ import type TRemoteData from './TRemoteData'
 
 type TStore = {
   environment?: TEnv
-  configuration: {
+  configuration?: {
     serverSideRendered: boolean
     authToken?: string
   }

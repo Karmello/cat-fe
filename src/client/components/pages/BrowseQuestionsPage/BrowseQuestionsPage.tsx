@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 
-import { Filter, READ_QUESTIONS_MAX } from 'shared/utils/index'
+import { READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { FormName, TStore, TBrowseQuestionsFormValues } from 'utils/index'
 import { storeFormState, resetQuestionsData } from 'client/store/actions/index'
 import { scrollToQuestionListSection, submitBrowseQuestionsForm } from 'client/helpers/index'
@@ -42,12 +42,15 @@ const BrowseQuestionsPage = ({ questions, browseQuestionsForm }: TProps) => {
   const onRemoveUsername = () => {
     const formState = {
       ...browseQuestionsForm,
-      filter: Filter.NotAnswered,
       userFilter: null,
     }
     setActivePage(1)
     setFormValues(formState)
-    dispatch(storeFormState(FormName.BrowseQuestionsForm, formState))
+    dispatch(
+      storeFormState(FormName.BrowseQuestionsForm, {
+        userFilter: null,
+      })
+    )
     submitBrowseQuestionsForm()
   }
 

@@ -5,7 +5,7 @@ type TBrowseQuestionsFormValues = {
     _id: string
     username: string
   }
-  filter: Filter
+  filter?: Filter
   sortBy?: SortBy
   keywords?: string
   keywordsMode?: string

@@ -19,7 +19,6 @@ export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Prom
 
   const {
     environment: { API_PATH },
-    form,
   } = getState()
 
   const res = await api[isUserNew ? HttpMethod.Post : HttpMethod.Put](
@@ -33,14 +32,13 @@ export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Prom
   const accountStatus = getAccountStatus(res.data)
   dispatch(setCurrentAccountStatus(accountStatus))
 
-  const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
-
-  dispatch(
-    storeFormState(FormName.BrowseQuestionsForm, {
-      ...browseQuestionsForm,
-      filter: Filter.NotAnswered,
-    })
-  )
+  if (isUserNew) {
+    dispatch(
+      storeFormState(FormName.BrowseQuestionsForm, {
+        filter: Filter.NotAnswered,
+      })
+    )
+  }
 
   return res
 }

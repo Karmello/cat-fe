@@ -14,6 +14,7 @@ enum ActionName {
   ToggleSnackBar = 'TOGGLE_SNACK_BAR',
   // form
   StoreFormState = 'STORE_FORM_STATE',
+  ResetFormState = 'RESET_FORM_STATE',
   // page
   SwitchSettingsPageTab = 'SWITCH_SETTINGS_PAGE_TAB',
   // user
