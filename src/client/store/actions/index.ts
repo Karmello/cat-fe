@@ -8,6 +8,8 @@ export { default as storeAuthToken } from './configuration/storeAuthToken'
 
 export { default as storeFormState } from './form/storeFormState'
 
+export { default as switchSettingsPageTab } from './page/switchSettingsPageTab'
+
 export { default as httpResponse } from './http/httpResponse'
 export { default as httpResponseError } from './http/httpResponseError'
 export { default as httpRequest } from './http/httpRequest'

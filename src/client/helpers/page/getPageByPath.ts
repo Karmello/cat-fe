@@ -1,6 +1,6 @@
 import find from 'lodash/find'
 
 import pageConfig from 'client/components/pages/index'
-import { TPage } from 'utils/index'
+import { TPageConfig } from 'utils/index'
 
-export default (path: string): TPage => find(pageConfig, page => page.path === path)
+export default (path: string): TPageConfig => find(pageConfig, page => page.path === path)

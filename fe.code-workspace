@@ -65,10 +65,6 @@
       "path": "src\\client\\components\\forms"
     },
     {
-      "name": "pages",
-      "path": "src\\client\\components\\pages"
-    },
-    {
       "name": "components",
       "path": "src\\client\\components"
     },
@@ -79,6 +75,10 @@
     {
       "name": "stories",
       "path": "src\\stories"
+    },
+    {
+      "name": "pages",
+      "path": "src\\client\\components\\pages"
     }
   ],
   "settings": {

@@ -56,6 +56,11 @@ export default (state: TStore) => {
         keywordsMode: Filter.All,
       },
     },
+    page: {
+      [PageKey.SettingsPage]: {
+        activeTabNo: 1,
+      },
+    },
     remoteData: {
       user: null,
       profileData: null,

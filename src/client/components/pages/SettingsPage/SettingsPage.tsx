@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
-import { connect } from 'react-redux'
+import React from 'react'
+import { connect, useDispatch } from 'react-redux'
 import { Grid, Button, Image } from 'semantic-ui-react'
 
 import { IUser } from 'shared/utils/index'
-import { TStore, APP_ICONS, PageKey, PAYMENT_AMOUNT, AccountStatus } from 'utils/index'
+import { TStore, APP_ICONS, PageKey, PAYMENT_AMOUNT, AccountStatus, TPage } from 'utils/index'
+import { switchSettingsPageTab } from 'client/store/actions/index'
 import dict from 'dictionary/index'
 
 import {
@@ -21,13 +22,16 @@ import styles from 'client/styles.module.css'
 type TProps = {
   currentAccountStatus: AccountStatus
   user: IUser
+  activeTabNo: number
 }
 
-const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
+const SettingsPage = ({ currentAccountStatus, user, activeTabNo }: TProps) => {
   //
-  const [activeTabNo, setActiveTabNo] = useState<number>(1)
-
   if (!user) return null
+
+  const dispatch = useDispatch()
+
+  const onTabSwitch = (tabNo: number) => () => dispatch(switchSettingsPageTab(tabNo))
 
   return (
     <MySection name={PageKey.SettingsPage}>
@@ -43,7 +47,7 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
                     color={activeTabNo === 1 ? 'blue' : undefined}
                     content={dict.settingsPage.tabs.personalDetails}
                     icon={APP_ICONS.personalDetails}
-                    onClick={() => setActiveTabNo(1)}
+                    onClick={onTabSwitch(1)}
                   />
                 </div>
                 <div className={styles.fluidMenuItem}>
@@ -53,7 +57,7 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
                     color={activeTabNo === 2 ? 'blue' : undefined}
                     content={dict.settingsPage.tabs.password}
                     icon={APP_ICONS.password}
-                    onClick={() => setActiveTabNo(2)}
+                    onClick={onTabSwitch(2)}
                   />
                 </div>
                 {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(currentAccountStatus) && (
@@ -64,7 +68,7 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
                       color={activeTabNo === 3 ? 'blue' : undefined}
                       content={dict.settingsPage.tabs.profilePicture}
                       icon={APP_ICONS.profilePicture}
-                      onClick={() => setActiveTabNo(3)}
+                      onClick={onTabSwitch(3)}
                     />
                   </div>
                 )}
@@ -76,7 +80,7 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
                       color={activeTabNo === 4 ? 'blue' : undefined}
                       content={dict.settingsPage.tabs.payment}
                       icon={APP_ICONS.payment}
-                      onClick={() => setActiveTabNo(4)}
+                      onClick={onTabSwitch(4)}
                     />
                   </div>
                 )}
@@ -87,7 +91,7 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
                     color={activeTabNo === 5 ? 'blue' : undefined}
                     content={dict.settingsPage.tabs.deactivation}
                     icon={APP_ICONS.deactivation}
-                    onClick={() => setActiveTabNo(5)}
+                    onClick={onTabSwitch(5)}
                   />
                 </div>
               </div>
@@ -160,4 +164,5 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
 export default connect((store: TStore) => ({
   currentAccountStatus: store.app.currentAccountStatus,
   user: store.remoteData.user,
+  activeTabNo: store.page[PageKey.SettingsPage].activeTabNo,
 }))(SettingsPage)
