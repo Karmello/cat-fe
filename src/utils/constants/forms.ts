@@ -34,7 +34,7 @@ export const BROWSE_QUESTIONS_FORM_CONFIG = [
     filter: Filter.Created,
     label: dict.browseQuestionsPage.fields.filter.created,
     icon: APP_ICONS.created,
-    sortOptions: [SortBy.DateCreated],
+    sortOptions: [SortBy.DateCreated, SortBy.MostPopular],
   },
   {
     filter: Filter.Followed,

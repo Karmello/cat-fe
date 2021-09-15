@@ -113,7 +113,7 @@ const AnswerQuestionForm = ({
                             <MyDivider height="5px" />
                             <Header.Subheader>
                               {dict.modals.question.content.numOfVotesInfo(
-                                sum(Object.values(inputData.voting.all))
+                                inputData.voting.answersCount
                               )}
                             </Header.Subheader>
                           </>
