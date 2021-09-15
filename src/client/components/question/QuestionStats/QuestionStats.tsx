@@ -22,10 +22,15 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
   return (
     <>
       <Segment basic>
-        {inputData.answers.map((text, i) => (
+        {[...inputData.answers, ''].map((text, i) => (
           <div key={i}>
             <div style={{ display: 'flex', alignItems: 'center', minWidth: '200px' }}>
-              <div style={{ paddingRight: '15px' }}>
+              <div
+                style={{
+                  paddingRight: '15px',
+                  visibility: i < inputData.answers.length ? 'visible' : 'hidden',
+                }}
+              >
                 <Header size="small">{i + 1})</Header>
               </div>
               <div style={{ flex: 3 }}>
@@ -40,7 +45,11 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
                 }}
               >
                 <Header size="small" color="blue">
-                  {statsData[i].votes > 0 ? `${statsData[i].votes}x` : '-'}
+                  {statsData[i]
+                    ? statsData[i].votes > 0
+                      ? `${statsData[i].votes}x`
+                      : '-'
+                    : `${totalVotesNum}x`}
                 </Header>
               </div>
               <div
@@ -50,14 +59,18 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
                 }}
               >
                 <Header size="small" color="blue">
-                  {statsData[i].votes > 0 ? `${statsData[i].percentage}%` : '-'}
+                  {statsData[i]
+                    ? statsData[i].votes > 0
+                      ? `${statsData[i].percentage}%`
+                      : '-'
+                    : ''}
                 </Header>
               </div>
               <div style={{ width: '18px' }}>
-                {votesData[i].didAuthUserVote && <Icon {...APP_ICONS.answered} />}
+                {votesData[i] && votesData[i].didAuthUserVote && <Icon {...APP_ICONS.answered} />}
               </div>
             </div>
-            {i < inputData.answers.length - 1 && <Divider style={{ margin: '7px 0 8px 0' }} />}
+            {i < inputData.answers.length && <Divider style={{ margin: '7px 0 8px 0' }} />}
           </div>
         ))}
       </Segment>

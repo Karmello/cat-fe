@@ -28,7 +28,7 @@ export default (values: TBrowseQuestionsFormValues, activePage: number = 1): Pro
 
         if (app.currentPageKey === PageKey.BrowseQuestionsPage) {
           dispatch(storeFormState(FormName.BrowseQuestionsForm, values))
-          if (res.data.count > 0) scrollToQuestionListSection()
+          // if (res.data.count > 0) scrollToQuestionListSection()
         }
 
         resolve(res)
