@@ -4,8 +4,9 @@ import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
 import { IQuestion } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
 import { getVotesData } from 'client/helpers/index'
-
 import { ColumnChart } from 'client/components/index'
+import dict from 'dictionary/index'
+
 import { getStatsData } from './helpers'
 
 type TProps = {
@@ -22,7 +23,7 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
   return (
     <>
       <Segment basic>
-        {[...inputData.answers, ''].map((text, i) => (
+        {[...inputData.answers, dict.modals.question.content.together].map((text, i) => (
           <div key={i}>
             <div style={{ display: 'flex', alignItems: 'center', minWidth: '200px' }}>
               <div
@@ -34,7 +35,11 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
                 <Header size="small">{i + 1})</Header>
               </div>
               <div style={{ flex: 3 }}>
-                <Header size="small" color="grey" style={{ fontStyle: 'italic' }}>
+                <Header
+                  size="small"
+                  color={i < inputData.answers.length ? 'grey' : 'blue'}
+                  style={{ fontStyle: i < inputData.answers.length ? 'italic' : 'normal' }}
+                >
                   {text}
                 </Header>
               </div>
