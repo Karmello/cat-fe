@@ -1,4 +1,3 @@
-import { IQuestion } from 'shared/utils/index'
 import { TQuestionStatsData } from 'utils/index'
 
 export const getStatsData = (

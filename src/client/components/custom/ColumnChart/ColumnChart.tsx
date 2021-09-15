@@ -9,9 +9,10 @@ import { getColumnsLabels } from './helpers'
 type TProps = {
   data: TQuestionStatsData
   totalVotes: number
+  setHighlightedRowNo: (rowNo: number) => void
 }
 
-const ColumnChart = ({ data = [], totalVotes = 0 }: TProps) => {
+const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: TProps) => {
   //
   const getColumnColor = ({ index }: any) =>
     fade(DARK_BROWN, Number(data[index].votes / totalVotes))
@@ -34,6 +35,31 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: TProps) => {
           },
         }}
         data={data.map(item => item.chart)}
+        events={[
+          {
+            target: 'data',
+            eventHandlers: {
+              onMouseEnter: () => {
+                return [
+                  {
+                    mutation: props => {
+                      setHighlightedRowNo(Number(props.datum.x))
+                    },
+                  },
+                ]
+              },
+              onMouseLeave: () => {
+                return [
+                  {
+                    mutation: () => {
+                      setHighlightedRowNo(null)
+                    },
+                  },
+                ]
+              },
+            },
+          },
+        ]}
       />
     </VictoryChart>
   )

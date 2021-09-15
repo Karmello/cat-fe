@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
@@ -16,6 +16,8 @@ type TProps = {
 
 const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
   //
+  const [highlightedRowNo, setHighlightedRowNo] = useState<number>(null)
+
   const votesData = getVotesData(inputData)
   const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
   const statsData = getStatsData(votesData, totalVotesNum)
@@ -25,19 +27,33 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
       <Segment basic>
         {[...inputData.answers, dict.modals.question.content.together].map((text, i) => (
           <div key={i}>
-            <div style={{ display: 'flex', alignItems: 'center', minWidth: '200px' }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                minWidth: '200px',
+              }}
+            >
               <div
                 style={{
                   paddingRight: '15px',
                   visibility: i < inputData.answers.length ? 'visible' : 'hidden',
                 }}
               >
-                <Header size="small">{i + 1})</Header>
+                <Header size="small" color="grey">
+                  {i + 1})
+                </Header>
               </div>
               <div style={{ flex: 3 }}>
                 <Header
                   size="small"
-                  color={i < inputData.answers.length ? 'grey' : 'blue'}
+                  color={
+                    i + 1 === highlightedRowNo
+                      ? 'yellow'
+                      : i < inputData.answers.length
+                      ? 'grey'
+                      : 'blue'
+                  }
                   style={{ fontStyle: i < inputData.answers.length ? 'italic' : 'normal' }}
                 >
                   {text}
@@ -81,7 +97,11 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
       </Segment>
       {showColumnChart && (
         <div style={{ margin: '0 auto' }}>
-          <ColumnChart data={statsData.filter(item => item.votes > 0)} totalVotes={totalVotesNum} />
+          <ColumnChart
+            data={statsData.filter(item => item.votes > 0)}
+            totalVotes={totalVotesNum}
+            setHighlightedRowNo={setHighlightedRowNo}
+          />
         </div>
       )}
     </>
