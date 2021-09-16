@@ -5,7 +5,14 @@ import { AppError } from 'shared/utils/index'
 import { PageKey, ModalName } from 'utils/index'
 import { getStore } from 'client/store/index'
 import { getDelayReqPromise, navigateTo } from 'client/helpers/index'
-import { httpResponseError, toggleLoading, toggleModal, setError } from 'client/store/actions/index'
+
+import {
+  httpResponseError,
+  toggleLoading,
+  toggleModal,
+  setError,
+  toggleMakingRequest,
+} from 'client/store/actions/index'
 
 export default async (err: AxiosError) => {
   //
@@ -26,5 +33,7 @@ export default async (err: AxiosError) => {
   }
 
   dispatch(httpResponseError(err))
+  dispatch(toggleMakingRequest(false))
+
   return Promise.reject(err)
 }

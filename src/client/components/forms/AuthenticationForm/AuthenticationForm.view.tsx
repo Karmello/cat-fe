@@ -19,7 +19,13 @@ import {
 import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 
-export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsyncErrMsg }) => (
+export default ({
+  initialValues,
+  onSubmit,
+  authFormAsyncErrMsg,
+  setAuthFormAsyncErrMsg,
+  isMakingRequest,
+}) => (
   <Formik
     initialValues={initialValues}
     initialErrors={initialValues}
@@ -55,7 +61,10 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
           <Loader indeterminate active={isSubmitting}>
             {dict.authPage.login.loader}
           </Loader>
-          <Form onSubmit={handleSubmit} error={Boolean(authFormAsyncErrMsg)}>
+          <Form
+            onSubmit={e => !isSubmitting && !isMakingRequest && handleSubmit(e)}
+            error={Boolean(authFormAsyncErrMsg)}
+          >
             {authFormAsyncErrMsg && <Message error size="small" content={authFormAsyncErrMsg} />}
             <Form.Input
               name="username"
@@ -64,6 +73,7 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
               onChange={onUsernameChange}
               disabled={isSubmitting}
               autoComplete="new-password"
+              maxLength={USERNAME_MAX_LENGTH}
             />
             <MyDivider />
             <Form.Input
@@ -74,9 +84,10 @@ export default ({ initialValues, onSubmit, authFormAsyncErrMsg, setAuthFormAsync
               onChange={onPasswordChange}
               disabled={isSubmitting}
               autoComplete="off"
+              maxLength={PASSWORD_MAX_LENGTH}
             />
             <Divider section />
-            <Button type="submit" floated="right" color="blue" disabled={!isValid || isSubmitting}>
+            <Button type="submit" floated="right" color="blue" disabled={!isValid}>
               {dict.authPage.login.submit}
             </Button>
           </Form>

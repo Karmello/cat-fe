@@ -4,7 +4,13 @@ import { AppError } from 'shared/utils/index'
 import { PageKey } from 'utils/index'
 import { getStore } from 'client/store/index'
 import { getDelayReqPromise, navigateTo } from 'client/helpers/index'
-import { toggleLoading, httpRequestError, setError } from 'client/store/actions/index'
+
+import {
+  toggleLoading,
+  httpRequestError,
+  setError,
+  toggleMakingRequest,
+} from 'client/store/actions/index'
 
 export default async (err: AxiosError) => {
   //
@@ -19,5 +25,7 @@ export default async (err: AxiosError) => {
   navigateTo(PageKey.ErrorPage)
 
   dispatch(httpRequestError(err))
+  dispatch(toggleMakingRequest(false))
+
   return Promise.reject(err)
 }

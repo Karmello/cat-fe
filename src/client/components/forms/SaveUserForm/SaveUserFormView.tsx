@@ -3,7 +3,7 @@ import { Formik } from 'formik'
 import { Form, Button, Loader, Grid, Divider } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 
-import { Sex } from 'shared/utils/index'
+import { EMAIL_MAX_LENGTH, Sex } from 'shared/utils/index'
 import { MyDivider } from 'client/components/index'
 import { handleError } from 'client/helpers/index'
 import dict from 'dictionary/index'
@@ -32,6 +32,7 @@ export default ({
   apiErrors,
   setApiErrors,
   onSubmit,
+  isMakingRequest,
 }) => (
   <Formik
     initialValues={initialValues}
@@ -117,7 +118,7 @@ export default ({
           <Loader indeterminate active={isSubmitting}>
             {isNew ? dict.authPage.register.loader : dict.settingsPage.loader}
           </Loader>
-          <Form onSubmit={handleSubmit}>
+          <Form onSubmit={e => !isSubmitting && !isMakingRequest && handleSubmit(e)}>
             {isNew && (
               <>
                 <Form.Input
@@ -129,6 +130,7 @@ export default ({
                   disabled={isSubmitting}
                   autoComplete="off"
                   error={handleError(errors, 'email')}
+                  maxLength={EMAIL_MAX_LENGTH}
                 />
                 <MyDivider />
               </>
@@ -142,6 +144,7 @@ export default ({
               disabled={isSubmitting}
               autoComplete="off"
               error={handleError(errors, 'username')}
+              maxLength={USERNAME_MAX_LENGTH}
             />
             <MyDivider />
             {isNew && (
@@ -156,6 +159,7 @@ export default ({
                   disabled={isSubmitting}
                   autoComplete="off"
                   error={handleError(errors, 'password')}
+                  maxLength={PASSWORD_MAX_LENGTH}
                 />
                 <MyDivider />
               </>
@@ -223,12 +227,7 @@ export default ({
               </Grid.Row>
             </Grid>
             <Divider section />
-            <Button
-              type="submit"
-              floated="right"
-              color="blue"
-              disabled={!dirty || !isValid || isSubmitting}
-            >
+            <Button type="submit" floated="right" color="blue" disabled={!isValid}>
               {isNew ? dict.authPage.register.submit : dict.settingsPage.buttons.save}
             </Button>
           </Form>

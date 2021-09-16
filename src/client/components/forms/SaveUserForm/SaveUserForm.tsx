@@ -37,7 +37,7 @@ const initialValues = {
 const SaveUserForm = props => {
   //
   const dispatch = useDispatch()
-  const { isNew, onAuthSuccess } = props
+  const { isNew, onAuthSuccess, isMakingRequest } = props
   const [apiErrors, setApiErrors] = useState(null)
 
   const onRegisterNewUser = (values: TSaveUserFormValues) =>
@@ -64,6 +64,7 @@ const SaveUserForm = props => {
       apiErrors={apiErrors}
       setApiErrors={setApiErrors}
       onSubmit={isNew ? onRegisterNewUser : onUpdateExistingUser}
+      isMakingRequest={isMakingRequest}
     />
   )
 }
