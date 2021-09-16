@@ -3,7 +3,7 @@ import { connect, useDispatch } from 'react-redux'
 
 import { SortBy } from 'shared/utils/index'
 import { storeFormState, resetQuestionsData } from 'client/store/actions/index'
-import { submitBrowseQuestionsForm } from 'client/helpers/index'
+import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers/index'
 import { readQuestionsRequest } from 'client/http/index'
 
 import {
@@ -49,6 +49,7 @@ const BrowseQuestionsPage = ({ questions, browseQuestionsForm }: TProps) => {
 
   const onPageNoChange = pageNo => {
     if (isLoading) return
+    scrollToQuestionListSection()
     setActivePage(Number(pageNo))
     submitBrowseQuestionsForm()
   }
