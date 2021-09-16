@@ -14,7 +14,10 @@ export default {
       dateAnswered: 'Date answered',
       mostPopular: 'Most popular',
     },
-    keywords: 'Filter by phrase(s)',
+    keywords: {
+      label: 'Filter',
+      placeholder: 'Separate words with space',
+    },
     mustInclude: {
       label: 'Must include',
       options: {

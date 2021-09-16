@@ -14,9 +14,12 @@ export default {
       dateAnswered: 'Data odpowiedzi',
       mostPopular: 'Popularność',
     },
-    keywords: 'Słowa w tytule (oddziel spacją)',
+    keywords: {
+      label: 'Filtrowanie',
+      placeholder: 'Słowa oddziel spacją',
+    },
     mustInclude: {
-      label: 'Powinny wystąpić',
+      label: 'Uwzględnij',
       options: {
         all: 'Wszystkie',
         any: 'Przynajmniej jedno',

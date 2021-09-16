@@ -54,7 +54,8 @@ const BrowseQuestionsFormOptions = ({
         <div style={{ flex: 1 }}>
           <Form.Input
             name="keywords"
-            label={dict.browseQuestionsPage.fields.keywords}
+            label={dict.browseQuestionsPage.fields.keywords.label}
+            placeholder={dict.browseQuestionsPage.fields.keywords.placeholder}
             value={values.keywords}
             onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
             autoComplete="off"
