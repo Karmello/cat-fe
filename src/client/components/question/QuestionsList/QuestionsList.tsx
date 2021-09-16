@@ -54,16 +54,16 @@ const QuestionsList = ({
             hideNav
           />
           <MyDivider />
-          <div style={{ height: '15px' }}>
-            {isLoading && (
-              <Placeholder fluid>
-                <Placeholder.Line />
-              </Placeholder>
-            )}
-          </div>
-          <Divider hidden section />
         </>
       )}
+      <div style={{ height: '15px' }}>
+        {isLoading && (
+          <Placeholder fluid>
+            <Placeholder.Line />
+          </Placeholder>
+        )}
+      </div>
+      {!hideNav && <Divider hidden />}
       <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}>
         {questions.data.map((item: IQuestion, i) => {
           //
