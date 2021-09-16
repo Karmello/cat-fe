@@ -1,9 +1,21 @@
 import { AppError } from 'shared/utils/index'
 
-const { NoSuchUser, NoSuchQuestion, SomethingWentWrong, AuthenticationFailed } = AppError
+const {
+  NoSuchUser,
+  NoSuchQuestion,
+  SomethingWentWrong,
+  AuthenticationFailed,
+  IllegalAction,
+} = AppError
 
 export default {
   errors: {
+    [IllegalAction]: {
+      icon: 'circle notched',
+      header: 'Błąd',
+      content: 'Wygląda na to, że coś poszło nie tak. Aplikacja załaduje się teraz ponownie ...',
+      reload: true,
+    },
     [SomethingWentWrong]: {
       icon: 'circle notched',
       header: 'Błąd',
