@@ -22,7 +22,6 @@ export const CreateQuestionForm = () => {
 
   const onPreview = () => {
     setCurrentViewNum(2)
-    window.scrollTo(0, 0)
   }
 
   const onGoBack = () => {

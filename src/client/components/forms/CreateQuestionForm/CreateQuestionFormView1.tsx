@@ -8,8 +8,6 @@ import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 
 export default ({
-  dirty,
-  isValid,
   isSubmitting,
   values,
   errors,
@@ -126,13 +124,11 @@ export default ({
           basic
           color="blue"
           content={dict.createQuestionPage.buttons.clear}
-          disabled={!dirty}
           onClick={onClearBtnClick}
         />
         <Button
           color="blue"
           content={dict.createQuestionPage.buttons.preview}
-          disabled={!dirty || !isValid || isSubmitting}
           onClick={onPreview}
         />
       </Button.Group>

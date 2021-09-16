@@ -41,9 +41,8 @@ const CreateQuestionForm = ({
       handleSubmit,
       setFieldError,
       setFieldValue,
-      dirty,
-      isValid,
       resetForm,
+      setErrors,
     }) => {
       //
       const onMultipleChoiceModeChange = (e, { checked }) => {
@@ -62,6 +61,12 @@ const CreateQuestionForm = ({
           checkMaxLength(QUESTION_INPUT_MAX_LENGTH)(value)
         setFieldError('text', err || undefined)
         setFieldValue('text', value)
+      }
+
+      const onAnswerChange = (name, errorFieldName) => (e, { value }) => {
+        const err = checkPresence(value) || checkMaxLength(ANSWER_INPUT_MAX_LENGTH)(value)
+        setFieldError(errorFieldName, err || undefined)
+        setFieldValue(name, value)
       }
 
       const onChangeNumOfAnswersBtnClick = (e, { value }) => {
@@ -90,14 +95,36 @@ const CreateQuestionForm = ({
         }
       }
 
-      const onAnswerChange = (name, errorFieldName) => (e, { value }) => {
-        const err = checkPresence(value) || checkMaxLength(ANSWER_INPUT_MAX_LENGTH)(value)
-        setFieldError(errorFieldName, err || undefined)
-        setFieldValue(name, value)
+      const onClearBtnClick = () => {
+        window.scrollTo(0, 0)
+        resetForm()
+      }
+
+      const onPreviewBtnClick = () => {
+        //
+        window.scrollTo(0, 0)
+
+        const errs = {
+          text:
+            checkPresence(values.text) ||
+            checkMinLength(QUESTION_INPUT_MIN_LENGTH)(values.text) ||
+            checkMaxLength(QUESTION_INPUT_MAX_LENGTH)(values.text),
+        }
+
+        Array.from({ length: currentNumOfAnswers }, (v, i) => i).map(i => {
+          errs[`answer${i + 1}`] =
+            checkPresence(values.answers[i].text) ||
+            checkMaxLength(ANSWER_INPUT_MAX_LENGTH)(values.answers[i].text)
+        })
+
+        if (Object.values(errs).some(err => err)) {
+          setErrors(errs)
+        } else {
+          onPreview()
+        }
       }
 
       const onSubmitBtnClick = () => handleSubmit()
-      const onClearBtnClick = () => resetForm()
 
       const { multipleChoice, maxSelectable } = values.options
 
@@ -108,8 +135,6 @@ const CreateQuestionForm = ({
           </Loader>
           {currentViewNum === 1 && (
             <CreateQuestionFormView1
-              dirty={dirty}
-              isValid={isValid}
               isSubmitting={isSubmitting}
               values={values}
               errors={errors}
@@ -119,7 +144,7 @@ const CreateQuestionForm = ({
               onChangeNumOfAnswersBtnClick={onChangeNumOfAnswersBtnClick}
               onTextChange={onTextChange}
               onAnswerChange={onAnswerChange}
-              onPreview={onPreview}
+              onPreview={onPreviewBtnClick}
               onClearBtnClick={onClearBtnClick}
             />
           )}

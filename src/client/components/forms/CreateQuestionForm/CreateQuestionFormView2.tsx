@@ -26,10 +26,10 @@ export default ({ values, isSubmitting, onSubmitBtnClick, onGoBack }: TProps) =>
     />
     <Divider hidden />
     <Button.Group floated="right">
-      <Button color="blue" disabled={isSubmitting} onClick={onGoBack} basic>
+      <Button color="blue" onClick={() => !isSubmitting && onGoBack()} basic>
         {dict.createQuestionPage.buttons.back}
       </Button>
-      <Button color="blue" disabled={isSubmitting} onClick={onSubmitBtnClick}>
+      <Button color="blue" onClick={() => !isSubmitting && onSubmitBtnClick()}>
         {dict.createQuestionPage.buttons.create}
       </Button>
     </Button.Group>

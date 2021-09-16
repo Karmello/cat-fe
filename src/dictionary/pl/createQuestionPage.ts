@@ -1,7 +1,7 @@
 export default {
   header: 'Nowa ankieta',
   fields: {
-    yourQuestion: 'Treść pytania',
+    yourQuestion: 'Pytanie',
     maxSelectableAnswers: 'Ilość wybieralnych odpowiedzi:',
     numOfAnswers: 'Ilość odpowiedzi:',
     multipleChoiceMode: 'Tryb wielokrotnego wyboru',
@@ -9,7 +9,7 @@ export default {
   },
   buttons: {
     preview: 'Podgląd',
-    create: 'Gotowe',
+    create: 'Utwórz',
     back: 'Wstecz',
     clear: 'Wyczyść',
   },
