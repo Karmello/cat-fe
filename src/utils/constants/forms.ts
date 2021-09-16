@@ -46,8 +46,4 @@ export const BROWSE_QUESTIONS_FORM_CONFIG = [
     filter: Filter.All,
     sortOptions: [],
   },
-  {
-    filter: Filter.Top,
-    sortOptions: [],
-  },
 ]

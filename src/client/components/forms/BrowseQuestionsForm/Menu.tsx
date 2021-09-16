@@ -21,6 +21,7 @@ const BrowseQuestionsFormMenu = ({ values, isSubmitting, setFieldValue, setActiv
               onFilterChangeHandler(setFieldValue, setActivePage, filter, sortOptions[0])
             }
             disabled={isSubmitting}
+            type="submit"
           />
         </div>
       )

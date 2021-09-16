@@ -3,7 +3,7 @@ import { connect } from 'react-redux'
 import { Form, Loader, Grid } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
-import { TBrowseQuestionsFormValues, TStore, FormName, AccountStatus } from 'utils/index'
+import { TStore, FormName, AccountStatus } from 'utils/index'
 import { submitBrowseQuestionsForm } from 'client/helpers/index'
 import dict from 'dictionary/index'
 

@@ -3,7 +3,7 @@ import { connect, useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import qs from 'qs'
 
-import { Filter, COUNTRIES, IUser } from 'shared/utils/index'
+import { Filter, COUNTRIES, IUser, SortBy } from 'shared/utils/index'
 import { TStore, TProfileData, PageKey, FormName, AccountStatus } from 'utils/index'
 import { readUser } from 'client/http/index'
 import { storeFormState } from 'client/store/actions/index'
@@ -50,6 +50,7 @@ const ProfilePage = (props: TProps) => {
   const onUserQuestionsClick = () => {
     const values = {
       filter: Filter.Created,
+      sortBy: SortBy.DateCreated,
       userFilter: null,
     }
     if (profileData.user._id !== authUser._id) {

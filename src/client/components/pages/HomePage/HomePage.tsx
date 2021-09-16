@@ -22,7 +22,7 @@ const HomePage = ({ stats, topQuestions }) => {
       dispatch(storeStatsData(res.data))
       if (res.data.count.answers > 0) {
         setLoading(true)
-        readQuestionsRequest({ filter: Filter.Top }).then(
+        readQuestionsRequest().then(
           () => setLoading(false),
           () => setLoading(false)
         )
