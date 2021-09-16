@@ -68,34 +68,38 @@ const QuestionsListNav = ({
             content: <Icon name="angle right" disabled={activePage === totalPages} />,
             icon: true,
           }}
-          pageItem={{
-            content: (
-              <Dropdown
-                text={dict.browseQuestionsPage.list.pagination.pageNo(activePage)}
-                value={activePage}
-                style={{
-                  border: 'none',
-                  borderRight: '1px solid lightgray',
-                  borderRadius: 0,
-                  whiteSpace: 'nowrap',
-                  display: 'flex',
-                  alignItems: 'center',
-                  minWidth: '125px',
-                }}
-                icon={null}
-                search
-                selection
-                compact
-                placeholder={dict.browseQuestionsPage.list.pagination.placeholder}
-                options={Array.from({ length: totalPages }).map((value, index) => ({
-                  key: index + 1,
-                  value: index + 1,
-                  text: index + 1,
-                }))}
-                onChange={(e, data) => onPageNoChange(data.value)}
-              />
-            ),
-          }}
+          pageItem={
+            !hideTotal
+              ? {
+                  content: (
+                    <Dropdown
+                      text={dict.browseQuestionsPage.list.pagination.pageNo(activePage)}
+                      value={activePage}
+                      style={{
+                        border: 'none',
+                        borderRight: '1px solid lightgray',
+                        borderRadius: 0,
+                        whiteSpace: 'nowrap',
+                        display: 'flex',
+                        alignItems: 'center',
+                        minWidth: '125px',
+                      }}
+                      icon={null}
+                      search
+                      selection
+                      compact
+                      placeholder={dict.browseQuestionsPage.list.pagination.placeholder}
+                      options={Array.from({ length: totalPages }).map((value, index) => ({
+                        key: index + 1,
+                        value: index + 1,
+                        text: index + 1,
+                      }))}
+                      onChange={(e, data) => onPageNoChange(data.value)}
+                    />
+                  ),
+                }
+              : null
+          }
         />
       </div>
     )}
