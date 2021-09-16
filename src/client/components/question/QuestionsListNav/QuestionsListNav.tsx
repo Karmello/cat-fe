@@ -1,20 +1,27 @@
 import React from 'react'
-import { connect } from 'react-redux'
 
 import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 
-import { TStore } from 'utils/index'
+import { IQuestion } from 'shared/utils/index'
 import { formatNumber } from 'client/helpers/index'
 import dict from 'dictionary/index'
+
+type TProps = {
+  questions: { count: number; data: IQuestion[] }
+  totalPages: number
+  activePage?: number
+  hideNav?: boolean
+  hideTotal?: boolean
+  onPageNoChange: (pageNo) => void
+}
 
 const QuestionsListNav = ({
   questions,
   totalPages,
   activePage,
-  isLoading,
   hideTotal,
   onPageNoChange,
-}) => (
+}: TProps) => (
   <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-evenly' }}>
     {!hideTotal && (
       <div style={{ display: 'flex', alignItems: 'flex-end', margin: '7px 15px 7px 15px' }}>
@@ -39,7 +46,6 @@ const QuestionsListNav = ({
       <div style={{ margin: '7px 15px 7px 15px' }}>
         <Pagination
           style={{ height: '40px' }}
-          disabled={isLoading}
           siblingRange={0}
           boundaryRange={0}
           ellipsisItem={null}
@@ -47,21 +53,19 @@ const QuestionsListNav = ({
           totalPages={totalPages}
           onPageChange={(e, data) => onPageNoChange(data.activePage)}
           firstItem={{
-            content: <Icon name="angle double left" disabled={isLoading || activePage === 1} />,
+            content: <Icon name="angle double left" disabled={activePage === 1} />,
             icon: true,
           }}
           lastItem={{
-            content: (
-              <Icon name="angle double right" disabled={isLoading || activePage === totalPages} />
-            ),
+            content: <Icon name="angle double right" disabled={activePage === totalPages} />,
             icon: true,
           }}
           prevItem={{
-            content: <Icon name="angle left" disabled={isLoading || activePage === 1} />,
+            content: <Icon name="angle left" disabled={activePage === 1} />,
             icon: true,
           }}
           nextItem={{
-            content: <Icon name="angle right" disabled={isLoading || activePage === totalPages} />,
+            content: <Icon name="angle right" disabled={activePage === totalPages} />,
             icon: true,
           }}
           pageItem={{
@@ -98,6 +102,4 @@ const QuestionsListNav = ({
   </div>
 )
 
-export default connect((store: TStore) => ({
-  questions: store.remoteData.questions,
-}))(QuestionsListNav)
+export default QuestionsListNav

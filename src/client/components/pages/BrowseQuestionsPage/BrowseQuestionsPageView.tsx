@@ -1,18 +1,8 @@
 import React from 'react'
-import { Divider, Button } from 'semantic-ui-react'
+import { Divider } from 'semantic-ui-react'
 
-import {
-  PageKey,
-  SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
-  QUESTION_LIST_ITEM_SHOW_DELAY,
-} from 'utils/index'
-
-import {
-  BrowseQuestionsForm,
-  MySection,
-  QuestionsList,
-  QuestionsListNav,
-} from 'client/components/index'
+import { PageKey } from 'utils/index'
+import { BrowseQuestionsForm, MySection, QuestionsList } from 'client/components/index'
 
 const BrowseQuestionsPageView = props => {
   //
@@ -23,7 +13,7 @@ const BrowseQuestionsPageView = props => {
     setActivePage,
     isLoading,
     onSubmit,
-    onScrollUpBtnClick,
+    onPageNoChange,
     onRemoveUsername,
   } = props
 
@@ -40,24 +30,13 @@ const BrowseQuestionsPageView = props => {
           }}
         </BrowseQuestionsForm>
       </MySection>
-      <div id="questionListSection" style={{ minHeight: '700px' }}>
-        <Divider hidden section />
-        <QuestionsListNav {...props} />
-        <QuestionsList
-          questions={questions}
-          activePage={activePage}
-          isLoading={isLoading}
-          animationDelay={QUESTION_LIST_ITEM_SHOW_DELAY}
-        />
-        {questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
-          <>
-            <Divider hidden section />
-            <QuestionsListNav {...props} hideTotal />
-            <Divider hidden />
-            <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
-          </>
-        )}
-      </div>
+      <Divider hidden section />
+      <QuestionsList
+        questions={questions}
+        activePage={activePage}
+        isLoading={isLoading}
+        onPageNoChange={onPageNoChange}
+      />
     </>
   )
 }

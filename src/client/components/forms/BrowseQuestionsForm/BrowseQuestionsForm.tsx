@@ -1,11 +1,10 @@
 import React, { useEffect } from 'react'
 import { connect } from 'react-redux'
-import { Form, Loader, Grid } from 'semantic-ui-react'
+import { Form, Grid } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
 import { TStore, FormName, AccountStatus } from 'utils/index'
 import { submitBrowseQuestionsForm } from 'client/helpers/index'
-import dict from 'dictionary/index'
 
 import Menu from './Menu'
 import Options from './Options'
@@ -39,9 +38,6 @@ const BrowseQuestionsForm = ({
 
         return (
           <Form onSubmit={handleSubmit}>
-            <Loader indeterminate active={isLoading}>
-              {dict.browseQuestionsPage.loader}
-            </Loader>
             <Grid columns={showMenu ? 1 : 2} centered stackable divided>
               {showMenu && (
                 <Grid.Column width={5}>

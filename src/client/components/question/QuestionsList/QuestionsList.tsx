@@ -1,13 +1,21 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { Placeholder, Divider } from 'semantic-ui-react'
+import { Divider, Placeholder, Button } from 'semantic-ui-react'
 
-import { IQuestion } from 'shared/utils/index'
-import { PageKey, ModalName, TStore, FormName } from 'utils/index'
-import { TBrowseQuestionsFormValues } from 'utils/index'
+import { IQuestion, READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { toggleModal } from 'client/store/actions/index'
-import { navigateTo } from 'client/helpers/index'
-import { QuestionsListItem } from 'client/components/index'
+import { navigateTo, scrollToQuestionListSection } from 'client/helpers/index'
+import { QuestionsListItem, QuestionsListNav, MyDivider } from 'client/components/index'
+
+import {
+  PageKey,
+  ModalName,
+  TStore,
+  TBrowseQuestionsFormValues,
+  FormName,
+  QUESTION_LIST_ITEM_SHOW_DELAY,
+  SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
+} from 'utils/index'
 
 type TProps = {
   questions: { count: number; data: IQuestion[] }
@@ -15,28 +23,46 @@ type TProps = {
   activePage?: number
   isLoading?: boolean
   animationDelay?: number
+  hideNav?: boolean
+  onPageNoChange?: (pageNo: number) => void
 }
+
+const onScrollUpBtnClick = () => scrollToQuestionListSection()
 
 const QuestionsList = ({
   questions,
   browseQuestionsForm,
   activePage = 1,
   isLoading = false,
-  animationDelay = 0,
+  hideNav,
+  onPageNoChange,
 }: TProps) => {
   //
   const dispatch = useDispatch()
 
+  const totalPages = Math.ceil(questions.count / READ_QUESTIONS_MAX)
+
   return (
-    <div>
-      {isLoading ? (
-        <div style={{ height: '30px' }}>
-          <Placeholder fluid>
-            <Placeholder.Line />
-          </Placeholder>
-        </div>
-      ) : (
-        <Divider hidden />
+    <div id="questionListSection" style={{ minHeight: '700px' }}>
+      {!hideNav && (
+        <>
+          <QuestionsListNav
+            questions={questions}
+            totalPages={totalPages}
+            activePage={activePage}
+            onPageNoChange={onPageNoChange}
+            hideNav
+          />
+          <MyDivider />
+          <div style={{ height: '15px' }}>
+            {isLoading && (
+              <Placeholder fluid>
+                <Placeholder.Line />
+              </Placeholder>
+            )}
+          </div>
+          <Divider hidden section />
+        </>
       )}
       <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}>
         {questions.data.map((item: IQuestion, i) => {
@@ -64,7 +90,12 @@ const QuestionsList = ({
                 <QuestionsListItem
                   index={i}
                   activePage={activePage}
-                  animationDelay={animationDelay}
+                  animationDelay={Math.round(
+                    QUESTION_LIST_ITEM_SHOW_DELAY /
+                      (questions.data.length < READ_QUESTIONS_MAX
+                        ? questions.data.length
+                        : READ_QUESTIONS_MAX)
+                  )}
                   item={item}
                   onItemClick={onItemClick}
                   onAvatarClick={onAvatarClick}
@@ -74,6 +105,24 @@ const QuestionsList = ({
           )
         })}
       </div>
+      {!hideNav && (
+        <>
+          {questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
+            <>
+              <Divider hidden section />
+              <QuestionsListNav
+                questions={questions}
+                totalPages={totalPages}
+                activePage={activePage}
+                onPageNoChange={onPageNoChange}
+                hideTotal
+              />
+              <Divider hidden />
+              <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
+            </>
+          )}
+        </>
+      )}
     </div>
   )
 }

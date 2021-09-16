@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 
-import { READ_QUESTIONS_MAX, SortBy } from 'shared/utils/index'
+import { SortBy } from 'shared/utils/index'
+import { storeFormState, resetQuestionsData } from 'client/store/actions/index'
+import { submitBrowseQuestionsForm } from 'client/helpers/index'
+import { readQuestionsRequest } from 'client/http/index'
+
 import {
   FormName,
   TStore,
   TBrowseQuestionsFormValues,
   BROWSE_QUESTIONS_FORM_CONFIG,
 } from 'utils/index'
-import { storeFormState, resetQuestionsData } from 'client/store/actions/index'
-import { scrollToQuestionListSection, submitBrowseQuestionsForm } from 'client/helpers/index'
-import { readQuestionsRequest } from 'client/http/index'
 
 import BrowseQuestionsPageView from './BrowseQuestionsPageView'
 
@@ -27,9 +28,8 @@ const BrowseQuestionsPage = ({ questions, browseQuestionsForm }: TProps) => {
   const [isLoading, setLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
 
-  const totalPages = Math.ceil(questions.count / READ_QUESTIONS_MAX)
-
   const onSubmit = (values: TBrowseQuestionsFormValues) => {
+    if (isLoading) return
     dispatch(
       storeFormState(FormName.BrowseQuestionsForm, {
         ...values,
@@ -48,11 +48,10 @@ const BrowseQuestionsPage = ({ questions, browseQuestionsForm }: TProps) => {
   }
 
   const onPageNoChange = pageNo => {
+    if (isLoading) return
     setActivePage(Number(pageNo))
     submitBrowseQuestionsForm()
   }
-
-  const onScrollUpBtnClick = () => scrollToQuestionListSection()
 
   const onRemoveUsername = () => {
     const formState = {
@@ -74,13 +73,11 @@ const BrowseQuestionsPage = ({ questions, browseQuestionsForm }: TProps) => {
 
   return (
     <BrowseQuestionsPageView
-      totalPages={totalPages}
       activePage={activePage}
       setActivePage={setActivePage}
       isLoading={isLoading}
       onSubmit={onSubmit}
       onPageNoChange={onPageNoChange}
-      onScrollUpBtnClick={onScrollUpBtnClick}
       onRemoveUsername={onRemoveUsername}
       questions={questions}
       browseQuestionsForm={browseQuestionsForm}

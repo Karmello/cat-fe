@@ -3,8 +3,7 @@ import { SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
 export const AVATAR_SIZE = 300
 export const COUNTRY_FLAG_SIZE = 48
 export const SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS = 50
-export const QUESTION_LIST_ITEM_SHOW_DELAY = 15
-export const TOP_QUESTION_LIST_ITEM_SHOW_DELAY = 50
+export const QUESTION_LIST_ITEM_SHOW_DELAY = 1000
 
 export const APP_ICONS = {
   all: { name: 'database', color: 'brown' },

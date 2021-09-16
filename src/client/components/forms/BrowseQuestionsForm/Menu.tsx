@@ -17,10 +17,10 @@ const BrowseQuestionsFormMenu = ({ values, isSubmitting, setFieldValue, setActiv
             color={values.filter !== filter ? undefined : 'blue'}
             content={label}
             icon={<Icon {...icon} />}
-            onClick={() =>
-              onFilterChangeHandler(setFieldValue, setActivePage, filter, sortOptions[0])
-            }
-            disabled={isSubmitting}
+            onClick={() => {
+              if (!isSubmitting)
+                onFilterChangeHandler(setFieldValue, setActivePage, filter, sortOptions[0])
+            }}
             type="submit"
           />
         </div>

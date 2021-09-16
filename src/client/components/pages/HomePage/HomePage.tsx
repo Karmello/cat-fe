@@ -3,7 +3,7 @@ import { connect, useDispatch } from 'react-redux'
 import { Divider, Header } from 'semantic-ui-react'
 
 import { Filter } from 'shared/utils/index'
-import { TStore, TOP_QUESTION_LIST_ITEM_SHOW_DELAY } from 'utils/index'
+import { TStore } from 'utils/index'
 import { readStats, readQuestionsRequest } from 'client/http/index'
 import { storeStatsData, resetQuestionsData } from 'client/store/actions'
 import { QuestionsList } from 'client/components/index'
@@ -44,11 +44,7 @@ const HomePage = ({ stats, topQuestions }) => {
           {dict.homePage.topQuestions.header}
         </Header>
       )}
-      <QuestionsList
-        questions={topQuestions}
-        isLoading={isLoading}
-        animationDelay={TOP_QUESTION_LIST_ITEM_SHOW_DELAY}
-      />
+      <QuestionsList questions={topQuestions} isLoading={isLoading} hideNav />
       <Divider hidden section />
     </>
   )
