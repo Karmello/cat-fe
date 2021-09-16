@@ -22,13 +22,13 @@ export const BROWSE_QUESTIONS_FORM_CONFIG = [
     filter: Filter.NotAnswered,
     label: dict.browseQuestionsPage.fields.filter.notAnswered,
     icon: APP_ICONS.notAnswered,
-    sortOptions: [SortBy.DateCreated],
+    sortOptions: [],
   },
   {
     filter: Filter.Answered,
     label: dict.browseQuestionsPage.fields.filter.answered,
     icon: APP_ICONS.answered,
-    sortOptions: [SortBy.DateCreated],
+    sortOptions: [],
   },
   {
     filter: Filter.Created,
@@ -40,10 +40,14 @@ export const BROWSE_QUESTIONS_FORM_CONFIG = [
     filter: Filter.Followed,
     label: dict.browseQuestionsPage.fields.filter.followed,
     icon: APP_ICONS.followed,
-    sortOptions: [SortBy.DateCreated],
+    sortOptions: [],
   },
   {
     filter: Filter.All,
-    sortOptions: [SortBy.DateCreated],
+    sortOptions: [],
+  },
+  {
+    filter: Filter.Top,
+    sortOptions: [],
   },
 ]

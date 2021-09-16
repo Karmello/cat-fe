@@ -7,7 +7,7 @@ export const formDefaultState = {
   [FormName.BrowseQuestionsForm]: {
     userFilter: null,
     filter: Filter.All,
-    sortBy: SortBy.DateCreated,
+    sortBy: null,
     keywords: '',
     keywordsMode: Filter.All,
   },
