@@ -23,6 +23,7 @@ export default {
       sex: 'Sex',
     },
     submit: 'Submit',
+    clear: 'Clear',
     loader: 'Saving ...',
   },
   login: {
@@ -32,6 +33,7 @@ export default {
       password: 'Password',
     },
     submit: 'Submit',
+    clear: 'Clear',
     loader: 'Submitting ...',
   },
 }

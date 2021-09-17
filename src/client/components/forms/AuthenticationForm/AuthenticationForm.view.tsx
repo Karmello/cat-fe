@@ -33,7 +33,10 @@ export default ({
     validateOnChange={false}
     validateOnBlur={false}
   >
-    {({ values, isSubmitting, handleSubmit, setFieldError, setFieldValue, isValid }) => {
+    {({ values, isSubmitting, handleSubmit, setFieldError, setFieldValue, isValid, resetForm }) => {
+      //
+      const onClearBtnClick = () => !isSubmitting && !isMakingRequest && resetForm()
+
       const onUsernameChange = (e, { value }) => {
         if (authFormAsyncErrMsg) setAuthFormAsyncErrMsg('')
         const err =
@@ -62,7 +65,7 @@ export default ({
             {dict.authPage.login.loader}
           </Loader>
           <Form
-            onSubmit={e => !isSubmitting && !isMakingRequest && handleSubmit(e)}
+            onSubmit={e => !isSubmitting && !isMakingRequest && isValid && handleSubmit(e)}
             error={Boolean(authFormAsyncErrMsg)}
           >
             {authFormAsyncErrMsg && <Message error size="small" content={authFormAsyncErrMsg} />}
@@ -87,9 +90,20 @@ export default ({
               maxLength={PASSWORD_MAX_LENGTH}
             />
             <Divider section />
-            <Button type="submit" floated="right" color="blue" disabled={!isValid}>
-              {dict.authPage.login.submit}
-            </Button>
+            <Button.Group floated="right">
+              <Button
+                basic
+                color="blue"
+                content={dict.authPage.login.clear}
+                onClick={e => {
+                  e.preventDefault()
+                  onClearBtnClick()
+                }}
+              />
+              <Button type="submit" floated="right" color="blue" loading={isSubmitting}>
+                {dict.authPage.login.submit}
+              </Button>
+            </Button.Group>
           </Form>
         </>
       )

@@ -62,9 +62,9 @@ const SaveUserForm = props => {
       maxDateOfBirth={maxDateOfBirth}
       countries={countries}
       apiErrors={apiErrors}
-      setApiErrors={setApiErrors}
       onSubmit={isNew ? onRegisterNewUser : onUpdateExistingUser}
       isMakingRequest={isMakingRequest}
+      setApiErrors={setApiErrors}
     />
   )
 }
