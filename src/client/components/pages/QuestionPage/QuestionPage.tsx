@@ -33,11 +33,13 @@ const QuestionPage = ({ remoteData }: TProps) => {
 
   const question = get(remoteData, 'questions.data[0]', null)
 
+  const onRefreshClick = () => window.location.reload()
+
   return (
     <>
       {question ? (
         <Segment raised>
-          <AnswerQuestionForm inputData={question} />
+          <AnswerQuestionForm inputData={question} onRefreshClick={onRefreshClick} />
         </Segment>
       ) : (
         <Placeholder fluid style={{ height: '75px' }}>
