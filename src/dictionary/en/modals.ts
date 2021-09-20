@@ -9,6 +9,7 @@ export default {
       dropdown: {
         label: 'Options',
         items: {
+          refresh: 'Refresh',
           share: 'Share',
           follow: 'Follow',
           unfollow: 'Unfollow',

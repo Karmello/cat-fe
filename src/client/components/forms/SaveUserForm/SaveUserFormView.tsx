@@ -48,6 +48,7 @@ export default ({
       onSubmit={onSubmit}
       validateOnChange={false}
       validateOnBlur={false}
+      enableReinitialize={!isNew}
     >
       {formik => {
         //
@@ -259,7 +260,7 @@ export default ({
                 <Button
                   basic
                   color="blue"
-                  content={dict.authPage.register.clear}
+                  content={isNew ? dict.authPage.register.clear : dict.settingsPage.buttons.reset}
                   onClick={e => {
                     e.preventDefault()
                     onClearBtnClick()

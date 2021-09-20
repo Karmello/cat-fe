@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import { hot } from 'react-hot-loader'
 import { Formik } from 'formik'
 import { Header, Divider, Segment } from 'semantic-ui-react'
-import sum from 'lodash/sum'
 
 import { IQuestion } from 'shared/utils/index'
 import { TAnswerQuestionFormValues, Direction } from 'utils/index'
@@ -18,6 +17,7 @@ type TProps = {
   previewMode?: boolean
   onNavigate?: (direction: Direction) => void
   onModalClose?: () => void
+  onRefreshClick?: () => void
   isFetchingVoting?: boolean
 }
 
@@ -28,14 +28,12 @@ const AnswerQuestionForm = ({
   previewMode,
   onNavigate,
   onModalClose,
+  onRefreshClick,
   isFetchingVoting,
 }: TProps) => {
   //
-  const [showColumnChart, setShowColumnChart] = useState<boolean>(true)
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
   const [reanswerMode, setReanswerMode] = useState<boolean>(false)
-
-  const onToggleStatsClick = () => setShowColumnChart(!showColumnChart)
 
   const onSubmit = (values: TAnswerQuestionFormValues): Promise<any> | any => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
@@ -80,13 +78,12 @@ const AnswerQuestionForm = ({
                   <div>
                     <QuestionOptions
                       inputData={inputData}
-                      showColumnChart={showColumnChart}
                       makingRequest={makingRequest}
                       reanswerMode={reanswerMode}
                       setMakingRequest={setMakingRequest}
                       setReanswerMode={setReanswerMode}
-                      onToggleStatsClick={onToggleStatsClick}
                       onModalClose={onModalClose}
+                      onRefreshClick={onRefreshClick}
                     />
                   </div>
                 </div>
@@ -143,7 +140,7 @@ const AnswerQuestionForm = ({
                     setReanswerMode={setReanswerMode}
                   />
                 ) : (
-                  <QuestionStats inputData={inputData} showColumnChart={showColumnChart} />
+                  <QuestionStats inputData={inputData} />
                 )}
               </>
             )}

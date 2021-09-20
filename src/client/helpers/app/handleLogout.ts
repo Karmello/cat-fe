@@ -9,6 +9,7 @@ import {
   resetQuestionsData,
   resetFormState,
   setCurrentAccountStatus,
+  switchSettingsPageTab,
 } from 'client/store/actions/index'
 
 export default () => {
@@ -20,6 +21,7 @@ export default () => {
   dispatch(storeAuthToken(null))
   dispatch(resetQuestionsData())
   dispatch(resetFormState(FormName.BrowseQuestionsForm))
+  dispatch(switchSettingsPageTab(1))
   dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
   navigateTo(PageKey.AuthPage)
 }

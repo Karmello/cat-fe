@@ -11,10 +11,9 @@ import { getStatsData } from './helpers'
 
 type TProps = {
   inputData: IQuestion
-  showColumnChart: boolean
 }
 
-const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
+const QuestionStats = ({ inputData }: TProps) => {
   //
   const [highlightedRowNo, setHighlightedRowNo] = useState<number>(null)
 
@@ -95,15 +94,13 @@ const QuestionStats = ({ inputData, showColumnChart }: TProps) => {
           </div>
         ))}
       </Segment>
-      {showColumnChart && (
-        <div style={{ margin: '0 auto' }}>
-          <ColumnChart
-            data={statsData.filter(item => item.votes > 0)}
-            totalVotes={totalVotesNum}
-            setHighlightedRowNo={setHighlightedRowNo}
-          />
-        </div>
-      )}
+      <div style={{ margin: '0 auto' }}>
+        <ColumnChart
+          data={statsData.filter(item => item.votes > 0)}
+          totalVotes={totalVotesNum}
+          setHighlightedRowNo={setHighlightedRowNo}
+        />
+      </div>
     </>
   )
 }

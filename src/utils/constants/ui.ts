@@ -9,10 +9,10 @@ export const APP_ICONS = {
   all: { name: 'database', color: 'brown' },
   created: { name: 'user', color: 'blue' },
   answered: { name: 'check', color: 'green' },
-  notAnswered: { name: 'question', color: 'red' },
+  notAnswered: { name: 'hourglass two', color: 'red' },
   followed: { name: 'eye', color: 'yellow' },
   unfollow: { name: 'eye slash', color: 'yellow' },
-  delete: { name: 'remove circle', color: 'red' },
+  delete: { name: 'remove', color: 'red' },
   reanswer: { name: 'edit outline', color: 'green' },
   ban: { name: 'bug', color: 'red' },
   share: { name: 'share square', color: 'blue' },
@@ -21,6 +21,7 @@ export const APP_ICONS = {
   password: { name: 'lock', color: 'violet' },
   payment: { name: 'payment', color: 'blue' },
   deactivation: { name: 'user delete', color: 'red' },
+  refresh: { name: 'refresh', color: 'green' },
   close: { name: 'window close outline', color: 'black' },
 } as {
   [key: string]: { name: SemanticICONS; color: SemanticCOLORS }

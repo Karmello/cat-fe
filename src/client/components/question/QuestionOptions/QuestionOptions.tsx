@@ -22,12 +22,11 @@ type TProps = {
   currentPageKey: PageKey
   user: IUser
   inputData: IQuestion
-  showColumnChart: boolean
   makingRequest: boolean
   reanswerMode: boolean
   setMakingRequest: (isMaking: boolean) => void
   setReanswerMode: (modeOn: boolean) => void
-  onToggleStatsClick: () => void
+  onRefreshClick?: () => void
   onModalClose?: () => void
 }
 
@@ -40,7 +39,7 @@ const QuestionOptions = ({
   reanswerMode,
   setMakingRequest,
   setReanswerMode,
-  onToggleStatsClick,
+  onRefreshClick,
   onModalClose,
 }: TProps) => {
   //
@@ -141,7 +140,7 @@ const QuestionOptions = ({
         onDropdownFollowClick={onDropdownFollowClick}
         onDropdownReanswerClick={onDropdownReanswerClick}
         onDropdownCloseClick={onModalClose}
-        onToggleStatsClick={onToggleStatsClick}
+        onDropdownRefreshClick={onRefreshClick}
         inputData={inputData}
         currentPageKey={currentPageKey}
       />

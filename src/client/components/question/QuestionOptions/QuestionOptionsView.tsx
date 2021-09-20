@@ -1,5 +1,4 @@
 import React from 'react'
-import { Icon, Button } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { APP_ICONS, PageKey } from 'utils/index'
@@ -21,7 +20,7 @@ type TProps = {
   onDropdownFollowClick: () => void
   onDropdownReanswerClick: () => void
   onDropdownCloseClick: () => void
-  onToggleStatsClick: () => void
+  onDropdownRefreshClick: () => void
 }
 
 const QuestionOptionsView = ({
@@ -39,10 +38,16 @@ const QuestionOptionsView = ({
   onDropdownFollowClick,
   onDropdownReanswerClick,
   onDropdownCloseClick,
-  onToggleStatsClick,
+  onDropdownRefreshClick,
 }: TProps) => {
   //
   const menuItems = [
+    {
+      label: dict.modals.question.header.dropdown.items.refresh,
+      icon: APP_ICONS.refresh,
+      onClick: onDropdownRefreshClick,
+      hide: !reanswerable || reanswerMode,
+    },
     {
       label: dict.modals.question.header.dropdown.items.reanswer,
       icon: APP_ICONS.reanswer,
@@ -86,21 +91,12 @@ const QuestionOptionsView = ({
 
   return (
     <div style={{ display: 'flex', height: '38px' }}>
-      {/* {reanswerable && !reanswerMode && (
-        <div style={{ paddingRight: '2px' }}>
-          <Button icon onClick={onToggleStatsClick}>
-            <Icon name="chart bar" />
-          </Button>
-        </div>
-      )} */}
-      <div>
-        <ContextMenu
-          label={dict.modals.question.header.dropdown.label}
-          isLoading={makingRequest}
-          isDisabled={makingRequest}
-          items={menuItems}
-        />
-      </div>
+      <ContextMenu
+        label={dict.modals.question.header.dropdown.label}
+        isLoading={makingRequest}
+        isDisabled={makingRequest}
+        items={menuItems}
+      />
     </div>
   )
 }

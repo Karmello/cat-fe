@@ -46,7 +46,7 @@ export default {
     upload: 'Wyślij',
     open: 'Wybierz ...',
     clear: 'Usuń zdjęcie',
-    reset: 'Resetuj ustawienia',
+    reset: 'Resetuj',
     deactivate: 'Usuń',
     save: 'Zapisz',
   },

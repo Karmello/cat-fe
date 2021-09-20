@@ -69,6 +69,14 @@ const QuestionModal = ({
     }
   }, [currentData?.question._id])
 
+  const onDropdownRefreshClick = () => {
+    setFetchingVoting(true)
+    readQuestionRequest(currentData.question._id, true).then(
+      onFetchingVotingEnd,
+      onFetchingVotingEnd
+    )
+  }
+
   const onClose = () => {
     if (!isFetchingVoting) {
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
@@ -99,6 +107,7 @@ const QuestionModal = ({
             inputData={currentData.question}
             onNavigate={onNavigate}
             onModalClose={onClose}
+            onRefreshClick={onDropdownRefreshClick}
             isFetchingVoting={isFetchingVoting}
           />
         </Form>
