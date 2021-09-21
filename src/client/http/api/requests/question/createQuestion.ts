@@ -3,7 +3,7 @@ import { AxiosResponse } from 'axios'
 import { ApiUrlPath, AppError } from 'shared/utils/index'
 import { TCreateQuestionFormValues, ModalName, AccountStatus } from 'utils/index'
 import { getStore } from 'client/store/index'
-import { storeNewQuestionData, toggleModal } from 'client/store/actions/index'
+import { storeQuestionData, toggleModal } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
 export default (formValues: TCreateQuestionFormValues): Promise<any> =>
@@ -21,7 +21,7 @@ export default (formValues: TCreateQuestionFormValues): Promise<any> =>
     await api.post(environment.API_PATH + ApiUrlPath.Question, formValues).then(
       res => {
         // storing new data
-        dispatch(storeNewQuestionData((res as AxiosResponse).data))
+        dispatch(storeQuestionData((res as AxiosResponse).data))
         dispatch(toggleModal(ModalName.QuestionModal, true, res.data._id))
         resolve(res)
       },

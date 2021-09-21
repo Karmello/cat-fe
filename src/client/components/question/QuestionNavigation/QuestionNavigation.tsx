@@ -20,9 +20,7 @@ const QuestionNavigation = ({
   onNavNextClick,
 }: TProps) => {
   //
-  const showQuickNavigation = questions.count > 1 && currentPageKey === PageKey.BrowseQuestionsPage
-
-  if (!showQuickNavigation) return null
+  if (questions.count <= 1) return null
 
   return (
     <Grid.Column verticalAlign="middle">

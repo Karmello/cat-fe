@@ -1,23 +1,18 @@
-import { TAction, ActionName, TRemoteData, PageKey } from 'utils/index'
+import { TAction, ActionName, TRemoteData } from 'utils/index'
 
 const {
   StoreUser,
   StoreProfileData,
-  StoreNewQuestionData,
+  StoreQuestionData,
   StoreQuestionsData,
   StoreStatsData,
   ResetQuestionsData,
-  StoreUpdatedQuestion,
 } = ActionName
 
 export const initialState = {
   user: null,
-  newQuestion: null,
+  question: null,
   questions: {
-    count: 0,
-    data: [],
-  },
-  topQuestions: {
     count: 0,
     data: [],
   },
@@ -54,41 +49,23 @@ export default (state: TRemoteData = initialState, action: TAction) => {
         profileData: payload,
       }
     //
-    case StoreNewQuestionData:
+    case StoreQuestionData:
       return {
         ...state,
-        newQuestion: payload,
+        question: payload,
       }
     //
     case StoreQuestionsData:
-    case StoreUpdatedQuestion:
-      const { data, currentPageKey } = payload
-      const fieldName = currentPageKey === PageKey.HomePage ? 'topQuestions' : 'questions'
-
-      if (action.type === ActionName.StoreQuestionsData) {
-        return {
-          ...state,
-          [fieldName]: data,
-        }
-      } else if (action.type === ActionName.StoreUpdatedQuestion) {
-        return {
-          ...state,
-          [fieldName]: {
-            ...state[fieldName],
-            data: state[fieldName].data.map(item => (item._id === data._id ? data : item)),
-          },
-        }
+      return {
+        ...state,
+        questions: payload,
       }
     //
     case ResetQuestionsData:
       return {
         ...state,
-        newQuestion: null,
+        question: null,
         questions: {
-          count: 0,
-          data: [],
-        },
-        topQuestions: {
           count: 0,
           data: [],
         },

@@ -29,10 +29,6 @@
       "path": "src\\client"
     },
     {
-      "name": "mocks",
-      "path": "src\\mocks"
-    },
-    {
       "name": "utils",
       "path": "src\\utils"
     },

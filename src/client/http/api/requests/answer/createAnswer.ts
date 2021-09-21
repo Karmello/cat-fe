@@ -1,7 +1,7 @@
 import { IQuestion, ApiUrlPath } from 'shared/utils/index'
-import { PageKey, ModalName, TAnswerQuestionFormValues, AccountStatus } from 'utils/index'
+import { ModalName, TAnswerQuestionFormValues, AccountStatus } from 'utils/index'
 import { getStore } from 'client/store/index'
-import { toggleModal, storeUpdatedQuestion, storeNewQuestionData } from 'client/store/actions/index'
+import { toggleModal, storeQuestionData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
 export default async (
@@ -32,11 +32,6 @@ export default async (
       },
     })
     .then(res => {
-      // storing updated data
-      if (app.currentPageKey === PageKey.CreateQuestionPage) {
-        dispatch(storeNewQuestionData(res.data.data[0]))
-      } else {
-        dispatch(storeUpdatedQuestion(res.data.data[0], app.currentPageKey))
-      }
+      dispatch(storeQuestionData(res.data.data[0]))
     })
 }

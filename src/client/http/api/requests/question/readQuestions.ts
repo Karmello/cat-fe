@@ -45,8 +45,7 @@ export default (pageNo: number = 1): Promise<any> => {
   return new Promise(async (resolve, reject) => {
     await api.get(environment.API_PATH + ApiUrlPath.Questions, { params }).then(
       (res: AxiosResponse) => {
-        dispatch(resetQuestionsData())
-        dispatch(storeQuestionsData(res.data, app.currentPageKey))
+        dispatch(storeQuestionsData(res.data))
         resolve(res)
       },
       err => {

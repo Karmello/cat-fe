@@ -67,12 +67,8 @@ export default (state: TStore) => {
     remoteData: {
       user: null,
       profileData: null,
-      newQuestion: null,
+      question: null,
       questions: {
-        data: [],
-        count: 0,
-      },
-      topQuestions: {
         data: [],
         count: 0,
       },

@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { Divider, Header } from 'semantic-ui-react'
 
-import { Filter } from 'shared/utils/index'
 import { TStore } from 'utils/index'
 import { readStats, readQuestionsRequest } from 'client/http/index'
 import { storeStatsData, resetQuestionsData } from 'client/store/actions'
@@ -12,7 +11,7 @@ import Steps from './Steps/HomePageSteps'
 import Stats from './Stats/HomePageStats'
 import dict from 'dictionary/index'
 
-const HomePage = ({ stats, topQuestions }) => {
+const HomePage = ({ stats, questions }) => {
   //
   const [isLoading, setLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
@@ -39,12 +38,12 @@ const HomePage = ({ stats, topQuestions }) => {
       <Divider hidden section />
       <Stats stats={stats} />
       <Divider hidden section />
-      {topQuestions.data.length > 0 && (
+      {questions.data.length > 0 && (
         <Header as="h4" color="blue">
           {dict.homePage.topQuestions.header}
         </Header>
       )}
-      <QuestionsList questions={topQuestions} isLoading={isLoading} hideNav />
+      <QuestionsList questions={questions} isLoading={isLoading} hideNav />
       <Divider hidden section />
     </>
   )
@@ -52,5 +51,5 @@ const HomePage = ({ stats, topQuestions }) => {
 
 export default connect((store: TStore) => ({
   stats: store.remoteData.stats,
-  topQuestions: store.remoteData.topQuestions,
+  questions: store.remoteData.questions,
 }))(HomePage)

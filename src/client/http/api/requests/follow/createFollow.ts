@@ -1,6 +1,6 @@
 import { ApiUrlPath, Filter, IQuestion } from 'shared/utils/index'
 import { PageKey, FormName } from 'utils/index'
-import { storeUpdatedQuestion } from 'client/store/actions/index'
+import { storeQuestionData } from 'client/store/actions/index'
 import { getStore } from 'client/store/index'
 import { api } from 'client/http/index'
 import { submitBrowseQuestionsForm } from 'client/helpers/index'
@@ -21,7 +21,7 @@ export default (inputData: IQuestion): Promise<any> =>
         res => {
           // storing updated data
           inputData.isFollowedByRequestor = true
-          dispatch(storeUpdatedQuestion(inputData, app.currentPageKey))
+          dispatch(storeQuestionData(inputData))
 
           // refreshing list
           if (

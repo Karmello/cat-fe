@@ -23,9 +23,8 @@ enum ActionName {
   StoreProfileData = 'STORE_PROFILE_DATA',
   SetCurrentAccountStatus = 'SET_CURRENT_ACCOUNT_STATUS',
   // question
+  StoreQuestionData = 'STORE_QUESTION_DATA',
   StoreQuestionsData = 'STORE_QUESTIONS_DATA',
-  StoreNewQuestionData = 'STORE_NEW_QUESTION_DATA',
-  StoreUpdatedQuestion = 'STORE_UPDATED_QUESTION',
   ResetQuestionsData = 'RESET_QUESTIONS_DATA',
 }
 
