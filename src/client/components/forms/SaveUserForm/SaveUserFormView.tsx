@@ -266,7 +266,7 @@ export default ({
                     onClearBtnClick()
                   }}
                 />
-                <Button type="submit" floated="right" color="blue" loading={isSubmitting}>
+                <Button type="submit" color="blue" loading={isSubmitting}>
                   {isNew ? dict.authPage.register.submit : dict.settingsPage.buttons.save}
                 </Button>
               </Button.Group>

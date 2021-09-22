@@ -56,7 +56,7 @@ const QuestionModal = ({ questionModal, currentAccountStatus, question, question
 
   if (!questionModal.questionId) return null
 
-  const inputData = questions.data.find(q => q._id === questionModal.questionId)
+  const inputData = questions.data.find(q => q._id === questionModal.questionId) || question
 
   return (
     <Modal open={questionModal.open} centered={true} onClose={onClose}>
