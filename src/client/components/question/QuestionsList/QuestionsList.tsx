@@ -43,67 +43,70 @@ const QuestionsList = ({
   const totalPages = Math.ceil(questions.count / READ_QUESTIONS_MAX)
 
   return (
-    <div id="questionListSection" style={{ minHeight: '700px' }}>
-      {!hideNav && (
-        <>
-          <QuestionsListNav
-            questions={questions}
-            totalPages={totalPages}
-            activePage={activePage}
-            onPageNoChange={onPageNoChange}
-            hideNav
-          />
-          <MyDivider />
-        </>
-      )}
-      <div style={{ height: '15px' }}>
-        {isLoading && (
-          <Placeholder fluid>
-            <Placeholder.Line />
-          </Placeholder>
+    <>
+      <div id="questionListSection" style={{ minHeight: '700px' }}>
+        <Divider hidden />
+        {!hideNav && (
+          <>
+            <QuestionsListNav
+              questions={questions}
+              totalPages={totalPages}
+              activePage={activePage}
+              onPageNoChange={onPageNoChange}
+              hideNav
+            />
+            <MyDivider />
+          </>
         )}
-      </div>
-      {!hideNav && <Divider hidden />}
-      <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}>
-        {questions.data.map((item: IQuestion, i) => {
-          //
-          const onItemClick = () =>
-            !isLoading && dispatch(toggleModal(ModalName.QuestionModal, true, item._id))
+        <div style={{ height: '15px' }}>
+          {isLoading && (
+            <Placeholder fluid>
+              <Placeholder.Line />
+            </Placeholder>
+          )}
+        </div>
+        {!hideNav && <Divider hidden />}
+        <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}>
+          {questions.data.map((item: IQuestion, i) => {
+            //
+            const onItemClick = () =>
+              !isLoading && dispatch(toggleModal(ModalName.QuestionModal, true, item._id))
 
-          const onAvatarClick = () =>
-            !isLoading && navigateTo(PageKey.ProfilePage, { _id: item.creatorId })
+            const onAvatarClick = () =>
+              !isLoading && navigateTo(PageKey.ProfilePage, { _id: item.creatorId })
 
-          let key = `${browseQuestionsForm.filter}_${item._id}`
-          if (browseQuestionsForm.userFilter) key += `_${browseQuestionsForm.userFilter._id}`
+            let key = `${browseQuestionsForm.filter}_${item._id}`
+            if (browseQuestionsForm.userFilter) key += `_${browseQuestionsForm.userFilter._id}`
 
-          return (
-            <div
-              key={key}
-              style={{
-                flexGrow: 1,
-                flexBasis: '33%',
-                minWidth: '300px',
-                maxWidth: '400px',
-              }}
-            >
-              <div style={{ cursor: 'pointer', height: '100%' }} onClick={onItemClick}>
-                <QuestionsListItem
-                  index={i}
-                  activePage={activePage}
-                  animationDelay={Math.round(
-                    QUESTION_LIST_ITEM_SHOW_DELAY /
-                      (questions.data.length < READ_QUESTIONS_MAX
-                        ? questions.data.length
-                        : READ_QUESTIONS_MAX)
-                  )}
-                  item={item}
-                  onItemClick={onItemClick}
-                  onAvatarClick={onAvatarClick}
-                />
+            return (
+              <div
+                key={key}
+                style={{
+                  flexGrow: 1,
+                  flexBasis: '33%',
+                  minWidth: '300px',
+                  maxWidth: '400px',
+                }}
+              >
+                <div style={{ cursor: 'pointer', height: '100%' }} onClick={onItemClick}>
+                  <QuestionsListItem
+                    index={i}
+                    activePage={activePage}
+                    animationDelay={Math.round(
+                      QUESTION_LIST_ITEM_SHOW_DELAY /
+                        (questions.data.length < READ_QUESTIONS_MAX
+                          ? questions.data.length
+                          : READ_QUESTIONS_MAX)
+                    )}
+                    item={item}
+                    onItemClick={onItemClick}
+                    onAvatarClick={onAvatarClick}
+                  />
+                </div>
               </div>
-            </div>
-          )
-        })}
+            )
+          })}
+        </div>
       </div>
       {!hideNav && (
         <>
@@ -123,7 +126,7 @@ const QuestionsList = ({
           )}
         </>
       )}
-    </div>
+    </>
   )
 }
 
