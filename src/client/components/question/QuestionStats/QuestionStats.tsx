@@ -39,9 +39,7 @@ const QuestionStats = ({ inputData }: TProps) => {
                   visibility: i < inputData.answers.length ? 'visible' : 'hidden',
                 }}
               >
-                <Header size="small" color="grey">
-                  {i + 1})
-                </Header>
+                <Header size="small">{i + 1})</Header>
               </div>
               <div style={{ flex: 3 }}>
                 <Header
@@ -50,7 +48,7 @@ const QuestionStats = ({ inputData }: TProps) => {
                     i + 1 === highlightedRowNo
                       ? 'yellow'
                       : i < inputData.answers.length
-                      ? 'grey'
+                      ? undefined
                       : 'blue'
                   }
                   style={{ fontStyle: i < inputData.answers.length ? 'italic' : 'normal' }}

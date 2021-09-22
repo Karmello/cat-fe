@@ -12,6 +12,17 @@ type TProps = {
   setHighlightedRowNo: (rowNo: number) => void
 }
 
+const style = {
+  fontFamily: "Lato,'Helvetica Neue',Arial,Helvetica,sans-serif;",
+  fontSize: '11px',
+  fontWeight: 'bold',
+}
+
+VictoryTheme.material.axis.style.tickLabels = {
+  ...VictoryTheme.material.axis.style.tickLabels,
+  ...style,
+}
+
 const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: TProps) => {
   //
   const getColumnColor = ({ index }: any) =>
@@ -31,7 +42,7 @@ const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: TProps)
           },
           labels: {
             fill: BLACK,
-            fontSize: '10px',
+            ...style,
           },
         }}
         data={data.map(item => item.chart)}
