@@ -9,7 +9,7 @@ const sectionHeight = '300px'
 
 const AppFooter = () => (
   <Segment inverted vertical>
-    <Grid stackable centered inverted divided columns={2}>
+    <Grid stackable inverted divided columns={2}>
       <Grid.Column width={5} textAlign="center">
         <div
           style={{
@@ -25,12 +25,14 @@ const AppFooter = () => (
           />
         </div>
       </Grid.Column>
-      <Grid.Column width={5} textAlign="center">
+      <Grid.Column width={11} textAlign="center">
         <div style={{ height: sectionHeight }}>
           <Header inverted dividing>
             <Header.Subheader content={dict.app.appFooter.section1.header} />
           </Header>
-          <a href={'mailto:' + APP_EMAIL}>{APP_EMAIL}</a>
+          <a href={'mailto:' + APP_EMAIL} style={{ wordBreak: 'break-all' }}>
+            {APP_EMAIL}
+          </a>
         </div>
       </Grid.Column>
     </Grid>
