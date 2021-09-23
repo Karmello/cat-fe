@@ -14,6 +14,10 @@ export default {
       header: 'Rules',
     },
     {
+      icon: 'payment',
+      header: 'Payment',
+    },
+    {
       icon: 'protect',
       header: 'Security',
     },

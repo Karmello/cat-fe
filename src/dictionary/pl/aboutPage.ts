@@ -14,6 +14,10 @@ export default {
       header: 'Ogólne zasady działania',
     },
     {
+      icon: 'payment',
+      header: 'Płatność',
+    },
+    {
       icon: 'protect',
       header: 'Bezpieczeństwo',
     },
