@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from 'react'
-import { connect } from 'react-redux'
+import { connect, useDispatch } from 'react-redux'
 import { hot } from 'react-hot-loader'
 import { PayPalButton } from 'react-paypal-button-v2'
 import { Form, Divider } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
-import { Env } from 'shared/utils/index'
-import { TPaymentData, TStore, REQUEST_DELAY, TEnv, CURRENCIES } from 'utils/index'
+import { IPayment } from 'shared/utils/index'
+import { TStore, REQUEST_DELAY, TEnv, CURRENCIES, AppSnackBarType } from 'utils/index'
 import { handleError } from 'client/helpers/index'
 import { checkPresence, checkNumber } from 'client/validation/index'
+import { makePaymentRequest } from 'client/http/index'
+import { toggleSnackBar } from 'client/store/actions/index'
 import dict from 'dictionary/index'
 
 import PaymentDetails from './PaymentDetails'
@@ -18,9 +20,8 @@ type TProps = {
   defaultAmount: number
   minAmount?: number
   maxAmount?: number
-  defaultPaymentData?: object
+  defaultPaymentData?: IPayment
   showCloseButton?: boolean
-  onSuccess?: (paymentData) => void
 }
 
 const PaymentForm = ({
@@ -30,12 +31,13 @@ const PaymentForm = ({
   maxAmount,
   defaultPaymentData,
   showCloseButton = true,
-  onSuccess,
 }: TProps) => {
   //
-  const { APP_ENV, APP_LANG, PAYPAL_CLIENT_ID } = environment
+  const { APP_LANG, PAYPAL_CLIENT_ID } = environment
   const currency = CURRENCIES[APP_LANG]
   const editable = minAmount !== undefined && maxAmount !== undefined
+
+  const dispatch = useDispatch()
 
   useEffect(() => {
     if (editable) {
@@ -47,9 +49,7 @@ const PaymentForm = ({
   }, [])
 
   const [isLoading, setIsLoading] = useState<boolean>(true)
-  const [paymentData, setPaymentData] = useState<TPaymentData>(
-    (defaultPaymentData as TPaymentData) || null
-  )
+  const [paymentData, setPaymentData] = useState<IPayment>((defaultPaymentData as IPayment) || null)
 
   const onButtonReady = () => setTimeout(() => setIsLoading(false), REQUEST_DELAY)
   const onError = () => setIsLoading(false)
@@ -81,20 +81,20 @@ const PaymentForm = ({
 
           const onCancel = () => setIsLoading(false)
 
-          const onApprove = (data, actions) => {
+          const onApprove = data => {
             setIsLoading(true)
-            return actions.order.capture().then(details => {
-              resetForm()
-              setIsLoading(false)
-              const paymentData = {
-                orderID: data.orderID,
-                update_time: details.update_time,
-                status: details.status,
-                amount: details.purchase_units[0].amount,
-              }
-              setPaymentData(paymentData)
-              if (onSuccess) onSuccess(paymentData)
-            })
+            makePaymentRequest(data)
+              .then(res => {
+                resetForm()
+                setIsLoading(false)
+                setPaymentData(res.data.config.payment)
+              })
+              .catch(() => {
+                resetForm()
+                setIsLoading(false)
+                setPaymentData(null)
+                dispatch(toggleSnackBar(AppSnackBarType.Error, dict.donationPage.errorMsg))
+              })
           }
 
           return (
@@ -139,7 +139,7 @@ const PaymentForm = ({
                   onError={onError}
                   style={{ height: 42, color: 'silver' }}
                   options={{
-                    clientId: APP_ENV !== Env.Local ? PAYPAL_CLIENT_ID : 'sb',
+                    clientId: PAYPAL_CLIENT_ID,
                     disableFunding: 'card',
                     currency: CURRENCIES[APP_LANG],
                   }}

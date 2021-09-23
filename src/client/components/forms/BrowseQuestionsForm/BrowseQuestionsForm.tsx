@@ -1,22 +1,21 @@
 import React, { useEffect } from 'react'
 import { connect } from 'react-redux'
-import { Form, Loader, Grid } from 'semantic-ui-react'
+import { Form, Grid } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
-import { TBrowseQuestionsFormValues, TStore, FormName, AccountStatus } from 'utils/index'
-import { readQuestionsRequest } from 'client/http/index'
+import { TStore, FormName, AccountStatus } from 'utils/index'
 import { submitBrowseQuestionsForm } from 'client/helpers/index'
-import dict from 'dictionary/index'
 
 import Menu from './Menu'
 import Options from './Options'
 
 const BrowseQuestionsForm = ({
   children,
-  activePage,
-  setActivePage,
   currentAccountStatus,
   browseQuestionsForm,
+  setActivePage,
+  isLoading,
+  onSubmit,
 }) => {
   //
   useEffect(() => {
@@ -26,8 +25,6 @@ const BrowseQuestionsForm = ({
   const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
   const showMenu = currentAccountStatus === AccountStatus.PAID && !filterByOtherUser
 
-  const onSubmit = (values: TBrowseQuestionsFormValues) => readQuestionsRequest(values, activePage)
-
   return (
     <Formik
       initialValues={browseQuestionsForm}
@@ -35,15 +32,12 @@ const BrowseQuestionsForm = ({
       validateOnChange={false}
       validateOnBlur={false}
     >
-      {({ values, handleSubmit, isSubmitting, setFieldError, setFieldValue, setValues }) => {
+      {({ values, handleSubmit, setFieldError, setFieldValue, setValues }) => {
         //
         children(setValues)
 
         return (
           <Form onSubmit={handleSubmit}>
-            <Loader indeterminate active={isSubmitting}>
-              {dict.browseQuestionsPage.loader}
-            </Loader>
             <Grid columns={showMenu ? 1 : 2} centered stackable divided>
               {showMenu && (
                 <Grid.Column width={5}>
@@ -51,7 +45,7 @@ const BrowseQuestionsForm = ({
                     <Grid.Column width={14}>
                       <Menu
                         values={values}
-                        isSubmitting={isSubmitting}
+                        isSubmitting={isLoading}
                         setFieldValue={setFieldValue}
                         setActivePage={setActivePage}
                       />
@@ -64,7 +58,7 @@ const BrowseQuestionsForm = ({
                   <Grid.Column width={14}>
                     <Options
                       values={values}
-                      isSubmitting={isSubmitting}
+                      isSubmitting={isLoading}
                       setFieldValue={setFieldValue}
                       setFieldError={setFieldError}
                       setActivePage={setActivePage}

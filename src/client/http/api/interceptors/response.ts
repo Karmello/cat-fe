@@ -11,8 +11,6 @@ export default async (res: AxiosResponse) => {
 
   await getDelayReqPromise(res)
 
-  dispatch(toggleMakingRequest(false))
-
   // reading token returned by api
   const token = res.headers && res.headers[String(X_AUTH_TOKEN)]
 
@@ -20,5 +18,7 @@ export default async (res: AxiosResponse) => {
   if (token) setLocalItem(X_AUTH_TOKEN, token)
 
   dispatch(httpResponse(res))
+  dispatch(toggleMakingRequest(false))
+
   return res
 }

@@ -50,7 +50,11 @@ const ConfirmModal = ({ modal, header, snackBarMsg, onProceedRequest, children }
       </Modal.Content>
       <Modal.Actions>
         <Button.Group>
-          <Button content={dict.modals.buttons.back} onClick={hideModal} disabled={makingRequest} />
+          <Button
+            content={dict.modals.buttons.cancel}
+            onClick={hideModal}
+            disabled={makingRequest}
+          />
           <Button
             content={dict.modals.buttons.proceed}
             onClick={onProceedClick}

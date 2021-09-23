@@ -17,12 +17,13 @@ export default {
         format: 'DD-MM-YYYY',
       },
       country: {
-        label: 'Country',
+        label: 'Country of residence',
         placeholder: 'Select ...',
       },
       sex: 'Sex',
     },
     submit: 'Submit',
+    clear: 'Clear',
     loader: 'Saving ...',
   },
   login: {
@@ -32,6 +33,7 @@ export default {
       password: 'Password',
     },
     submit: 'Submit',
+    clear: 'Clear',
     loader: 'Submitting ...',
   },
 }

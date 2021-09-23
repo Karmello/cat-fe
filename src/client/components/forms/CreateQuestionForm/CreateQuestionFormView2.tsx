@@ -4,7 +4,7 @@ import { Button, Divider } from 'semantic-ui-react'
 import { TCreateQuestionFormValues } from 'utils/index'
 import { AnswerQuestionForm } from 'client/components/index'
 import dict from 'dictionary/index'
-import { IQuestion } from 'shared/utils'
+import { IQuestion } from 'shared/utils/index'
 
 type TProps = {
   values: TCreateQuestionFormValues
@@ -26,10 +26,10 @@ export default ({ values, isSubmitting, onSubmitBtnClick, onGoBack }: TProps) =>
     />
     <Divider hidden />
     <Button.Group floated="right">
-      <Button color="blue" disabled={isSubmitting} onClick={onGoBack} basic>
+      <Button color="blue" onClick={() => !isSubmitting && onGoBack()} basic>
         {dict.createQuestionPage.buttons.back}
       </Button>
-      <Button color="blue" disabled={isSubmitting} onClick={onSubmitBtnClick}>
+      <Button color="blue" onClick={() => !isSubmitting && onSubmitBtnClick()}>
         {dict.createQuestionPage.buttons.create}
       </Button>
     </Button.Group>

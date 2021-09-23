@@ -1,10 +1,10 @@
-import React, { useState } from 'react'
-import { connect } from 'react-redux'
+import React from 'react'
+import { connect, useDispatch } from 'react-redux'
 import { Grid, Button, Image } from 'semantic-ui-react'
 
 import { IUser } from 'shared/utils/index'
-import { TStore, APP_ICONS, PageKey, PAYMENT_AMOUNT, AccountStatus } from 'utils/index'
-import { updatePaymentRequest } from 'client/http/index'
+import { TStore, APP_ICONS, PageKey, PAYMENT_AMOUNT, AccountStatus, TPage } from 'utils/index'
+import { switchSettingsPageTab } from 'client/store/actions/index'
 import dict from 'dictionary/index'
 
 import {
@@ -12,7 +12,7 @@ import {
   UpdatePasswordForm,
   UploadAvatarForm,
   DeactivationForm,
-  MyPageSection,
+  MySection,
   PaymentForm,
 } from 'client/components/index'
 
@@ -22,18 +22,19 @@ import styles from 'client/styles.module.css'
 type TProps = {
   currentAccountStatus: AccountStatus
   user: IUser
+  activeTabNo: number
 }
 
-const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
+const SettingsPage = ({ currentAccountStatus, user, activeTabNo }: TProps) => {
   //
-  const [activeTabNo, setActiveTabNo] = useState<number>(1)
-
   if (!user) return null
 
-  const onPaymentSuccess = details => updatePaymentRequest(details)
+  const dispatch = useDispatch()
+
+  const onTabSwitch = (tabNo: number) => () => dispatch(switchSettingsPageTab(tabNo))
 
   return (
-    <MyPageSection name={PageKey.SettingsPage}>
+    <MySection name={PageKey.SettingsPage}>
       <Grid columns={2} stackable centered divided>
         <Grid.Column width={5}>
           <Grid centered>
@@ -46,7 +47,17 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
                     color={activeTabNo === 1 ? 'blue' : undefined}
                     content={dict.settingsPage.tabs.personalDetails}
                     icon={APP_ICONS.personalDetails}
-                    onClick={() => setActiveTabNo(1)}
+                    onClick={onTabSwitch(1)}
+                  />
+                </div>
+                <div className={styles.fluidMenuItem}>
+                  <Button
+                    basic
+                    fluid
+                    color={activeTabNo === 2 ? 'blue' : undefined}
+                    content={dict.settingsPage.tabs.password}
+                    icon={APP_ICONS.password}
+                    onClick={onTabSwitch(2)}
                   />
                 </div>
                 {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(currentAccountStatus) && (
@@ -54,23 +65,13 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
                     <Button
                       basic
                       fluid
-                      color={activeTabNo === 2 ? 'blue' : undefined}
+                      color={activeTabNo === 3 ? 'blue' : undefined}
                       content={dict.settingsPage.tabs.profilePicture}
                       icon={APP_ICONS.profilePicture}
-                      onClick={() => setActiveTabNo(2)}
+                      onClick={onTabSwitch(3)}
                     />
                   </div>
                 )}
-                <div className={styles.fluidMenuItem}>
-                  <Button
-                    basic
-                    fluid
-                    color={activeTabNo === 3 ? 'blue' : undefined}
-                    content={dict.settingsPage.tabs.password}
-                    icon={APP_ICONS.password}
-                    onClick={() => setActiveTabNo(3)}
-                  />
-                </div>
                 {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(currentAccountStatus) && (
                   <div className={styles.fluidMenuItem}>
                     <Button
@@ -79,7 +80,7 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
                       color={activeTabNo === 4 ? 'blue' : undefined}
                       content={dict.settingsPage.tabs.payment}
                       icon={APP_ICONS.payment}
-                      onClick={() => setActiveTabNo(4)}
+                      onClick={onTabSwitch(4)}
                     />
                   </div>
                 )}
@@ -90,7 +91,7 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
                     color={activeTabNo === 5 ? 'blue' : undefined}
                     content={dict.settingsPage.tabs.deactivation}
                     icon={APP_ICONS.deactivation}
-                    onClick={() => setActiveTabNo(5)}
+                    onClick={onTabSwitch(5)}
                   />
                 </div>
               </div>
@@ -110,8 +111,8 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
           {activeTabNo === 2 && (
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
-                <Grid.Column width={15}>
-                  <UploadAvatarForm userId={user._id} />
+                <Grid.Column width={9}>
+                  <UpdatePasswordForm />
                 </Grid.Column>
               </Grid.Row>
             </Grid>
@@ -119,8 +120,8 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
           {activeTabNo === 3 && (
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
-                <Grid.Column width={9}>
-                  <UpdatePasswordForm />
+                <Grid.Column width={15}>
+                  <UploadAvatarForm userId={user._id} />
                 </Grid.Column>
               </Grid.Row>
             </Grid>
@@ -140,7 +141,6 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
                     defaultAmount={PAYMENT_AMOUNT}
                     defaultPaymentData={user.config.payment}
                     showCloseButton={false}
-                    onSuccess={onPaymentSuccess}
                   />
                 </Grid.Column>
               </Grid.Row>
@@ -157,11 +157,12 @@ const SettingsPage = ({ currentAccountStatus, user }: TProps) => {
           )}
         </Grid.Column>
       </Grid>
-    </MyPageSection>
+    </MySection>
   )
 }
 
 export default connect((store: TStore) => ({
   currentAccountStatus: store.app.currentAccountStatus,
   user: store.remoteData.user,
+  activeTabNo: store.page[PageKey.SettingsPage].activeTabNo,
 }))(SettingsPage)

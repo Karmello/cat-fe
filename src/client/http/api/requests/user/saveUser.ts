@@ -1,27 +1,43 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, HttpMethod } from 'shared/utils/index'
-import { TSaveUserFormValues } from 'utils/index'
+import { ApiUrlPath, HttpMethod, X_AUTH_TOKEN, Filter } from 'shared/utils/index'
+import { TSaveUserFormValues, FormName } from 'utils/index'
 import { getStore } from 'client/store'
-import { storeUser, setCurrentAccountStatus } from 'client/store/actions'
 import { getAccountStatus } from 'client/helpers/index'
 import { api } from 'client/http/index'
+
+import {
+  storeUser,
+  setCurrentAccountStatus,
+  storeAuthToken,
+  storeFormState,
+} from 'client/store/actions/index'
 
 export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
-  const { API_PATH } = getState().environment
+
+  const {
+    environment: { API_PATH },
+  } = getState()
 
   const res = await api[isUserNew ? HttpMethod.Post : HttpMethod.Put](
-    `${API_PATH}${isUserNew ? ApiUrlPath.RegisterUser : ApiUrlPath.UpdateUser}`,
+    API_PATH + ApiUrlPath.User,
     formValues
   )
 
-  if (res.statusText === 'OK') {
-    dispatch(storeUser((res as AxiosResponse).data))
+  dispatch(storeUser((res as AxiosResponse).data))
+  dispatch(storeAuthToken((res as AxiosResponse).headers[X_AUTH_TOKEN]))
 
-    const accountStatus = getAccountStatus(res.data)
-    dispatch(setCurrentAccountStatus(accountStatus))
+  const accountStatus = getAccountStatus(res.data)
+  dispatch(setCurrentAccountStatus(accountStatus))
+
+  if (isUserNew) {
+    dispatch(
+      storeFormState(FormName.BrowseQuestionsForm, {
+        filter: Filter.NotAnswered,
+      })
+    )
   }
 
   return res

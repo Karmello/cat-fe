@@ -29,16 +29,16 @@ export default {
     messages: {
       success: 'Zaktualizowano zdjęcie profilowe !',
       warning: 'Dozwolony format: png, jpg, jpeg.',
-      error: 'Coś poszło nie tak :(',
+      error: 'Coś poszło nie tak. Spróbuj jeszcze raz.',
     },
   },
   deactivation: {
     info:
-      "You can use this form to completely deactivate your account. Deactivation means your profile, all questions you ever created and all your answers to questions created by others will be removed. After submitting this form, you'll receive an email with deactivation link which you have to click to confirm your decision and finalize deactivation. You'll be able to use the same email to register with us again, but your content will never be restored.",
-    label: 'I would like to deactivate my account.',
+      'Ten formularz służy do całkowitej deaktywacji konta. Deaktywacja oznacza, że twój profil, ankiety i wszystkie oddane przez ciebie głosy zostaną usunięte. Zaraz po wysłaniu formularza otrzymasz email z linkiem deaktywacyjnym, który musisz otworzyć w celu ostatecznego potwierdzenia operacji. W przyszłości będziesz mógł zarejestrować się ponownie używając tego samego maila, ale twój obecny status konta, oraz utworzone dane nie zostaną już przywrócone.',
+    label: 'Chcę usunąć moje konto.',
     confirmModal: {
-      header: 'Deactivation',
-      snackBarMsg: 'Please check your mailbox for deactivation link.',
+      header: 'Deaktywacja',
+      snackBarMsg: 'Link deaktywacyjny został wysłany na twojego maila.',
     },
   },
   buttons: {
@@ -46,7 +46,7 @@ export default {
     upload: 'Wyślij',
     open: 'Wybierz ...',
     clear: 'Usuń zdjęcie',
-    reset: 'Resetuj ustawienia',
+    reset: 'Resetuj',
     deactivate: 'Usuń',
     save: 'Zapisz',
   },

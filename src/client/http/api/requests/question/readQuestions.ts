@@ -1,36 +1,54 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath } from 'shared/utils/index'
-import { FormName, TBrowseQuestionsFormValues } from 'utils/index'
-import { getQuestionsReqParams, scrollToQuestionListSection } from 'client/helpers/index'
+import { ApiUrlPath, Filter, SortBy } from 'shared/utils/index'
+import { TStore, FormName, PageKey } from 'utils/index'
 import { getStore } from 'client/store/index'
-import { storeQuestionsData, storeFormState, resetQuestionsData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
+import { storeQuestionsData, resetQuestionsData } from 'client/store/actions/index'
 
-export default (values: TBrowseQuestionsFormValues, activePage: number): Promise<any> => {
+export default (pageNo: number = 1): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
-  const { environment, form, remoteData } = getState()
+  const { environment, app, form, remoteData } = getState() as TStore
 
-  const params = getQuestionsReqParams(
-    values,
-    activePage,
-    form[FormName.BrowseQuestionsForm].userFilter,
-    remoteData
-  )
+  const { userFilter, filter, sortBy, keywords, keywordsMode } = form[FormName.BrowseQuestionsForm]
+
+  const params = {} as {
+    pageNo: number
+    userId: string
+    filter: Filter
+    sortBy: SortBy
+    keywords: string
+    keywordsMode: string
+  }
+
+  if (app.currentPageKey === PageKey.HomePage) {
+    params.filter = Filter.Top
+  } else {
+    params.pageNo = pageNo
+    params.filter = filter
+
+    if (sortBy) params.sortBy = sortBy
+
+    if (keywords) {
+      params.keywords = keywords
+      params.keywordsMode = keywordsMode
+    }
+
+    if (userFilter) {
+      params.userId = userFilter._id
+    } else if (filter === Filter.Created) {
+      params.userId = remoteData.user._id
+    }
+  }
 
   return new Promise(async (resolve, reject) => {
-    await api.get(environment.API_PATH + ApiUrlPath.ReadQuestions, { params }).then(
-      res => {
-        // storing data
-        dispatch(storeQuestionsData((res as AxiosResponse).data))
-        dispatch(storeFormState(FormName.BrowseQuestionsForm, values))
-
-        if (res.data.count > 0) scrollToQuestionListSection()
+    await api.get(environment.API_PATH + ApiUrlPath.Questions, { params }).then(
+      (res: AxiosResponse) => {
+        dispatch(storeQuestionsData(res.data))
         resolve(res)
       },
       err => {
-        dispatch(storeFormState(FormName.BrowseQuestionsForm, values))
         dispatch(resetQuestionsData())
         reject(err)
       }

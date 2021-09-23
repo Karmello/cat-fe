@@ -7,16 +7,15 @@ import { getDelayReqPromise, navigateTo } from 'client/helpers/index'
 
 import {
   toggleLoading,
-  toggleMakingRequest,
   httpRequestError,
   setError,
+  toggleMakingRequest,
 } from 'client/store/actions/index'
 
 export default async (err: AxiosError) => {
   //
   const { dispatch } = getStore()
 
-  dispatch(toggleMakingRequest(false))
   await getDelayReqPromise(err.response)
 
   // turning off app loader
@@ -26,5 +25,7 @@ export default async (err: AxiosError) => {
   navigateTo(PageKey.ErrorPage)
 
   dispatch(httpRequestError(err))
+  dispatch(toggleMakingRequest(false))
+
   return Promise.reject(err)
 }

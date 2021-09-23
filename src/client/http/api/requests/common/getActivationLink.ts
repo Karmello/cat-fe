@@ -5,5 +5,5 @@ import { api } from 'client/http/index'
 export default async (): Promise<any> => {
   //
   const { API_PATH } = getStore().getState().environment
-  return await api.get(API_PATH + ApiUrlPath.GetActivationLink)
+  return await api.get(API_PATH + ApiUrlPath.UserActivationLink)
 }

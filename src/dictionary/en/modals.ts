@@ -1,3 +1,5 @@
+import { passedSince } from 'client/helpers/index'
+
 export default {
   question: {
     header: {
@@ -7,6 +9,7 @@ export default {
       dropdown: {
         label: 'Options',
         items: {
+          refresh: 'Refresh',
           share: 'Share',
           follow: 'Follow',
           unfollow: 'Unfollow',
@@ -16,6 +19,11 @@ export default {
           close: 'Close',
         },
       },
+    },
+    content: {
+      creationDateInfo: (timestamp: number): string => `Created ${passedSince(timestamp)}`,
+      numOfVotesInfo: (numOfVotes: number): string => `Answered ${numOfVotes}x`,
+      together: 'All together',
     },
   },
   deleteQuestion: {

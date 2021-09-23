@@ -1,3 +1,5 @@
+import { passedSince } from 'client/helpers/index'
+
 export default {
   question: {
     header: {
@@ -7,9 +9,10 @@ export default {
       dropdown: {
         label: 'Opcje',
         items: {
+          refresh: 'Odśwież',
           share: 'Udostępnij',
           follow: 'Obserwuj',
-          unfollow: 'Przestań obserwować',
+          unfollow: 'Odobserwuj',
           report: 'Zgłoś',
           delete: 'Usuń',
           reanswer: 'Zmień odpowiedź',
@@ -17,18 +20,23 @@ export default {
         },
       },
     },
+    content: {
+      creationDateInfo: (timestamp: number): string => `Utworzono ${passedSince(timestamp)}`,
+      numOfVotesInfo: (numOfVotes: number): string => `Odpowiedziano ${numOfVotes}x`,
+      together: 'Razem',
+    },
   },
   deleteQuestion: {
-    header: 'Warning',
-    description: "You're about to delete your question. Are you sure you wanna do this ?",
+    header: 'Uwaga',
+    description: 'Czy napewno chcesz usunąć tą ankietę ?',
   },
   reportQuestion: {
-    header: 'Reporting the question',
-    description: "What's the reason you're reporting the question ?",
+    header: 'Zgłoszenie ankiety',
+    description: 'Jaki jest powód zgłoszenia ?',
     reasons: {
-      duplicate: "It's a duplicate",
-      badContent: "It's got an inappropriate content",
-      wrongLanguage: "It's written in a wrong language",
+      duplicate: 'Duplikat',
+      badContent: 'Niestosowna treść',
+      wrongLanguage: 'Inny język',
     },
   },
   noAccess: {
@@ -41,16 +49,16 @@ export default {
     },
   },
   confirm: {
-    content: 'Are you sure you want to proceed with this action ?',
+    content: 'Czy napewno chcesz kontynuować ?',
   },
   buttons: {
     answer: 'Odpowiedź',
-    back: 'Back',
-    delete: 'Delete',
+    back: 'Nie ',
+    delete: 'Usuń',
     close: 'Zamknij',
-    report: 'Report',
-    proceed: 'Proceed',
-    cancel: 'Cancel',
+    report: 'Zgłoś',
+    proceed: 'Tak',
+    cancel: 'Anuluj',
     clear: 'Wyczyść',
   },
 }

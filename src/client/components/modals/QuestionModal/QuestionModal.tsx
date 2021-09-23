@@ -2,57 +2,42 @@ import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { Modal, Form } from 'semantic-ui-react'
 
-import { IQuestion, Filter } from 'shared/utils/index'
-import { AccountStatus } from 'utils/index'
-import { storeNewQuestionData, toggleModal } from 'client/store/actions/index'
+import { IQuestion } from 'shared/utils/index'
+import { Direction, ModalName, TStore, AccountStatus } from 'utils/index'
+import { storeQuestionData, toggleModal } from 'client/store/actions/index'
 import { AnswerQuestionForm } from 'client/components/index'
-import { submitBrowseQuestionsForm } from 'client/helpers/index'
 import { readQuestionRequest } from 'client/http/index'
 
-import {
-  Direction,
-  ModalName,
-  FormName,
-  PageKey,
-  TStore,
-  TBrowseQuestionsFormValues,
-} from 'utils/index'
-
 type TProps = {
-  currentAccountStatus: AccountStatus
-  currentPageKey: PageKey
-  browseQuestionsForm: TBrowseQuestionsFormValues
-  questions: { data: IQuestion[] }
-  newQuestion: IQuestion
   questionModal: { questionId: string; open: boolean }
+  currentAccountStatus: AccountStatus
+  question: IQuestion
+  questions: { data: IQuestion[] }
 }
 
-const QuestionModal = ({
-  currentAccountStatus,
-  currentPageKey,
-  browseQuestionsForm,
-  questions,
-  newQuestion,
-  questionModal,
-}: TProps) => {
+const QuestionModal = ({ questionModal, currentAccountStatus, question, questions }: TProps) => {
   //
   const dispatch = useDispatch()
-  const [currentData, setCurrentData] = useState<{ question: IQuestion }>(null)
   const [isFetchingVoting, setFetchingVoting] = useState<boolean>(false)
+
+  const onFetchingVotingEnd = () => setFetchingVoting(false)
+
+  useEffect(() => {
+    if (questionModal.questionId && currentAccountStatus !== AccountStatus.UNKNOWN) {
+      setFetchingVoting(true)
+      readQuestionRequest(questionModal.questionId).then(onFetchingVotingEnd, onFetchingVotingEnd)
+    }
+  }, [questionModal.questionId])
+
+  const onDropdownRefreshClick = () => {
+    setFetchingVoting(true)
+    readQuestionRequest(questionModal.questionId).then(onFetchingVotingEnd, onFetchingVotingEnd)
+  }
 
   const onClose = () => {
     if (!isFetchingVoting) {
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
-      dispatch(storeNewQuestionData(null))
-
-      // refreshing list
-      if (
-        currentPageKey === PageKey.BrowseQuestionsPage &&
-        browseQuestionsForm.filter === Filter.NotAnswered &&
-        questions.data.some(q => q.voting)
-      ) {
-        submitBrowseQuestionsForm()
-      }
+      dispatch(storeQuestionData(null))
     }
   }
 
@@ -69,43 +54,23 @@ const QuestionModal = ({
     dispatch(toggleModal(ModalName.QuestionModal, true, questions.data[newIndex]._id))
   }
 
-  useEffect(() => {
-    if (newQuestion && newQuestion._id === questionModal.questionId) {
-      setCurrentData({ question: newQuestion })
-    } else if (questions.data.length > 0) {
-      questions.data.find((item, i) => {
-        const result = item._id === questionModal.questionId
-        if (result) setCurrentData({ question: item })
-        return result
-      })
-    }
-    return () => setCurrentData(null)
-  }, [questionModal, questions, newQuestion])
+  if (!questionModal.questionId) return null
 
-  const onFetchingVotingEnd = () => setFetchingVoting(false)
-
-  useEffect(() => {
-    if (currentAccountStatus !== AccountStatus.UNKNOWN && currentData && currentData.question) {
-      setFetchingVoting(true)
-      readQuestionRequest(currentData.question._id, true).then(
-        onFetchingVotingEnd,
-        onFetchingVotingEnd
-      )
-    }
-  }, [currentData?.question._id])
-
-  if (!currentData || !questionModal.questionId) return null
+  const inputData = questions.data.find(q => q._id === questionModal.questionId) || question
 
   return (
     <Modal open={questionModal.open} centered={true} onClose={onClose}>
       <Modal.Content>
         <Form loading={isFetchingVoting}>
-          <AnswerQuestionForm
-            inputData={currentData.question}
-            onNavigate={onNavigate}
-            onModalClose={onClose}
-            isFetchingVoting={isFetchingVoting}
-          />
+          {inputData && (
+            <AnswerQuestionForm
+              inputData={{ ...inputData, ...question }}
+              onNavigate={onNavigate}
+              onModalClose={onClose}
+              onRefreshClick={onDropdownRefreshClick}
+              isFetchingVoting={isFetchingVoting}
+            />
+          )}
         </Form>
       </Modal.Content>
     </Modal>
@@ -113,10 +78,8 @@ const QuestionModal = ({
 }
 
 export default connect((store: TStore) => ({
-  currentAccountStatus: store.app.currentAccountStatus,
-  currentPageKey: store.app.currentPageKey,
-  browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
   questionModal: store.modal[ModalName.QuestionModal],
+  currentAccountStatus: store.app.currentAccountStatus,
+  question: store.remoteData.question,
   questions: store.remoteData.questions,
-  newQuestion: store.remoteData.newQuestion,
 }))(QuestionModal)

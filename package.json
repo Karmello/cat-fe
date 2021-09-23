@@ -4,6 +4,7 @@
   "private": true,
   "sideEffects": false,
   "scripts": {
+    "preinstall": "npm i -g nodemon",
     "dev-server": "cross-env dotenv_config_path=env/.env.local NODE_ENV=development nodemon --exec ts-node -r dotenv/config -r tsconfig-paths/register -r ignore-styles src/server/index.ts",
     "dev-client": "cross-env NODE_ENV=development webpack serve --config webpack/webpack.client.config",
     "start-prod": "cross-env dotenv_config_path=env/.env.local NODE_ENV=production SERVER_PORT=10000 node -r dotenv/config build/server.js",
@@ -13,14 +14,17 @@
     "clean": "rimraf build",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "tslint": "tslint src/**/*.{ts,tsx}",
-    "pull-shared": "cmd/pull-shared.cmd"
+    "ps": "cmd/pull-shared.cmd",
+    "storybook": "start-storybook -p 6006",
+    "build-storybook": "build-storybook"
   },
   "dependencies": {
-    "@babel/core": "^7.13.8",
-    "@babel/plugin-proposal-class-properties": "^7.13.0",
-    "@babel/preset-env": "^7.13.9",
-    "@babel/preset-react": "^7.12.13",
-    "@babel/preset-typescript": "^7.13.0",
+    "@babel/core": "^7.15.0",
+    "@babel/plugin-proposal-class-properties": "^7.14.5",
+    "@babel/plugin-proposal-private-property-in-object": "^7.14.5",
+    "@babel/preset-env": "^7.15.0",
+    "@babel/preset-react": "^7.14.5",
+    "@babel/preset-typescript": "^7.15.0",
     "@hot-loader/react-dom": "^17.0.1",
     "@material-ui/core": "^4.11.3",
     "@material-ui/lab": "^4.0.0-alpha.57",
@@ -94,5 +98,13 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "@storybook/addon-actions": "^6.4.0-alpha.30",
+    "@storybook/addon-essentials": "^6.4.0-alpha.30",
+    "@storybook/addon-links": "^6.4.0-alpha.30",
+    "@storybook/builder-webpack5": "^6.4.0-alpha.30",
+    "@storybook/manager-webpack5": "^6.4.0-alpha.30",
+    "@storybook/react": "^6.4.0-alpha.30"
   }
 }

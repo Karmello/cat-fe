@@ -5,7 +5,7 @@ import type TProfileData from './TProfileData'
 type TRemoteData = {
   user?: IUser
   profileData?: TProfileData
-  newQuestion?: IQuestion
+  question?: IQuestion
   questions: {
     count: number
     data: IQuestion[]

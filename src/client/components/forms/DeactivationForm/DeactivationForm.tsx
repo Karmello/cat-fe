@@ -17,7 +17,7 @@ const DeactivationForm = () => (
     >
       {_showModal => (showModal = _showModal)}
     </ConfirmModal>
-    <Message content={dict.settingsPage.deactivation.info} style={{ textAlign: 'justify' }} />
+    <Message content={dict.settingsPage.deactivation.info} />
     <Divider hidden />
     <Formik initialValues={{ confirmed: false }} onSubmit={null}>
       {({ handleSubmit, setFieldValue, values, dirty }) => {

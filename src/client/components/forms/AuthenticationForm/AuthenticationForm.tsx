@@ -10,7 +10,7 @@ const initialValues = {
   password: '',
 }
 
-const AuthenticationForm = ({ onAuthSuccess }) => {
+const AuthenticationForm = ({ onAuthSuccess, isMakingRequest }) => {
   //
   const [authFormAsyncErrMsg, setAuthFormAsyncErrMsg] = useState('')
 
@@ -27,6 +27,7 @@ const AuthenticationForm = ({ onAuthSuccess }) => {
       onSubmit={onSubmit}
       authFormAsyncErrMsg={authFormAsyncErrMsg}
       setAuthFormAsyncErrMsg={setAuthFormAsyncErrMsg}
+      isMakingRequest={isMakingRequest}
     />
   )
 }

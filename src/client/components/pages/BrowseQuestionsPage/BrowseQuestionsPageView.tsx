@@ -2,43 +2,41 @@ import React from 'react'
 import { Divider } from 'semantic-ui-react'
 
 import { PageKey } from 'utils/index'
-
-import {
-  BrowseQuestionsForm,
-  MyPageSection,
-  QuestionsList,
-  QuestionsListNav,
-} from 'client/components/index'
+import { BrowseQuestionsForm, MySection, QuestionsList } from 'client/components/index'
 
 const BrowseQuestionsPageView = props => {
   //
   const {
     children,
+    questions,
     activePage,
     setActivePage,
-    paginationDisabled,
-    onScrollUpBtnClick,
+    isLoading,
+    onSubmit,
+    onPageNoChange,
     onRemoveUsername,
   } = props
 
   return (
     <>
-      <MyPageSection name={PageKey.BrowseQuestionsPage} onRemoveUsername={onRemoveUsername}>
-        <BrowseQuestionsForm activePage={activePage} setActivePage={setActivePage}>
+      <MySection name={PageKey.BrowseQuestionsPage} onRemoveUsername={onRemoveUsername}>
+        <BrowseQuestionsForm
+          setActivePage={setActivePage}
+          isLoading={isLoading}
+          onSubmit={onSubmit}
+        >
           {setValues => {
             children(setValues)
           }}
         </BrowseQuestionsForm>
-      </MyPageSection>
-      <div id="questionListSection" style={{ minHeight: '700px' }}>
-        <Divider hidden section />
-        <QuestionsListNav {...props} />
-        <QuestionsList
-          activePage={activePage}
-          paginationDisabled={paginationDisabled}
-          onScrollUpBtnClick={onScrollUpBtnClick}
-        />
-      </div>
+      </MySection>
+      <Divider hidden section />
+      <QuestionsList
+        questions={questions}
+        activePage={activePage}
+        isLoading={isLoading}
+        onPageNoChange={onPageNoChange}
+      />
     </>
   )
 }

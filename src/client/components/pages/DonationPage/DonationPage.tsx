@@ -8,12 +8,12 @@ import {
   DONATION_MAX_AMOUNT,
 } from 'utils/index'
 
-import { MyPageSection, PaymentForm } from 'client/components/index'
+import { MySection, PaymentForm } from 'client/components/index'
 import dict from 'dictionary/index'
 import paypalImage from 'src/assets/paypal.png'
 
 const DonationPage = () => (
-  <MyPageSection name={PageKey.DonationPage}>
+  <MySection name={PageKey.DonationPage}>
     <Grid columns={2} stackable divided>
       <Grid.Column width={6}>
         <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-evenly' }}>
@@ -39,7 +39,7 @@ const DonationPage = () => (
         />
       </Grid.Column>
     </Grid>
-  </MyPageSection>
+  </MySection>
 )
 
 export default DonationPage

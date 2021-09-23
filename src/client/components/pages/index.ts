@@ -3,13 +3,14 @@ import AuthPage from './AuthPage/AuthPage'
 import HomePage from './HomePage/HomePage'
 import ProfilePage from './ProfilePage/ProfilePage'
 import SettingsPage from './SettingsPage/SettingsPage'
+import AboutPage from './AboutPage/AboutPage'
 import DonationPage from './DonationPage/DonationPage'
 import CreateQuestionPage from './CreateQuestionPage/CreateQuestionPage'
 import BrowseQuestionsPage from './BrowseQuestionsPage/BrowseQuestionsPage'
 import QuestionPage from './QuestionPage/QuestionPage'
 import ErrorPage from './ErrorPage/ErrorPage'
 
-import { PageKey, TPage } from 'utils/index'
+import { PageKey, TPageConfig } from 'utils/index'
 
 const config = {
   [PageKey.RootPage]: {
@@ -40,6 +41,11 @@ const config = {
     component: SettingsPage,
     authRequired: true,
   },
+  [PageKey.AboutPage]: {
+    key: PageKey.AboutPage,
+    path: '/about',
+    component: AboutPage,
+  },
   [PageKey.DonationPage]: {
     key: PageKey.DonationPage,
     path: '/donation',
@@ -69,4 +75,4 @@ const config = {
   },
 }
 
-export default config as { [key: string]: TPage }
+export default config as { [key: string]: TPageConfig }

@@ -1,37 +1,55 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { Divider } from 'semantic-ui-react'
+import { Divider, Header } from 'semantic-ui-react'
 
 import { TStore } from 'utils/index'
-import { readStats } from 'client/http/index'
-import { storeStatsData } from 'client/store/actions'
+import { readStats, readQuestionsRequest } from 'client/http/index'
+import { storeStatsData, resetQuestionsData } from 'client/store/actions'
+import { QuestionsList } from 'client/components/index'
 
 import Steps from './Steps/HomePageSteps'
 import Stats from './Stats/HomePageStats'
-import Info from './Info/HomePageInfo'
+import dict from 'dictionary/index'
 
-const HomePage = ({ stats }) => {
+const HomePage = ({ stats, questions }) => {
   //
+  const [isLoading, setLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
 
   useEffect(() => {
-    readStats().then(res => dispatch(storeStatsData(res.data)))
-  }, [dispatch])
+    readStats().then(res => {
+      dispatch(storeStatsData(res.data))
+      if (res.data.count.answers > 0) {
+        setLoading(true)
+        readQuestionsRequest().then(
+          () => setLoading(false),
+          () => setLoading(false)
+        )
+      }
+    })
+    return () => {
+      dispatch(resetQuestionsData())
+    }
+  }, [])
 
   return (
-    <div style={{ margin: '0 auto', maxWidth: '700px' }}>
+    <>
       <Steps />
       <Divider hidden section />
       <Stats stats={stats} />
       <Divider hidden section />
-      <div style={{ maxWidth: '700px', margin: '0 auto' }}>
-        <Info />
-      </div>
+      {questions.data.length > 0 && (
+        <Header as="h4" color="blue">
+          {dict.homePage.topQuestions.header}
+        </Header>
+      )}
+      <QuestionsList questions={questions} isLoading={isLoading} hideNav />
       <Divider hidden section />
-    </div>
+    </>
   )
 }
 
 export default connect((store: TStore) => ({
   stats: store.remoteData.stats,
+  questions: store.remoteData.questions,
 }))(HomePage)

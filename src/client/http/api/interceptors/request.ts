@@ -8,14 +8,13 @@ import { getLocalItem } from 'client/helpers/index'
 export default (config: AxiosRequestConfig) => {
   //
   const { dispatch, getState } = getStore()
-  const { environment, app } = getState()
-
-  if (app && app.isMakingRequest) return
+  const { environment } = getState()
 
   dispatch(toggleMakingRequest(true))
+
   config.start = Date.now()
 
-  // readint current token
+  // reading current token
   const token = getLocalItem(X_AUTH_TOKEN)
 
   // sending token as header if api call

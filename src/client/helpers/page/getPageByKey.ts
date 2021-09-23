@@ -1,4 +1,4 @@
 import pageConfig from 'client/components/pages/index'
-import { PageKey, TPage } from 'utils/index'
+import { PageKey, TPageConfig } from 'utils/index'
 
-export default (pageKey: PageKey): TPage => pageConfig[String(pageKey)]
+export default (pageKey: PageKey): TPageConfig => pageConfig[String(pageKey)]

@@ -3,16 +3,15 @@ import { TAction, ActionName, TRemoteData } from 'utils/index'
 const {
   StoreUser,
   StoreProfileData,
-  StoreNewQuestionData,
+  StoreQuestionData,
   StoreQuestionsData,
   StoreStatsData,
   ResetQuestionsData,
-  StoreUpdatedQuestion,
 } = ActionName
 
 export const initialState = {
   user: null,
-  newQuestion: null,
+  question: null,
   questions: {
     count: 0,
     data: [],
@@ -32,6 +31,12 @@ export default (state: TRemoteData = initialState, action: TAction) => {
 
   switch (action.type) {
     //
+    case StoreStatsData:
+      return {
+        ...state,
+        stats: payload,
+      }
+    //
     case StoreUser:
       return {
         ...state,
@@ -44,10 +49,10 @@ export default (state: TRemoteData = initialState, action: TAction) => {
         profileData: payload,
       }
     //
-    case StoreNewQuestionData:
+    case StoreQuestionData:
       return {
         ...state,
-        newQuestion: payload,
+        question: payload,
       }
     //
     case StoreQuestionsData:
@@ -56,28 +61,13 @@ export default (state: TRemoteData = initialState, action: TAction) => {
         questions: payload,
       }
     //
-    case StoreStatsData:
-      return {
-        ...state,
-        stats: payload,
-      }
-    //
     case ResetQuestionsData:
       return {
         ...state,
-        newQuestion: null,
+        question: null,
         questions: {
           count: 0,
           data: [],
-        },
-      }
-    //
-    case StoreUpdatedQuestion:
-      return {
-        ...state,
-        questions: {
-          ...state.questions,
-          data: state.questions.data.map((item, i) => (item._id === payload._id ? payload : item)),
         },
       }
     //

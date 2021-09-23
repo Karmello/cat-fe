@@ -1,7 +1,7 @@
 import React from 'react'
 import { Form, Checkbox, Segment, Button, Divider, Header, ButtonGroup } from 'semantic-ui-react'
 
-import { IQuestion } from 'shared/utils'
+import { IQuestion } from 'shared/utils/index'
 import { TAnswerQuestionFormValues } from 'utils/index'
 import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
@@ -82,7 +82,7 @@ const QuestionAnswers = ({
                   radio={!multipleChoice}
                   disabled={isSubmitting}
                 />
-                {i < answers.length - 1 && <MyDivider height="15px" />}
+                {i < answers.length - 1 && <MyDivider />}
               </div>
             )
           })}

@@ -5,9 +5,9 @@ import { uploadToBucket } from 'client/http/index'
 import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers/index'
 import { toggleSnackBar } from 'client/store/actions/index'
 import { REQUEST_DELAY, AppSnackBarType } from 'utils/index'
+import dict from 'dictionary/index'
 
 import { getCroppedImg } from './helpers/index'
-import dict from './dictionary'
 import cropperDefaults from './defaults'
 import View from './UploadAvatarFormView'
 
@@ -47,7 +47,7 @@ const UploadAvatarForm = ({ userId }: TProps) => {
 
   const onChoose = e => {
     if (!/(\.jpg|\.jpeg|\.png)$/i.exec(imageInputElem.value)) {
-      dispatch(toggleSnackBar(AppSnackBarType.Warning, dict.msgs.warning))
+      dispatch(toggleSnackBar(AppSnackBarType.Warning, dict.settingsPage.avatar.messages.warning))
       return
     }
     setLoading(true)
@@ -80,12 +80,15 @@ const UploadAvatarForm = ({ userId }: TProps) => {
             Imgs.remove(url)
             setCropper(cropperDefaults)
             setLoading(false)
-            dispatch(toggleSnackBar(AppSnackBarType.Success, dict.msgs.success))
+            dispatch(
+              toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.avatar.messages.success)
+            )
             imageInputElem.value = ''
           })
           .catch(() => {
+            setCropper(cropperDefaults)
             setLoading(false)
-            dispatch(toggleSnackBar(AppSnackBarType.Error, dict.msgs.error))
+            dispatch(toggleSnackBar(AppSnackBarType.Error, dict.settingsPage.avatar.messages.error))
             imageInputElem.value = ''
           })
       })

@@ -2,13 +2,13 @@ import React from 'react'
 import { Divider } from 'semantic-ui-react'
 
 import { PageKey } from 'utils/index'
-import { CreateQuestionForm, MyPageSection } from 'client/components/index'
+import { CreateQuestionForm, MySection } from 'client/components/index'
 
 export const CreateQuestionPage = () => (
-  <MyPageSection name={PageKey.CreateQuestionPage}>
+  <MySection name={PageKey.CreateQuestionPage}>
     <CreateQuestionForm />
     <Divider hidden section />
-  </MyPageSection>
+  </MySection>
 )
 
 export default CreateQuestionPage

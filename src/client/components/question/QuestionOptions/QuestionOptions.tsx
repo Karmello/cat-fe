@@ -19,27 +19,27 @@ import QuestionOptionsView from './QuestionOptionsView'
 
 type TProps = {
   currentAccountStatus: AccountStatus
+  currentPageKey: PageKey
   user: IUser
   inputData: IQuestion
-  showColumnChart: boolean
   makingRequest: boolean
   reanswerMode: boolean
   setMakingRequest: (isMaking: boolean) => void
   setReanswerMode: (modeOn: boolean) => void
-  onToggleStatsClick: () => void
+  onRefreshClick?: () => void
   onModalClose?: () => void
 }
 
 const QuestionOptions = ({
   currentAccountStatus,
+  currentPageKey,
   user,
   inputData,
-  showColumnChart,
   makingRequest,
   reanswerMode,
   setMakingRequest,
   setReanswerMode,
-  onToggleStatsClick,
+  onRefreshClick,
   onModalClose,
 }: TProps) => {
   //
@@ -52,7 +52,7 @@ const QuestionOptions = ({
 
   if (user) {
     if (currentAccountStatus === AccountStatus.PAID) {
-      deletable = user._id === inputData.creatorId
+      deletable = user._id === inputData.creatorId && currentPageKey !== PageKey.HomePage
       followable = user._id !== inputData.creatorId
       reportable = user._id !== inputData.creatorId
     }
@@ -94,9 +94,9 @@ const QuestionOptions = ({
     )
   }
 
-  const onReport = (inputData: IQuestion, reason: ReportReason) => {
+  const onReport = (question: IQuestion, reason: ReportReason) => {
     setMakingRequest(true)
-    createQuestionReportRequest(inputData, reason).then(
+    createQuestionReportRequest(question, reason).then(
       () => {
         setMakingRequest(false)
         dispatch(toggleModal(ModalName.ReportQuestionModal, false))
@@ -129,7 +129,6 @@ const QuestionOptions = ({
     <>
       <QuestionOptionsView
         makingRequest={makingRequest}
-        showColumnChart={showColumnChart}
         deletable={deletable}
         followable={followable}
         reportable={reportable}
@@ -141,26 +140,32 @@ const QuestionOptions = ({
         onDropdownFollowClick={onDropdownFollowClick}
         onDropdownReanswerClick={onDropdownReanswerClick}
         onDropdownCloseClick={onModalClose}
-        onToggleStatsClick={onToggleStatsClick}
+        onDropdownRefreshClick={onRefreshClick}
         inputData={inputData}
+        currentPageKey={currentPageKey}
       />
-      <DeleteQuestionModal
-        makingRequest={makingRequest}
-        onModalClose={onModalClose}
-        onModalCancelClick={onModalCancelClick}
-        onConfirmClick={() => onDelete(inputData._id)}
-      />
-      <ReportQuestionModal
-        makingRequest={makingRequest}
-        onModalClose={onModalClose}
-        onModalCancelClick={onModalCancelClick}
-        onConfirmClick={({ reason }) => onReport(inputData, reason)}
-      />
+      {deletable && (
+        <DeleteQuestionModal
+          makingRequest={makingRequest}
+          onModalClose={onModalClose}
+          onModalCancelClick={onModalCancelClick}
+          onConfirmClick={() => onDelete(inputData._id)}
+        />
+      )}
+      {reportable && (
+        <ReportQuestionModal
+          makingRequest={makingRequest}
+          onModalClose={onModalClose}
+          onModalCancelClick={onModalCancelClick}
+          onConfirmClick={({ reason }) => onReport(inputData, reason)}
+        />
+      )}
     </>
   )
 }
 
 export default connect((store: TStore) => ({
   currentAccountStatus: store.app.currentAccountStatus,
+  currentPageKey: store.app.currentPageKey,
   user: store.remoteData.user,
 }))(QuestionOptions)

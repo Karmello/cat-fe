@@ -1,14 +1,12 @@
-import { passedSince } from 'client/helpers/index'
-
 export default {
   header: 'Baza ankiet',
   fields: {
     filter: {
       all: 'Wszystkie',
-      created: 'Dodane',
-      answered: 'Z odpowiedzią',
+      created: 'Moje',
+      answered: 'Zagłosowałem',
       notAnswered: 'Oczekujące',
-      followed: 'Obserwowane',
+      followed: 'Obserwuję',
     },
     sort: {
       label: 'Sortuj według',
@@ -16,9 +14,12 @@ export default {
       dateAnswered: 'Data odpowiedzi',
       mostPopular: 'Popularność',
     },
-    keywords: 'Słowa w tytule (oddziel spacją)',
+    keywords: {
+      label: 'Filtrowanie',
+      placeholder: 'Słowa oddziel spacją',
+    },
     mustInclude: {
-      label: 'Powinny wystąpić',
+      label: 'Uwzględnij',
       options: {
         all: 'Wszystkie',
         any: 'Przynajmniej jedno',
@@ -30,10 +31,6 @@ export default {
     pagination: {
       placeholder: 'Wybierz ...',
       pageNo: (pageNo: number) => `Strona #${pageNo}`,
-    },
-    item: {
-      creationDateInfo: (timestamp: number): string => `Utworzono ${passedSince(timestamp)}`,
-      answeredTimesInfo: (votes: number) => `Odpowiedziano ${votes} raz${votes !== 1 ? 'y' : ''}`,
     },
   },
   buttons: {

@@ -7,7 +7,7 @@ import { toggleSnackBar } from 'client/store/actions'
 import { getHandleApiErrorMethod } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
-import View from './UpdatePasswordForm.view'
+import View from './UpdatePasswordFormView'
 
 const initialValues = {
   currentPassword: '',
@@ -23,7 +23,7 @@ const UpdatePasswordForm = () => {
     updatePasswordRequest(values)
       .then(() => {
         resetForm(initialValues)
-        dispatch(toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.messages.saved))
+        dispatch(toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.password.messages.saved))
       })
       .catch(getHandleApiErrorMethod(setApiErrors))
 

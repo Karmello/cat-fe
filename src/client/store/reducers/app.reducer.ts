@@ -3,10 +3,10 @@ import { TAction, ActionName } from 'utils/index'
 const {
   SwitchPage,
   ToggleLoading,
-  ToggleMakingRequest,
   ToggleSnackBar,
   SetError,
   SetCurrentAccountStatus,
+  ToggleMakingRequest,
 } = ActionName
 
 export default (state = {}, action: TAction) => {
@@ -14,6 +14,12 @@ export default (state = {}, action: TAction) => {
   const { type, payload } = action
 
   switch (type) {
+    //
+    case ToggleMakingRequest:
+      return {
+        ...state,
+        isMakingRequest: payload,
+      }
     //
     case SwitchPage:
       return {
@@ -25,12 +31,6 @@ export default (state = {}, action: TAction) => {
       return {
         ...state,
         isLoading: payload,
-      }
-    //
-    case ToggleMakingRequest:
-      return {
-        ...state,
-        isMakingRequest: payload,
       }
     //
     case ToggleSnackBar:

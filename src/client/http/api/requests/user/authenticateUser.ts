@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, X_AUTH_TOKEN, Filter, SortBy } from 'shared/utils/index'
+import { ApiUrlPath, X_AUTH_TOKEN, Filter } from 'shared/utils/index'
 import { TAuthenticationFormValues, FormName } from 'utils/index'
 import { getStore } from 'client/store'
 import { getAccountStatus } from 'client/helpers/index'
@@ -16,27 +16,21 @@ import {
 export default async (formValues?: TAuthenticationFormValues): Promise<any> => {
   //
   const { dispatch, getState } = getStore()
-  const { environment, form } = getState()
+  const { environment } = getState()
 
-  const res = await api.post(environment.API_PATH + ApiUrlPath.AuthenticateUser, formValues)
+  const res = await api.post(environment.API_PATH + ApiUrlPath.UserAuthenticate, formValues)
 
-  if (res.statusText === 'OK') {
-    //
-    dispatch(storeUser((res as AxiosResponse).data))
-    dispatch(storeAuthToken((res as AxiosResponse).headers[X_AUTH_TOKEN]))
+  dispatch(storeUser((res as AxiosResponse).data))
+  dispatch(storeAuthToken((res as AxiosResponse).headers[X_AUTH_TOKEN]))
 
-    const accountStatus = getAccountStatus(res.data)
-    dispatch(setCurrentAccountStatus(accountStatus))
+  const accountStatus = getAccountStatus(res.data)
+  dispatch(setCurrentAccountStatus(accountStatus))
 
-    const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
-
-    dispatch(
-      storeFormState(FormName.BrowseQuestionsForm, {
-        ...browseQuestionsForm,
-        filter: Filter.NotAnswered,
-      })
-    )
-  }
+  dispatch(
+    storeFormState(FormName.BrowseQuestionsForm, {
+      filter: Filter.NotAnswered,
+    })
+  )
 
   return res
 }

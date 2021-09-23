@@ -6,4 +6,5 @@ export default {
       sent: 'Activation link sent',
     },
   },
+  sessionExpired: 'Your session has expired. You have to log in again.',
 }

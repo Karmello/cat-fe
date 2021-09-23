@@ -1,5 +1,3 @@
-import { passedSince } from 'client/helpers/index'
-
 export default {
   header: 'Browse questions',
   fields: {
@@ -16,7 +14,10 @@ export default {
       dateAnswered: 'Date answered',
       mostPopular: 'Most popular',
     },
-    keywords: 'Filter by phrase(s)',
+    keywords: {
+      label: 'Filter',
+      placeholder: 'Separate words with space',
+    },
     mustInclude: {
       label: 'Must include',
       options: {
@@ -30,10 +31,6 @@ export default {
     pagination: {
       placeholder: 'Select ...',
       pageNo: (pageNo: number) => `Page #${pageNo}`,
-    },
-    item: {
-      creationDateInfo: (timestamp: number): string => `Created ${passedSince(timestamp)}`,
-      answeredTimesInfo: (votes: number) => `Answered ${votes} time${votes !== 1 ? 's' : ''}`,
     },
   },
   buttons: {

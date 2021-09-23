@@ -31,7 +31,6 @@ const BrowseQuestionsFormOptions = ({
         <>
           <Header
             as="label"
-            disabled={disabled}
             content={dict.browseQuestionsPage.fields.sort.label}
             style={{ fontSize: '13px', fontWeight: 'bold' }}
           />
@@ -44,8 +43,7 @@ const BrowseQuestionsFormOptions = ({
                 label={SORT_OPTIONS[value].label}
                 value={SORT_OPTIONS[value].value}
                 checked={values.sortBy === SORT_OPTIONS[value].value}
-                onChange={getOnSortByChangeHandler(setFieldValue, setActivePage)}
-                disabled={disabled}
+                onChange={getOnSortByChangeHandler(disabled, setFieldValue, setActivePage)}
               />
             ))}
           </Form.Group>
@@ -56,10 +54,10 @@ const BrowseQuestionsFormOptions = ({
         <div style={{ flex: 1 }}>
           <Form.Input
             name="keywords"
-            label={dict.browseQuestionsPage.fields.keywords}
+            label={dict.browseQuestionsPage.fields.keywords.label}
+            placeholder={dict.browseQuestionsPage.fields.keywords.placeholder}
             value={values.keywords}
             onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
-            disabled={isSubmitting}
             autoComplete="off"
           />
         </div>
@@ -67,8 +65,12 @@ const BrowseQuestionsFormOptions = ({
           <Button
             type="button"
             basic
-            disabled={isSubmitting || !values.keywords}
-            onClick={getOnKeywordsClearClickHandler(setFieldValue, setActivePage)}
+            onClick={getOnKeywordsClearClickHandler(
+              isSubmitting,
+              values.keywords,
+              setFieldValue,
+              setActivePage
+            )}
             style={{ height: '38px' }}
           >
             {dict.browseQuestionsPage.buttons.clear}
@@ -77,7 +79,6 @@ const BrowseQuestionsFormOptions = ({
       </div>
       <Header
         as="label"
-        disabled={!values.keywords || isSubmitting}
         content={dict.browseQuestionsPage.fields.mustInclude.label}
         style={{ fontSize: '13px', fontWeight: 'bold' }}
       />
@@ -95,8 +96,12 @@ const BrowseQuestionsFormOptions = ({
               label={label}
               value={radioValues[Number(i)]}
               checked={values.keywordsMode === radioValues[Number(i)]}
-              onChange={getOnKeywordsModeChangeHandler(setFieldValue, setActivePage)}
-              disabled={!values.keywords || isSubmitting}
+              onChange={getOnKeywordsModeChangeHandler(
+                isSubmitting,
+                values.keywords,
+                setFieldValue,
+                setActivePage
+              )}
             />
           )
         })}
@@ -107,7 +112,8 @@ const BrowseQuestionsFormOptions = ({
         type="submit"
         floated="right"
         color="blue"
-        disabled={isSubmitting}
+        // disabled={isSubmitting}
+        loading={isSubmitting}
         onClick={getOnSubmitClickHandler(setActivePage)}
       >
         {dict.browseQuestionsPage.buttons.search}

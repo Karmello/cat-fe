@@ -2,6 +2,10 @@ body {
   overflow-y: scroll;
 }
 
+button {
+  cursor: pointer !important;
+}
+
 .reactEasyCrop_CropArea {
   box-shadow: none !important;
 }

@@ -20,7 +20,7 @@ export default {
     messages: {
       success: 'Uploaded !',
       warning: 'Allowed formats: png, jpg, jpeg.',
-      error: 'Something went wrong :(',
+      error: 'Something went wrong. Please try again.',
     },
   },
   password: {

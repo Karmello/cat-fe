@@ -3,18 +3,10 @@ import { connect, useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import qs from 'qs'
 
-import { Filter, SortBy, COUNTRIES, IUser } from 'shared/utils/index'
+import { Filter, COUNTRIES, IUser, SortBy } from 'shared/utils/index'
+import { TStore, TProfileData, PageKey, FormName, AccountStatus } from 'utils/index'
 import { readUser } from 'client/http/index'
 import { storeFormState } from 'client/store/actions/index'
-
-import {
-  TStore,
-  TProfileData,
-  TBrowseQuestionsFormValues,
-  PageKey,
-  FormName,
-  AccountStatus,
-} from 'utils/index'
 
 import {
   getPageByKey,
@@ -29,7 +21,6 @@ import ProfilePageView from './ProfilePageView'
 type TProps = {
   currentAccountStatus: AccountStatus
   authUser: IUser
-  browseQuestionsForm: TBrowseQuestionsFormValues
 }
 
 const ProfilePage = (props: TProps) => {
@@ -39,7 +30,7 @@ const ProfilePage = (props: TProps) => {
 
   const [profileData, setProfileData] = useState<TProfileData>(null)
 
-  const { currentAccountStatus, authUser, browseQuestionsForm } = props
+  const { currentAccountStatus, authUser } = props
 
   useEffect(() => {
     //
@@ -58,8 +49,8 @@ const ProfilePage = (props: TProps) => {
 
   const onUserQuestionsClick = () => {
     const values = {
-      ...browseQuestionsForm,
       filter: Filter.Created,
+      sortBy: SortBy.DateCreated,
       userFilter: null,
     }
     if (profileData.user._id !== authUser._id) {
@@ -89,5 +80,4 @@ const ProfilePage = (props: TProps) => {
 export default connect((store: TStore) => ({
   currentAccountStatus: store.app.currentAccountStatus,
   authUser: store.remoteData.user,
-  browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
 }))(ProfilePage)

@@ -1,31 +1,42 @@
 import { AppError } from 'shared/utils/index'
 
-const { SessionExpired, NoSuchUserError, NoSuchQuestionError, SomethingWentWrong } = AppError
+const {
+  NoSuchUser,
+  NoSuchQuestion,
+  SomethingWentWrong,
+  AuthenticationFailed,
+  IllegalAction,
+} = AppError
 
 export default {
   errors: {
-    [SessionExpired]: {
+    [IllegalAction]: {
       icon: 'circle notched',
-      header: 'Error',
-      content:
-        'Looks like your session expired. You will have to log in again. The app will reload now ...',
+      header: 'Błąd',
+      content: 'Wygląda na to, że coś poszło nie tak. Aplikacja załaduje się teraz ponownie ...',
       reload: true,
     },
     [SomethingWentWrong]: {
+      icon: 'circle notched',
+      header: 'Błąd',
+      content: 'Wygląda na to, że coś poszło nie tak. Aplikacja załaduje się teraz ponownie ...',
+      reload: true,
+    },
+    [AuthenticationFailed]: {
       icon: 'circle notched',
       header: 'Error',
       content: 'Looks like something went wrong. The app will reload now ...',
       reload: true,
     },
-    [NoSuchUserError]: {
+    [NoSuchUser]: {
       icon: 'user',
-      header: 'Error',
-      content: 'No such user found.',
+      header: 'Błąd',
+      content: 'Użytkownik nie istnieje.',
     },
-    [NoSuchQuestionError]: {
+    [NoSuchQuestion]: {
       icon: 'question circle outline',
-      header: 'Error',
-      content: 'No such question found.',
+      header: 'Błąd',
+      content: 'Ankieta nie istnieje.',
     },
   },
 }

@@ -1,14 +1,14 @@
 import { IQuestion, ApiUrlPath } from 'shared/utils/index'
-import { TAnswerQuestionFormValues, PageKey } from 'utils/index'
+import { TAnswerQuestionFormValues } from 'utils/index'
 import { getStore } from 'client/store/index'
-import { storeUpdatedQuestion, storeNewQuestionData } from 'client/store/actions/index'
+import { storeQuestionData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
 export default (inputData: IQuestion, formValues: TAnswerQuestionFormValues): Promise<any> =>
   new Promise(async (resolve, reject) => {
     //
     const { dispatch, getState } = getStore()
-    const { environment, app } = getState()
+    const { environment } = getState()
     const selectedIndexes = []
 
     // updating data being sent
@@ -19,20 +19,14 @@ export default (inputData: IQuestion, formValues: TAnswerQuestionFormValues): Pr
     }
 
     await api
-      .put(environment.API_PATH + ApiUrlPath.UpdateAnswer, selectedIndexes, {
+      .put(environment.API_PATH + ApiUrlPath.Answer, selectedIndexes, {
         params: {
           questionId: inputData._id,
         },
       })
       .then(
         res => {
-          // storing updated data
-          if (app.currentPageKey === PageKey.CreateQuestionPage) {
-            dispatch(storeNewQuestionData(res.data))
-          } else {
-            dispatch(storeUpdatedQuestion(res.data.data[0]))
-          }
-
+          dispatch(storeQuestionData(res.data.data[0]))
           resolve(res)
         },
         err => reject(err)

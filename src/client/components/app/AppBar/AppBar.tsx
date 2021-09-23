@@ -19,7 +19,6 @@ const AppBar = ({ currentAccountStatus, currentPageKey, error, user }) => {
     <AppBarView
       navigateTo={_navigateTo}
       handleLogout={handleLogout}
-      user={user}
       currentAccountStatus={currentAccountStatus}
       disabled={currentPageKey === PageKey.ErrorPage && dict.errorPage.errors[error].reload}
     />

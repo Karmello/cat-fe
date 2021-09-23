@@ -28,7 +28,6 @@ export { default as getPageByPath } from './page/getPageByPath'
 export { default as navigateTo } from './page/navigateTo'
 
 export { default as getCountryFlagUrl } from './remoteData/getCountryFlagUrl'
-export { default as getQuestionsReqParams } from './remoteData/getQuestionsReqParams'
 export { default as getVotesData } from './remoteData/getVotesData'
 
 export { default as getEnv } from './store/getEnv'
