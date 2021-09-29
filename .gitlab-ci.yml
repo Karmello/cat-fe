@@ -9,6 +9,7 @@ Bundle:
   only:
     - master
     - /^milestone#.*$/
+    - /^feature.*$/
   stage: Node.js image
   artifacts:
     paths:
@@ -43,6 +44,7 @@ Deploy (master):
 Deploy (feature):
   only:
     - /^milestone#.*$/
+    - /^feature.*$/
   stage: AWS image
   environment:
     name: Feature
