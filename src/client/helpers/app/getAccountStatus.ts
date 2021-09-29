@@ -1,3 +1,5 @@
+import isEmpty from 'lodash/isEmpty'
+
 import { IUser } from 'shared/utils/index'
 import { AccountStatus } from 'utils/index'
 
@@ -6,7 +8,7 @@ export default (user: IUser) => {
 
   if (user) {
     if (user.config.payment) {
-      if (user.config.payment === true) {
+      if (isEmpty(user.config.payment)) {
         accountStatus = AccountStatus.FREE
       } else {
         accountStatus = AccountStatus.PAID

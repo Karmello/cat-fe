@@ -60,7 +60,9 @@ const SettingsPage = ({ currentAccountStatus, user, activeTabNo }: TProps) => {
                     onClick={onTabSwitch(2)}
                   />
                 </div>
-                {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(currentAccountStatus) && (
+                {[AccountStatus.CONFIRMED, AccountStatus.PAID, AccountStatus.FREE].includes(
+                  currentAccountStatus
+                ) && (
                   <div className={styles.fluidMenuItem}>
                     <Button
                       basic
