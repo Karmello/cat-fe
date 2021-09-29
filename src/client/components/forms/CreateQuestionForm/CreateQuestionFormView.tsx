@@ -97,7 +97,15 @@ const CreateQuestionForm = ({
 
       const onClearBtnClick = () => {
         window.scrollTo(0, 0)
-        resetForm()
+        resetForm({
+          values: {
+            ...initialValues,
+            options: {
+              maxSelectable: values.options.maxSelectable,
+              multipleChoice: values.options.multipleChoice,
+            },
+          },
+        })
       }
 
       const onPreviewBtnClick = () => {
@@ -113,7 +121,7 @@ const CreateQuestionForm = ({
 
         Array.from({ length: currentNumOfAnswers }, (v, i) => i).map(i => {
           errs[`answer${i + 1}`] =
-            checkPresence(values.answers[i].text) ||
+            checkPresence(values.answers[i] && values.answers[i].text) ||
             checkMaxLength(ANSWER_INPUT_MAX_LENGTH)(values.answers[i].text)
         })
 
