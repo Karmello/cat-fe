@@ -1,7 +1,7 @@
 import React from 'react'
 import { Button, Form, Divider, Header } from 'semantic-ui-react'
 
-import { Filter } from 'shared/utils/index'
+import { Filter, QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
 import { BROWSE_QUESTIONS_FORM_CONFIG, SORT_OPTIONS } from 'utils/index'
 import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
@@ -59,6 +59,7 @@ const BrowseQuestionsFormOptions = ({
             value={values.keywords}
             onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
             autoComplete="off"
+            maxLength={QUESTION_KEYWORDS_MAX_LENGTH}
           />
         </div>
         <div style={{ marginLeft: '10px' }}>

@@ -14,9 +14,10 @@ export default (state: TStore) => {
   const initialState = getInitialState(state)
   const { NODE_ENV, APP_ENV } = initialState.environment
 
-  if (NODE_ENV === Env.Test || APP_ENV === Env.RemoteProd) {
+  if (NODE_ENV === Env.Test || APP_ENV !== Env.Local) {
     store = createStore(reducer, initialState, applyMiddleware(thunk))
   } else {
+    //
     const composeEnhancers = composeWithDevTools({ name: APP_NAME })
 
     if (!initialState.configuration.serverSideRendered) {
