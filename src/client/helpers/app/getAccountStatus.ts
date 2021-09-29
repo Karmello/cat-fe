@@ -6,7 +6,11 @@ export default (user: IUser) => {
 
   if (user) {
     if (user.config.payment) {
-      accountStatus = AccountStatus.PAID
+      if (user.config.payment === true) {
+        accountStatus = AccountStatus.FREE
+      } else {
+        accountStatus = AccountStatus.PAID
+      }
     } else if (user.config.confirmed) {
       accountStatus = AccountStatus.CONFIRMED
     } else {
