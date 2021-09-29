@@ -32,6 +32,9 @@ export default {
       saved: 'Saved !',
     },
   },
+  payment: {
+    freeAccountInfo: 'This account is free of charge.',
+  },
   deactivation: {
     info:
       "You can use this form to completely deactivate your account. Deactivation means your profile, all questions you ever created and all your answers to questions created by others will be removed. After submitting this form, you'll receive an email with deactivation link which you have to click to confirm your decision and finalize deactivation. You'll be able to use the same email to register with us again, but your content will never be restored.",

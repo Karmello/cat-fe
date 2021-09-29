@@ -60,9 +60,7 @@ const SettingsPage = ({ currentAccountStatus, user, activeTabNo }: TProps) => {
                     onClick={onTabSwitch(2)}
                   />
                 </div>
-                {[AccountStatus.CONFIRMED, AccountStatus.PAID, AccountStatus.FREE].includes(
-                  currentAccountStatus
-                ) && (
+                {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(currentAccountStatus) && (
                   <div className={styles.fluidMenuItem}>
                     <Button
                       basic
@@ -132,18 +130,24 @@ const SettingsPage = ({ currentAccountStatus, user, activeTabNo }: TProps) => {
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={13}>
-                  <div style={{ marginBottom: '25px', minHeight: '85px' }}>
-                    <Image
-                      src={paypalImage}
-                      size="medium"
-                      style={{ margin: '0 auto', maxWidth: '175px' }}
-                    />
-                  </div>
-                  <PaymentForm
-                    defaultAmount={PAYMENT_AMOUNT}
-                    defaultPaymentData={user.config.payment}
-                    showCloseButton={false}
-                  />
+                  {user.config.payment.status !== AccountStatus.FREE ? (
+                    <>
+                      <div style={{ marginBottom: '25px', minHeight: '85px' }}>
+                        <Image
+                          src={paypalImage}
+                          size="medium"
+                          style={{ margin: '0 auto', maxWidth: '175px' }}
+                        />
+                      </div>
+                      <PaymentForm
+                        defaultAmount={PAYMENT_AMOUNT}
+                        defaultPaymentData={user.config.payment}
+                        showCloseButton={false}
+                      />
+                    </>
+                  ) : (
+                    dict.settingsPage.payment.freeAccountInfo
+                  )}
                 </Grid.Column>
               </Grid.Row>
             </Grid>
