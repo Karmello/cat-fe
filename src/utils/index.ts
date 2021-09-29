@@ -1,4 +1,3 @@
-export { default as AccountStatus } from './enums/AccountStatus'
 export { default as ActionName } from './enums/ActionName'
 export { default as AppSnackBarType } from './enums/AppSnackBarType'
 export { default as Currency } from './enums/Currency'

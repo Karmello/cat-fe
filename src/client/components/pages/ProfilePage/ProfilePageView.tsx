@@ -11,8 +11,8 @@ import {
   Statistic,
 } from 'semantic-ui-react'
 
-import { IUser } from 'shared/utils/index'
-import { COUNTRY_FLAG_SIZE, TProfileData, PageKey, AccountStatus } from 'utils/index'
+import { IUser, AccountStatus } from 'shared/utils/index'
+import { COUNTRY_FLAG_SIZE, TProfileData, PageKey } from 'utils/index'
 import { UserAvatar, MySection, MyDivider } from 'client/components/index'
 import { formatNumber } from 'client/helpers/index'
 import dict from 'dictionary/index'

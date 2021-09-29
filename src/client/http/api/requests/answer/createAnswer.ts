@@ -1,5 +1,5 @@
-import { IQuestion, ApiUrlPath } from 'shared/utils/index'
-import { ModalName, TAnswerQuestionFormValues, AccountStatus } from 'utils/index'
+import { IQuestion, ApiUrlPath, AccountStatus } from 'shared/utils/index'
+import { ModalName, TAnswerQuestionFormValues } from 'utils/index'
 import { getStore } from 'client/store/index'
 import { toggleModal, storeQuestionData } from 'client/store/actions/index'
 import { api } from 'client/http/index'

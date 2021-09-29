@@ -1,5 +1,5 @@
-import { AppError } from 'shared/utils/index'
-import { AppSnackBarType, PageKey, AccountStatus } from 'utils/index'
+import { AppError, AccountStatus } from 'shared/utils/index'
+import { AppSnackBarType, PageKey } from 'utils/index'
 
 type TApp = {
   isLoading: boolean

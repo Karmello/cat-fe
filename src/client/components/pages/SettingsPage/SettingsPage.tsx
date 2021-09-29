@@ -2,8 +2,8 @@ import React from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { Grid, Button, Image } from 'semantic-ui-react'
 
-import { IUser } from 'shared/utils/index'
-import { TStore, APP_ICONS, PageKey, PAYMENT_AMOUNT, AccountStatus } from 'utils/index'
+import { IUser, AccountStatus } from 'shared/utils/index'
+import { TStore, APP_ICONS, PageKey, PAYMENT_AMOUNT } from 'utils/index'
 import { switchSettingsPageTab } from 'client/store/actions/index'
 import dict from 'dictionary/index'
 

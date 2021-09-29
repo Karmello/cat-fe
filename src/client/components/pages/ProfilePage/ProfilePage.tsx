@@ -3,8 +3,8 @@ import { connect, useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import qs from 'qs'
 
-import { Filter, COUNTRIES, IUser, SortBy } from 'shared/utils/index'
-import { TStore, TProfileData, PageKey, FormName, AccountStatus } from 'utils/index'
+import { Filter, COUNTRIES, IUser, SortBy, AccountStatus } from 'shared/utils/index'
+import { TStore, TProfileData, PageKey, FormName } from 'utils/index'
 import { readUser } from 'client/http/index'
 import { storeFormState } from 'client/store/actions/index'
 
