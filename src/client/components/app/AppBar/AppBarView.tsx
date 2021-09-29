@@ -1,8 +1,9 @@
 import React from 'react'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
+import { AccountStatus } from 'shared/utils/index'
+import { PageKey } from 'utils/index'
 import dict from 'dictionary/index'
-import { PageKey, AccountStatus } from 'utils/index'
 
 import styles from './AppBar.module.css'
 

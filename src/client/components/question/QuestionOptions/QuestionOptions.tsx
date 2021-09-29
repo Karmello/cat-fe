@@ -1,8 +1,8 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
 
-import { IUser, IQuestion, ReportReason } from 'shared/utils/index'
-import { PageKey, ModalName, AppSnackBarType, TStore, AccountStatus } from 'utils/index'
+import { IUser, IQuestion, ReportReason, AccountStatus } from 'shared/utils/index'
+import { PageKey, ModalName, AppSnackBarType, TStore } from 'utils/index'
 import { DeleteQuestionModal, ReportQuestionModal } from 'client/components/index'
 import { copyToClipboard, getPageByKey } from 'client/helpers/index'
 import { toggleSnackBar, toggleModal } from 'client/store/actions/index'

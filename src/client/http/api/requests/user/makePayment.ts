@@ -1,7 +1,6 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath } from 'shared/utils/index'
-import { AccountStatus } from 'utils/index'
+import { ApiUrlPath, AccountStatus } from 'shared/utils/index'
 import { getStore } from 'client/store/index'
 import { storeUser, setCurrentAccountStatus } from 'client/store/actions'
 import { api } from 'client/http/index'

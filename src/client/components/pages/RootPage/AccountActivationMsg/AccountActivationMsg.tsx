@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Message, Button, Icon, Divider } from 'semantic-ui-react'
 
-import { IUser } from 'shared/utils/index'
-import { AccountStatus } from 'utils/index'
+import { IUser, AccountStatus } from 'shared/utils/index'
 import { getActivationLink } from 'client/http/index'
 import dict from 'dictionary/index'
 

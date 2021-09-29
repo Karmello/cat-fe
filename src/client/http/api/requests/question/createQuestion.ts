@@ -1,7 +1,7 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, AppError } from 'shared/utils/index'
-import { TCreateQuestionFormValues, ModalName, AccountStatus } from 'utils/index'
+import { ApiUrlPath, AppError, AccountStatus } from 'shared/utils/index'
+import { TCreateQuestionFormValues, ModalName } from 'utils/index'
 import { getStore } from 'client/store/index'
 import { storeQuestionData, toggleModal } from 'client/store/actions/index'
 import { api } from 'client/http/index'

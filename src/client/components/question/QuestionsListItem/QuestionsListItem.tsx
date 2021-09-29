@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { connect } from 'react-redux'
 import { Header, Segment, Transition } from 'semantic-ui-react'
 
-import { IQuestion, READ_QUESTIONS_MAX } from 'shared/utils/index'
-import { TRemoteData, TStore, AccountStatus } from 'utils/index'
+import { IQuestion, READ_QUESTIONS_MAX, AccountStatus } from 'shared/utils/index'
+import { TRemoteData, TStore } from 'utils/index'
 import { UserAvatar } from 'client/components/index'
 
 type TProps = {
