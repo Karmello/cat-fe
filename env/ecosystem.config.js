@@ -6,7 +6,7 @@ module.exports = {
       env: {
         NODE_ENV: 'production',
         APP_ENV: 'remote-dev',
-        SERVER_PORT: 8000,
+        SERVER_PORT: 80,
         API_PATH: '/api',
         API_URL: 'https://localhost:9000',
         AWS_REGION: 'eu-central-1',
