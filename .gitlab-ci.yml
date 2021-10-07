@@ -7,6 +7,7 @@ stages:
   - AWS image
 Bundle:
   only:
+    - /^release.*$/
     - master
     - /^milestone#.*$/
     - /^feature.*$/
