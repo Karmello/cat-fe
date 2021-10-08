@@ -42,7 +42,7 @@ if (NODE_ENV !== Env.Test) {
       '\n'
     )
   }
-  if (APP_ENV !== Env.Local) {
+  if ([Env.RemotePreProd, Env.RemoteProd].includes(APP_ENV as Env)) {
     createServer(
       {
         key: readFileSync(path.resolve('./../ssl/key.pem'), { encoding: 'utf-8' }),
