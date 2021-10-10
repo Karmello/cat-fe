@@ -7,6 +7,7 @@ module.exports = {
         NODE_ENV: 'production',
         API_PATH: '/api',
         AWS_REGION: 'eu-central-1',
+        DISABLE_PAYMENT: 'no',
       },
       env_feature: {
         APP_ENV: 'remote-dev',
