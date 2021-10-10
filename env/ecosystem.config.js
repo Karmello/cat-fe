@@ -4,6 +4,7 @@ module.exports = {
       name: 'ask-the-world-fe',
       script: 'server.js',
       env: {
+        SERVER_PORT: 443,
         NODE_ENV: 'production',
         API_URL: 'https://localhost:9000',
         API_PATH: '/api',
@@ -11,19 +12,16 @@ module.exports = {
       },
       env_feature: {
         APP_ENV: 'remote-dev',
-        SERVER_PORT: 80,
         AWS_BUCKET_NAME: 'ask-the-world-feature',
         AWS_BUCKET_URL: 'https://ask-the-world-feature.s3.eu-central-1.amazonaws.com',
       },
       env_master: {
         APP_ENV: 'remote-dev',
-        SERVER_PORT: 80,
         AWS_BUCKET_NAME: 'ask-the-world-master',
         AWS_BUCKET_URL: 'https://ask-the-world-master.s3.eu-central-1.amazonaws.com',
       },
       env_uat: {
         APP_ENV: 'remote-pre-prod',
-        SERVER_PORT: 443,
         AWS_BUCKET_NAME: 'ask-the-world-uat',
         AWS_BUCKET_URL: 'https://ask-the-world-uat.s3.eu-central-1.amazonaws.com',
       },
