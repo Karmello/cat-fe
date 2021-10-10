@@ -1,4 +1,6 @@
-export default () => ({
+import { TEnv, TYesOrNo } from 'utils/index'
+
+export default (): TEnv => ({
   NODE_ENV: process.env.NODE_ENV,
   APP_ENV: process.env.APP_ENV,
   APP_LANG: process.env.APP_LANG,
@@ -10,4 +12,5 @@ export default () => ({
   AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
   AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
   PAYPAL_CLIENT_ID: process.env.PAYPAL_CLIENT_ID,
+  DISABLE_PAYMENT: process.env.DISABLE_PAYMENT as TYesOrNo,
 })

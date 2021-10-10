@@ -3,7 +3,7 @@ import { connect, useDispatch } from 'react-redux'
 import { Grid, Button, Image } from 'semantic-ui-react'
 
 import { IUser, AccountStatus } from 'shared/utils/index'
-import { TStore, APP_ICONS, PageKey, PAYMENT_AMOUNT } from 'utils/index'
+import { TStore, TYesOrNo, APP_ICONS, PageKey, PAYMENT_AMOUNT, YES } from 'utils/index'
 import { switchSettingsPageTab } from 'client/store/actions/index'
 import dict from 'dictionary/index'
 
@@ -23,9 +23,10 @@ type TProps = {
   currentAccountStatus: AccountStatus
   user: IUser
   activeTabNo: number
+  disablePayment: TYesOrNo
 }
 
-const SettingsPage = ({ currentAccountStatus, user, activeTabNo }: TProps) => {
+const SettingsPage = ({ currentAccountStatus, user, activeTabNo, disablePayment }: TProps) => {
   //
   if (!user) return null
 
@@ -130,7 +131,9 @@ const SettingsPage = ({ currentAccountStatus, user, activeTabNo }: TProps) => {
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={13}>
-                  {user.config.payment.status !== AccountStatus.FREE ? (
+                  {disablePayment === YES ? (
+                    dict.settingsPage.payment.freeAccountInfo
+                  ) : (
                     <>
                       <div style={{ marginBottom: '25px', minHeight: '85px' }}>
                         <Image
@@ -145,8 +148,6 @@ const SettingsPage = ({ currentAccountStatus, user, activeTabNo }: TProps) => {
                         showCloseButton={false}
                       />
                     </>
-                  ) : (
-                    dict.settingsPage.payment.freeAccountInfo
                   )}
                 </Grid.Column>
               </Grid.Row>
@@ -171,4 +172,5 @@ export default connect((store: TStore) => ({
   currentAccountStatus: store.app.currentAccountStatus,
   user: store.remoteData.user,
   activeTabNo: store.page[PageKey.SettingsPage].activeTabNo,
+  disablePayment: store.environment.DISABLE_PAYMENT,
 }))(SettingsPage)
