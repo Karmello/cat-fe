@@ -48,7 +48,7 @@ Deploy (master):
   stage: AWS image
   environment:
     name: Master
-    url: https://master.ask-the-world.com
+    url: http://master.ask-the-world.com
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
   dependencies:
     - Bundle
@@ -67,7 +67,7 @@ Deploy (feature):
   stage: AWS image
   environment:
     name: Feature
-    url: https://feature.ask-the-world.com
+    url: http://feature.ask-the-world.com
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
   dependencies:
     - Bundle
