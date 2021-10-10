@@ -9,6 +9,7 @@ export { default as Status } from './enums/Status'
 
 export { default as TPageConfig } from './types/app/TPageConfig'
 export { default as TQuestionStatsData } from './types/app/TQuestionStatsData'
+export { default as TYesOrNo } from './types/app/TYesOrNo'
 
 export { default as TAnswerQuestionFormValues } from './types/form/TAnswerQuestionFormValues'
 export { default as TAuthenticationFormValues } from './types/form/TAuthenticationFormValues'
@@ -32,4 +33,5 @@ export * from './constants/colors'
 export * from './constants/currencies'
 export * from './constants/ui'
 export * from './constants/forms'
+export * from './constants/other'
 export * from './constants/page'

@@ -1,3 +1,5 @@
+import { TYesOrNo } from 'utils/index'
+
 type TEnv = {
   NODE_ENV: string
   APP_ENV: string
@@ -10,6 +12,7 @@ type TEnv = {
   AWS_ACCESS_KEY_ID: string
   AWS_SECRET_ACCESS_KEY: string
   PAYPAL_CLIENT_ID: string
+  DISABLE_PAYMENT: TYesOrNo
 }
 
 export default TEnv

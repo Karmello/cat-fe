@@ -1,3 +1,4 @@
+import { Request, Response } from 'express'
 import fs from 'fs'
 import React from 'react'
 import ReactDOMServer from '@hot-loader/react-dom/server'
@@ -12,7 +13,7 @@ import { getEnv } from 'client/helpers/index'
 
 const { APP_ENV } = process.env
 
-export default (req, res) => {
+export default (req: Request, res: Response) => {
   const store = createStore({
     environment: getEnv(),
     configuration: {
