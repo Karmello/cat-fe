@@ -35,7 +35,12 @@ export default ({
   >
     {({ values, isSubmitting, handleSubmit, setFieldError, setFieldValue, isValid, resetForm }) => {
       //
-      const onClearBtnClick = () => !isSubmitting && !isMakingRequest && resetForm()
+      const onClearBtnClick = () => {
+        if (!isSubmitting && !isMakingRequest) {
+          resetForm()
+          setAuthFormAsyncErrMsg('')
+        }
+      }
 
       const onUsernameChange = (e, { value }) => {
         if (authFormAsyncErrMsg) setAuthFormAsyncErrMsg('')

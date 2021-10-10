@@ -3,7 +3,7 @@ import { AxiosResponse } from 'axios'
 
 import { authenticateUserRequest } from 'client/http/index'
 import { TAuthenticationFormValues } from 'utils/index'
-import View from './AuthenticationForm.view'
+import View from './AuthenticationFormView'
 
 const initialValues = {
   username: '',
@@ -12,7 +12,7 @@ const initialValues = {
 
 const AuthenticationForm = ({ onAuthSuccess, isMakingRequest }) => {
   //
-  const [authFormAsyncErrMsg, setAuthFormAsyncErrMsg] = useState('')
+  const [authFormAsyncErrMsg, setAuthFormAsyncErrMsg] = useState<string>('')
 
   const onSubmit = (values: TAuthenticationFormValues) =>
     authenticateUserRequest(values)

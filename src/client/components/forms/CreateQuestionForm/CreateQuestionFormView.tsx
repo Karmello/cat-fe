@@ -71,12 +71,8 @@ const CreateQuestionForm = ({
 
       const onChangeNumOfAnswersBtnClick = (e, { value }) => {
         if (value !== currentNumOfAnswers) {
-          if (multipleChoice) {
-            if (maxSelectable === 1) {
-              setFieldValue('options.maxSelectable', MIN_NUM_OF_ANSWERS)
-            } else if (maxSelectable > MIN_NUM_OF_ANSWERS) {
-              setFieldValue('options.maxSelectable', maxSelectable - 1)
-            }
+          if (multipleChoice && value < values.options.maxSelectable) {
+            setFieldValue('options.maxSelectable', value)
           }
           onChangeNumOfAnswers(value)
         }
