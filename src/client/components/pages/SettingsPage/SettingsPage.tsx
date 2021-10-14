@@ -3,7 +3,7 @@ import { connect, useDispatch } from 'react-redux'
 import { Grid, Button, Image } from 'semantic-ui-react'
 
 import { IUser, AccountStatus } from 'shared/utils/index'
-import { TStore, TYesOrNo, APP_ICONS, PageKey, PAYMENT_AMOUNT, YES } from 'utils/index'
+import { TStore, TYesOrNo, APP_ICONS, PageKey, YES, STRIPE_HOME_PAGE } from 'utils/index'
 import { switchSettingsPageTab } from 'client/store/actions/index'
 import dict from 'dictionary/index'
 
@@ -13,10 +13,9 @@ import {
   UploadAvatarForm,
   DeactivationForm,
   MySection,
-  PaymentForm,
 } from 'client/components/index'
 
-import paypalImage from 'src/assets/paypal.png'
+import stripeLogo from 'src/assets/stripe-logo.png'
 import styles from 'client/styles.module.css'
 
 type TProps = {
@@ -24,15 +23,25 @@ type TProps = {
   user: IUser
   activeTabNo: number
   disablePayment: TYesOrNo
+  fullAccountPaymentLink: string
 }
 
-const SettingsPage = ({ currentAccountStatus, user, activeTabNo, disablePayment }: TProps) => {
+const SettingsPage = ({
+  currentAccountStatus,
+  user,
+  activeTabNo,
+  disablePayment,
+  fullAccountPaymentLink,
+}: TProps) => {
   //
   if (!user) return null
 
   const dispatch = useDispatch()
 
   const onTabSwitch = (tabNo: number) => () => dispatch(switchSettingsPageTab(tabNo))
+  const onMakePaymentBtnClick = () => window.open(fullAccountPaymentLink, '_blank')
+  const onTransactionDetailsBtnClick = () =>
+    window.open(user.config.payment.data.object.receipt_url, '_blank')
 
   return (
     <MySection name={PageKey.SettingsPage}>
@@ -134,20 +143,31 @@ const SettingsPage = ({ currentAccountStatus, user, activeTabNo, disablePayment 
                   {disablePayment === YES ? (
                     dict.settingsPage.payment.freeAccountInfo
                   ) : (
-                    <>
-                      <div style={{ marginBottom: '25px', minHeight: '85px' }}>
-                        <Image
-                          src={paypalImage}
-                          size="medium"
-                          style={{ margin: '0 auto', maxWidth: '175px' }}
-                        />
+                    <div style={{ textAlign: 'center' }}>
+                      <div style={{ minHeight: '150px' }}>
+                        <a href={STRIPE_HOME_PAGE} target="_blank">
+                          <Image
+                            src={stripeLogo}
+                            style={{
+                              margin: '0 auto',
+                              border: '1px solid grey',
+                              maxWidth: '400px',
+                            }}
+                          />
+                        </a>
                       </div>
-                      <PaymentForm
-                        defaultAmount={PAYMENT_AMOUNT}
-                        defaultPaymentData={user.config.payment}
-                        showCloseButton={false}
+                      <Button
+                        color="blue"
+                        content={
+                          dict.settingsPage.payment.buttons[
+                            user.config.payment ? 'seeTransactionDetails' : 'makePayment'
+                          ]
+                        }
+                        onClick={
+                          user.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
+                        }
                       />
-                    </>
+                    </div>
                   )}
                 </Grid.Column>
               </Grid.Row>
@@ -173,4 +193,5 @@ export default connect((store: TStore) => ({
   user: store.remoteData.user,
   activeTabNo: store.page[PageKey.SettingsPage].activeTabNo,
   disablePayment: store.environment.DISABLE_PAYMENT,
+  fullAccountPaymentLink: store.environment.FULL_ACCOUNT_PAYMENT_LINK,
 }))(SettingsPage)

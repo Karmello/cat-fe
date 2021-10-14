@@ -18,7 +18,7 @@ export default ({ paymentData, setPaymentData, showCloseButton }: TProps) => {
   return (
     <div style={{ textAlign: 'center', maxWidth: '400px', margin: '0 auto' }}>
       <Icon name="check circle outline" color="green" size="huge" />
-      <Header as="h3" content={dict.donationPage.paragraphs.thankYou} />
+      {/* <Header as="h3" content={dict.donationPage.paragraphs.thankYou} />
       <Divider hidden />
       <Table basic="very" celled>
         <Table.Body>
@@ -62,7 +62,7 @@ export default ({ paymentData, setPaymentData, showCloseButton }: TProps) => {
           <Divider hidden />
           <Button content={dict.donationPage.buttons.close} onClick={onCloseBtnClick} />
         </>
-      )}
+      )} */}
     </div>
   )
 }

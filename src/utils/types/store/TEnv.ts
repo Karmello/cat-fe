@@ -13,6 +13,8 @@ type TEnv = {
   AWS_SECRET_ACCESS_KEY: string
   STRIPE_PUBLISHABLE_KEY: string
   DISABLE_PAYMENT: TYesOrNo
+  DONATION_PAYMENT_LINK: string
+  FULL_ACCOUNT_PAYMENT_LINK: string
 }
 
 export default TEnv

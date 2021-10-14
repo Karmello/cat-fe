@@ -34,6 +34,10 @@ export default {
   },
   payment: {
     freeAccountInfo: 'To konto jest bezpłatne.',
+    buttons: {
+      makePayment: 'Wykonaj płatność',
+      seeTransactionDetails: 'Szczegóły płatności',
+    },
   },
   deactivation: {
     info:

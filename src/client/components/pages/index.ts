@@ -4,7 +4,6 @@ import HomePage from './HomePage/HomePage'
 import ProfilePage from './ProfilePage/ProfilePage'
 import SettingsPage from './SettingsPage/SettingsPage'
 import AboutPage from './AboutPage/AboutPage'
-import DonationPage from './DonationPage/DonationPage'
 import CreateQuestionPage from './CreateQuestionPage/CreateQuestionPage'
 import BrowseQuestionsPage from './BrowseQuestionsPage/BrowseQuestionsPage'
 import QuestionPage from './QuestionPage/QuestionPage'
@@ -45,11 +44,6 @@ const config = {
     key: PageKey.AboutPage,
     path: '/about',
     component: AboutPage,
-  },
-  [PageKey.DonationPage]: {
-    key: PageKey.DonationPage,
-    path: '/donation',
-    component: DonationPage,
   },
   [PageKey.CreateQuestionPage]: {
     key: PageKey.CreateQuestionPage,

@@ -7,8 +7,16 @@ import dict from 'dictionary/index'
 
 import styles from './AppBar.module.css'
 
-export default ({ navigateTo, handleLogout, currentAccountStatus, disabled }) => {
+export default ({
+  navigateTo,
+  handleLogout,
+  currentAccountStatus,
+  disabled,
+  donationPaymentLink,
+}) => {
   //
+  const onDonationClick = () => window.open(donationPaymentLink, '_blank')
+
   const getOnClickHandler = (pageKey?: PageKey) =>
     pageKey ? () => navigateTo(pageKey) : () => handleLogout()
 
@@ -44,7 +52,7 @@ export default ({ navigateTo, handleLogout, currentAccountStatus, disabled }) =>
               </>
             )}
             {currentAccountStatus === AccountStatus.PAID && (
-              <Dropdown.Item onClick={getOnClickHandler(PageKey.DonationPage)}>
+              <Dropdown.Item onClick={onDonationClick}>
                 {dict.app.appBar.menu.items.donation}
               </Dropdown.Item>
             )}

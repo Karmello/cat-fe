@@ -23,10 +23,6 @@ export const MY_PAGE_SECTION_CONFIG = {
     iconName: 'settings',
     header: dict.settingsPage.header,
   },
-  [PageKey.DonationPage]: {
-    iconName: 'money bill alternate outline',
-    header: dict.donationPage.header,
-  },
   [FormName.SaveUserForm]: {
     iconName: 'user plus',
     header: dict.authPage.register.header,
