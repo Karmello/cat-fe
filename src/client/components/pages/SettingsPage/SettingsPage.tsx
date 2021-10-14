@@ -157,8 +157,9 @@ const SettingsPage = ({
                       </a>
                       <Divider hidden />
                       <Button
+                        icon={user.config.payment ? 'check' : 'payment'}
                         floated="right"
-                        color="blue"
+                        color={user.config.payment ? 'green' : 'blue'}
                         content={
                           dict.settingsPage.payment.buttons[
                             user.config.payment ? 'seeTransactionDetails' : 'makePayment'
