@@ -1,6 +1,6 @@
 import React from 'react'
 import { connect, useDispatch } from 'react-redux'
-import { Grid, Button, Image } from 'semantic-ui-react'
+import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus } from 'shared/utils/index'
 import { TStore, TYesOrNo, APP_ICONS, PageKey, YES, STRIPE_HOME_PAGE } from 'utils/index'
@@ -139,24 +139,25 @@ const SettingsPage = ({
           {activeTabNo === 4 && (
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
-                <Grid.Column width={13}>
+                <Grid.Column width={10}>
                   {disablePayment === YES ? (
                     dict.settingsPage.payment.freeAccountInfo
                   ) : (
-                    <div style={{ textAlign: 'center' }}>
-                      <div style={{ minHeight: '150px' }}>
-                        <a href={STRIPE_HOME_PAGE} target="_blank">
-                          <Image
-                            src={stripeLogo}
-                            style={{
-                              margin: '0 auto',
-                              border: '1px solid grey',
-                              maxWidth: '400px',
-                            }}
-                          />
-                        </a>
-                      </div>
+                    <div style={{ margin: '0 auto', width: '350px' }}>
+                      <a href={STRIPE_HOME_PAGE} target="_blank">
+                        <Image
+                          src={stripeLogo}
+                          style={{
+                            border: '1px solid grey',
+                            width: '350px',
+                            height: '85px',
+                            margin: '0 auto',
+                          }}
+                        />
+                      </a>
+                      <Divider hidden />
                       <Button
+                        floated="right"
                         color="blue"
                         content={
                           dict.settingsPage.payment.buttons[

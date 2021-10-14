@@ -44,24 +44,28 @@ module.exports = {
       },
     },
   },
-  devServer: {
-    contentBase: path.resolve(__dirname, '../public'),
-    port: 3000,
-    hot: true,
-    historyApiFallback: true,
-    proxy: {
-      '/api': {
-        target: 'https://localhost:8000',
-        secure: false,
-      },
-    },
-    https: {
-      key: fs.readFileSync(path.resolve('./../ssl/local/localhost.decrypted.key'), {
-        encoding: 'utf-8',
-      }),
-      cert: fs.readFileSync(path.resolve('./../ssl/local/localhost.crt'), { encoding: 'utf-8' }),
-    },
-  },
+  devServer: isDevMode
+    ? {
+        contentBase: path.resolve(__dirname, '../public'),
+        port: 3000,
+        hot: true,
+        historyApiFallback: true,
+        proxy: {
+          '/api': {
+            target: 'https://localhost:8000',
+            secure: false,
+          },
+        },
+        https: {
+          key: fs.readFileSync(path.resolve('./../ssl/local/localhost.decrypted.key'), {
+            encoding: 'utf-8',
+          }),
+          cert: fs.readFileSync(path.resolve('./../ssl/local/localhost.crt'), {
+            encoding: 'utf-8',
+          }),
+        },
+      }
+    : undefined,
   resolve: {
     plugins: [new TsconfigPathsPlugin()],
     extensions: ['.ts', '.tsx', '.js', '.jsx'],
