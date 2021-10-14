@@ -11,7 +11,7 @@ type TEnv = {
   AWS_BUCKET_NAME: string
   AWS_ACCESS_KEY_ID: string
   AWS_SECRET_ACCESS_KEY: string
-  PAYPAL_CLIENT_ID: string
+  STRIPE_PUBLISHABLE_KEY: string
   DISABLE_PAYMENT: TYesOrNo
 }
 

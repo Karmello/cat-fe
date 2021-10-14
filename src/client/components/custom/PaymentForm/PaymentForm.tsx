@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useMemo } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { hot } from 'react-hot-loader'
-import { PayPalButton } from 'react-paypal-button-v2'
 import { Form, Divider } from 'semantic-ui-react'
 import { Formik } from 'formik'
+import { loadStripe } from '@stripe/stripe-js'
+import { Elements, PaymentRequestButtonElement, useStripe } from '@stripe/react-stripe-js'
 
 import { IPayment } from 'shared/utils/index'
 import { TStore, REQUEST_DELAY, TEnv, CURRENCIES, AppSnackBarType } from 'utils/index'
@@ -24,6 +25,67 @@ type TProps = {
   showCloseButton?: boolean
 }
 
+let stripePromise
+
+const useOptions = (paymentRequest): any => {
+  const options = useMemo(
+    () => ({
+      paymentRequest,
+      style: {
+        paymentRequestButton: {
+          theme: 'dark',
+          height: '48px',
+          type: 'donate',
+        },
+      },
+    }),
+    [paymentRequest]
+  )
+
+  return options
+}
+
+const usePaymentRequest = ({ options, onPaymentMethod }) => {
+  const stripe = useStripe()
+  const [paymentRequest, setPaymentRequest] = useState(null)
+  const [canMakePayment, setCanMakePayment] = useState(false)
+
+  useEffect(() => {
+    if (stripe && paymentRequest === null) {
+      const pr = stripe.paymentRequest(options)
+      setPaymentRequest(pr)
+    }
+  }, [stripe, options, paymentRequest])
+
+  useEffect(() => {
+    let subscribed = true
+    if (paymentRequest) {
+      paymentRequest.canMakePayment().then(res => {
+        if (res && subscribed) {
+          setCanMakePayment(true)
+        }
+      })
+    }
+
+    return () => {
+      subscribed = false
+    }
+  }, [paymentRequest])
+
+  useEffect(() => {
+    if (paymentRequest) {
+      paymentRequest.on('paymentmethod', onPaymentMethod)
+    }
+    return () => {
+      if (paymentRequest) {
+        paymentRequest.off('paymentmethod', onPaymentMethod)
+      }
+    }
+  }, [paymentRequest, onPaymentMethod])
+
+  return canMakePayment ? paymentRequest : null
+}
+
 const PaymentForm = ({
   environment,
   defaultAmount,
@@ -33,22 +95,22 @@ const PaymentForm = ({
   showCloseButton = true,
 }: TProps) => {
   //
-  const { APP_LANG, PAYPAL_CLIENT_ID } = environment
+  const { APP_LANG } = environment
   const currency = CURRENCIES[APP_LANG]
   const editable = minAmount !== undefined && maxAmount !== undefined
 
   const dispatch = useDispatch()
 
-  useEffect(() => {
-    if (editable) {
-      const input = document.getElementById('paymentForm').getElementsByTagName('input')[0]
-      const listener = (e: KeyboardEvent) => /[,.+-]/.test(e.key) && e.preventDefault()
-      input.addEventListener('keypress', listener)
-      return () => input.removeEventListener('keypress', listener)
-    }
-  }, [])
+  // useEffect(() => {
+  //   if (editable) {
+  //     const input = document.getElementById('paymentForm').getElementsByTagName('input')[0]
+  //     const listener = (e: KeyboardEvent) => /[,.+-]/.test(e.key) && e.preventDefault()
+  //     input.addEventListener('keypress', listener)
+  //     return () => input.removeEventListener('keypress', listener)
+  //   }
+  // }, [])
 
-  const [isLoading, setIsLoading] = useState<boolean>(true)
+  const [isLoading, setIsLoading] = useState<boolean>(false)
   const [paymentData, setPaymentData] = useState<IPayment>((defaultPaymentData as IPayment) || null)
 
   const onButtonReady = () => setTimeout(() => setIsLoading(false), REQUEST_DELAY)
@@ -62,6 +124,28 @@ const PaymentForm = ({
         showCloseButton={showCloseButton}
       />
     )
+
+  const paymentRequest = usePaymentRequest({
+    options: {
+      country: 'US',
+      currency: 'usd',
+      total: {
+        label: 'Demo total',
+        amount: 1000,
+      },
+    },
+    onPaymentMethod: ({ complete, paymentMethod, ...data }) => {
+      console.log('[PaymentMethod]', paymentMethod)
+      console.log('[Customer Data]', data)
+      complete('success')
+    },
+  })
+
+  const options = useOptions(paymentRequest)
+
+  if (!paymentRequest) {
+    return null
+  }
 
   return (
     <div id="paymentForm" style={{ maxWidth: '250px', margin: '0 auto' }}>
@@ -130,20 +214,7 @@ const PaymentForm = ({
               </Form>
               <Divider section />
               <div style={{ pointerEvents: isLoading || !isValid ? 'none' : 'initial' }}>
-                <PayPalButton
-                  amount={values.amount}
-                  onButtonReady={onButtonReady}
-                  onClick={onClick}
-                  onCancel={onCancel}
-                  onApprove={onApprove}
-                  onError={onError}
-                  style={{ height: 42, color: 'silver' }}
-                  options={{
-                    clientId: PAYPAL_CLIENT_ID,
-                    disableFunding: 'card',
-                    currency: CURRENCIES[APP_LANG],
-                  }}
-                />
+                <PaymentRequestButtonElement options={options} />
               </div>
             </>
           )
@@ -153,8 +224,19 @@ const PaymentForm = ({
   )
 }
 
+const StripePaymentForm = (props: TProps) => {
+  //
+  if (!stripePromise) stripePromise = loadStripe(props.environment.STRIPE_PUBLISHABLE_KEY)
+
+  return (
+    <Elements stripe={stripePromise}>
+      <PaymentForm {...props} />
+    </Elements>
+  )
+}
+
 export default hot(module)(
   connect((store: TStore) => ({
     environment: store.environment,
-  }))(PaymentForm)
+  }))(StripePaymentForm)
 )

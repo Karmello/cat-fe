@@ -19,8 +19,8 @@ app.use(
   API_PATH,
   createProxyMiddleware({
     target: API_URL,
-    changeOrigin: true,
     pathRewrite: { '^/api': '' },
+    changeOrigin: true,
     secure: false,
   })
 )
@@ -42,7 +42,17 @@ if (NODE_ENV !== Env.Test) {
       '\n'
     )
   }
-  if ([Env.RemotePreProd, Env.RemoteProd].includes(APP_ENV as Env)) {
+  if (APP_ENV === Env.Local) {
+    createServer(
+      {
+        key: readFileSync(path.resolve('./../ssl/local/localhost.decrypted.key'), {
+          encoding: 'utf-8',
+        }),
+        cert: readFileSync(path.resolve('./../ssl/local/localhost.crt'), { encoding: 'utf-8' }),
+      },
+      app
+    ).listen(SERVER_PORT, onStarted)
+  } else {
     createServer(
       {
         key: readFileSync(path.resolve('./../ssl/key.pem'), { encoding: 'utf-8' }),
@@ -52,8 +62,6 @@ if (NODE_ENV !== Env.Test) {
       },
       app
     ).listen(SERVER_PORT, onStarted)
-  } else {
-    app.listen(SERVER_PORT, onStarted)
   }
 }
 
