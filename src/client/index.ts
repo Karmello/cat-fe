@@ -1,5 +1,6 @@
 import 'core-js/stable'
 import 'regenerator-runtime/runtime.js'
+import { io } from 'socket.io-client'
 
 import render from './render'
 
@@ -8,17 +9,10 @@ import 'semantic-ui-css/semantic.min.css'
 import 'react-semantic-ui-datepickers/dist/react-semantic-ui-datepickers.css'
 import './styles.css'
 
+const socket = io('https://localhost:9000')
+
+socket.on('payment_done', data => {
+  console.log(data)
+})
+
 render()
-
-// Create WebSocket connection.
-const socket = new WebSocket('ws://localhost:9000')
-
-// Connection opened
-socket.addEventListener('open', event => {
-  socket.send('Hello Server!')
-})
-
-// Listen for messages
-socket.addEventListener('message', event => {
-  console.log('Message from server ', event.data)
-})
