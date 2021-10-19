@@ -4,7 +4,8 @@ import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus } from 'shared/utils/index'
 import { TStore, TYesOrNo, APP_ICONS, PageKey, YES, STRIPE_HOME_PAGE } from 'utils/index'
-import { switchSettingsPageTab } from 'client/store/actions/index'
+import { switchSettingsPageTab, storeUser } from 'client/store/actions/index'
+import { getSocket } from 'client/socket'
 import dict from 'dictionary/index'
 
 import {
@@ -37,6 +38,11 @@ const SettingsPage = ({
   if (!user) return null
 
   const dispatch = useDispatch()
+  const socket = getSocket()
+
+  socket.on('update_settings_page', (data: IUser) => {
+    dispatch(storeUser(data))
+  })
 
   const onTabSwitch = (tabNo: number) => () => dispatch(switchSettingsPageTab(tabNo))
   const onMakePaymentBtnClick = () => window.open(fullAccountPaymentLink, '_blank')
