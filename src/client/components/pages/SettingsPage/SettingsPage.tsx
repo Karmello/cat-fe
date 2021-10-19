@@ -2,7 +2,7 @@ import React from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
-import { IUser, AccountStatus } from 'shared/utils/index'
+import { IUser, AccountStatus, SocketEvent } from 'shared/utils/index'
 import { TStore, TYesOrNo, APP_ICONS, PageKey, YES, STRIPE_HOME_PAGE } from 'utils/index'
 import { switchSettingsPageTab, storeUser } from 'client/store/actions/index'
 import { getSocket } from 'client/socket'
@@ -40,7 +40,7 @@ const SettingsPage = ({
   const dispatch = useDispatch()
   const socket = getSocket()
 
-  socket.on('update_settings_page', (data: IUser) => {
+  socket.on(SocketEvent.SettingsPageUpdate, (data: IUser) => {
     dispatch(storeUser(data))
   })
 
