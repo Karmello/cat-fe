@@ -8,7 +8,7 @@ import helmet from 'helmet'
 import { Env } from 'shared/utils/index'
 import { RootController, InfoController } from 'server/controllers/index'
 
-const { NODE_ENV, APP_ENV, APP_LANG, SERVER_PORT, API_PATH, API_URL } = process.env
+const { NODE_ENV, APP_ENV, APP_LANG, SERVER_PORT, API_PATH, API_URL, SSL_PASSPHRASE } = process.env
 
 const app = express()
 
@@ -55,7 +55,7 @@ if (NODE_ENV !== Env.Test) {
       {
         key: readFileSync(path.resolve('./../ssl/remote.key'), { encoding: 'utf-8' }),
         cert: readFileSync(path.resolve('./../ssl/remote.crt'), { encoding: 'utf-8' }),
-        passphrase: 'zH3N3K4DKY',
+        passphrase: SSL_PASSPHRASE,
       },
       app
     ).listen(SERVER_PORT, onStarted)
