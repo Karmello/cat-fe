@@ -57,12 +57,8 @@ module.exports = {
           },
         },
         https: {
-          key: fs.readFileSync(path.resolve('./../ssl/local/localhost.decrypted.key'), {
-            encoding: 'utf-8',
-          }),
-          cert: fs.readFileSync(path.resolve('./../ssl/local/localhost.crt'), {
-            encoding: 'utf-8',
-          }),
+          key: fs.readFileSync(path.resolve('./../ssl/localhost.key'), { encoding: 'utf-8' }),
+          cert: fs.readFileSync(path.resolve('./../ssl/localhost.crt'), { encoding: 'utf-8' }),
         },
       }
     : undefined,
