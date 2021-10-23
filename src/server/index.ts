@@ -53,9 +53,8 @@ if (NODE_ENV !== Env.Test) {
   } else {
     createServer(
       {
-        key: readFileSync(path.resolve('./../ssl/key.pem'), { encoding: 'utf-8' }),
-        cert: readFileSync(path.resolve('./../ssl/cert.pem'), { encoding: 'utf-8' }),
-        ca: readFileSync(path.resolve('./../ssl/ca.pem'), { encoding: 'utf-8' }),
+        key: readFileSync(path.resolve('./../ssl/remote.key'), { encoding: 'utf-8' }),
+        cert: readFileSync(path.resolve('./../ssl/remote.crt'), { encoding: 'utf-8' }),
         passphrase: 'zH3N3K4DKY',
       },
       app
