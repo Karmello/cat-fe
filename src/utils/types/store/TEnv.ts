@@ -4,9 +4,9 @@ type TEnv = {
   NODE_ENV: string
   APP_ENV: string
   APP_LANG: string
-  API_PATH: string
   API_URL: string
-  SOCKET_URL: string
+  API_PATH: string
+  SOCKET_SERVER: string
   AWS_BUCKET_URL: string
   AWS_REGION: string
   AWS_BUCKET_NAME: string

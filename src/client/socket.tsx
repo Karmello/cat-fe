@@ -6,8 +6,8 @@ import { getStore } from 'client/store/index'
 let socket: Socket
 
 export const setupSocket = () => {
-  const { SOCKET_URL } = getStore().getState().environment
-  socket = io(SOCKET_URL)
+  const { SOCKET_SERVER } = getStore().getState().environment
+  socket = io(SOCKET_SERVER)
   socket.on(SocketEvent.AppReload, () => window.location.reload())
 }
 
