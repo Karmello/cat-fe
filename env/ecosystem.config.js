@@ -13,7 +13,7 @@ module.exports = {
       },
       env_feature: {
         APP_ENV: 'remote-dev',
-        SOCKET_SERVER: 'https://feature.ask-the-world.com/api',
+        SOCKET_SERVER: 'https://feature.ask-the-world.com:9000',
         AWS_BUCKET_NAME: 'ask-the-world-feature',
         AWS_BUCKET_URL: 'https://ask-the-world-feature.s3.eu-central-1.amazonaws.com',
         FULL_ACCOUNT_PAYMENT_LINK: 'https://buy.stripe.com/test_14kaIn1CD5nbbJubIJ',
@@ -21,7 +21,7 @@ module.exports = {
       },
       env_master: {
         APP_ENV: 'remote-dev',
-        SOCKET_SERVER: 'https://master.ask-the-world.com/api',
+        SOCKET_SERVER: 'https://master.ask-the-world.com:9000',
         AWS_BUCKET_NAME: 'ask-the-world-master',
         AWS_BUCKET_URL: 'https://ask-the-world-master.s3.eu-central-1.amazonaws.com',
         FULL_ACCOUNT_PAYMENT_LINK: 'https://buy.stripe.com/test_14kaIn1CD5nbbJubIJ',
@@ -29,7 +29,7 @@ module.exports = {
       },
       env_uat: {
         APP_ENV: 'remote-pre-prod',
-        SOCKET_SERVER: 'https://uat.ask-the-world.com/api',
+        SOCKET_SERVER: 'https://uat.ask-the-world.com:9000',
         AWS_BUCKET_NAME: 'ask-the-world-uat',
         AWS_BUCKET_URL: 'https://ask-the-world-uat.s3.eu-central-1.amazonaws.com',
         FULL_ACCOUNT_PAYMENT_LINK: 'https://buy.stripe.com/bIYeXH8xu1b22Qg3cf',
