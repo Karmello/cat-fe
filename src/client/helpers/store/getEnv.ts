@@ -6,7 +6,7 @@ export default (): TEnv => ({
   APP_LANG: process.env.APP_LANG,
   API_PATH: process.env.API_PATH,
   API_URL: process.env.API_URL,
-  EXTERNAL_API_URL: process.env.EXTERNAL_API_URL,
+  SOCKET_URL: process.env.SOCKET_URL,
   AWS_REGION: process.env.AWS_REGION,
   AWS_BUCKET_NAME: process.env.AWS_BUCKET_NAME,
   AWS_BUCKET_URL: process.env.AWS_BUCKET_URL,

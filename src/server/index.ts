@@ -8,7 +8,16 @@ import helmet from 'helmet'
 import { Env } from 'shared/utils/index'
 import { RootController, InfoController } from 'server/controllers/index'
 
-const { NODE_ENV, APP_ENV, APP_LANG, SERVER_PORT, API_PATH, API_URL, SSL_PASSPHRASE } = process.env
+const {
+  NODE_ENV,
+  APP_ENV,
+  APP_LANG,
+  SERVER_PORT,
+  API_PATH,
+  API_URL,
+  SOCKET_URL,
+  SSL_PASSPHRASE,
+} = process.env
 
 const app = express()
 
@@ -38,7 +47,7 @@ if (NODE_ENV !== Env.Test) {
     if (err) return console.log(err)
     console.log(
       `Server listening on port ${SERVER_PORT}`,
-      { NODE_ENV, APP_ENV, APP_LANG, API_URL },
+      { NODE_ENV, APP_ENV, APP_LANG, API_URL, SOCKET_URL },
       '\n'
     )
   }
