@@ -15,7 +15,7 @@ const {
   SERVER_PORT,
   API_URL,
   API_PATH,
-  SOCKET_SERVER,
+  DOMAIN,
   SSL_PASSPHRASE,
 } = process.env
 
@@ -47,7 +47,7 @@ if (NODE_ENV !== Env.Test) {
     if (err) return console.log(err)
     console.log(
       `Server listening on port ${SERVER_PORT}`,
-      { NODE_ENV, APP_ENV, APP_LANG, API_URL, SOCKET_SERVER },
+      { NODE_ENV, APP_ENV, APP_LANG, DOMAIN, API_URL },
       '\n'
     )
   }

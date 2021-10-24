@@ -1,13 +1,14 @@
 import { io, Socket } from 'socket.io-client'
 
 import { SocketEvent } from 'shared/utils/index'
+import { SOCKET_IO_PATH } from 'utils/index'
 import { getStore } from 'client/store/index'
 
 let socket: Socket
 
 export const setupSocket = () => {
-  const { SOCKET_SERVER } = getStore().getState().environment
-  socket = io(SOCKET_SERVER)
+  const { DOMAIN, API_PATH } = getStore().getState().environment
+  socket = io(DOMAIN, { path: API_PATH + SOCKET_IO_PATH })
   socket.on(SocketEvent.AppReload, () => window.location.reload())
 }
 

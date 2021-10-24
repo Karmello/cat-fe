@@ -7,3 +7,4 @@ export const SNACK_BAR_VISIBLE_FOR = 5000
 
 export const APP_EMAIL = 'app.ask.the.world@gmail.com'
 export const STRIPE_HOME_PAGE = 'https://stripe.com'
+export const SOCKET_IO_PATH = '/socket.io'
