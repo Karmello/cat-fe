@@ -14,7 +14,6 @@ type TEnv = {
   AWS_SECRET_ACCESS_KEY: string
   FULL_ACCOUNT_PAYMENT_LINK: string
   DONATION_PAYMENT_LINK: string
-  DISABLE_PAYMENT: TYesOrNo
 }
 
 export default TEnv

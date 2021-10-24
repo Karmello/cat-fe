@@ -1,4 +1,4 @@
-import { TEnv, TYesOrNo } from 'utils/index'
+import { TEnv } from 'utils/index'
 
 export default (): TEnv => ({
   NODE_ENV: process.env.NODE_ENV,
@@ -14,5 +14,4 @@ export default (): TEnv => ({
   AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
   FULL_ACCOUNT_PAYMENT_LINK: process.env.FULL_ACCOUNT_PAYMENT_LINK,
   DONATION_PAYMENT_LINK: process.env.DONATION_PAYMENT_LINK,
-  DISABLE_PAYMENT: process.env.DISABLE_PAYMENT as TYesOrNo,
 })

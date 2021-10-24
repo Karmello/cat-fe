@@ -3,7 +3,7 @@ import { connect, useDispatch } from 'react-redux'
 import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus, SocketEvent } from 'shared/utils/index'
-import { TStore, TYesOrNo, APP_ICONS, PageKey, YES, STRIPE_HOME_PAGE } from 'utils/index'
+import { TStore, APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'utils/index'
 import { switchSettingsPageTab, storeUser } from 'client/store/actions/index'
 import { getSocket } from 'client/socket'
 import dict from 'dictionary/index'
@@ -23,7 +23,6 @@ type TProps = {
   currentAccountStatus: AccountStatus
   user: IUser
   activeTabNo: number
-  disablePayment: TYesOrNo
   fullAccountPaymentLink: string
 }
 
@@ -31,7 +30,6 @@ const SettingsPage = ({
   currentAccountStatus,
   user,
   activeTabNo,
-  disablePayment,
   fullAccountPaymentLink,
 }: TProps) => {
   //
@@ -146,40 +144,36 @@ const SettingsPage = ({
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={10}>
-                  {disablePayment === YES ? (
-                    dict.settingsPage.payment.freeAccountInfo
-                  ) : (
-                    <div style={{ margin: '0 auto', width: '350px' }}>
-                      <a href={STRIPE_HOME_PAGE} target="_blank">
-                        <Image
-                          src={stripeLogo}
-                          style={{
-                            border: '1px solid grey',
-                            width: '350px',
-                            height: '85px',
-                            margin: '0 auto',
-                          }}
-                        />
-                      </a>
-                      <Divider hidden />
-                      <Divider hidden />
-                      <Divider hidden />
-                      <Divider section />
-                      <Button
-                        icon={user.config.payment ? 'check' : 'payment'}
-                        floated="right"
-                        color={user.config.payment ? 'vk' : 'blue'}
-                        content={
-                          dict.settingsPage.payment.buttons[
-                            user.config.payment ? 'seeTransactionDetails' : 'makePayment'
-                          ]
-                        }
-                        onClick={
-                          user.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
-                        }
+                  <div style={{ margin: '0 auto', width: '350px' }}>
+                    <a href={STRIPE_HOME_PAGE} target="_blank">
+                      <Image
+                        src={stripeLogo}
+                        style={{
+                          border: '1px solid grey',
+                          width: '350px',
+                          height: '85px',
+                          margin: '0 auto',
+                        }}
                       />
-                    </div>
-                  )}
+                    </a>
+                    <Divider hidden />
+                    <Divider hidden />
+                    <Divider hidden />
+                    <Divider section />
+                    <Button
+                      icon={user.config.payment ? 'check' : 'payment'}
+                      floated="right"
+                      color={user.config.payment ? 'vk' : 'blue'}
+                      content={
+                        dict.settingsPage.payment.buttons[
+                          user.config.payment ? 'seeTransactionDetails' : 'makePayment'
+                        ]
+                      }
+                      onClick={
+                        user.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
+                      }
+                    />
+                  </div>
                 </Grid.Column>
               </Grid.Row>
             </Grid>
@@ -203,6 +197,5 @@ export default connect((store: TStore) => ({
   currentAccountStatus: store.app.currentAccountStatus,
   user: store.remoteData.user,
   activeTabNo: store.page[PageKey.SettingsPage].activeTabNo,
-  disablePayment: store.environment.DISABLE_PAYMENT,
   fullAccountPaymentLink: store.environment.FULL_ACCOUNT_PAYMENT_LINK,
 }))(SettingsPage)
