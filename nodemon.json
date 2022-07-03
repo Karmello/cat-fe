@@ -1,6 +1,6 @@
 {
   "verbose": true,
-  "watch": "src/server",
-  "ignore": "src/server/specs",
+  "watch": "./src/server",
+  "ignore": "./src/server/specs",
   "ext": "ts,tsx"
 }
