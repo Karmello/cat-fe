@@ -47,18 +47,24 @@ module.exports = {
   devServer: isDevMode
     ? {
         contentBase: path.resolve(__dirname, '../public'),
+        compress: false,
+        host: '0.0.0.0',
         port: 3000,
         hot: true,
         historyApiFallback: true,
         proxy: {
           '/api': {
-            target: 'https://localhost:8000',
+            target: 'https://fe:8000',
             secure: false,
           },
         },
         https: {
-          key: fs.readFileSync(path.resolve('./../ssl/localhost.key'), { encoding: 'utf-8' }),
-          cert: fs.readFileSync(path.resolve('./../ssl/localhost.crt'), { encoding: 'utf-8' }),
+          key: fs.readFileSync(path.resolve('../certs/localhost.key'), { encoding: 'utf-8' }),
+          cert: fs.readFileSync(path.resolve('../certs/localhost.crt'), { encoding: 'utf-8' }),
+        },
+        watchOptions: {
+          aggregateTimeout: 200,
+          poll: 1000,
         },
       }
     : undefined,
@@ -75,7 +81,7 @@ module.exports = {
     new MiniCssExtractPlugin(),
     ...(isDevMode
       ? [
-          new Dotenv({ path: path.resolve(__dirname, '../env/.env.local') }),
+          new Dotenv({ path: path.resolve(__dirname, '../env/env') }),
           new HotModuleReplacementPlugin(),
           new BundleAnalyzerPlugin({ openAnalyzer: false }),
         ]

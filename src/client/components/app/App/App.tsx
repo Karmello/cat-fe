@@ -14,6 +14,9 @@ const App = () => {
   useEffect(() => {
     const jssStyles = document.querySelector('#jss-server-side')
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
+
+    console.log('!!')
+
     window.addEventListener('popstate', () =>
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
     )

@@ -56,8 +56,8 @@ if (NODE_ENV !== Env.Test) {
   if (APP_ENV === Env.Local) {
     createServer(
       {
-        key: readFileSync(path.resolve('./certs/localhost.key'), { encoding: 'utf-8' }),
-        cert: readFileSync(path.resolve('./certs/localhost.crt'), { encoding: 'utf-8' }),
+        key: readFileSync(path.resolve('../certs/localhost.key'), { encoding: 'utf-8' }),
+        cert: readFileSync(path.resolve('../certs/localhost.crt'), { encoding: 'utf-8' }),
       },
       app
     ).listen(SERVER_PORT, onStarted)
