@@ -15,11 +15,11 @@ const {
   NODE_ENV,
   APP_ENV,
   APP_LANG,
-  SERVER_PORT,
+  SERVER_PORT = process.env.PORT,
   API_URL,
   API_PATH,
   DOMAIN,
-  SSL_PASSPHRASE,
+  // SSL_PASSPHRASE,
 } = process.env
 
 const app = express()
