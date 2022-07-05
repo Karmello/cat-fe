@@ -6,7 +6,7 @@ import { StaticRouter } from 'react-router-dom'
 import { Provider } from 'react-redux'
 import { ServerStyleSheets } from '@material-ui/core/styles'
 
-import { Env } from 'shared/utils/index'
+import { AppEnv } from 'shared/utils/index'
 import createStore from 'client/store/index'
 import { App } from 'client/components/index'
 import { getEnv } from 'client/helpers/index'
@@ -36,7 +36,7 @@ export default (req: Request, res: Response) => {
   const css = sheets.toString()
 
   fs.readFile(
-    APP_ENV !== Env.Local ? 'client/index.html' : 'build/client/index.html',
+    APP_ENV !== AppEnv.Local ? 'client/index.html' : 'build/client/index.html',
     'utf8',
     (err, file) => {
       if (!err && file) {

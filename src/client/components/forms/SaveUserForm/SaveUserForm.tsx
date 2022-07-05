@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { AxiosResponse } from 'axios'
 
-import { COUNTRIES, USER_MIN_AGE, Env } from 'shared/utils/index'
+import { COUNTRIES, USER_MIN_AGE, AppEnv } from 'shared/utils/index'
 import { TSaveUserFormValues, AppSnackBarType } from 'utils/index'
 import { saveUserRequest } from 'client/http/index'
 import { toggleSnackBar } from 'client/store/actions'
@@ -22,7 +22,7 @@ countries.unshift({ key: '', value: '', flag: '', text: '' })
 
 let maxDateOfBirth = new Date()
 
-if (process.env.NODE_ENV === Env.Test) maxDateOfBirth = new Date('2007-08-22T16:58:45.343Z')
+if (process.env.NODE_ENV === AppEnv.Test) maxDateOfBirth = new Date('2007-08-22T16:58:45.343Z')
 maxDateOfBirth.setFullYear(maxDateOfBirth.getFullYear() - USER_MIN_AGE)
 
 const initialValues = {
