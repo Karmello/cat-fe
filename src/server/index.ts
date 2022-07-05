@@ -1,7 +1,8 @@
 require('dotenv').config({ path: 'env/.env' })
 
 import express from 'express'
-import { createServer } from 'https'
+import { createServer as createSecuredServer } from 'https'
+import { createServer } from 'http'
 import { readFileSync } from 'fs'
 import path from 'path'
 import { createProxyMiddleware } from 'http-proxy-middleware'
@@ -54,7 +55,7 @@ if (NODE_ENV !== AppEnv.Test) {
     )
   }
   if (APP_ENV === AppEnv.Local) {
-    createServer(
+    createSecuredServer(
       {
         key: readFileSync(path.resolve('../certs/localhost.key'), { encoding: 'utf-8' }),
         cert: readFileSync(path.resolve('../certs/localhost.crt'), { encoding: 'utf-8' }),
@@ -63,11 +64,11 @@ if (NODE_ENV !== AppEnv.Test) {
     ).listen(SERVER_PORT, onStarted)
   } else {
     createServer(
-      {
-        key: readFileSync(path.resolve('./../ssl/remote.key'), { encoding: 'utf-8' }),
-        cert: readFileSync(path.resolve('./../ssl/remote.crt'), { encoding: 'utf-8' }),
-        passphrase: SSL_PASSPHRASE,
-      },
+      // {
+      //   key: readFileSync(path.resolve('./../ssl/remote.key'), { encoding: 'utf-8' }),
+      //   cert: readFileSync(path.resolve('./../ssl/remote.crt'), { encoding: 'utf-8' }),
+      //   passphrase: SSL_PASSPHRASE,
+      // },
       app
     ).listen(SERVER_PORT, onStarted)
   }
