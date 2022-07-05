@@ -7,7 +7,7 @@
     "dev-server": "cross-env nodemon -L --exec ts-node -r tsconfig-paths/register -r ignore-styles src/server/index.ts",
     "dev-client": "cross-env NODE_ENV=development webpack serve --config webpack/webpack.client.config",
     "start-dev": "yarn dev-server & yarn dev-client",
-    "start-prod": "cross-env dotenv_config_path=env/.env NODE_ENV=production SERVER_PORT=10000 node -r dotenv/config build/server.js",
+    "start": "cross-env dotenv_config_path=env/.env NODE_ENV=production SERVER_PORT=10000 node -r dotenv/config build/server.js",
     "build-server": "webpack --config webpack/webpack.server.config",
     "build-client": "cross-env NODE_ENV=production webpack --config webpack/webpack.client.config",
     "build": "rimraf build & cross-env NODE_ENV=production parallel-webpack --config webpack/index.js",
