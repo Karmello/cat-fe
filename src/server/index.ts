@@ -41,7 +41,7 @@ app.get('/info', InfoController)
 
 if (NODE_ENV === BundleMode.Prod) {
   app.get('/', RootController)
-  app.use(express.static(APP_ENV !== AppEnv.Local ? 'client' : 'build/client'))
+  app.use(express.static(APP_ENV === AppEnv.Local ? 'client' : 'build/client'))
   app.get('*', RootController)
 }
 
