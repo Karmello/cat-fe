@@ -36,7 +36,7 @@ export default (req: Request, res: Response) => {
   const css = sheets.toString()
 
   fs.readFile(
-    APP_ENV !== AppEnv.Local ? 'client/index.html' : 'build/client/index.html',
+    APP_ENV === AppEnv.Local ? 'client/index.html' : 'build/client/index.html',
     'utf8',
     (err, file) => {
       if (!err && file) {
