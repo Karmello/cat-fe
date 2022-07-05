@@ -1,4 +1,4 @@
-require('dotenv').config({ path: 'env/env' })
+require('dotenv').config({ path: 'env/.env' })
 
 import express from 'express'
 import { createServer } from 'https'

@@ -81,7 +81,7 @@ module.exports = {
     new MiniCssExtractPlugin(),
     ...(isDevMode
       ? [
-          new Dotenv({ path: path.resolve(__dirname, '../env/env') }),
+          new Dotenv({ path: path.resolve(__dirname, '../env/.env') }),
           new HotModuleReplacementPlugin(),
           new BundleAnalyzerPlugin({ openAnalyzer: false }),
         ]
