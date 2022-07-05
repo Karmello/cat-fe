@@ -1,6 +1,6 @@
 {
   "name": "ask-the-world-fe",
-  "version": "0.17.0",
+  "version": "0.1.0",
   "private": true,
   "sideEffects": false,
   "scripts": {
@@ -14,9 +14,9 @@
     "clean": "rimraf build",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "tslint": "tslint src/**/*.{ts,tsx}",
-    "ps": "cmd/pull-shared.cmd",
     "storybook": "start-storybook -p 6006",
-    "build-storybook": "build-storybook"
+    "build-storybook": "build-storybook",
+    "pull-shared": "git subtree pull --prefix src/lib/atw-shared https://$PAT@github.com/Karmello/ask-the-world-shared.git main --squash"
   },
   "dependencies": {
     "@babel/core": "^7.15.0",
