@@ -15,7 +15,7 @@ const {
   NODE_ENV,
   APP_ENV,
   APP_LANG,
-  SERVER_PORT = process.env.PORT,
+  PORT,
   API_URL,
   API_PATH,
   DOMAIN,
@@ -49,7 +49,7 @@ if (NODE_ENV !== AppEnv.Test) {
   const onStarted = (err?) => {
     if (err) return console.log(err)
     console.log(
-      `Server listening on port ${SERVER_PORT}`,
+      `Server listening on port ${PORT}`,
       { NODE_ENV, APP_ENV, APP_LANG, DOMAIN, API_URL },
       '\n'
     )
@@ -61,7 +61,7 @@ if (NODE_ENV !== AppEnv.Test) {
         cert: readFileSync(path.resolve('../certs/localhost.crt'), { encoding: 'utf-8' }),
       },
       app
-    ).listen(SERVER_PORT, onStarted)
+    ).listen(PORT, onStarted)
   } else {
     createServer(
       // {
@@ -70,7 +70,7 @@ if (NODE_ENV !== AppEnv.Test) {
       //   passphrase: SSL_PASSPHRASE,
       // },
       app
-    ).listen(SERVER_PORT, onStarted)
+    ).listen(PORT, onStarted)
   }
 }
 
