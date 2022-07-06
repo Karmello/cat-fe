@@ -12,7 +12,7 @@ const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 
 const { HotModuleReplacementPlugin, ProvidePlugin } = webpack
 
-const { NODE_ENV, APP_LANG = 'PL' } = process.env
+const { NODE_ENV, APP_LANG = 'PL', AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = process.env
 const isDevMode = NODE_ENV === 'development'
 
 module.exports = {
@@ -97,6 +97,8 @@ module.exports = {
         ]),
     new webpack.DefinePlugin({
       'process.env.APP_LANG': JSON.stringify(APP_LANG),
+      'process.env.AWS_ACCESS_KEY_ID': JSON.stringify(AWS_ACCESS_KEY_ID),
+      'process.env.AWS_SECRET_ACCESS_KEY': JSON.stringify(AWS_SECRET_ACCESS_KEY),
     }),
   ],
   module: {

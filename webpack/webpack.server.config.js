@@ -3,7 +3,7 @@ const webpack = require('webpack')
 const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
 
-const { CI_COMMIT_REF_NAME, CI_COMMIT_SHA, APP_LANG = 'PL' } = process.env
+const { APP_LANG = 'PL' } = process.env
 
 module.exports = {
   name: 'server',
@@ -43,8 +43,6 @@ module.exports = {
   },
   plugins: [
     new webpack.DefinePlugin({
-      'process.env.CI_COMMIT_REF_NAME': JSON.stringify(CI_COMMIT_REF_NAME),
-      'process.env.CI_COMMIT_SHA': JSON.stringify(CI_COMMIT_SHA),
       'process.env.BUILD_TIMESTAMP': JSON.stringify(Date.now()),
       'process.env.APP_LANG': JSON.stringify(APP_LANG),
     }),

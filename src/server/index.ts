@@ -8,7 +8,7 @@ import path from 'path'
 import { createProxyMiddleware } from 'http-proxy-middleware'
 import helmet from 'helmet'
 
-import { AppEnv, BundleMode } from 'shared/utils/index'
+import { AppEnv } from 'shared/utils/index'
 import { RootController, InfoController } from 'server/controllers/index'
 
 const { NODE_ENV, APP_ENV, APP_LANG, PORT, API_URL, API_PATH } = process.env
@@ -30,11 +30,9 @@ app.use(
 
 app.get('/info', InfoController)
 
-if (NODE_ENV === BundleMode.Prod) {
-  app.get('/', RootController)
-  app.use(express.static(APP_ENV === AppEnv.Local ? 'client' : 'build/client'))
-  app.get('*', RootController)
-}
+app.get('/', RootController)
+app.use(express.static('build/client'))
+app.get('*', RootController)
 
 if (NODE_ENV !== AppEnv.Test) {
   const onStarted = (err?) => {
