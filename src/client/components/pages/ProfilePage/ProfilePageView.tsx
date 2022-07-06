@@ -57,7 +57,7 @@ const ProfilePageView = (props: TProps) => {
                           {profileData.user.username}
                         </span>
                         {authUser._id === profileData.user._id && authUser.config.payment && (
-                          <span style={{ marginLeft: '10px', position: 'relative', bottom: '1px' }}>
+                          <span style={{ marginLeft: '10px', position: 'relative', bottom: '4px' }}>
                             <Icon
                               title={dict.profilePage.badge.fullAccount}
                               name="star"
@@ -77,7 +77,7 @@ const ProfilePageView = (props: TProps) => {
                           <div>
                             {authUser._id === profileData.user._id && (
                               <span
-                                style={{ marginLeft: '10px', position: 'relative', top: '1px' }}
+                                style={{ marginLeft: '7px', position: 'relative', top: '-2px' }}
                               >
                                 {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
                                   currentAccountStatus
@@ -105,8 +105,8 @@ const ProfilePageView = (props: TProps) => {
                         title={countryLabel}
                         alt={countryLabel}
                         width={COUNTRY_FLAG_SIZE}
-                        height={COUNTRY_FLAG_SIZE}
-                        style={{ position: 'relative', top: '-8px' }}
+                        height={COUNTRY_FLAG_SIZE / 1.5}
+                        style={{ position: 'relative', top: '-8px', border: '1px dotted' }}
                       />
                     </div>
                   </div>
