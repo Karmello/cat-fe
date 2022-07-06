@@ -28,14 +28,8 @@ type TProps = {
 
 const ProfilePageView = (props: TProps) => {
   //
-  const {
-    currentAccountStatus,
-    profileData,
-    authUser,
-    src,
-    countryLabel,
-    onUserQuestionsClick,
-  } = props
+  const { currentAccountStatus, profileData, authUser, src, countryLabel, onUserQuestionsClick } =
+    props
 
   if (!authUser) return null
 
@@ -57,7 +51,7 @@ const ProfilePageView = (props: TProps) => {
                           {profileData.user.username}
                         </span>
                         {authUser._id === profileData.user._id && authUser.config.payment && (
-                          <span style={{ marginLeft: '10px', position: 'relative', bottom: '4px' }}>
+                          <span style={{ marginLeft: '7px', position: 'relative', bottom: '1px' }}>
                             <Icon
                               title={dict.profilePage.badge.fullAccount}
                               name="star"

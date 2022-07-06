@@ -1,10 +1,7 @@
 require('dotenv').config({ path: 'env/.env' })
 
 import express from 'express'
-import { createServer as createSecuredServer } from 'https'
 import { createServer } from 'http'
-import { readFileSync } from 'fs'
-import path from 'path'
 import { createProxyMiddleware } from 'http-proxy-middleware'
 import helmet from 'helmet'
 
@@ -39,17 +36,7 @@ if (NODE_ENV !== AppEnv.Test) {
     if (err) return console.log(err)
     console.log(`Server listening on port ${PORT}`, { NODE_ENV, APP_ENV, APP_LANG, API_URL }, '\n')
   }
-  if (APP_ENV === AppEnv.Local) {
-    createSecuredServer(
-      {
-        key: readFileSync(path.resolve('../certs/localhost.key'), { encoding: 'utf-8' }),
-        cert: readFileSync(path.resolve('../certs/localhost.crt'), { encoding: 'utf-8' }),
-      },
-      app
-    ).listen(PORT, onStarted)
-  } else {
-    createServer(app).listen(PORT, onStarted)
-  }
+  createServer(app).listen(PORT, onStarted)
 }
 
 export default app

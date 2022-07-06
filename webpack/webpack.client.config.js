@@ -1,5 +1,4 @@
 const path = require('path')
-const fs = require('fs')
 const webpack = require('webpack')
 const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
@@ -54,13 +53,9 @@ module.exports = {
         historyApiFallback: true,
         proxy: {
           '/api': {
-            target: 'https://fe:8000',
+            target: 'http://fe:8000',
             secure: false,
           },
-        },
-        https: {
-          key: fs.readFileSync(path.resolve('../certs/localhost.key'), { encoding: 'utf-8' }),
-          cert: fs.readFileSync(path.resolve('../certs/localhost.crt'), { encoding: 'utf-8' }),
         },
         watchOptions: {
           aggregateTimeout: 200,

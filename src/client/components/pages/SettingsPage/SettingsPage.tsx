@@ -160,19 +160,20 @@ const SettingsPage = ({
                     <Divider hidden />
                     <Divider hidden />
                     <Divider section />
-                    <Button
-                      icon={user.config.payment ? 'check' : 'payment'}
-                      floated="right"
-                      color={user.config.payment ? 'vk' : 'blue'}
-                      content={
-                        dict.settingsPage.payment.buttons[
-                          user.config.payment ? 'seeTransactionDetails' : 'makePayment'
-                        ]
-                      }
-                      onClick={
-                        user.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
-                      }
-                    />
+                    <div style={{ textAlign: 'center' }}>
+                      <Button
+                        icon={user.config.payment ? 'check' : 'payment'}
+                        color={user.config.payment ? 'vk' : 'blue'}
+                        content={
+                          dict.settingsPage.payment.buttons[
+                            user.config.payment ? 'seeTransactionDetails' : 'makePayment'
+                          ]
+                        }
+                        onClick={
+                          user.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
+                        }
+                      />
+                    </div>
                   </div>
                 </Grid.Column>
               </Grid.Row>
