@@ -11,16 +11,7 @@ import helmet from 'helmet'
 import { AppEnv, BundleMode } from 'shared/utils/index'
 import { RootController, InfoController } from 'server/controllers/index'
 
-const {
-  NODE_ENV,
-  APP_ENV,
-  APP_LANG,
-  PORT,
-  API_URL,
-  API_PATH,
-  DOMAIN,
-  // SSL_PASSPHRASE,
-} = process.env
+const { NODE_ENV, APP_ENV, APP_LANG, PORT, API_URL, API_PATH } = process.env
 
 const app = express()
 
@@ -48,11 +39,7 @@ if (NODE_ENV === BundleMode.Prod) {
 if (NODE_ENV !== AppEnv.Test) {
   const onStarted = (err?) => {
     if (err) return console.log(err)
-    console.log(
-      `Server listening on port ${PORT}`,
-      { NODE_ENV, APP_ENV, APP_LANG, DOMAIN, API_URL },
-      '\n'
-    )
+    console.log(`Server listening on port ${PORT}`, { NODE_ENV, APP_ENV, APP_LANG, API_URL }, '\n')
   }
   if (APP_ENV === AppEnv.Local) {
     createSecuredServer(
@@ -63,14 +50,7 @@ if (NODE_ENV !== AppEnv.Test) {
       app
     ).listen(PORT, onStarted)
   } else {
-    createServer(
-      // {
-      //   key: readFileSync(path.resolve('./../ssl/remote.key'), { encoding: 'utf-8' }),
-      //   cert: readFileSync(path.resolve('./../ssl/remote.crt'), { encoding: 'utf-8' }),
-      //   passphrase: SSL_PASSPHRASE,
-      // },
-      app
-    ).listen(PORT, onStarted)
+    createServer(app).listen(PORT, onStarted)
   }
 }
 

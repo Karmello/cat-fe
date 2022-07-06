@@ -6,7 +6,6 @@ type TEnv = {
   APP_LANG: string
   API_URL: string
   API_PATH: string
-  DOMAIN: string
   AWS_BUCKET_URL: string
   AWS_REGION: string
   AWS_BUCKET_NAME: string
