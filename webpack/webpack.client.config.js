@@ -6,7 +6,7 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const Dotenv = require('dotenv-webpack')
 const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
-const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
+// const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
 const CopyPlugin = require('copy-webpack-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 
@@ -83,7 +83,7 @@ module.exports = {
       ? [
           new Dotenv({ path: path.resolve(__dirname, '../env/.env') }),
           new HotModuleReplacementPlugin(),
-          new BundleAnalyzerPlugin({ openAnalyzer: false }),
+          // new BundleAnalyzerPlugin({ openAnalyzer: false }),
         ]
       : [
           new CopyPlugin({
@@ -115,7 +115,8 @@ module.exports = {
       },
       {
         test: /\.css$/,
-        include: /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite|)[/\\]/,
+        include:
+          /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite|)[/\\]/,
         use: [MiniCssExtractPlugin.loader, 'css-loader'],
       },
       {
