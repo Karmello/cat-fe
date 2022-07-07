@@ -20,8 +20,7 @@ export const getOnSortByChangeHandler =
   }
 
 export const getOnKeywordsClearClickHandler =
-  (isSubmitting: boolean, keywords: string, setFieldValue, setActivePage) =>
-  (e, { value }) => {
+  (isSubmitting: boolean, keywords: string, setFieldValue, setActivePage) => () => {
     if (isSubmitting || !keywords) return
     setFieldValue('keywords', '')
     setActivePage(1)

@@ -23,7 +23,7 @@ type TProps = {
 const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
   //
   const dispatch = useDispatch()
-  const { pathname, search } = useLocation()
+  const { pathname } = useLocation()
 
   const updateCurrentPageKey = (targetPageKey: PageKey) => {
     if (targetPageKey !== currentPageKey) {

@@ -3,20 +3,23 @@ import { Formik } from 'formik'
 import { Form, Loader, Button, Divider } from 'semantic-ui-react'
 
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils/index'
+import { TUpdatePasswordFormValues } from 'utils/index'
 import { MyDivider } from 'client/components/index'
+import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from 'client/validation/index'
 import { handleError } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
-import {
-  checkPresence,
-  checkMinLength,
-  checkMaxLength,
-  checkAlphaChars,
-} from 'client/validation/index'
+type TProps = {
+  initialValues: TUpdatePasswordFormValues
+  initialErrors: TUpdatePasswordFormValues
+  apiErrors: Record<string, string>
+  setApiErrors: (errors: Record<string, string>) => void
+  onSubmit: (values: TUpdatePasswordFormValues, { resetForm }: { resetForm: unknown }) => void
+}
 
 let _setErrors
 
-export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmit }) => {
+const UpdatePasswordFormView = ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmit }: TProps) => {
   //
   useEffect(() => {
     if (apiErrors) _setErrors(apiErrors)
@@ -127,3 +130,5 @@ export default ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmi
     </Formik>
   )
 }
+
+export default UpdatePasswordFormView

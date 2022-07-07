@@ -3,13 +3,13 @@ import { connect, useDispatch } from 'react-redux'
 import { Header, Icon, Modal, Button } from 'semantic-ui-react'
 
 import { AccountStatus } from 'shared/utils/index'
-import { ModalName, TStore } from 'utils/index'
+import { ModalName, TModal, TStore } from 'utils/index'
 import { toggleModal } from 'client/store/actions/index'
 import dict from 'dictionary/index'
 
 type TProps = {
   currentAccountStatus: AccountStatus
-  modal: any
+  modal: TModal
 }
 
 const NoAccessModal = ({ currentAccountStatus, modal }: TProps) => {
@@ -27,9 +27,7 @@ const NoAccessModal = ({ currentAccountStatus, modal }: TProps) => {
         <Modal.Content>{dict.modals.noAccess.description.actionNotAllowedReasonTwo}</Modal.Content>
       )}
       {currentAccountStatus === AccountStatus.CONFIRMED && (
-        <Modal.Content>
-          {dict.modals.noAccess.description.actionNotAllowedReasonThree}
-        </Modal.Content>
+        <Modal.Content>{dict.modals.noAccess.description.actionNotAllowedReasonThree}</Modal.Content>
       )}
       <Modal.Actions>
         <Button.Group>

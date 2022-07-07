@@ -5,8 +5,15 @@ import Slider from 'rsuite/lib/Slider'
 import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 import cropperDefaults from './../../defaults'
+import { TCropper } from '../../types'
 
-const ToolsSection = ({ cropper, setCropper, disabled }) => {
+type TProps = {
+  cropper: TCropper
+  setCropper: (options: TCropper) => void
+  disabled: boolean
+}
+
+const ToolsSection = ({ cropper, setCropper, disabled }: TProps) => {
   const onZoomChange = value => setCropper({ ...cropper, zoom: Number(value) })
   const onRotationChange = value => setCropper({ ...cropper, rotation: Number(value) })
 

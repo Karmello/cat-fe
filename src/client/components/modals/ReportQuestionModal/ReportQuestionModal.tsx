@@ -14,7 +14,7 @@ type TProps = {
   makingRequest: boolean
   onModalClose: () => void
   onModalCancelClick: () => void
-  onConfirmClick: (values: any) => void
+  onConfirmClick: (values: { reason }) => void
 }
 
 const ReportQuestionModal = (props: TProps) => {
@@ -38,10 +38,7 @@ const ReportQuestionModal = (props: TProps) => {
 
         return (
           <Modal size="mini" open={props.modal.open} onClose={onClose} centered>
-            <Header
-              icon={<Icon name="bug" color="red" />}
-              content={dict.modals.reportQuestion.header}
-            />
+            <Header icon={<Icon name="bug" color="red" />} content={dict.modals.reportQuestion.header} />
             <Modal.Content>
               <Header as="h5">{dict.modals.reportQuestion.description}</Header>
               <Segment basic>

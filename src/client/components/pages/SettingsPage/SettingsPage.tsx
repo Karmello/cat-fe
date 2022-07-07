@@ -4,11 +4,7 @@ import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus, SocketEvent } from 'shared/utils/index'
 import { TStore, APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'utils/index'
-import {
-  switchSettingsPageTab,
-  storeUser,
-  setCurrentAccountStatus,
-} from 'client/store/actions/index'
+import { switchSettingsPageTab, storeUser, setCurrentAccountStatus } from 'client/store/actions/index'
 import { getSocket } from 'client/socket'
 import dict from 'dictionary/index'
 
@@ -30,12 +26,7 @@ type TProps = {
   fullAccountPaymentLink: string
 }
 
-const SettingsPage = ({
-  currentAccountStatus,
-  user,
-  activeTabNo,
-  fullAccountPaymentLink,
-}: TProps) => {
+const SettingsPage = ({ currentAccountStatus, user, activeTabNo, fullAccountPaymentLink }: TProps) => {
   //
   if (!user) return null
 
@@ -49,8 +40,7 @@ const SettingsPage = ({
 
   const onTabSwitch = (tabNo: number) => () => dispatch(switchSettingsPageTab(tabNo))
   const onMakePaymentBtnClick = () => window.open(fullAccountPaymentLink, '_blank')
-  const onTransactionDetailsBtnClick = () =>
-    window.open(user.config.payment.data.object.receipt_url, '_blank')
+  const onTransactionDetailsBtnClick = () => window.open(user.config.payment.data.object.receipt_url, '_blank')
 
   return (
     <MySection name={PageKey.SettingsPage}>
@@ -150,7 +140,7 @@ const SettingsPage = ({
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={10}>
                   <div style={{ margin: '0 auto', width: '350px' }}>
-                    <a href={STRIPE_HOME_PAGE} target="_blank">
+                    <a rel="noreferrer" href={STRIPE_HOME_PAGE} target="_blank">
                       <Image
                         src={stripeLogo}
                         style={{
@@ -174,9 +164,7 @@ const SettingsPage = ({
                             user.config.payment ? 'seeTransactionDetails' : 'makePayment'
                           ]
                         }
-                        onClick={
-                          user.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
-                        }
+                        onClick={user.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick}
                       />
                     </div>
                   </div>

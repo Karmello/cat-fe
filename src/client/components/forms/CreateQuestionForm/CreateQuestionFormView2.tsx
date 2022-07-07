@@ -13,7 +13,7 @@ type TProps = {
   onGoBack: () => void
 }
 
-export default ({ values, isSubmitting, onSubmitBtnClick, onGoBack }: TProps) => (
+const CreateQuestionFormView2 = ({ values, isSubmitting, onSubmitBtnClick, onGoBack }: TProps) => (
   <div style={{ maxWidth: '450px', margin: ' 0 auto' }}>
     <AnswerQuestionForm
       previewMode={true}
@@ -35,3 +35,5 @@ export default ({ values, isSubmitting, onSubmitBtnClick, onGoBack }: TProps) =>
     </Button.Group>
   </div>
 )
+
+export default CreateQuestionFormView2

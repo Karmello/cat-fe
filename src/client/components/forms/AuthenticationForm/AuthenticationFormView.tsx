@@ -2,30 +2,28 @@ import React from 'react'
 import { Formik } from 'formik'
 import { Form, Button, Loader, Message, Divider } from 'semantic-ui-react'
 
-import {
-  USERNAME_MIN_LENGTH,
-  USERNAME_MAX_LENGTH,
-  PASSWORD_MIN_LENGTH,
-  PASSWORD_MAX_LENGTH,
-} from 'shared/utils/index'
-
-import {
-  checkPresence,
-  checkMinLength,
-  checkMaxLength,
-  checkAlphaChars,
-} from 'client/validation/index'
+import { USERNAME_MIN_LENGTH, USERNAME_MAX_LENGTH, PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils/index'
+import { TAuthenticationFormValues } from 'utils/index'
+import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from 'client/validation/index'
 
 import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 
-export default ({
+type TProps = {
+  initialValues: TAuthenticationFormValues
+  onSubmit: (values: TAuthenticationFormValues) => Promise<unknown>
+  authFormAsyncErrMsg: string
+  setAuthFormAsyncErrMsg: (msg: string) => void
+  isMakingRequest: boolean
+}
+
+const AuthenticationFormView = ({
   initialValues,
   onSubmit,
   authFormAsyncErrMsg,
   setAuthFormAsyncErrMsg,
   isMakingRequest,
-}) => (
+}: TProps) => (
   <Formik
     initialValues={initialValues}
     initialErrors={initialValues}
@@ -115,3 +113,5 @@ export default ({
     }}
   </Formik>
 )
+
+export default AuthenticationFormView

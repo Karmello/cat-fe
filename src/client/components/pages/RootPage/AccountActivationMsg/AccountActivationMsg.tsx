@@ -10,7 +10,7 @@ type TProps = {
   currentAccountStatus: AccountStatus
 }
 
-export default ({ user, currentAccountStatus }: TProps) => {
+const AccountActivationMsg = ({ user, currentAccountStatus }: TProps) => {
   //
   const [isLoading, setIsLoading] = useState(false)
   const [done, setDone] = useState(false)
@@ -63,11 +63,7 @@ export default ({ user, currentAccountStatus }: TProps) => {
               <Button
                 loading={isLoading}
                 icon={done ? <Icon name="check circle outline" /> : undefined}
-                content={
-                  !done
-                    ? dict.rootPage.activationBox.buttons.send
-                    : dict.rootPage.activationBox.buttons.sent
-                }
+                content={!done ? dict.rootPage.activationBox.buttons.send : dict.rootPage.activationBox.buttons.sent}
                 onClick={onClick}
                 disabled={isLoading || done}
               />
@@ -79,3 +75,5 @@ export default ({ user, currentAccountStatus }: TProps) => {
     </>
   )
 }
+
+export default AccountActivationMsg

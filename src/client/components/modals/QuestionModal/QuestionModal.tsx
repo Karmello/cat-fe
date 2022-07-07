@@ -42,15 +42,17 @@ const QuestionModal = ({ questionModal, currentAccountStatus, question, question
   }
 
   const onNavigate = (direction: Direction) => {
+    //
     const currentIndex = questions.data.findIndex(q => q._id === questionModal.questionId)
-    const newIndex =
-      direction === Direction.Prev
-        ? currentIndex > 0
-          ? currentIndex - 1
-          : questions.data.length - 1
-        : currentIndex < questions.data.length - 1
-        ? currentIndex + 1
-        : 0
+
+    let newIndex
+
+    if (direction === Direction.Prev) {
+      newIndex = currentIndex > 0 ? currentIndex - 1 : questions.data.length - 1
+    } else {
+      newIndex = currentIndex < questions.data.length - 1 ? currentIndex + 1 : 0
+    }
+
     dispatch(toggleModal(ModalName.QuestionModal, true, questions.data[newIndex]._id))
   }
 

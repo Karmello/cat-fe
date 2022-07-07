@@ -5,7 +5,7 @@ import { getStore } from 'client/store/index'
 import { api } from 'client/http/index'
 import { storeQuestionData, resetQuestionsData } from 'client/store/actions/index'
 
-export default async (_id: string): Promise<any> => {
+export default async (_id: string) => {
   //
   const { dispatch, getState } = getStore()
   const { environment } = getState()

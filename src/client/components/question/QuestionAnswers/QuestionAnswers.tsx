@@ -14,7 +14,7 @@ type TProps = {
   isValid: boolean
   dirty: boolean
   values: TAnswerQuestionFormValues
-  setFieldValue: (fieldName: string, value: any) => void
+  setFieldValue: (fieldName: string, value: unknown) => void
   onQuestionSubmitClick: () => void
   onClearClick: () => void
   makingRequest: boolean
@@ -46,11 +46,7 @@ const QuestionAnswers = ({
       <Segment basic>
         {multipleChoice && maxSelectable < answers.length && (
           <>
-            <Header
-              as="h5"
-              color="blue"
-              content={dict.forms.answerQuestionForm.maxSelectableInfo(maxSelectable)}
-            />
+            <Header as="h5" color="blue" content={dict.forms.answerQuestionForm.maxSelectableInfo(maxSelectable)} />
             <MyDivider height="5px" />
           </>
         )}
@@ -60,10 +56,7 @@ const QuestionAnswers = ({
             const onAnswerChange = (e, { value }) => {
               if (multipleChoice) {
                 const numOfSelected = values.answers.filter(item => item.selected).length
-                setFieldValue(
-                  name,
-                  numOfSelected < maxSelectable ? !values.answers[i].selected : false
-                )
+                setFieldValue(name, numOfSelected < maxSelectable ? !values.answers[i].selected : false)
               } else {
                 setFieldValue(name, value)
               }
@@ -75,9 +68,7 @@ const QuestionAnswers = ({
                   name={name}
                   label={answer}
                   value={String(i)}
-                  checked={
-                    multipleChoice ? values.answers[i].selected : values.answer === String(i)
-                  }
+                  checked={multipleChoice ? values.answers[i].selected : values.answer === String(i)}
                   onChange={onAnswerChange}
                   radio={!multipleChoice}
                   disabled={isSubmitting}
@@ -92,9 +83,7 @@ const QuestionAnswers = ({
       {!previewMode && (
         <div style={{ textAlign: 'right' }}>
           <ButtonGroup>
-            {reanswerMode && (
-              <Button content={dict.modals.buttons.cancel} onClick={onCancelClick} />
-            )}
+            {reanswerMode && <Button content={dict.modals.buttons.cancel} onClick={onCancelClick} />}
             <Button
               content={dict.modals.buttons.clear}
               disabled={isSubmitting || !isValid || !dirty || makingRequest}

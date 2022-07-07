@@ -10,6 +10,7 @@ import {
   ANSWER_INPUT_MAX_LENGTH,
 } from 'shared/utils/index'
 
+import { TCreateQuestionFormValues } from 'utils/index'
 import { checkPresence, checkMinLength, checkMaxLength } from 'client/validation/index'
 import dict from 'dictionary/index'
 
@@ -19,14 +20,23 @@ import initialErrors from './initialErrors'
 import CreateQuestionFormView1 from './CreateQuestionFormView1'
 import CreateQuestionFormView2 from './CreateQuestionFormView2'
 
-const CreateQuestionForm = ({
+type TProps = {
+  onPreview: () => void
+  onGoBack: () => void
+  onSubmit: (values: TCreateQuestionFormValues, { resetForm }: { resetForm: () => void }) => Promise<void>
+  onChangeNumOfAnswers: (newNumOfAnswers: number) => void
+  currentViewNum: number
+  currentNumOfAnswers: number
+}
+
+const CreateQuestionFormView = ({
   onPreview,
   onGoBack,
   onSubmit,
   onChangeNumOfAnswers,
   currentViewNum,
   currentNumOfAnswers,
-}) => (
+}: TProps) => (
   <Formik
     initialValues={initialValues}
     initialErrors={initialErrors}
@@ -34,16 +44,7 @@ const CreateQuestionForm = ({
     validateOnChange={false}
     validateOnBlur={false}
   >
-    {({
-      values,
-      errors,
-      isSubmitting,
-      handleSubmit,
-      setFieldError,
-      setFieldValue,
-      resetForm,
-      setErrors,
-    }) => {
+    {({ values, errors, isSubmitting, handleSubmit, setFieldError, setFieldValue, resetForm, setErrors }) => {
       //
       const onMultipleChoiceModeChange = (e, { checked }) => {
         setFieldValue('options.multipleChoice', checked)
@@ -63,13 +64,13 @@ const CreateQuestionForm = ({
         setFieldValue('text', value)
       }
 
-      const onAnswerChange =
-        (name, errorFieldName) =>
-        (e, { value }) => {
+      const onAnswerChange = (name, errorFieldName) => {
+        return (e, { value }) => {
           const err = checkPresence(value) || checkMaxLength(ANSWER_INPUT_MAX_LENGTH)(value)
           setFieldError(errorFieldName, err || undefined)
           setFieldValue(name, value)
         }
+      }
 
       const onChangeNumOfAnswersBtnClick = (e, { value }) => {
         if (value !== currentNumOfAnswers) {
@@ -132,7 +133,7 @@ const CreateQuestionForm = ({
 
       const onSubmitBtnClick = () => handleSubmit()
 
-      const { multipleChoice, maxSelectable } = values.options
+      const { multipleChoice } = values.options
 
       return (
         <>
@@ -168,4 +169,4 @@ const CreateQuestionForm = ({
   </Formik>
 )
 
-export default CreateQuestionForm
+export default CreateQuestionFormView

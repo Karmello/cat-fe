@@ -3,11 +3,26 @@ import times from 'lodash/times'
 import { Form, Button, Grid, Checkbox, Divider } from 'semantic-ui-react'
 
 import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
+import { TCreateQuestionFormValues } from 'utils/index'
 import { handleError } from 'client/helpers/index'
 import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 
-export default ({
+type TProps = {
+  isSubmitting: boolean
+  values: TCreateQuestionFormValues
+  errors: Record<string, string>
+  currentNumOfAnswers: number
+  onMultipleChoiceModeChange: (e, { checked }) => void
+  onMaxSelectableChange: (e, { checked }) => void
+  onChangeNumOfAnswersBtnClick: (e, { checked }) => void
+  onTextChange: (e, { checked }) => void
+  onAnswerChange: (name, errorFieldName) => (e, { checked }) => void
+  onPreview: () => void
+  onClearBtnClick: () => void
+}
+
+const CreateQuestionFormView1 = ({
   isSubmitting,
   values,
   errors,
@@ -19,7 +34,7 @@ export default ({
   onAnswerChange,
   onPreview,
   onClearBtnClick,
-}) => {
+}: TProps) => {
   //
   const { multipleChoice, maxSelectable } = values.options
 
@@ -30,7 +45,7 @@ export default ({
     whiteSpace: 'nowrap',
     paddingLeft: '10px',
     paddingRight: '10px',
-  } as any
+  } as Record<string, string>
 
   return (
     <Form>
@@ -120,18 +135,11 @@ export default ({
       </Grid>
       <Divider section />
       <Button.Group floated="right">
-        <Button
-          basic
-          color="blue"
-          content={dict.createQuestionPage.buttons.clear}
-          onClick={onClearBtnClick}
-        />
-        <Button
-          color="blue"
-          content={dict.createQuestionPage.buttons.preview}
-          onClick={onPreview}
-        />
+        <Button basic color="blue" content={dict.createQuestionPage.buttons.clear} onClick={onClearBtnClick} />
+        <Button color="blue" content={dict.createQuestionPage.buttons.preview} onClick={onPreview} />
       </Button.Group>
     </Form>
   )
 }
+
+export default CreateQuestionFormView1
