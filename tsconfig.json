@@ -29,7 +29,7 @@
       "mocks/*": ["src/mocks/*"],
       "dictionary/*": ["src/dictionary/*"]
     }
-  }
-  // "include": ["src/client/**/*", "src/dictionary/**/*", "src/server/**/*", "src/utils/**/*"],
-  // "exclude": ["node_modules", "build", "coverage", "env", "dist"]
+  },
+  "include": ["src/**/*"],
+  "exclude": ["src/assets", "src/lib"]
 }

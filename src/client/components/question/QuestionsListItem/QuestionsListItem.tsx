@@ -44,7 +44,7 @@ const QuestionsListItem = (props: TProps) => {
         <div style={{ display: 'flex', alignItems: 'center' }}>
           <div style={{ paddingRight: '15px' }}>
             <UserAvatar
-              customUserId={item.creatorId}
+              customUserId={item.creatorId.toString()}
               size="S"
               onClick={currentAccountStatus !== AccountStatus.UNKNOWN ? onAvatarClick : onItemClick}
             />

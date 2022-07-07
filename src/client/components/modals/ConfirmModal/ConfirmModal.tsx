@@ -2,12 +2,12 @@ import React, { useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { Modal, Header, Button, Icon, Segment, Form, Loader } from 'semantic-ui-react'
 
-import { ModalName, TStore, AppSnackBarType } from 'utils/index'
+import { ModalName, TStore, AppSnackBarType, TModal } from 'utils/index'
 import { toggleModal, toggleSnackBar } from 'client/store/actions/index'
 import dict from 'dictionary/index'
 
 type TProps = {
-  modal: unknown
+  modal: TModal
   header?: string
   snackBarMsg?: string
   onProceedRequest: () => Promise<unknown>

@@ -96,7 +96,7 @@ const AnswerQuestionForm = ({
               <div style={{ display: 'flex', alignItems: 'center' }}>
                 {!previewMode && (
                   <div style={{ paddingRight: '25px' }}>
-                    <UserAvatar customUserId={inputData.creatorId} size="M" />
+                    <UserAvatar customUserId={String(inputData.creatorId)} size="M" />
                   </div>
                 )}
                 <div style={{ flex: 1 }}>

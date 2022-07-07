@@ -38,7 +38,7 @@ export default (pageNo = 1): Promise<unknown> => {
     if (userFilter) {
       params.userId = userFilter._id
     } else if (filter === Filter.Created) {
-      params.userId = remoteData.user._id
+      params.userId = remoteData.user._id.toString()
     }
   }
 

@@ -19,7 +19,7 @@ type TProps = {
 const AppBar = ({ currentAccountStatus, currentPageKey, error, user, environment }: TProps) => {
   //
   const _navigateTo = (pageKey: PageKey) => {
-    navigateTo(pageKey, pageKey === PageKey.ProfilePage ? { _id: user._id } : null)
+    navigateTo(pageKey, pageKey === PageKey.ProfilePage ? { _id: user._id.toString() } : null)
   }
 
   if (currentPageKey === PageKey.RootPage) return null

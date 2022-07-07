@@ -123,7 +123,7 @@ const ProfilePageView = (props: TProps) => {
           </div>
         </Grid.Column>
         <Grid.Column width={6}>
-          <UserAvatar customUserId={profileData && profileData.user._id} size="L" />
+          <UserAvatar customUserId={profileData && profileData.user._id.toString()} size="L" />
         </Grid.Column>
       </Grid>
     </MySection>

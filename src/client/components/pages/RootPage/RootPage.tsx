@@ -129,7 +129,7 @@ const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
   )
 }
 
-export default connect<unknown, unknown, unknown>((store: TStore) => ({
+export default connect((store: TStore) => ({
   currentAccountStatus: store.app.currentAccountStatus,
   currentPageKey: store.app.currentPageKey,
   user: store.remoteData.user,

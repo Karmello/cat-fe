@@ -32,7 +32,7 @@ const ProfilePage = (props: TProps) => {
 
     if (pathname === pagePath) {
       const { _id } = qs.parse(search.substring(1))
-      Imgs.remove(getUserAvatarUrl(authUser._id))
+      Imgs.remove(getUserAvatarUrl(authUser._id.toString()))
       readUser(_id as string).then(
         res => setProfileData(res.data),
         () => setProfileData(null)

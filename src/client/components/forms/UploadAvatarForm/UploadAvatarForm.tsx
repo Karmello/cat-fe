@@ -45,7 +45,7 @@ const UploadAvatarForm = ({ userId }: TProps) => {
       image: cropper.image,
     })
 
-  const onChoose = (e: Event) => {
+  const onChoose = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!/(\.jpg|\.jpeg|\.png)$/i.exec(imageInputElem.value)) {
       dispatch(toggleSnackBar(AppSnackBarType.Warning, dict.settingsPage.avatar.messages.warning))
       return

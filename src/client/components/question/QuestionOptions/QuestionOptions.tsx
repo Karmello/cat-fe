@@ -139,7 +139,7 @@ const QuestionOptions = ({
           makingRequest={makingRequest}
           onModalClose={onModalClose}
           onModalCancelClick={onModalCancelClick}
-          onConfirmClick={() => onDelete(inputData._id)}
+          onConfirmClick={() => onDelete(inputData._id.toString())}
         />
       )}
       {reportable && (

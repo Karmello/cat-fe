@@ -14,7 +14,7 @@ type TProps = {
   setCropper: (options: TCropper) => void
   setCroppedAreaPixels: (area: Area) => void
   isLoading: boolean
-  onChoose: (e: Event) => void
+  onChoose: (e: React.ChangeEvent<HTMLInputElement>) => void
   onOpenClick: () => void
   onUploadClick: () => void
   onClearClick: () => void

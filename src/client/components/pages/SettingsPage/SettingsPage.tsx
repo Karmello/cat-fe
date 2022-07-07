@@ -130,7 +130,7 @@ const SettingsPage = ({ currentAccountStatus, user, activeTabNo, fullAccountPaym
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={15}>
-                  <UploadAvatarForm userId={user._id} />
+                  <UploadAvatarForm userId={user._id.toString()} />
                 </Grid.Column>
               </Grid.Row>
             </Grid>

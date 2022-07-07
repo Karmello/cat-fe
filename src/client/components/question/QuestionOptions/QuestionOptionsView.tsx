@@ -71,7 +71,7 @@ const QuestionOptionsView = ({
     {
       label: dict.modals.question.header.dropdown.items.share,
       icon: APP_ICONS.share,
-      onClick: () => onDropdownShareClick(inputData._id),
+      onClick: () => onDropdownShareClick(inputData._id.toString()),
     },
     {
       label: dict.modals.question.header.dropdown.items.report,

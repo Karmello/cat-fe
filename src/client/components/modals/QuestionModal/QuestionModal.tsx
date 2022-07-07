@@ -53,7 +53,7 @@ const QuestionModal = ({ questionModal, currentAccountStatus, question, question
       newIndex = currentIndex < questions.data.length - 1 ? currentIndex + 1 : 0
     }
 
-    dispatch(toggleModal(ModalName.QuestionModal, true, questions.data[newIndex]._id))
+    dispatch(toggleModal(ModalName.QuestionModal, true, questions.data[newIndex]._id.toString()))
   }
 
   if (!questionModal.questionId) return null

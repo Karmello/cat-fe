@@ -1,6 +1,7 @@
 import React from 'react'
 import times from 'lodash/times'
 import { Form, Button, Grid, Checkbox, Divider } from 'semantic-ui-react'
+import { FormikErrors } from 'formik'
 
 import { MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'shared/utils/index'
 import { TCreateQuestionFormValues } from 'utils/index'
@@ -11,13 +12,13 @@ import dict from 'dictionary/index'
 type TProps = {
   isSubmitting: boolean
   values: TCreateQuestionFormValues
-  errors: Record<string, string>
+  errors: FormikErrors<TCreateQuestionFormValues>
   currentNumOfAnswers: number
   onMultipleChoiceModeChange: (e, { checked }) => void
-  onMaxSelectableChange: (e, { checked }) => void
-  onChangeNumOfAnswersBtnClick: (e, { checked }) => void
-  onTextChange: (e, { checked }) => void
-  onAnswerChange: (name, errorFieldName) => (e, { checked }) => void
+  onMaxSelectableChange: (e, { value }) => void
+  onChangeNumOfAnswersBtnClick: (e, { value }) => void
+  onTextChange: (e, { value }) => void
+  onAnswerChange: (name, errorFieldName) => (e, { value }) => void
   onPreview: () => void
   onClearBtnClick: () => void
 }
