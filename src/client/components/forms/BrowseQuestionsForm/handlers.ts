@@ -13,44 +13,39 @@ export const onFilterChangeHandler = (
   setActivePage(1)
 }
 
-export const getOnSortByChangeHandler = (disabled: boolean, setFieldValue, setActivePage) => (
-  e,
-  { value }
-) => {
-  if (disabled) return
-  setFieldValue('sortBy', value)
-  setActivePage(1)
-  submitBrowseQuestionsForm()
-}
+export const getOnSortByChangeHandler =
+  (disabled: boolean, setFieldValue, setActivePage) =>
+  (e, { value }) => {
+    if (disabled) return
+    setFieldValue('sortBy', value)
+    setActivePage(1)
+    submitBrowseQuestionsForm()
+  }
 
-export const getOnKeywordsClearClickHandler = (
-  isSubmitting: boolean,
-  keywords: string,
-  setFieldValue,
-  setActivePage
-) => (e, { value }) => {
-  if (isSubmitting || !keywords) return
-  setFieldValue('keywords', '')
-  setActivePage(1)
-  submitBrowseQuestionsForm()
-}
+export const getOnKeywordsClearClickHandler =
+  (isSubmitting: boolean, keywords: string, setFieldValue, setActivePage) =>
+  (e, { value }) => {
+    if (isSubmitting || !keywords) return
+    setFieldValue('keywords', '')
+    setActivePage(1)
+    submitBrowseQuestionsForm()
+  }
 
-export const getOnKeywordsChangeHandler = (setFieldValue, setFieldError) => (e, { value }) => {
-  const err = checkMaxLength(QUESTION_KEYWORDS_MAX_LENGTH)(value)
-  setFieldError('keywords', err || undefined)
-  setFieldValue('keywords', value)
-}
+export const getOnKeywordsChangeHandler =
+  (setFieldValue, setFieldError) =>
+  (e, { value }) => {
+    const err = checkMaxLength(QUESTION_KEYWORDS_MAX_LENGTH)(value)
+    setFieldError('keywords', err || undefined)
+    setFieldValue('keywords', value)
+  }
 
-export const getOnKeywordsModeChangeHandler = (
-  isSubmitting: boolean,
-  keywords: string,
-  setFieldValue,
-  setActivePage
-) => (e, { value }) => {
-  if (!keywords || isSubmitting) return
-  setFieldValue('keywordsMode', value)
-  setActivePage(1)
-  submitBrowseQuestionsForm()
-}
+export const getOnKeywordsModeChangeHandler =
+  (isSubmitting: boolean, keywords: string, setFieldValue, setActivePage) =>
+  (e, { value }) => {
+    if (!keywords || isSubmitting) return
+    setFieldValue('keywordsMode', value)
+    setActivePage(1)
+    submitBrowseQuestionsForm()
+  }
 
 export const getOnSubmitClickHandler = setActivePage => () => setActivePage(1)

@@ -63,11 +63,13 @@ const CreateQuestionForm = ({
         setFieldValue('text', value)
       }
 
-      const onAnswerChange = (name, errorFieldName) => (e, { value }) => {
-        const err = checkPresence(value) || checkMaxLength(ANSWER_INPUT_MAX_LENGTH)(value)
-        setFieldError(errorFieldName, err || undefined)
-        setFieldValue(name, value)
-      }
+      const onAnswerChange =
+        (name, errorFieldName) =>
+        (e, { value }) => {
+          const err = checkPresence(value) || checkMaxLength(ANSWER_INPUT_MAX_LENGTH)(value)
+          setFieldError(errorFieldName, err || undefined)
+          setFieldValue(name, value)
+        }
 
       const onChangeNumOfAnswersBtnClick = (e, { value }) => {
         if (value !== currentNumOfAnswers) {

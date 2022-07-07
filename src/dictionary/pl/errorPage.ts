@@ -1,12 +1,7 @@
 import { AppError } from 'shared/utils/index'
 
-const {
-  NoSuchUser,
-  NoSuchQuestion,
-  SomethingWentWrong,
-  AuthenticationFailed,
-  IllegalAction,
-} = AppError
+const { NoSuchUser, NoSuchQuestion, SomethingWentWrong, AuthenticationFailed, IllegalAction } =
+  AppError
 
 export default {
   errors: {
