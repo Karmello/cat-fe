@@ -24,73 +24,64 @@ const QuestionStats = ({ inputData }: TProps) => {
   return (
     <>
       <Segment basic>
-        {[...inputData.answers, dict.modals.question.content.together].map((text, i) => (
-          <div key={i}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                minWidth: '200px',
-              }}
-            >
+        {[...inputData.answers, dict.modals.question.content.together].map((text, i) => {
+          //
+          const color = i + 1 === highlightedRowNo ? 'yellow' : i < inputData.answers.length ? undefined : 'blue'
+
+          return (
+            <div key={i}>
               <div
                 style={{
-                  paddingRight: '15px',
-                  visibility: i < inputData.answers.length ? 'visible' : 'hidden',
+                  display: 'flex',
+                  alignItems: 'center',
+                  minWidth: '200px',
                 }}
               >
-                <Header size="small">{i + 1})</Header>
-              </div>
-              <div style={{ flex: 3 }}>
-                <Header
-                  size="small"
-                  color={
-                    i + 1 === highlightedRowNo
-                      ? 'yellow'
-                      : i < inputData.answers.length
-                      ? undefined
-                      : 'blue'
-                  }
-                  style={{ fontStyle: i < inputData.answers.length ? 'italic' : 'normal' }}
+                <div
+                  style={{
+                    paddingRight: '15px',
+                    visibility: i < inputData.answers.length ? 'visible' : 'hidden',
+                  }}
                 >
-                  {text}
-                </Header>
+                  <Header size="small">{i + 1})</Header>
+                </div>
+                <div style={{ flex: 3 }}>
+                  <Header
+                    size="small"
+                    color={color}
+                    style={{ fontStyle: i < inputData.answers.length ? 'italic' : 'normal' }}
+                  >
+                    {text}
+                  </Header>
+                </div>
+                <div
+                  style={{
+                    flex: 1,
+                    textAlign: 'center',
+                  }}
+                >
+                  <Header size="small" color="blue">
+                    {statsData[i] ? (statsData[i].votes > 0 ? `${statsData[i].votes}x` : '-') : `${totalVotesNum}x`}
+                  </Header>
+                </div>
+                <div
+                  style={{
+                    flex: 1,
+                    textAlign: 'center',
+                  }}
+                >
+                  <Header size="small" color="blue">
+                    {statsData[i] ? (statsData[i].votes > 0 ? `${statsData[i].percentage}%` : '-') : ''}
+                  </Header>
+                </div>
+                <div style={{ width: '18px' }}>
+                  {votesData[i] && votesData[i].didAuthUserVote && <Icon {...APP_ICONS.answered} />}
+                </div>
               </div>
-              <div
-                style={{
-                  flex: 1,
-                  textAlign: 'center',
-                }}
-              >
-                <Header size="small" color="blue">
-                  {statsData[i]
-                    ? statsData[i].votes > 0
-                      ? `${statsData[i].votes}x`
-                      : '-'
-                    : `${totalVotesNum}x`}
-                </Header>
-              </div>
-              <div
-                style={{
-                  flex: 1,
-                  textAlign: 'center',
-                }}
-              >
-                <Header size="small" color="blue">
-                  {statsData[i]
-                    ? statsData[i].votes > 0
-                      ? `${statsData[i].percentage}%`
-                      : '-'
-                    : ''}
-                </Header>
-              </div>
-              <div style={{ width: '18px' }}>
-                {votesData[i] && votesData[i].didAuthUserVote && <Icon {...APP_ICONS.answered} />}
-              </div>
+              {i < inputData.answers.length && <Divider style={{ margin: '7px 0 8px 0' }} />}
             </div>
-            {i < inputData.answers.length && <Divider style={{ margin: '7px 0 8px 0' }} />}
-          </div>
-        ))}
+          )
+        })}
       </Segment>
       <div style={{ margin: '0 auto' }}>
         <ColumnChart

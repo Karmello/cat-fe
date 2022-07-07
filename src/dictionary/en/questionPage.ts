@@ -3,8 +3,8 @@ export default {
     dropdown: {
       linkCopiedMsg: 'Link copied to clipboard',
       open: 'Open',
-      questionReportedMsg: "We've got your report",
-      questionAlreadyReportedMsg: "You can't report the same question twice",
+      questionReportedMsg: 'We have got your report',
+      questionAlreadyReportedMsg: 'You cannot report the same question twice',
     },
   },
 }

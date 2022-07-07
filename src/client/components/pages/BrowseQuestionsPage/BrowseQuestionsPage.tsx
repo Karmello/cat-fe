@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 
-import { SortBy } from 'shared/utils/index'
+import { SortBy, IQuestion } from 'shared/utils/index'
 import { storeFormState, resetQuestionsData } from 'client/store/actions/index'
 import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers/index'
 import { readQuestionsRequest } from 'client/http/index'
@@ -18,7 +18,7 @@ import BrowseQuestionsPageView from './BrowseQuestionsPageView'
 let setFormValues
 
 type TProps = {
-  questions: { count: number }
+  questions: { count: number; data: IQuestion[] }
   browseQuestionsForm: TBrowseQuestionsFormValues
 }
 
@@ -81,7 +81,6 @@ const BrowseQuestionsPage = ({ questions, browseQuestionsForm }: TProps) => {
       onPageNoChange={onPageNoChange}
       onRemoveUsername={onRemoveUsername}
       questions={questions}
-      browseQuestionsForm={browseQuestionsForm}
     >
       {setValues => (setFormValues = setValues)}
     </BrowseQuestionsPageView>

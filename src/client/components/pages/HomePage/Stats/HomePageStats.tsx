@@ -4,7 +4,17 @@ import { Statistic } from 'semantic-ui-react'
 import { formatNumber } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
-export default ({ stats }) => (
+type TProps = {
+  stats: {
+    count: {
+      users: number
+      questions: number
+      answers: number
+    }
+  }
+}
+
+const HomePageStats = ({ stats }: TProps) => (
   <Statistic.Group size="tiny" widths="3" color="yellow">
     <Statistic>
       <Statistic.Value>{formatNumber(stats.count.users)}</Statistic.Value>
@@ -32,3 +42,5 @@ export default ({ stats }) => (
     </Statistic>
   </Statistic.Group>
 )
+
+export default HomePageStats

@@ -7,13 +7,21 @@ import dict from 'dictionary/index'
 
 import styles from './AppBar.module.css'
 
-export default ({
+type TProps = {
+  navigateTo: (pageKey: PageKey) => void
+  handleLogout: () => void
+  currentAccountStatus: AccountStatus
+  disabled: boolean
+  donationPaymentLink: string
+}
+
+const AppBarView = ({
   navigateTo,
   handleLogout,
   currentAccountStatus,
   disabled,
   donationPaymentLink,
-}) => {
+}: TProps) => {
   //
   const onDonationClick = () => window.open(donationPaymentLink, '_blank')
 
@@ -75,3 +83,5 @@ export default ({
     </Menu>
   )
 }
+
+export default AppBarView

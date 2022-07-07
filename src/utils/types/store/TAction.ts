@@ -1,6 +1,6 @@
 type TAction = {
   type: string
-  payload?: any
+  payload?: unknown
 }
 
 export default TAction

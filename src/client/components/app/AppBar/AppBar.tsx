@@ -1,13 +1,22 @@
 import React from 'react'
 import { connect } from 'react-redux'
 
-import { TStore, PageKey } from 'utils/index'
+import { AccountStatus, AppError, IUser } from 'shared/utils/index'
+import { TStore, PageKey, TEnv } from 'utils/index'
 import { navigateTo, handleLogout } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 import AppBarView from './AppBarView'
 
-const AppBar = ({ currentAccountStatus, currentPageKey, error, user, environment }) => {
+type TProps = {
+  currentAccountStatus: AccountStatus
+  currentPageKey: PageKey
+  error: AppError
+  user: IUser
+  environment: TEnv
+}
+
+const AppBar = ({ currentAccountStatus, currentPageKey, error, user, environment }: TProps) => {
   //
   const _navigateTo = (pageKey: PageKey) => {
     navigateTo(pageKey, pageKey === PageKey.ProfilePage ? { _id: user._id } : null)

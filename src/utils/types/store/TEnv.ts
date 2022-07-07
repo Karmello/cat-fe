@@ -1,5 +1,3 @@
-import { TYesOrNo } from 'utils/index'
-
 type TEnv = {
   NODE_ENV: string
   APP_ENV: string

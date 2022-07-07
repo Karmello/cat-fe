@@ -28,15 +28,15 @@ export default {
   },
   deleteQuestion: {
     header: 'Warning',
-    description: "You're about to delete your question. Are you sure you wanna do this ?",
+    description: 'You are about to delete your question. Are you sure you wanna do this ?',
   },
   reportQuestion: {
     header: 'Reporting the question',
-    description: "What's the reason you're reporting the question ?",
+    description: 'What is the reason you are reporting the question ?',
     reasons: {
-      duplicate: "It's a duplicate",
-      badContent: "It's got an inappropriate content",
-      wrongLanguage: "It's written in a wrong language",
+      duplicate: 'It is a duplicate',
+      badContent: 'It has got an inappropriate content',
+      wrongLanguage: 'It is written in a wrong language',
     },
   },
   noAccess: {
