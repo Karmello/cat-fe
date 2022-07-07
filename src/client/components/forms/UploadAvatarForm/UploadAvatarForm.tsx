@@ -45,7 +45,7 @@ const UploadAvatarForm = ({ userId }: TProps) => {
       image: cropper.image,
     })
 
-  const onChoose = e => {
+  const onChoose = (e: Event) => {
     if (!/(\.jpg|\.jpeg|\.png)$/i.exec(imageInputElem.value)) {
       dispatch(toggleSnackBar(AppSnackBarType.Warning, dict.settingsPage.avatar.messages.warning))
       return
@@ -56,13 +56,14 @@ const UploadAvatarForm = ({ userId }: TProps) => {
       setTimeout(() => {
         setCropper({
           ...cropperDefaults,
-          image: fileReader.result as any,
+          image: fileReader.result as string,
         })
         setLoading(false)
       }, REQUEST_DELAY)
     }
-    if (e.target.files[0]) {
-      const file = e.target.files[0]
+    const target = e.target as HTMLInputElement
+    if (target.files[0]) {
+      const file = target.files[0]
       fileReader.readAsDataURL(file)
     }
   }
@@ -80,9 +81,7 @@ const UploadAvatarForm = ({ userId }: TProps) => {
             Imgs.remove(url)
             setCropper(cropperDefaults)
             setLoading(false)
-            dispatch(
-              toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.avatar.messages.success)
-            )
+            dispatch(toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.avatar.messages.success))
             imageInputElem.value = ''
           })
           .catch(() => {

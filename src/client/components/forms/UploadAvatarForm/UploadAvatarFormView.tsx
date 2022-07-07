@@ -1,13 +1,27 @@
 import React from 'react'
+import { Area } from 'react-easy-crop/types'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
 import { AVATAR_SIZE } from 'utils/index'
-import { CropperSection, ToolsSection } from './components/index'
 import dict from 'dictionary/index'
+import { CropperSection, ToolsSection } from './components/index'
+import { TCropper } from './types'
 
 const IMAGE_INPUT_ID = 'imageInput'
 
-export default ({
+type TProps = {
+  cropper: TCropper
+  setCropper: (options: TCropper) => void
+  setCroppedAreaPixels: (area: Area) => void
+  isLoading: boolean
+  onChoose: (e: Event) => void
+  onOpenClick: () => void
+  onUploadClick: () => void
+  onClearClick: () => void
+  onResetClick: () => void
+}
+
+const UploadAvatarFormView = ({
   cropper,
   setCropper,
   setCroppedAreaPixels,
@@ -17,19 +31,13 @@ export default ({
   onUploadClick,
   onClearClick,
   onResetClick,
-}) => {
+}: TProps) => {
   //
   const disabled = !cropper.image || isLoading
 
   return (
     <>
-      <input
-        id={IMAGE_INPUT_ID}
-        type="file"
-        accept=".png,.jpg,.jpeg"
-        style={{ display: 'none' }}
-        onChange={onChoose}
-      />
+      <input id={IMAGE_INPUT_ID} type="file" accept=".png,.jpg,.jpeg" style={{ display: 'none' }} onChange={onChoose} />
       <Grid stackable centered columns={2}>
         <Grid.Column width={11}>
           <Segment
@@ -60,11 +68,7 @@ export default ({
                   </Button>
                 </div>
               )}
-              <CropperSection
-                cropper={cropper}
-                setCropper={setCropper}
-                setCroppedAreaPixels={setCroppedAreaPixels}
-              />
+              <CropperSection cropper={cropper} setCropper={setCropper} setCroppedAreaPixels={setCroppedAreaPixels} />
             </div>
           </Segment>
         </Grid.Column>
@@ -87,3 +91,5 @@ export default ({
     </>
   )
 }
+
+export default UploadAvatarFormView

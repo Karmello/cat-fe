@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { AxiosResponse } from 'axios'
 
 import { COUNTRIES, USER_MIN_AGE, AppEnv } from 'shared/utils/index'
 import { TSaveUserFormValues, AppSnackBarType } from 'utils/index'
@@ -10,6 +9,13 @@ import { getHandleApiErrorMethod } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
 import View from './SaveUserFormView'
+
+type TProps = {
+  initialValues?: TSaveUserFormValues
+  isNew?: boolean
+  isMakingRequest?: boolean
+  onAuthSuccess?: () => void
+}
 
 const countries = COUNTRIES.map(c => ({
   key: c.value,
@@ -34,24 +40,20 @@ const initialValues = {
   sex: '',
 }
 
-const SaveUserForm = props => {
+const SaveUserForm = (props: TProps) => {
   //
   const dispatch = useDispatch()
-  const { isNew, onAuthSuccess, isMakingRequest } = props
+  const { isNew, isMakingRequest, onAuthSuccess } = props
   const [apiErrors, setApiErrors] = useState(null)
 
   const onRegisterNewUser = (values: TSaveUserFormValues) =>
     saveUserRequest(values, true)
-      .then((res: AxiosResponse) => onAuthSuccess(res))
+      .then(() => onAuthSuccess())
       .catch(getHandleApiErrorMethod(setApiErrors))
 
   const onUpdateExistingUser = (values: TSaveUserFormValues) =>
     saveUserRequest(values, false)
-      .then(() =>
-        dispatch(
-          toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.userDetails.messages.saved)
-        )
-      )
+      .then(() => dispatch(toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.userDetails.messages.saved)))
       .catch(getHandleApiErrorMethod(setApiErrors))
 
   return (

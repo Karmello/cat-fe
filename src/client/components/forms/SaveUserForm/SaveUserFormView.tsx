@@ -8,24 +8,26 @@ import { MyDivider } from 'client/components/index'
 import { handleError } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
-import {
-  checkPresence,
-  checkMinLength,
-  checkMaxLength,
-  checkAlphaChars,
-  checkEmail,
-} from 'client/validation/index'
+import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars, checkEmail } from 'client/validation/index'
 
-import {
-  USERNAME_MIN_LENGTH,
-  USERNAME_MAX_LENGTH,
-  PASSWORD_MIN_LENGTH,
-  PASSWORD_MAX_LENGTH,
-} from 'shared/utils/index'
+import { USERNAME_MIN_LENGTH, USERNAME_MAX_LENGTH, PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils/index'
+import { TSaveUserFormValues } from 'utils/index'
 
 let _setErrors
 
-export default ({
+type TProps = {
+  isNew: boolean
+  initialValues: TSaveUserFormValues
+  initialErrors: TSaveUserFormValues | Record<string, unknown>
+  maxDateOfBirth: Date
+  countries: { key: string; value: string; flag: string; text: string }[]
+  apiErrors: { [key: string]: string }
+  onSubmit: (values: TSaveUserFormValues) => Promise<unknown>
+  isMakingRequest: boolean
+  setApiErrors: (apiErrors: { [key: string]: string }) => void
+}
+
+const SaveUserFormView = ({
   isNew,
   initialValues,
   initialErrors,
@@ -35,7 +37,7 @@ export default ({
   onSubmit,
   isMakingRequest,
   setApiErrors,
-}) => {
+}: TProps) => {
   //
   useEffect(() => {
     if (apiErrors) _setErrors(apiErrors)
@@ -105,14 +107,14 @@ export default ({
         const onCountryChange = (e, { value }) => {
           const err = checkPresence(String(value))
           setFieldError('country', err || undefined)
-          ;(e.target as any).name = 'country'
+          e.target.name = 'country'
           setFieldValue('country', value)
         }
 
         const onSexChange = (e, { value }) => {
           const err = checkPresence(String(value))
           setFieldError('sex', err || undefined)
-          ;(e.target as any).name = 'sex'
+          e.target.name = 'sex'
           setFieldValue('sex', value)
         }
 
@@ -277,3 +279,5 @@ export default ({
     </Formik>
   )
 }
+
+export default SaveUserFormView
