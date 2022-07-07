@@ -33,6 +33,10 @@ export default (_id: string): Promise<any> =>
               dispatch(setError(AppError.NoSuchQuestion))
               navigateTo(PageKey.ErrorPage)
               break
+            case PageKey.CreateQuestionPage:
+              dispatch(toggleModal(ModalName.QuestionModal, false, null))
+              dispatch(resetQuestionsData())
+              break
           }
 
           resolve(res)
