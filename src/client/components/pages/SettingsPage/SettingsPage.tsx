@@ -42,7 +42,7 @@ const SettingsPage = ({
   const dispatch = useDispatch()
   const socket = getSocket()
 
-  socket.on(SocketEvent.SettingsPageUpdate, (data: IUser) => {
+  socket.on(SocketEvent.FullAccountUpdate, (data: IUser) => {
     dispatch(storeUser(data))
     if (data.config.payment) dispatch(setCurrentAccountStatus(AccountStatus.PAID))
   })
