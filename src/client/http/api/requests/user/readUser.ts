@@ -7,7 +7,7 @@ import { getStore } from 'client/store/index'
 import { storeProfileData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
-export default (_id: string): Promise<any> => {
+export default (_id: string): Promise<unknown> => {
   //
   const { dispatch, getState } = getStore()
   const { API_PATH } = getState().environment

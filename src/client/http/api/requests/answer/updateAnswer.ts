@@ -4,7 +4,7 @@ import { getStore } from 'client/store/index'
 import { storeQuestionData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
-export default (inputData: IQuestion, formValues: TAnswerQuestionFormValues): Promise<any> =>
+export default (inputData: IQuestion, formValues: TAnswerQuestionFormValues): Promise<unknown> =>
   new Promise(async (resolve, reject) => {
     //
     const { dispatch, getState } = getStore()

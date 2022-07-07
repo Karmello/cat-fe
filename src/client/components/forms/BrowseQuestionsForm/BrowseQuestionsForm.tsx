@@ -4,11 +4,20 @@ import { Form, Grid } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
 import { AccountStatus } from 'shared/utils/index'
-import { TStore, FormName } from 'utils/index'
+import { TStore, FormName, TBrowseQuestionsFormValues } from 'utils/index'
 import { submitBrowseQuestionsForm } from 'client/helpers/index'
 
 import Menu from './Menu'
 import Options from './Options'
+
+type TProps = {
+  children: (setValues: (values: unknown, shouldValidate?: boolean) => void) => void
+  currentAccountStatus: AccountStatus
+  browseQuestionsForm: TBrowseQuestionsFormValues
+  setActivePage: (pageNo: number) => void
+  isLoading: boolean
+  onSubmit: (values: TBrowseQuestionsFormValues) => void
+}
 
 const BrowseQuestionsForm = ({
   children,
@@ -17,7 +26,7 @@ const BrowseQuestionsForm = ({
   setActivePage,
   isLoading,
   onSubmit,
-}) => {
+}: TProps) => {
   //
   useEffect(() => {
     submitBrowseQuestionsForm()
@@ -27,12 +36,7 @@ const BrowseQuestionsForm = ({
   const showMenu = currentAccountStatus === AccountStatus.PAID && !filterByOtherUser
 
   return (
-    <Formik
-      initialValues={browseQuestionsForm}
-      onSubmit={onSubmit}
-      validateOnChange={false}
-      validateOnBlur={false}
-    >
+    <Formik initialValues={browseQuestionsForm} onSubmit={onSubmit} validateOnChange={false} validateOnBlur={false}>
       {({ values, handleSubmit, setFieldError, setFieldValue, setValues }) => {
         //
         children(setValues)

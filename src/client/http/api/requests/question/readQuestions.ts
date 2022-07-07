@@ -6,7 +6,7 @@ import { getStore } from 'client/store/index'
 import { api } from 'client/http/index'
 import { storeQuestionsData, resetQuestionsData } from 'client/store/actions/index'
 
-export default (pageNo: number = 1): Promise<any> => {
+export default (pageNo = 1): Promise<unknown> => {
   //
   const { dispatch, getState } = getStore()
   const { environment, app, form, remoteData } = getState() as TStore

@@ -35,14 +35,16 @@ const AnswerQuestionForm = ({
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
   const [reanswerMode, setReanswerMode] = useState<boolean>(false)
 
-  const onSubmit = (values: TAnswerQuestionFormValues): Promise<any> | any => {
+  const onSubmit = (values: TAnswerQuestionFormValues): Promise<unknown> => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
-    return !reanswerMode
-      ? createAnswerRequest(inputData, values)
-      : updateAnswerRequest(inputData, values).then(() => {
-          setReanswerMode(false)
-          _resetForm()
-        })
+    if (reanswerMode) {
+      updateAnswerRequest(inputData, values).then(() => {
+        setReanswerMode(false)
+        _resetForm()
+      })
+    } else {
+      createAnswerRequest(inputData, values)
+    }
   }
 
   return (
@@ -109,9 +111,7 @@ const AnswerQuestionForm = ({
                           <>
                             <MyDivider height="5px" />
                             <Header.Subheader>
-                              {dict.modals.question.content.numOfVotesInfo(
-                                inputData.voting.answersCount
-                              )}
+                              {dict.modals.question.content.numOfVotesInfo(inputData.voting.answersCount)}
                             </Header.Subheader>
                           </>
                         )}

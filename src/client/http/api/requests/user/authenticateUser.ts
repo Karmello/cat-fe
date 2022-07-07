@@ -6,14 +6,9 @@ import { getStore } from 'client/store'
 import { getAccountStatus } from 'client/helpers/index'
 import { api } from 'client/http/index'
 
-import {
-  storeUser,
-  storeAuthToken,
-  setCurrentAccountStatus,
-  storeFormState,
-} from 'client/store/actions'
+import { storeUser, storeAuthToken, setCurrentAccountStatus, storeFormState } from 'client/store/actions'
 
-export default async (formValues?: TAuthenticationFormValues): Promise<any> => {
+export default async (formValues?: TAuthenticationFormValues): Promise<unknown> => {
   //
   const { dispatch, getState } = getStore()
   const { environment } = getState()

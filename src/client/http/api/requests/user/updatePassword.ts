@@ -3,7 +3,7 @@ import { TUpdatePasswordFormValues } from 'utils/index'
 import { getStore } from 'client/store'
 import { api } from 'client/http/index'
 
-export default async (formValues: TUpdatePasswordFormValues): Promise<any> => {
+export default async (formValues: TUpdatePasswordFormValues): Promise<unknown> => {
   //
   const {
     environment: { API_PATH },

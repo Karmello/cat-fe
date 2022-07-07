@@ -4,10 +4,7 @@ import { getStore } from 'client/store/index'
 import { toggleModal, storeQuestionData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
-export default async (
-  inputData: IQuestion,
-  formValues: TAnswerQuestionFormValues
-): Promise<any> => {
+export default async (inputData: IQuestion, formValues: TAnswerQuestionFormValues): Promise<unknown> => {
   //
   const { dispatch, getState } = getStore()
   const { environment, app } = getState()

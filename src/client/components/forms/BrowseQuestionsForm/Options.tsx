@@ -2,7 +2,7 @@ import React from 'react'
 import { Button, Form, Divider, Header } from 'semantic-ui-react'
 
 import { Filter, QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
-import { BROWSE_QUESTIONS_FORM_CONFIG, SORT_OPTIONS } from 'utils/index'
+import { BROWSE_QUESTIONS_FORM_CONFIG, SORT_OPTIONS, TBrowseQuestionsFormValues } from 'utils/index'
 import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 
@@ -14,13 +14,15 @@ import {
   getOnSubmitClickHandler,
 } from './handlers'
 
-const BrowseQuestionsFormOptions = ({
-  values,
-  isSubmitting,
-  setFieldValue,
-  setFieldError,
-  setActivePage,
-}) => {
+type TProps = {
+  values: TBrowseQuestionsFormValues
+  isSubmitting: boolean
+  setFieldValue: (field: string, value: unknown, shouldValidate?: boolean) => void
+  setFieldError: (field: string, message: string) => void
+  setActivePage: (pageNo: number) => void
+}
+
+const BrowseQuestionsFormOptions = ({ values, isSubmitting, setFieldValue, setFieldError, setActivePage }: TProps) => {
   //
   const { sortOptions } = BROWSE_QUESTIONS_FORM_CONFIG.find(c => c.filter === values.filter)
   const disabled = sortOptions.length === 1 || isSubmitting
@@ -66,12 +68,7 @@ const BrowseQuestionsFormOptions = ({
           <Button
             type="button"
             basic
-            onClick={getOnKeywordsClearClickHandler(
-              isSubmitting,
-              values.keywords,
-              setFieldValue,
-              setActivePage
-            )}
+            onClick={getOnKeywordsClearClickHandler(isSubmitting, values.keywords, setFieldValue, setActivePage)}
             style={{ height: '38px' }}
           >
             {dict.browseQuestionsPage.buttons.clear}
@@ -97,12 +94,7 @@ const BrowseQuestionsFormOptions = ({
               label={label}
               value={radioValues[Number(i)]}
               checked={values.keywordsMode === radioValues[Number(i)]}
-              onChange={getOnKeywordsModeChangeHandler(
-                isSubmitting,
-                values.keywords,
-                setFieldValue,
-                setActivePage
-              )}
+              onChange={getOnKeywordsModeChangeHandler(isSubmitting, values.keywords, setFieldValue, setActivePage)}
             />
           )
         })}

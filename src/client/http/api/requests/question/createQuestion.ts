@@ -6,7 +6,7 @@ import { getStore } from 'client/store/index'
 import { storeQuestionData, toggleModal } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
-export default (formValues: TCreateQuestionFormValues): Promise<any> =>
+export default (formValues: TCreateQuestionFormValues): Promise<unknown> =>
   new Promise(async (resolve, reject) => {
     //
     const { dispatch, getState } = getStore()

@@ -6,7 +6,7 @@ import { PageKey, TBrowseQuestionsFormValues } from 'utils/index'
 import { BrowseQuestionsForm, MySection, QuestionsList } from 'client/components/index'
 
 type TProps = {
-  children: (setValues: () => void) => void
+  children: (setValues: (values: unknown, shouldValidate?: boolean) => void) => void
   questions: { count: number; data: IQuestion[] }
   activePage: number
   setActivePage: (pageNo: number) => void
@@ -18,25 +18,13 @@ type TProps = {
 
 const BrowseQuestionsPageView = (props: TProps) => {
   //
-  const {
-    children,
-    questions,
-    activePage,
-    setActivePage,
-    isLoading,
-    onSubmit,
-    onPageNoChange,
-    onRemoveUsername,
-  } = props
+  const { children, questions, activePage, setActivePage, isLoading, onSubmit, onPageNoChange, onRemoveUsername } =
+    props
 
   return (
     <>
       <MySection name={PageKey.BrowseQuestionsPage} onRemoveUsername={onRemoveUsername}>
-        <BrowseQuestionsForm
-          setActivePage={setActivePage}
-          isLoading={isLoading}
-          onSubmit={onSubmit}
-        >
+        <BrowseQuestionsForm setActivePage={setActivePage} isLoading={isLoading} onSubmit={onSubmit}>
           {setValues => {
             children(setValues)
           }}

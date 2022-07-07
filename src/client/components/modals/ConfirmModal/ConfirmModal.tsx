@@ -7,10 +7,10 @@ import { toggleModal, toggleSnackBar } from 'client/store/actions/index'
 import dict from 'dictionary/index'
 
 type TProps = {
-  modal: any
+  modal: unknown
   header?: string
   snackBarMsg?: string
-  onProceedRequest: () => Promise<any>
+  onProceedRequest: () => Promise<unknown>
   children: (showModal: () => void) => void
 }
 
@@ -50,17 +50,8 @@ const ConfirmModal = ({ modal, header, snackBarMsg, onProceedRequest, children }
       </Modal.Content>
       <Modal.Actions>
         <Button.Group>
-          <Button
-            content={dict.modals.buttons.cancel}
-            onClick={hideModal}
-            disabled={makingRequest}
-          />
-          <Button
-            content={dict.modals.buttons.proceed}
-            onClick={onProceedClick}
-            disabled={makingRequest}
-            color="red"
-          />
+          <Button content={dict.modals.buttons.cancel} onClick={hideModal} disabled={makingRequest} />
+          <Button content={dict.modals.buttons.proceed} onClick={onProceedClick} disabled={makingRequest} color="red" />
         </Button.Group>
       </Modal.Actions>
     </Modal>

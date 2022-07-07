@@ -2,7 +2,7 @@ import { ApiUrlPath, ReportReason, IQuestion } from 'shared/utils/index'
 import { getStore } from 'client/store/index'
 import { api } from 'client/http/index'
 
-export default (question: IQuestion, reportReason: ReportReason): Promise<any> =>
+export default (question: IQuestion, reportReason: ReportReason): Promise<unknown> =>
   new Promise(async (resolve, reject) => {
     //
     const { getState } = getStore()

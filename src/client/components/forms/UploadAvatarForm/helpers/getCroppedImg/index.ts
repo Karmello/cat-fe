@@ -5,7 +5,7 @@ import createImage from './../createImg'
 export default async (
   imageSrc: string,
   pixelCrop: { width: number; height: number; x: number; y: number },
-  rotation: number = 0
+  rotation = 0
 ) => {
   //
   const image = await createImage(imageSrc)

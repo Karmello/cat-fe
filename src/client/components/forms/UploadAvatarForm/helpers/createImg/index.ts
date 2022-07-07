@@ -1,4 +1,4 @@
-export default (url: string): Promise<any> =>
+export default (url: string): Promise<unknown> =>
   new Promise((resolve, reject) => {
     const image = new Image()
     image.addEventListener('load', () => resolve(image))

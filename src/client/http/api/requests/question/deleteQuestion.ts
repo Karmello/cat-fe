@@ -5,7 +5,7 @@ import { api } from 'client/http/index'
 import { toggleModal, resetQuestionsData, setError } from 'client/store/actions/index'
 import { getStore } from 'client/store/index'
 
-export default (_id: string): Promise<any> =>
+export default (_id: string): Promise<unknown> =>
   new Promise(async (resolve, reject) => {
     //
     const { dispatch, getState } = getStore()
@@ -23,9 +23,7 @@ export default (_id: string): Promise<any> =>
           switch (app.currentPageKey) {
             case PageKey.BrowseQuestionsPage:
               dispatch(toggleModal(ModalName.QuestionModal, false, null))
-              const hiddenSearchQuestionsButton = document.getElementById(
-                'hiddenSearchQuestionsButton'
-              )
+              const hiddenSearchQuestionsButton = document.getElementById('hiddenSearchQuestionsButton')
               if (hiddenSearchQuestionsButton) hiddenSearchQuestionsButton.click()
               break
             case PageKey.QuestionPage:

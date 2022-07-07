@@ -2,23 +2,16 @@ import React from 'react'
 import { connect } from 'react-redux'
 import { Button, Grid } from 'semantic-ui-react'
 
-import { TStore, PageKey } from 'utils/index'
+import { TStore } from 'utils/index'
 
 type TProps = {
   no: number
   onNavPrevClick: () => void
   onNavNextClick: () => void
-  currentPageKey: PageKey
   questions: { count: number }
 }
 
-const QuestionNavigation = ({
-  no,
-  currentPageKey,
-  questions,
-  onNavPrevClick,
-  onNavNextClick,
-}: TProps) => {
+const QuestionNavigation = ({ no, questions, onNavPrevClick, onNavNextClick }: TProps) => {
   //
   if (questions.count <= 1) return null
 
@@ -34,6 +27,5 @@ const QuestionNavigation = ({
 }
 
 export default connect((store: TStore) => ({
-  currentPageKey: store.app.currentPageKey,
   questions: store.remoteData.questions,
 }))(QuestionNavigation)

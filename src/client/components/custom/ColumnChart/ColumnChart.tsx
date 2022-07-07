@@ -25,8 +25,7 @@ VictoryTheme.material.axis.style.tickLabels = {
 
 const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: TProps) => {
   //
-  const getColumnColor = ({ index }: any) =>
-    fade(DARK_BROWN, Number(data[index].votes / totalVotes))
+  const getColumnColor = ({ index }: { index: number }) => fade(DARK_BROWN, Number(data[index].votes / totalVotes))
 
   return (
     <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }} width={650} height={250}>
@@ -54,6 +53,7 @@ const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: TProps)
                 return [
                   {
                     mutation: props => {
+                      // eslint-disable-next-line react/prop-types
                       setHighlightedRowNo(Number(props.datum.x))
                     },
                   },

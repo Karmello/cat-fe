@@ -10,13 +10,7 @@ import { authenticateUserRequest } from 'client/http/index'
 import { AppBar, AppFooter, PageContainer } from 'client/components/index'
 import dict from 'src/dictionary/index'
 
-import {
-  getPageByPath,
-  getPageByKey,
-  getLocalItem,
-  removeLocalItem,
-  navigateTo,
-} from 'client/helpers/index'
+import { getPageByPath, getPageByKey, getLocalItem, removeLocalItem, navigateTo } from 'client/helpers/index'
 
 import AccountActivationMsg from './AccountActivationMsg/AccountActivationMsg'
 
@@ -135,7 +129,7 @@ const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
   )
 }
 
-export default connect<any, any, any>((store: TStore) => ({
+export default connect<unknown, unknown, unknown>((store: TStore) => ({
   currentAccountStatus: store.app.currentAccountStatus,
   currentPageKey: store.app.currentPageKey,
   user: store.remoteData.user,
