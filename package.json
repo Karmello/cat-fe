@@ -19,6 +19,7 @@
   "dependencies": {
     "@material-ui/core": "^4.11.3",
     "@material-ui/lab": "^4.0.0-alpha.57",
+    "@reduxjs/toolkit": "^1.8.3",
     "aws4": "^1.11.0",
     "axios": "^0.21.1",
     "cross-env": "^7.0.3",
@@ -37,7 +38,6 @@
     "react-router-dom": "^5.2.0",
     "react-semantic-ui-datepickers": "^2.13.0",
     "redux": "^4.0.5",
-    "redux-devtools-extension": "^2.13.8",
     "redux-logger": "^3.0.6",
     "redux-thunk": "^2.3.0",
     "rsuite": "^4.9.2",
