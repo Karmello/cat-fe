@@ -14,6 +14,7 @@
     "clean": "rimraf build",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "lint": "eslint src/**/*.{ts,tsx}",
+    "typecheck": "tsc --noEmit",
     "pull-shared": "git subtree pull --prefix src/lib/atw-shared https://$PAT@github.com/Karmello/ask-the-world-shared.git main --squash"
   },
   "dependencies": {

@@ -20,5 +20,11 @@ module.exports = {
     quotes: ['error', 'single', 'avoid-escape'],
     semi: ['error', 'never'],
     '@typescript-eslint/no-var-requires': 'off',
+    'react/jsx-uses-react': 2,
+  },
+  settings: {
+    react: {
+      version: 'detect',
+    },
   },
 }

@@ -6,12 +6,12 @@ import { toggleModal, resetQuestionsData, setError } from 'client/store/actions/
 import { getStore } from 'client/store/index'
 
 export default (_id: string): Promise<unknown> =>
-  new Promise(async (resolve, reject) => {
+  new Promise((resolve, reject) => {
     //
     const { dispatch, getState } = getStore()
     const { environment, app } = getState()
 
-    await api
+    api
       .delete(environment.API_PATH + ApiUrlPath.Question, {
         params: { _id },
       })

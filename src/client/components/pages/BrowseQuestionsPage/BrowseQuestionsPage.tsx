@@ -6,12 +6,7 @@ import { storeFormState, resetQuestionsData } from 'client/store/actions/index'
 import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers/index'
 import { readQuestionsRequest } from 'client/http/index'
 
-import {
-  FormName,
-  TStore,
-  TBrowseQuestionsFormValues,
-  BROWSE_QUESTIONS_FORM_CONFIG,
-} from 'utils/index'
+import { FormName, TStore, TBrowseQuestionsFormValues, BROWSE_QUESTIONS_FORM_CONFIG } from 'utils/index'
 
 import BrowseQuestionsPageView from './BrowseQuestionsPageView'
 
@@ -33,9 +28,7 @@ const BrowseQuestionsPage = ({ questions, browseQuestionsForm }: TProps) => {
     dispatch(
       storeFormState(FormName.BrowseQuestionsForm, {
         ...values,
-        sortBy: BROWSE_QUESTIONS_FORM_CONFIG.find(
-          c => c.filter === values.filter
-        ).sortOptions.includes(values.sortBy)
+        sortBy: BROWSE_QUESTIONS_FORM_CONFIG.find(c => c.filter === values.filter).sortOptions.includes(values.sortBy)
           ? values.sortBy
           : null,
       })

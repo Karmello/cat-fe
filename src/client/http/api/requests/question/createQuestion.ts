@@ -7,7 +7,7 @@ import { storeQuestionData, toggleModal } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
 export default (formValues: TCreateQuestionFormValues): Promise<unknown> =>
-  new Promise(async (resolve, reject) => {
+  new Promise((resolve, reject) => {
     //
     const { dispatch, getState } = getStore()
     const { app, environment } = getState()
@@ -18,7 +18,7 @@ export default (formValues: TCreateQuestionFormValues): Promise<unknown> =>
       return reject(AppError.IllegalAction)
     }
 
-    await api.post(environment.API_PATH + ApiUrlPath.Question, formValues).then(
+    api.post(environment.API_PATH + ApiUrlPath.Question, formValues).then(
       res => {
         // storing new data
         dispatch(storeQuestionData((res as AxiosResponse).data))

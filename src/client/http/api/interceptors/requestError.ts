@@ -5,12 +5,7 @@ import { PageKey } from 'utils/index'
 import { getStore } from 'client/store/index'
 import { getDelayReqPromise, navigateTo } from 'client/helpers/index'
 
-import {
-  toggleLoading,
-  httpRequestError,
-  setError,
-  toggleMakingRequest,
-} from 'client/store/actions/index'
+import { toggleLoading, httpRequestError, setError, toggleMakingRequest } from 'client/store/actions/index'
 
 export default async (err: AxiosError) => {
   //

@@ -100,22 +100,12 @@ const QuestionOptions = ({
       () => {
         setMakingRequest(false)
         dispatch(toggleModal(ModalName.ReportQuestionModal, false))
-        dispatch(
-          toggleSnackBar(
-            AppSnackBarType.Success,
-            dict.questionPage.header.dropdown.questionReportedMsg
-          )
-        )
+        dispatch(toggleSnackBar(AppSnackBarType.Success, dict.questionPage.header.dropdown.questionReportedMsg))
       },
       () => {
         setMakingRequest(false)
         dispatch(toggleModal(ModalName.ReportQuestionModal, false))
-        dispatch(
-          toggleSnackBar(
-            AppSnackBarType.Error,
-            dict.questionPage.header.dropdown.questionAlreadyReportedMsg
-          )
-        )
+        dispatch(toggleSnackBar(AppSnackBarType.Error, dict.questionPage.header.dropdown.questionAlreadyReportedMsg))
       }
     )
   }

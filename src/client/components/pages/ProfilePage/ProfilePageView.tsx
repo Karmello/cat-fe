@@ -1,15 +1,6 @@
 import React from 'react'
 
-import {
-  Header,
-  Segment,
-  Icon,
-  Grid,
-  Placeholder,
-  Button,
-  Divider,
-  Statistic,
-} from 'semantic-ui-react'
+import { Header, Segment, Icon, Grid, Placeholder, Button, Divider, Statistic } from 'semantic-ui-react'
 
 import { IUser, AccountStatus } from 'shared/utils/index'
 import { COUNTRY_FLAG_SIZE, TProfileData, PageKey } from 'utils/index'
@@ -28,13 +19,11 @@ type TProps = {
 
 const ProfilePageView = (props: TProps) => {
   //
-  const { currentAccountStatus, profileData, authUser, src, countryLabel, onUserQuestionsClick } =
-    props
+  const { currentAccountStatus, profileData, authUser, src, countryLabel, onUserQuestionsClick } = props
 
   if (!authUser) return null
 
-  const showGoToQuestionsButton =
-    currentAccountStatus === AccountStatus.PAID && profileData?.count.questions > 0
+  const showGoToQuestionsButton = currentAccountStatus === AccountStatus.PAID && profileData?.count.questions > 0
 
   return (
     <MySection name={PageKey.ProfilePage}>
@@ -47,16 +36,10 @@ const ProfilePageView = (props: TProps) => {
                   <div style={{ display: 'flex' }}>
                     <div style={{ flex: 1 }}>
                       <Header>
-                        <span style={{ textDecoration: 'underline' }}>
-                          {profileData.user.username}
-                        </span>
+                        <span style={{ textDecoration: 'underline' }}>{profileData.user.username}</span>
                         {authUser._id === profileData.user._id && authUser.config.payment && (
                           <span style={{ marginLeft: '7px', position: 'relative', bottom: '1px' }}>
-                            <Icon
-                              title={dict.profilePage.badge.fullAccount}
-                              name="star"
-                              color="yellow"
-                            />
+                            <Icon title={dict.profilePage.badge.fullAccount} name="star" color="yellow" />
                           </span>
                         )}
                       </Header>
@@ -64,18 +47,12 @@ const ProfilePageView = (props: TProps) => {
                       <Header.Subheader>
                         <div style={{ display: 'flex', alignItems: 'flex-end' }}>
                           <div>
-                            <a href={'mailto:' + profileData.user.email}>
-                              {profileData.user.email}
-                            </a>
+                            <a href={'mailto:' + profileData.user.email}>{profileData.user.email}</a>
                           </div>
                           <div>
                             {authUser._id === profileData.user._id && (
-                              <span
-                                style={{ marginLeft: '7px', position: 'relative', top: '-2px' }}
-                              >
-                                {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
-                                  currentAccountStatus
-                                ) && (
+                              <span style={{ marginLeft: '7px', position: 'relative', top: '-2px' }}>
+                                {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(currentAccountStatus) && (
                                   <Icon
                                     title={dict.profilePage.badge.emailStatus.confirmed}
                                     name="check"
@@ -111,11 +88,7 @@ const ProfilePageView = (props: TProps) => {
                     <Statistic.Value>{formatNumber(profileData.count.questions)}</Statistic.Value>
                     <Statistic.Label>
                       <div style={{ marginTop: '10px' }}>
-                        {
-                          dict.homePage.stats.question[
-                            profileData.count.questions === 1 ? 'singular' : 'plural'
-                          ]
-                        }
+                        {dict.homePage.stats.question[profileData.count.questions === 1 ? 'singular' : 'plural']}
                       </div>
                     </Statistic.Label>
                   </Statistic>
@@ -123,11 +96,7 @@ const ProfilePageView = (props: TProps) => {
                     <Statistic.Value>{formatNumber(profileData.count.answers)}</Statistic.Value>
                     <Statistic.Label>
                       <div style={{ marginTop: '10px' }}>
-                        {
-                          dict.homePage.stats.answer[
-                            profileData.count.answers === 1 ? 'singular' : 'plural'
-                          ]
-                        }
+                        {dict.homePage.stats.answer[profileData.count.answers === 1 ? 'singular' : 'plural']}
                       </div>
                     </Statistic.Label>
                   </Statistic>

@@ -35,20 +35,15 @@ export default (req: Request, res: Response) => {
   fs.readFile('build/client/index.html', 'utf8', (err, file) => {
     if (!err && file) {
       res.send(
-        file
-          .replace(
-            '<style id="jss-server-side"></style>',
-            `<style id="jss-server-side">${css}</style>`
-          )
-          .replace(
-            '<div id="root"></div>',
-            `
+        file.replace('<style id="jss-server-side"></style>', `<style id="jss-server-side">${css}</style>`).replace(
+          '<div id="root"></div>',
+          `
             <div id="root">${app}</div>
             <div id="initialState" style="display:none">
               ${encodeURIComponent(JSON.stringify(store.getState()))}
             </div>
           `
-          )
+        )
       )
     } else {
       return res.status(404).end(JSON.stringify(err))

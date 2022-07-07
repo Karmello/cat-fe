@@ -13,44 +13,21 @@ type TProps = {
   wasAnsweredByAuthUser: boolean
 }
 
-const QuestionStatusIcons = ({
-  user,
-  inputData,
-  isFollowedByRequestor,
-  wasAnsweredByAuthUser,
-}: TProps) => (
+const QuestionStatusIcons = ({ user, inputData, isFollowedByRequestor, wasAnsweredByAuthUser }: TProps) => (
   <span>
     {user && user._id === inputData.creatorId && (
       <span title={dict.browseQuestionsPage.fields.filter.created}>
-        <Icon
-          {...APP_ICONS.created}
-          fitted
-          bordered
-          size="small"
-          style={{ backgroundColor: 'white' }}
-        />
+        <Icon {...APP_ICONS.created} fitted bordered size="small" style={{ backgroundColor: 'white' }} />
       </span>
     )}
     {wasAnsweredByAuthUser && (
       <span title={dict.browseQuestionsPage.fields.filter.answered}>
-        <Icon
-          {...APP_ICONS.answered}
-          fitted
-          bordered
-          size="small"
-          style={{ backgroundColor: 'white' }}
-        />
+        <Icon {...APP_ICONS.answered} fitted bordered size="small" style={{ backgroundColor: 'white' }} />
       </span>
     )}
     {isFollowedByRequestor && (
       <span title={dict.browseQuestionsPage.fields.filter.followed}>
-        <Icon
-          {...APP_ICONS.followed}
-          fitted
-          bordered
-          size="small"
-          style={{ backgroundColor: 'white' }}
-        />
+        <Icon {...APP_ICONS.followed} fitted bordered size="small" style={{ backgroundColor: 'white' }} />
       </span>
     )}
   </span>

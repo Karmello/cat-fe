@@ -69,11 +69,9 @@ const QuestionsList = ({
         <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}>
           {questions.data.map((item: IQuestion, i) => {
             //
-            const onItemClick = () =>
-              !isLoading && dispatch(toggleModal(ModalName.QuestionModal, true, item._id))
+            const onItemClick = () => !isLoading && dispatch(toggleModal(ModalName.QuestionModal, true, item._id))
 
-            const onAvatarClick = () =>
-              !isLoading && navigateTo(PageKey.ProfilePage, { _id: item.creatorId })
+            const onAvatarClick = () => !isLoading && navigateTo(PageKey.ProfilePage, { _id: item.creatorId })
 
             let key = `${browseQuestionsForm.filter}_${item._id}`
             if (browseQuestionsForm.userFilter) key += `_${browseQuestionsForm.userFilter._id}`
@@ -94,9 +92,7 @@ const QuestionsList = ({
                     activePage={activePage}
                     animationDelay={Math.round(
                       QUESTION_LIST_ITEM_SHOW_DELAY /
-                        (questions.data.length < READ_QUESTIONS_MAX
-                          ? questions.data.length
-                          : READ_QUESTIONS_MAX)
+                        (questions.data.length < READ_QUESTIONS_MAX ? questions.data.length : READ_QUESTIONS_MAX)
                     )}
                     item={item}
                     onItemClick={onItemClick}

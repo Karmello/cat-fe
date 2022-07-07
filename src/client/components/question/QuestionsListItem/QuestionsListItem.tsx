@@ -19,16 +19,8 @@ type TProps = {
 
 const QuestionsListItem = (props: TProps) => {
   //
-  const {
-    currentAccountStatus,
-    remoteData,
-    index,
-    activePage,
-    animationDelay,
-    item,
-    onItemClick,
-    onAvatarClick,
-  } = props
+  const { currentAccountStatus, remoteData, index, activePage, animationDelay, item, onItemClick, onAvatarClick } =
+    props
 
   if (!item.ui) {
     item.ui = { no: index + 1 + (activePage - 1) * READ_QUESTIONS_MAX, visible: false }

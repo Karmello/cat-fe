@@ -6,12 +6,12 @@ import { api } from 'client/http/index'
 import { submitBrowseQuestionsForm } from 'client/helpers/index'
 
 export default (inputData: IQuestion): Promise<unknown> =>
-  new Promise(async (resolve, reject) => {
+  new Promise((resolve, reject) => {
     //
     const { dispatch, getState } = getStore()
     const { environment, app, form } = getState()
 
-    await api
+    api
       .post(environment.API_PATH + ApiUrlPath.Follow, undefined, {
         params: {
           _id: inputData._id,

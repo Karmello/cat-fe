@@ -18,10 +18,7 @@ export default (state: TStore) => {
   store = configureStore({
     reducer,
     middleware: getDefaultMiddleware =>
-      getDefaultMiddleware({ serializableCheck: false }).concat(
-        thunk,
-        createLogger({ collapsed: true })
-      ),
+      getDefaultMiddleware({ serializableCheck: false }).concat(thunk, createLogger({ collapsed: true })),
     devTools: showDevTools && {
       name: `${APP_NAME} - ${APP_ENV}`,
     },

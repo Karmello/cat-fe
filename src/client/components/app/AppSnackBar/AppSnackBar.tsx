@@ -20,11 +20,7 @@ const AppSnackBar = ({ type, msg, link }: TProps) => {
   const handleClose = () => dispatch(toggleSnackBar())
 
   return (
-    <Snackbar
-      anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-      open={true}
-      onClose={handleClose}
-    >
+    <Snackbar anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} open={true} onClose={handleClose}>
       <Alert elevation={6} severity={type} variant="filled">
         <div style={{ fontSize: '14px' }}>{msg}</div>
         {link && (

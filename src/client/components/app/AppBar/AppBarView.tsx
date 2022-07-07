@@ -15,18 +15,11 @@ type TProps = {
   donationPaymentLink: string
 }
 
-const AppBarView = ({
-  navigateTo,
-  handleLogout,
-  currentAccountStatus,
-  disabled,
-  donationPaymentLink,
-}: TProps) => {
+const AppBarView = ({ navigateTo, handleLogout, currentAccountStatus, disabled, donationPaymentLink }: TProps) => {
   //
   const onDonationClick = () => window.open(donationPaymentLink, '_blank')
 
-  const getOnClickHandler = (pageKey?: PageKey) =>
-    pageKey ? () => navigateTo(pageKey) : () => handleLogout()
+  const getOnClickHandler = (pageKey?: PageKey) => (pageKey ? () => navigateTo(pageKey) : () => handleLogout())
 
   return (
     <Menu inverted fixed="top" style={{ paddingLeft: '1em', paddingRight: '1em' }}>
@@ -60,18 +53,14 @@ const AppBarView = ({
               </>
             )}
             {currentAccountStatus === AccountStatus.PAID && (
-              <Dropdown.Item onClick={onDonationClick}>
-                {dict.app.appBar.menu.items.donation}
-              </Dropdown.Item>
+              <Dropdown.Item onClick={onDonationClick}>{dict.app.appBar.menu.items.donation}</Dropdown.Item>
             )}
             <Dropdown.Item onClick={getOnClickHandler(PageKey.AboutPage)}>
               {dict.app.appBar.menu.items.about}
             </Dropdown.Item>
             <Dropdown.Divider />
             {currentAccountStatus !== AccountStatus.UNKNOWN ? (
-              <Dropdown.Item onClick={getOnClickHandler()}>
-                {dict.app.appBar.menu.items.logout}
-              </Dropdown.Item>
+              <Dropdown.Item onClick={getOnClickHandler()}>{dict.app.appBar.menu.items.logout}</Dropdown.Item>
             ) : (
               <Dropdown.Item onClick={getOnClickHandler(PageKey.AuthPage)}>
                 {dict.app.appBar.menu.items.login}

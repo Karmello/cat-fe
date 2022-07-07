@@ -14,12 +14,7 @@ const UserAvatar = ({ customUserId, size, onClick }: TProps) => {
   const avatarDefault = require('src/assets/avatar-default.png')
 
   return (
-    <BucketImgLoader
-      size={size}
-      src={getUserAvatarUrl(customUserId)}
-      defaultImg={avatarDefault}
-      onClick={onClick}
-    />
+    <BucketImgLoader size={size} src={getUserAvatarUrl(customUserId)} defaultImg={avatarDefault} onClick={onClick} />
   )
 }
 

@@ -16,12 +16,7 @@ type TProps = {
   }[]
 }
 
-const ContextMenu = ({
-  label = 'Context menu',
-  isLoading = false,
-  isDisabled = false,
-  items = [],
-}: TProps) => (
+const ContextMenu = ({ label = 'Context menu', isLoading = false, isDisabled = false, items = [] }: TProps) => (
   <Dropdown
     button
     icon="dropdown"

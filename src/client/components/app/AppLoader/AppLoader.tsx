@@ -11,9 +11,7 @@ type TProps = {
 }
 
 const AppLoader = ({ isLoading, currentQuestionId }: TProps) =>
-  isLoading && !currentQuestionId ? (
-    <Loader indeterminate active={true} content={dict.app.appLoader.content} />
-  ) : null
+  isLoading && !currentQuestionId ? <Loader indeterminate active={true} content={dict.app.appLoader.content} /> : null
 
 export default connect((store: TStore) => ({
   isLoading: store.app.isLoading,

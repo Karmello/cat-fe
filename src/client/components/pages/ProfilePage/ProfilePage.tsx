@@ -8,13 +8,7 @@ import { TStore, TProfileData, PageKey, FormName } from 'utils/index'
 import { readUser } from 'client/http/index'
 import { storeFormState } from 'client/store/actions/index'
 
-import {
-  getPageByKey,
-  getCountryFlagUrl,
-  navigateTo,
-  getUserAvatarUrl,
-  Imgs,
-} from 'client/helpers/index'
+import { getPageByKey, getCountryFlagUrl, navigateTo, getUserAvatarUrl, Imgs } from 'client/helpers/index'
 
 import ProfilePageView from './ProfilePageView'
 
@@ -69,9 +63,7 @@ const ProfilePage = (props: TProps) => {
       authUser={authUser}
       profileData={profileData}
       src={profileData && getCountryFlagUrl(profileData.user)}
-      countryLabel={
-        profileData && COUNTRIES.find(item => item.value === profileData.user.country).label
-      }
+      countryLabel={profileData && COUNTRIES.find(item => item.value === profileData.user.country).label}
       onUserQuestionsClick={onUserQuestionsClick}
     />
   )

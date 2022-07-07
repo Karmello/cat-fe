@@ -14,13 +14,7 @@ type TProps = {
   onPageNoChange: (pageNo) => void
 }
 
-const QuestionsListNav = ({
-  questions,
-  totalPages,
-  activePage,
-  hideTotal,
-  onPageNoChange,
-}: TProps) => {
+const QuestionsListNav = ({ questions, totalPages, activePage, hideTotal, onPageNoChange }: TProps) => {
   //
   const NavDropdown = (
     <Dropdown

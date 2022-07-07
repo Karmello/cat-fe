@@ -17,8 +17,8 @@ export default (_id: string): Promise<unknown> => {
     return
   }
 
-  return new Promise(async (resolve, reject) => {
-    await api
+  return new Promise((resolve, reject) => {
+    api
       .get(API_PATH + ApiUrlPath.User, {
         params: {
           _id,

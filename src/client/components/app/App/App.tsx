@@ -15,12 +15,8 @@ const App = () => {
     const jssStyles = document.querySelector('#jss-server-side')
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
 
-    window.addEventListener('popstate', () =>
-      dispatch(toggleModal(ModalName.QuestionModal, false, null))
-    )
-    return window.removeEventListener('popstate', () =>
-      dispatch(toggleModal(ModalName.QuestionModal, false, null))
-    )
+    window.addEventListener('popstate', () => dispatch(toggleModal(ModalName.QuestionModal, false, null)))
+    return window.removeEventListener('popstate', () => dispatch(toggleModal(ModalName.QuestionModal, false, null)))
   }, [dispatch])
 
   if (process.env.NODE_ENV === AppEnv.Test) return null

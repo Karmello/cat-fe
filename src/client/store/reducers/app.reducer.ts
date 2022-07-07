@@ -1,13 +1,6 @@
 import { TAction, ActionName } from 'utils/index'
 
-const {
-  SwitchPage,
-  ToggleLoading,
-  ToggleSnackBar,
-  SetError,
-  SetCurrentAccountStatus,
-  ToggleMakingRequest,
-} = ActionName
+const { SwitchPage, ToggleLoading, ToggleSnackBar, SetError, SetCurrentAccountStatus, ToggleMakingRequest } = ActionName
 
 export default (state = {}, action: TAction) => {
   //

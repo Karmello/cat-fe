@@ -32,11 +32,7 @@ const DeactivationForm = () => (
         return (
           <Form onSubmit={handleSubmit}>
             <Form.Field>
-              <Checkbox
-                label={dict.settingsPage.deactivation.label}
-                checked={values.confirmed}
-                onChange={onChange}
-              />
+              <Checkbox label={dict.settingsPage.deactivation.label} checked={values.confirmed} onChange={onChange} />
             </Form.Field>
             <Divider section />
             <Button
