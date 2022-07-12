@@ -2,14 +2,14 @@ import React, { useEffect, useState } from 'react'
 import { connect, useDispatch } from 'react-redux'
 import { Modal, Form } from 'semantic-ui-react'
 
-import { IQuestion, AccountStatus } from 'shared/utils/index'
+import { IQuestion, AccountStatus, READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { Direction, ModalName, TStore } from 'utils/index'
 import { storeQuestionData, toggleModal } from 'client/store/actions/index'
 import { AnswerQuestionForm } from 'client/components/index'
 import { readQuestionRequest } from 'client/http/index'
 
 type TProps = {
-  questionModal: { questionId: string; open: boolean }
+  questionModal: { open: boolean; questionId: string; questionNo: number }
   currentAccountStatus: AccountStatus
   question: IQuestion
   questions: { data: IQuestion[] }
@@ -45,15 +45,27 @@ const QuestionModal = ({ questionModal, currentAccountStatus, question, question
     //
     const currentIndex = questions.data.findIndex(q => q._id === questionModal.questionId)
 
-    let newIndex
+    let newIndex, newNo
 
     if (direction === Direction.Prev) {
-      newIndex = currentIndex > 0 ? currentIndex - 1 : questions.data.length - 1
+      if (currentIndex > 0) {
+        newIndex = currentIndex - 1
+        newNo = questionModal.questionNo - 1
+      } else {
+        newIndex = questions.data.length - 1
+        newNo = questionModal.questionNo + questions.data.length - 1
+      }
     } else {
-      newIndex = currentIndex < questions.data.length - 1 ? currentIndex + 1 : 0
+      if (currentIndex < questions.data.length - 1) {
+        newIndex = currentIndex + 1
+        newNo = questionModal.questionNo + 1
+      } else {
+        newIndex = 0
+        newNo = questionModal.questionNo - questions.data.length + 1
+      }
     }
 
-    dispatch(toggleModal(ModalName.QuestionModal, true, questions.data[newIndex]._id.toString()))
+    dispatch(toggleModal(ModalName.QuestionModal, true, questions.data[newIndex]._id.toString(), newNo))
   }
 
   if (!questionModal.questionId) return null
@@ -66,7 +78,7 @@ const QuestionModal = ({ questionModal, currentAccountStatus, question, question
         <Form loading={isFetchingVoting}>
           {inputData && (
             <AnswerQuestionForm
-              no={questions.data.findIndex(q => q._id === questionModal.questionId) + 1}
+              no={questionModal.questionNo}
               inputData={{ ...inputData, ...question }}
               onNavigate={onNavigate}
               onModalClose={onClose}

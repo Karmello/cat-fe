@@ -70,7 +70,15 @@ const QuestionsList = ({
           {questions.data.map((item: IQuestion, i) => {
             //
             const onItemClick = () =>
-              !isLoading && dispatch(toggleModal(ModalName.QuestionModal, true, item._id.toString()))
+              !isLoading &&
+              dispatch(
+                toggleModal(
+                  ModalName.QuestionModal,
+                  true,
+                  item._id.toString(),
+                  (activePage - 1) * READ_QUESTIONS_MAX + i + 1
+                )
+              )
 
             const onAvatarClick = () =>
               !isLoading && navigateTo(PageKey.ProfilePage, { _id: item.creatorId.toString() })

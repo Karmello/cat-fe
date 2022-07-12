@@ -14,6 +14,7 @@ export default (state = {}, action: TAction) => {
         [payload.name]: {
           open: payload.open,
           questionId: payload.questionId,
+          questionNo: payload.questionNo,
         },
       }
     //
