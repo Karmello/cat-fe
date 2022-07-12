@@ -66,6 +66,7 @@ const QuestionModal = ({ questionModal, currentAccountStatus, question, question
         <Form loading={isFetchingVoting}>
           {inputData && (
             <AnswerQuestionForm
+              no={questions.data.findIndex(q => q._id === questionModal.questionId) + 1}
               inputData={{ ...inputData, ...question }}
               onNavigate={onNavigate}
               onModalClose={onClose}

@@ -13,6 +13,7 @@ import dict from 'dictionary/index'
 import initialValues from './initialValues'
 
 type TProps = {
+  no?: number
   inputData: IQuestion
   previewMode?: boolean
   onNavigate?: (direction: Direction) => void
@@ -24,6 +25,7 @@ type TProps = {
 let _resetForm
 
 const AnswerQuestionForm = ({
+  no,
   inputData,
   previewMode,
   onNavigate,
@@ -73,11 +75,7 @@ const AnswerQuestionForm = ({
               <>
                 <div style={{ display: 'flex' }}>
                   <div style={{ flex: 1 }}>
-                    <QuestionNavigation
-                      no={inputData.ui?.no}
-                      onNavPrevClick={onNavPrevClick}
-                      onNavNextClick={onNavNextClick}
-                    />
+                    <QuestionNavigation no={no} onNavPrevClick={onNavPrevClick} onNavNextClick={onNavNextClick} />
                   </div>
                   <div>
                     <QuestionOptions

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { connect } from 'react-redux'
 import { Header, Segment, Transition } from 'semantic-ui-react'
 
-import { IQuestion, READ_QUESTIONS_MAX, AccountStatus } from 'shared/utils/index'
+import { IQuestion, AccountStatus } from 'shared/utils/index'
 import { TRemoteData, TStore } from 'utils/index'
 import { UserAvatar } from 'client/components/index'
 
@@ -19,20 +19,13 @@ type TProps = {
 
 const QuestionsListItem = (props: TProps) => {
   //
-  const { currentAccountStatus, remoteData, index, activePage, animationDelay, item, onItemClick, onAvatarClick } =
-    props
+  const { currentAccountStatus, remoteData, index, animationDelay, item, onItemClick, onAvatarClick } = props
 
-  if (!item.ui) {
-    item.ui = { no: index + 1 + (activePage - 1) * READ_QUESTIONS_MAX, visible: false }
-  }
-
-  const [visible, setVisibility] = useState<boolean>(item.ui.visible || false)
+  const [visible, setVisibility] = useState<boolean>(false)
 
   useEffect(() => {
     if (!visible) {
       setTimeout(() => {
-        // item.ui.no = index + 1 + (activePage - 1) * READ_QUESTIONS_MAX
-        // item.ui. = true
         setVisibility(true)
       }, index * animationDelay)
     }
