@@ -43,7 +43,9 @@ const AnswerQuestionForm = ({
         _resetForm()
       })
     } else {
-      createAnswerRequest(inputData, values)
+      createAnswerRequest(inputData, values).catch(() => {
+        _resetForm()
+      })
     }
   }
 

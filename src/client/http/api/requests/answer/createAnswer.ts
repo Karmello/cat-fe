@@ -12,7 +12,8 @@ export default async (inputData: IQuestion, formValues: TAnswerQuestionFormValue
 
   // account status check
   if (![AccountStatus.CONFIRMED, AccountStatus.PAID].includes(app.currentAccountStatus)) {
-    return dispatch(toggleModal(ModalName.NoAccessModal, true))
+    dispatch(toggleModal(ModalName.NoAccessModal, true))
+    return Promise.reject()
   }
 
   // updating data being sent
