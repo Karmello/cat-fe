@@ -32,7 +32,7 @@ const QuestionsListItem = (props: TProps) => {
     if (!visible) {
       setTimeout(() => {
         // item.ui.no = index + 1 + (activePage - 1) * READ_QUESTIONS_MAX
-        // item.ui.visible = true
+        // item.ui. = true
         setVisibility(true)
       }, index * animationDelay)
     }
