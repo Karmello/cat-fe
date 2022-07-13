@@ -1,30 +1,29 @@
 import React, { useEffect, useState } from 'react'
-import { connect, useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
+import { Header, Segment, Icon, Grid, Placeholder, Button, Divider, Statistic } from 'semantic-ui-react'
 import qs from 'qs'
 
-import { Filter, COUNTRIES, IUser, SortBy, AccountStatus } from 'shared/utils/index'
-import { TStore, TProfileData, PageKey, FormName } from 'utils/index'
+import { Filter, COUNTRIES, SortBy, AccountStatus } from 'shared/utils/index'
+import { FormName, COUNTRY_FLAG_SIZE, TProfileData, PageKey } from 'utils/index'
 import { readUser } from 'client/http/index'
 import { storeFormState } from 'client/store/actions/index'
+import { useStoreData } from 'client/hooks'
+import { formatNumber, getPageByKey, getCountryFlagUrl, navigateTo, getUserAvatarUrl, Imgs } from 'client/helpers/index'
+import { UserAvatar, MySection, MyDivider } from 'client/components/index'
+import dict from 'dictionary/index'
 
-import { getPageByKey, getCountryFlagUrl, navigateTo, getUserAvatarUrl, Imgs } from 'client/helpers/index'
-
-import ProfilePageView from './view'
-
-type TProps = {
-  currentAccountStatus: AccountStatus
-  authUser: IUser
-}
-
-const ProfilePage = (props: TProps) => {
+const ProfilePage = () => {
   //
+  const {
+    app: { currentAccountStatus },
+    remoteData: { user },
+  } = useStoreData()
+
   const dispatch = useDispatch()
   const { pathname, search } = useLocation()
 
   const [profileData, setProfileData] = useState<TProfileData>(null)
-
-  const { currentAccountStatus, authUser } = props
 
   useEffect(() => {
     //
@@ -32,7 +31,7 @@ const ProfilePage = (props: TProps) => {
 
     if (pathname === pagePath) {
       const { _id } = qs.parse(search.substring(1))
-      Imgs.remove(getUserAvatarUrl(authUser._id.toString()))
+      Imgs.remove(getUserAvatarUrl(user._id.toString()))
       readUser(_id as string).then(
         res => setProfileData(res.data),
         () => setProfileData(null)
@@ -47,7 +46,7 @@ const ProfilePage = (props: TProps) => {
       sortBy: SortBy.DateCreated,
       userFilter: null,
     }
-    if (profileData.user._id !== authUser._id) {
+    if (profileData.user._id !== user._id) {
       values.userFilter = {
         _id: profileData.user._id,
         username: profileData.user.username,
@@ -57,19 +56,115 @@ const ProfilePage = (props: TProps) => {
     navigateTo(PageKey.BrowseQuestionsPage)
   }
 
+  const countryLabel = profileData && COUNTRIES.find(item => item.value === profileData.user.country).label
+  const src = profileData && getCountryFlagUrl(profileData.user)
+  const showGoToQuestionsButton = currentAccountStatus === AccountStatus.PAID && profileData?.count.questions > 0
+
+  if (!user) return null
+
   return (
-    <ProfilePageView
-      currentAccountStatus={currentAccountStatus}
-      authUser={authUser}
-      profileData={profileData}
-      src={profileData && getCountryFlagUrl(profileData.user)}
-      countryLabel={profileData && COUNTRIES.find(item => item.value === profileData.user.country).label}
-      onUserQuestionsClick={onUserQuestionsClick}
-    />
+    <MySection name={PageKey.ProfilePage}>
+      <Grid columns={2} stackable>
+        <Grid.Column width={10}>
+          <div style={{ maxWidth: '400px', margin: '0 auto' }}>
+            {profileData ? (
+              <>
+                <Segment padded>
+                  <div style={{ display: 'flex' }}>
+                    <div style={{ flex: 1 }}>
+                      <Header>
+                        <span style={{ textDecoration: 'underline' }}>{profileData.user.username}</span>
+                        {user._id === profileData.user._id && user.config.payment && (
+                          <span style={{ marginLeft: '7px', position: 'relative', bottom: '1px' }}>
+                            <Icon title={dict.profilePage.badge.fullAccount} name="star" color="yellow" />
+                          </span>
+                        )}
+                      </Header>
+                      <MyDivider />
+                      <Header.Subheader>
+                        <div style={{ display: 'flex', alignItems: 'flex-end' }}>
+                          <div>
+                            <a href={'mailto:' + profileData.user.email}>{profileData.user.email}</a>
+                          </div>
+                          <div>
+                            {user._id === profileData.user._id && (
+                              <span style={{ marginLeft: '7px', position: 'relative', top: '-2px' }}>
+                                {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(currentAccountStatus) && (
+                                  <Icon
+                                    title={dict.profilePage.badge.emailStatus.confirmed}
+                                    name="check"
+                                    color="green"
+                                    size="large"
+                                  />
+                                )}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </Header.Subheader>
+                      <MyDivider />
+                      <Header.Subheader>
+                        {dict.profilePage.badge.userSinceInfo(profileData.user.config.registeredAt)}
+                      </Header.Subheader>
+                    </div>
+                    <div>
+                      <img
+                        src={src}
+                        title={countryLabel}
+                        alt={countryLabel}
+                        width={COUNTRY_FLAG_SIZE}
+                        height={COUNTRY_FLAG_SIZE / 1.5}
+                        style={{ position: 'relative', top: '-8px', border: '1px dotted' }}
+                      />
+                    </div>
+                  </div>
+                </Segment>
+                <Divider hidden section />
+                <Statistic.Group size="tiny" widths="2" color="yellow">
+                  <Statistic>
+                    <Statistic.Value>{formatNumber(profileData.count.questions)}</Statistic.Value>
+                    <Statistic.Label>
+                      <div style={{ marginTop: '10px' }}>
+                        {dict.homePage.stats.question[profileData.count.questions === 1 ? 'singular' : 'plural']}
+                      </div>
+                    </Statistic.Label>
+                  </Statistic>
+                  <Statistic>
+                    <Statistic.Value>{formatNumber(profileData.count.answers)}</Statistic.Value>
+                    <Statistic.Label>
+                      <div style={{ marginTop: '10px' }}>
+                        {dict.homePage.stats.answer[profileData.count.answers === 1 ? 'singular' : 'plural']}
+                      </div>
+                    </Statistic.Label>
+                  </Statistic>
+                </Statistic.Group>
+                <Divider section />
+                {showGoToQuestionsButton && (
+                  <>
+                    <div style={{ textAlign: 'center' }}>
+                      <Button
+                        color="blue"
+                        content={dict.profilePage.buttons.goToQuestions}
+                        onClick={onUserQuestionsClick}
+                      />
+                    </div>
+                    <Divider hidden />
+                  </>
+                )}
+              </>
+            ) : (
+              <Placeholder style={{ height: '50px' }}>
+                <Placeholder.Image square />
+              </Placeholder>
+            )}
+          </div>
+        </Grid.Column>
+        <Grid.Column width={6}>
+          <UserAvatar customUserId={profileData && profileData.user._id.toString()} size="L" />
+        </Grid.Column>
+      </Grid>
+    </MySection>
   )
 }
 
-export default connect((store: TStore) => ({
-  currentAccountStatus: store.app.currentAccountStatus,
-  authUser: store.remoteData.user,
-}))(ProfilePage)
+export default ProfilePage
