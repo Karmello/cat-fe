@@ -1,25 +1,33 @@
 import React from 'react'
-import { connect } from 'react-redux'
 import { Formik } from 'formik'
 import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
 
 import { ReportReason } from 'shared/utils/index'
-import { ModalName, TStore, TModal } from 'utils/index'
+import { ModalName } from 'utils/index'
 import { MyDivider } from 'client/components/index'
+import { useStoreData } from 'client/hooks'
 import dict from 'dictionary/index'
-import initialValues from './initialValues'
 
 type TProps = {
-  modal: TModal
   makingRequest: boolean
   onModalClose: () => void
   onModalCancelClick: () => void
   onConfirmClick: (values: { reason }) => void
 }
 
+const initialValues = {
+  reason: '',
+}
+
 const ReportQuestionModal = (props: TProps) => {
   //
-  if (!props.modal.open) return null
+  const {
+    modal: {
+      [ModalName.ReportQuestionModal]: { open },
+    },
+  } = useStoreData()
+
+  if (!open) return null
 
   return (
     <Formik initialValues={initialValues} onSubmit={props.onConfirmClick}>
@@ -37,7 +45,7 @@ const ReportQuestionModal = (props: TProps) => {
         }
 
         return (
-          <Modal size="mini" open={props.modal.open} onClose={onClose} centered>
+          <Modal size="mini" open={open} onClose={onClose} centered>
             <Header icon={<Icon name="bug" color="red" />} content={dict.modals.reportQuestion.header} />
             <Modal.Content>
               <Header as="h5">{dict.modals.reportQuestion.description}</Header>
@@ -92,6 +100,4 @@ const ReportQuestionModal = (props: TProps) => {
   )
 }
 
-export default connect((store: TStore) => ({
-  modal: store.modal[ModalName.ReportQuestionModal],
-}))(ReportQuestionModal)
+export default ReportQuestionModal

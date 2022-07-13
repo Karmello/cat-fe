@@ -10,8 +10,8 @@ import { MyDivider } from 'client/components/index'
 import { UserAvatar } from 'client/components/index'
 import dict from 'dictionary/index'
 
-import QuestionAnswers from './QuestionAnswers'
-import QuestionNavigation from './QuestionNavigation'
+import QuestionAnswers from './question-answers'
+import QuestionNavigation from './question-navigation'
 import QuestionOptions from './QuestionOptions'
 import QuestionStats from './QuestionStats'
 

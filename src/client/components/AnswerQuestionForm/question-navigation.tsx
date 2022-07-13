@@ -1,18 +1,20 @@
 import React from 'react'
-import { connect } from 'react-redux'
 import { Button, Grid } from 'semantic-ui-react'
 
-import { TStore } from 'utils/index'
+import { useStoreData } from 'client/hooks'
 
 type TProps = {
   no: number
   onNavPrevClick: () => void
   onNavNextClick: () => void
-  questions: { count: number }
 }
 
-const QuestionNavigation = ({ no, questions, onNavPrevClick, onNavNextClick }: TProps) => {
+const QuestionNavigation = ({ no, onNavPrevClick, onNavNextClick }: TProps) => {
   //
+  const {
+    remoteData: { questions },
+  } = useStoreData()
+
   if (questions.count <= 1) return null
 
   return (
@@ -26,6 +28,4 @@ const QuestionNavigation = ({ no, questions, onNavPrevClick, onNavNextClick }: T
   )
 }
 
-export default connect((store: TStore) => ({
-  questions: store.remoteData.questions,
-}))(QuestionNavigation)
+export default QuestionNavigation

@@ -1,10 +1,11 @@
 import React from 'react'
-import { connect, useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux'
 
-import { IUser, IQuestion, ReportReason, AccountStatus } from 'shared/utils/index'
-import { PageKey, ModalName, AppSnackBarType, TStore } from 'utils/index'
+import { IQuestion, ReportReason, AccountStatus } from 'shared/utils/index'
+import { PageKey, ModalName, AppSnackBarType, APP_ICONS } from 'utils/index'
 import { copyToClipboard, getPageByKey } from 'client/helpers/index'
 import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
+import { useStoreData } from 'client/hooks'
 import dict from 'dictionary/index'
 
 import {
@@ -14,14 +15,11 @@ import {
   createQuestionReportRequest,
 } from 'client/http/index'
 
-import DeleteQuestionModal from './DeleteQuestionModal'
-import ReportQuestionModal from './ReportQuestionModal'
-import QuestionOptionsView from './view'
+import DeleteQuestionModal from './delete-question-modal'
+import ReportQuestionModal from './report-question-modal'
+import ContextMenu from './context-menu'
 
 type TProps = {
-  currentAccountStatus: AccountStatus
-  currentPageKey: PageKey
-  user: IUser
   inputData: IQuestion
   makingRequest: boolean
   reanswerMode: boolean
@@ -32,9 +30,6 @@ type TProps = {
 }
 
 const QuestionOptions = ({
-  currentAccountStatus,
-  currentPageKey,
-  user,
   inputData,
   makingRequest,
   reanswerMode,
@@ -45,6 +40,11 @@ const QuestionOptions = ({
 }: TProps) => {
   //
   const dispatch = useDispatch()
+
+  const {
+    app: { currentAccountStatus, currentPageKey },
+    remoteData: { user },
+  } = useStoreData()
 
   let deletable = false
   let followable = false
@@ -116,25 +116,64 @@ const QuestionOptions = ({
     dispatch(toggleModal(ModalName.ReportQuestionModal, false))
   }
 
+  const menuItems = [
+    {
+      label: dict.modals.question.header.dropdown.items.refresh,
+      icon: APP_ICONS.refresh,
+      onClick: onRefreshClick,
+      hide: !reanswerable || reanswerMode,
+    },
+    {
+      label: dict.modals.question.header.dropdown.items.reanswer,
+      icon: APP_ICONS.reanswer,
+      onClick: onDropdownReanswerClick,
+      hide: !reanswerable || reanswerMode,
+    },
+    {
+      label: inputData.isFollowedByRequestor
+        ? dict.modals.question.header.dropdown.items.unfollow
+        : dict.modals.question.header.dropdown.items.follow,
+      icon: inputData.isFollowedByRequestor ? APP_ICONS.unfollow : APP_ICONS.followed,
+      onClick: onDropdownFollowClick,
+      hide: !followable,
+    },
+    {
+      label: dict.modals.question.header.dropdown.items.delete,
+      icon: APP_ICONS.delete,
+      onClick: onDropdownDeleteClick,
+      hide: !deletable,
+    },
+    {
+      label: dict.modals.question.header.dropdown.items.share,
+      icon: APP_ICONS.share,
+      onClick: () => onDropdownShareClick(inputData._id.toString()),
+    },
+    {
+      label: dict.modals.question.header.dropdown.items.report,
+      icon: APP_ICONS.ban,
+      onClick: onDropdownReportClick,
+      hide: !reportable,
+    },
+  ]
+
+  if (currentPageKey !== PageKey.QuestionPage) {
+    menuItems.push({
+      label: dict.modals.question.header.dropdown.items.close,
+      icon: APP_ICONS.close,
+      onClick: onModalClose,
+    })
+  }
+
   return (
     <>
-      <QuestionOptionsView
-        makingRequest={makingRequest}
-        deletable={deletable}
-        followable={followable}
-        reportable={reportable}
-        reanswerable={reanswerable}
-        reanswerMode={reanswerMode}
-        onDropdownShareClick={onDropdownShareClick}
-        onDropdownDeleteClick={onDropdownDeleteClick}
-        onDropdownReportClick={onDropdownReportClick}
-        onDropdownFollowClick={onDropdownFollowClick}
-        onDropdownReanswerClick={onDropdownReanswerClick}
-        onDropdownCloseClick={onModalClose}
-        onDropdownRefreshClick={onRefreshClick}
-        inputData={inputData}
-        currentPageKey={currentPageKey}
-      />
+      <div style={{ display: 'flex', height: '38px' }}>
+        <ContextMenu
+          label={dict.modals.question.header.dropdown.label}
+          isLoading={makingRequest}
+          isDisabled={makingRequest}
+          items={menuItems}
+        />
+      </div>
       {deletable && (
         <DeleteQuestionModal
           makingRequest={makingRequest}
@@ -155,8 +194,4 @@ const QuestionOptions = ({
   )
 }
 
-export default connect((store: TStore) => ({
-  currentAccountStatus: store.app.currentAccountStatus,
-  currentPageKey: store.app.currentPageKey,
-  user: store.remoteData.user,
-}))(QuestionOptions)
+export default QuestionOptions
