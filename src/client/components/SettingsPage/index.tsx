@@ -1,31 +1,33 @@
 import React from 'react'
-import { connect, useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus, SocketEvent } from 'shared/utils/index'
-import { TStore, APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'utils/index'
+import { APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'utils/index'
 import { switchSettingsPageTab, storeUser, setCurrentAccountStatus } from 'client/store/actions/index'
 import { getSocket } from 'client/socket'
+import { SaveUserForm, MySection } from 'client/components/index'
+import { useStoreData } from 'client/hooks'
 import dict from 'dictionary/index'
 
-import { SaveUserForm, MySection } from 'client/components/index'
-
 import DeactivationForm from './DeactivationForm'
-import UpdatePasswordForm from './UpdatePasswordForm'
+import ChangePasswordForm from './change-password-form'
 import UploadAvatarForm from './UploadAvatarForm'
 
 import stripeLogo from 'src/assets/stripe-logo.png'
 import styles from 'client/styles.module.css'
 
-type TProps = {
-  currentAccountStatus: AccountStatus
-  user: IUser
-  activeTabNo: number
-  fullAccountPaymentLink: string
-}
-
-const SettingsPage = ({ currentAccountStatus, user, activeTabNo, fullAccountPaymentLink }: TProps) => {
+const SettingsPage = () => {
   //
+  const {
+    app: { currentAccountStatus },
+    environment: { FULL_ACCOUNT_PAYMENT_LINK },
+    page: {
+      [PageKey.SettingsPage]: { activeTabNo },
+    },
+    remoteData: { user },
+  } = useStoreData()
+
   if (!user) return null
 
   const dispatch = useDispatch()
@@ -37,7 +39,7 @@ const SettingsPage = ({ currentAccountStatus, user, activeTabNo, fullAccountPaym
   })
 
   const onTabSwitch = (tabNo: number) => () => dispatch(switchSettingsPageTab(tabNo))
-  const onMakePaymentBtnClick = () => window.open(fullAccountPaymentLink, '_blank')
+  const onMakePaymentBtnClick = () => window.open(FULL_ACCOUNT_PAYMENT_LINK, '_blank')
   const onTransactionDetailsBtnClick = () => window.open(user.config.payment.data.object.receipt_url, '_blank')
 
   return (
@@ -119,7 +121,7 @@ const SettingsPage = ({ currentAccountStatus, user, activeTabNo, fullAccountPaym
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={9}>
-                  <UpdatePasswordForm />
+                  <ChangePasswordForm />
                 </Grid.Column>
               </Grid.Row>
             </Grid>
@@ -185,9 +187,4 @@ const SettingsPage = ({ currentAccountStatus, user, activeTabNo, fullAccountPaym
   )
 }
 
-export default connect((store: TStore) => ({
-  currentAccountStatus: store.app.currentAccountStatus,
-  user: store.remoteData.user,
-  activeTabNo: store.page[PageKey.SettingsPage].activeTabNo,
-  fullAccountPaymentLink: store.environment.FULL_ACCOUNT_PAYMENT_LINK,
-}))(SettingsPage)
+export default SettingsPage

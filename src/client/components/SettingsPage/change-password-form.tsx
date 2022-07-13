@@ -1,34 +1,45 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
+import { useDispatch } from 'react-redux'
 import { Formik } from 'formik'
 import { Form, Loader, Button, Divider } from 'semantic-ui-react'
 
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils/index'
-import { TUpdatePasswordFormValues } from 'utils/index'
+import { TUpdatePasswordFormValues, AppSnackBarType } from 'utils/index'
 import { MyDivider } from 'client/components/index'
 import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from 'client/validation/index'
-import { handleError } from 'client/helpers/index'
+import { handleError, getHandleApiErrorMethod } from 'client/helpers/index'
+import { updatePasswordRequest } from 'client/http/index'
+import { toggleSnackBar } from 'client/store/actions'
 import dict from 'dictionary/index'
 
-type TProps = {
-  initialValues: TUpdatePasswordFormValues
-  initialErrors: TUpdatePasswordFormValues
-  apiErrors: Record<string, string>
-  setApiErrors: (errors: Record<string, string>) => void
-  onSubmit: (values: TUpdatePasswordFormValues, { resetForm }: { resetForm: unknown }) => void
+const initialValues = {
+  currentPassword: '',
+  newPassword: '',
 }
 
 let _setErrors
 
-const UpdatePasswordFormView = ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmit }: TProps) => {
+const ChangePasswordForm = () => {
   //
+  const dispatch = useDispatch()
+  const [apiErrors, setApiErrors] = useState(null)
+
   useEffect(() => {
     if (apiErrors) _setErrors(apiErrors)
   }, [apiErrors])
 
+  const onSubmit = (values: TUpdatePasswordFormValues, { resetForm }) =>
+    updatePasswordRequest(values)
+      .then(() => {
+        resetForm(initialValues)
+        dispatch(toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.password.messages.saved))
+      })
+      .catch(getHandleApiErrorMethod(setApiErrors))
+
   return (
     <Formik
       initialValues={initialValues}
-      initialErrors={initialErrors}
+      initialErrors={initialValues}
       onSubmit={onSubmit}
       validateOnChange={false}
       validateOnBlur={false}
@@ -131,4 +142,4 @@ const UpdatePasswordFormView = ({ initialValues, initialErrors, apiErrors, setAp
   )
 }
 
-export default UpdatePasswordFormView
+export default ChangePasswordForm
