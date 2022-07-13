@@ -1,26 +1,27 @@
 import React from 'react'
-import { connect, useDispatch } from 'react-redux'
-import Snackbar from '@material-ui/core/Snackbar'
+import { useDispatch } from 'react-redux'
+import { Snackbar as MaterialSnackbar } from '@material-ui/core'
 import Alert from '@material-ui/lab/Alert'
 
-import { AppSnackBarType, TStore } from 'utils/index'
 import { toggleSnackBar } from 'client/store/actions/index'
+import { useStoreData } from 'client/hooks'
 
-type TProps = {
-  type: AppSnackBarType
-  msg: string
-  link?: { text: string; href: string }
-}
-
-const AppSnackBar = ({ type, msg, link }: TProps) => {
+const SnackBar = () => {
   //
+  const {
+    app: {
+      snackBar: { type, msg, link },
+    },
+  } = useStoreData()
+
   const dispatch = useDispatch()
 
   if (!type || !msg) return null
+
   const handleClose = () => dispatch(toggleSnackBar())
 
   return (
-    <Snackbar anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} open={true} onClose={handleClose}>
+    <MaterialSnackbar anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} open={true} onClose={handleClose}>
       <Alert elevation={6} severity={type} variant="filled">
         <div style={{ fontSize: '14px' }}>{msg}</div>
         {link && (
@@ -31,12 +32,8 @@ const AppSnackBar = ({ type, msg, link }: TProps) => {
           </div>
         )}
       </Alert>
-    </Snackbar>
+    </MaterialSnackbar>
   )
 }
 
-export default connect((store: TStore) => ({
-  type: store.app.snackBar.type,
-  msg: store.app.snackBar.msg,
-  link: store.app.snackBar.link,
-}))(AppSnackBar)
+export default SnackBar

@@ -6,10 +6,10 @@ import { ModalName } from 'utils/index'
 import { toggleModal } from 'client/store/actions'
 import RootPage from 'client/components/RootPage'
 
-import AppLoader from './AppLoader'
-import AppSnackBar from './AppSnackBar'
-import NoAccessModal from './NoAccessModal'
-import QuestionModal from './QuestionModal'
+import Loader from './loader'
+import SnackBar from './snack-bar'
+import NoAccessModal from './no-access-modal'
+import QuestionModal from './question-modal'
 
 const App = () => {
   //
@@ -27,8 +27,8 @@ const App = () => {
 
   return (
     <div id="App">
-      <AppLoader />
-      <AppSnackBar />
+      <Loader />
+      <SnackBar />
       <NoAccessModal />
       <QuestionModal />
       <RootPage />
