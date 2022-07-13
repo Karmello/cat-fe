@@ -3,7 +3,7 @@ import aws4 from 'aws4'
 import instance from 'client/http/aws/index'
 import { getStore } from 'client/store/index'
 
-export default async (url: string, data: any): Promise<any> => {
+export default async (url: string, data: unknown): Promise<unknown> => {
   //
   const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = getStore().getState().environment
   const { hostname, pathname } = new URL(url)

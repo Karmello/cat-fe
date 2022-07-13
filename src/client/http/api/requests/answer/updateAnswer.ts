@@ -4,8 +4,8 @@ import { getStore } from 'client/store/index'
 import { storeQuestionData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
-export default (inputData: IQuestion, formValues: TAnswerQuestionFormValues): Promise<any> =>
-  new Promise(async (resolve, reject) => {
+export default (inputData: IQuestion, formValues: TAnswerQuestionFormValues): Promise<unknown> =>
+  new Promise((resolve, reject) => {
     //
     const { dispatch, getState } = getStore()
     const { environment } = getState()
@@ -18,7 +18,7 @@ export default (inputData: IQuestion, formValues: TAnswerQuestionFormValues): Pr
       selectedIndexes.push(Number(formValues.answer))
     }
 
-    await api
+    api
       .put(environment.API_PATH + ApiUrlPath.Answer, selectedIndexes, {
         params: {
           questionId: inputData._id,

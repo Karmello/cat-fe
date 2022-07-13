@@ -1,7 +1,0 @@
-export { default as BucketImgLoader } from './BucketImgLoader/BucketImgLoader'
-export { default as ColumnChart } from './ColumnChart/ColumnChart'
-export { default as ContextMenu } from './ContextMenu/ContextMenu'
-export { default as MyDivider } from './MyDivider/MyDivider'
-export { default as MySection } from './MySection/MySection'
-export { default as PageContainer } from './PageContainer/PageContainer'
-export { default as UserAvatar } from './UserAvatar/UserAvatar'

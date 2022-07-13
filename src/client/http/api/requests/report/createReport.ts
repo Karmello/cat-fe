@@ -2,13 +2,13 @@ import { ApiUrlPath, ReportReason, IQuestion } from 'shared/utils/index'
 import { getStore } from 'client/store/index'
 import { api } from 'client/http/index'
 
-export default (question: IQuestion, reportReason: ReportReason): Promise<any> =>
-  new Promise(async (resolve, reject) => {
+export default (question: IQuestion, reportReason: ReportReason): Promise<unknown> =>
+  new Promise((resolve, reject) => {
     //
     const { getState } = getStore()
     const { environment } = getState()
 
-    await api
+    api
       .post(environment.API_PATH + ApiUrlPath.Report, undefined, {
         params: { questionId: question._id, reportReason },
       })

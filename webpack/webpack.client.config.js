@@ -1,18 +1,17 @@
 const path = require('path')
-const fs = require('fs')
 const webpack = require('webpack')
 const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const Dotenv = require('dotenv-webpack')
 const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
-const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
+// const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
 const CopyPlugin = require('copy-webpack-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 
 const { HotModuleReplacementPlugin, ProvidePlugin } = webpack
 
-const { NODE_ENV, APP_LANG = 'PL' } = process.env
+const { NODE_ENV, APP_LANG = 'PL', AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = process.env
 const isDevMode = NODE_ENV === 'development'
 
 module.exports = {
@@ -54,13 +53,9 @@ module.exports = {
         historyApiFallback: true,
         proxy: {
           '/api': {
-            target: 'https://fe:8000',
+            target: 'http://fe:8000',
             secure: false,
           },
-        },
-        https: {
-          key: fs.readFileSync(path.resolve('../certs/localhost.key'), { encoding: 'utf-8' }),
-          cert: fs.readFileSync(path.resolve('../certs/localhost.crt'), { encoding: 'utf-8' }),
         },
         watchOptions: {
           aggregateTimeout: 200,
@@ -83,7 +78,7 @@ module.exports = {
       ? [
           new Dotenv({ path: path.resolve(__dirname, '../env/.env') }),
           new HotModuleReplacementPlugin(),
-          new BundleAnalyzerPlugin({ openAnalyzer: false }),
+          // new BundleAnalyzerPlugin({ openAnalyzer: false }),
         ]
       : [
           new CopyPlugin({
@@ -97,6 +92,8 @@ module.exports = {
         ]),
     new webpack.DefinePlugin({
       'process.env.APP_LANG': JSON.stringify(APP_LANG),
+      'process.env.AWS_ACCESS_KEY_ID': JSON.stringify(AWS_ACCESS_KEY_ID),
+      'process.env.AWS_SECRET_ACCESS_KEY': JSON.stringify(AWS_SECRET_ACCESS_KEY),
     }),
   ],
   module: {
@@ -113,7 +110,8 @@ module.exports = {
       },
       {
         test: /\.css$/,
-        include: /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite|)[/\\]/,
+        include:
+          /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite|)[/\\]/,
         use: [MiniCssExtractPlugin.loader, 'css-loader'],
       },
       {

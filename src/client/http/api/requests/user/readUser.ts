@@ -1,13 +1,13 @@
 import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath } from 'shared/utils/index'
-import { PageKey } from 'utils/index'
+import { PageKey, TProfileData } from 'utils/index'
 import { navigateTo } from 'client/helpers/index'
 import { getStore } from 'client/store/index'
 import { storeProfileData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
-export default (_id: string): Promise<any> => {
+export default (_id: string): Promise<{ data: TProfileData }> => {
   //
   const { dispatch, getState } = getStore()
   const { API_PATH } = getState().environment
@@ -17,8 +17,8 @@ export default (_id: string): Promise<any> => {
     return
   }
 
-  return new Promise(async (resolve, reject) => {
-    await api
+  return new Promise((resolve, reject) => {
+    api
       .get(API_PATH + ApiUrlPath.User, {
         params: {
           _id,

@@ -4,10 +4,7 @@ import { getStore } from 'client/store/index'
 import { toggleModal, storeQuestionData } from 'client/store/actions/index'
 import { api } from 'client/http/index'
 
-export default async (
-  inputData: IQuestion,
-  formValues: TAnswerQuestionFormValues
-): Promise<any> => {
+export default async (inputData: IQuestion, formValues: TAnswerQuestionFormValues): Promise<unknown> => {
   //
   const { dispatch, getState } = getStore()
   const { environment, app } = getState()
@@ -15,7 +12,8 @@ export default async (
 
   // account status check
   if (![AccountStatus.CONFIRMED, AccountStatus.PAID].includes(app.currentAccountStatus)) {
-    return dispatch(toggleModal(ModalName.NoAccessModal, true))
+    dispatch(toggleModal(ModalName.NoAccessModal, true))
+    return Promise.reject()
   }
 
   // updating data being sent

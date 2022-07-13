@@ -6,7 +6,7 @@ import { getStore } from 'client/store/index'
 import { api } from 'client/http/index'
 import { storeQuestionsData, resetQuestionsData } from 'client/store/actions/index'
 
-export default (pageNo: number = 1): Promise<any> => {
+export default (pageNo = 1): Promise<unknown> => {
   //
   const { dispatch, getState } = getStore()
   const { environment, app, form, remoteData } = getState() as TStore
@@ -38,12 +38,12 @@ export default (pageNo: number = 1): Promise<any> => {
     if (userFilter) {
       params.userId = userFilter._id
     } else if (filter === Filter.Created) {
-      params.userId = remoteData.user._id
+      params.userId = remoteData.user._id.toString()
     }
   }
 
-  return new Promise(async (resolve, reject) => {
-    await api.get(environment.API_PATH + ApiUrlPath.Questions, { params }).then(
+  return new Promise((resolve, reject) => {
+    api.get(environment.API_PATH + ApiUrlPath.Questions, { params }).then(
       (res: AxiosResponse) => {
         dispatch(storeQuestionsData(res.data))
         resolve(res)

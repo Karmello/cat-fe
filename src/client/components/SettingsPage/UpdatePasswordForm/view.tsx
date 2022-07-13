@@ -1,0 +1,134 @@
+import React, { useEffect } from 'react'
+import { Formik } from 'formik'
+import { Form, Loader, Button, Divider } from 'semantic-ui-react'
+
+import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils/index'
+import { TUpdatePasswordFormValues } from 'utils/index'
+import { MyDivider } from 'client/components/index'
+import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from 'client/validation/index'
+import { handleError } from 'client/helpers/index'
+import dict from 'dictionary/index'
+
+type TProps = {
+  initialValues: TUpdatePasswordFormValues
+  initialErrors: TUpdatePasswordFormValues
+  apiErrors: Record<string, string>
+  setApiErrors: (errors: Record<string, string>) => void
+  onSubmit: (values: TUpdatePasswordFormValues, { resetForm }: { resetForm: unknown }) => void
+}
+
+let _setErrors
+
+const UpdatePasswordFormView = ({ initialValues, initialErrors, apiErrors, setApiErrors, onSubmit }: TProps) => {
+  //
+  useEffect(() => {
+    if (apiErrors) _setErrors(apiErrors)
+  }, [apiErrors])
+
+  return (
+    <Formik
+      initialValues={initialValues}
+      initialErrors={initialErrors}
+      onSubmit={onSubmit}
+      validateOnChange={false}
+      validateOnBlur={false}
+    >
+      {formik => {
+        //
+        const {
+          values,
+          errors,
+          handleSubmit,
+          setFieldValue,
+          setFieldError,
+          isSubmitting,
+          isValid,
+          resetForm,
+          setErrors,
+        } = formik
+
+        _setErrors = setErrors
+
+        const onCurrentPasswordChange = (e, { value }) => {
+          const err = checkPresence(value)
+          setFieldError('currentPassword', err || undefined)
+          setFieldValue('currentPassword', value)
+        }
+
+        const onNewPasswordChange = (e, { value }) => {
+          const err =
+            checkPresence(value) ||
+            checkAlphaChars(true)(value) ||
+            checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
+            checkMaxLength(PASSWORD_MAX_LENGTH)(value)
+          setFieldError('newPassword', err || undefined)
+          setFieldValue('newPassword', value)
+        }
+
+        const onClearBtnClick = () => {
+          if (!isSubmitting) {
+            resetForm()
+            setApiErrors(null)
+          }
+        }
+
+        return (
+          <>
+            <Loader indeterminate active={isSubmitting}>
+              {dict.settingsPage.loader}
+            </Loader>
+            <Form
+              onSubmit={e => {
+                onCurrentPasswordChange(e, { value: values.currentPassword })
+                onNewPasswordChange(e, { value: values.newPassword })
+                if (isValid && !isSubmitting) handleSubmit(e)
+              }}
+            >
+              <Form.Input
+                name="currentPassword"
+                type="password"
+                label={dict.settingsPage.password.fields.currentPassword}
+                value={values.currentPassword}
+                onChange={onCurrentPasswordChange}
+                disabled={isSubmitting}
+                autoComplete="off"
+                error={handleError(errors, 'currentPassword')}
+                maxLength={PASSWORD_MAX_LENGTH}
+              />
+              <MyDivider />
+              <Form.Input
+                name="newPassword"
+                type="password"
+                label={dict.settingsPage.password.fields.newPassword}
+                placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
+                value={values.newPassword}
+                onChange={onNewPasswordChange}
+                disabled={isSubmitting}
+                autoComplete="off"
+                error={handleError(errors, 'newPassword')}
+                maxLength={PASSWORD_MAX_LENGTH}
+              />
+              <Divider section />
+              <Button.Group floated="right">
+                <Button
+                  basic
+                  color="blue"
+                  content={dict.settingsPage.buttons.reset}
+                  onClick={e => {
+                    e.preventDefault()
+                    onClearBtnClick()
+                  }}
+                />
+                <Button type="submit" color="blue">
+                  {dict.settingsPage.buttons.save}
+                </Button>
+              </Button.Group>
+            </Form>
+          </>
+        )
+      }}
+    </Formik>
+  )
+}
+
+export default UpdatePasswordFormView

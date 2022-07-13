@@ -40,8 +40,7 @@ export default {
     },
   },
   deactivation: {
-    info:
-      'Ten formularz służy do całkowitej deaktywacji konta. Deaktywacja oznacza, że twój profil, ankiety i wszystkie oddane przez ciebie głosy zostaną usunięte. Zaraz po wysłaniu formularza otrzymasz email z linkiem deaktywacyjnym, który musisz otworzyć w celu ostatecznego potwierdzenia operacji. W przyszłości będziesz mógł zarejestrować się ponownie używając tego samego maila, ale twój obecny status konta, oraz utworzone dane nie zostaną już przywrócone.',
+    info: 'Ten formularz służy do całkowitej deaktywacji konta. Deaktywacja oznacza, że twój profil, ankiety i wszystkie oddane przez ciebie głosy zostaną usunięte. Zaraz po wysłaniu formularza otrzymasz email z linkiem deaktywacyjnym, który musisz otworzyć w celu ostatecznego potwierdzenia operacji. W przyszłości będziesz mógł zarejestrować się ponownie używając tego samego maila, ale twój obecny status konta, oraz utworzone dane nie zostaną już przywrócone.',
     label: 'Chcę usunąć moje konto.',
     confirmModal: {
       header: 'Deaktywacja',

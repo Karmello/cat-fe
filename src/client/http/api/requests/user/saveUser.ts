@@ -6,14 +6,9 @@ import { getStore } from 'client/store'
 import { getAccountStatus } from 'client/helpers/index'
 import { api } from 'client/http/index'
 
-import {
-  storeUser,
-  setCurrentAccountStatus,
-  storeAuthToken,
-  storeFormState,
-} from 'client/store/actions/index'
+import { storeUser, setCurrentAccountStatus, storeAuthToken, storeFormState } from 'client/store/actions/index'
 
-export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Promise<any> => {
+export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Promise<unknown> => {
   //
   const { dispatch, getState } = getStore()
 
@@ -21,10 +16,7 @@ export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Prom
     environment: { API_PATH },
   } = getState()
 
-  const res = await api[isUserNew ? HttpMethod.Post : HttpMethod.Put](
-    API_PATH + ApiUrlPath.User,
-    formValues
-  )
+  const res = await api[isUserNew ? HttpMethod.Post : HttpMethod.Put](API_PATH + ApiUrlPath.User, formValues)
 
   dispatch(storeUser((res as AxiosResponse).data))
   dispatch(storeAuthToken((res as AxiosResponse).headers[X_AUTH_TOKEN]))

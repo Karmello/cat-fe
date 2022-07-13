@@ -1,12 +1,9 @@
-import { TYesOrNo } from 'utils/index'
-
 type TEnv = {
   NODE_ENV: string
   APP_ENV: string
   APP_LANG: string
   API_URL: string
   API_PATH: string
-  DOMAIN: string
   AWS_BUCKET_URL: string
   AWS_REGION: string
   AWS_BUCKET_NAME: string

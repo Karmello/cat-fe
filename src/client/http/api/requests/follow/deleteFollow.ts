@@ -5,13 +5,13 @@ import { getStore } from 'client/store/index'
 import { api } from 'client/http/index'
 import { submitBrowseQuestionsForm } from 'client/helpers/index'
 
-export default (inputData: IQuestion): Promise<any> =>
-  new Promise(async (resolve, reject) => {
+export default (inputData: IQuestion): Promise<unknown> =>
+  new Promise((resolve, reject) => {
     //
     const { dispatch, getState } = getStore()
     const { environment, app, form } = getState()
 
-    await api
+    api
       .delete(environment.API_PATH + ApiUrlPath.Follow, {
         params: {
           _id: inputData._id,

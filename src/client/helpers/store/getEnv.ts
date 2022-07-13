@@ -4,7 +4,6 @@ export default (): TEnv => ({
   NODE_ENV: process.env.NODE_ENV,
   APP_ENV: process.env.APP_ENV,
   APP_LANG: process.env.APP_LANG,
-  DOMAIN: process.env.DOMAIN,
   API_URL: process.env.API_URL,
   API_PATH: process.env.API_PATH,
   AWS_REGION: process.env.AWS_REGION,
