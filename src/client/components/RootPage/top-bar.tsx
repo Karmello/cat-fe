@@ -8,7 +8,7 @@ import { useStoreData } from 'client/hooks'
 import dict from 'dictionary/index'
 import styles from './styles.module.css'
 
-const AppBar = () => {
+const TopBar = () => {
   //
   const {
     app: { currentPageKey, currentAccountStatus, error },
@@ -79,4 +79,4 @@ const AppBar = () => {
   )
 }
 
-export default AppBar
+export default TopBar

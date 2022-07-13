@@ -1,29 +1,29 @@
 import React, { useEffect } from 'react'
-import { connect, useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { Container } from 'semantic-ui-react'
 
-import { IUser, X_AUTH_TOKEN, AccountStatus } from 'shared/utils/index'
-import { PageKey, TStore, AppSnackBarType } from 'utils/index'
+import { X_AUTH_TOKEN } from 'shared/utils/index'
+import { PageKey, AppSnackBarType } from 'utils/index'
 import { switchPage, toggleLoading, toggleSnackBar } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/index'
+import { useStoreData } from 'client/hooks'
 import dict from 'src/dictionary/index'
 
 import { getPageByPath, getPageByKey, getLocalItem, removeLocalItem, navigateTo } from 'client/helpers/index'
 
-import AppBar from './AppBar'
-import AppFooter from './AppFooter'
-import AccountActivationMsg from './AccountActivationMsg'
-import PageContainer from './PageContainer'
+import TopBar from './top-bar'
+import Footer from './footer'
+import AccountActivationMsg from './account-activation-msg'
+import PageContainer from './page-container'
 
-type TProps = {
-  currentAccountStatus: AccountStatus
-  currentPageKey: PageKey
-  user: IUser
-}
-
-const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
+const RootPage = () => {
   //
+  const {
+    app: { currentAccountStatus, currentPageKey },
+    remoteData: { user },
+  } = useStoreData()
+
   const dispatch = useDispatch()
   const { pathname } = useLocation()
 
@@ -117,7 +117,7 @@ const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
 
   return (
     <>
-      <AppBar />
+      <TopBar />
       <Container fluid>
         <PageContainer>
           {currentPageKey !== PageKey.ErrorPage && (
@@ -126,13 +126,9 @@ const RootPage = ({ currentAccountStatus, currentPageKey, user }: TProps) => {
           <currentPage.component />
         </PageContainer>
       </Container>
-      <AppFooter />
+      <Footer />
     </>
   )
 }
 
-export default connect((store: TStore) => ({
-  currentAccountStatus: store.app.currentAccountStatus,
-  currentPageKey: store.app.currentPageKey,
-  user: store.remoteData.user,
-}))(RootPage)
+export default RootPage

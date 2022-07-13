@@ -7,7 +7,7 @@ import logoImage from 'src/assets/logo.png'
 
 const sectionHeight = '300px'
 
-const AppFooter = () => (
+const Footer = () => (
   <Segment inverted vertical>
     <Grid stackable inverted divided columns={2}>
       <Grid.Column width={5} textAlign="center">
@@ -36,4 +36,4 @@ const AppFooter = () => (
   </Segment>
 )
 
-export default AppFooter
+export default Footer
