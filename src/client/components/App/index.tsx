@@ -3,9 +3,13 @@ import { useDispatch } from 'react-redux'
 
 import { AppEnv } from 'shared/utils/index'
 import { ModalName } from 'utils/index'
-import { AppSnackBar, AppLoader, NoAccessModal, QuestionModal } from 'client/components/index'
 import { toggleModal } from 'client/store/actions'
 import RootPage from 'client/components/RootPage'
+
+import AppLoader from './AppLoader'
+import AppSnackBar from './AppSnackBar'
+import NoAccessModal from './NoAccessModal'
+import QuestionModal from './QuestionModal'
 
 const App = () => {
   //

@@ -4,8 +4,10 @@ import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
 import { FormName, PageKey, TStore } from 'utils/index'
 import { navigateTo } from 'client/helpers/index'
-import { AuthenticationForm, SaveUserForm, MySection } from 'client/components/index'
+import { SaveUserForm, MySection } from 'client/components/index'
 import dict from 'dictionary/index'
+
+import AuthenticationForm from './AuthenticationForm'
 
 type TProps = {
   isMakingRequest: boolean

@@ -7,12 +7,14 @@ import { IUser, X_AUTH_TOKEN, AccountStatus } from 'shared/utils/index'
 import { PageKey, TStore, AppSnackBarType } from 'utils/index'
 import { switchPage, toggleLoading, toggleSnackBar } from 'client/store/actions/index'
 import { authenticateUserRequest } from 'client/http/index'
-import { AppBar, AppFooter, PageContainer } from 'client/components/index'
 import dict from 'src/dictionary/index'
 
 import { getPageByPath, getPageByKey, getLocalItem, removeLocalItem, navigateTo } from 'client/helpers/index'
 
+import AppBar from './AppBar'
+import AppFooter from './AppFooter'
 import AccountActivationMsg from './AccountActivationMsg'
+import PageContainer from './PageContainer'
 
 type TProps = {
   currentAccountStatus: AccountStatus

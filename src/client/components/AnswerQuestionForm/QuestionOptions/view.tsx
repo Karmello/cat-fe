@@ -2,8 +2,9 @@ import React from 'react'
 
 import { IQuestion } from 'shared/utils/index'
 import { APP_ICONS, PageKey } from 'utils/index'
-import { ContextMenu } from 'client/components/index'
 import dict from 'dictionary/index'
+
+import ContextMenu from './ContextMenu'
 
 type TProps = {
   makingRequest: boolean

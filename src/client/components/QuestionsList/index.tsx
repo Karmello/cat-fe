@@ -5,7 +5,7 @@ import { Divider, Placeholder, Button } from 'semantic-ui-react'
 import { IQuestion, READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { toggleModal } from 'client/store/actions/index'
 import { navigateTo, scrollToQuestionListSection } from 'client/helpers/index'
-import { QuestionsListItem, QuestionsListNav, MyDivider } from 'client/components/index'
+import { MyDivider } from 'client/components/index'
 
 import {
   PageKey,
@@ -16,6 +16,9 @@ import {
   QUESTION_LIST_ITEM_SHOW_DELAY,
   SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
 } from 'utils/index'
+
+import QuestionsListItem from './QuestionsListItem'
+import QuestionsListNav from './QuestionsListNav'
 
 type TProps = {
   questions: { count: number; data: IQuestion[] }

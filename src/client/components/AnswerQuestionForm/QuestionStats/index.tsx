@@ -4,9 +4,9 @@ import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
 import { IQuestion } from 'shared/utils/index'
 import { APP_ICONS } from 'utils/index'
 import { getVotesData } from 'client/helpers/index'
-import { ColumnChart } from 'client/components/index'
 import dict from 'dictionary/index'
 
+import ColumnChart from './ColumnChart'
 import { getStatsData } from './helpers'
 
 type TProps = {

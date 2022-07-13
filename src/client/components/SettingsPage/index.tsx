@@ -8,13 +8,11 @@ import { switchSettingsPageTab, storeUser, setCurrentAccountStatus } from 'clien
 import { getSocket } from 'client/socket'
 import dict from 'dictionary/index'
 
-import {
-  SaveUserForm,
-  UpdatePasswordForm,
-  UploadAvatarForm,
-  DeactivationForm,
-  MySection,
-} from 'client/components/index'
+import { SaveUserForm, MySection } from 'client/components/index'
+
+import DeactivationForm from './DeactivationForm'
+import UpdatePasswordForm from './UpdatePasswordForm'
+import UploadAvatarForm from './UploadAvatarForm'
 
 import stripeLogo from 'src/assets/stripe-logo.png'
 import styles from 'client/styles.module.css'

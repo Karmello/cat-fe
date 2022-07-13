@@ -3,7 +3,9 @@ import { Divider } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
 import { PageKey, TBrowseQuestionsFormValues } from 'utils/index'
-import { BrowseQuestionsForm, MySection, QuestionsList } from 'client/components/index'
+import { MySection, QuestionsList } from 'client/components/index'
+
+import BrowseQuestionsForm from './BrowseQuestionsForm'
 
 type TProps = {
   children: (setValues: (values: unknown, shouldValidate?: boolean) => void) => void

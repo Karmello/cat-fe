@@ -3,23 +3,29 @@ import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'shared/utils/index'
 import { PageKey } from 'utils/index'
+import { navigateTo, handleLogout } from 'client/helpers/index'
+import { useStoreData } from 'client/hooks'
 import dict from 'dictionary/index'
-
 import styles from './styles.module.css'
 
-type TProps = {
-  navigateTo: (pageKey: PageKey) => void
-  handleLogout: () => void
-  currentAccountStatus: AccountStatus
-  disabled: boolean
-  donationPaymentLink: string
-}
-
-const AppBarView = ({ navigateTo, handleLogout, currentAccountStatus, disabled, donationPaymentLink }: TProps) => {
+const AppBar = () => {
   //
-  const onDonationClick = () => window.open(donationPaymentLink, '_blank')
+  const {
+    app: { currentPageKey, currentAccountStatus, error },
+    environment: { DONATION_PAYMENT_LINK },
+    remoteData: { user },
+  } = useStoreData()
 
-  const getOnClickHandler = (pageKey?: PageKey) => (pageKey ? () => navigateTo(pageKey) : () => handleLogout())
+  if (currentPageKey === PageKey.RootPage) return null
+
+  const onDonationClick = () => window.open(DONATION_PAYMENT_LINK, '_blank')
+
+  const getOnClickHandler = (pageKey?: PageKey) =>
+    pageKey
+      ? () => navigateTo(pageKey, pageKey === PageKey.ProfilePage ? { _id: user._id.toString() } : null)
+      : () => handleLogout()
+
+  const disabled = currentPageKey === PageKey.ErrorPage && dict.errorPage.errors[error].reload
 
   return (
     <Menu inverted fixed="top" style={{ paddingLeft: '1em', paddingRight: '1em' }}>
@@ -73,4 +79,4 @@ const AppBarView = ({ navigateTo, handleLogout, currentAccountStatus, disabled, 
   )
 }
 
-export default AppBarView
+export default AppBar

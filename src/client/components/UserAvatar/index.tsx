@@ -1,7 +1,7 @@
 import React from 'react'
 
-import { BucketImgLoader } from 'client/components/index'
 import { getUserAvatarUrl } from 'client/helpers/index'
+import BucketImgLoader from './BucketImgLoader'
 
 type TProps = {
   customUserId?: string

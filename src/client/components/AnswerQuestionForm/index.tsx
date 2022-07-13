@@ -6,9 +6,14 @@ import { Header, Divider, Segment } from 'semantic-ui-react'
 import { IQuestion } from 'shared/utils/index'
 import { TAnswerQuestionFormValues, Direction } from 'utils/index'
 import { createAnswerRequest, updateAnswerRequest } from 'client/http/index'
-import { QuestionOptions, QuestionNavigation, MyDivider } from 'client/components/index'
-import { UserAvatar, QuestionStats, QuestionAnswers } from 'client/components/index'
+import { MyDivider } from 'client/components/index'
+import { UserAvatar } from 'client/components/index'
 import dict from 'dictionary/index'
+
+import QuestionAnswers from './QuestionAnswers'
+import QuestionNavigation from './QuestionNavigation'
+import QuestionOptions from './QuestionOptions'
+import QuestionStats from './QuestionStats'
 
 import initialValues from './initialValues'
 

@@ -2,9 +2,10 @@ import React from 'react'
 import { Formik } from 'formik'
 import { Button, Divider, Form, Checkbox, Message } from 'semantic-ui-react'
 
-import { ConfirmModal } from 'client/components/index'
 import { getDeactivationLink } from 'client/http/index'
 import dict from 'dictionary/index'
+
+import ConfirmModal from './ConfirmModal'
 
 let showModal
 
