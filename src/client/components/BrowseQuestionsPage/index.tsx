@@ -1,27 +1,31 @@
 import React, { useEffect, useState } from 'react'
-import { connect, useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux'
+import { Divider } from 'semantic-ui-react'
 
-import { SortBy, IQuestion } from 'shared/utils/index'
+import { SortBy } from 'shared/utils/index'
+import { PageKey, TBrowseQuestionsFormValues, FormName, BROWSE_QUESTIONS_FORM_CONFIG } from 'utils/index'
 import { storeFormState, resetQuestionsData } from 'client/store/actions/index'
 import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers/index'
 import { readQuestionsRequest } from 'client/http/index'
+import { MySection, QuestionsList } from 'client/components/index'
+import { useStoreData } from 'client/hooks'
 
-import { FormName, TStore, TBrowseQuestionsFormValues, BROWSE_QUESTIONS_FORM_CONFIG } from 'utils/index'
-
-import BrowseQuestionsPageView from './view'
+import BrowseQuestionsForm from './BrowseQuestionsForm'
 
 let setFormValues
 
-type TProps = {
-  questions: { count: number; data: IQuestion[] }
-  browseQuestionsForm: TBrowseQuestionsFormValues
-}
-
-const BrowseQuestionsPage = ({ questions, browseQuestionsForm }: TProps) => {
+const BrowseQuestionsPage = () => {
   //
+  const {
+    remoteData: { questions },
+    form,
+  } = useStoreData()
+
   const [activePage, setActivePage] = useState<number>(1)
   const [isLoading, setLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
+
+  const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
   const onSubmit = (values: TBrowseQuestionsFormValues) => {
     if (isLoading) return
@@ -66,21 +70,23 @@ const BrowseQuestionsPage = ({ questions, browseQuestionsForm }: TProps) => {
   }, [])
 
   return (
-    <BrowseQuestionsPageView
-      activePage={activePage}
-      setActivePage={setActivePage}
-      isLoading={isLoading}
-      onSubmit={onSubmit}
-      onPageNoChange={onPageNoChange}
-      onRemoveUsername={onRemoveUsername}
-      questions={questions}
-    >
-      {setValues => (setFormValues = setValues)}
-    </BrowseQuestionsPageView>
+    <>
+      <MySection name={PageKey.BrowseQuestionsPage} onRemoveUsername={onRemoveUsername}>
+        <BrowseQuestionsForm setActivePage={setActivePage} isLoading={isLoading} onSubmit={onSubmit}>
+          {setValues => {
+            setFormValues = setValues
+          }}
+        </BrowseQuestionsForm>
+      </MySection>
+      <Divider hidden section />
+      <QuestionsList
+        questions={questions}
+        activePage={activePage}
+        isLoading={isLoading}
+        onPageNoChange={onPageNoChange}
+      />
+    </>
   )
 }
 
-export default connect((store: TStore) => ({
-  questions: store.remoteData.questions,
-  browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
-}))(BrowseQuestionsPage)
+export default BrowseQuestionsPage

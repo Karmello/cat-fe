@@ -1,33 +1,30 @@
 import React, { useEffect } from 'react'
-import { connect } from 'react-redux'
 import { Form, Grid } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
 import { AccountStatus } from 'shared/utils/index'
-import { TStore, FormName, TBrowseQuestionsFormValues } from 'utils/index'
+import { FormName, TBrowseQuestionsFormValues } from 'utils/index'
 import { submitBrowseQuestionsForm } from 'client/helpers/index'
+import { useStoreData } from 'client/hooks'
 
 import Menu from './menu'
 import Options from './options'
 
 type TProps = {
   children: (setValues: (values: unknown, shouldValidate?: boolean) => void) => void
-  currentAccountStatus: AccountStatus
-  browseQuestionsForm: TBrowseQuestionsFormValues
   setActivePage: (pageNo: number) => void
   isLoading: boolean
   onSubmit: (values: TBrowseQuestionsFormValues) => void
 }
 
-const BrowseQuestionsForm = ({
-  children,
-  currentAccountStatus,
-  browseQuestionsForm,
-  setActivePage,
-  isLoading,
-  onSubmit,
-}: TProps) => {
+const BrowseQuestionsForm = ({ children, setActivePage, isLoading, onSubmit }: TProps) => {
   //
+  const {
+    app: { currentAccountStatus },
+    form,
+  } = useStoreData()
+  const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
+
   useEffect(() => {
     submitBrowseQuestionsForm()
   }, [])
@@ -79,7 +76,4 @@ const BrowseQuestionsForm = ({
   )
 }
 
-export default connect((store: TStore) => ({
-  currentAccountStatus: store.app.currentAccountStatus,
-  browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
-}))(BrowseQuestionsForm)
+export default BrowseQuestionsForm
