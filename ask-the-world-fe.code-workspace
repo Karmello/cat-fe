@@ -1,0 +1,17 @@
+{
+  "folders": [
+    {
+      "path": "."
+    },
+    {
+      "path": "src"
+    },
+    {
+      "path": "src/client"
+    },
+    {
+      "path": "src/client/components"
+    }
+  ],
+  "settings": {}
+}
