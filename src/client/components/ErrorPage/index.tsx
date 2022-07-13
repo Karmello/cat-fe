@@ -1,19 +1,17 @@
 import React, { useEffect } from 'react'
-import { connect } from 'react-redux'
 import { Message, Icon } from 'semantic-ui-react'
 
-import { AppError } from 'shared/utils/index'
-import { TStore, PageKey, ERROR_PAGE_RELOAD_DELAY } from 'utils/index'
+import { PageKey, ERROR_PAGE_RELOAD_DELAY } from 'utils/index'
 import { getPageByKey } from 'client/helpers/index'
+import { useStoreData } from 'client/hooks'
 import dict from 'dictionary/index'
 
-type TProps = {
-  error: AppError
-}
-
-const ErrorPage = (props: TProps) => {
+const ErrorPage = () => {
   //
-  const { error } = props
+  const {
+    app: { error }
+  } = useStoreData()
+
   const errorConfig = dict.errorPage.errors[error]
 
   useEffect(() => {
@@ -39,6 +37,4 @@ const ErrorPage = (props: TProps) => {
   )
 }
 
-export default connect((store: TStore) => ({
-  error: store.app.error,
-}))(ErrorPage)
+export default ErrorPage
