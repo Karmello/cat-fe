@@ -4,8 +4,8 @@ import Slider from 'rsuite/lib/Slider'
 
 import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
-import cropperDefaults from './../../defaults'
-import { TCropper } from '../../types'
+import cropperDefaults from './../defaults'
+import { TCropper } from './../types'
 
 type TProps = {
   cropper: TCropper

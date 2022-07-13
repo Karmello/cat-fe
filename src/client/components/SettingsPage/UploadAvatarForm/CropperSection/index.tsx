@@ -2,7 +2,7 @@ import React from 'react'
 import Cropper from 'react-easy-crop'
 import { Area } from 'react-easy-crop/types'
 
-import { TCropper } from '../../types'
+import { TCropper } from './../types'
 import styles from './styles'
 
 type TProps = {
