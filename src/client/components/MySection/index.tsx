@@ -1,24 +1,27 @@
-import React, { ReactChild, useState } from 'react'
-import { connect } from 'react-redux'
+import React, { ReactNode, useState } from 'react'
 import { Segment, Divider, Header, Icon, Label } from 'semantic-ui-react'
 
-import { TStore, PageKey, FormName, MY_PAGE_SECTION_CONFIG } from 'utils/index'
+import { PageKey, FormName, MY_PAGE_SECTION_CONFIG } from 'utils/index'
+import { useStoreData } from 'client/hooks'
 
 type TProps = {
   name: PageKey | FormName
   noTopSpacing?: boolean
   onRemoveUsername?: () => void
-  children: ReactChild | ReactChild[]
-  userFilter: {
-    username: string
-  }
+  children: ReactNode
 }
 
 const height = '50px'
 
 const MySection = (props: TProps) => {
   //
-  const { name, onRemoveUsername, userFilter } = props
+  const {
+    form: {
+      [FormName.BrowseQuestionsForm]: { userFilter },
+    },
+  } = useStoreData()
+
+  const { name, noTopSpacing, onRemoveUsername, children } = props
   const { iconName, header } = MY_PAGE_SECTION_CONFIG[name]
 
   const showUserFilter = userFilter && name === PageKey.BrowseQuestionsPage
@@ -91,8 +94,8 @@ const MySection = (props: TProps) => {
         }
       >
         <Segment attached="bottom" style={{ position: 'relative', top: '-1px' }}>
-          {!props.noTopSpacing && <Divider hidden />}
-          {props.children}
+          {!noTopSpacing && <Divider hidden />}
+          {children}
           <Divider hidden />
         </Segment>
       </div>
@@ -100,6 +103,4 @@ const MySection = (props: TProps) => {
   )
 }
 
-export default connect((store: TStore) => ({
-  userFilter: store.form[FormName.BrowseQuestionsForm].userFilter,
-}))(MySection)
+export default MySection
