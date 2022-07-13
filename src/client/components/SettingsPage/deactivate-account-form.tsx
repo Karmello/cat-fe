@@ -5,11 +5,11 @@ import { Button, Divider, Form, Checkbox, Message } from 'semantic-ui-react'
 import { getDeactivationLink } from 'client/http/index'
 import dict from 'dictionary/index'
 
-import ConfirmModal from './ConfirmModal'
+import ConfirmModal from './confirm-modal'
 
 let showModal
 
-const DeactivationForm = () => (
+const DeactivateAccountForm = () => (
   <>
     <ConfirmModal
       header={dict.settingsPage.deactivation.confirmModal.header}
@@ -50,4 +50,4 @@ const DeactivationForm = () => (
   </>
 )
 
-export default DeactivationForm
+export default DeactivateAccountForm
