@@ -1,28 +1,26 @@
 import React from 'react'
-import { connect, useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { Divider, Placeholder, Button } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { toggleModal } from 'client/store/actions/index'
 import { navigateTo, scrollToQuestionListSection } from 'client/helpers/index'
 import { MyDivider } from 'client/components/index'
+import { useStoreData } from 'client/hooks'
 
 import {
   PageKey,
   ModalName,
-  TStore,
-  TBrowseQuestionsFormValues,
   FormName,
   QUESTION_LIST_ITEM_SHOW_DELAY,
   SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
 } from 'utils/index'
 
-import QuestionsListItem from './QuestionsListItem'
-import QuestionsListNav from './QuestionsListNav'
+import ListItem from './list-item'
+import Nav from './nav'
 
 type TProps = {
   questions: { count: number; data: IQuestion[] }
-  browseQuestionsForm: TBrowseQuestionsFormValues
   activePage?: number
   isLoading?: boolean
   animationDelay?: number
@@ -32,17 +30,12 @@ type TProps = {
 
 const onScrollUpBtnClick = () => scrollToQuestionListSection()
 
-const QuestionsList = ({
-  questions,
-  browseQuestionsForm,
-  activePage = 1,
-  isLoading = false,
-  hideNav,
-  onPageNoChange,
-}: TProps) => {
+const QuestionsList = ({ questions, activePage = 1, isLoading = false, hideNav, onPageNoChange }: TProps) => {
   //
+  const { form } = useStoreData()
   const dispatch = useDispatch()
 
+  const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
   const totalPages = Math.ceil(questions.count / READ_QUESTIONS_MAX)
 
   return (
@@ -51,7 +44,7 @@ const QuestionsList = ({
         <Divider hidden />
         {!hideNav && (
           <>
-            <QuestionsListNav
+            <Nav
               questions={questions}
               totalPages={totalPages}
               activePage={activePage}
@@ -100,7 +93,7 @@ const QuestionsList = ({
                 }}
               >
                 <div style={{ cursor: 'pointer', height: '100%' }} onClick={onItemClick}>
-                  <QuestionsListItem
+                  <ListItem
                     index={i}
                     activePage={activePage}
                     animationDelay={Math.round(
@@ -122,7 +115,7 @@ const QuestionsList = ({
           {questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
             <>
               <Divider hidden section />
-              <QuestionsListNav
+              <Nav
                 questions={questions}
                 totalPages={totalPages}
                 activePage={activePage}
@@ -139,6 +132,4 @@ const QuestionsList = ({
   )
 }
 
-export default connect((store: TStore) => ({
-  browseQuestionsForm: store.form[FormName.BrowseQuestionsForm],
-}))(QuestionsList)
+export default QuestionsList

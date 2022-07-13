@@ -1,14 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import { connect } from 'react-redux'
 import { Header, Segment, Transition } from 'semantic-ui-react'
 
 import { IQuestion, AccountStatus } from 'shared/utils/index'
-import { TRemoteData, TStore } from 'utils/index'
 import { UserAvatar } from 'client/components/index'
+import { useStoreData } from 'client/hooks'
 
 type TProps = {
-  currentAccountStatus: AccountStatus
-  remoteData: TRemoteData
   index: number
   activePage: number
   animationDelay: number
@@ -17,11 +14,16 @@ type TProps = {
   onAvatarClick: () => void
 }
 
-const QuestionsListItem = (props: TProps) => {
+const ListItem = (props: TProps) => {
   //
-  const { currentAccountStatus, remoteData, index, animationDelay, item, onItemClick, onAvatarClick } = props
+  const { index, animationDelay, item, onItemClick, onAvatarClick } = props
 
   const [visible, setVisibility] = useState<boolean>(false)
+
+  const {
+    app: { currentAccountStatus },
+    remoteData,
+  } = useStoreData()
 
   useEffect(() => {
     if (!visible) {
@@ -51,7 +53,4 @@ const QuestionsListItem = (props: TProps) => {
   )
 }
 
-export default connect((store: TStore) => ({
-  currentAccountStatus: store.app.currentAccountStatus,
-  remoteData: store.remoteData,
-}))(QuestionsListItem)
+export default ListItem

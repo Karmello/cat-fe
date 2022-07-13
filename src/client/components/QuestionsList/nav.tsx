@@ -14,7 +14,7 @@ type TProps = {
   onPageNoChange: (pageNo) => void
 }
 
-const QuestionsListNav = ({ questions, totalPages, activePage, hideTotal, onPageNoChange }: TProps) => {
+const Nav = ({ questions, totalPages, activePage, hideTotal, onPageNoChange }: TProps) => {
   //
   const NavDropdown = (
     <Dropdown
@@ -97,4 +97,4 @@ const QuestionsListNav = ({ questions, totalPages, activePage, hideTotal, onPage
   )
 }
 
-export default QuestionsListNav
+export default Nav
