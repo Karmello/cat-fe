@@ -11,10 +11,10 @@ export { default as TPageConfig } from './types/app/TPageConfig'
 export { default as TQuestionStatsData } from './types/app/TQuestionStatsData'
 export { default as TYesOrNo } from './types/app/TYesOrNo'
 
-export { default as TAnswerQuestionFormValues } from './types/form/TAnswerQuestionFormValues'
 export { default as TAuthenticationFormValues } from './types/form/TAuthenticationFormValues'
 export { default as TBrowseQuestionsFormValues } from './types/form/TBrowseQuestionsFormValues'
 export { default as TCreateQuestionFormValues } from './types/form/TCreateQuestionFormValues'
+export { default as TQuestionSubmitFormValues } from './types/form/TQuestionSubmitFormValues'
 export { default as TSaveUserFormValues } from './types/form/TSaveUserFormValues'
 export { default as TUpdatePasswordFormValues } from './types/form/TUpdatePasswordFormValues'
 

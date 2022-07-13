@@ -8,7 +8,7 @@ import { PageKey } from 'utils/index'
 import { readQuestionRequest } from 'client/http/index'
 import { getPageByKey } from 'client/helpers/index'
 import { resetQuestionsData } from 'client/store/actions/index'
-import { AnswerQuestionForm } from 'client/components/index'
+import { QuestionSubmitForm } from 'client/components/index'
 import { useStoreData } from 'client/hooks'
 
 const QuestionPage = () => {
@@ -36,7 +36,7 @@ const QuestionPage = () => {
     <>
       {question ? (
         <Segment raised>
-          <AnswerQuestionForm inputData={question} onRefreshClick={onRefreshClick} />
+          <QuestionSubmitForm inputData={question} onRefreshClick={onRefreshClick} />
         </Segment>
       ) : (
         <Placeholder fluid style={{ height: '75px' }}>

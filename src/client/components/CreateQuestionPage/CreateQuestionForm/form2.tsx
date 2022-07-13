@@ -2,7 +2,7 @@ import React from 'react'
 import { Button, Divider } from 'semantic-ui-react'
 
 import { TCreateQuestionFormValues } from 'utils/index'
-import { AnswerQuestionForm } from 'client/components/index'
+import { QuestionSubmitForm } from 'client/components/index'
 import dict from 'dictionary/index'
 import { IQuestion } from 'shared/utils/index'
 
@@ -15,7 +15,7 @@ type TProps = {
 
 const CreateQuestionFormView2 = ({ values, isSubmitting, onSubmitBtnClick, onGoBack }: TProps) => (
   <div style={{ maxWidth: '450px', margin: ' 0 auto' }}>
-    <AnswerQuestionForm
+    <QuestionSubmitForm
       previewMode={true}
       inputData={
         {

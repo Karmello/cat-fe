@@ -1,5 +1,5 @@
 export default {
-  answerQuestionForm: {
+  questionSubmitForm: {
     maxSelectableInfo: (maxSelectable: number) => `Zaznacz do ${maxSelectable} odpowiedzi`,
   },
 }

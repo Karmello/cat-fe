@@ -5,7 +5,7 @@ import { Modal, Form } from 'semantic-ui-react'
 import { AccountStatus } from 'shared/utils/index'
 import { Direction, ModalName } from 'utils/index'
 import { storeQuestionData, toggleModal } from 'client/store/actions/index'
-import { AnswerQuestionForm } from 'client/components/index'
+import { QuestionSubmitForm } from 'client/components/index'
 import { readQuestionRequest } from 'client/http/index'
 import { useStoreData } from 'client/hooks'
 
@@ -79,7 +79,7 @@ const QuestionModal = () => {
       <Modal.Content>
         <Form loading={isFetchingVoting}>
           {inputData && (
-            <AnswerQuestionForm
+            <QuestionSubmitForm
               no={questionNo}
               inputData={{ ...inputData, ...question }}
               onNavigate={onNavigate}

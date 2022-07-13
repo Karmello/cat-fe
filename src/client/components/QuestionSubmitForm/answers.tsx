@@ -2,7 +2,7 @@ import React from 'react'
 import { Form, Checkbox, Segment, Button, Divider, Header, ButtonGroup } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { TAnswerQuestionFormValues } from 'utils/index'
+import { TQuestionSubmitFormValues } from 'utils/index'
 import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 
@@ -13,7 +13,7 @@ type TProps = {
   isSubmitting: boolean
   isValid: boolean
   dirty: boolean
-  values: TAnswerQuestionFormValues
+  values: TQuestionSubmitFormValues
   setFieldValue: (fieldName: string, value: unknown) => void
   onQuestionSubmitClick: () => void
   onClearClick: () => void
@@ -21,7 +21,7 @@ type TProps = {
   setReanswerMode: (modeOn: boolean) => void
 }
 
-const QuestionAnswers = ({
+const Answers = ({
   inputData,
   previewMode,
   reanswerMode,
@@ -46,7 +46,7 @@ const QuestionAnswers = ({
       <Segment basic>
         {multipleChoice && maxSelectable < answers.length && (
           <>
-            <Header as="h5" color="blue" content={dict.forms.answerQuestionForm.maxSelectableInfo(maxSelectable)} />
+            <Header as="h5" color="blue" content={dict.forms.questionSubmitForm.maxSelectableInfo(maxSelectable)} />
             <MyDivider height="5px" />
           </>
         )}
@@ -105,4 +105,4 @@ const QuestionAnswers = ({
   )
 }
 
-export default QuestionAnswers
+export default Answers

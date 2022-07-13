@@ -4,13 +4,13 @@ import { Formik } from 'formik'
 import { Header, Divider, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { TAnswerQuestionFormValues, Direction } from 'utils/index'
+import { TQuestionSubmitFormValues, Direction } from 'utils/index'
 import { createAnswerRequest, updateAnswerRequest } from 'client/http/index'
 import { MyDivider } from 'client/components/index'
 import { UserAvatar } from 'client/components/index'
 import dict from 'dictionary/index'
 
-import QuestionAnswers from './question-answers'
+import Answers from './answers'
 import QuestionNavigation from './question-navigation'
 import QuestionOptions from './QuestionOptions'
 import QuestionStats from './QuestionStats'
@@ -29,7 +29,7 @@ type TProps = {
 
 let _resetForm
 
-const AnswerQuestionForm = ({
+const QuestionSubmitForm = ({
   no,
   inputData,
   previewMode,
@@ -42,7 +42,7 @@ const AnswerQuestionForm = ({
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
   const [reanswerMode, setReanswerMode] = useState<boolean>(false)
 
-  const onSubmit = (values: TAnswerQuestionFormValues): Promise<unknown> => {
+  const onSubmit = (values: TQuestionSubmitFormValues): Promise<unknown> => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
     if (reanswerMode) {
       updateAnswerRequest(inputData, values).then(() => {
@@ -130,7 +130,7 @@ const AnswerQuestionForm = ({
               <>
                 <Divider />
                 {!inputData.voting || reanswerMode ? (
-                  <QuestionAnswers
+                  <Answers
                     inputData={inputData}
                     previewMode={previewMode}
                     reanswerMode={reanswerMode}
@@ -156,4 +156,4 @@ const AnswerQuestionForm = ({
   )
 }
 
-export default hot(module)(AnswerQuestionForm)
+export default hot(module)(QuestionSubmitForm)
