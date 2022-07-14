@@ -14,7 +14,7 @@ import {
 import { storeFormState, resetQuestionsData } from 'client/store/actions/index'
 import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers/index'
 import { readQuestionsRequest } from 'client/http/index'
-import { MySection, QuestionsList } from 'client/components/index'
+import { MySection, MyDivider, QuestionsList } from 'client/components/index'
 import { useStoreData } from 'client/hooks'
 
 import Menu from './menu'
@@ -110,16 +110,17 @@ const BrowseQuestionsPage = () => {
       <Divider hidden section />
       <div id="questionListSection" style={{ minHeight: '700px' }}>
         <Nav onPageNoChange={onPageNoChange} />
+        <MyDivider />
         <QuestionsList activePage={activePage} isLoading={isLoading} />
-        {questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
-          <>
-            <Divider hidden section />
-            <Nav onPageNoChange={onPageNoChange} hideTotal />
-            <Divider hidden />
-            <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
-          </>
-        )}
       </div>
+      {questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
+        <>
+          <Divider hidden section />
+          <Nav onPageNoChange={onPageNoChange} hideTotal />
+          <Divider hidden />
+          <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
+        </>
+      )}
     </>
   )
 }

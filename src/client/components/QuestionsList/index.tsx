@@ -1,6 +1,6 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
-import { Placeholder } from 'semantic-ui-react'
+import { Placeholder, Divider } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'shared/utils/index'
 import { PageKey, ModalName, FormName, QUESTION_LIST_ITEM_SHOW_DELAY } from 'utils/index'
@@ -35,6 +35,7 @@ const QuestionsList = ({ activePage = 1, isLoading = false }: TProps) => {
           </Placeholder>
         )}
       </div>
+      <Divider hidden />
       <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}>
         {questions.data.map((item: IQuestion, i) => {
           //

@@ -43,6 +43,7 @@ const HomePage = () => {
       <Divider hidden section />
       <Stats stats={stats} />
       <Divider hidden section />
+      <Divider hidden section />
       {questions.data.length > 0 && (
         <Header as="h4" color="blue">
           {dict.homePage.topQuestions.header}
