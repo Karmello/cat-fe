@@ -48,7 +48,7 @@ const HomePage = () => {
           {dict.homePage.topQuestions.header}
         </Header>
       )}
-      <QuestionsList questions={questions} isLoading={isLoading} hideNav />
+      <QuestionsList isLoading={isLoading} hideNav />
       <Divider hidden section />
     </>
   )

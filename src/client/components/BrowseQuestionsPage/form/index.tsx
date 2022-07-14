@@ -9,20 +9,21 @@ import { useStoreData } from 'client/hooks'
 
 import Menu from './menu'
 import Options from './options'
+import { useContext } from './../context'
 
 type TProps = {
-  children: (setValues: (values: unknown, shouldValidate?: boolean) => void) => void
-  setActivePage: (pageNo: number) => void
-  isLoading: boolean
   onSubmit: (values: TBrowseQuestionsFormValues) => void
 }
 
-const BrowseQuestionsForm = ({ children, setActivePage, isLoading, onSubmit }: TProps) => {
+const BrowseQuestionsForm = ({ onSubmit }: TProps) => {
   //
+  const { isLoading, setActivePage } = useContext()
+
   const {
     app: { currentAccountStatus },
     form,
   } = useStoreData()
+
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
   useEffect(() => {
@@ -34,10 +35,8 @@ const BrowseQuestionsForm = ({ children, setActivePage, isLoading, onSubmit }: T
 
   return (
     <Formik initialValues={browseQuestionsForm} onSubmit={onSubmit} validateOnChange={false} validateOnBlur={false}>
-      {({ values, handleSubmit, setFieldError, setFieldValue, setValues }) => {
+      {({ values, handleSubmit, setFieldError, setFieldValue }) => {
         //
-        children(setValues)
-
         return (
           <Form onSubmit={handleSubmit}>
             <Grid columns={showMenu ? 1 : 2} centered stackable divided>

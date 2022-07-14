@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { Divider } from 'semantic-ui-react'
 
@@ -10,20 +10,14 @@ import { readQuestionsRequest } from 'client/http/index'
 import { MySection, QuestionsList } from 'client/components/index'
 import { useStoreData } from 'client/hooks'
 
-import BrowseQuestionsForm from './BrowseQuestionsForm'
-
-let setFormValues
+import Form from './form'
+import { Provider, useContext } from './context'
 
 const BrowseQuestionsPage = () => {
   //
-  const {
-    remoteData: { questions },
-    form,
-  } = useStoreData()
-
-  const [activePage, setActivePage] = useState<number>(1)
-  const [isLoading, setLoading] = useState<boolean>(false)
+  const { form } = useStoreData()
   const dispatch = useDispatch()
+  const { isLoading, setLoading, activePage, setActivePage } = useContext()
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
@@ -58,7 +52,7 @@ const BrowseQuestionsPage = () => {
       sortBy: SortBy.DateCreated,
     }
     setActivePage(1)
-    setFormValues(formState)
+    // setFormValues(formState)
     dispatch(storeFormState(FormName.BrowseQuestionsForm, formState))
     submitBrowseQuestionsForm()
   }
@@ -72,21 +66,18 @@ const BrowseQuestionsPage = () => {
   return (
     <>
       <MySection name={PageKey.BrowseQuestionsPage} onRemoveUsername={onRemoveUsername}>
-        <BrowseQuestionsForm setActivePage={setActivePage} isLoading={isLoading} onSubmit={onSubmit}>
-          {setValues => {
-            setFormValues = setValues
-          }}
-        </BrowseQuestionsForm>
+        <Form onSubmit={onSubmit} />
       </MySection>
       <Divider hidden section />
-      <QuestionsList
-        questions={questions}
-        activePage={activePage}
-        isLoading={isLoading}
-        onPageNoChange={onPageNoChange}
-      />
+      <QuestionsList activePage={activePage} isLoading={isLoading} onPageNoChange={onPageNoChange} />
     </>
   )
 }
 
-export default BrowseQuestionsPage
+const WithContext = () => (
+  <Provider>
+    <BrowseQuestionsPage />
+  </Provider>
+)
+
+export default WithContext

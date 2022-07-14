@@ -16,23 +16,25 @@ import {
   SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
 } from 'utils/index'
 
-import ListItem from './list-item'
 import Nav from './nav'
+import ListItem from './list-item'
 
 type TProps = {
-  questions: { count: number; data: IQuestion[] }
   activePage?: number
   isLoading?: boolean
-  animationDelay?: number
   hideNav?: boolean
   onPageNoChange?: (pageNo: number) => void
 }
 
 const onScrollUpBtnClick = () => scrollToQuestionListSection()
 
-const QuestionsList = ({ questions, activePage = 1, isLoading = false, hideNav, onPageNoChange }: TProps) => {
+const QuestionsList = ({ activePage = 1, isLoading = false, hideNav, onPageNoChange }: TProps) => {
   //
-  const { form } = useStoreData()
+  const {
+    form,
+    remoteData: { questions },
+  } = useStoreData()
+
   const dispatch = useDispatch()
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
