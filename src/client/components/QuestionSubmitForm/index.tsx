@@ -19,7 +19,6 @@ import initialValues from './initialValues'
 type TProps = {
   no?: number
   inputData: IQuestion
-  previewMode?: boolean
   onNavigate?: (direction: Direction) => void
   onModalClose?: () => void
   onRefreshClick?: () => void
@@ -28,15 +27,7 @@ type TProps = {
 
 let _resetForm
 
-const QuestionSubmitForm = ({
-  no,
-  inputData,
-  previewMode,
-  onNavigate,
-  onModalClose,
-  onRefreshClick,
-  isFetchingVoting,
-}: TProps) => {
+const QuestionSubmitForm = ({ no, inputData, onNavigate, onModalClose, onRefreshClick, isFetchingVoting }: TProps) => {
   //
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
   const [reanswerMode, setReanswerMode] = useState<boolean>(false)
@@ -75,50 +66,42 @@ const QuestionSubmitForm = ({
 
         return (
           <>
-            {!previewMode && (
-              <>
-                <div style={{ display: 'flex' }}>
-                  <div style={{ flex: 1 }}>
-                    <QuestionNavigation no={no} onNavPrevClick={onNavPrevClick} onNavNextClick={onNavNextClick} />
-                  </div>
-                  <div>
-                    <QuestionOptions
-                      inputData={inputData}
-                      makingRequest={makingRequest}
-                      reanswerMode={reanswerMode}
-                      setMakingRequest={setMakingRequest}
-                      setReanswerMode={setReanswerMode}
-                      onModalClose={onModalClose}
-                      onRefreshClick={onRefreshClick}
-                    />
-                  </div>
+            <>
+              <div style={{ display: 'flex' }}>
+                <div style={{ flex: 1 }}>
+                  <QuestionNavigation no={no} onNavPrevClick={onNavPrevClick} onNavNextClick={onNavNextClick} />
                 </div>
-                <Divider />
-              </>
-            )}
+                <div>
+                  <QuestionOptions
+                    inputData={inputData}
+                    makingRequest={makingRequest}
+                    reanswerMode={reanswerMode}
+                    setMakingRequest={setMakingRequest}
+                    setReanswerMode={setReanswerMode}
+                    onModalClose={onModalClose}
+                    onRefreshClick={onRefreshClick}
+                  />
+                </div>
+              </div>
+              <Divider />
+            </>
             <Segment basic>
               <div style={{ display: 'flex', alignItems: 'center' }}>
-                {!previewMode && (
-                  <div style={{ paddingRight: '25px' }}>
-                    <UserAvatar customUserId={String(inputData.creatorId)} size="M" />
-                  </div>
-                )}
+                <div style={{ paddingRight: '25px' }}>
+                  <UserAvatar customUserId={String(inputData.creatorId)} size="M" />
+                </div>
                 <div style={{ flex: 1 }}>
                   <Header as="h5">
                     <Header style={{ fontStyle: 'italic' }}>{inputData.text}</Header>
-                    {!previewMode && (
+                    <Header.Subheader>
+                      {dict.modals.question.content.creationDateInfo(inputData.createdAt)}
+                    </Header.Subheader>
+                    {inputData.voting && (
                       <>
+                        <MyDivider height="5px" />
                         <Header.Subheader>
-                          {dict.modals.question.content.creationDateInfo(inputData.createdAt)}
+                          {dict.modals.question.content.numOfVotesInfo(inputData.voting.answersCount)}
                         </Header.Subheader>
-                        {inputData.voting && (
-                          <>
-                            <MyDivider height="5px" />
-                            <Header.Subheader>
-                              {dict.modals.question.content.numOfVotesInfo(inputData.voting.answersCount)}
-                            </Header.Subheader>
-                          </>
-                        )}
                       </>
                     )}
                   </Header>
@@ -131,7 +114,6 @@ const QuestionSubmitForm = ({
                 {!inputData.voting || reanswerMode ? (
                   <Answers
                     inputData={inputData}
-                    previewMode={previewMode}
                     reanswerMode={reanswerMode}
                     isSubmitting={isSubmitting}
                     dirty={dirty}

@@ -8,7 +8,6 @@ import dict from 'dictionary/index'
 
 type TProps = {
   inputData: IQuestion
-  previewMode?: boolean
   reanswerMode: boolean
   isSubmitting: boolean
   isValid: boolean
@@ -23,7 +22,6 @@ type TProps = {
 
 const Answers = ({
   inputData,
-  previewMode,
   reanswerMode,
   isSubmitting,
   isValid,
@@ -80,27 +78,25 @@ const Answers = ({
         </Form>
       </Segment>
       <Divider section />
-      {!previewMode && (
-        <div style={{ textAlign: 'right' }}>
-          <ButtonGroup>
-            {reanswerMode && <Button content={dict.modals.buttons.cancel} onClick={onCancelClick} />}
-            <Button
-              content={dict.modals.buttons.clear}
-              disabled={isSubmitting || !isValid || !dirty || makingRequest}
-              onClick={onClearClick}
-            />
-            <Button
-              positive
-              type="submit"
-              labelPosition="right"
-              icon="checkmark"
-              content={dict.modals.buttons.answer}
-              disabled={isSubmitting || !isValid || !dirty || makingRequest}
-              onClick={onQuestionSubmitClick}
-            />
-          </ButtonGroup>
-        </div>
-      )}
+      <div style={{ textAlign: 'right' }}>
+        <ButtonGroup>
+          {reanswerMode && <Button content={dict.modals.buttons.cancel} onClick={onCancelClick} />}
+          <Button
+            content={dict.modals.buttons.clear}
+            disabled={isSubmitting || !isValid || !dirty || makingRequest}
+            onClick={onClearClick}
+          />
+          <Button
+            positive
+            type="submit"
+            labelPosition="right"
+            icon="checkmark"
+            content={dict.modals.buttons.answer}
+            disabled={isSubmitting || !isValid || !dirty || makingRequest}
+            onClick={onQuestionSubmitClick}
+          />
+        </ButtonGroup>
+      </div>
     </>
   )
 }
