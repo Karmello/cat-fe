@@ -1,21 +1,28 @@
 import React from 'react'
 import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 
-import { IQuestion } from 'shared/utils/index'
+import { READ_QUESTIONS_MAX } from 'shared/utils'
 import { formatNumber } from 'client/helpers/index'
+import { useStoreData } from 'client/hooks'
 import dict from 'dictionary/index'
 
+import { useContext } from './context'
+
 type TProps = {
-  questions: { count: number; data: IQuestion[] }
-  totalPages: number
-  activePage?: number
-  hideNav?: boolean
   hideTotal?: boolean
-  onPageNoChange: (pageNo) => void
+  onPageNoChange: (pageNo: number) => void
 }
 
-const Nav = ({ questions, totalPages, activePage, hideTotal, onPageNoChange }: TProps) => {
+const Nav = ({ hideTotal, onPageNoChange }: TProps) => {
   //
+  const {
+    remoteData: { questions },
+  } = useStoreData()
+
+  const { activePage } = useContext()
+
+  const totalPages = Math.ceil(questions.count / READ_QUESTIONS_MAX)
+
   const NavDropdown = (
     <Dropdown
       text={dict.browseQuestionsPage.list.pagination.pageNo(activePage)}
@@ -39,9 +46,10 @@ const Nav = ({ questions, totalPages, activePage, hideTotal, onPageNoChange }: T
         value: index + 1,
         text: index + 1,
       }))}
-      onChange={(e, data) => onPageNoChange(data.value)}
+      onChange={(e, data) => onPageNoChange(Number(data.value))}
     />
   )
+
   return (
     <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-evenly' }}>
       {!hideTotal && (
@@ -72,7 +80,7 @@ const Nav = ({ questions, totalPages, activePage, hideTotal, onPageNoChange }: T
             ellipsisItem={null}
             activePage={activePage}
             totalPages={totalPages}
-            onPageChange={(e, data) => onPageNoChange(data.activePage)}
+            onPageChange={(e, data) => onPageNoChange(Number(data.activePage))}
             firstItem={{
               content: <Icon name="angle double left" disabled={activePage === 1} />,
               icon: true,

@@ -1,10 +1,16 @@
 import React, { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import { Divider, Form, Grid } from 'semantic-ui-react'
+import { Divider, Form, Grid, Button } from 'semantic-ui-react'
 import { Formik, FormikProps } from 'formik'
 
 import { AccountStatus } from 'shared/utils/index'
-import { PageKey, TBrowseQuestionsFormValues, FormName, BROWSE_QUESTIONS_FORM_CONFIG } from 'utils/index'
+import {
+  PageKey,
+  TBrowseQuestionsFormValues,
+  FormName,
+  BROWSE_QUESTIONS_FORM_CONFIG,
+  SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
+} from 'utils/index'
 import { storeFormState, resetQuestionsData } from 'client/store/actions/index'
 import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers/index'
 import { readQuestionsRequest } from 'client/http/index'
@@ -13,13 +19,17 @@ import { useStoreData } from 'client/hooks'
 
 import Menu from './menu'
 import Options from './options'
+import Nav from './nav'
 import { Provider, useContext } from './context'
+
+const onScrollUpBtnClick = () => scrollToQuestionListSection()
 
 const BrowseQuestionsPage = () => {
   //
   const {
     app: { currentAccountStatus },
     form,
+    remoteData: { questions },
   } = useStoreData()
 
   const dispatch = useDispatch()
@@ -51,10 +61,10 @@ const BrowseQuestionsPage = () => {
     )
   }
 
-  const onPageNoChange = pageNo => {
+  const onPageNoChange = (pageNo: number) => {
     if (isLoading) return
     scrollToQuestionListSection()
-    setActivePage(Number(pageNo))
+    setActivePage(pageNo)
     submitBrowseQuestionsForm()
   }
 
@@ -98,7 +108,18 @@ const BrowseQuestionsPage = () => {
         </Formik>
       </MySection>
       <Divider hidden section />
-      <QuestionsList activePage={activePage} isLoading={isLoading} onPageNoChange={onPageNoChange} />
+      <div id="questionListSection" style={{ minHeight: '700px' }}>
+        <Nav onPageNoChange={onPageNoChange} />
+        <QuestionsList activePage={activePage} isLoading={isLoading} />
+        {questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
+          <>
+            <Divider hidden section />
+            <Nav onPageNoChange={onPageNoChange} hideTotal />
+            <Divider hidden />
+            <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
+          </>
+        )}
+      </div>
     </>
   )
 }
