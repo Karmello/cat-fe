@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import { hot } from 'react-hot-loader'
 import { Formik } from 'formik'
 import { Header, Divider, Segment } from 'semantic-ui-react'
 
@@ -156,4 +155,4 @@ const QuestionSubmitForm = ({
   )
 }
 
-export default hot(module)(QuestionSubmitForm)
+export default QuestionSubmitForm

@@ -1,9 +1,14 @@
 import React from 'react'
-import { Button, Form, Divider, Header } from 'semantic-ui-react'
+import { useDispatch } from 'react-redux'
+import { Button, Form, Divider, Header, Label, Icon } from 'semantic-ui-react'
+import { FormikProps } from 'formik'
 
-import { Filter, QUESTION_KEYWORDS_MAX_LENGTH } from 'shared/utils/index'
-import { BROWSE_QUESTIONS_FORM_CONFIG, SORT_OPTIONS, TBrowseQuestionsFormValues } from 'utils/index'
+import { Filter, QUESTION_KEYWORDS_MAX_LENGTH, SortBy } from 'shared/utils/index'
+import { BROWSE_QUESTIONS_FORM_CONFIG, SORT_OPTIONS, TBrowseQuestionsFormValues, FormName } from 'utils/index'
 import { MyDivider } from 'client/components/index'
+import { storeFormState } from 'client/store/actions'
+import { submitBrowseQuestionsForm } from 'client/helpers/index'
+import { useStoreData } from 'client/hooks'
 import dict from 'dictionary/index'
 
 import {
@@ -14,21 +19,47 @@ import {
   getOnSubmitClickHandler,
 } from './handlers'
 
+import { useContext } from './../context'
+
 type TProps = {
-  values: TBrowseQuestionsFormValues
-  isSubmitting: boolean
-  setFieldValue: (field: string, value: unknown, shouldValidate?: boolean) => void
-  setFieldError: (field: string, message: string) => void
-  setActivePage: (pageNo: number) => void
+  formikProps: FormikProps<TBrowseQuestionsFormValues>
 }
 
-const BrowseQuestionsFormOptions = ({ values, isSubmitting, setFieldValue, setFieldError, setActivePage }: TProps) => {
+const BrowseQuestionsFormOptions = ({ formikProps }: TProps) => {
   //
+  const dispatch = useDispatch()
+  const { form } = useStoreData()
+  const { isLoading, setActivePage } = useContext()
+
+  const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
+
+  const { values, setFieldValue, setFieldError, setValues } = formikProps
   const { sortOptions } = BROWSE_QUESTIONS_FORM_CONFIG.find(c => c.filter === values.filter)
-  const disabled = sortOptions.length === 1 || isSubmitting
+  const disabled = sortOptions.length === 1 || isLoading
+
+  const onUserFilterClear = () => {
+    const formState = {
+      ...browseQuestionsForm,
+      userFilter: null,
+      sortBy: SortBy.DateCreated,
+    }
+    setActivePage(1)
+    setValues(formState)
+    dispatch(storeFormState(FormName.BrowseQuestionsForm, formState))
+    submitBrowseQuestionsForm()
+  }
 
   return (
     <>
+      {values.userFilter && (
+        <div style={{ textAlign: 'right' }}>
+          <Label size="large">
+            {values.userFilter.username}
+            <Icon name="delete" onClick={onUserFilterClear} />
+          </Label>
+          <MyDivider height="5px" />
+        </div>
+      )}
       {sortOptions.length > 1 && (
         <>
           <Header
@@ -68,7 +99,7 @@ const BrowseQuestionsFormOptions = ({ values, isSubmitting, setFieldValue, setFi
           <Button
             type="button"
             basic
-            onClick={getOnKeywordsClearClickHandler(isSubmitting, values.keywords, setFieldValue, setActivePage)}
+            onClick={getOnKeywordsClearClickHandler(isLoading, values.keywords, setFieldValue, setActivePage)}
             style={{ height: '38px' }}
           >
             {dict.browseQuestionsPage.buttons.clear}
@@ -94,7 +125,7 @@ const BrowseQuestionsFormOptions = ({ values, isSubmitting, setFieldValue, setFi
               label={label}
               value={radioValues[Number(i)]}
               checked={values.keywordsMode === radioValues[Number(i)]}
-              onChange={getOnKeywordsModeChangeHandler(isSubmitting, values.keywords, setFieldValue, setActivePage)}
+              onChange={getOnKeywordsModeChangeHandler(isLoading, values.keywords, setFieldValue, setActivePage)}
             />
           )
         })}
@@ -105,8 +136,7 @@ const BrowseQuestionsFormOptions = ({ values, isSubmitting, setFieldValue, setFi
         type="submit"
         floated="right"
         color="blue"
-        // disabled={isSubmitting}
-        loading={isSubmitting}
+        loading={isLoading}
         onClick={getOnSubmitClickHandler(setActivePage)}
       >
         {dict.browseQuestionsPage.buttons.search}

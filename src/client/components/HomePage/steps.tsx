@@ -1,6 +1,5 @@
 import React from 'react'
 import { Header, Icon, Grid } from 'semantic-ui-react'
-import { hot } from 'react-hot-loader'
 
 import dict from 'dictionary/index'
 
@@ -36,4 +35,4 @@ const Steps = () => (
   </Grid>
 )
 
-export default hot(module)(Steps)
+export default Steps

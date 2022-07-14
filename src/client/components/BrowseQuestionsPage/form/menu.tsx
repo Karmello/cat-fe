@@ -1,23 +1,25 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Button, Icon } from 'semantic-ui-react'
+import { FormikProps } from 'formik'
 
 import { BROWSE_QUESTIONS_FORM_CONFIG, TBrowseQuestionsFormValues } from 'utils/index'
 import { resetQuestionsData } from 'client/store/actions/index'
 
 import { onFilterChangeHandler } from './handlers'
+import { useContext } from './../context'
 import styles from 'client/styles.module.css'
 
 type TProps = {
-  values: TBrowseQuestionsFormValues
-  isSubmitting: boolean
-  setFieldValue: (field: string, value: unknown, shouldValidate?: boolean) => void
-  setActivePage: (pageNo: number) => void
+  formikProps: FormikProps<TBrowseQuestionsFormValues>
 }
 
-const BrowseQuestionsFormMenu = ({ values, isSubmitting, setFieldValue, setActivePage }: TProps) => {
+const BrowseQuestionsFormMenu = ({ formikProps }: TProps) => {
   //
   const dispatch = useDispatch()
+  const { setActivePage, isLoading } = useContext()
+
+  const { values, setFieldValue } = formikProps
 
   return (
     <div className={styles.fluidMenu}>
@@ -31,7 +33,7 @@ const BrowseQuestionsFormMenu = ({ values, isSubmitting, setFieldValue, setActiv
             content={label}
             icon={<Icon {...icon} />}
             onClick={() => {
-              if (!isSubmitting) {
+              if (!isLoading) {
                 dispatch(resetQuestionsData())
                 onFilterChangeHandler(setFieldValue, setActivePage, filter, sortOptions[0])
               }

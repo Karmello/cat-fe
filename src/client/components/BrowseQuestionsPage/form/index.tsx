@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { Form, Grid } from 'semantic-ui-react'
-import { Formik } from 'formik'
+import { Formik, FormikProps } from 'formik'
 
 import { AccountStatus } from 'shared/utils/index'
 import { FormName, TBrowseQuestionsFormValues } from 'utils/index'
@@ -9,7 +9,6 @@ import { useStoreData } from 'client/hooks'
 
 import Menu from './menu'
 import Options from './options'
-import { useContext } from './../context'
 
 type TProps = {
   onSubmit: (values: TBrowseQuestionsFormValues) => void
@@ -17,8 +16,6 @@ type TProps = {
 
 const BrowseQuestionsForm = ({ onSubmit }: TProps) => {
   //
-  const { isLoading, setActivePage } = useContext()
-
   const {
     app: { currentAccountStatus },
     form,
@@ -35,8 +32,10 @@ const BrowseQuestionsForm = ({ onSubmit }: TProps) => {
 
   return (
     <Formik initialValues={browseQuestionsForm} onSubmit={onSubmit} validateOnChange={false} validateOnBlur={false}>
-      {({ values, handleSubmit, setFieldError, setFieldValue }) => {
+      {(formikProps: FormikProps<TBrowseQuestionsFormValues>) => {
         //
+        const { handleSubmit } = formikProps
+
         return (
           <Form onSubmit={handleSubmit}>
             <Grid columns={showMenu ? 1 : 2} centered stackable divided>
@@ -44,12 +43,7 @@ const BrowseQuestionsForm = ({ onSubmit }: TProps) => {
                 <Grid.Column width={5}>
                   <Grid centered>
                     <Grid.Column width={14}>
-                      <Menu
-                        values={values}
-                        isSubmitting={isLoading}
-                        setFieldValue={setFieldValue}
-                        setActivePage={setActivePage}
-                      />
+                      <Menu formikProps={formikProps} />
                     </Grid.Column>
                   </Grid>
                 </Grid.Column>
@@ -57,13 +51,7 @@ const BrowseQuestionsForm = ({ onSubmit }: TProps) => {
               <Grid.Column width={11}>
                 <Grid centered>
                   <Grid.Column width={14}>
-                    <Options
-                      values={values}
-                      isSubmitting={isLoading}
-                      setFieldValue={setFieldValue}
-                      setFieldError={setFieldError}
-                      setActivePage={setActivePage}
-                    />
+                    <Options formikProps={formikProps} />
                   </Grid.Column>
                 </Grid>
               </Grid.Column>
