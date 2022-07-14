@@ -16,6 +16,7 @@ const QuestionPage = () => {
   const {
     remoteData: { question },
   } = useStoreData()
+
   const dispatch = useDispatch()
   const { pathname, search } = useLocation()
 
