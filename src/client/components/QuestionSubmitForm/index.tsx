@@ -10,8 +10,6 @@ import { UserAvatar } from 'client/components/index'
 import dict from 'dictionary/index'
 
 import Answers from './answers'
-import QuestionNavigation from './question-navigation'
-import QuestionOptions from './QuestionOptions'
 import QuestionStats from './QuestionStats'
 
 import initialValues from './initialValues'
@@ -54,37 +52,8 @@ const QuestionSubmitForm = ({ no, inputData, onNavigate, onModalClose, onRefresh
 
         const onQuestionSubmitClick = () => handleSubmit()
 
-        const onNavPrevClick = () => {
-          resetForm()
-          onNavigate(Direction.Prev)
-        }
-
-        const onNavNextClick = () => {
-          resetForm()
-          onNavigate(Direction.Next)
-        }
-
         return (
           <>
-            <>
-              <div style={{ display: 'flex' }}>
-                <div style={{ flex: 1 }}>
-                  <QuestionNavigation no={no} onNavPrevClick={onNavPrevClick} onNavNextClick={onNavNextClick} />
-                </div>
-                <div>
-                  <QuestionOptions
-                    inputData={inputData}
-                    makingRequest={makingRequest}
-                    reanswerMode={reanswerMode}
-                    setMakingRequest={setMakingRequest}
-                    setReanswerMode={setReanswerMode}
-                    onModalClose={onModalClose}
-                    onRefreshClick={onRefreshClick}
-                  />
-                </div>
-              </div>
-              <Divider />
-            </>
             <Segment basic>
               <div style={{ display: 'flex', alignItems: 'center' }}>
                 <div style={{ paddingRight: '25px' }}>

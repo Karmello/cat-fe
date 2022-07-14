@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { Modal, Form } from 'semantic-ui-react'
+import { Modal, Form, Divider } from 'semantic-ui-react'
 
 import { AccountStatus } from 'shared/utils/index'
 import { Direction, ModalName } from 'utils/index'
 import { storeQuestionData, toggleModal } from 'client/store/actions/index'
-import { QuestionSubmitForm } from 'client/components/index'
+import { QuestionContextMenu, QuestionSubmitForm } from 'client/components/index'
 import { readQuestionRequest } from 'client/http/index'
 import { useStoreData } from 'client/hooks'
+
+import Nav from './nav'
 
 const QuestionModal = () => {
   //
@@ -79,14 +81,35 @@ const QuestionModal = () => {
       <Modal.Content>
         <Form loading={isFetchingVoting}>
           {inputData && (
-            <QuestionSubmitForm
-              no={questionNo}
-              inputData={{ ...inputData, ...question }}
-              onNavigate={onNavigate}
-              onModalClose={onClose}
-              onRefreshClick={onDropdownRefreshClick}
-              isFetchingVoting={isFetchingVoting}
-            />
+            <>
+              <>
+                <div style={{ display: 'flex' }}>
+                  <div style={{ flex: 1 }}>
+                    <Nav no={1} />
+                  </div>
+                  <div>
+                    {/* <QuestionContextMenu
+                      inputData={inputData}
+                      makingRequest={makingRequest}
+                      reanswerMode={reanswerMode}
+                      setMakingRequest={setMakingRequest}
+                      setReanswerMode={setReanswerMode}
+                      onModalClose={onModalClose}
+                      onRefreshClick={onRefreshClick}
+                    /> */}
+                  </div>
+                </div>
+                <Divider />
+              </>
+              <QuestionSubmitForm
+                no={questionNo}
+                inputData={{ ...inputData, ...question }}
+                onNavigate={onNavigate}
+                onModalClose={onClose}
+                onRefreshClick={onDropdownRefreshClick}
+                isFetchingVoting={isFetchingVoting}
+              />
+            </>
           )}
         </Form>
       </Modal.Content>

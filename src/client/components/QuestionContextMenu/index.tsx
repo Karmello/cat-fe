@@ -29,7 +29,7 @@ type TProps = {
   onModalClose?: () => void
 }
 
-const QuestionOptions = ({
+const QuestionContextMenu = ({
   inputData,
   makingRequest,
   reanswerMode,
@@ -194,4 +194,4 @@ const QuestionOptions = ({
   )
 }
 
-export default QuestionOptions
+export default QuestionContextMenu

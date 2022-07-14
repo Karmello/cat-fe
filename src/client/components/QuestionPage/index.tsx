@@ -8,7 +8,7 @@ import { PageKey } from 'utils/index'
 import { readQuestionRequest } from 'client/http/index'
 import { getPageByKey } from 'client/helpers/index'
 import { resetQuestionsData } from 'client/store/actions/index'
-import { QuestionSubmitForm } from 'client/components/index'
+import { QuestionContextMenu, QuestionSubmitForm } from 'client/components/index'
 import { useStoreData } from 'client/hooks'
 
 const QuestionPage = () => {
@@ -37,6 +37,15 @@ const QuestionPage = () => {
     <>
       {question ? (
         <Segment raised>
+          {/* <QuestionContextMenu
+            inputData={inputData}
+            makingRequest={makingRequest}
+            reanswerMode={reanswerMode}
+            setMakingRequest={setMakingRequest}
+            setReanswerMode={setReanswerMode}
+            onModalClose={onModalClose}
+            onRefreshClick={onRefreshClick}
+          /> */}
           <QuestionSubmitForm inputData={question} onRefreshClick={onRefreshClick} />
         </Segment>
       ) : (

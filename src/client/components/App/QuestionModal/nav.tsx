@@ -5,17 +5,25 @@ import { useStoreData } from 'client/hooks'
 
 type TProps = {
   no: number
-  onNavPrevClick: () => void
-  onNavNextClick: () => void
 }
 
-const QuestionNavigation = ({ no, onNavPrevClick, onNavNextClick }: TProps) => {
+const Nav = ({ no }: TProps) => {
   //
   const {
     remoteData: { questions },
   } = useStoreData()
 
   if (questions.count <= 1) return null
+
+  const onNavPrevClick = () => {
+    // resetForm()
+    // onNavigate(Direction.Prev)
+  }
+
+  const onNavNextClick = () => {
+    // resetForm()
+    // onNavigate(Direction.Next)
+  }
 
   return (
     <Grid.Column verticalAlign="middle">
@@ -28,4 +36,4 @@ const QuestionNavigation = ({ no, onNavPrevClick, onNavNextClick }: TProps) => {
   )
 }
 
-export default QuestionNavigation
+export default Nav
