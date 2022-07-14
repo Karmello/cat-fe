@@ -1,20 +1,38 @@
 import React, { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import { Divider } from 'semantic-ui-react'
+import { Divider, Form, Grid } from 'semantic-ui-react'
+import { Formik, FormikProps } from 'formik'
 
+import { AccountStatus } from 'shared/utils/index'
 import { PageKey, TBrowseQuestionsFormValues, FormName, BROWSE_QUESTIONS_FORM_CONFIG } from 'utils/index'
 import { storeFormState, resetQuestionsData } from 'client/store/actions/index'
 import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers/index'
 import { readQuestionsRequest } from 'client/http/index'
 import { MySection, QuestionsList } from 'client/components/index'
+import { useStoreData } from 'client/hooks'
 
-import Form from './form'
+import Menu from './menu'
+import Options from './options'
 import { Provider, useContext } from './context'
 
 const BrowseQuestionsPage = () => {
   //
+  const {
+    app: { currentAccountStatus },
+    form,
+  } = useStoreData()
+
   const dispatch = useDispatch()
   const { isLoading, setLoading, activePage, setActivePage } = useContext()
+
+  const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
+
+  useEffect(() => {
+    submitBrowseQuestionsForm()
+  }, [])
+
+  const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
+  const showMenu = currentAccountStatus === AccountStatus.PAID && !filterByOtherUser
 
   const onSubmit = (values: TBrowseQuestionsFormValues) => {
     if (isLoading) return
@@ -49,7 +67,35 @@ const BrowseQuestionsPage = () => {
   return (
     <>
       <MySection name={PageKey.BrowseQuestionsPage}>
-        <Form onSubmit={onSubmit} />
+        <Formik initialValues={browseQuestionsForm} onSubmit={onSubmit} validateOnChange={false} validateOnBlur={false}>
+          {(formikProps: FormikProps<TBrowseQuestionsFormValues>) => {
+            //
+            const { handleSubmit } = formikProps
+
+            return (
+              <Form onSubmit={handleSubmit}>
+                <Grid columns={showMenu ? 1 : 2} centered stackable divided>
+                  {showMenu && (
+                    <Grid.Column width={5}>
+                      <Grid centered>
+                        <Grid.Column width={14}>
+                          <Menu formikProps={formikProps} />
+                        </Grid.Column>
+                      </Grid>
+                    </Grid.Column>
+                  )}
+                  <Grid.Column width={11}>
+                    <Grid centered>
+                      <Grid.Column width={14}>
+                        <Options formikProps={formikProps} />
+                      </Grid.Column>
+                    </Grid>
+                  </Grid.Column>
+                </Grid>
+              </Form>
+            )
+          }}
+        </Formik>
       </MySection>
       <Divider hidden section />
       <QuestionsList activePage={activePage} isLoading={isLoading} onPageNoChange={onPageNoChange} />

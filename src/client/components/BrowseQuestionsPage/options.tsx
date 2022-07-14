@@ -19,13 +19,13 @@ import {
   getOnSubmitClickHandler,
 } from './handlers'
 
-import { useContext } from './../context'
+import { useContext } from './context'
 
 type TProps = {
   formikProps: FormikProps<TBrowseQuestionsFormValues>
 }
 
-const BrowseQuestionsFormOptions = ({ formikProps }: TProps) => {
+const Options = ({ formikProps }: TProps) => {
   //
   const dispatch = useDispatch()
   const { form } = useStoreData()
@@ -145,4 +145,4 @@ const BrowseQuestionsFormOptions = ({ formikProps }: TProps) => {
   )
 }
 
-export default BrowseQuestionsFormOptions
+export default Options

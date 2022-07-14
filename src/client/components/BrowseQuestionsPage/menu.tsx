@@ -7,14 +7,14 @@ import { BROWSE_QUESTIONS_FORM_CONFIG, TBrowseQuestionsFormValues } from 'utils/
 import { resetQuestionsData } from 'client/store/actions/index'
 
 import { onFilterChangeHandler } from './handlers'
-import { useContext } from './../context'
+import { useContext } from './context'
 import styles from 'client/styles.module.css'
 
 type TProps = {
   formikProps: FormikProps<TBrowseQuestionsFormValues>
 }
 
-const BrowseQuestionsFormMenu = ({ formikProps }: TProps) => {
+const Menu = ({ formikProps }: TProps) => {
   //
   const dispatch = useDispatch()
   const { setActivePage, isLoading } = useContext()
@@ -46,4 +46,4 @@ const BrowseQuestionsFormMenu = ({ formikProps }: TProps) => {
   )
 }
 
-export default BrowseQuestionsFormMenu
+export default Menu
