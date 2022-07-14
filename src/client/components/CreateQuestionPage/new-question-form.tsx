@@ -3,8 +3,6 @@ import { Divider, Form, Button, Grid, Checkbox } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 import times from 'lodash/times'
 
-import initialValues from './initialValues'
-
 import {
   MAX_NUM_OF_ANSWERS,
   MIN_NUM_OF_ANSWERS,
@@ -19,6 +17,7 @@ import { handleError } from 'client/helpers/index'
 import { checkPresence, checkMinLength, checkMaxLength } from 'client/validation/index'
 import dict from 'dictionary/index'
 
+import initialValues from './initialValues'
 import { useContext } from './context'
 
 const optionCellStyle = {
@@ -37,8 +36,9 @@ type TProps = {
 const NewQuestionForm = ({ formikProps }: TProps) => {
   //
   const { values, setFieldValue, setFieldError, resetForm, setErrors, isSubmitting, errors } = formikProps
+  const { currentViewNum, currentNumOfAnswers, setCurrentViewNum, setCurrentNumOfAnswers } = useContext()
 
-  const { currentNumOfAnswers, setCurrentViewNum, setCurrentNumOfAnswers } = useContext()
+  if (currentViewNum !== 1) return null
 
   const {
     text,

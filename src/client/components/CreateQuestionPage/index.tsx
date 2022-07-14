@@ -1,29 +1,25 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
-import { Divider, Loader, Button } from 'semantic-ui-react'
+import { Divider, Loader } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
-import { MIN_NUM_OF_ANSWERS, AppError, IQuestion } from 'shared/utils/index'
+import { MIN_NUM_OF_ANSWERS, AppError } from 'shared/utils/index'
 import { PageKey, AppSnackBarType } from 'utils/index'
-import { MySection, QuestionSubmitForm } from 'client/components/index'
+import { MySection } from 'client/components/index'
 import { createQuestionRequest } from 'client/http/index'
 import { toggleSnackBar } from 'client/store/actions/index'
 import dict from 'dictionary/index'
 
 import NewQuestionForm from './new-question-form'
+import PreviewForm from './preview-form'
 import initialValues from './initialValues'
 import initialErrors from './initialErrors'
 import { Provider, useContext } from './context'
 
 const CreateQuestionPage = () => {
   //
-  const { currentViewNum, setCurrentViewNum, setCurrentNumOfAnswers } = useContext()
+  const { setCurrentViewNum, setCurrentNumOfAnswers } = useContext()
   const dispatch = useDispatch()
-
-  const onGoBack = () => {
-    setCurrentViewNum(1)
-    window.scrollTo(0, 0)
-  }
 
   const onSubmit = (values, { resetForm }) =>
     createQuestionRequest({
@@ -55,38 +51,15 @@ const CreateQuestionPage = () => {
       >
         {formikProps => {
           //
-          const { values, isSubmitting, handleSubmit } = formikProps
-
-          const onSubmitBtnClick = () => handleSubmit()
+          const { isSubmitting } = formikProps
 
           return (
             <>
               <Loader indeterminate active={isSubmitting}>
                 {dict.createQuestionPage.loader}
               </Loader>
-              {currentViewNum === 1 && <NewQuestionForm formikProps={formikProps} />}
-              {currentViewNum === 2 && (
-                <div style={{ maxWidth: '450px', margin: ' 0 auto' }}>
-                  <QuestionSubmitForm
-                    previewMode={true}
-                    inputData={
-                      {
-                        ...values,
-                        answers: values.answers.filter(({ text }) => text).map(item => item.text),
-                      } as IQuestion
-                    }
-                  />
-                  <Divider hidden />
-                  <Button.Group floated="right">
-                    <Button color="blue" onClick={() => !isSubmitting && onGoBack()} basic>
-                      {dict.createQuestionPage.buttons.back}
-                    </Button>
-                    <Button color="blue" onClick={() => !isSubmitting && onSubmitBtnClick()}>
-                      {dict.createQuestionPage.buttons.create}
-                    </Button>
-                  </Button.Group>
-                </div>
-              )}
+              <NewQuestionForm formikProps={formikProps} />
+              <PreviewForm formikProps={formikProps} />
             </>
           )
         }}
