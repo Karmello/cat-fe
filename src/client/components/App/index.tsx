@@ -9,7 +9,7 @@ import RootPage from 'client/components/RootPage'
 import Loader from './loader'
 import SnackBar from './snack-bar'
 import NoAccessModal from './no-access-modal'
-import QuestionModal from './question-modal'
+import QuestionModal from './QuestionModal'
 
 const App = () => {
   //

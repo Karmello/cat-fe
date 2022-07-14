@@ -166,7 +166,7 @@ const QuestionContextMenu = ({
 
   return (
     <>
-      <div style={{ display: 'flex', height: '38px' }}>
+      <div style={{ display: 'flex', height: '38px', justifyContent: 'flex-end' }}>
         <ContextMenu
           label={dict.modals.question.header.dropdown.label}
           isLoading={makingRequest}

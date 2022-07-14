@@ -31,22 +31,20 @@ const QuestionPage = () => {
     }
   }, [pathname, search])
 
-  const onRefreshClick = () => window.location.reload()
-
   return (
     <>
       {question ? (
         <Segment raised>
-          {/* <QuestionContextMenu
-            inputData={inputData}
-            makingRequest={makingRequest}
-            reanswerMode={reanswerMode}
-            setMakingRequest={setMakingRequest}
-            setReanswerMode={setReanswerMode}
-            onModalClose={onModalClose}
-            onRefreshClick={onRefreshClick}
-          /> */}
-          <QuestionSubmitForm inputData={question} onRefreshClick={onRefreshClick} />
+          <div style={{ textAlign: 'right' }}>
+            <QuestionContextMenu
+              inputData={question}
+              makingRequest={false}
+              reanswerMode={false}
+              setMakingRequest={() => null}
+              setReanswerMode={() => null}
+            />
+          </div>
+          <QuestionSubmitForm inputData={question} />
         </Segment>
       ) : (
         <Placeholder fluid style={{ height: '75px' }}>

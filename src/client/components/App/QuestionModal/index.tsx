@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import { Modal, Form, Divider } from 'semantic-ui-react'
 
 import { AccountStatus } from 'shared/utils/index'
-import { Direction, ModalName } from 'utils/index'
+import { ModalName } from 'utils/index'
 import { storeQuestionData, toggleModal } from 'client/store/actions/index'
 import { QuestionContextMenu, QuestionSubmitForm } from 'client/components/index'
 import { readQuestionRequest } from 'client/http/index'
@@ -16,7 +16,7 @@ const QuestionModal = () => {
   const {
     app: { currentAccountStatus },
     modal: {
-      [ModalName.QuestionModal]: { open, questionId, questionNo },
+      [ModalName.QuestionModal]: { open, questionId },
     },
     remoteData: { questions, question },
   } = useStoreData()
@@ -45,33 +45,6 @@ const QuestionModal = () => {
     }
   }
 
-  const onNavigate = (direction: Direction) => {
-    //
-    const currentIndex = questions.data.findIndex(q => q._id === questionId)
-
-    let newIndex, newNo
-
-    if (direction === Direction.Prev) {
-      if (currentIndex > 0) {
-        newIndex = currentIndex - 1
-        newNo = questionNo - 1
-      } else {
-        newIndex = questions.data.length - 1
-        newNo = questionNo + questions.data.length - 1
-      }
-    } else {
-      if (currentIndex < questions.data.length - 1) {
-        newIndex = currentIndex + 1
-        newNo = questionNo + 1
-      } else {
-        newIndex = 0
-        newNo = questionNo - questions.data.length + 1
-      }
-    }
-
-    dispatch(toggleModal(ModalName.QuestionModal, true, questions.data[newIndex]._id.toString(), newNo))
-  }
-
   if (!questionId) return null
 
   const inputData = questions.data.find(q => q._id === questionId) || question
@@ -82,33 +55,24 @@ const QuestionModal = () => {
         <Form loading={isFetchingVoting}>
           {inputData && (
             <>
-              <>
-                <div style={{ display: 'flex' }}>
-                  <div style={{ flex: 1 }}>
-                    <Nav no={1} />
-                  </div>
-                  <div>
-                    {/* <QuestionContextMenu
-                      inputData={inputData}
-                      makingRequest={makingRequest}
-                      reanswerMode={reanswerMode}
-                      setMakingRequest={setMakingRequest}
-                      setReanswerMode={setReanswerMode}
-                      onModalClose={onModalClose}
-                      onRefreshClick={onRefreshClick}
-                    /> */}
-                  </div>
+              <div style={{ display: 'flex' }}>
+                <div style={{ flex: 1 }}>
+                  <Nav />
                 </div>
-                <Divider />
-              </>
-              <QuestionSubmitForm
-                no={questionNo}
-                inputData={{ ...inputData, ...question }}
-                onNavigate={onNavigate}
-                onModalClose={onClose}
-                onRefreshClick={onDropdownRefreshClick}
-                isFetchingVoting={isFetchingVoting}
-              />
+                <div>
+                  <QuestionContextMenu
+                    inputData={inputData}
+                    makingRequest={false}
+                    reanswerMode={false}
+                    setMakingRequest={() => null}
+                    setReanswerMode={() => null}
+                    onModalClose={onClose}
+                    onRefreshClick={onDropdownRefreshClick}
+                  />
+                </div>
+              </div>
+              <Divider />
+              <QuestionSubmitForm inputData={{ ...inputData, ...question }} isFetchingVoting={isFetchingVoting} />
             </>
           )}
         </Form>

@@ -3,7 +3,7 @@ import { Formik } from 'formik'
 import { Header, Divider, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils/index'
-import { TQuestionSubmitFormValues, Direction } from 'utils/index'
+import { TQuestionSubmitFormValues } from 'utils/index'
 import { createAnswerRequest, updateAnswerRequest } from 'client/http/index'
 import { MyDivider } from 'client/components/index'
 import { UserAvatar } from 'client/components/index'
@@ -15,17 +15,13 @@ import QuestionStats from './QuestionStats'
 import initialValues from './initialValues'
 
 type TProps = {
-  no?: number
   inputData: IQuestion
-  onNavigate?: (direction: Direction) => void
-  onModalClose?: () => void
-  onRefreshClick?: () => void
   isFetchingVoting?: boolean
 }
 
 let _resetForm
 
-const QuestionSubmitForm = ({ no, inputData, onNavigate, onModalClose, onRefreshClick, isFetchingVoting }: TProps) => {
+const QuestionSubmitForm = ({ inputData, isFetchingVoting }: TProps) => {
   //
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
   const [reanswerMode, setReanswerMode] = useState<boolean>(false)
