@@ -49,7 +49,7 @@ const QuestionContextMenu = () => {
           items={menuItems}
         />
       </div>
-      {deletable && (
+      {isDeletable && (
         <DeleteQuestionModal
           makingRequest={makingRequest}
           onModalClose={onModalClose}
@@ -57,7 +57,7 @@ const QuestionContextMenu = () => {
           onConfirmClick={() => onDelete(inputData._id.toString())}
         />
       )}
-      {reportable && (
+      {isReportable && (
         <ReportQuestionModal
           makingRequest={makingRequest}
           onModalClose={onModalClose}

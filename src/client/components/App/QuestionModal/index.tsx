@@ -33,11 +33,6 @@ const QuestionModal = () => {
     }
   }, [questionId])
 
-  const onDropdownRefreshClick = () => {
-    setFetchingVoting(true)
-    readQuestionRequest(questionId).then(onFetchingVotingEnd, onFetchingVotingEnd)
-  }
-
   const onClose = () => {
     if (!isFetchingVoting) {
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
