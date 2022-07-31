@@ -1,5 +1,5 @@
-import { IQuestion } from 'shared/utils/index'
-import { ActionName } from 'utils/index'
+import { IQuestion } from 'shared/utils'
+import { ActionName } from 'utils'
 
 export default (data: IQuestion) => ({
   type: ActionName.StoreQuestionData,

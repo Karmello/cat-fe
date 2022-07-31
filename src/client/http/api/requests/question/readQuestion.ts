@@ -1,9 +1,9 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath } from 'shared/utils/index'
-import { getStore } from 'client/store/index'
-import { api } from 'client/http/index'
-import { storeQuestionData, resetQuestionsData } from 'client/store/actions/index'
+import { ApiUrlPath } from 'shared/utils'
+import { getStore } from 'client/store'
+import { api } from 'client/http'
+import { storeQuestionData, resetQuestionsData } from 'client/store/actions'
 
 export default async (_id: string) => {
   //

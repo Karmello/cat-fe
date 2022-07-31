@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 
-import { AppEnv } from 'shared/utils/index'
-import { ModalName } from 'utils/index'
+import { AppEnv } from 'shared/utils'
+import { ModalName } from 'utils'
 import { toggleModal } from 'client/store/actions'
 import RootPage from 'client/components/RootPage/root-page'
 import { CurrentQuestionProvider } from 'client/hooks'
@@ -20,8 +20,12 @@ const App = () => {
     const jssStyles = document.querySelector('#jss-server-side')
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
 
-    window.addEventListener('popstate', () => dispatch(toggleModal(ModalName.QuestionModal, false, null)))
-    return window.removeEventListener('popstate', () => dispatch(toggleModal(ModalName.QuestionModal, false, null)))
+    window.addEventListener('popstate', () =>
+      dispatch(toggleModal(ModalName.QuestionModal, false, null))
+    )
+    return window.removeEventListener('popstate', () =>
+      dispatch(toggleModal(ModalName.QuestionModal, false, null))
+    )
   }, [dispatch])
 
   if (process.env.NODE_ENV === AppEnv.Test) return null

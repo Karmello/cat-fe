@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { Message, Header, Divider, Icon, SemanticICONS } from 'semantic-ui-react'
 
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 type Section = { icon: SemanticICONS; header: string; content: string[] }
 

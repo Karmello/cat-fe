@@ -1,4 +1,4 @@
-import { ActionName } from 'utils/index'
+import { ActionName } from 'utils'
 
 export default (token: string) => ({
   type: ActionName.StoreAuthToken,

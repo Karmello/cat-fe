@@ -1,8 +1,8 @@
-import { IQuestion, ApiUrlPath } from 'shared/utils/index'
-import { TQuestionSubmitFormValues } from 'utils/index'
-import { getStore } from 'client/store/index'
-import { storeQuestionData } from 'client/store/actions/index'
-import { api } from 'client/http/index'
+import { IQuestion, ApiUrlPath } from 'shared/utils'
+import { TQuestionSubmitFormValues } from 'utils'
+import { getStore } from 'client/store'
+import { storeQuestionData } from 'client/store/actions'
+import { api } from 'client/http'
 
 export default (inputData: IQuestion, formValues: TQuestionSubmitFormValues): Promise<unknown> =>
   new Promise((resolve, reject) => {

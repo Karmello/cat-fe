@@ -1,7 +1,7 @@
 import { SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
 
 import { IQuestion } from 'shared/utils'
-import { PageKey } from 'utils/index'
+import { PageKey } from 'utils'
 
 export type CurrentQuestionContext = {
   isLoading: boolean

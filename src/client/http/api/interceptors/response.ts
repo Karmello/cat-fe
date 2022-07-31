@@ -1,9 +1,9 @@
 import { AxiosResponse } from 'axios'
 
-import { X_AUTH_TOKEN } from 'shared/utils/index'
-import { setLocalItem, getDelayReqPromise } from 'client/helpers/index'
-import { getStore } from 'client/store/index'
-import { httpResponse, toggleMakingRequest } from 'client/store/actions/index'
+import { X_AUTH_TOKEN } from 'shared/utils'
+import { setLocalItem, getDelayReqPromise } from 'client/helpers'
+import { getStore } from 'client/store'
+import { httpResponse, toggleMakingRequest } from 'client/store/actions'
 
 export default async (res: AxiosResponse) => {
   //

@@ -1,10 +1,13 @@
-import { IQuestion, ApiUrlPath, AccountStatus } from 'shared/utils/index'
-import { ModalName, TQuestionSubmitFormValues } from 'utils/index'
-import { getStore } from 'client/store/index'
-import { toggleModal, storeQuestionData } from 'client/store/actions/index'
-import { api } from 'client/http/index'
+import { IQuestion, ApiUrlPath, AccountStatus } from 'shared/utils'
+import { ModalName, TQuestionSubmitFormValues } from 'utils'
+import { getStore } from 'client/store'
+import { toggleModal, storeQuestionData } from 'client/store/actions'
+import { api } from 'client/http'
 
-export default async (inputData: IQuestion, formValues: TQuestionSubmitFormValues): Promise<unknown> => {
+export default async (
+  inputData: IQuestion,
+  formValues: TQuestionSubmitFormValues
+): Promise<unknown> => {
   //
   const { dispatch, getState } = getStore()
   const { environment, app } = getState()

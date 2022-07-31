@@ -2,11 +2,11 @@ import React from 'react'
 import { Formik, FormikProps } from 'formik'
 import { Header, Divider, Segment } from 'semantic-ui-react'
 
-import { TQuestionSubmitFormValues } from 'utils/index'
-import { createAnswerRequest, updateAnswerRequest } from 'client/http/index'
-import { MyDivider, UserAvatar } from 'client/components/index'
+import { TQuestionSubmitFormValues } from 'utils'
+import { createAnswerRequest, updateAnswerRequest } from 'client/http'
+import { MyDivider, UserAvatar } from 'client/components'
 import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 import Answers from './answers'
 import QuestionStats from './QuestionStats/question-stats'
@@ -56,7 +56,9 @@ const QuestionSubmitForm = () => {
                       <>
                         <MyDivider height="5px" />
                         <Header.Subheader>
-                          {dict.modals.question.content.numOfVotesInfo(question.voting.answersCount)}
+                          {dict.modals.question.content.numOfVotesInfo(
+                            question.voting.answersCount
+                          )}
                         </Header.Subheader>
                       </>
                     )}

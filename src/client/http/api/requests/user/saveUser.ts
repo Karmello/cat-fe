@@ -1,12 +1,17 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, HttpMethod, X_AUTH_TOKEN, Filter } from 'shared/utils/index'
-import { TSaveUserFormValues, FormName } from 'utils/index'
+import { ApiUrlPath, HttpMethod, X_AUTH_TOKEN, Filter } from 'shared/utils'
+import { TSaveUserFormValues, FormName } from 'utils'
 import { getStore } from 'client/store'
-import { getAccountStatus } from 'client/helpers/index'
-import { api } from 'client/http/index'
+import { getAccountStatus } from 'client/helpers'
+import { api } from 'client/http'
 
-import { storeUser, setCurrentAccountStatus, storeAuthToken, storeFormState } from 'client/store/actions/index'
+import {
+  storeUser,
+  setCurrentAccountStatus,
+  storeAuthToken,
+  storeFormState,
+} from 'client/store/actions'
 
 export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Promise<unknown> => {
   //
@@ -16,7 +21,10 @@ export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Prom
     environment: { API_PATH },
   } = getState()
 
-  const res = await api[isUserNew ? HttpMethod.Post : HttpMethod.Put](API_PATH + ApiUrlPath.User, formValues)
+  const res = await api[isUserNew ? HttpMethod.Post : HttpMethod.Put](
+    API_PATH + ApiUrlPath.User,
+    formValues
+  )
 
   dispatch(storeUser((res as AxiosResponse).data))
   dispatch(storeAuthToken((res as AxiosResponse).headers[X_AUTH_TOKEN]))

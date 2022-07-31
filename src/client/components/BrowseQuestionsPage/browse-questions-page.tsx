@@ -3,18 +3,18 @@ import { useDispatch } from 'react-redux'
 import { Divider, Form, Grid, Button } from 'semantic-ui-react'
 import { Formik, FormikProps } from 'formik'
 
-import { AccountStatus } from 'shared/utils/index'
+import { AccountStatus } from 'shared/utils'
 import {
   PageKey,
   TBrowseQuestionsFormValues,
   FormName,
   BROWSE_QUESTIONS_FORM_CONFIG,
   SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
-} from 'utils/index'
-import { storeFormState, resetQuestionsData } from 'client/store/actions/index'
-import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers/index'
-import { readQuestionsRequest } from 'client/http/index'
-import { MySection, MyDivider, QuestionsList } from 'client/components/index'
+} from 'utils'
+import { storeFormState, resetQuestionsData } from 'client/store/actions'
+import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers'
+import { readQuestionsRequest } from 'client/http'
+import { MySection, MyDivider, QuestionsList } from 'client/components'
 import { useStoreData } from 'client/hooks'
 
 import Menu from './menu'
@@ -49,7 +49,9 @@ const BrowseQuestionsPage = () => {
     dispatch(
       storeFormState(FormName.BrowseQuestionsForm, {
         ...values,
-        sortBy: BROWSE_QUESTIONS_FORM_CONFIG.find(c => c.filter === values.filter).sortOptions.includes(values.sortBy)
+        sortBy: BROWSE_QUESTIONS_FORM_CONFIG.find(
+          c => c.filter === values.filter
+        ).sortOptions.includes(values.sortBy)
           ? values.sortBy
           : null,
       })
@@ -77,7 +79,12 @@ const BrowseQuestionsPage = () => {
   return (
     <>
       <MySection name={PageKey.BrowseQuestionsPage}>
-        <Formik initialValues={browseQuestionsForm} onSubmit={onSubmit} validateOnChange={false} validateOnBlur={false}>
+        <Formik
+          initialValues={browseQuestionsForm}
+          onSubmit={onSubmit}
+          validateOnChange={false}
+          validateOnBlur={false}
+        >
           {(formikProps: FormikProps<TBrowseQuestionsFormValues>) => {
             //
             const { handleSubmit } = formikProps

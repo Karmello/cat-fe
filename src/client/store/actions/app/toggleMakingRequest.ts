@@ -1,4 +1,4 @@
-import { ActionName } from 'utils/index'
+import { ActionName } from 'utils'
 
 export default (isMakingRequest: boolean) => ({
   type: ActionName.ToggleMakingRequest,

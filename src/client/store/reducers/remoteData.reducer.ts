@@ -1,7 +1,13 @@
-import { TAction, ActionName, TRemoteData } from 'utils/index'
+import { TAction, ActionName, TRemoteData } from 'utils'
 
-const { StoreUser, StoreProfileData, StoreQuestionData, StoreQuestionsData, StoreStatsData, ResetQuestionsData } =
-  ActionName
+const {
+  StoreUser,
+  StoreProfileData,
+  StoreQuestionData,
+  StoreQuestionsData,
+  StoreStatsData,
+  ResetQuestionsData,
+} = ActionName
 
 export const initialState = {
   user: null,

@@ -2,7 +2,7 @@ import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Button, Grid } from 'semantic-ui-react'
 
-import { Direction, ModalName } from 'utils/index'
+import { Direction, ModalName } from 'utils'
 import { useStoreData } from 'client/hooks'
 import { toggleModal } from 'client/store/actions'
 
@@ -43,7 +43,9 @@ const Nav = () => {
       }
     }
 
-    dispatch(toggleModal(ModalName.QuestionModal, true, questions.data[newIndex]._id.toString(), newNo))
+    dispatch(
+      toggleModal(ModalName.QuestionModal, true, questions.data[newIndex]._id.toString(), newNo)
+    )
   }
 
   const onNavPrevClick = () => {

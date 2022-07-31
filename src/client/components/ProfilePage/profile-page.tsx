@@ -1,17 +1,33 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
-import { Header, Segment, Icon, Grid, Placeholder, Button, Divider, Statistic } from 'semantic-ui-react'
+import {
+  Header,
+  Segment,
+  Icon,
+  Grid,
+  Placeholder,
+  Button,
+  Divider,
+  Statistic,
+} from 'semantic-ui-react'
 import qs from 'qs'
 
-import { Filter, COUNTRIES, SortBy, AccountStatus } from 'shared/utils/index'
-import { FormName, COUNTRY_FLAG_SIZE, TProfileData, PageKey } from 'utils/index'
-import { readUser } from 'client/http/index'
-import { storeFormState } from 'client/store/actions/index'
+import { Filter, COUNTRIES, SortBy, AccountStatus } from 'shared/utils'
+import { FormName, COUNTRY_FLAG_SIZE, TProfileData, PageKey } from 'utils'
+import { readUser } from 'client/http'
+import { storeFormState } from 'client/store/actions'
 import { useStoreData } from 'client/hooks'
-import { formatNumber, getPageByKey, getCountryFlagUrl, navigateTo, getUserAvatarUrl, Imgs } from 'client/helpers/index'
-import { UserAvatar, MySection, MyDivider } from 'client/components/index'
-import dict from 'dictionary/index'
+import {
+  formatNumber,
+  getPageByKey,
+  getCountryFlagUrl,
+  navigateTo,
+  getUserAvatarUrl,
+  Imgs,
+} from 'client/helpers'
+import { UserAvatar, MySection, MyDivider } from 'client/components'
+import dict from 'dictionary'
 
 const ProfilePage = () => {
   //
@@ -56,9 +72,11 @@ const ProfilePage = () => {
     navigateTo(PageKey.BrowseQuestionsPage)
   }
 
-  const countryLabel = profileData && COUNTRIES.find(item => item.value === profileData.user.country).label
+  const countryLabel =
+    profileData && COUNTRIES.find(item => item.value === profileData.user.country).label
   const src = profileData && getCountryFlagUrl(profileData.user)
-  const showGoToQuestionsButton = currentAccountStatus === AccountStatus.PAID && profileData?.count.questions > 0
+  const showGoToQuestionsButton =
+    currentAccountStatus === AccountStatus.PAID && profileData?.count.questions > 0
 
   if (!user) return null
 
@@ -73,10 +91,16 @@ const ProfilePage = () => {
                   <div style={{ display: 'flex' }}>
                     <div style={{ flex: 1 }}>
                       <Header>
-                        <span style={{ textDecoration: 'underline' }}>{profileData.user.username}</span>
+                        <span style={{ textDecoration: 'underline' }}>
+                          {profileData.user.username}
+                        </span>
                         {user._id === profileData.user._id && user.config.payment && (
                           <span style={{ marginLeft: '7px', position: 'relative', bottom: '1px' }}>
-                            <Icon title={dict.profilePage.badge.fullAccount} name="star" color="yellow" />
+                            <Icon
+                              title={dict.profilePage.badge.fullAccount}
+                              name="star"
+                              color="yellow"
+                            />
                           </span>
                         )}
                       </Header>
@@ -84,12 +108,18 @@ const ProfilePage = () => {
                       <Header.Subheader>
                         <div style={{ display: 'flex', alignItems: 'flex-end' }}>
                           <div>
-                            <a href={'mailto:' + profileData.user.email}>{profileData.user.email}</a>
+                            <a href={'mailto:' + profileData.user.email}>
+                              {profileData.user.email}
+                            </a>
                           </div>
                           <div>
                             {user._id === profileData.user._id && (
-                              <span style={{ marginLeft: '7px', position: 'relative', top: '-2px' }}>
-                                {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(currentAccountStatus) && (
+                              <span
+                                style={{ marginLeft: '7px', position: 'relative', top: '-2px' }}
+                              >
+                                {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
+                                  currentAccountStatus
+                                ) && (
                                   <Icon
                                     title={dict.profilePage.badge.emailStatus.confirmed}
                                     name="check"
@@ -125,7 +155,11 @@ const ProfilePage = () => {
                     <Statistic.Value>{formatNumber(profileData.count.questions)}</Statistic.Value>
                     <Statistic.Label>
                       <div style={{ marginTop: '10px' }}>
-                        {dict.homePage.stats.question[profileData.count.questions === 1 ? 'singular' : 'plural']}
+                        {
+                          dict.homePage.stats.question[
+                            profileData.count.questions === 1 ? 'singular' : 'plural'
+                          ]
+                        }
                       </div>
                     </Statistic.Label>
                   </Statistic>
@@ -133,7 +167,11 @@ const ProfilePage = () => {
                     <Statistic.Value>{formatNumber(profileData.count.answers)}</Statistic.Value>
                     <Statistic.Label>
                       <div style={{ marginTop: '10px' }}>
-                        {dict.homePage.stats.answer[profileData.count.answers === 1 ? 'singular' : 'plural']}
+                        {
+                          dict.homePage.stats.answer[
+                            profileData.count.answers === 1 ? 'singular' : 'plural'
+                          ]
+                        }
                       </div>
                     </Statistic.Label>
                   </Statistic>

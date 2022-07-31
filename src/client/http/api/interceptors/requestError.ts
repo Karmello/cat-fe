@@ -1,11 +1,16 @@
 import { AxiosError } from 'axios'
 
-import { AppError } from 'shared/utils/index'
-import { PageKey } from 'utils/index'
-import { getStore } from 'client/store/index'
-import { getDelayReqPromise, navigateTo } from 'client/helpers/index'
+import { AppError } from 'shared/utils'
+import { PageKey } from 'utils'
+import { getStore } from 'client/store'
+import { getDelayReqPromise, navigateTo } from 'client/helpers'
 
-import { toggleLoading, httpRequestError, setError, toggleMakingRequest } from 'client/store/actions/index'
+import {
+  toggleLoading,
+  httpRequestError,
+  setError,
+  toggleMakingRequest,
+} from 'client/store/actions'
 
 export default async (err: AxiosError) => {
   //

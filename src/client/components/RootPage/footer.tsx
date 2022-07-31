@@ -1,8 +1,8 @@
 import React from 'react'
 import { Segment, Grid, Header } from 'semantic-ui-react'
 
-import { APP_EMAIL } from 'utils/index'
-import dict from 'dictionary/index'
+import { APP_EMAIL } from 'utils'
+import dict from 'dictionary'
 import logoImage from 'src/assets/logo.png'
 
 const sectionHeight = '300px'
@@ -19,7 +19,10 @@ const Footer = () => (
             alignItems: 'center',
           }}
         >
-          <img src={logoImage} style={{ maxHeight: '200px', maxWidth: '100%', marginTop: '-25px' }} />
+          <img
+            src={logoImage}
+            style={{ maxHeight: '200px', maxWidth: '100%', marginTop: '-25px' }}
+          />
         </div>
       </Grid.Column>
       <Grid.Column width={11} textAlign="center">

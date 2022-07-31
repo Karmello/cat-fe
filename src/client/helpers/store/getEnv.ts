@@ -1,4 +1,4 @@
-import { TEnv } from 'utils/index'
+import { TEnv } from 'utils'
 
 export default (): TEnv => ({
   NODE_ENV: process.env.NODE_ENV,

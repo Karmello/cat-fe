@@ -2,9 +2,9 @@ import React from 'react'
 import { Divider, Button, Form, Checkbox, Segment, Header } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
-import { TCreateQuestionFormValues, TQuestionSubmitFormValues } from 'utils/index'
-import { MyDivider } from 'client/components/index'
-import dict from 'dictionary/index'
+import { TCreateQuestionFormValues, TQuestionSubmitFormValues } from 'utils'
+import { MyDivider } from 'client/components'
+import dict from 'dictionary'
 
 import { useContext } from './context'
 
@@ -51,7 +51,10 @@ const PreviewForm = ({ formikProps }: Props) => {
             const onAnswerChange = (e, { value }) => {
               if (multipleChoice) {
                 const numOfSelected = _values.answers.filter(item => item.selected).length
-                setFieldValue(name, numOfSelected < maxSelectable ? !_values.answers[i].selected : false)
+                setFieldValue(
+                  name,
+                  numOfSelected < maxSelectable ? !_values.answers[i].selected : false
+                )
               } else {
                 setFieldValue(name, value)
               }
@@ -63,7 +66,9 @@ const PreviewForm = ({ formikProps }: Props) => {
                   control={Checkbox}
                   label={text}
                   value={String(i)}
-                  checked={multipleChoice ? _values.answers[i].selected : _values.answer === String(i)}
+                  checked={
+                    multipleChoice ? _values.answers[i].selected : _values.answer === String(i)
+                  }
                   onChange={onAnswerChange}
                   radio={!multipleChoice}
                   disabled={isSubmitting}

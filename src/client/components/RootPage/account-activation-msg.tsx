@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { Message, Button, Icon, Divider } from 'semantic-ui-react'
 
-import { IUser, AccountStatus } from 'shared/utils/index'
-import { getActivationLink } from 'client/http/index'
-import dict from 'dictionary/index'
+import { IUser, AccountStatus } from 'shared/utils'
+import { getActivationLink } from 'client/http'
+import dict from 'dictionary'
 
 type Props = {
   user: IUser
@@ -63,7 +63,11 @@ const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
               <Button
                 loading={isLoading}
                 icon={done ? <Icon name="check circle outline" /> : undefined}
-                content={!done ? dict.rootPage.activationBox.buttons.send : dict.rootPage.activationBox.buttons.sent}
+                content={
+                  !done
+                    ? dict.rootPage.activationBox.buttons.send
+                    : dict.rootPage.activationBox.buttons.sent
+                }
                 onClick={onClick}
                 disabled={isLoading || done}
               />

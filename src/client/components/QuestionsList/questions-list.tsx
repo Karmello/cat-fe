@@ -2,10 +2,10 @@ import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Placeholder, Divider } from 'semantic-ui-react'
 
-import { IQuestion, READ_QUESTIONS_MAX } from 'shared/utils/index'
-import { PageKey, ModalName, FormName, QUESTION_LIST_ITEM_SHOW_DELAY } from 'utils/index'
-import { toggleModal } from 'client/store/actions/index'
-import { navigateTo } from 'client/helpers/index'
+import { IQuestion, READ_QUESTIONS_MAX } from 'shared/utils'
+import { PageKey, ModalName, FormName, QUESTION_LIST_ITEM_SHOW_DELAY } from 'utils'
+import { toggleModal } from 'client/store/actions'
+import { navigateTo } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
 
 import ListItem from './list-item'
@@ -50,7 +50,8 @@ const QuestionsList = ({ activePage = 1, isLoading = false }: Props) => {
               )
             )
 
-          const onAvatarClick = () => !isLoading && navigateTo(PageKey.ProfilePage, { _id: item.creatorId.toString() })
+          const onAvatarClick = () =>
+            !isLoading && navigateTo(PageKey.ProfilePage, { _id: item.creatorId.toString() })
 
           let key = `${browseQuestionsForm.filter}_${item._id}`
           if (browseQuestionsForm.userFilter) key += `_${browseQuestionsForm.userFilter._id}`
@@ -71,7 +72,9 @@ const QuestionsList = ({ activePage = 1, isLoading = false }: Props) => {
                   activePage={activePage}
                   animationDelay={Math.round(
                     QUESTION_LIST_ITEM_SHOW_DELAY /
-                      (questions.data.length < READ_QUESTIONS_MAX ? questions.data.length : READ_QUESTIONS_MAX)
+                      (questions.data.length < READ_QUESTIONS_MAX
+                        ? questions.data.length
+                        : READ_QUESTIONS_MAX)
                   )}
                   item={item}
                   onItemClick={onItemClick}

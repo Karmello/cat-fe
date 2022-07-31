@@ -3,13 +3,18 @@ import { useDispatch } from 'react-redux'
 import { Button, Form, Divider, Header, Label, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
-import { Filter, QUESTION_KEYWORDS_MAX_LENGTH, SortBy } from 'shared/utils/index'
-import { BROWSE_QUESTIONS_FORM_CONFIG, SORT_OPTIONS, TBrowseQuestionsFormValues, FormName } from 'utils/index'
-import { MyDivider } from 'client/components/index'
+import { Filter, QUESTION_KEYWORDS_MAX_LENGTH, SortBy } from 'shared/utils'
+import {
+  BROWSE_QUESTIONS_FORM_CONFIG,
+  SORT_OPTIONS,
+  TBrowseQuestionsFormValues,
+  FormName,
+} from 'utils'
+import { MyDivider } from 'client/components'
 import { storeFormState } from 'client/store/actions'
-import { submitBrowseQuestionsForm } from 'client/helpers/index'
+import { submitBrowseQuestionsForm } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 import {
   getOnSortByChangeHandler,
@@ -99,7 +104,12 @@ const Options = ({ formikProps }: Props) => {
           <Button
             type="button"
             basic
-            onClick={getOnKeywordsClearClickHandler(isLoading, values.keywords, setFieldValue, setActivePage)}
+            onClick={getOnKeywordsClearClickHandler(
+              isLoading,
+              values.keywords,
+              setFieldValue,
+              setActivePage
+            )}
             style={{ height: '38px' }}
           >
             {dict.browseQuestionsPage.buttons.clear}
@@ -125,7 +135,12 @@ const Options = ({ formikProps }: Props) => {
               label={label}
               value={radioValues[Number(i)]}
               checked={values.keywordsMode === radioValues[Number(i)]}
-              onChange={getOnKeywordsModeChangeHandler(isLoading, values.keywords, setFieldValue, setActivePage)}
+              onChange={getOnKeywordsModeChangeHandler(
+                isLoading,
+                values.keywords,
+                setFieldValue,
+                setActivePage
+              )}
             />
           )
         })}

@@ -3,14 +3,20 @@ import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { Container } from 'semantic-ui-react'
 
-import { X_AUTH_TOKEN } from 'shared/utils/index'
-import { PageKey, AppSnackBarType } from 'utils/index'
-import { switchPage, toggleLoading, toggleSnackBar } from 'client/store/actions/index'
-import { authenticateUserRequest } from 'client/http/index'
+import { X_AUTH_TOKEN } from 'shared/utils'
+import { PageKey, AppSnackBarType } from 'utils'
+import { switchPage, toggleLoading, toggleSnackBar } from 'client/store/actions'
+import { authenticateUserRequest } from 'client/http'
 import { useStoreData } from 'client/hooks'
-import dict from 'src/dictionary/index'
+import dict from 'src/dictionary'
 
-import { getPageByPath, getPageByKey, getLocalItem, removeLocalItem, navigateTo } from 'client/helpers/index'
+import {
+  getPageByPath,
+  getPageByKey,
+  getLocalItem,
+  removeLocalItem,
+  navigateTo,
+} from 'client/helpers'
 
 import TopBar from './top-bar'
 import Footer from './footer'

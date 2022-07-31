@@ -4,8 +4,8 @@ import { createLogger } from 'redux-logger'
 
 import reducer from 'client/store/reducers'
 import { getInitialState } from 'client/helpers'
-import { AppEnv } from 'shared/utils/index'
-import { APP_NAME, TStore } from 'utils/index'
+import { AppEnv } from 'shared/utils'
+import { APP_NAME, TStore } from 'utils'
 
 let store
 
@@ -18,7 +18,10 @@ export default (state: TStore) => {
   store = configureStore({
     reducer,
     middleware: getDefaultMiddleware =>
-      getDefaultMiddleware({ serializableCheck: false }).concat(thunk, createLogger({ collapsed: true })),
+      getDefaultMiddleware({ serializableCheck: false }).concat(
+        thunk,
+        createLogger({ collapsed: true })
+      ),
     devTools: showDevTools && {
       name: `${APP_NAME} - ${APP_ENV}`,
     },

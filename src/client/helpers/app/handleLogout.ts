@@ -1,7 +1,7 @@
-import { X_AUTH_TOKEN, AccountStatus } from 'shared/utils/index'
-import { PageKey, FormName } from 'utils/index'
-import { removeLocalItem, navigateTo } from 'client/helpers/index'
-import { getStore } from 'client/store/index'
+import { X_AUTH_TOKEN, AccountStatus } from 'shared/utils'
+import { PageKey, FormName } from 'utils'
+import { removeLocalItem, navigateTo } from 'client/helpers'
+import { getStore } from 'client/store'
 
 import {
   storeUser,
@@ -10,7 +10,7 @@ import {
   resetFormState,
   setCurrentAccountStatus,
   switchSettingsPageTab,
-} from 'client/store/actions/index'
+} from 'client/store/actions'
 
 export default () => {
   //

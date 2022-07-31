@@ -13,16 +13,22 @@ import {
   USERNAME_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,
-} from 'shared/utils/index'
+} from 'shared/utils'
 
 import { Sex } from 'shared/utils'
-import { TSaveUserFormValues, AppSnackBarType } from 'utils/index'
-import { saveUserRequest } from 'client/http/index'
+import { TSaveUserFormValues, AppSnackBarType } from 'utils'
+import { saveUserRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'
-import { getHandleApiErrorMethod, handleError } from 'client/helpers/index'
-import { MyDivider } from 'client/components/index'
-import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars, checkEmail } from 'client/validation/index'
-import dict from 'dictionary/index'
+import { getHandleApiErrorMethod, handleError } from 'client/helpers'
+import { MyDivider } from 'client/components'
+import {
+  checkPresence,
+  checkMinLength,
+  checkMaxLength,
+  checkAlphaChars,
+  checkEmail,
+} from 'client/validation'
+import dict from 'dictionary'
 
 type Props = {
   initialValues?: TSaveUserFormValues
@@ -73,7 +79,11 @@ const SaveUserForm = (props: Props) => {
         .catch(getHandleApiErrorMethod(setApiErrors))
     } else {
       return saveUserRequest(values, false)
-        .then(() => dispatch(toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.userDetails.messages.saved)))
+        .then(() =>
+          dispatch(
+            toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.userDetails.messages.saved)
+          )
+        )
         .catch(getHandleApiErrorMethod(setApiErrors))
     }
   }

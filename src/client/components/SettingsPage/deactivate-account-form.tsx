@@ -2,8 +2,8 @@ import React from 'react'
 import { Formik } from 'formik'
 import { Button, Divider, Form, Checkbox, Message } from 'semantic-ui-react'
 
-import { getDeactivationLink } from 'client/http/index'
-import dict from 'dictionary/index'
+import { getDeactivationLink } from 'client/http'
+import dict from 'dictionary'
 
 import ConfirmModal from './confirm-modal'
 
@@ -33,7 +33,11 @@ const DeactivateAccountForm = () => (
         return (
           <Form onSubmit={handleSubmit}>
             <Form.Field>
-              <Checkbox label={dict.settingsPage.deactivation.label} checked={values.confirmed} onChange={onChange} />
+              <Checkbox
+                label={dict.settingsPage.deactivation.label}
+                checked={values.confirmed}
+                onChange={onChange}
+              />
             </Form.Field>
             <Divider section />
             <Button

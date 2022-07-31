@@ -1,14 +1,14 @@
 import React, { useState, useMemo, ReactNode } from 'react'
 import { useDispatch } from 'react-redux'
 
-import { AccountStatus } from 'shared/utils/index'
-import { PageKey, AppSnackBarType, ModalName } from 'utils/index'
+import { AccountStatus } from 'shared/utils'
+import { PageKey, AppSnackBarType, ModalName } from 'utils'
 import { useStoreData, CurrentQuestionContext } from 'client/hooks'
-import { copyToClipboard, getPageByKey } from 'client/helpers/index'
-import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
-import { createFollowRequest, deleteFollowRequest, readQuestionRequest } from 'client/http/index'
+import { copyToClipboard, getPageByKey } from 'client/helpers'
+import { toggleSnackBar, toggleModal } from 'client/store/actions'
+import { createFollowRequest, deleteFollowRequest, readQuestionRequest } from 'client/http'
 import getMenuItems from 'client/components/QuestionContextMenu/menu-items'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 const Context = React.createContext<CurrentQuestionContext>(null)
 

@@ -1,4 +1,4 @@
-import { TAction, ActionName } from 'utils/index'
+import { TAction, ActionName } from 'utils'
 
 const { StoreAuthToken } = ActionName
 

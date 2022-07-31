@@ -1,6 +1,6 @@
-import { PageKey, APP_ICONS } from 'utils/index'
+import { PageKey, APP_ICONS } from 'utils'
 import { CurrentQuestionContext } from 'client/hooks'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
   //

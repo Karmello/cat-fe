@@ -1,8 +1,8 @@
 import { io, Socket } from 'socket.io-client'
 
-import { SocketEvent } from 'shared/utils/index'
-import { SOCKET_IO_PATH } from 'utils/index'
-import { getStore } from 'client/store/index'
+import { SocketEvent } from 'shared/utils'
+import { SOCKET_IO_PATH } from 'utils'
+import { getStore } from 'client/store'
 
 let socket: Socket
 

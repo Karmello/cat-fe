@@ -1,5 +1,5 @@
 import { CSSProperties } from 'react'
-import { AVATAR_SIZE } from 'utils/index'
+import { AVATAR_SIZE } from 'utils'
 
 export default {
   containerStyle: {

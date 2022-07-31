@@ -1,4 +1,4 @@
-import { IQuestion } from 'shared/utils/index'
+import { IQuestion } from 'shared/utils'
 
 export default (question: IQuestion) =>
   question.answers.map((value: string, index: number) => ({

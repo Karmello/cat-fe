@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { Image as SemanticImage } from 'semantic-ui-react'
 
-import { AVATAR_DISPLAY_SIZE } from 'utils/index'
-import { readFromBucket } from 'client/http/index'
-import { Imgs } from 'client/helpers/index'
+import { AVATAR_DISPLAY_SIZE } from 'utils'
+import { readFromBucket } from 'client/http'
+import { Imgs } from 'client/helpers'
 
 type Props = {
   src: string

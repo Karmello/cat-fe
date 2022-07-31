@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { useCurrentQuestionContext } from 'client/hooks'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 import DeleteQuestionModal from './delete-question-modal'
 import ReportQuestionModal from './report-question-modal'

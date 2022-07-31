@@ -1,10 +1,15 @@
 /*eslint indent: "off"*/
 
-import { QUESTION_KEYWORDS_MAX_LENGTH, Filter, SortBy } from 'shared/utils/index'
-import { checkMaxLength } from 'client/validation/index'
-import { submitBrowseQuestionsForm } from 'client/helpers/index'
+import { QUESTION_KEYWORDS_MAX_LENGTH, Filter, SortBy } from 'shared/utils'
+import { checkMaxLength } from 'client/validation'
+import { submitBrowseQuestionsForm } from 'client/helpers'
 
-export const onFilterChangeHandler = (setFieldValue, setActivePage, filter: Filter, sortBy: SortBy) => {
+export const onFilterChangeHandler = (
+  setFieldValue,
+  setActivePage,
+  filter: Filter,
+  sortBy: SortBy
+) => {
   setFieldValue('filter', filter)
   setFieldValue('sortBy', sortBy)
   setActivePage(1)

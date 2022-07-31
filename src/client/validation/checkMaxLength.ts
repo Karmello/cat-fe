@@ -1,5 +1,5 @@
 import dict from 'shared/validation/dictionary'
-import { isStringTooLong } from 'shared/validation/index'
+import { isStringTooLong } from 'shared/validation'
 
 export default (max: number) =>
   (value: string): string =>

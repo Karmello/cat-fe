@@ -4,11 +4,11 @@ import { useLocation } from 'react-router-dom'
 import { Segment, Placeholder } from 'semantic-ui-react'
 import qs from 'qs'
 
-import { PageKey } from 'utils/index'
-import { readQuestionRequest } from 'client/http/index'
-import { getPageByKey } from 'client/helpers/index'
-import { resetQuestionsData } from 'client/store/actions/index'
-import { QuestionContextMenu, QuestionSubmitForm } from 'client/components/index'
+import { PageKey } from 'utils'
+import { readQuestionRequest } from 'client/http'
+import { getPageByKey } from 'client/helpers'
+import { resetQuestionsData } from 'client/store/actions'
+import { QuestionContextMenu, QuestionSubmitForm } from 'client/components'
 import { useStoreData } from 'client/hooks'
 
 const QuestionPage = () => {

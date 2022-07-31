@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { Header, Segment, Transition } from 'semantic-ui-react'
 
-import { IQuestion, AccountStatus } from 'shared/utils/index'
-import { UserAvatar } from 'client/components/index'
+import { IQuestion, AccountStatus } from 'shared/utils'
+import { UserAvatar } from 'client/components'
 import { useStoreData } from 'client/hooks'
 
 type Props = {

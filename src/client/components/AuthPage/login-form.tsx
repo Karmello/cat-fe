@@ -2,12 +2,17 @@ import React, { useEffect, useState } from 'react'
 import { Formik } from 'formik'
 import { Form, Button, Loader, Message, Divider } from 'semantic-ui-react'
 
-import { USERNAME_MIN_LENGTH, USERNAME_MAX_LENGTH, PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils/index'
-import { TAuthenticationFormValues } from 'utils/index'
-import { authenticateUserRequest } from 'client/http/index'
-import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from 'client/validation/index'
-import { MyDivider } from 'client/components/index'
-import dict from 'dictionary/index'
+import {
+  USERNAME_MIN_LENGTH,
+  USERNAME_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+  PASSWORD_MAX_LENGTH,
+} from 'shared/utils'
+import { TAuthenticationFormValues } from 'utils'
+import { authenticateUserRequest } from 'client/http'
+import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from 'client/validation'
+import { MyDivider } from 'client/components'
+import dict from 'dictionary'
 
 type Props = {
   onAuthSuccess: () => void
@@ -38,7 +43,15 @@ const LoginForm = ({ onAuthSuccess, isMakingRequest }: Props) => {
       validateOnChange={false}
       validateOnBlur={false}
     >
-      {({ values, isSubmitting, handleSubmit, setFieldError, setFieldValue, isValid, resetForm }) => {
+      {({
+        values,
+        isSubmitting,
+        handleSubmit,
+        setFieldError,
+        setFieldValue,
+        isValid,
+        resetForm,
+      }) => {
         //
         const onClearBtnClick = () => {
           if (!isSubmitting && !isMakingRequest) {

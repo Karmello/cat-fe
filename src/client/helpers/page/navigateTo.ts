@@ -1,9 +1,9 @@
 import qs from 'qs'
 
-import { PageKey } from 'utils/index'
-import { getPageByKey } from 'client/helpers/index'
+import { PageKey } from 'utils'
+import { getPageByKey } from 'client/helpers'
 import { getHistory } from 'client/render'
-import { getStore } from 'client/store/index'
+import { getStore } from 'client/store'
 
 export default (pageKey: PageKey, query?: { [key: string]: string }, replaceInHistory?) => {
   //

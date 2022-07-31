@@ -1,5 +1,5 @@
-import { AccountStatus } from 'shared/utils/index'
-import { ActionName } from 'utils/index'
+import { AccountStatus } from 'shared/utils'
+import { ActionName } from 'utils'
 
 export default (accountStatus: AccountStatus) => ({
   type: ActionName.SetCurrentAccountStatus,

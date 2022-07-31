@@ -9,13 +9,13 @@ import {
   QUESTION_INPUT_MIN_LENGTH,
   QUESTION_INPUT_MAX_LENGTH,
   ANSWER_INPUT_MAX_LENGTH,
-} from 'shared/utils/index'
+} from 'shared/utils'
 
-import { TCreateQuestionFormValues } from 'utils/index'
-import { MyDivider } from 'client/components/index'
-import { handleError } from 'client/helpers/index'
-import { checkPresence, checkMinLength, checkMaxLength } from 'client/validation/index'
-import dict from 'dictionary/index'
+import { TCreateQuestionFormValues } from 'utils'
+import { MyDivider } from 'client/components'
+import { handleError } from 'client/helpers'
+import { checkPresence, checkMinLength, checkMaxLength } from 'client/validation'
+import dict from 'dictionary'
 
 import initialValues from './initialValues'
 import { useContext } from './context'
@@ -35,8 +35,10 @@ type Props = {
 
 const NewQuestionForm = ({ formikProps }: Props) => {
   //
-  const { values, setFieldValue, setFieldError, resetForm, setErrors, isSubmitting, errors } = formikProps
-  const { currentViewNum, currentNumOfAnswers, setCurrentViewNum, setCurrentNumOfAnswers } = useContext()
+  const { values, setFieldValue, setFieldError, resetForm, setErrors, isSubmitting, errors } =
+    formikProps
+  const { currentViewNum, currentNumOfAnswers, setCurrentViewNum, setCurrentNumOfAnswers } =
+    useContext()
 
   if (currentViewNum !== 1) return null
 
@@ -227,8 +229,17 @@ const NewQuestionForm = ({ formikProps }: Props) => {
       </Grid>
       <Divider section />
       <Button.Group floated="right">
-        <Button basic color="blue" content={dict.createQuestionPage.buttons.clear} onClick={onClearBtnClick} />
-        <Button color="blue" content={dict.createQuestionPage.buttons.preview} onClick={onPreviewBtnClick} />
+        <Button
+          basic
+          color="blue"
+          content={dict.createQuestionPage.buttons.clear}
+          onClick={onClearBtnClick}
+        />
+        <Button
+          color="blue"
+          content={dict.createQuestionPage.buttons.preview}
+          onClick={onPreviewBtnClick}
+        />
       </Button.Group>
     </Form>
   )

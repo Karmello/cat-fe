@@ -1,7 +1,7 @@
 import React from 'react'
 import { Header, Icon, Grid } from 'semantic-ui-react'
 
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 const Steps = () => (
   <Grid columns="3" stackable divided padded>

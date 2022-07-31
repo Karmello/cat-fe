@@ -2,7 +2,7 @@ import React, { useMemo } from 'react'
 import { Loader as SemanticLoader } from 'semantic-ui-react'
 
 import { useStoreData } from 'client/hooks'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 const Loader = () => {
   const {

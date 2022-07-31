@@ -1,5 +1,5 @@
-import { AppError } from 'shared/utils/index'
-import { ActionName } from 'utils/index'
+import { AppError } from 'shared/utils'
+import { ActionName } from 'utils'
 
 export default (error: AppError) => ({
   type: ActionName.SetError,

@@ -3,14 +3,14 @@ import { useDispatch } from 'react-redux'
 import { Formik } from 'formik'
 import { Form, Loader, Button, Divider } from 'semantic-ui-react'
 
-import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils/index'
-import { TUpdatePasswordFormValues, AppSnackBarType } from 'utils/index'
-import { MyDivider } from 'client/components/index'
-import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from 'client/validation/index'
-import { handleError, getHandleApiErrorMethod } from 'client/helpers/index'
-import { updatePasswordRequest } from 'client/http/index'
+import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'shared/utils'
+import { TUpdatePasswordFormValues, AppSnackBarType } from 'utils'
+import { MyDivider } from 'client/components'
+import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from 'client/validation'
+import { handleError, getHandleApiErrorMethod } from 'client/helpers'
+import { updatePasswordRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 const initialValues = {
   currentPassword: '',

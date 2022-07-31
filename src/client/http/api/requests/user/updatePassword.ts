@@ -1,7 +1,7 @@
-import { ApiUrlPath } from 'shared/utils/index'
-import { TUpdatePasswordFormValues } from 'utils/index'
+import { ApiUrlPath } from 'shared/utils'
+import { TUpdatePasswordFormValues } from 'utils'
 import { getStore } from 'client/store'
-import { api } from 'client/http/index'
+import { api } from 'client/http'
 
 export default async (formValues: TUpdatePasswordFormValues): Promise<unknown> => {
   //

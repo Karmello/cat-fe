@@ -1,5 +1,5 @@
-import { ActionName } from 'utils/index'
-import { IUser } from 'shared/utils/index'
+import { ActionName } from 'utils'
+import { IUser } from 'shared/utils'
 
 export default (data: IUser) => ({
   type: ActionName.StoreUser,

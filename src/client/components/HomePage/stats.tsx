@@ -1,8 +1,8 @@
 import React from 'react'
 import { Statistic } from 'semantic-ui-react'
 
-import { formatNumber } from 'client/helpers/index'
-import dict from 'dictionary/index'
+import { formatNumber } from 'client/helpers'
+import dict from 'dictionary'
 
 type Props = {
   stats: {

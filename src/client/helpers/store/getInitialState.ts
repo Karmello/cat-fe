@@ -1,6 +1,6 @@
-import { Filter, AccountStatus } from 'shared/utils/index'
-import { TStore, PageKey, FormName, ModalName } from 'utils/index'
-import { getEnv } from 'client/helpers/index'
+import { Filter, AccountStatus } from 'shared/utils'
+import { TStore, PageKey, FormName, ModalName } from 'utils'
+import { getEnv } from 'client/helpers'
 
 export const formDefaultState = {
   [FormName.BrowseQuestionsForm]: {

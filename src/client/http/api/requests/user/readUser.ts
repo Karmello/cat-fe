@@ -1,11 +1,11 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath } from 'shared/utils/index'
-import { PageKey, TProfileData } from 'utils/index'
-import { navigateTo } from 'client/helpers/index'
-import { getStore } from 'client/store/index'
-import { storeProfileData } from 'client/store/actions/index'
-import { api } from 'client/http/index'
+import { ApiUrlPath } from 'shared/utils'
+import { PageKey, TProfileData } from 'utils'
+import { navigateTo } from 'client/helpers'
+import { getStore } from 'client/store'
+import { storeProfileData } from 'client/store/actions'
+import { api } from 'client/http'
 
 export default (_id: string): Promise<{ data: TProfileData }> => {
   //

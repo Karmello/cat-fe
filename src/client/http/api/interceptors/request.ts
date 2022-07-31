@@ -1,9 +1,9 @@
 import { AxiosRequestConfig } from 'axios'
 
-import { X_AUTH_TOKEN } from 'shared/utils/index'
-import { getStore } from 'client/store/index'
-import { httpRequest, toggleMakingRequest } from 'client/store/actions/index'
-import { getLocalItem } from 'client/helpers/index'
+import { X_AUTH_TOKEN } from 'shared/utils'
+import { getStore } from 'client/store'
+import { httpRequest, toggleMakingRequest } from 'client/store/actions'
+import { getLocalItem } from 'client/helpers'
 
 export default (config: AxiosRequestConfig) => {
   //

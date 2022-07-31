@@ -1,4 +1,4 @@
-import { AVATAR_SIZE } from 'utils/index'
+import { AVATAR_SIZE } from 'utils'
 
 import createImage from './../createImg'
 
@@ -18,7 +18,11 @@ export default async (
   ctx.translate(safeArea / 2, safeArea / 2)
   ctx.rotate((rotation * Math.PI) / 180)
   ctx.translate(-safeArea / 2, -safeArea / 2)
-  ctx.drawImage(image, safeArea / 2 - Number(image.width) * 0.5, safeArea / 2 - Number(image.height) * 0.5)
+  ctx.drawImage(
+    image,
+    safeArea / 2 - Number(image.width) * 0.5,
+    safeArea / 2 - Number(image.height) * 0.5
+  )
   const data = ctx.getImageData(0, 0, safeArea, safeArea)
   canvas.width = pixelCrop.width
   canvas.height = pixelCrop.height

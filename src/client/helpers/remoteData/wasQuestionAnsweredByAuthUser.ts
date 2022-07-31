@@ -1,5 +1,5 @@
-import { getStore } from 'client/store/index'
-import { IQuestion, IAnswer } from 'shared/utils/index'
+import { getStore } from 'client/store'
+import { IQuestion, IAnswer } from 'shared/utils'
 
 export default (question: IQuestion): boolean => {
   //

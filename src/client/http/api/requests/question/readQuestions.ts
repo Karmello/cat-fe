@@ -1,10 +1,10 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, Filter, SortBy } from 'shared/utils/index'
-import { TStore, FormName, PageKey } from 'utils/index'
-import { getStore } from 'client/store/index'
-import { api } from 'client/http/index'
-import { storeQuestionsData, resetQuestionsData } from 'client/store/actions/index'
+import { ApiUrlPath, Filter, SortBy } from 'shared/utils'
+import { TStore, FormName, PageKey } from 'utils'
+import { getStore } from 'client/store'
+import { api } from 'client/http'
+import { storeQuestionsData, resetQuestionsData } from 'client/store/actions'
 
 export default (pageNo = 1): Promise<unknown> => {
   //

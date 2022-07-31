@@ -1,7 +1,7 @@
 import aws4 from 'aws4'
 
-import instance from 'client/http/aws/index'
-import { getStore } from 'client/store/index'
+import instance from 'client/http/aws'
+import { getStore } from 'client/store'
 
 export default (url: string): Promise<{ data: string }> => {
   //

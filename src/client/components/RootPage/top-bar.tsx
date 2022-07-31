@@ -1,11 +1,11 @@
 import React from 'react'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
-import { AccountStatus } from 'shared/utils/index'
-import { PageKey } from 'utils/index'
-import { navigateTo, handleLogout } from 'client/helpers/index'
+import { AccountStatus } from 'shared/utils'
+import { PageKey } from 'utils'
+import { navigateTo, handleLogout } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 import styles from './styles.module.css'
 
 const TopBar = () => {
@@ -22,7 +22,8 @@ const TopBar = () => {
 
   const getOnClickHandler = (pageKey?: PageKey) =>
     pageKey
-      ? () => navigateTo(pageKey, pageKey === PageKey.ProfilePage ? { _id: user._id.toString() } : null)
+      ? () =>
+          navigateTo(pageKey, pageKey === PageKey.ProfilePage ? { _id: user._id.toString() } : null)
       : () => handleLogout()
 
   const disabled = currentPageKey === PageKey.ErrorPage && dict.errorPage.errors[error].reload
@@ -59,14 +60,18 @@ const TopBar = () => {
               </>
             )}
             {currentAccountStatus === AccountStatus.PAID && (
-              <Dropdown.Item onClick={onDonationClick}>{dict.app.appBar.menu.items.donation}</Dropdown.Item>
+              <Dropdown.Item onClick={onDonationClick}>
+                {dict.app.appBar.menu.items.donation}
+              </Dropdown.Item>
             )}
             <Dropdown.Item onClick={getOnClickHandler(PageKey.AboutPage)}>
               {dict.app.appBar.menu.items.about}
             </Dropdown.Item>
             <Dropdown.Divider />
             {currentAccountStatus !== AccountStatus.UNKNOWN ? (
-              <Dropdown.Item onClick={getOnClickHandler()}>{dict.app.appBar.menu.items.logout}</Dropdown.Item>
+              <Dropdown.Item onClick={getOnClickHandler()}>
+                {dict.app.appBar.menu.items.logout}
+              </Dropdown.Item>
             ) : (
               <Dropdown.Item onClick={getOnClickHandler(PageKey.AuthPage)}>
                 {dict.app.appBar.menu.items.login}

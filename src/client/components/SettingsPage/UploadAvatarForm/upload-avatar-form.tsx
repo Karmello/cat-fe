@@ -2,15 +2,15 @@ import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
-import { AVATAR_SIZE, REQUEST_DELAY, AppSnackBarType } from 'utils/index'
-import { uploadToBucket } from 'client/http/index'
-import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers/index'
-import { toggleSnackBar } from 'client/store/actions/index'
-import dict from 'dictionary/index'
+import { AVATAR_SIZE, REQUEST_DELAY, AppSnackBarType } from 'utils'
+import { uploadToBucket } from 'client/http'
+import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers'
+import { toggleSnackBar } from 'client/store/actions'
+import dict from 'dictionary'
 
 import CropperSection from './CropperSection/cropper-section'
 import ToolsSection from './tools-section'
-import { getCroppedImg } from './helpers/index'
+import { getCroppedImg } from './helpers'
 import cropperDefaults from './defaults'
 
 const IMAGE_INPUT_ID = 'imageInput'
@@ -83,7 +83,9 @@ const UploadAvatarForm = ({ userId }: Props) => {
             Imgs.remove(url)
             setCropper(cropperDefaults)
             setLoading(false)
-            dispatch(toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.avatar.messages.success))
+            dispatch(
+              toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.avatar.messages.success)
+            )
             imageInputElem.value = ''
           })
           .catch(() => {
@@ -100,7 +102,13 @@ const UploadAvatarForm = ({ userId }: Props) => {
 
   return (
     <>
-      <input id={IMAGE_INPUT_ID} type="file" accept=".png,.jpg,.jpeg" style={{ display: 'none' }} onChange={onChoose} />
+      <input
+        id={IMAGE_INPUT_ID}
+        type="file"
+        accept=".png,.jpg,.jpeg"
+        style={{ display: 'none' }}
+        onChange={onChoose}
+      />
       <Grid stackable centered columns={2}>
         <Grid.Column width={11}>
           <Segment
@@ -131,7 +139,11 @@ const UploadAvatarForm = ({ userId }: Props) => {
                   </Button>
                 </div>
               )}
-              <CropperSection cropper={cropper} setCropper={setCropper} setCroppedAreaPixels={setCroppedAreaPixels} />
+              <CropperSection
+                cropper={cropper}
+                setCropper={setCropper}
+                setCroppedAreaPixels={setCroppedAreaPixels}
+              />
             </div>
           </Segment>
         </Grid.Column>

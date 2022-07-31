@@ -2,11 +2,11 @@ import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Header, Icon, Modal, Button } from 'semantic-ui-react'
 
-import { AccountStatus } from 'shared/utils/index'
-import { ModalName } from 'utils/index'
-import { toggleModal } from 'client/store/actions/index'
+import { AccountStatus } from 'shared/utils'
+import { ModalName } from 'utils'
+import { toggleModal } from 'client/store/actions'
 import { useStoreData } from 'client/hooks'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 const NoAccessModal = () => {
   //
@@ -30,7 +30,9 @@ const NoAccessModal = () => {
         <Modal.Content>{dict.modals.noAccess.description.actionNotAllowedReasonTwo}</Modal.Content>
       )}
       {currentAccountStatus === AccountStatus.CONFIRMED && (
-        <Modal.Content>{dict.modals.noAccess.description.actionNotAllowedReasonThree}</Modal.Content>
+        <Modal.Content>
+          {dict.modals.noAccess.description.actionNotAllowedReasonThree}
+        </Modal.Content>
       )}
       <Modal.Actions>
         <Button.Group>

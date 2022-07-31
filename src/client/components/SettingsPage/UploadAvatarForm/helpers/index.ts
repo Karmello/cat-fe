@@ -1,1 +1,1 @@
-export { default as getCroppedImg } from './getCroppedImg/index'
+export { default as getCroppedImg } from './getCroppedImg'

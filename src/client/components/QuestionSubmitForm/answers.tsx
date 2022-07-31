@@ -2,10 +2,10 @@ import React from 'react'
 import { FormikProps } from 'formik'
 import { Form, Checkbox, Segment, Button, Divider, Header, ButtonGroup } from 'semantic-ui-react'
 
-import { TQuestionSubmitFormValues } from 'utils/index'
-import { MyDivider } from 'client/components/index'
+import { TQuestionSubmitFormValues } from 'utils'
+import { MyDivider } from 'client/components'
 import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 type Props = {
   formikProps: FormikProps<TQuestionSubmitFormValues>
@@ -13,7 +13,8 @@ type Props = {
 
 const Answers = ({ formikProps }: Props) => {
   //
-  const { handleSubmit, isSubmitting, isValid, dirty, values, setFieldValue, resetForm } = formikProps
+  const { handleSubmit, isSubmitting, isValid, dirty, values, setFieldValue, resetForm } =
+    formikProps
   const { isInReanswerMode, setIsInReanswerMode } = useCurrentQuestionContext()
   const {
     remoteData: { question },
@@ -31,7 +32,11 @@ const Answers = ({ formikProps }: Props) => {
       <Segment basic>
         {multipleChoice && maxSelectable < answers.length && (
           <>
-            <Header as="h5" color="blue" content={dict.forms.questionSubmitForm.maxSelectableInfo(maxSelectable)} />
+            <Header
+              as="h5"
+              color="blue"
+              content={dict.forms.questionSubmitForm.maxSelectableInfo(maxSelectable)}
+            />
             <MyDivider height="5px" />
           </>
         )}
@@ -40,7 +45,10 @@ const Answers = ({ formikProps }: Props) => {
           const onAnswerChange = (e, { value }) => {
             if (multipleChoice) {
               const numOfSelected = values.answers.filter(item => item.selected).length
-              setFieldValue(name, numOfSelected < maxSelectable ? !values.answers[i].selected : false)
+              setFieldValue(
+                name,
+                numOfSelected < maxSelectable ? !values.answers[i].selected : false
+              )
             } else {
               setFieldValue(name, value)
             }
@@ -65,7 +73,9 @@ const Answers = ({ formikProps }: Props) => {
       <Divider section />
       <div style={{ textAlign: 'right' }}>
         <ButtonGroup>
-          {isInReanswerMode && <Button content={dict.modals.buttons.cancel} onClick={onCancelClick} />}
+          {isInReanswerMode && (
+            <Button content={dict.modals.buttons.cancel} onClick={onCancelClick} />
+          )}
           <Button
             content={dict.modals.buttons.clear}
             disabled={isSubmitting || !isValid || !dirty}

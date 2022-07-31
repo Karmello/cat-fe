@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
 
-import { IQuestion } from 'shared/utils/index'
-import { APP_ICONS } from 'utils/index'
-import { getVotesData } from 'client/helpers/index'
-import dict from 'dictionary/index'
+import { IQuestion } from 'shared/utils'
+import { APP_ICONS } from 'utils'
+import { getVotesData } from 'client/helpers'
+import dict from 'dictionary'
 
 import ColumnChart from './ColumnChart/column-chart'
 import { getStatsData } from './helpers'
@@ -26,7 +26,12 @@ const QuestionStats = ({ inputData }: Props) => {
       <Segment basic>
         {[...inputData.answers, dict.modals.question.content.together].map((text, i) => {
           //
-          const color = i + 1 === highlightedRowNo ? 'yellow' : i < inputData.answers.length ? undefined : 'blue'
+          const color =
+            i + 1 === highlightedRowNo
+              ? 'yellow'
+              : i < inputData.answers.length
+              ? undefined
+              : 'blue'
 
           return (
             <div key={i}>
@@ -61,7 +66,11 @@ const QuestionStats = ({ inputData }: Props) => {
                   }}
                 >
                   <Header size="small" color="blue">
-                    {statsData[i] ? (statsData[i].votes > 0 ? `${statsData[i].votes}x` : '-') : `${totalVotesNum}x`}
+                    {statsData[i]
+                      ? statsData[i].votes > 0
+                        ? `${statsData[i].votes}x`
+                        : '-'
+                      : `${totalVotesNum}x`}
                   </Header>
                 </div>
                 <div
@@ -71,7 +80,11 @@ const QuestionStats = ({ inputData }: Props) => {
                   }}
                 >
                   <Header size="small" color="blue">
-                    {statsData[i] ? (statsData[i].votes > 0 ? `${statsData[i].percentage}%` : '-') : ''}
+                    {statsData[i]
+                      ? statsData[i].votes > 0
+                        ? `${statsData[i].percentage}%`
+                        : '-'
+                      : ''}
                   </Header>
                 </div>
                 <div style={{ width: '18px' }}>

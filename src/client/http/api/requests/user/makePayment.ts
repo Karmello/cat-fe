@@ -1,9 +1,9 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, AccountStatus } from 'shared/utils/index'
-import { getStore } from 'client/store/index'
+import { ApiUrlPath, AccountStatus } from 'shared/utils'
+import { getStore } from 'client/store'
 import { storeUser, setCurrentAccountStatus } from 'client/store/actions'
-import { api } from 'client/http/index'
+import { api } from 'client/http'
 
 export default async (data: string): Promise<unknown> => {
   //

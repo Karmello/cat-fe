@@ -2,8 +2,8 @@ import React from 'react'
 import { Header, Segment, Grid } from 'semantic-ui-react'
 import Slider from 'rsuite/lib/Slider'
 
-import { MyDivider } from 'client/components/index'
-import dict from 'dictionary/index'
+import { MyDivider } from 'client/components'
+import dict from 'dictionary'
 
 import cropperDefaults from './defaults'
 import { TCropper } from './types'

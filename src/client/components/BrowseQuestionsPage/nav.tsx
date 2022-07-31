@@ -2,9 +2,9 @@ import React from 'react'
 import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 
 import { READ_QUESTIONS_MAX } from 'shared/utils'
-import { formatNumber } from 'client/helpers/index'
+import { formatNumber } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 import { useContext } from './context'
 

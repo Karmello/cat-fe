@@ -1,15 +1,15 @@
 import React, { useEffect } from 'react'
 import { Message, Icon } from 'semantic-ui-react'
 
-import { PageKey, ERROR_PAGE_RELOAD_DELAY } from 'utils/index'
-import { getPageByKey } from 'client/helpers/index'
+import { PageKey, ERROR_PAGE_RELOAD_DELAY } from 'utils'
+import { getPageByKey } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 const ErrorPage = () => {
   //
   const {
-    app: { error }
+    app: { error },
   } = useStoreData()
 
   const errorConfig = dict.errorPage.errors[error]

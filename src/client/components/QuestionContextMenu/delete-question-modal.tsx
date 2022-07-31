@@ -2,11 +2,11 @@ import React, { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Form, Button, Header, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
 
-import { ModalName } from 'utils/index'
+import { ModalName } from 'utils'
 import { useStoreData } from 'client/hooks'
 import { deleteQuestionRequest } from 'client/http'
 import { toggleModal } from 'client/store/actions'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 const DeleteQuestionModal = () => {
   //
@@ -38,7 +38,10 @@ const DeleteQuestionModal = () => {
 
   return (
     <Modal size="mini" open={open} onClose={onCloseClick}>
-      <Header icon={<Icon name="remove" color="red" />} content={dict.modals.deleteQuestion.header} />
+      <Header
+        icon={<Icon name="remove" color="red" />}
+        content={dict.modals.deleteQuestion.header}
+      />
       <Modal.Content>
         {dict.modals.deleteQuestion.description}
         {isLoading && (
@@ -52,8 +55,17 @@ const DeleteQuestionModal = () => {
       </Modal.Content>
       <Modal.Actions>
         <Button.Group>
-          <Button disabled={isLoading} content={dict.modals.buttons.cancel} onClick={onCloseClick} />
-          <Button disabled={isLoading} content={dict.modals.buttons.delete} onClick={onDelete} color="red" />
+          <Button
+            disabled={isLoading}
+            content={dict.modals.buttons.cancel}
+            onClick={onCloseClick}
+          />
+          <Button
+            disabled={isLoading}
+            content={dict.modals.buttons.delete}
+            onClick={onDelete}
+            color="red"
+          />
         </Button.Group>
       </Modal.Actions>
     </Modal>

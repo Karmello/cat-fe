@@ -1,4 +1,4 @@
-import { IUser, AccountStatus } from 'shared/utils/index'
+import { IUser, AccountStatus } from 'shared/utils'
 
 export default (user: IUser) => {
   let accountStatus = AccountStatus.UNKNOWN

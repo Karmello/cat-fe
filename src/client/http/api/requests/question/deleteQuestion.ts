@@ -1,9 +1,9 @@
-import { ApiUrlPath, AppError } from 'shared/utils/index'
-import { PageKey, ModalName } from 'utils/index'
-import { navigateTo } from 'client/helpers/index'
-import { api } from 'client/http/index'
-import { toggleModal, resetQuestionsData, setError } from 'client/store/actions/index'
-import { getStore } from 'client/store/index'
+import { ApiUrlPath, AppError } from 'shared/utils'
+import { PageKey, ModalName } from 'utils'
+import { navigateTo } from 'client/helpers'
+import { api } from 'client/http'
+import { toggleModal, resetQuestionsData, setError } from 'client/store/actions'
+import { getStore } from 'client/store'
 
 export default (_id: string): Promise<unknown> =>
   new Promise((resolve, reject) => {

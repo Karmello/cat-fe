@@ -1,12 +1,17 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, X_AUTH_TOKEN, Filter } from 'shared/utils/index'
-import { TAuthenticationFormValues, FormName } from 'utils/index'
+import { ApiUrlPath, X_AUTH_TOKEN, Filter } from 'shared/utils'
+import { TAuthenticationFormValues, FormName } from 'utils'
 import { getStore } from 'client/store'
-import { getAccountStatus } from 'client/helpers/index'
-import { api } from 'client/http/index'
+import { getAccountStatus } from 'client/helpers'
+import { api } from 'client/http'
 
-import { storeUser, storeAuthToken, setCurrentAccountStatus, storeFormState } from 'client/store/actions'
+import {
+  storeUser,
+  storeAuthToken,
+  setCurrentAccountStatus,
+  storeFormState,
+} from 'client/store/actions'
 
 export default async (formValues?: TAuthenticationFormValues): Promise<unknown> => {
   //

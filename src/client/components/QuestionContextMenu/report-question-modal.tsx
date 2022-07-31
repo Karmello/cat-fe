@@ -3,13 +3,13 @@ import { useDispatch } from 'react-redux'
 import { Formik } from 'formik'
 import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
 
-import { ReportReason } from 'shared/utils/index'
-import { ModalName, AppSnackBarType } from 'utils/index'
-import { MyDivider } from 'client/components/index'
+import { ReportReason } from 'shared/utils'
+import { ModalName, AppSnackBarType } from 'utils'
+import { MyDivider } from 'client/components'
 import { useStoreData } from 'client/hooks'
 import { createQuestionReportRequest } from 'client/http'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 const initialValues = {
   reason: '',
@@ -35,12 +35,22 @@ const ReportQuestionModal = () => {
       () => {
         setIsLoading(false)
         dispatch(toggleModal(ModalName.ReportQuestionModal, false))
-        dispatch(toggleSnackBar(AppSnackBarType.Success, dict.questionPage.header.dropdown.questionReportedMsg))
+        dispatch(
+          toggleSnackBar(
+            AppSnackBarType.Success,
+            dict.questionPage.header.dropdown.questionReportedMsg
+          )
+        )
       },
       () => {
         setIsLoading(false)
         dispatch(toggleModal(ModalName.ReportQuestionModal, false))
-        dispatch(toggleSnackBar(AppSnackBarType.Error, dict.questionPage.header.dropdown.questionAlreadyReportedMsg))
+        dispatch(
+          toggleSnackBar(
+            AppSnackBarType.Error,
+            dict.questionPage.header.dropdown.questionAlreadyReportedMsg
+          )
+        )
       }
     )
   }
@@ -58,7 +68,10 @@ const ReportQuestionModal = () => {
 
         return (
           <Modal size="mini" open={open} onClose={onCloseClick} centered>
-            <Header icon={<Icon name="bug" color="red" />} content={dict.modals.reportQuestion.header} />
+            <Header
+              icon={<Icon name="bug" color="red" />}
+              content={dict.modals.reportQuestion.header}
+            />
             <Modal.Content>
               <Header as="h5">{dict.modals.reportQuestion.description}</Header>
               <Segment basic>
@@ -91,7 +104,11 @@ const ReportQuestionModal = () => {
             </Modal.Content>
             <Modal.Actions>
               <Button.Group>
-                <Button disabled={isLoading} content={dict.modals.buttons.cancel} onClick={onCloseClick} />
+                <Button
+                  disabled={isLoading}
+                  content={dict.modals.buttons.cancel}
+                  onClick={onCloseClick}
+                />
                 <Button
                   type="submit"
                   disabled={!dirty || !isValid || isSubmitting || isLoading}

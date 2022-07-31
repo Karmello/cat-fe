@@ -1,9 +1,9 @@
-import { ApiUrlPath, Filter, IQuestion } from 'shared/utils/index'
-import { PageKey, FormName, ModalName } from 'utils/index'
-import { storeQuestionData, toggleModal } from 'client/store/actions/index'
-import { getStore } from 'client/store/index'
-import { api } from 'client/http/index'
-import { submitBrowseQuestionsForm } from 'client/helpers/index'
+import { ApiUrlPath, Filter, IQuestion } from 'shared/utils'
+import { PageKey, FormName, ModalName } from 'utils'
+import { storeQuestionData, toggleModal } from 'client/store/actions'
+import { getStore } from 'client/store'
+import { api } from 'client/http'
+import { submitBrowseQuestionsForm } from 'client/helpers'
 
 export default (inputData: IQuestion): Promise<unknown> =>
   new Promise((resolve, reject) => {

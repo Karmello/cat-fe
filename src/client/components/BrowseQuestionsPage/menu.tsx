@@ -3,8 +3,8 @@ import { useDispatch } from 'react-redux'
 import { Button, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
-import { BROWSE_QUESTIONS_FORM_CONFIG, TBrowseQuestionsFormValues } from 'utils/index'
-import { resetQuestionsData } from 'client/store/actions/index'
+import { BROWSE_QUESTIONS_FORM_CONFIG, TBrowseQuestionsFormValues } from 'utils'
+import { resetQuestionsData } from 'client/store/actions'
 
 import { onFilterChangeHandler } from './handlers'
 import { useContext } from './context'
@@ -23,25 +23,27 @@ const Menu = ({ formikProps }: Props) => {
 
   return (
     <div className={styles.fluidMenu}>
-      {BROWSE_QUESTIONS_FORM_CONFIG.filter(({ label }) => label).map(({ filter, label, icon, sortOptions }, i) => (
-        <div key={i} className={styles.fluidMenuItem}>
-          <Button
-            key={i}
-            basic
-            fluid
-            color={values.filter !== filter ? undefined : 'blue'}
-            content={label}
-            icon={<Icon {...icon} />}
-            onClick={() => {
-              if (!isLoading) {
-                dispatch(resetQuestionsData())
-                onFilterChangeHandler(setFieldValue, setActivePage, filter, sortOptions[0])
-              }
-            }}
-            type="submit"
-          />
-        </div>
-      ))}
+      {BROWSE_QUESTIONS_FORM_CONFIG.filter(({ label }) => label).map(
+        ({ filter, label, icon, sortOptions }, i) => (
+          <div key={i} className={styles.fluidMenuItem}>
+            <Button
+              key={i}
+              basic
+              fluid
+              color={values.filter !== filter ? undefined : 'blue'}
+              content={label}
+              icon={<Icon {...icon} />}
+              onClick={() => {
+                if (!isLoading) {
+                  dispatch(resetQuestionsData())
+                  onFilterChangeHandler(setFieldValue, setActivePage, filter, sortOptions[0])
+                }
+              }}
+              type="submit"
+            />
+          </div>
+        )
+      )}
     </div>
   )
 }

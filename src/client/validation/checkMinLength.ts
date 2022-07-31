@@ -1,5 +1,5 @@
 import dict from 'shared/validation/dictionary'
-import { isStringTooShort } from 'shared/validation/index'
+import { isStringTooShort } from 'shared/validation'
 
 export default (min: number) =>
   (value: string): string =>

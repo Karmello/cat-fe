@@ -1,6 +1,6 @@
-import { ApiUrlPath, ReportReason, IQuestion } from 'shared/utils/index'
-import { getStore } from 'client/store/index'
-import { api } from 'client/http/index'
+import { ApiUrlPath, ReportReason, IQuestion } from 'shared/utils'
+import { getStore } from 'client/store'
+import { api } from 'client/http'
 
 export default (question: IQuestion, reportReason: ReportReason): Promise<unknown> =>
   new Promise((resolve, reject) => {

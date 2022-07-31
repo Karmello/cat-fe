@@ -3,14 +3,14 @@ import { useDispatch } from 'react-redux'
 import { Divider, Header } from 'semantic-ui-react'
 import { AxiosResponse } from 'axios'
 
-import { readStats, readQuestionsRequest } from 'client/http/index'
+import { readStats, readQuestionsRequest } from 'client/http'
 import { storeStatsData, resetQuestionsData } from 'client/store/actions'
-import { QuestionsList } from 'client/components/index'
+import { QuestionsList } from 'client/components'
 import { useStoreData } from 'client/hooks'
 
 import Steps from './steps'
 import Stats from './stats'
-import dict from 'dictionary/index'
+import dict from 'dictionary'
 
 const HomePage = () => {
   //

@@ -1,4 +1,4 @@
-import { getStore } from 'client/store/index'
+import { getStore } from 'client/store'
 
 export default (userId: string) => {
   //

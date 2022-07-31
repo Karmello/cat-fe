@@ -1,10 +1,10 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, AppError, AccountStatus } from 'shared/utils/index'
-import { TCreateQuestionFormValues, ModalName } from 'utils/index'
-import { getStore } from 'client/store/index'
-import { storeQuestionData, toggleModal } from 'client/store/actions/index'
-import { api } from 'client/http/index'
+import { ApiUrlPath, AppError, AccountStatus } from 'shared/utils'
+import { TCreateQuestionFormValues, ModalName } from 'utils'
+import { getStore } from 'client/store'
+import { storeQuestionData, toggleModal } from 'client/store/actions'
+import { api } from 'client/http'
 
 export default (formValues: TCreateQuestionFormValues): Promise<unknown> =>
   new Promise((resolve, reject) => {

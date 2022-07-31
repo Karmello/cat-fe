@@ -1,10 +1,10 @@
 import { AxiosError } from 'axios'
 import get from 'lodash/get'
 
-import { AppError } from 'shared/utils/index'
-import { PageKey, ModalName } from 'utils/index'
-import { getStore } from 'client/store/index'
-import { getDelayReqPromise, navigateTo } from 'client/helpers/index'
+import { AppError } from 'shared/utils'
+import { PageKey, ModalName } from 'utils'
+import { getStore } from 'client/store'
+import { getDelayReqPromise, navigateTo } from 'client/helpers'
 
 import {
   httpResponseError,
@@ -12,7 +12,7 @@ import {
   toggleModal,
   setError,
   toggleMakingRequest,
-} from 'client/store/actions/index'
+} from 'client/store/actions'
 
 export default async (err: AxiosError) => {
   //

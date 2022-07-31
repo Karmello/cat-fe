@@ -1,5 +1,5 @@
-import { AppEnv } from 'shared/utils/index'
-import { ActionName, PageKey } from 'utils/index'
+import { AppEnv } from 'shared/utils'
+import { ActionName, PageKey } from 'utils'
 
 export default (pageKey: PageKey) => {
   if (process.env.NODE_ENV !== AppEnv.Test) window.scrollTo(0, 0)

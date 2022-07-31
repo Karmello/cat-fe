@@ -2,7 +2,7 @@ import React from 'react'
 import { VictoryChart, VictoryBar, VictoryLabel, VictoryTheme } from 'victory'
 import { alpha } from '@material-ui/core/styles'
 
-import { BLACK, DARK_BROWN, TQuestionStatsData } from 'utils/index'
+import { BLACK, DARK_BROWN, TQuestionStatsData } from 'utils'
 
 import { getColumnsLabels } from './helpers'
 
@@ -25,7 +25,8 @@ VictoryTheme.material.axis.style.tickLabels = {
 
 const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: Props) => {
   //
-  const getColumnColor = ({ index }: { index: number }) => alpha(DARK_BROWN, Number(data[index].votes / totalVotes))
+  const getColumnColor = ({ index }: { index: number }) =>
+    alpha(DARK_BROWN, Number(data[index].votes / totalVotes))
 
   return (
     <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }} width={650} height={250}>

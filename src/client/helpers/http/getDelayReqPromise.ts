@@ -1,7 +1,7 @@
 import { AxiosResponse } from 'axios'
 import get from 'lodash/get'
 
-import { REQUEST_DELAY } from 'utils/index'
+import { REQUEST_DELAY } from 'utils'
 
 export default (res: AxiosResponse) => {
   //
