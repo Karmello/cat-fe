@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios'
 
-import { X_AUTH_TOKEN } from 'shared/utils'
+import { X_AUTH_TOKEN } from 'atw-shared'
 import { setLocalItem, getDelayReqPromise } from 'client/helpers'
 import { getStore } from 'client/store'
 import { httpResponse, toggleMakingRequest } from 'client/store/actions'

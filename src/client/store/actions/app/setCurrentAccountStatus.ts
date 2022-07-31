@@ -1,4 +1,4 @@
-import { AccountStatus } from 'shared/utils'
+import { AccountStatus } from 'atw-shared'
 import { ActionName } from 'utils'
 
 export default (accountStatus: AccountStatus) => ({

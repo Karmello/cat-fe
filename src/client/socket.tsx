@@ -1,6 +1,6 @@
 import { io, Socket } from 'socket.io-client'
 
-import { SocketEvent } from 'shared/utils'
+import { SocketEvent } from 'atw-shared'
 import { SOCKET_IO_PATH } from 'utils'
 import { getStore } from 'client/store'
 

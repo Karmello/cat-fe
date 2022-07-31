@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, AccountStatus } from 'shared/utils'
+import { ApiUrlPath, AccountStatus } from 'atw-shared'
 import { getStore } from 'client/store'
 import { storeUser, setCurrentAccountStatus } from 'client/store/actions'
 import { api } from 'client/http'

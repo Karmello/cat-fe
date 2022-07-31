@@ -1,5 +1,5 @@
 import times from 'lodash/times'
-import { MAX_NUM_OF_ANSWERS } from 'shared/utils'
+import { MAX_NUM_OF_ANSWERS } from 'atw-shared'
 
 const values = {
   text: '',

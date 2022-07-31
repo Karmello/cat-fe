@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath } from 'shared/utils'
+import { ApiUrlPath } from 'atw-shared'
 import { PageKey, TProfileData } from 'utils'
 import { navigateTo } from 'client/helpers'
 import { getStore } from 'client/store'

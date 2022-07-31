@@ -1,6 +1,6 @@
 import React, { ReactNode } from 'react'
 
-import { MIN_NUM_OF_ANSWERS } from 'shared/utils'
+import { MIN_NUM_OF_ANSWERS } from 'atw-shared'
 
 const Context = React.createContext(null)
 

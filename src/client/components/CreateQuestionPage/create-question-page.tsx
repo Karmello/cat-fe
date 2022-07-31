@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import { Divider, Loader } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
-import { MIN_NUM_OF_ANSWERS, AppError } from 'shared/utils'
+import { MIN_NUM_OF_ANSWERS, AppError } from 'atw-shared'
 import { PageKey, AppSnackBarType } from 'utils'
 import { MySection } from 'client/components'
 import { createQuestionRequest } from 'client/http'

@@ -1,6 +1,6 @@
 import { SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
 
-import { IQuestion } from 'shared/utils'
+import { IQuestion } from 'atw-shared'
 import { PageKey } from 'utils'
 
 export type CurrentQuestionContext = {

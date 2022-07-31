@@ -1,4 +1,4 @@
-import { AppEnv } from 'shared/utils'
+import { AppEnv } from 'atw-shared'
 import { ActionName, PageKey } from 'utils'
 
 export default (pageKey: PageKey) => {

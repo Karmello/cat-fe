@@ -7,7 +7,7 @@ import {
   USERNAME_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,
-} from 'shared/utils'
+} from 'atw-shared'
 import { TAuthenticationFormValues } from 'utils'
 import { authenticateUserRequest } from 'client/http'
 import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from 'client/validation'

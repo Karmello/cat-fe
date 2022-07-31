@@ -1,7 +1,7 @@
 import React from 'react'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
-import { AccountStatus } from 'shared/utils'
+import { AccountStatus } from 'atw-shared'
 import { PageKey } from 'utils'
 import { navigateTo, handleLogout } from 'client/helpers'
 import { useStoreData } from 'client/hooks'

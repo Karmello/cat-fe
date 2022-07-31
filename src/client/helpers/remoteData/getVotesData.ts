@@ -1,4 +1,4 @@
-import { IQuestion } from 'shared/utils'
+import { IQuestion } from 'atw-shared'
 
 export default (question: IQuestion) =>
   question.answers.map((value: string, index: number) => ({

@@ -2,7 +2,7 @@ import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
-import { IUser, AccountStatus, SocketEvent } from 'shared/utils'
+import { IUser, AccountStatus, SocketEvent } from 'atw-shared'
 import { APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'utils'
 import { switchSettingsPageTab, storeUser, setCurrentAccountStatus } from 'client/store/actions'
 import { getSocket } from 'client/socket'

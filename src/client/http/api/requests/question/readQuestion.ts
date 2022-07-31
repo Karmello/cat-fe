@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath } from 'shared/utils'
+import { ApiUrlPath } from 'atw-shared'
 import { getStore } from 'client/store'
 import { api } from 'client/http'
 import { storeQuestionData, resetQuestionsData } from 'client/store/actions'

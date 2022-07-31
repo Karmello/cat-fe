@@ -1,4 +1,4 @@
-import { ApiUrlPath } from 'shared/utils'
+import { ApiUrlPath } from 'atw-shared'
 import { getStore } from 'client/store'
 import { api } from 'client/http'
 

@@ -1,6 +1,6 @@
 import { AxiosError } from 'axios'
 
-import { AppError } from 'shared/utils'
+import { AppError } from 'atw-shared'
 import { PageKey } from 'utils'
 import { getStore } from 'client/store'
 import { getDelayReqPromise, navigateTo } from 'client/helpers'

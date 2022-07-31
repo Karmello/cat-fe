@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { Container } from 'semantic-ui-react'
 
-import { X_AUTH_TOKEN } from 'shared/utils'
+import { X_AUTH_TOKEN } from 'atw-shared'
 import { PageKey, AppSnackBarType } from 'utils'
 import { switchPage, toggleLoading, toggleSnackBar } from 'client/store/actions'
 import { authenticateUserRequest } from 'client/http'

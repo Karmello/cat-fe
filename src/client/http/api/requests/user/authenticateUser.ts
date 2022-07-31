@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, X_AUTH_TOKEN, Filter } from 'shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, Filter } from 'atw-shared'
 import { TAuthenticationFormValues, FormName } from 'utils'
 import { getStore } from 'client/store'
 import { getAccountStatus } from 'client/helpers'

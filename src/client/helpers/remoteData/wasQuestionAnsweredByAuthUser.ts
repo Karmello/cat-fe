@@ -1,5 +1,5 @@
 import { getStore } from 'client/store'
-import { IQuestion, IAnswer } from 'shared/utils'
+import { IQuestion, IAnswer } from 'atw-shared'
 
 export default (question: IQuestion): boolean => {
   //

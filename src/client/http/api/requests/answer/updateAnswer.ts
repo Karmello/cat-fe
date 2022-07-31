@@ -1,4 +1,4 @@
-import { IQuestion, ApiUrlPath } from 'shared/utils'
+import { IQuestion, ApiUrlPath } from 'atw-shared'
 import { TQuestionSubmitFormValues } from 'utils'
 import { getStore } from 'client/store'
 import { storeQuestionData } from 'client/store/actions'

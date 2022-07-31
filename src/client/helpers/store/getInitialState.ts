@@ -1,4 +1,4 @@
-import { Filter, AccountStatus } from 'shared/utils'
+import { Filter, AccountStatus } from 'atw-shared'
 import { TStore, PageKey, FormName, ModalName } from 'utils'
 import { getEnv } from 'client/helpers'
 

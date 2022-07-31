@@ -1,4 +1,4 @@
-import { IQuestion } from 'shared/utils'
+import { IQuestion } from 'atw-shared'
 import { ActionName } from 'utils'
 
 export default (data: IQuestion) => ({

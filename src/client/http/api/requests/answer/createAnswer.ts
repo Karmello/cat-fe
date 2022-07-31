@@ -1,4 +1,4 @@
-import { IQuestion, ApiUrlPath, AccountStatus } from 'shared/utils'
+import { IQuestion, ApiUrlPath, AccountStatus } from 'atw-shared'
 import { ModalName, TQuestionSubmitFormValues } from 'utils'
 import { getStore } from 'client/store'
 import { toggleModal, storeQuestionData } from 'client/store/actions'

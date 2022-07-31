@@ -22,7 +22,7 @@
     "suppressImplicitAnyIndexErrors": true,
     "skipLibCheck": true,
     "paths": {
-      "shared/*": ["src/lib/atw-shared/source/*"],
+      "atw-shared*": ["src/ext/atw-shared/source/*"],
       "utils": ["src/utils"],
       "utils/*": ["src/utils/*"],
       "client/*": ["src/client/*"],

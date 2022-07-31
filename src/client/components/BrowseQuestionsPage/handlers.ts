@@ -1,6 +1,6 @@
 /*eslint indent: "off"*/
 
-import { QUESTION_KEYWORDS_MAX_LENGTH, Filter, SortBy } from 'shared/utils'
+import { QUESTION_KEYWORDS_MAX_LENGTH, Filter, SortBy } from 'atw-shared'
 import { checkMaxLength } from 'client/validation'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 

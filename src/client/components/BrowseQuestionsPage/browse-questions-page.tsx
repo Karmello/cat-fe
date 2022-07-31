@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import { Divider, Form, Grid, Button } from 'semantic-ui-react'
 import { Formik, FormikProps } from 'formik'
 
-import { AccountStatus } from 'shared/utils'
+import { AccountStatus } from 'atw-shared'
 import {
   PageKey,
   TBrowseQuestionsFormValues,
