@@ -12,7 +12,7 @@ import dict from 'dictionary/index'
 
 import DeactivateAccountForm from './deactivate-account-form'
 import ChangePasswordForm from './change-password-form'
-import UploadAvatarForm from './UploadAvatarForm'
+import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
 
 import stripeLogo from 'src/assets/stripe-logo.png'
 import styles from 'client/styles.module.css'

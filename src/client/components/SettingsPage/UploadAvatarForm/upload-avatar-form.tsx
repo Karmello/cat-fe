@@ -8,8 +8,8 @@ import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers/index'
 import { toggleSnackBar } from 'client/store/actions/index'
 import dict from 'dictionary/index'
 
-import CropperSection from './CropperSection'
-import ToolsSection from './ToolsSection'
+import CropperSection from './CropperSection/cropper-section'
+import ToolsSection from './tools-section'
 import { getCroppedImg } from './helpers/index'
 import cropperDefaults from './defaults'
 
