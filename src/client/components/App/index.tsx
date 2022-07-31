@@ -5,6 +5,7 @@ import { AppEnv } from 'shared/utils/index'
 import { ModalName } from 'utils/index'
 import { toggleModal } from 'client/store/actions'
 import RootPage from 'client/components/RootPage'
+import { CurrentQuestionProvider } from 'client/hooks'
 
 import Loader from './loader'
 import SnackBar from './snack-bar'
@@ -27,11 +28,13 @@ const App = () => {
 
   return (
     <div id="App">
-      <Loader />
-      <SnackBar />
-      <NoAccessModal />
-      <QuestionModal />
-      <RootPage />
+      <CurrentQuestionProvider>
+        <Loader />
+        <SnackBar />
+        <NoAccessModal />
+        <QuestionModal />
+        <RootPage />
+      </CurrentQuestionProvider>
     </div>
   )
 }

@@ -1,16 +1,15 @@
 import React from 'react'
 
+import { useCurrentQuestionContext } from 'client/hooks'
 import dict from 'dictionary/index'
 
 import DeleteQuestionModal from './delete-question-modal'
 import ReportQuestionModal from './report-question-modal'
 import ContextMenu from './context-menu'
 
-import { Provider, useContext } from './context'
-
 const QuestionContextMenu = () => {
   //
-  const { isDeletable, isReportable, isLoading, menuItems } = useContext()
+  const { isDeletable, isReportable, isLoading, menuItems } = useCurrentQuestionContext()
 
   return (
     <>
@@ -28,10 +27,4 @@ const QuestionContextMenu = () => {
   )
 }
 
-const WithContext = () => (
-  <Provider>
-    <QuestionContextMenu />
-  </Provider>
-)
-
-export default WithContext
+export default QuestionContextMenu

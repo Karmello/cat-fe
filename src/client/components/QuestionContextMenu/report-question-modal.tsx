@@ -6,12 +6,10 @@ import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
 import { ReportReason } from 'shared/utils/index'
 import { ModalName, AppSnackBarType } from 'utils/index'
 import { MyDivider } from 'client/components/index'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
 import { createQuestionReportRequest } from 'client/http'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
 import dict from 'dictionary/index'
-
-import { useContext } from './context'
 
 const initialValues = {
   reason: '',
@@ -21,7 +19,7 @@ const ReportQuestionModal = () => {
   //
   const dispatch = useDispatch()
   const [isLoading, setIsLoading] = useState<boolean>(false)
-  const { onCloseClick } = useContext()
+  const { onCloseClick } = useCurrentQuestionContext()
 
   const {
     modal: {

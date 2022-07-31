@@ -2,15 +2,13 @@ import React, { useState } from 'react'
 import { Form, Button, Header, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
 
 import { ModalName } from 'utils/index'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
 import { deleteQuestionRequest } from 'client/http'
 import dict from 'dictionary/index'
 
-import { useContext } from './context'
-
 const DeleteQuestionModal = () => {
   //
-  const { onCloseClick } = useContext()
+  const { onCloseClick } = useCurrentQuestionContext()
   const [isLoading, setIsLoading] = useState<boolean>(false)
 
   const {

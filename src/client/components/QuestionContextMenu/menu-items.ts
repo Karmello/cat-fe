@@ -1,7 +1,8 @@
 import { PageKey, APP_ICONS } from 'utils/index'
+import { CurrentQuestionContext } from 'client/hooks'
 import dict from 'dictionary/index'
 
-const getMenuItems = context => {
+const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
   //
   const {
     currentPageKey,
@@ -18,7 +19,7 @@ const getMenuItems = context => {
     onFollowClick,
     onReanswerClick,
     onCloseClick,
-  } = context
+  } = currentQuestionContext
 
   const menuItems = [
     {

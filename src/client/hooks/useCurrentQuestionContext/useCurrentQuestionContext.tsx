@@ -9,7 +9,7 @@ import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
 import { createFollowRequest, deleteFollowRequest, readQuestionRequest } from 'client/http/index'
 import dict from 'dictionary/index'
 
-import getMenuItems from './menu-items'
+import getMenuItems from 'client/components/QuestionContextMenu/menu-items'
 
 const Context = React.createContext(null)
 
@@ -66,9 +66,13 @@ export const Provider = ({ children }: TProps) => {
     )
   }
 
-  const onDeleteClick = () => dispatch(toggleModal(ModalName.DeleteQuestionModal, true))
+  const onDeleteClick = () => {
+    dispatch(toggleModal(ModalName.DeleteQuestionModal, true))
+  }
 
-  const onReportClick = () => dispatch(toggleModal(ModalName.ReportQuestionModal, true))
+  const onReportClick = () => {
+    dispatch(toggleModal(ModalName.ReportQuestionModal, true))
+  }
 
   const onFollowClick = () => {
     setIsLoading(true)
