@@ -1,4 +1,4 @@
-import React, { useState, ReactNode } from 'react'
+import React, { useState, useMemo, ReactNode } from 'react'
 import { useDispatch } from 'react-redux'
 
 import { AccountStatus } from 'shared/utils/index'
@@ -8,6 +8,8 @@ import { copyToClipboard, getPageByKey } from 'client/helpers/index'
 import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
 import { createFollowRequest, deleteFollowRequest, readQuestionRequest } from 'client/http/index'
 import dict from 'dictionary/index'
+
+import getMenuItems from './menu-items'
 
 const Context = React.createContext(null)
 
@@ -37,11 +39,11 @@ export const Provider = ({ children }: TProps) => {
 
   if (user) {
     if (currentAccountStatus === AccountStatus.PAID) {
-      isDeletable = user._id === question.creatorId && currentPageKey !== PageKey.HomePage
-      isFollowable = user._id !== question.creatorId
-      isReportable = user._id !== question.creatorId
+      isDeletable = user._id === question?.creatorId && currentPageKey !== PageKey.HomePage
+      isFollowable = user._id !== question?.creatorId
+      isReportable = user._id !== question?.creatorId
     }
-    isReanswerable = Boolean(question.voting)
+    isReanswerable = Boolean(question?.voting)
   }
 
   const onReqEnd = () => {
@@ -86,30 +88,34 @@ export const Provider = ({ children }: TProps) => {
     dispatch(toggleModal(ModalName.ReportQuestionModal, false))
   }
 
-  return (
-    <Context.Provider
-      value={{
-        isLoading,
-        currentPageKey,
-        question,
-        isInReanswerMode,
-        setIsInReanswerMode,
-        isDeletable,
-        isFollowable,
-        isReportable,
-        isReanswerable,
-        onRefreshClick,
-        onShareClick,
-        onDeleteClick,
-        onReportClick,
-        onFollowClick,
-        onReanswerClick,
-        onCloseClick,
-      }}
-    >
-      {children}
-    </Context.Provider>
-  )
+  const value = useMemo(() => {
+    const value = {
+      isLoading,
+      currentPageKey,
+      question,
+      isInReanswerMode,
+      setIsInReanswerMode,
+      isDeletable,
+      isFollowable,
+      isReportable,
+      isReanswerable,
+      onRefreshClick,
+      onShareClick,
+      onDeleteClick,
+      onReportClick,
+      onFollowClick,
+      onReanswerClick,
+      onCloseClick,
+      menuItems: null,
+    }
+
+    const menuItems = getMenuItems(value)
+    value.menuItems = menuItems
+
+    return value
+  }, [isLoading, question])
+
+  return <Context.Provider value={value}>{children}</Context.Provider>
 }
 
 export const useContext = () => React.useContext(Context)

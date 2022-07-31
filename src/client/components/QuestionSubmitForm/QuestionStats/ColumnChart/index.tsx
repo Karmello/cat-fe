@@ -1,6 +1,6 @@
 import React from 'react'
 import { VictoryChart, VictoryBar, VictoryLabel, VictoryTheme } from 'victory'
-import { fade } from '@material-ui/core/styles/colorManipulator'
+import { alpha } from '@material-ui/core/styles'
 
 import { BLACK, DARK_BROWN, TQuestionStatsData } from 'utils/index'
 
@@ -25,7 +25,7 @@ VictoryTheme.material.axis.style.tickLabels = {
 
 const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: TProps) => {
   //
-  const getColumnColor = ({ index }: { index: number }) => fade(DARK_BROWN, Number(data[index].votes / totalVotes))
+  const getColumnColor = ({ index }: { index: number }) => alpha(DARK_BROWN, Number(data[index].votes / totalVotes))
 
   return (
     <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }} width={650} height={250}>

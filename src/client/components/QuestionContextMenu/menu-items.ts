@@ -34,10 +34,10 @@ const getMenuItems = context => {
       hide: !isReanswerable || isInReanswerMode,
     },
     {
-      label: question.isFollowedByRequestor
+      label: question?.isFollowedByRequestor
         ? dict.modals.question.header.dropdown.items.unfollow
         : dict.modals.question.header.dropdown.items.follow,
-      icon: question.isFollowedByRequestor ? APP_ICONS.unfollow : APP_ICONS.followed,
+      icon: question?.isFollowedByRequestor ? APP_ICONS.unfollow : APP_ICONS.followed,
       onClick: onFollowClick,
       hide: !isFollowable,
     },
@@ -50,7 +50,7 @@ const getMenuItems = context => {
     {
       label: dict.modals.question.header.dropdown.items.share,
       icon: APP_ICONS.share,
-      onClick: () => onShareClick(question._id.toString()),
+      onClick: () => onShareClick(question?._id.toString()),
     },
     {
       label: dict.modals.question.header.dropdown.items.report,

@@ -23,7 +23,7 @@ let _resetForm
 
 const QuestionSubmitForm = ({ inputData, isFetchingVoting }: TProps) => {
   //
-  const [makingRequest, setMakingRequest] = useState<boolean>(false)
+  const [makingRequest] = useState<boolean>(false)
   const [reanswerMode, setReanswerMode] = useState<boolean>(false)
 
   const onSubmit = (values: TQuestionSubmitFormValues): Promise<unknown> => {

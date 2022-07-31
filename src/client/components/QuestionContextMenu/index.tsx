@@ -7,13 +7,10 @@ import ReportQuestionModal from './report-question-modal'
 import ContextMenu from './context-menu'
 
 import { Provider, useContext } from './context'
-import getMenuItems from './menu-items'
 
 const QuestionContextMenu = () => {
   //
-  const context = useContext()
-  const menuItems = getMenuItems(context)
-  const { isDeletable, isReportable, isLoading } = context
+  const { isDeletable, isReportable, isLoading, menuItems } = useContext()
 
   return (
     <>

@@ -48,34 +48,32 @@ const Answers = ({
             <MyDivider height="5px" />
           </>
         )}
-        <Form loading={isSubmitting}>
-          {answers.map((answer, i) => {
-            const name = multipleChoice ? `answers[${i}].selected` : 'answer'
-            const onAnswerChange = (e, { value }) => {
-              if (multipleChoice) {
-                const numOfSelected = values.answers.filter(item => item.selected).length
-                setFieldValue(name, numOfSelected < maxSelectable ? !values.answers[i].selected : false)
-              } else {
-                setFieldValue(name, value)
-              }
+        {answers.map((answer, i) => {
+          const name = multipleChoice ? `answers[${i}].selected` : 'answer'
+          const onAnswerChange = (e, { value }) => {
+            if (multipleChoice) {
+              const numOfSelected = values.answers.filter(item => item.selected).length
+              setFieldValue(name, numOfSelected < maxSelectable ? !values.answers[i].selected : false)
+            } else {
+              setFieldValue(name, value)
             }
-            return (
-              <div key={i}>
-                <Form.Field
-                  control={Checkbox}
-                  name={name}
-                  label={answer}
-                  value={String(i)}
-                  checked={multipleChoice ? values.answers[i].selected : values.answer === String(i)}
-                  onChange={onAnswerChange}
-                  radio={!multipleChoice}
-                  disabled={isSubmitting}
-                />
-                {i < answers.length - 1 && <MyDivider />}
-              </div>
-            )
-          })}
-        </Form>
+          }
+          return (
+            <div key={i}>
+              <Form.Field
+                control={Checkbox}
+                name={name}
+                label={answer}
+                value={String(i)}
+                checked={multipleChoice ? values.answers[i].selected : values.answer === String(i)}
+                onChange={onAnswerChange}
+                radio={!multipleChoice}
+                disabled={isSubmitting}
+              />
+              {i < answers.length - 1 && <MyDivider />}
+            </div>
+          )
+        })}
       </Segment>
       <Divider section />
       <div style={{ textAlign: 'right' }}>
