@@ -15,7 +15,7 @@
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "lint": "eslint src/**/*.{ts,tsx}",
     "typecheck": "tsc --noEmit",
-    "pull-shared": "git subtree pull --prefix src/atw-shared https://$PAT@github.com/Karmello/ask-the-world-shared.git main --squash"
+    "pull-shared": "git subtree pull --prefix src/ext/atw-shared https://$PAT@github.com/Karmello/ask-the-world-shared.git main --squash"
   },
   "dependencies": {
     "@material-ui/core": "^4.11.3",
