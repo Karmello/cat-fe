@@ -1,4 +1,3 @@
-import React from 'react'
 import { Divider, Button, Form, Checkbox, Segment, Header } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 

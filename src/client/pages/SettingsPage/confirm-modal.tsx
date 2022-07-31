@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Modal, Header, Button, Icon, Segment, Form, Loader } from 'semantic-ui-react'
 

@@ -1,4 +1,4 @@
-import React, { ReactNode, useState } from 'react'
+import { ReactNode, useState } from 'react'
 import { Segment, Divider, Header, Icon } from 'semantic-ui-react'
 
 import { PageKey, FormName, MY_PAGE_SECTION_CONFIG } from 'client/utils'

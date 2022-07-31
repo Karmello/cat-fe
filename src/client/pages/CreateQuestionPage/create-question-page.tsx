@@ -1,4 +1,3 @@
-import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Divider, Loader } from 'semantic-ui-react'
 import { Formik } from 'formik'

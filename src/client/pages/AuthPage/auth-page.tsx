@@ -1,4 +1,3 @@
-import React from 'react'
 import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
 import { FormName, PageKey } from 'client/utils'

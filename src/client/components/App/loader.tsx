@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 import { Loader as SemanticLoader } from 'semantic-ui-react'
 
 import { useStoreData } from 'client/hooks'

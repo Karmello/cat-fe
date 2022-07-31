@@ -1,5 +1,3 @@
-import React from 'react'
-
 import { useCurrentQuestionContext } from 'client/hooks'
 import dict from 'client/dictionary'
 

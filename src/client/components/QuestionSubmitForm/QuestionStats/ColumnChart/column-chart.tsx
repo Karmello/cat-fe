@@ -1,4 +1,3 @@
-import React from 'react'
 import { VictoryChart, VictoryBar, VictoryLabel, VictoryTheme } from 'victory'
 import { alpha } from '@material-ui/core/styles'
 

@@ -1,4 +1,3 @@
-import React from 'react'
 import Cropper from 'react-easy-crop'
 import { Area } from 'react-easy-crop/types'
 

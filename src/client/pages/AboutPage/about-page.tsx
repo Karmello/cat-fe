@@ -1,4 +1,4 @@
-import React, { memo } from 'react'
+import { memo } from 'react'
 import { Message, Header, Divider, Icon, SemanticICONS } from 'semantic-ui-react'
 
 import dict from 'client/dictionary'

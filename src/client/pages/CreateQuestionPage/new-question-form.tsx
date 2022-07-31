@@ -1,4 +1,3 @@
-import React from 'react'
 import { Divider, Form, Button, Grid, Checkbox } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 import times from 'lodash/times'

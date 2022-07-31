@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { Message, Icon } from 'semantic-ui-react'
 
 import { PageKey, ERROR_PAGE_RELOAD_DELAY } from 'client/utils'

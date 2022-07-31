@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Header, Segment, Transition } from 'semantic-ui-react'
 
 import { IQuestion, AccountStatus } from 'atw-shared/utils'

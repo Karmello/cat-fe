@@ -1,4 +1,3 @@
-import React from 'react'
 import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 
 import { READ_QUESTIONS_MAX } from 'atw-shared/utils'

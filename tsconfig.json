@@ -11,7 +11,7 @@
     "esModuleInterop": true,
     "lib": ["dom", "esnext", "es6"],
     "sourceMap": true,
-    "jsx": "react",
+    "jsx": "react-jsx",
     "allowJs": true,
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,

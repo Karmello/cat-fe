@@ -1,4 +1,3 @@
-import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 

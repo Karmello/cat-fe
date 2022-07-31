@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { Header, Icon, Modal, Button } from 'semantic-ui-react'
 

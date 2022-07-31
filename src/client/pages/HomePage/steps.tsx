@@ -1,4 +1,3 @@
-import React from 'react'
 import { Header, Icon, Grid } from 'semantic-ui-react'
 
 import dict from 'client/dictionary'

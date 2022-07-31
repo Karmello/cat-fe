@@ -1,4 +1,3 @@
-import React from 'react'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'

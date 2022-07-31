@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState, ChangeEvent } from 'react'
 import { useDispatch } from 'react-redux'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
@@ -47,7 +47,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
       image: cropper.image,
     })
 
-  const onChoose = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onChoose = (e: ChangeEvent<HTMLInputElement>) => {
     if (!/(\.jpg|\.jpeg|\.png)$/i.exec(imageInputElem.value)) {
       dispatch(
         toggleSnackBar(AppSnackBarType.Warning, dict.settingsPage.avatar.messages.warning)

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Image as SemanticImage } from 'semantic-ui-react'
 
 import { AVATAR_DISPLAY_SIZE } from 'client/utils'

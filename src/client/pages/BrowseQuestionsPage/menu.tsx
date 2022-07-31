@@ -1,4 +1,3 @@
-import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Button, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'

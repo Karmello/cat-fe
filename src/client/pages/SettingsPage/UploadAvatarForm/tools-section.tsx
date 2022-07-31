@@ -1,4 +1,3 @@
-import React from 'react'
 import { Header, Segment, Grid } from 'semantic-ui-react'
 import Slider from 'rsuite/lib/Slider'
 

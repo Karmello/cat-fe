@@ -1,5 +1,3 @@
-import React from 'react'
-
 import { getUserAvatarUrl } from 'client/helpers'
 import BucketImgLoader from './bucket-img-loader'
 

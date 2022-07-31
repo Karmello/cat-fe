@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Message, Button, Icon, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus } from 'atw-shared/utils'

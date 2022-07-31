@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { Snackbar as MaterialSnackbar } from '@material-ui/core'
 import Alert from '@material-ui/lab/Alert'

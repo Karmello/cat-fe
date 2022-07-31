@@ -1,4 +1,3 @@
-import React from 'react'
 import { Dropdown, Icon, SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
 
 type Props = {
