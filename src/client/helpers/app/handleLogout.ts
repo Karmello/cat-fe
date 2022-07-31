@@ -1,5 +1,5 @@
 import { X_AUTH_TOKEN, AccountStatus } from 'atw-shared/utils'
-import { PageKey, FormName } from 'utils'
+import { PageKey, FormName } from 'client/utils'
 import { removeLocalItem, navigateTo } from 'client/helpers'
 import { getStore } from 'client/store'
 

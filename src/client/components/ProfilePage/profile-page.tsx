@@ -14,7 +14,7 @@ import {
 import qs from 'qs'
 
 import { Filter, COUNTRIES, SortBy, AccountStatus } from 'atw-shared/utils'
-import { FormName, COUNTRY_FLAG_SIZE, TProfileData, PageKey } from 'utils'
+import { FormName, COUNTRY_FLAG_SIZE, TProfileData, PageKey } from 'client/utils'
 import { readUser } from 'client/http'
 import { storeFormState } from 'client/store/actions'
 import { useStoreData } from 'client/hooks'
@@ -27,7 +27,7 @@ import {
   Imgs,
 } from 'client/helpers'
 import { UserAvatar, MySection, MyDivider } from 'client/components'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 const ProfilePage = () => {
   //

@@ -2,11 +2,11 @@ import React, { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Form, Button, Header, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
 
-import { ModalName } from 'utils'
+import { ModalName } from 'client/utils'
 import { useStoreData } from 'client/hooks'
 import { deleteQuestionRequest } from 'client/http'
 import { toggleModal } from 'client/store/actions'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 const DeleteQuestionModal = () => {
   //

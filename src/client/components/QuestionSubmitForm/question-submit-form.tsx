@@ -2,11 +2,11 @@ import React from 'react'
 import { Formik, FormikProps } from 'formik'
 import { Header, Divider, Segment } from 'semantic-ui-react'
 
-import { TQuestionSubmitFormValues } from 'utils'
+import { TQuestionSubmitFormValues } from 'client/utils'
 import { createAnswerRequest, updateAnswerRequest } from 'client/http'
 import { MyDivider, UserAvatar } from 'client/components'
 import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 import Answers from './answers'
 import QuestionStats from './QuestionStats/question-stats'

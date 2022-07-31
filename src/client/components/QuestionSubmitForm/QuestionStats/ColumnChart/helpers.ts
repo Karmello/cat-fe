@@ -1,4 +1,4 @@
-import { TQuestionStatsData } from 'utils'
+import { TQuestionStatsData } from 'client/utils'
 
 export const getColumnsLabels = (filteredData: TQuestionStatsData) => ({
   x: filteredData.map(item => item.chart.x),

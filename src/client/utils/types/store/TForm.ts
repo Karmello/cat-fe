@@ -1,4 +1,4 @@
-import { FormName } from 'utils'
+import { FormName } from 'client/utils'
 
 import type TBrowseQuestionsFormValues from '../form/TBrowseQuestionsFormValues'
 

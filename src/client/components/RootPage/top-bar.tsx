@@ -2,10 +2,10 @@ import React from 'react'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { PageKey } from 'utils'
+import { PageKey } from 'client/utils'
 import { navigateTo, handleLogout } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 import styles from './styles.module.css'
 
 const TopBar = () => {

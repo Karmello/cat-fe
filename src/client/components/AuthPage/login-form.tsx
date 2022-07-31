@@ -8,11 +8,11 @@ import {
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,
 } from 'atw-shared/utils'
-import { TAuthenticationFormValues } from 'utils'
+import { TAuthenticationFormValues } from 'client/utils'
 import { authenticateUserRequest } from 'client/http'
 import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from 'client/validation'
 import { MyDivider } from 'client/components'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 type Props = {
   onAuthSuccess: () => void

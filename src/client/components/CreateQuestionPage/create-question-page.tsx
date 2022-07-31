@@ -4,11 +4,11 @@ import { Divider, Loader } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
 import { MIN_NUM_OF_ANSWERS, AppError } from 'atw-shared/utils'
-import { PageKey, AppSnackBarType } from 'utils'
+import { PageKey, AppSnackBarType } from 'client/utils'
 import { MySection } from 'client/components'
 import { createQuestionRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 import NewQuestionForm from './new-question-form'
 import PreviewForm from './preview-form'

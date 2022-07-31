@@ -10,7 +10,7 @@ import {
   FormName,
   BROWSE_QUESTIONS_FORM_CONFIG,
   SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
-} from 'utils'
+} from 'client/utils'
 import { storeFormState, resetQuestionsData } from 'client/store/actions'
 import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers'
 import { readQuestionsRequest } from 'client/http'

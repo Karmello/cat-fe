@@ -1,5 +1,5 @@
 import { Filter, AccountStatus } from 'atw-shared/utils'
-import { TStore, PageKey, FormName, ModalName } from 'utils'
+import { TStore, PageKey, FormName, ModalName } from 'client/utils'
 import { getEnv } from 'client/helpers'
 
 export const formDefaultState = {

@@ -16,7 +16,7 @@ import {
 } from 'atw-shared/utils'
 
 import { Sex } from 'atw-shared/utils'
-import { TSaveUserFormValues, AppSnackBarType } from 'utils'
+import { TSaveUserFormValues, AppSnackBarType } from 'client/utils'
 import { saveUserRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'
 import { getHandleApiErrorMethod, handleError } from 'client/helpers'
@@ -28,7 +28,7 @@ import {
   checkAlphaChars,
   checkEmail,
 } from 'client/validation'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 type Props = {
   initialValues?: TSaveUserFormValues

@@ -1,4 +1,4 @@
-import { ActionName, AppSnackBarType } from 'utils'
+import { ActionName, AppSnackBarType } from 'client/utils'
 
 export default (
   type: AppSnackBarType = null,

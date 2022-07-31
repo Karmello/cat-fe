@@ -2,9 +2,9 @@ import React, { useState } from 'react'
 import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
-import { APP_ICONS } from 'utils'
+import { APP_ICONS } from 'client/utils'
 import { getVotesData } from 'client/helpers'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 import ColumnChart from './ColumnChart/column-chart'
 import { getStatsData } from './helpers'

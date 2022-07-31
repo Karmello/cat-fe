@@ -10,7 +10,7 @@ import { useStoreData } from 'client/hooks'
 
 import Steps from './steps'
 import Stats from './stats'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 const HomePage = () => {
   //

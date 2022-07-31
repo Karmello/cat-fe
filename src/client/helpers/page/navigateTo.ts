@@ -1,6 +1,6 @@
 import qs from 'qs'
 
-import { PageKey } from 'utils'
+import { PageKey } from 'client/utils'
 import { getPageByKey } from 'client/helpers'
 import { getHistory } from 'client/render'
 import { getStore } from 'client/store'

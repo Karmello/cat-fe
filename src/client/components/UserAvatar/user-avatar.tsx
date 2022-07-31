@@ -11,7 +11,7 @@ type Props = {
 
 const UserAvatar = ({ customUserId, size, onClick }: Props) => {
   //
-  const avatarDefault = require('src/assets/avatar-default.png')
+  const avatarDefault = require('client/assets/avatar-default.png')
 
   return (
     <BucketImgLoader

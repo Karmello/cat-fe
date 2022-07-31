@@ -2,9 +2,9 @@ import React from 'react'
 import { Divider, Button, Form, Checkbox, Segment, Header } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
-import { TCreateQuestionFormValues, TQuestionSubmitFormValues } from 'utils'
+import { TCreateQuestionFormValues, TQuestionSubmitFormValues } from 'client/utils'
 import { MyDivider } from 'client/components'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 import { useContext } from './context'
 

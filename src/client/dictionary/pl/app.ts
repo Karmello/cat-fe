@@ -1,4 +1,4 @@
-import { APP_NAME } from 'utils'
+import { APP_NAME } from 'client/utils'
 
 export default {
   appLoader: {

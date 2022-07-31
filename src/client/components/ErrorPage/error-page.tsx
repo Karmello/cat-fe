@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react'
 import { Message, Icon } from 'semantic-ui-react'
 
-import { PageKey, ERROR_PAGE_RELOAD_DELAY } from 'utils'
+import { PageKey, ERROR_PAGE_RELOAD_DELAY } from 'client/utils'
 import { getPageByKey } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 const ErrorPage = () => {
   //

@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 
 import { AppEnv } from 'atw-shared/utils'
-import { ModalName } from 'utils'
+import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { RootPage } from 'client/components'
 import { CurrentQuestionProvider } from 'client/hooks'

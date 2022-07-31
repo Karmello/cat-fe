@@ -3,18 +3,18 @@ import { useDispatch } from 'react-redux'
 import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus, SocketEvent } from 'atw-shared/utils'
-import { APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'utils'
+import { APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'client/utils'
 import { switchSettingsPageTab, storeUser, setCurrentAccountStatus } from 'client/store/actions'
 import { getSocket } from 'client/socket'
 import { SaveUserForm, MySection } from 'client/components'
 import { useStoreData } from 'client/hooks'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 import DeactivateAccountForm from './deactivate-account-form'
 import ChangePasswordForm from './change-password-form'
 import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
 
-import stripeLogo from 'src/assets/stripe-logo.png'
+import stripeLogo from 'client/assets/stripe-logo.png'
 import styles from 'client/styles.module.css'
 
 const SettingsPage = () => {

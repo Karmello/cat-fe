@@ -1,11 +1,11 @@
 import React from 'react'
 import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
-import { FormName, PageKey } from 'utils'
+import { FormName, PageKey } from 'client/utils'
 import { navigateTo } from 'client/helpers'
 import { SaveUserForm, MySection } from 'client/components'
 import { useStoreData } from 'client/hooks'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 import LoginForm from './login-form'
 

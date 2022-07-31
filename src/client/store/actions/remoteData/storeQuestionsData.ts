@@ -1,5 +1,5 @@
 import { IQuestion } from 'atw-shared/utils'
-import { ActionName } from 'utils'
+import { ActionName } from 'client/utils'
 
 type TData = {
   count: number

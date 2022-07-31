@@ -1,7 +1,7 @@
 import { io, Socket } from 'socket.io-client'
 
 import { SocketEvent } from 'atw-shared/utils'
-import { SOCKET_IO_PATH } from 'utils'
+import { SOCKET_IO_PATH } from 'client/utils'
 import { getStore } from 'client/store'
 
 let socket: Socket

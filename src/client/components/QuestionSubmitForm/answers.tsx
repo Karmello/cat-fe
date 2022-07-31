@@ -2,10 +2,10 @@ import React from 'react'
 import { FormikProps } from 'formik'
 import { Form, Checkbox, Segment, Button, Divider, Header, ButtonGroup } from 'semantic-ui-react'
 
-import { TQuestionSubmitFormValues } from 'utils'
+import { TQuestionSubmitFormValues } from 'client/utils'
 import { MyDivider } from 'client/components'
 import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 type Props = {
   formikProps: FormikProps<TQuestionSubmitFormValues>

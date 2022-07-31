@@ -1,4 +1,4 @@
-import { TAction, ActionName, TRemoteData } from 'utils'
+import { TAction, ActionName, TRemoteData } from 'client/utils'
 
 const {
   StoreUser,

@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-import { REQUEST_TIMEOUT } from 'utils'
+import { REQUEST_TIMEOUT } from 'client/utils'
 
 import requestInterceptor from './interceptors/request'
 import requestErrorInterceptor from './interceptors/requestError'

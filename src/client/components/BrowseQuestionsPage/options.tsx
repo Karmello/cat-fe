@@ -9,12 +9,12 @@ import {
   SORT_OPTIONS,
   TBrowseQuestionsFormValues,
   FormName,
-} from 'utils'
+} from 'client/utils'
 import { MyDivider } from 'client/components'
 import { storeFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 import {
   getOnSortByChangeHandler,

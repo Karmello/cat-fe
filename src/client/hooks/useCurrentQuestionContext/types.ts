@@ -1,7 +1,7 @@
 import { SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
-import { PageKey } from 'utils'
+import { PageKey } from 'client/utils'
 
 export type CurrentQuestionContext = {
   isLoading: boolean

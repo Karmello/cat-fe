@@ -1,4 +1,4 @@
-import { FormName, ActionName } from 'utils'
+import { FormName, ActionName } from 'client/utils'
 
 export default (name: FormName) => ({
   type: ActionName.ResetFormState,

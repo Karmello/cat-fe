@@ -1,7 +1,7 @@
 import React, { ReactNode, useState } from 'react'
 import { Segment, Divider, Header, Icon } from 'semantic-ui-react'
 
-import { PageKey, FormName, MY_PAGE_SECTION_CONFIG } from 'utils'
+import { PageKey, FormName, MY_PAGE_SECTION_CONFIG } from 'client/utils'
 
 type Props = {
   name: PageKey | FormName

@@ -1,4 +1,4 @@
-import { TAction, ActionName, TForm } from 'utils'
+import { TAction, ActionName, TForm } from 'client/utils'
 import { formDefaultState } from 'client/helpers/store/getInitialState'
 
 const { StoreFormState, ResetFormState } = ActionName

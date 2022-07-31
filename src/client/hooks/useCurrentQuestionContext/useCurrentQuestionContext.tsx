@@ -2,13 +2,13 @@ import React, { useState, useMemo, ReactNode } from 'react'
 import { useDispatch } from 'react-redux'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { PageKey, AppSnackBarType, ModalName } from 'utils'
+import { PageKey, AppSnackBarType, ModalName } from 'client/utils'
 import { useStoreData, CurrentQuestionContext } from 'client/hooks'
 import { copyToClipboard, getPageByKey } from 'client/helpers'
 import { toggleSnackBar, toggleModal } from 'client/store/actions'
 import { createFollowRequest, deleteFollowRequest, readQuestionRequest } from 'client/http'
 import getMenuItems from 'client/components/QuestionContextMenu/menu-items'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 const Context = React.createContext<CurrentQuestionContext>(null)
 

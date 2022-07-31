@@ -4,12 +4,12 @@ import { Formik } from 'formik'
 import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
 
 import { ReportReason } from 'atw-shared/utils'
-import { ModalName, AppSnackBarType } from 'utils'
+import { ModalName, AppSnackBarType } from 'client/utils'
 import { MyDivider } from 'client/components'
 import { useStoreData } from 'client/hooks'
 import { createQuestionReportRequest } from 'client/http'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 const initialValues = {
   reason: '',

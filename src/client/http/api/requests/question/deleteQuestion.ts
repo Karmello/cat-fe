@@ -1,5 +1,5 @@
 import { ApiUrlPath, AppError } from 'atw-shared/utils'
-import { PageKey, ModalName } from 'utils'
+import { PageKey, ModalName } from 'client/utils'
 import { navigateTo } from 'client/helpers'
 import { api } from 'client/http'
 import { toggleModal, resetQuestionsData, setError } from 'client/store/actions'

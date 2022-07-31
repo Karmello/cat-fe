@@ -3,7 +3,7 @@ import { Message, Button, Icon, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus } from 'atw-shared/utils'
 import { getActivationLink } from 'client/http'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 type Props = {
   user: IUser

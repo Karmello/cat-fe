@@ -4,7 +4,7 @@ import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { formatNumber } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 import { useContext } from './context'
 

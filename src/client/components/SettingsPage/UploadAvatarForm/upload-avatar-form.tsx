@@ -2,11 +2,11 @@ import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
-import { AVATAR_SIZE, REQUEST_DELAY, AppSnackBarType } from 'utils'
+import { AVATAR_SIZE, REQUEST_DELAY, AppSnackBarType } from 'client/utils'
 import { uploadToBucket } from 'client/http'
 import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers'
 import { toggleSnackBar } from 'client/store/actions'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 import CropperSection from './CropperSection/cropper-section'
 import ToolsSection from './tools-section'

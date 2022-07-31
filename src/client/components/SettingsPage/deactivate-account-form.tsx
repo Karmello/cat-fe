@@ -3,7 +3,7 @@ import { Formik } from 'formik'
 import { Button, Divider, Form, Checkbox, Message } from 'semantic-ui-react'
 
 import { getDeactivationLink } from 'client/http'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 import ConfirmModal from './confirm-modal'
 

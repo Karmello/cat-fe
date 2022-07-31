@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Image as SemanticImage } from 'semantic-ui-react'
 
-import { AVATAR_DISPLAY_SIZE } from 'utils'
+import { AVATAR_DISPLAY_SIZE } from 'client/utils'
 import { readFromBucket } from 'client/http'
 import { Imgs } from 'client/helpers'
 

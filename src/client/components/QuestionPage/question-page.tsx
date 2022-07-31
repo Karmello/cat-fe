@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 import { Segment, Placeholder } from 'semantic-ui-react'
 import qs from 'qs'
 
-import { PageKey } from 'utils'
+import { PageKey } from 'client/utils'
 import { readQuestionRequest } from 'client/http'
 import { getPageByKey } from 'client/helpers'
 import { resetQuestionsData } from 'client/store/actions'

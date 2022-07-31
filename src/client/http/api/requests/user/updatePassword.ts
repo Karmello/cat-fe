@@ -1,5 +1,5 @@
 import { ApiUrlPath } from 'atw-shared/utils'
-import { TUpdatePasswordFormValues } from 'utils'
+import { TUpdatePasswordFormValues } from 'client/utils'
 import { getStore } from 'client/store'
 import { api } from 'client/http'
 

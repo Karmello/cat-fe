@@ -2,7 +2,7 @@ import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Button, Grid } from 'semantic-ui-react'
 
-import { Direction, ModalName } from 'utils'
+import { Direction, ModalName } from 'client/utils'
 import { useStoreData } from 'client/hooks'
 import { toggleModal } from 'client/store/actions'
 

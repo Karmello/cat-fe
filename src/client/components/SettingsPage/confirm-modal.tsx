@@ -2,10 +2,10 @@ import React, { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Modal, Header, Button, Icon, Segment, Form, Loader } from 'semantic-ui-react'
 
-import { ModalName, AppSnackBarType } from 'utils'
+import { ModalName, AppSnackBarType } from 'client/utils'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
 import { useStoreData } from 'client/hooks'
-import dict from 'dictionary'
+import dict from 'client/dictionary'
 
 type Props = {
   header?: string

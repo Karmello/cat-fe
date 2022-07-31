@@ -4,11 +4,11 @@ import { useLocation } from 'react-router-dom'
 import { Container } from 'semantic-ui-react'
 
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
-import { PageKey, AppSnackBarType } from 'utils'
+import { PageKey, AppSnackBarType } from 'client/utils'
 import { switchPage, toggleLoading, toggleSnackBar } from 'client/store/actions'
 import { authenticateUserRequest } from 'client/http'
 import { useStoreData } from 'client/hooks'
-import dict from 'src/dictionary'
+import dict from 'client/dictionary'
 
 import {
   getPageByPath,

@@ -9,7 +9,7 @@ import BrowseQuestionsPage from 'client/components/BrowseQuestionsPage/browse-qu
 import QuestionPage from 'client/components/QuestionPage/question-page'
 import ErrorPage from 'client/components/ErrorPage/error-page'
 
-import { PageKey, TPageConfig } from 'utils'
+import { PageKey, TPageConfig } from 'client/utils'
 
 const config = {
   [PageKey.RootPage]: {

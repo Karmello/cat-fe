@@ -1,9 +1,9 @@
 import React from 'react'
 import { Segment, Grid, Header } from 'semantic-ui-react'
 
-import { APP_EMAIL } from 'utils'
-import dict from 'dictionary'
-import logoImage from 'src/assets/logo.png'
+import { APP_EMAIL } from 'client/utils'
+import dict from 'client/dictionary'
+import logoImage from 'client/assets/logo.png'
 
 const sectionHeight = '300px'
 

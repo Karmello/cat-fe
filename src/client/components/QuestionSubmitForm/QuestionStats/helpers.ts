@@ -1,4 +1,4 @@
-import { TQuestionStatsData } from 'utils'
+import { TQuestionStatsData } from 'client/utils'
 
 export const getStatsData = (
   votesData: { numOfVotes: number; didAuthUserVote: boolean }[],

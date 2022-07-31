@@ -2,7 +2,7 @@ import React from 'react'
 import { VictoryChart, VictoryBar, VictoryLabel, VictoryTheme } from 'victory'
 import { alpha } from '@material-ui/core/styles'
 
-import { BLACK, DARK_BROWN, TQuestionStatsData } from 'utils'
+import { BLACK, DARK_BROWN, TQuestionStatsData } from 'client/utils'
 
 import { getColumnsLabels } from './helpers'
 

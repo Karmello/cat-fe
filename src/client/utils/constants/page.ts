@@ -1,5 +1,5 @@
-import { PageKey, FormName } from 'utils'
-import dict from 'dictionary'
+import { PageKey, FormName } from 'client/utils'
+import dict from 'client/dictionary'
 
 export const MY_PAGE_SECTION_CONFIG = {
   [PageKey.HomePage]: {

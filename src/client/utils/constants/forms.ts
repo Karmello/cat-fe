@@ -1,6 +1,6 @@
 import { Filter, SortBy } from 'atw-shared/utils'
-import { APP_ICONS } from 'utils'
-import dict from 'dictionary'
+import { APP_ICONS } from 'client/utils'
+import dict from 'client/dictionary'
 
 export const SORT_OPTIONS = {
   [SortBy.DateCreated]: {

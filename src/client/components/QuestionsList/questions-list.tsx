@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import { Placeholder, Divider } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
-import { PageKey, ModalName, FormName, QUESTION_LIST_ITEM_SHOW_DELAY } from 'utils'
+import { PageKey, ModalName, FormName, QUESTION_LIST_ITEM_SHOW_DELAY } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { navigateTo } from 'client/helpers'
 import { useStoreData } from 'client/hooks'

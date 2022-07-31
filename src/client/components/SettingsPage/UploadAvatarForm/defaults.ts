@@ -1,4 +1,4 @@
-import { AVATAR_SIZE } from 'utils'
+import { AVATAR_SIZE } from 'client/utils'
 
 export default {
   image: '',

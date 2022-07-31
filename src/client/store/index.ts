@@ -2,10 +2,10 @@ import { configureStore } from '@reduxjs/toolkit'
 import thunk from 'redux-thunk'
 import { createLogger } from 'redux-logger'
 
+import { AppEnv } from 'atw-shared/utils'
 import reducer from 'client/store/reducers'
 import { getInitialState } from 'client/helpers'
-import { AppEnv } from 'atw-shared/utils'
-import { APP_NAME, TStore } from 'utils'
+import { APP_NAME, TStore } from 'client/utils'
 
 let store
 

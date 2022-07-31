@@ -1,5 +1,5 @@
 import { AppError, AccountStatus } from 'atw-shared/utils'
-import { AppSnackBarType, PageKey } from 'utils'
+import { AppSnackBarType, PageKey } from 'client/utils'
 
 type TApp = {
   isLoading: boolean

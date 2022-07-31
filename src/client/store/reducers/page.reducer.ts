@@ -1,4 +1,4 @@
-import { TAction, ActionName, PageKey } from 'utils'
+import { TAction, ActionName, PageKey } from 'client/utils'
 
 const { SwitchSettingsPageTab } = ActionName
 
