@@ -23,10 +23,12 @@
     "skipLibCheck": true,
     "paths": {
       "shared/*": ["src/lib/atw-shared/source/*"],
+      "utils": ["src/utils"],
       "utils/*": ["src/utils/*"],
       "client/*": ["src/client/*"],
       "server/*": ["src/server/*"],
       "mocks/*": ["src/mocks/*"],
+      "dictionary": ["src/dictionary"],
       "dictionary/*": ["src/dictionary/*"]
     }
   },
