@@ -1,7 +1,7 @@
 import { AxiosError } from 'axios'
 import get from 'lodash/get'
 
-import { AppError } from 'atw-shared'
+import { AppError } from 'atw-shared/utils'
 import { PageKey, ModalName } from 'utils'
 import { getStore } from 'client/store'
 import { getDelayReqPromise, navigateTo } from 'client/helpers'

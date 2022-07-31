@@ -1,4 +1,4 @@
-import { AppError } from 'atw-shared'
+import { AppError } from 'atw-shared/utils'
 
 const { NoSuchUser, NoSuchQuestion, SomethingWentWrong, AuthenticationFailed, IllegalAction } =
   AppError

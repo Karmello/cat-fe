@@ -1,4 +1,4 @@
-import { IUser } from 'atw-shared'
+import { IUser } from 'atw-shared/utils'
 
 type TProfileData = {
   count: {

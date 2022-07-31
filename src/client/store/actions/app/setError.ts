@@ -1,4 +1,4 @@
-import { AppError } from 'atw-shared'
+import { AppError } from 'atw-shared/utils'
 import { ActionName } from 'utils'
 
 export default (error: AppError) => ({

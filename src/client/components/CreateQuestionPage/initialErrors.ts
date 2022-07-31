@@ -1,5 +1,5 @@
 import times from 'lodash/times'
-import { MIN_NUM_OF_ANSWERS } from 'atw-shared'
+import { MIN_NUM_OF_ANSWERS } from 'atw-shared/utils'
 
 const values = {
   text: '',

@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, AppError, AccountStatus } from 'atw-shared'
+import { ApiUrlPath, AppError, AccountStatus } from 'atw-shared/utils'
 import { TCreateQuestionFormValues, ModalName } from 'utils'
 import { getStore } from 'client/store'
 import { storeQuestionData, toggleModal } from 'client/store/actions'

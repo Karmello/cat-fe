@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios'
 
-import { ApiUrlPath, Filter, SortBy } from 'atw-shared'
+import { ApiUrlPath, Filter, SortBy } from 'atw-shared/utils'
 import { TStore, FormName, PageKey } from 'utils'
 import { getStore } from 'client/store'
 import { api } from 'client/http'

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Header, Segment, Transition } from 'semantic-ui-react'
 
-import { IQuestion, AccountStatus } from 'atw-shared'
+import { IQuestion, AccountStatus } from 'atw-shared/utils'
 import { UserAvatar } from 'client/components'
 import { useStoreData } from 'client/hooks'
 

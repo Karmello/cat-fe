@@ -1,4 +1,4 @@
-import { USER_MIN_AGE } from 'atw-shared'
+import { USER_MIN_AGE } from 'atw-shared/utils'
 
 export default {
   register: {

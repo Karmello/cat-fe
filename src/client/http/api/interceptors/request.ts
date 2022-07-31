@@ -1,6 +1,6 @@
 import { AxiosRequestConfig } from 'axios'
 
-import { X_AUTH_TOKEN } from 'atw-shared'
+import { X_AUTH_TOKEN } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { httpRequest, toggleMakingRequest } from 'client/store/actions'
 import { getLocalItem } from 'client/helpers'

@@ -1,4 +1,4 @@
-import { ApiUrlPath, ReportReason, IQuestion } from 'atw-shared'
+import { ApiUrlPath, ReportReason, IQuestion } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { api } from 'client/http'
 

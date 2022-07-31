@@ -1,4 +1,4 @@
-import { Lang } from 'atw-shared'
+import { Lang } from 'atw-shared/utils'
 
 const lang = Lang[process.env.APP_LANG].toLowerCase()
 

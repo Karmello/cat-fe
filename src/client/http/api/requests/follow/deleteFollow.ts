@@ -1,4 +1,4 @@
-import { ApiUrlPath, Filter, IQuestion } from 'atw-shared'
+import { ApiUrlPath, Filter, IQuestion } from 'atw-shared/utils'
 import { PageKey, FormName, ModalName } from 'utils'
 import { storeQuestionData, toggleModal } from 'client/store/actions'
 import { getStore } from 'client/store'

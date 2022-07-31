@@ -1,7 +1,7 @@
 import React, { useState, useMemo, ReactNode } from 'react'
 import { useDispatch } from 'react-redux'
 
-import { AccountStatus } from 'atw-shared'
+import { AccountStatus } from 'atw-shared/utils'
 import { PageKey, AppSnackBarType, ModalName } from 'utils'
 import { useStoreData, CurrentQuestionContext } from 'client/hooks'
 import { copyToClipboard, getPageByKey } from 'client/helpers'

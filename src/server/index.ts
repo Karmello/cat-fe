@@ -6,8 +6,8 @@ import { createServer } from 'http'
 import { createProxyMiddleware } from 'http-proxy-middleware'
 import helmet from 'helmet'
 
-import { AppEnv } from 'atw-shared'
-import { RootController, InfoController } from 'server/controllers/index'
+import { AppEnv } from 'atw-shared/utils'
+import { RootController, InfoController } from 'server/controllers'
 
 const { NODE_ENV, APP_ENV, APP_LANG, PORT, API_URL, API_PATH } = process.env
 

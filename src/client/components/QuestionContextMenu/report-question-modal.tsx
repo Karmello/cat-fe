@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import { Formik } from 'formik'
 import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
 
-import { ReportReason } from 'atw-shared'
+import { ReportReason } from 'atw-shared/utils'
 import { ModalName, AppSnackBarType } from 'utils'
 import { MyDivider } from 'client/components'
 import { useStoreData } from 'client/hooks'

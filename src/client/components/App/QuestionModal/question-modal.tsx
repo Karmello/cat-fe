@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { Modal, Form, Divider } from 'semantic-ui-react'
 
-import { AccountStatus } from 'atw-shared'
+import { AccountStatus } from 'atw-shared/utils'
 import { ModalName } from 'utils'
 import { storeQuestionData, toggleModal } from 'client/store/actions'
 import { QuestionContextMenu, QuestionSubmitForm } from 'client/components'

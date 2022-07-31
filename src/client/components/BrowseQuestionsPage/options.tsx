@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import { Button, Form, Divider, Header, Label, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
-import { Filter, QUESTION_KEYWORDS_MAX_LENGTH, SortBy } from 'atw-shared'
+import { Filter, QUESTION_KEYWORDS_MAX_LENGTH, SortBy } from 'atw-shared/utils'
 import {
   BROWSE_QUESTIONS_FORM_CONFIG,
   SORT_OPTIONS,

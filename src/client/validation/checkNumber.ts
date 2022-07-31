@@ -1,5 +1,5 @@
-import dict from 'shared/validation/dictionary'
-import { isNumberWithinBoundaries } from 'shared/validation'
+import dict from 'atw-shared/validation/dictionary'
+import { isNumberWithinBoundaries } from 'atw-shared/validation'
 
 export default (min: number, max: number) =>
   (value: string): string =>

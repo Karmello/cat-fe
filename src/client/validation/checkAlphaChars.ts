@@ -1,5 +1,5 @@
-import dict from 'shared/validation/dictionary'
-import { hasCredentialAllCharsValid } from 'shared/validation'
+import dict from 'atw-shared/validation/dictionary'
+import { hasCredentialAllCharsValid } from 'atw-shared/validation'
 
 export default (isPassword?: boolean) =>
   (value: string): string =>

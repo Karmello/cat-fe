@@ -13,9 +13,9 @@ import {
   USERNAME_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,
-} from 'atw-shared'
+} from 'atw-shared/utils'
 
-import { Sex } from 'atw-shared'
+import { Sex } from 'atw-shared/utils'
 import { TSaveUserFormValues, AppSnackBarType } from 'utils'
 import { saveUserRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'

@@ -1,5 +1,5 @@
-import dict from 'shared/validation/dictionary'
-import { isStringTooShort } from 'shared/validation'
+import dict from 'atw-shared/validation/dictionary'
+import { isStringTooShort } from 'atw-shared/validation'
 
 export default (min: number) =>
   (value: string): string =>

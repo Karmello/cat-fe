@@ -1,4 +1,4 @@
-import { Filter, SortBy } from 'atw-shared'
+import { Filter, SortBy } from 'atw-shared/utils'
 
 type TBrowseQuestionsFormValues = {
   userFilter?: {

@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
 
-import { IQuestion } from 'atw-shared'
+import { IQuestion } from 'atw-shared/utils'
 import { APP_ICONS } from 'utils'
 import { getVotesData } from 'client/helpers'
 import dict from 'dictionary'

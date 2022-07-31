@@ -9,7 +9,7 @@ import {
   QUESTION_INPUT_MIN_LENGTH,
   QUESTION_INPUT_MAX_LENGTH,
   ANSWER_INPUT_MAX_LENGTH,
-} from 'atw-shared'
+} from 'atw-shared/utils'
 
 import { TCreateQuestionFormValues } from 'utils'
 import { MyDivider } from 'client/components'

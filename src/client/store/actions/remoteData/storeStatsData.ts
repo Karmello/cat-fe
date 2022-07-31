@@ -1,4 +1,4 @@
-import { IStats } from 'atw-shared'
+import { IStats } from 'atw-shared/utils'
 import { ActionName } from 'utils'
 
 export default (data: IStats) => ({

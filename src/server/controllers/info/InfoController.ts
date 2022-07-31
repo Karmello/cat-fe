@@ -1,5 +1,5 @@
 import { format } from 'date-fns'
-import { DATE_TIME_FORMAT } from 'atw-shared'
+import { DATE_TIME_FORMAT } from 'atw-shared/utils'
 
 export default (req, res) =>
   res.status(200).send({

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 
-import { AppEnv } from 'atw-shared'
+import { AppEnv } from 'atw-shared/utils'
 import { ModalName } from 'utils'
 import { toggleModal } from 'client/store/actions'
 import RootPage from 'client/components/RootPage/root-page'

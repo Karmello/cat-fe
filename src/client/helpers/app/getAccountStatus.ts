@@ -1,4 +1,4 @@
-import { IUser, AccountStatus } from 'atw-shared'
+import { IUser, AccountStatus } from 'atw-shared/utils'
 
 export default (user: IUser) => {
   let accountStatus = AccountStatus.UNKNOWN

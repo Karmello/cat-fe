@@ -13,7 +13,7 @@ import {
 } from 'semantic-ui-react'
 import qs from 'qs'
 
-import { Filter, COUNTRIES, SortBy, AccountStatus } from 'atw-shared'
+import { Filter, COUNTRIES, SortBy, AccountStatus } from 'atw-shared/utils'
 import { FormName, COUNTRY_FLAG_SIZE, TProfileData, PageKey } from 'utils'
 import { readUser } from 'client/http'
 import { storeFormState } from 'client/store/actions'

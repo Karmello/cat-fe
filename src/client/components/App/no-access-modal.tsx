@@ -2,7 +2,7 @@ import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Header, Icon, Modal, Button } from 'semantic-ui-react'
 
-import { AccountStatus } from 'atw-shared'
+import { AccountStatus } from 'atw-shared/utils'
 import { ModalName } from 'utils'
 import { toggleModal } from 'client/store/actions'
 import { useStoreData } from 'client/hooks'

@@ -4,7 +4,7 @@ import { createLogger } from 'redux-logger'
 
 import reducer from 'client/store/reducers'
 import { getInitialState } from 'client/helpers'
-import { AppEnv } from 'atw-shared'
+import { AppEnv } from 'atw-shared/utils'
 import { APP_NAME, TStore } from 'utils'
 
 let store

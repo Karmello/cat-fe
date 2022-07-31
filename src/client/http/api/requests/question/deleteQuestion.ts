@@ -1,4 +1,4 @@
-import { ApiUrlPath, AppError } from 'atw-shared'
+import { ApiUrlPath, AppError } from 'atw-shared/utils'
 import { PageKey, ModalName } from 'utils'
 import { navigateTo } from 'client/helpers'
 import { api } from 'client/http'

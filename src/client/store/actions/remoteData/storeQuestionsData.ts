@@ -1,4 +1,4 @@
-import { IQuestion } from 'atw-shared'
+import { IQuestion } from 'atw-shared/utils'
 import { ActionName } from 'utils'
 
 type TData = {
