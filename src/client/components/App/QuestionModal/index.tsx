@@ -55,15 +55,7 @@ const QuestionModal = () => {
                   <Nav />
                 </div>
                 <div>
-                  <QuestionContextMenu
-                    inputData={inputData}
-                    makingRequest={false}
-                    reanswerMode={false}
-                    setMakingRequest={() => null}
-                    setReanswerMode={() => null}
-                    onModalClose={onClose}
-                    onRefreshClick={onDropdownRefreshClick}
-                  />
+                  <QuestionContextMenu />
                 </div>
               </div>
               <Divider />

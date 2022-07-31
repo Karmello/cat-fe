@@ -36,13 +36,7 @@ const QuestionPage = () => {
       {question ? (
         <Segment raised>
           <div style={{ textAlign: 'right' }}>
-            <QuestionContextMenu
-              inputData={question}
-              makingRequest={false}
-              reanswerMode={false}
-              setMakingRequest={() => null}
-              setReanswerMode={() => null}
-            />
+            <QuestionContextMenu />
           </div>
           <QuestionSubmitForm inputData={question} />
         </Segment>

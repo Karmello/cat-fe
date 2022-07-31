@@ -7,7 +7,6 @@ const getMenuItems = context => {
     currentPageKey,
     question,
     isInReanswerMode,
-    // setIsInReanswerMode,
     isDeletable,
     isFollowable,
     isReportable,

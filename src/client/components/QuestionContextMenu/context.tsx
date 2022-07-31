@@ -17,6 +17,7 @@ type TProps = {
 
 export const Provider = ({ children }: TProps) => {
   //
+  const [isLoading, setIsLoading] = useState<boolean>(false)
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
 
   const {
@@ -43,8 +44,13 @@ export const Provider = ({ children }: TProps) => {
     isReanswerable = Boolean(question.voting)
   }
 
+  const onReqEnd = () => {
+    setIsLoading(false)
+  }
+
   const onRefreshClick = () => {
-    readQuestionRequest(questionId)
+    setIsLoading(true)
+    readQuestionRequest(questionId).then(onReqEnd, onReqEnd)
   }
 
   const onShareClick = (id: string) => {
@@ -63,14 +69,11 @@ export const Provider = ({ children }: TProps) => {
   const onReportClick = () => dispatch(toggleModal(ModalName.ReportQuestionModal, true))
 
   const onFollowClick = () => {
+    setIsLoading(true)
     if (!question.isFollowedByRequestor) {
-      createFollowRequest(question).then(() => {
-        // setMakingRequest(false)
-      })
+      createFollowRequest(question).then(onReqEnd, onReqEnd)
     } else {
-      deleteFollowRequest(question).then(() => {
-        // setMakingRequest(false)
-      })
+      deleteFollowRequest(question).then(onReqEnd, onReqEnd)
     }
   }
 
@@ -86,6 +89,7 @@ export const Provider = ({ children }: TProps) => {
   return (
     <Context.Provider
       value={{
+        isLoading,
         currentPageKey,
         question,
         isInReanswerMode,

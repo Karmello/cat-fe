@@ -1,38 +1,42 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Form, Button, Header, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
 
 import { ModalName } from 'utils/index'
 import { useStoreData } from 'client/hooks'
+import { deleteQuestionRequest } from 'client/http'
 import dict from 'dictionary/index'
 
-type TProps = {
-  makingRequest: boolean
-  onModalClose: () => void
-  onModalCancelClick: () => void
-  onConfirmClick: () => void
-}
+import { useContext } from './context'
 
-const DeleteQuestionModal = (props: TProps) => {
+const DeleteQuestionModal = () => {
   //
+  const { onCloseClick } = useContext()
+  const [isLoading, setIsLoading] = useState<boolean>(false)
+
   const {
     modal: {
       [ModalName.DeleteQuestionModal]: { open },
     },
+    remoteData: { question },
   } = useStoreData()
 
   if (!open) return null
 
-  const onClose = () => {
-    props.onModalCancelClick()
-    props.onModalClose()
+  const onReqEnd = () => {
+    setIsLoading(false)
+  }
+
+  const onDelete = () => {
+    setIsLoading(true)
+    deleteQuestionRequest(question._id.toString()).then(onReqEnd, onReqEnd)
   }
 
   return (
-    <Modal size="mini" open={open} onClose={onClose}>
+    <Modal size="mini" open={open} onClose={onCloseClick}>
       <Header icon={<Icon name="remove" color="red" />} content={dict.modals.deleteQuestion.header} />
       <Modal.Content>
         {dict.modals.deleteQuestion.description}
-        {props.makingRequest && (
+        {isLoading && (
           <Segment basic padded>
             <Divider hidden />
             <Form loading={true}>
@@ -43,17 +47,8 @@ const DeleteQuestionModal = (props: TProps) => {
       </Modal.Content>
       <Modal.Actions>
         <Button.Group>
-          <Button
-            disabled={props.makingRequest}
-            content={dict.modals.buttons.cancel}
-            onClick={props.onModalCancelClick}
-          />
-          <Button
-            disabled={props.makingRequest}
-            content={dict.modals.buttons.delete}
-            onClick={props.onConfirmClick}
-            color="red"
-          />
+          <Button disabled={isLoading} content={dict.modals.buttons.cancel} onClick={onCloseClick} />
+          <Button disabled={isLoading} content={dict.modals.buttons.delete} onClick={onDelete} color="red" />
         </Button.Group>
       </Modal.Actions>
     </Modal>

@@ -1,56 +1,66 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { useDispatch } from 'react-redux'
 import { Formik } from 'formik'
 import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
 
 import { ReportReason } from 'shared/utils/index'
-import { ModalName } from 'utils/index'
+import { ModalName, AppSnackBarType } from 'utils/index'
 import { MyDivider } from 'client/components/index'
 import { useStoreData } from 'client/hooks'
+import { createQuestionReportRequest } from 'client/http'
+import { toggleModal, toggleSnackBar } from 'client/store/actions'
 import dict from 'dictionary/index'
 
-type TProps = {
-  makingRequest: boolean
-  onModalClose: () => void
-  onModalCancelClick: () => void
-  onConfirmClick: (values: { reason }) => void
-}
+import { useContext } from './context'
 
 const initialValues = {
   reason: '',
 }
 
-const ReportQuestionModal = (props: TProps) => {
+const ReportQuestionModal = () => {
   //
+  const dispatch = useDispatch()
+  const [isLoading, setIsLoading] = useState<boolean>(false)
+  const { onCloseClick } = useContext()
+
   const {
     modal: {
       [ModalName.ReportQuestionModal]: { open },
     },
+    remoteData: { question },
   } = useStoreData()
 
   if (!open) return null
 
+  const onSubmit = ({ reason }: { reason: ReportReason }) => {
+    setIsLoading(true)
+    createQuestionReportRequest(question, reason).then(
+      () => {
+        setIsLoading(false)
+        dispatch(toggleModal(ModalName.ReportQuestionModal, false))
+        dispatch(toggleSnackBar(AppSnackBarType.Success, dict.questionPage.header.dropdown.questionReportedMsg))
+      },
+      () => {
+        setIsLoading(false)
+        dispatch(toggleModal(ModalName.ReportQuestionModal, false))
+        dispatch(toggleSnackBar(AppSnackBarType.Error, dict.questionPage.header.dropdown.questionAlreadyReportedMsg))
+      }
+    )
+  }
+
   return (
-    <Formik initialValues={initialValues} onSubmit={props.onConfirmClick}>
+    <Formik initialValues={initialValues} onSubmit={onSubmit}>
       {({ dirty, isValid, isSubmitting, handleSubmit, setFieldValue, values }) => {
         //
         const onSubmitButtonClick = () => handleSubmit()
 
-        const onClose = () => {
-          props.onModalCancelClick()
-          props.onModalClose()
-        }
-
-        const onBackButtonClick = () => {
-          props.onModalCancelClick()
-        }
-
         return (
-          <Modal size="mini" open={open} onClose={onClose} centered>
+          <Modal size="mini" open={open} onClose={onCloseClick} centered>
             <Header icon={<Icon name="bug" color="red" />} content={dict.modals.reportQuestion.header} />
             <Modal.Content>
               <Header as="h5">{dict.modals.reportQuestion.description}</Header>
               <Segment basic>
-                <Form loading={props.makingRequest} onSubmit={handleSubmit}>
+                <Form loading={isLoading} onSubmit={handleSubmit}>
                   <Form.Checkbox
                     label={dict.modals.reportQuestion.reasons.duplicate}
                     value={ReportReason.Duplicate}
@@ -79,14 +89,10 @@ const ReportQuestionModal = (props: TProps) => {
             </Modal.Content>
             <Modal.Actions>
               <Button.Group>
-                <Button
-                  disabled={props.makingRequest}
-                  content={dict.modals.buttons.cancel}
-                  onClick={onBackButtonClick}
-                />
+                <Button disabled={isLoading} content={dict.modals.buttons.cancel} onClick={onCloseClick} />
                 <Button
                   type="submit"
-                  disabled={!dirty || !isValid || isSubmitting || props.makingRequest}
+                  disabled={!dirty || !isValid || isSubmitting || isLoading}
                   content={dict.modals.buttons.report}
                   color="red"
                   onClick={onSubmitButtonClick}
