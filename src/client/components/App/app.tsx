@@ -4,13 +4,13 @@ import { useDispatch } from 'react-redux'
 import { AppEnv } from 'shared/utils/index'
 import { ModalName } from 'utils/index'
 import { toggleModal } from 'client/store/actions'
-import RootPage from 'client/components/RootPage'
+import RootPage from 'client/components/RootPage/root-page'
 import { CurrentQuestionProvider } from 'client/hooks'
 
 import Loader from './loader'
 import SnackBar from './snack-bar'
 import NoAccessModal from './no-access-modal'
-import QuestionModal from './QuestionModal'
+import QuestionModal from './QuestionModal/question-modal'
 
 const App = () => {
   //

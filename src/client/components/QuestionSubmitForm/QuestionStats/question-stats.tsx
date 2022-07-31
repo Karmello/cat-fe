@@ -6,7 +6,7 @@ import { APP_ICONS } from 'utils/index'
 import { getVotesData } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
-import ColumnChart from './ColumnChart'
+import ColumnChart from './ColumnChart/column-chart'
 import { getStatsData } from './helpers'
 
 type TProps = {

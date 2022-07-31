@@ -10,7 +10,7 @@ import { UserAvatar } from 'client/components/index'
 import dict from 'dictionary/index'
 
 import Answers from './answers'
-import QuestionStats from './QuestionStats'
+import QuestionStats from './QuestionStats/question-stats'
 
 import initialValues from './initialValues'
 
