@@ -6,7 +6,7 @@ import { BLACK, DARK_BROWN, TQuestionStatsData } from 'utils/index'
 
 import { getColumnsLabels } from './helpers'
 
-type TProps = {
+type Props = {
   data: TQuestionStatsData
   totalVotes: number
   setHighlightedRowNo: (rowNo: number) => void
@@ -23,7 +23,7 @@ VictoryTheme.material.axis.style.tickLabels = {
   ...style,
 }
 
-const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: TProps) => {
+const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: Props) => {
   //
   const getColumnColor = ({ index }: { index: number }) => alpha(DARK_BROWN, Number(data[index].votes / totalVotes))
 

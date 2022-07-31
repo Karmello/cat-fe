@@ -10,11 +10,11 @@ import { onFilterChangeHandler } from './handlers'
 import { useContext } from './context'
 import styles from 'client/styles.module.css'
 
-type TProps = {
+type Props = {
   formikProps: FormikProps<TBrowseQuestionsFormValues>
 }
 
-const Menu = ({ formikProps }: TProps) => {
+const Menu = ({ formikProps }: Props) => {
   //
   const dispatch = useDispatch()
   const { setActivePage, isLoading } = useContext()

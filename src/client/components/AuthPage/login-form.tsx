@@ -9,7 +9,7 @@ import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from '
 import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 
-type TProps = {
+type Props = {
   onAuthSuccess: () => void
   isMakingRequest: boolean
 }
@@ -19,7 +19,7 @@ const initialValues = {
   password: '',
 }
 
-const LoginForm = ({ onAuthSuccess, isMakingRequest }: TProps) => {
+const LoginForm = ({ onAuthSuccess, isMakingRequest }: Props) => {
   //
   const [authFormAsyncErrMsg, setAuthFormAsyncErrMsg] = useState<string>('')
 

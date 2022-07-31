@@ -5,12 +5,12 @@ import { IUser, AccountStatus } from 'shared/utils/index'
 import { getActivationLink } from 'client/http/index'
 import dict from 'dictionary/index'
 
-type TProps = {
+type Props = {
   user: IUser
   currentAccountStatus: AccountStatus
 }
 
-const AccountActivationMsg = ({ user, currentAccountStatus }: TProps) => {
+const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
   //
   const [isLoading, setIsLoading] = useState(false)
   const [done, setDone] = useState(false)

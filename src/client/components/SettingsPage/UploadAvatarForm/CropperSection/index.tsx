@@ -5,13 +5,13 @@ import { Area } from 'react-easy-crop/types'
 import { TCropper } from './../types'
 import styles from './styles'
 
-type TProps = {
+type Props = {
   cropper: TCropper
   setCropper: (options: TCropper) => void
   setCroppedAreaPixels: (area: Area) => void
 }
 
-const CropperSection = ({ cropper, setCropper, setCroppedAreaPixels }: TProps) => {
+const CropperSection = ({ cropper, setCropper, setCroppedAreaPixels }: Props) => {
   //
   const onCropChange = ({ x, y }) => setCropper({ ...cropper, crop: { x, y } })
   const onCropComplete = (croppedArea: Area, croppedAreaPixels: Area) => setCroppedAreaPixels(croppedAreaPixels)

@@ -5,7 +5,7 @@ import { AVATAR_DISPLAY_SIZE } from 'utils/index'
 import { readFromBucket } from 'client/http/index'
 import { Imgs } from 'client/helpers/index'
 
-type TProps = {
+type Props = {
   src: string
   size?: 'S' | 'M' | 'L'
   defaultImg?: string
@@ -20,7 +20,7 @@ type TStyle = {
   cursor: string
 }
 
-const BucketImgLoader = ({ src, size, defaultImg, onClick }: TProps) => {
+const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
   //
   const [blobUrl, setBlobUrl] = useState(null)
 

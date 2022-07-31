@@ -24,7 +24,7 @@ import { MyDivider } from 'client/components/index'
 import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars, checkEmail } from 'client/validation/index'
 import dict from 'dictionary/index'
 
-type TProps = {
+type Props = {
   initialValues?: TSaveUserFormValues
   isNew?: boolean
   isMakingRequest?: boolean
@@ -56,7 +56,7 @@ const initialValues = {
 
 let _setErrors
 
-const SaveUserForm = (props: TProps) => {
+const SaveUserForm = (props: Props) => {
   //
   const dispatch = useDispatch()
   const { isNew, isMakingRequest, onAuthSuccess } = props

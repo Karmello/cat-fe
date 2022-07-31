@@ -7,14 +7,14 @@ import { toggleModal, toggleSnackBar } from 'client/store/actions/index'
 import { useStoreData } from 'client/hooks'
 import dict from 'dictionary/index'
 
-type TProps = {
+type Props = {
   header?: string
   snackBarMsg?: string
   onProceedRequest: () => Promise<unknown>
   children: (showModal: () => void) => void
 }
 
-const ConfirmModal = ({ header, snackBarMsg, onProceedRequest, children }: TProps) => {
+const ConfirmModal = ({ header, snackBarMsg, onProceedRequest, children }: Props) => {
   //
   const {
     modal: {

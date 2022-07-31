@@ -6,7 +6,7 @@ import { TQuestionSubmitFormValues } from 'utils/index'
 import { MyDivider } from 'client/components/index'
 import dict from 'dictionary/index'
 
-type TProps = {
+type Props = {
   inputData: IQuestion
   reanswerMode: boolean
   isSubmitting: boolean
@@ -32,7 +32,7 @@ const Answers = ({
   onClearClick,
   makingRequest,
   setReanswerMode,
-}: TProps) => {
+}: Props) => {
   //
   const { answers } = inputData
   const { multipleChoice, maxSelectable } = inputData.options

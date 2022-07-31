@@ -29,11 +29,11 @@ const optionCellStyle = {
   paddingRight: '10px',
 } as Record<string, string>
 
-type TProps = {
+type Props = {
   formikProps: FormikProps<TCreateQuestionFormValues>
 }
 
-const NewQuestionForm = ({ formikProps }: TProps) => {
+const NewQuestionForm = ({ formikProps }: Props) => {
   //
   const { values, setFieldValue, setFieldError, resetForm, setErrors, isSubmitting, errors } = formikProps
   const { currentViewNum, currentNumOfAnswers, setCurrentViewNum, setCurrentNumOfAnswers } = useContext()

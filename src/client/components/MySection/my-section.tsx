@@ -3,7 +3,7 @@ import { Segment, Divider, Header, Icon } from 'semantic-ui-react'
 
 import { PageKey, FormName, MY_PAGE_SECTION_CONFIG } from 'utils/index'
 
-type TProps = {
+type Props = {
   name: PageKey | FormName
   noTopSpacing?: boolean
   children: ReactNode
@@ -11,7 +11,7 @@ type TProps = {
 
 const height = '50px'
 
-const MySection = ({ name, noTopSpacing, children }: TProps) => {
+const MySection = ({ name, noTopSpacing, children }: Props) => {
   //
   const { iconName, header } = MY_PAGE_SECTION_CONFIG[name]
   const expandable = MY_PAGE_SECTION_CONFIG[name].expanded !== undefined

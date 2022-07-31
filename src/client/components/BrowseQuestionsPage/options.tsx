@@ -21,11 +21,11 @@ import {
 
 import { useContext } from './context'
 
-type TProps = {
+type Props = {
   formikProps: FormikProps<TBrowseQuestionsFormValues>
 }
 
-const Options = ({ formikProps }: TProps) => {
+const Options = ({ formikProps }: Props) => {
   //
   const dispatch = useDispatch()
   const { form } = useStoreData()

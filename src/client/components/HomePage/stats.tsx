@@ -4,7 +4,7 @@ import { Statistic } from 'semantic-ui-react'
 import { formatNumber } from 'client/helpers/index'
 import dict from 'dictionary/index'
 
-type TProps = {
+type Props = {
   stats: {
     count: {
       users: number
@@ -14,7 +14,7 @@ type TProps = {
   }
 }
 
-const HomePageStats = ({ stats }: TProps) => (
+const HomePageStats = ({ stats }: Props) => (
   <Statistic.Group size="tiny" widths="3" color="yellow">
     <Statistic>
       <Statistic.Value>{formatNumber(stats.count.users)}</Statistic.Value>

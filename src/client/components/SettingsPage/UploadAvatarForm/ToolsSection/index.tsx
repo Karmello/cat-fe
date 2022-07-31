@@ -7,13 +7,13 @@ import dict from 'dictionary/index'
 import cropperDefaults from './../defaults'
 import { TCropper } from './../types'
 
-type TProps = {
+type Props = {
   cropper: TCropper
   setCropper: (options: TCropper) => void
   disabled: boolean
 }
 
-const ToolsSection = ({ cropper, setCropper, disabled }: TProps) => {
+const ToolsSection = ({ cropper, setCropper, disabled }: Props) => {
   const onZoomChange = value => setCropper({ ...cropper, zoom: Number(value) })
   const onRotationChange = value => setCropper({ ...cropper, rotation: Number(value) })
 

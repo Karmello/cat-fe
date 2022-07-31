@@ -8,12 +8,12 @@ import dict from 'dictionary/index'
 
 import { useContext } from './context'
 
-type TProps = {
+type Props = {
   hideTotal?: boolean
   onPageNoChange: (pageNo: number) => void
 }
 
-const Nav = ({ hideTotal, onPageNoChange }: TProps) => {
+const Nav = ({ hideTotal, onPageNoChange }: Props) => {
   //
   const {
     remoteData: { questions },

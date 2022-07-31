@@ -5,7 +5,7 @@ import { IQuestion, AccountStatus } from 'shared/utils/index'
 import { UserAvatar } from 'client/components/index'
 import { useStoreData } from 'client/hooks'
 
-type TProps = {
+type Props = {
   index: number
   activePage: number
   animationDelay: number
@@ -14,7 +14,7 @@ type TProps = {
   onAvatarClick: () => void
 }
 
-const ListItem = (props: TProps) => {
+const ListItem = (props: Props) => {
   //
   const { index, animationDelay, item, onItemClick, onAvatarClick } = props
 

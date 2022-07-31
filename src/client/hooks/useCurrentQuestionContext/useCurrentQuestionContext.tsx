@@ -13,11 +13,11 @@ import getMenuItems from 'client/components/QuestionContextMenu/menu-items'
 
 const Context = React.createContext(null)
 
-type TProps = {
+type Props = {
   children: ReactNode
 }
 
-export const Provider = ({ children }: TProps) => {
+export const Provider = ({ children }: Props) => {
   //
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)

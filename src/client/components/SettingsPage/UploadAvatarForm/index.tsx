@@ -15,13 +15,13 @@ import cropperDefaults from './defaults'
 
 const IMAGE_INPUT_ID = 'imageInput'
 
-type TProps = {
+type Props = {
   userId: string
 }
 
 let imageInputElem
 
-const UploadAvatarForm = ({ userId }: TProps) => {
+const UploadAvatarForm = ({ userId }: Props) => {
   //
   const [cropper, setCropper] = useState(cropperDefaults)
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null)

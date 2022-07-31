@@ -3,13 +3,13 @@ import React from 'react'
 import { getUserAvatarUrl } from 'client/helpers/index'
 import BucketImgLoader from './bucket-img-loader'
 
-type TProps = {
+type Props = {
   customUserId?: string
   size?: 'S' | 'M' | 'L'
   onClick?: () => void
 }
 
-const UserAvatar = ({ customUserId, size, onClick }: TProps) => {
+const UserAvatar = ({ customUserId, size, onClick }: Props) => {
   //
   const avatarDefault = require('src/assets/avatar-default.png')
 

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Dropdown, Icon, SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
 
-type TProps = {
+type Props = {
   label: string
   isLoading: boolean
   isDisabled: boolean
@@ -16,7 +16,7 @@ type TProps = {
   }[]
 }
 
-const ContextMenu = ({ label = 'Context menu', isLoading = false, isDisabled = false, items = [] }: TProps) => (
+const ContextMenu = ({ label = 'Context menu', isLoading = false, isDisabled = false, items = [] }: Props) => (
   <Dropdown
     button
     icon="dropdown"

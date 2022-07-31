@@ -2,11 +2,11 @@ import React, { useState, ReactNode } from 'react'
 
 const Context = React.createContext(null)
 
-type TProps = {
+type Props = {
   children: ReactNode
 }
 
-export const Provider = ({ children }: TProps) => {
+export const Provider = ({ children }: Props) => {
   //
   const [activePage, setActivePage] = useState<number>(1)
   const [isLoading, setLoading] = useState<boolean>(false)

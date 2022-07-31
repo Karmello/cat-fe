@@ -4,11 +4,11 @@ import { MIN_NUM_OF_ANSWERS } from 'shared/utils/index'
 
 const Context = React.createContext(null)
 
-type TProps = {
+type Props = {
   children: ReactNode
 }
 
-export const Provider = ({ children }: TProps) => {
+export const Provider = ({ children }: Props) => {
   //
   const [currentViewNum, setCurrentViewNum] = React.useState<number>(1)
   const [currentNumOfAnswers, setCurrentNumOfAnswers] = React.useState<number>(MIN_NUM_OF_ANSWERS)

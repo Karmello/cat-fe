@@ -10,12 +10,12 @@ import { useStoreData } from 'client/hooks'
 
 import ListItem from './list-item'
 
-type TProps = {
+type Props = {
   activePage?: number
   isLoading?: boolean
 }
 
-const QuestionsList = ({ activePage = 1, isLoading = false }: TProps) => {
+const QuestionsList = ({ activePage = 1, isLoading = false }: Props) => {
   //
   const {
     form,

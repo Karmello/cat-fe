@@ -8,11 +8,11 @@ import dict from 'dictionary/index'
 
 import { useContext } from './context'
 
-type TProps = {
+type Props = {
   formikProps: FormikProps<TCreateQuestionFormValues>
 }
 
-const PreviewForm = ({ formikProps }: TProps) => {
+const PreviewForm = ({ formikProps }: Props) => {
   //
   const { values, isSubmitting, handleSubmit, setFieldValue } = formikProps
   const { currentViewNum, setCurrentViewNum } = useContext()

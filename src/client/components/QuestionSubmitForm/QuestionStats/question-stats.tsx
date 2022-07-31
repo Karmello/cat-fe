@@ -9,11 +9,11 @@ import dict from 'dictionary/index'
 import ColumnChart from './ColumnChart/column-chart'
 import { getStatsData } from './helpers'
 
-type TProps = {
+type Props = {
   inputData: IQuestion
 }
 
-const QuestionStats = ({ inputData }: TProps) => {
+const QuestionStats = ({ inputData }: Props) => {
   //
   const [highlightedRowNo, setHighlightedRowNo] = useState<number>(null)
 

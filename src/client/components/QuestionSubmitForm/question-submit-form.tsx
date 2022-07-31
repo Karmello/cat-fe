@@ -14,14 +14,14 @@ import QuestionStats from './QuestionStats/question-stats'
 
 import initialValues from './initialValues'
 
-type TProps = {
+type Props = {
   inputData: IQuestion
   isFetchingVoting?: boolean
 }
 
 let _resetForm
 
-const QuestionSubmitForm = ({ inputData, isFetchingVoting }: TProps) => {
+const QuestionSubmitForm = ({ inputData, isFetchingVoting }: Props) => {
   //
   const [makingRequest] = useState<boolean>(false)
   const [reanswerMode, setReanswerMode] = useState<boolean>(false)
