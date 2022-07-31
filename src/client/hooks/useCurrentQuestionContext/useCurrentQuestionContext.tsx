@@ -3,15 +3,14 @@ import { useDispatch } from 'react-redux'
 
 import { AccountStatus } from 'shared/utils/index'
 import { PageKey, AppSnackBarType, ModalName } from 'utils/index'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, CurrentQuestionContext } from 'client/hooks'
 import { copyToClipboard, getPageByKey } from 'client/helpers/index'
 import { toggleSnackBar, toggleModal } from 'client/store/actions/index'
 import { createFollowRequest, deleteFollowRequest, readQuestionRequest } from 'client/http/index'
+import getMenuItems from 'client/components/QuestionContextMenu/menu-items'
 import dict from 'dictionary/index'
 
-import getMenuItems from 'client/components/QuestionContextMenu/menu-items'
-
-const Context = React.createContext(null)
+const Context = React.createContext<CurrentQuestionContext>(null)
 
 type Props = {
   children: ReactNode
@@ -92,7 +91,7 @@ export const Provider = ({ children }: Props) => {
     dispatch(toggleModal(ModalName.ReportQuestionModal, false))
   }
 
-  const value = useMemo(() => {
+  const value = useMemo<CurrentQuestionContext>(() => {
     const value = {
       isLoading,
       currentPageKey,
@@ -122,4 +121,4 @@ export const Provider = ({ children }: Props) => {
   return <Context.Provider value={value}>{children}</Context.Provider>
 }
 
-export const useContext = () => React.useContext(Context)
+export const useContext = () => React.useContext<CurrentQuestionContext>(Context)

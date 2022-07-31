@@ -25,8 +25,8 @@ export type CurrentQuestionContext = {
     icon: {
       name: SemanticICONS
       color: SemanticCOLORS
-      onClick: () => unknown
-      hide?: boolean
     }
+    onClick: () => unknown
+    hide?: boolean
   }[]
 }
