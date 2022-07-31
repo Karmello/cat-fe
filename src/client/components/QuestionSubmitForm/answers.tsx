@@ -1,41 +1,30 @@
 import React from 'react'
+import { FormikProps } from 'formik'
 import { Form, Checkbox, Segment, Button, Divider, Header, ButtonGroup } from 'semantic-ui-react'
 
-import { IQuestion } from 'shared/utils/index'
 import { TQuestionSubmitFormValues } from 'utils/index'
 import { MyDivider } from 'client/components/index'
+import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
 import dict from 'dictionary/index'
 
 type Props = {
-  inputData: IQuestion
-  reanswerMode: boolean
-  isSubmitting: boolean
-  isValid: boolean
-  dirty: boolean
-  values: TQuestionSubmitFormValues
-  setFieldValue: (fieldName: string, value: unknown) => void
-  onQuestionSubmitClick: () => void
-  onClearClick: () => void
-  setReanswerMode: (modeOn: boolean) => void
+  formikProps: FormikProps<TQuestionSubmitFormValues>
 }
 
-const Answers = ({
-  inputData,
-  reanswerMode,
-  isSubmitting,
-  isValid,
-  dirty,
-  values,
-  setFieldValue,
-  onQuestionSubmitClick,
-  onClearClick,
-  setReanswerMode,
-}: Props) => {
+const Answers = ({ formikProps }: Props) => {
   //
-  const { answers } = inputData
-  const { multipleChoice, maxSelectable } = inputData.options
+  const { handleSubmit, isSubmitting, isValid, dirty, values, setFieldValue, resetForm } = formikProps
+  const { isInReanswerMode, setIsInReanswerMode } = useCurrentQuestionContext()
+  const {
+    remoteData: { question },
+  } = useStoreData()
 
-  const onCancelClick = () => setReanswerMode(false)
+  const { answers } = question
+  const { multipleChoice, maxSelectable } = question.options
+
+  const onSubmitClick = () => handleSubmit()
+  const onClearClick = () => resetForm()
+  const onCancelClick = () => setIsInReanswerMode(false)
 
   return (
     <>
@@ -76,7 +65,7 @@ const Answers = ({
       <Divider section />
       <div style={{ textAlign: 'right' }}>
         <ButtonGroup>
-          {reanswerMode && <Button content={dict.modals.buttons.cancel} onClick={onCancelClick} />}
+          {isInReanswerMode && <Button content={dict.modals.buttons.cancel} onClick={onCancelClick} />}
           <Button
             content={dict.modals.buttons.clear}
             disabled={isSubmitting || !isValid || !dirty}
@@ -89,7 +78,7 @@ const Answers = ({
             icon="checkmark"
             content={dict.modals.buttons.answer}
             disabled={isSubmitting || !isValid || !dirty}
-            onClick={onQuestionSubmitClick}
+            onClick={onSubmitClick}
           />
         </ButtonGroup>
       </div>
