@@ -1,38 +1,37 @@
-import React from 'react'
+import React, { memo } from 'react'
 import { Message, Header, Divider, Icon, SemanticICONS } from 'semantic-ui-react'
 
 import dict from 'dictionary/index'
 
-const AboutPage = () => (
-  <>
-    {dict.aboutPage.sections.map((section: { icon: SemanticICONS; header: string; content: string[] }) => (
-      <>
-        <Message
-          success
-          header={
-            <Header
-              style={{ marginTop: '10px', marginBottom: '20px' }}
-              icon={section.icon && <Icon name={section.icon} color="brown" />}
-              as="h4"
-              content={section.header}
-            />
-          }
-          content={
-            section.content ? (
-              <div style={{ marginLeft: '10px', marginRight: '10px' }}>
-                {section.content.map((paragraph: string, i: number) => (
-                  <div key={i} style={{ marginBottom: '10px' }}>
-                    {paragraph}
-                  </div>
-                ))}
-              </div>
-            ) : null
-          }
-        />
-        <Divider hidden />
-      </>
-    ))}
-  </>
-)
+type Section = { icon: SemanticICONS; header: string; content: string[] }
 
-export default AboutPage
+const headerStyle = { marginTop: '10px', marginBottom: '20px' }
+const contentStyle = { marginLeft: '10px', marginRight: '10px' }
+const paragraphStyle = { marginBottom: '10px' }
+
+const AboutPage = () => {
+  return dict.aboutPage.sections.map((section: Section, i: number) => {
+    const icon = section.icon && <Icon name={section.icon} color="brown" />
+
+    const header = <Header style={headerStyle} icon={icon} as="h4" content={section.header} />
+
+    const content = section.content ? (
+      <div style={contentStyle}>
+        {section.content.map((paragraph: string, i: number) => (
+          <div key={i} style={paragraphStyle}>
+            {paragraph}
+          </div>
+        ))}
+      </div>
+    ) : null
+
+    return (
+      <div key={i}>
+        <Message success header={header} content={content} />
+        <Divider hidden />
+      </div>
+    )
+  })
+}
+
+export default memo(AboutPage)
