@@ -86,9 +86,8 @@ export const Provider = ({ children }: Props) => {
     setIsInReanswerMode(!isInReanswerMode)
   }
 
-  const onCloseClick = () => {
-    dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
-    dispatch(toggleModal(ModalName.ReportQuestionModal, false))
+  const onModalClose = () => {
+    dispatch(toggleModal(ModalName.QuestionModal, false))
   }
 
   const value = useMemo<CurrentQuestionContext>(() => {
@@ -108,7 +107,7 @@ export const Provider = ({ children }: Props) => {
       onReportClick,
       onFollowClick,
       onReanswerClick,
-      onCloseClick,
+      onModalClose,
       menuItems: null,
     }
 

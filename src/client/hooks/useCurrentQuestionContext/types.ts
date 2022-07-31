@@ -19,7 +19,7 @@ export type CurrentQuestionContext = {
   onReportClick: () => void
   onFollowClick: () => void
   onReanswerClick: () => void
-  onCloseClick: () => void
+  onModalClose: () => void
   menuItems: {
     label: string
     icon: {

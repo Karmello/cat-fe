@@ -18,7 +18,7 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
     onReportClick,
     onFollowClick,
     onReanswerClick,
-    onCloseClick,
+    onModalClose,
   } = currentQuestionContext
 
   const menuItems = [
@@ -65,7 +65,7 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
     menuItems.push({
       label: dict.modals.question.header.dropdown.items.close,
       icon: APP_ICONS.close,
-      onClick: onCloseClick,
+      onClick: onModalClose,
     })
   }
 

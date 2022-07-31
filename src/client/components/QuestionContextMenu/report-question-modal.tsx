@@ -6,7 +6,7 @@ import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
 import { ReportReason } from 'shared/utils/index'
 import { ModalName, AppSnackBarType } from 'utils/index'
 import { MyDivider } from 'client/components/index'
-import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
+import { useStoreData } from 'client/hooks'
 import { createQuestionReportRequest } from 'client/http'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
 import dict from 'dictionary/index'
@@ -19,7 +19,6 @@ const ReportQuestionModal = () => {
   //
   const dispatch = useDispatch()
   const [isLoading, setIsLoading] = useState<boolean>(false)
-  const { onCloseClick } = useCurrentQuestionContext()
 
   const {
     modal: {
@@ -44,6 +43,11 @@ const ReportQuestionModal = () => {
         dispatch(toggleSnackBar(AppSnackBarType.Error, dict.questionPage.header.dropdown.questionAlreadyReportedMsg))
       }
     )
+  }
+
+  const onCloseClick = () => {
+    dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
+    dispatch(toggleModal(ModalName.ReportQuestionModal, false))
   }
 
   return (

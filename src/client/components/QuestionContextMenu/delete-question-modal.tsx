@@ -1,15 +1,17 @@
 import React, { useState } from 'react'
+import { useDispatch } from 'react-redux'
 import { Form, Button, Header, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
 
 import { ModalName } from 'utils/index'
-import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
+import { useStoreData } from 'client/hooks'
 import { deleteQuestionRequest } from 'client/http'
+import { toggleModal } from 'client/store/actions'
 import dict from 'dictionary/index'
 
 const DeleteQuestionModal = () => {
   //
-  const { onCloseClick } = useCurrentQuestionContext()
   const [isLoading, setIsLoading] = useState<boolean>(false)
+  const dispatch = useDispatch()
 
   const {
     modal: {
@@ -27,6 +29,11 @@ const DeleteQuestionModal = () => {
   const onDelete = () => {
     setIsLoading(true)
     deleteQuestionRequest(question._id.toString()).then(onReqEnd, onReqEnd)
+  }
+
+  const onCloseClick = () => {
+    dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
+    dispatch(toggleModal(ModalName.ReportQuestionModal, false))
   }
 
   return (
