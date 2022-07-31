@@ -16,7 +16,7 @@ const TopBar = () => {
     api: { user },
   } = useStoreData()
 
-  if (currenPageKey === PageKey.RooPage) return null
+  if (currenPageKey === PageKey.RootPage) return null
 
   const onDonationClick = () => window.open(DONATION_PAYMENT_LINK, '_blank')
 

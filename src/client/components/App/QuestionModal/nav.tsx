@@ -7,7 +7,6 @@ import { useStoreData } from 'client/hooks'
 import { toggleModal } from 'client/store/actions'
 
 const Nav = () => {
-  //
   const {
     api: { questions },
     modal: {

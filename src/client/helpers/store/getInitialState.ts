@@ -32,7 +32,7 @@ export default (state: State) => {
       isLoading: false,
       isMakingRequest: false,
       currentAccountStatus: AccountStatus.UNKNOWN,
-      currenPageKey: PageKey.RooPage,
+      currenPageKey: PageKey.RootPage,
       snackBar: {
         type: null,
         msg: '',

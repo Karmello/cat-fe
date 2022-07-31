@@ -23,7 +23,7 @@ import Footer from './footer'
 import AccountActivationMsg from './account-activation-msg'
 import PageContainer from './page-container'
 
-const RooPage = () => {
+const RootPage = () => {
   //
   const {
     app: { currentAccountStatus, currenPageKey },
@@ -75,7 +75,7 @@ const RooPage = () => {
             navigateTo(PageKey.AuthPage)
           }
           updateCurrenPageKey(PageKey.AuthPage)
-          dispatch(toggleSnackBar(AppSnackBarType.Info, dict.rooPage.sessionExpired))
+          dispatch(toggleSnackBar(AppSnackBarType.Info, dict.rootPage.sessionExpired))
         })
     }
   }, [])
@@ -84,10 +84,10 @@ const RooPage = () => {
   useEffect(() => {
     const authToken = getLocalItem(X_AUTH_TOKEN)
     // making sure it's unknown user and it's not an initial app enter
-    if (!authToken && currenPageKey !== PageKey.RooPage) {
+    if (!authToken && currenPageKey !== PageKey.RootPage) {
       const targePage = getPageByPath(pathname)
       // when navigating to any other page then root
-      if (![PageKey.RooPage].includes(targePage.key)) {
+      if (![PageKey.RootPage].includes(targePage.key)) {
         // when target page requires authentication
         if (targePage.authRequired) {
           navigateTo(PageKey.AuthPage, undefined, true)
@@ -103,7 +103,7 @@ const RooPage = () => {
   useEffect(() => {
     const authToken = getLocalItem(X_AUTH_TOKEN)
     // making sure it's authenticated user and it's not an initial app enter
-    if (authToken && currenPageKey !== PageKey.RooPage) {
+    if (authToken && currenPageKey !== PageKey.RootPage) {
       const targePage = getPageByPath(pathname)
       // when trying to navigate to authorization page
       if (targePage.key === PageKey.AuthPage) {
@@ -117,7 +117,7 @@ const RooPage = () => {
   }, [pathname])
 
   // Showing white empty page when root page as current page
-  if (currenPageKey === PageKey.RooPage) return null
+  if (currenPageKey === PageKey.RootPage) return null
 
   const currenPage = getPageByKey(currenPageKey)
 
@@ -140,4 +140,4 @@ const RooPage = () => {
   )
 }
 
-export default RooPage
+export default RootPage

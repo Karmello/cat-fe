@@ -18,7 +18,7 @@ const ErrorPage = () => {
     if (error) {
       if (errorConfig && errorConfig.reload) {
         setTimeout(() => {
-          window.location.assign(getPageByKey(PageKey.RooPage).path)
+          window.location.assign(getPageByKey(PageKey.RootPage).path)
         }, ERROR_PAGE_RELOAD_DELAY)
       }
     }

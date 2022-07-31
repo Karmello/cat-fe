@@ -8,7 +8,7 @@ import { PageKey } from 'client/utils'
 import { readQuestionRequest } from 'client/http'
 import { getPageByKey } from 'client/helpers'
 import { resetQuestionsData } from 'client/store/actions'
-import { QuestionContextMenu, QuestionSubmiForm } from 'client/components'
+import { QuestionContextMenu, QuestionSubmitForm } from 'client/components'
 import { useStoreData } from 'client/hooks'
 
 const QuestionPage = () => {
@@ -38,7 +38,7 @@ const QuestionPage = () => {
           <div style={{ textAlign: 'right' }}>
             <QuestionContextMenu />
           </div>
-          <QuestionSubmiForm />
+          <QuestionSubmitForm />
         </Segment>
       ) : (
         <Placeholder fluid style={{ height: '75px' }}>

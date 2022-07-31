@@ -1,18 +1,17 @@
 import React, { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import { Modal, Form, Divider } from 'semantic-ui-react'
+import { Modal, Divider } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 import { storeQuestionData, toggleModal } from 'client/store/actions'
-import { QuestionContextMenu, QuestionSubmiForm } from 'client/components'
+import { QuestionContextMenu, QuestionSubmitForm } from 'client/components'
 import { readQuestionRequest } from 'client/http'
 import { useStoreData } from 'client/hooks'
 
 import Nav from './nav'
 
 const QuestionModal = () => {
-  //
   const {
     app: { currentAccountStatus },
     modal: {
@@ -36,27 +35,17 @@ const QuestionModal = () => {
 
   if (!questionId) return null
 
-  const inputData = questions.data.find(q => q._id === questionId) || question
+  // const inputData = questions.data.find(q => q._id === questionId) || question
 
   return (
     <Modal open={open} centered={true} onClose={onClose}>
       <Modal.Content>
-        <Form>
-          {inputData && (
-            <>
-              <div style={{ display: 'flex' }}>
-                <div style={{ flex: 1 }}>
-                  <Nav />
-                </div>
-                <div>
-                  <QuestionContextMenu />
-                </div>
-              </div>
-              <Divider />
-              <QuestionSubmiForm />
-            </>
-          )}
-        </Form>
+        <div style={{ display: 'flex' }}>
+          <div style={{ flex: 1 }}>{/* <Nav /> */}</div>
+          <div>{/* <QuestionContextMenu /> */}</div>
+        </div>
+        <Divider />
+        {/* <QuestionSubmitForm /> */}
       </Modal.Content>
     </Modal>
   )

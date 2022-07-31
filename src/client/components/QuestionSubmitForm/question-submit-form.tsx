@@ -12,15 +12,13 @@ import Answers from './answers'
 import QuestionStats from './QuestionStats/question-stats'
 import initialValues from './initialValues'
 
-const QuestionSubmiForm = () => {
+const QuestionSubmitForm = () => {
   //
   const { isInReanswerMode, setIsInReanswerMode } = useCurrentQuestionContext()
 
   const {
     api: { question },
   } = useStoreData()
-
-  if (!question) return null
 
   const onSubmit = (
     values: QuestionSubmitFormValues,
@@ -40,46 +38,50 @@ const QuestionSubmiForm = () => {
   }
 
   return (
-    <Formik initialValues={initialValues} onSubmit={onSubmit}>
-      {(formikProps: FormikProps<QuestionSubmitFormValues>) => {
-        return (
-          <>
-            <Segment basic>
-              <div style={{ display: 'flex', alignItems: 'center' }}>
-                <div style={{ paddingRight: '25px' }}>
-                  <UserAvatar customUserId={String(question.creatorId)} size="M" />
-                </div>
-                <div style={{ flex: 1 }}>
-                  <Header as="h5">
-                    <Header style={{ fontStyle: 'italic' }}>{question.text}</Header>
-                    <Header.Subheader>
-                      {dict.modals.question.content.creationDateInfo(question.createdAt)}
-                    </Header.Subheader>
-                    {question.voting && (
-                      <>
-                        <MyDivider height="5px" />
-                        <Header.Subheader>
-                          {dict.modals.question.content.numOfVotesInfo(
-                            question.voting.answersCount
-                          )}
-                        </Header.Subheader>
-                      </>
+    <>
+      <Segment basic>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <div style={{ paddingRight: '25px' }}>
+            <UserAvatar customUserId={String(question.creatorId)} size="M" />
+          </div>
+          <div style={{ flex: 1 }}>
+            <Header as="h5">
+              <Header style={{ fontStyle: 'italic' }}>{question.text}</Header>
+              <Header.Subheader>
+                {dict.modals.question.content.creationDateInfo(question.createdAt)}
+              </Header.Subheader>
+              {question.voting && (
+                <>
+                  <MyDivider height="5px" />
+                  <Header.Subheader>
+                    {dict.modals.question.content.numOfVotesInfo(
+                      question.voting.answersCount
                     )}
-                  </Header>
-                </div>
-              </div>
-            </Segment>
-            <Divider />
-            {!question.voting || isInReanswerMode ? (
-              <Answers formikProps={formikProps} />
-            ) : (
-              <QuestionStats inputData={question} />
-            )}
-          </>
-        )
-      }}
-    </Formik>
+                  </Header.Subheader>
+                </>
+              )}
+            </Header>
+          </div>
+        </div>
+      </Segment>
+      {question && (
+        <Formik initialValues={initialValues} onSubmit={onSubmit}>
+          {(formikProps: FormikProps<QuestionSubmitFormValues>) => {
+            return (
+              <>
+                <Divider />
+                {!question.voting || isInReanswerMode ? (
+                  <Answers formikProps={formikProps} />
+                ) : (
+                  <QuestionStats inputData={question} />
+                )}
+              </>
+            )
+          }}
+        </Formik>
+      )}
+    </>
   )
 }
 
-export default QuestionSubmiForm
+export default QuestionSubmitForm

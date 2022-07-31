@@ -1,21 +1,23 @@
-import RooPage from 'client/components/RootPage/root-page'
-import AuthPage from 'client/components/AuthPage/auth-page'
-import HomePage from 'client/components/HomePage/home-page'
-import ProfilePage from 'client/components/ProfilePage/profile-page'
-import SettingsPage from 'client/components/SettingsPage/settings-page'
-import AbouPage from 'client/components/AboutPage/about-page'
-import CreateQuestionPage from 'client/components/CreateQuestionPage/create-question-page'
-import BrowseQuestionsPage from 'client/components/BrowseQuestionsPage/browse-questions-page'
-import QuestionPage from 'client/components/QuestionPage/question-page'
-import ErrorPage from 'client/components/ErrorPage/error-page'
+import {
+  RootPage,
+  AuthPage,
+  HomePage,
+  ProfilePage,
+  SettingsPage,
+  AbouPage,
+  CreateQuestionPage,
+  BrowseQuestionsPage,
+  QuestionPage,
+  ErrorPage,
+} from 'client/pages'
 
 import { PageKey, PageConfig } from 'client/utils'
 
 const config = {
-  [PageKey.RooPage]: {
-    key: PageKey.RooPage,
+  [PageKey.RootPage]: {
+    key: PageKey.RootPage,
     path: '/',
-    component: RooPage,
+    component: RootPage,
     disableOnInitEnter: true,
   },
   [PageKey.AuthPage]: {

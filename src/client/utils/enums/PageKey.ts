@@ -1,5 +1,5 @@
 enum PageKey {
-  RooPage = 'ROOT_PAGE',
+  RootPage = 'ROOT_PAGE',
   HomePage = 'HOME_PAGE',
   AuthPage = 'AUTH_PAGE',
   ProfilePage = 'PROFILE_PAGE',
