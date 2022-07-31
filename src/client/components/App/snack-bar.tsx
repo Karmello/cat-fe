@@ -23,6 +23,14 @@ const SnackBar = () => {
   return useMemo(() => {
     if (!type || !msg) return null
 
+    const Link = link ? (
+      <div style={linkContainerStyle}>
+        <a href={link.href} target="_new" style={linkStyle}>
+          {link.text}
+        </a>
+      </div>
+    ) : null
+
     return (
       <MaterialSnackbar
         open={true}
@@ -31,13 +39,7 @@ const SnackBar = () => {
       >
         <Alert elevation={6} severity={type} variant="filled">
           <div style={msgStyle}>{msg}</div>
-          {link && (
-            <div style={linkContainerStyle}>
-              <a href={link.href} target="_new" style={linkStyle}>
-                {link.text}
-              </a>
-            </div>
-          )}
+          {Link}
         </Alert>
       </MaterialSnackbar>
     )
