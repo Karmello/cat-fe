@@ -12,7 +12,6 @@ import LoginForm from './login-form'
 const onAuthSuccess = () => navigateTo(PageKey.HomePage)
 
 const AuthPage = () => {
-  //
   const {
     app: { isMakingRequest },
   } = useStoreData()
@@ -37,7 +36,11 @@ const AuthPage = () => {
               <Segment basic>
                 <Message info content={dict.authPage.register.info} />
                 <Divider hidden />
-                <SaveUserForm isNew={true} onAuthSuccess={onAuthSuccess} isMakingRequest={isMakingRequest} />
+                <SaveUserForm
+                  isNew={true}
+                  onAuthSuccess={onAuthSuccess}
+                  isMakingRequest={isMakingRequest}
+                />
               </Segment>
             </MySection>
           </Grid.Column>
