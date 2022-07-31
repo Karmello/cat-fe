@@ -1,10 +1,10 @@
 import { IQuestion, IUser, IStats } from 'atw-shared/utils'
 
-import type TProfileData from './TProfileData'
+import type ProfileData from './ProfileData'
 
-type TRemoteData = {
+type RemoteData = {
   user?: IUser
-  profileData?: TProfileData
+  profileData?: ProfileData
   question?: IQuestion
   questions: {
     count: number
@@ -13,4 +13,4 @@ type TRemoteData = {
   stats: IStats
 }
 
-export default TRemoteData
+export default RemoteData

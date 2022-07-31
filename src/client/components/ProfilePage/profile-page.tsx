@@ -14,7 +14,7 @@ import {
 import qs from 'qs'
 
 import { Filter, COUNTRIES, SortBy, AccountStatus } from 'atw-shared/utils'
-import { FormName, COUNTRY_FLAG_SIZE, TProfileData, PageKey } from 'client/utils'
+import { FormName, COUNTRY_FLAG_SIZE, ProfileData, PageKey } from 'client/utils'
 import { readUser } from 'client/http'
 import { storeFormState } from 'client/store/actions'
 import { useStoreData } from 'client/hooks'
@@ -39,7 +39,7 @@ const ProfilePage = () => {
   const dispatch = useDispatch()
   const { pathname, search } = useLocation()
 
-  const [profileData, setProfileData] = useState<TProfileData>(null)
+  const [profileData, seProfileData] = useState<ProfileData>(null)
 
   useEffect(() => {
     //
@@ -49,11 +49,11 @@ const ProfilePage = () => {
       const { _id } = qs.parse(search.substring(1))
       Imgs.remove(getUserAvatarUrl(user._id.toString()))
       readUser(_id as string).then(
-        res => setProfileData(res.data),
-        () => setProfileData(null)
+        res => seProfileData(res.data),
+        () => seProfileData(null)
       )
     }
-    return () => setProfileData(null)
+    return () => seProfileData(null)
   }, [dispatch, pathname, search])
 
   const onUserQuestionsClick = () => {

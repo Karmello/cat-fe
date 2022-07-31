@@ -1,6 +1,6 @@
 import { IUser } from 'atw-shared/utils'
 
-type TProfileData = {
+type ProfileData = {
   count: {
     questions: number
     answers: number
@@ -8,4 +8,4 @@ type TProfileData = {
   user: IUser
 }
 
-export default TProfileData
+export default ProfileData

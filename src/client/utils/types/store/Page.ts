@@ -1,9 +1,9 @@
 import { PageKey } from 'client/utils'
 
-type TPage = {
+type Page = {
   [PageKey.SettingsPage]: {
     activeTabNo: number
   }
 }
 
-export default TPage
+export default Page

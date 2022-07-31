@@ -1,14 +1,14 @@
 import { ApiUrlPath, Filter, IQuestion } from 'atw-shared/utils'
 import { PageKey, FormName, ModalName } from 'client/utils'
 import { storeQuestionData, toggleModal } from 'client/store/actions'
-import { getStore } from 'client/store'
+import { geStore } from 'client/store'
 import { api } from 'client/http'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 
 export default (inputData: IQuestion): Promise<unknown> =>
   new Promise((resolve, reject) => {
     //
-    const { dispatch, getState } = getStore()
+    const { dispatch, getState } = geStore()
     const { environment, app, form } = getState()
 
     api
@@ -29,7 +29,7 @@ export default (inputData: IQuestion): Promise<unknown> =>
 
           // refreshing list
           if (
-            app.currentPageKey === PageKey.BrowseQuestionsPage &&
+            app.currenPageKey === PageKey.BrowseQuestionsPage &&
             form[FormName.BrowseQuestionsForm].filter === Filter.Followed
           ) {
             dispatch(toggleModal(ModalName.QuestionModal, false, null))

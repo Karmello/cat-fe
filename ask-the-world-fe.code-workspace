@@ -1,15 +1,47 @@
 {
   "folders": [
     {
+      "name": "ask-the-world-fe",
       "path": "."
     },
     {
+      "name": "src",
       "path": "src"
     },
     {
+      "name": "client",
       "path": "src/client"
     },
     {
+      "name": "dictionary",
+      "path": "src/client/dictionary"
+    },
+    {
+      "name": "helpers",
+      "path": "src/client/helpers"
+    },
+    {
+      "name": "http",
+      "path": "src/client/http"
+    },
+    {
+      "name": "store",
+      "path": "src/client/store"
+    },
+    {
+      "name": "utils",
+      "path": "src/client/utils"
+    },
+    {
+      "name": "validation",
+      "path": "src/client/validation"
+    },
+    {
+      "name": "hooks",
+      "path": "src/client/hooks"
+    },
+    {
+      "name": "components",
       "path": "src/client/components"
     }
   ],

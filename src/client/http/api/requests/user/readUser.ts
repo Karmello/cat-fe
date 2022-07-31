@@ -1,15 +1,15 @@
 import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath } from 'atw-shared/utils'
-import { PageKey, TProfileData } from 'client/utils'
+import { PageKey, ProfileData } from 'client/utils'
 import { navigateTo } from 'client/helpers'
-import { getStore } from 'client/store'
+import { geStore } from 'client/store'
 import { storeProfileData } from 'client/store/actions'
 import { api } from 'client/http'
 
-export default (_id: string): Promise<{ data: TProfileData }> => {
+export default (_id: string): Promise<{ data: ProfileData }> => {
   //
-  const { dispatch, getState } = getStore()
+  const { dispatch, getState } = geStore()
   const { API_PATH } = getState().environment
 
   if (!_id) {

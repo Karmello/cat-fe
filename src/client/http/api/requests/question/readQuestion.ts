@@ -1,13 +1,13 @@
 import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath } from 'atw-shared/utils'
-import { getStore } from 'client/store'
+import { geStore } from 'client/store'
 import { api } from 'client/http'
 import { storeQuestionData, resetQuestionsData } from 'client/store/actions'
 
 export default async (_id: string) => {
   //
-  const { dispatch, getState } = getStore()
+  const { dispatch, getState } = geStore()
   const { environment } = getState()
 
   await api

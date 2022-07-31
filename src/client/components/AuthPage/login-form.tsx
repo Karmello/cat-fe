@@ -8,7 +8,7 @@ import {
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,
 } from 'atw-shared/utils'
-import { TAuthenticationFormValues } from 'client/utils'
+import { AuthenticationFormValues } from 'client/utils'
 import { authenticateUserRequest } from 'client/http'
 import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from 'client/validation'
 import { MyDivider } from 'client/components'
@@ -28,7 +28,7 @@ const LoginForm = ({ onAuthSuccess, isMakingRequest }: Props) => {
   //
   const [authFormAsyncErrMsg, setAuthFormAsyncErrMsg] = useState<string>('')
 
-  const onSubmit = (values: TAuthenticationFormValues) =>
+  const onSubmit = (values: AuthenticationFormValues) =>
     authenticateUserRequest(values)
       .then(() => onAuthSuccess())
       .catch(err => setAuthFormAsyncErrMsg(err.response.data))

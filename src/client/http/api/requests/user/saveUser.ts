@@ -1,8 +1,8 @@
 import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath, HttpMethod, X_AUTH_TOKEN, Filter } from 'atw-shared/utils'
-import { TSaveUserFormValues, FormName } from 'client/utils'
-import { getStore } from 'client/store'
+import { SaveUserFormValues, FormName } from 'client/utils'
+import { geStore } from 'client/store'
 import { getAccountStatus } from 'client/helpers'
 import { api } from 'client/http'
 
@@ -13,9 +13,9 @@ import {
   storeFormState,
 } from 'client/store/actions'
 
-export default async (formValues: TSaveUserFormValues, isUserNew: boolean): Promise<unknown> => {
+export default async (formValues: SaveUserFormValues, isUserNew: boolean): Promise<unknown> => {
   //
-  const { dispatch, getState } = getStore()
+  const { dispatch, getState } = geStore()
 
   const {
     environment: { API_PATH },

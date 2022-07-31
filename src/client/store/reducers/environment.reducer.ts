@@ -1,6 +1,6 @@
-import { TAction } from 'client/utils'
+import { Action } from 'client/utils'
 
-export default (state = {}, action: TAction) => {
+export default (state = {}, action: Action) => {
   switch (action.type) {
     default:
       return state

@@ -1,15 +1,15 @@
 import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath, Filter, SortBy } from 'atw-shared/utils'
-import { TStore, FormName, PageKey } from 'client/utils'
-import { getStore } from 'client/store'
+import { Store, FormName, PageKey } from 'client/utils'
+import { geStore } from 'client/store'
 import { api } from 'client/http'
 import { storeQuestionsData, resetQuestionsData } from 'client/store/actions'
 
 export default (pageNo = 1): Promise<unknown> => {
   //
-  const { dispatch, getState } = getStore()
-  const { environment, app, form, remoteData } = getState() as TStore
+  const { dispatch, getState } = geStore()
+  const { environment, app, form, remoteData } = getState() as Store
 
   const { userFilter, filter, sortBy, keywords, keywordsMode } = form[FormName.BrowseQuestionsForm]
 
@@ -22,7 +22,7 @@ export default (pageNo = 1): Promise<unknown> => {
     keywordsMode: string
   }
 
-  if (app.currentPageKey === PageKey.HomePage) {
+  if (app.currenPageKey === PageKey.HomePage) {
     params.filter = Filter.Top
   } else {
     params.pageNo = pageNo

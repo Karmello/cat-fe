@@ -3,12 +3,12 @@ import { PageKey, ModalName } from 'client/utils'
 import { navigateTo } from 'client/helpers'
 import { api } from 'client/http'
 import { toggleModal, resetQuestionsData, setError } from 'client/store/actions'
-import { getStore } from 'client/store'
+import { geStore } from 'client/store'
 
 export default (_id: string): Promise<unknown> =>
   new Promise((resolve, reject) => {
     //
-    const { dispatch, getState } = getStore()
+    const { dispatch, getState } = geStore()
     const { environment, app } = getState()
 
     api
@@ -22,7 +22,7 @@ export default (_id: string): Promise<unknown> =>
 
           const hiddenSearchQuestionsButton = document.getElementById('hiddenSearchQuestionsButton')
 
-          switch (app.currentPageKey) {
+          switch (app.currenPageKey) {
             case PageKey.BrowseQuestionsPage:
               dispatch(toggleModal(ModalName.QuestionModal, false, null))
               if (hiddenSearchQuestionsButton) hiddenSearchQuestionsButton.click()

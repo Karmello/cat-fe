@@ -1,9 +1,9 @@
-import { getStore } from 'client/store'
+import { geStore } from 'client/store'
 import { IQuestion, IAnswer } from 'atw-shared/utils'
 
 export default (question: IQuestion): boolean => {
   //
-  const state = getStore().getState()
+  const state = geStore().getState()
   const user = state.remoteData.user
 
   if (!user || !question['answersCollection']) return false

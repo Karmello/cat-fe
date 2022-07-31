@@ -10,7 +10,7 @@ import { SaveUserForm, MySection } from 'client/components'
 import { useStoreData } from 'client/hooks'
 import dict from 'client/dictionary'
 
-import DeactivateAccountForm from './deactivate-account-form'
+import DeactivateAccounForm from './deactivate-account-form'
 import ChangePasswordForm from './change-password-form'
 import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
 
@@ -179,7 +179,7 @@ const SettingsPage = () => {
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={13}>
-                  <DeactivateAccountForm />
+                  <DeactivateAccounForm />
                 </Grid.Column>
               </Grid.Row>
             </Grid>

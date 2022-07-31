@@ -3,7 +3,7 @@ import get from 'lodash/get'
 
 import { AppError } from 'atw-shared/utils'
 import { PageKey, ModalName } from 'client/utils'
-import { getStore } from 'client/store'
+import { geStore } from 'client/store'
 import { getDelayReqPromise, navigateTo } from 'client/helpers'
 
 import {
@@ -16,7 +16,7 @@ import {
 
 export default async (err: AxiosError) => {
   //
-  const { dispatch } = getStore()
+  const { dispatch } = geStore()
 
   await getDelayReqPromise(err.response)
 

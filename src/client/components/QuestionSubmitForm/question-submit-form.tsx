@@ -2,7 +2,7 @@ import React from 'react'
 import { Formik, FormikProps } from 'formik'
 import { Header, Divider, Segment } from 'semantic-ui-react'
 
-import { TQuestionSubmitFormValues } from 'client/utils'
+import { QuestionSubmitFormValues } from 'client/utils'
 import { createAnswerRequest, updateAnswerRequest } from 'client/http'
 import { MyDivider, UserAvatar } from 'client/components'
 import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
@@ -12,7 +12,7 @@ import Answers from './answers'
 import QuestionStats from './QuestionStats/question-stats'
 import initialValues from './initialValues'
 
-const QuestionSubmitForm = () => {
+const QuestionSubmiForm = () => {
   //
   const { isInReanswerMode, setIsInReanswerMode } = useCurrentQuestionContext()
 
@@ -22,7 +22,7 @@ const QuestionSubmitForm = () => {
 
   if (!question) return null
 
-  const onSubmit = (values: TQuestionSubmitFormValues, { resetForm }): Promise<unknown> => {
+  const onSubmit = (values: QuestionSubmitFormValues, { resetForm }): Promise<unknown> => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
     if (isInReanswerMode) {
       updateAnswerRequest(question, values).then(() => {
@@ -38,7 +38,7 @@ const QuestionSubmitForm = () => {
 
   return (
     <Formik initialValues={initialValues} onSubmit={onSubmit}>
-      {(formikProps: FormikProps<TQuestionSubmitFormValues>) => {
+      {(formikProps: FormikProps<QuestionSubmitFormValues>) => {
         return (
           <>
             <Segment basic>
@@ -79,4 +79,4 @@ const QuestionSubmitForm = () => {
   )
 }
 
-export default QuestionSubmitForm
+export default QuestionSubmiForm

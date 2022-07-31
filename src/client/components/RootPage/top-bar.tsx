@@ -11,12 +11,12 @@ import styles from './styles.module.css'
 const TopBar = () => {
   //
   const {
-    app: { currentPageKey, currentAccountStatus, error },
+    app: { currenPageKey, currentAccountStatus, error },
     environment: { DONATION_PAYMENT_LINK },
     remoteData: { user },
   } = useStoreData()
 
-  if (currentPageKey === PageKey.RootPage) return null
+  if (currenPageKey === PageKey.RooPage) return null
 
   const onDonationClick = () => window.open(DONATION_PAYMENT_LINK, '_blank')
 
@@ -26,7 +26,7 @@ const TopBar = () => {
           navigateTo(pageKey, pageKey === PageKey.ProfilePage ? { _id: user._id.toString() } : null)
       : () => handleLogout()
 
-  const disabled = currentPageKey === PageKey.ErrorPage && dict.errorPage.errors[error].reload
+  const disabled = currenPageKey === PageKey.ErrorPage && dict.errorPage.errors[error].reload
 
   return (
     <Menu inverted fixed="top" style={{ paddingLeft: '1em', paddingRight: '1em' }}>
@@ -64,7 +64,7 @@ const TopBar = () => {
                 {dict.app.appBar.menu.items.donation}
               </Dropdown.Item>
             )}
-            <Dropdown.Item onClick={getOnClickHandler(PageKey.AboutPage)}>
+            <Dropdown.Item onClick={getOnClickHandler(PageKey.AbouPage)}>
               {dict.app.appBar.menu.items.about}
             </Dropdown.Item>
             <Dropdown.Divider />

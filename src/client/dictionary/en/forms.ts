@@ -1,5 +1,5 @@
 export default {
-  questionSubmitForm: {
+  questionSubmiForm: {
     maxSelectableInfo: (maxSelectable: number) => `Select up to ${maxSelectable} answers`,
   },
 }

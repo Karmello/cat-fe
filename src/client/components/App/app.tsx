@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux'
 import { AppEnv } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { RootPage } from 'client/components'
+import { RooPage } from 'client/components'
 import { CurrentQuestionProvider } from 'client/hooks'
 
 import Loader from './loader'
@@ -37,7 +37,7 @@ const App = () => {
         <SnackBar />
         <NoAccessModal />
         <QuestionModal />
-        <RootPage />
+        <RooPage />
       </CurrentQuestionProvider>
     </div>
   )

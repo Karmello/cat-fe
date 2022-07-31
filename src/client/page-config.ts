@@ -1,21 +1,21 @@
-import RootPage from 'client/components/RootPage/root-page'
+import RooPage from 'client/components/RootPage/root-page'
 import AuthPage from 'client/components/AuthPage/auth-page'
 import HomePage from 'client/components/HomePage/home-page'
 import ProfilePage from 'client/components/ProfilePage/profile-page'
 import SettingsPage from 'client/components/SettingsPage/settings-page'
-import AboutPage from 'client/components/AboutPage/about-page'
+import AbouPage from 'client/components/AboutPage/about-page'
 import CreateQuestionPage from 'client/components/CreateQuestionPage/create-question-page'
 import BrowseQuestionsPage from 'client/components/BrowseQuestionsPage/browse-questions-page'
 import QuestionPage from 'client/components/QuestionPage/question-page'
 import ErrorPage from 'client/components/ErrorPage/error-page'
 
-import { PageKey, TPageConfig } from 'client/utils'
+import { PageKey, PageConfig } from 'client/utils'
 
 const config = {
-  [PageKey.RootPage]: {
-    key: PageKey.RootPage,
+  [PageKey.RooPage]: {
+    key: PageKey.RooPage,
     path: '/',
-    component: RootPage,
+    component: RooPage,
     disableOnInitEnter: true,
   },
   [PageKey.AuthPage]: {
@@ -40,10 +40,10 @@ const config = {
     component: SettingsPage,
     authRequired: true,
   },
-  [PageKey.AboutPage]: {
-    key: PageKey.AboutPage,
+  [PageKey.AbouPage]: {
+    key: PageKey.AbouPage,
     path: '/about',
-    component: AboutPage,
+    component: AbouPage,
   },
   [PageKey.CreateQuestionPage]: {
     key: PageKey.CreateQuestionPage,
@@ -69,4 +69,4 @@ const config = {
   },
 }
 
-export default config as { [key: string]: TPageConfig }
+export default config as { [key: string]: PageConfig }

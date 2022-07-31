@@ -2,7 +2,7 @@ import { FunctionComponent } from 'react'
 
 import { PageKey } from 'client/utils'
 
-type TPageConfig = {
+type PageConfig = {
   key: PageKey
   path: string
   component: FunctionComponent
@@ -11,4 +11,4 @@ type TPageConfig = {
   disableRedirectToAuth?: boolean
 }
 
-export default TPageConfig
+export default PageConfig

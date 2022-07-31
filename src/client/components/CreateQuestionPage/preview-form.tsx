@@ -2,14 +2,14 @@ import React from 'react'
 import { Divider, Button, Form, Checkbox, Segment, Header } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
-import { TCreateQuestionFormValues, TQuestionSubmitFormValues } from 'client/utils'
+import { CreateQuestionFormValues, QuestionSubmitFormValues } from 'client/utils'
 import { MyDivider } from 'client/components'
 import dict from 'client/dictionary'
 
 import { useContext } from './context'
 
 type Props = {
-  formikProps: FormikProps<TCreateQuestionFormValues>
+  formikProps: FormikProps<CreateQuestionFormValues>
 }
 
 const PreviewForm = ({ formikProps }: Props) => {
@@ -46,7 +46,7 @@ const PreviewForm = ({ formikProps }: Props) => {
         {answers
           .filter(answer => answer.text)
           .map(({ text }, i) => {
-            const _values = values as unknown as TQuestionSubmitFormValues
+            const _values = values as unknown as QuestionSubmitFormValues
             const name = multipleChoice ? `answers[${i}].selected` : 'answer'
             const onAnswerChange = (e, { value }) => {
               if (multipleChoice) {

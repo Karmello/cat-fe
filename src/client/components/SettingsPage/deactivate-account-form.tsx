@@ -9,7 +9,7 @@ import ConfirmModal from './confirm-modal'
 
 let showModal
 
-const DeactivateAccountForm = () => (
+const DeactivateAccounForm = () => (
   <>
     <ConfirmModal
       header={dict.settingsPage.deactivation.confirmModal.header}
@@ -54,4 +54,4 @@ const DeactivateAccountForm = () => (
   </>
 )
 
-export default DeactivateAccountForm
+export default DeactivateAccounForm

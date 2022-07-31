@@ -1,8 +1,8 @@
-import { TAction, ActionName } from 'client/utils'
+import { Action, ActionName } from 'client/utils'
 
 const { StoreAuthToken } = ActionName
 
-export default (state = {}, action: TAction) => {
+export default (state = {}, action: Action) => {
   switch (action.type) {
     //
     case StoreAuthToken:

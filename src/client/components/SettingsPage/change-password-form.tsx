@@ -4,7 +4,7 @@ import { Formik } from 'formik'
 import { Form, Loader, Button, Divider } from 'semantic-ui-react'
 
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
-import { TUpdatePasswordFormValues, AppSnackBarType } from 'client/utils'
+import { UpdatePasswordFormValues, AppSnackBarType } from 'client/utils'
 import { MyDivider } from 'client/components'
 import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from 'client/validation'
 import { handleError, getHandleApiErrorMethod } from 'client/helpers'
@@ -28,7 +28,7 @@ const ChangePasswordForm = () => {
     if (apiErrors) _setErrors(apiErrors)
   }, [apiErrors])
 
-  const onSubmit = (values: TUpdatePasswordFormValues, { resetForm }) =>
+  const onSubmit = (values: UpdatePasswordFormValues, { resetForm }) =>
     updatePasswordRequest(values)
       .then(() => {
         resetForm(initialValues)

@@ -9,8 +9,8 @@ const headerStyle = { marginTop: '10px', marginBottom: '20px' }
 const contentStyle = { marginLeft: '10px', marginRight: '10px' }
 const paragraphStyle = { marginBottom: '10px' }
 
-const AboutPage = () => {
-  return dict.aboutPage.sections.map((section: Section, i: number) => {
+const AbouPage = () => {
+  return dict.abouPage.sections.map((section: Section, i: number) => {
     const icon = section.icon && <Icon name={section.icon} color="brown" />
 
     const header = <Header style={headerStyle} icon={icon} as="h4" content={section.header} />
@@ -34,4 +34,4 @@ const AboutPage = () => {
   })
 }
 
-export default memo(AboutPage)
+export default memo(AbouPage)

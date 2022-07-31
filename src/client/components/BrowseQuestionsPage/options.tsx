@@ -7,7 +7,7 @@ import { Filter, QUESTION_KEYWORDS_MAX_LENGTH, SortBy } from 'atw-shared/utils'
 import {
   BROWSE_QUESTIONS_FORM_CONFIG,
   SORT_OPTIONS,
-  TBrowseQuestionsFormValues,
+  BrowseQuestionsFormValues,
   FormName,
 } from 'client/utils'
 import { MyDivider } from 'client/components'
@@ -27,7 +27,7 @@ import {
 import { useContext } from './context'
 
 type Props = {
-  formikProps: FormikProps<TBrowseQuestionsFormValues>
+  formikProps: FormikProps<BrowseQuestionsFormValues>
 }
 
 const Options = ({ formikProps }: Props) => {

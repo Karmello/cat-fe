@@ -1,4 +1,4 @@
-import { TAction, ActionName } from 'client/utils'
+import { Action, ActionName } from 'client/utils'
 
 const {
   SwitchPage,
@@ -9,7 +9,7 @@ const {
   ToggleMakingRequest,
 } = ActionName
 
-export default (state = {}, action: TAction) => {
+export default (state = {}, action: Action) => {
   //
   const { type, payload } = action
 
@@ -24,7 +24,7 @@ export default (state = {}, action: TAction) => {
     case SwitchPage:
       return {
         ...state,
-        currentPageKey: payload,
+        currenPageKey: payload,
       }
     //
     case ToggleLoading:

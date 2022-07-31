@@ -1,13 +1,13 @@
 import { AxiosRequestConfig } from 'axios'
 
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
-import { getStore } from 'client/store'
+import { geStore } from 'client/store'
 import { httpRequest, toggleMakingRequest } from 'client/store/actions'
 import { getLocalItem } from 'client/helpers'
 
 export default (config: AxiosRequestConfig) => {
   //
-  const { dispatch, getState } = getStore()
+  const { dispatch, getState } = geStore()
   const { environment } = getState()
 
   dispatch(toggleMakingRequest(true))

@@ -12,9 +12,9 @@ const homePage = require(`./${lang}/home-page`).default
 const modals = require(`./${lang}/modals`).default
 const profilePage = require(`./${lang}/profile-page`).default
 const questionPage = require(`./${lang}/question-page`).default
-const rootPage = require(`./${lang}/root-page`).default
+const rooPage = require(`./${lang}/root-page`).default
 const settingsPage = require(`./${lang}/settings-page`).default
-const aboutPage = require(`./${lang}/about-page`).default
+const abouPage = require(`./${lang}/about-page`).default
 const forms = require(`./${lang}/forms`).default
 
 export default {
@@ -28,8 +28,8 @@ export default {
   modals,
   profilePage,
   questionPage,
-  rootPage,
+  rooPage,
   settingsPage,
-  aboutPage,
+  abouPage,
   forms,
 }

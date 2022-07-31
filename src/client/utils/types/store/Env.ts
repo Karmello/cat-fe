@@ -1,4 +1,4 @@
-type TEnv = {
+type Env = {
   NODE_ENV: string
   APP_ENV: string
   APP_LANG: string
@@ -13,4 +13,4 @@ type TEnv = {
   DONATION_PAYMENT_LINK: string
 }
 
-export default TEnv
+export default Env

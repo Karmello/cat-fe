@@ -1,7 +1,7 @@
 import { X_AUTH_TOKEN, AccountStatus } from 'atw-shared/utils'
 import { PageKey, FormName } from 'client/utils'
 import { removeLocalItem, navigateTo } from 'client/helpers'
-import { getStore } from 'client/store'
+import { geStore } from 'client/store'
 
 import {
   storeUser,
@@ -14,7 +14,7 @@ import {
 
 export default () => {
   //
-  const { dispatch } = getStore()
+  const { dispatch } = geStore()
 
   removeLocalItem(X_AUTH_TOKEN)
   dispatch(storeUser(null))

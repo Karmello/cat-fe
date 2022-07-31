@@ -57,7 +57,7 @@ const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
                 paddingRight: '15px',
               }}
             >
-              {dict.rootPage.activationBox.description}
+              {dict.rooPage.activationBox.description}
             </div>
             <div>
               <Button
@@ -65,8 +65,8 @@ const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
                 icon={done ? <Icon name="check circle outline" /> : undefined}
                 content={
                   !done
-                    ? dict.rootPage.activationBox.buttons.send
-                    : dict.rootPage.activationBox.buttons.sent
+                    ? dict.rooPage.activationBox.buttons.send
+                    : dict.rooPage.activationBox.buttons.sent
                 }
                 onClick={onClick}
                 disabled={isLoading || done}

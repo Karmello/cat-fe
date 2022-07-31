@@ -2,12 +2,12 @@ import React from 'react'
 import { VictoryChart, VictoryBar, VictoryLabel, VictoryTheme } from 'victory'
 import { alpha } from '@material-ui/core/styles'
 
-import { BLACK, DARK_BROWN, TQuestionStatsData } from 'client/utils'
+import { BLACK, DARK_BROWN, QuestionStatsData } from 'client/utils'
 
 import { getColumnsLabels } from './helpers'
 
 type Props = {
-  data: TQuestionStatsData
+  data: QuestionStatsData
   totalVotes: number
   setHighlightedRowNo: (rowNo: number) => void
 }

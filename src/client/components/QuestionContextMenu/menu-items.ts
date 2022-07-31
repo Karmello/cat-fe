@@ -5,7 +5,7 @@ import dict from 'client/dictionary'
 const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
   //
   const {
-    currentPageKey,
+    currenPageKey,
     question,
     isInReanswerMode,
     isDeletable,
@@ -61,7 +61,7 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
     },
   ]
 
-  if (currentPageKey !== PageKey.QuestionPage) {
+  if (currenPageKey !== PageKey.QuestionPage) {
     menuItems.push({
       label: dict.modals.question.header.dropdown.items.close,
       icon: APP_ICONS.close,

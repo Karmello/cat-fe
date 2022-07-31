@@ -1,11 +1,11 @@
 import { AppError, AccountStatus } from 'atw-shared/utils'
 import { AppSnackBarType, PageKey } from 'client/utils'
 
-type TApp = {
+type App = {
   isLoading: boolean
   isMakingRequest: boolean
   currentAccountStatus: AccountStatus
-  currentPageKey: PageKey
+  currenPageKey: PageKey
   snackBar: {
     type?: AppSnackBarType
     msg?: string
@@ -17,4 +17,4 @@ type TApp = {
   error: AppError
 }
 
-export default TApp
+export default App

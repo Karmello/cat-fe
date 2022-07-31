@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import { Button, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
-import { BROWSE_QUESTIONS_FORM_CONFIG, TBrowseQuestionsFormValues } from 'client/utils'
+import { BROWSE_QUESTIONS_FORM_CONFIG, BrowseQuestionsFormValues } from 'client/utils'
 import { resetQuestionsData } from 'client/store/actions'
 
 import { onFilterChangeHandler } from './handlers'
@@ -11,7 +11,7 @@ import { useContext } from './context'
 import styles from 'client/styles.module.css'
 
 type Props = {
-  formikProps: FormikProps<TBrowseQuestionsFormValues>
+  formikProps: FormikProps<BrowseQuestionsFormValues>
 }
 
 const Menu = ({ formikProps }: Props) => {

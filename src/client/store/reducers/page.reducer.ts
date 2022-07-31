@@ -1,8 +1,8 @@
-import { TAction, ActionName, PageKey } from 'client/utils'
+import { Action, ActionName, PageKey } from 'client/utils'
 
 const { SwitchSettingsPageTab } = ActionName
 
-export default (state = {}, action: TAction) => {
+export default (state = {}, action: Action) => {
   //
   const { type, payload } = action
 

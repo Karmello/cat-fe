@@ -1,8 +1,8 @@
-import { getStore } from 'client/store'
+import { geStore } from 'client/store'
 
 export default (userId: string) => {
   //
-  const store = getStore()
+  const store = geStore()
 
   if (userId && store) {
     const state = store.getState()

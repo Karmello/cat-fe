@@ -1,5 +1,5 @@
 import { Filter, AccountStatus } from 'atw-shared/utils'
-import { TStore, PageKey, FormName, ModalName } from 'client/utils'
+import { Store, PageKey, FormName, ModalName } from 'client/utils'
 import { getEnv } from 'client/helpers'
 
 export const formDefaultState = {
@@ -12,7 +12,7 @@ export const formDefaultState = {
   },
 }
 
-export default (state: TStore) => {
+export default (state: Store) => {
   //
   const { configuration } = state
   let environment
@@ -32,7 +32,7 @@ export default (state: TStore) => {
       isLoading: false,
       isMakingRequest: false,
       currentAccountStatus: AccountStatus.UNKNOWN,
-      currentPageKey: PageKey.RootPage,
+      currenPageKey: PageKey.RooPage,
       snackBar: {
         type: null,
         msg: '',

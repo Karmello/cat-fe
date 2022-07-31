@@ -1,8 +1,8 @@
 import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath, X_AUTH_TOKEN, Filter } from 'atw-shared/utils'
-import { TAuthenticationFormValues, FormName } from 'client/utils'
-import { getStore } from 'client/store'
+import { AuthenticationFormValues, FormName } from 'client/utils'
+import { geStore } from 'client/store'
 import { getAccountStatus } from 'client/helpers'
 import { api } from 'client/http'
 
@@ -13,9 +13,9 @@ import {
   storeFormState,
 } from 'client/store/actions'
 
-export default async (formValues?: TAuthenticationFormValues): Promise<unknown> => {
+export default async (formValues?: AuthenticationFormValues): Promise<unknown> => {
   //
-  const { dispatch, getState } = getStore()
+  const { dispatch, getState } = geStore()
   const { environment } = getState()
 
   const res = await api.post(environment.API_PATH + ApiUrlPath.UserAuthenticate, formValues)

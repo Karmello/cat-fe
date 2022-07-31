@@ -16,7 +16,7 @@ import {
 } from 'atw-shared/utils'
 
 import { Sex } from 'atw-shared/utils'
-import { TSaveUserFormValues, AppSnackBarType } from 'client/utils'
+import { SaveUserFormValues, AppSnackBarType } from 'client/utils'
 import { saveUserRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'
 import { getHandleApiErrorMethod, handleError } from 'client/helpers'
@@ -31,7 +31,7 @@ import {
 import dict from 'client/dictionary'
 
 type Props = {
-  initialValues?: TSaveUserFormValues
+  initialValues?: SaveUserFormValues
   isNew?: boolean
   isMakingRequest?: boolean
   onAuthSuccess?: () => void
@@ -72,7 +72,7 @@ const SaveUserForm = (props: Props) => {
     if (apiErrors) _setErrors(apiErrors)
   }, [apiErrors])
 
-  const onSubmit = (values: TSaveUserFormValues) => {
+  const onSubmit = (values: SaveUserFormValues) => {
     if (isNew) {
       return saveUserRequest(values, true)
         .then(() => onAuthSuccess())

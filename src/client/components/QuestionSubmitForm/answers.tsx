@@ -2,13 +2,13 @@ import React from 'react'
 import { FormikProps } from 'formik'
 import { Form, Checkbox, Segment, Button, Divider, Header, ButtonGroup } from 'semantic-ui-react'
 
-import { TQuestionSubmitFormValues } from 'client/utils'
+import { QuestionSubmitFormValues } from 'client/utils'
 import { MyDivider } from 'client/components'
 import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
 import dict from 'client/dictionary'
 
 type Props = {
-  formikProps: FormikProps<TQuestionSubmitFormValues>
+  formikProps: FormikProps<QuestionSubmitFormValues>
 }
 
 const Answers = ({ formikProps }: Props) => {
@@ -35,7 +35,7 @@ const Answers = ({ formikProps }: Props) => {
             <Header
               as="h5"
               color="blue"
-              content={dict.forms.questionSubmitForm.maxSelectableInfo(maxSelectable)}
+              content={dict.forms.questionSubmiForm.maxSelectableInfo(maxSelectable)}
             />
             <MyDivider height="5px" />
           </>

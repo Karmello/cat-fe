@@ -1,9 +1,9 @@
-import { TAction, ActionName, TForm } from 'client/utils'
+import { Action, ActionName, Form } from 'client/utils'
 import { formDefaultState } from 'client/helpers/store/getInitialState'
 
 const { StoreFormState, ResetFormState } = ActionName
 
-export default (state: TForm = {}, action: TAction) => {
+export default (state: Form = {}, action: Action) => {
   //
   const { type, payload } = action
 

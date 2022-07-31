@@ -1,4 +1,4 @@
-type TCreateQuestionFormValues = {
+type CreateQuestionFormValues = {
   text: string
   answers: { text: string }[]
   options: {
@@ -7,4 +7,4 @@ type TCreateQuestionFormValues = {
   }
 }
 
-export default TCreateQuestionFormValues
+export default CreateQuestionFormValues

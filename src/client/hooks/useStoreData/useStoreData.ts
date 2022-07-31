@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux'
 
-import { TStore } from 'client/utils'
+import { Store } from 'client/utils'
 
-const useStoreData = () => useSelector((state: TStore) => state)
+const useStoreData = () => useSelector((state: Store) => state)
 
 export default useStoreData

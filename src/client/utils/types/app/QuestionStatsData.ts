@@ -1,4 +1,4 @@
-type TQuestionStatsData = {
+type QuestionStatsData = {
   no: number
   votes: number
   percentage: number
@@ -9,4 +9,4 @@ type TQuestionStatsData = {
   }
 }[]
 
-export default TQuestionStatsData
+export default QuestionStatsData

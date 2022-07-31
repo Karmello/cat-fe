@@ -1,11 +1,11 @@
 import aws4 from 'aws4'
 
 import instance from 'client/http/aws'
-import { getStore } from 'client/store'
+import { geStore } from 'client/store'
 
 export default (url: string): Promise<{ data: string }> => {
   //
-  const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = getStore().getState().environment
+  const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = geStore().getState().environment
   const { hostname, pathname } = new URL(url)
 
   const signedRequest = aws4.sign(

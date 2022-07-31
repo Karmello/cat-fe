@@ -1,4 +1,4 @@
-type TSaveUserFormValues = {
+type SaveUserFormValues = {
   email: string
   username: string
   password?: string
@@ -7,4 +7,4 @@ type TSaveUserFormValues = {
   sex: string
 }
 
-export default TSaveUserFormValues
+export default SaveUserFormValues

@@ -6,7 +6,7 @@ import { Formik, FormikProps } from 'formik'
 import { AccountStatus } from 'atw-shared/utils'
 import {
   PageKey,
-  TBrowseQuestionsFormValues,
+  BrowseQuestionsFormValues,
   FormName,
   BROWSE_QUESTIONS_FORM_CONFIG,
   SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
@@ -44,7 +44,7 @@ const BrowseQuestionsPage = () => {
   const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
   const showMenu = currentAccountStatus === AccountStatus.PAID && !filterByOtherUser
 
-  const onSubmit = (values: TBrowseQuestionsFormValues) => {
+  const onSubmit = (values: BrowseQuestionsFormValues) => {
     if (isLoading) return
     dispatch(
       storeFormState(FormName.BrowseQuestionsForm, {
@@ -85,7 +85,7 @@ const BrowseQuestionsPage = () => {
           validateOnChange={false}
           validateOnBlur={false}
         >
-          {(formikProps: FormikProps<TBrowseQuestionsFormValues>) => {
+          {(formikProps: FormikProps<BrowseQuestionsFormValues>) => {
             //
             const { handleSubmit } = formikProps
 

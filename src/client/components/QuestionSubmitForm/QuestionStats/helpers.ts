@@ -1,9 +1,9 @@
-import { TQuestionStatsData } from 'client/utils'
+import { QuestionStatsData } from 'client/utils'
 
 export const getStatsData = (
   votesData: { numOfVotes: number; didAuthUserVote: boolean }[],
   totalVotesNum: number
-): TQuestionStatsData =>
+): QuestionStatsData =>
   votesData.map((item, i) => {
     const percentage = Number(((item.numOfVotes / totalVotesNum) * 100).toFixed(1))
     return {

@@ -2,12 +2,12 @@ import { AxiosResponse } from 'axios'
 
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
 import { setLocalItem, getDelayReqPromise } from 'client/helpers'
-import { getStore } from 'client/store'
+import { geStore } from 'client/store'
 import { httpResponse, toggleMakingRequest } from 'client/store/actions'
 
 export default async (res: AxiosResponse) => {
   //
-  const { dispatch } = getStore()
+  const { dispatch } = geStore()
 
   await getDelayReqPromise(res)
 

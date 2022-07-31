@@ -1,7 +1,7 @@
-type TModal = {
+type Modal = {
   open: boolean
   questionId?: string
   questionNo?: number
 }
 
-export default TModal
+export default Modal
