@@ -1,4 +1,5 @@
-import { FormName } from 'utils/index'
+import { FormName } from 'utils'
+
 import type TBrowseQuestionsFormValues from '../form/TBrowseQuestionsFormValues'
 
 type TForm = {

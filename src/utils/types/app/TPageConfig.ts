@@ -1,6 +1,6 @@
 import { FunctionComponent } from 'react'
 
-import { PageKey } from 'utils/index'
+import { PageKey } from 'utils'
 
 type TPageConfig = {
   key: PageKey

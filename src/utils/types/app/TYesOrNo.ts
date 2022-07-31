@@ -1,4 +1,4 @@
-import { YES, NO } from 'utils/index'
+import { YES, NO } from 'utils'
 
 type TYesOrNo = typeof YES | typeof NO
 

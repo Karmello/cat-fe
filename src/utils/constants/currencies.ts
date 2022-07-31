@@ -1,5 +1,5 @@
 import { Lang } from 'atw-shared/utils'
-import { Currency } from 'utils/index'
+import { Currency } from 'utils'
 
 export const CURRENCIES = {
   [Lang.PL]: Currency.PLN,

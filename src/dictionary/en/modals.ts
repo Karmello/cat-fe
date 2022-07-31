@@ -1,4 +1,4 @@
-import { passedSince } from 'client/helpers/index'
+import { passedSince } from 'client/helpers'
 
 export default {
   question: {

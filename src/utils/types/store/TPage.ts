@@ -1,4 +1,4 @@
-import { PageKey } from 'utils/index'
+import { PageKey } from 'utils'
 
 type TPage = {
   [PageKey.SettingsPage]: {
