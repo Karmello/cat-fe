@@ -13,7 +13,7 @@ type Props = {
 }
 
 const style = {
-  fontFamily: "Lato,'Helvetica Neue',Arial,Helvetica,sans-serif;",
+  fontFamily: "Lato,'Helvetica Neue',Arial,Helvetica,sans-serif",
   fontSize: '11px',
   fontWeight: 'bold',
 }
