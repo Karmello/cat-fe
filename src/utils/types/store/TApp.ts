@@ -1,4 +1,4 @@
-import { AppError, AccountStatus } from 'shared/utils/index'
+import { AppError, AccountStatus } from 'atw-shared'
 import { AppSnackBarType, PageKey } from 'utils/index'
 
 type TApp = {

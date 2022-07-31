@@ -1,4 +1,4 @@
-import { IQuestion, IUser, IStats } from 'shared/utils/index'
+import { IQuestion, IUser, IStats } from 'atw-shared'
 
 import type TProfileData from './TProfileData'
 

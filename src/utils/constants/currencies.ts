@@ -1,4 +1,4 @@
-import { Lang } from 'shared/utils/index'
+import { Lang } from 'atw-shared'
 import { Currency } from 'utils/index'
 
 export const CURRENCIES = {

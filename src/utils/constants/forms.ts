@@ -1,4 +1,4 @@
-import { Filter, SortBy } from 'shared/utils/index'
+import { Filter, SortBy } from 'atw-shared'
 import { APP_ICONS } from 'utils/index'
 import dict from 'dictionary/index'
 
