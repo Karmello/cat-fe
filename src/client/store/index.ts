@@ -5,11 +5,11 @@ import { createLogger } from 'redux-logger'
 import { AppEnv } from 'atw-shared/utils'
 import reducer from 'client/store/reducers'
 import { getInitialState } from 'client/helpers'
-import { APP_NAME, Store } from 'client/utils'
+import { APP_NAME, State } from 'client/utils'
 
 let store
 
-export default (state: Store) => {
+export default (state: State) => {
   const preloadedState = getInitialState(state)
   const { NODE_ENV, APP_ENV } = preloadedState.environment
 

@@ -26,7 +26,7 @@ export { default as Modal } from './types/store/Modal'
 export { default as Page } from './types/store/Page'
 export { default as ProfileData } from './types/store/ProfileData'
 export { default as ApiData } from './types/store/ApiData'
-export { default as Store } from './types/store/Store'
+export { default as State } from './types/store/State'
 
 export * from './constants/app'
 export * from './constants/colors'

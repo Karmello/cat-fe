@@ -5,19 +5,19 @@ import type Form from './Form'
 import type Page from './Page'
 import type ApiData from './ApiData'
 
-type Store = {
+type State = {
   environment?: Env
   configuration?: {
     serverSideRendered: boolean
     authToken?: string
   }
+  api?: ApiData
   app?: App
   modal?: {
     [key: string]: Modal
   }
   form?: Form
   page?: Page
-  api?: ApiData
 }
 
-export default Store
+export default State

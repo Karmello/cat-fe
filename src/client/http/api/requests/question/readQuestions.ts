@@ -1,7 +1,7 @@
 import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath, Filter, SortBy } from 'atw-shared/utils'
-import { Store, FormName, PageKey } from 'client/utils'
+import { State, FormName, PageKey } from 'client/utils'
 import { geStore } from 'client/store'
 import { api } from 'client/http'
 import { storeQuestionsData, resetQuestionsData } from 'client/store/actions'
@@ -9,7 +9,7 @@ import { storeQuestionsData, resetQuestionsData } from 'client/store/actions'
 export default (pageNo = 1): Promise<unknown> => {
   //
   const { dispatch, getState } = geStore()
-  const { environment, app, form, api: apiData } = getState() as Store
+  const { environment, app, form, api: apiData } = getState() as State
 
   const { userFilter, filter, sortBy, keywords, keywordsMode } = form[FormName.BrowseQuestionsForm]
 
