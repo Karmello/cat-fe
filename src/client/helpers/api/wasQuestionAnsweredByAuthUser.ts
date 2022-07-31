@@ -7,5 +7,7 @@ export default (question: IQuestion): boolean => {
   const user = state.api.user
 
   if (!user || !question['answersCollection']) return false
-  return question['answersCollection'].some((answer: IAnswer) => answer.answererId === user._id)
+  return question['answersCollection'].some(
+    (answer: IAnswer) => answer.answererId === user._id
+  )
 }

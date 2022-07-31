@@ -41,11 +41,19 @@ const ListItem = (props: Props) => {
             <UserAvatar
               customUserId={item.creatorId.toString()}
               size="S"
-              onClick={currentAccountStatus !== AccountStatus.UNKNOWN ? onAvatarClick : onItemClick}
+              onClick={
+                currentAccountStatus !== AccountStatus.UNKNOWN
+                  ? onAvatarClick
+                  : onItemClick
+              }
             />
           </div>
           <div style={{ flex: 1 }}>
-            <Header as="h4" style={{ margin: 0, fontStyle: 'italic' }} content={item.text} />
+            <Header
+              as="h4"
+              style={{ margin: 0, fontStyle: 'italic' }}
+              content={item.text}
+            />
           </div>
         </div>
       </Segment>

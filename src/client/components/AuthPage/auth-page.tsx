@@ -23,7 +23,10 @@ const AuthPage = () => {
           <Grid.Column width={14}>
             <MySection name={FormName.AuthenticationForm} noTopSpacing>
               <Segment basic>
-                <LoginForm onAuthSuccess={onAuthSuccess} isMakingRequest={isMakingRequest} />
+                <LoginForm
+                  onAuthSuccess={onAuthSuccess}
+                  isMakingRequest={isMakingRequest}
+                />
               </Segment>
             </MySection>
           </Grid.Column>

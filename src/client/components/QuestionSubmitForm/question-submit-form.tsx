@@ -22,7 +22,10 @@ const QuestionSubmiForm = () => {
 
   if (!question) return null
 
-  const onSubmit = (values: QuestionSubmitFormValues, { resetForm }): Promise<unknown> => {
+  const onSubmit = (
+    values: QuestionSubmitFormValues,
+    { resetForm }
+  ): Promise<unknown> => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
     if (isInReanswerMode) {
       updateAnswerRequest(question, values).then(() => {

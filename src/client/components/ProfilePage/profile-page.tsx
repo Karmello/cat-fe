@@ -95,7 +95,13 @@ const ProfilePage = () => {
                           {profileData.user.username}
                         </span>
                         {user._id === profileData.user._id && user.config.payment && (
-                          <span style={{ marginLeft: '7px', position: 'relative', bottom: '1px' }}>
+                          <span
+                            style={{
+                              marginLeft: '7px',
+                              position: 'relative',
+                              bottom: '1px',
+                            }}
+                          >
                             <Icon
                               title={dict.profilePage.badge.fullAccount}
                               name="star"
@@ -115,7 +121,11 @@ const ProfilePage = () => {
                           <div>
                             {user._id === profileData.user._id && (
                               <span
-                                style={{ marginLeft: '7px', position: 'relative', top: '-2px' }}
+                                style={{
+                                  marginLeft: '7px',
+                                  position: 'relative',
+                                  top: '-2px',
+                                }}
                               >
                                 {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
                                   currentAccountStatus
@@ -134,7 +144,9 @@ const ProfilePage = () => {
                       </Header.Subheader>
                       <MyDivider />
                       <Header.Subheader>
-                        {dict.profilePage.badge.userSinceInfo(profileData.user.config.registeredAt)}
+                        {dict.profilePage.badge.userSinceInfo(
+                          profileData.user.config.registeredAt
+                        )}
                       </Header.Subheader>
                     </div>
                     <div>
@@ -144,7 +156,11 @@ const ProfilePage = () => {
                         alt={countryLabel}
                         width={COUNTRY_FLAG_SIZE}
                         height={COUNTRY_FLAG_SIZE / 1.5}
-                        style={{ position: 'relative', top: '-8px', border: '1px dotted' }}
+                        style={{
+                          position: 'relative',
+                          top: '-8px',
+                          border: '1px dotted',
+                        }}
                       />
                     </div>
                   </div>
@@ -152,7 +168,9 @@ const ProfilePage = () => {
                 <Divider hidden section />
                 <Statistic.Group size="tiny" widths="2" color="yellow">
                   <Statistic>
-                    <Statistic.Value>{formatNumber(profileData.count.questions)}</Statistic.Value>
+                    <Statistic.Value>
+                      {formatNumber(profileData.count.questions)}
+                    </Statistic.Value>
                     <Statistic.Label>
                       <div style={{ marginTop: '10px' }}>
                         {
@@ -164,7 +182,9 @@ const ProfilePage = () => {
                     </Statistic.Label>
                   </Statistic>
                   <Statistic>
-                    <Statistic.Value>{formatNumber(profileData.count.answers)}</Statistic.Value>
+                    <Statistic.Value>
+                      {formatNumber(profileData.count.answers)}
+                    </Statistic.Value>
                     <Statistic.Label>
                       <div style={{ marginTop: '10px' }}>
                         {
@@ -198,7 +218,10 @@ const ProfilePage = () => {
           </div>
         </Grid.Column>
         <Grid.Column width={6}>
-          <UserAvatar customUserId={profileData && profileData.user._id.toString()} size="L" />
+          <UserAvatar
+            customUserId={profileData && profileData.user._id.toString()}
+            size="L"
+          />
         </Grid.Column>
       </Grid>
     </MySection>

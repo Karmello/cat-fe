@@ -11,7 +11,8 @@ type Props = {
 export const Provider = ({ children }: Props) => {
   //
   const [currentViewNum, setCurrentViewNum] = React.useState<number>(1)
-  const [currentNumOfAnswers, setCurrentNumOfAnswers] = React.useState<number>(MIN_NUM_OF_ANSWERS)
+  const [currentNumOfAnswers, setCurrentNumOfAnswers] =
+    React.useState<number>(MIN_NUM_OF_ANSWERS)
 
   return (
     <Context.Provider

@@ -36,7 +36,9 @@ const QuestionsList = ({ activePage = 1, isLoading = false }: Props) => {
         )}
       </div>
       <Divider hidden />
-      <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}>
+      <div
+        style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}
+      >
         {questions.data.map((item: IQuestion, i) => {
           //
           const onItemClick = () =>
@@ -51,10 +53,12 @@ const QuestionsList = ({ activePage = 1, isLoading = false }: Props) => {
             )
 
           const onAvatarClick = () =>
-            !isLoading && navigateTo(PageKey.ProfilePage, { _id: item.creatorId.toString() })
+            !isLoading &&
+            navigateTo(PageKey.ProfilePage, { _id: item.creatorId.toString() })
 
           let key = `${browseQuestionsForm.filter}_${item._id}`
-          if (browseQuestionsForm.userFilter) key += `_${browseQuestionsForm.userFilter._id}`
+          if (browseQuestionsForm.userFilter)
+            key += `_${browseQuestionsForm.userFilter._id}`
 
           return (
             <div

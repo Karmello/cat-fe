@@ -127,7 +127,10 @@ const RooPage = () => {
       <Container fluid>
         <PageContainer>
           {currenPageKey !== PageKey.ErrorPage && (
-            <AccountActivationMsg user={user} currentAccountStatus={currentAccountStatus} />
+            <AccountActivationMsg
+              user={user}
+              currentAccountStatus={currentAccountStatus}
+            />
           )}
           <currenPage.component />
         </PageContainer>

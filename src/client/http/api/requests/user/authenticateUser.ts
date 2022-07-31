@@ -18,7 +18,10 @@ export default async (formValues?: AuthenticationFormValues): Promise<unknown> =
   const { dispatch, getState } = geStore()
   const { environment } = getState()
 
-  const res = await api.post(environment.API_PATH + ApiUrlPath.UserAuthenticate, formValues)
+  const res = await api.post(
+    environment.API_PATH + ApiUrlPath.UserAuthenticate,
+    formValues
+  )
 
   dispatch(storeUser((res as AxiosResponse).data))
   dispatch(storeAuthToken((res as AxiosResponse).headers[X_AUTH_TOKEN]))

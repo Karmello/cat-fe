@@ -48,7 +48,8 @@ countries.unshift({ key: '', value: '', flag: '', text: '' })
 
 let maxDateOfBirth = new Date()
 
-if (process.env.NODE_ENV === AppEnv.Test) maxDateOfBirth = new Date('2007-08-22T16:58:45.343Z')
+if (process.env.NODE_ENV === AppEnv.Test)
+  maxDateOfBirth = new Date('2007-08-22T16:58:45.343Z')
 maxDateOfBirth.setFullYear(maxDateOfBirth.getFullYear() - USER_MIN_AGE)
 
 const initialValues = {
@@ -81,7 +82,10 @@ const SaveUserForm = (props: Props) => {
       return saveUserRequest(values, false)
         .then(() =>
           dispatch(
-            toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.userDetails.messages.saved)
+            toggleSnackBar(
+              AppSnackBarType.Success,
+              dict.settingsPage.userDetails.messages.saved
+            )
           )
         )
         .catch(getHandleApiErrorMethod(setApiErrors))
@@ -307,7 +311,9 @@ const SaveUserForm = (props: Props) => {
                 <Button
                   basic
                   color="blue"
-                  content={isNew ? dict.authPage.register.clear : dict.settingsPage.buttons.reset}
+                  content={
+                    isNew ? dict.authPage.register.clear : dict.settingsPage.buttons.reset
+                  }
                   onClick={e => {
                     e.preventDefault()
                     onClearBtnClick()

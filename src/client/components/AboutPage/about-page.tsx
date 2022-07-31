@@ -13,7 +13,9 @@ const AbouPage = () => {
   return dict.abouPage.sections.map((section: Section, i: number) => {
     const icon = section.icon && <Icon name={section.icon} color="brown" />
 
-    const header = <Header style={headerStyle} icon={icon} as="h4" content={section.header} />
+    const header = (
+      <Header style={headerStyle} icon={icon} as="h4" content={section.header} />
+    )
 
     const content = section.content ? (
       <div style={contentStyle}>

@@ -1,6 +1,14 @@
 import React from 'react'
 import { FormikProps } from 'formik'
-import { Form, Checkbox, Segment, Button, Divider, Header, ButtonGroup } from 'semantic-ui-react'
+import {
+  Form,
+  Checkbox,
+  Segment,
+  Button,
+  Divider,
+  Header,
+  ButtonGroup,
+} from 'semantic-ui-react'
 
 import { QuestionSubmitFormValues } from 'client/utils'
 import { MyDivider } from 'client/components'
@@ -60,7 +68,11 @@ const Answers = ({ formikProps }: Props) => {
                 name={name}
                 label={answer}
                 value={String(i)}
-                checked={multipleChoice ? values.answers[i].selected : values.answer === String(i)}
+                checked={
+                  multipleChoice
+                    ? values.answers[i].selected
+                    : values.answer === String(i)
+                }
                 onChange={onAnswerChange}
                 radio={!multipleChoice}
                 disabled={isSubmitting}

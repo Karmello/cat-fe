@@ -6,7 +6,11 @@ import { PageKey, AppSnackBarType, ModalName } from 'client/utils'
 import { useStoreData, CurrentQuestionContext } from 'client/hooks'
 import { copyToClipboard, getPageByKey } from 'client/helpers'
 import { toggleSnackBar, toggleModal } from 'client/store/actions'
-import { createFollowRequest, deleteFollowRequest, readQuestionRequest } from 'client/http'
+import {
+  createFollowRequest,
+  deleteFollowRequest,
+  readQuestionRequest,
+} from 'client/http'
 import getMenuItems from 'client/components/QuestionContextMenu/menu-items'
 import dict from 'client/dictionary'
 
@@ -55,13 +59,18 @@ export const Provider = ({ children }: Props) => {
   }
 
   const onShareClick = (id: string) => {
-    const href = window.location.origin + getPageByKey(PageKey.QuestionPage).path + '?_id=' + id
+    const href =
+      window.location.origin + getPageByKey(PageKey.QuestionPage).path + '?_id=' + id
     copyToClipboard(href)
     dispatch(
-      toggleSnackBar(AppSnackBarType.Success, dict.questionPage.header.dropdown.linkCopiedMsg, {
-        text: dict.questionPage.header.dropdown.open,
-        href,
-      })
+      toggleSnackBar(
+        AppSnackBarType.Success,
+        dict.questionPage.header.dropdown.linkCopiedMsg,
+        {
+          text: dict.questionPage.header.dropdown.open,
+          href,
+        }
+      )
     )
   }
 

@@ -39,7 +39,9 @@ const Options = ({ formikProps }: Props) => {
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
   const { values, setFieldValue, setFieldError, setValues } = formikProps
-  const { sortOptions } = BROWSE_QUESTIONS_FORM_CONFIG.find(c => c.filter === values.filter)
+  const { sortOptions } = BROWSE_QUESTIONS_FORM_CONFIG.find(
+    c => c.filter === values.filter
+  )
   const disabled = sortOptions.length === 1 || isLoading
 
   const onUserFilterClear = () => {
@@ -81,7 +83,11 @@ const Options = ({ formikProps }: Props) => {
                 label={SORT_OPTIONS[value].label}
                 value={SORT_OPTIONS[value].value}
                 checked={values.sortBy === SORT_OPTIONS[value].value}
-                onChange={getOnSortByChangeHandler(disabled, setFieldValue, setActivePage)}
+                onChange={getOnSortByChangeHandler(
+                  disabled,
+                  setFieldValue,
+                  setActivePage
+                )}
               />
             ))}
           </Form.Group>
@@ -146,7 +152,11 @@ const Options = ({ formikProps }: Props) => {
         })}
       </Form.Group>
       <Divider section />
-      <Button id="hiddenSearchQuestionsButton" type="submit" style={{ display: 'none' }} />
+      <Button
+        id="hiddenSearchQuestionsButton"
+        type="submit"
+        style={{ display: 'none' }}
+      />
       <Button
         type="submit"
         floated="right"

@@ -26,12 +26,13 @@ const QuestionStats = ({ inputData }: Props) => {
       <Segment basic>
         {[...inputData.answers, dict.modals.question.content.together].map((text, i) => {
           //
-          const color =
-            i + 1 === highlightedRowNo
-              ? 'yellow'
-              : i < inputData.answers.length
-              ? undefined
-              : 'blue'
+          let color
+
+          if (i + 1 === highlightedRowNo) {
+            color = 'yellow'
+          } else {
+            color = i < inputData.answers.length ? undefined : 'blue'
+          }
 
           return (
             <div key={i}>
@@ -54,7 +55,9 @@ const QuestionStats = ({ inputData }: Props) => {
                   <Header
                     size="small"
                     color={color}
-                    style={{ fontStyle: i < inputData.answers.length ? 'italic' : 'normal' }}
+                    style={{
+                      fontStyle: i < inputData.answers.length ? 'italic' : 'normal',
+                    }}
                   >
                     {text}
                   </Header>
@@ -88,10 +91,14 @@ const QuestionStats = ({ inputData }: Props) => {
                   </Header>
                 </div>
                 <div style={{ width: '18px' }}>
-                  {votesData[i] && votesData[i].didAuthUserVote && <Icon {...APP_ICONS.answered} />}
+                  {votesData[i] && votesData[i].didAuthUserVote && (
+                    <Icon {...APP_ICONS.answered} />
+                  )}
                 </div>
               </div>
-              {i < inputData.answers.length && <Divider style={{ margin: '7px 0 8px 0' }} />}
+              {i < inputData.answers.length && (
+                <Divider style={{ margin: '7px 0 8px 0' }} />
+              )}
             </div>
           )
         })}

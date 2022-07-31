@@ -11,7 +11,9 @@ const Loader = () => {
 
   return useMemo(() => {
     if (!isLoading) return null
-    return <SemanticLoader indeterminate active={true} content={dict.app.appLoader.content} />
+    return (
+      <SemanticLoader indeterminate active={true} content={dict.app.appLoader.content} />
+    )
   }, [isLoading])
 }
 

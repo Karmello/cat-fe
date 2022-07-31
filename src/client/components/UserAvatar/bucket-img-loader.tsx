@@ -38,7 +38,9 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
         setBlobUrl(null)
         readFromBucket(src).then(
           res => {
-            const blob = new Blob([Buffer.from(res.data, 'binary')], { type: 'image/png' })
+            const blob = new Blob([Buffer.from(res.data, 'binary')], {
+              type: 'image/png',
+            })
             const url = URL.createObjectURL(blob)
             Imgs.set(src, url)
             loadImg(url)

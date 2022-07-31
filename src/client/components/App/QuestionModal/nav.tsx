@@ -44,7 +44,12 @@ const Nav = () => {
     }
 
     dispatch(
-      toggleModal(ModalName.QuestionModal, true, questions.data[newIndex]._id.toString(), newNo)
+      toggleModal(
+        ModalName.QuestionModal,
+        true,
+        questions.data[newIndex]._id.toString(),
+        newNo
+      )
     )
   }
 

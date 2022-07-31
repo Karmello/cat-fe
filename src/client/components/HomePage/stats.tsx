@@ -28,7 +28,11 @@ const HomePageStats = ({ stats }: Props) => (
       <Statistic.Value>{formatNumber(stats.count.questions)}</Statistic.Value>
       <Statistic.Label>
         <div style={{ marginTop: '10px' }}>
-          {dict.homePage.stats.question[stats.count.questions === 1 ? 'singular' : 'plural']}
+          {
+            dict.homePage.stats.question[
+              stats.count.questions === 1 ? 'singular' : 'plural'
+            ]
+          }
         </div>
       </Statistic.Label>
     </Statistic>

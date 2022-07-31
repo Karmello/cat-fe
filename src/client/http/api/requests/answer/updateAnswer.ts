@@ -4,7 +4,10 @@ import { geStore } from 'client/store'
 import { storeQuestionData } from 'client/store/actions'
 import { api } from 'client/http'
 
-export default (inputData: IQuestion, formValues: QuestionSubmitFormValues): Promise<unknown> =>
+export default (
+  inputData: IQuestion,
+  formValues: QuestionSubmitFormValues
+): Promise<unknown> =>
   new Promise((resolve, reject) => {
     //
     const { dispatch, getState } = geStore()
@@ -13,7 +16,9 @@ export default (inputData: IQuestion, formValues: QuestionSubmitFormValues): Pro
 
     // updating data being sent
     if (inputData.options.multipleChoice) {
-      formValues.answers.forEach((answer, i) => answer.selected && selectedIndexes.push(i))
+      formValues.answers.forEach(
+        (answer, i) => answer.selected && selectedIndexes.push(i)
+      )
     } else {
       selectedIndexes.push(Number(formValues.answer))
     }

@@ -20,7 +20,9 @@ export default (_id: string): Promise<unknown> =>
           //
           dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
 
-          const hiddenSearchQuestionsButton = document.getElementById('hiddenSearchQuestionsButton')
+          const hiddenSearchQuestionsButton = document.getElementById(
+            'hiddenSearchQuestionsButton'
+          )
 
           switch (app.currenPageKey) {
             case PageKey.BrowseQuestionsPage:

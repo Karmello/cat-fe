@@ -35,10 +35,21 @@ type Props = {
 
 const NewQuestionForm = ({ formikProps }: Props) => {
   //
-  const { values, setFieldValue, setFieldError, resetForm, setErrors, isSubmitting, errors } =
-    formikProps
-  const { currentViewNum, currentNumOfAnswers, setCurrentViewNum, setCurrentNumOfAnswers } =
-    useContext()
+  const {
+    values,
+    setFieldValue,
+    setFieldError,
+    resetForm,
+    setErrors,
+    isSubmitting,
+    errors,
+  } = formikProps
+  const {
+    currentViewNum,
+    currentNumOfAnswers,
+    setCurrentViewNum,
+    setCurrentNumOfAnswers,
+  } = useContext()
 
   if (currentViewNum !== 1) return null
 
@@ -199,7 +210,10 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                   <Form.Dropdown
                     label={dict.createQuestionPage.fields.numOfAnswers}
                     text={String(currentNumOfAnswers)}
-                    options={times(MAX_NUM_OF_ANSWERS - 1, i => ({ value: i + 2, label: i + 2 }))}
+                    options={times(MAX_NUM_OF_ANSWERS - 1, i => ({
+                      value: i + 2,
+                      label: i + 2,
+                    }))}
                     value={currentNumOfAnswers}
                     onChange={onChangeNumOfAnswersBtnClick}
                     inline
@@ -217,7 +231,9 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                       label: i + MIN_NUM_OF_ANSWERS,
                     }))}
                     onChange={onMaxSelectableChange}
-                    disabled={!multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS}
+                    disabled={
+                      !multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS
+                    }
                     inline
                     pointing="top right"
                   />

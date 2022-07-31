@@ -11,7 +11,8 @@ export default (pageNo = 1): Promise<unknown> => {
   const { dispatch, getState } = geStore()
   const { environment, app, form, api: apiData } = getState() as State
 
-  const { userFilter, filter, sortBy, keywords, keywordsMode } = form[FormName.BrowseQuestionsForm]
+  const { userFilter, filter, sortBy, keywords, keywordsMode } =
+    form[FormName.BrowseQuestionsForm]
 
   const params = {} as {
     pageNo: number

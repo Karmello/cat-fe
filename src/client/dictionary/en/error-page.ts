@@ -1,7 +1,12 @@
 import { AppError } from 'atw-shared/utils'
 
-const { NoSuchUser, NoSuchQuestion, SomethingWentWrong, AuthenticationFailed, IllegalAction } =
-  AppError
+const {
+  NoSuchUser,
+  NoSuchQuestion,
+  SomethingWentWrong,
+  AuthenticationFailed,
+  IllegalAction,
+} = AppError
 
 export default {
   errors: {

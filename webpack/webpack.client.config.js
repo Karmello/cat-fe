@@ -11,7 +11,12 @@ const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 
 const { HotModuleReplacementPlugin, ProvidePlugin } = webpack
 
-const { NODE_ENV, APP_LANG = 'PL', AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = process.env
+const {
+  NODE_ENV,
+  APP_LANG = 'PL',
+  AWS_ACCESS_KEY_ID,
+  AWS_SECRET_ACCESS_KEY,
+} = process.env
 const isDevMode = NODE_ENV === 'development'
 
 module.exports = {

@@ -16,7 +16,12 @@ type Props = {
   }[]
 }
 
-const ContextMenu = ({ label = 'Context menu', isLoading = false, isDisabled = false, items = [] }: Props) => (
+const ContextMenu = ({
+  label = 'Context menu',
+  isLoading = false,
+  isDisabled = false,
+  items = [],
+}: Props) => (
   <Dropdown
     button
     icon="dropdown"

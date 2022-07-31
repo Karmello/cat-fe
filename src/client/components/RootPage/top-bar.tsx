@@ -23,10 +23,14 @@ const TopBar = () => {
   const getOnClickHandler = (pageKey?: PageKey) =>
     pageKey
       ? () =>
-          navigateTo(pageKey, pageKey === PageKey.ProfilePage ? { _id: user._id.toString() } : null)
+          navigateTo(
+            pageKey,
+            pageKey === PageKey.ProfilePage ? { _id: user._id.toString() } : null
+          )
       : () => handleLogout()
 
-  const disabled = currenPageKey === PageKey.ErrorPage && dict.errorPage.errors[error].reload
+  const disabled =
+    currenPageKey === PageKey.ErrorPage && dict.errorPage.errors[error].reload
 
   return (
     <Menu inverted fixed="top" style={{ paddingLeft: '1em', paddingRight: '1em' }}>
@@ -40,10 +44,16 @@ const TopBar = () => {
       >
         {dict.app.appBar.appName}
       </Menu.Item>
-      <Menu.Item onClick={getOnClickHandler(PageKey.BrowseQuestionsPage)} disabled={disabled}>
+      <Menu.Item
+        onClick={getOnClickHandler(PageKey.BrowseQuestionsPage)}
+        disabled={disabled}
+      >
         {dict.app.appBar.browse}
       </Menu.Item>
-      <Menu.Item onClick={getOnClickHandler(PageKey.CreateQuestionPage)} disabled={disabled}>
+      <Menu.Item
+        onClick={getOnClickHandler(PageKey.CreateQuestionPage)}
+        disabled={disabled}
+      >
         {dict.app.appBar.create}
       </Menu.Item>
       <Menu.Menu position="right">

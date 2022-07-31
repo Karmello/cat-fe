@@ -25,7 +25,8 @@ const ConfirmModal = ({ header, snackBarMsg, onProceedRequest, children }: Props
   const [makingRequest, setMakingRequest] = useState<boolean>(false)
 
   const showModal = () => dispatch(toggleModal(ModalName.ConfirmModal, true))
-  const hideModal = () => !makingRequest && dispatch(toggleModal(ModalName.ConfirmModal, false))
+  const hideModal = () =>
+    !makingRequest && dispatch(toggleModal(ModalName.ConfirmModal, false))
   const onRequestDone = () => {
     setMakingRequest(false)
     hideModal()

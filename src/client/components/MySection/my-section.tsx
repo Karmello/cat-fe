@@ -15,7 +15,9 @@ const MySection = ({ name, noTopSpacing, children }: Props) => {
   //
   const { iconName, header } = MY_PAGE_SECTION_CONFIG[name]
   const expandable = MY_PAGE_SECTION_CONFIG[name].expanded !== undefined
-  const [isExpanded, setIsExpanded] = useState<boolean>(MY_PAGE_SECTION_CONFIG[name].expanded)
+  const [isExpanded, setIsExpanded] = useState<boolean>(
+    MY_PAGE_SECTION_CONFIG[name].expanded
+  )
 
   const toggleExpansion = () => {
     MY_PAGE_SECTION_CONFIG[name].expanded = !isExpanded

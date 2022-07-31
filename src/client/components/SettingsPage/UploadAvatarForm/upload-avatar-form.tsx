@@ -49,7 +49,9 @@ const UploadAvatarForm = ({ userId }: Props) => {
 
   const onChoose = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!/(\.jpg|\.jpeg|\.png)$/i.exec(imageInputElem.value)) {
-      dispatch(toggleSnackBar(AppSnackBarType.Warning, dict.settingsPage.avatar.messages.warning))
+      dispatch(
+        toggleSnackBar(AppSnackBarType.Warning, dict.settingsPage.avatar.messages.warning)
+      )
       return
     }
     setLoading(true)
@@ -84,14 +86,22 @@ const UploadAvatarForm = ({ userId }: Props) => {
             setCropper(cropperDefaults)
             setLoading(false)
             dispatch(
-              toggleSnackBar(AppSnackBarType.Success, dict.settingsPage.avatar.messages.success)
+              toggleSnackBar(
+                AppSnackBarType.Success,
+                dict.settingsPage.avatar.messages.success
+              )
             )
             imageInputElem.value = ''
           })
           .catch(() => {
             setCropper(cropperDefaults)
             setLoading(false)
-            dispatch(toggleSnackBar(AppSnackBarType.Error, dict.settingsPage.avatar.messages.error))
+            dispatch(
+              toggleSnackBar(
+                AppSnackBarType.Error,
+                dict.settingsPage.avatar.messages.error
+              )
+            )
             imageInputElem.value = ''
           })
       })

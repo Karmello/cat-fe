@@ -67,7 +67,9 @@ const PreviewForm = ({ formikProps }: Props) => {
                   label={text}
                   value={String(i)}
                   checked={
-                    multipleChoice ? _values.answers[i].selected : _values.answer === String(i)
+                    multipleChoice
+                      ? _values.answers[i].selected
+                      : _values.answer === String(i)
                   }
                   onChange={onAnswerChange}
                   radio={!multipleChoice}

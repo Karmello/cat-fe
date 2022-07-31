@@ -1,20 +1,27 @@
 import { AppError } from 'atw-shared/utils'
 
-const { NoSuchUser, NoSuchQuestion, SomethingWentWrong, AuthenticationFailed, IllegalAction } =
-  AppError
+const {
+  NoSuchUser,
+  NoSuchQuestion,
+  SomethingWentWrong,
+  AuthenticationFailed,
+  IllegalAction,
+} = AppError
 
 export default {
   errors: {
     [IllegalAction]: {
       icon: 'circle notched',
       header: 'Błąd',
-      content: 'Wygląda na to, że coś poszło nie tak. Aplikacja załaduje się teraz ponownie ...',
+      content:
+        'Wygląda na to, że coś poszło nie tak. Aplikacja załaduje się teraz ponownie ...',
       reload: true,
     },
     [SomethingWentWrong]: {
       icon: 'circle notched',
       header: 'Błąd',
-      content: 'Wygląda na to, że coś poszło nie tak. Aplikacja załaduje się teraz ponownie ...',
+      content:
+        'Wygląda na to, że coś poszło nie tak. Aplikacja załaduje się teraz ponownie ...',
       reload: true,
     },
     [AuthenticationFailed]: {

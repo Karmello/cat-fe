@@ -51,9 +51,13 @@ const Nav = ({ hideTotal, onPageNoChange }: Props) => {
   )
 
   return (
-    <div style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-evenly' }}>
+    <div
+      style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-evenly' }}
+    >
       {!hideTotal && (
-        <div style={{ display: 'flex', alignItems: 'flex-end', margin: '7px 15px 7px 15px' }}>
+        <div
+          style={{ display: 'flex', alignItems: 'flex-end', margin: '7px 15px 7px 15px' }}
+        >
           <div>
             <Statistic
               size="tiny"
@@ -86,7 +90,9 @@ const Nav = ({ hideTotal, onPageNoChange }: Props) => {
               icon: true,
             }}
             lastItem={{
-              content: <Icon name="angle double right" disabled={activePage === totalPages} />,
+              content: (
+                <Icon name="angle double right" disabled={activePage === totalPages} />
+              ),
               icon: true,
             }}
             prevItem={{

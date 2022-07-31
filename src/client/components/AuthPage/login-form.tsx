@@ -10,7 +10,12 @@ import {
 } from 'atw-shared/utils'
 import { AuthenticationFormValues } from 'client/utils'
 import { authenticateUserRequest } from 'client/http'
-import { checkPresence, checkMinLength, checkMaxLength, checkAlphaChars } from 'client/validation'
+import {
+  checkPresence,
+  checkMinLength,
+  checkMaxLength,
+  checkAlphaChars,
+} from 'client/validation'
 import { MyDivider } from 'client/components'
 import dict from 'client/dictionary'
 
@@ -88,10 +93,14 @@ const LoginForm = ({ onAuthSuccess, isMakingRequest }: Props) => {
               {dict.authPage.login.loader}
             </Loader>
             <Form
-              onSubmit={e => !isSubmitting && !isMakingRequest && isValid && handleSubmit(e)}
+              onSubmit={e =>
+                !isSubmitting && !isMakingRequest && isValid && handleSubmit(e)
+              }
               error={Boolean(authFormAsyncErrMsg)}
             >
-              {authFormAsyncErrMsg && <Message error size="small" content={authFormAsyncErrMsg} />}
+              {authFormAsyncErrMsg && (
+                <Message error size="small" content={authFormAsyncErrMsg} />
+              )}
               <Form.Input
                 name="username"
                 label={dict.authPage.login.fields.username}

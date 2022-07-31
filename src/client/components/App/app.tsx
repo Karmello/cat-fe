@@ -13,7 +13,8 @@ import NoAccessModal from './no-access-modal'
 import QuestionModal from './QuestionModal/question-modal'
 
 const App = () => {
-  //
+  if (process.env.NODE_ENV === AppEnv.Test) return null
+
   const dispatch = useDispatch()
 
   useEffect(() => {
@@ -27,8 +28,6 @@ const App = () => {
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
     )
   }, [dispatch])
-
-  if (process.env.NODE_ENV === AppEnv.Test) return null
 
   return (
     <div id="App">

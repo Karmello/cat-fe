@@ -36,7 +36,12 @@ const Menu = ({ formikProps }: Props) => {
               onClick={() => {
                 if (!isLoading) {
                   dispatch(resetQuestionsData())
-                  onFilterChangeHandler(setFieldValue, setActivePage, filter, sortOptions[0])
+                  onFilterChangeHandler(
+                    setFieldValue,
+                    setActivePage,
+                    filter,
+                    sortOptions[0]
+                  )
                 }
               }}
               type="submit"

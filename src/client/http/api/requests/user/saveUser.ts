@@ -13,7 +13,10 @@ import {
   storeFormState,
 } from 'client/store/actions'
 
-export default async (formValues: SaveUserFormValues, isUserNew: boolean): Promise<unknown> => {
+export default async (
+  formValues: SaveUserFormValues,
+  isUserNew: boolean
+): Promise<unknown> => {
   //
   const { dispatch, getState } = geStore()
 

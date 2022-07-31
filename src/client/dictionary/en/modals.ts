@@ -21,14 +21,16 @@ export default {
       },
     },
     content: {
-      creationDateInfo: (timestamp: number): string => `Created ${passedSince(timestamp)}`,
+      creationDateInfo: (timestamp: number): string =>
+        `Created ${passedSince(timestamp)}`,
       numOfVotesInfo: (numOfVotes: number): string => `Answered ${numOfVotes}x`,
       together: 'All together',
     },
   },
   deleteQuestion: {
     header: 'Warning',
-    description: 'You are about to delete your question. Are you sure you wanna do this ?',
+    description:
+      'You are about to delete your question. Are you sure you wanna do this ?',
   },
   reportQuestion: {
     header: 'Reporting the question',

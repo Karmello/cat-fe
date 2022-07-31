@@ -7,7 +7,8 @@ export default setApiErrors => (err: AxiosError) => {
   keys(err.response.data).forEach(
     key =>
       (apiErrors[String(key)] =
-        get(err, `response.data[${key}].properties.message`) || get(err, `response.data[${key}].message`))
+        get(err, `response.data[${key}].properties.message`) ||
+        get(err, `response.data[${key}].message`))
   )
   setApiErrors(apiErrors)
 }

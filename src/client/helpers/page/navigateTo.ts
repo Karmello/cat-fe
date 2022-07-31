@@ -5,7 +5,11 @@ import { getPageByKey } from 'client/helpers'
 import { getHistory } from 'client/render'
 import { geStore } from 'client/store'
 
-export default (pageKey: PageKey, query?: { [key: string]: string }, replaceInHistory?) => {
+export default (
+  pageKey: PageKey,
+  query?: { [key: string]: string },
+  replaceInHistory?
+) => {
   //
   const { app } = geStore().getState()
 

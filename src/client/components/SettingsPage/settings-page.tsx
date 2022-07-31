@@ -4,7 +4,11 @@ import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus, SocketEvent } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'client/utils'
-import { switchSettingsPageTab, storeUser, setCurrentAccountStatus } from 'client/store/actions'
+import {
+  switchSettingsPageTab,
+  storeUser,
+  setCurrentAccountStatus,
+} from 'client/store/actions'
 import { getSocket } from 'client/socket'
 import { SaveUserForm, MySection } from 'client/components'
 import { useStoreData } from 'client/hooks'
@@ -70,7 +74,9 @@ const SettingsPage = () => {
                     onClick={onTabSwitch(2)}
                   />
                 </div>
-                {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(currentAccountStatus) && (
+                {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
+                  currentAccountStatus
+                ) && (
                   <div className={styles.fluidMenuItem}>
                     <Button
                       basic
@@ -82,7 +88,9 @@ const SettingsPage = () => {
                     />
                   </div>
                 )}
-                {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(currentAccountStatus) && (
+                {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
+                  currentAccountStatus
+                ) && (
                   <div className={styles.fluidMenuItem}>
                     <Button
                       basic
@@ -166,7 +174,9 @@ const SettingsPage = () => {
                           ]
                         }
                         onClick={
-                          user.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
+                          user.config.payment
+                            ? onTransactionDetailsBtnClick
+                            : onMakePaymentBtnClick
                         }
                       />
                     </div>

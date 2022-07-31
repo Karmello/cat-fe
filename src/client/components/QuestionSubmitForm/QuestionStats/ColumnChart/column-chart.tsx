@@ -29,7 +29,12 @@ const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: Props) 
     alpha(DARK_BROWN, Number(data[index].votes / totalVotes))
 
   return (
-    <VictoryChart theme={VictoryTheme.material} domainPadding={{ x: 25 }} width={650} height={250}>
+    <VictoryChart
+      theme={VictoryTheme.material}
+      domainPadding={{ x: 25 }}
+      width={650}
+      height={250}
+    >
       <VictoryBar
         barWidth={50}
         categories={getColumnsLabels(data)}
