@@ -22,7 +22,7 @@ const ListItem = (props: Props) => {
 
   const {
     app: { currentAccountStatus },
-    remoteData,
+    api,
   } = useStoreData()
 
   useEffect(() => {
@@ -31,7 +31,7 @@ const ListItem = (props: Props) => {
         setVisibility(true)
       }, index * animationDelay)
     }
-  }, [index, visible, remoteData.questions.data])
+  }, [index, visible, api.questions.data])
 
   return (
     <Transition visible={visible} animation="glow" duration={animationDelay}>

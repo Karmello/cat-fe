@@ -16,7 +16,7 @@ type Props = {
 const Nav = ({ hideTotal, onPageNoChange }: Props) => {
   //
   const {
-    remoteData: { questions },
+    api: { questions },
   } = useStoreData()
 
   const { activePage } = useContext()

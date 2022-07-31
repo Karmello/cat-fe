@@ -9,7 +9,7 @@ import { storeQuestionsData, resetQuestionsData } from 'client/store/actions'
 export default (pageNo = 1): Promise<unknown> => {
   //
   const { dispatch, getState } = geStore()
-  const { environment, app, form, remoteData } = getState() as Store
+  const { environment, app, form, api: apiData } = getState() as Store
 
   const { userFilter, filter, sortBy, keywords, keywordsMode } = form[FormName.BrowseQuestionsForm]
 
@@ -38,7 +38,7 @@ export default (pageNo = 1): Promise<unknown> => {
     if (userFilter) {
       params.userId = userFilter._id
     } else if (filter === Filter.Created) {
-      params.userId = remoteData.user._id.toString()
+      params.userId = apiData.user._id.toString()
     }
   }
 

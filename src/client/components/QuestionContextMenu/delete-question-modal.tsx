@@ -17,7 +17,7 @@ const DeleteQuestionModal = () => {
     modal: {
       [ModalName.DeleteQuestionModal]: { open },
     },
-    remoteData: { question },
+    api: { question },
   } = useStoreData()
 
   if (!open) return null

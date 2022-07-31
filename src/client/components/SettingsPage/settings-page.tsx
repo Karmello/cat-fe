@@ -25,7 +25,7 @@ const SettingsPage = () => {
     page: {
       [PageKey.SettingsPage]: { activeTabNo },
     },
-    remoteData: { user },
+    api: { user },
   } = useStoreData()
 
   if (!user) return null

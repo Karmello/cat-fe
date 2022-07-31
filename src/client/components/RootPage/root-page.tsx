@@ -27,7 +27,7 @@ const RooPage = () => {
   //
   const {
     app: { currentAccountStatus, currenPageKey },
-    remoteData: { user },
+    api: { user },
   } = useStoreData()
 
   const dispatch = useDispatch()

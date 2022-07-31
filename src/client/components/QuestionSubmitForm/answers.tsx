@@ -17,7 +17,7 @@ const Answers = ({ formikProps }: Props) => {
     formikProps
   const { isInReanswerMode, setIsInReanswerMode } = useCurrentQuestionContext()
   const {
-    remoteData: { question },
+    api: { question },
   } = useStoreData()
 
   const { answers } = question

@@ -29,7 +29,7 @@ const BrowseQuestionsPage = () => {
   const {
     app: { currentAccountStatus },
     form,
-    remoteData: { questions },
+    api: { questions },
   } = useStoreData()
 
   const dispatch = useDispatch()

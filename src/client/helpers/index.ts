@@ -27,8 +27,8 @@ export { default as getPageByKey } from './page/getPageByKey'
 export { default as getPageByPath } from './page/getPageByPath'
 export { default as navigateTo } from './page/navigateTo'
 
-export { default as getCountryFlagUrl } from './remoteData/getCountryFlagUrl'
-export { default as getVotesData } from './remoteData/getVotesData'
+export { default as getCountryFlagUrl } from './api/getCountryFlagUrl'
+export { default as getVotesData } from './api/getVotesData'
 
 export { default as getEnv } from './store/getEnv'
 export { default as getInitialState } from './store/getInitialState'

@@ -17,7 +17,7 @@ const QuestionSubmiForm = () => {
   const { isInReanswerMode, setIsInReanswerMode } = useCurrentQuestionContext()
 
   const {
-    remoteData: { question },
+    api: { question },
   } = useStoreData()
 
   if (!question) return null

@@ -1,4 +1,4 @@
-import { Action, ActionName, RemoteData } from 'client/utils'
+import { Action, ActionName, ApiData } from 'client/utils'
 
 const {
   StoreUser,
@@ -25,7 +25,7 @@ export const initialState = {
   },
 }
 
-export default (state: RemoteData = initialState, action: Action) => {
+export default (state: ApiData = initialState, action: Action) => {
   //
   const { payload } = action
 

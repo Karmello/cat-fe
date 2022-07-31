@@ -9,7 +9,7 @@ import { toggleModal } from 'client/store/actions'
 const Nav = () => {
   //
   const {
-    remoteData: { questions },
+    api: { questions },
     modal: {
       [ModalName.QuestionModal]: { questionId, questionNo },
     },

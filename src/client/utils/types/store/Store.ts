@@ -3,7 +3,7 @@ import type App from './App'
 import type Modal from './Modal'
 import type Form from './Form'
 import type Page from './Page'
-import type RemoteData from './RemoteData'
+import type ApiData from './ApiData'
 
 type Store = {
   environment?: Env
@@ -17,7 +17,7 @@ type Store = {
   }
   form?: Form
   page?: Page
-  remoteData?: RemoteData
+  api?: ApiData
 }
 
 export default Store

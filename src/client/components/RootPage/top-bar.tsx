@@ -13,7 +13,7 @@ const TopBar = () => {
   const {
     app: { currenPageKey, currentAccountStatus, error },
     environment: { DONATION_PAYMENT_LINK },
-    remoteData: { user },
+    api: { user },
   } = useStoreData()
 
   if (currenPageKey === PageKey.RooPage) return null

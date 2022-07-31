@@ -18,7 +18,7 @@ const QuestionModal = () => {
     modal: {
       [ModalName.QuestionModal]: { open, questionId },
     },
-    remoteData: { questions, question },
+    api: { questions, question },
   } = useStoreData()
 
   const dispatch = useDispatch()

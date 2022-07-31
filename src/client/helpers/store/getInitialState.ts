@@ -63,7 +63,7 @@ export default (state: Store) => {
         activeTabNo: 1,
       },
     },
-    remoteData: {
+    api: {
       user: null,
       profileData: null,
       question: null,

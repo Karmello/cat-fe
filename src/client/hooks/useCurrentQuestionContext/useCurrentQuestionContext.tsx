@@ -26,7 +26,7 @@ export const Provider = ({ children }: Props) => {
     modal: {
       [ModalName.QuestionModal]: { questionId },
     },
-    remoteData: { user, question },
+    api: { user, question },
   } = useStoreData()
 
   const dispatch = useDispatch()

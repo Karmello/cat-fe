@@ -19,7 +19,7 @@ const QuestionsList = ({ activePage = 1, isLoading = false }: Props) => {
   //
   const {
     form,
-    remoteData: { questions },
+    api: { questions },
   } = useStoreData()
 
   const dispatch = useDispatch()

@@ -14,7 +14,7 @@ import { useStoreData } from 'client/hooks'
 const QuestionPage = () => {
   //
   const {
-    remoteData: { question },
+    api: { question },
   } = useStoreData()
 
   const dispatch = useDispatch()

@@ -15,7 +15,7 @@ import dict from 'client/dictionary'
 const HomePage = () => {
   //
   const {
-    remoteData: { stats, questions },
+    api: { stats, questions },
   } = useStoreData()
 
   const [isLoading, setLoading] = useState<boolean>(false)

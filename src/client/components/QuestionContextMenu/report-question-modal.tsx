@@ -24,7 +24,7 @@ const ReportQuestionModal = () => {
     modal: {
       [ModalName.ReportQuestionModal]: { open },
     },
-    remoteData: { question },
+    api: { question },
   } = useStoreData()
 
   if (!open) return null

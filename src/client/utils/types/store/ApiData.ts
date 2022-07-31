@@ -2,7 +2,7 @@ import { IQuestion, IUser, IStats } from 'atw-shared/utils'
 
 import type ProfileData from './ProfileData'
 
-type RemoteData = {
+type ApiData = {
   user?: IUser
   profileData?: ProfileData
   question?: IQuestion
@@ -13,4 +13,4 @@ type RemoteData = {
   stats: IStats
 }
 
-export default RemoteData
+export default ApiData

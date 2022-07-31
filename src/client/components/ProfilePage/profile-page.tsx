@@ -33,7 +33,7 @@ const ProfilePage = () => {
   //
   const {
     app: { currentAccountStatus },
-    remoteData: { user },
+    api: { user },
   } = useStoreData()
 
   const dispatch = useDispatch()
