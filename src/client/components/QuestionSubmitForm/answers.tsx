@@ -16,7 +16,6 @@ type Props = {
   setFieldValue: (fieldName: string, value: unknown) => void
   onQuestionSubmitClick: () => void
   onClearClick: () => void
-  makingRequest: boolean
   setReanswerMode: (modeOn: boolean) => void
 }
 
@@ -30,7 +29,6 @@ const Answers = ({
   setFieldValue,
   onQuestionSubmitClick,
   onClearClick,
-  makingRequest,
   setReanswerMode,
 }: Props) => {
   //
@@ -81,7 +79,7 @@ const Answers = ({
           {reanswerMode && <Button content={dict.modals.buttons.cancel} onClick={onCancelClick} />}
           <Button
             content={dict.modals.buttons.clear}
-            disabled={isSubmitting || !isValid || !dirty || makingRequest}
+            disabled={isSubmitting || !isValid || !dirty}
             onClick={onClearClick}
           />
           <Button
@@ -90,7 +88,7 @@ const Answers = ({
             labelPosition="right"
             icon="checkmark"
             content={dict.modals.buttons.answer}
-            disabled={isSubmitting || !isValid || !dirty || makingRequest}
+            disabled={isSubmitting || !isValid || !dirty}
             onClick={onQuestionSubmitClick}
           />
         </ButtonGroup>

@@ -20,8 +20,12 @@ export default (inputData: IQuestion): Promise<unknown> =>
       .then(
         res => {
           // storing updated data
-          inputData.isFollowedByRequestor = false
-          dispatch(storeQuestionData(inputData))
+          dispatch(
+            storeQuestionData({
+              ...inputData,
+              isFollowedByRequestor: false,
+            })
+          )
 
           // refreshing list
           if (

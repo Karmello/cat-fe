@@ -22,22 +22,16 @@ const QuestionModal = () => {
   } = useStoreData()
 
   const dispatch = useDispatch()
-  const [isFetchingVoting, setFetchingVoting] = useState<boolean>(false)
-
-  const onFetchingVotingEnd = () => setFetchingVoting(false)
 
   useEffect(() => {
     if (questionId && currentAccountStatus !== AccountStatus.UNKNOWN) {
-      setFetchingVoting(true)
-      readQuestionRequest(questionId).then(onFetchingVotingEnd, onFetchingVotingEnd)
+      readQuestionRequest(questionId)
     }
   }, [questionId])
 
   const onClose = () => {
-    if (!isFetchingVoting) {
-      dispatch(toggleModal(ModalName.QuestionModal, false, null))
-      dispatch(storeQuestionData(null))
-    }
+    dispatch(toggleModal(ModalName.QuestionModal, false, null))
+    dispatch(storeQuestionData(null))
   }
 
   if (!questionId) return null
@@ -47,7 +41,7 @@ const QuestionModal = () => {
   return (
     <Modal open={open} centered={true} onClose={onClose}>
       <Modal.Content>
-        <Form loading={isFetchingVoting}>
+        <Form>
           {inputData && (
             <>
               <div style={{ display: 'flex' }}>
@@ -59,7 +53,7 @@ const QuestionModal = () => {
                 </div>
               </div>
               <Divider />
-              <QuestionSubmitForm inputData={{ ...inputData, ...question }} isFetchingVoting={isFetchingVoting} />
+              <QuestionSubmitForm />
             </>
           )}
         </Form>

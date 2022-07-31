@@ -38,7 +38,7 @@ const QuestionPage = () => {
           <div style={{ textAlign: 'right' }}>
             <QuestionContextMenu />
           </div>
-          <QuestionSubmitForm inputData={question} />
+          <QuestionSubmitForm />
         </Segment>
       ) : (
         <Placeholder fluid style={{ height: '75px' }}>
