@@ -43,6 +43,9 @@
     {
       "name": "components",
       "path": "src/client/components"
+    },
+    {
+      "path": "src/client/pages"
     }
   ],
   "settings": {}
