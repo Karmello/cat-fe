@@ -63,7 +63,6 @@ const initialValues = {
 let _setErrors
 
 const SaveUserForm = (props: Props) => {
-  //
   const dispatch = useDispatch()
   const { isNew, isMakingRequest, onAuthSuccess } = props
   const [apiErrors, setApiErrors] = useState(null)
@@ -93,7 +92,7 @@ const SaveUserForm = (props: Props) => {
 
   return (
     <Formik
-      initialValues={initialValues}
+      initialValues={isNew ? initialValues : props.initialValues}
       initialErrors={isNew ? initialValues : {}}
       onSubmit={onSubmit}
       validateOnChange={false}
@@ -101,7 +100,6 @@ const SaveUserForm = (props: Props) => {
       enableReinitialize={!isNew}
     >
       {formik => {
-        //
         const {
           values,
           errors,

@@ -21,7 +21,6 @@ import stripeLogo from 'client/assets/stripe-logo.png'
 import styles from 'client/styles.module.css'
 
 const SettingsPage = () => {
-  //
   const {
     app: { currentAccountStatus },
     environment: { FULL_ACCOUNT_PAYMENT_LINK },

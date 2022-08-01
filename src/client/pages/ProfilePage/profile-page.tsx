@@ -110,7 +110,6 @@ const ProfilePage = () => {
                           </span>
                         )}
                       </Header>
-                      <Divider hidden />
                       <Header.Subheader>
                         <div style={{ display: 'flex', alignItems: 'flex-end' }}>
                           <div>
@@ -142,8 +141,7 @@ const ProfilePage = () => {
                           </div>
                         </div>
                       </Header.Subheader>
-                      <Divider hidden />
-                      <Header.Subheader>
+                      <Header.Subheader style={{ marginTop: 5 }}>
                         {dict.profilePage.badge.userSinceInfo(
                           profileData.user.config.registeredAt
                         )}
