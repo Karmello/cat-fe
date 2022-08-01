@@ -6,9 +6,10 @@ import { api } from 'client/http'
 import { storeQuestionData, resetQuestionsData } from 'client/store/actions'
 
 export default async (_id: string) => {
-  //
   const { dispatch, getState } = geStore()
   const { environment } = getState()
+
+  dispatch(storeQuestionData(null))
 
   await api
     .get(environment.API_PATH + ApiUrlPath.Question, {

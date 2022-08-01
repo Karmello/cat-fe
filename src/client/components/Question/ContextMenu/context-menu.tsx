@@ -13,7 +13,6 @@ const ContextMenu = () => {
       <div style={{ display: 'flex', height: '38px', justifyContent: 'flex-end' }}>
         <ReusableContextMenu
           label={dict.modals.question.header.dropdown.label}
-          isLoading={isLoading}
           isDisabled={isLoading}
           items={menuItems}
         />

@@ -33,7 +33,12 @@ const QuestionModal = () => {
   if (!questionId) return null
 
   return (
-    <Modal open={open} centered={true} onClose={onClose}>
+    <Modal
+      open={open}
+      centered={false}
+      onClose={onClose}
+      style={{ height: 'calc(92vh)', overflowY: 'scroll' }}
+    >
       <Modal.Content>
         <Question />
       </Modal.Content>

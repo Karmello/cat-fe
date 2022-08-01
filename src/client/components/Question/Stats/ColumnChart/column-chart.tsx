@@ -33,6 +33,7 @@ const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: Props) 
       domainPadding={{ x: 25 }}
       width={650}
       height={250}
+      animate
     >
       <VictoryBar
         barWidth={50}

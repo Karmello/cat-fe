@@ -10,8 +10,8 @@ import ColumnChart from './ColumnChart/column-chart'
 import { getStatsData } from './helpers'
 
 const Stats = () => {
-  //
   const { currentQuestion } = useCurrentQuestionContext()
+
   const [highlightedRowNo, setHighlightedRowNo] = useState<number>(null)
 
   const votesData = getVotesData(currentQuestion)

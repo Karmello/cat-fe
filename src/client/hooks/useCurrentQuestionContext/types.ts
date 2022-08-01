@@ -5,6 +5,7 @@ import { PageKey } from 'client/utils'
 
 export type CurrentQuestionContext = {
   isLoading: boolean
+  setIsLoading: (isLoading: boolean) => void
   currenPageKey: PageKey
   currentQuestion: IQuestion
   isInReanswerMode: boolean

@@ -13,12 +13,14 @@ const Nav = () => {
     },
   } = useStoreData()
 
-  const { isLoading } = useCurrentQuestionContext()
+  const { isLoading, setIsLoading } = useCurrentQuestionContext()
   const dispatch = useDispatch()
 
   if (questions.count <= 1) return null
 
   const onNavigate = (direction: Direction) => {
+    if (isLoading) return
+
     const currentIndex = questions.data.findIndex(q => q._id === questionId)
     let newIndex: number, newNo: number
 
@@ -61,9 +63,9 @@ const Nav = () => {
   return (
     <Grid.Column verticalAlign="middle">
       <Button.Group>
-        <Button icon="left chevron" onClick={onNavPrevClick} disabled={isLoading} />
+        <Button icon="left chevron" onClick={onNavPrevClick} />
         <Button.Or text={questionNo} />
-        <Button icon="right chevron" onClick={onNavNextClick} disabled={isLoading} />
+        <Button icon="right chevron" onClick={onNavNextClick} />
       </Button.Group>
     </Grid.Column>
   )

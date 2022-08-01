@@ -23,7 +23,7 @@ const Heading = () => {
               {dict.modals.question.content.creationDateInfo(currentQuestion.createdAt)}
             </Header.Subheader>
             <Header.Subheader
-              style={{ display: hideAnswersCountInfo ? 'none' : 'initial' }}
+              style={{ visibility: hideAnswersCountInfo ? 'hidden' : 'visible' }}
             >
               {dict.modals.question.content.numOfVotesInfo(
                 currentQuestion.voting?.answersCount

@@ -107,6 +107,7 @@ export const Provider = ({ children }: Props) => {
   const value = useMemo<CurrentQuestionContext>(() => {
     const value = {
       isLoading: isLoading || !question,
+      setIsLoading,
       currenPageKey,
       currentQuestion,
       isInReanswerMode,

@@ -2,7 +2,6 @@ import { Dropdown, Icon, SemanticICONS, SemanticCOLORS } from 'semantic-ui-react
 
 type Props = {
   label: string
-  isLoading: boolean
   isDisabled: boolean
   items: {
     label: string
@@ -17,7 +16,6 @@ type Props = {
 
 const ContextMenu = ({
   label = 'Context menu',
-  isLoading = false,
   isDisabled = false,
   items = [],
 }: Props) => (
@@ -26,7 +24,6 @@ const ContextMenu = ({
     icon="dropdown"
     text={label}
     pointing="top right"
-    loading={isLoading}
     disabled={isDisabled || !items.length || !items.some(item => !item.hide)}
   >
     <Dropdown.Menu>
