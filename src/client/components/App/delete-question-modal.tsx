@@ -46,11 +46,11 @@ const DeleteQuestionModal = () => {
   }
 
   return (
-    <Modal size="mini" open={open} onClose={onCloseClick}>
-      <Header
-        icon={<Icon name="remove" color="red" />}
-        content={dict.modals.deleteQuestion.header}
-      />
+    <Modal size="mini" open={open} onClose={onCloseClick} centered>
+      <Modal.Header>
+        <Icon name="remove" color="red" style={{ marginRight: 10 }} />
+        {dict.modals.deleteQuestion.header}
+      </Modal.Header>
       <Modal.Content>
         {dict.modals.deleteQuestion.description}
         {isLoading && (

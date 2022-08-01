@@ -17,7 +17,7 @@ import dict from 'client/dictionary'
 import initialValues from './initial-values'
 
 const SubmitForm = () => {
-  const { currentQuestion, isInReanswerMode, setIsInReanswerMode } =
+  const { currentQuestion, isInReanswerMode, setIsInReanswerMode, setIsSubmitting } =
     useCurrentQuestionContext()
 
   const onSubmit = (
@@ -26,12 +26,16 @@ const SubmitForm = () => {
   ): Promise<unknown> => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
     if (isInReanswerMode) {
+      setIsSubmitting(true)
       updateAnswerRequest(currentQuestion, values).then(() => {
+        setIsSubmitting(false)
         setIsInReanswerMode(false)
         resetForm()
       })
     } else {
-      createAnswerRequest(currentQuestion, values).catch(() => {
+      setIsSubmitting(true)
+      createAnswerRequest(currentQuestion, values).then(() => {
+        setIsSubmitting(false)
         resetForm()
       })
     }
@@ -50,8 +54,12 @@ const SubmitForm = () => {
         handleSubmit,
         resetForm,
       }) => {
-        const onSubmitClick = () => handleSubmit()
-        const onClearClick = () => resetForm()
+        const onSubmitClick = () => {
+          if (!isSubmitting) handleSubmit()
+        }
+        const onClearClick = () => {
+          if (!isSubmitting) resetForm()
+        }
 
         const {
           options: { multipleChoice, maxSelectable },
@@ -73,43 +81,47 @@ const SubmitForm = () => {
                   <Divider hidden />
                 </>
               )}
-              {answers.map((answer, i) => {
-                const name = multipleChoice ? `answers[${i}].selected` : 'answer'
-                const onAnswerChange = (e, { value }) => {
-                  if (multipleChoice) {
-                    const numOfSelected = values.answers.filter(
-                      item => item.selected
-                    ).length
-                    setFieldValue(
-                      name,
-                      numOfSelected < maxSelectable ? !values.answers[i].selected : false
-                    )
-                  } else {
-                    setFieldValue(name, value)
+              <Form loading={isSubmitting}>
+                {answers.map((answer, i) => {
+                  const name = multipleChoice ? `answers[${i}].selected` : 'answer'
+                  const onAnswerChange = (e, { value }) => {
+                    if (multipleChoice) {
+                      const numOfSelected = values.answers.filter(
+                        item => item.selected
+                      ).length
+                      setFieldValue(
+                        name,
+                        numOfSelected < maxSelectable
+                          ? !values.answers[i].selected
+                          : false
+                      )
+                    } else {
+                      setFieldValue(name, value)
+                    }
                   }
-                }
-                return (
-                  <div
-                    key={i}
-                    style={{ marginBottom: i < answers.length - 1 ? '10px' : '0' }}
-                  >
-                    <Form.Field
-                      control={Checkbox}
-                      name={name}
-                      label={answer}
-                      value={String(i)}
-                      checked={
-                        multipleChoice
-                          ? values.answers[i].selected
-                          : values.answer === String(i)
-                      }
-                      onChange={onAnswerChange}
-                      radio={!multipleChoice}
-                      disabled={isSubmitting}
-                    />
-                  </div>
-                )
-              })}
+                  return (
+                    <div
+                      key={i}
+                      style={{ marginBottom: i < answers.length - 1 ? '10px' : '0' }}
+                    >
+                      <Form.Field
+                        control={Checkbox}
+                        name={name}
+                        label={answer}
+                        value={String(i)}
+                        checked={
+                          multipleChoice
+                            ? values.answers[i].selected
+                            : values.answer === String(i)
+                        }
+                        onChange={onAnswerChange}
+                        radio={!multipleChoice}
+                        disabled={isSubmitting}
+                      />
+                    </div>
+                  )
+                })}
+              </Form>
             </Segment>
             <Divider section />
             <div style={{ textAlign: 'right' }}>
@@ -119,7 +131,7 @@ const SubmitForm = () => {
                 )}
                 <Button
                   content={dict.modals.buttons.clear}
-                  disabled={isSubmitting || !isValid || !dirty}
+                  disabled={!isValid || !dirty}
                   onClick={onClearClick}
                 />
                 <Button
@@ -128,7 +140,8 @@ const SubmitForm = () => {
                   labelPosition="right"
                   icon="checkmark"
                   content={dict.modals.buttons.answer}
-                  disabled={isSubmitting || !isValid || !dirty}
+                  disabled={!isValid || !dirty}
+                  loading={isSubmitting}
                   onClick={onSubmitClick}
                 />
               </ButtonGroup>

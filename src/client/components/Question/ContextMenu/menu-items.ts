@@ -35,6 +35,11 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
       hide: !isReanswerable || isInReanswerMode,
     },
     {
+      label: dict.modals.question.header.dropdown.items.share,
+      icon: APP_ICONS.share,
+      onClick: () => onShareClick(currentQuestion?._id.toString()),
+    },
+    {
       label: currentQuestion?.isFollowedByRequestor
         ? dict.modals.question.header.dropdown.items.unfollow
         : dict.modals.question.header.dropdown.items.follow,
@@ -45,21 +50,16 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
       hide: !isFollowable,
     },
     {
-      label: dict.modals.question.header.dropdown.items.delete,
-      icon: APP_ICONS.delete,
-      onClick: onDeleteClick,
-      hide: !isDeletable,
-    },
-    {
-      label: dict.modals.question.header.dropdown.items.share,
-      icon: APP_ICONS.share,
-      onClick: () => onShareClick(currentQuestion?._id.toString()),
-    },
-    {
       label: dict.modals.question.header.dropdown.items.report,
       icon: APP_ICONS.ban,
       onClick: onReportClick,
       hide: !isReportable,
+    },
+    {
+      label: dict.modals.question.header.dropdown.items.delete,
+      icon: APP_ICONS.delete,
+      onClick: onDeleteClick,
+      hide: !isDeletable,
     },
   ]
 

@@ -29,7 +29,7 @@ const ContextMenu = ({
     text={label}
     pointing="top right"
     loading={isLoading}
-    disabled={isDisabled || !items.length || !items.some(item => !item.hide)}
+    disabled={isLoading || isDisabled || !items.length || !items.some(item => !item.hide)}
     style={style}
   >
     <Dropdown.Menu>

@@ -13,13 +13,13 @@ const Nav = () => {
     },
   } = useStoreData()
 
-  const { isLoading } = useCurrentQuestionContext()
+  const { isLoading, isContextMenuLoading, isSubmitting } = useCurrentQuestionContext()
   const dispatch = useDispatch()
 
   if (questions.count <= 1) return null
 
   const onNavigate = (direction: Direction) => {
-    if (isLoading) return
+    if (isLoading || isContextMenuLoading || isSubmitting) return
 
     const currentIndex = questions.data.findIndex(q => q._id === questionId)
     let newIndex: number, newNo: number

@@ -3,13 +3,14 @@ import { useCurrentQuestionContext } from 'client/hooks'
 import dict from 'client/dictionary'
 
 const ContextMenu = () => {
-  const { isLoading, menuItems } = useCurrentQuestionContext()
+  const { menuItems, isLoading, isContextMenuLoading, isSubmitting } =
+    useCurrentQuestionContext()
 
   return (
     <ReusableContextMenu
       label={dict.modals.question.header.dropdown.label}
-      isDisabled={isLoading}
-      isLoading={isLoading}
+      isDisabled={isLoading || isSubmitting}
+      isLoading={isContextMenuLoading}
       items={menuItems}
       style={{ width: 100 }}
     />

@@ -22,8 +22,8 @@ type Props = {
 }
 
 export const Provider = ({ children }: Props) => {
-  //
-  const [isLoading, setIsLoading] = useState<boolean>(false)
+  const [isContextMenuLoading, setIsContextMenuLoading] = useState<boolean>(false)
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
 
   const {
@@ -54,12 +54,11 @@ export const Provider = ({ children }: Props) => {
     isReanswerable = question?.voting && !isEmpty(question.voting)
   }
 
-  const onReqEnd = () => {
-    setIsLoading(false)
-  }
-
   const onRefreshClick = () => {
-    setIsLoading(true)
+    const onReqEnd = () => {
+      setIsContextMenuLoading(false)
+    }
+    setIsContextMenuLoading(true)
     readQuestionRequest(String(currentQuestion._id)).then(onReqEnd, onReqEnd)
   }
 
@@ -92,8 +91,11 @@ export const Provider = ({ children }: Props) => {
   }
 
   const onFollowClick = () => {
+    const onReqEnd = () => {
+      setIsContextMenuLoading(false)
+    }
     if (isFollowable) {
-      setIsLoading(true)
+      setIsContextMenuLoading(true)
       if (!question.isFollowedByRequestor) {
         createFollowRequest(question).then(onReqEnd, onReqEnd)
       } else {
@@ -114,8 +116,11 @@ export const Provider = ({ children }: Props) => {
 
   const value = useMemo<CurrentQuestionContext>(() => {
     const value = {
-      isLoading: isLoading || !currentQuestion?.voting,
-      setIsLoading,
+      isLoading: !currentQuestion?.voting,
+      isContextMenuLoading,
+      setIsContextMenuLoading,
+      isSubmitting,
+      setIsSubmitting,
       currenPageKey,
       currentQuestion,
       isInReanswerMode,
@@ -138,7 +143,7 @@ export const Provider = ({ children }: Props) => {
     value.menuItems = menuItems
 
     return value
-  }, [currentQuestion, isLoading])
+  }, [currentQuestion, isContextMenuLoading, isInReanswerMode, isSubmitting])
 
   return <Context.Provider value={value}>{children}</Context.Provider>
 }
