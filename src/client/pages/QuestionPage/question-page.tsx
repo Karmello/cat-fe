@@ -4,22 +4,15 @@ import { useLocation } from 'react-router-dom'
 import { Segment, Placeholder } from 'semantic-ui-react'
 import qs from 'qs'
 
-import { ModalName, PageKey } from 'client/utils'
+import { PageKey } from 'client/utils'
 import { readQuestionRequest } from 'client/http'
 import { getPageByKey } from 'client/helpers'
 import { resetQuestionsData } from 'client/store/actions'
-import { useStoreData } from 'client/hooks'
+import { useCurrentQuestionContext } from 'client/hooks'
 import { Question } from 'client/components'
 
 const QuestionPage = () => {
-  //
-  const {
-    api: { question, questions },
-    modal: {
-      [ModalName.QuestionModal]: { questionId },
-    },
-  } = useStoreData()
-
+  const { currentQuestion } = useCurrentQuestionContext()
   const dispatch = useDispatch()
   const { pathname, search } = useLocation()
 
@@ -34,9 +27,7 @@ const QuestionPage = () => {
     }
   }, [pathname, search])
 
-  const activeQuestion = question || questions.data.find(q => q._id === questionId)
-
-  if (!activeQuestion) {
+  if (!currentQuestion) {
     return (
       <Placeholder fluid style={{ height: '75px' }}>
         <Placeholder.Image rectangular />

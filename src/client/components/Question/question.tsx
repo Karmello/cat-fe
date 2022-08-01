@@ -1,17 +1,21 @@
-import { useStoreData } from 'client/hooks'
+import { Placeholder } from 'semantic-ui-react'
+import isEmpty from 'lodash/isEmpty'
+
+import { useCurrentQuestionContext } from 'client/hooks'
 import { PageKey } from 'client/utils'
 
 import ContextMenu from './ContextMenu/context-menu'
 import Heading from './Heading/heading'
 import Nav from './Nav/nav'
 import SubmitForm from './SubmitForm/submit-form'
+import Stats from './Stats/stats'
 
 const Question = () => {
-  const {
-    app: { currenPageKey },
-  } = useStoreData()
+  const { currenPageKey, currentQuestion, isInReanswerMode } = useCurrentQuestionContext()
 
   const displayNav = currenPageKey !== PageKey.QuestionPage
+  const displayPlaceholder = !currentQuestion?.voting
+  const displaySubmitForm = isEmpty(currentQuestion.voting) || isInReanswerMode
 
   return (
     <>
@@ -20,7 +24,15 @@ const Question = () => {
         <ContextMenu />
       </div>
       <Heading />
-      {/* <SubmitForm /> */}
+      {displayPlaceholder ? (
+        <Placeholder fluid style={{ height: '10px' }}>
+          <Placeholder.Image rectangular />
+        </Placeholder>
+      ) : displaySubmitForm ? (
+        <SubmitForm />
+      ) : (
+        <Stats />
+      )}
     </>
   )
 }

@@ -19,10 +19,8 @@ const Nav = () => {
   if (questions.count <= 1) return null
 
   const onNavigate = (direction: Direction) => {
-    //
     const currentIndex = questions.data.findIndex(q => q._id === questionId)
-
-    let newIndex, newNo
+    let newIndex: number, newNo: number
 
     if (direction === Direction.Prev) {
       if (currentIndex > 0) {

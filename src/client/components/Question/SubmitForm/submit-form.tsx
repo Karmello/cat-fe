@@ -1,20 +1,24 @@
-import { Formik, FormikProps } from 'formik'
-import { Divider } from 'semantic-ui-react'
+import { Formik } from 'formik'
+import {
+  Divider,
+  Form,
+  Checkbox,
+  Segment,
+  Button,
+  Header,
+  ButtonGroup,
+} from 'semantic-ui-react'
 
 import { QuestionSubmitFormValues } from 'client/utils'
 import { createAnswerRequest, updateAnswerRequest } from 'client/http'
-import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
+import { useCurrentQuestionContext } from 'client/hooks'
+import dict from 'client/dictionary'
 
-import Answers from './answers'
-import QuestionStats from './QuestionStats/question-stats'
 import initialValues from './initial-values'
 
 const SubmitForm = () => {
-  const { isInReanswerMode, setIsInReanswerMode } = useCurrentQuestionContext()
-
-  const {
-    api: { question },
-  } = useStoreData()
+  const { currentQuestion, isInReanswerMode, setIsInReanswerMode } =
+    useCurrentQuestionContext()
 
   const onSubmit = (
     values: QuestionSubmitFormValues,
@@ -22,36 +26,117 @@ const SubmitForm = () => {
   ): Promise<unknown> => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
     if (isInReanswerMode) {
-      updateAnswerRequest(question, values).then(() => {
+      updateAnswerRequest(currentQuestion, values).then(() => {
         setIsInReanswerMode(false)
         resetForm()
       })
     } else {
-      createAnswerRequest(question, values).catch(() => {
+      createAnswerRequest(currentQuestion, values).catch(() => {
         resetForm()
       })
     }
   }
 
+  const onCancelClick = () => setIsInReanswerMode(false)
+
   return (
-    <>
-      {question && (
-        <Formik initialValues={initialValues} onSubmit={onSubmit}>
-          {(formikProps: FormikProps<QuestionSubmitFormValues>) => {
-            return (
-              <>
-                <Divider />
-                {!question.voting || isInReanswerMode ? (
-                  <Answers formikProps={formikProps} />
-                ) : (
-                  <QuestionStats inputData={question} />
+    <Formik initialValues={initialValues} onSubmit={onSubmit}>
+      {({
+        values,
+        isSubmitting,
+        isValid,
+        dirty,
+        setFieldValue,
+        handleSubmit,
+        resetForm,
+      }) => {
+        const onSubmitClick = () => handleSubmit()
+        const onClearClick = () => resetForm()
+
+        const {
+          options: { multipleChoice, maxSelectable },
+          answers,
+        } = currentQuestion
+
+        return (
+          <>
+            <Segment basic>
+              {multipleChoice && maxSelectable < answers.length && (
+                <>
+                  <Header
+                    as="h5"
+                    color="blue"
+                    content={dict.forms.questionSubmiForm.maxSelectableInfo(
+                      maxSelectable
+                    )}
+                  />
+                  <Divider hidden />
+                </>
+              )}
+              {answers.map((answer, i) => {
+                const name = multipleChoice ? `answers[${i}].selected` : 'answer'
+                const onAnswerChange = (e, { value }) => {
+                  if (multipleChoice) {
+                    const numOfSelected = values.answers.filter(
+                      item => item.selected
+                    ).length
+                    setFieldValue(
+                      name,
+                      numOfSelected < maxSelectable ? !values.answers[i].selected : false
+                    )
+                  } else {
+                    setFieldValue(name, value)
+                  }
+                }
+                return (
+                  <div
+                    key={i}
+                    style={{ marginBottom: i < answers.length - 1 ? '10px' : '0' }}
+                  >
+                    <Form.Field
+                      control={Checkbox}
+                      name={name}
+                      label={answer}
+                      value={String(i)}
+                      checked={
+                        multipleChoice
+                          ? values.answers[i].selected
+                          : values.answer === String(i)
+                      }
+                      onChange={onAnswerChange}
+                      radio={!multipleChoice}
+                      disabled={isSubmitting}
+                    />
+                  </div>
+                )
+              })}
+            </Segment>
+            <Divider section />
+            <div style={{ textAlign: 'right' }}>
+              <ButtonGroup>
+                {isInReanswerMode && (
+                  <Button content={dict.modals.buttons.cancel} onClick={onCancelClick} />
                 )}
-              </>
-            )
-          }}
-        </Formik>
-      )}
-    </>
+                <Button
+                  content={dict.modals.buttons.clear}
+                  disabled={isSubmitting || !isValid || !dirty}
+                  onClick={onClearClick}
+                />
+                <Button
+                  positive
+                  type="submit"
+                  labelPosition="right"
+                  icon="checkmark"
+                  content={dict.modals.buttons.answer}
+                  disabled={isSubmitting || !isValid || !dirty}
+                  onClick={onSubmitClick}
+                />
+              </ButtonGroup>
+            </div>
+          </>
+        )
+      }}
+    </Formik>
   )
 }
 

@@ -6,7 +6,7 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
   //
   const {
     currenPageKey,
-    question,
+    currentQuestion,
     isInReanswerMode,
     isDeletable,
     isFollowable,
@@ -35,10 +35,12 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
       hide: !isReanswerable || isInReanswerMode,
     },
     {
-      label: question?.isFollowedByRequestor
+      label: currentQuestion?.isFollowedByRequestor
         ? dict.modals.question.header.dropdown.items.unfollow
         : dict.modals.question.header.dropdown.items.follow,
-      icon: question?.isFollowedByRequestor ? APP_ICONS.unfollow : APP_ICONS.followed,
+      icon: currentQuestion?.isFollowedByRequestor
+        ? APP_ICONS.unfollow
+        : APP_ICONS.followed,
       onClick: onFollowClick,
       hide: !isFollowable,
     },
@@ -51,7 +53,7 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
     {
       label: dict.modals.question.header.dropdown.items.share,
       icon: APP_ICONS.share,
-      onClick: () => onShareClick(question?._id.toString()),
+      onClick: () => onShareClick(currentQuestion?._id.toString()),
     },
     {
       label: dict.modals.question.header.dropdown.items.report,

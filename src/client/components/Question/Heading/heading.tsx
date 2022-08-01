@@ -1,35 +1,32 @@
 import { Header, Segment } from 'semantic-ui-react'
+import isEmpty from 'lodash/isEmpty'
 
 import { UserAvatar } from 'client/components'
-import { useStoreData } from 'client/hooks'
-import { ModalName } from 'client/utils'
+import { useCurrentQuestionContext } from 'client/hooks'
 import dict from 'client/dictionary'
 
 const Heading = () => {
-  const {
-    api: { questions, question },
-    modal: {
-      [ModalName.QuestionModal]: { questionId },
-    },
-  } = useStoreData()
+  const { currentQuestion } = useCurrentQuestionContext()
 
-  const activeQuestion = question || questions.data.find(q => q._id === questionId)
+  const hideAnswersCountInfo = !currentQuestion?.voting || isEmpty(currentQuestion.voting)
 
   return (
     <Segment basic>
       <div style={{ display: 'flex', alignItems: 'center' }}>
         <div style={{ paddingRight: '25px' }}>
-          <UserAvatar customUserId={String(activeQuestion.creatorId)} size="M" />
+          <UserAvatar customUserId={String(currentQuestion.creatorId)} size="M" />
         </div>
         <div style={{ flex: 1 }}>
           <Header as="h5">
-            <Header style={{ fontStyle: 'italic' }}>{activeQuestion.text}</Header>
+            <Header style={{ fontStyle: 'italic' }}>{currentQuestion.text}</Header>
             <Header.Subheader>
-              {dict.modals.question.content.creationDateInfo(activeQuestion.createdAt)}
+              {dict.modals.question.content.creationDateInfo(currentQuestion.createdAt)}
             </Header.Subheader>
-            <Header.Subheader>
+            <Header.Subheader
+              style={{ display: hideAnswersCountInfo ? 'none' : 'initial' }}
+            >
               {dict.modals.question.content.numOfVotesInfo(
-                activeQuestion.voting?.answersCount
+                currentQuestion.voting?.answersCount
               )}
             </Header.Subheader>
           </Header>

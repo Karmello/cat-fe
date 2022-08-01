@@ -1,5 +1,6 @@
 import React, { useState, useMemo, ReactNode } from 'react'
 import { useDispatch } from 'react-redux'
+import isEmpty from 'lodash/isEmpty'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { PageKey, AppSnackBarType, ModalName } from 'client/utils'
@@ -30,8 +31,12 @@ export const Provider = ({ children }: Props) => {
     modal: {
       [ModalName.QuestionModal]: { questionId },
     },
-    api: { user, question },
+    api: { user, question, questions },
   } = useStoreData()
+
+  const currentQuestion = useMemo(() => {
+    return question || questions.data.find(q => q._id === questionId)
+  }, [question, questionId])
 
   const dispatch = useDispatch()
 
@@ -46,7 +51,7 @@ export const Provider = ({ children }: Props) => {
       isFollowable = user._id !== question?.creatorId
       isReportable = user._id !== question?.creatorId
     }
-    isReanswerable = Boolean(question?.voting)
+    isReanswerable = question?.voting && !isEmpty(question.voting)
   }
 
   const onReqEnd = () => {
@@ -55,7 +60,7 @@ export const Provider = ({ children }: Props) => {
 
   const onRefreshClick = () => {
     setIsLoading(true)
-    readQuestionRequest(questionId).then(onReqEnd, onReqEnd)
+    readQuestionRequest(String(currentQuestion._id)).then(onReqEnd, onReqEnd)
   }
 
   const onShareClick = (id: string) => {
@@ -103,7 +108,7 @@ export const Provider = ({ children }: Props) => {
     const value = {
       isLoading: isLoading || !question,
       currenPageKey,
-      question,
+      currentQuestion,
       isInReanswerMode,
       setIsInReanswerMode,
       isDeletable,
@@ -124,7 +129,7 @@ export const Provider = ({ children }: Props) => {
     value.menuItems = menuItems
 
     return value
-  }, [isLoading, question])
+  }, [isLoading, currentQuestion])
 
   return <Context.Provider value={value}>{children}</Context.Provider>
 }
