@@ -23,7 +23,8 @@ export default {
     content: {
       creationDateInfo: (timestamp: number): string =>
         `Utworzono ${passedSince(timestamp)}`,
-      numOfVotesInfo: (numOfVotes: number): string => `Odpowiedziano ${numOfVotes}x`,
+      numOfVotesInfo: (numOfVotes: number): string =>
+        'Odpowiedziano ' + (numOfVotes !== undefined ? `${numOfVotes}x` : '...'),
       together: 'Razem',
     },
   },

@@ -2,7 +2,7 @@ import { useDispatch } from 'react-redux'
 import { Button, Grid } from 'semantic-ui-react'
 
 import { Direction, ModalName } from 'client/utils'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
 import { toggleModal } from 'client/store/actions'
 
 const Nav = () => {
@@ -13,6 +13,7 @@ const Nav = () => {
     },
   } = useStoreData()
 
+  const { isLoading } = useCurrentQuestionContext()
   const dispatch = useDispatch()
 
   if (questions.count <= 1) return null
@@ -62,9 +63,9 @@ const Nav = () => {
   return (
     <Grid.Column verticalAlign="middle">
       <Button.Group>
-        <Button icon="left chevron" onClick={onNavPrevClick} />
+        <Button icon="left chevron" onClick={onNavPrevClick} disabled={isLoading} />
         <Button.Or text={questionNo} />
-        <Button icon="right chevron" onClick={onNavNextClick} />
+        <Button icon="right chevron" onClick={onNavNextClick} disabled={isLoading} />
       </Button.Group>
     </Grid.Column>
   )

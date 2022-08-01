@@ -11,7 +11,7 @@ import {
   deleteFollowRequest,
   readQuestionRequest,
 } from 'client/http'
-import getMenuItems from 'client/components/Question/context-menu/menu-items'
+import getMenuItems from 'client/components/Question/ContextMenu/menu-items'
 import dict from 'client/dictionary'
 
 const Context = React.createContext<CurrentQuestionContext>(null)
@@ -101,7 +101,7 @@ export const Provider = ({ children }: Props) => {
 
   const value = useMemo<CurrentQuestionContext>(() => {
     const value = {
-      isLoading,
+      isLoading: isLoading || !question,
       currenPageKey,
       question,
       isInReanswerMode,

@@ -23,7 +23,8 @@ export default {
     content: {
       creationDateInfo: (timestamp: number): string =>
         `Created ${passedSince(timestamp)}`,
-      numOfVotesInfo: (numOfVotes: number): string => `Answered ${numOfVotes}x`,
+      numOfVotesInfo: (numOfVotes: number): string =>
+        'Answered ' + (numOfVotes !== undefined ? `${numOfVotes}x` : '...'),
       together: 'All together',
     },
   },

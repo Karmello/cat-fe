@@ -1,12 +1,13 @@
 import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import { Modal, Divider } from 'semantic-ui-react'
+import { Modal } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 import { storeQuestionData, toggleModal } from 'client/store/actions'
 import { readQuestionRequest } from 'client/http'
 import { useStoreData } from 'client/hooks'
+import { Question } from 'client/components'
 
 const QuestionModal = () => {
   const {
@@ -14,7 +15,6 @@ const QuestionModal = () => {
     modal: {
       [ModalName.QuestionModal]: { open, questionId },
     },
-    api: { questions, question },
   } = useStoreData()
 
   const dispatch = useDispatch()
@@ -32,17 +32,10 @@ const QuestionModal = () => {
 
   if (!questionId) return null
 
-  // const inputData = questions.data.find(q => q._id === questionId) || question
-
   return (
     <Modal open={open} centered={true} onClose={onClose}>
       <Modal.Content>
-        <div style={{ display: 'flex' }}>
-          <div style={{ flex: 1 }}>{/* <Nav /> */}</div>
-          <div>{/* <QuestionContextMenu /> */}</div>
-        </div>
-        <Divider />
-        {/* <QuestionSubmitForm /> */}
+        <Question />
       </Modal.Content>
     </Modal>
   )
