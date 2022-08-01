@@ -5,11 +5,8 @@ import { Modal, Divider } from 'semantic-ui-react'
 import { AccountStatus } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 import { storeQuestionData, toggleModal } from 'client/store/actions'
-import { QuestionContextMenu, QuestionSubmitForm } from 'client/components'
 import { readQuestionRequest } from 'client/http'
 import { useStoreData } from 'client/hooks'
-
-import Nav from './nav'
 
 const QuestionModal = () => {
   const {

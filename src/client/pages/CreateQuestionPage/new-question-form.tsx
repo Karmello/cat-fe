@@ -11,7 +11,6 @@ import {
 } from 'atw-shared/utils'
 
 import { CreateQuestionFormValues } from 'client/utils'
-import { MyDivider } from 'client/components'
 import { handleError } from 'client/helpers'
 import { checkPresence, checkMinLength, checkMaxLength } from 'client/validation'
 import dict from 'client/dictionary'
@@ -180,7 +179,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                       autoComplete="off"
                       error={handleError(errors, errorFieldName)}
                     />
-                    <MyDivider />
+                    <Divider hidden />
                   </div>
                 )
               })}

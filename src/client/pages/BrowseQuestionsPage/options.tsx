@@ -9,7 +9,6 @@ import {
   BrowseQuestionsFormValues,
   FormName,
 } from 'client/utils'
-import { MyDivider } from 'client/components'
 import { storeFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
@@ -63,7 +62,7 @@ const Options = ({ formikProps }: Props) => {
             {values.userFilter.username}
             <Icon name="delete" onClick={onUserFilterClear} />
           </Label>
-          <MyDivider height="5px" />
+          <Divider hidden />
         </div>
       )}
       {sortOptions.length > 1 && (
@@ -73,7 +72,7 @@ const Options = ({ formikProps }: Props) => {
             content={dict.browseQuestionsPage.fields.sort.label}
             style={{ fontSize: '13px', fontWeight: 'bold' }}
           />
-          <MyDivider height="5px" />
+          <Divider hidden />
           <Form.Group inline>
             {sortOptions.map((value, i) => (
               <Form.Radio
@@ -126,7 +125,7 @@ const Options = ({ formikProps }: Props) => {
         content={dict.browseQuestionsPage.fields.mustInclude.label}
         style={{ fontSize: '13px', fontWeight: 'bold' }}
       />
-      <MyDivider height="5px" />
+      <Divider hidden />
       <Form.Group inline>
         {[
           dict.browseQuestionsPage.fields.mustInclude.options.all,

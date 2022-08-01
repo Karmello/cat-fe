@@ -41,11 +41,12 @@
       "path": "src/client/hooks"
     },
     {
-      "name": "components",
-      "path": "src/client/components"
+      "name": "pages",
+      "path": "src/client/pages"
     },
     {
-      "path": "src/client/pages"
+      "name": "components",
+      "path": "src/client/components"
     }
   ],
   "settings": {}

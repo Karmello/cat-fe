@@ -20,7 +20,6 @@ import { SaveUserFormValues, AppSnackBarType } from 'client/utils'
 import { saveUserRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'
 import { getHandleApiErrorMethod, handleError } from 'client/helpers'
-import { MyDivider } from 'client/components'
 import {
   checkPresence,
   checkMinLength,
@@ -212,7 +211,7 @@ const SaveUserForm = (props: Props) => {
                     error={handleError(errors, 'email')}
                     maxLength={EMAIL_MAX_LENGTH}
                   />
-                  <MyDivider />
+                  <Divider hidden />
                 </>
               )}
               <Form.Input
@@ -226,7 +225,7 @@ const SaveUserForm = (props: Props) => {
                 error={handleError(errors, 'username')}
                 maxLength={USERNAME_MAX_LENGTH}
               />
-              <MyDivider />
+              <Divider hidden />
               {isNew && (
                 <>
                   <Form.Input
@@ -241,7 +240,7 @@ const SaveUserForm = (props: Props) => {
                     error={handleError(errors, 'password')}
                     maxLength={PASSWORD_MAX_LENGTH}
                   />
-                  <MyDivider />
+                  <Divider hidden />
                 </>
               )}
               <Form.Field
@@ -260,7 +259,7 @@ const SaveUserForm = (props: Props) => {
                 icon={false}
                 error={handleError(errors, 'dateOfBirth')}
               />
-              <MyDivider />
+              <Divider hidden />
               <Form.Dropdown
                 name="country"
                 label={dict.authPage.register.fields.country.label}
@@ -273,7 +272,7 @@ const SaveUserForm = (props: Props) => {
                 selection
                 error={handleError(errors, 'country')}
               />
-              <MyDivider />
+              <Divider hidden />
               <Form.Field
                 label={dict.authPage.register.fields.sex}
                 error={handleError(errors, 'sex')}

@@ -14,7 +14,7 @@ import {
 import { storeFormState, resetQuestionsData } from 'client/store/actions'
 import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers'
 import { readQuestionsRequest } from 'client/http'
-import { MySection, MyDivider, QuestionsList } from 'client/components'
+import { SectionContainer, QuestionsList } from 'client/components'
 import { useStoreData } from 'client/hooks'
 
 import Menu from './menu'
@@ -78,7 +78,7 @@ const BrowseQuestionsPage = () => {
 
   return (
     <>
-      <MySection name={PageKey.BrowseQuestionsPage}>
+      <SectionContainer name={PageKey.BrowseQuestionsPage}>
         <Formik
           initialValues={browseQuestionsForm}
           onSubmit={onSubmit}
@@ -113,11 +113,11 @@ const BrowseQuestionsPage = () => {
             )
           }}
         </Formik>
-      </MySection>
+      </SectionContainer>
       <Divider hidden section />
       <div id="questionListSection" style={{ minHeight: '700px' }}>
         <Nav onPageNoChange={onPageNoChange} />
-        <MyDivider />
+        <Divider hidden />
         <QuestionsList activePage={activePage} isLoading={isLoading} />
       </div>
       {questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (

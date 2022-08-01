@@ -11,7 +11,7 @@ type Props = {
 
 const height = '50px'
 
-const MySection = ({ name, noTopSpacing, children }: Props) => {
+const SectionContainer = ({ name, noTopSpacing, children }: Props) => {
   //
   const { iconName, header } = MY_PAGE_SECTION_CONFIG[name]
   const expandable = MY_PAGE_SECTION_CONFIG[name].expanded !== undefined
@@ -85,4 +85,4 @@ const MySection = ({ name, noTopSpacing, children }: Props) => {
   )
 }
 
-export default MySection
+export default SectionContainer

@@ -10,7 +10,6 @@ import {
 } from 'semantic-ui-react'
 
 import { QuestionSubmitFormValues } from 'client/utils'
-import { MyDivider } from 'client/components'
 import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
 import dict from 'client/dictionary'
 
@@ -44,7 +43,7 @@ const Answers = ({ formikProps }: Props) => {
               color="blue"
               content={dict.forms.questionSubmiForm.maxSelectableInfo(maxSelectable)}
             />
-            <MyDivider height="5px" />
+            <Divider hidden />
           </>
         )}
         {answers.map((answer, i) => {
@@ -76,7 +75,7 @@ const Answers = ({ formikProps }: Props) => {
                 radio={!multipleChoice}
                 disabled={isSubmitting}
               />
-              {i < answers.length - 1 && <MyDivider />}
+              {i < answers.length - 1 && <Divider hidden />}
             </div>
           )
         })}

@@ -2,7 +2,7 @@ import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
 import { FormName, PageKey } from 'client/utils'
 import { navigateTo } from 'client/helpers'
-import { SaveUserForm, MySection } from 'client/components'
+import { SaveUserForm, SectionContainer } from 'client/components'
 import { useStoreData } from 'client/hooks'
 import dict from 'client/dictionary'
 
@@ -20,21 +20,21 @@ const AuthPage = () => {
       <Grid.Column width="8">
         <Grid centered>
           <Grid.Column width={14}>
-            <MySection name={FormName.AuthenticationForm} noTopSpacing>
+            <SectionContainer name={FormName.AuthenticationForm} noTopSpacing>
               <Segment basic>
                 <LoginForm
                   onAuthSuccess={onAuthSuccess}
                   isMakingRequest={isMakingRequest}
                 />
               </Segment>
-            </MySection>
+            </SectionContainer>
           </Grid.Column>
         </Grid>
       </Grid.Column>
       <Grid.Column width="8">
         <Grid centered>
           <Grid.Column width={14}>
-            <MySection name={FormName.SaveUserForm} noTopSpacing>
+            <SectionContainer name={FormName.SaveUserForm} noTopSpacing>
               <Segment basic>
                 <Message info content={dict.authPage.register.info} />
                 <Divider hidden />
@@ -44,7 +44,7 @@ const AuthPage = () => {
                   isMakingRequest={isMakingRequest}
                 />
               </Segment>
-            </MySection>
+            </SectionContainer>
           </Grid.Column>
         </Grid>
       </Grid.Column>

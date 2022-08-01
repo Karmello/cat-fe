@@ -9,7 +9,7 @@ import {
   setCurrentAccountStatus,
 } from 'client/store/actions'
 import { getSocket } from 'client/socket'
-import { SaveUserForm, MySection } from 'client/components'
+import { SaveUserForm, SectionContainer } from 'client/components'
 import { useStoreData } from 'client/hooks'
 import dict from 'client/dictionary'
 
@@ -47,7 +47,7 @@ const SettingsPage = () => {
     window.open(user.config.payment.data.object.receipt_url, '_blank')
 
   return (
-    <MySection name={PageKey.SettingsPage}>
+    <SectionContainer name={PageKey.SettingsPage}>
       <Grid columns={2} stackable centered divided>
         <Grid.Column width={5}>
           <Grid centered>
@@ -195,7 +195,7 @@ const SettingsPage = () => {
           )}
         </Grid.Column>
       </Grid>
-    </MySection>
+    </SectionContainer>
   )
 }
 

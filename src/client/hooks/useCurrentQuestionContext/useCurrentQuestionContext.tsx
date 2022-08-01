@@ -11,7 +11,7 @@ import {
   deleteFollowRequest,
   readQuestionRequest,
 } from 'client/http'
-import getMenuItems from 'client/components/QuestionContextMenu/menu-items'
+import getMenuItems from 'client/components/Question/context-menu/menu-items'
 import dict from 'client/dictionary'
 
 const Context = React.createContext<CurrentQuestionContext>(null)

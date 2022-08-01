@@ -4,7 +4,7 @@ import { Formik } from 'formik'
 
 import { MIN_NUM_OF_ANSWERS, AppError } from 'atw-shared/utils'
 import { PageKey, AppSnackBarType } from 'client/utils'
-import { MySection } from 'client/components'
+import { SectionContainer } from 'client/components'
 import { createQuestionRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'
 import dict from 'client/dictionary'
@@ -40,7 +40,7 @@ const CreateQuestionPage = () => {
       })
 
   return (
-    <MySection name={PageKey.CreateQuestionPage}>
+    <SectionContainer name={PageKey.CreateQuestionPage}>
       <Formik
         initialValues={initialValues}
         initialErrors={initialErrors}
@@ -64,7 +64,7 @@ const CreateQuestionPage = () => {
         }}
       </Formik>
       <Divider hidden section />
-    </MySection>
+    </SectionContainer>
   )
 }
 

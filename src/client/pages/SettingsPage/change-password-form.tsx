@@ -5,7 +5,6 @@ import { Form, Loader, Button, Divider } from 'semantic-ui-react'
 
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
 import { UpdatePasswordFormValues, AppSnackBarType } from 'client/utils'
-import { MyDivider } from 'client/components'
 import {
   checkPresence,
   checkMinLength,
@@ -116,7 +115,7 @@ const ChangePasswordForm = () => {
                 error={handleError(errors, 'currentPassword')}
                 maxLength={PASSWORD_MAX_LENGTH}
               />
-              <MyDivider />
+              <Divider hidden />
               <Form.Input
                 name="newPassword"
                 type="password"

@@ -10,7 +10,7 @@ import { CurrentQuestionProvider } from 'client/hooks'
 import Loader from './loader'
 import SnackBar from './snack-bar'
 import NoAccessModal from './no-access-modal'
-import QuestionModal from './QuestionModal/question-modal'
+import QuestionModal from './question-modal'
 
 const App = () => {
   if (process.env.NODE_ENV === AppEnv.Test) return null

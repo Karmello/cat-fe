@@ -1,7 +1,6 @@
-import { Header, Segment, Grid } from 'semantic-ui-react'
+import { Header, Segment, Grid, Divider } from 'semantic-ui-react'
 import Slider from 'rsuite/lib/Slider'
 
-import { MyDivider } from 'client/components'
 import dict from 'client/dictionary'
 
 import cropperDefaults from './defaults'
@@ -39,7 +38,7 @@ const ToolsSection = ({ cropper, setCropper, disabled }: Props) => {
               </div>
             </Segment>
           </Grid.Row>
-          <MyDivider />
+          <Divider hidden />
           <Grid.Row>
             <Segment>
               <Header as="h5" content={dict.settingsPage.avatar.sliders.rotation} />

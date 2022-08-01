@@ -16,7 +16,6 @@ import {
   checkMaxLength,
   checkAlphaChars,
 } from 'client/validation'
-import { MyDivider } from 'client/components'
 import dict from 'client/dictionary'
 
 type Props = {
@@ -110,7 +109,7 @@ const LoginForm = ({ onAuthSuccess, isMakingRequest }: Props) => {
                 autoComplete="new-password"
                 maxLength={USERNAME_MAX_LENGTH}
               />
-              <MyDivider />
+              <Divider hidden />
               <Form.Input
                 name="password"
                 type="password"

@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Formik } from 'formik'
-import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
+import { Form, Button, Header, Modal, Icon, Segment, Divider } from 'semantic-ui-react'
 
 import { ReportReason } from 'atw-shared/utils'
 import { ModalName, AppSnackBarType } from 'client/utils'
-import { MyDivider } from 'client/components'
 import { useStoreData } from 'client/hooks'
 import { createQuestionReportRequest } from 'client/http'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
@@ -83,7 +82,7 @@ const ReportQuestionModal = () => {
                     onChange={(e, data) => setFieldValue('reason', data.value)}
                     radio
                   />
-                  <MyDivider height="5px" />
+                  <Divider hidden />
                   <Form.Checkbox
                     label={dict.modals.reportQuestion.reasons.badContent}
                     value={ReportReason.BadContent}
@@ -91,7 +90,7 @@ const ReportQuestionModal = () => {
                     onChange={(e, data) => setFieldValue('reason', data.value)}
                     radio
                   />
-                  <MyDivider height="5px" />
+                  <Divider hidden />
                   <Form.Checkbox
                     label={dict.modals.reportQuestion.reasons.wrongLanguage}
                     value={ReportReason.WrongLanguage}

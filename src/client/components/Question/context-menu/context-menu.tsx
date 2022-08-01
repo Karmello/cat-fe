@@ -1,18 +1,17 @@
+import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { useCurrentQuestionContext } from 'client/hooks'
 import dict from 'client/dictionary'
 
 import DeleteQuestionModal from './delete-question-modal'
 import ReportQuestionModal from './report-question-modal'
-import ContextMenu from './context-menu'
 
-const QuestionContextMenu = () => {
-  //
+const ContextMenu = () => {
   const { isDeletable, isReportable, isLoading, menuItems } = useCurrentQuestionContext()
 
   return (
     <>
       <div style={{ display: 'flex', height: '38px', justifyContent: 'flex-end' }}>
-        <ContextMenu
+        <ReusableContextMenu
           label={dict.modals.question.header.dropdown.label}
           isLoading={isLoading}
           isDisabled={isLoading}
@@ -25,4 +24,4 @@ const QuestionContextMenu = () => {
   )
 }
 
-export default QuestionContextMenu
+export default ContextMenu

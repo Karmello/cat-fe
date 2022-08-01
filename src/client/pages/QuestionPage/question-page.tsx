@@ -8,7 +8,6 @@ import { PageKey } from 'client/utils'
 import { readQuestionRequest } from 'client/http'
 import { getPageByKey } from 'client/helpers'
 import { resetQuestionsData } from 'client/store/actions'
-import { QuestionContextMenu, QuestionSubmitForm } from 'client/components'
 import { useStoreData } from 'client/hooks'
 
 const QuestionPage = () => {
@@ -31,22 +30,7 @@ const QuestionPage = () => {
     }
   }, [pathname, search])
 
-  return (
-    <>
-      {question ? (
-        <Segment raised>
-          <div style={{ textAlign: 'right' }}>
-            <QuestionContextMenu />
-          </div>
-          <QuestionSubmitForm />
-        </Segment>
-      ) : (
-        <Placeholder fluid style={{ height: '75px' }}>
-          <Placeholder.Image rectangular />
-        </Placeholder>
-      )}
-    </>
-  )
+  return <></>
 }
 
 export default QuestionPage

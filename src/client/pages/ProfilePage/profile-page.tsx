@@ -26,7 +26,7 @@ import {
   getUserAvatarUrl,
   Imgs,
 } from 'client/helpers'
-import { UserAvatar, MySection, MyDivider } from 'client/components'
+import { UserAvatar, SectionContainer } from 'client/components'
 import dict from 'client/dictionary'
 
 const ProfilePage = () => {
@@ -81,7 +81,7 @@ const ProfilePage = () => {
   if (!user) return null
 
   return (
-    <MySection name={PageKey.ProfilePage}>
+    <SectionContainer name={PageKey.ProfilePage}>
       <Grid columns={2} stackable>
         <Grid.Column width={10}>
           <div style={{ maxWidth: '400px', margin: '0 auto' }}>
@@ -110,7 +110,7 @@ const ProfilePage = () => {
                           </span>
                         )}
                       </Header>
-                      <MyDivider />
+                      <Divider hidden />
                       <Header.Subheader>
                         <div style={{ display: 'flex', alignItems: 'flex-end' }}>
                           <div>
@@ -142,7 +142,7 @@ const ProfilePage = () => {
                           </div>
                         </div>
                       </Header.Subheader>
-                      <MyDivider />
+                      <Divider hidden />
                       <Header.Subheader>
                         {dict.profilePage.badge.userSinceInfo(
                           profileData.user.config.registeredAt
@@ -224,7 +224,7 @@ const ProfilePage = () => {
           />
         </Grid.Column>
       </Grid>
-    </MySection>
+    </SectionContainer>
   )
 }
 

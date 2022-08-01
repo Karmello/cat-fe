@@ -1,11 +1,11 @@
-import { Header, Segment } from 'semantic-ui-react'
+import { Header, Segment, Divider } from 'semantic-ui-react'
 
-import { MyDivider, UserAvatar } from 'client/components'
+import { UserAvatar } from 'client/components'
 import { useStoreData } from 'client/hooks'
 import { ModalName } from 'client/utils'
 import dict from 'client/dictionary'
 
-const QuestionHeading = () => {
+const Heading = () => {
   const {
     api: { questions, question },
     modal: {
@@ -30,7 +30,7 @@ const QuestionHeading = () => {
             </Header.Subheader>
             {voting && (
               <>
-                <MyDivider height="5px" />
+                <Divider hidden />
                 <Header.Subheader>
                   {dict.modals.question.content.numOfVotesInfo(voting.answersCount)}
                 </Header.Subheader>
@@ -43,4 +43,4 @@ const QuestionHeading = () => {
   )
 }
 
-export default QuestionHeading
+export default Heading

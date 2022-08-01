@@ -2,7 +2,6 @@ import { Divider, Button, Form, Checkbox, Segment, Header } from 'semantic-ui-re
 import { FormikProps } from 'formik'
 
 import { CreateQuestionFormValues, QuestionSubmitFormValues } from 'client/utils'
-import { MyDivider } from 'client/components'
 import dict from 'client/dictionary'
 
 import { useContext } from './context'
@@ -74,7 +73,7 @@ const PreviewForm = ({ formikProps }: Props) => {
                   radio={!multipleChoice}
                   disabled={isSubmitting}
                 />
-                {i < answers.length - 1 && <MyDivider />}
+                {i < answers.length - 1 && <Divider hidden />}
               </div>
             )
           })}

@@ -7,9 +7,9 @@ import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
 
 import Answers from './answers'
 import QuestionStats from './QuestionStats/question-stats'
-import initialValues from './initialValues'
+import initialValues from './initial-values'
 
-const QuestionSubmitForm = () => {
+const SubmitForm = () => {
   const { isInReanswerMode, setIsInReanswerMode } = useCurrentQuestionContext()
 
   const {
@@ -55,4 +55,4 @@ const QuestionSubmitForm = () => {
   )
 }
 
-export default QuestionSubmitForm
+export default SubmitForm
