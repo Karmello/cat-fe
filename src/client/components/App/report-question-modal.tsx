@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Formik } from 'formik'
-import { Form, Button, Header, Modal, Icon, Segment, Divider } from 'semantic-ui-react'
+import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
 
 import { ReportReason } from 'atw-shared/utils'
 import { ModalName, AppSnackBarType } from 'client/utils'
@@ -66,14 +66,18 @@ const ReportQuestionModal = () => {
         const onSubmitButtonClick = () => handleSubmit()
 
         return (
-          <Modal size="mini" open={open} onClose={onCloseClick} centered>
-            <Header
-              icon={<Icon name="bug" color="red" />}
-              content={dict.modals.reportQuestion.header}
+          <Modal size="mini" open={open} onClose={onCloseClick}>
+            <Modal.Header
+              content={
+                <>
+                  <Icon name="bug" color="red" style={{ marginRight: 10 }} />
+                  {dict.modals.reportQuestion.header}
+                </>
+              }
             />
             <Modal.Content>
-              <Header as="h5">{dict.modals.reportQuestion.description}</Header>
               <Segment basic>
+                <Header as="h5">{dict.modals.reportQuestion.description}</Header>
                 <Form loading={isLoading} onSubmit={handleSubmit}>
                   <Form.Checkbox
                     label={dict.modals.reportQuestion.reasons.duplicate}
@@ -81,16 +85,16 @@ const ReportQuestionModal = () => {
                     checked={values.reason === ReportReason.Duplicate}
                     onChange={(e, data) => setFieldValue('reason', data.value)}
                     radio
+                    style={{ marginBottom: 10 }}
                   />
-                  <Divider hidden />
                   <Form.Checkbox
                     label={dict.modals.reportQuestion.reasons.badContent}
                     value={ReportReason.BadContent}
                     checked={values.reason === ReportReason.BadContent}
                     onChange={(e, data) => setFieldValue('reason', data.value)}
                     radio
+                    style={{ marginBottom: 10 }}
                   />
-                  <Divider hidden />
                   <Form.Checkbox
                     label={dict.modals.reportQuestion.reasons.wrongLanguage}
                     value={ReportReason.WrongLanguage}

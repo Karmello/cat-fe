@@ -80,24 +80,32 @@ export const Provider = ({ children }: Props) => {
   }
 
   const onDeleteClick = () => {
-    dispatch(toggleModal(ModalName.DeleteQuestionModal, true))
+    if (isDeletable) {
+      dispatch(toggleModal(ModalName.DeleteQuestionModal, true))
+    }
   }
 
   const onReportClick = () => {
-    dispatch(toggleModal(ModalName.ReportQuestionModal, true))
+    if (isReportable) {
+      dispatch(toggleModal(ModalName.ReportQuestionModal, true))
+    }
   }
 
   const onFollowClick = () => {
-    setIsLoading(true)
-    if (!question.isFollowedByRequestor) {
-      createFollowRequest(question).then(onReqEnd, onReqEnd)
-    } else {
-      deleteFollowRequest(question).then(onReqEnd, onReqEnd)
+    if (isFollowable) {
+      setIsLoading(true)
+      if (!question.isFollowedByRequestor) {
+        createFollowRequest(question).then(onReqEnd, onReqEnd)
+      } else {
+        deleteFollowRequest(question).then(onReqEnd, onReqEnd)
+      }
     }
   }
 
   const onReanswerClick = () => {
-    setIsInReanswerMode(!isInReanswerMode)
+    if (isReanswerable) {
+      setIsInReanswerMode(!isInReanswerMode)
+    }
   }
 
   const onModalClose = () => {
@@ -106,7 +114,7 @@ export const Provider = ({ children }: Props) => {
 
   const value = useMemo<CurrentQuestionContext>(() => {
     const value = {
-      isLoading: isLoading || !question,
+      isLoading: isLoading || !currentQuestion?.voting,
       setIsLoading,
       currenPageKey,
       currentQuestion,
@@ -130,7 +138,7 @@ export const Provider = ({ children }: Props) => {
     value.menuItems = menuItems
 
     return value
-  }, [isLoading, currentQuestion])
+  }, [currentQuestion, isLoading])
 
   return <Context.Provider value={value}>{children}</Context.Provider>
 }

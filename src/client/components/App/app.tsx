@@ -10,6 +10,8 @@ import { CurrentQuestionProvider } from 'client/hooks'
 import Loader from './loader'
 import SnackBar from './snack-bar'
 import NoAccessModal from './no-access-modal'
+import DeleteQuestionModal from './delete-question-modal'
+import ReportQuestionModal from './report-question-modal'
 import QuestionModal from './question-modal'
 
 const App = () => {
@@ -36,6 +38,8 @@ const App = () => {
         <SnackBar />
         <NoAccessModal />
         <QuestionModal />
+        <DeleteQuestionModal />
+        <ReportQuestionModal />
         <RootPage />
       </CurrentQuestionProvider>
     </div>

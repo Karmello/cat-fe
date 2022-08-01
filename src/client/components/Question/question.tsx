@@ -1,4 +1,4 @@
-import { Placeholder } from 'semantic-ui-react'
+import { Placeholder, Divider } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
 
 import { useCurrentQuestionContext } from 'client/hooks'
@@ -11,10 +11,10 @@ import SubmitForm from './SubmitForm/submit-form'
 import Stats from './Stats/stats'
 
 const Question = () => {
-  const { currenPageKey, currentQuestion, isInReanswerMode } = useCurrentQuestionContext()
+  const { currenPageKey, currentQuestion, isInReanswerMode, isLoading } =
+    useCurrentQuestionContext()
 
   const displayNav = currenPageKey !== PageKey.QuestionPage
-  const displayPlaceholder = !currentQuestion?.voting
   const displaySubmitForm = isEmpty(currentQuestion.voting) || isInReanswerMode
 
   return (
@@ -23,8 +23,9 @@ const Question = () => {
         <div style={{ flex: 1 }}>{displayNav && <Nav />}</div>
         <ContextMenu />
       </div>
+      <Divider hidden />
       <Heading />
-      {displayPlaceholder ? (
+      {isLoading ? (
         <Placeholder fluid style={{ height: '10px' }}>
           <Placeholder.Image rectangular />
         </Placeholder>

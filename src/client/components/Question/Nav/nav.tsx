@@ -13,7 +13,7 @@ const Nav = () => {
     },
   } = useStoreData()
 
-  const { isLoading, setIsLoading } = useCurrentQuestionContext()
+  const { isLoading } = useCurrentQuestionContext()
   const dispatch = useDispatch()
 
   if (questions.count <= 1) return null
