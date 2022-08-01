@@ -46,7 +46,17 @@ const DeleteQuestionModal = () => {
   }
 
   return (
-    <Modal size="mini" open={open} onClose={onCloseClick} centered>
+    <Modal
+      size="mini"
+      open={open}
+      onClose={onCloseClick}
+      centered={true}
+      style={{
+        position: 'absolute',
+        top: '50%',
+        transform: 'translateY(-50%)',
+      }}
+    >
       <Modal.Header>
         <Icon name="remove" color="red" style={{ marginRight: 10 }} />
         {dict.modals.deleteQuestion.header}

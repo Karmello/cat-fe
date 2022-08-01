@@ -35,7 +35,7 @@ const QuestionModal = () => {
   return (
     <Modal
       open={open}
-      centered={false}
+      centered={true}
       onClose={onClose}
       style={{ height: 'calc(92vh)', overflowY: 'scroll' }}
     >

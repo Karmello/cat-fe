@@ -32,7 +32,7 @@ const NoAccessModal = () => {
 
   return useMemo(() => {
     return (
-      <Modal size="mini" open={open} onClose={onClose}>
+      <Modal size="mini" open={open} onClose={onClose} centered={true}>
         <Header icon={icon} content={dict.modals.noAccess.header} />
         <Modal.Content>{MSG_TEXT[currentAccountStatus]}</Modal.Content>
         <Modal.Actions>
