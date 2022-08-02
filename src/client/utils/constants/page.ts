@@ -23,12 +23,12 @@ export const MY_PAGE_SECTION_CONFIG = {
     iconName: 'settings',
     header: dict.settingsPage.header,
   },
-  [FormName.SaveUserForm]: {
-    iconName: 'user plus',
-    header: dict.authPage.register.header,
-  },
   [FormName.AuthenticationForm]: {
     iconName: 'user circle',
     header: dict.authPage.login.header,
+  },
+  [FormName.RegistrationForm]: {
+    iconName: 'user plus',
+    header: dict.authPage.register.header,
   },
 }

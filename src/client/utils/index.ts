@@ -15,6 +15,7 @@ export { default as AuthenticationFormValues } from './types/form/Authentication
 export { default as BrowseQuestionsFormValues } from './types/form/BrowseQuestionsFormValues'
 export { default as CreateQuestionFormValues } from './types/form/CreateQuestionFormValues'
 export { default as QuestionSubmitFormValues } from './types/form/QuestionSubmitFormValues'
+export { default as RegisterFormValues } from './types/form/RegisterFormValues'
 export { default as SaveUserFormValues } from './types/form/SaveUserFormValues'
 export { default as UpdatePasswordFormValues } from './types/form/UpdatePasswordFormValues'
 

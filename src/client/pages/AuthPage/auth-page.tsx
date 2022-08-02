@@ -1,25 +1,58 @@
 import { useEffect, useState } from 'react'
 import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
-import { FormName, AuthenticationFormValues, PageKey } from 'client/utils'
-import { SaveUserForm, SectionContainer } from 'client/components'
-import { navigateTo } from 'client/helpers'
-import { authenticateUserRequest } from 'client/http'
+import {
+  FormName,
+  AuthenticationFormValues,
+  RegisterFormValues,
+  PageKey,
+} from 'client/utils'
+
+import { SectionContainer } from 'client/components'
+import { navigateTo, getHandleApiErrorMethod } from 'client/helpers'
+import { authenticateUserRequest, registerUserRequest } from 'client/http'
 import dict from 'client/dictionary'
 
 import LoginForm from './login-form'
+import RegisterForm from './register-form'
 
 const AuthPage = () => {
   const [loginApiError, setLoginApiError] = useState<string>('')
+  const [regisApiErrors, setRegisApiErrors] = useState(null)
 
   useEffect(() => setLoginApiError(''), [])
 
-  const handleLogin = (values: AuthenticationFormValues) =>
-    authenticateUserRequest(values)
+  const handleLogin = (values: AuthenticationFormValues) => {
+    return authenticateUserRequest(values)
       .then(() => {
         navigateTo(PageKey.HomePage)
       })
       .catch(err => setLoginApiError(err.response.data))
+  }
+
+  const handleRegistration = (values: RegisterFormValues) => {
+    return registerUserRequest(values)
+      .then(() => {
+        navigateTo(PageKey.HomePage)
+      })
+      .catch(getHandleApiErrorMethod(setRegisApiErrors))
+  }
+
+  const loginForm = (
+    <LoginForm
+      handleLogin={handleLogin}
+      loginApiError={loginApiError}
+      setLoginApiError={setLoginApiError}
+    />
+  )
+
+  const registerForm = (
+    <RegisterForm
+      handleRegistration={handleRegistration}
+      regisApiErrors={regisApiErrors}
+      setRegisApiErrors={setRegisApiErrors}
+    />
+  )
 
   return (
     <Grid columns={2} stackable>
@@ -27,13 +60,7 @@ const AuthPage = () => {
         <Grid centered>
           <Grid.Column width={14}>
             <SectionContainer name={FormName.AuthenticationForm} noTopSpacing>
-              <Segment basic>
-                <LoginForm
-                  handleLogin={handleLogin}
-                  loginApiError={loginApiError}
-                  setLoginApiError={setLoginApiError}
-                />
-              </Segment>
+              <Segment basic>{loginForm}</Segment>
             </SectionContainer>
           </Grid.Column>
         </Grid>
@@ -41,11 +68,11 @@ const AuthPage = () => {
       <Grid.Column width="8">
         <Grid centered>
           <Grid.Column width={14}>
-            <SectionContainer name={FormName.SaveUserForm} noTopSpacing>
+            <SectionContainer name={FormName.RegistrationForm} noTopSpacing>
               <Segment basic>
                 <Message info content={dict.authPage.register.info} />
                 <Divider hidden />
-                <SaveUserForm isNew={true} />
+                {registerForm}
               </Segment>
             </SectionContainer>
           </Grid.Column>

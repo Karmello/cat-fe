@@ -7,6 +7,7 @@ export { default as readStats } from './common/readStats'
 export { default as authenticateUserRequest } from './user/authenticateUser'
 export { default as makePaymentRequest } from './user/makePayment'
 export { default as readUser } from './user/readUser'
+export { default as registerUserRequest } from './user/registerUser'
 export { default as saveUserRequest } from './user/saveUser'
 export { default as updatePasswordRequest } from './user/updatePassword'
 
