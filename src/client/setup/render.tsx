@@ -1,16 +1,19 @@
 import ReactDOM from '@hot-loader/react-dom'
-import { createBrowserHistory } from 'history'
+import { Store } from 'redux'
 
+import { createBrowserHistory, History } from 'history'
+
+import { State } from 'client/utils'
 import createStore from 'client/store'
 import { parseDomInitState, getRootComponent } from 'client/helpers'
 
-let history
+let history: History
 
 export default () => {
   const rootElement = document.getElementById('root')
   const initialState = parseDomInitState()
 
-  let store
+  let store: Store<State>
 
   if (!history) history = createBrowserHistory()
 
@@ -29,4 +32,4 @@ export default () => {
   ReactDOM.render(getRootComponent(history, store), rootElement)
 }
 
-export const getHistory = () => history
+export const getHistory = (): History => history

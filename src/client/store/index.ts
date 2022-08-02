@@ -1,4 +1,4 @@
-import { configureStore } from '@reduxjs/toolkit'
+import { configureStore, Store } from '@reduxjs/toolkit'
 import thunk from 'redux-thunk'
 import { createLogger } from 'redux-logger'
 
@@ -7,9 +7,9 @@ import reducer from 'client/store/reducers'
 import { getInitialState } from 'client/helpers'
 import { APP_NAME, State } from 'client/utils'
 
-let store
+let store: Store<State>
 
-export default (state: State) => {
+export default (state: State): Store<State> => {
   const preloadedState = getInitialState(state)
   const { NODE_ENV, APP_ENV } = preloadedState.environment
 
@@ -26,9 +26,9 @@ export default (state: State) => {
       name: `${APP_NAME} - ${APP_ENV}`,
     },
     preloadedState,
-  })
+  }) as Store<State>
 
   return store
 }
 
-export const getStore = () => store
+export const getStore = (): Store<State> => store
