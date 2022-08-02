@@ -4,7 +4,6 @@ export { default as setError } from './app/setError'
 export { default as switchPage } from './app/switchPage'
 export { default as toggleLoading } from './app/toggleLoading'
 export { default as toggleSnackBar } from './app/toggleSnackBar'
-export { default as toggleMakingRequest } from './app/toggleMakingRequest'
 
 // configuration
 export { default as storeAuthToken } from './configuration/storeAuthToken'

@@ -30,7 +30,6 @@ export default (state: State) => {
     },
     app: {
       isLoading: false,
-      isMakingRequest: false,
       currentAccountStatus: AccountStatus.UNKNOWN,
       currenPageKey: PageKey.RootPage,
       snackBar: {

@@ -11,7 +11,6 @@ import {
   toggleLoading,
   toggleModal,
   setError,
-  toggleMakingRequest,
 } from 'client/store/actions'
 
 export default async (err: AxiosError) => {
@@ -33,7 +32,6 @@ export default async (err: AxiosError) => {
   }
 
   dispatch(httpResponseError(err))
-  dispatch(toggleMakingRequest(false))
 
   return Promise.reject(err)
 }

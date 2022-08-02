@@ -5,12 +5,7 @@ import { PageKey } from 'client/utils'
 import { geStore } from 'client/store'
 import { getDelayReqPromise, navigateTo } from 'client/helpers'
 
-import {
-  toggleLoading,
-  httpRequestError,
-  setError,
-  toggleMakingRequest,
-} from 'client/store/actions'
+import { toggleLoading, httpRequestError, setError } from 'client/store/actions'
 
 export default async (err: AxiosError) => {
   //
@@ -25,7 +20,6 @@ export default async (err: AxiosError) => {
   navigateTo(PageKey.ErrorPage)
 
   dispatch(httpRequestError(err))
-  dispatch(toggleMakingRequest(false))
 
   return Promise.reject(err)
 }

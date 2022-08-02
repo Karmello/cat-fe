@@ -1,25 +1,13 @@
 import { Action, ActionName } from 'client/utils'
 
-const {
-  SwitchPage,
-  ToggleLoading,
-  ToggleSnackBar,
-  SetError,
-  SetCurrentAccountStatus,
-  ToggleMakingRequest,
-} = ActionName
+const { SwitchPage, ToggleLoading, ToggleSnackBar, SetError, SetCurrentAccountStatus } =
+  ActionName
 
 export default (state = {}, action: Action) => {
   //
   const { type, payload } = action
 
   switch (type) {
-    //
-    case ToggleMakingRequest:
-      return {
-        ...state,
-        isMakingRequest: payload,
-      }
     //
     case SwitchPage:
       return {

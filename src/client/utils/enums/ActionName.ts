@@ -12,7 +12,6 @@ enum ActionName {
   ToggleLoading = 'TOGGLE_LOADING',
   ToggleModal = 'TOGGLE_MODAL',
   ToggleSnackBar = 'TOGGLE_SNACK_BAR',
-  ToggleMakingRequest = 'TOGGLE_MAKING_REQUEST',
   // form
   StoreFormState = 'STORE_FORM_STATE',
   ResetFormState = 'RESET_FORM_STATE',

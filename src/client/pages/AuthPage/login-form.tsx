@@ -8,33 +8,32 @@ import {
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,
 } from 'atw-shared/utils'
-import { AuthenticationFormValues } from 'client/utils'
-import { authenticateUserRequest } from 'client/http'
+
 import {
   checkPresence,
   checkMinLength,
   checkMaxLength,
   checkAlphaChars,
 } from 'client/validation'
-import dict from 'client/dictionary'
 
-type Props = {
-  onAuthSuccess: () => void
-  isMakingRequest: boolean
-}
+import { navigateTo } from 'client/helpers'
+import { AuthenticationFormValues, PageKey } from 'client/utils'
+import { authenticateUserRequest } from 'client/http'
+import dict from 'client/dictionary'
 
 const initialValues = {
   username: '',
   password: '',
 }
 
-const LoginForm = ({ onAuthSuccess, isMakingRequest }: Props) => {
-  //
+const LoginForm = () => {
   const [authFormAsyncErrMsg, setAuthFormAsyncErrMsg] = useState<string>('')
 
   const onSubmit = (values: AuthenticationFormValues) =>
     authenticateUserRequest(values)
-      .then(() => onAuthSuccess())
+      .then(() => {
+        navigateTo(PageKey.HomePage)
+      })
       .catch(err => setAuthFormAsyncErrMsg(err.response.data))
 
   useEffect(() => setAuthFormAsyncErrMsg(''), [])
@@ -58,7 +57,7 @@ const LoginForm = ({ onAuthSuccess, isMakingRequest }: Props) => {
       }) => {
         //
         const onClearBtnClick = () => {
-          if (!isSubmitting && !isMakingRequest) {
+          if (!isSubmitting) {
             resetForm()
             setAuthFormAsyncErrMsg('')
           }
@@ -92,9 +91,7 @@ const LoginForm = ({ onAuthSuccess, isMakingRequest }: Props) => {
               {dict.authPage.login.loader}
             </Loader>
             <Form
-              onSubmit={e =>
-                !isSubmitting && !isMakingRequest && isValid && handleSubmit(e)
-              }
+              onSubmit={e => !isSubmitting && isValid && handleSubmit(e)}
               error={Boolean(authFormAsyncErrMsg)}
             >
               {authFormAsyncErrMsg && (

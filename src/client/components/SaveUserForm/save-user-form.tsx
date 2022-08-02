@@ -13,13 +13,13 @@ import {
   USERNAME_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,
+  Sex
 } from 'atw-shared/utils'
 
-import { Sex } from 'atw-shared/utils'
-import { SaveUserFormValues, AppSnackBarType } from 'client/utils'
+import { SaveUserFormValues, AppSnackBarType, PageKey } from 'client/utils'
 import { saveUserRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'
-import { getHandleApiErrorMethod, handleError } from 'client/helpers'
+import { getHandleApiErrorMethod, handleError, navigateTo } from 'client/helpers'
 import {
   checkPresence,
   checkMinLength,
@@ -32,8 +32,6 @@ import dict from 'client/dictionary'
 type Props = {
   initialValues?: SaveUserFormValues
   isNew?: boolean
-  isMakingRequest?: boolean
-  onAuthSuccess?: () => void
 }
 
 const countries = COUNTRIES.map(c => ({
@@ -64,7 +62,7 @@ let _setErrors
 
 const SaveUserForm = (props: Props) => {
   const dispatch = useDispatch()
-  const { isNew, isMakingRequest, onAuthSuccess } = props
+  const { isNew } = props
   const [apiErrors, setApiErrors] = useState(null)
 
   useEffect(() => {
@@ -74,7 +72,9 @@ const SaveUserForm = (props: Props) => {
   const onSubmit = (values: SaveUserFormValues) => {
     if (isNew) {
       return saveUserRequest(values, true)
-        .then(() => onAuthSuccess())
+        .then(() => {
+          navigateTo(PageKey.HomePage)
+        })
         .catch(getHandleApiErrorMethod(setApiErrors))
     } else {
       return saveUserRequest(values, false)
@@ -165,7 +165,7 @@ const SaveUserForm = (props: Props) => {
         }
 
         const onClearBtnClick = () => {
-          if (!isSubmitting && !isMakingRequest) {
+          if (!isSubmitting) {
             resetForm()
             setApiErrors(null)
           }
@@ -178,7 +178,7 @@ const SaveUserForm = (props: Props) => {
             </Loader>
             <Form
               onSubmit={e => {
-                if (!isSubmitting && !isMakingRequest) {
+                if (!isSubmitting) {
                   if (!isValid) {
                     if (apiErrors) {
                       setErrors(apiErrors)

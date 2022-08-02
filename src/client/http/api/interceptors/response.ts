@@ -3,7 +3,7 @@ import { AxiosResponse } from 'axios'
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
 import { setLocalItem, getDelayReqPromise } from 'client/helpers'
 import { geStore } from 'client/store'
-import { httpResponse, toggleMakingRequest } from 'client/store/actions'
+import { httpResponse } from 'client/store/actions'
 
 export default async (res: AxiosResponse) => {
   //
@@ -18,7 +18,6 @@ export default async (res: AxiosResponse) => {
   if (token) setLocalItem(X_AUTH_TOKEN, token)
 
   dispatch(httpResponse(res))
-  dispatch(toggleMakingRequest(false))
 
   return res
 }

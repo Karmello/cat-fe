@@ -3,7 +3,6 @@ import { AppSnackBarType, PageKey } from 'client/utils'
 
 type App = {
   isLoading: boolean
-  isMakingRequest: boolean
   currentAccountStatus: AccountStatus
   currenPageKey: PageKey
   snackBar: {

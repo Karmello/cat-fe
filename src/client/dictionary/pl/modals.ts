@@ -12,7 +12,7 @@ export default {
           refresh: 'Odśwież',
           share: 'Udostępnij',
           follow: 'Obserwuj',
-          unfollow: 'Odobserwuj',
+          unfollow: 'Przestań obserwować',
           report: 'Zgłoś',
           delete: 'Usuń',
           reanswer: 'Zmień odpowiedź',
