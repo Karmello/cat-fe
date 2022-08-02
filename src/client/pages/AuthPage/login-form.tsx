@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { Formik } from 'formik'
 import { Form, Button, Loader, Message, Divider } from 'semantic-ui-react'
 
@@ -16,33 +15,21 @@ import {
   checkAlphaChars,
 } from 'client/validation'
 
-import { navigateTo } from 'client/helpers'
-import { AuthenticationFormValues, PageKey } from 'client/utils'
-import { authenticateUserRequest } from 'client/http'
+import { AuthenticationFormValues } from 'client/utils'
 import dict from 'client/dictionary'
 
-const initialValues = {
-  username: '',
-  password: '',
+type Props = {
+  handleLogin: (values: AuthenticationFormValues) => Promise<unknown>
+  loginApiError: string
+  setLoginApiError: (error: string) => void
 }
 
-const LoginForm = () => {
-  const [authFormAsyncErrMsg, setAuthFormAsyncErrMsg] = useState<string>('')
-
-  const onSubmit = (values: AuthenticationFormValues) =>
-    authenticateUserRequest(values)
-      .then(() => {
-        navigateTo(PageKey.HomePage)
-      })
-      .catch(err => setAuthFormAsyncErrMsg(err.response.data))
-
-  useEffect(() => setAuthFormAsyncErrMsg(''), [])
-
+const LoginForm = ({ handleLogin, loginApiError, setLoginApiError }: Props) => {
   return (
     <Formik
-      initialValues={initialValues}
-      initialErrors={initialValues}
-      onSubmit={onSubmit}
+      initialValues={{ username: '', password: '' }}
+      initialErrors={{ username: '', password: '' }}
+      onSubmit={handleLogin}
       validateOnChange={false}
       validateOnBlur={false}
     >
@@ -55,16 +42,16 @@ const LoginForm = () => {
         isValid,
         resetForm,
       }) => {
-        //
-        const onClearBtnClick = () => {
+        const onClearBtnClick = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+          e.preventDefault()
           if (!isSubmitting) {
             resetForm()
-            setAuthFormAsyncErrMsg('')
+            setLoginApiError('')
           }
         }
 
-        const onUsernameChange = (e, { value }) => {
-          if (authFormAsyncErrMsg) setAuthFormAsyncErrMsg('')
+        const onUsernameChange = (e: React.ChangeEvent<HTMLInputElement>, { value }) => {
+          if (loginApiError) setLoginApiError('')
           const err =
             checkPresence(value) ||
             checkAlphaChars()(value) ||
@@ -74,8 +61,8 @@ const LoginForm = () => {
           setFieldValue('username', value)
         }
 
-        const onPasswordChange = (e, { value }) => {
-          if (authFormAsyncErrMsg) setAuthFormAsyncErrMsg('')
+        const onPasswordChange = (e: React.ChangeEvent<HTMLInputElement>, { value }) => {
+          if (loginApiError) setLoginApiError('')
           const err =
             checkPresence(value) ||
             checkAlphaChars(true)(value) ||
@@ -92,11 +79,9 @@ const LoginForm = () => {
             </Loader>
             <Form
               onSubmit={e => !isSubmitting && isValid && handleSubmit(e)}
-              error={Boolean(authFormAsyncErrMsg)}
+              error={Boolean(loginApiError)}
             >
-              {authFormAsyncErrMsg && (
-                <Message error size="small" content={authFormAsyncErrMsg} />
-              )}
+              {loginApiError && <Message error size="small" content={loginApiError} />}
               <Form.Input
                 name="username"
                 label={dict.authPage.login.fields.username}
@@ -123,10 +108,7 @@ const LoginForm = () => {
                   basic
                   color="blue"
                   content={dict.authPage.login.clear}
-                  onClick={e => {
-                    e.preventDefault()
-                    onClearBtnClick()
-                  }}
+                  onClick={onClearBtnClick}
                 />
                 <Button type="submit" floated="right" color="blue" loading={isSubmitting}>
                   {dict.authPage.login.submit}
