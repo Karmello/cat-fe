@@ -12,7 +12,6 @@ type Props = {
 const height = '50px'
 
 const SectionContainer = ({ name, noTopSpacing, children }: Props) => {
-  //
   const { iconName, header } = MY_PAGE_SECTION_CONFIG[name]
   const expandable = MY_PAGE_SECTION_CONFIG[name].expanded !== undefined
   const [isExpanded, setIsExpanded] = useState<boolean>(

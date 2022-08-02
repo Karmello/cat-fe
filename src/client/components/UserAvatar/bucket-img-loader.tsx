@@ -12,7 +12,7 @@ type Props = {
   onClick?: () => void
 }
 
-type TStyle = {
+type Style = {
   margin: string
   borderRadius: string
   width: string
@@ -21,7 +21,6 @@ type TStyle = {
 }
 
 const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
-  //
   const [blobUrl, setBlobUrl] = useState(null)
 
   const loadImg = (imgSrc: string) => {
@@ -57,7 +56,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
     margin: '0 auto',
     borderRadius: '50%',
     ...AVATAR_DISPLAY_SIZE[size],
-  } as TStyle
+  } as Style
 
   if (onClick) style.cursor = 'pointer'
 
