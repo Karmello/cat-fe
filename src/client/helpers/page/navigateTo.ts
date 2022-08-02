@@ -3,7 +3,7 @@ import qs from 'qs'
 import { PageKey } from 'client/utils'
 import { getPageByKey } from 'client/helpers'
 import { getHistory } from 'client/render'
-import { geStore } from 'client/store'
+import { getStore } from 'client/store'
 
 export default (
   pageKey: PageKey,
@@ -11,7 +11,7 @@ export default (
   replaceInHistory?
 ) => {
   //
-  const { app } = geStore().getState()
+  const { app } = getStore().getState()
 
   const { push, replace } = getHistory()
   let path = getPageByKey(pageKey).path

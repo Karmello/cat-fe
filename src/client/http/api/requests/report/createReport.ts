@@ -1,11 +1,11 @@
 import { ApiUrlPath, ReportReason, IQuestion } from 'atw-shared/utils'
-import { geStore } from 'client/store'
+import { getStore } from 'client/store'
 import { api } from 'client/http'
 
 export default (question: IQuestion, reportReason: ReportReason): Promise<unknown> =>
   new Promise((resolve, reject) => {
     //
-    const { getState } = geStore()
+    const { getState } = getStore()
     const { environment } = getState()
 
     api

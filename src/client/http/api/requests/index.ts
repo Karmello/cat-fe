@@ -6,10 +6,10 @@ export { default as readStats } from './common/readStats'
 // user
 export { default as authenticateUserRequest } from './user/authenticateUser'
 export { default as makePaymentRequest } from './user/makePayment'
-export { default as readUser } from './user/readUser'
+export { default as readUserRequest } from './user/readUser'
 export { default as registerUserRequest } from './user/registerUser'
-export { default as saveUserRequest } from './user/saveUser'
 export { default as updatePasswordRequest } from './user/updatePassword'
+export { default as updateUserDetailsRequest } from './user/updateUserDetails'
 
 // question
 export { default as createQuestionRequest } from './question/createQuestion'

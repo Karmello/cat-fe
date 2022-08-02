@@ -31,4 +31,4 @@ export default (state: State) => {
   return store
 }
 
-export const geStore = () => store
+export const getStore = () => store

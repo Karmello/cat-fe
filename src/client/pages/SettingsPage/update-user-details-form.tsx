@@ -8,31 +8,24 @@ import {
   COUNTRIES,
   USER_MIN_AGE,
   AppEnv,
-  EMAIL_MAX_LENGTH,
   USERNAME_MIN_LENGTH,
   USERNAME_MAX_LENGTH,
-  PASSWORD_MIN_LENGTH,
-  PASSWORD_MAX_LENGTH,
-  Sex
+  Sex,
 } from 'atw-shared/utils'
 
-import { SaveUserFormValues, AppSnackBarType, PageKey } from 'client/utils'
-import { saveUserRequest } from 'client/http'
-import { toggleSnackBar } from 'client/store/actions'
-import { getHandleApiErrorMethod, handleError, navigateTo } from 'client/helpers'
 import {
   checkPresence,
   checkMinLength,
   checkMaxLength,
   checkAlphaChars,
-  checkEmail,
 } from 'client/validation'
-import dict from 'client/dictionary'
 
-type Props = {
-  initialValues?: SaveUserFormValues
-  isNew?: boolean
-}
+import { UpdateUserDetailsFormValues, AppSnackBarType } from 'client/utils'
+import { updateUserDetailsRequest } from 'client/http'
+import { toggleSnackBar } from 'client/store/actions'
+import { getHandleApiErrorMethod, handleError } from 'client/helpers'
+import { useStoreData } from 'client/hooks'
+import dict from 'client/dictionary'
 
 const countries = COUNTRIES.map(c => ({
   key: c.value,
@@ -40,64 +33,51 @@ const countries = COUNTRIES.map(c => ({
   flag: c.value.toLowerCase(),
   text: c.label,
 }))
-
 countries.unshift({ key: '', value: '', flag: '', text: '' })
 
 let maxDateOfBirth = new Date()
-
-if (process.env.NODE_ENV === AppEnv.Test)
+if (process.env.NODE_ENV === AppEnv.Test) {
   maxDateOfBirth = new Date('2007-08-22T16:58:45.343Z')
+}
 maxDateOfBirth.setFullYear(maxDateOfBirth.getFullYear() - USER_MIN_AGE)
 
-const initialValues = {
-  email: '',
+const initialErrors = {
   username: '',
-  password: '',
   dateOfBirth: '',
   country: '',
   sex: '',
 }
 
-let _setErrors
+const UpdateUserDetailsForm = () => {
+  const {
+    api: { user },
+  } = useStoreData()
 
-const SaveUserForm = (props: Props) => {
   const dispatch = useDispatch()
-  const { isNew } = props
   const [apiErrors, setApiErrors] = useState(null)
 
-  useEffect(() => {
-    if (apiErrors) _setErrors(apiErrors)
-  }, [apiErrors])
-
-  const onSubmit = (values: SaveUserFormValues) => {
-    if (isNew) {
-      return saveUserRequest(values, true)
-        .then(() => {
-          navigateTo(PageKey.HomePage)
-        })
-        .catch(getHandleApiErrorMethod(setApiErrors))
-    } else {
-      return saveUserRequest(values, false)
-        .then(() =>
-          dispatch(
-            toggleSnackBar(
-              AppSnackBarType.Success,
-              dict.settingsPage.userDetails.messages.saved
-            )
+  const handleUserDetailsUpdate = (values: UpdateUserDetailsFormValues) => {
+    return updateUserDetailsRequest(values)
+      .then(() =>
+        dispatch(
+          toggleSnackBar(
+            AppSnackBarType.Success,
+            dict.settingsPage.userDetails.messages.saved
           )
         )
-        .catch(getHandleApiErrorMethod(setApiErrors))
-    }
+      )
+      .catch(getHandleApiErrorMethod(setApiErrors))
   }
 
   return (
     <Formik
-      initialValues={isNew ? initialValues : props.initialValues}
-      initialErrors={isNew ? initialValues : {}}
-      onSubmit={onSubmit}
+      initialValues={user}
+      initialErrors={initialErrors}
+      onSubmit={handleUserDetailsUpdate}
       validateOnChange={false}
       validateOnBlur={false}
-      enableReinitialize={!isNew}
+      enableReinitialize={true}
+      isInitialValid={true}
     >
       {formik => {
         const {
@@ -112,13 +92,9 @@ const SaveUserForm = (props: Props) => {
           isValid,
         } = formik
 
-        _setErrors = setErrors
-
-        const onEmailChange = (e, { value }) => {
-          const err = checkPresence(value) || checkEmail(value)
-          setFieldError('email', err || undefined)
-          setFieldValue('email', value)
-        }
+        useEffect(() => {
+          if (apiErrors) setErrors(apiErrors)
+        }, [apiErrors, setErrors])
 
         const onUsernameChange = (e, { value }) => {
           const err =
@@ -128,16 +104,6 @@ const SaveUserForm = (props: Props) => {
             checkMaxLength(USERNAME_MAX_LENGTH)(value)
           setFieldError('username', err || undefined)
           setFieldValue('username', value)
-        }
-
-        const onPasswordChange = (e, { value }) => {
-          const err =
-            checkPresence(value) ||
-            checkAlphaChars(true)(value) ||
-            checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
-            checkMaxLength(PASSWORD_MAX_LENGTH)(value)
-          setFieldError('password', err || undefined)
-          setFieldValue('password', value)
         }
 
         const onDateOfBirthChange = (e, { value }) => {
@@ -164,7 +130,25 @@ const SaveUserForm = (props: Props) => {
           setFieldValue('sex', value)
         }
 
-        const onClearBtnClick = () => {
+        const onSubmit = e => {
+          if (!isSubmitting) {
+            if (!isValid) {
+              if (apiErrors) {
+                setErrors(apiErrors)
+              } else {
+                onUsernameChange(e, { value: values.username })
+                onDateOfBirthChange(e, { value: new Date(values.dateOfBirth) })
+                onCountryChange(e, { value: values.country })
+                onSexChange(e, { value: values.sex })
+              }
+            } else {
+              handleSubmit(e)
+            }
+          }
+        }
+
+        const onResetBtnClick = e => {
+          e.preventDefault()
           if (!isSubmitting) {
             resetForm()
             setApiErrors(null)
@@ -174,44 +158,9 @@ const SaveUserForm = (props: Props) => {
         return (
           <>
             <Loader indeterminate active={isSubmitting}>
-              {isNew ? dict.authPage.register.loader : dict.settingsPage.loader}
+              {dict.settingsPage.loader}
             </Loader>
-            <Form
-              onSubmit={e => {
-                if (!isSubmitting) {
-                  if (!isValid) {
-                    if (apiErrors) {
-                      setErrors(apiErrors)
-                    } else {
-                      onEmailChange(e, { value: values.email })
-                      onUsernameChange(e, { value: values.username })
-                      onPasswordChange(e, { value: values.password })
-                      onDateOfBirthChange(e, { value: values.dateOfBirth })
-                      onCountryChange(e, { value: values.country })
-                      onSexChange(e, { value: values.sex })
-                    }
-                  } else {
-                    handleSubmit(e)
-                  }
-                }
-              }}
-            >
-              {isNew && (
-                <>
-                  <Form.Input
-                    name="email"
-                    label={dict.authPage.register.fields.email.label}
-                    placeholder={dict.authPage.register.fields.email.placeholder}
-                    value={values.email}
-                    onChange={onEmailChange}
-                    disabled={isSubmitting}
-                    autoComplete="off"
-                    error={handleError(errors, 'email')}
-                    maxLength={EMAIL_MAX_LENGTH}
-                  />
-                  <Divider hidden />
-                </>
-              )}
+            <Form onSubmit={onSubmit}>
               <Form.Input
                 name="username"
                 label={dict.authPage.register.fields.username}
@@ -224,23 +173,6 @@ const SaveUserForm = (props: Props) => {
                 maxLength={USERNAME_MAX_LENGTH}
               />
               <Divider hidden />
-              {isNew && (
-                <>
-                  <Form.Input
-                    name="password"
-                    type="password"
-                    label={dict.authPage.register.fields.password}
-                    placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
-                    value={values.password}
-                    onChange={onPasswordChange}
-                    disabled={isSubmitting}
-                    autoComplete="off"
-                    error={handleError(errors, 'password')}
-                    maxLength={PASSWORD_MAX_LENGTH}
-                  />
-                  <Divider hidden />
-                </>
-              )}
               <Form.Field
                 name="dateOfBirth"
                 control={SemanticDatepicker}
@@ -308,16 +240,11 @@ const SaveUserForm = (props: Props) => {
                 <Button
                   basic
                   color="blue"
-                  content={
-                    isNew ? dict.authPage.register.clear : dict.settingsPage.buttons.reset
-                  }
-                  onClick={e => {
-                    e.preventDefault()
-                    onClearBtnClick()
-                  }}
+                  content={dict.settingsPage.buttons.reset}
+                  onClick={onResetBtnClick}
                 />
                 <Button type="submit" color="blue" loading={isSubmitting}>
-                  {isNew ? dict.authPage.register.submit : dict.settingsPage.buttons.save}
+                  {dict.settingsPage.buttons.save}
                 </Button>
               </Button.Group>
             </Form>
@@ -328,4 +255,4 @@ const SaveUserForm = (props: Props) => {
   )
 }
 
-export default SaveUserForm
+export default UpdateUserDetailsForm

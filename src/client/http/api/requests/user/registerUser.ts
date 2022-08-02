@@ -2,7 +2,7 @@ import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath, HttpMethod, X_AUTH_TOKEN, Filter } from 'atw-shared/utils'
 import { RegisterFormValues, FormName } from 'client/utils'
-import { geStore } from 'client/store'
+import { getStore } from 'client/store'
 import { getAccountStatus } from 'client/helpers'
 import { api } from 'client/http'
 
@@ -14,7 +14,7 @@ import {
 } from 'client/store/actions'
 
 export default async (formValues: RegisterFormValues): Promise<unknown> => {
-  const { dispatch, getState } = geStore()
+  const { dispatch, getState } = getStore()
 
   const {
     environment: { API_PATH },

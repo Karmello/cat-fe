@@ -3,12 +3,12 @@ import { PageKey, ModalName } from 'client/utils'
 import { navigateTo } from 'client/helpers'
 import { api } from 'client/http'
 import { toggleModal, resetQuestionsData, setError } from 'client/store/actions'
-import { geStore } from 'client/store'
+import { getStore } from 'client/store'
 
 export default (_id: string): Promise<unknown> =>
   new Promise((resolve, reject) => {
     //
-    const { dispatch, getState } = geStore()
+    const { dispatch, getState } = getStore()
     const { environment, app } = getState()
 
     api

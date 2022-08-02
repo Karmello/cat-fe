@@ -2,14 +2,14 @@ import { AxiosResponse } from 'axios'
 
 import { ApiUrlPath, AppError, AccountStatus } from 'atw-shared/utils'
 import { CreateQuestionFormValues, ModalName } from 'client/utils'
-import { geStore } from 'client/store'
+import { getStore } from 'client/store'
 import { storeQuestionData, toggleModal } from 'client/store/actions'
 import { api } from 'client/http'
 
 export default (formValues: CreateQuestionFormValues): Promise<unknown> =>
   new Promise((resolve, reject) => {
     //
-    const { dispatch, getState } = geStore()
+    const { dispatch, getState } = getStore()
     const { app, environment } = getState()
 
     // account status check

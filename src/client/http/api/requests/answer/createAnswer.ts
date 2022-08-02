@@ -1,6 +1,6 @@
 import { IQuestion, ApiUrlPath, AccountStatus } from 'atw-shared/utils'
 import { ModalName, QuestionSubmitFormValues } from 'client/utils'
-import { geStore } from 'client/store'
+import { getStore } from 'client/store'
 import { toggleModal, storeQuestionData } from 'client/store/actions'
 import { api } from 'client/http'
 
@@ -9,7 +9,7 @@ export default async (
   formValues: QuestionSubmitFormValues
 ): Promise<unknown> => {
   //
-  const { dispatch, getState } = geStore()
+  const { dispatch, getState } = getStore()
   const { environment, app } = getState()
   const selectedIndexes = []
 

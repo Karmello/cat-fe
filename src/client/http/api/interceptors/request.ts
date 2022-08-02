@@ -1,13 +1,13 @@
 import { AxiosRequestConfig } from 'axios'
 
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
-import { geStore } from 'client/store'
+import { getStore } from 'client/store'
 import { httpRequest } from 'client/store/actions'
 import { getLocalItem } from 'client/helpers'
 
 export default (config: AxiosRequestConfig) => {
   //
-  const { dispatch, getState } = geStore()
+  const { dispatch, getState } = getStore()
   const { environment } = getState()
 
   config.start = Date.now()

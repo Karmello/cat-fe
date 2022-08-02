@@ -4,8 +4,8 @@ enum FormName {
   CreateQuestionForm = 'create-question-form',
   QuestionSubmitForm = 'question-submit-form',
   RegistrationForm = 'registration-form',
-  SaveUserForm = 'save-user-form',
   UpdatePasswordForm = 'update-password-form',
+  UpdateUserDetailsForm = 'update-user-details-form',
 }
 
 export default FormName

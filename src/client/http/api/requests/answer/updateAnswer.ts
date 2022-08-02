@@ -1,6 +1,6 @@
 import { IQuestion, ApiUrlPath } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
-import { geStore } from 'client/store'
+import { getStore } from 'client/store'
 import { storeQuestionData } from 'client/store/actions'
 import { api } from 'client/http'
 
@@ -10,7 +10,7 @@ export default (
 ): Promise<unknown> =>
   new Promise((resolve, reject) => {
     //
-    const { dispatch, getState } = geStore()
+    const { dispatch, getState } = getStore()
     const { environment } = getState()
     const selectedIndexes = []
 

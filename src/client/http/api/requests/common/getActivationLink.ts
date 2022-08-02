@@ -1,9 +1,9 @@
 import { ApiUrlPath } from 'atw-shared/utils'
-import { geStore } from 'client/store'
+import { getStore } from 'client/store'
 import { api } from 'client/http'
 
 export default async (): Promise<unknown> => {
   //
-  const { API_PATH } = geStore().getState().environment
+  const { API_PATH } = getStore().getState().environment
   return await api.get(API_PATH + ApiUrlPath.UserActivationLink)
 }

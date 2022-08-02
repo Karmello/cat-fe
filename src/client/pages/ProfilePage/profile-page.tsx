@@ -15,7 +15,7 @@ import qs from 'qs'
 
 import { Filter, COUNTRIES, SortBy, AccountStatus } from 'atw-shared/utils'
 import { FormName, COUNTRY_FLAG_SIZE, ProfileData, PageKey } from 'client/utils'
-import { readUser } from 'client/http'
+import { readUserRequest } from 'client/http'
 import { storeFormState } from 'client/store/actions'
 import { useStoreData } from 'client/hooks'
 import {
@@ -48,7 +48,7 @@ const ProfilePage = () => {
     if (pathname === pagePath) {
       const { _id } = qs.parse(search.substring(1))
       Imgs.remove(getUserAvatarUrl(user._id.toString()))
-      readUser(_id as string).then(
+      readUserRequest(_id as string).then(
         res => seProfileData(res.data),
         () => seProfileData(null)
       )

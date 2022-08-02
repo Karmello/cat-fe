@@ -1,14 +1,14 @@
 import { ApiUrlPath, Filter, IQuestion } from 'atw-shared/utils'
 import { PageKey, FormName } from 'client/utils'
 import { storeQuestionData } from 'client/store/actions'
-import { geStore } from 'client/store'
+import { getStore } from 'client/store'
 import { api } from 'client/http'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 
 export default (inputData: IQuestion): Promise<unknown> =>
   new Promise((resolve, reject) => {
     //
-    const { dispatch, getState } = geStore()
+    const { dispatch, getState } = getStore()
     const { environment, app, form } = getState()
 
     api

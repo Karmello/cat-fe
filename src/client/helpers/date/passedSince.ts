@@ -1,9 +1,9 @@
 import { formatDistance } from 'date-fns'
-import { geStore } from 'client/store'
+import { getStore } from 'client/store'
 
 export default (timestamp: number): string => {
   //
-  const { APP_LANG } = geStore().getState().environment
+  const { APP_LANG } = getStore().getState().environment
 
   return formatDistance(timestamp, Date.now(), {
     addSuffix: true,
