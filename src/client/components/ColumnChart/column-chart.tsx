@@ -23,7 +23,6 @@ VictoryTheme.material.axis.style.tickLabels = {
 }
 
 const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: Props) => {
-  //
   const getColumnColor = ({ index }: { index: number }) =>
     alpha(DARK_BROWN, Number(data[index].votes / totalVotes))
 

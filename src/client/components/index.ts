@@ -1,4 +1,5 @@
 export { default as App } from './App/app'
+export { default as ColumnChart } from './ColumnChart/column-chart'
 export { default as ContextMenu } from './ContextMenu/context-menu'
 export { default as Question } from './Question/question'
 export { default as QuestionsList } from './QuestionsList/questions-list'
