@@ -29,7 +29,7 @@ const App = () => {
     return window.removeEventListener('popstate', () =>
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
     )
-  }, [dispatch])
+  }, [])
 
   return (
     <div id="App">

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { Modal } from 'semantic-ui-react'
 
@@ -30,20 +30,21 @@ const QuestionModal = () => {
     dispatch(storeQuestionData(null))
   }
 
-  if (!questionId) return null
-
-  return (
-    <Modal
-      open={open}
-      centered={true}
-      onClose={onClose}
-      style={{ height: 'calc(92vh)', overflowY: 'scroll' }}
-    >
-      <Modal.Content>
-        <Question />
-      </Modal.Content>
-    </Modal>
-  )
+  return useMemo(() => {
+    if (!questionId) return null
+    return (
+      <Modal
+        open={open}
+        centered={true}
+        onClose={onClose}
+        style={{ height: 'calc(92vh)', overflowY: 'scroll' }}
+      >
+        <Modal.Content>
+          <Question />
+        </Modal.Content>
+      </Modal>
+    )
+  }, [questionId])
 }
 
 export default QuestionModal

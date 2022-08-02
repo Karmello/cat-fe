@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { Container } from 'semantic-ui-react'
@@ -115,28 +115,30 @@ const RootPage = () => {
     }
   }, [pathname])
 
-  // Showing white empty page when root page as current page
-  if (currenPageKey === PageKey.RootPage) return null
+  return useMemo(() => {
+    // Showing white empty page when root page as current page
+    if (currenPageKey === PageKey.RootPage) return null
 
-  const currenPage = getPageByKey(currenPageKey)
+    const currenPage = getPageByKey(currenPageKey)
 
-  return (
-    <>
-      <TopBar />
-      <Container fluid>
-        <PageContainer>
-          {currenPageKey !== PageKey.ErrorPage && (
-            <AccountActivationMsg
-              user={user}
-              currentAccountStatus={currentAccountStatus}
-            />
-          )}
-          <currenPage.component />
-        </PageContainer>
-      </Container>
-      <Footer />
-    </>
-  )
+    return (
+      <>
+        <TopBar />
+        <Container fluid>
+          <PageContainer>
+            {currenPageKey !== PageKey.ErrorPage && (
+              <AccountActivationMsg
+                user={user}
+                currentAccountStatus={currentAccountStatus}
+              />
+            )}
+            <currenPage.component />
+          </PageContainer>
+        </Container>
+        <Footer />
+      </>
+    )
+  }, [currenPageKey])
 }
 
 export default RootPage
