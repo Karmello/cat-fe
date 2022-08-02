@@ -3,7 +3,7 @@ import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus, SocketEvent } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'client/utils'
-import { getSocket } from 'client/socket'
+import { getSocket } from 'client/setup/socket'
 import { SectionContainer } from 'client/components'
 import { useStoreData } from 'client/hooks'
 import dict from 'client/dictionary'

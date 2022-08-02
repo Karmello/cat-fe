@@ -2,13 +2,13 @@ import qs from 'qs'
 
 import { PageKey } from 'client/utils'
 import { getPageByKey } from 'client/helpers'
-import { getHistory } from 'client/render'
+import { getHistory } from 'client/setup/render'
 import { getStore } from 'client/store'
 
 export default (
   pageKey: PageKey,
   query?: { [key: string]: string },
-  replaceInHistory?
+  replaceInHistory?: boolean
 ) => {
   const { app } = getStore().getState()
 
