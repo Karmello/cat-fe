@@ -3,16 +3,17 @@ import { Button, Form, Divider, Header, Label, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
 import { Filter, QUESTION_KEYWORDS_MAX_LENGTH, SortBy } from 'atw-shared/utils'
+import { storeFormState } from 'client/store/actions'
+import { submitBrowseQuestionsForm } from 'client/helpers'
+import { useStoreData } from 'client/hooks'
+import dict from 'client/dictionary'
+
 import {
   BROWSE_QUESTIONS_FORM_CONFIG,
   SORT_OPTIONS,
   BrowseQuestionsFormValues,
   FormName,
 } from 'client/utils'
-import { storeFormState } from 'client/store/actions'
-import { submitBrowseQuestionsForm } from 'client/helpers'
-import { useStoreData } from 'client/hooks'
-import dict from 'client/dictionary'
 
 import {
   getOnSortByChangeHandler,
@@ -29,7 +30,6 @@ type Props = {
 }
 
 const Options = ({ formikProps }: Props) => {
-  //
   const dispatch = useDispatch()
   const { form } = useStoreData()
   const { isLoading, setActivePage } = useContext()
@@ -72,8 +72,7 @@ const Options = ({ formikProps }: Props) => {
             content={dict.browseQuestionsPage.fields.sort.label}
             style={{ fontSize: '13px', fontWeight: 'bold' }}
           />
-          <Divider hidden />
-          <Form.Group inline>
+          <Form.Group inline style={{ marginTop: 10 }}>
             {sortOptions.map((value, i) => (
               <Form.Radio
                 key={i}
@@ -92,7 +91,7 @@ const Options = ({ formikProps }: Props) => {
           <Divider section />
         </>
       )}
-      <div style={{ display: 'flex', alignItems: 'flex-end', marginBottom: '15px' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end' }}>
         <div style={{ flex: 1 }}>
           <Form.Input
             name="keywords"
@@ -102,6 +101,7 @@ const Options = ({ formikProps }: Props) => {
             onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
             autoComplete="off"
             maxLength={QUESTION_KEYWORDS_MAX_LENGTH}
+            style={{ marginTop: 10 }}
           />
         </div>
         <div style={{ marginLeft: '10px' }}>
@@ -120,13 +120,13 @@ const Options = ({ formikProps }: Props) => {
           </Button>
         </div>
       </div>
+      <Divider section />
       <Header
         as="label"
         content={dict.browseQuestionsPage.fields.mustInclude.label}
         style={{ fontSize: '13px', fontWeight: 'bold' }}
       />
-      <Divider hidden />
-      <Form.Group inline>
+      <Form.Group inline style={{ marginTop: 10 }}>
         {[
           dict.browseQuestionsPage.fields.mustInclude.options.all,
           dict.browseQuestionsPage.fields.mustInclude.options.any,
