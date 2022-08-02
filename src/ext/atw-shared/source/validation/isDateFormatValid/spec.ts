@@ -1,7 +1,6 @@
 import isDateFormatValid from './'
 
 describe('isDateFormatValid', () => {
-  //
   it('empty string => false', () => {
     expect(isDateFormatValid('')).toBeFalsy()
   })

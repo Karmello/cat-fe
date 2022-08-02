@@ -10,7 +10,6 @@ export default (
   query?: { [key: string]: string },
   replaceInHistory?
 ) => {
-  //
   const { app } = getStore().getState()
 
   const { push, replace } = getHistory()

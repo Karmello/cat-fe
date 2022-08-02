@@ -4,7 +4,6 @@ import { api } from 'client/http'
 
 export default (question: IQuestion, reportReason: ReportReason): Promise<unknown> =>
   new Promise((resolve, reject) => {
-    //
     const { getState } = getStore()
     const { environment } = getState()
 

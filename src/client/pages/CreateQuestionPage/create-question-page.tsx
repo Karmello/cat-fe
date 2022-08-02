@@ -11,12 +11,11 @@ import dict from 'client/dictionary'
 
 import NewQuestionForm from './new-question-form'
 import PreviewForm from './preview-form'
-import initialValues from './initialValues'
-import initialErrors from './initialErrors'
+import initialValues from './initial-values'
+import initialErrors from './initial-errors'
 import { Provider, useContext } from './context'
 
 const CreateQuestionPage = () => {
-  //
   const { setCurrentViewNum, setCurrentNumOfAnswers } = useContext()
   const dispatch = useDispatch()
 
@@ -49,7 +48,6 @@ const CreateQuestionPage = () => {
         validateOnBlur={false}
       >
         {formikProps => {
-          //
           const { isSubmitting } = formikProps
 
           return (

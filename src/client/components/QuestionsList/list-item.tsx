@@ -15,7 +15,6 @@ type Props = {
 }
 
 const ListItem = (props: Props) => {
-  //
   const { index, animationDelay, item, onItemClick, onAvatarClick } = props
 
   const [visible, setVisibility] = useState<boolean>(false)

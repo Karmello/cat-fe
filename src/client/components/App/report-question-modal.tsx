@@ -15,7 +15,6 @@ const initialValues = {
 }
 
 const ReportQuestionModal = () => {
-  //
   const dispatch = useDispatch()
   const [isLoading, setIsLoading] = useState<boolean>(false)
 
@@ -62,7 +61,6 @@ const ReportQuestionModal = () => {
   return (
     <Formik initialValues={initialValues} onSubmit={onSubmit}>
       {({ dirty, isValid, isSubmitting, handleSubmit, setFieldValue, values }) => {
-        //
         const onSubmitButtonClick = () => handleSubmit()
 
         return (

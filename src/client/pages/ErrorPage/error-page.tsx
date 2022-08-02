@@ -7,7 +7,6 @@ import { useStoreData } from 'client/hooks'
 import dict from 'client/dictionary'
 
 const ErrorPage = () => {
-  //
   const {
     app: { error },
   } = useStoreData()

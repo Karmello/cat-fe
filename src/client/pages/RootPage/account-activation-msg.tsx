@@ -11,7 +11,6 @@ type Props = {
 }
 
 const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
-  //
   const [isLoading, setIsLoading] = useState(false)
   const [done, setDone] = useState(false)
 

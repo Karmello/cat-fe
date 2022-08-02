@@ -7,7 +7,6 @@ import { api } from 'client/http'
 import { storeQuestionsData, resetQuestionsData } from 'client/store/actions'
 
 export default (pageNo = 1): Promise<unknown> => {
-  //
   const { dispatch, getState } = getStore()
   const { environment, app, form, api: apiData } = getState() as State
 

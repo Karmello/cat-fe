@@ -13,7 +13,6 @@ export const formDefaultState = {
 }
 
 export default (state: State) => {
-  //
   const { configuration } = state
   let environment
 

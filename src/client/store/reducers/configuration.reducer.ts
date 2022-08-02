@@ -4,7 +4,6 @@ const { StoreAuthToken } = ActionName
 
 export default (state = {}, action: Action) => {
   switch (action.type) {
-    //
     case StoreAuthToken:
       return {
         ...state,

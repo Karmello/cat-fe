@@ -18,6 +18,9 @@ import { FormName, COUNTRY_FLAG_SIZE, ProfileData, PageKey } from 'client/utils'
 import { readUserRequest } from 'client/http'
 import { storeFormState } from 'client/store/actions'
 import { useStoreData } from 'client/hooks'
+import { UserAvatar, SectionContainer } from 'client/components'
+import dict from 'client/dictionary'
+
 import {
   formatNumber,
   getPageByKey,
@@ -26,11 +29,8 @@ import {
   getUserAvatarUrl,
   Imgs,
 } from 'client/helpers'
-import { UserAvatar, SectionContainer } from 'client/components'
-import dict from 'client/dictionary'
 
 const ProfilePage = () => {
-  //
   const {
     app: { currentAccountStatus },
     api: { user },
@@ -42,7 +42,6 @@ const ProfilePage = () => {
   const [profileData, seProfileData] = useState<ProfileData>(null)
 
   useEffect(() => {
-    //
     const pagePath = getPageByKey(PageKey.ProfilePage).path
 
     if (pathname === pagePath) {

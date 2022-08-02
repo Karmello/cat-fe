@@ -3,11 +3,9 @@ import { Action, ActionName, PageKey } from 'client/utils'
 const { SwitchSettingsPageTab } = ActionName
 
 export default (state = {}, action: Action) => {
-  //
   const { type, payload } = action
 
   switch (type) {
-    //
     case SwitchSettingsPageTab:
       return {
         ...state,
@@ -16,7 +14,6 @@ export default (state = {}, action: Action) => {
           activeTabNo: payload,
         },
       }
-    //
     default:
       return state
   }

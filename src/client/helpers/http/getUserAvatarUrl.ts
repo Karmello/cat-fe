@@ -1,7 +1,6 @@
 import { getStore } from 'client/store'
 
 export default (userId: string) => {
-  //
   const store = getStore()
 
   if (userId && store) {

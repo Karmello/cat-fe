@@ -1,7 +1,6 @@
 import isStringTooLong from './'
 
 describe('isStringTooLong', () => {
-  //
   it('abc, 5 => false', () => {
     expect(isStringTooLong('abc', 5)).toBeFalsy()
   })

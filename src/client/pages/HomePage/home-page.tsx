@@ -13,7 +13,6 @@ import Stats from './stats'
 import dict from 'client/dictionary'
 
 const HomePage = () => {
-  //
   const {
     api: { stats, questions },
   } = useStoreData()

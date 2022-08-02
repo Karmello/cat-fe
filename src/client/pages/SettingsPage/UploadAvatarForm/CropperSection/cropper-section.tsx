@@ -11,7 +11,6 @@ type Props = {
 }
 
 const CropperSection = ({ cropper, setCropper, setCroppedAreaPixels }: Props) => {
-  //
   const onCropChange = ({ x, y }) => setCropper({ ...cropper, crop: { x, y } })
   const onCropComplete = (croppedArea: Area, croppedAreaPixels: Area) =>
     setCroppedAreaPixels(croppedAreaPixels)

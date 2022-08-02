@@ -4,41 +4,34 @@ const { SwitchPage, ToggleLoading, ToggleSnackBar, SetError, SetCurrentAccountSt
   ActionName
 
 export default (state = {}, action: Action) => {
-  //
   const { type, payload } = action
 
   switch (type) {
-    //
     case SwitchPage:
       return {
         ...state,
         currenPageKey: payload,
       }
-    //
     case ToggleLoading:
       return {
         ...state,
         isLoading: payload,
       }
-    //
     case ToggleSnackBar:
       return {
         ...state,
         snackBar: payload,
       }
-    //
     case SetError:
       return {
         ...state,
         error: payload,
       }
-    //
     case SetCurrentAccountStatus:
       return {
         ...state,
         currentAccountStatus: payload,
       }
-    //
     default:
       return state
   }

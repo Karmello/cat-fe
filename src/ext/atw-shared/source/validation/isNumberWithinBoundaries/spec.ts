@@ -1,7 +1,6 @@
 import isNumberWithinBoundaries from './'
 
 describe('isNumberWithinBoundaries', () => {
-  //
   it('7, <5, 10> => true', () => {
     expect(isNumberWithinBoundaries(7, 5, 10)).toBeTruthy()
   })

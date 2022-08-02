@@ -7,7 +7,6 @@ import { getStore } from 'client/store'
 
 export default (_id: string): Promise<unknown> =>
   new Promise((resolve, reject) => {
-    //
     const { dispatch, getState } = getStore()
     const { environment, app } = getState()
 
@@ -17,7 +16,6 @@ export default (_id: string): Promise<unknown> =>
       })
       .then(
         res => {
-          //
           dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
 
           const hiddenSearchQuestionsButton = document.getElementById(

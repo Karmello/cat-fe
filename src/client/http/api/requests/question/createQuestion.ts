@@ -8,7 +8,6 @@ import { api } from 'client/http'
 
 export default (formValues: CreateQuestionFormValues): Promise<unknown> =>
   new Promise((resolve, reject) => {
-    //
     const { dispatch, getState } = getStore()
     const { app, environment } = getState()
 

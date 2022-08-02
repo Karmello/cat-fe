@@ -3,7 +3,6 @@ import { CurrentQuestionContext } from 'client/hooks'
 import dict from 'client/dictionary'
 
 const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
-  //
   const {
     currenPageKey,
     currentQuestion,

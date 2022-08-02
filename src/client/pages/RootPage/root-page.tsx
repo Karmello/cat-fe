@@ -24,7 +24,6 @@ import AccountActivationMsg from './account-activation-msg'
 import PageContainer from './page-container'
 
 const RootPage = () => {
-  //
   const {
     app: { currentAccountStatus, currenPageKey },
     api: { user },

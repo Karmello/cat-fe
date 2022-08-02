@@ -14,7 +14,6 @@ type Props = {
 }
 
 const Menu = ({ formikProps }: Props) => {
-  //
   const dispatch = useDispatch()
   const { setActivePage, isLoading } = useContext()
 

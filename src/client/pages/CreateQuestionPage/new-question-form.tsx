@@ -15,7 +15,7 @@ import { handleError } from 'client/helpers'
 import { checkPresence, checkMinLength, checkMaxLength } from 'client/validation'
 import dict from 'client/dictionary'
 
-import initialValues from './initialValues'
+import initialValues from './initial-values'
 import { useContext } from './context'
 
 const optionCellStyle = {
@@ -32,7 +32,6 @@ type Props = {
 }
 
 const NewQuestionForm = ({ formikProps }: Props) => {
-  //
   const {
     values,
     setFieldValue,
@@ -127,7 +126,6 @@ const NewQuestionForm = ({ formikProps }: Props) => {
   }
 
   const onPreviewBtnClick = () => {
-    //
     window.scrollTo(0, 0)
 
     const errs = {

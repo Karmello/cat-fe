@@ -9,7 +9,6 @@ export default (
   formValues: QuestionSubmitFormValues
 ): Promise<unknown> =>
   new Promise((resolve, reject) => {
-    //
     const { dispatch, getState } = getStore()
     const { environment } = getState()
     const selectedIndexes = []

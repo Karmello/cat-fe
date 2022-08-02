@@ -14,7 +14,6 @@ import {
 } from 'client/store/actions'
 
 export default async (formValues?: AuthenticationFormValues): Promise<unknown> => {
-  //
   const { dispatch, getState } = getStore()
   const { environment } = getState()
 

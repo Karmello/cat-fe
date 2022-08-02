@@ -8,7 +8,6 @@ import { getDelayReqPromise, navigateTo } from 'client/helpers'
 import { toggleLoading, httpRequestError, setError } from 'client/store/actions'
 
 export default async (err: AxiosError) => {
-  //
   const { dispatch } = getStore()
 
   await getDelayReqPromise(err.response)

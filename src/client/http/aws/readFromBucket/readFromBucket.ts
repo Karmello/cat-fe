@@ -4,7 +4,6 @@ import instance from 'client/http/aws'
 import { getStore } from 'client/store'
 
 export default (url: string): Promise<{ data: string }> => {
-  //
   const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = getStore().getState().environment
   const { hostname, pathname } = new URL(url)
 

@@ -22,7 +22,6 @@ type Props = {
 let imageInputElem
 
 const UploadAvatarForm = ({ userId }: Props) => {
-  //
   const [cropper, setCropper] = useState(cropperDefaults)
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null)
   const [isLoading, setLoading] = useState<boolean>(false)

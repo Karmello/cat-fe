@@ -7,7 +7,6 @@ import { submitBrowseQuestionsForm } from 'client/helpers'
 
 export default (inputData: IQuestion): Promise<unknown> =>
   new Promise((resolve, reject) => {
-    //
     const { dispatch, getState } = getStore()
     const { environment, app, form } = getState()
 

@@ -4,7 +4,6 @@ import get from 'lodash/get'
 import { REQUEST_DELAY } from 'client/utils'
 
 export default (res: AxiosResponse) => {
-  //
   const start = get(res, 'config.start', null)
 
   if (start) {

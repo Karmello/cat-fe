@@ -14,7 +14,6 @@ import {
 } from 'client/store/actions'
 
 export default async (err: AxiosError) => {
-  //
   const { dispatch } = getStore()
 
   await getDelayReqPromise(err.response)

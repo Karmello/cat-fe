@@ -7,7 +7,6 @@ export default async (
   pixelCrop: { width: number; height: number; x: number; y: number },
   rotation = 0
 ) => {
-  //
   const image = await createImage(imageSrc)
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d')

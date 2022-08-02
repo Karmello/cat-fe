@@ -4,7 +4,6 @@ import { getStore } from 'client/store'
 import { api } from 'client/http'
 
 export default async (formValues: UpdatePasswordFormValues): Promise<unknown> => {
-  //
   const {
     environment: { API_PATH },
   } = getStore().getState()

@@ -18,7 +18,6 @@ import { toggleModal } from 'client/store/actions'
 import dict from 'client/dictionary'
 
 const DeleteQuestionModal = () => {
-  //
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
 

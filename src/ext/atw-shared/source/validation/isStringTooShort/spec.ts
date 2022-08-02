@@ -1,7 +1,6 @@
 import isStringTooShort from './'
 
 describe('isStringTooShort', () => {
-  //
   it('abc, 5 => true', () => {
     expect(isStringTooShort('abc', 5)).toBeTruthy()
   })

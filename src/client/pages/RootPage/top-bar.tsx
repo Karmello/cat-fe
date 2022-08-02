@@ -8,7 +8,6 @@ import dict from 'client/dictionary'
 import styles from './styles.module.css'
 
 const TopBar = () => {
-  //
   const {
     app: { currenPageKey, currentAccountStatus, error },
     environment: { DONATION_PAYMENT_LINK },

@@ -13,7 +13,6 @@ type Props = {
 }
 
 const Nav = ({ hideTotal, onPageNoChange }: Props) => {
-  //
   const {
     api: { questions },
   } = useStoreData()

@@ -6,7 +6,6 @@ import { getStore } from 'client/store'
 import { httpResponse } from 'client/store/actions'
 
 export default async (res: AxiosResponse) => {
-  //
   const { dispatch } = getStore()
 
   await getDelayReqPromise(res)

@@ -1,5 +1,4 @@
 export default class Imgs {
-  //
   private static blobUrls = {}
 
   static set(remoteSrc: string, blobUrl: string): void {

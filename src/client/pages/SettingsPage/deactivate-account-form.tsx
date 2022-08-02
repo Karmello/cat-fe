@@ -21,7 +21,6 @@ const DeactivateAccounForm = () => (
     <Divider hidden />
     <Formik initialValues={{ confirmed: false }} onSubmit={null}>
       {({ handleSubmit, setFieldValue, values, dirty }) => {
-        //
         const onChange = (e, data) => setFieldValue('confirmed', data.checked)
 
         const onSubmit = () => {

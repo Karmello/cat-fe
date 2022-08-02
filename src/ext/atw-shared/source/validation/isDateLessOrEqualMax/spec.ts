@@ -1,7 +1,6 @@
 import isDateLessOrEqualMax from './'
 
 describe('isDateLessOrEqualMax', () => {
-  //
   it('2008-04-01, 2008-03-31 => false', () => {
     expect(isDateLessOrEqualMax('2008-04-01', '2008-03-31')).toBeFalsy()
   })

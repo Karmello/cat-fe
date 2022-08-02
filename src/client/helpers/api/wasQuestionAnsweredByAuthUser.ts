@@ -2,7 +2,6 @@ import { getStore } from 'client/store'
 import { IQuestion, IAnswer } from 'atw-shared/utils'
 
 export default (question: IQuestion): boolean => {
-  //
   const state = getStore().getState()
   const user = state.api.user
 

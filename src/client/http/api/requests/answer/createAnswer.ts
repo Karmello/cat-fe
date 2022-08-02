@@ -8,7 +8,6 @@ export default async (
   inputData: IQuestion,
   formValues: QuestionSubmitFormValues
 ): Promise<unknown> => {
-  //
   const { dispatch, getState } = getStore()
   const { environment, app } = getState()
   const selectedIndexes = []

@@ -4,6 +4,12 @@ import { Divider, Form, Grid, Button } from 'semantic-ui-react'
 import { Formik, FormikProps } from 'formik'
 
 import { AccountStatus } from 'atw-shared/utils'
+import { storeFormState, resetQuestionsData } from 'client/store/actions'
+import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers'
+import { readQuestionsRequest } from 'client/http'
+import { SectionContainer, QuestionsList } from 'client/components'
+import { useStoreData } from 'client/hooks'
+
 import {
   PageKey,
   BrowseQuestionsFormValues,
@@ -11,11 +17,6 @@ import {
   BROWSE_QUESTIONS_FORM_CONFIG,
   SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
 } from 'client/utils'
-import { storeFormState, resetQuestionsData } from 'client/store/actions'
-import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers'
-import { readQuestionsRequest } from 'client/http'
-import { SectionContainer, QuestionsList } from 'client/components'
-import { useStoreData } from 'client/hooks'
 
 import Menu from './menu'
 import Options from './options'
@@ -25,7 +26,6 @@ import { Provider, useContext } from './context'
 const onScrollUpBtnClick = () => scrollToQuestionListSection()
 
 const BrowseQuestionsPage = () => {
-  //
   const {
     app: { currentAccountStatus },
     form,
@@ -86,7 +86,6 @@ const BrowseQuestionsPage = () => {
           validateOnBlur={false}
         >
           {(formikProps: FormikProps<BrowseQuestionsFormValues>) => {
-            //
             const { handleSubmit } = formikProps
 
             return (

@@ -8,7 +8,6 @@ import { storeProfileData } from 'client/store/actions'
 import { api } from 'client/http'
 
 export default (_id: string): Promise<{ data: ProfileData }> => {
-  //
   const { dispatch, getState } = getStore()
   const { API_PATH } = getState().environment
 

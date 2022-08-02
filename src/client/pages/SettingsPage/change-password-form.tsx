@@ -24,7 +24,6 @@ const initialValues = {
 let _setErrors
 
 const ChangePasswordForm = () => {
-  //
   const dispatch = useDispatch()
   const [apiErrors, setApiErrors] = useState(null)
 
@@ -54,7 +53,6 @@ const ChangePasswordForm = () => {
       validateOnBlur={false}
     >
       {formik => {
-        //
         const {
           values,
           errors,

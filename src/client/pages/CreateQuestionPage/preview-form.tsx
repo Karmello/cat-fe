@@ -11,7 +11,6 @@ type Props = {
 }
 
 const PreviewForm = ({ formikProps }: Props) => {
-  //
   const { values, isSubmitting, handleSubmit, setFieldValue } = formikProps
   const { currentViewNum, setCurrentViewNum } = useContext()
 

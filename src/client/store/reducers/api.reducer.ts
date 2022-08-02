@@ -26,41 +26,34 @@ export const initialState = {
 }
 
 export default (state: ApiData = initialState, action: Action) => {
-  //
   const { payload } = action
 
   switch (action.type) {
-    //
     case StoreStatsData:
       return {
         ...state,
         stats: payload,
       }
-    //
     case StoreUser:
       return {
         ...state,
         user: payload,
       }
-    //
     case StoreProfileData:
       return {
         ...state,
         profileData: payload,
       }
-    //
     case StoreQuestionData:
       return {
         ...state,
         question: payload,
       }
-    //
     case StoreQuestionsData:
       return {
         ...state,
         questions: payload,
       }
-    //
     case ResetQuestionsData:
       return {
         ...state,
@@ -70,7 +63,6 @@ export default (state: ApiData = initialState, action: Action) => {
           data: [],
         },
       }
-    //
     default:
       return state
   }

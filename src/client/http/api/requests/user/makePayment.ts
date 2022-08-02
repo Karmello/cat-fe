@@ -6,7 +6,6 @@ import { storeUser, setCurrentAccountStatus } from 'client/store/actions'
 import { api } from 'client/http'
 
 export default async (data: string): Promise<unknown> => {
-  //
   const { dispatch, getState } = getStore()
   const { environment } = getState()
 

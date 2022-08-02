@@ -23,7 +23,6 @@ const Stats = () => {
       <Segment basic>
         {[...currentQuestion.answers, dict.modals.question.content.together].map(
           (text, i) => {
-            //
             let color
 
             if (i + 1 === highlightedRowNo) {

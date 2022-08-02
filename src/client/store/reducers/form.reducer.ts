@@ -4,11 +4,9 @@ import { formDefaultState } from 'client/helpers/store/getInitialState'
 const { StoreFormState, ResetFormState } = ActionName
 
 export default (state: Form = {}, action: Action) => {
-  //
   const { type, payload } = action
 
   switch (type) {
-    //
     case StoreFormState:
       return {
         ...state,
@@ -17,13 +15,11 @@ export default (state: Form = {}, action: Action) => {
           ...payload.values,
         },
       }
-    //
     case ResetFormState:
       return {
         ...state,
         [payload.name]: formDefaultState[payload.name],
       }
-    //
     default:
       return state
   }

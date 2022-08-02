@@ -1,7 +1,6 @@
 import isValueDefined from './'
 
 describe('isValueDefined', () => {
-  //
   it('none => false', () => {
     expect(isValueDefined()).toBeFalsy()
   })

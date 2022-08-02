@@ -6,7 +6,6 @@ import { httpRequest } from 'client/store/actions'
 import { getLocalItem } from 'client/helpers'
 
 export default (config: AxiosRequestConfig) => {
-  //
   const { dispatch, getState } = getStore()
   const { environment } = getState()
 

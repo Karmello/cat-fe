@@ -15,7 +15,6 @@ type Props = {
 }
 
 const QuestionsList = ({ activePage = 1, isLoading = false }: Props) => {
-  //
   const {
     form,
     api: { questions },
@@ -39,7 +38,6 @@ const QuestionsList = ({ activePage = 1, isLoading = false }: Props) => {
         style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}
       >
         {questions.data.map((item: IQuestion, i) => {
-          //
           const onItemClick = () =>
             !isLoading &&
             dispatch(

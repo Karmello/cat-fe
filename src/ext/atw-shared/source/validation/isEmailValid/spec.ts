@@ -1,7 +1,6 @@
 import isEmailValid from './'
 
 describe('isEmailValid', () => {
-  //
   it('empty string => false', () => {
     expect(isEmailValid('')).toBeFalsy()
   })

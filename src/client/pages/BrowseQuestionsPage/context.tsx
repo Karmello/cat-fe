@@ -7,7 +7,6 @@ type Props = {
 }
 
 export const Provider = ({ children }: Props) => {
-  //
   const [activePage, setActivePage] = useState<number>(1)
   const [isLoading, setLoading] = useState<boolean>(false)
 

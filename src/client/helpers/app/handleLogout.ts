@@ -13,7 +13,6 @@ import {
 } from 'client/store/actions'
 
 export default () => {
-  //
   const { dispatch } = getStore()
 
   removeLocalItem(X_AUTH_TOKEN)

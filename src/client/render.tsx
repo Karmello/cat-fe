@@ -7,7 +7,6 @@ import { parseDomInitState, getRootComponent } from 'client/helpers'
 let history
 
 export default () => {
-  //
   const rootElement = document.getElementById('root')
   const initialState = parseDomInitState()
 

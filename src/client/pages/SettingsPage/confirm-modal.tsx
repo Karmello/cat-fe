@@ -15,7 +15,6 @@ type Props = {
 }
 
 const ConfirmModal = ({ header, snackBarMsg, onProceedRequest, children }: Props) => {
-  //
   const {
     modal: {
       [ModalName.ConfirmModal]: { open },

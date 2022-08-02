@@ -1,9 +1,7 @@
 import hasCredentialAllCharsValid from './'
 
 describe('hasCredentialAllCharsValid', () => {
-  //
   describe('username', () => {
-    //
     it('empty string => false', () => {
       expect(hasCredentialAllCharsValid('')).toBeFalsy()
     })
@@ -30,7 +28,6 @@ describe('hasCredentialAllCharsValid', () => {
   })
 
   describe('password', () => {
-    //
     it('empty string => false', () => {
       expect(hasCredentialAllCharsValid('', true)).toBeFalsy()
     })
