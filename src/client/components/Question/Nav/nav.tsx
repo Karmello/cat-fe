@@ -21,6 +21,8 @@ const Nav = () => {
   const onNavigate = (direction: Direction) => {
     if (isLoading || isContextMenuLoading || isSubmitting) return
 
+    document.getElementById('submit-form-clear-btn')?.click()
+
     const currentIndex = questions.data.findIndex(q => q._id === questionId)
     let newIndex: number, newNo: number
 

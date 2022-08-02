@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useDispatch } from 'react-redux'
-import { Header, Icon, Modal, Button } from 'semantic-ui-react'
+import { Icon, Modal, Button } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
@@ -19,7 +19,7 @@ const NoAccessModal = () => {
   const dispatch = useDispatch()
   const onClose = () => dispatch(toggleModal(ModalName.NoAccessModal, false))
 
-  const icon = <Icon name="lock" color="red" />
+  const icon = <Icon name="lock" color="red" style={{ marginRight: 10 }} />
 
   const MSG_TEXT = useMemo(() => {
     return {
@@ -32,8 +32,21 @@ const NoAccessModal = () => {
 
   return useMemo(() => {
     return (
-      <Modal size="mini" open={open} onClose={onClose} centered={true}>
-        <Header icon={icon} content={dict.modals.noAccess.header} />
+      <Modal
+        size="mini"
+        open={open}
+        onClose={onClose}
+        centered={true}
+        style={{
+          position: 'absolute',
+          top: '50%',
+          transform: 'translateY(-50%)',
+        }}
+      >
+        <Modal.Header>
+          {icon}
+          {dict.modals.noAccess.header}
+        </Modal.Header>
         <Modal.Content>{MSG_TEXT[currentAccountStatus]}</Modal.Content>
         <Modal.Actions>
           <Button.Group>

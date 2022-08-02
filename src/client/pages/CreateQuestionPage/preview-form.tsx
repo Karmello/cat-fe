@@ -72,8 +72,8 @@ const PreviewForm = ({ formikProps }: Props) => {
                   onChange={onAnswerChange}
                   radio={!multipleChoice}
                   disabled={isSubmitting}
+                  style={{ marginBottom: i < answers.length - 1 ? 10 : 0 }}
                 />
-                {i < answers.length - 1 && <Divider hidden />}
               </div>
             )
           })}

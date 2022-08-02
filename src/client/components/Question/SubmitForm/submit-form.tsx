@@ -26,18 +26,20 @@ const SubmitForm = () => {
   ): Promise<unknown> => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
     if (isInReanswerMode) {
-      setIsSubmitting(true)
-      updateAnswerRequest(currentQuestion, values).then(() => {
+      const onReqEnd = () => {
         setIsSubmitting(false)
         setIsInReanswerMode(false)
         resetForm()
-      })
-    } else {
+      }
       setIsSubmitting(true)
-      createAnswerRequest(currentQuestion, values).then(() => {
+      updateAnswerRequest(currentQuestion, values).then(onReqEnd, onReqEnd)
+    } else {
+      const onReqEnd = () => {
         setIsSubmitting(false)
         resetForm()
-      })
+      }
+      setIsSubmitting(true)
+      createAnswerRequest(currentQuestion, values).then(onReqEnd, onReqEnd)
     }
   }
 
@@ -99,9 +101,10 @@ const SubmitForm = () => {
                       setFieldValue(name, value)
                     }
                   }
+
                   return (
                     <div
-                      key={i}
+                      key={currentQuestion._id.toString() + '_' + i}
                       style={{ marginBottom: i < answers.length - 1 ? '10px' : '0' }}
                     >
                       <Form.Field
@@ -130,6 +133,7 @@ const SubmitForm = () => {
                   <Button content={dict.modals.buttons.cancel} onClick={onCancelClick} />
                 )}
                 <Button
+                  id="submit-form-clear-btn"
                   content={dict.modals.buttons.clear}
                   disabled={!isValid || !dirty}
                   onClick={onClearClick}

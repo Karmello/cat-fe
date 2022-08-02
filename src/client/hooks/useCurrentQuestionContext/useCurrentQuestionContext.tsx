@@ -7,13 +7,14 @@ import { PageKey, AppSnackBarType, ModalName } from 'client/utils'
 import { useStoreData, CurrentQuestionContext } from 'client/hooks'
 import { copyToClipboard, getPageByKey } from 'client/helpers'
 import { toggleSnackBar, toggleModal } from 'client/store/actions'
+import getMenuItems from 'client/components/Question/ContextMenu/menu-items'
+import dict from 'client/dictionary'
+
 import {
   createFollowRequest,
   deleteFollowRequest,
   readQuestionRequest,
 } from 'client/http'
-import getMenuItems from 'client/components/Question/ContextMenu/menu-items'
-import dict from 'client/dictionary'
 
 const Context = React.createContext<CurrentQuestionContext>(null)
 
@@ -116,7 +117,8 @@ export const Provider = ({ children }: Props) => {
 
   const value = useMemo<CurrentQuestionContext>(() => {
     const value = {
-      isLoading: !currentQuestion?.voting,
+      isLoading:
+        currentAccountStatus !== AccountStatus.UNKNOWN && !currentQuestion?.voting,
       isContextMenuLoading,
       setIsContextMenuLoading,
       isSubmitting,
