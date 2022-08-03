@@ -31,9 +31,9 @@ const RootPage = () => {
   const dispatch = useDispatch()
   const { pathname } = useLocation()
 
-  const updateCurrenPageKey = (targePageKey: PageKey) => {
-    if (targePageKey !== currenPageKey) {
-      dispatch(switchPage(targePageKey))
+  const updateCurrenPageKey = (targetPageKey: PageKey) => {
+    if (targetPageKey !== currenPageKey) {
+      dispatch(switchPage(targetPageKey))
     }
   }
 
@@ -41,9 +41,9 @@ const RootPage = () => {
   useEffect(() => {
     const authToken = getLocalItem(X_AUTH_TOKEN)
     if (!authToken) {
-      const targePage = getPageByPath(pathname)
-      if (targePage.disableRedirectToAuth) {
-        updateCurrenPageKey(targePage.key)
+      const targetPage = getPageByPath(pathname)
+      if (targetPage?.disableRedirectToAuth) {
+        updateCurrenPageKey(targetPage.key)
       } else {
         navigateTo(PageKey.AuthPage, undefined, true)
         updateCurrenPageKey(PageKey.AuthPage)
@@ -56,20 +56,20 @@ const RootPage = () => {
     const authToken = getLocalItem(X_AUTH_TOKEN)
     if (authToken) {
       dispatch(toggleLoading(true))
-      const targePage = getPageByPath(pathname)
+      const targetPage = getPageByPath(pathname)
       authenticateUserRequest()
         .then(() => {
-          if (!targePage || targePage.disableOnInitEnter) {
+          if (!targetPage || targetPage.disableOnInitEnter) {
             navigateTo(PageKey.HomePage)
             updateCurrenPageKey(PageKey.HomePage)
           } else {
-            updateCurrenPageKey(targePage.key)
+            updateCurrenPageKey(targetPage.key)
           }
           dispatch(toggleLoading(false))
         })
         .catch(() => {
           removeLocalItem(X_AUTH_TOKEN)
-          if (targePage.key !== PageKey.AuthPage) {
+          if (targetPage.key !== PageKey.AuthPage) {
             navigateTo(PageKey.AuthPage)
           }
           updateCurrenPageKey(PageKey.AuthPage)
@@ -83,15 +83,15 @@ const RootPage = () => {
     const authToken = getLocalItem(X_AUTH_TOKEN)
     // making sure it's unknown user and it's not an initial app enter
     if (!authToken && currenPageKey !== PageKey.RootPage) {
-      const targePage = getPageByPath(pathname)
+      const targetPage = getPageByPath(pathname)
       // when navigating to any other page then root
-      if (![PageKey.RootPage].includes(targePage.key)) {
+      if (![PageKey.RootPage].includes(targetPage.key)) {
         // when target page requires authentication
-        if (targePage.authRequired) {
+        if (targetPage.authRequired) {
           navigateTo(PageKey.AuthPage, undefined, true)
           updateCurrenPageKey(PageKey.AuthPage)
         } else {
-          updateCurrenPageKey(targePage.key)
+          updateCurrenPageKey(targetPage.key)
         }
       }
     }
@@ -102,14 +102,14 @@ const RootPage = () => {
     const authToken = getLocalItem(X_AUTH_TOKEN)
     // making sure it's authenticated user and it's not an initial app enter
     if (authToken && currenPageKey !== PageKey.RootPage) {
-      const targePage = getPageByPath(pathname)
+      const targetPage = getPageByPath(pathname)
       // when trying to navigate to authorization page
-      if (targePage.key === PageKey.AuthPage) {
+      if (targetPage.key === PageKey.AuthPage) {
         navigateTo(PageKey.HomePage, undefined, true)
         updateCurrenPageKey(PageKey.HomePage)
       } else {
         // navigating to any other page then auth page
-        updateCurrenPageKey(targePage.key)
+        updateCurrenPageKey(targetPage.key)
       }
     }
   }, [pathname])
