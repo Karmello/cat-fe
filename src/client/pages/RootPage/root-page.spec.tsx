@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render } from 'client/setup/test-utils'
 
 import RootPage from './root-page'
 

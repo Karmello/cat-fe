@@ -33,3 +33,7 @@ export default () => {
 }
 
 export const getHistory = (): History => history
+
+export const setHistory = (newHistory: History) => {
+  history = newHistory
+}

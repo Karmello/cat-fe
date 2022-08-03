@@ -13,16 +13,18 @@ export default (state: State): Store<State> => {
   const preloadedState = getInitialState(state)
   const { NODE_ENV, APP_ENV } = preloadedState.environment
 
-  const showDevTools = NODE_ENV !== AppEnv.Test && APP_ENV !== AppEnv.Prod
+  const useDebugTools = NODE_ENV !== AppEnv.Test && APP_ENV !== AppEnv.Prod
+
+  const middleware = [thunk]
+  if (useDebugTools) {
+    middleware.push(createLogger({ collapsed: true }))
+  }
 
   store = configureStore({
     reducer,
     middleware: getDefaultMiddleware =>
-      getDefaultMiddleware({ serializableCheck: false }).concat(
-        thunk,
-        createLogger({ collapsed: true })
-      ),
-    devTools: showDevTools && {
+      getDefaultMiddleware({ serializableCheck: false }).concat(...middleware),
+    devTools: useDebugTools && {
       name: `${APP_NAME} - ${APP_ENV}`,
     },
     preloadedState,
