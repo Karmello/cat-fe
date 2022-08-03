@@ -1,7 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
-import { Container } from 'semantic-ui-react'
 
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
 import { PageKey, AppSnackBarType } from 'client/utils'
@@ -124,17 +123,15 @@ const RootPage = () => {
     return (
       <>
         <TopBar />
-        <Container fluid>
-          <PageContainer>
-            {currenPageKey !== PageKey.ErrorPage && (
-              <AccountActivationMsg
-                user={user}
-                currentAccountStatus={currentAccountStatus}
-              />
-            )}
-            <currenPage.component />
-          </PageContainer>
-        </Container>
+        <PageContainer>
+          {currenPageKey !== PageKey.ErrorPage && (
+            <AccountActivationMsg
+              user={user}
+              currentAccountStatus={currentAccountStatus}
+            />
+          )}
+          <currenPage.component />
+        </PageContainer>
         <Footer />
       </>
     )
