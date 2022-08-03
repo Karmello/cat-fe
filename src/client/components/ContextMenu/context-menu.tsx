@@ -1,4 +1,7 @@
+import { useMemo, CSSProperties } from 'react'
 import { Dropdown, Icon, SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
+
+const menuItemLabelStyle = { position: 'relative', left: '-5px' } as CSSProperties
 
 type Props = {
   label: string
@@ -13,7 +16,7 @@ type Props = {
   }[]
   isLoading?: boolean
   isDisabled?: boolean
-  style?: { [key: string]: unknown }
+  style?: CSSProperties
 }
 
 const ContextMenu = ({
@@ -22,27 +25,34 @@ const ContextMenu = ({
   isLoading = false,
   isDisabled = false,
   style = {},
-}: Props) => (
-  <Dropdown
-    button
-    icon="dropdown"
-    text={label}
-    pointing="top right"
-    loading={isLoading}
-    disabled={isLoading || isDisabled || !items.length || !items.some(item => !item.hide)}
-    style={style}
-  >
-    <Dropdown.Menu>
-      {items
-        .filter(item => !item.hide)
-        .map((item, i) => (
-          <Dropdown.Item key={i} onClick={item.onClick}>
-            <Icon {...item.icon} />
-            <b style={{ position: 'relative', left: '-5px' }}>{item.label}</b>
-          </Dropdown.Item>
-        ))}
-    </Dropdown.Menu>
-  </Dropdown>
-)
+}: Props) => {
+  return useMemo(() => {
+    const disabled =
+      isLoading || isDisabled || !items.length || !items.some(item => !item.hide)
+
+    return (
+      <Dropdown
+        button
+        icon="dropdown"
+        text={label}
+        pointing="top right"
+        loading={isLoading}
+        disabled={disabled}
+        style={style}
+      >
+        <Dropdown.Menu>
+          {items
+            .filter(item => !item.hide)
+            .map((item, i) => (
+              <Dropdown.Item key={i} onClick={item.onClick}>
+                <Icon {...item.icon} />
+                <b style={menuItemLabelStyle}>{item.label}</b>
+              </Dropdown.Item>
+            ))}
+        </Dropdown.Menu>
+      </Dropdown>
+    )
+  }, [items, isLoading, isDisabled])
+}
 
 export default ContextMenu
