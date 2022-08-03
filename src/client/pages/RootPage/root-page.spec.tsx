@@ -32,7 +32,7 @@ const getState = () => {
 
 describe('RootPage component', () => {
   describe('User not authorized', () => {
-    describe('should be redirected to auth-page when navigating to ...', () => {
+    describe('should be redirected to auth-page when directly entering ...', () => {
       it('root-page', () => {
         render(<RootPage />)
         expect(getState().app.currenPageKey).toBe(PageKey.AuthPage)
@@ -78,7 +78,7 @@ describe('RootPage component', () => {
         expect(getState().app.currenPageKey).toBe(PageKey.AuthPage)
       })
     })
-    describe('should be able to enter target page when navigating to ...', () => {
+    describe('should be able to navigate to target page when directly entering ...', () => {
       it('question-page', () => {
         getHistory().push(pageConfig[PageKey.QuestionPage].path)
         render(<RootPage />)
@@ -87,7 +87,7 @@ describe('RootPage component', () => {
     })
   })
   describe('User authorized', () => {
-    describe('should be able to enter target page when navigating to ...', () => {
+    describe('should be able to navigate to target page when directly entering ...', () => {
       it('home-page', () => {
         setLocalItem(X_AUTH_TOKEN, 'example-token')
         getHistory().push(pageConfig[PageKey.HomePage].path)
@@ -129,7 +129,7 @@ describe('RootPage component', () => {
         waitFor(() => expect(getState().app.currenPageKey).toBe(PageKey.SettingsPage))
       })
     })
-    describe('should be redirected to home-page when navigating to ...', () => {
+    describe('should be redirected to home-page when directly entering ...', () => {
       it('root-page', () => {
         setLocalItem(X_AUTH_TOKEN, 'example-token')
         getHistory().push(pageConfig[PageKey.RootPage].path)
