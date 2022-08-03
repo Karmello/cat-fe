@@ -129,5 +129,25 @@ describe('RootPage component', () => {
         waitFor(() => expect(getState().app.currenPageKey).toBe(PageKey.SettingsPage))
       })
     })
+    describe('should be redirected to home-page when navigating to ...', () => {
+      it('root-page', () => {
+        setLocalItem(X_AUTH_TOKEN, 'example-token')
+        getHistory().push(pageConfig[PageKey.RootPage].path)
+        render(<RootPage />)
+        waitFor(() => expect(getState().app.currenPageKey).toBe(PageKey.HomePage))
+      })
+      it('error-page', () => {
+        setLocalItem(X_AUTH_TOKEN, 'example-token')
+        getHistory().push(pageConfig[PageKey.ErrorPage].path)
+        render(<RootPage />)
+        waitFor(() => expect(getState().app.currenPageKey).toBe(PageKey.HomePage))
+      })
+      it('unknown page', () => {
+        setLocalItem(X_AUTH_TOKEN, 'example-token')
+        getHistory().push('/xyz')
+        render(<RootPage />)
+        waitFor(() => expect(getState().app.currenPageKey).toBe(PageKey.HomePage))
+      })
+    })
   })
 })
