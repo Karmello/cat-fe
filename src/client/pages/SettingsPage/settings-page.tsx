@@ -74,34 +74,36 @@ const SettingsPage = () => {
                     onClick={onTabSwitch(2)}
                   />
                 </div>
-                {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
-                  currentAccountStatus
-                ) && (
-                  <div className={styles.fluidMenuItem}>
-                    <Button
-                      basic
-                      fluid
-                      color={activeTabNo === 3 ? 'blue' : undefined}
-                      content={dict.settingsPage.tabs.profilePicture}
-                      icon={APP_ICONS.profilePicture}
-                      onClick={onTabSwitch(3)}
-                    />
-                  </div>
-                )}
-                {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
-                  currentAccountStatus
-                ) && (
-                  <div className={styles.fluidMenuItem}>
-                    <Button
-                      basic
-                      fluid
-                      color={activeTabNo === 4 ? 'blue' : undefined}
-                      content={dict.settingsPage.tabs.payment}
-                      icon={APP_ICONS.payment}
-                      onClick={onTabSwitch(4)}
-                    />
-                  </div>
-                )}
+                <div className={styles.fluidMenuItem}>
+                  <Button
+                    disabled={
+                      ![AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
+                        currentAccountStatus
+                      )
+                    }
+                    basic
+                    fluid
+                    color={activeTabNo === 3 ? 'blue' : undefined}
+                    content={dict.settingsPage.tabs.profilePicture}
+                    icon={APP_ICONS.profilePicture}
+                    onClick={onTabSwitch(3)}
+                  />
+                </div>
+                <div className={styles.fluidMenuItem}>
+                  <Button
+                    disabled={
+                      ![AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
+                        currentAccountStatus
+                      )
+                    }
+                    basic
+                    fluid
+                    color={activeTabNo === 4 ? 'blue' : undefined}
+                    content={dict.settingsPage.tabs.payment}
+                    icon={APP_ICONS.payment}
+                    onClick={onTabSwitch(4)}
+                  />
+                </div>
                 <div className={styles.fluidMenuItem}>
                   <Button
                     basic
