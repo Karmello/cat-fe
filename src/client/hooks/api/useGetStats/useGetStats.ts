@@ -2,7 +2,6 @@ import { useQuery, QueryFunctionContext } from '@tanstack/react-query'
 
 import { ApiUrlPath } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { api } from 'client/http'
 
 type GetStatsData = {
   count: {
@@ -14,14 +13,15 @@ type GetStatsData = {
 
 const getStats = async (context: QueryFunctionContext): Promise<GetStatsData> => {
   const url = String(context.queryKey[0])
+
   const res = await fetch(url)
+  const body = await res.json()
 
   if (!res.ok) {
-    console.log('rejecting')
-    return Promise.reject(res.json())
+    return Promise.reject(body)
   }
 
-  return res.json()
+  return body
 }
 
 export default () => {

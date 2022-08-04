@@ -38,7 +38,6 @@ const HomePage = () => {
   }, [stats.data])
 
   return useMemo(() => {
-    console.log(stats.error)
     return (
       <>
         <Steps />
@@ -55,7 +54,7 @@ const HomePage = () => {
         <Divider hidden section />
       </>
     )
-  }, [stats.data, stats.error, questions, isLoading])
+  }, [stats.data, questions, isLoading])
 }
 
 export default HomePage
