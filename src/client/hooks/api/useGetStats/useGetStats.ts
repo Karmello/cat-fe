@@ -14,9 +14,14 @@ type GetStatsData = {
 
 const getStats = async (context: QueryFunctionContext): Promise<GetStatsData> => {
   const url = String(context.queryKey[0])
-  const res = await api.get<GetStatsData>(url)
+  const res = await fetch(url)
 
-  return res.data
+  if (!res.ok) {
+    console.log('rejecting')
+    return Promise.reject(res.json())
+  }
+
+  return res.json()
 }
 
 export default () => {

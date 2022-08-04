@@ -19,12 +19,12 @@ const HomePage = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
 
-  const { data: stats } = useGetStats()
+  const stats = useGetStats()
 
   useEffect(() => {
-    if (stats) {
-      dispatch(storeStatsData(stats))
-      if (stats.count.answers > 0) {
+    if (stats.data) {
+      dispatch(storeStatsData(stats.data))
+      if (stats.data.count.answers > 0) {
         setLoading(true)
         readQuestionsRequest().then(
           () => setLoading(false),
@@ -35,14 +35,15 @@ const HomePage = () => {
     return () => {
       dispatch(resetQuestionsData())
     }
-  }, [stats])
+  }, [stats.data])
 
   return useMemo(() => {
+    console.log(stats.error)
     return (
       <>
         <Steps />
         <Divider hidden section />
-        <Stats stats={stats} />
+        <Stats stats={stats.data} />
         <Divider hidden section />
         <Divider hidden section />
         {questions.data.length > 0 && (
@@ -54,7 +55,7 @@ const HomePage = () => {
         <Divider hidden section />
       </>
     )
-  }, [stats, questions, isLoading])
+  }, [stats.data, stats.error, questions, isLoading])
 }
 
 export default HomePage
