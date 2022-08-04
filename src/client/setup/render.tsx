@@ -3,6 +3,7 @@ import { Store } from 'redux'
 import { Provider } from 'react-redux'
 import { Router } from 'react-router-dom'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 
 import { createBrowserHistory, History } from 'history'
 
@@ -40,6 +41,7 @@ export default () => {
       <Router history={history}>
         <QueryClientProvider client={queryClient}>
           <App />
+          <ReactQueryDevtools />
         </QueryClientProvider>
       </Router>
     </Provider>,
