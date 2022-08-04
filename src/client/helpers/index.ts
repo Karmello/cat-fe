@@ -1,5 +1,4 @@
 export { default as getAccountStatus } from './app/getAccountStatus'
-export { default as getRootComponent } from './app/getRootComponent'
 export { default as handleLogout } from './app/handleLogout'
 export { default as scrollToQuestionListSection } from './app/scrollToQuestionListSection'
 export { default as submitBrowseQuestionsForm } from './app/submitBrowseQuestionsForm'

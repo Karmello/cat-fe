@@ -1,6 +1,6 @@
 import { Request, Response } from 'express'
 import fs from 'fs'
-import ReactDOMServer from '@hot-loader/react-dom/server'
+import ReactDOMServer from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { Provider } from 'react-redux'
 import { ServerStyleSheets } from '@material-ui/core/styles'

@@ -1,11 +1,15 @@
-import ReactDOM from '@hot-loader/react-dom'
+import ReactDOM from 'react-dom'
 import { Store } from 'redux'
+import { Provider } from 'react-redux'
+import { Router } from 'react-router-dom'
+import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
 import { createBrowserHistory, History } from 'history'
 
 import { State } from 'client/utils'
 import createStore from 'client/store'
-import { parseDomInitState, getRootComponent } from 'client/helpers'
+import { parseDomInitState } from 'client/helpers'
+import { App } from 'client/components'
 
 let history: History
 
@@ -29,7 +33,18 @@ export default () => {
     })
   }
 
-  ReactDOM.render(getRootComponent(history, store), rootElement)
+  const queryClient = new QueryClient()
+
+  ReactDOM.render(
+    <Provider store={store}>
+      <Router history={history}>
+        <QueryClientProvider client={queryClient}>
+          <App />
+        </QueryClientProvider>
+      </Router>
+    </Provider>,
+    rootElement
+  )
 }
 
 export const getHistory = (): History => history
