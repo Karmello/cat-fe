@@ -14,7 +14,9 @@ const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
   const [isLoading, setIsLoading] = useState(false)
   const [done, setDone] = useState(false)
 
-  useEffect(() => user && setDone(false), [user])
+  useEffect(() => {
+    user && setDone(false)
+  }, [user])
 
   const onClick = () => {
     setIsLoading(true)

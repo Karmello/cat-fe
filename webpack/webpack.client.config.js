@@ -54,7 +54,6 @@ module.exports = {
         compress: false,
         host: '0.0.0.0',
         port: 3000,
-        hot: true,
         historyApiFallback: true,
         proxy: {
           '/api': {
@@ -71,9 +70,6 @@ module.exports = {
   resolve: {
     plugins: [new TsconfigPathsPlugin()],
     extensions: ['.ts', '.tsx', '.js', '.jsx'],
-    alias: {
-      'react-dom': '@hot-loader/react-dom',
-    },
   },
   plugins: [
     new NodePolyfillPlugin(),
