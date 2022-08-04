@@ -1,7 +1,6 @@
 // common
 export { default as getActivationLink } from './common/getActivationLink'
 export { default as getDeactivationLink } from './common/getDeactivationLink'
-export { default as readStats } from './common/readStats'
 
 // user
 export { default as authenticateUserRequest } from './user/authenticateUser'
