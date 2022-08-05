@@ -22,14 +22,6 @@ const AuthPage = () => {
 
   useEffect(() => setLoginApiError(''), [])
 
-  const handleLogin = (values: AuthenticationFormValues) => {
-    return authenticateUserRequest(values)
-      .then(() => {
-        navigateTo(PageKey.HomePage)
-      })
-      .catch(err => setLoginApiError(err.response.data))
-  }
-
   const handleRegistration = (values: RegisterFormValues) => {
     return registerUserRequest(values)
       .then(() => {
@@ -38,13 +30,13 @@ const AuthPage = () => {
       .catch(getHandleApiErrorMethod(setRegisApiErrors))
   }
 
-  const loginForm = (
-    <LoginForm
-      handleLogin={handleLogin}
-      loginApiError={loginApiError}
-      setLoginApiError={setLoginApiError}
-    />
-  )
+  const handleLogin = (values: AuthenticationFormValues) => {
+    return authenticateUserRequest(values)
+      .then(() => {
+        navigateTo(PageKey.HomePage)
+      })
+      .catch(err => setLoginApiError(err.response.data))
+  }
 
   const registerForm = (
     <RegisterForm
@@ -54,17 +46,16 @@ const AuthPage = () => {
     />
   )
 
+  const loginForm = (
+    <LoginForm
+      handleLogin={handleLogin}
+      loginApiError={loginApiError}
+      setLoginApiError={setLoginApiError}
+    />
+  )
+
   return (
     <Grid columns={2} stackable>
-      <Grid.Column width="8">
-        <Grid centered>
-          <Grid.Column width={14}>
-            <SectionContainer name={FormName.AuthenticationForm} noTopSpacing>
-              <Segment basic>{loginForm}</Segment>
-            </SectionContainer>
-          </Grid.Column>
-        </Grid>
-      </Grid.Column>
       <Grid.Column width="8">
         <Grid centered>
           <Grid.Column width={14}>
@@ -74,6 +65,15 @@ const AuthPage = () => {
                 <Divider hidden />
                 {registerForm}
               </Segment>
+            </SectionContainer>
+          </Grid.Column>
+        </Grid>
+      </Grid.Column>
+      <Grid.Column width="8">
+        <Grid centered>
+          <Grid.Column width={14}>
+            <SectionContainer name={FormName.AuthenticationForm} noTopSpacing>
+              <Segment basic>{loginForm}</Segment>
             </SectionContainer>
           </Grid.Column>
         </Grid>
