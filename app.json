@@ -2,7 +2,7 @@
   "environments": {
     "test": {
       "scripts": {
-        "test": "jest"
+        "test": "yarn prettier && yarn lint && yarn typecheck && yarn test-ci"
       }
     }
   }
