@@ -54,6 +54,7 @@ export default {
     clear: 'Clear',
     reset: 'Reset',
     deactivate: 'Deactivate',
+    save: 'Save',
   },
   loader: 'Submitting ...',
 }
