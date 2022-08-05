@@ -10,7 +10,7 @@
     "start": "cross-env NODE_ENV=production node build/server.js",
     "build-server": "webpack --config webpack/webpack.server.config",
     "build-client": "cross-env NODE_ENV=production webpack --config webpack/webpack.client.config",
-    "build": "rimraf build & cross-env NODE_ENV=production parallel-webpack --config webpack/index.js",
+    "build": "yarn build-client",
     "clean": "rimraf build",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "lint": "eslint src/**/*.{ts,tsx}",
