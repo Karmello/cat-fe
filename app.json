@@ -1,9 +1,7 @@
 {
-  "environments": {
-    "test": {
-      "scripts": {
-        "test": "jest"
-      }
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
     }
-  }
+  ]
 }
