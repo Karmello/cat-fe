@@ -3,7 +3,7 @@ const webpack = require('webpack')
 const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
 
-const { APP_LANG = 'PL' } = process.env
+const { APP_LANG = 'EN' } = process.env
 
 module.exports = {
   name: 'server',

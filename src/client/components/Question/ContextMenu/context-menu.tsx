@@ -12,7 +12,7 @@ const ContextMenu = () => {
       isDisabled={isLoading || isSubmitting}
       isLoading={isContextMenuLoading}
       items={menuItems}
-      style={{ width: 100 }}
+      style={{ width: 120 }}
     />
   )
 }

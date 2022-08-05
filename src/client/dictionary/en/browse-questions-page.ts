@@ -5,8 +5,8 @@ export default {
       all: 'All',
       created: 'You created',
       answered: 'You answered',
-      notAnswered: 'You not answered',
-      followed: 'You following',
+      notAnswered: 'To be answered',
+      followed: 'You followed',
     },
     sort: {
       label: 'Sort by',

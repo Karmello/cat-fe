@@ -13,7 +13,7 @@ const { HotModuleReplacementPlugin, ProvidePlugin } = webpack
 
 const {
   NODE_ENV,
-  APP_LANG = 'PL',
+  APP_LANG = 'EN',
   AWS_ACCESS_KEY_ID,
   AWS_SECRET_ACCESS_KEY,
 } = process.env

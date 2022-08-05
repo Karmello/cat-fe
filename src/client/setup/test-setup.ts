@@ -1,4 +1,4 @@
-process.env.APP_LANG = 'PL'
+process.env.APP_LANG = 'EN'
 
 import React from 'react'
 

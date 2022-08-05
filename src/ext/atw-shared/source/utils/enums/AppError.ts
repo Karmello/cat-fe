@@ -8,7 +8,7 @@ enum AppError {
   SomethingWentWrong = 'SOMETHING_WENT_WRONG',
   NoSuchUser = 'NO_SUCH_USER',
   NoSuchQuestion = 'NO_SUCH_QUESTION',
-  AlreadyFollowing = 'ALREADY_FOLLOWING',
+  AlreadyFollowed = 'ALREADY_FOLLOWED',
   CouldNotConfirmPayment = 'COULD_NOT_CONFIRM_PAYMENT',
   PaymentAlreadyMade = 'PAYMENT_ALREADY_MADE',
 }
