@@ -1,4 +1,5 @@
 import { useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Button, Form, Divider, Header, Label, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
@@ -6,7 +7,6 @@ import { Filter, QUESTION_KEYWORDS_MAX_LENGTH, SortBy } from 'atw-shared/utils'
 import { storeFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'client/dictionary'
 
 import {
   BROWSE_QUESTIONS_FORM_CONFIG,
@@ -30,6 +30,7 @@ type Props = {
 }
 
 const Options = ({ formikProps }: Props) => {
+  const { t } = useTranslation('browseQuestionsPage')
   const dispatch = useDispatch()
   const { form } = useStoreData()
   const { isLoading, setActivePage } = useContext()
@@ -69,7 +70,7 @@ const Options = ({ formikProps }: Props) => {
         <>
           <Header
             as="label"
-            content={dict.browseQuestionsPage.fields.sort.label}
+            content={t('fields.sort.label')}
             style={{ fontSize: '13px', fontWeight: 'bold' }}
           />
           <Form.Group inline style={{ marginTop: 10 }}>
@@ -95,8 +96,8 @@ const Options = ({ formikProps }: Props) => {
         <div style={{ flex: 1 }}>
           <Form.Input
             name="keywords"
-            label={dict.browseQuestionsPage.fields.keywords.label}
-            placeholder={dict.browseQuestionsPage.fields.keywords.placeholder}
+            label={t('fields.keywords.label')}
+            placeholder={t('fields.keywords.placeholder')}
             value={values.keywords}
             onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
             autoComplete="off"
@@ -116,38 +117,37 @@ const Options = ({ formikProps }: Props) => {
             )}
             style={{ height: '38px' }}
           >
-            {dict.browseQuestionsPage.buttons.clear}
+            {t('buttons.clear')}
           </Button>
         </div>
       </div>
       <Divider section />
       <Header
         as="label"
-        content={dict.browseQuestionsPage.fields.mustInclude.label}
+        content={t('fields.mustInclude.label')}
         style={{ fontSize: '13px', fontWeight: 'bold' }}
       />
       <Form.Group inline style={{ marginTop: 10 }}>
-        {[
-          dict.browseQuestionsPage.fields.mustInclude.options.all,
-          dict.browseQuestionsPage.fields.mustInclude.options.any,
-        ].map((label, i) => {
-          const radioValues = [Filter.All, Filter.Any]
-          return (
-            <Form.Radio
-              key={i}
-              name="keywordsMode"
-              label={label}
-              value={radioValues[Number(i)]}
-              checked={values.keywordsMode === radioValues[Number(i)]}
-              onChange={getOnKeywordsModeChangeHandler(
-                isLoading,
-                values.keywords,
-                setFieldValue,
-                setActivePage
-              )}
-            />
-          )
-        })}
+        {[t('fields.mustInclude.options.all'), t('fields.mustInclude.options.any')].map(
+          (label, i) => {
+            const radioValues = [Filter.All, Filter.Any]
+            return (
+              <Form.Radio
+                key={i}
+                name="keywordsMode"
+                label={label}
+                value={radioValues[Number(i)]}
+                checked={values.keywordsMode === radioValues[Number(i)]}
+                onChange={getOnKeywordsModeChangeHandler(
+                  isLoading,
+                  values.keywords,
+                  setFieldValue,
+                  setActivePage
+                )}
+              />
+            )
+          }
+        )}
       </Form.Group>
       <Divider section />
       <Button
@@ -162,7 +162,7 @@ const Options = ({ formikProps }: Props) => {
         loading={isLoading}
         onClick={getOnSubmitClickHandler(setActivePage)}
       >
-        {dict.browseQuestionsPage.buttons.search}
+        {t('buttons.search')}
       </Button>
     </>
   )

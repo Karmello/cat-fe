@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Modal, Header, Button, Icon, Segment, Form, Loader } from 'semantic-ui-react'
 
 import { ModalName, AppSnackBarType } from 'client/utils'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
 import { useStoreData } from 'client/hooks'
-import dict from 'client/dictionary'
 
 type Props = {
   header?: string
@@ -15,6 +15,8 @@ type Props = {
 }
 
 const ConfirmModal = ({ header, snackBarMsg, onProceedRequest, children }: Props) => {
+  const { t } = useTranslation()
+
   const {
     modal: {
       [ModalName.ConfirmModal]: { open },
@@ -50,18 +52,18 @@ const ConfirmModal = ({ header, snackBarMsg, onProceedRequest, children }: Props
             </Form>
           </Segment>
         ) : (
-          dict.modals.confirm.content
+          t('app.modals.confirm.content')
         )}
       </Modal.Content>
       <Modal.Actions>
         <Button.Group>
           <Button
-            content={dict.modals.buttons.cancel}
+            content={t('common.buttons.cancel')}
             onClick={hideModal}
             disabled={makingRequest}
           />
           <Button
-            content={dict.modals.buttons.proceed}
+            content={t('common.buttons.proceed')}
             onClick={onProceedClick}
             disabled={makingRequest}
             color="red"
