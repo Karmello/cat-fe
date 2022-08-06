@@ -1,4 +1,5 @@
 import { Divider, Form, Button, Grid, Checkbox } from 'semantic-ui-react'
+import { useTranslation } from 'react-i18next'
 import { FormikProps } from 'formik'
 import times from 'lodash/times'
 
@@ -13,7 +14,6 @@ import {
 import { CreateQuestionFormValues } from 'client/utils'
 import { handleError } from 'client/helpers'
 import { checkPresence, checkMinLength, checkMaxLength } from 'client/validation'
-import dict from 'client/dictionary'
 
 import initialValues from './initial-values'
 import { useContext } from './context'
@@ -32,6 +32,8 @@ type Props = {
 }
 
 const NewQuestionForm = ({ formikProps }: Props) => {
+  const { t } = useTranslation('createQuestionPage')
+
   const {
     values,
     setFieldValue,
@@ -156,7 +158,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
             <Grid.Column width="12">
               <Form.Input
                 name="text"
-                label={dict.createQuestionPage.fields.yourQuestion}
+                label={t('fields.yourQuestion')}
                 value={text}
                 onChange={onTextChange}
                 disabled={isSubmitting}
@@ -171,7 +173,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                   <div key={n}>
                     <Form.Input
                       name={name}
-                      label={dict.createQuestionPage.fields.answerNumber(n)}
+                      label={t('fields.answerNumber', { n })}
                       value={answers[n - 1] && answers[n - 1].text}
                       onChange={onAnswerChange(name, errorFieldName)}
                       autoComplete="off"
@@ -191,7 +193,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
               <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
                 <div style={optionCellStyle}>
                   <label style={{ fontSize: '13px', fontWeight: 'bold' }}>
-                    {dict.createQuestionPage.fields.multipleChoiceMode}
+                    {t('fields.multipleChoiceMode')}
                   </label>
                   <Form.Field
                     control={Checkbox}
@@ -204,7 +206,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                 </div>
                 <div style={optionCellStyle}>
                   <Form.Dropdown
-                    label={dict.createQuestionPage.fields.numOfAnswers}
+                    label={t('fields.numOfAnswers')}
                     text={String(currentNumOfAnswers)}
                     options={times(MAX_NUM_OF_ANSWERS - 1, i => ({
                       value: i + 2,
@@ -219,7 +221,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                 <div style={optionCellStyle}>
                   <Form.Dropdown
                     name="options.maxSelectable"
-                    label={dict.createQuestionPage.fields.maxSelectableAnswers}
+                    label={t('fields.maxSelectableAnswers')}
                     text={String(maxSelectable)}
                     value={maxSelectable}
                     options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
@@ -244,14 +246,10 @@ const NewQuestionForm = ({ formikProps }: Props) => {
         <Button
           basic
           color="blue"
-          content={dict.createQuestionPage.buttons.clear}
+          content={t('buttons.clear')}
           onClick={onClearBtnClick}
         />
-        <Button
-          color="blue"
-          content={dict.createQuestionPage.buttons.preview}
-          onClick={onPreviewBtnClick}
-        />
+        <Button color="blue" content={t('buttons.preview')} onClick={onPreviewBtnClick} />
       </Button.Group>
     </Form>
   )

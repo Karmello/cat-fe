@@ -1,55 +1,59 @@
 import { Formik } from 'formik'
+import { useTranslation } from 'react-i18next'
 import { Button, Divider, Form, Checkbox, Message } from 'semantic-ui-react'
 
 import { getDeactivationLink } from 'client/http'
-import dict from 'client/dictionary'
 
 import ConfirmModal from './confirm-modal'
 
 let showModal
 
-const DeactivateAccounForm = () => (
-  <>
-    <ConfirmModal
-      header={dict.settingsPage.deactivation.confirmModal.header}
-      snackBarMsg={dict.settingsPage.deactivation.confirmModal.snackBarMsg}
-      onProceedRequest={getDeactivationLink}
-    >
-      {_showModal => (showModal = _showModal)}
-    </ConfirmModal>
-    <Message content={dict.settingsPage.deactivation.info} />
-    <Divider hidden />
-    <Formik initialValues={{ confirmed: false }} onSubmit={null}>
-      {({ handleSubmit, setFieldValue, values, dirty }) => {
-        const onChange = (e, data) => setFieldValue('confirmed', data.checked)
+const DeactivateAccounForm = () => {
+  const { t } = useTranslation('settingsPage')
 
-        const onSubmit = () => {
-          setFieldValue('confirmed', false)
-          showModal()
-        }
+  return (
+    <>
+      <ConfirmModal
+        header={t('deactivation.confirmModal.header')}
+        snackBarMsg={t('deactivation.confirmModal.snackBarMsg')}
+        onProceedRequest={getDeactivationLink}
+      >
+        {_showModal => (showModal = _showModal)}
+      </ConfirmModal>
+      <Message content={t('deactivation.info')} />
+      <Divider hidden />
+      <Formik initialValues={{ confirmed: false }} onSubmit={null}>
+        {({ handleSubmit, setFieldValue, values, dirty }) => {
+          const onChange = (e, data) => setFieldValue('confirmed', data.checked)
 
-        return (
-          <Form onSubmit={handleSubmit}>
-            <Form.Field>
-              <Checkbox
-                label={dict.settingsPage.deactivation.label}
-                checked={values.confirmed}
-                onChange={onChange}
+          const onSubmit = () => {
+            setFieldValue('confirmed', false)
+            showModal()
+          }
+
+          return (
+            <Form onSubmit={handleSubmit}>
+              <Form.Field>
+                <Checkbox
+                  label={t('deactivation.label')}
+                  checked={values.confirmed}
+                  onChange={onChange}
+                />
+              </Form.Field>
+              <Divider section />
+              <Button
+                content={t('buttons.deactivate')}
+                color="red"
+                floated="right"
+                disabled={!dirty || !values.confirmed}
+                onClick={onSubmit}
               />
-            </Form.Field>
-            <Divider section />
-            <Button
-              content={dict.settingsPage.buttons.deactivate}
-              color="red"
-              floated="right"
-              disabled={!dirty || !values.confirmed}
-              onClick={onSubmit}
-            />
-          </Form>
-        )
-      }}
-    </Formik>
-  </>
-)
+            </Form>
+          )
+        }}
+      </Formik>
+    </>
+  )
+}
 
 export default DeactivateAccounForm
