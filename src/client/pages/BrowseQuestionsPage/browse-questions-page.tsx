@@ -22,7 +22,7 @@ import Menu from './menu'
 import Options from './options'
 import Nav from './nav'
 import { Provider, useContext } from './context'
-import { getFormConfig } from './helpers'
+import { FORM_CONFIG } from './constants'
 
 const onScrollUpBtnClick = () => scrollToQuestionListSection()
 
@@ -46,16 +46,14 @@ const BrowseQuestionsPage = () => {
   const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
   const showMenu = currentAccountStatus === AccountStatus.PAID && !filterByOtherUser
 
-  const formConfig = getFormConfig(t)
-
   const onSubmit = (values: BrowseQuestionsFormValues) => {
     if (isLoading) return
     dispatch(
       storeFormState(FormName.BrowseQuestionsForm, {
         ...values,
-        sortBy: formConfig
-          .find(c => c.filter === values.filter)
-          .sortOptions.includes(values.sortBy)
+        sortBy: FORM_CONFIG.find(c => c.filter === values.filter).sortOptions.includes(
+          values.sortBy
+        )
           ? values.sortBy
           : null,
       })

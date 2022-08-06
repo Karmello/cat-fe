@@ -18,7 +18,7 @@ import {
 } from './handlers'
 
 import { useContext } from './context'
-import { getFormConfig, getSortOptions } from './helpers'
+import { FORM_CONFIG, SORT_OPTIONS } from './constants'
 
 type Props = {
   formikProps: FormikProps<BrowseQuestionsFormValues>
@@ -32,11 +32,8 @@ const Options = ({ formikProps }: Props) => {
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
-  const formConfig = getFormConfig(t)
-  const SORT_OPTIONS = getSortOptions(t)
-
   const { values, setFieldValue, setFieldError, setValues } = formikProps
-  const { sortOptions } = formConfig.find(c => c.filter === values.filter)
+  const { sortOptions } = FORM_CONFIG.find(c => c.filter === values.filter)
   const disabled = sortOptions.length === 1 || isLoading
 
   const onUserFilterClear = () => {
