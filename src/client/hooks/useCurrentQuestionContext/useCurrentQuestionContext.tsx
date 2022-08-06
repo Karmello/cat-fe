@@ -6,7 +6,7 @@ import { AccountStatus } from 'atw-shared/utils'
 import i18n from 'client/dictionary/i18n'
 import { PageKey, AppSnackBarType, ModalName } from 'client/utils'
 import { useStoreData, CurrentQuestionContext } from 'client/hooks'
-import { copyToClipboard, getPageByKey } from 'client/helpers'
+import { getPageByKey } from 'client/helpers'
 import { toggleSnackBar, toggleModal } from 'client/store/actions'
 import getMenuItems from 'client/components/Question/ContextMenu/menu-items'
 
@@ -15,6 +15,8 @@ import {
   deleteFollowRequest,
   readQuestionRequest,
 } from 'client/http'
+
+import { copyToClipboard } from './helpers'
 
 const Context = React.createContext<CurrentQuestionContext>(null)
 

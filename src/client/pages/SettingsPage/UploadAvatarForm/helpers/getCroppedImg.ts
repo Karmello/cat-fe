@@ -1,6 +1,6 @@
 import { AVATAR_SIZE } from 'client/utils'
 
-import createImage from './../createImg'
+import createImage from './createImg'
 
 export default async (
   imageSrc: string,

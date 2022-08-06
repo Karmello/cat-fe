@@ -5,13 +5,14 @@ import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
 import { AVATAR_SIZE, REQUEST_DELAY, AppSnackBarType } from 'client/utils'
 import { uploadToBucket } from 'client/http'
-import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers'
+import { getUserAvatarUrl, Imgs } from 'client/helpers'
 import { toggleSnackBar } from 'client/store/actions'
 
 import CropperSection from './CropperSection/cropper-section'
 import ToolsSection from './tools-section'
-import { getCroppedImg } from './helpers'
 import cropperDefaults from './defaults'
+import getCroppedImg from './helpers/getCroppedImg'
+import base64ToFile from './helpers/base64ToFile'
 
 const IMAGE_INPUT_ID = 'imageInput'
 
