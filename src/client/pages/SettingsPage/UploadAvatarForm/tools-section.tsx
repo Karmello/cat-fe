@@ -1,7 +1,6 @@
+import { useTranslation } from 'react-i18next'
 import { Header, Segment, Grid, Divider } from 'semantic-ui-react'
 import Slider from 'rsuite/lib/Slider'
-
-import dict from 'client/dictionary'
 
 import cropperDefaults from './defaults'
 import { TCropper } from './types'
@@ -13,6 +12,8 @@ type Props = {
 }
 
 const ToolsSection = ({ cropper, setCropper, disabled }: Props) => {
+  const { t } = useTranslation()
+
   const onZoomChange = value => setCropper({ ...cropper, zoom: Number(value) })
   const onRotationChange = value => setCropper({ ...cropper, rotation: Number(value) })
 
@@ -24,7 +25,7 @@ const ToolsSection = ({ cropper, setCropper, disabled }: Props) => {
         <Grid.Column width={16}>
           <Grid.Row>
             <Segment>
-              <Header as="h5" content={dict.settingsPage.avatar.sliders.zoom} />
+              <Header as="h5" content={t('settingsPage.avatar.sliders.zoom')} />
               <div style={{ marginLeft: '5px', marginRight: '5px' }}>
                 <Slider
                   value={cropper.zoom}
@@ -41,7 +42,7 @@ const ToolsSection = ({ cropper, setCropper, disabled }: Props) => {
           <Divider hidden />
           <Grid.Row>
             <Segment>
-              <Header as="h5" content={dict.settingsPage.avatar.sliders.rotation} />
+              <Header as="h5" content={t('settingsPage.avatar.sliders.rotation')} />
               <div style={{ marginLeft: '5px', marginRight: '5px' }}>
                 <Slider
                   value={cropper.rotation}

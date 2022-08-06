@@ -1,4 +1,5 @@
 import { useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus, SocketEvent } from 'atw-shared/utils'
@@ -6,7 +7,6 @@ import { APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'client/utils'
 import { getSocket } from 'client/setup/socket'
 import { SectionContainer } from 'client/components'
 import { useStoreData } from 'client/hooks'
-import dict from 'client/dictionary'
 
 import {
   switchSettingsPageTab,
@@ -23,6 +23,8 @@ import stripeLogo from 'client/assets/stripe-logo.png'
 import styles from 'client/styles.module.css'
 
 const SettingsPage = () => {
+  const { t } = useTranslation()
+
   const {
     app: { currentAccountStatus },
     environment: { FULL_ACCOUNT_PAYMENT_LINK },
@@ -59,7 +61,7 @@ const SettingsPage = () => {
                     basic
                     fluid
                     color={activeTabNo === 1 ? 'blue' : undefined}
-                    content={dict.settingsPage.tabs.personalDetails}
+                    content={t('settingsPage.tabs.personalDetails')}
                     icon={APP_ICONS.personalDetails}
                     onClick={onTabSwitch(1)}
                   />
@@ -69,7 +71,7 @@ const SettingsPage = () => {
                     basic
                     fluid
                     color={activeTabNo === 2 ? 'blue' : undefined}
-                    content={dict.settingsPage.tabs.password}
+                    content={t('settingsPage.tabs.password')}
                     icon={APP_ICONS.password}
                     onClick={onTabSwitch(2)}
                   />
@@ -84,7 +86,7 @@ const SettingsPage = () => {
                     basic
                     fluid
                     color={activeTabNo === 3 ? 'blue' : undefined}
-                    content={dict.settingsPage.tabs.profilePicture}
+                    content={t('settingsPage.tabs.profilePicture')}
                     icon={APP_ICONS.profilePicture}
                     onClick={onTabSwitch(3)}
                   />
@@ -99,7 +101,7 @@ const SettingsPage = () => {
                     basic
                     fluid
                     color={activeTabNo === 4 ? 'blue' : undefined}
-                    content={dict.settingsPage.tabs.payment}
+                    content={t('settingsPage.tabs.payment')}
                     icon={APP_ICONS.payment}
                     onClick={onTabSwitch(4)}
                   />
@@ -109,7 +111,7 @@ const SettingsPage = () => {
                     basic
                     fluid
                     color={activeTabNo === 5 ? 'blue' : undefined}
-                    content={dict.settingsPage.tabs.deactivation}
+                    content={t('settingsPage.tabs.deactivation')}
                     icon={APP_ICONS.deactivation}
                     onClick={onTabSwitch(5)}
                   />
@@ -171,9 +173,9 @@ const SettingsPage = () => {
                         icon={user.config.payment ? 'check' : 'payment'}
                         color={user.config.payment ? 'vk' : 'blue'}
                         content={
-                          dict.settingsPage.payment.buttons[
-                            user.config.payment ? 'seeTransactionDetails' : 'makePayment'
-                          ]
+                          user.config.payment
+                            ? t('settingsPage.payment.buttons.seeTransactionDetails')
+                            : t('settingsPage.payment.buttons.makePayment')
                         }
                         onClick={
                           user.config.payment
