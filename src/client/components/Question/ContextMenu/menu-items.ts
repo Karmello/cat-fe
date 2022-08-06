@@ -24,26 +24,26 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
 
   const menuItems = [
     {
-      label: t('items.refresh'),
+      label: t('question.contextMenu.items.refresh'),
       icon: APP_ICONS.refresh,
       onClick: onRefreshClick,
       hide: !isReanswerable || isInReanswerMode,
     },
     {
-      label: t('items.reanswer'),
+      label: t('question.contextMenu.items.reanswer'),
       icon: APP_ICONS.reanswer,
       onClick: onReanswerClick,
       hide: !isReanswerable || isInReanswerMode,
     },
     {
-      label: t('items.share'),
+      label: t('question.contextMenu.items.share'),
       icon: APP_ICONS.share,
       onClick: () => onShareClick(currentQuestion?._id.toString()),
     },
     {
       label: currentQuestion?.isFollowedByRequestor
-        ? t('items.unfollow')
-        : t('items.follow'),
+        ? t('question.contextMenu.items.unfollow')
+        : t('question.contextMenu.items.follow'),
       icon: currentQuestion?.isFollowedByRequestor
         ? APP_ICONS.unfollow
         : APP_ICONS.followed,
@@ -51,13 +51,13 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
       hide: !isFollowable,
     },
     {
-      label: t('items.report'),
+      label: t('question.contextMenu.items.report'),
       icon: APP_ICONS.ban,
       onClick: onReportClick,
       hide: !isReportable,
     },
     {
-      label: t('items.delete'),
+      label: t('question.contextMenu.items.delete'),
       icon: APP_ICONS.delete,
       onClick: onDeleteClick,
       hide: !isDeletable,
@@ -66,7 +66,7 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
 
   if (currenPageKey !== PageKey.QuestionPage) {
     menuItems.push({
-      label: t('items.close'),
+      label: t('question.contextMenu.items.close'),
       icon: APP_ICONS.close,
       onClick: onModalClose,
     })
