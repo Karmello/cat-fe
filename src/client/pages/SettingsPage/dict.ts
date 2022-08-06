@@ -11,6 +11,19 @@ export default {
       deactivation: 'Deactivation',
     },
     userDetails: {
+      fields: {
+        username: 'Username',
+        dateOfBirth: {
+          label: 'Date of birth',
+          placeholder: 'Select ...',
+          format: 'DD-MM-YYYY',
+        },
+        country: {
+          label: 'Country of residence',
+          placeholder: 'Select ...',
+        },
+        sex: 'Sex',
+      },
       messages: {
         saved: 'Saved !',
       },

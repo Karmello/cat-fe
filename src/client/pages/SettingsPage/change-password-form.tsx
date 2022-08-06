@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Formik } from 'formik'
 import { Form, Loader, Button, Divider } from 'semantic-ui-react'
 
@@ -14,7 +15,6 @@ import {
 import { handleError, getHandleApiErrorMethod } from 'client/helpers'
 import { updatePasswordRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'
-import dict from 'client/dictionary'
 
 const initialValues = {
   currentPassword: '',
@@ -24,6 +24,7 @@ const initialValues = {
 let _setErrors
 
 const ChangePasswordForm = () => {
+  const { t } = useTranslation()
   const dispatch = useDispatch()
   const [apiErrors, setApiErrors] = useState(null)
 
@@ -38,7 +39,7 @@ const ChangePasswordForm = () => {
         dispatch(
           toggleSnackBar(
             AppSnackBarType.Success,
-            dict.settingsPage.password.messages.saved
+            t('settingsPage.password.messages.saved')
           )
         )
       })
@@ -93,7 +94,7 @@ const ChangePasswordForm = () => {
         return (
           <>
             <Loader indeterminate active={isSubmitting}>
-              {dict.settingsPage.loader}
+              {t('settingsPage.loader')}
             </Loader>
             <Form
               onSubmit={e => {
@@ -105,7 +106,7 @@ const ChangePasswordForm = () => {
               <Form.Input
                 name="currentPassword"
                 type="password"
-                label={dict.settingsPage.password.fields.currentPassword}
+                label={t('settingsPage.password.fields.currentPassword')}
                 value={values.currentPassword}
                 onChange={onCurrentPasswordChange}
                 disabled={isSubmitting}
@@ -117,7 +118,7 @@ const ChangePasswordForm = () => {
               <Form.Input
                 name="newPassword"
                 type="password"
-                label={dict.settingsPage.password.fields.newPassword}
+                label={t('settingsPage.password.fields.newPassword')}
                 placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
                 value={values.newPassword}
                 onChange={onNewPasswordChange}
@@ -131,14 +132,14 @@ const ChangePasswordForm = () => {
                 <Button
                   basic
                   color="blue"
-                  content={dict.settingsPage.buttons.reset}
+                  content={t('settingsPage.buttons.reset')}
                   onClick={e => {
                     e.preventDefault()
                     onClearBtnClick()
                   }}
                 />
                 <Button type="submit" color="blue">
-                  {dict.settingsPage.buttons.save}
+                  {t('settingsPage.buttons.save')}
                 </Button>
               </Button.Group>
             </Form>

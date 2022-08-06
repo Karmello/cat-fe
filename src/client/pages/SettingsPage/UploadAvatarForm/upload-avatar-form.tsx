@@ -1,12 +1,12 @@
 import { useEffect, useState, ChangeEvent } from 'react'
 import { useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
 import { AVATAR_SIZE, REQUEST_DELAY, AppSnackBarType } from 'client/utils'
 import { uploadToBucket } from 'client/http'
 import { getUserAvatarUrl, base64ToFile, Imgs } from 'client/helpers'
 import { toggleSnackBar } from 'client/store/actions'
-import dict from 'client/dictionary'
 
 import CropperSection from './CropperSection/cropper-section'
 import ToolsSection from './tools-section'
@@ -25,7 +25,9 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const [cropper, setCropper] = useState(cropperDefaults)
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null)
   const [isLoading, setLoading] = useState<boolean>(false)
+
   const dispatch = useDispatch()
+  const { t } = useTranslation()
 
   useEffect(() => {
     imageInputElem = document.getElementById(IMAGE_INPUT_ID) as HTMLInputElement
@@ -49,7 +51,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const onChoose = (e: ChangeEvent<HTMLInputElement>) => {
     if (!/(\.jpg|\.jpeg|\.png)$/i.exec(imageInputElem.value)) {
       dispatch(
-        toggleSnackBar(AppSnackBarType.Warning, dict.settingsPage.avatar.messages.warning)
+        toggleSnackBar(AppSnackBarType.Warning, t('settingsPage.avatar.messages.warning'))
       )
       return
     }
@@ -87,7 +89,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             dispatch(
               toggleSnackBar(
                 AppSnackBarType.Success,
-                dict.settingsPage.avatar.messages.success
+                t('settingsPage.avatar.messages.success')
               )
             )
             imageInputElem.value = ''
@@ -98,7 +100,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             dispatch(
               toggleSnackBar(
                 AppSnackBarType.Error,
-                dict.settingsPage.avatar.messages.error
+                t('settingsPage.avatar.messages.error')
               )
             )
             imageInputElem.value = ''
@@ -144,7 +146,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
               {!cropper.image && (
                 <div style={{ visibility: isLoading ? 'hidden' : 'visible' }}>
                   <Button color="blue" onClick={onOpenClick} disabled={isLoading} basic>
-                    {dict.settingsPage.buttons.open}
+                    {t('settingsPage.buttons.open')}
                   </Button>
                 </div>
               )}
@@ -163,13 +165,13 @@ const UploadAvatarForm = ({ userId }: Props) => {
       <Divider section />
       <Button.Group floated="right">
         <Button basic color="blue" disabled={disabled} onClick={onResetClick}>
-          {dict.settingsPage.buttons.reset}
+          {t('settingsPage.buttons.reset')}
         </Button>
         <Button basic color="blue" onClick={onClearClick} disabled={disabled}>
-          {dict.settingsPage.buttons.clear}
+          {t('settingsPage.buttons.clear')}
         </Button>
         <Button color="blue" onClick={onUploadClick} disabled={disabled}>
-          {dict.settingsPage.buttons.upload}
+          {t('settingsPage.buttons.upload')}
         </Button>
       </Button.Group>
     </>
