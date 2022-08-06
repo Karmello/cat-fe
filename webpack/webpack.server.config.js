@@ -47,4 +47,9 @@ module.exports = {
       'process.env.APP_LANG': JSON.stringify(APP_LANG),
     }),
   ],
+  externals: {
+    express: 'express',
+    bufferutil: 'bufferutil',
+    'utf-8-validate': 'utf-8-validate',
+  },
 }
