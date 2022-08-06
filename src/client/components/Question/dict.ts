@@ -21,7 +21,7 @@ export default {
     },
     content: {
       creationDateInfo: 'Created {{ timePassed }}',
-      numOfVotesInfo: 'Answered {{ numOfVotes }}x',
+      numOfVotesInfo: 'Answered {{ count }}x',
       together: 'All together',
     },
     submitForm: {
