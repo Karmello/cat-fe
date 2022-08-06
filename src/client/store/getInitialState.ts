@@ -1,5 +1,5 @@
 import { Filter, AccountStatus } from 'atw-shared/utils'
-import { State, PageKey, FormName, ModalName } from 'client/utils'
+import { State, PageKey, FormName, ModalName, Env } from 'client/utils'
 import { getEnv } from 'client/helpers'
 
 export const formDefaultState = {
@@ -14,7 +14,7 @@ export const formDefaultState = {
 
 export default (state: State) => {
   const { configuration } = state
-  let environment
+  let environment: Env
 
   if (configuration && configuration.serverSideRendered) {
     environment = state.environment

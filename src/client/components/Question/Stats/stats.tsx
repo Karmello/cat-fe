@@ -4,10 +4,9 @@ import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
 
 import { APP_ICONS } from 'client/utils'
 import { ColumnChart } from 'client/components'
-import { getVotesData } from 'client/helpers'
 import { useCurrentQuestionContext } from 'client/hooks'
 
-import { getStatsData } from './helpers'
+import { getStatsData, getVotesData } from '../helpers'
 
 const Stats = () => {
   const { t } = useTranslation()

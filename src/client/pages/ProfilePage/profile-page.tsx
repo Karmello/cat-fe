@@ -21,16 +21,17 @@ import { readUserRequest } from 'client/http'
 import { storeFormState } from 'client/store/actions'
 import { useStoreData } from 'client/hooks'
 import { UserAvatar, SectionContainer } from 'client/components'
-import { passedSince } from 'client/helpers'
 
 import {
+  passedSince,
   formatNumber,
   getPageByKey,
-  getCountryFlagUrl,
   navigateTo,
   getUserAvatarUrl,
   Imgs,
 } from 'client/helpers'
+
+import { getCountryFlagUrl } from './helpers'
 
 const ProfilePage = () => {
   const { t } = useTranslation()

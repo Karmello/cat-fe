@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import { useTranslation } from 'react-i18next'
 import { Divider, Form, Grid, Button } from 'semantic-ui-react'
 import { Formik, FormikProps } from 'formik'
 
@@ -33,7 +32,6 @@ const BrowseQuestionsPage = () => {
     api: { questions },
   } = useStoreData()
 
-  const { t } = useTranslation()
   const dispatch = useDispatch()
   const { isLoading, setLoading, activePage, setActivePage } = useContext()
 

@@ -1,5 +1,5 @@
 import { Action, ActionName, Form } from 'client/utils'
-import { formDefaultState } from 'client/helpers/store/getInitialState'
+import { formDefaultState } from 'client/store/getInitialState'
 
 const { StoreFormState, ResetFormState } = ActionName
 
