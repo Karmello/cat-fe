@@ -17,7 +17,7 @@ const modalStyle = {
 const DeleteQuestionModal = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
-  const { t } = useTranslation('app.modals')
+  const { t } = useTranslation()
 
   const {
     modal: {
@@ -53,10 +53,10 @@ const DeleteQuestionModal = () => {
       >
         <Modal.Header>
           <Icon name="remove" color="red" style={{ marginRight: 10 }} />
-          {t('deleteQuestion.header')}
+          {t('app.modals.deleteQuestion.header')}
         </Modal.Header>
         <Modal.Content>
-          {t('deleteQuestion.description')}
+          {t('app.modals.deleteQuestion.description')}
           {isLoading && (
             <Segment basic padded>
               <Divider hidden />
@@ -70,12 +70,12 @@ const DeleteQuestionModal = () => {
           <Button.Group>
             <Button
               disabled={isLoading}
-              content={t('buttons.cancel')}
+              content={t('common.buttons.cancel')}
               onClick={onCloseClick}
             />
             <Button
               disabled={isLoading}
-              content={t('buttons.delete')}
+              content={t('common.buttons.delete')}
               onClick={onDelete}
               color="red"
             />

@@ -19,7 +19,7 @@ const modalStyle = {
 const ReportQuestionModal = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
-  const { t } = useTranslation('app.modals')
+  const { t } = useTranslation()
 
   const {
     modal: {
@@ -38,7 +38,7 @@ const ReportQuestionModal = () => {
           dispatch(
             toggleSnackBar(
               AppSnackBarType.Success,
-              t('reportQuestion.msgs.questionReportedMsg')
+              t('app.modals.reportQuestion.msgs.questionReportedMsg')
             )
           )
         },
@@ -48,7 +48,7 @@ const ReportQuestionModal = () => {
           dispatch(
             toggleSnackBar(
               AppSnackBarType.Error,
-              t('reportQuestion.msgs.questionAlreadyReportedMsg')
+              t('app.modals.reportQuestion.msgs.questionAlreadyReportedMsg')
             )
           )
         }
@@ -87,7 +87,7 @@ const ReportQuestionModal = () => {
                 content={
                   <>
                     <Icon name="bug" color="red" style={{ marginRight: 10 }} />
-                    {t('reportQuestion.header')}
+                    {t('app.modals.reportQuestion.header')}
                   </>
                 }
               />
@@ -96,7 +96,7 @@ const ReportQuestionModal = () => {
                   <Header as="h5">{t('description')}</Header>
                   <Form loading={isLoading} onSubmit={handleSubmit}>
                     <Form.Checkbox
-                      label={t('reportQuestion.reasons.duplicate')}
+                      label={t('app.modals.reportQuestion.reasons.duplicate')}
                       value={ReportReason.Duplicate}
                       checked={values.reason === ReportReason.Duplicate}
                       onChange={(e, data) => setFieldValue('reason', data.value)}
@@ -104,7 +104,7 @@ const ReportQuestionModal = () => {
                       style={{ marginBottom: 10 }}
                     />
                     <Form.Checkbox
-                      label={t('reportQuestion.reasons.badContent')}
+                      label={t('app.modals.reportQuestion.reasons.badContent')}
                       value={ReportReason.BadContent}
                       checked={values.reason === ReportReason.BadContent}
                       onChange={(e, data) => setFieldValue('reason', data.value)}
@@ -112,7 +112,7 @@ const ReportQuestionModal = () => {
                       style={{ marginBottom: 10 }}
                     />
                     <Form.Checkbox
-                      label={t('reportQuestion.reasons.wrongLanguage')}
+                      label={t('app.modals.reportQuestion.reasons.wrongLanguage')}
                       value={ReportReason.WrongLanguage}
                       checked={values.reason === ReportReason.WrongLanguage}
                       onChange={(e, data) => setFieldValue('reason', data.value)}
@@ -125,13 +125,13 @@ const ReportQuestionModal = () => {
                 <Button.Group>
                   <Button
                     disabled={isLoading}
-                    content={t('buttons.cancel')}
+                    content={t('common.buttons.cancel')}
                     onClick={onCancel}
                   />
                   <Button
                     type="submit"
                     disabled={!dirty || !isValid || isSubmitting || isLoading}
-                    content={t('buttons.report')}
+                    content={t('common.buttons.report')}
                     color="red"
                     onClick={onSubmit}
                   />

@@ -8,7 +8,7 @@ export default {
       maxSelectableAnswers: 'Max selectable answers:',
       numOfAnswers: 'Number of answers:',
       multipleChoiceMode: 'Multiple choice mode',
-      answerNumber: 'Answer {{ no }}',
+      answerNumber: 'Answer {{ n }}',
     },
     buttons: {
       preview: 'Preview',

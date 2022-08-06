@@ -32,7 +32,7 @@ type Props = {
 }
 
 const NewQuestionForm = ({ formikProps }: Props) => {
-  const { t } = useTranslation('createQuestionPage')
+  const { t } = useTranslation()
 
   const {
     values,
@@ -158,7 +158,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
             <Grid.Column width="12">
               <Form.Input
                 name="text"
-                label={t('fields.yourQuestion')}
+                label={t('createQuestionPage.fields.yourQuestion')}
                 value={text}
                 onChange={onTextChange}
                 disabled={isSubmitting}
@@ -173,7 +173,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                   <div key={n}>
                     <Form.Input
                       name={name}
-                      label={t('fields.answerNumber', { n })}
+                      label={t('createQuestionPage.fields.answerNumber', { n })}
                       value={answers[n - 1] && answers[n - 1].text}
                       onChange={onAnswerChange(name, errorFieldName)}
                       autoComplete="off"
@@ -193,7 +193,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
               <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
                 <div style={optionCellStyle}>
                   <label style={{ fontSize: '13px', fontWeight: 'bold' }}>
-                    {t('fields.multipleChoiceMode')}
+                    {t('createQuestionPage.fields.multipleChoiceMode')}
                   </label>
                   <Form.Field
                     control={Checkbox}
@@ -206,7 +206,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                 </div>
                 <div style={optionCellStyle}>
                   <Form.Dropdown
-                    label={t('fields.numOfAnswers')}
+                    label={t('createQuestionPage.fields.numOfAnswers')}
                     text={String(currentNumOfAnswers)}
                     options={times(MAX_NUM_OF_ANSWERS - 1, i => ({
                       value: i + 2,
@@ -221,7 +221,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                 <div style={optionCellStyle}>
                   <Form.Dropdown
                     name="options.maxSelectable"
-                    label={t('fields.maxSelectableAnswers')}
+                    label={t('createQuestionPage.fields.maxSelectableAnswers')}
                     text={String(maxSelectable)}
                     value={maxSelectable}
                     options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
@@ -246,10 +246,14 @@ const NewQuestionForm = ({ formikProps }: Props) => {
         <Button
           basic
           color="blue"
-          content={t('buttons.clear')}
+          content={t('createQuestionPage.buttons.clear')}
           onClick={onClearBtnClick}
         />
-        <Button color="blue" content={t('buttons.preview')} onClick={onPreviewBtnClick} />
+        <Button
+          color="blue"
+          content={t('createQuestionPage.buttons.preview')}
+          onClick={onPreviewBtnClick}
+        />
       </Button.Group>
     </Form>
   )

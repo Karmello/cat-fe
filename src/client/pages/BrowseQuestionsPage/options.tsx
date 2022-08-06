@@ -25,7 +25,7 @@ type Props = {
 }
 
 const Options = ({ formikProps }: Props) => {
-  const { t } = useTranslation('browseQuestionsPage')
+  const { t } = useTranslation()
   const dispatch = useDispatch()
   const { form } = useStoreData()
   const { isLoading, setActivePage } = useContext()
@@ -63,7 +63,7 @@ const Options = ({ formikProps }: Props) => {
         <>
           <Header
             as="label"
-            content={t('fields.sort.label')}
+            content={t('browseQuestionsPage.fields.sort.label')}
             style={{ fontSize: '13px', fontWeight: 'bold' }}
           />
           <Form.Group inline style={{ marginTop: 10 }}>
@@ -89,8 +89,8 @@ const Options = ({ formikProps }: Props) => {
         <div style={{ flex: 1 }}>
           <Form.Input
             name="keywords"
-            label={t('fields.keywords.label')}
-            placeholder={t('fields.keywords.placeholder')}
+            label={t('browseQuestionsPage.fields.keywords.label')}
+            placeholder={t('browseQuestionsPage.fields.keywords.placeholder')}
             value={values.keywords}
             onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
             autoComplete="off"
@@ -110,37 +110,38 @@ const Options = ({ formikProps }: Props) => {
             )}
             style={{ height: '38px' }}
           >
-            {t('buttons.clear')}
+            {t('browseQuestionsPage.buttons.clear')}
           </Button>
         </div>
       </div>
       <Divider section />
       <Header
         as="label"
-        content={t('fields.mustInclude.label')}
+        content={t('browseQuestionsPage.fields.mustInclude.label')}
         style={{ fontSize: '13px', fontWeight: 'bold' }}
       />
       <Form.Group inline style={{ marginTop: 10 }}>
-        {[t('fields.mustInclude.options.all'), t('fields.mustInclude.options.any')].map(
-          (label, i) => {
-            const radioValues = [Filter.All, Filter.Any]
-            return (
-              <Form.Radio
-                key={i}
-                name="keywordsMode"
-                label={label}
-                value={radioValues[Number(i)]}
-                checked={values.keywordsMode === radioValues[Number(i)]}
-                onChange={getOnKeywordsModeChangeHandler(
-                  isLoading,
-                  values.keywords,
-                  setFieldValue,
-                  setActivePage
-                )}
-              />
-            )
-          }
-        )}
+        {[
+          t('browseQuestionsPage.fields.mustInclude.options.all'),
+          t('browseQuestionsPage.fields.mustInclude.options.any'),
+        ].map((label, i) => {
+          const radioValues = [Filter.All, Filter.Any]
+          return (
+            <Form.Radio
+              key={i}
+              name="keywordsMode"
+              label={label}
+              value={radioValues[Number(i)]}
+              checked={values.keywordsMode === radioValues[Number(i)]}
+              onChange={getOnKeywordsModeChangeHandler(
+                isLoading,
+                values.keywords,
+                setFieldValue,
+                setActivePage
+              )}
+            />
+          )
+        })}
       </Form.Group>
       <Divider section />
       <Button
@@ -155,7 +156,7 @@ const Options = ({ formikProps }: Props) => {
         loading={isLoading}
         onClick={getOnSubmitClickHandler(setActivePage)}
       >
-        {t('buttons.search')}
+        {t('browseQuestionsPage.buttons.search')}
       </Button>
     </>
   )

@@ -13,7 +13,7 @@ type Props = {
 }
 
 const Nav = ({ hideTotal, onPageNoChange }: Props) => {
-  const { t } = useTranslation('browseQuestionsPage.list')
+  const { t } = useTranslation()
 
   const {
     api: { questions },
@@ -25,7 +25,7 @@ const Nav = ({ hideTotal, onPageNoChange }: Props) => {
 
   const NavDropdown = (
     <Dropdown
-      text={t('pagination.pageNo', { pageNo: activePage })}
+      text={t('browseQuestionsPage.list.pagination.pageNo', { pageNo: activePage })}
       value={activePage}
       style={{
         border: 'none',
@@ -40,7 +40,7 @@ const Nav = ({ hideTotal, onPageNoChange }: Props) => {
       search
       selection
       compact
-      placeholder={t('pagination.placeholder')}
+      placeholder={t('browseQuestionsPage.list.pagination.placeholder')}
       options={Array.from({ length: totalPages }).map((value, index) => ({
         key: index + 1,
         value: index + 1,
@@ -61,7 +61,7 @@ const Nav = ({ hideTotal, onPageNoChange }: Props) => {
           <div>
             <Statistic
               size="tiny"
-              label={t('list.found')}
+              label={t('browseQuestionsPage.list.found')}
               style={{ whiteSpace: 'nowrap', paddingRight: '10px' }}
             />
           </div>

@@ -1,10 +1,8 @@
 import { ReactNode, useState } from 'react'
-import { useTranslation } from 'react-i18next'
 import { Segment, Divider, Header, Icon } from 'semantic-ui-react'
 
 import { PageKey, FormName } from 'client/utils'
-
-import { getPageSectionsConfig } from './helpers'
+import { PAGE_SECTIONS_CONFIG } from './constants'
 
 type Props = {
   name: PageKey | FormName
@@ -15,16 +13,14 @@ type Props = {
 const height = '50px'
 
 const SectionContainer = ({ name, noTopSpacing, children }: Props) => {
-  const { t } = useTranslation()
-  const dict = t(undefined, { returnObjects: true })
-  const pageSectionsConfig = getPageSectionsConfig(dict)
-
-  const { iconName, header } = pageSectionsConfig[name]
-  const expandable = pageSectionsConfig[name].expanded !== undefined
-  const [isExpanded, setIsExpanded] = useState<boolean>(pageSectionsConfig[name].expanded)
+  const { iconName, header } = PAGE_SECTIONS_CONFIG[name]
+  const expandable = PAGE_SECTIONS_CONFIG[name].expanded !== undefined
+  const [isExpanded, setIsExpanded] = useState<boolean>(
+    PAGE_SECTIONS_CONFIG[name].expanded
+  )
 
   const toggleExpansion = () => {
-    pageSectionsConfig[name].expanded = !isExpanded
+    PAGE_SECTIONS_CONFIG[name].expanded = !isExpanded
     setIsExpanded(!isExpanded)
   }
 

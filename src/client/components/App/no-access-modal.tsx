@@ -9,7 +9,7 @@ import { toggleModal } from 'client/store/actions'
 import { useStoreData } from 'client/hooks'
 
 const NoAccessModal = () => {
-  const { t } = useTranslation('app.modals')
+  const { t } = useTranslation()
 
   const {
     app: { currentAccountStatus },
@@ -25,9 +25,15 @@ const NoAccessModal = () => {
 
   const MSG_TEXT = useMemo(() => {
     return {
-      [AccountStatus.UNKNOWN]: t('noAccess.description.actionNotAllowedReasonOne'),
-      [AccountStatus.CREATED]: t('noAccess.description.actionNotAllowedReasonTwo'),
-      [AccountStatus.CONFIRMED]: t('noAccess.description.actionNotAllowedReasonThree'),
+      [AccountStatus.UNKNOWN]: t(
+        'app.modals.noAccess.description.actionNotAllowedReasonOne'
+      ),
+      [AccountStatus.CREATED]: t(
+        'app.modals.noAccess.description.actionNotAllowedReasonTwo'
+      ),
+      [AccountStatus.CONFIRMED]: t(
+        'app.modals.noAccess.description.actionNotAllowedReasonThree'
+      ),
     }
   }, [])
 
@@ -46,12 +52,12 @@ const NoAccessModal = () => {
       >
         <Modal.Header>
           {icon}
-          {t('noAccess.header')}
+          {t('app.modals.noAccess.header')}
         </Modal.Header>
         <Modal.Content>{MSG_TEXT[currentAccountStatus]}</Modal.Content>
         <Modal.Actions>
           <Button.Group>
-            <Button content={t('modals.buttons.close')} onClick={onClose} />
+            <Button content={t('common.buttons.close')} onClick={onClose} />
           </Button.Group>
         </Modal.Actions>
       </Modal>

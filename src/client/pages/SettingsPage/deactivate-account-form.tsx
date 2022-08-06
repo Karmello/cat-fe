@@ -9,18 +9,18 @@ import ConfirmModal from './confirm-modal'
 let showModal
 
 const DeactivateAccounForm = () => {
-  const { t } = useTranslation('settingsPage')
+  const { t } = useTranslation()
 
   return (
     <>
       <ConfirmModal
-        header={t('deactivation.confirmModal.header')}
-        snackBarMsg={t('deactivation.confirmModal.snackBarMsg')}
+        header={t('settingsPage.deactivation.confirmModal.header')}
+        snackBarMsg={t('settingsPage.deactivation.confirmModal.snackBarMsg')}
         onProceedRequest={getDeactivationLink}
       >
         {_showModal => (showModal = _showModal)}
       </ConfirmModal>
-      <Message content={t('deactivation.info')} />
+      <Message content={t('settingsPage.deactivation.info')} />
       <Divider hidden />
       <Formik initialValues={{ confirmed: false }} onSubmit={null}>
         {({ handleSubmit, setFieldValue, values, dirty }) => {
@@ -35,14 +35,14 @@ const DeactivateAccounForm = () => {
             <Form onSubmit={handleSubmit}>
               <Form.Field>
                 <Checkbox
-                  label={t('deactivation.label')}
+                  label={t('settingsPage.deactivation.label')}
                   checked={values.confirmed}
                   onChange={onChange}
                 />
               </Form.Field>
               <Divider section />
               <Button
-                content={t('buttons.deactivate')}
+                content={t('common.buttons.deactivate')}
                 color="red"
                 floated="right"
                 disabled={!dirty || !values.confirmed}
