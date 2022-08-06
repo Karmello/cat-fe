@@ -1,13 +1,15 @@
+import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { PageKey } from 'client/utils'
 import { navigateTo, handleLogout } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'client/dictionary'
 import styles from './styles.module.css'
 
 const TopBar = () => {
+  const { t } = useTranslation()
+
   const {
     app: { currenPageKey, currentAccountStatus, error },
     environment: { DONATION_PAYMENT_LINK },
@@ -28,7 +30,8 @@ const TopBar = () => {
       : () => handleLogout()
 
   const disabled =
-    currenPageKey === PageKey.ErrorPage && dict.errorPage.errors[error].reload
+    currenPageKey === PageKey.ErrorPage &&
+    t('errorPage.errors', { returnObjects: true })[error].reload
 
   return (
     <Menu inverted fixed="top" style={{ paddingLeft: '1em', paddingRight: '1em' }}>
@@ -40,49 +43,49 @@ const TopBar = () => {
         onClick={getOnClickHandler(PageKey.HomePage)}
         disabled={disabled}
       >
-        {dict.app.appBar.appName}
+        {t('rootPage.topBar.appName')}
       </Menu.Item>
       <Menu.Item
         onClick={getOnClickHandler(PageKey.BrowseQuestionsPage)}
         disabled={disabled}
       >
-        {dict.app.appBar.browse}
+        {t('rootPage.topBar.browse')}
       </Menu.Item>
       <Menu.Item
         onClick={getOnClickHandler(PageKey.CreateQuestionPage)}
         disabled={disabled}
       >
-        {dict.app.appBar.create}
+        {t('rootPage.topBar.create')}
       </Menu.Item>
       <Menu.Menu position="right">
-        <Dropdown item text={dict.app.appBar.menu.label} disabled={disabled}>
+        <Dropdown item text={t('rootPage.topBar.menu.label')} disabled={disabled}>
           <Dropdown.Menu>
             {currentAccountStatus !== AccountStatus.UNKNOWN && (
               <>
                 <Dropdown.Item onClick={getOnClickHandler(PageKey.ProfilePage)}>
-                  {dict.app.appBar.menu.items.profile}
+                  {t('rootPage.topBar.menu.items.profile')}
                 </Dropdown.Item>
                 <Dropdown.Item onClick={getOnClickHandler(PageKey.SettingsPage)}>
-                  {dict.app.appBar.menu.items.settings}
+                  {t('rootPage.topBar.menu.items.settings')}
                 </Dropdown.Item>
               </>
             )}
             {currentAccountStatus === AccountStatus.PAID && (
               <Dropdown.Item onClick={onDonationClick}>
-                {dict.app.appBar.menu.items.donation}
+                {t('rootPage.topBar.menu.items.donation')}
               </Dropdown.Item>
             )}
             <Dropdown.Item onClick={getOnClickHandler(PageKey.AboutPage)}>
-              {dict.app.appBar.menu.items.about}
+              {t('rootPage.topBar.menu.items.about')}
             </Dropdown.Item>
             <Dropdown.Divider />
             {currentAccountStatus !== AccountStatus.UNKNOWN ? (
               <Dropdown.Item onClick={getOnClickHandler()}>
-                {dict.app.appBar.menu.items.logout}
+                {t('rootPage.topBar.menu.items.logout')}
               </Dropdown.Item>
             ) : (
               <Dropdown.Item onClick={getOnClickHandler(PageKey.AuthPage)}>
-                {dict.app.appBar.menu.items.login}
+                {t('rootPage.topBar.menu.items.login')}
               </Dropdown.Item>
             )}
           </Dropdown.Menu>

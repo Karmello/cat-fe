@@ -31,7 +31,7 @@ const Footer = () => {
         <Grid.Column width={11} textAlign="center">
           <div style={{ height: sectionHeight }}>
             <Header inverted dividing>
-              <Header.Subheader content={t('app.appFooter.section1.header')} />
+              <Header.Subheader content={t('rootPage.footer.section1.header')} />
             </Header>
             <a href={'mailto:' + APP_EMAIL} style={{ wordBreak: 'break-all' }}>
               {APP_EMAIL}

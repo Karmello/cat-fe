@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import qs from 'qs'
+
 import {
   Header,
   Segment,
@@ -11,7 +14,6 @@ import {
   Divider,
   Statistic,
 } from 'semantic-ui-react'
-import qs from 'qs'
 
 import { Filter, COUNTRIES, SortBy, AccountStatus } from 'atw-shared/utils'
 import { FormName, COUNTRY_FLAG_SIZE, ProfileData, PageKey } from 'client/utils'
@@ -19,7 +21,7 @@ import { readUserRequest } from 'client/http'
 import { storeFormState } from 'client/store/actions'
 import { useStoreData } from 'client/hooks'
 import { UserAvatar, SectionContainer } from 'client/components'
-import dict from 'client/dictionary'
+import { passedSince } from 'client/helpers'
 
 import {
   formatNumber,
@@ -31,6 +33,8 @@ import {
 } from 'client/helpers'
 
 const ProfilePage = () => {
+  const { t } = useTranslation()
+
   const {
     app: { currentAccountStatus },
     api: { user },
@@ -102,7 +106,7 @@ const ProfilePage = () => {
                             }}
                           >
                             <Icon
-                              title={dict.profilePage.badge.fullAccount}
+                              title={t('profilePage.badge.fullAccount')}
                               name="star"
                               color="yellow"
                             />
@@ -129,7 +133,7 @@ const ProfilePage = () => {
                                   currentAccountStatus
                                 ) && (
                                   <Icon
-                                    title={dict.profilePage.badge.emailStatus.confirmed}
+                                    title={t('profilePage.badge.emailStatus.confirmed')}
                                     name="check"
                                     color="green"
                                     size="large"
@@ -141,9 +145,9 @@ const ProfilePage = () => {
                         </div>
                       </Header.Subheader>
                       <Header.Subheader style={{ marginTop: 5 }}>
-                        {dict.profilePage.badge.userSinceInfo(
-                          profileData.user.config.registeredAt
-                        )}
+                        {t('profilePage.badge.userSinceInfo', {
+                          timePassed: passedSince(profileData.user.config.registeredAt),
+                        })}
                       </Header.Subheader>
                     </div>
                     <div>
@@ -171,7 +175,7 @@ const ProfilePage = () => {
                     <Statistic.Label>
                       <div style={{ marginTop: '10px' }}>
                         {
-                          dict.homePage.stats.question[
+                          t('profilePage.stats.question', { returnObjects: true })[
                             profileData.count.questions === 1 ? 'singular' : 'plural'
                           ]
                         }
@@ -185,7 +189,7 @@ const ProfilePage = () => {
                     <Statistic.Label>
                       <div style={{ marginTop: '10px' }}>
                         {
-                          dict.homePage.stats.answer[
+                          t('profilePage.stats.answer', { returnObjects: true })[
                             profileData.count.answers === 1 ? 'singular' : 'plural'
                           ]
                         }
@@ -199,7 +203,7 @@ const ProfilePage = () => {
                     <div style={{ textAlign: 'center' }}>
                       <Button
                         color="blue"
-                        content={dict.profilePage.buttons.goToQuestions}
+                        content={t('profilePage.buttons.goToQuestions')}
                         onClick={onUserQuestionsClick}
                       />
                     </div>

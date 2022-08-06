@@ -7,13 +7,7 @@ import { Filter, QUESTION_KEYWORDS_MAX_LENGTH, SortBy } from 'atw-shared/utils'
 import { storeFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-
-import {
-  BROWSE_QUESTIONS_FORM_CONFIG,
-  SORT_OPTIONS,
-  BrowseQuestionsFormValues,
-  FormName,
-} from 'client/utils'
+import { BrowseQuestionsFormValues, FormName } from 'client/utils'
 
 import {
   getOnSortByChangeHandler,
@@ -24,6 +18,7 @@ import {
 } from './handlers'
 
 import { useContext } from './context'
+import { getFormConfig, getSortOptions } from './helpers'
 
 type Props = {
   formikProps: FormikProps<BrowseQuestionsFormValues>
@@ -37,10 +32,11 @@ const Options = ({ formikProps }: Props) => {
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
+  const formConfig = getFormConfig(t)
+  const SORT_OPTIONS = getSortOptions(t)
+
   const { values, setFieldValue, setFieldError, setValues } = formikProps
-  const { sortOptions } = BROWSE_QUESTIONS_FORM_CONFIG.find(
-    c => c.filter === values.filter
-  )
+  const { sortOptions } = formConfig.find(c => c.filter === values.filter)
   const disabled = sortOptions.length === 1 || isLoading
 
   const onUserFilterClear = () => {

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Divider, Form, Grid, Button } from 'semantic-ui-react'
 import { Formik, FormikProps } from 'formik'
 
@@ -14,7 +15,6 @@ import {
   PageKey,
   BrowseQuestionsFormValues,
   FormName,
-  BROWSE_QUESTIONS_FORM_CONFIG,
   SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
 } from 'client/utils'
 
@@ -22,6 +22,7 @@ import Menu from './menu'
 import Options from './options'
 import Nav from './nav'
 import { Provider, useContext } from './context'
+import { getFormConfig } from './helpers'
 
 const onScrollUpBtnClick = () => scrollToQuestionListSection()
 
@@ -32,6 +33,7 @@ const BrowseQuestionsPage = () => {
     api: { questions },
   } = useStoreData()
 
+  const { t } = useTranslation()
   const dispatch = useDispatch()
   const { isLoading, setLoading, activePage, setActivePage } = useContext()
 
@@ -44,14 +46,16 @@ const BrowseQuestionsPage = () => {
   const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
   const showMenu = currentAccountStatus === AccountStatus.PAID && !filterByOtherUser
 
+  const formConfig = getFormConfig(t)
+
   const onSubmit = (values: BrowseQuestionsFormValues) => {
     if (isLoading) return
     dispatch(
       storeFormState(FormName.BrowseQuestionsForm, {
         ...values,
-        sortBy: BROWSE_QUESTIONS_FORM_CONFIG.find(
-          c => c.filter === values.filter
-        ).sortOptions.includes(values.sortBy)
+        sortBy: formConfig
+          .find(c => c.filter === values.filter)
+          .sortOptions.includes(values.sortBy)
           ? values.sortBy
           : null,
       })
