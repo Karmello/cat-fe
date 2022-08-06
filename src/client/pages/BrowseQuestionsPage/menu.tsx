@@ -1,12 +1,14 @@
 import { useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Button, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
-import { BROWSE_QUESTIONS_FORM_CONFIG, BrowseQuestionsFormValues } from 'client/utils'
+import { BrowseQuestionsFormValues } from 'client/utils'
 import { resetQuestionsData } from 'client/store/actions'
 
 import { onFilterChangeHandler } from './handlers'
 import { useContext } from './context'
+import { getFormConfig } from './helpers'
 import styles from 'client/styles.module.css'
 
 type Props = {
@@ -14,15 +16,19 @@ type Props = {
 }
 
 const Menu = ({ formikProps }: Props) => {
+  const { t } = useTranslation()
   const dispatch = useDispatch()
   const { setActivePage, isLoading } = useContext()
 
   const { values, setFieldValue } = formikProps
 
+  const formConfig = getFormConfig(t)
+
   return (
     <div className={styles.fluidMenu}>
-      {BROWSE_QUESTIONS_FORM_CONFIG.filter(({ label }) => label).map(
-        ({ filter, label, icon, sortOptions }, i) => (
+      {formConfig
+        .filter(({ label }) => label)
+        .map(({ filter, label, icon, sortOptions }, i) => (
           <div key={i} className={styles.fluidMenuItem}>
             <Button
               key={i}
@@ -45,8 +51,7 @@ const Menu = ({ formikProps }: Props) => {
               type="submit"
             />
           </div>
-        )
-      )}
+        ))}
     </div>
   )
 }
