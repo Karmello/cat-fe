@@ -33,7 +33,7 @@ export default {
       found: 'Found',
       pagination: {
         placeholder: 'Select ...',
-        pageNo: (pageNo: number) => `Page #${pageNo}`,
+        pageNo: 'Page #{{ pageNo }}',
       },
     },
     buttons: {
