@@ -4,7 +4,7 @@ import {
   HomePage,
   ProfilePage,
   SettingsPage,
-  AbouPage,
+  AboutPage,
   CreateQuestionPage,
   BrowseQuestionsPage,
   QuestionPage,
@@ -42,10 +42,10 @@ const config = {
     component: SettingsPage,
     authRequired: true,
   },
-  [PageKey.AbouPage]: {
-    key: PageKey.AbouPage,
+  [PageKey.AboutPage]: {
+    key: PageKey.AboutPage,
     path: '/about',
-    component: AbouPage,
+    component: AboutPage,
   },
   [PageKey.CreateQuestionPage]: {
     key: PageKey.CreateQuestionPage,

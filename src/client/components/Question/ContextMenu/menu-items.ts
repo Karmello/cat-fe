@@ -1,8 +1,11 @@
+import { useTranslation } from 'react-i18next'
+
 import { PageKey, APP_ICONS } from 'client/utils'
 import { CurrentQuestionContext } from 'client/hooks'
-import dict from 'client/dictionary'
 
 const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
+  const { t } = useTranslation()
+
   const {
     currenPageKey,
     currentQuestion,
@@ -22,26 +25,26 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
 
   const menuItems = [
     {
-      label: dict.modals.question.header.dropdown.items.refresh,
+      label: t('items.refresh'),
       icon: APP_ICONS.refresh,
       onClick: onRefreshClick,
       hide: !isReanswerable || isInReanswerMode,
     },
     {
-      label: dict.modals.question.header.dropdown.items.reanswer,
+      label: t('items.reanswer'),
       icon: APP_ICONS.reanswer,
       onClick: onReanswerClick,
       hide: !isReanswerable || isInReanswerMode,
     },
     {
-      label: dict.modals.question.header.dropdown.items.share,
+      label: t('items.share'),
       icon: APP_ICONS.share,
       onClick: () => onShareClick(currentQuestion?._id.toString()),
     },
     {
       label: currentQuestion?.isFollowedByRequestor
-        ? dict.modals.question.header.dropdown.items.unfollow
-        : dict.modals.question.header.dropdown.items.follow,
+        ? t('items.unfollow')
+        : t('items.follow'),
       icon: currentQuestion?.isFollowedByRequestor
         ? APP_ICONS.unfollow
         : APP_ICONS.followed,
@@ -49,13 +52,13 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
       hide: !isFollowable,
     },
     {
-      label: dict.modals.question.header.dropdown.items.report,
+      label: t('items.report'),
       icon: APP_ICONS.ban,
       onClick: onReportClick,
       hide: !isReportable,
     },
     {
-      label: dict.modals.question.header.dropdown.items.delete,
+      label: t('items.delete'),
       icon: APP_ICONS.delete,
       onClick: onDeleteClick,
       hide: !isDeletable,
@@ -64,7 +67,7 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
 
   if (currenPageKey !== PageKey.QuestionPage) {
     menuItems.push({
-      label: dict.modals.question.header.dropdown.items.close,
+      label: t('items.close'),
       icon: APP_ICONS.close,
       onClick: onModalClose,
     })

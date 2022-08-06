@@ -72,7 +72,7 @@ const TopBar = () => {
                 {dict.app.appBar.menu.items.donation}
               </Dropdown.Item>
             )}
-            <Dropdown.Item onClick={getOnClickHandler(PageKey.AbouPage)}>
+            <Dropdown.Item onClick={getOnClickHandler(PageKey.AboutPage)}>
               {dict.app.appBar.menu.items.about}
             </Dropdown.Item>
             <Dropdown.Divider />

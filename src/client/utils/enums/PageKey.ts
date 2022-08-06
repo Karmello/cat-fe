@@ -4,7 +4,7 @@ enum PageKey {
   AuthPage = 'AUTH_PAGE',
   ProfilePage = 'PROFILE_PAGE',
   SettingsPage = 'SETTINGS_PAGE',
-  AbouPage = 'ABOUT_PAGE',
+  AboutPage = 'ABOUT_PAGE',
   CreateQuestionPage = 'CREATE_QUESTION_PAGE',
   BrowseQuestionsPage = 'BROWSE_QUESTIONS_PAGE',
   QuestionPage = 'QUESTION_PAGE',

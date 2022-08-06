@@ -1,6 +1,5 @@
 import { Lang } from 'atw-shared/utils'
 import { APP_NAME } from 'client/utils'
-import { passedSince } from 'client/helpers'
 
 export default {
   [Lang.EN]: {
@@ -34,26 +33,6 @@ export default {
           title: {
             questionNo: (i: number) => `${i + 1}`,
           },
-          dropdown: {
-            label: 'Options',
-            items: {
-              refresh: 'Refresh',
-              share: 'Share',
-              follow: 'Follow',
-              unfollow: 'Unfollow',
-              report: 'Report',
-              delete: 'Delete',
-              reanswer: 'Reanswer',
-              close: 'Close',
-            },
-          },
-        },
-        content: {
-          creationDateInfo: (timestamp: number): string =>
-            `Created ${passedSince(timestamp)}`,
-          numOfVotesInfo: (numOfVotes: number): string =>
-            'Answered ' + (numOfVotes !== undefined ? `${numOfVotes}x` : '...'),
-          together: 'All together',
         },
       },
       deleteQuestion: {
@@ -85,16 +64,6 @@ export default {
       },
       confirm: {
         content: 'Are you sure you want to proceed with this action ?',
-      },
-      buttons: {
-        answer: 'Answer',
-        back: 'Back',
-        delete: 'Delete',
-        close: 'Close',
-        report: 'Report',
-        proceed: 'Proceed',
-        cancel: 'Cancel',
-        clear: 'Clear',
       },
     },
   },
