@@ -3,8 +3,10 @@ import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { PageKey } from 'client/utils'
-import { navigateTo, handleLogout } from 'client/helpers'
+import { navigateTo } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
+
+import { handleLogout } from './helpers'
 import styles from './styles.module.css'
 
 const TopBar = () => {

@@ -12,7 +12,7 @@ import {
   switchSettingsPageTab,
 } from 'client/store/actions'
 
-export default () => {
+export const handleLogout = () => {
   const { dispatch } = getStore()
 
   removeLocalItem(X_AUTH_TOKEN)
