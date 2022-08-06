@@ -20,20 +20,18 @@ import commonDict from 'client/dictionary/common'
 
 const resources = {
   [Lang.EN]: {
-    translation: {
-      abouPage: abouPageDict[Lang.EN],
-      authPage: authPageDict[Lang.EN],
-      browseQuestionsPage: browseQuestionsPageDict[Lang.EN],
-      createQuestionPage: createQuestionPageDict[Lang.EN],
-      errorPage: errorPageDict[Lang.EN],
-      homePage: homePageDict[Lang.EN],
-      profilePage: profilePageDict[Lang.EN],
-      questionPage: questionPageDict[Lang.EN],
-      rootPage: rootPageDict[Lang.EN],
-      settingsPage: settingsPageDict[Lang.EN],
-      app: appDict[Lang.EN],
-      common: commonDict[Lang.EN],
-    },
+    abouPage: abouPageDict[Lang.EN],
+    authPage: authPageDict[Lang.EN],
+    browseQuestionsPage: browseQuestionsPageDict[Lang.EN],
+    createQuestionPage: createQuestionPageDict[Lang.EN],
+    errorPage: errorPageDict[Lang.EN],
+    homePage: homePageDict[Lang.EN],
+    profilePage: profilePageDict[Lang.EN],
+    questionPage: questionPageDict[Lang.EN],
+    rootPage: rootPageDict[Lang.EN],
+    settingsPage: settingsPageDict[Lang.EN],
+    app: appDict[Lang.EN],
+    common: commonDict[Lang.EN],
   },
 }
 

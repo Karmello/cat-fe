@@ -1,12 +1,12 @@
 import { useState, useMemo, useCallback, CSSProperties } from 'react'
 import { useDispatch } from 'react-redux'
 import { Form, Button, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
+import { useTranslation } from 'react-i18next'
 
 import { ModalName } from 'client/utils'
 import { useStoreData } from 'client/hooks'
 import { deleteQuestionRequest } from 'client/http'
 import { toggleModal } from 'client/store/actions'
-import dict from 'client/dictionary'
 
 const modalStyle = {
   position: 'absolute',
@@ -17,6 +17,7 @@ const modalStyle = {
 const DeleteQuestionModal = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
+  const { t } = useTranslation('app.modals')
 
   const {
     modal: {
@@ -52,10 +53,10 @@ const DeleteQuestionModal = () => {
       >
         <Modal.Header>
           <Icon name="remove" color="red" style={{ marginRight: 10 }} />
-          {dict.modals.deleteQuestion.header}
+          {t('deleteQuestion.header')}
         </Modal.Header>
         <Modal.Content>
-          {dict.modals.deleteQuestion.description}
+          {t('deleteQuestion.description')}
           {isLoading && (
             <Segment basic padded>
               <Divider hidden />
@@ -69,12 +70,12 @@ const DeleteQuestionModal = () => {
           <Button.Group>
             <Button
               disabled={isLoading}
-              content={dict.modals.buttons.cancel}
+              content={t('buttons.cancel')}
               onClick={onCloseClick}
             />
             <Button
               disabled={isLoading}
-              content={dict.modals.buttons.delete}
+              content={t('buttons.delete')}
               onClick={onDelete}
               color="red"
             />
