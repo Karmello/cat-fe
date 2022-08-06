@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
 import {
@@ -11,12 +12,13 @@ import {
 import { SectionContainer } from 'client/components'
 import { navigateTo, getHandleApiErrorMethod } from 'client/helpers'
 import { authenticateUserRequest, registerUserRequest } from 'client/http'
-import dict from 'client/dictionary'
 
 import LoginForm from './login-form'
 import RegisterForm from './register-form'
 
 const AuthPage = () => {
+  const { t } = useTranslation()
+
   const [loginApiError, setLoginApiError] = useState<string>('')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
@@ -61,7 +63,7 @@ const AuthPage = () => {
           <Grid.Column width={14}>
             <SectionContainer name={FormName.RegistrationForm} noTopSpacing>
               <Segment basic>
-                <Message info content={dict.authPage.register.info} />
+                <Message info content={t('authPage.register.info')} />
                 <Divider hidden />
                 {registerForm}
               </Segment>

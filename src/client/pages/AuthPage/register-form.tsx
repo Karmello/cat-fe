@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Formik } from 'formik'
 import { Form, Button, Loader, Grid, Divider } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
@@ -25,7 +26,6 @@ import {
 
 import { RegisterFormValues } from 'client/utils'
 import { handleError } from 'client/helpers'
-import dict from 'client/dictionary'
 
 const countries = COUNTRIES.map(c => ({
   key: c.value,
@@ -52,6 +52,8 @@ const RegisterForm = ({
   regisApiErrors,
   setRegisApiErrors,
 }: Props) => {
+  const { t } = useTranslation()
+
   return (
     <Formik
       initialValues={{
@@ -171,13 +173,13 @@ const RegisterForm = ({
         return (
           <>
             <Loader indeterminate active={isSubmitting}>
-              {dict.authPage.register.loader}
+              {t('authPage.register.loader')}
             </Loader>
             <Form onSubmit={onSubmit}>
               <Form.Input
                 name="email"
-                label={dict.authPage.register.fields.email.label}
-                placeholder={dict.authPage.register.fields.email.placeholder}
+                label={t('authPage.register.fields.email.label')}
+                placeholder={t('authPage.register.fields.email.placeholder')}
                 value={values.email}
                 onChange={onEmailChange}
                 disabled={isSubmitting}
@@ -188,7 +190,7 @@ const RegisterForm = ({
               <Divider hidden />
               <Form.Input
                 name="username"
-                label={dict.authPage.register.fields.username}
+                label={t('authPage.register.fields.username')}
                 placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
                 value={values.username}
                 onChange={onUsernameChange}
@@ -201,7 +203,7 @@ const RegisterForm = ({
               <Form.Input
                 name="password"
                 type="password"
-                label={dict.authPage.register.fields.password}
+                label={t('authPage.register.fields.password')}
                 placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
                 value={values.password}
                 onChange={onPasswordChange}
@@ -214,8 +216,8 @@ const RegisterForm = ({
               <Form.Field
                 name="dateOfBirth"
                 control={SemanticDatepicker}
-                label={dict.authPage.register.fields.dateOfBirth.label}
-                placeholder={dict.authPage.register.fields.dateOfBirth.placeholder}
+                label={t('authPage.register.fields.dateOfBirth.label')}
+                placeholder={t('authPage.register.fields.dateOfBirth.placeholder')}
                 value={values.dateOfBirth ? new Date(values.dateOfBirth) : ''}
                 maxDate={maxDateOfBirth}
                 onChange={onDateOfBirthChange}
@@ -223,15 +225,15 @@ const RegisterForm = ({
                 clearable={false}
                 showToday={false}
                 datePickerOnly
-                format={dict.authPage.register.fields.dateOfBirth.format}
+                format={t('authPage.register.fields.dateOfBirth.format')}
                 icon={false}
                 error={handleError(errors, 'dateOfBirth')}
               />
               <Divider hidden />
               <Form.Dropdown
                 name="country"
-                label={dict.authPage.register.fields.country.label}
-                placeholder={dict.authPage.register.fields.country.placeholder}
+                label={t('authPage.register.fields.country.label')}
+                placeholder={t('authPage.register.fields.country.placeholder')}
                 value={values.country}
                 options={countries}
                 onChange={onCountryChange}
@@ -242,7 +244,7 @@ const RegisterForm = ({
               />
               <Divider hidden />
               <Form.Field
-                label={dict.authPage.register.fields.sex}
+                label={t('authPage.register.fields.sex')}
                 error={handleError(errors, 'sex')}
                 style={{ margin: 0 }}
                 disabled={isSubmitting}
@@ -252,7 +254,7 @@ const RegisterForm = ({
                   <Grid.Column width="5">
                     <Form.Checkbox
                       name="sex"
-                      label={dict.common.sex.female}
+                      label={t('common.sex.female')}
                       value={Sex.Female}
                       checked={values.sex === Sex.Female}
                       onChange={onSexChange}
@@ -263,7 +265,7 @@ const RegisterForm = ({
                   <Grid.Column width="5">
                     <Form.Checkbox
                       name="sex"
-                      label={dict.common.sex.male}
+                      label={t('common.sex.male')}
                       value={Sex.Male}
                       checked={values.sex === Sex.Male}
                       onChange={onSexChange}
@@ -278,14 +280,14 @@ const RegisterForm = ({
                 <Button
                   basic
                   color="blue"
-                  content={dict.authPage.register.clear}
+                  content={t('authPage.register.clear')}
                   onClick={e => {
                     e.preventDefault()
                     onClearBtnClick()
                   }}
                 />
                 <Button type="submit" color="blue" loading={isSubmitting}>
-                  {dict.authPage.register.submit}
+                  {t('authPage.register.submit')}
                 </Button>
               </Button.Group>
             </Form>
