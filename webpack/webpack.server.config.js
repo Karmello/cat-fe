@@ -9,6 +9,7 @@ module.exports = {
   name: 'server',
   mode: 'production',
   target: 'node',
+  cache: true,
   devtool: false,
   entry: 'src/server/index.ts',
   output: {
@@ -21,6 +22,8 @@ module.exports = {
   resolve: {
     plugins: [new TsconfigPathsPlugin()],
     extensions: ['.ts', '.tsx', '.js', '.jsx'],
+    symlinks: false,
+    cacheWithContext: false,
   },
   module: {
     rules: [
@@ -48,7 +51,6 @@ module.exports = {
     }),
   ],
   externals: {
-    express: 'express',
     bufferutil: 'bufferutil',
     'utf-8-validate': 'utf-8-validate',
   },

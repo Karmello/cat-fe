@@ -61,15 +61,13 @@ module.exports = {
             secure: false,
           },
         },
-        watchOptions: {
-          aggregateTimeout: 200,
-          poll: 1000,
-        },
       }
     : undefined,
   resolve: {
     plugins: [new TsconfigPathsPlugin()],
     extensions: ['.ts', '.tsx', '.js', '.jsx'],
+    symlinks: false,
+    cacheWithContext: false,
   },
   plugins: [
     new NodePolyfillPlugin(),
@@ -112,11 +110,12 @@ module.exports = {
       {
         test: /\.css$/,
         include:
-          /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite|)[/\\]/,
+          /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite)[/\\]/,
         use: [MiniCssExtractPlugin.loader, 'css-loader'],
       },
       {
         test: /\.(ttf|eot|woff|woff2)$/,
+        include: /[/\\]node_modules[/\\](semantic-ui-css)[/\\]/,
         use: {
           loader: 'file-loader',
           options: { esModule: false, outputPath: 'assets/fonts' },
@@ -124,6 +123,10 @@ module.exports = {
       },
       {
         test: /\.(png|jpe?g|gif)$/,
+        include: [
+          path.resolve(__dirname, '../src/client/assets'),
+          /[/\\]node_modules[/\\](semantic-ui-css)[/\\]/,
+        ],
         use: {
           loader: 'file-loader',
           options: { esModule: false, outputPath: 'assets/imgs' },
@@ -131,6 +134,7 @@ module.exports = {
       },
       {
         test: /\.svg$/,
+        include: /[/\\]node_modules[/\\](semantic-ui-css)[/\\]/,
         use: {
           loader: 'file-loader',
           options: { esModule: false, outputPath: 'assets/svgs' },

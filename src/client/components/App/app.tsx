@@ -26,6 +26,7 @@ const App = () => {
     window.addEventListener('popstate', () =>
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
     )
+
     return window.removeEventListener('popstate', () =>
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
     )
