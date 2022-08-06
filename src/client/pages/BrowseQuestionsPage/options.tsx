@@ -1,4 +1,5 @@
 import { useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Button, Form, Divider, Header, Label, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
@@ -6,14 +7,7 @@ import { Filter, QUESTION_KEYWORDS_MAX_LENGTH, SortBy } from 'atw-shared/utils'
 import { storeFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'client/dictionary'
-
-import {
-  BROWSE_QUESTIONS_FORM_CONFIG,
-  SORT_OPTIONS,
-  BrowseQuestionsFormValues,
-  FormName,
-} from 'client/utils'
+import { BrowseQuestionsFormValues, FormName } from 'client/utils'
 
 import {
   getOnSortByChangeHandler,
@@ -24,12 +18,14 @@ import {
 } from './handlers'
 
 import { useContext } from './context'
+import { FORM_CONFIG, SORT_OPTIONS } from './constants'
 
 type Props = {
   formikProps: FormikProps<BrowseQuestionsFormValues>
 }
 
 const Options = ({ formikProps }: Props) => {
+  const { t } = useTranslation()
   const dispatch = useDispatch()
   const { form } = useStoreData()
   const { isLoading, setActivePage } = useContext()
@@ -37,9 +33,7 @@ const Options = ({ formikProps }: Props) => {
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
   const { values, setFieldValue, setFieldError, setValues } = formikProps
-  const { sortOptions } = BROWSE_QUESTIONS_FORM_CONFIG.find(
-    c => c.filter === values.filter
-  )
+  const { sortOptions } = FORM_CONFIG.find(c => c.filter === values.filter)
   const disabled = sortOptions.length === 1 || isLoading
 
   const onUserFilterClear = () => {
@@ -69,7 +63,7 @@ const Options = ({ formikProps }: Props) => {
         <>
           <Header
             as="label"
-            content={dict.browseQuestionsPage.fields.sort.label}
+            content={t('browseQuestionsPage.fields.sort.label')}
             style={{ fontSize: '13px', fontWeight: 'bold' }}
           />
           <Form.Group inline style={{ marginTop: 10 }}>
@@ -95,8 +89,8 @@ const Options = ({ formikProps }: Props) => {
         <div style={{ flex: 1 }}>
           <Form.Input
             name="keywords"
-            label={dict.browseQuestionsPage.fields.keywords.label}
-            placeholder={dict.browseQuestionsPage.fields.keywords.placeholder}
+            label={t('browseQuestionsPage.fields.keywords.label')}
+            placeholder={t('browseQuestionsPage.fields.keywords.placeholder')}
             value={values.keywords}
             onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
             autoComplete="off"
@@ -116,20 +110,20 @@ const Options = ({ formikProps }: Props) => {
             )}
             style={{ height: '38px' }}
           >
-            {dict.browseQuestionsPage.buttons.clear}
+            {t('browseQuestionsPage.buttons.clear')}
           </Button>
         </div>
       </div>
       <Divider section />
       <Header
         as="label"
-        content={dict.browseQuestionsPage.fields.mustInclude.label}
+        content={t('browseQuestionsPage.fields.mustInclude.label')}
         style={{ fontSize: '13px', fontWeight: 'bold' }}
       />
       <Form.Group inline style={{ marginTop: 10 }}>
         {[
-          dict.browseQuestionsPage.fields.mustInclude.options.all,
-          dict.browseQuestionsPage.fields.mustInclude.options.any,
+          t('browseQuestionsPage.fields.mustInclude.options.all'),
+          t('browseQuestionsPage.fields.mustInclude.options.any'),
         ].map((label, i) => {
           const radioValues = [Filter.All, Filter.Any]
           return (
@@ -162,7 +156,7 @@ const Options = ({ formikProps }: Props) => {
         loading={isLoading}
         onClick={getOnSubmitClickHandler(setActivePage)}
       >
-        {dict.browseQuestionsPage.buttons.search}
+        {t('browseQuestionsPage.buttons.search')}
       </Button>
     </>
   )

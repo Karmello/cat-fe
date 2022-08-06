@@ -1,4 +1,6 @@
 import { Formik } from 'formik'
+import { useTranslation } from 'react-i18next'
+
 import {
   Divider,
   Form,
@@ -12,11 +14,12 @@ import {
 import { QuestionSubmitFormValues } from 'client/utils'
 import { createAnswerRequest, updateAnswerRequest } from 'client/http'
 import { useCurrentQuestionContext } from 'client/hooks'
-import dict from 'client/dictionary'
 
 import initialValues from './initial-values'
 
 const SubmitForm = () => {
+  const { t } = useTranslation()
+
   const { currentQuestion, isInReanswerMode, setIsInReanswerMode, setIsSubmitting } =
     useCurrentQuestionContext()
 
@@ -76,9 +79,9 @@ const SubmitForm = () => {
                   <Header
                     as="h5"
                     color="blue"
-                    content={dict.forms.questionSubmiForm.maxSelectableInfo(
-                      maxSelectable
-                    )}
+                    content={t('question.submitForm.maxSelectableInfo', {
+                      maxSelectable,
+                    })}
                   />
                   <Divider hidden />
                 </>
@@ -130,11 +133,11 @@ const SubmitForm = () => {
             <div style={{ textAlign: 'right' }}>
               <ButtonGroup>
                 {isInReanswerMode && (
-                  <Button content={dict.modals.buttons.cancel} onClick={onCancelClick} />
+                  <Button content={t('common.buttons.cancel')} onClick={onCancelClick} />
                 )}
                 <Button
                   id="submit-form-clear-btn"
-                  content={dict.modals.buttons.clear}
+                  content={t('common.buttons.clear')}
                   disabled={!isValid || !dirty}
                   onClick={onClearClick}
                 />
@@ -143,7 +146,7 @@ const SubmitForm = () => {
                   type="submit"
                   labelPosition="right"
                   icon="checkmark"
-                  content={dict.modals.buttons.answer}
+                  content={t('common.buttons.answer')}
                   disabled={!isValid || !dirty}
                   loading={isSubmitting}
                   onClick={onSubmitClick}

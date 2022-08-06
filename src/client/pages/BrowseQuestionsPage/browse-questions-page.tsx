@@ -5,7 +5,7 @@ import { Formik, FormikProps } from 'formik'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { storeFormState, resetQuestionsData } from 'client/store/actions'
-import { submitBrowseQuestionsForm, scrollToQuestionListSection } from 'client/helpers'
+import { submitBrowseQuestionsForm } from 'client/helpers'
 import { readQuestionsRequest } from 'client/http'
 import { SectionContainer, QuestionsList } from 'client/components'
 import { useStoreData } from 'client/hooks'
@@ -14,7 +14,6 @@ import {
   PageKey,
   BrowseQuestionsFormValues,
   FormName,
-  BROWSE_QUESTIONS_FORM_CONFIG,
   SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
 } from 'client/utils'
 
@@ -22,6 +21,8 @@ import Menu from './menu'
 import Options from './options'
 import Nav from './nav'
 import { Provider, useContext } from './context'
+import { FORM_CONFIG } from './constants'
+import { scrollToQuestionListSection } from './helpers'
 
 const onScrollUpBtnClick = () => scrollToQuestionListSection()
 
@@ -49,9 +50,9 @@ const BrowseQuestionsPage = () => {
     dispatch(
       storeFormState(FormName.BrowseQuestionsForm, {
         ...values,
-        sortBy: BROWSE_QUESTIONS_FORM_CONFIG.find(
-          c => c.filter === values.filter
-        ).sortOptions.includes(values.sortBy)
+        sortBy: FORM_CONFIG.find(c => c.filter === values.filter).sortOptions.includes(
+          values.sortBy
+        )
           ? values.sortBy
           : null,
       })

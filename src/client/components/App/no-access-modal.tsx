@@ -1,14 +1,16 @@
 import { useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { Icon, Modal, Button } from 'semantic-ui-react'
+import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { useStoreData } from 'client/hooks'
-import dict from 'client/dictionary'
 
 const NoAccessModal = () => {
+  const { t } = useTranslation()
+
   const {
     app: { currentAccountStatus },
     modal: {
@@ -23,10 +25,15 @@ const NoAccessModal = () => {
 
   const MSG_TEXT = useMemo(() => {
     return {
-      [AccountStatus.UNKNOWN]: dict.modals.noAccess.description.actionNotAllowedReasonOne,
-      [AccountStatus.CREATED]: dict.modals.noAccess.description.actionNotAllowedReasonTwo,
-      [AccountStatus.CONFIRMED]:
-        dict.modals.noAccess.description.actionNotAllowedReasonThree,
+      [AccountStatus.UNKNOWN]: t(
+        'app.modals.noAccess.description.actionNotAllowedReasonOne'
+      ),
+      [AccountStatus.CREATED]: t(
+        'app.modals.noAccess.description.actionNotAllowedReasonTwo'
+      ),
+      [AccountStatus.CONFIRMED]: t(
+        'app.modals.noAccess.description.actionNotAllowedReasonThree'
+      ),
     }
   }, [])
 
@@ -45,12 +52,12 @@ const NoAccessModal = () => {
       >
         <Modal.Header>
           {icon}
-          {dict.modals.noAccess.header}
+          {t('app.modals.noAccess.header')}
         </Modal.Header>
         <Modal.Content>{MSG_TEXT[currentAccountStatus]}</Modal.Content>
         <Modal.Actions>
           <Button.Group>
-            <Button content={dict.modals.buttons.close} onClick={onClose} />
+            <Button content={t('common.buttons.close')} onClick={onClose} />
           </Button.Group>
         </Modal.Actions>
       </Modal>

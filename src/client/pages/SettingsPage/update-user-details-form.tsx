@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Formik } from 'formik'
 import { Form, Button, Loader, Grid, Divider } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
@@ -25,7 +26,6 @@ import { updateUserDetailsRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'
 import { getHandleApiErrorMethod, handleError } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'client/dictionary'
 
 const countries = COUNTRIES.map(c => ({
   key: c.value,
@@ -49,6 +49,8 @@ const initialErrors = {
 }
 
 const UpdateUserDetailsForm = () => {
+  const { t } = useTranslation()
+
   const {
     api: { user },
   } = useStoreData()
@@ -62,7 +64,7 @@ const UpdateUserDetailsForm = () => {
         dispatch(
           toggleSnackBar(
             AppSnackBarType.Success,
-            dict.settingsPage.userDetails.messages.saved
+            t('settingsPage.userDetails.messages.saved')
           )
         )
       )
@@ -158,12 +160,12 @@ const UpdateUserDetailsForm = () => {
         return (
           <>
             <Loader indeterminate active={isSubmitting}>
-              {dict.settingsPage.loader}
+              {t('settingsPage.loader')}
             </Loader>
             <Form onSubmit={onSubmit}>
               <Form.Input
                 name="username"
-                label={dict.authPage.register.fields.username}
+                label={t('settingsPage.userDetails.fields.username')}
                 placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
                 value={values.username}
                 onChange={onUsernameChange}
@@ -176,8 +178,8 @@ const UpdateUserDetailsForm = () => {
               <Form.Field
                 name="dateOfBirth"
                 control={SemanticDatepicker}
-                label={dict.authPage.register.fields.dateOfBirth.label}
-                placeholder={dict.authPage.register.fields.dateOfBirth.placeholder}
+                label={t('settingsPage.userDetails.fields.dateOfBirth.label')}
+                placeholder={t('settingsPage.userDetails.fields.dateOfBirth.placeholder')}
                 value={values.dateOfBirth ? new Date(values.dateOfBirth) : ''}
                 maxDate={maxDateOfBirth}
                 onChange={onDateOfBirthChange}
@@ -185,15 +187,15 @@ const UpdateUserDetailsForm = () => {
                 clearable={false}
                 showToday={false}
                 datePickerOnly
-                format={dict.authPage.register.fields.dateOfBirth.format}
+                format={t('settingsPage.userDetails.fields.dateOfBirth.format')}
                 icon={false}
                 error={handleError(errors, 'dateOfBirth')}
               />
               <Divider hidden />
               <Form.Dropdown
                 name="country"
-                label={dict.authPage.register.fields.country.label}
-                placeholder={dict.authPage.register.fields.country.placeholder}
+                label={t('settingsPage.userDetails.fields.country.label')}
+                placeholder={t('settingsPage.userDetails.fields.country.placeholder')}
                 value={values.country}
                 options={countries}
                 onChange={onCountryChange}
@@ -204,7 +206,7 @@ const UpdateUserDetailsForm = () => {
               />
               <Divider hidden />
               <Form.Field
-                label={dict.authPage.register.fields.sex}
+                label={t('settingsPage.userDetails.fields.sex')}
                 error={handleError(errors, 'sex')}
                 style={{ margin: 0 }}
                 disabled={isSubmitting}
@@ -214,7 +216,7 @@ const UpdateUserDetailsForm = () => {
                   <Grid.Column width="5">
                     <Form.Checkbox
                       name="sex"
-                      label={dict.common.sex.female}
+                      label={t('common.sex.female')}
                       value={Sex.Female}
                       checked={values.sex === Sex.Female}
                       onChange={onSexChange}
@@ -225,7 +227,7 @@ const UpdateUserDetailsForm = () => {
                   <Grid.Column width="5">
                     <Form.Checkbox
                       name="sex"
-                      label={dict.common.sex.male}
+                      label={t('common.sex.male')}
                       value={Sex.Male}
                       checked={values.sex === Sex.Male}
                       onChange={onSexChange}
@@ -240,11 +242,11 @@ const UpdateUserDetailsForm = () => {
                 <Button
                   basic
                   color="blue"
-                  content={dict.settingsPage.buttons.reset}
+                  content={t('settingsPage.buttons.reset')}
                   onClick={onResetBtnClick}
                 />
                 <Button type="submit" color="blue" loading={isSubmitting}>
-                  {dict.settingsPage.buttons.save}
+                  {t('settingsPage.buttons.save')}
                 </Button>
               </Button.Group>
             </Form>

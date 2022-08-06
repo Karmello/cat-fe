@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Message, Button, Icon, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus } from 'atw-shared/utils'
 import { getActivationLink } from 'client/http'
-import dict from 'client/dictionary'
 
 type Props = {
   user: IUser
@@ -11,6 +11,8 @@ type Props = {
 }
 
 const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
+  const { t } = useTranslation()
+
   const [isLoading, setIsLoading] = useState(false)
   const [done, setDone] = useState(false)
 
@@ -58,7 +60,7 @@ const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
                 paddingRight: '15px',
               }}
             >
-              {dict.rootPage.activationBox.description}
+              {t('rootPage.activationBox.description')}
             </div>
             <div>
               <Button
@@ -66,8 +68,8 @@ const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
                 icon={done ? <Icon name="check circle outline" /> : undefined}
                 content={
                   !done
-                    ? dict.rootPage.activationBox.buttons.send
-                    : dict.rootPage.activationBox.buttons.sent
+                    ? t('rootPage.activationBox.buttons.send')
+                    : t('rootPage.activationBox.buttons.sent')
                 }
                 onClick={onClick}
                 disabled={isLoading || done}

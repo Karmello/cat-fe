@@ -1,17 +1,19 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Message, Icon } from 'semantic-ui-react'
 
 import { PageKey, ERROR_PAGE_RELOAD_DELAY } from 'client/utils'
 import { getPageByKey } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'client/dictionary'
 
 const ErrorPage = () => {
+  const { t } = useTranslation()
+
   const {
     app: { error },
   } = useStoreData()
 
-  const errorConfig = dict.errorPage.errors[error]
+  const errorConfig = t('errorPage.errors', { returnObjects: true })[error]
 
   useEffect(() => {
     if (error) {

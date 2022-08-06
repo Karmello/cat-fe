@@ -1,4 +1,4 @@
-export { default as AbouPage } from './AboutPage/about-page'
+export { default as AboutPage } from './AboutPage/about-page'
 export { default as AuthPage } from './AuthPage/auth-page'
 export { default as BrowseQuestionsPage } from './BrowseQuestionsPage/browse-questions-page'
 export { default as CreateQuestionPage } from './CreateQuestionPage/create-question-page'

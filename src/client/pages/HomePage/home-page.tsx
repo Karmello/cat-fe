@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from 'react'
 import { useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Divider, Header } from 'semantic-ui-react'
 
 import { readQuestionsRequest } from 'client/http'
@@ -9,9 +10,10 @@ import { useStoreData, useGetStats } from 'client/hooks'
 
 import Steps from './steps'
 import Stats from './stats'
-import dict from 'client/dictionary'
 
 const HomePage = () => {
+  const { t } = useTranslation()
+
   const {
     api: { questions },
   } = useStoreData()
@@ -47,7 +49,7 @@ const HomePage = () => {
         <Divider hidden section />
         {questions.data.length > 0 && (
           <Header as="h4" color="blue">
-            {dict.homePage.topQuestions.header}
+            {t('homePage.topQuestions.header')}
           </Header>
         )}
         <QuestionsList isLoading={isLoading} />

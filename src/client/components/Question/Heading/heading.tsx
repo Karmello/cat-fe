@@ -1,11 +1,13 @@
 import { Header, Segment } from 'semantic-ui-react'
+import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
 
 import { UserAvatar } from 'client/components'
 import { useCurrentQuestionContext } from 'client/hooks'
-import dict from 'client/dictionary'
+import { passedSince } from 'client/helpers'
 
 const Heading = () => {
+  const { t } = useTranslation()
   const { currentQuestion } = useCurrentQuestionContext()
 
   const hideAnswersCountInfo = !currentQuestion?.voting || isEmpty(currentQuestion.voting)
@@ -20,14 +22,16 @@ const Heading = () => {
           <Header as="h5">
             <Header style={{ fontStyle: 'italic' }}>{currentQuestion.text}</Header>
             <Header.Subheader>
-              {dict.modals.question.content.creationDateInfo(currentQuestion.createdAt)}
+              {t('question.content.creationDateInfo', {
+                timePassed: passedSince(currentQuestion.createdAt),
+              })}
             </Header.Subheader>
             <Header.Subheader
               style={{ visibility: hideAnswersCountInfo ? 'hidden' : 'visible' }}
             >
-              {dict.modals.question.content.numOfVotesInfo(
-                currentQuestion.voting?.answersCount
-              )}
+              {t('question.content.numOfVotesInfo', {
+                count: currentQuestion.voting?.answersCount,
+              })}
             </Header.Subheader>
           </Header>
         </div>

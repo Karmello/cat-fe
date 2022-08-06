@@ -2,13 +2,13 @@ import { useState, useMemo, CSSProperties, useCallback } from 'react'
 import { useDispatch } from 'react-redux'
 import { Formik } from 'formik'
 import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
+import { useTranslation } from 'react-i18next'
 
 import { ReportReason } from 'atw-shared/utils'
 import { ModalName, AppSnackBarType } from 'client/utils'
 import { useStoreData } from 'client/hooks'
 import { createQuestionReportRequest } from 'client/http'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
-import dict from 'client/dictionary'
 
 const modalStyle = {
   position: 'absolute',
@@ -19,6 +19,7 @@ const modalStyle = {
 const ReportQuestionModal = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
+  const { t } = useTranslation()
 
   const {
     modal: {
@@ -37,7 +38,7 @@ const ReportQuestionModal = () => {
           dispatch(
             toggleSnackBar(
               AppSnackBarType.Success,
-              dict.questionPage.header.dropdown.questionReportedMsg
+              t('app.modals.reportQuestion.msgs.questionReportedMsg')
             )
           )
         },
@@ -47,7 +48,7 @@ const ReportQuestionModal = () => {
           dispatch(
             toggleSnackBar(
               AppSnackBarType.Error,
-              dict.questionPage.header.dropdown.questionAlreadyReportedMsg
+              t('app.modals.reportQuestion.msgs.questionAlreadyReportedMsg')
             )
           )
         }
@@ -86,16 +87,16 @@ const ReportQuestionModal = () => {
                 content={
                   <>
                     <Icon name="bug" color="red" style={{ marginRight: 10 }} />
-                    {dict.modals.reportQuestion.header}
+                    {t('app.modals.reportQuestion.header')}
                   </>
                 }
               />
               <Modal.Content>
                 <Segment basic>
-                  <Header as="h5">{dict.modals.reportQuestion.description}</Header>
+                  <Header as="h5">{t('app.modals.reportQuestion.description')}</Header>
                   <Form loading={isLoading} onSubmit={handleSubmit}>
                     <Form.Checkbox
-                      label={dict.modals.reportQuestion.reasons.duplicate}
+                      label={t('app.modals.reportQuestion.reasons.duplicate')}
                       value={ReportReason.Duplicate}
                       checked={values.reason === ReportReason.Duplicate}
                       onChange={(e, data) => setFieldValue('reason', data.value)}
@@ -103,7 +104,7 @@ const ReportQuestionModal = () => {
                       style={{ marginBottom: 10 }}
                     />
                     <Form.Checkbox
-                      label={dict.modals.reportQuestion.reasons.badContent}
+                      label={t('app.modals.reportQuestion.reasons.badContent')}
                       value={ReportReason.BadContent}
                       checked={values.reason === ReportReason.BadContent}
                       onChange={(e, data) => setFieldValue('reason', data.value)}
@@ -111,7 +112,7 @@ const ReportQuestionModal = () => {
                       style={{ marginBottom: 10 }}
                     />
                     <Form.Checkbox
-                      label={dict.modals.reportQuestion.reasons.wrongLanguage}
+                      label={t('app.modals.reportQuestion.reasons.wrongLanguage')}
                       value={ReportReason.WrongLanguage}
                       checked={values.reason === ReportReason.WrongLanguage}
                       onChange={(e, data) => setFieldValue('reason', data.value)}
@@ -124,13 +125,13 @@ const ReportQuestionModal = () => {
                 <Button.Group>
                   <Button
                     disabled={isLoading}
-                    content={dict.modals.buttons.cancel}
+                    content={t('common.buttons.cancel')}
                     onClick={onCancel}
                   />
                   <Button
                     type="submit"
                     disabled={!dirty || !isValid || isSubmitting || isLoading}
-                    content={dict.modals.buttons.report}
+                    content={t('common.buttons.report')}
                     color="red"
                     onClick={onSubmit}
                   />

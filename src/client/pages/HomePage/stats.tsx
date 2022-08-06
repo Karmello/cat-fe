@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Statistic } from 'semantic-ui-react'
 
 import { formatNumber } from 'client/helpers'
-import dict from 'client/dictionary'
 
 type Props = {
   stats: {
@@ -17,15 +17,20 @@ type Props = {
 const labelStyle = { marginTop: '10px' }
 
 const Stats = ({ stats }: Props) => {
+  const { t } = useTranslation()
+
   return useMemo(() => {
-    const usersLabel =
-      dict.homePage.stats.user[stats.count.users === 1 ? 'singular' : 'plural']
+    const usersLabel = t('homePage.stats.user', { returnObjects: true })[
+      stats.count.users === 1 ? 'singular' : 'plural'
+    ]
 
-    const questionsLabel =
-      dict.homePage.stats.question[stats.count.questions === 1 ? 'singular' : 'plural']
+    const questionsLabel = t('homePage.stats.question', { returnObjects: true })[
+      stats.count.questions === 1 ? 'singular' : 'plural'
+    ]
 
-    const answersLabel =
-      dict.homePage.stats.answer[stats.count.answers === 1 ? 'singular' : 'plural']
+    const answersLabel = t('homePage.stats.answer', { returnObjects: true })[
+      stats.count.answers === 1 ? 'singular' : 'plural'
+    ]
 
     const usersCount = formatNumber(stats.count.users)
     const questionsCount = formatNumber(stats.count.questions)

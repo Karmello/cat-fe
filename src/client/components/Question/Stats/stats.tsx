@@ -1,15 +1,15 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
 
 import { APP_ICONS } from 'client/utils'
 import { ColumnChart } from 'client/components'
-import { getVotesData } from 'client/helpers'
 import { useCurrentQuestionContext } from 'client/hooks'
-import dict from 'client/dictionary'
 
-import { getStatsData } from './helpers'
+import { getStatsData, getVotesData } from '../helpers'
 
 const Stats = () => {
+  const { t } = useTranslation()
   const { currentQuestion } = useCurrentQuestionContext()
 
   const [highlightedRowNo, setHighlightedRowNo] = useState<number>(null)
@@ -21,87 +21,83 @@ const Stats = () => {
   return (
     <>
       <Segment basic>
-        {[...currentQuestion.answers, dict.modals.question.content.together].map(
-          (text, i) => {
-            let color
+        {[...currentQuestion.answers, t('question.content.together')].map((text, i) => {
+          let color
 
-            if (i + 1 === highlightedRowNo) {
-              color = 'yellow'
-            } else {
-              color = i < currentQuestion.answers.length ? undefined : 'blue'
-            }
+          if (i + 1 === highlightedRowNo) {
+            color = 'yellow'
+          } else {
+            color = i < currentQuestion.answers.length ? undefined : 'blue'
+          }
 
-            return (
-              <div key={i}>
+          return (
+            <div key={i}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  minWidth: '200px',
+                }}
+              >
                 <div
                   style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    minWidth: '200px',
+                    paddingRight: '15px',
+                    visibility: i < currentQuestion.answers.length ? 'visible' : 'hidden',
                   }}
                 >
-                  <div
-                    style={{
-                      paddingRight: '15px',
-                      visibility:
-                        i < currentQuestion.answers.length ? 'visible' : 'hidden',
-                    }}
-                  >
-                    <Header size="small">{i + 1})</Header>
-                  </div>
-                  <div style={{ flex: 3 }}>
-                    <Header
-                      size="small"
-                      color={color}
-                      style={{
-                        fontStyle:
-                          i < currentQuestion.answers.length ? 'italic' : 'normal',
-                      }}
-                    >
-                      {text}
-                    </Header>
-                  </div>
-                  <div
-                    style={{
-                      flex: 1,
-                      textAlign: 'center',
-                    }}
-                  >
-                    <Header size="small" color="blue">
-                      {statsData[i]
-                        ? statsData[i].votes > 0
-                          ? `${statsData[i].votes}x`
-                          : '-'
-                        : `${totalVotesNum}x`}
-                    </Header>
-                  </div>
-                  <div
-                    style={{
-                      flex: 1,
-                      textAlign: 'center',
-                    }}
-                  >
-                    <Header size="small" color="blue">
-                      {statsData[i]
-                        ? statsData[i].votes > 0
-                          ? `${statsData[i].percentage}%`
-                          : '-'
-                        : ''}
-                    </Header>
-                  </div>
-                  <div style={{ width: '18px' }}>
-                    {votesData[i] && votesData[i].didAuthUserVote && (
-                      <Icon {...APP_ICONS.answered} />
-                    )}
-                  </div>
+                  <Header size="small">{i + 1})</Header>
                 </div>
-                {i < currentQuestion.answers.length && (
-                  <Divider style={{ margin: '7px 0 8px 0' }} />
-                )}
+                <div style={{ flex: 3 }}>
+                  <Header
+                    size="small"
+                    color={color}
+                    style={{
+                      fontStyle: i < currentQuestion.answers.length ? 'italic' : 'normal',
+                    }}
+                  >
+                    {text}
+                  </Header>
+                </div>
+                <div
+                  style={{
+                    flex: 1,
+                    textAlign: 'center',
+                  }}
+                >
+                  <Header size="small" color="blue">
+                    {statsData[i]
+                      ? statsData[i].votes > 0
+                        ? `${statsData[i].votes}x`
+                        : '-'
+                      : `${totalVotesNum}x`}
+                  </Header>
+                </div>
+                <div
+                  style={{
+                    flex: 1,
+                    textAlign: 'center',
+                  }}
+                >
+                  <Header size="small" color="blue">
+                    {statsData[i]
+                      ? statsData[i].votes > 0
+                        ? `${statsData[i].percentage}%`
+                        : '-'
+                      : ''}
+                  </Header>
+                </div>
+                <div style={{ width: '18px' }}>
+                  {votesData[i] && votesData[i].didAuthUserVote && (
+                    <Icon {...APP_ICONS.answered} />
+                  )}
+                </div>
               </div>
-            )
-          }
-        )}
+              {i < currentQuestion.answers.length && (
+                <Divider style={{ margin: '7px 0 8px 0' }} />
+              )}
+            </div>
+          )
+        })}
       </Segment>
       <div style={{ margin: '0 auto' }}>
         <ColumnChart

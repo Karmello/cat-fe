@@ -9,10 +9,15 @@ import { createBrowserHistory, History } from 'history'
 
 import { State } from 'client/utils'
 import createStore from 'client/store'
-import { parseDomInitState } from 'client/helpers'
 import { App } from 'client/components'
 
 let history: History
+
+const parseDomInitState = (): State | null => {
+  const initialStateElement = document.getElementById('initialState')
+  if (!initialStateElement) return null
+  return JSON.parse(decodeURIComponent(initialStateElement.innerHTML))
+}
 
 export default () => {
   const rootElement = document.getElementById('root')

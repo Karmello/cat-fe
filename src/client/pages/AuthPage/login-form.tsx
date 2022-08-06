@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Formik } from 'formik'
 import { Form, Button, Loader, Message, Divider } from 'semantic-ui-react'
 
@@ -16,7 +17,6 @@ import {
 } from 'client/validation'
 
 import { AuthenticationFormValues } from 'client/utils'
-import dict from 'client/dictionary'
 
 type Props = {
   handleLogin: (values: AuthenticationFormValues) => Promise<unknown>
@@ -25,6 +25,8 @@ type Props = {
 }
 
 const LoginForm = ({ handleLogin, loginApiError, setLoginApiError }: Props) => {
+  const { t } = useTranslation()
+
   return (
     <Formik
       initialValues={{ username: '', password: '' }}
@@ -75,7 +77,7 @@ const LoginForm = ({ handleLogin, loginApiError, setLoginApiError }: Props) => {
         return (
           <>
             <Loader indeterminate active={isSubmitting}>
-              {dict.authPage.login.loader}
+              {t('authPage.login.loader')}
             </Loader>
             <Form
               onSubmit={e => !isSubmitting && isValid && handleSubmit(e)}
@@ -84,7 +86,7 @@ const LoginForm = ({ handleLogin, loginApiError, setLoginApiError }: Props) => {
               {loginApiError && <Message error size="small" content={loginApiError} />}
               <Form.Input
                 name="username"
-                label={dict.authPage.login.fields.username}
+                label={t('authPage.login.fields.username')}
                 value={values.username}
                 onChange={onUsernameChange}
                 disabled={isSubmitting}
@@ -95,7 +97,7 @@ const LoginForm = ({ handleLogin, loginApiError, setLoginApiError }: Props) => {
               <Form.Input
                 name="password"
                 type="password"
-                label={dict.authPage.login.fields.password}
+                label={t('authPage.login.fields.password')}
                 value={values.password}
                 onChange={onPasswordChange}
                 disabled={isSubmitting}
@@ -107,11 +109,11 @@ const LoginForm = ({ handleLogin, loginApiError, setLoginApiError }: Props) => {
                 <Button
                   basic
                   color="blue"
-                  content={dict.authPage.login.clear}
+                  content={t('authPage.login.clear')}
                   onClick={onClearBtnClick}
                 />
                 <Button type="submit" floated="right" color="blue" loading={isSubmitting}>
-                  {dict.authPage.login.submit}
+                  {t('authPage.login.submit')}
                 </Button>
               </Button.Group>
             </Form>

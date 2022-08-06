@@ -1,9 +1,9 @@
+import { useTranslation } from 'react-i18next'
 import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 
 import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { formatNumber } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
-import dict from 'client/dictionary'
 
 import { useContext } from './context'
 
@@ -13,6 +13,8 @@ type Props = {
 }
 
 const Nav = ({ hideTotal, onPageNoChange }: Props) => {
+  const { t } = useTranslation()
+
   const {
     api: { questions },
   } = useStoreData()
@@ -23,7 +25,7 @@ const Nav = ({ hideTotal, onPageNoChange }: Props) => {
 
   const NavDropdown = (
     <Dropdown
-      text={dict.browseQuestionsPage.list.pagination.pageNo(activePage)}
+      text={t('browseQuestionsPage.list.pagination.pageNo', { pageNo: activePage })}
       value={activePage}
       style={{
         border: 'none',
@@ -38,7 +40,7 @@ const Nav = ({ hideTotal, onPageNoChange }: Props) => {
       search
       selection
       compact
-      placeholder={dict.browseQuestionsPage.list.pagination.placeholder}
+      placeholder={t('browseQuestionsPage.list.pagination.placeholder')}
       options={Array.from({ length: totalPages }).map((value, index) => ({
         key: index + 1,
         value: index + 1,
@@ -59,7 +61,7 @@ const Nav = ({ hideTotal, onPageNoChange }: Props) => {
           <div>
             <Statistic
               size="tiny"
-              label={dict.browseQuestionsPage.list.found}
+              label={t('browseQuestionsPage.list.found')}
               style={{ whiteSpace: 'nowrap', paddingRight: '10px' }}
             />
           </div>
