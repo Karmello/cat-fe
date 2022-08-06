@@ -1,8 +1,8 @@
+import { useTranslation } from 'react-i18next'
 import { Divider, Button, Form, Checkbox, Segment, Header } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
 import { CreateQuestionFormValues, QuestionSubmitFormValues } from 'client/utils'
-import dict from 'client/dictionary'
 
 import { useContext } from './context'
 
@@ -11,6 +11,8 @@ type Props = {
 }
 
 const PreviewForm = ({ formikProps }: Props) => {
+  const { t } = useTranslation()
+
   const { values, isSubmitting, handleSubmit, setFieldValue } = formikProps
   const { currentViewNum, setCurrentViewNum } = useContext()
 
@@ -79,10 +81,10 @@ const PreviewForm = ({ formikProps }: Props) => {
         <Divider section />
         <Button.Group floated="right">
           <Button color="blue" onClick={() => !isSubmitting && onGoBack()} basic>
-            {dict.createQuestionPage.buttons.back}
+            {t('createQuestionPage.buttons.back')}
           </Button>
           <Button color="blue" onClick={() => !isSubmitting && onSubmitBtnClick()}>
-            {dict.createQuestionPage.buttons.create}
+            {t('createQuestionPage.buttons.create')}
           </Button>
         </Button.Group>
       </Segment>

@@ -1,13 +1,13 @@
 import { useEffect, useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
 import { PageKey, AppSnackBarType } from 'client/utils'
 import { switchPage, toggleLoading, toggleSnackBar } from 'client/store/actions'
 import { authenticateUserRequest } from 'client/http'
 import { useStoreData } from 'client/hooks'
-import dict from 'client/dictionary'
 
 import {
   getPageByPath,
@@ -23,6 +23,8 @@ import AccountActivationMsg from './account-activation-msg'
 import PageContainer from './page-container'
 
 const RootPage = () => {
+  const { t } = useTranslation()
+
   const {
     app: { currentAccountStatus, currenPageKey },
     api: { user },
@@ -73,7 +75,7 @@ const RootPage = () => {
             navigateTo(PageKey.AuthPage)
           }
           updateCurrenPageKey(PageKey.AuthPage)
-          dispatch(toggleSnackBar(AppSnackBarType.Info, dict.rootPage.sessionExpired))
+          dispatch(toggleSnackBar(AppSnackBarType.Info, t('rootPage.sessionExpired')))
         })
     }
   }, [])
