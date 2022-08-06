@@ -76,7 +76,7 @@ const SubmitForm = () => {
                   <Header
                     as="h5"
                     color="blue"
-                    content={dict.forms.questionSubmiForm.maxSelectableInfo(
+                    content={dict.forms.questionSubmitForm.maxSelectableInfo(
                       maxSelectable
                     )}
                   />
