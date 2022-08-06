@@ -1,9 +1,9 @@
 import React, { useState, useMemo, ReactNode } from 'react'
 import { useDispatch } from 'react-redux'
-import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
 
 import { AccountStatus } from 'atw-shared/utils'
+import i18n from 'client/dictionary/i18n'
 import { PageKey, AppSnackBarType, ModalName } from 'client/utils'
 import { useStoreData, CurrentQuestionContext } from 'client/hooks'
 import { copyToClipboard, getPageByKey } from 'client/helpers'
@@ -23,7 +23,7 @@ type Props = {
 }
 
 export const Provider = ({ children }: Props) => {
-  const { t } = useTranslation('question.contextMenu')
+  const { t } = i18n
 
   const [isContextMenuLoading, setIsContextMenuLoading] = useState<boolean>(false)
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
@@ -70,8 +70,8 @@ export const Provider = ({ children }: Props) => {
       window.location.origin + getPageByKey(PageKey.QuestionPage).path + '?_id=' + id
     copyToClipboard(href)
     dispatch(
-      toggleSnackBar(AppSnackBarType.Success, t('msgs.linkCopied'), {
-        text: t('msgs.open'),
+      toggleSnackBar(AppSnackBarType.Success, t('question.contextMenu.msgs.linkCopied'), {
+        text: t('question.contextMenu.msgs.open'),
         href,
       })
     )

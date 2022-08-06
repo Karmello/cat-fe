@@ -1,10 +1,9 @@
-import { useTranslation } from 'react-i18next'
-
 import { PageKey, APP_ICONS } from 'client/utils'
 import { CurrentQuestionContext } from 'client/hooks'
+import i18n from 'client/dictionary/i18n'
 
 const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
-  const { t } = useTranslation()
+  const { t } = i18n
 
   const {
     currenPageKey,
