@@ -62,7 +62,6 @@ const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
             >
               {t('rootPage.activationBox.description')}
             </div>
-            ``
             <div>
               <Button
                 loading={isLoading}

@@ -93,7 +93,7 @@ const ReportQuestionModal = () => {
               />
               <Modal.Content>
                 <Segment basic>
-                  <Header as="h5">{t('description')}</Header>
+                  <Header as="h5">{t('app.modals.reportQuestion.description')}</Header>
                   <Form loading={isLoading} onSubmit={handleSubmit}>
                     <Form.Checkbox
                       label={t('app.modals.reportQuestion.reasons.duplicate')}
