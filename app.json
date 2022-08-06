@@ -2,6 +2,7 @@
   "environments": {
     "test": {
       "scripts": {
+        "test-setup": "exit 0",
         "test": "yarn prettier && yarn lint && yarn typecheck && yarn test-ci"
       }
     }
