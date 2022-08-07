@@ -19,9 +19,16 @@ import { Filter, COUNTRIES, SortBy, AccountStatus } from 'atw-shared/utils'
 import { FormName, COUNTRY_FLAG_SIZE, ProfileData, PageKey } from 'client/utils'
 import { readUserRequest } from 'client/http'
 import { storeFormState } from 'client/store/actions'
-import { useStoreData, usePage, useDate, useApiDataMapper } from 'client/hooks'
 import { UserAvatar, SectionContainer } from 'client/components'
-import { formatNumber, Imgs } from 'client/helpers'
+import { formatNumber } from 'client/helpers'
+
+import {
+  useStoreData,
+  usePage,
+  useDate,
+  useApiDataMapper,
+  useAvatarBlobs,
+} from 'client/hooks'
 
 import { getCountryFlagUrl } from './helpers'
 
@@ -30,6 +37,7 @@ const ProfilePage = () => {
   const { passedSince } = useDate()
   const { getPageByKey, navigateTo } = usePage()
   const { getUserAvatarUrl } = useApiDataMapper()
+  const { remove } = useAvatarBlobs()
 
   const {
     app: { currentAccountStatus },
@@ -46,7 +54,7 @@ const ProfilePage = () => {
 
     if (pathname === pagePath) {
       const { _id } = qs.parse(search.substring(1))
-      Imgs.remove(getUserAvatarUrl(user._id.toString()))
+      remove(getUserAvatarUrl(user._id.toString()))
       readUserRequest(_id as string).then(
         res => seProfileData(res.data),
         () => seProfileData(null)

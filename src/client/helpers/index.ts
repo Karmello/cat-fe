@@ -1,5 +1,4 @@
 export { default as submitBrowseQuestionsForm } from './submitBrowseQuestionsForm'
-export { default as Imgs } from './Imgs'
 export { default as formatNumber } from './formatNumber'
 export { default as getHandleApiErrorMethod } from './getHandleApiErrorMethod'
 export { default as handleError } from './handleError'
