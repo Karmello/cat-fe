@@ -9,7 +9,7 @@ export type CurrentQuestionContext = {
   setIsContextMenuLoading: (isContextMenuLoading: boolean) => void
   isSubmitting: boolean
   setIsSubmitting: (isSubmitting: boolean) => void
-  currenPageKey: PageKey
+  currentPageKey: PageKey
   currentQuestion: IQuestion
   isInReanswerMode: boolean
   setIsInReanswerMode: (isInReanswerMode: boolean) => void

@@ -3,7 +3,7 @@ import { Image as SemanticImage } from 'semantic-ui-react'
 
 import { AVATAR_DISPLAY_SIZE } from 'client/utils'
 import { readFromBucket } from 'client/http'
-import { Imgs } from 'client/helpers'
+import { useAvatarBlobs } from 'client/hooks'
 
 type Props = {
   src: string
@@ -21,6 +21,7 @@ type Style = {
 }
 
 const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
+  const { get, set } = useAvatarBlobs()
   const [blobUrl, setBlobUrl] = useState(null)
 
   const loadImg = (imgSrc: string) => {
@@ -32,7 +33,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
 
   useEffect(() => {
     if (src) {
-      const blobToSet = Imgs.get(src)
+      const blobToSet = get(src)
       if (blobToSet === undefined) {
         setBlobUrl(null)
         readFromBucket(src).then(
@@ -41,10 +42,10 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
               type: 'image/png',
             })
             const url = URL.createObjectURL(blob)
-            Imgs.set(src, url)
+            set(src, url)
             loadImg(url)
           },
-          () => Imgs.set(src, null)
+          () => set(src, null)
         )
       } else {
         setBlobUrl(blobToSet)

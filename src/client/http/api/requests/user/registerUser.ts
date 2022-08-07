@@ -3,7 +3,7 @@ import { AxiosResponse } from 'axios'
 import { ApiUrlPath, HttpMethod, X_AUTH_TOKEN, Filter } from 'atw-shared/utils'
 import { RegisterFormValues, FormName } from 'client/utils'
 import { getStore } from 'client/store'
-import { getAccountStatus } from 'client/helpers'
+import { useApiDataMapper } from 'client/hooks'
 import { api } from 'client/http'
 
 import {
@@ -15,6 +15,7 @@ import {
 
 export default async (formValues: RegisterFormValues): Promise<unknown> => {
   const { dispatch, getState } = getStore()
+  const { getAccountStatus } = useApiDataMapper()
 
   const {
     environment: { API_PATH },

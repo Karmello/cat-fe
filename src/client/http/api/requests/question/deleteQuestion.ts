@@ -1,12 +1,13 @@
 import { ApiUrlPath, AppError } from 'atw-shared/utils'
 import { PageKey, ModalName } from 'client/utils'
-import { navigateTo } from 'client/helpers'
 import { api } from 'client/http'
 import { toggleModal, resetQuestionsData, setError } from 'client/store/actions'
 import { getStore } from 'client/store'
+import { usePage } from 'client/hooks'
 
 export default (_id: string): Promise<unknown> =>
   new Promise((resolve, reject) => {
+    const { navigateTo } = usePage()
     const { dispatch, getState } = getStore()
     const { environment, app } = getState()
 
@@ -22,7 +23,7 @@ export default (_id: string): Promise<unknown> =>
             'hiddenSearchQuestionsButton'
           )
 
-          switch (app.currenPageKey) {
+          switch (app.currentPageKey) {
             case PageKey.BrowseQuestionsPage:
               dispatch(toggleModal(ModalName.QuestionModal, false, null))
               if (hiddenSearchQuestionsButton) hiddenSearchQuestionsButton.click()

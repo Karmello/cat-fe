@@ -2,11 +2,13 @@ import { render, waitFor } from 'client/setup/test-utils'
 import { getStore } from 'client/store'
 import { getHistory } from 'client/setup/render'
 import { PageKey } from 'client/utils'
-import pageConfig from 'client/setup/page-config'
-import { setLocalItem } from 'client/helpers'
+import { useLocalStorage, usePage } from 'client/hooks'
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
 
 import RootPage from './root-page'
+
+const { setItem } = useLocalStorage()
+const { config: pageConfig } = usePage()
 
 jest.mock('client/http', () => {
   const original = jest.requireActual('client/http')
@@ -35,118 +37,118 @@ describe('RootPage component', () => {
     describe('should be redirected to auth-page when directly entering ...', () => {
       it('root-page', () => {
         render(<RootPage />)
-        expect(getState().app.currenPageKey).toBe(PageKey.AuthPage)
+        expect(getState().app.currentPageKey).toBe(PageKey.AuthPage)
       })
       it('home-page', () => {
         getHistory().push(pageConfig[PageKey.HomePage].path)
         render(<RootPage />)
-        expect(getState().app.currenPageKey).toBe(PageKey.AuthPage)
+        expect(getState().app.currentPageKey).toBe(PageKey.AuthPage)
       })
       it('browse-questions-page', () => {
         getHistory().push(pageConfig[PageKey.BrowseQuestionsPage].path)
         render(<RootPage />)
-        expect(getState().app.currenPageKey).toBe(PageKey.AuthPage)
+        expect(getState().app.currentPageKey).toBe(PageKey.AuthPage)
       })
       it('create-question-page', () => {
         getHistory().push(pageConfig[PageKey.CreateQuestionPage].path)
         render(<RootPage />)
-        expect(getState().app.currenPageKey).toBe(PageKey.AuthPage)
+        expect(getState().app.currentPageKey).toBe(PageKey.AuthPage)
       })
       it('about-page', () => {
         getHistory().push(pageConfig[PageKey.AboutPage].path)
         render(<RootPage />)
-        expect(getState().app.currenPageKey).toBe(PageKey.AuthPage)
+        expect(getState().app.currentPageKey).toBe(PageKey.AuthPage)
       })
       it('error-page', () => {
         getHistory().push(pageConfig[PageKey.ErrorPage].path)
         render(<RootPage />)
-        expect(getState().app.currenPageKey).toBe(PageKey.AuthPage)
+        expect(getState().app.currentPageKey).toBe(PageKey.AuthPage)
       })
       it('profile-page', () => {
         getHistory().push(pageConfig[PageKey.ProfilePage].path)
         render(<RootPage />)
-        expect(getState().app.currenPageKey).toBe(PageKey.AuthPage)
+        expect(getState().app.currentPageKey).toBe(PageKey.AuthPage)
       })
       it('settings-page', () => {
         getHistory().push(pageConfig[PageKey.SettingsPage].path)
         render(<RootPage />)
-        expect(getState().app.currenPageKey).toBe(PageKey.AuthPage)
+        expect(getState().app.currentPageKey).toBe(PageKey.AuthPage)
       })
       it('unknown page', () => {
         getHistory().push('/xyz')
         render(<RootPage />)
-        expect(getState().app.currenPageKey).toBe(PageKey.AuthPage)
+        expect(getState().app.currentPageKey).toBe(PageKey.AuthPage)
       })
     })
     describe('should be able to navigate to target page when directly entering ...', () => {
       it('question-page', () => {
         getHistory().push(pageConfig[PageKey.QuestionPage].path)
         render(<RootPage />)
-        expect(getState().app.currenPageKey).toBe(PageKey.QuestionPage)
+        expect(getState().app.currentPageKey).toBe(PageKey.QuestionPage)
       })
     })
   })
   describe('User authorized', () => {
     describe('should be able to navigate to target page when directly entering ...', () => {
       it('home-page', () => {
-        setLocalItem(X_AUTH_TOKEN, 'example-token')
+        setItem(X_AUTH_TOKEN, 'example-token')
         getHistory().push(pageConfig[PageKey.HomePage].path)
         render(<RootPage />)
-        waitFor(() => expect(getState().app.currenPageKey).toBe(PageKey.HomePage))
+        waitFor(() => expect(getState().app.currentPageKey).toBe(PageKey.HomePage))
       })
       it('browse-questions-page', () => {
-        setLocalItem(X_AUTH_TOKEN, 'example-token')
+        setItem(X_AUTH_TOKEN, 'example-token')
         getHistory().push(pageConfig[PageKey.BrowseQuestionsPage].path)
         render(<RootPage />)
         waitFor(() =>
-          expect(getState().app.currenPageKey).toBe(PageKey.BrowseQuestionsPage)
+          expect(getState().app.currentPageKey).toBe(PageKey.BrowseQuestionsPage)
         )
       })
       it('create-question-page', () => {
-        setLocalItem(X_AUTH_TOKEN, 'example-token')
+        setItem(X_AUTH_TOKEN, 'example-token')
         getHistory().push(pageConfig[PageKey.CreateQuestionPage].path)
         render(<RootPage />)
         waitFor(() =>
-          expect(getState().app.currenPageKey).toBe(PageKey.CreateQuestionPage)
+          expect(getState().app.currentPageKey).toBe(PageKey.CreateQuestionPage)
         )
       })
       it('about-page', () => {
-        setLocalItem(X_AUTH_TOKEN, 'example-token')
+        setItem(X_AUTH_TOKEN, 'example-token')
         getHistory().push(pageConfig[PageKey.AboutPage].path)
         render(<RootPage />)
-        waitFor(() => expect(getState().app.currenPageKey).toBe(PageKey.AboutPage))
+        waitFor(() => expect(getState().app.currentPageKey).toBe(PageKey.AboutPage))
       })
       it('profile-page', () => {
-        setLocalItem(X_AUTH_TOKEN, 'example-token')
+        setItem(X_AUTH_TOKEN, 'example-token')
         getHistory().push(pageConfig[PageKey.ProfilePage].path)
         render(<RootPage />)
-        waitFor(() => expect(getState().app.currenPageKey).toBe(PageKey.ProfilePage))
+        waitFor(() => expect(getState().app.currentPageKey).toBe(PageKey.ProfilePage))
       })
       it('settings-page', () => {
-        setLocalItem(X_AUTH_TOKEN, 'example-token')
+        setItem(X_AUTH_TOKEN, 'example-token')
         getHistory().push(pageConfig[PageKey.SettingsPage].path)
         render(<RootPage />)
-        waitFor(() => expect(getState().app.currenPageKey).toBe(PageKey.SettingsPage))
+        waitFor(() => expect(getState().app.currentPageKey).toBe(PageKey.SettingsPage))
       })
     })
     describe('should be redirected to home-page when directly entering ...', () => {
       it('root-page', () => {
-        setLocalItem(X_AUTH_TOKEN, 'example-token')
+        setItem(X_AUTH_TOKEN, 'example-token')
         getHistory().push(pageConfig[PageKey.RootPage].path)
         render(<RootPage />)
-        waitFor(() => expect(getState().app.currenPageKey).toBe(PageKey.HomePage))
+        waitFor(() => expect(getState().app.currentPageKey).toBe(PageKey.HomePage))
       })
       it('error-page', () => {
-        setLocalItem(X_AUTH_TOKEN, 'example-token')
+        setItem(X_AUTH_TOKEN, 'example-token')
         getHistory().push(pageConfig[PageKey.ErrorPage].path)
         render(<RootPage />)
-        waitFor(() => expect(getState().app.currenPageKey).toBe(PageKey.HomePage))
+        waitFor(() => expect(getState().app.currentPageKey).toBe(PageKey.HomePage))
       })
       it('unknown page', () => {
-        setLocalItem(X_AUTH_TOKEN, 'example-token')
+        setItem(X_AUTH_TOKEN, 'example-token')
         getHistory().push('/xyz')
         render(<RootPage />)
-        waitFor(() => expect(getState().app.currenPageKey).toBe(PageKey.HomePage))
+        waitFor(() => expect(getState().app.currentPageKey).toBe(PageKey.HomePage))
       })
     })
   })

@@ -22,7 +22,7 @@ export default (pageNo = 1): Promise<unknown> => {
     keywordsMode: string
   }
 
-  if (app.currenPageKey === PageKey.HomePage) {
+  if (app.currentPageKey === PageKey.HomePage) {
     params.filter = Filter.Top
   } else {
     params.pageNo = pageNo

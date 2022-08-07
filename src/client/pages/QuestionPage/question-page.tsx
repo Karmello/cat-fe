@@ -6,12 +6,12 @@ import qs from 'qs'
 
 import { PageKey } from 'client/utils'
 import { readQuestionRequest } from 'client/http'
-import { getPageByKey } from 'client/helpers'
 import { resetQuestionsData } from 'client/store/actions'
-import { useCurrentQuestionContext } from 'client/hooks'
+import { useCurrentQuestionContext, usePage } from 'client/hooks'
 import { Question } from 'client/components'
 
 const QuestionPage = () => {
+  const { getPageByKey } = usePage()
   const { currentQuestion } = useCurrentQuestionContext()
   const dispatch = useDispatch()
   const { pathname, search } = useLocation()

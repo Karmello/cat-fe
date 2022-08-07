@@ -10,13 +10,15 @@ import {
 } from 'client/utils'
 
 import { SectionContainer } from 'client/components'
-import { navigateTo, getHandleApiErrorMethod } from 'client/helpers'
+import { getHandleApiErrorMethod } from 'client/helpers'
 import { authenticateUserRequest, registerUserRequest } from 'client/http'
+import { usePage } from 'client/hooks'
 
 import LoginForm from './login-form'
 import RegisterForm from './register-form'
 
 const AuthPage = () => {
+  const { navigateTo } = usePage()
   const { t } = useTranslation()
 
   const [loginApiError, setLoginApiError] = useState<string>('')

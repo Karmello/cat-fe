@@ -11,10 +11,10 @@ import SubmitForm from './SubmitForm/submit-form'
 import Stats from './Stats/stats'
 
 const Question = () => {
-  const { currenPageKey, currentQuestion, isInReanswerMode, isLoading } =
+  const { currentPageKey, currentQuestion, isInReanswerMode, isLoading } =
     useCurrentQuestionContext()
 
-  const displayNav = currenPageKey !== PageKey.QuestionPage
+  const displayNav = currentPageKey !== PageKey.QuestionPage
   const displaySubmitForm = isEmpty(currentQuestion.voting) || isInReanswerMode
 
   return (

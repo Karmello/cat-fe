@@ -10,7 +10,7 @@ export default (state = {}, action: Action) => {
     case SwitchPage:
       return {
         ...state,
-        currenPageKey: payload,
+        currentPageKey: payload,
       }
     case ToggleLoading:
       return {

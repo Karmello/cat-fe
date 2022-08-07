@@ -4,7 +4,8 @@ import get from 'lodash/get'
 import { AppError } from 'atw-shared/utils'
 import { PageKey, ModalName } from 'client/utils'
 import { getStore } from 'client/store'
-import { getDelayReqPromise, navigateTo } from 'client/helpers'
+import { getDelayReqPromise } from 'client/helpers'
+import { usePage } from 'client/hooks'
 
 import {
   httpResponseError,
@@ -14,6 +15,7 @@ import {
 } from 'client/store/actions'
 
 export default async (err: AxiosError) => {
+  const { navigateTo } = usePage()
   const { dispatch } = getStore()
 
   await getDelayReqPromise(err.response)

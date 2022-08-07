@@ -5,8 +5,7 @@ import isEmpty from 'lodash/isEmpty'
 import { AccountStatus } from 'atw-shared/utils'
 import i18n from 'client/dictionary/i18n'
 import { PageKey, AppSnackBarType, ModalName } from 'client/utils'
-import { useStoreData, CurrentQuestionContext } from 'client/hooks'
-import { getPageByKey } from 'client/helpers'
+import { useStoreData, usePage, CurrentQuestionContext } from 'client/hooks'
 import { toggleSnackBar, toggleModal } from 'client/store/actions'
 import getMenuItems from 'client/components/Question/ContextMenu/menu-items'
 
@@ -26,13 +25,14 @@ type Props = {
 
 export const Provider = ({ children }: Props) => {
   const { t } = i18n
+  const { getPageByKey } = usePage()
 
   const [isContextMenuLoading, setIsContextMenuLoading] = useState<boolean>(false)
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
 
   const {
-    app: { currentAccountStatus, currenPageKey },
+    app: { currentAccountStatus, currentPageKey },
     modal: {
       [ModalName.QuestionModal]: { questionId },
     },
@@ -52,7 +52,8 @@ export const Provider = ({ children }: Props) => {
 
   if (user) {
     if (currentAccountStatus === AccountStatus.PAID) {
-      isDeletable = user._id === question?.creatorId && currenPageKey !== PageKey.HomePage
+      isDeletable =
+        user._id === question?.creatorId && currentPageKey !== PageKey.HomePage
       isFollowable = user._id !== question?.creatorId
       isReportable = user._id !== question?.creatorId
     }
@@ -123,7 +124,7 @@ export const Provider = ({ children }: Props) => {
       setIsContextMenuLoading,
       isSubmitting,
       setIsSubmitting,
-      currenPageKey,
+      currentPageKey,
       currentQuestion,
       isInReanswerMode,
       setIsInReanswerMode,

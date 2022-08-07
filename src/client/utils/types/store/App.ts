@@ -4,7 +4,7 @@ import { AppSnackBarType, PageKey } from 'client/utils'
 type App = {
   isLoading: boolean
   currentAccountStatus: AccountStatus
-  currenPageKey: PageKey
+  currentPageKey: PageKey
   snackBar: {
     type?: AppSnackBarType
     msg?: string
