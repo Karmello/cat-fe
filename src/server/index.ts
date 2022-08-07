@@ -33,8 +33,7 @@ app.use(express.static('build/client'))
 app.get('*', RootController)
 
 if (NODE_ENV !== AppEnv.Test) {
-  const onStarted = (err?) => {
-    if (err) return console.log(err)
+  const onStarted = () => {
     console.log(
       `Server listening on port ${PORT}`,
       { NODE_ENV, APP_ENV, APP_LANG, API_URL },
