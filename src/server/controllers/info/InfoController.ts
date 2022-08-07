@@ -1,7 +1,8 @@
+import { Request, Response } from 'express'
 import { format } from 'date-fns'
 import { DATE_TIME_FORMAT } from 'atw-shared/utils'
 
-export default (req, res) =>
+export default (req: Request, res: Response) =>
   res.status(200).send({
     status: 'OK',
     lang: process.env.APP_LANG,
