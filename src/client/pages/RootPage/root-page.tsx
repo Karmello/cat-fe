@@ -23,7 +23,6 @@ import AccountActivationMsg from './account-activation-msg'
 import PageContainer from './page-container'
 
 const RootPage = () => {
-  console.error('!')
   const { t } = useTranslation()
 
   const {
