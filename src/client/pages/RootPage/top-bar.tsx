@@ -3,14 +3,14 @@ import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { PageKey } from 'client/utils'
-import { navigateTo } from 'client/helpers'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, usePage } from 'client/hooks'
 
 import { handleLogout } from './helpers'
 import styles from './styles.module.css'
 
 const TopBar = () => {
   const { t } = useTranslation()
+  const { navigateTo } = usePage()
 
   const {
     app: { currenPageKey, currentAccountStatus, error },

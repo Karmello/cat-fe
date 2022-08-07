@@ -2,13 +2,13 @@ import { render, waitFor } from 'client/setup/test-utils'
 import { getStore } from 'client/store'
 import { getHistory } from 'client/setup/render'
 import { PageKey } from 'client/utils'
-import { useLocalStorage } from 'client/hooks'
-import pageConfig from 'client/setup/page-config'
+import { useLocalStorage, usePage } from 'client/hooks'
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
 
 import RootPage from './root-page'
 
 const { setItem } = useLocalStorage()
+const { config: pageConfig } = usePage()
 
 jest.mock('client/http', () => {
   const original = jest.requireActual('client/http')

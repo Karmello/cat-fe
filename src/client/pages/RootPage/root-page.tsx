@@ -7,8 +7,7 @@ import { X_AUTH_TOKEN } from 'atw-shared/utils'
 import { PageKey, AppSnackBarType } from 'client/utils'
 import { switchPage, toggleLoading, toggleSnackBar } from 'client/store/actions'
 import { authenticateUserRequest } from 'client/http'
-import { useStoreData, useLocalStorage } from 'client/hooks'
-import { getPageByPath, getPageByKey, navigateTo } from 'client/helpers'
+import { useStoreData, useLocalStorage, usePage } from 'client/hooks'
 
 import TopBar from './top-bar'
 import Footer from './footer'
@@ -16,6 +15,7 @@ import AccountActivationMsg from './account-activation-msg'
 import PageContainer from './page-container'
 
 const RootPage = () => {
+  const { getPageByKey, getPageByPath, navigateTo } = usePage()
   const { getItem, removeItem } = useLocalStorage()
   const { t } = useTranslation()
 

@@ -17,13 +17,14 @@ const {
   AWS_ACCESS_KEY_ID,
   AWS_SECRET_ACCESS_KEY,
 } = process.env
+
 const isDevMode = NODE_ENV === 'development'
 
 module.exports = {
   name: 'client',
   mode: NODE_ENV,
   target: 'web',
-  devtool: isDevMode ? 'eval-cheap-module-source-map' : false,
+  devtool: isDevMode ? 'eval-source-map' : false,
   cache: true,
   entry: {
     main: 'src/client/index.ts',
@@ -31,7 +32,6 @@ module.exports = {
   output: {
     path: path.resolve(__dirname, '../build/client'),
     filename: 'js/[name].js',
-    pathinfo: false,
   },
   optimization: {
     minimizer: [new TerserPlugin({ extractComments: false }), new CssMinimizerPlugin()],

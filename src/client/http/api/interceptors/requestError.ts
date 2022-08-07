@@ -3,11 +3,12 @@ import { AxiosError } from 'axios'
 import { AppError } from 'atw-shared/utils'
 import { PageKey } from 'client/utils'
 import { getStore } from 'client/store'
-import { getDelayReqPromise, navigateTo } from 'client/helpers'
-
+import { getDelayReqPromise } from 'client/helpers'
 import { toggleLoading, httpRequestError, setError } from 'client/store/actions'
+import { usePage } from 'client/hooks'
 
 export default async (err: AxiosError) => {
+  const { navigateTo } = usePage()
   const { dispatch } = getStore()
 
   await getDelayReqPromise(err.response)

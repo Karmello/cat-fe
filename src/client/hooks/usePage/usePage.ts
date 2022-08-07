@@ -1,3 +1,10 @@
+import find from 'lodash/find'
+import qs from 'qs'
+
+import { getHistory } from 'client/setup/render'
+import { getStore } from 'client/store'
+import { PageKey, PageConfig } from 'client/utils'
+
 import {
   RootPage,
   AuthPage,
@@ -10,8 +17,6 @@ import {
   QuestionPage,
   ErrorPage,
 } from 'client/pages'
-
-import { PageKey, PageConfig } from 'client/utils'
 
 const config = {
   [PageKey.RootPage]: {
@@ -69,6 +74,39 @@ const config = {
     component: ErrorPage,
     disableOnInitEnter: true,
   },
+} as { [key: string]: PageConfig }
+
+const getPageByKey = (pageKey: PageKey): PageConfig => {
+  return config[String(pageKey)]
 }
 
-export default config as { [key: string]: PageConfig }
+const getPageByPath = (path: string): PageConfig => {
+  return find(config, page => page.path === path)
+}
+
+const navigateTo = (
+  pageKey: PageKey,
+  query?: { [key: string]: string },
+  replaceInHistory?: boolean
+) => {
+  const { app } = getStore().getState()
+
+  const { push, replace } = getHistory()
+  let path = getPageByKey(pageKey).path
+  if (query) path += `?${qs.stringify(query)}`
+
+  if ((app && app.currenPageKey === pageKey) || replaceInHistory) {
+    replace(path)
+  } else {
+    push(path)
+  }
+}
+
+export default () => {
+  return {
+    getPageByKey,
+    getPageByPath,
+    navigateTo,
+    config,
+  }
+}

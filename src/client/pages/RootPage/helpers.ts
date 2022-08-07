@@ -1,8 +1,7 @@
 import { X_AUTH_TOKEN, AccountStatus } from 'atw-shared/utils'
 import { PageKey, FormName } from 'client/utils'
-import { navigateTo } from 'client/helpers'
 import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
+import { useLocalStorage, usePage } from 'client/hooks'
 
 import {
   storeUser,
@@ -14,6 +13,7 @@ import {
 } from 'client/store/actions'
 
 export const handleLogout = () => {
+  const { navigateTo } = usePage()
   const { dispatch } = getStore()
   const { removeItem } = useLocalStorage()
 

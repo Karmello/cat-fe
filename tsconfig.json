@@ -5,9 +5,9 @@
   "compilerOptions": {
     "baseUrl": ".",
     "outDir": "dist",
-    "module": "commonjs",
+    "module": "CommonJS",
     "moduleResolution": "node",
-    "target": "es5",
+    "target": "ESNext",
     "esModuleInterop": true,
     "lib": ["dom", "esnext", "es6"],
     "sourceMap": true,

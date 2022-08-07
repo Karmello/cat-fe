@@ -14,8 +14,4 @@ export { default as handleError } from './handleError'
 export { default as getDelayReqPromise } from './getDelayReqPromise'
 export { default as getUserAvatarUrl } from './getUserAvatarUrl'
 
-export { default as getPageByKey } from './getPageByKey'
-export { default as getPageByPath } from './getPageByPath'
-export { default as navigateTo } from './navigateTo'
-
 export { default as getEnv } from './getEnv'

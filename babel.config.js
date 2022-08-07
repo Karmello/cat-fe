@@ -5,7 +5,10 @@ module.exports = function (api) {
   return {
     presets: [
       '@babel/preset-react',
-      ['@babel/preset-env', { modules: NODE_ENV === 'test' ? 'auto' : false, loose: true }],
+      [
+        '@babel/preset-env',
+        { modules: NODE_ENV === 'test' ? 'auto' : false, loose: true },
+      ],
       '@babel/preset-typescript',
     ],
     plugins: [

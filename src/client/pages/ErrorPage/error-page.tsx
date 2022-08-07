@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { Message, Icon } from 'semantic-ui-react'
 
 import { PageKey, ERROR_PAGE_RELOAD_DELAY } from 'client/utils'
-import { getPageByKey } from 'client/helpers'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, usePage } from 'client/hooks'
 
 const ErrorPage = () => {
   const { t } = useTranslation()
+  const { getPageByKey } = usePage()
 
   const {
     app: { error },

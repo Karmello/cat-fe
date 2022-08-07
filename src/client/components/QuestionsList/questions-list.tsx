@@ -4,8 +4,7 @@ import { Placeholder, Divider } from 'semantic-ui-react'
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { PageKey, ModalName, FormName, QUESTION_LIST_ITEM_SHOW_DELAY } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { navigateTo } from 'client/helpers'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, usePage } from 'client/hooks'
 
 import ListItem from './list-item'
 
@@ -20,6 +19,7 @@ const QuestionsList = ({ activePage = 1, isLoading = false }: Props) => {
     api: { questions },
   } = useStoreData()
 
+  const { navigateTo } = usePage()
   const dispatch = useDispatch()
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
