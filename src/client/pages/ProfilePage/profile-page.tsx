@@ -19,14 +19,15 @@ import { Filter, COUNTRIES, SortBy, AccountStatus } from 'atw-shared/utils'
 import { FormName, COUNTRY_FLAG_SIZE, ProfileData, PageKey } from 'client/utils'
 import { readUserRequest } from 'client/http'
 import { storeFormState } from 'client/store/actions'
-import { useStoreData, usePage } from 'client/hooks'
+import { useStoreData, usePage, useDate } from 'client/hooks'
 import { UserAvatar, SectionContainer } from 'client/components'
-import { passedSince, formatNumber, getUserAvatarUrl, Imgs } from 'client/helpers'
+import { formatNumber, getUserAvatarUrl, Imgs } from 'client/helpers'
 
 import { getCountryFlagUrl } from './helpers'
 
 const ProfilePage = () => {
   const { t } = useTranslation()
+  const { passedSince } = useDate()
   const { getPageByKey, navigateTo } = usePage()
 
   const {

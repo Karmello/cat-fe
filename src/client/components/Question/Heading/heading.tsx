@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
 
 import { UserAvatar } from 'client/components'
-import { useCurrentQuestionContext } from 'client/hooks'
-import { passedSince } from 'client/helpers'
+import { useCurrentQuestionContext, useDate } from 'client/hooks'
 
 const Heading = () => {
   const { t } = useTranslation()
+  const { passedSince } = useDate()
   const { currentQuestion } = useCurrentQuestionContext()
 
   const hideAnswersCountInfo = !currentQuestion?.voting || isEmpty(currentQuestion.voting)
