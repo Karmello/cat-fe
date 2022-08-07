@@ -7,15 +7,8 @@ import { X_AUTH_TOKEN } from 'atw-shared/utils'
 import { PageKey, AppSnackBarType } from 'client/utils'
 import { switchPage, toggleLoading, toggleSnackBar } from 'client/store/actions'
 import { authenticateUserRequest } from 'client/http'
-import { useStoreData } from 'client/hooks'
-
-import {
-  getPageByPath,
-  getPageByKey,
-  getLocalItem,
-  removeLocalItem,
-  navigateTo,
-} from 'client/helpers'
+import { useStoreData, useLocalStorage } from 'client/hooks'
+import { getPageByPath, getPageByKey, navigateTo } from 'client/helpers'
 
 import TopBar from './top-bar'
 import Footer from './footer'
@@ -23,6 +16,7 @@ import AccountActivationMsg from './account-activation-msg'
 import PageContainer from './page-container'
 
 const RootPage = () => {
+  const { getItem, removeItem } = useLocalStorage()
   const { t } = useTranslation()
 
   const {
@@ -41,7 +35,7 @@ const RootPage = () => {
 
   // redirecting unknown user to authorization page on initial app enter
   useEffect(() => {
-    const authToken = getLocalItem(X_AUTH_TOKEN)
+    const authToken = getItem(X_AUTH_TOKEN)
     if (!authToken) {
       const targetPage = getPageByPath(pathname)
       if (targetPage?.disableRedirectToAuth) {
@@ -55,7 +49,7 @@ const RootPage = () => {
 
   // authenticating user on initial app enter when token available
   useEffect(() => {
-    const authToken = getLocalItem(X_AUTH_TOKEN)
+    const authToken = getItem(X_AUTH_TOKEN)
     if (authToken) {
       dispatch(toggleLoading(true))
       const targetPage = getPageByPath(pathname)
@@ -70,7 +64,7 @@ const RootPage = () => {
           dispatch(toggleLoading(false))
         })
         .catch(() => {
-          removeLocalItem(X_AUTH_TOKEN)
+          removeItem(X_AUTH_TOKEN)
           if (targetPage.key !== PageKey.AuthPage) {
             navigateTo(PageKey.AuthPage)
           }
@@ -82,7 +76,7 @@ const RootPage = () => {
 
   // handling unknown user page change
   useEffect(() => {
-    const authToken = getLocalItem(X_AUTH_TOKEN)
+    const authToken = getItem(X_AUTH_TOKEN)
     // making sure it's unknown user and it's not an initial app enter
     if (!authToken && currenPageKey !== PageKey.RootPage) {
       const targetPage = getPageByPath(pathname)
@@ -101,7 +95,7 @@ const RootPage = () => {
 
   // handling authenticated user page change
   useEffect(() => {
-    const authToken = getLocalItem(X_AUTH_TOKEN)
+    const authToken = getItem(X_AUTH_TOKEN)
     // making sure it's authenticated user and it's not an initial app enter
     if (authToken && currenPageKey !== PageKey.RootPage) {
       const targetPage = getPageByPath(pathname)
