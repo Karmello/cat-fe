@@ -5,8 +5,9 @@ import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
 import { AVATAR_SIZE, REQUEST_DELAY, AppSnackBarType } from 'client/utils'
 import { uploadToBucket } from 'client/http'
-import { getUserAvatarUrl, Imgs } from 'client/helpers'
+import { Imgs } from 'client/helpers'
 import { toggleSnackBar } from 'client/store/actions'
+import { useApiDataMapper } from 'client/hooks'
 
 import CropperSection from './CropperSection/cropper-section'
 import ToolsSection from './tools-section'
@@ -29,6 +30,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
 
   const dispatch = useDispatch()
   const { t } = useTranslation()
+  const { getUserAvatarUrl } = useApiDataMapper()
 
   useEffect(() => {
     imageInputElem = document.getElementById(IMAGE_INPUT_ID) as HTMLInputElement
