@@ -1,9 +1,10 @@
 import aws4 from 'aws4'
+import { AxiosResponse } from 'axios'
 
 import instance from 'client/http/aws'
 import { getStore } from 'client/store'
 
-export default (url: string): Promise<{ data: string }> => {
+export default (url: string): Promise<AxiosResponse> => {
   const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = getStore().getState().environment
   const { hostname, pathname } = new URL(url)
 

@@ -6,7 +6,7 @@ import { IUser, AccountStatus, SocketEvent } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'client/utils'
 import { getSocket } from 'client/setup/socket'
 import { SectionContainer } from 'client/components'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, useUrlManager } from 'client/hooks'
 
 import {
   switchSettingsPageTab,
@@ -19,11 +19,11 @@ import DeactivateAccounForm from './deactivate-account-form'
 import ChangePasswordForm from './change-password-form'
 import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
 
-import stripeLogo from 'client/assets/stripe-logo.png'
 import styles from 'client/styles.module.css'
 
 const SettingsPage = () => {
   const { t } = useTranslation()
+  const { getAssetUrl } = useUrlManager()
 
   const {
     app: { currentAccountStatus },
@@ -155,7 +155,7 @@ const SettingsPage = () => {
                   <div style={{ margin: '0 auto', width: '350px' }}>
                     <a rel="noreferrer" href={STRIPE_HOME_PAGE} target="_blank">
                       <Image
-                        src={stripeLogo}
+                        src={getAssetUrl('stripe-logo.png')}
                         style={{
                           border: '1px solid grey',
                           width: '350px',

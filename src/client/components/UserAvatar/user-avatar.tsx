@@ -1,4 +1,4 @@
-import { useApiDataMapper } from 'client/hooks'
+import { useUrlManager } from 'client/hooks'
 
 import BucketImgLoader from './bucket-img-loader'
 
@@ -9,15 +9,13 @@ type Props = {
 }
 
 const UserAvatar = ({ customUserId, size, onClick }: Props) => {
-  const avatarDefault = require('client/assets/avatar-default.png')
-
-  const { getUserAvatarUrl } = useApiDataMapper()
+  const { getUserAvatarUrl, getAssetUrl } = useUrlManager()
 
   return (
     <BucketImgLoader
       size={size}
       src={getUserAvatarUrl(customUserId)}
-      defaultImg={avatarDefault}
+      defaultImg={getAssetUrl('avatar-default.png')}
       onClick={onClick}
     />
   )
