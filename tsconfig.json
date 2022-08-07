@@ -1,11 +1,7 @@
 {
-  "ts-node": {
-    "transpileOnly": true
-  },
   "compilerOptions": {
     "baseUrl": ".",
     "outDir": "dist",
-    "module": "commonjs",
     "moduleResolution": "node",
     "target": "es5",
     "esModuleInterop": true,
