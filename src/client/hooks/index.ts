@@ -11,6 +11,7 @@ export { default as useDate } from './useDate/useDate'
 export { default as useLocalStorage } from './useLocalStorage/useLocalStorage'
 export { default as usePage } from './usePage/usePage'
 export { default as useStoreData } from './useStoreData/useStoreData'
+export { default as useUrlManager } from './useUrlManager/useUrlManager'
 
 // api
 export { default as useGetStats } from './api/useGetStats/useGetStats'

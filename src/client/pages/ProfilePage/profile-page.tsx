@@ -26,7 +26,7 @@ import {
   useStoreData,
   usePage,
   useDate,
-  useApiDataMapper,
+  useUrlManager,
   useAvatarBlobs,
 } from 'client/hooks'
 
@@ -36,7 +36,7 @@ const ProfilePage = () => {
   const { t } = useTranslation()
   const { passedSince } = useDate()
   const { getPageByKey, navigateTo } = usePage()
-  const { getUserAvatarUrl } = useApiDataMapper()
+  const { getUserAvatarUrl } = useUrlManager()
   const { remove } = useAvatarBlobs()
 
   const {

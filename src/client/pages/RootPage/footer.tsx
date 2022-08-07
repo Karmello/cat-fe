@@ -3,12 +3,13 @@ import { useTranslation } from 'react-i18next'
 import { Segment, Grid, Header } from 'semantic-ui-react'
 
 import { APP_EMAIL } from 'client/utils'
-import logoImage from 'client/assets/logo.png'
+import { useUrlManager } from 'client/hooks'
 
 const sectionHeight = '300px'
 
 const Footer = () => {
   const { t } = useTranslation()
+  const { getAssetUrl } = useUrlManager()
 
   return (
     <Segment inverted vertical>
@@ -23,7 +24,7 @@ const Footer = () => {
             }}
           >
             <img
-              src={logoImage}
+              src={getAssetUrl('logo.png')}
               style={{ maxHeight: '200px', maxWidth: '100%', marginTop: '-25px' }}
             />
           </div>
