@@ -95,7 +95,7 @@ const navigateTo = (
   let path = getPageByKey(pageKey).path
   if (query) path += `?${qs.stringify(query)}`
 
-  if ((app && app.currenPageKey === pageKey) || replaceInHistory) {
+  if ((app && app.currentPageKey === pageKey) || replaceInHistory) {
     replace(path)
   } else {
     push(path)

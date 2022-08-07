@@ -6,7 +6,7 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
   const { t } = i18n
 
   const {
-    currenPageKey,
+    currentPageKey,
     currentQuestion,
     isInReanswerMode,
     isDeletable,
@@ -64,7 +64,7 @@ const getMenuItems = (currentQuestionContext: CurrentQuestionContext) => {
     },
   ]
 
-  if (currenPageKey !== PageKey.QuestionPage) {
+  if (currentPageKey !== PageKey.QuestionPage) {
     menuItems.push({
       label: t('question.contextMenu.items.close'),
       icon: APP_ICONS.close,

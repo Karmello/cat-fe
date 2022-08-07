@@ -23,7 +23,7 @@ export default (_id: string): Promise<unknown> =>
             'hiddenSearchQuestionsButton'
           )
 
-          switch (app.currenPageKey) {
+          switch (app.currentPageKey) {
             case PageKey.BrowseQuestionsPage:
               dispatch(toggleModal(ModalName.QuestionModal, false, null))
               if (hiddenSearchQuestionsButton) hiddenSearchQuestionsButton.click()

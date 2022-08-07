@@ -13,12 +13,12 @@ const TopBar = () => {
   const { navigateTo } = usePage()
 
   const {
-    app: { currenPageKey, currentAccountStatus, error },
+    app: { currentPageKey, currentAccountStatus, error },
     environment: { DONATION_PAYMENT_LINK },
     api: { user },
   } = useStoreData()
 
-  if (currenPageKey === PageKey.RootPage) return null
+  if (currentPageKey === PageKey.RootPage) return null
 
   const onDonationClick = () => window.open(DONATION_PAYMENT_LINK, '_blank')
 
@@ -32,7 +32,7 @@ const TopBar = () => {
       : () => handleLogout()
 
   const disabled =
-    currenPageKey === PageKey.ErrorPage &&
+    currentPageKey === PageKey.ErrorPage &&
     t('errorPage.errors', { returnObjects: true })[error].reload
 
   return (

@@ -20,15 +20,15 @@ const RootPage = () => {
   const { t } = useTranslation()
 
   const {
-    app: { currentAccountStatus, currenPageKey },
+    app: { currentAccountStatus, currentPageKey },
     api: { user },
   } = useStoreData()
 
   const dispatch = useDispatch()
   const { pathname } = useLocation()
 
-  const updateCurrenPageKey = (targetPageKey: PageKey) => {
-    if (targetPageKey !== currenPageKey) {
+  const updateCurrentPageKey = (targetPageKey: PageKey) => {
+    if (targetPageKey !== currentPageKey) {
       dispatch(switchPage(targetPageKey))
     }
   }
@@ -39,10 +39,10 @@ const RootPage = () => {
     if (!authToken) {
       const targetPage = getPageByPath(pathname)
       if (targetPage?.disableRedirectToAuth) {
-        updateCurrenPageKey(targetPage.key)
+        updateCurrentPageKey(targetPage.key)
       } else {
         navigateTo(PageKey.AuthPage, undefined, true)
-        updateCurrenPageKey(PageKey.AuthPage)
+        updateCurrentPageKey(PageKey.AuthPage)
       }
     }
   }, [])
@@ -57,9 +57,9 @@ const RootPage = () => {
         .then(() => {
           if (!targetPage || targetPage.disableOnInitEnter) {
             navigateTo(PageKey.HomePage)
-            updateCurrenPageKey(PageKey.HomePage)
+            updateCurrentPageKey(PageKey.HomePage)
           } else {
-            updateCurrenPageKey(targetPage.key)
+            updateCurrentPageKey(targetPage.key)
           }
           dispatch(toggleLoading(false))
         })
@@ -68,7 +68,7 @@ const RootPage = () => {
           if (targetPage.key !== PageKey.AuthPage) {
             navigateTo(PageKey.AuthPage)
           }
-          updateCurrenPageKey(PageKey.AuthPage)
+          updateCurrentPageKey(PageKey.AuthPage)
           dispatch(toggleSnackBar(AppSnackBarType.Info, t('rootPage.sessionExpired')))
         })
     }
@@ -78,16 +78,16 @@ const RootPage = () => {
   useEffect(() => {
     const authToken = getItem(X_AUTH_TOKEN)
     // making sure it's unknown user and it's not an initial app enter
-    if (!authToken && currenPageKey !== PageKey.RootPage) {
+    if (!authToken && currentPageKey !== PageKey.RootPage) {
       const targetPage = getPageByPath(pathname)
       // when navigating to any other page then root
       if (![PageKey.RootPage].includes(targetPage.key)) {
         // when target page requires authentication
         if (targetPage.authRequired) {
           navigateTo(PageKey.AuthPage, undefined, true)
-          updateCurrenPageKey(PageKey.AuthPage)
+          updateCurrentPageKey(PageKey.AuthPage)
         } else {
-          updateCurrenPageKey(targetPage.key)
+          updateCurrentPageKey(targetPage.key)
         }
       }
     }
@@ -97,41 +97,41 @@ const RootPage = () => {
   useEffect(() => {
     const authToken = getItem(X_AUTH_TOKEN)
     // making sure it's authenticated user and it's not an initial app enter
-    if (authToken && currenPageKey !== PageKey.RootPage) {
+    if (authToken && currentPageKey !== PageKey.RootPage) {
       const targetPage = getPageByPath(pathname)
       // when trying to navigate to authorization page
       if (targetPage.key === PageKey.AuthPage) {
         navigateTo(PageKey.HomePage, undefined, true)
-        updateCurrenPageKey(PageKey.HomePage)
+        updateCurrentPageKey(PageKey.HomePage)
       } else {
         // navigating to any other page then auth page
-        updateCurrenPageKey(targetPage.key)
+        updateCurrentPageKey(targetPage.key)
       }
     }
   }, [pathname])
 
   return useMemo(() => {
     // Showing white empty page when root page as current page
-    if (currenPageKey === PageKey.RootPage) return null
+    if (currentPageKey === PageKey.RootPage) return null
 
-    const currenPage = getPageByKey(currenPageKey)
+    const currentPage = getPageByKey(currentPageKey)
 
     return (
       <>
         <TopBar />
         <PageContainer>
-          {currenPageKey !== PageKey.ErrorPage && (
+          {currentPageKey !== PageKey.ErrorPage && (
             <AccountActivationMsg
               user={user}
               currentAccountStatus={currentAccountStatus}
             />
           )}
-          <currenPage.component />
+          <currentPage.component />
         </PageContainer>
         <Footer />
       </>
     )
-  }, [currenPageKey])
+  }, [currentPageKey])
 }
 
 export default RootPage

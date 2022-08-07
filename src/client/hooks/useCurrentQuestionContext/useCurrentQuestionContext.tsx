@@ -32,7 +32,7 @@ export const Provider = ({ children }: Props) => {
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
 
   const {
-    app: { currentAccountStatus, currenPageKey },
+    app: { currentAccountStatus, currentPageKey },
     modal: {
       [ModalName.QuestionModal]: { questionId },
     },
@@ -52,7 +52,8 @@ export const Provider = ({ children }: Props) => {
 
   if (user) {
     if (currentAccountStatus === AccountStatus.PAID) {
-      isDeletable = user._id === question?.creatorId && currenPageKey !== PageKey.HomePage
+      isDeletable =
+        user._id === question?.creatorId && currentPageKey !== PageKey.HomePage
       isFollowable = user._id !== question?.creatorId
       isReportable = user._id !== question?.creatorId
     }
@@ -123,7 +124,7 @@ export const Provider = ({ children }: Props) => {
       setIsContextMenuLoading,
       isSubmitting,
       setIsSubmitting,
-      currenPageKey,
+      currentPageKey,
       currentQuestion,
       isInReanswerMode,
       setIsInReanswerMode,
