@@ -6,7 +6,6 @@ import { Form, Button, Loader, Grid, Divider } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 
 import {
-  COUNTRIES,
   USER_MIN_AGE,
   AppEnv,
   USERNAME_MIN_LENGTH,
@@ -25,15 +24,7 @@ import { UpdateUserDetailsFormValues, AppSnackBarType } from 'client/utils'
 import { updateUserDetailsRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'
 import { getHandleApiErrorMethod, handleError } from 'client/helpers'
-import { useStoreData } from 'client/hooks'
-
-const countries = COUNTRIES.map(c => ({
-  key: c.value,
-  value: c.value,
-  flag: c.value.toLowerCase(),
-  text: c.label,
-}))
-countries.unshift({ key: '', value: '', flag: '', text: '' })
+import { useStoreData, useGetCountries } from 'client/hooks'
 
 let maxDateOfBirth = new Date()
 if (process.env.NODE_ENV === AppEnv.Test) {
@@ -50,6 +41,7 @@ const initialErrors = {
 
 const UpdateUserDetailsForm = () => {
   const { t } = useTranslation()
+  const { data: countries, isLoading: isLoadingCountries } = useGetCountries()
 
   const {
     api: { user },
@@ -197,9 +189,10 @@ const UpdateUserDetailsForm = () => {
                 label={t('settingsPage.userDetails.fields.country.label')}
                 placeholder={t('settingsPage.userDetails.fields.country.placeholder')}
                 value={values.country}
-                options={countries}
+                options={countries || []}
                 onChange={onCountryChange}
-                disabled={isSubmitting}
+                disabled={isSubmitting || isLoadingCountries}
+                loading={isLoadingCountries}
                 search
                 selection
                 error={handleError(errors, 'country')}
@@ -245,7 +238,12 @@ const UpdateUserDetailsForm = () => {
                   content={t('settingsPage.buttons.reset')}
                   onClick={onResetBtnClick}
                 />
-                <Button type="submit" color="blue" loading={isSubmitting}>
+                <Button
+                  type="submit"
+                  color="blue"
+                  loading={isSubmitting}
+                  disabled={isLoadingCountries}
+                >
                   {t('settingsPage.buttons.save')}
                 </Button>
               </Button.Group>

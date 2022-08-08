@@ -1,8 +1,13 @@
 import { AxiosResponse } from 'axios'
 
+import { IUser } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 
 export default () => {
+  const getCountryFlagUrl = (user: IUser) => {
+    return `https://countryflagsapi.com/png/${user.country.toLowerCase()}`
+  }
+
   const getUserAvatarUrl = (userId: string): string => {
     const store = getStore()
     if (userId && store) {
@@ -24,6 +29,7 @@ export default () => {
   }
 
   return {
+    getCountryFlagUrl,
     getUserAvatarUrl,
     getAssetUrl,
     imgResToBlobUrl,

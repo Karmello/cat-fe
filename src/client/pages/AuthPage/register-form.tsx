@@ -5,7 +5,6 @@ import { Form, Button, Loader, Grid, Divider } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 
 import {
-  COUNTRIES,
   USER_MIN_AGE,
   AppEnv,
   EMAIL_MAX_LENGTH,
@@ -26,14 +25,7 @@ import {
 
 import { RegisterFormValues } from 'client/utils'
 import { handleError } from 'client/helpers'
-
-const countries = COUNTRIES.map(c => ({
-  key: c.value,
-  value: c.value,
-  flag: c.value.toLowerCase(),
-  text: c.label,
-}))
-countries.unshift({ key: '', value: '', flag: '', text: '' })
+import { useGetCountries } from 'client/hooks'
 
 let maxDateOfBirth = new Date()
 if (process.env.NODE_ENV === AppEnv.Test) {
@@ -53,6 +45,7 @@ const RegisterForm = ({
   setRegisApiErrors,
 }: Props) => {
   const { t } = useTranslation()
+  const { data: countries, isLoading: isLoadingCountries } = useGetCountries()
 
   return (
     <Formik
@@ -235,12 +228,13 @@ const RegisterForm = ({
                 label={t('authPage.register.fields.country.label')}
                 placeholder={t('authPage.register.fields.country.placeholder')}
                 value={values.country}
-                options={countries}
+                options={countries || []}
                 onChange={onCountryChange}
-                disabled={isSubmitting}
+                disabled={isSubmitting || isLoadingCountries}
                 search
                 selection
                 error={handleError(errors, 'country')}
+                loading={isLoadingCountries}
               />
               <Divider hidden />
               <Form.Field
@@ -286,7 +280,12 @@ const RegisterForm = ({
                     onClearBtnClick()
                   }}
                 />
-                <Button type="submit" color="blue" loading={isSubmitting}>
+                <Button
+                  type="submit"
+                  color="blue"
+                  loading={isSubmitting}
+                  disabled={isLoadingCountries}
+                >
                   {t('authPage.register.submit')}
                 </Button>
               </Button.Group>

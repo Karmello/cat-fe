@@ -15,7 +15,7 @@ import {
   Statistic,
 } from 'semantic-ui-react'
 
-import { Filter, COUNTRIES, SortBy, AccountStatus } from 'atw-shared/utils'
+import { Filter, SortBy, AccountStatus } from 'atw-shared/utils'
 import { FormName, COUNTRY_FLAG_SIZE, ProfileData, PageKey } from 'client/utils'
 import { readUserRequest } from 'client/http'
 import { storeFormState } from 'client/store/actions'
@@ -28,16 +28,16 @@ import {
   useDate,
   useUrlManager,
   useAvatarBlobs,
+  useGetCountries,
 } from 'client/hooks'
-
-import { getCountryFlagUrl } from './helpers'
 
 const ProfilePage = () => {
   const { t } = useTranslation()
   const { passedSince } = useDate()
   const { getPageByKey, navigateTo } = usePage()
-  const { getUserAvatarUrl } = useUrlManager()
+  const { getUserAvatarUrl, getCountryFlagUrl } = useUrlManager()
   const { remove } = useAvatarBlobs()
+  const { data: countries } = useGetCountries()
 
   const {
     app: { currentAccountStatus },
@@ -47,7 +47,7 @@ const ProfilePage = () => {
   const dispatch = useDispatch()
   const { pathname, search } = useLocation()
 
-  const [profileData, seProfileData] = useState<ProfileData>(null)
+  const [profileData, setProfileData] = useState<ProfileData>(null)
 
   useEffect(() => {
     const pagePath = getPageByKey(PageKey.ProfilePage).path
@@ -56,11 +56,11 @@ const ProfilePage = () => {
       const { _id } = qs.parse(search.substring(1))
       remove(getUserAvatarUrl(user._id.toString()))
       readUserRequest(_id as string).then(
-        res => seProfileData(res.data),
-        () => seProfileData(null)
+        res => setProfileData(res.data),
+        () => setProfileData(null)
       )
     }
-    return () => seProfileData(null)
+    return () => setProfileData(null)
   }, [dispatch, pathname, search])
 
   const onUserQuestionsClick = () => {
@@ -80,8 +80,10 @@ const ProfilePage = () => {
   }
 
   const countryLabel =
-    profileData && COUNTRIES.find(item => item.value === profileData.user.country).label
+    profileData && countries?.find(item => item.value === profileData.user.country).text
+
   const src = profileData && getCountryFlagUrl(profileData.user)
+
   const showGoToQuestionsButton =
     currentAccountStatus === AccountStatus.PAID && profileData?.count.questions > 0
 
