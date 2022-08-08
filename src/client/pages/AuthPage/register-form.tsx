@@ -228,7 +228,7 @@ const RegisterForm = ({
                 label={t('authPage.register.fields.country.label')}
                 placeholder={t('authPage.register.fields.country.placeholder')}
                 value={values.country}
-                options={countries}
+                options={countries || []}
                 onChange={onCountryChange}
                 disabled={isSubmitting || isLoadingCountries}
                 search
