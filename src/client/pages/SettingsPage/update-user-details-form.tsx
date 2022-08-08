@@ -189,7 +189,7 @@ const UpdateUserDetailsForm = () => {
                 label={t('settingsPage.userDetails.fields.country.label')}
                 placeholder={t('settingsPage.userDetails.fields.country.placeholder')}
                 value={values.country}
-                options={countries}
+                options={countries || []}
                 onChange={onCountryChange}
                 disabled={isSubmitting || isLoadingCountries}
                 loading={isLoadingCountries}
