@@ -6,8 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
 import { PageKey, AppSnackBarType } from 'client/utils'
 import { switchPage, toggleLoading, toggleSnackBar } from 'client/store/actions'
-import { authenticateUserRequest } from 'client/http'
-import { useStoreData, useLocalStorage, usePage } from 'client/hooks'
+import { useStoreData, useLocalStorage, usePage, useAuthenticateUser } from 'client/hooks'
 
 import TopBar from './top-bar'
 import Footer from './footer'
@@ -16,7 +15,7 @@ import PageContainer from './page-container'
 
 const RootPage = () => {
   const { getPageByKey, getPageByPath, navigateTo } = usePage()
-  const { getItem, removeItem } = useLocalStorage()
+  const { getItem } = useLocalStorage()
   const { t } = useTranslation()
 
   const {
@@ -32,6 +31,28 @@ const RootPage = () => {
       dispatch(switchPage(targetPageKey))
     }
   }
+
+  const { refetch: authenticate } = useAuthenticateUser({
+    authType: 'TOKEN',
+    onSuccess: () => {
+      const targetPage = getPageByPath(pathname)
+      if (!targetPage || targetPage.disableOnInitEnter) {
+        navigateTo(PageKey.HomePage)
+        updateCurrentPageKey(PageKey.HomePage)
+      } else {
+        updateCurrentPageKey(targetPage.key)
+      }
+      dispatch(toggleLoading(false))
+    },
+    onError: () => {
+      const targetPage = getPageByPath(pathname)
+      if (targetPage.key !== PageKey.AuthPage) {
+        navigateTo(PageKey.AuthPage)
+      }
+      updateCurrentPageKey(PageKey.AuthPage)
+      dispatch(toggleSnackBar(AppSnackBarType.Info, t('rootPage.sessionExpired')))
+    },
+  })
 
   // redirecting unknown user to authorization page on initial app enter
   useEffect(() => {
@@ -52,25 +73,7 @@ const RootPage = () => {
     const authToken = getItem(X_AUTH_TOKEN)
     if (authToken) {
       dispatch(toggleLoading(true))
-      const targetPage = getPageByPath(pathname)
-      authenticateUserRequest()
-        .then(() => {
-          if (!targetPage || targetPage.disableOnInitEnter) {
-            navigateTo(PageKey.HomePage)
-            updateCurrentPageKey(PageKey.HomePage)
-          } else {
-            updateCurrentPageKey(targetPage.key)
-          }
-          dispatch(toggleLoading(false))
-        })
-        .catch(() => {
-          removeItem(X_AUTH_TOKEN)
-          if (targetPage.key !== PageKey.AuthPage) {
-            navigateTo(PageKey.AuthPage)
-          }
-          updateCurrentPageKey(PageKey.AuthPage)
-          dispatch(toggleSnackBar(AppSnackBarType.Info, t('rootPage.sessionExpired')))
-        })
+      authenticate()
     }
   }, [])
 

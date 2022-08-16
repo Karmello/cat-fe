@@ -19,7 +19,7 @@ import {
 import { AuthenticationFormValues } from 'client/utils'
 
 type Props = {
-  handleLogin: (values: AuthenticationFormValues) => Promise<unknown>
+  handleLogin: (values: AuthenticationFormValues) => void
   loginApiError: string
   setLoginApiError: (error: string) => void
 }

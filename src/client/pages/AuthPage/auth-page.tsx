@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
@@ -11,8 +12,9 @@ import {
 
 import { SectionContainer } from 'client/components'
 import { getHandleApiErrorMethod } from 'client/helpers'
-import { authenticateUserRequest, registerUserRequest } from 'client/http'
-import { usePage } from 'client/hooks'
+import { registerUserRequest } from 'client/http'
+import { usePage, useAuthenticateUser } from 'client/hooks'
+import { storeFormState } from 'client/store/actions'
 
 import LoginForm from './login-form'
 import RegisterForm from './register-form'
@@ -20,11 +22,22 @@ import RegisterForm from './register-form'
 const AuthPage = () => {
   const { navigateTo } = usePage()
   const { t } = useTranslation()
+  const dispatch = useDispatch()
 
   const [loginApiError, setLoginApiError] = useState<string>('')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
   useEffect(() => setLoginApiError(''), [])
+
+  const { refetch: authenticate } = useAuthenticateUser({
+    authType: 'CREDENTIALS',
+    onSuccess: () => {
+      navigateTo(PageKey.HomePage)
+    },
+    onError: err => {
+      setLoginApiError(err)
+    },
+  })
 
   const handleRegistration = (values: RegisterFormValues) => {
     return registerUserRequest(values)
@@ -35,11 +48,8 @@ const AuthPage = () => {
   }
 
   const handleLogin = (values: AuthenticationFormValues) => {
-    return authenticateUserRequest(values)
-      .then(() => {
-        navigateTo(PageKey.HomePage)
-      })
-      .catch(err => setLoginApiError(err.response.data))
+    dispatch(storeFormState(FormName.AuthenticationForm, values))
+    return authenticate()
   }
 
   const registerForm = (

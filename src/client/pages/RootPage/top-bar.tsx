@@ -4,8 +4,8 @@ import { Menu, Dropdown } from 'semantic-ui-react'
 import { AccountStatus } from 'atw-shared/utils'
 import { PageKey } from 'client/utils'
 import { useStoreData, usePage } from 'client/hooks'
+import { handleError } from 'client/hooks/api/useAuthenticateUser/useAuthenticateUser'
 
-import { handleLogout } from './helpers'
 import styles from './styles.module.css'
 
 const TopBar = () => {
@@ -29,7 +29,7 @@ const TopBar = () => {
             pageKey,
             pageKey === PageKey.ProfilePage ? { _id: user._id.toString() } : null
           )
-      : () => handleLogout()
+      : () => handleError()
 
   const disabled =
     currentPageKey === PageKey.ErrorPage &&

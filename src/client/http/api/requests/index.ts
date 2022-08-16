@@ -3,7 +3,6 @@ export { default as getActivationLink } from './common/getActivationLink'
 export { default as getDeactivationLink } from './common/getDeactivationLink'
 
 // user
-export { default as authenticateUserRequest } from './user/authenticateUser'
 export { default as makePaymentRequest } from './user/makePayment'
 export { default as readUserRequest } from './user/readUser'
 export { default as registerUserRequest } from './user/registerUser'

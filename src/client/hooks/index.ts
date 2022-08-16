@@ -14,5 +14,6 @@ export { default as useStoreData } from './useStoreData/useStoreData'
 export { default as useUrlManager } from './useUrlManager/useUrlManager'
 
 // api
+export { default as useAuthenticateUser } from './api/useAuthenticateUser/useAuthenticateUser'
 export { default as useGetCountries } from './api/useGetCountries/useGetCountries'
 export { default as useGetStats } from './api/useGetStats/useGetStats'

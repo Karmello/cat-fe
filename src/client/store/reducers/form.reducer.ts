@@ -18,7 +18,7 @@ export default (state: Form = {}, action: Action) => {
     case ResetFormState:
       return {
         ...state,
-        [payload.name]: formDefaultState[payload.name],
+        [payload.name]: formDefaultState[payload.name] || {},
       }
     default:
       return state
