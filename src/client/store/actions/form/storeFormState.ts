@@ -3,11 +3,12 @@ import {
   ActionName,
   AuthenticationFormValues,
   BrowseQuestionsFormValues,
+  RegisterFormValues,
 } from 'client/utils'
 
 export default (
   name: FormName,
-  values: AuthenticationFormValues | BrowseQuestionsFormValues
+  values: AuthenticationFormValues | BrowseQuestionsFormValues | RegisterFormValues
 ) => ({
   type: ActionName.StoreFormState,
   payload: {

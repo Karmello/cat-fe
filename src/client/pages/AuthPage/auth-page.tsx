@@ -11,9 +11,12 @@ import {
 } from 'client/utils'
 
 import { SectionContainer } from 'client/components'
-import { getHandleApiErrorMethod } from 'client/helpers'
-import { registerUserRequest } from 'client/http'
-import { usePage, useAuthenticateUser } from 'client/hooks'
+import {
+  usePage,
+  useAuthenticateUser,
+  useRegisterUser,
+  useApiDataMapper,
+} from 'client/hooks'
 import { storeFormState } from 'client/store/actions'
 
 import LoginForm from './login-form'
@@ -23,6 +26,7 @@ const AuthPage = () => {
   const { navigateTo } = usePage()
   const { t } = useTranslation()
   const dispatch = useDispatch()
+  const { parseApiErrors } = useApiDataMapper()
 
   const [loginApiError, setLoginApiError] = useState<string>('')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
@@ -39,12 +43,18 @@ const AuthPage = () => {
     },
   })
 
+  const { refetch: register } = useRegisterUser({
+    onSuccess: () => {
+      navigateTo(PageKey.HomePage)
+    },
+    onError: err => {
+      setRegisApiErrors(parseApiErrors(err))
+    },
+  })
+
   const handleRegistration = (values: RegisterFormValues) => {
-    return registerUserRequest(values)
-      .then(() => {
-        navigateTo(PageKey.HomePage)
-      })
-      .catch(getHandleApiErrorMethod(setRegisApiErrors))
+    dispatch(storeFormState(FormName.RegistrationForm, values))
+    return register()
   }
 
   const handleLogin = (values: AuthenticationFormValues) => {

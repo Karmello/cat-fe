@@ -12,7 +12,7 @@ import {
   checkMaxLength,
   checkAlphaChars,
 } from 'client/validation'
-import { handleError, getHandleApiErrorMethod } from 'client/helpers'
+import { handleError } from 'client/helpers'
 import { updatePasswordRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'
 
@@ -33,17 +33,13 @@ const ChangePasswordForm = () => {
   }, [apiErrors])
 
   const onSubmit = (values: UpdatePasswordFormValues, { resetForm }) =>
-    updatePasswordRequest(values)
-      .then(() => {
-        resetForm(initialValues)
-        dispatch(
-          toggleSnackBar(
-            AppSnackBarType.Success,
-            t('settingsPage.password.messages.saved')
-          )
-        )
-      })
-      .catch(getHandleApiErrorMethod(setApiErrors))
+    updatePasswordRequest(values).then(() => {
+      resetForm(initialValues)
+      dispatch(
+        toggleSnackBar(AppSnackBarType.Success, t('settingsPage.password.messages.saved'))
+      )
+    })
+  // .catch(getHandleApiErrorMethod(setApiErrors))
 
   return (
     <Formik

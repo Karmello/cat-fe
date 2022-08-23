@@ -23,7 +23,7 @@ import {
 import { UpdateUserDetailsFormValues, AppSnackBarType } from 'client/utils'
 import { updateUserDetailsRequest } from 'client/http'
 import { toggleSnackBar } from 'client/store/actions'
-import { getHandleApiErrorMethod, handleError } from 'client/helpers'
+import { handleError } from 'client/helpers'
 import { useStoreData, useGetCountries } from 'client/hooks'
 
 let maxDateOfBirth = new Date()
@@ -51,16 +51,15 @@ const UpdateUserDetailsForm = () => {
   const [apiErrors, setApiErrors] = useState(null)
 
   const handleUserDetailsUpdate = (values: UpdateUserDetailsFormValues) => {
-    return updateUserDetailsRequest(values)
-      .then(() =>
-        dispatch(
-          toggleSnackBar(
-            AppSnackBarType.Success,
-            t('settingsPage.userDetails.messages.saved')
-          )
+    return updateUserDetailsRequest(values).then(() =>
+      dispatch(
+        toggleSnackBar(
+          AppSnackBarType.Success,
+          t('settingsPage.userDetails.messages.saved')
         )
       )
-      .catch(getHandleApiErrorMethod(setApiErrors))
+    )
+    // .catch(getHandleApiErrorMethod(setApiErrors))
   }
 
   return (
