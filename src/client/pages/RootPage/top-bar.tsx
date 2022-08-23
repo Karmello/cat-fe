@@ -1,16 +1,27 @@
+import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
-import { AccountStatus } from 'atw-shared/utils'
-import { PageKey } from 'client/utils'
-import { useStoreData, usePage } from 'client/hooks'
-import { handleError } from 'client/hooks/api/useAuthenticateUser/useAuthenticateUser'
+import { AccountStatus, X_AUTH_TOKEN } from 'atw-shared/utils'
+import { PageKey, FormName } from 'client/utils'
+import { useStoreData, usePage, useLocalStorage } from 'client/hooks'
+
+import {
+  storeUser,
+  storeAuthToken,
+  resetQuestionsData,
+  resetFormState,
+  switchSettingsPageTab,
+  setCurrentAccountStatus,
+} from 'client/store/actions'
 
 import styles from './styles.module.css'
 
 const TopBar = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
+  const dispatch = useDispatch()
+  const { removeItem } = useLocalStorage()
 
   const {
     app: { currentPageKey, currentAccountStatus, error },
@@ -29,7 +40,17 @@ const TopBar = () => {
             pageKey,
             pageKey === PageKey.ProfilePage ? { _id: user._id.toString() } : null
           )
-      : () => handleError()
+      : () => {
+          removeItem(X_AUTH_TOKEN)
+          dispatch(storeUser(null))
+          dispatch(storeAuthToken(null))
+          dispatch(resetQuestionsData())
+          dispatch(resetFormState(FormName.BrowseQuestionsForm))
+          dispatch(resetFormState(FormName.AuthenticationForm))
+          dispatch(switchSettingsPageTab(1))
+          dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
+          navigateTo(PageKey.AuthPage)
+        }
 
   const disabled =
     currentPageKey === PageKey.ErrorPage &&

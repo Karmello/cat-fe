@@ -3,6 +3,9 @@ import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
+import { X_AUTH_TOKEN, AccountStatus, Filter } from 'atw-shared/utils'
+import { SectionContainer } from 'client/components'
+
 import {
   FormName,
   AuthenticationFormValues,
@@ -10,14 +13,23 @@ import {
   PageKey,
 } from 'client/utils'
 
-import { SectionContainer } from 'client/components'
 import {
   usePage,
   useAuthenticateUser,
   useRegisterUser,
   useApiDataMapper,
+  useLocalStorage,
 } from 'client/hooks'
-import { storeFormState } from 'client/store/actions'
+
+import {
+  storeFormState,
+  resetQuestionsData,
+  resetFormState,
+  switchSettingsPageTab,
+  storeUser,
+  storeAuthToken,
+  setCurrentAccountStatus,
+} from 'client/store/actions'
 
 import LoginForm from './login-form'
 import RegisterForm from './register-form'
@@ -26,7 +38,8 @@ const AuthPage = () => {
   const { navigateTo } = usePage()
   const { t } = useTranslation()
   const dispatch = useDispatch()
-  const { parseApiErrors } = useApiDataMapper()
+  const { parseApiErrors, getAccountStatus } = useApiDataMapper()
+  const { removeItem } = useLocalStorage()
 
   const [loginApiError, setLoginApiError] = useState<string>('')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
@@ -35,16 +48,39 @@ const AuthPage = () => {
 
   const { refetch: authenticate } = useAuthenticateUser({
     authType: 'CREDENTIALS',
-    onSuccess: () => {
+    onSuccess: data => {
+      dispatch(storeUser(data))
+      dispatch(setCurrentAccountStatus(getAccountStatus(data)))
+      dispatch(
+        storeFormState(FormName.BrowseQuestionsForm, {
+          filter: Filter.NotAnswered,
+        })
+      )
       navigateTo(PageKey.HomePage)
     },
     onError: err => {
+      removeItem(X_AUTH_TOKEN)
+      dispatch(storeUser(null))
+      dispatch(storeAuthToken(null))
+      dispatch(resetQuestionsData())
+      dispatch(resetFormState(FormName.BrowseQuestionsForm))
+      dispatch(resetFormState(FormName.AuthenticationForm))
+      dispatch(switchSettingsPageTab(1))
+      dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
+      navigateTo(PageKey.AuthPage)
       setLoginApiError(err)
     },
   })
 
   const { refetch: register } = useRegisterUser({
-    onSuccess: () => {
+    onSuccess: data => {
+      dispatch(storeUser(data))
+      dispatch(setCurrentAccountStatus(getAccountStatus(data)))
+      dispatch(
+        storeFormState(FormName.BrowseQuestionsForm, {
+          filter: Filter.NotAnswered,
+        })
+      )
       navigateTo(PageKey.HomePage)
     },
     onError: err => {

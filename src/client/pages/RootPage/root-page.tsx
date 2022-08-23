@@ -3,10 +3,29 @@ import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-import { X_AUTH_TOKEN } from 'atw-shared/utils'
-import { PageKey, AppSnackBarType } from 'client/utils'
-import { switchPage, toggleLoading, toggleSnackBar } from 'client/store/actions'
-import { useStoreData, useLocalStorage, usePage, useAuthenticateUser } from 'client/hooks'
+import { X_AUTH_TOKEN, AccountStatus, Filter } from 'atw-shared/utils'
+import { PageKey, AppSnackBarType, FormName } from 'client/utils'
+
+import {
+  useStoreData,
+  useLocalStorage,
+  usePage,
+  useAuthenticateUser,
+  useApiDataMapper,
+} from 'client/hooks'
+
+import {
+  switchPage,
+  toggleLoading,
+  toggleSnackBar,
+  storeUser,
+  storeAuthToken,
+  resetFormState,
+  resetQuestionsData,
+  switchSettingsPageTab,
+  setCurrentAccountStatus,
+  storeFormState,
+} from 'client/store/actions'
 
 import TopBar from './top-bar'
 import Footer from './footer'
@@ -15,8 +34,9 @@ import PageContainer from './page-container'
 
 const RootPage = () => {
   const { getPageByKey, getPageByPath, navigateTo } = usePage()
-  const { getItem } = useLocalStorage()
+  const { getItem, removeItem } = useLocalStorage()
   const { t } = useTranslation()
+  const { getAccountStatus } = useApiDataMapper()
 
   const {
     app: { currentAccountStatus, currentPageKey },
@@ -34,7 +54,14 @@ const RootPage = () => {
 
   const { refetch: authenticate } = useAuthenticateUser({
     authType: 'TOKEN',
-    onSuccess: () => {
+    onSuccess: data => {
+      dispatch(storeUser(data))
+      dispatch(setCurrentAccountStatus(getAccountStatus(data)))
+      dispatch(
+        storeFormState(FormName.BrowseQuestionsForm, {
+          filter: Filter.NotAnswered,
+        })
+      )
       const targetPage = getPageByPath(pathname)
       if (!targetPage || targetPage.disableOnInitEnter) {
         navigateTo(PageKey.HomePage)
@@ -45,6 +72,15 @@ const RootPage = () => {
       dispatch(toggleLoading(false))
     },
     onError: () => {
+      removeItem(X_AUTH_TOKEN)
+      dispatch(storeUser(null))
+      dispatch(storeAuthToken(null))
+      dispatch(resetQuestionsData())
+      dispatch(resetFormState(FormName.BrowseQuestionsForm))
+      dispatch(resetFormState(FormName.AuthenticationForm))
+      dispatch(switchSettingsPageTab(1))
+      dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
+
       const targetPage = getPageByPath(pathname)
       if (targetPage.key !== PageKey.AuthPage) {
         navigateTo(PageKey.AuthPage)
