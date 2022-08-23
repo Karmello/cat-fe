@@ -45,5 +45,6 @@ export default () => {
 
   return useQuery<GetUserData>([key, _id], getUser, {
     enabled: false,
+    keepPreviousData: true,
   })
 }

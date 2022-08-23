@@ -2,7 +2,6 @@ import find from 'lodash/find'
 import qs from 'qs'
 
 import { getHistory } from 'client/setup/render'
-import { getStore } from 'client/store'
 import { PageKey, PageConfig } from 'client/utils'
 
 import {
@@ -90,13 +89,11 @@ export default () => {
     query?: { [key: string]: string },
     replaceInHistory?: boolean
   ) => {
-    const { app } = getStore().getState()
-
     const { push, replace } = getHistory()
     let path = getPageByKey(pageKey).path
     if (query) path += `?${qs.stringify(query)}`
 
-    if ((app && app.currentPageKey === pageKey) || replaceInHistory) {
+    if (replaceInHistory) {
       replace(path)
     } else {
       push(path)
