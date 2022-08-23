@@ -1,10 +1,11 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Statistic } from 'semantic-ui-react'
+import { Statistic, Loader } from 'semantic-ui-react'
 
 import { formatNumber } from 'client/helpers'
 
 type Props = {
+  isLoading: boolean
   stats: {
     count: {
       users: number
@@ -16,7 +17,9 @@ type Props = {
 
 const labelStyle = { marginTop: '10px' }
 
-const Stats = ({ stats }: Props) => {
+const Spinner = <Loader active inline size="mini" />
+
+const Stats = ({ isLoading, stats }: Props) => {
   const { t } = useTranslation()
 
   return useMemo(() => {
@@ -39,26 +42,26 @@ const Stats = ({ stats }: Props) => {
     return (
       <Statistic.Group size="tiny" widths="3" color="yellow">
         <Statistic>
-          <Statistic.Value>{usersCount}</Statistic.Value>
+          <Statistic.Value>{isLoading ? Spinner : usersCount}</Statistic.Value>
           <Statistic.Label>
             <div style={labelStyle}>{usersLabel}</div>
           </Statistic.Label>
         </Statistic>
         <Statistic>
-          <Statistic.Value>{questionsCount}</Statistic.Value>
+          <Statistic.Value>{isLoading ? Spinner : questionsCount}</Statistic.Value>
           <Statistic.Label>
             <div style={labelStyle}>{questionsLabel}</div>
           </Statistic.Label>
         </Statistic>
         <Statistic>
-          <Statistic.Value>{answersCount}</Statistic.Value>
+          <Statistic.Value>{isLoading ? Spinner : answersCount}</Statistic.Value>
           <Statistic.Label>
             <div style={labelStyle}>{answersLabel}</div>
           </Statistic.Label>
         </Statistic>
       </Statistic.Group>
     )
-  }, [stats])
+  }, [stats, isLoading])
 }
 
 Stats.defaultProps = {

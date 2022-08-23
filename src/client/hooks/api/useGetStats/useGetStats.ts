@@ -17,6 +17,8 @@ const getStats = async (context: QueryFunctionContext): Promise<GetStatsData> =>
   const res = await fetch(url)
   const body = await res.json()
 
+  await new Promise(resolve => setTimeout(resolve, 500))
+
   if (!res.ok) {
     return Promise.reject(body)
   }
@@ -29,6 +31,6 @@ export default () => {
   const key = API_PATH + ApiUrlPath.Stats
 
   return useQuery<GetStatsData>([key], getStats, {
-    refetchInterval: 300000,
+    refetchInterval: 1000 * 60 * 10,
   })
 }

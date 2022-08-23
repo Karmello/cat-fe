@@ -118,7 +118,11 @@ const BrowseQuestionsPage = () => {
       <div id="questionListSection" style={{ minHeight: '700px' }}>
         <Nav onPageNoChange={onPageNoChange} />
         <Divider hidden />
-        <QuestionsList activePage={activePage} isLoading={isLoading} />
+        <QuestionsList
+          activePage={activePage}
+          isLoading={isLoading}
+          data={questions.data}
+        />
       </div>
       {questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
         <>

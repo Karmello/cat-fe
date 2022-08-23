@@ -1,6 +1,13 @@
 import React, { useState, ReactNode } from 'react'
 
-const Context = React.createContext(null)
+type Data = {
+  activePage: number
+  setActivePage: (pageNo: number) => void
+  isLoading: boolean
+  setLoading: (isLoading: boolean) => void
+}
+
+const Context = React.createContext<Data>(null)
 
 type Props = {
   children: ReactNode
