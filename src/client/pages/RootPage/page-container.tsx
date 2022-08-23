@@ -7,7 +7,7 @@ const PageContainer = ({ children }: { children: ReactNode }) => {
       <Container fluid>
         <div
           style={{
-            minHeight: '70em',
+            minHeight: '180em',
             maxWidth: '1000px',
             margin: '0 auto',
             padding: '8em 1em 8em 1em',
