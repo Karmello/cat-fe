@@ -2,12 +2,11 @@ import { AxiosRequestConfig } from 'axios'
 
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { httpRequest } from 'client/store/actions'
 import { useLocalStorage } from 'client/hooks'
 
 export default (config: AxiosRequestConfig) => {
   const { getItem } = useLocalStorage()
-  const { dispatch, getState } = getStore()
+  const { getState } = getStore()
   const { environment } = getState()
 
   config.start = Date.now()
@@ -20,6 +19,5 @@ export default (config: AxiosRequestConfig) => {
     config.headers[String(X_AUTH_TOKEN)] = token
   }
 
-  dispatch(httpRequest(config))
   return config
 }

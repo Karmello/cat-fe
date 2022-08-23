@@ -6,13 +6,7 @@ import { PageKey, ModalName } from 'client/utils'
 import { getStore } from 'client/store'
 import { getDelayReqPromise } from 'client/helpers'
 import { usePage } from 'client/hooks'
-
-import {
-  httpResponseError,
-  toggleLoading,
-  toggleModal,
-  setError,
-} from 'client/store/actions'
+import { toggleLoading, toggleModal, setError } from 'client/store/actions'
 
 export default async (err: AxiosError) => {
   const { navigateTo } = usePage()
@@ -31,8 +25,6 @@ export default async (err: AxiosError) => {
     dispatch(setError(err.response.data))
     navigateTo(PageKey.ErrorPage, null, true)
   }
-
-  dispatch(httpResponseError(err))
 
   return Promise.reject(err)
 }

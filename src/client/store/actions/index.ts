@@ -15,12 +15,6 @@ export { default as resetFormState } from './form/resetFormState'
 // page
 export { default as switchSettingsPageTab } from './page/switchSettingsPageTab'
 
-// http
-export { default as httpResponse } from './http/httpResponse'
-export { default as httpResponseError } from './http/httpResponseError'
-export { default as httpRequest } from './http/httpRequest'
-export { default as httpRequestError } from './http/httpRequestError'
-
 // modal
 export { default as toggleModal } from './modal/toggleModal'
 

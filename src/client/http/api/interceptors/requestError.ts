@@ -4,7 +4,7 @@ import { AppError } from 'atw-shared/utils'
 import { PageKey } from 'client/utils'
 import { getStore } from 'client/store'
 import { getDelayReqPromise } from 'client/helpers'
-import { toggleLoading, httpRequestError, setError } from 'client/store/actions'
+import { toggleLoading, setError } from 'client/store/actions'
 import { usePage } from 'client/hooks'
 
 export default async (err: AxiosError) => {
@@ -18,8 +18,6 @@ export default async (err: AxiosError) => {
   // going to error page
   dispatch(setError(AppError.SomethingWentWrong))
   navigateTo(PageKey.ErrorPage)
-
-  dispatch(httpRequestError(err))
 
   return Promise.reject(err)
 }

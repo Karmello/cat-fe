@@ -1,9 +1,4 @@
 enum ActionName {
-  // http
-  HttpRequest = 'HTTP_REQUEST',
-  HttpRequestError = 'HTTP_REQUEST_ERROR',
-  HttpResponse = 'HTTP_RESPONSE',
-  HttpResponseError = 'HTTP_RESPONSE_ERROR',
   // app
   StoreStatsData = 'STORE_STATS_DATA',
   StoreAuthToken = 'STORE_AUTH_TOKEN',
