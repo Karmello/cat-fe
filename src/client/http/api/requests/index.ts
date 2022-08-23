@@ -4,7 +4,6 @@ export { default as getDeactivationLink } from './common/getDeactivationLink'
 
 // user
 export { default as makePaymentRequest } from './user/makePayment'
-export { default as readUserRequest } from './user/readUser'
 export { default as updatePasswordRequest } from './user/updatePassword'
 export { default as updateUserDetailsRequest } from './user/updateUserDetails'
 

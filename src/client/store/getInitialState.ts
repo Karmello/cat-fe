@@ -63,7 +63,6 @@ export default (state: State) => {
     },
     api: {
       user: null,
-      profileData: null,
       question: null,
       questions: {
         data: [],

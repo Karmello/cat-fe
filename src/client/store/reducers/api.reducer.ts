@@ -2,7 +2,6 @@ import { Action, ActionName, ApiData } from 'client/utils'
 
 const {
   StoreUser,
-  StoreProfileData,
   StoreQuestionData,
   StoreQuestionsData,
   StoreStatsData,
@@ -38,11 +37,6 @@ export default (state: ApiData = initialState, action: Action) => {
       return {
         ...state,
         user: payload,
-      }
-    case StoreProfileData:
-      return {
-        ...state,
-        profileData: payload,
       }
     case StoreQuestionData:
       return {

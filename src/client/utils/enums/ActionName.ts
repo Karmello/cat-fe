@@ -19,7 +19,6 @@ enum ActionName {
   SwitchSettingsPageTab = 'SWITCH_SETTINGS_PAGE_TAB',
   // user
   StoreUser = 'STORE_USER',
-  StoreProfileData = 'STORE_PROFILE_DATA',
   SetCurrentAccountStatus = 'SET_CURRENT_ACCOUNT_STATUS',
   // question
   StoreQuestionData = 'STORE_QUESTION_DATA',

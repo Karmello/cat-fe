@@ -25,7 +25,6 @@ export { default as Env } from './types/store/Env'
 export { default as Form } from './types/store/Form'
 export { default as Modal } from './types/store/Modal'
 export { default as Page } from './types/store/Page'
-export { default as ProfileData } from './types/store/ProfileData'
 export { default as ApiData } from './types/store/ApiData'
 export { default as State } from './types/store/State'
 
