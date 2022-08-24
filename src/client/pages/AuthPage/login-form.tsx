@@ -17,6 +17,7 @@ import {
 } from 'client/validation'
 
 import { AuthenticationFormValues } from 'client/utils'
+import { handleError } from 'client/helpers'
 
 type Props = {
   handleLogin: (values: AuthenticationFormValues) => void
@@ -37,6 +38,7 @@ const LoginForm = ({ handleLogin, loginApiError, setLoginApiError }: Props) => {
     >
       {({
         values,
+        errors,
         isSubmitting,
         handleSubmit,
         setFieldError,
@@ -91,6 +93,7 @@ const LoginForm = ({ handleLogin, loginApiError, setLoginApiError }: Props) => {
                 onChange={onUsernameChange}
                 disabled={isSubmitting}
                 autoComplete="new-password"
+                error={handleError(errors, 'username')}
                 maxLength={USERNAME_MAX_LENGTH}
               />
               <Divider hidden />
@@ -102,6 +105,7 @@ const LoginForm = ({ handleLogin, loginApiError, setLoginApiError }: Props) => {
                 onChange={onPasswordChange}
                 disabled={isSubmitting}
                 autoComplete="off"
+                error={handleError(errors, 'password')}
                 maxLength={PASSWORD_MAX_LENGTH}
               />
               <Divider section />
