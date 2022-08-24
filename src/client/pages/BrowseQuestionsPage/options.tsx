@@ -33,7 +33,6 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
     const formState = {
       ...browseQuestionsForm,
       userFilter: null,
-      sortBy: SortBy.DateCreated,
     }
     setActivePage(1)
     setValues(formState)
