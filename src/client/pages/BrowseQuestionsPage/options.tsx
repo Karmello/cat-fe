@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Button, Form, Divider, Header, Label, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
-import { Filter, QUESTION_KEYWORDS_MAX_LENGTH, SortBy } from 'atw-shared/utils'
+import { Filter, QUESTION_KEYWORDS_MAX_LENGTH } from 'atw-shared/utils'
 import { storeFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 import { useStoreData, useBrowseQuestionsContext } from 'client/hooks'

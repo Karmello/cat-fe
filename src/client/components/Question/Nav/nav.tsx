@@ -14,7 +14,7 @@ const Nav = () => {
 
   const { isLoading, isContextMenuLoading, isSubmitting, currentQuestions } =
     useCurrentQuestionContext()
-    
+
   const dispatch = useDispatch()
 
   if (currentQuestions.count <= 1) return null
