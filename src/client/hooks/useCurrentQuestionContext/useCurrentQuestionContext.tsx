@@ -14,6 +14,7 @@ import {
   CurrentQuestionContext,
   useGetTopQuestions,
   useGetQuestions,
+  useGetQuestion,
 } from 'client/hooks'
 
 import {
@@ -31,22 +32,23 @@ type Props = {
 }
 
 export const Provider = ({ children }: Props) => {
-  const { t } = i18n
-  const { getPageByKey } = usePage()
-  const { data: topQuestions } = useGetTopQuestions()
-  const { data: questions } = useGetQuestions()
-
-  const [isContextMenuLoading, setIsContextMenuLoading] = useState<boolean>(false)
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
-  const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
-
   const {
     app: { currentAccountStatus, currentPageKey },
     modal: {
       [ModalName.QuestionModal]: { questionId },
     },
-    api: { user, question },
+    api: { user },
   } = useStoreData()
+
+  const { t } = i18n
+  const { getPageByKey } = usePage()
+  const { data: topQuestions } = useGetTopQuestions()
+  const { data: questions } = useGetQuestions()
+  const { data: question } = useGetQuestion()
+
+  const [isContextMenuLoading, setIsContextMenuLoading] = useState<boolean>(false)
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
+  const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
 
   const currentQuestions = useMemo(() => {
     return (
@@ -56,7 +58,7 @@ export const Provider = ({ children }: Props) => {
   }, [topQuestions, questions, currentPageKey])
 
   const currentQuestion = useMemo(() => {
-    return question || currentQuestions?.data?.find(q => q._id === questionId)
+    return question?.data[0] || currentQuestions?.data?.find(q => q._id === questionId)
   }, [question, questionId, currentQuestions])
 
   const dispatch = useDispatch()
@@ -69,11 +71,11 @@ export const Provider = ({ children }: Props) => {
   if (user) {
     if (currentAccountStatus === AccountStatus.PAID) {
       isDeletable =
-        user._id === question?.creatorId && currentPageKey !== PageKey.HomePage
-      isFollowable = user._id !== question?.creatorId
-      isReportable = user._id !== question?.creatorId
+        user._id === currentQuestion?.creatorId && currentPageKey !== PageKey.HomePage
+      isFollowable = user._id !== currentQuestion?.creatorId
+      isReportable = user._id !== currentQuestion?.creatorId
     }
-    isReanswerable = question?.voting && !isEmpty(question.voting)
+    isReanswerable = currentQuestion?.voting && !isEmpty(currentQuestion?.voting)
   }
 
   const onRefreshClick = () => {
@@ -81,7 +83,7 @@ export const Provider = ({ children }: Props) => {
       setIsContextMenuLoading(false)
     }
     setIsContextMenuLoading(true)
-    readQuestionRequest(String(currentQuestion._id)).then(onReqEnd, onReqEnd)
+    readQuestionRequest(String(currentQuestion?._id)).then(onReqEnd, onReqEnd)
   }
 
   const onShareClick = (id: string) => {
@@ -114,10 +116,10 @@ export const Provider = ({ children }: Props) => {
     }
     if (isFollowable) {
       setIsContextMenuLoading(true)
-      if (!question.isFollowedByRequestor) {
-        createFollowRequest(question).then(onReqEnd, onReqEnd)
+      if (!currentQuestion?.isFollowedByRequestor) {
+        createFollowRequest(currentQuestion).then(onReqEnd, onReqEnd)
       } else {
-        deleteFollowRequest(question).then(onReqEnd, onReqEnd)
+        deleteFollowRequest(currentQuestion).then(onReqEnd, onReqEnd)
       }
     }
   }

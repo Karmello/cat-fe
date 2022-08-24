@@ -14,6 +14,8 @@ const Question = () => {
   const { currentPageKey, currentQuestion, isInReanswerMode, isLoading } =
     useCurrentQuestionContext()
 
+  if (!currentQuestion) return null
+
   const displayNav = currentPageKey !== PageKey.QuestionPage
   const displaySubmitForm = isEmpty(currentQuestion.voting) || isInReanswerMode
 

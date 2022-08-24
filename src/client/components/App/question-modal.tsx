@@ -5,8 +5,7 @@ import { Modal } from 'semantic-ui-react'
 import { AccountStatus } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 import { storeQuestionData, toggleModal } from 'client/store/actions'
-import { readQuestionRequest } from 'client/http'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, useGetQuestion } from 'client/hooks'
 import { Question } from 'client/components'
 
 const QuestionModal = () => {
@@ -18,10 +17,11 @@ const QuestionModal = () => {
   } = useStoreData()
 
   const dispatch = useDispatch()
+  const question = useGetQuestion()
 
   useEffect(() => {
     if (questionId && currentAccountStatus !== AccountStatus.UNKNOWN) {
-      readQuestionRequest(questionId)
+      question.refetch()
     }
   }, [questionId])
 

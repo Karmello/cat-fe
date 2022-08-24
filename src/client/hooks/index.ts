@@ -21,6 +21,7 @@ export { default as useUrlManager } from './useUrlManager/useUrlManager'
 // api
 export { default as useAuthenticateUser } from './api/useAuthenticateUser/useAuthenticateUser'
 export { default as useGetCountries } from './api/useGetCountries/useGetCountries'
+export { default as useGetQuestion } from './api/useGetQuestion/useGetQuestion'
 export { default as useGetQuestions } from './api/useGetQuestions/useGetQuestions'
 export { default as useGetStats } from './api/useGetStats/useGetStats'
 export { default as useGetTopQuestions } from './api/useGetTopQuestions/useGetTopQuestions'
