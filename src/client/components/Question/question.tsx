@@ -15,10 +15,11 @@ const Question = () => {
     app: { currentPageKey },
   } = useStoreData()
 
-  const { currentQuestion, isInReanswerMode } = useCurrentQuestionContext()
+  const { isInReanswerMode } = useCurrentQuestionContext()
 
-  const { isLoading } = useGetQuestion()
+  const { isLoading, data } = useGetQuestion()
 
+  const currentQuestion = data?.data[0]
   if (!currentQuestion) return null
 
   const displayNav = currentPageKey !== PageKey.QuestionPage

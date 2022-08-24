@@ -4,15 +4,17 @@ import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
 
 import { APP_ICONS } from 'client/utils'
 import { ColumnChart } from 'client/components'
-import { useCurrentQuestionContext } from 'client/hooks'
+import { useGetQuestion } from 'client/hooks'
 
 import { getStatsData, getVotesData } from '../helpers'
 
 const Stats = () => {
   const { t } = useTranslation()
-  const { currentQuestion } = useCurrentQuestionContext()
-
+  const { data } = useGetQuestion()
   const [highlightedRowNo, setHighlightedRowNo] = useState<number>(null)
+
+  const currentQuestion = data?.data[0]
+  if (!currentQuestion) return null
 
   const votesData = getVotesData(currentQuestion)
   const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)

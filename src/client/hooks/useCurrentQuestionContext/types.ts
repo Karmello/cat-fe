@@ -5,11 +5,10 @@ export type CurrentQuestionContext = {
   setIsContextMenuLoading: (isContextMenuLoading: boolean) => void
   isSubmitting: boolean
   setIsSubmitting: (isSubmitting: boolean) => void
+  isInReanswerMode: boolean
+  setIsInReanswerMode: (isInReanswerMode: boolean) => void
   currentQuestions: {
     count: number
     data: IQuestion[]
   }
-  currentQuestion: IQuestion
-  isInReanswerMode: boolean
-  setIsInReanswerMode: (isInReanswerMode: boolean) => void
 }

@@ -13,15 +13,20 @@ import {
 
 import { QuestionSubmitFormValues } from 'client/utils'
 import { createAnswerRequest, updateAnswerRequest } from 'client/http'
-import { useCurrentQuestionContext } from 'client/hooks'
+import { useCurrentQuestionContext, useGetQuestion } from 'client/hooks'
 
 import initialValues from './initial-values'
 
 const SubmitForm = () => {
   const { t } = useTranslation()
 
-  const { currentQuestion, isInReanswerMode, setIsInReanswerMode, setIsSubmitting } =
+  const { isInReanswerMode, setIsInReanswerMode, setIsSubmitting } =
     useCurrentQuestionContext()
+
+  const { data } = useGetQuestion()
+
+  const currentQuestion = data?.data[0]
+  if (!currentQuestion) return null
 
   const onSubmit = (
     values: QuestionSubmitFormValues,
