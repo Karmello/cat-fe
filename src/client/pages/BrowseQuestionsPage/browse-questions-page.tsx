@@ -1,14 +1,12 @@
-import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { Divider, Form, Grid, Button } from 'semantic-ui-react'
 import { Formik, FormikProps } from 'formik'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { storeFormState, resetQuestionsData } from 'client/store/actions'
+import { storeFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
-import { readQuestionsRequest } from 'client/http'
 import { SectionContainer, QuestionsList } from 'client/components'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, useGetQuestions } from 'client/hooks'
 
 import {
   PageKey,
@@ -30,23 +28,19 @@ const BrowseQuestionsPage = () => {
   const {
     app: { currentAccountStatus },
     form,
-    api: { questions },
   } = useStoreData()
 
   const dispatch = useDispatch()
-  const { isLoading, setLoading, activePage, setActivePage } = useContext()
+  const { activePage, setActivePage } = useContext()
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
-
-  useEffect(() => {
-    submitBrowseQuestionsForm()
-  }, [])
 
   const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
   const showMenu = currentAccountStatus === AccountStatus.PAID && !filterByOtherUser
 
+  const questions = useGetQuestions(browseQuestionsForm, activePage)
+
   const onSubmit = (values: BrowseQuestionsFormValues) => {
-    if (isLoading) return
     dispatch(
       storeFormState(FormName.BrowseQuestionsForm, {
         ...values,
@@ -57,25 +51,13 @@ const BrowseQuestionsPage = () => {
           : null,
       })
     )
-    setLoading(true)
-    readQuestionsRequest(activePage).then(
-      () => setLoading(false),
-      () => setLoading(false)
-    )
   }
 
   const onPageNoChange = (pageNo: number) => {
-    if (isLoading) return
     scrollToQuestionListSection()
     setActivePage(pageNo)
     submitBrowseQuestionsForm()
   }
-
-  useEffect(() => {
-    return () => {
-      dispatch(resetQuestionsData())
-    }
-  }, [])
 
   return (
     <>
@@ -96,7 +78,10 @@ const BrowseQuestionsPage = () => {
                     <Grid.Column width={5}>
                       <Grid centered>
                         <Grid.Column width={14}>
-                          <Menu formikProps={formikProps} />
+                          <Menu
+                            formikProps={formikProps}
+                            isLoading={questions.isFetching}
+                          />
                         </Grid.Column>
                       </Grid>
                     </Grid.Column>
@@ -104,7 +89,10 @@ const BrowseQuestionsPage = () => {
                   <Grid.Column width={11}>
                     <Grid centered>
                       <Grid.Column width={14}>
-                        <Options formikProps={formikProps} />
+                        <Options
+                          formikProps={formikProps}
+                          isLoading={questions.isFetching}
+                        />
                       </Grid.Column>
                     </Grid>
                   </Grid.Column>
@@ -116,18 +104,18 @@ const BrowseQuestionsPage = () => {
       </SectionContainer>
       <Divider hidden section />
       <div id="questionListSection" style={{ minHeight: '700px' }}>
-        <Nav onPageNoChange={onPageNoChange} />
+        <Nav data={questions.data} onPageNoChange={onPageNoChange} />
         <Divider hidden />
         <QuestionsList
           activePage={activePage}
-          isLoading={isLoading}
-          data={questions.data}
+          isLoading={questions.isFetching}
+          data={questions.data?.data}
         />
       </div>
-      {questions.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
+      {questions.data?.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
         <>
           <Divider hidden section />
-          <Nav onPageNoChange={onPageNoChange} hideTotal />
+          <Nav data={questions.data} onPageNoChange={onPageNoChange} hideTotal />
           <Divider hidden />
           <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
         </>
