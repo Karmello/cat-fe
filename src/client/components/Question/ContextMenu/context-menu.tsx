@@ -26,9 +26,9 @@ const ContextMenu = () => {
 
   const { getPageByKey } = usePage()
 
-  const { isLoading, isContextMenuLoading, isSubmitting } = useCurrentQuestionContext()
+  const { isContextMenuLoading, isSubmitting } = useCurrentQuestionContext()
 
-  const { data: questionData } = useGetQuestion()
+  const { data: questionData, isLoading } = useGetQuestion()
 
   const question = questionData?.data[0]
   if (!question) return null

@@ -1,6 +1,5 @@
 import React, { useState, useMemo, ReactNode } from 'react'
 
-import { AccountStatus } from 'atw-shared/utils'
 import { PageKey, ModalName } from 'client/utils'
 
 import {
@@ -19,7 +18,7 @@ type Props = {
 
 export const Provider = ({ children }: Props) => {
   const {
-    app: { currentAccountStatus, currentPageKey },
+    app: { currentPageKey },
     modal: {
       [ModalName.QuestionModal]: { questionId },
     },
@@ -46,8 +45,6 @@ export const Provider = ({ children }: Props) => {
 
   const value = useMemo<CurrentQuestionContext>(() => {
     const value = {
-      isLoading:
-        currentAccountStatus !== AccountStatus.UNKNOWN && !currentQuestion?.voting,
       isContextMenuLoading,
       setIsContextMenuLoading,
       isSubmitting,

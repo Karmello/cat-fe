@@ -2,7 +2,7 @@ import { useDispatch } from 'react-redux'
 import { Button, Grid } from 'semantic-ui-react'
 
 import { Direction, ModalName } from 'client/utils'
-import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
+import { useStoreData, useCurrentQuestionContext, useGetQuestion } from 'client/hooks'
 import { toggleModal } from 'client/store/actions'
 
 const Nav = () => {
@@ -12,7 +12,9 @@ const Nav = () => {
     },
   } = useStoreData()
 
-  const { isLoading, isContextMenuLoading, isSubmitting, currentQuestions } =
+  const { isLoading } = useGetQuestion()
+
+  const { isContextMenuLoading, isSubmitting, currentQuestions } =
     useCurrentQuestionContext()
 
   const dispatch = useDispatch()

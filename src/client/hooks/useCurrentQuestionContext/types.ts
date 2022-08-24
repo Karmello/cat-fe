@@ -2,7 +2,6 @@ import { IQuestion } from 'atw-shared/utils'
 import { PageKey } from 'client/utils'
 
 export type CurrentQuestionContext = {
-  isLoading: boolean
   isContextMenuLoading: boolean
   setIsContextMenuLoading: (isContextMenuLoading: boolean) => void
   isSubmitting: boolean
