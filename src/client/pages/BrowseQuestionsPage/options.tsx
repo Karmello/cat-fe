@@ -8,14 +8,7 @@ import { storeFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 import { useStoreData } from 'client/hooks'
 import { BrowseQuestionsFormValues, FormName } from 'client/utils'
-
-import {
-  getOnSortByChangeHandler,
-  getOnKeywordsClearClickHandler,
-  getOnKeywordsChangeHandler,
-  getOnKeywordsModeChangeHandler,
-  getOnSubmitClickHandler,
-} from './handlers'
+import { checkMaxLength } from 'client/validation'
 
 import { useContext } from './context'
 import { FORM_CONFIG, SORT_OPTIONS } from './constants'
@@ -74,11 +67,12 @@ const Options = ({ formikProps }: Props) => {
                 label={SORT_OPTIONS[value].label}
                 value={SORT_OPTIONS[value].value}
                 checked={values.sortBy === SORT_OPTIONS[value].value}
-                onChange={getOnSortByChangeHandler(
-                  disabled,
-                  setFieldValue,
-                  setActivePage
-                )}
+                onChange={(e, { value }) => {
+                  if (disabled) return
+                  setFieldValue('sortBy', value)
+                  setActivePage(1)
+                  submitBrowseQuestionsForm()
+                }}
               />
             ))}
           </Form.Group>
@@ -92,7 +86,11 @@ const Options = ({ formikProps }: Props) => {
             label={t('browseQuestionsPage.fields.keywords.label')}
             placeholder={t('browseQuestionsPage.fields.keywords.placeholder')}
             value={values.keywords}
-            onChange={getOnKeywordsChangeHandler(setFieldValue, setFieldError)}
+            onChange={(e, { value }) => {
+              const err = checkMaxLength(QUESTION_KEYWORDS_MAX_LENGTH)(value)
+              setFieldError('keywords', err || undefined)
+              setFieldValue('keywords', value)
+            }}
             autoComplete="off"
             maxLength={QUESTION_KEYWORDS_MAX_LENGTH}
             style={{ marginTop: 10 }}
@@ -102,12 +100,12 @@ const Options = ({ formikProps }: Props) => {
           <Button
             type="button"
             basic
-            onClick={getOnKeywordsClearClickHandler(
-              isLoading,
-              values.keywords,
-              setFieldValue,
-              setActivePage
-            )}
+            onClick={() => {
+              if (isLoading || !values.keywords) return
+              setFieldValue('keywords', '')
+              setActivePage(1)
+              submitBrowseQuestionsForm()
+            }}
             style={{ height: '38px' }}
           >
             {t('browseQuestionsPage.buttons.clear')}
@@ -133,12 +131,12 @@ const Options = ({ formikProps }: Props) => {
               label={label}
               value={radioValues[Number(i)]}
               checked={values.keywordsMode === radioValues[Number(i)]}
-              onChange={getOnKeywordsModeChangeHandler(
-                isLoading,
-                values.keywords,
-                setFieldValue,
-                setActivePage
-              )}
+              onChange={(e, { value }) => {
+                if (!values.keywords || isLoading) return
+                setFieldValue('keywordsMode', value)
+                setActivePage(1)
+                submitBrowseQuestionsForm()
+              }}
             />
           )
         })}
@@ -154,7 +152,7 @@ const Options = ({ formikProps }: Props) => {
         floated="right"
         color="blue"
         loading={isLoading}
-        onClick={getOnSubmitClickHandler(setActivePage)}
+        onClick={() => setActivePage(1)}
       >
         {t('browseQuestionsPage.buttons.search')}
       </Button>

@@ -5,7 +5,6 @@ import { FormikProps } from 'formik'
 import { BrowseQuestionsFormValues } from 'client/utils'
 import { resetQuestionsData } from 'client/store/actions'
 
-import { onFilterChangeHandler } from './handlers'
 import { useContext } from './context'
 import { FORM_CONFIG } from './constants'
 import styles from 'client/styles.module.css'
@@ -35,12 +34,9 @@ const Menu = ({ formikProps }: Props) => {
               onClick={() => {
                 if (!isLoading) {
                   dispatch(resetQuestionsData())
-                  onFilterChangeHandler(
-                    setFieldValue,
-                    setActivePage,
-                    filter,
-                    sortOptions[0]
-                  )
+                  setFieldValue('filter', filter)
+                  setFieldValue('sortBy', sortOptions[0])
+                  setActivePage(1)
                 }
               }}
               type="submit"
