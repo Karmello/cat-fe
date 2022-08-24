@@ -49,7 +49,6 @@ export const Provider = ({ children }: Props) => {
       setIsContextMenuLoading,
       isSubmitting,
       setIsSubmitting,
-      currentPageKey,
       currentQuestions,
       currentQuestion,
       isInReanswerMode,

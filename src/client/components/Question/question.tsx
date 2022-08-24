@@ -1,7 +1,7 @@
 import { Placeholder, Divider } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
 
-import { useCurrentQuestionContext, useGetQuestion } from 'client/hooks'
+import { useCurrentQuestionContext, useGetQuestion, useStoreData } from 'client/hooks'
 import { PageKey } from 'client/utils'
 
 import ContextMenu from './ContextMenu/context-menu'
@@ -11,8 +11,11 @@ import SubmitForm from './SubmitForm/submit-form'
 import Stats from './Stats/stats'
 
 const Question = () => {
-  const { currentPageKey, currentQuestion, isInReanswerMode } =
-    useCurrentQuestionContext()
+  const {
+    app: { currentPageKey },
+  } = useStoreData()
+
+  const { currentQuestion, isInReanswerMode } = useCurrentQuestionContext()
 
   const { isLoading } = useGetQuestion()
 
