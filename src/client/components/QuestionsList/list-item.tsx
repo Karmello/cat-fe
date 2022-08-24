@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Header, Segment } from 'semantic-ui-react'
 
 import { IQuestion, AccountStatus } from 'atw-shared/utils'
@@ -20,9 +21,22 @@ const ListItem = (props: Props) => {
     app: { currentAccountStatus },
   } = useStoreData()
 
+  const [isHovered, setIsHovered] = useState<boolean>(false)
+
   return (
     <Segment basic style={{ height: '100%' }}>
-      <div style={{ display: 'flex', alignItems: 'center' }}>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+        }}
+        onMouseEnter={() => {
+          setIsHovered(true)
+        }}
+        onMouseLeave={() => {
+          setIsHovered(false)
+        }}
+      >
         <div style={{ paddingRight: '15px' }}>
           <UserAvatar
             customUserId={item.creatorId.toString()}
@@ -32,7 +46,7 @@ const ListItem = (props: Props) => {
             }
           />
         </div>
-        <div style={{ flex: 1 }}>
+        <div style={{ flex: 1, backgroundColor: isHovered ? 'lightyellow' : 'initial' }}>
           <Header
             as="h4"
             style={{ margin: 0, fontStyle: 'italic' }}
