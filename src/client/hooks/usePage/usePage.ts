@@ -29,50 +29,77 @@ export default () => {
       key: PageKey.AuthPage,
       path: '/auth',
       component: AuthPage,
+      style: {
+        minHeight: '1200px',
+      },
     },
     [PageKey.HomePage]: {
       key: PageKey.HomePage,
       path: '/home',
       component: HomePage,
+      style: {
+        minHeight: '2000px',
+      },
     },
     [PageKey.ProfilePage]: {
       key: PageKey.ProfilePage,
       path: '/profile',
       component: ProfilePage,
       authRequired: true,
+      style: {
+        minHeight: '1000px',
+      },
     },
     [PageKey.SettingsPage]: {
       key: PageKey.SettingsPage,
       path: '/settings',
       component: SettingsPage,
       authRequired: true,
+      style: {
+        minHeight: '1000px',
+      },
     },
     [PageKey.AboutPage]: {
       key: PageKey.AboutPage,
       path: '/about',
       component: AboutPage,
+      style: {
+        minHeight: '1000px',
+      },
     },
     [PageKey.CreateQuestionPage]: {
       key: PageKey.CreateQuestionPage,
       path: '/create',
       component: CreateQuestionPage,
+      style: {
+        minHeight: '1000px',
+      },
     },
     [PageKey.BrowseQuestionsPage]: {
       key: PageKey.BrowseQuestionsPage,
       path: '/browse',
       component: BrowseQuestionsPage,
+      style: {
+        minHeight: '2400px',
+      },
     },
     [PageKey.QuestionPage]: {
       key: PageKey.QuestionPage,
       path: '/question',
       component: QuestionPage,
       disableRedirectToAuth: true,
+      style: {
+        minHeight: '1000px',
+      },
     },
     [PageKey.ErrorPage]: {
       key: PageKey.ErrorPage,
       path: '/error',
       component: ErrorPage,
       disableOnInitEnter: true,
+      style: {
+        minHeight: '1000px',
+      },
     },
   } as { [key: string]: PageConfig }
 
