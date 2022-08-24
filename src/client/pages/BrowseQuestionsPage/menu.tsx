@@ -2,8 +2,8 @@ import { Button, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
 import { BrowseQuestionsFormValues } from 'client/utils'
+import { useBrowseQuestionsContext } from 'client/hooks'
 
-import { useContext } from './context'
 import { FORM_CONFIG } from './constants'
 import styles from 'client/styles.module.css'
 
@@ -13,7 +13,7 @@ type Props = {
 }
 
 const Menu = ({ formikProps, isLoading = false }: Props) => {
-  const { setActivePage } = useContext()
+  const { setActivePage } = useBrowseQuestionsContext()
 
   const { values, setFieldValue } = formikProps
 

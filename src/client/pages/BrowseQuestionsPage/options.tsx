@@ -6,11 +6,10 @@ import { FormikProps } from 'formik'
 import { Filter, QUESTION_KEYWORDS_MAX_LENGTH, SortBy } from 'atw-shared/utils'
 import { storeFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, useBrowseQuestionsContext } from 'client/hooks'
 import { BrowseQuestionsFormValues, FormName } from 'client/utils'
 import { checkMaxLength } from 'client/validation'
 
-import { useContext } from './context'
 import { FORM_CONFIG, SORT_OPTIONS } from './constants'
 
 type Props = {
@@ -22,7 +21,7 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const { form } = useStoreData()
-  const { setActivePage } = useContext()
+  const { setActivePage } = useBrowseQuestionsContext()
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 

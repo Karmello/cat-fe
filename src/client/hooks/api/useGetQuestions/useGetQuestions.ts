@@ -1,9 +1,9 @@
 import { useQuery, QueryFunctionContext } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, SortBy } from 'atw-shared/utils'
-import { BrowseQuestionsFormValues } from 'client/utils'
+import { BrowseQuestionsFormValues, FormName, PageKey } from 'client/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
+import { useLocalStorage, useBrowseQuestionsContext } from 'client/hooks'
 
 type GetQuestionsData = {
   count: number
@@ -72,12 +72,18 @@ const getQuestions = async (context: QueryFunctionContext): Promise<GetQuestions
   }
 }
 
-export default (formValues: BrowseQuestionsFormValues, pageNo: number) => {
-  const { API_PATH } = getStore().getState().environment
-  const key = API_PATH + ApiUrlPath.Questions
+export default () => {
+  const { app, environment, form } = getStore().getState()
+  const key = environment.API_PATH + ApiUrlPath.Questions
+  const { activePage } = useBrowseQuestionsContext()
 
-  return useQuery<GetQuestionsData>([key, formValues, pageNo], getQuestions, {
-    keepPreviousData: true,
-    cacheTime: 0,
-  })
+  return useQuery<GetQuestionsData>(
+    [key, form[FormName.BrowseQuestionsForm], activePage],
+    getQuestions,
+    {
+      enabled: app.currentPageKey === PageKey.BrowseQuestionsPage,
+      keepPreviousData: true,
+      cacheTime: 0,
+    }
+  )
 }

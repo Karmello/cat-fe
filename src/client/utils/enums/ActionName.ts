@@ -17,7 +17,6 @@ enum ActionName {
   SetCurrentAccountStatus = 'SET_CURRENT_ACCOUNT_STATUS',
   // question
   StoreQuestionData = 'STORE_QUESTION_DATA',
-  StoreQuestionsData = 'STORE_QUESTIONS_DATA',
   ResetQuestionsData = 'RESET_QUESTIONS_DATA',
 }
 

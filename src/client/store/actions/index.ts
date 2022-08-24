@@ -20,7 +20,6 @@ export { default as toggleModal } from './modal/toggleModal'
 
 // api
 export { default as storeQuestionData } from './api/storeQuestionData'
-export { default as storeQuestionsData } from './api/storeQuestionsData'
 export { default as resetQuestionsData } from './api/resetQuestionsData'
 export { default as storeStatsData } from './api/storeStatsData'
 export { default as storeUser } from './api/storeUser'

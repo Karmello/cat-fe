@@ -3,8 +3,7 @@ import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { formatNumber } from 'client/helpers'
-
-import { useContext } from './context'
+import { useBrowseQuestionsContext } from 'client/hooks'
 
 type Props = {
   data: {
@@ -21,7 +20,7 @@ const Nav = ({
   onPageNoChange,
 }: Props) => {
   const { t } = useTranslation()
-  const { activePage } = useContext()
+  const { activePage } = useBrowseQuestionsContext()
 
   const totalPages = Math.ceil(data.count / READ_QUESTIONS_MAX)
 

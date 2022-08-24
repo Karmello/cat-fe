@@ -11,7 +11,6 @@ export { default as updateUserDetailsRequest } from './user/updateUserDetails'
 export { default as createQuestionRequest } from './question/createQuestion'
 export { default as deleteQuestionRequest } from './question/deleteQuestion'
 export { default as readQuestionRequest } from './question/readQuestion'
-export { default as readQuestionsRequest } from './question/readQuestions'
 
 // answer
 export { default as createAnswerRequest } from './answer/createAnswer'

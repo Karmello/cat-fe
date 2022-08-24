@@ -5,9 +5,16 @@ import isEmpty from 'lodash/isEmpty'
 import { AccountStatus } from 'atw-shared/utils'
 import i18n from 'client/dictionary/i18n'
 import { PageKey, AppSnackBarType, ModalName } from 'client/utils'
-import { useStoreData, usePage, CurrentQuestionContext } from 'client/hooks'
 import { toggleSnackBar, toggleModal } from 'client/store/actions'
 import getMenuItems from 'client/components/Question/ContextMenu/menu-items'
+
+import {
+  useStoreData,
+  usePage,
+  CurrentQuestionContext,
+  useGetTopQuestions,
+  useGetQuestions,
+} from 'client/hooks'
 
 import {
   createFollowRequest,
@@ -26,6 +33,8 @@ type Props = {
 export const Provider = ({ children }: Props) => {
   const { t } = i18n
   const { getPageByKey } = usePage()
+  const { data: topQuestions } = useGetTopQuestions()
+  const { data: questions } = useGetQuestions()
 
   const [isContextMenuLoading, setIsContextMenuLoading] = useState<boolean>(false)
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
@@ -36,12 +45,19 @@ export const Provider = ({ children }: Props) => {
     modal: {
       [ModalName.QuestionModal]: { questionId },
     },
-    api: { user, question, questions },
+    api: { user, question },
   } = useStoreData()
 
+  const currentQuestions = useMemo(() => {
+    return (
+      (currentPageKey === PageKey.HomePage && topQuestions) ||
+      (currentPageKey === PageKey.BrowseQuestionsPage && questions)
+    )
+  }, [topQuestions, questions, currentPageKey])
+
   const currentQuestion = useMemo(() => {
-    return question || questions.data.find(q => q._id === questionId)
-  }, [question, questionId])
+    return question || currentQuestions?.data?.find(q => q._id === questionId)
+  }, [question, questionId, currentQuestions])
 
   const dispatch = useDispatch()
 
@@ -125,6 +141,7 @@ export const Provider = ({ children }: Props) => {
       isSubmitting,
       setIsSubmitting,
       currentPageKey,
+      currentQuestions,
       currentQuestion,
       isInReanswerMode,
       setIsInReanswerMode,

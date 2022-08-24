@@ -3,13 +3,16 @@ import { useQuery, QueryFunctionContext } from '@tanstack/react-query'
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
+import { PageKey } from 'client/utils'
 
 type GetQuestionsData = {
   count: number
   data: IQuestion[]
 }
 
-const getQuestions = async (context: QueryFunctionContext): Promise<GetQuestionsData> => {
+const getTopQuestions = async (
+  context: QueryFunctionContext
+): Promise<GetQuestionsData> => {
   const { getItem } = useLocalStorage()
 
   const url = String(context.queryKey[0])
@@ -38,10 +41,11 @@ const getQuestions = async (context: QueryFunctionContext): Promise<GetQuestions
 }
 
 export default () => {
-  const { API_PATH } = getStore().getState().environment
-  const key = API_PATH + ApiUrlPath.Questions
+  const { app, environment } = getStore().getState()
+  const key = environment.API_PATH + ApiUrlPath.Questions
 
-  return useQuery<GetQuestionsData>([key, Filter.Top], getQuestions, {
+  return useQuery<GetQuestionsData>([key, Filter.Top], getTopQuestions, {
+    enabled: app.currentPageKey === PageKey.HomePage,
     refetchInterval: 1000 * 60 * 10,
   })
 }

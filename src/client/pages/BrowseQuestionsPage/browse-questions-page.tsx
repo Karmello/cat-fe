@@ -6,7 +6,7 @@ import { AccountStatus } from 'atw-shared/utils'
 import { storeFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 import { SectionContainer, QuestionsList } from 'client/components'
-import { useStoreData, useGetQuestions } from 'client/hooks'
+import { useStoreData, useGetQuestions, useBrowseQuestionsContext } from 'client/hooks'
 
 import {
   PageKey,
@@ -18,7 +18,6 @@ import {
 import Menu from './menu'
 import Options from './options'
 import Nav from './nav'
-import { Provider, useContext } from './context'
 import { FORM_CONFIG } from './constants'
 import { scrollToQuestionListSection } from './helpers'
 
@@ -31,14 +30,14 @@ const BrowseQuestionsPage = () => {
   } = useStoreData()
 
   const dispatch = useDispatch()
-  const { activePage, setActivePage } = useContext()
+  const { activePage, setActivePage } = useBrowseQuestionsContext()
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
   const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
   const showMenu = currentAccountStatus === AccountStatus.PAID && !filterByOtherUser
 
-  const questions = useGetQuestions(browseQuestionsForm, activePage)
+  const questions = useGetQuestions()
 
   const onSubmit = (values: BrowseQuestionsFormValues) => {
     dispatch(
@@ -124,10 +123,4 @@ const BrowseQuestionsPage = () => {
   )
 }
 
-const WithContext = () => (
-  <Provider>
-    <BrowseQuestionsPage />
-  </Provider>
-)
-
-export default WithContext
+export default BrowseQuestionsPage
