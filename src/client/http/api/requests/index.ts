@@ -13,7 +13,6 @@ export { default as deleteQuestionRequest } from './question/deleteQuestion'
 export { default as readQuestionRequest } from './question/readQuestion'
 
 // answer
-export { default as createAnswerRequest } from './answer/createAnswer'
 export { default as updateAnswerRequest } from './answer/updateAnswer'
 
 // report

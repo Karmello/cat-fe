@@ -1,5 +1,6 @@
 import { Formik } from 'formik'
 import { useTranslation } from 'react-i18next'
+import { useDispatch } from 'react-redux'
 
 import {
   Divider,
@@ -12,9 +13,11 @@ import {
 } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
-import { QuestionSubmitFormValues } from 'client/utils'
-import { createAnswerRequest, updateAnswerRequest } from 'client/http'
-import { useCurrentQuestionContext } from 'client/hooks'
+import { QuestionSubmitFormValues, ModalName } from 'client/utils'
+import { toggleModal } from 'client/store/actions'
+import { updateAnswerRequest } from 'client/http'
+import { useCurrentQuestionContext, useCreateAnswer, useGetQuestion } from 'client/hooks'
+import { canUserCreateAnswer } from 'client/hooks/useStoreData'
 
 import initialValues from './initial-values'
 
@@ -24,11 +27,14 @@ type Props = {
 
 const SubmitForm = ({ currentQuestion }: Props) => {
   const { t } = useTranslation()
+  const dispatch = useDispatch()
+  const { mutateAsync: createAnswer } = useCreateAnswer(currentQuestion)
+  const { refetch: refetchQuestion } = useGetQuestion()
 
   const { isInReanswerMode, setIsInReanswerMode, setIsSubmitting } =
     useCurrentQuestionContext()
 
-  const onSubmit = (
+  const onSubmit = async (
     values: QuestionSubmitFormValues,
     { resetForm }
   ): Promise<unknown> => {
@@ -42,12 +48,15 @@ const SubmitForm = ({ currentQuestion }: Props) => {
       setIsSubmitting(true)
       updateAnswerRequest(currentQuestion, values).then(onReqEnd, onReqEnd)
     } else {
-      const onReqEnd = () => {
-        setIsSubmitting(false)
+      if (canUserCreateAnswer()) {
+        setIsSubmitting(true)
+        await createAnswer({ formValues: values })
+        await refetchQuestion()
         resetForm()
+        setIsSubmitting(false)
+      } else {
+        dispatch(toggleModal(ModalName.NoAccessModal, true))
       }
-      setIsSubmitting(true)
-      createAnswerRequest(currentQuestion, values).then(onReqEnd, onReqEnd)
     }
   }
 
