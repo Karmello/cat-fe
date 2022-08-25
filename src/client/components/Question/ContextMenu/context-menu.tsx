@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
 import isEmpty from 'lodash/isEmpty'
 
-import { AccountStatus } from 'atw-shared/utils'
+import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, ModalName, AppSnackBarType } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
@@ -16,7 +16,11 @@ import {
 
 import { copyToClipboard } from './helpers'
 
-const ContextMenu = () => {
+type Props = {
+  question: IQuestion
+}
+
+const ContextMenu = ({ question }: Props) => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const {
@@ -25,13 +29,8 @@ const ContextMenu = () => {
   } = useStoreData()
 
   const { getPageByKey } = usePage()
-
   const { isContextMenuLoading, isSubmitting } = useCurrentQuestionContext()
-
-  const { data: questionData, isLoading } = useGetQuestion()
-
-  const question = questionData?.data[0]
-  if (!question) return null
+  const { isLoading } = useGetQuestion()
 
   let isDeletable = false
   let isFollowable = false

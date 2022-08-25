@@ -1,7 +1,7 @@
 import { Placeholder, Divider } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
 
-import { PageKey } from 'client/utils'
+import { ModalName, PageKey } from 'client/utils'
 
 import {
   useCurrentQuestionContext,
@@ -20,6 +20,7 @@ import Stats from './Stats/stats'
 const Question = () => {
   const {
     app: { currentPageKey },
+    modal,
   } = useStoreData()
 
   const { isInReanswerMode } = useCurrentQuestionContext()
@@ -28,8 +29,17 @@ const Question = () => {
   const { data: questionsData } = useGetQuestions()
   const { data: topQuestionsData } = useGetTopQuestions()
 
-  const currentQuestion = data?.data[0]
-  if (!currentQuestion) return null
+  let currentQuestion = data?.data[0]
+  if (!currentQuestion) {
+    const { questionId } = modal[ModalName.QuestionModal]
+    if (currentPageKey === PageKey.HomePage) {
+      currentQuestion = topQuestionsData.data.find(q => q._id === questionId)
+    } else if (currentPageKey === PageKey.BrowseQuestionsPage) {
+      currentQuestion = questionsData.data.find(q => q._id === questionId)
+    } else {
+      return null
+    }
+  }
 
   const displayNav = currentPageKey !== PageKey.QuestionPage
   const displaySubmitForm = isEmpty(currentQuestion.voting) || isInReanswerMode
@@ -46,10 +56,10 @@ const Question = () => {
             />
           )}
         </div>
-        <ContextMenu />
+        <ContextMenu question={currentQuestion} />
       </div>
       <Divider hidden />
-      <Heading />
+      <Heading data={currentQuestion} />
       {isLoading ? (
         <Placeholder fluid style={{ height: '10px' }}>
           <Placeholder.Image rectangular />
