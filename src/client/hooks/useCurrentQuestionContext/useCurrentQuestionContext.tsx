@@ -1,38 +1,24 @@
 import React, { useState, useMemo, ReactNode } from 'react'
 
-import { PageKey } from 'client/utils'
-
-import {
-  useStoreData,
-  CurrentQuestionContext,
-  useGetTopQuestions,
-  useGetQuestions,
-} from 'client/hooks'
-
-const Context = React.createContext<CurrentQuestionContext>(null)
+type CurrentQuestionContext = {
+  isContextMenuLoading: boolean
+  setIsContextMenuLoading: (isContextMenuLoading: boolean) => void
+  isSubmitting: boolean
+  setIsSubmitting: (isSubmitting: boolean) => void
+  isInReanswerMode: boolean
+  setIsInReanswerMode: (isInReanswerMode: boolean) => void
+}
 
 type Props = {
   children: ReactNode
 }
 
+const Context = React.createContext<CurrentQuestionContext>(null)
+
 export const Provider = ({ children }: Props) => {
-  const {
-    app: { currentPageKey },
-  } = useStoreData()
-
-  const { data: topQuestions } = useGetTopQuestions()
-  const { data: questions } = useGetQuestions()
-
   const [isContextMenuLoading, setIsContextMenuLoading] = useState<boolean>(false)
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
-
-  const currentQuestions = useMemo(() => {
-    return (
-      (currentPageKey === PageKey.HomePage && topQuestions) ||
-      (currentPageKey === PageKey.BrowseQuestionsPage && questions)
-    )
-  }, [topQuestions, questions, currentPageKey])
 
   const value = useMemo<CurrentQuestionContext>(() => {
     const value = {
@@ -40,7 +26,6 @@ export const Provider = ({ children }: Props) => {
       setIsContextMenuLoading,
       isSubmitting,
       setIsSubmitting,
-      currentQuestions,
       isInReanswerMode,
       setIsInReanswerMode,
     }

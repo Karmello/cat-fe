@@ -3,8 +3,6 @@ export {
   Provider as CurrentQuestionProvider,
 } from './useCurrentQuestionContext/useCurrentQuestionContext'
 
-export * from './useCurrentQuestionContext/types'
-
 export {
   useContext as useBrowseQuestionsContext,
   Provider as BrowseQuestionsProvider,
