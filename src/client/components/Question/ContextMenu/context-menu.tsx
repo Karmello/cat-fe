@@ -6,6 +6,7 @@ import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, ModalName, AppSnackBarType } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
+import { createFollowRequest, deleteFollowRequest } from 'client/http'
 
 import {
   useCurrentQuestionContext,
@@ -29,15 +30,15 @@ const ContextMenu = ({ question }: Props) => {
   } = useStoreData()
 
   const { getPageByKey } = usePage()
-  const { isContextMenuLoading, isSubmitting } = useCurrentQuestionContext()
-  const { isLoading } = useGetQuestion()
+  const { isLoading, isFetching, refetch } = useGetQuestion()
+
+  const { isSubmitting, isInReanswerMode, setIsInReanswerMode } =
+    useCurrentQuestionContext()
 
   let isDeletable = false
   let isFollowable = false
   let isReportable = false
   let isReanswerable = false
-
-  const isInReanswerMode = false
 
   if (user) {
     if (currentAccountStatus === AccountStatus.PAID) {
@@ -52,7 +53,9 @@ const ContextMenu = ({ question }: Props) => {
     {
       label: t('question.contextMenu.items.refresh'),
       icon: APP_ICONS.refresh,
-      onClick: () => null,
+      onClick: () => {
+        refetch()
+      },
       hide: !isReanswerable || isInReanswerMode,
     },
     {
@@ -60,7 +63,7 @@ const ContextMenu = ({ question }: Props) => {
       icon: APP_ICONS.reanswer,
       onClick: () => {
         if (isReanswerable) {
-          // setIsInReanswerMode(!isInReanswerMode)
+          setIsInReanswerMode(!isInReanswerMode)
         }
       },
       hide: !isReanswerable || isInReanswerMode,
@@ -95,9 +98,9 @@ const ContextMenu = ({ question }: Props) => {
       onClick: () => {
         if (isFollowable) {
           if (!question.isFollowedByRequestor) {
-            // createFollowRequest(currentQuestion).then(onReqEnd, onReqEnd)
+            createFollowRequest(question)
           } else {
-            // deleteFollowRequest(currentQuestion).then(onReqEnd, onReqEnd)
+            deleteFollowRequest(question)
           }
         }
       },
@@ -139,7 +142,7 @@ const ContextMenu = ({ question }: Props) => {
     <ReusableContextMenu
       label={t('question.contextMenu.label')}
       isDisabled={isLoading || isSubmitting}
-      isLoading={isContextMenuLoading}
+      isLoading={isFetching}
       items={menuItems}
       style={{ width: 120 }}
     />

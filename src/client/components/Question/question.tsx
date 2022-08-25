@@ -25,7 +25,7 @@ const Question = () => {
 
   const { isInReanswerMode } = useCurrentQuestionContext()
 
-  const { isLoading, data } = useGetQuestion()
+  const { isFetching, data } = useGetQuestion()
   const { data: questionsData } = useGetQuestions()
   const { data: topQuestionsData } = useGetTopQuestions()
 
@@ -60,7 +60,7 @@ const Question = () => {
       </div>
       <Divider hidden />
       <Heading data={currentQuestion} />
-      {isLoading ? (
+      {isFetching ? (
         <Placeholder fluid style={{ height: '10px' }}>
           <Placeholder.Image rectangular />
         </Placeholder>
