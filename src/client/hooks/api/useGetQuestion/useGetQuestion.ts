@@ -50,5 +50,6 @@ export default () => {
 
   return useQuery<GetQuestionData>([key, questionId || _id], getQuestion, {
     enabled: false,
+    cacheTime: 0,
   })
 }

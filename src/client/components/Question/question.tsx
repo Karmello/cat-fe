@@ -67,7 +67,7 @@ const Question = () => {
       ) : displaySubmitForm ? (
         <SubmitForm />
       ) : (
-        <Stats />
+        <Stats currentQuestion={currentQuestion} />
       )}
     </>
   )
