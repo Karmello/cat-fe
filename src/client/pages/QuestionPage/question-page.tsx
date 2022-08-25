@@ -4,8 +4,8 @@ import { Segment, Placeholder } from 'semantic-ui-react'
 import qs from 'qs'
 
 import { PageKey } from 'client/utils'
-import { usePage, useGetQuestion } from 'client/hooks'
 import { Question } from 'client/components'
+import { usePage, useGetQuestion } from 'client/hooks'
 
 const QuestionPage = () => {
   const { getPageByKey } = usePage()

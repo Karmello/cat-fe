@@ -1,4 +1,4 @@
-import { useQuery, QueryFunctionContext } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 
 import { ApiUrlPath, ICountry } from 'atw-shared/utils'
 import { getStore } from 'client/store'
@@ -24,27 +24,23 @@ const transformData = (body: GetCountriesData): TransformedCountriesData => {
   ]
 }
 
-const getCountries = async (
-  context: QueryFunctionContext
-): Promise<TransformedCountriesData> => {
-  const url = String(context.queryKey[0])
-
-  const res = await fetch(url)
-  const body = (await res.json()) as GetCountriesData
-
-  if (!res.ok) {
-    return Promise.reject(body)
-  }
-
-  await new Promise(resolve => setTimeout(resolve, 1000))
-  return transformData(body)
-}
-
 export default () => {
   const { API_PATH } = getStore().getState().environment
-  const key = API_PATH + ApiUrlPath.Countries
+  const url = API_PATH + ApiUrlPath.Countries
 
-  return useQuery<TransformedCountriesData>([key], getCountries, {
+  const getCountries = async (): Promise<TransformedCountriesData> => {
+    const res = await fetch(url)
+    const body = (await res.json()) as GetCountriesData
+
+    if (!res.ok) {
+      return Promise.reject(body)
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 1000))
+    return transformData(body)
+  }
+
+  return useQuery<TransformedCountriesData>([url], getCountries, {
     staleTime: 1000 * 60 * 60 * 24 * 30,
   })
 }

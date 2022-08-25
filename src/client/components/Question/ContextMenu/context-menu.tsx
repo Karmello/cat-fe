@@ -33,7 +33,7 @@ const ContextMenu = ({ question }: Props) => {
   } = useStoreData()
 
   const { getPageByKey } = usePage()
-  const { isLoading, isFetching, refetch, data: questionData } = useGetQuestion()
+  const { isFetching, refetch, data: questionData } = useGetQuestion()
   const { refetch: refetchQuestions } = useGetQuestions()
 
   const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
@@ -171,10 +171,8 @@ const ContextMenu = ({ question }: Props) => {
   return (
     <ReusableContextMenu
       label={t('question.contextMenu.label')}
-      isDisabled={isLoading || isFetching || isSubmitting}
-      isLoading={
-        isLoading || isFetching || isLoadingFollowQuestion || isLoadingUnfollowQuestion
-      }
+      isDisabled={isFetching || isSubmitting}
+      isLoading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
       items={menuItems}
       style={{ width: 120 }}
     />

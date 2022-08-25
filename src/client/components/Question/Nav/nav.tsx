@@ -21,14 +21,14 @@ const Nav = ({ currentQuestions }: Props) => {
     },
   } = useStoreData()
 
-  const { isLoading, isFetching } = useGetQuestion()
+  const { isFetching } = useGetQuestion()
   const { isSubmitting } = useCurrentQuestionContext()
   const dispatch = useDispatch()
 
   if (!currentQuestions || currentQuestions.count <= 1) return null
 
   const onNavigate = (direction: Direction) => {
-    if (isLoading || isFetching || isSubmitting) return
+    if (isFetching || isSubmitting) return
 
     document.getElementById('submit-form-clear-btn')?.click()
 

@@ -2,15 +2,14 @@ import { useEffect, useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { Modal } from 'semantic-ui-react'
 
-import { AccountStatus } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 import { storeQuestionData, toggleModal } from 'client/store/actions'
 import { useStoreData, useGetQuestion } from 'client/hooks'
+import { canUserFetchQuestionDetails } from 'client/hooks/useStoreData'
 import { Question } from 'client/components'
 
 const QuestionModal = () => {
   const {
-    app: { currentAccountStatus },
     modal: {
       [ModalName.QuestionModal]: { open, questionId },
     },
@@ -20,7 +19,7 @@ const QuestionModal = () => {
   const question = useGetQuestion()
 
   useEffect(() => {
-    if (questionId && currentAccountStatus !== AccountStatus.UNKNOWN) {
+    if (questionId && canUserFetchQuestionDetails()) {
       question.refetch()
     }
   }, [questionId])

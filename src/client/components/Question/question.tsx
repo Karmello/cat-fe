@@ -2,6 +2,7 @@ import { Placeholder, Divider } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
 
 import { ModalName, PageKey } from 'client/utils'
+import { canUserFetchQuestionDetails } from 'client/hooks/useStoreData'
 
 import {
   useCurrentQuestionContext,
@@ -42,6 +43,7 @@ const Question = () => {
   }
 
   const displayNav = currentPageKey !== PageKey.QuestionPage
+  const displayLoader = (isLoading || isFetching) && canUserFetchQuestionDetails()
   const displaySubmitForm = isEmpty(currentQuestion.voting) || isInReanswerMode
 
   return (
@@ -60,7 +62,7 @@ const Question = () => {
       </div>
       <Divider hidden />
       <Heading data={currentQuestion} />
-      {isLoading || isFetching ? (
+      {displayLoader ? (
         <Placeholder fluid style={{ height: '8px' }}>
           <Placeholder.Image rectangular />
         </Placeholder>
