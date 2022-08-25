@@ -25,7 +25,7 @@ const SnackBar = () => {
 
     const Link = link ? (
       <div style={linkContainerStyle}>
-        <a href={link.href} target="_new" style={linkStyle}>
+        <a href={link.href} target="_blank" rel="noreferrer" style={linkStyle}>
           {link.text}
         </a>
       </div>
