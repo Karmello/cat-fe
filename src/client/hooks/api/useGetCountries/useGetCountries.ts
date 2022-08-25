@@ -29,6 +29,7 @@ export default () => {
   const url = API_PATH + ApiUrlPath.Countries
 
   const getCountries = async (): Promise<TransformedCountriesData> => {
+    await new Promise(resolve => setTimeout(resolve, 1000))
     const res = await fetch(url)
     const body = (await res.json()) as GetCountriesData
 
@@ -36,7 +37,6 @@ export default () => {
       return Promise.reject(body)
     }
 
-    await new Promise(resolve => setTimeout(resolve, 1000))
     return transformData(body)
   }
 

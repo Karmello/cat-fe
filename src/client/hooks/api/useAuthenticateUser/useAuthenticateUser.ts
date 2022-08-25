@@ -24,13 +24,13 @@ export default ({ authType, onSuccess, onError }: Args) => {
     const token = getItem(X_AUTH_TOKEN)
     const authFormValues = getState().form[FormName.AuthenticationForm]
 
+    await new Promise(resolve => setTimeout(resolve, authFormValues ? 500 : 2000))
+
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
       body: JSON.stringify(authFormValues),
     })
-
-    await new Promise(resolve => setTimeout(resolve, authFormValues ? 500 : 2000))
 
     const body = (await res.json()) as IUser
 
