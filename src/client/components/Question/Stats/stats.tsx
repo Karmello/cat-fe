@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
 
@@ -14,7 +13,6 @@ type Props = {
 
 const Stats = ({ currentQuestion }: Props) => {
   const { t } = useTranslation()
-  const [highlightedRowNo, setHighlightedRowNo] = useState<number>(null)
 
   const votesData = getVotesData(currentQuestion)
   const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
@@ -24,13 +22,7 @@ const Stats = ({ currentQuestion }: Props) => {
     <>
       <Segment basic>
         {[...currentQuestion.answers, t('question.content.together')].map((text, i) => {
-          let color
-
-          if (i + 1 === highlightedRowNo) {
-            color = 'yellow'
-          } else {
-            color = i < currentQuestion.answers.length ? undefined : 'blue'
-          }
+          const color = i < currentQuestion.answers.length ? undefined : 'blue'
 
           return (
             <div key={i}>
@@ -105,7 +97,6 @@ const Stats = ({ currentQuestion }: Props) => {
         <ColumnChart
           data={statsData.filter(item => item.votes > 0)}
           totalVotes={totalVotesNum}
-          setHighlightedRowNo={setHighlightedRowNo}
         />
       </div>
     </>

@@ -8,7 +8,6 @@ import { getColumnsLabels } from './helpers'
 type Props = {
   data: QuestionStatsData
   totalVotes: number
-  setHighlightedRowNo: (rowNo: number) => void
 }
 
 const style = {
@@ -22,7 +21,7 @@ VictoryTheme.material.axis.style.tickLabels = {
   ...style,
 }
 
-const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: Props) => {
+const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
   const getColumnColor = ({ index }: { index: number }) => {
     return alpha(DARK_BROWN, Number(data[index].votes / totalVotes))
   }
@@ -33,7 +32,6 @@ const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: Props) 
       domainPadding={{ x: 25 }}
       width={650}
       height={250}
-      animate
     >
       <VictoryBar
         barWidth={50}
@@ -51,32 +49,6 @@ const ColumnChart = ({ data = [], totalVotes = 0, setHighlightedRowNo }: Props) 
           },
         }}
         data={data.map(item => item.chart)}
-        events={[
-          {
-            target: 'data',
-            eventHandlers: {
-              onMouseEnter: () => {
-                return [
-                  {
-                    mutation: props => {
-                      // eslint-disable-next-line react/prop-types
-                      setHighlightedRowNo(Number(props.datum.x))
-                    },
-                  },
-                ]
-              },
-              onMouseLeave: () => {
-                return [
-                  {
-                    mutation: () => {
-                      setHighlightedRowNo(null)
-                    },
-                  },
-                ]
-              },
-            },
-          },
-        ]}
       />
     </VictoryChart>
   )
