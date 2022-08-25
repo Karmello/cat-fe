@@ -18,6 +18,7 @@ export { default as useUrlManager } from './useUrlManager/useUrlManager'
 
 // api
 export { default as useAuthenticateUser } from './api/useAuthenticateUser/useAuthenticateUser'
+export { default as useFollowQuestion } from './api/useFollowQuestion/useFollowQuestion'
 export { default as useGetCountries } from './api/useGetCountries/useGetCountries'
 export { default as useGetQuestion } from './api/useGetQuestion/useGetQuestion'
 export { default as useGetQuestions } from './api/useGetQuestions/useGetQuestions'
@@ -25,3 +26,4 @@ export { default as useGetStats } from './api/useGetStats/useGetStats'
 export { default as useGetTopQuestions } from './api/useGetTopQuestions/useGetTopQuestions'
 export { default as useGetUser } from './api/useGetUser/useGetUser'
 export { default as useRegisterUser } from './api/useRegisterUser/useRegisterUser'
+export { default as useUnfollowQuestion } from './api/useUnfollowQuestion/useUnfollowQuestion'

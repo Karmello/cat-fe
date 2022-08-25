@@ -2,17 +2,19 @@ import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
 import isEmpty from 'lodash/isEmpty'
 
-import { AccountStatus, IQuestion } from 'atw-shared/utils'
-import { APP_ICONS, PageKey, ModalName, AppSnackBarType } from 'client/utils'
+import { AccountStatus, IQuestion, Filter } from 'atw-shared/utils'
+import { APP_ICONS, PageKey, ModalName, AppSnackBarType, FormName } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
-import { createFollowRequest, deleteFollowRequest } from 'client/http'
 
 import {
   useCurrentQuestionContext,
   useStoreData,
   useGetQuestion,
+  useGetQuestions,
   usePage,
+  useFollowQuestion,
+  useUnfollowQuestion,
 } from 'client/hooks'
 
 import { copyToClipboard } from './helpers'
@@ -27,10 +29,18 @@ const ContextMenu = ({ question }: Props) => {
   const {
     api: { user },
     app: { currentAccountStatus, currentPageKey },
+    form,
   } = useStoreData()
 
   const { getPageByKey } = usePage()
-  const { isLoading, isFetching, refetch } = useGetQuestion()
+  const { isLoading, isFetching, refetch, data: questionData } = useGetQuestion()
+  const { refetch: refetchQuestions } = useGetQuestions()
+
+  const { refetch: followQuestion, isFetching: isFetchingFollowQuestion } =
+    useFollowQuestion(String(questionData?.data[0]._id))
+
+  const { refetch: unfollowQuestion, isFetching: isFetchingUnfollowQuestion } =
+    useUnfollowQuestion(String(questionData?.data[0]._id))
 
   const { isSubmitting, isInReanswerMode, setIsInReanswerMode } =
     useCurrentQuestionContext()
@@ -98,9 +108,23 @@ const ContextMenu = ({ question }: Props) => {
       onClick: () => {
         if (isFollowable) {
           if (!question.isFollowedByRequestor) {
-            createFollowRequest(question)
+            followQuestion().then(() => {
+              refetch()
+            })
           } else {
-            deleteFollowRequest(question)
+            unfollowQuestion().then(() => {
+              if (
+                currentPageKey === PageKey.BrowseQuestionsPage &&
+                form[FormName.BrowseQuestionsForm].filter === Filter.Followed
+              ) {
+                setTimeout(() => {
+                  dispatch(toggleModal(ModalName.QuestionModal, false, null))
+                  setTimeout(() => {
+                    refetchQuestions()
+                  }, 200)
+                }, 200)
+              }
+            })
           }
         }
       },
@@ -141,8 +165,10 @@ const ContextMenu = ({ question }: Props) => {
   return (
     <ReusableContextMenu
       label={t('question.contextMenu.label')}
-      isDisabled={isFetching || isSubmitting}
-      isLoading={isFetching}
+      isDisabled={isLoading || isFetching || isSubmitting}
+      isLoading={
+        isLoading || isFetching || isFetchingFollowQuestion || isFetchingUnfollowQuestion
+      }
       items={menuItems}
       style={{ width: 120 }}
     />

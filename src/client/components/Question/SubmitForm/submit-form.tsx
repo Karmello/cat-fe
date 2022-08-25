@@ -11,22 +11,22 @@ import {
   ButtonGroup,
 } from 'semantic-ui-react'
 
+import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { createAnswerRequest, updateAnswerRequest } from 'client/http'
-import { useCurrentQuestionContext, useGetQuestion } from 'client/hooks'
+import { useCurrentQuestionContext } from 'client/hooks'
 
 import initialValues from './initial-values'
 
-const SubmitForm = () => {
+type Props = {
+  currentQuestion: IQuestion
+}
+
+const SubmitForm = ({ currentQuestion }: Props) => {
   const { t } = useTranslation()
 
   const { isInReanswerMode, setIsInReanswerMode, setIsSubmitting } =
     useCurrentQuestionContext()
-
-  const { data } = useGetQuestion()
-
-  const currentQuestion = data?.data[0]
-  if (!currentQuestion) return null
 
   const onSubmit = (
     values: QuestionSubmitFormValues,
