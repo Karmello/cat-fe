@@ -141,7 +141,7 @@ const ContextMenu = ({ question }: Props) => {
   return (
     <ReusableContextMenu
       label={t('question.contextMenu.label')}
-      isDisabled={isLoading || isSubmitting}
+      isDisabled={isFetching || isSubmitting}
       isLoading={isFetching}
       items={menuItems}
       style={{ width: 120 }}
