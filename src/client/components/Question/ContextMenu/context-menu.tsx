@@ -36,11 +36,31 @@ const ContextMenu = ({ question }: Props) => {
   const { isLoading, isFetching, refetch, data: questionData } = useGetQuestion()
   const { refetch: refetchQuestions } = useGetQuestions()
 
-  const { refetch: followQuestion, isFetching: isFetchingFollowQuestion } =
-    useFollowQuestion(String(questionData?.data[0]._id))
+  const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
+    useFollowQuestion(String(questionData?.data[0]._id), {
+      onSuccess: () => {
+        refetch()
+      },
+    })
 
-  const { refetch: unfollowQuestion, isFetching: isFetchingUnfollowQuestion } =
-    useUnfollowQuestion(String(questionData?.data[0]._id))
+  const { mutate: unfollowQuestion, isLoading: isLoadingUnfollowQuestion } =
+    useUnfollowQuestion(String(questionData?.data[0]._id), {
+      onSuccess: () => {
+        if (
+          currentPageKey === PageKey.BrowseQuestionsPage &&
+          form[FormName.BrowseQuestionsForm].filter === Filter.Followed
+        ) {
+          setTimeout(() => {
+            dispatch(toggleModal(ModalName.QuestionModal, false, null))
+            setTimeout(() => {
+              refetchQuestions()
+            }, 200)
+          }, 200)
+        } else {
+          refetch()
+        }
+      },
+    })
 
   const { isSubmitting, isInReanswerMode, setIsInReanswerMode } =
     useCurrentQuestionContext()
@@ -108,25 +128,9 @@ const ContextMenu = ({ question }: Props) => {
       onClick: () => {
         if (isFollowable) {
           if (!question.isFollowedByRequestor) {
-            followQuestion().then(() => {
-              refetch()
-            })
+            followQuestion()
           } else {
-            unfollowQuestion().then(() => {
-              if (
-                currentPageKey === PageKey.BrowseQuestionsPage &&
-                form[FormName.BrowseQuestionsForm].filter === Filter.Followed
-              ) {
-                setTimeout(() => {
-                  dispatch(toggleModal(ModalName.QuestionModal, false, null))
-                  setTimeout(() => {
-                    refetchQuestions()
-                  }, 200)
-                }, 200)
-              } else {
-                refetch()
-              }
-            })
+            unfollowQuestion()
           }
         }
       },
@@ -169,7 +173,7 @@ const ContextMenu = ({ question }: Props) => {
       label={t('question.contextMenu.label')}
       isDisabled={isLoading || isFetching || isSubmitting}
       isLoading={
-        isLoading || isFetching || isFetchingFollowQuestion || isFetchingUnfollowQuestion
+        isLoading || isFetching || isLoadingFollowQuestion || isLoadingUnfollowQuestion
       }
       items={menuItems}
       style={{ width: 120 }}
