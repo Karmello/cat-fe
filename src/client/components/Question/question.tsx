@@ -1,8 +1,15 @@
 import { Placeholder, Divider } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
 
-import { useCurrentQuestionContext, useGetQuestion, useStoreData } from 'client/hooks'
 import { PageKey } from 'client/utils'
+
+import {
+  useCurrentQuestionContext,
+  useGetQuestion,
+  useGetTopQuestions,
+  useGetQuestions,
+  useStoreData,
+} from 'client/hooks'
 
 import ContextMenu from './ContextMenu/context-menu'
 import Heading from './Heading/heading'
@@ -18,6 +25,8 @@ const Question = () => {
   const { isInReanswerMode } = useCurrentQuestionContext()
 
   const { isLoading, data } = useGetQuestion()
+  const { data: questionsData } = useGetQuestions()
+  const { data: topQuestionsData } = useGetTopQuestions()
 
   const currentQuestion = data?.data[0]
   if (!currentQuestion) return null
@@ -28,7 +37,15 @@ const Question = () => {
   return (
     <>
       <div style={{ display: 'flex' }}>
-        <div style={{ flex: 1 }}>{displayNav && <Nav />}</div>
+        <div style={{ flex: 1 }}>
+          {displayNav && (
+            <Nav
+              currentQuestions={
+                currentPageKey === PageKey.HomePage ? topQuestionsData : questionsData
+              }
+            />
+          )}
+        </div>
         <ContextMenu />
       </div>
       <Divider hidden />

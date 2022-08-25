@@ -1,31 +1,33 @@
 import { useDispatch } from 'react-redux'
 import { Button, Grid } from 'semantic-ui-react'
 
+import { IQuestion } from 'atw-shared/utils'
 import { Direction, ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 
-import {
-  useStoreData,
-  useCurrentQuestionContext,
-  useGetQuestion,
-  useGetQuestions,
-} from 'client/hooks'
+import { useStoreData, useCurrentQuestionContext, useGetQuestion } from 'client/hooks'
 
-const Nav = () => {
+type Props = {
+  currentQuestions: {
+    count: number
+    data: IQuestion[]
+  }
+}
+
+const Nav = ({ currentQuestions }: Props) => {
   const {
     modal: {
       [ModalName.QuestionModal]: { questionId, questionNo },
     },
   } = useStoreData()
 
-  const { data: currentQuestions } = useGetQuestions()
   const { isLoading } = useGetQuestion()
 
   const { isContextMenuLoading, isSubmitting } = useCurrentQuestionContext()
 
   const dispatch = useDispatch()
 
-  if (currentQuestions.count <= 1) return null
+  if (!currentQuestions || currentQuestions.count <= 1) return null
 
   const onNavigate = (direction: Direction) => {
     if (isLoading || isContextMenuLoading || isSubmitting) return
