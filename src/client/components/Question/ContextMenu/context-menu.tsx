@@ -2,8 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
 import isEmpty from 'lodash/isEmpty'
 
-import { AccountStatus, IQuestion, Filter } from 'atw-shared/utils'
-import { APP_ICONS, PageKey, ModalName, AppSnackBarType, FormName } from 'client/utils'
+import { AccountStatus, IQuestion } from 'atw-shared/utils'
+import { APP_ICONS, PageKey, ModalName, AppSnackBarType } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
 
@@ -11,7 +11,6 @@ import {
   useCurrentQuestionContext,
   useStoreData,
   useGetQuestion,
-  useGetQuestions,
   usePage,
   useFollowQuestion,
   useUnfollowQuestion,
@@ -29,12 +28,10 @@ const ContextMenu = ({ question }: Props) => {
   const {
     api: { user },
     app: { currentAccountStatus, currentPageKey },
-    form,
   } = useStoreData()
 
   const { getPageByKey } = usePage()
   const { isFetching, refetch, data: questionData } = useGetQuestion()
-  const { refetch: refetchQuestions } = useGetQuestions()
 
   const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion({
@@ -48,19 +45,7 @@ const ContextMenu = ({ question }: Props) => {
     useUnfollowQuestion({
       questionId: String(questionData?.data[0]._id),
       onSuccess: () => {
-        if (
-          currentPageKey === PageKey.BrowseQuestionsPage &&
-          form[FormName.BrowseQuestionsForm].filter === Filter.Followed
-        ) {
-          setTimeout(() => {
-            dispatch(toggleModal(ModalName.QuestionModal, false, null))
-            setTimeout(() => {
-              refetchQuestions()
-            }, 200)
-          }, 200)
-        } else {
-          refetch()
-        }
+        refetch()
       },
     })
 

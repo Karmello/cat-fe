@@ -2,7 +2,7 @@ import { useDispatch } from 'react-redux'
 import { Placeholder, Divider } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
-import { PageKey, ModalName, FormName, QUESTION_LIST_ITEM_SHOW_DELAY } from 'client/utils'
+import { PageKey, ModalName, FormName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { useStoreData, usePage } from 'client/hooks'
 
@@ -70,12 +70,7 @@ const QuestionsList = ({ activePage = 1, isLoading = false, data = [] }: Props) 
                   <ListItem
                     index={i}
                     activePage={activePage}
-                    animationDelay={Math.round(
-                      QUESTION_LIST_ITEM_SHOW_DELAY /
-                        (data.length < READ_QUESTIONS_MAX
-                          ? data.length
-                          : READ_QUESTIONS_MAX)
-                    )}
+                    animationDelay={5}
                     item={item}
                     onItemClick={onItemClick}
                     onAvatarClick={onAvatarClick}

@@ -75,7 +75,7 @@ const Nav = ({ currentQuestions }: Props) => {
     <Grid.Column verticalAlign="middle">
       <Button.Group>
         <Button icon="left chevron" onClick={onNavPrevClick} />
-        <Button.Or text={questionNo} />
+        <Button active>{questionNo}</Button>
         <Button icon="right chevron" onClick={onNavNextClick} />
       </Button.Group>
     </Grid.Column>
