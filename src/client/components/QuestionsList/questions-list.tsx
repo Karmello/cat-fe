@@ -66,7 +66,7 @@ const QuestionsList = ({ activePage = 1, isLoading = false, data = [] }: Props) 
                   maxWidth: '400px',
                 }}
               >
-                <div style={{ cursor: 'pointer', height: '100%' }} onClick={onItemClick}>
+                <div style={{ height: '100%' }}>
                   <ListItem
                     index={i}
                     activePage={activePage}

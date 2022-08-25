@@ -23,7 +23,7 @@ const ListItem = (props: Props) => {
     app: { currentAccountStatus },
   } = useStoreData()
 
-  const [isHovered, setIsHovered] = useState<boolean>(false)
+  const [isTextHovered, setIsTextHovered] = useState<boolean>(false)
 
   useEffect(() => {
     if (!visible) {
@@ -41,31 +41,35 @@ const ListItem = (props: Props) => {
             display: 'flex',
             alignItems: 'center',
           }}
-          onMouseEnter={() => {
-            setIsHovered(true)
-          }}
-          onMouseLeave={() => {
-            setIsHovered(false)
-          }}
         >
-          <div style={{ paddingRight: '15px' }}>
+          <div style={{ marginRight: '15px' }}>
             <UserAvatar
               customUserId={item.creatorId.toString()}
               size="S"
-              onClick={
-                currentAccountStatus !== AccountStatus.UNKNOWN
-                  ? onAvatarClick
-                  : onItemClick
-              }
+              onClick={currentAccountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
             />
           </div>
           <div
-            style={{ flex: 1, backgroundColor: isHovered ? 'lightyellow' : 'initial' }}
+            style={{
+              cursor: 'pointer',
+              flex: 1,
+            }}
           >
             <Header
               as="h4"
-              style={{ margin: 0, fontStyle: 'italic' }}
+              style={{
+                margin: 0,
+                fontStyle: 'italic',
+                backgroundColor: isTextHovered ? 'lightyellow' : 'initial',
+              }}
               content={item.text}
+              onMouseEnter={() => {
+                setIsTextHovered(true)
+              }}
+              onMouseLeave={() => {
+                setIsTextHovered(false)
+              }}
+              onClick={onItemClick}
             />
           </div>
         </div>
