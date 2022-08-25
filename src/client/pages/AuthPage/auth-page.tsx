@@ -72,7 +72,7 @@ const AuthPage = () => {
     },
   })
 
-  const { refetch: register } = useRegisterUser({
+  const { mutateAsync: register } = useRegisterUser({
     onSuccess: data => {
       dispatch(storeUser(data))
       dispatch(setCurrentAccountStatus(getAccountStatus(data)))

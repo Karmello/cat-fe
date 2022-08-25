@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
 import { FormName } from 'client/utils'
@@ -6,7 +6,12 @@ import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { storeAuthToken } from 'client/store/actions'
 
-export default ({ onSuccess, onError }) => {
+type Args = {
+  onSuccess: (data: IUser) => void
+  onError: (err) => void
+}
+
+export default ({ onSuccess, onError }: Args) => {
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.User
 
@@ -36,8 +41,7 @@ export default ({ onSuccess, onError }) => {
     }
   }
 
-  return useQuery<IUser>([url], registerUser, {
-    enabled: false,
+  return useMutation<IUser>(registerUser, {
     onSuccess,
     onError,
   })
