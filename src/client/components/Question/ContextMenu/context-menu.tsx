@@ -37,14 +37,16 @@ const ContextMenu = ({ question }: Props) => {
   const { refetch: refetchQuestions } = useGetQuestions()
 
   const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
-    useFollowQuestion(String(questionData?.data[0]._id), {
+    useFollowQuestion({
+      questionId: String(questionData?.data[0]._id),
       onSuccess: () => {
         refetch()
       },
     })
 
   const { mutate: unfollowQuestion, isLoading: isLoadingUnfollowQuestion } =
-    useUnfollowQuestion(String(questionData?.data[0]._id), {
+    useUnfollowQuestion({
+      questionId: String(questionData?.data[0]._id),
       onSuccess: () => {
         if (
           currentPageKey === PageKey.BrowseQuestionsPage &&

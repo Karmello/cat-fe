@@ -52,7 +52,7 @@ const RootPage = () => {
     }
   }
 
-  const { refetch: authenticate } = useAuthenticateUser({
+  const { mutateAsync: authenticate } = useAuthenticateUser({
     authType: 'TOKEN',
     onSuccess: data => {
       dispatch(storeUser(data))

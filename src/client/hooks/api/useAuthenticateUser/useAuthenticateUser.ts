@@ -1,11 +1,10 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
 import { FormName } from 'client/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
-
 import { storeAuthToken } from 'client/store/actions'
+import { useLocalStorage } from 'client/hooks'
 
 type Args = {
   authType: 'TOKEN' | 'CREDENTIALS'
@@ -45,8 +44,7 @@ export default ({ authType, onSuccess, onError }: Args) => {
     }
   }
 
-  return useQuery<IUser>([url, authType], authenticateUser, {
-    enabled: false,
+  return useMutation<IUser>([url, authType], authenticateUser, {
     onSuccess,
     onError,
   })

@@ -4,7 +4,12 @@ import { ApiUrlPath, X_AUTH_TOKEN, IFollow } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 
-export default (questionId: string, { onSuccess }) => {
+type Args = {
+  questionId: string
+  onSuccess: () => void
+}
+
+export default ({ questionId, onSuccess }: Args) => {
   const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.Follow
 

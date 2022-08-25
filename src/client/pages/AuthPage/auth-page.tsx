@@ -46,7 +46,7 @@ const AuthPage = () => {
 
   useEffect(() => setLoginApiError(''), [])
 
-  const { refetch: authenticate } = useAuthenticateUser({
+  const { mutateAsync: authenticate } = useAuthenticateUser({
     authType: 'CREDENTIALS',
     onSuccess: data => {
       dispatch(storeUser(data))
