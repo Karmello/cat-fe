@@ -123,6 +123,8 @@ const ContextMenu = ({ question }: Props) => {
                     refetchQuestions()
                   }, 200)
                 }, 200)
+              } else {
+                refetch()
               }
             })
           }
