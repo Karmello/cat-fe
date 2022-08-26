@@ -5,7 +5,6 @@ export { default as updateUserDetailsRequest } from './user/updateUserDetails'
 
 // question
 export { default as createQuestionRequest } from './question/createQuestion'
-export { default as deleteQuestionRequest } from './question/deleteQuestion'
 
 // report
 export { default as createQuestionReportRequest } from './report/createReport'

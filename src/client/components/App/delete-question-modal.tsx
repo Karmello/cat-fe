@@ -1,37 +1,34 @@
-import { useState, useMemo, useCallback } from 'react'
+import { useMemo, useCallback } from 'react'
 import { useDispatch } from 'react-redux'
 import { Form, Button, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { ModalName } from 'client/utils'
-import { useStoreData } from 'client/hooks'
-import { deleteQuestionRequest } from 'client/http'
+import { useStoreData, useDeleteQuestion } from 'client/hooks'
 import { toggleModal } from 'client/store/actions'
 
 const DeleteQuestionModal = () => {
-  const [isLoading, setIsLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
   const { t } = useTranslation()
 
   const {
     modal: {
       [ModalName.DeleteQuestionModal]: { open },
+      [ModalName.QuestionModal]: { questionId },
     },
-    api: { question },
   } = useStoreData()
 
-  const onReqEnd = useCallback(() => {
-    setIsLoading(false)
-  }, [])
+  const { mutateAsync: deleteQuestion, isLoading: isDeleting } =
+    useDeleteQuestion(questionId)
 
-  const onDelete = useCallback(() => {
-    setIsLoading(true)
-    deleteQuestionRequest(question._id.toString()).then(onReqEnd, onReqEnd)
-  }, [question])
+  const onDelete = async () => {
+    await deleteQuestion()
+    dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
+    dispatch(toggleModal(ModalName.QuestionModal, false, null))
+  }
 
   const onCloseClick = useCallback(() => {
     dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
-    dispatch(toggleModal(ModalName.ReportQuestionModal, false))
   }, [])
 
   return useMemo(() => {
@@ -45,7 +42,7 @@ const DeleteQuestionModal = () => {
         </Modal.Header>
         <Modal.Content>
           {t('app.modals.deleteQuestion.description')}
-          {isLoading && (
+          {isDeleting && (
             <Segment basic padded>
               <Divider hidden />
               <Form loading={true}>
@@ -57,12 +54,12 @@ const DeleteQuestionModal = () => {
         <Modal.Actions>
           <Button.Group>
             <Button
-              disabled={isLoading}
+              disabled={isDeleting}
               content={t('common.buttons.cancel')}
               onClick={onCloseClick}
             />
             <Button
-              disabled={isLoading}
+              disabled={isDeleting}
               content={t('common.buttons.delete')}
               onClick={onDelete}
               color="red"
@@ -71,7 +68,7 @@ const DeleteQuestionModal = () => {
         </Modal.Actions>
       </Modal>
     )
-  }, [open, isLoading])
+  }, [open, isDeleting])
 }
 
 export default DeleteQuestionModal
