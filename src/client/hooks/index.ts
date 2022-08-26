@@ -28,3 +28,4 @@ export { default as useGetTopQuestions } from './api/useGetTopQuestions/useGetTo
 export { default as useGetUser } from './api/useGetUser/useGetUser'
 export { default as useRegisterUser } from './api/useRegisterUser/useRegisterUser'
 export { default as useUnfollowQuestion } from './api/useUnfollowQuestion/useUnfollowQuestion'
+export { default as useUpdateAnswer } from './api/useUpdateAnswer/useUpdateAnswer'

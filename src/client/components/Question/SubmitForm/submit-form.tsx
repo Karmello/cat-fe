@@ -15,9 +15,14 @@ import {
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues, ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { updateAnswerRequest } from 'client/http'
-import { useCurrentQuestionContext, useCreateAnswer, useGetQuestion } from 'client/hooks'
 import { canUserCreateAnswer } from 'client/hooks/useStoreData'
+
+import {
+  useCurrentQuestionContext,
+  useCreateAnswer,
+  useUpdateAnswer,
+  useGetQuestion,
+} from 'client/hooks'
 
 import initialValues from './initial-values'
 
@@ -29,6 +34,7 @@ const SubmitForm = ({ currentQuestion }: Props) => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const { mutateAsync: createAnswer } = useCreateAnswer(currentQuestion)
+  const { mutateAsync: updateAnswer } = useUpdateAnswer(currentQuestion)
   const { refetch: refetchQuestion } = useGetQuestion()
 
   const { isInReanswerMode, setIsInReanswerMode, setIsSubmitting } =
@@ -40,13 +46,12 @@ const SubmitForm = ({ currentQuestion }: Props) => {
   ): Promise<unknown> => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
     if (isInReanswerMode) {
-      const onReqEnd = () => {
-        setIsSubmitting(false)
-        setIsInReanswerMode(false)
-        resetForm()
-      }
       setIsSubmitting(true)
-      updateAnswerRequest(currentQuestion, values).then(onReqEnd, onReqEnd)
+      await updateAnswer({ formValues: values })
+      await refetchQuestion()
+      setIsInReanswerMode(false)
+      setIsSubmitting(false)
+      resetForm()
     } else {
       if (canUserCreateAnswer()) {
         setIsSubmitting(true)
