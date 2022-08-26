@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, CSSProperties } from 'react'
+import { useState, useMemo, useCallback } from 'react'
 import { useDispatch } from 'react-redux'
 import { Form, Button, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
@@ -7,12 +7,6 @@ import { ModalName } from 'client/utils'
 import { useStoreData } from 'client/hooks'
 import { deleteQuestionRequest } from 'client/http'
 import { toggleModal } from 'client/store/actions'
-
-const modalStyle = {
-  position: 'absolute',
-  top: '50%',
-  transform: 'translateY(-50%)',
-} as CSSProperties
 
 const DeleteQuestionModal = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false)
@@ -44,13 +38,7 @@ const DeleteQuestionModal = () => {
     if (!open) return null
 
     return (
-      <Modal
-        size="mini"
-        open={open}
-        onClose={onCloseClick}
-        centered={true}
-        style={modalStyle}
-      >
+      <Modal size="tiny" open={open} onClose={onCloseClick} centered={true}>
         <Modal.Header>
           <Icon name="remove" color="red" style={{ marginRight: 10 }} />
           {t('app.modals.deleteQuestion.header')}

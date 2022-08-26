@@ -1,4 +1,4 @@
-import { useState, useMemo, CSSProperties, useCallback } from 'react'
+import { useState, useMemo, useCallback } from 'react'
 import { useDispatch } from 'react-redux'
 import { Formik } from 'formik'
 import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
@@ -9,12 +9,6 @@ import { ModalName, AppSnackBarType } from 'client/utils'
 import { useStoreData } from 'client/hooks'
 import { createQuestionReportRequest } from 'client/http'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
-
-const modalStyle = {
-  position: 'absolute',
-  top: '50%',
-  transform: 'translateY(-50%)',
-} as CSSProperties
 
 const ReportQuestionModal = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false)
@@ -76,13 +70,7 @@ const ReportQuestionModal = () => {
           const onSubmit = () => handleSubmit()
 
           return (
-            <Modal
-              size="mini"
-              open={open}
-              onClose={onCancel}
-              centered={true}
-              style={modalStyle}
-            >
+            <Modal size="tiny" open={open} onClose={onCancel} centered={true}>
               <Modal.Header
                 content={
                   <>

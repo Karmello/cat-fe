@@ -17,10 +17,12 @@ import {
 const QuestionModal = () => {
   const {
     app: { currentPageKey },
-    modal: {
-      [ModalName.QuestionModal]: { open, questionId },
-    },
+    modal,
   } = useStoreData()
+
+  const questionModal = modal[ModalName.QuestionModal]
+  const deleteQuestionModal = modal[ModalName.DeleteQuestionModal]
+  const reportQuestionModal = modal[ModalName.ReportQuestionModal]
 
   const dispatch = useDispatch()
   const question = useGetQuestion()
@@ -28,13 +30,13 @@ const QuestionModal = () => {
   const topQuestions = useGetTopQuestions()
 
   useEffect(() => {
-    if (questionId && canUserFetchQuestionDetails()) {
+    if (questionModal.questionId && canUserFetchQuestionDetails()) {
       question.refetch()
     }
-  }, [questionId])
+  }, [questionModal.questionId])
 
   useEffect(() => {
-    if (!questionId) {
+    if (!questionModal.questionId) {
       setTimeout(() => {
         if (currentPageKey === PageKey.HomePage) {
           topQuestions.refetch()
@@ -43,7 +45,7 @@ const QuestionModal = () => {
         }
       }, 100)
     }
-  }, [questionId])
+  }, [questionModal.questionId])
 
   const onClose = () => {
     dispatch(toggleModal(ModalName.QuestionModal, false, null))
@@ -51,10 +53,12 @@ const QuestionModal = () => {
   }
 
   return useMemo(() => {
-    if (!questionId) return null
+    if (!questionModal.questionId) return null
     return (
       <Modal
-        open={open}
+        open={
+          questionModal.open && !deleteQuestionModal.open && !reportQuestionModal.open
+        }
         centered={true}
         onClose={onClose}
         style={{ height: 'calc(92vh)', overflowY: 'scroll' }}
@@ -64,7 +68,7 @@ const QuestionModal = () => {
         </Modal.Content>
       </Modal>
     )
-  }, [questionId])
+  }, [questionModal.questionId, deleteQuestionModal.open, reportQuestionModal.open])
 }
 
 export default QuestionModal
