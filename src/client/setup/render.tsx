@@ -12,6 +12,7 @@ import createStore from 'client/store'
 import { App } from 'client/components'
 
 let history: History
+let queryClient: QueryClient
 
 const parseDomInitState = (): State | null => {
   const initialStateElement = document.getElementById('initialState')
@@ -39,7 +40,7 @@ export default () => {
     })
   }
 
-  const queryClient = new QueryClient({
+  queryClient = new QueryClient({
     defaultOptions: {
       queries: {
         refetchOnWindowFocus: false,
@@ -66,3 +67,5 @@ export const getHistory = (): History => history
 export const setHistory = (newHistory: History) => {
   history = newHistory
 }
+
+export const getQueryClient = (): QueryClient => queryClient

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, SortBy } from 'atw-shared/utils'
-import { FormName, PageKey } from 'client/utils'
+import { ModalName, FormName, PageKey } from 'client/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage, useBrowseQuestionsContext } from 'client/hooks'
 
@@ -20,7 +20,7 @@ type GetQuestionsParams = {
 }
 
 export default () => {
-  const { app, environment, form } = getStore().getState()
+  const { app, environment, form, modal } = getStore().getState()
   const { activePage } = useBrowseQuestionsContext()
 
   const url = environment.API_PATH + ApiUrlPath.Questions
@@ -70,7 +70,9 @@ export default () => {
   }
 
   return useQuery<GetQuestionsData>([url, formValues, activePage], getQuestions, {
-    enabled: app.currentPageKey === PageKey.BrowseQuestionsPage,
+    enabled:
+      app.currentPageKey === PageKey.BrowseQuestionsPage &&
+      !modal[ModalName.QuestionModal].open,
     keepPreviousData: true,
     cacheTime: 0,
   })
