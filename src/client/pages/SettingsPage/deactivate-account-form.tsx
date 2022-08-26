@@ -2,7 +2,7 @@ import { Formik } from 'formik'
 import { useTranslation } from 'react-i18next'
 import { Button, Divider, Form, Checkbox, Message } from 'semantic-ui-react'
 
-import { getDeactivationLink } from 'client/http'
+import { useGetDeactivationLink } from 'client/hooks'
 
 import ConfirmModal from './confirm-modal'
 
@@ -10,6 +10,7 @@ let showModal
 
 const DeactivateAccounForm = () => {
   const { t } = useTranslation()
+  const { refetch: getDeactivationLink } = useGetDeactivationLink()
 
   return (
     <>

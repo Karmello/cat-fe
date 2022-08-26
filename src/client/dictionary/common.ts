@@ -11,6 +11,7 @@ export default {
       proceed: 'Proceed',
       cancel: 'Cancel',
       clear: 'Clear',
+      deactivate: 'Deactivate',
     },
     sex: {
       female: 'Female',

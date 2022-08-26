@@ -1,7 +1,3 @@
-// common
-export { default as getActivationLink } from './common/getActivationLink'
-export { default as getDeactivationLink } from './common/getDeactivationLink'
-
 // user
 export { default as makePaymentRequest } from './user/makePayment'
 export { default as updatePasswordRequest } from './user/updatePassword'
