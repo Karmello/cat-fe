@@ -13,6 +13,7 @@ import {
   AboutPage,
   CreateQuestionPage,
   BrowseQuestionsPage,
+  RandomQuestionPage,
   QuestionPage,
   ErrorPage,
 } from 'client/pages'
@@ -81,6 +82,14 @@ export default () => {
       component: BrowseQuestionsPage,
       style: {
         minHeight: '2400px',
+      },
+    },
+    [PageKey.RandomQuestionPage]: {
+      key: PageKey.RandomQuestionPage,
+      path: '/random',
+      component: RandomQuestionPage,
+      style: {
+        minHeight: '1000px',
       },
     },
     [PageKey.QuestionPage]: {

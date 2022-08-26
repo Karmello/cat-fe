@@ -68,12 +68,18 @@ const TopBar = () => {
       >
         {t('rootPage.topBar.appName')}
       </Menu.Item>
-      <Menu.Item
-        onClick={getOnClickHandler(PageKey.BrowseQuestionsPage)}
-        disabled={disabled}
-      >
-        {t('rootPage.topBar.browse')}
-      </Menu.Item>
+      <Menu.Menu>
+        <Dropdown item text={t('rootPage.topBar.browse.label')} disabled={disabled}>
+          <Dropdown.Menu>
+            <Dropdown.Item onClick={getOnClickHandler(PageKey.BrowseQuestionsPage)}>
+              {t('rootPage.topBar.browse.items.all')}
+            </Dropdown.Item>
+            <Dropdown.Item onClick={getOnClickHandler(PageKey.RandomQuestionPage)}>
+              {t('rootPage.topBar.browse.items.random')}
+            </Dropdown.Item>
+          </Dropdown.Menu>
+        </Dropdown>
+      </Menu.Menu>
       <Menu.Item
         onClick={getOnClickHandler(PageKey.CreateQuestionPage)}
         disabled={disabled}

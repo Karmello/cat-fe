@@ -5,7 +5,13 @@ export default {
   [Lang.EN]: {
     topBar: {
       appName: APP_NAME,
-      browse: 'Browse',
+      browse: {
+        label: 'Browse',
+        items: {
+          all: 'All',
+          random: 'Random',
+        },
+      },
       create: 'Create',
       menu: {
         label: 'Menu',
