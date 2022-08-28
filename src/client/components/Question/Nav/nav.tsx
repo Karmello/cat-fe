@@ -2,11 +2,11 @@ import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Grid } from 'semantic-ui-react'
 
-import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
+import { IQuestion } from 'atw-shared/utils'
 import { Direction, ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 
-import { useStoreData, useCurrentQuestionContext, useGetQuestion } from 'client/hooks'
+import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
 
 type Props = {
   currentQuestions: {
@@ -23,14 +23,13 @@ const Nav = ({ currentQuestions }: Props) => {
   } = useStoreData()
 
   const { t } = useTranslation()
-  const { isFetching } = useGetQuestion()
   const { isSubmitting } = useCurrentQuestionContext()
   const dispatch = useDispatch()
 
   if (!currentQuestions || currentQuestions.count <= 1) return null
 
   const onNavigate = (direction: Direction) => {
-    if (isFetching || isSubmitting) return
+    if (isSubmitting) return
 
     document.getElementById('submit-form-clear-btn')?.click()
 
@@ -73,13 +72,14 @@ const Nav = ({ currentQuestions }: Props) => {
     onNavigate(Direction.Next)
   }
 
+  const current = currentQuestions.data.findIndex(q => q._id === questionId) + 1
+  const total = currentQuestions.data.length
+
   return (
     <Grid.Column verticalAlign="middle">
       <Button.Group>
         <Button icon="left chevron" onClick={onNavPrevClick} />
-        <Button active>
-          {t('question.nav.info', { current: questionNo, total: READ_QUESTIONS_MAX })}
-        </Button>
+        <Button active>{t('question.nav.info', { current, total })}</Button>
         <Button icon="right chevron" onClick={onNavNextClick} />
       </Button.Group>
     </Grid.Column>
