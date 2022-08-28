@@ -194,6 +194,7 @@ const UpdateUserDetailsForm = () => {
                 loading={isLoadingCountries}
                 search
                 selection
+                clearable
                 error={handleError(errors, 'country')}
               />
               <Divider hidden />

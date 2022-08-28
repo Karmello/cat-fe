@@ -7,7 +7,6 @@ import { toggleModal } from 'client/store/actions'
 import { RootPage } from 'client/pages'
 import { CurrentQuestionProvider, BrowseQuestionsProvider } from 'client/hooks'
 
-import Loader from './loader'
 import SnackBar from './snack-bar'
 import NoAccessModal from './no-access-modal'
 import DeleteQuestionModal from './delete-question-modal'
@@ -36,7 +35,6 @@ const App = () => {
     <div id="App">
       <BrowseQuestionsProvider>
         <CurrentQuestionProvider>
-          <Loader />
           <SnackBar />
           <NoAccessModal />
           <QuestionModal />

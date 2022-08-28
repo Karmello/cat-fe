@@ -1,7 +1,8 @@
 import { useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Button, Grid } from 'semantic-ui-react'
 
-import { IQuestion } from 'atw-shared/utils'
+import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { Direction, ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 
@@ -21,6 +22,7 @@ const Nav = ({ currentQuestions }: Props) => {
     },
   } = useStoreData()
 
+  const { t } = useTranslation()
   const { isFetching } = useGetQuestion()
   const { isSubmitting } = useCurrentQuestionContext()
   const dispatch = useDispatch()
@@ -75,7 +77,9 @@ const Nav = ({ currentQuestions }: Props) => {
     <Grid.Column verticalAlign="middle">
       <Button.Group>
         <Button icon="left chevron" onClick={onNavPrevClick} />
-        <Button active>{questionNo}</Button>
+        <Button active>
+          {t('question.nav.info', { current: questionNo, total: READ_QUESTIONS_MAX })}
+        </Button>
         <Button icon="right chevron" onClick={onNavNextClick} />
       </Button.Group>
     </Grid.Column>

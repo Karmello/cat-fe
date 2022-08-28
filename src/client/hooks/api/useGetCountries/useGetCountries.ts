@@ -14,7 +14,6 @@ type TransformedCountriesData = {
 
 const transformData = (body: GetCountriesData): TransformedCountriesData => {
   return [
-    { key: '', value: '', flag: '', text: '' },
     ...body.map(({ _id, name }) => ({
       key: _id,
       value: _id,

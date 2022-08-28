@@ -16,7 +16,6 @@ import {
 
 import {
   switchPage,
-  toggleLoading,
   toggleSnackBar,
   storeUser,
   storeAuthToken,
@@ -27,6 +26,7 @@ import {
   storeFormState,
 } from 'client/store/actions'
 
+import Loader from './loader'
 import TopBar from './top-bar'
 import Footer from './footer'
 import AccountActivationMsg from './account-activation-msg'
@@ -52,7 +52,7 @@ const RootPage = () => {
     }
   }
 
-  const { mutateAsync: authenticate } = useAuthenticateUser({
+  const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
     authType: 'TOKEN',
     onSuccess: data => {
       dispatch(storeUser(data))
@@ -69,7 +69,6 @@ const RootPage = () => {
       } else {
         updateCurrentPageKey(targetPage.key)
       }
-      dispatch(toggleLoading(false))
     },
     onError: () => {
       removeItem(X_AUTH_TOKEN)
@@ -108,7 +107,6 @@ const RootPage = () => {
   useEffect(() => {
     const authToken = getItem(X_AUTH_TOKEN)
     if (authToken) {
-      dispatch(toggleLoading(true))
       authenticate()
     }
   }, [])
@@ -151,7 +149,9 @@ const RootPage = () => {
 
   return useMemo(() => {
     // Showing white empty page when root page as current page
-    if (currentPageKey === PageKey.RootPage) return null
+    if (currentPageKey === PageKey.RootPage) {
+      return <Loader isLoading={isAuthenticating} />
+    }
 
     const currentPage = getPageByKey(currentPageKey)
 
@@ -170,7 +170,7 @@ const RootPage = () => {
         <Footer />
       </>
     )
-  }, [currentPageKey])
+  }, [currentPageKey, isAuthenticating])
 }
 
 export default RootPage

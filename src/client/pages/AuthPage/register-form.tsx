@@ -233,6 +233,7 @@ const RegisterForm = ({
                 disabled={isSubmitting || isLoadingCountries}
                 search
                 selection
+                clearable
                 error={handleError(errors, 'country')}
                 loading={isLoadingCountries}
               />

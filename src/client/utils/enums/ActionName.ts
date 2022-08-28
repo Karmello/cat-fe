@@ -4,7 +4,6 @@ enum ActionName {
   StoreAuthToken = 'STORE_AUTH_TOKEN',
   SetError = 'SET_ERROR',
   SwitchPage = 'SWITCH_PAGE',
-  ToggleLoading = 'TOGGLE_LOADING',
   ToggleModal = 'TOGGLE_MODAL',
   ToggleSnackBar = 'TOGGLE_SNACK_BAR',
   // form

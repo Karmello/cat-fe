@@ -6,16 +6,13 @@ import { PageKey, ModalName } from 'client/utils'
 import { getStore } from 'client/store'
 import { getDelayReqPromise } from 'client/helpers'
 import { usePage } from 'client/hooks'
-import { toggleLoading, toggleModal, setError } from 'client/store/actions'
+import { toggleModal, setError } from 'client/store/actions'
 
 export default async (err: AxiosError) => {
   const { navigateTo } = usePage()
   const { dispatch } = getStore()
 
   await getDelayReqPromise(err.response)
-
-  // turning off app loader
-  dispatch(toggleLoading(false))
 
   // making sure question modal is closed
   dispatch(toggleModal(ModalName.QuestionModal, false, null))

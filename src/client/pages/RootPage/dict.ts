@@ -3,6 +3,9 @@ import { APP_NAME } from 'client/utils'
 
 export default {
   [Lang.EN]: {
+    loader: {
+      content: 'Authenticating ...',
+    },
     topBar: {
       appName: APP_NAME,
       browse: {

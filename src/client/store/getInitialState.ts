@@ -28,7 +28,6 @@ export default (state: State) => {
       ...state.configuration,
     },
     app: {
-      isLoading: false,
       currentAccountStatus: AccountStatus.UNKNOWN,
       currentPageKey: PageKey.RootPage,
       snackBar: {
