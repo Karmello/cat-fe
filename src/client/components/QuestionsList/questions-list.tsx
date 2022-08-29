@@ -34,51 +34,48 @@ const QuestionsList = ({ activePage = 1, isLoading = false, data = [] }: Props) 
       <div
         style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}
       >
-        {!isLoading &&
-          data.map((item: IQuestion, i) => {
-            const onItemClick = () =>
-              !isLoading &&
-              dispatch(
-                toggleModal(
-                  ModalName.QuestionModal,
-                  true,
-                  item._id.toString(),
-                  (activePage - 1) * READ_QUESTIONS_MAX + i + 1
-                )
+        {data.map((item: IQuestion, i) => {
+          const onItemClick = () =>
+            !isLoading &&
+            dispatch(
+              toggleModal(
+                ModalName.QuestionModal,
+                true,
+                item._id.toString(),
+                (activePage - 1) * READ_QUESTIONS_MAX + i + 1
               )
-
-            const onAvatarClick = () =>
-              !isLoading &&
-              navigateTo(PageKey.ProfilePage, { _id: item.creatorId.toString() })
-
-            let key = `${browseQuestionsForm.filter}_${item._id}`
-            if (browseQuestionsForm.userFilter) {
-              key += `_${browseQuestionsForm.userFilter._id}`
-            }
-
-            return (
-              <div
-                key={key}
-                style={{
-                  flexGrow: 1,
-                  flexBasis: '33%',
-                  minWidth: '300px',
-                  maxWidth: '400px',
-                }}
-              >
-                <div style={{ height: '100%' }}>
-                  <ListItem
-                    index={i}
-                    activePage={activePage}
-                    animationDelay={5}
-                    item={item}
-                    onItemClick={onItemClick}
-                    onAvatarClick={onAvatarClick}
-                  />
-                </div>
-              </div>
             )
-          })}
+
+          const onAvatarClick = () =>
+            !isLoading &&
+            navigateTo(PageKey.ProfilePage, { _id: item.creatorId.toString() })
+
+          let key = `${browseQuestionsForm.filter}_${item._id}`
+          if (browseQuestionsForm.userFilter) {
+            key += `_${browseQuestionsForm.userFilter._id}`
+          }
+
+          return (
+            <div
+              key={key}
+              style={{
+                flexGrow: 1,
+                flexBasis: '33%',
+                minWidth: '300px',
+                maxWidth: '400px',
+              }}
+            >
+              <div style={{ height: '100%' }}>
+                <ListItem
+                  activePage={activePage}
+                  item={item}
+                  onItemClick={onItemClick}
+                  onAvatarClick={onAvatarClick}
+                />
+              </div>
+            </div>
+          )
+        })}
       </div>
     </>
   )

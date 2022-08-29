@@ -59,7 +59,7 @@ const ContextMenu = ({ question }: Props) => {
 
   if (user) {
     if (currentAccountStatus === AccountStatus.PAID) {
-      isDeletable = user._id === question.creatorId && currentPageKey !== PageKey.HomePage
+      isDeletable = user._id === question.creatorId
       isFollowable = user._id !== question.creatorId
       isReportable = user._id !== question.creatorId
     }
