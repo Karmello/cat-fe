@@ -1,7 +1,7 @@
 import aws4 from 'aws4'
 import { AxiosResponse } from 'axios'
 
-import instance from 'client/http/aws'
+import instance from 'client/aws'
 import { getStore } from 'client/store'
 
 export default (url: string): Promise<AxiosResponse> => {

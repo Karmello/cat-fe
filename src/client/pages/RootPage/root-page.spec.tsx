@@ -10,24 +10,6 @@ import RootPage from './root-page'
 const { setItem } = useLocalStorage()
 const { config: pageConfig } = usePage()
 
-jest.mock('client/http', () => {
-  const original = jest.requireActual('client/http')
-  return {
-    ...original,
-    authenticateUserRequest: jest.fn(() =>
-      Promise.resolve({
-        config: { registeredAt: 1592498322000, confirmed: false },
-        _id: '5eeb989252c1dc555c2d676e',
-        email: 'sophie.dee@gmail.com',
-        username: 'SophieDee',
-        dateOfBirth: '1984-01-17',
-        country: 'GB',
-        sex: 'F',
-      })
-    ),
-  }
-})
-
 const getState = () => {
   return getStore().getState()
 }

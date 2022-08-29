@@ -1,6 +1,6 @@
 import aws4 from 'aws4'
 
-import instance from 'client/http/aws'
+import instance from 'client/aws'
 import { getStore } from 'client/store'
 
 export default async (url: string, data: unknown): Promise<unknown> => {
