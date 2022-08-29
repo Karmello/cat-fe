@@ -1,4 +1,4 @@
-import { FunctionComponent } from 'react'
+import { CSSProperties, FunctionComponent } from 'react'
 
 import { PageKey } from 'client/utils'
 
@@ -9,6 +9,7 @@ type PageConfig = {
   authRequired?: boolean
   disableOnInitEnter?: boolean
   disableRedirectToAuth?: boolean
+  style?: CSSProperties
 }
 
 export default PageConfig

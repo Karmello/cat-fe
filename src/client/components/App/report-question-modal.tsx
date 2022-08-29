@@ -1,4 +1,4 @@
-import { useState, useMemo, CSSProperties, useCallback } from 'react'
+import { useState, useMemo, useCallback } from 'react'
 import { useDispatch } from 'react-redux'
 import { Formik } from 'formik'
 import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
@@ -6,32 +6,26 @@ import { useTranslation } from 'react-i18next'
 
 import { ReportReason } from 'atw-shared/utils'
 import { ModalName, AppSnackBarType } from 'client/utils'
-import { useStoreData } from 'client/hooks'
-import { createQuestionReportRequest } from 'client/http'
+import { useStoreData, useCreateReport } from 'client/hooks'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
-
-const modalStyle = {
-  position: 'absolute',
-  top: '50%',
-  transform: 'translateY(-50%)',
-} as CSSProperties
 
 const ReportQuestionModal = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
   const { t } = useTranslation()
+  const { mutateAsync: createReport } = useCreateReport()
 
   const {
     modal: {
       [ModalName.ReportQuestionModal]: { open },
+      [ModalName.QuestionModal]: { questionId },
     },
-    api: { question },
   } = useStoreData()
 
   const handleSubmit = useCallback(
     ({ reason }: { reason: ReportReason }) => {
       setIsLoading(true)
-      createQuestionReportRequest(question, reason).then(
+      createReport({ questionId, reportReason: reason }).then(
         () => {
           setIsLoading(false)
           dispatch(toggleModal(ModalName.ReportQuestionModal, false))
@@ -54,7 +48,7 @@ const ReportQuestionModal = () => {
         }
       )
     },
-    [question]
+    [questionId]
   )
 
   const onCancel = useCallback(() => {
@@ -76,13 +70,7 @@ const ReportQuestionModal = () => {
           const onSubmit = () => handleSubmit()
 
           return (
-            <Modal
-              size="mini"
-              open={open}
-              onClose={onCancel}
-              centered={true}
-              style={modalStyle}
-            >
+            <Modal size="tiny" open={open} onClose={onCancel} centered={true}>
               <Modal.Header
                 content={
                   <>

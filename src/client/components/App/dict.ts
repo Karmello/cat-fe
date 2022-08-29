@@ -2,17 +2,7 @@ import { Lang } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    appLoader: {
-      content: 'Authenticating ...',
-    },
     modals: {
-      question: {
-        header: {
-          title: {
-            questionNo: (i: number) => `${i + 1}`,
-          },
-        },
-      },
       deleteQuestion: {
         header: 'Warning',
         description:

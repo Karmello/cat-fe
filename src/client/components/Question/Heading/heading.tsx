@@ -3,34 +3,38 @@ import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
 
 import { UserAvatar } from 'client/components'
-import { useCurrentQuestionContext, useDate } from 'client/hooks'
+import { useDate } from 'client/hooks'
+import { IQuestion } from 'atw-shared/utils'
 
-const Heading = () => {
+type Props = {
+  data: IQuestion
+}
+
+const Heading = ({ data }: Props) => {
   const { t } = useTranslation()
   const { passedSince } = useDate()
-  const { currentQuestion } = useCurrentQuestionContext()
 
-  const hideAnswersCountInfo = !currentQuestion?.voting || isEmpty(currentQuestion.voting)
+  const hideAnswersCountInfo = !data?.voting || isEmpty(data.voting)
 
   return (
     <Segment basic>
       <div style={{ display: 'flex', alignItems: 'center' }}>
         <div style={{ paddingRight: '25px' }}>
-          <UserAvatar customUserId={String(currentQuestion.creatorId)} size="M" />
+          <UserAvatar customUserId={String(data.creatorId)} size="M" />
         </div>
         <div style={{ flex: 1 }}>
           <Header as="h5">
-            <Header style={{ fontStyle: 'italic' }}>{currentQuestion.text}</Header>
+            <Header style={{ fontStyle: 'italic' }}>{data.text}</Header>
             <Header.Subheader>
               {t('question.content.creationDateInfo', {
-                timePassed: passedSince(currentQuestion.createdAt),
+                timePassed: passedSince(data.createdAt),
               })}
             </Header.Subheader>
             <Header.Subheader
               style={{ visibility: hideAnswersCountInfo ? 'hidden' : 'visible' }}
             >
               {t('question.content.numOfVotesInfo', {
-                count: currentQuestion.voting?.answersCount,
+                count: data.voting?.answersCount,
               })}
             </Header.Subheader>
           </Header>

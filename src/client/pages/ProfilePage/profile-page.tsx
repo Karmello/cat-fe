@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -16,8 +16,7 @@ import {
 } from 'semantic-ui-react'
 
 import { Filter, SortBy, AccountStatus } from 'atw-shared/utils'
-import { FormName, COUNTRY_FLAG_SIZE, ProfileData, PageKey } from 'client/utils'
-import { readUserRequest } from 'client/http'
+import { FormName, COUNTRY_FLAG_SIZE, PageKey } from 'client/utils'
 import { storeFormState } from 'client/store/actions'
 import { UserAvatar, SectionContainer } from 'client/components'
 import { formatNumber } from 'client/helpers'
@@ -29,6 +28,7 @@ import {
   useUrlManager,
   useAvatarBlobs,
   useGetCountries,
+  useGetUser,
 } from 'client/hooks'
 
 const ProfilePage = () => {
@@ -46,21 +46,20 @@ const ProfilePage = () => {
 
   const dispatch = useDispatch()
   const { pathname, search } = useLocation()
-
-  const [profileData, setProfileData] = useState<ProfileData>(null)
+  const { data: profileData, refetch } = useGetUser()
 
   useEffect(() => {
     const pagePath = getPageByKey(PageKey.ProfilePage).path
 
     if (pathname === pagePath) {
       const { _id } = qs.parse(search.substring(1))
-      remove(getUserAvatarUrl(user._id.toString()))
-      readUserRequest(_id as string).then(
-        res => setProfileData(res.data),
-        () => setProfileData(null)
-      )
+      if (!_id) {
+        navigateTo(PageKey.HomePage)
+      } else {
+        remove(getUserAvatarUrl(_id.toString()))
+        refetch()
+      }
     }
-    return () => setProfileData(null)
   }, [dispatch, pathname, search])
 
   const onUserQuestionsClick = () => {

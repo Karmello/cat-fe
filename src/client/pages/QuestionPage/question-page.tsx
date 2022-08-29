@@ -1,33 +1,27 @@
 import { useEffect } from 'react'
-import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { Segment, Placeholder } from 'semantic-ui-react'
 import qs from 'qs'
 
 import { PageKey } from 'client/utils'
-import { readQuestionRequest } from 'client/http'
-import { resetQuestionsData } from 'client/store/actions'
-import { useCurrentQuestionContext, usePage } from 'client/hooks'
 import { Question } from 'client/components'
+import { usePage, useGetQuestion } from 'client/hooks'
 
 const QuestionPage = () => {
   const { getPageByKey } = usePage()
-  const { currentQuestion } = useCurrentQuestionContext()
-  const dispatch = useDispatch()
   const { pathname, search } = useLocation()
+
+  const question = useGetQuestion()
 
   useEffect(() => {
     const pagePath = getPageByKey(PageKey.QuestionPage)
     if (pathname === pagePath.path) {
       const { _id } = qs.parse(search.substring(1))
-      if (_id) readQuestionRequest(_id.toString())
-    }
-    return () => {
-      dispatch(resetQuestionsData())
+      if (_id) question.refetch()
     }
   }, [pathname, search])
 
-  if (!currentQuestion) {
+  if (!question?.data?.data) {
     return (
       <Placeholder fluid style={{ height: '75px' }}>
         <Placeholder.Image rectangular />

@@ -3,9 +3,18 @@ import { APP_NAME } from 'client/utils'
 
 export default {
   [Lang.EN]: {
+    loader: {
+      content: 'Authenticating ...',
+    },
     topBar: {
       appName: APP_NAME,
-      browse: 'Browse',
+      browse: {
+        label: 'Browse',
+        items: {
+          all: 'All',
+          random: 'Random',
+        },
+      },
       create: 'Create',
       menu: {
         label: 'Menu',

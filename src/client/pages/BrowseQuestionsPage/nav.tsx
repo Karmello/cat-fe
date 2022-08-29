@@ -1,27 +1,28 @@
 import { useTranslation } from 'react-i18next'
 import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 
-import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
+import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { formatNumber } from 'client/helpers'
-import { useStoreData } from 'client/hooks'
-
-import { useContext } from './context'
+import { useBrowseQuestionsContext } from 'client/hooks'
 
 type Props = {
+  data: {
+    count: number
+    data: IQuestion[]
+  }
   hideTotal?: boolean
   onPageNoChange: (pageNo: number) => void
 }
 
-const Nav = ({ hideTotal, onPageNoChange }: Props) => {
+const Nav = ({
+  data = { count: 0, data: [] },
+  hideTotal = false,
+  onPageNoChange,
+}: Props) => {
   const { t } = useTranslation()
+  const { activePage } = useBrowseQuestionsContext()
 
-  const {
-    api: { questions },
-  } = useStoreData()
-
-  const { activePage } = useContext()
-
-  const totalPages = Math.ceil(questions.count / READ_QUESTIONS_MAX)
+  const totalPages = Math.ceil(data.count / READ_QUESTIONS_MAX)
 
   const NavDropdown = (
     <Dropdown
@@ -69,7 +70,7 @@ const Nav = ({ hideTotal, onPageNoChange }: Props) => {
             <Statistic
               size="tiny"
               color="yellow"
-              value={formatNumber(questions.count)}
+              value={formatNumber(data.count)}
               style={{ whiteSpace: 'nowrap' }}
             />
           </div>

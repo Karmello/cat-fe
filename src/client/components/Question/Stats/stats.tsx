@@ -1,18 +1,18 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
 
 import { APP_ICONS } from 'client/utils'
 import { ColumnChart } from 'client/components'
-import { useCurrentQuestionContext } from 'client/hooks'
 
 import { getStatsData, getVotesData } from '../helpers'
+import { IQuestion } from 'atw-shared/utils'
 
-const Stats = () => {
+type Props = {
+  currentQuestion: IQuestion
+}
+
+const Stats = ({ currentQuestion }: Props) => {
   const { t } = useTranslation()
-  const { currentQuestion } = useCurrentQuestionContext()
-
-  const [highlightedRowNo, setHighlightedRowNo] = useState<number>(null)
 
   const votesData = getVotesData(currentQuestion)
   const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
@@ -22,13 +22,7 @@ const Stats = () => {
     <>
       <Segment basic>
         {[...currentQuestion.answers, t('question.content.together')].map((text, i) => {
-          let color
-
-          if (i + 1 === highlightedRowNo) {
-            color = 'yellow'
-          } else {
-            color = i < currentQuestion.answers.length ? undefined : 'blue'
-          }
+          const color = i < currentQuestion.answers.length ? undefined : 'blue'
 
           return (
             <div key={i}>
@@ -103,7 +97,6 @@ const Stats = () => {
         <ColumnChart
           data={statsData.filter(item => item.votes > 0)}
           totalVotes={totalVotesNum}
-          setHighlightedRowNo={setHighlightedRowNo}
         />
       </div>
     </>

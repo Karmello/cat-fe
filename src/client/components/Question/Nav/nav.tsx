@@ -1,29 +1,39 @@
 import { useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Button, Grid } from 'semantic-ui-react'
 
+import { IQuestion } from 'atw-shared/utils'
 import { Direction, ModalName } from 'client/utils'
-import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
 import { toggleModal } from 'client/store/actions'
 
-const Nav = () => {
+import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
+
+type Props = {
+  currentQuestions: {
+    count: number
+    data: IQuestion[]
+  }
+}
+
+const Nav = ({ currentQuestions }: Props) => {
   const {
-    api: { questions },
     modal: {
       [ModalName.QuestionModal]: { questionId, questionNo },
     },
   } = useStoreData()
 
-  const { isLoading, isContextMenuLoading, isSubmitting } = useCurrentQuestionContext()
+  const { t } = useTranslation()
+  const { isSubmitting } = useCurrentQuestionContext()
   const dispatch = useDispatch()
 
-  if (questions.count <= 1) return null
+  if (!currentQuestions || currentQuestions.count <= 1) return null
 
   const onNavigate = (direction: Direction) => {
-    if (isLoading || isContextMenuLoading || isSubmitting) return
+    if (isSubmitting) return
 
     document.getElementById('submit-form-clear-btn')?.click()
 
-    const currentIndex = questions.data.findIndex(q => q._id === questionId)
+    const currentIndex = currentQuestions.data.findIndex(q => q._id === questionId)
     let newIndex: number, newNo: number
 
     if (direction === Direction.Prev) {
@@ -31,16 +41,16 @@ const Nav = () => {
         newIndex = currentIndex - 1
         newNo = questionNo - 1
       } else {
-        newIndex = questions.data.length - 1
-        newNo = questionNo + questions.data.length - 1
+        newIndex = currentQuestions.data.length - 1
+        newNo = questionNo + currentQuestions.data.length - 1
       }
     } else {
-      if (currentIndex < questions.data.length - 1) {
+      if (currentIndex < currentQuestions.data.length - 1) {
         newIndex = currentIndex + 1
         newNo = questionNo + 1
       } else {
         newIndex = 0
-        newNo = questionNo - questions.data.length + 1
+        newNo = questionNo - currentQuestions.data.length + 1
       }
     }
 
@@ -48,7 +58,7 @@ const Nav = () => {
       toggleModal(
         ModalName.QuestionModal,
         true,
-        questions.data[newIndex]._id.toString(),
+        currentQuestions.data[newIndex]._id.toString(),
         newNo
       )
     )
@@ -62,11 +72,14 @@ const Nav = () => {
     onNavigate(Direction.Next)
   }
 
+  const current = currentQuestions.data.findIndex(q => q._id === questionId) + 1
+  const total = currentQuestions.data.length
+
   return (
     <Grid.Column verticalAlign="middle">
       <Button.Group>
         <Button icon="left chevron" onClick={onNavPrevClick} />
-        <Button.Or text={questionNo} />
+        <Button active>{t('question.nav.info', { current, total })}</Button>
         <Button icon="right chevron" onClick={onNavNextClick} />
       </Button.Group>
     </Grid.Column>

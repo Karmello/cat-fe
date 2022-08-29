@@ -7,6 +7,7 @@ enum PageKey {
   AboutPage = 'ABOUT_PAGE',
   CreateQuestionPage = 'CREATE_QUESTION_PAGE',
   BrowseQuestionsPage = 'BROWSE_QUESTIONS_PAGE',
+  RandomQuestionPage = 'RANDOM_QUESTION_PAGE',
   QuestionPage = 'QUESTION_PAGE',
   ErrorPage = 'ERROR_PAGE',
 }

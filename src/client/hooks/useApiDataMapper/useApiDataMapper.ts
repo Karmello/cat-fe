@@ -1,7 +1,9 @@
+import keys from 'lodash/keys'
+
 import { IUser, AccountStatus } from 'atw-shared/utils'
 
 export default () => {
-  const getAccountStatus = (user: IUser) => {
+  const getAccountStatus = (user: IUser): AccountStatus => {
     let accountStatus = AccountStatus.UNKNOWN
 
     if (user) {
@@ -17,7 +19,18 @@ export default () => {
     return accountStatus
   }
 
+  const parseApiErrors = (
+    errors: Record<string, { properties: { message: string }; message: string }>
+  ): Record<string, string> => {
+    const parsed = {}
+    keys(errors).forEach(
+      key => (parsed[String(key)] = errors[key].properties.message || errors[key].message)
+    )
+    return parsed
+  }
+
   return {
     getAccountStatus,
+    parseApiErrors,
   }
 }

@@ -1,5 +1,6 @@
 import { Formik } from 'formik'
 import { useTranslation } from 'react-i18next'
+import { useDispatch } from 'react-redux'
 
 import {
   Divider,
@@ -11,38 +12,56 @@ import {
   ButtonGroup,
 } from 'semantic-ui-react'
 
-import { QuestionSubmitFormValues } from 'client/utils'
-import { createAnswerRequest, updateAnswerRequest } from 'client/http'
-import { useCurrentQuestionContext } from 'client/hooks'
+import { IQuestion } from 'atw-shared/utils'
+import { QuestionSubmitFormValues, ModalName } from 'client/utils'
+import { toggleModal } from 'client/store/actions'
+import { canUserCreateAnswer } from 'client/hooks/useStoreData'
+
+import {
+  useCurrentQuestionContext,
+  useCreateAnswer,
+  useUpdateAnswer,
+  useGetQuestion,
+} from 'client/hooks'
 
 import initialValues from './initial-values'
 
-const SubmitForm = () => {
-  const { t } = useTranslation()
+type Props = {
+  currentQuestion: IQuestion
+}
 
-  const { currentQuestion, isInReanswerMode, setIsInReanswerMode, setIsSubmitting } =
+const SubmitForm = ({ currentQuestion }: Props) => {
+  const { t } = useTranslation()
+  const dispatch = useDispatch()
+  const { mutateAsync: createAnswer } = useCreateAnswer(currentQuestion)
+  const { mutateAsync: updateAnswer } = useUpdateAnswer(currentQuestion)
+  const { refetch: refetchQuestion } = useGetQuestion()
+
+  const { isInReanswerMode, setIsInReanswerMode, setIsSubmitting } =
     useCurrentQuestionContext()
 
-  const onSubmit = (
+  const onSubmit = async (
     values: QuestionSubmitFormValues,
     { resetForm }
   ): Promise<unknown> => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
     if (isInReanswerMode) {
-      const onReqEnd = () => {
-        setIsSubmitting(false)
-        setIsInReanswerMode(false)
-        resetForm()
-      }
       setIsSubmitting(true)
-      updateAnswerRequest(currentQuestion, values).then(onReqEnd, onReqEnd)
+      await updateAnswer({ formValues: values })
+      await refetchQuestion()
+      setIsInReanswerMode(false)
+      setIsSubmitting(false)
+      resetForm()
     } else {
-      const onReqEnd = () => {
-        setIsSubmitting(false)
+      if (canUserCreateAnswer()) {
+        setIsSubmitting(true)
+        await createAnswer({ formValues: values })
+        await refetchQuestion()
         resetForm()
+        setIsSubmitting(false)
+      } else {
+        dispatch(toggleModal(ModalName.NoAccessModal, true))
       }
-      setIsSubmitting(true)
-      createAnswerRequest(currentQuestion, values).then(onReqEnd, onReqEnd)
     }
   }
 

@@ -1,6 +1,15 @@
-import { FormName, ActionName, BrowseQuestionsFormValues } from 'client/utils'
+import {
+  FormName,
+  ActionName,
+  AuthenticationFormValues,
+  BrowseQuestionsFormValues,
+  RegisterFormValues,
+} from 'client/utils'
 
-export default (name: FormName, values: BrowseQuestionsFormValues) => ({
+export default (
+  name: FormName,
+  values: AuthenticationFormValues | BrowseQuestionsFormValues | RegisterFormValues
+) => ({
   type: ActionName.StoreFormState,
   payload: {
     name,

@@ -1,23 +1,39 @@
 import { ReactNode, useMemo } from 'react'
 import { Container } from 'semantic-ui-react'
 
-const PageContainer = ({ children }: { children: ReactNode }) => {
+import { useStoreData, usePage } from 'client/hooks'
+
+type Props = {
+  children: ReactNode
+}
+
+const style = {
+  maxWidth: '1000px',
+  margin: '0 auto',
+  padding: '8em 1em 8em 1em',
+}
+
+const PageContainer = ({ children }: Props) => {
+  const {
+    app: { currentPageKey },
+  } = useStoreData()
+
+  const { config } = usePage()
+
   return useMemo(() => {
     return (
       <Container fluid>
         <div
           style={{
-            minHeight: '70em',
-            maxWidth: '1000px',
-            margin: '0 auto',
-            padding: '8em 1em 8em 1em',
+            ...style,
+            ...(config[currentPageKey].style || {}),
           }}
         >
           {children}
         </div>
       </Container>
     )
-  }, [children])
+  }, [children, currentPageKey])
 }
 
 export default PageContainer

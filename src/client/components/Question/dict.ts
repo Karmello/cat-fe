@@ -2,6 +2,9 @@ import { Lang } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
+    nav: {
+      info: '{{ current }} of {{ total }}',
+    },
     contextMenu: {
       label: 'Options',
       items: {

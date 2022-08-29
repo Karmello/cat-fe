@@ -1,62 +1,57 @@
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Divider, Header } from 'semantic-ui-react'
 
-import { readQuestionsRequest } from 'client/http'
-import { storeStatsData, resetQuestionsData } from 'client/store/actions'
+import { Filter, ApiUrlPath } from 'atw-shared/utils'
+import { ModalName } from 'client/utils'
+import { storeStatsData } from 'client/store/actions'
 import { QuestionsList } from 'client/components'
-import { useStoreData, useGetStats } from 'client/hooks'
+import { useGetStats, useGetTopQuestions, useStoreData } from 'client/hooks'
+import { getQueryClient } from 'client/setup/render'
 
 import Steps from './steps'
 import Stats from './stats'
 
 const HomePage = () => {
+  const { environment, modal } = useStoreData()
   const { t } = useTranslation()
-
-  const {
-    api: { questions },
-  } = useStoreData()
-
-  const [isLoading, setLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
-
   const stats = useGetStats()
+  const topQuestions = useGetTopQuestions()
+  const queryClient = getQueryClient()
 
   useEffect(() => {
     if (stats.data) {
       dispatch(storeStatsData(stats.data))
-      if (stats.data.count.answers > 0) {
-        setLoading(true)
-        readQuestionsRequest().then(
-          () => setLoading(false),
-          () => setLoading(false)
-        )
-      }
-    }
-    return () => {
-      dispatch(resetQuestionsData())
     }
   }, [stats.data])
+
+  useEffect(() => {
+    if (modal[ModalName.QuestionModal].open) {
+      queryClient.cancelQueries([environment.API_PATH + ApiUrlPath.Questions, Filter.Top])
+    }
+  }, [modal[ModalName.QuestionModal].open])
 
   return useMemo(() => {
     return (
       <>
         <Steps />
         <Divider hidden section />
-        <Stats stats={stats.data} />
+        <Stats isLoading={stats.isFetching} stats={stats.data} />
         <Divider hidden section />
         <Divider hidden section />
-        {questions.data.length > 0 && (
-          <Header as="h4" color="blue">
-            {t('homePage.topQuestions.header')}
-          </Header>
-        )}
-        <QuestionsList isLoading={isLoading} />
+        <Header as="h4" color="blue">
+          {t('homePage.topQuestions.header')}
+        </Header>
+        <QuestionsList
+          isLoading={topQuestions.isFetching}
+          data={topQuestions.data?.data}
+        />
         <Divider hidden section />
       </>
     )
-  }, [stats.data, questions, isLoading])
+  }, [stats.data, stats.isFetching, topQuestions.data, topQuestions.isFetching])
 }
 
 export default HomePage

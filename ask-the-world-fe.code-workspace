@@ -21,10 +21,6 @@
       "path": "src/client/helpers"
     },
     {
-      "name": "http",
-      "path": "src/client/http"
-    },
-    {
       "name": "store",
       "path": "src/client/store"
     },

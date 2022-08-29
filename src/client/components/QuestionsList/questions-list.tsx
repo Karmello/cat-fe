@@ -2,7 +2,7 @@ import { useDispatch } from 'react-redux'
 import { Placeholder, Divider } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
-import { PageKey, ModalName, FormName, QUESTION_LIST_ITEM_SHOW_DELAY } from 'client/utils'
+import { PageKey, ModalName, FormName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { useStoreData, usePage } from 'client/hooks'
 
@@ -11,14 +11,11 @@ import ListItem from './list-item'
 type Props = {
   activePage?: number
   isLoading?: boolean
+  data: IQuestion[]
 }
 
-const QuestionsList = ({ activePage = 1, isLoading = false }: Props) => {
-  const {
-    form,
-    api: { questions },
-  } = useStoreData()
-
+const QuestionsList = ({ activePage = 1, isLoading = false, data = [] }: Props) => {
+  const { form } = useStoreData()
   const { navigateTo } = usePage()
   const dispatch = useDispatch()
 
@@ -37,7 +34,7 @@ const QuestionsList = ({ activePage = 1, isLoading = false }: Props) => {
       <div
         style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}
       >
-        {questions.data.map((item: IQuestion, i) => {
+        {data.map((item: IQuestion, i) => {
           const onItemClick = () =>
             !isLoading &&
             dispatch(
@@ -54,8 +51,9 @@ const QuestionsList = ({ activePage = 1, isLoading = false }: Props) => {
             navigateTo(PageKey.ProfilePage, { _id: item.creatorId.toString() })
 
           let key = `${browseQuestionsForm.filter}_${item._id}`
-          if (browseQuestionsForm.userFilter)
+          if (browseQuestionsForm.userFilter) {
             key += `_${browseQuestionsForm.userFilter._id}`
+          }
 
           return (
             <div
@@ -67,16 +65,9 @@ const QuestionsList = ({ activePage = 1, isLoading = false }: Props) => {
                 maxWidth: '400px',
               }}
             >
-              <div style={{ cursor: 'pointer', height: '100%' }} onClick={onItemClick}>
+              <div style={{ height: '100%' }}>
                 <ListItem
-                  index={i}
                   activePage={activePage}
-                  animationDelay={Math.round(
-                    QUESTION_LIST_ITEM_SHOW_DELAY /
-                      (questions.data.length < READ_QUESTIONS_MAX
-                        ? questions.data.length
-                        : READ_QUESTIONS_MAX)
-                  )}
                   item={item}
                   onItemClick={onItemClick}
                   onAvatarClick={onAvatarClick}

@@ -3,6 +3,7 @@ import fs from 'fs'
 import ReactDOMServer from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { Provider } from 'react-redux'
+import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 import { ServerStyleSheets } from '@material-ui/core/styles'
 
 import createStore from 'client/store'
@@ -19,11 +20,22 @@ export default (req: Request, res: Response) => {
 
   const sheets = new ServerStyleSheets()
 
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        refetchOnWindowFocus: false,
+        retry: false,
+      },
+    },
+  })
+
   const app = ReactDOMServer.renderToString(
     sheets.collect(
       <Provider store={store}>
         <StaticRouter>
-          <App />
+          <QueryClientProvider client={queryClient}>
+            <App />
+          </QueryClientProvider>
         </StaticRouter>
       </Provider>
     )

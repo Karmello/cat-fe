@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Message, Button, Icon, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus } from 'atw-shared/utils'
-import { getActivationLink } from 'client/http'
+import { useGetActivationLink } from 'client/hooks'
 
 type Props = {
   user: IUser
@@ -12,8 +12,8 @@ type Props = {
 
 const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
   const { t } = useTranslation()
+  const { refetch: getActivationLink, isFetching } = useGetActivationLink()
 
-  const [isLoading, setIsLoading] = useState(false)
   const [done, setDone] = useState(false)
 
   useEffect(() => {
@@ -21,14 +21,11 @@ const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
   }, [user])
 
   const onClick = () => {
-    setIsLoading(true)
     getActivationLink().then(
       () => {
-        setIsLoading(false)
         setDone(true)
       },
       () => {
-        setIsLoading(false)
         setDone(false)
       }
     )
@@ -64,7 +61,7 @@ const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
             </div>
             <div>
               <Button
-                loading={isLoading}
+                loading={isFetching}
                 icon={done ? <Icon name="check circle outline" /> : undefined}
                 content={
                   !done
@@ -72,7 +69,7 @@ const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
                     : t('rootPage.activationBox.buttons.sent')
                 }
                 onClick={onClick}
-                disabled={isLoading || done}
+                disabled={isFetching || done}
               />
             </div>
           </div>

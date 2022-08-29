@@ -2,28 +2,27 @@ import { useEffect, useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { Modal } from 'semantic-ui-react'
 
-import { AccountStatus } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 import { storeQuestionData, toggleModal } from 'client/store/actions'
-import { readQuestionRequest } from 'client/http'
-import { useStoreData } from 'client/hooks'
+import { canUserFetchQuestionDetails } from 'client/hooks/useStoreData'
 import { Question } from 'client/components'
+import { useStoreData, useGetQuestion } from 'client/hooks'
 
 const QuestionModal = () => {
-  const {
-    app: { currentAccountStatus },
-    modal: {
-      [ModalName.QuestionModal]: { open, questionId },
-    },
-  } = useStoreData()
+  const { modal } = useStoreData()
+
+  const questionModal = modal[ModalName.QuestionModal]
+  const deleteQuestionModal = modal[ModalName.DeleteQuestionModal]
+  const reportQuestionModal = modal[ModalName.ReportQuestionModal]
 
   const dispatch = useDispatch()
+  const question = useGetQuestion()
 
   useEffect(() => {
-    if (questionId && currentAccountStatus !== AccountStatus.UNKNOWN) {
-      readQuestionRequest(questionId)
+    if (questionModal.questionId && canUserFetchQuestionDetails()) {
+      question.refetch()
     }
-  }, [questionId])
+  }, [questionModal.questionId])
 
   const onClose = () => {
     dispatch(toggleModal(ModalName.QuestionModal, false, null))
@@ -31,10 +30,12 @@ const QuestionModal = () => {
   }
 
   return useMemo(() => {
-    if (!questionId) return null
+    if (!questionModal.questionId) return null
     return (
       <Modal
-        open={open}
+        open={
+          questionModal.open && !deleteQuestionModal.open && !reportQuestionModal.open
+        }
         centered={true}
         onClose={onClose}
         style={{ height: 'calc(92vh)', overflowY: 'scroll' }}
@@ -44,7 +45,7 @@ const QuestionModal = () => {
         </Modal.Content>
       </Modal>
     )
-  }, [questionId])
+  }, [questionModal.questionId, deleteQuestionModal.open, reportQuestionModal.open])
 }
 
 export default QuestionModal

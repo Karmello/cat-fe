@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
 import { AVATAR_SIZE, REQUEST_DELAY, AppSnackBarType } from 'client/utils'
-import { uploadToBucket } from 'client/http'
+import { uploadToBucket } from 'client/aws'
 import { toggleSnackBar } from 'client/store/actions'
 import { useUrlManager, useAvatarBlobs } from 'client/hooks'
 

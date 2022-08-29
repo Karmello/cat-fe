@@ -1,16 +1,27 @@
+import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
-import { AccountStatus } from 'atw-shared/utils'
-import { PageKey } from 'client/utils'
-import { useStoreData, usePage } from 'client/hooks'
+import { AccountStatus, X_AUTH_TOKEN } from 'atw-shared/utils'
+import { PageKey, FormName } from 'client/utils'
+import { useStoreData, usePage, useLocalStorage } from 'client/hooks'
 
-import { handleLogout } from './helpers'
+import {
+  storeUser,
+  storeAuthToken,
+  resetQuestionsData,
+  resetFormState,
+  switchSettingsPageTab,
+  setCurrentAccountStatus,
+} from 'client/store/actions'
+
 import styles from './styles.module.css'
 
 const TopBar = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
+  const dispatch = useDispatch()
+  const { removeItem } = useLocalStorage()
 
   const {
     app: { currentPageKey, currentAccountStatus, error },
@@ -29,7 +40,17 @@ const TopBar = () => {
             pageKey,
             pageKey === PageKey.ProfilePage ? { _id: user._id.toString() } : null
           )
-      : () => handleLogout()
+      : () => {
+          removeItem(X_AUTH_TOKEN)
+          dispatch(storeUser(null))
+          dispatch(storeAuthToken(null))
+          dispatch(resetQuestionsData())
+          dispatch(resetFormState(FormName.BrowseQuestionsForm))
+          dispatch(resetFormState(FormName.AuthenticationForm))
+          dispatch(switchSettingsPageTab(1))
+          dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
+          navigateTo(PageKey.AuthPage)
+        }
 
   const disabled =
     currentPageKey === PageKey.ErrorPage &&
@@ -47,12 +68,18 @@ const TopBar = () => {
       >
         {t('rootPage.topBar.appName')}
       </Menu.Item>
-      <Menu.Item
-        onClick={getOnClickHandler(PageKey.BrowseQuestionsPage)}
-        disabled={disabled}
-      >
-        {t('rootPage.topBar.browse')}
-      </Menu.Item>
+      <Menu.Menu>
+        <Dropdown item text={t('rootPage.topBar.browse.label')} disabled={disabled}>
+          <Dropdown.Menu>
+            <Dropdown.Item onClick={getOnClickHandler(PageKey.BrowseQuestionsPage)}>
+              {t('rootPage.topBar.browse.items.all')}
+            </Dropdown.Item>
+            <Dropdown.Item onClick={getOnClickHandler(PageKey.RandomQuestionPage)}>
+              {t('rootPage.topBar.browse.items.random')}
+            </Dropdown.Item>
+          </Dropdown.Menu>
+        </Dropdown>
+      </Menu.Menu>
       <Menu.Item
         onClick={getOnClickHandler(PageKey.CreateQuestionPage)}
         disabled={disabled}

@@ -1,152 +1,32 @@
 import React, { useState, useMemo, ReactNode } from 'react'
-import { useDispatch } from 'react-redux'
-import isEmpty from 'lodash/isEmpty'
 
-import { AccountStatus } from 'atw-shared/utils'
-import i18n from 'client/dictionary/i18n'
-import { PageKey, AppSnackBarType, ModalName } from 'client/utils'
-import { useStoreData, usePage, CurrentQuestionContext } from 'client/hooks'
-import { toggleSnackBar, toggleModal } from 'client/store/actions'
-import getMenuItems from 'client/components/Question/ContextMenu/menu-items'
-
-import {
-  createFollowRequest,
-  deleteFollowRequest,
-  readQuestionRequest,
-} from 'client/http'
-
-import { copyToClipboard } from './helpers'
-
-const Context = React.createContext<CurrentQuestionContext>(null)
+type CurrentQuestionContext = {
+  isSubmitting: boolean
+  setIsSubmitting: (isSubmitting: boolean) => void
+  isInReanswerMode: boolean
+  setIsInReanswerMode: (isInReanswerMode: boolean) => void
+}
 
 type Props = {
   children: ReactNode
 }
 
-export const Provider = ({ children }: Props) => {
-  const { t } = i18n
-  const { getPageByKey } = usePage()
+const Context = React.createContext<CurrentQuestionContext>(null)
 
-  const [isContextMenuLoading, setIsContextMenuLoading] = useState<boolean>(false)
+export const Provider = ({ children }: Props) => {
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
 
-  const {
-    app: { currentAccountStatus, currentPageKey },
-    modal: {
-      [ModalName.QuestionModal]: { questionId },
-    },
-    api: { user, question, questions },
-  } = useStoreData()
-
-  const currentQuestion = useMemo(() => {
-    return question || questions.data.find(q => q._id === questionId)
-  }, [question, questionId])
-
-  const dispatch = useDispatch()
-
-  let isDeletable = false
-  let isFollowable = false
-  let isReportable = false
-  let isReanswerable = false
-
-  if (user) {
-    if (currentAccountStatus === AccountStatus.PAID) {
-      isDeletable =
-        user._id === question?.creatorId && currentPageKey !== PageKey.HomePage
-      isFollowable = user._id !== question?.creatorId
-      isReportable = user._id !== question?.creatorId
-    }
-    isReanswerable = question?.voting && !isEmpty(question.voting)
-  }
-
-  const onRefreshClick = () => {
-    const onReqEnd = () => {
-      setIsContextMenuLoading(false)
-    }
-    setIsContextMenuLoading(true)
-    readQuestionRequest(String(currentQuestion._id)).then(onReqEnd, onReqEnd)
-  }
-
-  const onShareClick = (id: string) => {
-    const href =
-      window.location.origin + getPageByKey(PageKey.QuestionPage).path + '?_id=' + id
-    copyToClipboard(href)
-    dispatch(
-      toggleSnackBar(AppSnackBarType.Success, t('question.contextMenu.msgs.linkCopied'), {
-        text: t('question.contextMenu.msgs.open'),
-        href,
-      })
-    )
-  }
-
-  const onDeleteClick = () => {
-    if (isDeletable) {
-      dispatch(toggleModal(ModalName.DeleteQuestionModal, true))
-    }
-  }
-
-  const onReportClick = () => {
-    if (isReportable) {
-      dispatch(toggleModal(ModalName.ReportQuestionModal, true))
-    }
-  }
-
-  const onFollowClick = () => {
-    const onReqEnd = () => {
-      setIsContextMenuLoading(false)
-    }
-    if (isFollowable) {
-      setIsContextMenuLoading(true)
-      if (!question.isFollowedByRequestor) {
-        createFollowRequest(question).then(onReqEnd, onReqEnd)
-      } else {
-        deleteFollowRequest(question).then(onReqEnd, onReqEnd)
-      }
-    }
-  }
-
-  const onReanswerClick = () => {
-    if (isReanswerable) {
-      setIsInReanswerMode(!isInReanswerMode)
-    }
-  }
-
-  const onModalClose = () => {
-    dispatch(toggleModal(ModalName.QuestionModal, false))
-  }
-
   const value = useMemo<CurrentQuestionContext>(() => {
     const value = {
-      isLoading:
-        currentAccountStatus !== AccountStatus.UNKNOWN && !currentQuestion?.voting,
-      isContextMenuLoading,
-      setIsContextMenuLoading,
       isSubmitting,
       setIsSubmitting,
-      currentPageKey,
-      currentQuestion,
       isInReanswerMode,
       setIsInReanswerMode,
-      isDeletable,
-      isFollowable,
-      isReportable,
-      isReanswerable,
-      onRefreshClick,
-      onShareClick,
-      onDeleteClick,
-      onReportClick,
-      onFollowClick,
-      onReanswerClick,
-      onModalClose,
-      menuItems: null,
     }
 
-    const menuItems = getMenuItems(value)
-    value.menuItems = menuItems
-
     return value
-  }, [currentQuestion, isContextMenuLoading, isInReanswerMode, isSubmitting])
+  }, [isInReanswerMode, isSubmitting])
 
   return <Context.Provider value={value}>{children}</Context.Provider>
 }
