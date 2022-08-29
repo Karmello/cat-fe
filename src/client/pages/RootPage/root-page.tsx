@@ -52,42 +52,7 @@ const RootPage = () => {
     }
   }
 
-  const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
-    authType: 'TOKEN',
-    onSuccess: data => {
-      dispatch(storeUser(data))
-      dispatch(setCurrentAccountStatus(getAccountStatus(data)))
-      dispatch(
-        storeFormState(FormName.BrowseQuestionsForm, {
-          filter: Filter.NotAnswered,
-        })
-      )
-      const targetPage = getPageByPath(pathname)
-      if (!targetPage || targetPage.disableOnInitEnter) {
-        navigateTo(PageKey.HomePage)
-        updateCurrentPageKey(PageKey.HomePage)
-      } else {
-        updateCurrentPageKey(targetPage.key)
-      }
-    },
-    onError: () => {
-      removeItem(X_AUTH_TOKEN)
-      dispatch(storeUser(null))
-      dispatch(storeAuthToken(null))
-      dispatch(resetQuestionsData())
-      dispatch(resetFormState(FormName.BrowseQuestionsForm))
-      dispatch(resetFormState(FormName.AuthenticationForm))
-      dispatch(switchSettingsPageTab(1))
-      dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
-
-      const targetPage = getPageByPath(pathname)
-      if (targetPage.key !== PageKey.AuthPage) {
-        navigateTo(PageKey.AuthPage)
-      }
-      updateCurrentPageKey(PageKey.AuthPage)
-      dispatch(toggleSnackBar(AppSnackBarType.Info, t('rootPage.sessionExpired')))
-    },
-  })
+  const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser()
 
   // redirecting unknown user to authorization page on initial app enter
   useEffect(() => {
@@ -107,7 +72,41 @@ const RootPage = () => {
   useEffect(() => {
     const authToken = getItem(X_AUTH_TOKEN)
     if (authToken) {
-      authenticate()
+      authenticate().then(
+        data => {
+          dispatch(storeUser(data))
+          dispatch(setCurrentAccountStatus(getAccountStatus(data)))
+          dispatch(
+            storeFormState(FormName.BrowseQuestionsForm, {
+              filter: Filter.NotAnswered,
+            })
+          )
+          const targetPage = getPageByPath(pathname)
+          if (!targetPage || targetPage.disableOnInitEnter) {
+            navigateTo(PageKey.HomePage)
+            updateCurrentPageKey(PageKey.HomePage)
+          } else {
+            updateCurrentPageKey(targetPage.key)
+          }
+        },
+        () => {
+          removeItem(X_AUTH_TOKEN)
+          dispatch(storeUser(null))
+          dispatch(storeAuthToken(null))
+          dispatch(resetQuestionsData())
+          dispatch(resetFormState(FormName.BrowseQuestionsForm))
+          dispatch(resetFormState(FormName.AuthenticationForm))
+          dispatch(switchSettingsPageTab(1))
+          dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
+
+          const targetPage = getPageByPath(pathname)
+          if (targetPage.key !== PageKey.AuthPage) {
+            navigateTo(PageKey.AuthPage)
+          }
+          updateCurrentPageKey(PageKey.AuthPage)
+          dispatch(toggleSnackBar(AppSnackBarType.Info, t('rootPage.sessionExpired')))
+        }
+      )
     }
   }, [])
 

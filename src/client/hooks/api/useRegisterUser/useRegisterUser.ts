@@ -6,12 +6,7 @@ import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { storeAuthToken } from 'client/store/actions'
 
-type Args = {
-  onSuccess: (data: IUser) => void
-  onError: (err) => void
-}
-
-export default ({ onSuccess, onError }: Args) => {
+export default () => {
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.User
 
@@ -41,8 +36,5 @@ export default ({ onSuccess, onError }: Args) => {
     }
   }
 
-  return useMutation<IUser>(registerUser, {
-    onSuccess,
-    onError,
-  })
+  return useMutation<IUser>(registerUser)
 }

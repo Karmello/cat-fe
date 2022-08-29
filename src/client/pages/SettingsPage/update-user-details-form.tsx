@@ -21,10 +21,14 @@ import {
 } from 'client/validation'
 
 import { UpdateUserDetailsFormValues, AppSnackBarType } from 'client/utils'
-import { updateUserDetailsRequest } from 'client/http'
-import { toggleSnackBar } from 'client/store/actions'
+import { toggleSnackBar, storeUser, setCurrentAccountStatus } from 'client/store/actions'
 import { handleError } from 'client/helpers'
-import { useStoreData, useGetCountries } from 'client/hooks'
+import {
+  useStoreData,
+  useGetCountries,
+  useUpdateUser,
+  useApiDataMapper,
+} from 'client/hooks'
 
 let maxDateOfBirth = new Date()
 if (process.env.NODE_ENV === AppEnv.Test) {
@@ -32,16 +36,11 @@ if (process.env.NODE_ENV === AppEnv.Test) {
 }
 maxDateOfBirth.setFullYear(maxDateOfBirth.getFullYear() - USER_MIN_AGE)
 
-const initialErrors = {
-  username: '',
-  dateOfBirth: '',
-  country: '',
-  sex: '',
-}
-
 const UpdateUserDetailsForm = () => {
   const { t } = useTranslation()
+  const { getAccountStatus, parseApiErrors } = useApiDataMapper()
   const { data: countries, isLoading: isLoadingCountries } = useGetCountries()
+  const { mutateAsync: updateUser } = useUpdateUser()
 
   const {
     api: { user },
@@ -51,21 +50,25 @@ const UpdateUserDetailsForm = () => {
   const [apiErrors, setApiErrors] = useState(null)
 
   const handleUserDetailsUpdate = (values: UpdateUserDetailsFormValues) => {
-    return updateUserDetailsRequest(values).then(() =>
-      dispatch(
-        toggleSnackBar(
-          AppSnackBarType.Success,
-          t('settingsPage.userDetails.messages.saved')
+    return updateUser(values)
+      .then(data => {
+        dispatch(
+          toggleSnackBar(
+            AppSnackBarType.Success,
+            t('settingsPage.userDetails.messages.saved')
+          )
         )
-      )
-    )
-    // .catch(getHandleApiErrorMethod(setApiErrors))
+        dispatch(storeUser(data))
+        dispatch(setCurrentAccountStatus(getAccountStatus(data)))
+      })
+      .catch(err => {
+        setApiErrors(parseApiErrors(err))
+      })
   }
 
   return (
     <Formik
       initialValues={user}
-      initialErrors={initialErrors}
       onSubmit={handleUserDetailsUpdate}
       validateOnChange={false}
       validateOnBlur={false}
@@ -78,11 +81,12 @@ const UpdateUserDetailsForm = () => {
           errors,
           isSubmitting,
           handleSubmit,
-          setErrors,
           setFieldError,
           setFieldValue,
+          setErrors,
           resetForm,
           isValid,
+          dirty,
         } = formik
 
         useEffect(() => {
@@ -127,7 +131,7 @@ const UpdateUserDetailsForm = () => {
           if (!isSubmitting) {
             if (!isValid) {
               if (apiErrors) {
-                setErrors(apiErrors)
+                setApiErrors(apiErrors)
               } else {
                 onUsernameChange(e, { value: values.username })
                 onDateOfBirthChange(e, { value: new Date(values.dateOfBirth) })
@@ -242,7 +246,7 @@ const UpdateUserDetailsForm = () => {
                   type="submit"
                   color="blue"
                   loading={isSubmitting}
-                  disabled={isLoadingCountries}
+                  disabled={isLoadingCountries || !dirty || !isValid}
                 >
                   {t('settingsPage.buttons.save')}
                 </Button>

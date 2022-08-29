@@ -46,56 +46,55 @@ const AuthPage = () => {
 
   useEffect(() => setLoginApiError(''), [])
 
-  const { mutateAsync: authenticate } = useAuthenticateUser({
-    authType: 'CREDENTIALS',
-    onSuccess: data => {
-      dispatch(storeUser(data))
-      dispatch(setCurrentAccountStatus(getAccountStatus(data)))
-      dispatch(
-        storeFormState(FormName.BrowseQuestionsForm, {
-          filter: Filter.NotAnswered,
-        })
-      )
-      navigateTo(PageKey.HomePage)
-    },
-    onError: err => {
-      removeItem(X_AUTH_TOKEN)
-      dispatch(storeUser(null))
-      dispatch(storeAuthToken(null))
-      dispatch(resetQuestionsData())
-      dispatch(resetFormState(FormName.BrowseQuestionsForm))
-      dispatch(resetFormState(FormName.AuthenticationForm))
-      dispatch(switchSettingsPageTab(1))
-      dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
-      navigateTo(PageKey.AuthPage)
-      setLoginApiError(err)
-    },
-  })
+  const { mutateAsync: authenticate } = useAuthenticateUser()
 
-  const { mutateAsync: register } = useRegisterUser({
-    onSuccess: data => {
-      dispatch(storeUser(data))
-      dispatch(setCurrentAccountStatus(getAccountStatus(data)))
-      dispatch(
-        storeFormState(FormName.BrowseQuestionsForm, {
-          filter: Filter.NotAnswered,
-        })
-      )
-      navigateTo(PageKey.HomePage)
-    },
-    onError: err => {
-      setRegisApiErrors(parseApiErrors(err))
-    },
-  })
+  const { mutateAsync: register } = useRegisterUser()
 
   const handleRegistration = (values: RegisterFormValues) => {
     dispatch(storeFormState(FormName.RegistrationForm, values))
-    return register()
+    return register().then(
+      data => {
+        dispatch(storeUser(data))
+        dispatch(setCurrentAccountStatus(getAccountStatus(data)))
+        dispatch(
+          storeFormState(FormName.BrowseQuestionsForm, {
+            filter: Filter.NotAnswered,
+          })
+        )
+        navigateTo(PageKey.HomePage)
+      },
+      err => {
+        setRegisApiErrors(parseApiErrors(err))
+      }
+    )
   }
 
   const handleLogin = (values: AuthenticationFormValues) => {
     dispatch(storeFormState(FormName.AuthenticationForm, values))
-    return authenticate()
+    return authenticate().then(
+      data => {
+        dispatch(storeUser(data))
+        dispatch(setCurrentAccountStatus(getAccountStatus(data)))
+        dispatch(
+          storeFormState(FormName.BrowseQuestionsForm, {
+            filter: Filter.NotAnswered,
+          })
+        )
+        navigateTo(PageKey.HomePage)
+      },
+      err => {
+        removeItem(X_AUTH_TOKEN)
+        dispatch(storeUser(null))
+        dispatch(storeAuthToken(null))
+        dispatch(resetQuestionsData())
+        dispatch(resetFormState(FormName.BrowseQuestionsForm))
+        dispatch(resetFormState(FormName.AuthenticationForm))
+        dispatch(switchSettingsPageTab(1))
+        dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
+        navigateTo(PageKey.AuthPage)
+        setLoginApiError(err)
+      }
+    )
   }
 
   const registerForm = (
