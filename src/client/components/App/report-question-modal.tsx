@@ -6,26 +6,26 @@ import { useTranslation } from 'react-i18next'
 
 import { ReportReason } from 'atw-shared/utils'
 import { ModalName, AppSnackBarType } from 'client/utils'
-import { useStoreData } from 'client/hooks'
-import { createQuestionReportRequest } from 'client/http'
+import { useStoreData, useCreateReport } from 'client/hooks'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
 
 const ReportQuestionModal = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
   const { t } = useTranslation()
+  const { mutateAsync: createReport } = useCreateReport()
 
   const {
     modal: {
       [ModalName.ReportQuestionModal]: { open },
+      [ModalName.QuestionModal]: { questionId },
     },
-    api: { question },
   } = useStoreData()
 
   const handleSubmit = useCallback(
     ({ reason }: { reason: ReportReason }) => {
       setIsLoading(true)
-      createQuestionReportRequest(question, reason).then(
+      createReport({ questionId, reportReason: reason }).then(
         () => {
           setIsLoading(false)
           dispatch(toggleModal(ModalName.ReportQuestionModal, false))
@@ -48,7 +48,7 @@ const ReportQuestionModal = () => {
         }
       )
     },
-    [question]
+    [questionId]
   )
 
   const onCancel = useCallback(() => {
