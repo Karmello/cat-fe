@@ -3,11 +3,12 @@ import { useTranslation } from 'react-i18next'
 import { Divider, Loader } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
-import { MIN_NUM_OF_ANSWERS, AppError } from 'atw-shared/utils'
-import { PageKey, AppSnackBarType } from 'client/utils'
+import { MIN_NUM_OF_ANSWERS, AppError, IQuestion } from 'atw-shared/utils'
+import { PageKey, AppSnackBarType, ModalName } from 'client/utils'
 import { SectionContainer } from 'client/components'
-import { createQuestionRequest } from 'client/http'
-import { toggleSnackBar } from 'client/store/actions'
+import { toggleSnackBar, toggleModal } from 'client/store/actions'
+import { useCreateQuestion } from 'client/hooks'
+import { canUserCreateQuestion } from 'client/hooks/useStoreData'
 
 import NewQuestionForm from './new-question-form'
 import PreviewForm from './preview-form'
@@ -20,25 +21,32 @@ const CreateQuestionPage = () => {
 
   const { setCurrentViewNum, setCurrentNumOfAnswers } = useContext()
   const dispatch = useDispatch()
+  const { mutateAsync: createQuestion } = useCreateQuestion()
 
-  const onSubmit = (values, { resetForm }) =>
-    createQuestionRequest({
-      ...values,
-      answers: values.answers.filter(({ text }) => text).map(item => item.text),
-    })
-      .then(() => {
-        resetForm({ values: '' })
-        setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
-        setCurrentViewNum(1)
+  const onSubmit = (values, { resetForm }) => {
+    if (canUserCreateQuestion()) {
+      return createQuestion({
+        ...values,
+        answers: values.answers.filter(({ text }) => text).map(item => item.text),
       })
-      .catch(err => {
-        if (err !== AppError.IllegalAction) {
+        .then((data: IQuestion) => {
           resetForm({ values: '' })
           setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
           setCurrentViewNum(1)
-          dispatch(toggleSnackBar(AppSnackBarType.Error, t('createQuestionPage.error')))
-        }
-      })
+          dispatch(toggleModal(ModalName.QuestionModal, true, data._id.toString()))
+        })
+        .catch(err => {
+          if (err !== AppError.IllegalAction) {
+            resetForm({ values: '' })
+            setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
+            setCurrentViewNum(1)
+            dispatch(toggleSnackBar(AppSnackBarType.Error, t('createQuestionPage.error')))
+          }
+        })
+    } else {
+      dispatch(toggleModal(ModalName.NoAccessModal, true))
+    }
+  }
 
   return (
     <SectionContainer name={PageKey.CreateQuestionPage}>

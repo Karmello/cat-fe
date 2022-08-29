@@ -24,4 +24,13 @@ export const canUserCreateAnswer = () => {
   return allowed.includes(currentAccountStatus)
 }
 
+export const canUserCreateQuestion = () => {
+  const {
+    app: { currentAccountStatus },
+  } = getStore().getState()
+
+  const allowed = [AccountStatus.FREE, AccountStatus.PAID]
+  return allowed.includes(currentAccountStatus)
+}
+
 export default useStoreData
