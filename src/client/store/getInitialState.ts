@@ -62,18 +62,6 @@ export default (state: State) => {
     },
     api: {
       user: null,
-      question: null,
-      questions: {
-        data: [],
-        count: 0,
-      },
-      stats: {
-        count: {
-          users: 0,
-          questions: 0,
-          answers: 0,
-        },
-      },
     },
   }
 }

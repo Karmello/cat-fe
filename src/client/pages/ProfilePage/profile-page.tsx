@@ -17,7 +17,7 @@ import {
 
 import { Filter, SortBy, AccountStatus } from 'atw-shared/utils'
 import { FormName, COUNTRY_FLAG_SIZE, PageKey } from 'client/utils'
-import { storeFormState } from 'client/store/actions'
+import { setFormState } from 'client/store/actions'
 import { UserAvatar, SectionContainer } from 'client/components'
 import { formatNumber } from 'client/helpers'
 
@@ -74,7 +74,7 @@ const ProfilePage = () => {
         username: profileData.user.username,
       }
     }
-    dispatch(storeFormState(FormName.BrowseQuestionsForm, values))
+    dispatch(setFormState(FormName.BrowseQuestionsForm, values))
     navigateTo(PageKey.BrowseQuestionsPage)
   }
 

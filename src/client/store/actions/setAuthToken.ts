@@ -1,6 +1,6 @@
 import { ActionName } from 'client/utils'
 
 export default (token: string) => ({
-  type: ActionName.StoreAuthToken,
+  type: ActionName.SetAuthToken,
   payload: token,
 })

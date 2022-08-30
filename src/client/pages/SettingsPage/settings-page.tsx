@@ -9,8 +9,8 @@ import { SectionContainer } from 'client/components'
 import { useStoreData, useUrlManager } from 'client/hooks'
 
 import {
-  switchSettingsPageTab,
-  storeUser,
+  setSettingsPageTab,
+  setUser,
   setCurrentAccountStatus,
 } from 'client/store/actions'
 
@@ -40,11 +40,11 @@ const SettingsPage = () => {
   const socket = getSocket()
 
   socket.on(SocketEvent.FullAccountUpdate, (data: IUser) => {
-    dispatch(storeUser(data))
+    dispatch(setUser(data))
     if (data.config.payment) dispatch(setCurrentAccountStatus(AccountStatus.PAID))
   })
 
-  const onTabSwitch = (tabNo: number) => () => dispatch(switchSettingsPageTab(tabNo))
+  const onTabSwitch = (tabNo: number) => () => dispatch(setSettingsPageTab(tabNo))
   const onMakePaymentBtnClick = () => window.open(FULL_ACCOUNT_PAYMENT_LINK, '_blank')
   const onTransactionDetailsBtnClick = () =>
     window.open(user.config.payment.data.object.receipt_url, '_blank')

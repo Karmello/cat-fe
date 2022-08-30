@@ -1,13 +1,13 @@
 import { Action, ActionName, Form } from 'client/utils'
 import { formDefaultState } from 'client/store/getInitialState'
 
-const { StoreFormState, ResetFormState } = ActionName
+const { SetFormState, ResetFormState } = ActionName
 
 export default (state: Form = {}, action: Action) => {
   const { type, payload } = action
 
   switch (type) {
-    case StoreFormState:
+    case SetFormState:
       return {
         ...state,
         [payload.name]: {

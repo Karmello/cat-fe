@@ -15,15 +15,14 @@ import {
 } from 'client/hooks'
 
 import {
-  switchPage,
+  setPage,
   toggleSnackBar,
-  storeUser,
-  storeAuthToken,
+  setUser,
+  setAuthToken,
   resetFormState,
-  resetQuestionsData,
-  switchSettingsPageTab,
+  setSettingsPageTab,
   setCurrentAccountStatus,
-  storeFormState,
+  setFormState,
 } from 'client/store/actions'
 
 import Loader from './loader'
@@ -48,7 +47,7 @@ const RootPage = () => {
 
   const updateCurrentPageKey = (targetPageKey: PageKey) => {
     if (targetPageKey !== currentPageKey) {
-      dispatch(switchPage(targetPageKey))
+      dispatch(setPage(targetPageKey))
     }
   }
 
@@ -74,10 +73,10 @@ const RootPage = () => {
     if (authToken) {
       authenticate().then(
         data => {
-          dispatch(storeUser(data))
+          dispatch(setUser(data))
           dispatch(setCurrentAccountStatus(getAccountStatus(data)))
           dispatch(
-            storeFormState(FormName.BrowseQuestionsForm, {
+            setFormState(FormName.BrowseQuestionsForm, {
               filter: Filter.NotAnswered,
             })
           )
@@ -91,12 +90,11 @@ const RootPage = () => {
         },
         () => {
           removeItem(X_AUTH_TOKEN)
-          dispatch(storeUser(null))
-          dispatch(storeAuthToken(null))
-          dispatch(resetQuestionsData())
+          dispatch(setUser(null))
+          dispatch(setAuthToken(null))
           dispatch(resetFormState(FormName.BrowseQuestionsForm))
           dispatch(resetFormState(FormName.AuthenticationForm))
-          dispatch(switchSettingsPageTab(1))
+          dispatch(setSettingsPageTab(1))
           dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
 
           const targetPage = getPageByPath(pathname)

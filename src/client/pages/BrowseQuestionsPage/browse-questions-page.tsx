@@ -3,7 +3,7 @@ import { Divider, Form, Grid, Button } from 'semantic-ui-react'
 import { Formik, FormikProps } from 'formik'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { storeFormState } from 'client/store/actions'
+import { setFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 import { SectionContainer, QuestionsList } from 'client/components'
 import { useStoreData, useGetQuestions, useBrowseQuestionsContext } from 'client/hooks'
@@ -41,7 +41,7 @@ const BrowseQuestionsPage = () => {
 
   const onSubmit = (values: BrowseQuestionsFormValues) => {
     dispatch(
-      storeFormState(FormName.BrowseQuestionsForm, {
+      setFormState(FormName.BrowseQuestionsForm, {
         ...values,
         sortBy: FORM_CONFIG.find(c => c.filter === values.filter).sortOptions.includes(
           values.sortBy

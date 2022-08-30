@@ -21,7 +21,7 @@ import {
 } from 'client/validation'
 
 import { UpdateUserDetailsFormValues, AppSnackBarType } from 'client/utils'
-import { toggleSnackBar, storeUser, setCurrentAccountStatus } from 'client/store/actions'
+import { toggleSnackBar, setUser, setCurrentAccountStatus } from 'client/store/actions'
 import { handleError } from 'client/helpers'
 import {
   useStoreData,
@@ -58,7 +58,7 @@ const UpdateUserDetailsForm = () => {
             t('settingsPage.userDetails.messages.saved')
           )
         )
-        dispatch(storeUser(data))
+        dispatch(setUser(data))
         dispatch(setCurrentAccountStatus(getAccountStatus(data)))
       })
       .catch(err => {

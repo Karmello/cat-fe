@@ -4,7 +4,7 @@ import { Button, Form, Divider, Header, Label, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
 import { Filter, QUESTION_KEYWORDS_MAX_LENGTH } from 'atw-shared/utils'
-import { storeFormState } from 'client/store/actions'
+import { setFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 import { useStoreData, useBrowseQuestionsContext } from 'client/hooks'
 import { BrowseQuestionsFormValues, FormName } from 'client/utils'
@@ -36,7 +36,7 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
     }
     setActivePage(1)
     setValues(formState)
-    dispatch(storeFormState(FormName.BrowseQuestionsForm, formState))
+    dispatch(setFormState(FormName.BrowseQuestionsForm, formState))
     submitBrowseQuestionsForm()
   }
 

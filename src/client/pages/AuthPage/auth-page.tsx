@@ -22,12 +22,11 @@ import {
 } from 'client/hooks'
 
 import {
-  storeFormState,
-  resetQuestionsData,
+  setFormState,
   resetFormState,
-  switchSettingsPageTab,
-  storeUser,
-  storeAuthToken,
+  setSettingsPageTab,
+  setUser,
+  setAuthToken,
   setCurrentAccountStatus,
 } from 'client/store/actions'
 
@@ -51,13 +50,13 @@ const AuthPage = () => {
   const { mutateAsync: register } = useRegisterUser()
 
   const handleRegistration = (values: RegisterFormValues) => {
-    dispatch(storeFormState(FormName.RegistrationForm, values))
+    dispatch(setFormState(FormName.RegistrationForm, values))
     return register().then(
       data => {
-        dispatch(storeUser(data))
+        dispatch(setUser(data))
         dispatch(setCurrentAccountStatus(getAccountStatus(data)))
         dispatch(
-          storeFormState(FormName.BrowseQuestionsForm, {
+          setFormState(FormName.BrowseQuestionsForm, {
             filter: Filter.NotAnswered,
           })
         )
@@ -70,13 +69,13 @@ const AuthPage = () => {
   }
 
   const handleLogin = (values: AuthenticationFormValues) => {
-    dispatch(storeFormState(FormName.AuthenticationForm, values))
+    dispatch(setFormState(FormName.AuthenticationForm, values))
     return authenticate().then(
       data => {
-        dispatch(storeUser(data))
+        dispatch(setUser(data))
         dispatch(setCurrentAccountStatus(getAccountStatus(data)))
         dispatch(
-          storeFormState(FormName.BrowseQuestionsForm, {
+          setFormState(FormName.BrowseQuestionsForm, {
             filter: Filter.NotAnswered,
           })
         )
@@ -84,12 +83,11 @@ const AuthPage = () => {
       },
       err => {
         removeItem(X_AUTH_TOKEN)
-        dispatch(storeUser(null))
-        dispatch(storeAuthToken(null))
-        dispatch(resetQuestionsData())
+        dispatch(setUser(null))
+        dispatch(setAuthToken(null))
         dispatch(resetFormState(FormName.BrowseQuestionsForm))
         dispatch(resetFormState(FormName.AuthenticationForm))
-        dispatch(switchSettingsPageTab(1))
+        dispatch(setSettingsPageTab(1))
         dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
         navigateTo(PageKey.AuthPage)
         setLoginApiError(err)

@@ -7,11 +7,10 @@ import { PageKey, FormName } from 'client/utils'
 import { useStoreData, usePage, useLocalStorage } from 'client/hooks'
 
 import {
-  storeUser,
-  storeAuthToken,
-  resetQuestionsData,
+  setUser,
+  setAuthToken,
   resetFormState,
-  switchSettingsPageTab,
+  setSettingsPageTab,
   setCurrentAccountStatus,
 } from 'client/store/actions'
 
@@ -42,12 +41,11 @@ const TopBar = () => {
           )
       : () => {
           removeItem(X_AUTH_TOKEN)
-          dispatch(storeUser(null))
-          dispatch(storeAuthToken(null))
-          dispatch(resetQuestionsData())
+          dispatch(setUser(null))
+          dispatch(setAuthToken(null))
           dispatch(resetFormState(FormName.BrowseQuestionsForm))
           dispatch(resetFormState(FormName.AuthenticationForm))
-          dispatch(switchSettingsPageTab(1))
+          dispatch(setSettingsPageTab(1))
           dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
           navigateTo(PageKey.AuthPage)
         }

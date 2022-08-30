@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import { Modal } from 'semantic-ui-react'
 
 import { ModalName } from 'client/utils'
-import { storeQuestionData, toggleModal } from 'client/store/actions'
+import { toggleModal } from 'client/store/actions'
 import { canUserFetchQuestionDetails } from 'client/hooks/useStoreData'
 import { Question } from 'client/components'
 import { useStoreData, useGetQuestion } from 'client/hooks'
@@ -26,7 +26,6 @@ const QuestionModal = () => {
 
   const onClose = () => {
     dispatch(toggleModal(ModalName.QuestionModal, false, null))
-    dispatch(storeQuestionData(null))
   }
 
   return useMemo(() => {

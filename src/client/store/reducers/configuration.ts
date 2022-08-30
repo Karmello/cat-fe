@@ -1,10 +1,10 @@
 import { Action, ActionName } from 'client/utils'
 
-const { StoreAuthToken } = ActionName
+const { SetAuthToken } = ActionName
 
 export default (state = {}, action: Action) => {
   switch (action.type) {
-    case StoreAuthToken:
+    case SetAuthToken:
       return {
         ...state,
         authToken: action.payload,

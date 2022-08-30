@@ -1,6 +1,6 @@
 import { ActionName } from 'client/utils'
 
 export default (tabNo: number) => ({
-  type: ActionName.SwitchSettingsPageTab,
+  type: ActionName.SetSettingsPageTab,
   payload: tabNo,
 })
