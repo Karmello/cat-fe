@@ -21,7 +21,7 @@ import {
   setSettingsPageTab,
   setUser,
   setAuthToken,
-  setCurrentAccountStatus,
+  setAccountStatus,
 } from 'client/store/actions'
 
 import LoginForm from './login-form'
@@ -48,7 +48,7 @@ const AuthPage = () => {
     return register().then(
       data => {
         dispatch(setUser(data))
-        dispatch(setCurrentAccountStatus(getAccountStatus(data)))
+        dispatch(setAccountStatus(getAccountStatus(data)))
         dispatch(
           setFormState(FormName.BrowseQuestionsForm, {
             filter: Filter.NotAnswered,
@@ -67,7 +67,7 @@ const AuthPage = () => {
     return authenticate().then(
       data => {
         dispatch(setUser(data))
-        dispatch(setCurrentAccountStatus(getAccountStatus(data)))
+        dispatch(setAccountStatus(getAccountStatus(data)))
         dispatch(
           setFormState(FormName.BrowseQuestionsForm, {
             filter: Filter.NotAnswered,
@@ -82,7 +82,7 @@ const AuthPage = () => {
         dispatch(resetFormState(FormName.BrowseQuestionsForm))
         dispatch(resetFormState(FormName.AuthenticationForm))
         dispatch(setSettingsPageTab(1))
-        dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
+        dispatch(setAccountStatus(AccountStatus.UNKNOWN))
         navigateTo(PageKey.AuthPage)
         setLoginApiError(err)
       }

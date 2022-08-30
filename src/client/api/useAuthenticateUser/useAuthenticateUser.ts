@@ -12,7 +12,7 @@ export default () => {
 
   const authenticateUser = async (): Promise<IUser> => {
     const { dispatch, getState } = getStore()
-    const { getItem, setItem } = useLocalStorage()
+    const { getItem, setItem, removeItem } = useLocalStorage()
 
     const token = getItem(X_AUTH_TOKEN)
     const authFormValues = getState().form[FormName.AuthenticationForm]
@@ -34,6 +34,8 @@ export default () => {
 
       return body
     } else {
+      dispatch(setAuthToken(null))
+      removeItem(X_AUTH_TOKEN)
       return Promise.reject(body)
     }
   }

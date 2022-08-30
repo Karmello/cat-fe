@@ -1,22 +1,18 @@
 import { useEffect, useMemo } from 'react'
 import { useDispatch } from 'react-redux'
-import { useLocation } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
+import { Route, useLocation, useHistory } from 'react-router-dom'
 
-import { X_AUTH_TOKEN, AccountStatus, Filter } from 'atw-shared/utils'
-import { PageKey, AppSnackBarType, FormName } from 'client/utils'
-import { useStoreData, useLocalStorage, usePage, useApiDataMapper } from 'client/hooks'
+import { X_AUTH_TOKEN, Filter } from 'atw-shared/utils'
+import { AppSnackBarType, FormName } from 'client/utils'
+import { useStoreData, useLocalStorage, useApiDataMapper } from 'client/hooks'
 import { useAuthenticateUser } from 'client/api'
+import * as pages from 'client/pages'
 
 import {
-  setPage,
-  toggleSnackBar,
   setUser,
-  setAuthToken,
-  resetFormState,
-  setSettingsPageTab,
-  setCurrentAccountStatus,
+  setAccountStatus,
   setFormState,
+  toggleSnackBar,
 } from 'client/store/actions'
 
 import Loader from './loader'
@@ -25,138 +21,104 @@ import Footer from './footer'
 import AccountActivationMsg from './account-activation-msg'
 import PageContainer from './page-container'
 
-const RootPage = () => {
-  const { getPageByKey, getPageByPath, navigateTo } = usePage()
-  const { getItem, removeItem } = useLocalStorage()
-  const { t } = useTranslation()
-  const { getAccountStatus } = useApiDataMapper()
+const paths = [
+  '/',
+  '/auth',
+  '/home',
+  '/browse',
+  '/random',
+  '/create',
+  '/question',
+  '/profile',
+  '/settings',
+  '/about',
+]
 
+const RootPage = () => {
   const {
-    app: { currentAccountStatus, currentPageKey },
-    api: { user },
+    app: { currentAccountStatus },
   } = useStoreData()
 
-  const dispatch = useDispatch()
+  const {
+    mutateAsync: authenticate,
+    isLoading: isAuthenticating,
+    isSuccess: isAuthenticated,
+    data: user,
+  } = useAuthenticateUser()
+
   const { pathname } = useLocation()
+  const { push } = useHistory()
+  const { getItem } = useLocalStorage()
+  const dispatch = useDispatch()
+  const { getAccountStatus } = useApiDataMapper()
 
-  const updateCurrentPageKey = (targetPageKey: PageKey) => {
-    if (targetPageKey !== currentPageKey) {
-      dispatch(setPage(targetPageKey))
-    }
-  }
+  const token = getItem(X_AUTH_TOKEN)
 
-  const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser()
-
-  // redirecting unknown user to authorization page on initial app enter
   useEffect(() => {
-    const authToken = getItem(X_AUTH_TOKEN)
-    if (!authToken) {
-      const targetPage = getPageByPath(pathname)
-      if (targetPage?.disableRedirectToAuth) {
-        updateCurrentPageKey(targetPage.key)
-      } else {
-        navigateTo(PageKey.AuthPage, undefined, true)
-        updateCurrentPageKey(PageKey.AuthPage)
-      }
+    // navigating to root when unknown path
+    if (!paths.includes(pathname)) {
+      return push('/')
     }
-  }, [])
-
-  // authenticating user on initial app enter when token available
-  useEffect(() => {
-    const authToken = getItem(X_AUTH_TOKEN)
-    if (authToken) {
+    // navigating to /auth when entering sensitive route without token
+    if (!token && ['/', '/profile', '/settings'].includes(pathname)) {
+      return push('/auth')
+    }
+    // making auth request when token present
+    if (token && !isAuthenticated) {
       authenticate().then(
-        data => {
-          dispatch(setUser(data))
-          dispatch(setCurrentAccountStatus(getAccountStatus(data)))
-          dispatch(
-            setFormState(FormName.BrowseQuestionsForm, {
-              filter: Filter.NotAnswered,
-            })
-          )
-          const targetPage = getPageByPath(pathname)
-          if (!targetPage || targetPage.disableOnInitEnter) {
-            navigateTo(PageKey.HomePage)
-            updateCurrentPageKey(PageKey.HomePage)
-          } else {
-            updateCurrentPageKey(targetPage.key)
+        () => {
+          if (['/', '/auth'].includes(pathname)) {
+            push('/home')
           }
         },
-        () => {
-          removeItem(X_AUTH_TOKEN)
-          dispatch(setUser(null))
-          dispatch(setAuthToken(null))
-          dispatch(resetFormState(FormName.BrowseQuestionsForm))
-          dispatch(resetFormState(FormName.AuthenticationForm))
-          dispatch(setSettingsPageTab(1))
-          dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
-
-          const targetPage = getPageByPath(pathname)
-          if (targetPage.key !== PageKey.AuthPage) {
-            navigateTo(PageKey.AuthPage)
-          }
-          updateCurrentPageKey(PageKey.AuthPage)
-          dispatch(toggleSnackBar(AppSnackBarType.Info, t('rootPage.sessionExpired')))
+        err => {
+          push('/auth')
+          dispatch(toggleSnackBar(AppSnackBarType.Error, err))
         }
       )
     }
-  }, [])
-
-  // handling unknown user page change
-  useEffect(() => {
-    const authToken = getItem(X_AUTH_TOKEN)
-    // making sure it's unknown user and it's not an initial app enter
-    if (!authToken && currentPageKey !== PageKey.RootPage) {
-      const targetPage = getPageByPath(pathname)
-      // when navigating to any other page then root
-      if (![PageKey.RootPage].includes(targetPage.key)) {
-        // when target page requires authentication
-        if (targetPage.authRequired) {
-          navigateTo(PageKey.AuthPage, undefined, true)
-          updateCurrentPageKey(PageKey.AuthPage)
-        } else {
-          updateCurrentPageKey(targetPage.key)
-        }
-      }
-    }
   }, [pathname])
 
-  // handling authenticated user page change
   useEffect(() => {
-    const authToken = getItem(X_AUTH_TOKEN)
-    // making sure it's authenticated user and it's not an initial app enter
-    if (authToken && currentPageKey !== PageKey.RootPage) {
-      const targetPage = getPageByPath(pathname)
-      // when trying to navigate to authorization page
-      if (targetPage.key === PageKey.AuthPage) {
-        navigateTo(PageKey.HomePage, undefined, true)
-        updateCurrentPageKey(PageKey.HomePage)
-      } else {
-        // navigating to any other page then auth page
-        updateCurrentPageKey(targetPage.key)
-      }
+    if (isAuthenticated) {
+      dispatch(setUser(user))
+      dispatch(setAccountStatus(getAccountStatus(user)))
+      dispatch(
+        setFormState(FormName.BrowseQuestionsForm, {
+          filter: Filter.NotAnswered,
+        })
+      )
     }
-  }, [pathname])
+  }, [isAuthenticated])
 
   return useMemo(() => {
-    // Showing white empty page when root page as current page
-    if (currentPageKey === PageKey.RootPage) {
-      return <Loader isLoading={isAuthenticating} />
+    if (isAuthenticating) {
+      return <Loader isLoading />
     }
 
-    const currentPage = getPageByKey(currentPageKey)
+    if (pathname === '/') {
+      return null
+    }
 
     return (
       <>
         <TopBar />
         <PageContainer>
           <AccountActivationMsg user={user} currentAccountStatus={currentAccountStatus} />
-          <currentPage.component />
+          <Route exact path="/auth" component={pages.AuthPage} />
+          <Route exact path="/home" component={pages.HomePage} />
+          <Route exact path="/browse" component={pages.BrowseQuestionsPage} />
+          <Route exact path="/random" component={pages.RandomQuestionPage} />
+          <Route exact path="/create" component={pages.CreateQuestionPage} />
+          <Route exact path="/question" component={pages.QuestionPage} />
+          <Route exact path="/profile" component={pages.ProfilePage} />
+          <Route exact path="/settings" component={pages.SettingsPage} />
+          <Route exact path="/about" component={pages.AboutPage} />
         </PageContainer>
         <Footer />
       </>
     )
-  }, [currentPageKey, isAuthenticating])
+  }, [pathname, isAuthenticating, isAuthenticated])
 }
 
 export default RootPage

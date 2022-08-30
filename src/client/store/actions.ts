@@ -1,5 +1,5 @@
 // app
-export { default as setCurrentAccountStatus } from './actions/setCurrentAccountStatus'
+export { default as setAccountStatus } from './actions/setAccountStatus'
 export { default as setPage } from './actions/setPage'
 export { default as toggleSnackBar } from './actions/toggleSnackBar'
 

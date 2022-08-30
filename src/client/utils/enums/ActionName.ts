@@ -11,7 +11,7 @@ enum ActionName {
   SetSettingsPageTab = 'SET_SETTINGS_PAGE_TAB',
   // user
   SetUser = 'SET_USER',
-  SetCurrentAccountStatus = 'SET_CURRENT_ACCOUNT_STATUS',
+  SetAccountStatus = 'SET_ACCOUNT_STATUS',
 }
 
 export default ActionName

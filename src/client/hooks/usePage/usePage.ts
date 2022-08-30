@@ -1,4 +1,3 @@
-import find from 'lodash/find'
 import qs from 'qs'
 
 import { getHistory } from 'client/setup/render'
@@ -20,13 +19,10 @@ import {
 export default () => {
   const config = {
     [PageKey.RootPage]: {
-      key: PageKey.RootPage,
       path: '/',
       component: RootPage,
-      disableOnInitEnter: true,
     },
     [PageKey.AuthPage]: {
-      key: PageKey.AuthPage,
       path: '/auth',
       component: AuthPage,
       style: {
@@ -34,7 +30,6 @@ export default () => {
       },
     },
     [PageKey.HomePage]: {
-      key: PageKey.HomePage,
       path: '/home',
       component: HomePage,
       style: {
@@ -42,25 +37,20 @@ export default () => {
       },
     },
     [PageKey.ProfilePage]: {
-      key: PageKey.ProfilePage,
       path: '/profile',
       component: ProfilePage,
-      authRequired: true,
       style: {
         minHeight: '1000px',
       },
     },
     [PageKey.SettingsPage]: {
-      key: PageKey.SettingsPage,
       path: '/settings',
       component: SettingsPage,
-      authRequired: true,
       style: {
         minHeight: '1000px',
       },
     },
     [PageKey.AboutPage]: {
-      key: PageKey.AboutPage,
       path: '/about',
       component: AboutPage,
       style: {
@@ -68,7 +58,6 @@ export default () => {
       },
     },
     [PageKey.CreateQuestionPage]: {
-      key: PageKey.CreateQuestionPage,
       path: '/create',
       component: CreateQuestionPage,
       style: {
@@ -76,7 +65,6 @@ export default () => {
       },
     },
     [PageKey.BrowseQuestionsPage]: {
-      key: PageKey.BrowseQuestionsPage,
       path: '/browse',
       component: BrowseQuestionsPage,
       style: {
@@ -84,7 +72,6 @@ export default () => {
       },
     },
     [PageKey.RandomQuestionPage]: {
-      key: PageKey.RandomQuestionPage,
       path: '/random',
       component: RandomQuestionPage,
       style: {
@@ -92,10 +79,8 @@ export default () => {
       },
     },
     [PageKey.QuestionPage]: {
-      key: PageKey.QuestionPage,
       path: '/question',
       component: QuestionPage,
-      disableRedirectToAuth: true,
       style: {
         minHeight: '1000px',
       },
@@ -104,10 +89,6 @@ export default () => {
 
   const getPageByKey = (pageKey: PageKey): PageConfig => {
     return config[String(pageKey)]
-  }
-
-  const getPageByPath = (path: string): PageConfig => {
-    return find(config, page => page.path === path)
   }
 
   const navigateTo = (
@@ -128,7 +109,6 @@ export default () => {
 
   return {
     getPageByKey,
-    getPageByPath,
     navigateTo,
     config,
   }

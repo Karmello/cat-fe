@@ -8,11 +8,7 @@ import { getSocket } from 'client/setup/socket'
 import { SectionContainer } from 'client/components'
 import { useStoreData, useUrlManager } from 'client/hooks'
 
-import {
-  setSettingsPageTab,
-  setUser,
-  setCurrentAccountStatus,
-} from 'client/store/actions'
+import { setSettingsPageTab, setUser, setAccountStatus } from 'client/store/actions'
 
 import UpdateUserDetailsForm from './update-user-details-form'
 import DeactivateAccounForm from './deactivate-account-form'
@@ -41,7 +37,7 @@ const SettingsPage = () => {
 
   socket.on(SocketEvent.FullAccountUpdate, (data: IUser) => {
     dispatch(setUser(data))
-    if (data.config.payment) dispatch(setCurrentAccountStatus(AccountStatus.PAID))
+    if (data.config.payment) dispatch(setAccountStatus(AccountStatus.PAID))
   })
 
   const onTabSwitch = (tabNo: number) => () => dispatch(setSettingsPageTab(tabNo))

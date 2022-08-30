@@ -21,7 +21,7 @@ import {
 } from 'client/validation'
 
 import { UpdateUserDetailsFormValues, AppSnackBarType } from 'client/utils'
-import { toggleSnackBar, setUser, setCurrentAccountStatus } from 'client/store/actions'
+import { toggleSnackBar, setUser, setAccountStatus } from 'client/store/actions'
 import { handleError } from 'client/helpers'
 import { useStoreData, useApiDataMapper } from 'client/hooks'
 import { useGetCountries, useUpdateUser } from 'client/api'
@@ -55,7 +55,7 @@ const UpdateUserDetailsForm = () => {
           )
         )
         dispatch(setUser(data))
-        dispatch(setCurrentAccountStatus(getAccountStatus(data)))
+        dispatch(setAccountStatus(getAccountStatus(data)))
       })
       .catch(err => {
         setApiErrors(parseApiErrors(err))

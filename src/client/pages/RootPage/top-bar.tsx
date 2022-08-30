@@ -11,7 +11,7 @@ import {
   setAuthToken,
   resetFormState,
   setSettingsPageTab,
-  setCurrentAccountStatus,
+  setAccountStatus,
 } from 'client/store/actions'
 
 import styles from './styles.module.css'
@@ -23,12 +23,10 @@ const TopBar = () => {
   const { removeItem } = useLocalStorage()
 
   const {
-    app: { currentPageKey, currentAccountStatus },
+    app: { currentAccountStatus },
     environment: { DONATION_PAYMENT_LINK },
     api: { user },
   } = useStoreData()
-
-  if (currentPageKey === PageKey.RootPage) return null
 
   const onDonationClick = () => window.open(DONATION_PAYMENT_LINK, '_blank')
 
@@ -46,7 +44,7 @@ const TopBar = () => {
           dispatch(resetFormState(FormName.BrowseQuestionsForm))
           dispatch(resetFormState(FormName.AuthenticationForm))
           dispatch(setSettingsPageTab(1))
-          dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
+          dispatch(setAccountStatus(AccountStatus.UNKNOWN))
           navigateTo(PageKey.AuthPage)
         }
 
