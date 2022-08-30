@@ -2,18 +2,12 @@ import { useEffect, useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { Route, useLocation, useHistory } from 'react-router-dom'
 
-import { X_AUTH_TOKEN, Filter } from 'atw-shared/utils'
-import { AppSnackBarType, FormName } from 'client/utils'
-import { useStoreData, useLocalStorage, useApiDataMapper } from 'client/hooks'
+import { X_AUTH_TOKEN } from 'atw-shared/utils'
+import { AppSnackBarType } from 'client/utils'
+import { useStoreData, useLocalStorage } from 'client/hooks'
 import { useAuthenticateUser } from 'client/api'
 import * as pages from 'client/pages'
-
-import {
-  setUser,
-  setAccountStatus,
-  setFormState,
-  toggleSnackBar,
-} from 'client/store/actions'
+import { toggleSnackBar } from 'client/store/actions'
 
 import Loader from './loader'
 import TopBar from './top-bar'
@@ -50,24 +44,20 @@ const RootPage = () => {
   const { push } = useHistory()
   const { getItem } = useLocalStorage()
   const dispatch = useDispatch()
-  const { getAccountStatus } = useApiDataMapper()
-
-  const token = getItem(X_AUTH_TOKEN)
 
   useEffect(() => {
-    // navigating to root when unknown path
-    if (!paths.includes(pathname)) {
-      return push('/')
-    }
-    // navigating to /auth when entering sensitive route without token
-    if (!token && ['/', '/profile', '/settings'].includes(pathname)) {
+    const token = getItem(X_AUTH_TOKEN)
+
+    if (
+      !token &&
+      (['/', '/profile', '/settings'].includes(pathname) || !paths.includes(pathname))
+    ) {
       return push('/auth')
     }
-    // making auth request when token present
     if (token && !isAuthenticated) {
       authenticate().then(
         () => {
-          if (['/', '/auth'].includes(pathname)) {
+          if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
             push('/home')
           }
         },
@@ -77,19 +67,7 @@ const RootPage = () => {
         }
       )
     }
-  }, [pathname])
-
-  useEffect(() => {
-    if (isAuthenticated) {
-      dispatch(setUser(user))
-      dispatch(setAccountStatus(getAccountStatus(user)))
-      dispatch(
-        setFormState(FormName.BrowseQuestionsForm, {
-          filter: Filter.NotAnswered,
-        })
-      )
-    }
-  }, [isAuthenticated])
+  }, [])
 
   return useMemo(() => {
     if (isAuthenticating) {

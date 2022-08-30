@@ -3,10 +3,11 @@ import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
-import { X_AUTH_TOKEN, AccountStatus, Filter } from 'atw-shared/utils'
+import { Filter } from 'atw-shared/utils'
 import { SectionContainer } from 'client/components'
-import { usePage, useApiDataMapper, useLocalStorage } from 'client/hooks'
+import { usePage, useApiDataMapper } from 'client/hooks'
 import { useAuthenticateUser, useRegisterUser } from 'client/api'
+import { setFormState, setUser, setAccountStatus } from 'client/store/actions'
 
 import {
   FormName,
@@ -14,15 +15,6 @@ import {
   RegisterFormValues,
   PageKey,
 } from 'client/utils'
-
-import {
-  setFormState,
-  resetFormState,
-  setSettingsPageTab,
-  setUser,
-  setAuthToken,
-  setAccountStatus,
-} from 'client/store/actions'
 
 import LoginForm from './login-form'
 import RegisterForm from './register-form'
@@ -32,7 +24,6 @@ const AuthPage = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const { parseApiErrors, getAccountStatus } = useApiDataMapper()
-  const { removeItem } = useLocalStorage()
 
   const [loginApiError, setLoginApiError] = useState<string>('')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
@@ -40,7 +31,6 @@ const AuthPage = () => {
   useEffect(() => setLoginApiError(''), [])
 
   const { mutateAsync: authenticate } = useAuthenticateUser()
-
   const { mutateAsync: register } = useRegisterUser()
 
   const handleRegistration = (values: RegisterFormValues) => {
@@ -65,25 +55,10 @@ const AuthPage = () => {
   const handleLogin = (values: AuthenticationFormValues) => {
     dispatch(setFormState(FormName.AuthenticationForm, values))
     return authenticate().then(
-      data => {
-        dispatch(setUser(data))
-        dispatch(setAccountStatus(getAccountStatus(data)))
-        dispatch(
-          setFormState(FormName.BrowseQuestionsForm, {
-            filter: Filter.NotAnswered,
-          })
-        )
+      () => {
         navigateTo(PageKey.HomePage)
       },
       err => {
-        removeItem(X_AUTH_TOKEN)
-        dispatch(setUser(null))
-        dispatch(setAuthToken(null))
-        dispatch(resetFormState(FormName.BrowseQuestionsForm))
-        dispatch(resetFormState(FormName.AuthenticationForm))
-        dispatch(setSettingsPageTab(1))
-        dispatch(setAccountStatus(AccountStatus.UNKNOWN))
-        navigateTo(PageKey.AuthPage)
         setLoginApiError(err)
       }
     )
