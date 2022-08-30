@@ -1,3 +1,4 @@
+import find from 'lodash/find'
 import qs from 'qs'
 
 import { getHistory } from 'client/setup/render'
@@ -68,6 +69,10 @@ export default () => {
     return config[String(pageKey)]
   }
 
+  const getPageByPath = (path: string): PageConfig => {
+    return find(config, page => page.path === path)
+  }
+
   const navigateTo = (
     pageKey: PageKey,
     query?: { [key: string]: string },
@@ -86,6 +91,7 @@ export default () => {
 
   return {
     getPageByKey,
+    getPageByPath,
     navigateTo,
     config,
   }

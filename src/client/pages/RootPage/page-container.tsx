@@ -1,7 +1,8 @@
 import { ReactNode, useMemo } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Container } from 'semantic-ui-react'
 
-import { useStoreData, usePage } from 'client/hooks'
+import { usePage } from 'client/hooks'
 
 type Props = {
   children: ReactNode
@@ -14,11 +15,8 @@ const style = {
 }
 
 const PageContainer = ({ children }: Props) => {
-  const {
-    app: { currentPageKey },
-  } = useStoreData()
-
-  const { config } = usePage()
+  const { pathname } = useLocation()
+  const { getPageByPath } = usePage()
 
   return useMemo(() => {
     return (
@@ -26,14 +24,14 @@ const PageContainer = ({ children }: Props) => {
         <div
           style={{
             ...style,
-            ...(config[currentPageKey].style || {}),
+            ...(getPageByPath(pathname).style || {}),
           }}
         >
           {children}
         </div>
       </Container>
     )
-  }, [children, currentPageKey])
+  }, [children, pathname])
 }
 
 export default PageContainer

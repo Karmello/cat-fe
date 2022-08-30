@@ -1,7 +1,8 @@
 import { Placeholder, Divider } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
+import { useLocation } from 'react-router-dom'
 
-import { ModalName, PageKey } from 'client/utils'
+import { ModalName } from 'client/utils'
 import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
 import { canUserFetchQuestionDetails } from 'client/hooks/useStoreData'
 import { useGetQuestion, useGetTopQuestions, useGetQuestions } from 'client/api'
@@ -13,10 +14,8 @@ import SubmitForm from './SubmitForm/submit-form'
 import Stats from './Stats/stats'
 
 const Question = () => {
-  const {
-    app: { currentPageKey },
-    modal,
-  } = useStoreData()
+  const { modal } = useStoreData()
+  const { pathname } = useLocation()
 
   const { isInReanswerMode } = useCurrentQuestionContext()
 
@@ -27,16 +26,16 @@ const Question = () => {
   let currentQuestion = data?.data[0]
   if (!currentQuestion) {
     const { questionId } = modal[ModalName.QuestionModal]
-    if (currentPageKey === PageKey.HomePage) {
+    if (pathname === '/home') {
       currentQuestion = topQuestionsData.data.find(q => q._id === questionId)
-    } else if (currentPageKey === PageKey.BrowseQuestionsPage) {
+    } else if (pathname === '/browse') {
       currentQuestion = questionsData.data.find(q => q._id === questionId)
     } else {
       return null
     }
   }
 
-  const displayNav = currentPageKey !== PageKey.QuestionPage
+  const displayNav = pathname !== '/question'
   const displayLoader = (isLoading || isFetching) && canUserFetchQuestionDetails()
   const displaySubmitForm = isEmpty(currentQuestion.voting) || isInReanswerMode
 
@@ -46,9 +45,7 @@ const Question = () => {
         <div style={{ flex: 1 }}>
           {displayNav && (
             <Nav
-              currentQuestions={
-                currentPageKey === PageKey.HomePage ? topQuestionsData : questionsData
-              }
+              currentQuestions={pathname === '/home' ? topQuestionsData : questionsData}
             />
           )}
         </div>

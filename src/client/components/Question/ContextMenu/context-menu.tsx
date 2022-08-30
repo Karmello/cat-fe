@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
+import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
@@ -20,9 +21,10 @@ const ContextMenu = ({ question }: Props) => {
   const { t } = useTranslation()
   const {
     api: { user },
-    app: { currentAccountStatus, currentPageKey },
+    app: { currentAccountStatus },
   } = useStoreData()
 
+  const { pathname } = useLocation()
   const { getPageByKey } = usePage()
   const { isFetching, refetch, data: questionData } = useGetQuestion()
 
@@ -138,7 +140,7 @@ const ContextMenu = ({ question }: Props) => {
     },
   ]
 
-  if (currentPageKey !== PageKey.QuestionPage) {
+  if (pathname !== '/question') {
     menuItems.push({
       label: t('question.contextMenu.items.close'),
       icon: APP_ICONS.close,

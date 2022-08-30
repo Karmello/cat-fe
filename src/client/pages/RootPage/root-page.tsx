@@ -71,6 +71,10 @@ const RootPage = () => {
     }
   }, [])
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
   return useMemo(() => {
     if (isAuthenticating) {
       return <Loader isLoading />

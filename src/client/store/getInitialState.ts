@@ -29,7 +29,6 @@ export default (state: State) => {
     },
     app: {
       currentAccountStatus: AccountStatus.UNKNOWN,
-      currentPageKey: PageKey.RootPage,
       snackBar: {
         type: null,
         msg: '',

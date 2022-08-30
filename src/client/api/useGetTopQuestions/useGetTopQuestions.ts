@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
+import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
-import { ModalName, PageKey } from 'client/utils'
+import { ModalName } from 'client/utils'
 
 type GetQuestionsData = {
   count: number
@@ -11,7 +12,8 @@ type GetQuestionsData = {
 }
 
 export default () => {
-  const { app, environment, modal } = getStore().getState()
+  const { pathname } = useLocation()
+  const { environment, modal } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.Questions
 
   const getTopQuestions = async (): Promise<GetQuestionsData> => {
@@ -41,8 +43,7 @@ export default () => {
   }
 
   return useQuery<GetQuestionsData>([url, Filter.Top], getTopQuestions, {
-    enabled:
-      app.currentPageKey === PageKey.HomePage && !modal[ModalName.QuestionModal].open,
+    enabled: pathname === '/home' && !modal[ModalName.QuestionModal].open,
     refetchInterval: 1000 * 60 * 10,
   })
 }
