@@ -6,15 +6,8 @@ import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, ModalName, AppSnackBarType } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
-
-import {
-  useCurrentQuestionContext,
-  useStoreData,
-  useGetQuestion,
-  usePage,
-  useFollowQuestion,
-  useUnfollowQuestion,
-} from 'client/hooks'
+import { useCurrentQuestionContext, useStoreData, usePage } from 'client/hooks'
+import { useGetQuestion, useFollowQuestion, useUnfollowQuestion } from 'client/api'
 
 import { copyToClipboard } from './helpers'
 

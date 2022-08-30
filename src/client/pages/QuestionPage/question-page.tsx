@@ -5,7 +5,8 @@ import qs from 'qs'
 
 import { PageKey } from 'client/utils'
 import { Question } from 'client/components'
-import { usePage, useGetQuestion } from 'client/hooks'
+import { usePage } from 'client/hooks'
+import { useGetQuestion } from 'client/api'
 
 const QuestionPage = () => {
   const { getPageByKey } = usePage()

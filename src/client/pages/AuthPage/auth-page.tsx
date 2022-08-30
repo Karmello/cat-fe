@@ -5,6 +5,8 @@ import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
 import { X_AUTH_TOKEN, AccountStatus, Filter } from 'atw-shared/utils'
 import { SectionContainer } from 'client/components'
+import { usePage, useApiDataMapper, useLocalStorage } from 'client/hooks'
+import { useAuthenticateUser, useRegisterUser } from 'client/api'
 
 import {
   FormName,
@@ -12,14 +14,6 @@ import {
   RegisterFormValues,
   PageKey,
 } from 'client/utils'
-
-import {
-  usePage,
-  useAuthenticateUser,
-  useRegisterUser,
-  useApiDataMapper,
-  useLocalStorage,
-} from 'client/hooks'
 
 import {
   setFormState,

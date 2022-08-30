@@ -7,7 +7,7 @@ import { MIN_NUM_OF_ANSWERS, AppError, IQuestion } from 'atw-shared/utils'
 import { PageKey, AppSnackBarType, ModalName } from 'client/utils'
 import { SectionContainer } from 'client/components'
 import { toggleSnackBar, toggleModal } from 'client/store/actions'
-import { useCreateQuestion } from 'client/hooks'
+import { useCreateQuestion } from 'client/api'
 import { canUserCreateQuestion } from 'client/hooks/useStoreData'
 
 import NewQuestionForm from './new-question-form'

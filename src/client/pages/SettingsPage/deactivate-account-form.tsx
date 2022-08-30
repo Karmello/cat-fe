@@ -2,7 +2,7 @@ import { Formik } from 'formik'
 import { useTranslation } from 'react-i18next'
 import { Button, Divider, Form, Checkbox, Message } from 'semantic-ui-react'
 
-import { useGetDeactivationLink } from 'client/hooks'
+import { useGetDeactivationLink } from 'client/api'
 
 import ConfirmModal from './confirm-modal'
 

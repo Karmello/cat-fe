@@ -23,12 +23,8 @@ import {
 import { UpdateUserDetailsFormValues, AppSnackBarType } from 'client/utils'
 import { toggleSnackBar, setUser, setCurrentAccountStatus } from 'client/store/actions'
 import { handleError } from 'client/helpers'
-import {
-  useStoreData,
-  useGetCountries,
-  useUpdateUser,
-  useApiDataMapper,
-} from 'client/hooks'
+import { useStoreData, useApiDataMapper } from 'client/hooks'
+import { useGetCountries, useUpdateUser } from 'client/api'
 
 let maxDateOfBirth = new Date()
 if (process.env.NODE_ENV === AppEnv.Test) {

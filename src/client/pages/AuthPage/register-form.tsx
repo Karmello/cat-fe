@@ -25,7 +25,7 @@ import {
 
 import { RegisterFormValues } from 'client/utils'
 import { handleError } from 'client/helpers'
-import { useGetCountries } from 'client/hooks'
+import { useGetCountries } from 'client/api'
 
 let maxDateOfBirth = new Date()
 if (process.env.NODE_ENV === AppEnv.Test) {

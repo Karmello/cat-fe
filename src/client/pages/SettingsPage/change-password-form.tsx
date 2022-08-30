@@ -8,7 +8,8 @@ import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
 import { UpdatePasswordFormValues, AppSnackBarType } from 'client/utils'
 import { handleError } from 'client/helpers'
 import { toggleSnackBar } from 'client/store/actions'
-import { useUpdatePassword, useApiDataMapper } from 'client/hooks'
+import { useApiDataMapper } from 'client/hooks'
+import { useUpdatePassword } from 'client/api'
 
 import {
   checkPresence,

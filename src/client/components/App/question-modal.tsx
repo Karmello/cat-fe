@@ -4,9 +4,10 @@ import { Modal } from 'semantic-ui-react'
 
 import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { canUserFetchQuestionDetails } from 'client/hooks/useStoreData'
 import { Question } from 'client/components'
-import { useStoreData, useGetQuestion } from 'client/hooks'
+import { useStoreData } from 'client/hooks'
+import { canUserFetchQuestionDetails } from 'client/hooks/useStoreData'
+import { useGetQuestion } from 'client/api'
 
 const QuestionModal = () => {
   const { modal } = useStoreData()

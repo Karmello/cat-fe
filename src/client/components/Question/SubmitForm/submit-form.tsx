@@ -15,14 +15,9 @@ import {
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues, ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
+import { useCurrentQuestionContext } from 'client/hooks'
 import { canUserCreateAnswer } from 'client/hooks/useStoreData'
-
-import {
-  useCurrentQuestionContext,
-  useCreateAnswer,
-  useUpdateAnswer,
-  useGetQuestion,
-} from 'client/hooks'
+import { useCreateAnswer, useUpdateAnswer, useGetQuestion } from 'client/api'
 
 import initialValues from './initial-values'
 

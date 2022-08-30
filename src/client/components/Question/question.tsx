@@ -2,15 +2,9 @@ import { Placeholder, Divider } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
 
 import { ModalName, PageKey } from 'client/utils'
+import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
 import { canUserFetchQuestionDetails } from 'client/hooks/useStoreData'
-
-import {
-  useCurrentQuestionContext,
-  useGetQuestion,
-  useGetTopQuestions,
-  useGetQuestions,
-  useStoreData,
-} from 'client/hooks'
+import { useGetQuestion, useGetTopQuestions, useGetQuestions } from 'client/api'
 
 import ContextMenu from './ContextMenu/context-menu'
 import Heading from './Heading/heading'

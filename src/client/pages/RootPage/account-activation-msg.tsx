@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Message, Button, Icon, Divider } from 'semantic-ui-react'
 
 import { IUser, AccountStatus } from 'atw-shared/utils'
-import { useGetActivationLink } from 'client/hooks'
+import { useGetActivationLink } from 'client/api'
 
 type Props = {
   user: IUser

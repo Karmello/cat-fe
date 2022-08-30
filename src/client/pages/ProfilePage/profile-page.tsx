@@ -20,6 +20,7 @@ import { FormName, COUNTRY_FLAG_SIZE, PageKey } from 'client/utils'
 import { setFormState } from 'client/store/actions'
 import { UserAvatar, SectionContainer } from 'client/components'
 import { formatNumber } from 'client/helpers'
+import { useGetCountries, useGetUser } from 'client/api'
 
 import {
   useStoreData,
@@ -27,8 +28,6 @@ import {
   useDate,
   useUrlManager,
   useAvatarBlobs,
-  useGetCountries,
-  useGetUser,
 } from 'client/hooks'
 
 const ProfilePage = () => {

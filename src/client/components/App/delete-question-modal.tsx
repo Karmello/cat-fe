@@ -4,7 +4,8 @@ import { Form, Button, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui
 import { useTranslation } from 'react-i18next'
 
 import { ModalName } from 'client/utils'
-import { useStoreData, useDeleteQuestion } from 'client/hooks'
+import { useStoreData } from 'client/hooks'
+import { useDeleteQuestion } from 'client/api'
 import { toggleModal } from 'client/store/actions'
 
 const DeleteQuestionModal = () => {

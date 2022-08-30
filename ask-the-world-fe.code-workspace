@@ -37,6 +37,10 @@
       "path": "src/client/hooks"
     },
     {
+      "name": "api",
+      "path": "src/client/api"
+    },
+    {
       "name": "pages",
       "path": "src/client/pages"
     },

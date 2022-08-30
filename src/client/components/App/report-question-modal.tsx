@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next'
 
 import { ReportReason } from 'atw-shared/utils'
 import { ModalName, AppSnackBarType } from 'client/utils'
-import { useStoreData, useCreateReport } from 'client/hooks'
+import { useStoreData } from 'client/hooks'
+import { useCreateReport } from 'client/api'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
 
 const ReportQuestionModal = () => {

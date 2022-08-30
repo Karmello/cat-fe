@@ -6,7 +6,8 @@ import { AccountStatus } from 'atw-shared/utils'
 import { setFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 import { SectionContainer, QuestionsList } from 'client/components'
-import { useStoreData, useGetQuestions, useBrowseQuestionsContext } from 'client/hooks'
+import { useStoreData, useBrowseQuestionsContext } from 'client/hooks'
+import { useGetQuestions } from 'client/api'
 
 import {
   PageKey,
