@@ -7,7 +7,6 @@ import aboutPageDict from 'client/pages/AboutPage/dict'
 import authPageDict from 'client/pages/AuthPage/dict'
 import browseQuestionsPageDict from 'client/pages/BrowseQuestionsPage/dict'
 import createQuestionPageDict from 'client/pages/CreateQuestionPage/dict'
-import errorPageDict from 'client/pages/ErrorPage/dict'
 import homePageDict from 'client/pages/HomePage/dict'
 import profilePageDict from 'client/pages/ProfilePage/dict'
 import rootPageDict from 'client/pages/RootPage/dict'
@@ -25,7 +24,6 @@ const resources = {
       authPage: authPageDict[Lang.EN],
       browseQuestionsPage: browseQuestionsPageDict[Lang.EN],
       createQuestionPage: createQuestionPageDict[Lang.EN],
-      errorPage: errorPageDict[Lang.EN],
       homePage: homePageDict[Lang.EN],
       profilePage: profilePageDict[Lang.EN],
       rootPage: rootPageDict[Lang.EN],

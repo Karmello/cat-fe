@@ -1,4 +1,4 @@
-import { AppError, AccountStatus } from 'atw-shared/utils'
+import { AccountStatus } from 'atw-shared/utils'
 import { AppSnackBarType, PageKey } from 'client/utils'
 
 type App = {
@@ -12,7 +12,6 @@ type App = {
       href: string
     }
   }
-  error: AppError
 }
 
 export default App

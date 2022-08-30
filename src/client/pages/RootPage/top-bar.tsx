@@ -23,7 +23,7 @@ const TopBar = () => {
   const { removeItem } = useLocalStorage()
 
   const {
-    app: { currentPageKey, currentAccountStatus, error },
+    app: { currentPageKey, currentAccountStatus },
     environment: { DONATION_PAYMENT_LINK },
     api: { user },
   } = useStoreData()
@@ -50,10 +50,6 @@ const TopBar = () => {
           navigateTo(PageKey.AuthPage)
         }
 
-  const disabled =
-    currentPageKey === PageKey.ErrorPage &&
-    t('errorPage.errors', { returnObjects: true })[error].reload
-
   return (
     <Menu inverted fixed="top" style={{ paddingLeft: '1em', paddingRight: '1em' }}>
       <Menu.Item
@@ -62,12 +58,11 @@ const TopBar = () => {
         header
         as="h3"
         onClick={getOnClickHandler(PageKey.HomePage)}
-        disabled={disabled}
       >
         {t('rootPage.topBar.appName')}
       </Menu.Item>
       <Menu.Menu>
-        <Dropdown item text={t('rootPage.topBar.browse.label')} disabled={disabled}>
+        <Dropdown item text={t('rootPage.topBar.browse.label')}>
           <Dropdown.Menu>
             <Dropdown.Item onClick={getOnClickHandler(PageKey.BrowseQuestionsPage)}>
               {t('rootPage.topBar.browse.items.all')}
@@ -78,14 +73,11 @@ const TopBar = () => {
           </Dropdown.Menu>
         </Dropdown>
       </Menu.Menu>
-      <Menu.Item
-        onClick={getOnClickHandler(PageKey.CreateQuestionPage)}
-        disabled={disabled}
-      >
+      <Menu.Item onClick={getOnClickHandler(PageKey.CreateQuestionPage)}>
         {t('rootPage.topBar.create')}
       </Menu.Item>
       <Menu.Menu position="right">
-        <Dropdown item text={t('rootPage.topBar.menu.label')} disabled={disabled}>
+        <Dropdown item text={t('rootPage.topBar.menu.label')}>
           <Dropdown.Menu>
             {currentAccountStatus !== AccountStatus.UNKNOWN && (
               <>

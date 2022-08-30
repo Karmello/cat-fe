@@ -1,7 +1,6 @@
 enum ActionName {
   // app
   SetAuthToken = 'SET_AUTH_TOKEN',
-  SetError = 'SET_ERROR',
   SetPage = 'SET_PAGE',
   ToggleModal = 'TOGGLE_MODAL',
   ToggleSnackBar = 'TOGGLE_SNACK_BAR',

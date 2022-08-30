@@ -41,11 +41,6 @@ describe('RootPage component', () => {
         render(<RootPage />)
         expect(getState().app.currentPageKey).toBe(PageKey.AuthPage)
       })
-      it('error-page', () => {
-        getHistory().push(pageConfig[PageKey.ErrorPage].path)
-        render(<RootPage />)
-        expect(getState().app.currentPageKey).toBe(PageKey.AuthPage)
-      })
       it('profile-page', () => {
         getHistory().push(pageConfig[PageKey.ProfilePage].path)
         render(<RootPage />)
@@ -117,12 +112,6 @@ describe('RootPage component', () => {
       it('root-page', () => {
         setItem(X_AUTH_TOKEN, 'example-token')
         getHistory().push(pageConfig[PageKey.RootPage].path)
-        render(<RootPage />)
-        waitFor(() => expect(getState().app.currentPageKey).toBe(PageKey.HomePage))
-      })
-      it('error-page', () => {
-        setItem(X_AUTH_TOKEN, 'example-token')
-        getHistory().push(pageConfig[PageKey.ErrorPage].path)
         render(<RootPage />)
         waitFor(() => expect(getState().app.currentPageKey).toBe(PageKey.HomePage))
       })

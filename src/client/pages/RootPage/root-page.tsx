@@ -156,12 +156,7 @@ const RootPage = () => {
       <>
         <TopBar />
         <PageContainer>
-          {currentPageKey !== PageKey.ErrorPage && (
-            <AccountActivationMsg
-              user={user}
-              currentAccountStatus={currentAccountStatus}
-            />
-          )}
+          <AccountActivationMsg user={user} currentAccountStatus={currentAccountStatus} />
           <currentPage.component />
         </PageContainer>
         <Footer />

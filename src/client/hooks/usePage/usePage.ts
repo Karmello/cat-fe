@@ -15,7 +15,6 @@ import {
   BrowseQuestionsPage,
   RandomQuestionPage,
   QuestionPage,
-  ErrorPage,
 } from 'client/pages'
 
 export default () => {
@@ -97,15 +96,6 @@ export default () => {
       path: '/question',
       component: QuestionPage,
       disableRedirectToAuth: true,
-      style: {
-        minHeight: '1000px',
-      },
-    },
-    [PageKey.ErrorPage]: {
-      key: PageKey.ErrorPage,
-      path: '/error',
-      component: ErrorPage,
-      disableOnInitEnter: true,
       style: {
         minHeight: '1000px',
       },

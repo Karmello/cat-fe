@@ -34,7 +34,6 @@ export default (state: State) => {
         type: null,
         msg: '',
       },
-      error: null,
     },
     modal: {
       [ModalName.QuestionModal]: {
