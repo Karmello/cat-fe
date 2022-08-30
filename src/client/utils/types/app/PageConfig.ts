@@ -1,8 +1,7 @@
-import { CSSProperties, FunctionComponent } from 'react'
+import { CSSProperties } from 'react'
 
 type PageConfig = {
   path: string
-  component: FunctionComponent
   style?: CSSProperties
 }
 
