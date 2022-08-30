@@ -7,10 +7,10 @@ import { useGetActivationLink } from 'client/api'
 
 type Props = {
   user: IUser
-  currentAccountStatus: AccountStatus
+  accountStatus: AccountStatus
 }
 
-const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
+const AccountActivationMsg = ({ user, accountStatus }: Props) => {
   const { t } = useTranslation()
   const { refetch: getActivationLink, isFetching } = useGetActivationLink()
 
@@ -31,7 +31,7 @@ const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
     )
   }
 
-  if (!user || currentAccountStatus !== AccountStatus.CREATED) return null
+  if (!user || accountStatus !== AccountStatus.CREATED) return null
 
   return (
     <>

@@ -2,7 +2,7 @@ import { AccountStatus } from 'atw-shared/utils'
 import { AppSnackBarType } from 'client/utils'
 
 type App = {
-  currentAccountStatus: AccountStatus
+  accountStatus: AccountStatus
   snackBar: {
     type?: AppSnackBarType
     msg?: string

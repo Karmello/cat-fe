@@ -26,7 +26,7 @@ const onScrollUpBtnClick = () => scrollToQuestionListSection()
 
 const BrowseQuestionsPage = () => {
   const {
-    app: { currentAccountStatus },
+    app: { accountStatus },
     form,
   } = useStoreData()
 
@@ -36,7 +36,7 @@ const BrowseQuestionsPage = () => {
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
   const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
-  const showMenu = currentAccountStatus === AccountStatus.PAID && !filterByOtherUser
+  const showMenu = accountStatus === AccountStatus.PAID && !filterByOtherUser
 
   const questions = useGetQuestions()
 

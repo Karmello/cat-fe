@@ -18,29 +18,29 @@ const useStoreData = () => useSelector((state: State) => state)
 
 export const canUserFetchQuestionDetails = () => {
   const {
-    app: { currentAccountStatus },
+    app: { accountStatus },
   } = getStore().getState()
 
   const allowed = [AccountStatus.CONFIRMED, AccountStatus.FREE, AccountStatus.PAID]
-  return allowed.includes(currentAccountStatus)
+  return allowed.includes(accountStatus)
 }
 
 export const canUserCreateAnswer = () => {
   const {
-    app: { currentAccountStatus },
+    app: { accountStatus },
   } = getStore().getState()
 
   const allowed = [AccountStatus.CONFIRMED, AccountStatus.FREE, AccountStatus.PAID]
-  return allowed.includes(currentAccountStatus)
+  return allowed.includes(accountStatus)
 }
 
 export const canUserCreateQuestion = () => {
   const {
-    app: { currentAccountStatus },
+    app: { accountStatus },
   } = getStore().getState()
 
   const allowed = [AccountStatus.FREE, AccountStatus.PAID]
-  return allowed.includes(currentAccountStatus)
+  return allowed.includes(accountStatus)
 }
 
 export const setLoggedIn = (user: IUser) => {

@@ -28,7 +28,7 @@ export default (state: State) => {
       ...state.configuration,
     },
     app: {
-      currentAccountStatus: AccountStatus.UNKNOWN,
+      accountStatus: AccountStatus.UNKNOWN,
       snackBar: {
         type: null,
         msg: '',

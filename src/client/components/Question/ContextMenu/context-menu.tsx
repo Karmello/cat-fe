@@ -21,7 +21,7 @@ const ContextMenu = ({ question }: Props) => {
   const { t } = useTranslation()
   const {
     api: { user },
-    app: { currentAccountStatus },
+    app: { accountStatus },
   } = useStoreData()
 
   const { pathname } = useLocation()
@@ -53,7 +53,7 @@ const ContextMenu = ({ question }: Props) => {
   let isReanswerable = false
 
   if (user) {
-    if (currentAccountStatus === AccountStatus.PAID) {
+    if (accountStatus === AccountStatus.PAID) {
       isDeletable = user._id === question.creatorId
       isFollowable = user._id !== question.creatorId
       isReportable = user._id !== question.creatorId

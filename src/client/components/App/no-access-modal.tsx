@@ -12,7 +12,7 @@ const NoAccessModal = () => {
   const { t } = useTranslation()
 
   const {
-    app: { currentAccountStatus },
+    app: { accountStatus },
     modal: {
       [ModalName.NoAccessModal]: { open },
     },
@@ -54,7 +54,7 @@ const NoAccessModal = () => {
           {icon}
           {t('app.modals.noAccess.header')}
         </Modal.Header>
-        <Modal.Content>{MSG_TEXT[currentAccountStatus]}</Modal.Content>
+        <Modal.Content>{MSG_TEXT[accountStatus]}</Modal.Content>
         <Modal.Actions>
           <Button.Group>
             <Button content={t('common.buttons.close')} onClick={onClose} />
@@ -62,7 +62,7 @@ const NoAccessModal = () => {
         </Modal.Actions>
       </Modal>
     )
-  }, [open, currentAccountStatus])
+  }, [open, accountStatus])
 }
 
 export default NoAccessModal

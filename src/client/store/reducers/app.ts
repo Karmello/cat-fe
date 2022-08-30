@@ -14,7 +14,7 @@ export default (state = {}, action: Action) => {
     case SetAccountStatus:
       return {
         ...state,
-        currentAccountStatus: payload,
+        accountStatus: payload,
       }
     default:
       return state

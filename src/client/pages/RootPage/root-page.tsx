@@ -31,7 +31,7 @@ const paths = [
 
 const RootPage = () => {
   const {
-    app: { currentAccountStatus },
+    app: { accountStatus },
   } = useStoreData()
 
   const {
@@ -88,7 +88,7 @@ const RootPage = () => {
       <>
         <TopBar />
         <PageContainer>
-          <AccountActivationMsg user={user} currentAccountStatus={currentAccountStatus} />
+          <AccountActivationMsg user={user} accountStatus={accountStatus} />
           <Route exact path="/auth" component={pages.AuthPage} />
           <Route exact path="/home" component={pages.HomePage} />
           <Route exact path="/browse" component={pages.BrowseQuestionsPage} />

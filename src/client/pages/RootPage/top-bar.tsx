@@ -13,7 +13,7 @@ const TopBar = () => {
   const { navigateTo } = usePage()
 
   const {
-    app: { currentAccountStatus },
+    app: { accountStatus },
     environment: { DONATION_PAYMENT_LINK },
     api: { user },
   } = useStoreData()
@@ -62,7 +62,7 @@ const TopBar = () => {
       <Menu.Menu position="right">
         <Dropdown item text={t('rootPage.topBar.menu.label')}>
           <Dropdown.Menu>
-            {currentAccountStatus !== AccountStatus.UNKNOWN && (
+            {accountStatus !== AccountStatus.UNKNOWN && (
               <>
                 <Dropdown.Item onClick={getOnClickHandler(PageKey.ProfilePage)}>
                   {t('rootPage.topBar.menu.items.profile')}
@@ -72,7 +72,7 @@ const TopBar = () => {
                 </Dropdown.Item>
               </>
             )}
-            {currentAccountStatus === AccountStatus.PAID && (
+            {accountStatus === AccountStatus.PAID && (
               <Dropdown.Item onClick={onDonationClick}>
                 {t('rootPage.topBar.menu.items.donation')}
               </Dropdown.Item>
@@ -81,7 +81,7 @@ const TopBar = () => {
               {t('rootPage.topBar.menu.items.about')}
             </Dropdown.Item>
             <Dropdown.Divider />
-            {currentAccountStatus !== AccountStatus.UNKNOWN ? (
+            {accountStatus !== AccountStatus.UNKNOWN ? (
               <Dropdown.Item onClick={getOnClickHandler()}>
                 {t('rootPage.topBar.menu.items.logout')}
               </Dropdown.Item>

@@ -22,7 +22,7 @@ const SettingsPage = () => {
   const { getAssetUrl } = useUrlManager()
 
   const {
-    app: { currentAccountStatus },
+    app: { accountStatus },
     environment: { FULL_ACCOUNT_PAYMENT_LINK },
     page: {
       [PageKey.SettingsPage]: { activeTabNo },
@@ -76,7 +76,7 @@ const SettingsPage = () => {
                   <Button
                     disabled={
                       ![AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
-                        currentAccountStatus
+                        accountStatus
                       )
                     }
                     basic
@@ -91,7 +91,7 @@ const SettingsPage = () => {
                   <Button
                     disabled={
                       ![AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
-                        currentAccountStatus
+                        accountStatus
                       )
                     }
                     basic

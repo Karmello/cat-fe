@@ -39,7 +39,7 @@ const ProfilePage = () => {
   const { data: countries } = useGetCountries()
 
   const {
-    app: { currentAccountStatus },
+    app: { accountStatus },
     api: { user },
   } = useStoreData()
 
@@ -83,7 +83,7 @@ const ProfilePage = () => {
   const src = profileData && getCountryFlagUrl(profileData.user)
 
   const showGoToQuestionsButton =
-    currentAccountStatus === AccountStatus.PAID && profileData?.count.questions > 0
+    accountStatus === AccountStatus.PAID && profileData?.count.questions > 0
 
   if (!user) return null
 
@@ -134,7 +134,7 @@ const ProfilePage = () => {
                                 }}
                               >
                                 {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
-                                  currentAccountStatus
+                                  accountStatus
                                 ) && (
                                   <Icon
                                     title={t('profilePage.badge.emailStatus.confirmed')}
