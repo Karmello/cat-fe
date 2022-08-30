@@ -3,11 +3,11 @@ import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
-import { Filter } from 'atw-shared/utils'
 import { SectionContainer } from 'client/components'
 import { usePage, useApiDataMapper } from 'client/hooks'
 import { useAuthenticateUser, useRegisterUser } from 'client/api'
-import { setFormState, setUser, setAccountStatus } from 'client/store/actions'
+import { setFormState } from 'client/store/actions'
+import { setLoggedIn } from 'client/hooks/useStoreData'
 
 import {
   FormName,
@@ -23,7 +23,7 @@ const AuthPage = () => {
   const { navigateTo } = usePage()
   const { t } = useTranslation()
   const dispatch = useDispatch()
-  const { parseApiErrors, getAccountStatus } = useApiDataMapper()
+  const { parseApiErrors } = useApiDataMapper()
 
   const [loginApiError, setLoginApiError] = useState<string>('')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
@@ -37,13 +37,7 @@ const AuthPage = () => {
     dispatch(setFormState(FormName.RegistrationForm, values))
     return register().then(
       data => {
-        dispatch(setUser(data))
-        dispatch(setAccountStatus(getAccountStatus(data)))
-        dispatch(
-          setFormState(FormName.BrowseQuestionsForm, {
-            filter: Filter.NotAnswered,
-          })
-        )
+        setLoggedIn(data)
         navigateTo(PageKey.HomePage)
       },
       err => {
@@ -55,7 +49,8 @@ const AuthPage = () => {
   const handleLogin = (values: AuthenticationFormValues) => {
     dispatch(setFormState(FormName.AuthenticationForm, values))
     return authenticate().then(
-      () => {
+      data => {
+        setLoggedIn(data)
         navigateTo(PageKey.HomePage)
       },
       err => {

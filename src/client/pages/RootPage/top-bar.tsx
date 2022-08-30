@@ -1,26 +1,16 @@
-import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
-import { AccountStatus, X_AUTH_TOKEN } from 'atw-shared/utils'
-import { PageKey, FormName } from 'client/utils'
-import { useStoreData, usePage, useLocalStorage } from 'client/hooks'
-
-import {
-  setUser,
-  setAuthToken,
-  resetFormState,
-  setSettingsPageTab,
-  setAccountStatus,
-} from 'client/store/actions'
+import { AccountStatus } from 'atw-shared/utils'
+import { PageKey } from 'client/utils'
+import { useStoreData, usePage } from 'client/hooks'
 
 import styles from './styles.module.css'
+import { setLoggedOut } from 'client/hooks/useStoreData'
 
 const TopBar = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
-  const dispatch = useDispatch()
-  const { removeItem } = useLocalStorage()
 
   const {
     app: { currentAccountStatus },
@@ -30,23 +20,18 @@ const TopBar = () => {
 
   const onDonationClick = () => window.open(DONATION_PAYMENT_LINK, '_blank')
 
-  const getOnClickHandler = (pageKey?: PageKey) =>
-    pageKey
+  const getOnClickHandler = (pageKey?: PageKey) => {
+    return pageKey
       ? () =>
           navigateTo(
             pageKey,
             pageKey === PageKey.ProfilePage ? { _id: user._id.toString() } : null
           )
       : () => {
-          removeItem(X_AUTH_TOKEN)
-          dispatch(setUser(null))
-          dispatch(setAuthToken(null))
-          dispatch(resetFormState(FormName.BrowseQuestionsForm))
-          dispatch(resetFormState(FormName.AuthenticationForm))
-          dispatch(setSettingsPageTab(1))
-          dispatch(setAccountStatus(AccountStatus.UNKNOWN))
+          setLoggedOut()
           navigateTo(PageKey.AuthPage)
         }
+  }
 
   return (
     <Menu inverted fixed="top" style={{ paddingLeft: '1em', paddingRight: '1em' }}>

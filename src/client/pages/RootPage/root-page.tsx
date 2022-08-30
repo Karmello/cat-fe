@@ -8,6 +8,7 @@ import { useStoreData, useLocalStorage } from 'client/hooks'
 import { useAuthenticateUser } from 'client/api'
 import * as pages from 'client/pages'
 import { toggleSnackBar } from 'client/store/actions'
+import { setLoggedIn } from 'client/hooks/useStoreData'
 
 import Loader from './loader'
 import TopBar from './top-bar'
@@ -56,7 +57,8 @@ const RootPage = () => {
     }
     if (token && !isAuthenticated) {
       authenticate().then(
-        () => {
+        data => {
+          setLoggedIn(data)
           if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
             push('/home')
           }
