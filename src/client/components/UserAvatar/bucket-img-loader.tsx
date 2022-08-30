@@ -24,6 +24,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
   const { get, set } = useAvatarBlobs()
   const { imgResToBlobUrl } = useUrlManager()
   const [blobUrl, setBlobUrl] = useState(null)
+  const [isMounted, setIsMounted] = useState<boolean>(true)
 
   const loadImg = (imgSrc: string) => {
     const img = new Image()
@@ -33,17 +34,27 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
   }
 
   useEffect(() => {
+    return () => {
+      setIsMounted(false)
+    }
+  }, [])
+
+  useEffect(() => {
     if (src) {
       const blobToSet = get(src)
       if (blobToSet === undefined) {
         setBlobUrl(null)
         readFromBucket(src).then(
           res => {
-            const url = imgResToBlobUrl(res)
-            set(src, url)
-            loadImg(url)
+            if (isMounted) {
+              const url = imgResToBlobUrl(res)
+              set(src, url)
+              loadImg(url)
+            }
           },
-          () => set(src, null)
+          () => {
+            isMounted && set(src, null)
+          }
         )
       } else {
         setBlobUrl(blobToSet)
