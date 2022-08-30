@@ -1,6 +1,5 @@
 enum ActionName {
   // app
-  SetAuthToken = 'SET_AUTH_TOKEN',
   ToggleModal = 'TOGGLE_MODAL',
   ToggleSnackBar = 'TOGGLE_SNACK_BAR',
   // form

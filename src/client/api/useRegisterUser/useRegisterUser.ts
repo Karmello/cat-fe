@@ -4,14 +4,13 @@ import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
 import { FormName } from 'client/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
-import { setAuthToken } from 'client/store/actions'
 
 export default () => {
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.User
 
   const registerUser = async (): Promise<IUser> => {
-    const { dispatch, getState } = getStore()
+    const { getState } = getStore()
     const { setItem } = useLocalStorage()
 
     const registerFormValues = getState().form[FormName.RegistrationForm]
@@ -28,7 +27,6 @@ export default () => {
 
     if (res.ok) {
       const token = res.headers.get(X_AUTH_TOKEN)
-      dispatch(setAuthToken(token))
       setItem(X_AUTH_TOKEN, token)
       return body
     } else {

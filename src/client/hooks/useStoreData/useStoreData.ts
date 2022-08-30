@@ -9,7 +9,6 @@ import {
   setUser,
   setFormState,
   setAccountStatus,
-  setAuthToken,
   resetFormState,
   setSettingsPageTab,
 } from 'client/store/actions'
@@ -60,7 +59,6 @@ export const setLoggedOut = () => {
   const { dispatch } = getStore()
   removeItem(X_AUTH_TOKEN)
   dispatch(setUser(null))
-  dispatch(setAuthToken(null))
   dispatch(resetFormState(FormName.BrowseQuestionsForm))
   dispatch(resetFormState(FormName.AuthenticationForm))
   dispatch(setSettingsPageTab(1))
