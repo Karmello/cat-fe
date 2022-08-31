@@ -4,9 +4,9 @@ import { Divider, Loader } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
 import { MIN_NUM_OF_ANSWERS, AppError, IQuestion } from 'atw-shared/utils'
-import { PageKey, AppSnackBarType, ModalName } from 'client/utils'
+import { PageKey, ModalName } from 'client/utils'
 import { SectionContainer } from 'client/components'
-import { toggleSnackBar, toggleModal } from 'client/store/actions'
+import { toggleModal } from 'client/store/actions'
 import { useCreateQuestion } from 'client/api'
 import { isAccountFull } from 'client/hooks/useStoreData'
 
@@ -28,21 +28,21 @@ const CreateQuestionPage = () => {
       return createQuestion({
         ...values,
         answers: values.answers.filter(({ text }) => text).map(item => item.text),
-      })
-        .then((data: IQuestion) => {
+      }).then(
+        (data: IQuestion) => {
           resetForm({ values: '' })
           setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
           setCurrentViewNum(1)
           dispatch(toggleModal(ModalName.QuestionModal, true, data._id.toString()))
-        })
-        .catch(err => {
+        },
+        err => {
           if (err !== AppError.IllegalAction) {
             resetForm({ values: '' })
             setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
             setCurrentViewNum(1)
-            dispatch(toggleSnackBar(AppSnackBarType.Error, t('createQuestionPage.error')))
           }
-        })
+        }
+      )
     } else {
       dispatch(toggleModal(ModalName.NoAccessModal, true))
     }
