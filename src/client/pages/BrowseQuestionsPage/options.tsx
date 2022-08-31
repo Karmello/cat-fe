@@ -25,7 +25,7 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
-  const { values, setFieldValue, setFieldError, setValues } = formikProps
+  const { values, setFieldValue, setFieldError, setValues, dirty } = formikProps
   const { sortOptions } = FORM_CONFIG.find(c => c.filter === values.filter)
   const disabled = sortOptions.length === 1 || isLoading
 
@@ -153,6 +153,7 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
         floated="right"
         color="blue"
         loading={isLoading}
+        disabled={!dirty}
         onClick={() => setActivePage(1)}
       >
         {t('browseQuestionsPage.buttons.search')}

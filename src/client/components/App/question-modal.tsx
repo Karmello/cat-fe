@@ -6,7 +6,7 @@ import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { Question } from 'client/components'
 import { useStoreData } from 'client/hooks'
-import { canUserFetchQuestionDetails } from 'client/hooks/useStoreData'
+import { isAccountConfirmed } from 'client/hooks/useStoreData'
 import { useGetQuestion } from 'client/api'
 
 const QuestionModal = () => {
@@ -20,7 +20,7 @@ const QuestionModal = () => {
   const question = useGetQuestion()
 
   useEffect(() => {
-    if (questionModal.questionId && canUserFetchQuestionDetails()) {
+    if (questionModal.questionId && isAccountConfirmed()) {
       question.refetch()
     }
   }, [questionModal.questionId])

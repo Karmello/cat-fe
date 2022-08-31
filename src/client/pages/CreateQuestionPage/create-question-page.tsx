@@ -8,7 +8,7 @@ import { PageKey, AppSnackBarType, ModalName } from 'client/utils'
 import { SectionContainer } from 'client/components'
 import { toggleSnackBar, toggleModal } from 'client/store/actions'
 import { useCreateQuestion } from 'client/api'
-import { canUserCreateQuestion } from 'client/hooks/useStoreData'
+import { isAccountFull } from 'client/hooks/useStoreData'
 
 import NewQuestionForm from './new-question-form'
 import PreviewForm from './preview-form'
@@ -24,7 +24,7 @@ const CreateQuestionPage = () => {
   const { mutateAsync: createQuestion } = useCreateQuestion()
 
   const onSubmit = (values, { resetForm }) => {
-    if (canUserCreateQuestion()) {
+    if (isAccountFull()) {
       return createQuestion({
         ...values,
         answers: values.answers.filter(({ text }) => text).map(item => item.text),

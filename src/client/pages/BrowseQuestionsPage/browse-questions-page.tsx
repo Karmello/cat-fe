@@ -2,11 +2,11 @@ import { useDispatch } from 'react-redux'
 import { Divider, Form, Grid, Button } from 'semantic-ui-react'
 import { Formik, FormikProps } from 'formik'
 
-import { AccountStatus } from 'atw-shared/utils'
 import { setFormState } from 'client/store/actions'
 import { submitBrowseQuestionsForm } from 'client/helpers'
 import { SectionContainer, QuestionsList } from 'client/components'
 import { useStoreData, useBrowseQuestionsContext } from 'client/hooks'
+import { isAccountFull } from 'client/hooks/useStoreData'
 import { useGetQuestions } from 'client/api'
 
 import {
@@ -25,10 +25,7 @@ import { scrollToQuestionListSection } from './helpers'
 const onScrollUpBtnClick = () => scrollToQuestionListSection()
 
 const BrowseQuestionsPage = () => {
-  const {
-    app: { accountStatus },
-    form,
-  } = useStoreData()
+  const { form } = useStoreData()
 
   const dispatch = useDispatch()
   const { activePage, setActivePage } = useBrowseQuestionsContext()
@@ -36,7 +33,7 @@ const BrowseQuestionsPage = () => {
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
   const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
-  const showMenu = accountStatus === AccountStatus.PAID && !filterByOtherUser
+  const showMenu = isAccountFull() && !filterByOtherUser
 
   const questions = useGetQuestions()
 
@@ -67,6 +64,7 @@ const BrowseQuestionsPage = () => {
           onSubmit={onSubmit}
           validateOnChange={false}
           validateOnBlur={false}
+          enableReinitialize={true}
         >
           {(formikProps: FormikProps<BrowseQuestionsFormValues>) => {
             const { handleSubmit } = formikProps

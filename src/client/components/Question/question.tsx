@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 
 import { ModalName } from 'client/utils'
 import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
-import { canUserFetchQuestionDetails } from 'client/hooks/useStoreData'
+import { isAccountConfirmed } from 'client/hooks/useStoreData'
 import { useGetQuestion, useGetTopQuestions, useGetQuestions } from 'client/api'
 
 import ContextMenu from './ContextMenu/context-menu'
@@ -36,7 +36,7 @@ const Question = () => {
   }
 
   const displayNav = pathname !== '/question'
-  const displayLoader = (isLoading || isFetching) && canUserFetchQuestionDetails()
+  const displayLoader = (isLoading || isFetching) && isAccountConfirmed()
   const displaySubmitForm = isEmpty(currentQuestion.voting) || isInReanswerMode
 
   return (

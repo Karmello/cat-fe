@@ -1,5 +1,5 @@
 import { useDispatch } from 'react-redux'
-import { Placeholder, Divider } from 'semantic-ui-react'
+import { Placeholder, Divider, Header } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { PageKey, ModalName } from 'client/utils'
@@ -12,21 +12,32 @@ type Props = {
   activePage?: number
   isLoading?: boolean
   data: IQuestion[]
+  title?: string
 }
 
-const QuestionsList = ({ activePage = 1, isLoading = false, data = [] }: Props) => {
+const QuestionsList = ({
+  activePage = 1,
+  isLoading = false,
+  data = [],
+  title,
+}: Props) => {
   const { navigateTo } = usePage()
   const dispatch = useDispatch()
 
   return (
     <>
-      <div style={{ height: '15px' }}>
+      <div style={{ height: 15 }}>
         {isLoading && (
           <Placeholder fluid>
             <Placeholder.Line />
           </Placeholder>
         )}
       </div>
+      {title && (
+        <Header as="h4" color="blue">
+          {title}
+        </Header>
+      )}
       <Divider hidden />
       <div
         style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}

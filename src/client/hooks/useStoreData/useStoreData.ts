@@ -15,7 +15,7 @@ import {
 
 const useStoreData = () => useSelector((state: State) => state)
 
-export const canUserFetchQuestionDetails = () => {
+export const isAccountConfirmed = () => {
   const {
     app: { accountStatus },
   } = getStore().getState()
@@ -24,16 +24,7 @@ export const canUserFetchQuestionDetails = () => {
   return allowed.includes(accountStatus)
 }
 
-export const canUserCreateAnswer = () => {
-  const {
-    app: { accountStatus },
-  } = getStore().getState()
-
-  const allowed = [AccountStatus.CONFIRMED, AccountStatus.FREE, AccountStatus.PAID]
-  return allowed.includes(accountStatus)
-}
-
-export const canUserCreateQuestion = () => {
+export const isAccountFull = () => {
   const {
     app: { accountStatus },
   } = getStore().getState()

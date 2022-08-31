@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Divider, Header } from 'semantic-ui-react'
+import { Divider } from 'semantic-ui-react'
 
 import { Filter, ApiUrlPath } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
@@ -33,12 +33,10 @@ const HomePage = () => {
         <Stats isLoading={stats.isFetching} stats={stats.data} />
         <Divider hidden section />
         <Divider hidden section />
-        <Header as="h4" color="blue">
-          {t('homePage.topQuestions.header')}
-        </Header>
         <QuestionsList
           isLoading={topQuestions.isFetching}
           data={topQuestions.data?.data}
+          title={t('homePage.topQuestions.header')}
         />
         <Divider hidden section />
       </>

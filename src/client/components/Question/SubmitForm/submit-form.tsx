@@ -16,7 +16,7 @@ import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues, ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { useCurrentQuestionContext } from 'client/hooks'
-import { canUserCreateAnswer } from 'client/hooks/useStoreData'
+import { isAccountConfirmed } from 'client/hooks/useStoreData'
 import { useCreateAnswer, useUpdateAnswer, useGetQuestion } from 'client/api'
 
 import initialValues from './initial-values'
@@ -48,7 +48,7 @@ const SubmitForm = ({ currentQuestion }: Props) => {
       setIsSubmitting(false)
       resetForm()
     } else {
-      if (canUserCreateAnswer()) {
+      if (isAccountConfirmed()) {
         setIsSubmitting(true)
         await createAnswer({ formValues: values })
         await refetchQuestion()

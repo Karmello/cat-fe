@@ -33,6 +33,8 @@ const Menu = ({ formikProps, isLoading = false }: Props) => {
             }
           }
 
+          // console.log(values.filter, filter)
+
           return (
             <div key={i} className={styles.fluidMenuItem}>
               <Button

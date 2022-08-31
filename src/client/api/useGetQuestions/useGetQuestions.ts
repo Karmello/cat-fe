@@ -5,6 +5,7 @@ import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, SortBy } from 'atw-shared/
 import { ModalName, FormName } from 'client/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage, useBrowseQuestionsContext } from 'client/hooks'
+import { getAbortController } from 'client/helpers'
 
 type GetQuestionsData = {
   count: number
@@ -57,17 +58,20 @@ export default () => {
     const token = getItem(X_AUTH_TOKEN)
 
     await new Promise(resolve => setTimeout(resolve, 200))
+    const abortController = getAbortController(25)
 
     const res = await fetch(url + '?' + new URLSearchParams(getParams()), {
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+      signal: abortController.signal,
     })
 
-    const body = (await res.json()) as GetQuestionsData
+    abortController.clear()
 
     if (res.ok) {
+      const body = (await res.json()) as GetQuestionsData
       return body
     } else {
-      return Promise.reject(body)
+      return Promise.reject(res.statusText)
     }
   }
 
