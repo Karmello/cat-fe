@@ -1,9 +1,4 @@
-import { getStore } from 'client/store'
-import { toggleSnackBar } from 'client/store/actions'
-import { AppSnackBarType } from 'client/utils'
-import i18n from 'client/dictionary/i18n'
-
-const { t } = i18n
+import { useSnackBar } from 'client/hooks'
 
 export const getAbortController = (
   timeout: number // in seconds
@@ -11,11 +6,11 @@ export const getAbortController = (
   signal: AbortSignal
   clear: () => void
 } => {
-  const { dispatch } = getStore()
+  const { displayRequestTimeoutError } = useSnackBar()
   const controller = new AbortController()
 
   controller.signal.addEventListener('abort', () => {
-    dispatch(toggleSnackBar(AppSnackBarType.Error, t('common.errors.requestTimeout')))
+    displayRequestTimeoutError()
   })
 
   const timeoutId = setTimeout(() => {

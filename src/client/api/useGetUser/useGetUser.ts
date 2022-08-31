@@ -5,8 +5,9 @@ import qs from 'qs'
 import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage, useSnackBar } from 'client/hooks'
+import { getAbortController } from 'client/helpers'
 
-type GetUserData = {
+export type GetUserData = {
   count: {
     questions: number
     answers: number
@@ -28,9 +29,14 @@ export default () => {
 
     await new Promise(resolve => setTimeout(resolve, 500))
 
+    const abortController = getAbortController(5)
+
     const res = await fetch(url + '?' + new URLSearchParams({ _id: String(_id) }), {
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+      signal: abortController.signal,
     })
+
+    abortController.clear()
 
     if (res.ok) {
       const body = (await res.json()) as GetUserData
@@ -47,6 +53,6 @@ export default () => {
 
   return useQuery<GetUserData>([url, _id], getUser, {
     enabled: false,
-    keepPreviousData: true,
+    cacheTime: 0,
   })
 }

@@ -19,9 +19,14 @@ export default () => {
     dispatch(toggleSnackBar(AppSnackBarType.Error, t('common.errors.noSuchUser')))
   }
 
+  const displayRequestTimeoutError = () => {
+    dispatch(toggleSnackBar(AppSnackBarType.Error, t('common.errors.requestTimeout')))
+  }
+
   return {
     displayCustomError,
     displaySomethingWentWrongError,
     displayNoSuchUserError,
+    displayRequestTimeoutError,
   }
 }
