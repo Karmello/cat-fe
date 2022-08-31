@@ -117,7 +117,7 @@ const SettingsPage = () => {
           </Grid>
         </Grid.Column>
         <Grid.Column width={11}>
-          {activeTabNo === 1 && (
+          <div style={{ display: activeTabNo === 1 ? 'initial' : 'none' }}>
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={9}>
@@ -125,8 +125,8 @@ const SettingsPage = () => {
                 </Grid.Column>
               </Grid.Row>
             </Grid>
-          )}
-          {activeTabNo === 2 && (
+          </div>
+          <div style={{ display: activeTabNo === 2 ? 'initial' : 'none' }}>
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={9}>
@@ -134,8 +134,8 @@ const SettingsPage = () => {
                 </Grid.Column>
               </Grid.Row>
             </Grid>
-          )}
-          {activeTabNo === 3 && (
+          </div>
+          <div style={{ display: activeTabNo === 3 ? 'initial' : 'none' }}>
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={15}>
@@ -143,8 +143,8 @@ const SettingsPage = () => {
                 </Grid.Column>
               </Grid.Row>
             </Grid>
-          )}
-          {activeTabNo === 4 && (
+          </div>
+          <div style={{ display: activeTabNo === 4 ? 'initial' : 'none' }}>
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={10}>
@@ -184,8 +184,8 @@ const SettingsPage = () => {
                 </Grid.Column>
               </Grid.Row>
             </Grid>
-          )}
-          {activeTabNo === 5 && (
+          </div>
+          <div style={{ display: activeTabNo === 5 ? 'initial' : 'none' }}>
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={13}>
@@ -193,7 +193,7 @@ const SettingsPage = () => {
                 </Grid.Column>
               </Grid.Row>
             </Grid>
-          )}
+          </div>
         </Grid.Column>
       </Grid>
     </SectionContainer>

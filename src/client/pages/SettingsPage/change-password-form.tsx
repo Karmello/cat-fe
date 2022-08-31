@@ -71,6 +71,7 @@ const ChangePasswordForm = () => {
           isValid,
           resetForm,
           setErrors,
+          dirty,
         } = formik
 
         _setErrors = setErrors
@@ -145,7 +146,7 @@ const ChangePasswordForm = () => {
                     onClearBtnClick()
                   }}
                 />
-                <Button type="submit" color="blue">
+                <Button type="submit" color="blue" disabled={!dirty || !isValid}>
                   {t('settingsPage.buttons.save')}
                 </Button>
               </Button.Group>

@@ -29,7 +29,7 @@ export default () => {
 
     await new Promise(resolve => setTimeout(resolve, 500))
 
-    const abortController = getAbortController(5)
+    const abortController = getAbortController(25)
 
     const res = await fetch(url + '?' + new URLSearchParams({ _id: String(_id) }), {
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
