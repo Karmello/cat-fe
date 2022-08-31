@@ -90,9 +90,7 @@ const RootPage = () => {
             <Route exact path="/settings" component={pages.SettingsPage} />
           </>
         )}
-        {(isUserLoggedIn || !token) && (
-          <Route exact path="/question" component={pages.QuestionPage} />
-        )}
+        <Route exact path="/question" component={pages.QuestionPage} />
         <Route exact path="/home" component={pages.HomePage} />
         <Route exact path="/browse" component={pages.BrowseQuestionsPage} />
         <Route exact path="/random" component={pages.RandomQuestionPage} />
