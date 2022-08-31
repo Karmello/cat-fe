@@ -1,19 +1,16 @@
-import { useLocation } from 'react-router-dom'
 import qs from 'qs'
 
 import { getHistory } from 'client/setup/render'
 
 export default () => {
-  const { pathname, search } = useLocation()
-  const { push, replace } = getHistory()
-
   const navigateTo = (
     pagePath: string,
     query?: { [key: string]: string },
     replaceInHistory?: boolean
   ) => {
-    let currentPath = pathname
-    if (search) currentPath += search
+    const { push, replace, location } = getHistory()
+    let currentPath = location.pathname
+    if (location.search) currentPath += location.search
 
     let path = pagePath
     if (query) path += `?${qs.stringify(query)}`
