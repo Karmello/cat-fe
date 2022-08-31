@@ -1,15 +1,13 @@
 import { useMutation } from '@tanstack/react-query'
-import { useDispatch } from 'react-redux'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
-import { FormName, AppSnackBarType } from 'client/utils'
+import { FormName } from 'client/utils'
 import { getStore } from 'client/store'
-import { toggleSnackBar } from 'client/store/actions'
-import { useLocalStorage } from 'client/hooks'
+import { useLocalStorage, useSnackBar } from 'client/hooks'
 import { getAbortController } from 'client/helpers'
 
 export default () => {
-  const dispatch = useDispatch()
+  const { displayCustomError, displaySomethingWentWrongError } = useSnackBar()
 
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.UserAuthenticate
@@ -43,11 +41,11 @@ export default () => {
       removeItem(X_AUTH_TOKEN)
       if (res.status === 401) {
         const err = await res.json()
-        dispatch(toggleSnackBar(AppSnackBarType.Error, err))
+        displayCustomError(err)
         return Promise.reject(err)
       } else {
-        dispatch(toggleSnackBar(AppSnackBarType.Error, res.statusText))
-        return Promise.reject(res.statusText)
+        displaySomethingWentWrongError()
+        return Promise.reject()
       }
     }
   }

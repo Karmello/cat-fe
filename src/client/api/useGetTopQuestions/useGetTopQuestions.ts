@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
+import { useLocalStorage, useSnackBar } from 'client/hooks'
 import { ModalName } from 'client/utils'
 import { getAbortController } from 'client/helpers'
 
@@ -13,6 +13,7 @@ type GetQuestionsData = {
 }
 
 export default () => {
+  const { displaySomethingWentWrongError } = useSnackBar()
   const { pathname } = useLocation()
   const { environment, modal } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.Questions
@@ -43,7 +44,8 @@ export default () => {
       const body = (await res.json()) as GetQuestionsData
       return body
     } else {
-      return Promise.reject(res.statusText)
+      displaySomethingWentWrongError()
+      return Promise.reject()
     }
   }
 

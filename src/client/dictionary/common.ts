@@ -14,6 +14,7 @@ export default {
       deactivate: 'Deactivate',
     },
     errors: {
+      somethingWentWrong: 'Something went wrong !',
       requestTimeout: 'Request timeout !',
     },
     sex: {

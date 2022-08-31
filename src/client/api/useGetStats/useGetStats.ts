@@ -25,7 +25,7 @@ export default () => {
     abortController.clear()
 
     if (!res.ok) {
-      return Promise.reject(res.statusText)
+      return Promise.reject()
     }
 
     const body = await res.json()
