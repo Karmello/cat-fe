@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { Route, useLocation, useHistory } from 'react-router-dom'
 
@@ -8,7 +8,7 @@ import { useStoreData, useLocalStorage } from 'client/hooks'
 import { useAuthenticateUser } from 'client/api'
 import * as pages from 'client/pages'
 import { toggleSnackBar } from 'client/store/actions'
-import { setLoggedIn } from 'client/hooks/useStoreData'
+import { setLoggedIn, isLoggedIn } from 'client/hooks/useStoreData'
 
 import Loader from './loader'
 import TopBar from './top-bar'
@@ -34,28 +34,24 @@ const RootPage = () => {
     app: { accountStatus },
   } = useStoreData()
 
-  const {
-    mutateAsync: authenticate,
-    isLoading: isAuthenticating,
-    isSuccess: isAuthenticated,
-    data: user,
-  } = useAuthenticateUser()
+  const { mutateAsync: authenticate, data: user } = useAuthenticateUser()
 
   const { pathname } = useLocation()
   const { push } = useHistory()
   const { getItem } = useLocalStorage()
   const dispatch = useDispatch()
 
-  useEffect(() => {
-    const token = getItem(X_AUTH_TOKEN)
+  const token = getItem(X_AUTH_TOKEN)
+  const isUserLoggedIn = isLoggedIn()
 
+  useEffect(() => {
     if (
       !token &&
       (['/', '/profile', '/settings'].includes(pathname) || !paths.includes(pathname))
     ) {
       return push('/auth')
     }
-    if (token && !isAuthenticated) {
+    if (token && !isUserLoggedIn) {
       authenticate().then(
         data => {
           setLoggedIn(data)
@@ -75,34 +71,28 @@ const RootPage = () => {
     window.scrollTo(0, 0)
   }, [pathname])
 
-  return useMemo(() => {
-    if (isAuthenticating) {
-      return <Loader isLoading />
-    }
+  if (token && !isUserLoggedIn) {
+    return <Loader isLoading />
+  }
 
-    if (pathname === '/') {
-      return null
-    }
-
-    return (
-      <>
-        <TopBar />
-        <PageContainer>
-          <AccountActivationMsg user={user} accountStatus={accountStatus} />
-          <Route exact path="/auth" component={pages.AuthPage} />
-          <Route exact path="/home" component={pages.HomePage} />
-          <Route exact path="/browse" component={pages.BrowseQuestionsPage} />
-          <Route exact path="/random" component={pages.RandomQuestionPage} />
-          <Route exact path="/create" component={pages.CreateQuestionPage} />
-          <Route exact path="/question" component={pages.QuestionPage} />
-          <Route exact path="/profile" component={pages.ProfilePage} />
-          <Route exact path="/settings" component={pages.SettingsPage} />
-          <Route exact path="/about" component={pages.AboutPage} />
-        </PageContainer>
-        <Footer />
-      </>
-    )
-  }, [pathname, isAuthenticating, isAuthenticated])
+  return (
+    <>
+      <TopBar />
+      <PageContainer>
+        <AccountActivationMsg user={user} accountStatus={accountStatus} />
+        <Route exact path="/auth" component={pages.AuthPage} />
+        <Route exact path="/home" component={pages.HomePage} />
+        <Route exact path="/browse" component={pages.BrowseQuestionsPage} />
+        <Route exact path="/random" component={pages.RandomQuestionPage} />
+        <Route exact path="/create" component={pages.CreateQuestionPage} />
+        <Route exact path="/question" component={pages.QuestionPage} />
+        {isUserLoggedIn && <Route exact path="/profile" component={pages.ProfilePage} />}
+        <Route exact path="/settings" component={pages.SettingsPage} />
+        <Route exact path="/about" component={pages.AboutPage} />
+      </PageContainer>
+      <Footer />
+    </>
+  )
 }
 
 export default RootPage

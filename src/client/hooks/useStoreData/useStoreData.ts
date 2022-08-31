@@ -33,6 +33,13 @@ export const isAccountFull = () => {
   return allowed.includes(accountStatus)
 }
 
+export const isLoggedIn = (): boolean => {
+  const {
+    api: { user },
+  } = getStore().getState()
+  return Boolean(user)
+}
+
 export const setLoggedIn = (user: IUser) => {
   const { dispatch } = getStore()
   const { getAccountStatus } = useApiDataMapper()

@@ -4,7 +4,7 @@ import qs from 'qs'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
+import { useLocalStorage, useSnackBar } from 'client/hooks'
 
 type GetUserData = {
   count: {
@@ -16,6 +16,7 @@ type GetUserData = {
 
 export default () => {
   const { search } = useLocation()
+  const { displayNoSuchUserError, displaySomethingWentWrongError } = useSnackBar()
   const { API_PATH } = getStore().getState().environment
 
   const url = API_PATH + ApiUrlPath.User
@@ -31,12 +32,16 @@ export default () => {
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
     })
 
-    const body = (await res.json()) as GetUserData
-
     if (res.ok) {
+      const body = (await res.json()) as GetUserData
       return body
     } else {
-      return Promise.reject(body)
+      if (res.status === 404) {
+        displayNoSuchUserError()
+      } else {
+        displaySomethingWentWrongError()
+      }
+      return Promise.reject()
     }
   }
 

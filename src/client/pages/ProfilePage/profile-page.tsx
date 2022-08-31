@@ -33,7 +33,7 @@ import {
 const ProfilePage = () => {
   const { t } = useTranslation()
   const { passedSince } = useDate()
-  const { getPageByKey, navigateTo } = usePage()
+  const { navigateTo } = usePage()
   const { getUserAvatarUrl, getCountryFlagUrl } = useUrlManager()
   const { remove } = useAvatarBlobs()
   const { data: countries } = useGetCountries()
@@ -48,12 +48,10 @@ const ProfilePage = () => {
   const { data: profileData, refetch } = useGetUser()
 
   useEffect(() => {
-    const pagePath = getPageByKey(PageKey.ProfilePage).path
-
-    if (pathname === pagePath) {
+    if (pathname === '/profile') {
       const { _id } = qs.parse(search.substring(1))
       if (!_id) {
-        navigateTo(PageKey.HomePage)
+        navigateTo('/home')
       } else {
         remove(getUserAvatarUrl(_id.toString()))
         refetch()
@@ -74,7 +72,7 @@ const ProfilePage = () => {
       }
     }
     dispatch(setFormState(FormName.BrowseQuestionsForm, values))
-    navigateTo(PageKey.BrowseQuestionsPage)
+    navigateTo('/browse')
   }
 
   const countryLabel =

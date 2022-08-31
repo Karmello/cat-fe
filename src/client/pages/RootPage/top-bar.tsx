@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { PageKey } from 'client/utils'
 import { useStoreData, usePage } from 'client/hooks'
 
 import styles from './styles.module.css'
@@ -20,16 +19,12 @@ const TopBar = () => {
 
   const onDonationClick = () => window.open(DONATION_PAYMENT_LINK, '_blank')
 
-  const getOnClickHandler = (pageKey?: PageKey) => {
-    return pageKey
-      ? () =>
-          navigateTo(
-            pageKey,
-            pageKey === PageKey.ProfilePage ? { _id: user._id.toString() } : null
-          )
+  const getOnClickHandler = (path?: string) => {
+    return path
+      ? () => navigateTo(path, path === '/profile' ? { _id: user._id.toString() } : null)
       : () => {
           setLoggedOut()
-          navigateTo(PageKey.AuthPage)
+          navigateTo('/auth')
         }
   }
 
@@ -40,23 +35,23 @@ const TopBar = () => {
         link
         header
         as="h3"
-        onClick={getOnClickHandler(PageKey.HomePage)}
+        onClick={getOnClickHandler('/home')}
       >
         {t('rootPage.topBar.appName')}
       </Menu.Item>
       <Menu.Menu>
         <Dropdown item text={t('rootPage.topBar.browse.label')}>
           <Dropdown.Menu>
-            <Dropdown.Item onClick={getOnClickHandler(PageKey.BrowseQuestionsPage)}>
+            <Dropdown.Item onClick={getOnClickHandler('/browse')}>
               {t('rootPage.topBar.browse.items.all')}
             </Dropdown.Item>
-            <Dropdown.Item onClick={getOnClickHandler(PageKey.RandomQuestionPage)}>
+            <Dropdown.Item onClick={getOnClickHandler('/random')}>
               {t('rootPage.topBar.browse.items.random')}
             </Dropdown.Item>
           </Dropdown.Menu>
         </Dropdown>
       </Menu.Menu>
-      <Menu.Item onClick={getOnClickHandler(PageKey.CreateQuestionPage)}>
+      <Menu.Item onClick={getOnClickHandler('/create')}>
         {t('rootPage.topBar.create')}
       </Menu.Item>
       <Menu.Menu position="right">
@@ -64,10 +59,10 @@ const TopBar = () => {
           <Dropdown.Menu>
             {accountStatus !== AccountStatus.UNKNOWN && (
               <>
-                <Dropdown.Item onClick={getOnClickHandler(PageKey.ProfilePage)}>
+                <Dropdown.Item onClick={getOnClickHandler('/profile')}>
                   {t('rootPage.topBar.menu.items.profile')}
                 </Dropdown.Item>
-                <Dropdown.Item onClick={getOnClickHandler(PageKey.SettingsPage)}>
+                <Dropdown.Item onClick={getOnClickHandler('/settings')}>
                   {t('rootPage.topBar.menu.items.settings')}
                 </Dropdown.Item>
               </>
@@ -77,7 +72,7 @@ const TopBar = () => {
                 {t('rootPage.topBar.menu.items.donation')}
               </Dropdown.Item>
             )}
-            <Dropdown.Item onClick={getOnClickHandler(PageKey.AboutPage)}>
+            <Dropdown.Item onClick={getOnClickHandler('/about')}>
               {t('rootPage.topBar.menu.items.about')}
             </Dropdown.Item>
             <Dropdown.Divider />
@@ -86,7 +81,7 @@ const TopBar = () => {
                 {t('rootPage.topBar.menu.items.logout')}
               </Dropdown.Item>
             ) : (
-              <Dropdown.Item onClick={getOnClickHandler(PageKey.AuthPage)}>
+              <Dropdown.Item onClick={getOnClickHandler('/auth')}>
                 {t('rootPage.topBar.menu.items.login')}
               </Dropdown.Item>
             )}

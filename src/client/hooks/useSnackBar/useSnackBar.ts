@@ -12,11 +12,16 @@ export default () => {
   }
 
   const displaySomethingWentWrongError = () => {
-    dispatch(toggleSnackBar(AppSnackBarType.Error, t('common.somethingWentWrong')))
+    dispatch(toggleSnackBar(AppSnackBarType.Error, t('common.errors.somethingWentWrong')))
+  }
+
+  const displayNoSuchUserError = () => {
+    dispatch(toggleSnackBar(AppSnackBarType.Error, t('common.errors.noSuchUser')))
   }
 
   return {
     displayCustomError,
     displaySomethingWentWrongError,
+    displayNoSuchUserError,
   }
 }

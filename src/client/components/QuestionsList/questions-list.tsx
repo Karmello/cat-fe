@@ -2,7 +2,7 @@ import { useDispatch } from 'react-redux'
 import { Placeholder, Divider, Header } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
-import { PageKey, ModalName } from 'client/utils'
+import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { usePage } from 'client/hooks'
 
@@ -55,8 +55,7 @@ const QuestionsList = ({
             )
 
           const onAvatarClick = () =>
-            !isLoading &&
-            navigateTo(PageKey.ProfilePage, { _id: item.creatorId.toString() })
+            !isLoading && navigateTo('/profile', { _id: item.creatorId.toString() })
 
           return (
             <div

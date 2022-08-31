@@ -9,12 +9,7 @@ import { useAuthenticateUser, useRegisterUser } from 'client/api'
 import { setFormState } from 'client/store/actions'
 import { setLoggedIn } from 'client/hooks/useStoreData'
 
-import {
-  FormName,
-  AuthenticationFormValues,
-  RegisterFormValues,
-  PageKey,
-} from 'client/utils'
+import { FormName, AuthenticationFormValues, RegisterFormValues } from 'client/utils'
 
 import LoginForm from './login-form'
 import RegisterForm from './register-form'
@@ -36,7 +31,7 @@ const AuthPage = () => {
     return register().then(
       data => {
         setLoggedIn(data)
-        navigateTo(PageKey.HomePage)
+        navigateTo('/home')
       },
       err => {
         setRegisApiErrors(parseApiErrors(err))
@@ -49,7 +44,7 @@ const AuthPage = () => {
     dispatch(setFormState(FormName.AuthenticationForm, values))
     return authenticate().then(data => {
       setLoggedIn(data)
-      navigateTo(PageKey.HomePage)
+      navigateTo('/home')
     })
   }
 

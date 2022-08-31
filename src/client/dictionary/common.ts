@@ -16,6 +16,7 @@ export default {
     errors: {
       somethingWentWrong: 'Something went wrong !',
       requestTimeout: 'Request timeout !',
+      noSuchUser: 'No such user',
     },
     sex: {
       female: 'Female',

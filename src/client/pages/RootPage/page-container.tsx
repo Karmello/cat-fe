@@ -1,37 +1,23 @@
-import { ReactNode, useMemo } from 'react'
-import { useLocation } from 'react-router-dom'
+import { ReactNode } from 'react'
 import { Container } from 'semantic-ui-react'
-
-import { usePage } from 'client/hooks'
 
 type Props = {
   children: ReactNode
 }
 
 const style = {
-  maxWidth: '1000px',
   margin: '0 auto',
   padding: '8em 1em 8em 1em',
+  maxWidth: '1000px',
+  height: '2500px',
 }
 
 const PageContainer = ({ children }: Props) => {
-  const { pathname } = useLocation()
-  const { getPageByPath } = usePage()
-
-  return useMemo(() => {
-    return (
-      <Container fluid>
-        <div
-          style={{
-            ...style,
-            ...(getPageByPath(pathname).style || {}),
-          }}
-        >
-          {children}
-        </div>
-      </Container>
-    )
-  }, [children, pathname])
+  return (
+    <Container fluid>
+      <div style={style}>{children}</div>
+    </Container>
+  )
 }
 
 export default PageContainer

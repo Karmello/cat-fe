@@ -4,10 +4,10 @@ import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
-import { APP_ICONS, PageKey, ModalName, AppSnackBarType } from 'client/utils'
+import { APP_ICONS, ModalName, AppSnackBarType } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
-import { useCurrentQuestionContext, useStoreData, usePage } from 'client/hooks'
+import { useCurrentQuestionContext, useStoreData } from 'client/hooks'
 import { useGetQuestion, useFollowQuestion, useUnfollowQuestion } from 'client/api'
 
 import { copyToClipboard } from './helpers'
@@ -25,7 +25,6 @@ const ContextMenu = ({ question }: Props) => {
   } = useStoreData()
 
   const { pathname } = useLocation()
-  const { getPageByKey } = usePage()
   const { isFetching, refetch, data: questionData } = useGetQuestion()
 
   const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
@@ -84,11 +83,7 @@ const ContextMenu = ({ question }: Props) => {
       label: t('question.contextMenu.items.share'),
       icon: APP_ICONS.share,
       onClick: () => {
-        const href =
-          window.location.origin +
-          getPageByKey(PageKey.QuestionPage).path +
-          '?_id=' +
-          question._id
+        const href = window.location.origin + '/question?_id=' + question._id
         copyToClipboard(href)
         dispatch(
           toggleSnackBar(
