@@ -45,13 +45,7 @@ const RootPage = () => {
   const isUserLoggedIn = isLoggedIn()
 
   useEffect(() => {
-    if (
-      !token &&
-      (['/', '/profile', '/settings'].includes(pathname) || !paths.includes(pathname))
-    ) {
-      return push('/auth')
-    }
-    if (token && !isUserLoggedIn) {
+    if (token) {
       authenticate().then(
         data => {
           setLoggedIn(data)
@@ -64,6 +58,11 @@ const RootPage = () => {
           dispatch(toggleSnackBar(AppSnackBarType.Error, err))
         }
       )
+    } else if (
+      ['/', '/profile', '/settings'].includes(pathname) ||
+      !paths.includes(pathname)
+    ) {
+      push('/auth')
     }
   }, [])
 
@@ -80,14 +79,24 @@ const RootPage = () => {
       <TopBar />
       <PageContainer>
         <AccountActivationMsg user={user} accountStatus={accountStatus} />
-        <Route exact path="/auth" component={pages.AuthPage} />
+        {!isUserLoggedIn && (
+          <>
+            <Route exact path="/auth" component={pages.AuthPage} />
+          </>
+        )}
+        {isUserLoggedIn && (
+          <>
+            <Route exact path="/profile" component={pages.ProfilePage} />
+            <Route exact path="/settings" component={pages.SettingsPage} />
+          </>
+        )}
+        {(isUserLoggedIn || !token) && (
+          <Route exact path="/question" component={pages.QuestionPage} />
+        )}
         <Route exact path="/home" component={pages.HomePage} />
         <Route exact path="/browse" component={pages.BrowseQuestionsPage} />
         <Route exact path="/random" component={pages.RandomQuestionPage} />
         <Route exact path="/create" component={pages.CreateQuestionPage} />
-        <Route exact path="/question" component={pages.QuestionPage} />
-        {isUserLoggedIn && <Route exact path="/profile" component={pages.ProfilePage} />}
-        <Route exact path="/settings" component={pages.SettingsPage} />
         <Route exact path="/about" component={pages.AboutPage} />
       </PageContainer>
       <Footer />
