@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
@@ -25,15 +25,13 @@ const AuthPage = () => {
   const dispatch = useDispatch()
   const { parseApiErrors } = useApiDataMapper()
 
-  const [loginApiError, setLoginApiError] = useState<string>('')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
-  useEffect(() => setLoginApiError(''), [])
-
-  const { mutateAsync: authenticate } = useAuthenticateUser()
-  const { mutateAsync: register } = useRegisterUser()
+  const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser()
+  const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser()
 
   const handleRegistration = (values: RegisterFormValues) => {
+    if (isAuthenticating) return Promise.reject()
     dispatch(setFormState(FormName.RegistrationForm, values))
     return register().then(
       data => {
@@ -47,16 +45,12 @@ const AuthPage = () => {
   }
 
   const handleLogin = (values: AuthenticationFormValues) => {
+    if (isRegistering) return Promise.reject()
     dispatch(setFormState(FormName.AuthenticationForm, values))
-    return authenticate().then(
-      data => {
-        setLoggedIn(data)
-        navigateTo(PageKey.HomePage)
-      },
-      err => {
-        setLoginApiError(err)
-      }
-    )
+    return authenticate().then(data => {
+      setLoggedIn(data)
+      navigateTo(PageKey.HomePage)
+    })
   }
 
   const registerForm = (
@@ -67,13 +61,7 @@ const AuthPage = () => {
     />
   )
 
-  const loginForm = (
-    <LoginForm
-      handleLogin={handleLogin}
-      loginApiError={loginApiError}
-      setLoginApiError={setLoginApiError}
-    />
-  )
+  const loginForm = <LoginForm handleLogin={handleLogin} />
 
   return (
     <Grid columns={2} stackable>

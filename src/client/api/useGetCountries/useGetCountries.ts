@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 
 import { ApiUrlPath, ICountry } from 'atw-shared/utils'
 import { getStore } from 'client/store'
+import { getAbortController } from 'client/helpers'
 
 type GetCountriesData = ICountry[]
 
@@ -29,13 +30,17 @@ export default () => {
 
   const getCountries = async (): Promise<TransformedCountriesData> => {
     await new Promise(resolve => setTimeout(resolve, 1000))
-    const res = await fetch(url)
-    const body = (await res.json()) as GetCountriesData
+
+    const abortController = getAbortController(25)
+    const res = await fetch(url, { signal: abortController.signal })
+
+    abortController.clear()
 
     if (!res.ok) {
-      return Promise.reject(body)
+      return Promise.reject()
     }
 
+    const body = (await res.json()) as GetCountriesData
     return transformData(body)
   }
 

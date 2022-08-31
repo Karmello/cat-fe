@@ -4,6 +4,7 @@ import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
 import { FormName } from 'client/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
+import { getAbortController } from 'client/helpers'
 
 export default () => {
   const { API_PATH } = getStore().getState().environment
@@ -17,20 +18,29 @@ export default () => {
 
     await new Promise(resolve => setTimeout(resolve, 500))
 
+    const abortController = getAbortController(25)
+
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(registerFormValues),
+      signal: abortController.signal,
     })
 
-    const body = (await res.json()) as IUser
+    abortController.clear()
 
     if (res.ok) {
+      const body = (await res.json()) as IUser
       const token = res.headers.get(X_AUTH_TOKEN)
       setItem(X_AUTH_TOKEN, token)
       return body
     } else {
-      return Promise.reject(body)
+      if (res.status === 400) {
+        const err = (await res.json()) as IUser
+        return Promise.reject(err)
+      } else {
+        return Promise.reject(res.statusText)
+      }
     }
   }
 

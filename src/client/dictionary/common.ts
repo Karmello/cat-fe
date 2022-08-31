@@ -13,6 +13,9 @@ export default {
       clear: 'Clear',
       deactivate: 'Deactivate',
     },
+    errors: {
+      requestTimeout: 'Request timeout !',
+    },
     sex: {
       female: 'Female',
       male: 'Male',

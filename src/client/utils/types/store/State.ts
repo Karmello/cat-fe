@@ -9,7 +9,6 @@ type State = {
   environment?: Env
   configuration?: {
     serverSideRendered: boolean
-    authToken?: string
   }
   api?: ApiData
   app?: App
