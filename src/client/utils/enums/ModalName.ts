@@ -3,7 +3,7 @@ enum ModalName {
   DeleteQuestionModal = 'delete-question-modal',
   ReportQuestionModal = 'report-question-modal',
   NoAccessModal = 'no-access-modal',
-  ConfirmModal = 'confirm-modal',
+  DeleteAccountModal = 'delete-account-modal',
 }
 
 export default ModalName

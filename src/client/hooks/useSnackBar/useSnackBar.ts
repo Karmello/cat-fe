@@ -11,6 +11,10 @@ export default () => {
     dispatch(toggleSnackBar(AppSnackBarType.Error, err))
   }
 
+  const displayCustomInfo = (info: string) => {
+    dispatch(toggleSnackBar(AppSnackBarType.Info, info))
+  }
+
   const displaySomethingWentWrongError = () => {
     dispatch(toggleSnackBar(AppSnackBarType.Error, t('common.errors.somethingWentWrong')))
   }
@@ -25,6 +29,7 @@ export default () => {
 
   return {
     displayCustomError,
+    displayCustomInfo,
     displaySomethingWentWrongError,
     displayNoSuchUserError,
     displayRequestTimeoutError,

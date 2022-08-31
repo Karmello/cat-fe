@@ -12,6 +12,7 @@ import NoAccessModal from './no-access-modal'
 import DeleteQuestionModal from './delete-question-modal'
 import ReportQuestionModal from './report-question-modal'
 import QuestionModal from './question-modal'
+import DeleteAccountModal from './delete-account-modal'
 
 const App = () => {
   if (process.env.NODE_ENV === AppEnv.Test) return null
@@ -40,6 +41,7 @@ const App = () => {
           <QuestionModal />
           <DeleteQuestionModal />
           <ReportQuestionModal />
+          <DeleteAccountModal />
           <RootPage />
         </CurrentQuestionProvider>
       </BrowseQuestionsProvider>

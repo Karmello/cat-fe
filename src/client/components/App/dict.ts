@@ -30,8 +30,10 @@ export default {
             'To activate all the features for good, please go to settings and make one time payment.',
         },
       },
-      confirm: {
+      deleteAccount: {
+        header: 'Deactivation',
         content: 'Are you sure you want to proceed with this action ?',
+        onSuccessMsg: 'Please check your mailbox for deactivation link.',
       },
     },
   },

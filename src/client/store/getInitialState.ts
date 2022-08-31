@@ -48,7 +48,7 @@ export default (state: State) => {
       [ModalName.NoAccessModal]: {
         open: false,
       },
-      [ModalName.ConfirmModal]: {
+      [ModalName.DeleteAccountModal]: {
         open: false,
       },
     },
