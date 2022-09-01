@@ -4,7 +4,6 @@ import { FormikProps } from 'formik'
 import { BrowseQuestionsFormValues } from 'client/utils'
 import { useBrowseQuestionsContext } from 'client/hooks'
 
-import { scrollToQuestionListSection } from './helpers'
 import { FORM_CONFIG } from './constants'
 import styles from 'client/styles.module.css'
 
@@ -27,13 +26,8 @@ const Menu = ({ formikProps, isLoading = false }: Props) => {
               setFieldValue('filter', filter)
               if (!values.sortBy) setFieldValue('sortBy', sortOptions[0])
               setActivePage(1)
-              setTimeout(() => {
-                scrollToQuestionListSection()
-              })
             }
           }
-
-          // console.log(values.filter, filter)
 
           return (
             <div key={i} className={styles.fluidMenuItem}>
@@ -45,7 +39,6 @@ const Menu = ({ formikProps, isLoading = false }: Props) => {
                 content={label}
                 icon={<Icon {...icon} />}
                 onClick={onClick}
-                type="submit"
               />
             </div>
           )

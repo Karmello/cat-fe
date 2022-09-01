@@ -5,7 +5,6 @@ import { FormikProps } from 'formik'
 
 import { Filter, QUESTION_KEYWORDS_MAX_LENGTH } from 'atw-shared/utils'
 import { setFormState } from 'client/store/actions'
-import { submitBrowseQuestionsForm } from 'client/helpers'
 import { useStoreData, useBrowseQuestionsContext } from 'client/hooks'
 import { BrowseQuestionsFormValues, FormName } from 'client/utils'
 import { checkMaxLength } from 'client/validation'
@@ -25,9 +24,8 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
-  const { values, setFieldValue, setFieldError, setValues, dirty } = formikProps
+  const { values, setFieldValue, setFieldError, setValues } = formikProps
   const { sortOptions } = FORM_CONFIG.find(c => c.filter === values.filter)
-  const disabled = sortOptions.length === 1 || isLoading
 
   const onUserFilterClear = () => {
     const formState = {
@@ -37,7 +35,6 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
     setActivePage(1)
     setValues(formState)
     dispatch(setFormState(FormName.BrowseQuestionsForm, formState))
-    submitBrowseQuestionsForm()
   }
 
   return (
@@ -70,14 +67,10 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
         </div>
         <div style={{ marginLeft: '10px' }}>
           <Button
-            type="button"
             basic
-            disabled={!values.keywords}
-            onClick={() => {
-              if (isLoading || !values.keywords) return
+            onClick={e => {
               setFieldValue('keywords', '')
-              setActivePage(1)
-              submitBrowseQuestionsForm()
+              e.preventDefault()
             }}
             style={{ height: '38px' }}
           >
@@ -106,10 +99,7 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
               checked={values.keywordsMode === radioValues[Number(i)]}
               disabled={!values.keywords}
               onChange={(e, { value }) => {
-                if (isLoading) return
                 setFieldValue('keywordsMode', value)
-                setActivePage(1)
-                submitBrowseQuestionsForm()
               }}
             />
           )
@@ -132,10 +122,7 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
                 value={SORT_OPTIONS[value].value}
                 checked={values.sortBy === SORT_OPTIONS[value].value}
                 onChange={(e, { value }) => {
-                  if (disabled) return
                   setFieldValue('sortBy', value)
-                  setActivePage(1)
-                  submitBrowseQuestionsForm()
                 }}
               />
             ))}
@@ -143,19 +130,7 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
         </>
       )}
       <Divider section />
-      <Button
-        id="hiddenSearchQuestionsButton"
-        type="submit"
-        style={{ display: 'none' }}
-      />
-      <Button
-        type="submit"
-        floated="right"
-        color="blue"
-        loading={isLoading}
-        disabled={!dirty}
-        onClick={() => setActivePage(1)}
-      >
+      <Button floated="right" color="blue" loading={isLoading}>
         {t('browseQuestionsPage.buttons.search')}
       </Button>
     </>

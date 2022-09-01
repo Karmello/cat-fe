@@ -10,19 +10,16 @@ type Props = {
     count: number
     data: IQuestion[]
   }
-  hideTotal?: boolean
   onPageNoChange: (pageNo: number) => void
 }
 
-const Nav = ({
-  data = { count: 0, data: [] },
-  hideTotal = false,
-  onPageNoChange,
-}: Props) => {
+const Nav = ({ data = { count: 0, data: [] }, onPageNoChange }: Props) => {
   const { t } = useTranslation()
-  const { activePage } = useBrowseQuestionsContext()
+  const { activePage, setActivePage } = useBrowseQuestionsContext()
 
   const totalPages = Math.ceil(data.count / READ_QUESTIONS_MAX)
+
+  if (!data?.count) setActivePage(1)
 
   const NavDropdown = (
     <Dropdown
@@ -55,7 +52,7 @@ const Nav = ({
     <div
       style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-evenly' }}
     >
-      {!hideTotal && (
+      {
         <div
           style={{ display: 'flex', alignItems: 'flex-end', margin: '7px 15px 7px 15px' }}
         >
@@ -75,7 +72,7 @@ const Nav = ({
             />
           </div>
         </div>
-      )}
+      }
       {totalPages > 1 && (
         <div style={{ margin: '7px 15px 7px 15px' }}>
           <Pagination
@@ -104,7 +101,7 @@ const Nav = ({
               content: <Icon name="angle right" disabled={activePage === totalPages} />,
               icon: true,
             }}
-            pageItem={!hideTotal ? { content: NavDropdown } : null}
+            pageItem={{ content: NavDropdown }}
           />
         </div>
       )}
