@@ -2,12 +2,11 @@ import { useMutation } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage, useSnackBar } from 'client/hooks'
+import { useLocalStorage } from 'client/hooks'
 import { CreateQuestionFormValues } from 'client/utils'
 import { getAbortController } from 'client/helpers/http'
 
 export default () => {
-  const { displaySomethingWentWrongError } = useSnackBar()
   const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.Question
 
@@ -37,7 +36,6 @@ export default () => {
       const err = await res.json()
       return Promise.reject(err)
     } else {
-      displaySomethingWentWrongError()
       return Promise.reject()
     }
   }

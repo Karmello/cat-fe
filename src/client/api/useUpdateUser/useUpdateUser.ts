@@ -2,12 +2,11 @@ import { useMutation } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage, useSnackBar } from 'client/hooks'
+import { useLocalStorage } from 'client/hooks'
 import { UpdateUserDetailsFormValues } from 'client/utils'
 import { getAbortController } from 'client/helpers/http'
 
 export default () => {
-  const { displaySomethingWentWrongError } = useSnackBar()
   const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.User
 
@@ -31,14 +30,11 @@ export default () => {
     if (res.ok) {
       const body = (await res.json()) as IUser
       return body
+    } else if (res.status === 400) {
+      const err = await res.json()
+      return Promise.reject(err)
     } else {
-      if (res.status === 400) {
-        const err = await res.json()
-        return Promise.reject(err)
-      } else {
-        displaySomethingWentWrongError()
-        return Promise.reject()
-      }
+      return Promise.reject()
     }
   }
 

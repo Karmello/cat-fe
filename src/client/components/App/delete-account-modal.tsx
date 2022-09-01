@@ -11,7 +11,7 @@ import { useGetDeactivationLink } from 'client/api'
 const DeleteAccountModal = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
-  const { displayCustomInfo } = useSnackBar()
+  const { displayInfo } = useSnackBar()
   const { isFetching, refetch: getDeactivationLink } = useGetDeactivationLink()
 
   const {
@@ -29,7 +29,7 @@ const DeleteAccountModal = () => {
     onCancelClick()
 
     if (res.isSuccess) {
-      displayCustomInfo(t('app.modals.deleteAccount.onSuccessMsg'))
+      displayInfo(t('app.modals.deleteAccount.onSuccessMsg'))
     }
   }
 

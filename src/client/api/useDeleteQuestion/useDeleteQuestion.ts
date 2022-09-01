@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { ApiUrlPath, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
+import { getAbortController } from 'client/helpers/http'
 
 export default (questionId: string) => {
   const { environment } = getStore().getState()
@@ -14,6 +15,8 @@ export default (questionId: string) => {
 
     await new Promise(resolve => setTimeout(resolve, 200))
 
+    const abortController = getAbortController(25)
+
     const res = await fetch(
       url +
         '?' +
@@ -23,8 +26,11 @@ export default (questionId: string) => {
       {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+        signal: abortController.signal,
       }
     )
+
+    abortController.clear()
 
     if (res.ok) {
       return Promise.resolve()

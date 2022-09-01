@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage, useSnackBar } from 'client/hooks'
+import { useLocalStorage } from 'client/hooks'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { getAbortController } from 'client/helpers/http'
 
@@ -16,7 +16,6 @@ type Args = {
 }
 
 export default (question: IQuestion) => {
-  const { displaySomethingWentWrongError } = useSnackBar()
   const { API_PATH } = getStore().getState().environment
 
   const url = API_PATH + ApiUrlPath.Answer
@@ -58,7 +57,6 @@ export default (question: IQuestion) => {
       const err = await res.json()
       return Promise.reject(err)
     } else {
-      displaySomethingWentWrongError()
       return Promise.reject()
     }
   }

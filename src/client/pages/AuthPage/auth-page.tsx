@@ -19,7 +19,6 @@ const AuthPage = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const { parseApiErrors } = useApiDataMapper()
-
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser()

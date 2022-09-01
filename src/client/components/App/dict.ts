@@ -18,7 +18,6 @@ export default {
         },
         msgs: {
           questionReportedMsg: 'We have got your report',
-          questionAlreadyReportedMsg: 'You cannot report the same question twice',
         },
       },
       noAccess: {

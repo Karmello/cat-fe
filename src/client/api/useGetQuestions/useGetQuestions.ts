@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, SortBy } from 'atw-shared/utils'
 import { ModalName, FormName } from 'client/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage, useBrowseQuestionsContext, useSnackBar } from 'client/hooks'
+import { useLocalStorage, useBrowseQuestionsContext } from 'client/hooks'
 import { getAbortController } from 'client/helpers'
 
 type GetQuestionsData = {
@@ -25,7 +25,6 @@ export default () => {
   const { environment, form, modal } = getStore().getState()
   const { activePage } = useBrowseQuestionsContext()
   const { pathname } = useLocation()
-  const { displaySomethingWentWrongError } = useSnackBar()
 
   const url = environment.API_PATH + ApiUrlPath.Questions
   const formValues = form[FormName.BrowseQuestionsForm]
@@ -72,7 +71,6 @@ export default () => {
       const body = (await res.json()) as GetQuestionsData
       return body
     } else {
-      displaySomethingWentWrongError()
       return Promise.reject()
     }
   }

@@ -4,7 +4,7 @@ import qs from 'qs'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage, useSnackBar } from 'client/hooks'
+import { useLocalStorage } from 'client/hooks'
 import { getAbortController } from 'client/helpers'
 
 export type GetUserData = {
@@ -17,7 +17,6 @@ export type GetUserData = {
 
 export default () => {
   const { search } = useLocation()
-  const { displayNoSuchUserError, displaySomethingWentWrongError } = useSnackBar()
   const { API_PATH } = getStore().getState().environment
 
   const url = API_PATH + ApiUrlPath.User
@@ -41,12 +40,10 @@ export default () => {
     if (res.ok) {
       const body = (await res.json()) as GetUserData
       return body
+    } else if (res.status === 404) {
+      const err = await res.json()
+      return Promise.reject(err)
     } else {
-      if (res.status === 404) {
-        displayNoSuchUserError()
-      } else {
-        displaySomethingWentWrongError()
-      }
       return Promise.reject()
     }
   }

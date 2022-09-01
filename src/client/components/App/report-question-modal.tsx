@@ -9,12 +9,14 @@ import { ModalName, AppSnackBarType } from 'client/utils'
 import { useStoreData } from 'client/hooks'
 import { useCreateReport } from 'client/api'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
+import { getQueryClient } from 'client/setup/render'
 
 const ReportQuestionModal = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { mutateAsync: createReport } = useCreateReport()
+  const queryClient = getQueryClient()
 
   const {
     modal: {
@@ -39,23 +41,17 @@ const ReportQuestionModal = () => {
         },
         () => {
           setIsLoading(false)
-          dispatch(toggleModal(ModalName.ReportQuestionModal, false))
-          dispatch(
-            toggleSnackBar(
-              AppSnackBarType.Error,
-              t('app.modals.reportQuestion.msgs.questionAlreadyReportedMsg')
-            )
-          )
         }
       )
     },
     [questionId]
   )
 
-  const onCancel = useCallback(() => {
-    dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
-    dispatch(toggleModal(ModalName.ReportQuestionModal, false))
-  }, [])
+  const onCancel = () => {
+    if (!queryClient.isFetching() && !queryClient.isMutating()) {
+      dispatch(toggleModal(ModalName.ReportQuestionModal, false))
+    }
+  }
 
   return useMemo(() => {
     if (!open) return null

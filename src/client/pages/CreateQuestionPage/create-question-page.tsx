@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Divider, Loader } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
-import { MIN_NUM_OF_ANSWERS, AppError, IQuestion } from 'atw-shared/utils'
+import { MIN_NUM_OF_ANSWERS, IQuestion } from 'atw-shared/utils'
 import { PageKey, ModalName } from 'client/utils'
 import { SectionContainer } from 'client/components'
 import { toggleModal, setNewQuestion } from 'client/store/actions'
@@ -44,11 +44,9 @@ const CreateQuestionPage = () => {
           dispatch(toggleModal(ModalName.QuestionModal, true, data._id.toString()))
         },
         err => {
-          if (err !== AppError.IllegalAction) {
-            resetForm({ values: '' })
-            setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
-            setCurrentViewNum(1)
-          }
+          resetForm({ values: '' })
+          setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
+          setCurrentViewNum(1)
         }
       )
     } else {

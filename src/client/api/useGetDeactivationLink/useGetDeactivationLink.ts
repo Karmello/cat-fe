@@ -27,10 +27,10 @@ export default () => {
     abortController.clear()
 
     if (res.ok) {
-      return Promise.resolve('OK')
+      return Promise.resolve(true)
     } else if ([400, 404].includes(res.status)) {
-      displaySomethingWentWrongError()
-      return Promise.reject()
+      const err = await res.json()
+      return Promise.reject(err)
     } else {
       return Promise.reject()
     }

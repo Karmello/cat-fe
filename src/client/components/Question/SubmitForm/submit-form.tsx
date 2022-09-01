@@ -28,6 +28,7 @@ type Props = {
 const SubmitForm = ({ currentQuestion }: Props) => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
+
   const { mutateAsync: createAnswer } = useCreateAnswer(currentQuestion)
   const { mutateAsync: updateAnswer } = useUpdateAnswer(currentQuestion)
   const { refetch: refetchQuestion } = useGetQuestion()

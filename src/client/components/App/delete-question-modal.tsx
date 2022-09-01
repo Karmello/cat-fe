@@ -1,4 +1,4 @@
-import { useMemo, useCallback } from 'react'
+import { useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { Form, Button, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
@@ -7,8 +7,10 @@ import { ModalName } from 'client/utils'
 import { useStoreData } from 'client/hooks'
 import { useDeleteQuestion } from 'client/api'
 import { toggleModal } from 'client/store/actions'
+import { getQueryClient } from 'client/setup/render'
 
 const DeleteQuestionModal = () => {
+  const queryClient = getQueryClient()
   const dispatch = useDispatch()
   const { t } = useTranslation()
 
@@ -22,15 +24,23 @@ const DeleteQuestionModal = () => {
   const { mutateAsync: deleteQuestion, isLoading: isDeleting } =
     useDeleteQuestion(questionId)
 
-  const onDelete = async () => {
-    await deleteQuestion()
-    dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
-    dispatch(toggleModal(ModalName.QuestionModal, false, null))
+  const onDelete = () => {
+    deleteQuestion().then(
+      () => {
+        dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
+        dispatch(toggleModal(ModalName.QuestionModal, false, null))
+      },
+      () => {
+        dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
+      }
+    )
   }
 
-  const onCloseClick = useCallback(() => {
-    dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
-  }, [])
+  const onCloseClick = () => {
+    if (!queryClient.isFetching() && !queryClient.isMutating()) {
+      dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
+    }
+  }
 
   return useMemo(() => {
     if (!open) return null
