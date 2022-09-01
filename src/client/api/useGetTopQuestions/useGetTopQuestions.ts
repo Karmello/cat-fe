@@ -41,7 +41,7 @@ export default () => {
 
     if (res.ok) {
       const body = (await res.json()) as GetQuestionsData
-      return body
+      return Promise.resolve(body)
     } else {
       return Promise.reject()
     }

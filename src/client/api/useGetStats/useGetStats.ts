@@ -24,12 +24,12 @@ export default () => {
 
     abortController.clear()
 
-    if (!res.ok) {
+    if (res.ok) {
+      const body = await res.json()
+      return Promise.resolve(body)
+    } else {
       return Promise.reject()
     }
-
-    const body = await res.json()
-    return body
   }
 
   return useQuery<GetStatsData>([url], getStats, {

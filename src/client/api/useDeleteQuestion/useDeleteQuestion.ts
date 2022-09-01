@@ -9,7 +9,7 @@ export default (questionId: string) => {
   const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.Question
 
-  const deleteQuestion = async (): Promise<unknown> => {
+  const deleteQuestion = async (): Promise<boolean> => {
     const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
@@ -33,7 +33,7 @@ export default (questionId: string) => {
     abortController.clear()
 
     if (res.ok) {
-      return Promise.resolve()
+      return Promise.resolve(true)
     } else {
       return Promise.reject()
     }

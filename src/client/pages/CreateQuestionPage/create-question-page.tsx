@@ -43,7 +43,7 @@ const CreateQuestionPage = () => {
           dispatch(setNewQuestion(data))
           dispatch(toggleModal(ModalName.QuestionModal, true, data._id.toString()))
         },
-        err => {
+        () => {
           resetForm({ values: '' })
           setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
           setCurrentViewNum(1)

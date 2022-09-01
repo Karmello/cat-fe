@@ -39,7 +39,7 @@ export default () => {
 
     if (res.ok) {
       const body = (await res.json()) as GetUserData
-      return body
+      return Promise.resolve(body)
     } else if (res.status === 404) {
       const err = await res.json()
       return Promise.reject(err)

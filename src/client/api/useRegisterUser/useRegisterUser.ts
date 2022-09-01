@@ -33,7 +33,7 @@ export default () => {
       const body = (await res.json()) as IUser
       const token = res.headers.get(X_AUTH_TOKEN)
       setItem(X_AUTH_TOKEN, token)
-      return body
+      return Promise.resolve(body)
     } else if (res.status === 400) {
       const err = await res.json()
       return Promise.reject(err)

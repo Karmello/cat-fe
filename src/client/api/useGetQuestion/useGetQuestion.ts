@@ -6,6 +6,7 @@ import { ApiUrlPath, X_AUTH_TOKEN, IQuestion } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { ModalName } from 'client/utils'
+import { getAbortController } from 'client/helpers/http'
 
 type GetQuestionData = {
   count: number
@@ -26,6 +27,8 @@ export default () => {
 
     await new Promise(resolve => setTimeout(resolve, 350))
 
+    const abortController = getAbortController(25)
+
     const res = await fetch(
       url +
         '?' +
@@ -34,15 +37,18 @@ export default () => {
         }),
       {
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+        signal: abortController.signal,
       }
     )
 
-    const body = (await res.json()) as GetQuestionData
+    abortController.clear()
 
     if (res.ok) {
-      return body
+      const body = (await res.json()) as GetQuestionData
+      return Promise.resolve(body)
     } else {
-      return Promise.reject(body)
+      const err = await res.json()
+      return Promise.reject(err)
     }
   }
 

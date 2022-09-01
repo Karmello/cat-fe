@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { ApiUrlPath, X_AUTH_TOKEN, IFollow } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
+import { getAbortController } from 'client/helpers/http'
 
 type Args = {
   questionId: string
@@ -19,6 +20,8 @@ export default ({ questionId, onSuccess }: Args) => {
 
     await new Promise(resolve => setTimeout(resolve, 200))
 
+    const abortController = getAbortController(25)
+
     const res = await fetch(
       url +
         '?' +
@@ -28,15 +31,17 @@ export default ({ questionId, onSuccess }: Args) => {
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+        signal: abortController.signal,
       }
     )
 
-    const body = (await res.json()) as IFollow
+    abortController.clear()
 
     if (res.ok) {
-      return body
+      const body = (await res.json()) as IFollow
+      return Promise.resolve(body)
     } else {
-      return Promise.reject(body)
+      return Promise.reject()
     }
   }
 

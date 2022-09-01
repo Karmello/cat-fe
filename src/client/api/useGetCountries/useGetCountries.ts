@@ -36,12 +36,12 @@ export default () => {
 
     abortController.clear()
 
-    if (!res.ok) {
+    if (res.ok) {
+      const body = (await res.json()) as GetCountriesData
+      return Promise.resolve(transformData(body))
+    } else {
       return Promise.reject()
     }
-
-    const body = (await res.json()) as GetCountriesData
-    return transformData(body)
   }
 
   return useQuery<TransformedCountriesData>([url], getCountries, {

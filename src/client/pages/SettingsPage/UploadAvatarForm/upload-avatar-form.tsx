@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
-import { AVATAR_SIZE, REQUEST_DELAY, AppSnackBarType } from 'client/utils'
+import { AVATAR_SIZE, AppSnackBarType } from 'client/utils'
 import { uploadToBucket } from 'client/aws'
 import { toggleSnackBar } from 'client/store/actions'
 import { useUrlManager, useAvatarBlobs } from 'client/hooks'
@@ -67,7 +67,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
           image: fileReader.result as string,
         })
         setLoading(false)
-      }, REQUEST_DELAY)
+      }, 250)
     }
     const target = e.target as HTMLInputElement
     if (target.files[0]) {
@@ -109,7 +109,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             imageInputElem.value = ''
           })
       })
-    }, REQUEST_DELAY)
+    }, 250)
   }
 
   const disabled = !cropper.image || isLoading

@@ -2,16 +2,15 @@ import { useQuery } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage, useSnackBar } from 'client/hooks'
+import { useLocalStorage } from 'client/hooks'
 import { getAbortController } from 'client/helpers/http'
 
 export default () => {
-  const { displaySomethingWentWrongError } = useSnackBar()
   const { API_PATH } = getStore().getState().environment
 
   const url = API_PATH + ApiUrlPath.UserDeactivationLink
 
-  const getDeactivationLink = async (): Promise<unknown> => {
+  const getDeactivationLink = async (): Promise<boolean> => {
     const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
