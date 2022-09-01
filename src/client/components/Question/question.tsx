@@ -14,7 +14,10 @@ import SubmitForm from './SubmitForm/submit-form'
 import Stats from './Stats/stats'
 
 const Question = () => {
-  const { modal } = useStoreData()
+  const {
+    modal,
+    api: { newQuestion },
+  } = useStoreData()
   const { pathname } = useLocation()
 
   const { isInReanswerMode } = useCurrentQuestionContext()
@@ -30,6 +33,8 @@ const Question = () => {
       currentQuestion = topQuestionsData.data.find(q => q._id === questionId)
     } else if (pathname === '/browse') {
       currentQuestion = questionsData.data.find(q => q._id === questionId)
+    } else if (pathname === '/create') {
+      currentQuestion = newQuestion
     } else {
       return null
     }

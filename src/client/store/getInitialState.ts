@@ -60,6 +60,7 @@ export default (state: State) => {
     },
     api: {
       user: null,
+      newQuestion: null,
     },
   }
 }

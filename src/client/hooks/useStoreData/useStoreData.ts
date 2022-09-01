@@ -7,6 +7,7 @@ import { useApiDataMapper, useLocalStorage } from 'client/hooks'
 
 import {
   setUser,
+  setNewQuestion,
   setFormState,
   setAccountStatus,
   resetFormState,
@@ -57,6 +58,7 @@ export const setLoggedOut = () => {
   const { dispatch } = getStore()
   removeItem(X_AUTH_TOKEN)
   dispatch(setUser(null))
+  dispatch(setNewQuestion(null))
   dispatch(resetFormState(FormName.BrowseQuestionsForm))
   dispatch(resetFormState(FormName.AuthenticationForm))
   dispatch(setSettingsPageTab(1))

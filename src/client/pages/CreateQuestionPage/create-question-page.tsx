@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Divider, Loader } from 'semantic-ui-react'
@@ -6,7 +7,7 @@ import { Formik } from 'formik'
 import { MIN_NUM_OF_ANSWERS, AppError, IQuestion } from 'atw-shared/utils'
 import { PageKey, ModalName } from 'client/utils'
 import { SectionContainer } from 'client/components'
-import { toggleModal } from 'client/store/actions'
+import { toggleModal, setNewQuestion } from 'client/store/actions'
 import { useCreateQuestion } from 'client/api'
 import { isAccountFull } from 'client/hooks/useStoreData'
 
@@ -23,6 +24,12 @@ const CreateQuestionPage = () => {
   const dispatch = useDispatch()
   const { mutateAsync: createQuestion } = useCreateQuestion()
 
+  useEffect(() => {
+    return () => {
+      dispatch(setNewQuestion(null))
+    }
+  }, [])
+
   const onSubmit = (values, { resetForm }) => {
     if (isAccountFull()) {
       return createQuestion({
@@ -33,6 +40,7 @@ const CreateQuestionPage = () => {
           resetForm({ values: '' })
           setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
           setCurrentViewNum(1)
+          dispatch(setNewQuestion(data))
           dispatch(toggleModal(ModalName.QuestionModal, true, data._id.toString()))
         },
         err => {

@@ -24,7 +24,7 @@ export default () => {
     const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
-    await new Promise(resolve => setTimeout(resolve, 200))
+    await new Promise(resolve => setTimeout(resolve, 350))
 
     const res = await fetch(
       url +

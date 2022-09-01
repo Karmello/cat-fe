@@ -9,6 +9,7 @@ enum ActionName {
   SetSettingsPageTab = 'SET_SETTINGS_PAGE_TAB',
   // user
   SetUser = 'SET_USER',
+  SetNewQuestion = 'SET_NEW_QUESTION',
   SetAccountStatus = 'SET_ACCOUNT_STATUS',
 }
 
