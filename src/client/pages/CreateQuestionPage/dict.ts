@@ -4,7 +4,7 @@ export default {
   [Lang.EN]: {
     header: 'Create new question',
     fields: {
-      yourQuestion: 'Your question',
+      yourQuestion: 'Question',
       maxSelectableAnswers: 'Max selectable answers:',
       numOfAnswers: 'Number of answers:',
       multipleChoiceMode: 'Multiple choice mode',
