@@ -24,7 +24,7 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
-  const { values, setFieldValue, setFieldError, setValues } = formikProps
+  const { values, setFieldValue, setFieldError, setValues, dirty } = formikProps
   const { sortOptions } = FORM_CONFIG.find(c => c.filter === values.filter)
 
   const onUserFilterClear = () => {
@@ -130,9 +130,14 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
         </>
       )}
       <Divider section />
-      <Button floated="right" color="blue" loading={isLoading}>
-        {t('browseQuestionsPage.buttons.search')}
-      </Button>
+      <Button
+        floated="right"
+        color="blue"
+        loading={isLoading}
+        labelPosition="right"
+        icon={!dirty ? 'checkmark' : 'hand point left outline'}
+        content={t('browseQuestionsPage.buttons.search')}
+      />
     </>
   )
 }

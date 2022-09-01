@@ -7,6 +7,7 @@ import { APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'client/utils'
 import { getSocket } from 'client/setup/socket'
 import { SectionContainer } from 'client/components'
 import { useStoreData, useUrlManager } from 'client/hooks'
+import { getQueryClient } from 'client/setup/render'
 
 import { setSettingsPageTab, setUser, setAccountStatus } from 'client/store/actions'
 
@@ -20,6 +21,7 @@ import styles from 'client/styles.module.css'
 const SettingsPage = () => {
   const { t } = useTranslation()
   const { getAssetUrl } = useUrlManager()
+  const queryClient = getQueryClient()
 
   const {
     app: { accountStatus },
@@ -40,10 +42,21 @@ const SettingsPage = () => {
     if (data.config.payment) dispatch(setAccountStatus(AccountStatus.PAID))
   })
 
-  const onTabSwitch = (tabNo: number) => () => dispatch(setSettingsPageTab(tabNo))
-  const onMakePaymentBtnClick = () => window.open(FULL_ACCOUNT_PAYMENT_LINK, '_blank')
-  const onTransactionDetailsBtnClick = () =>
+  const onTabSwitch = (tabNo: number) => {
+    return () => {
+      if (!queryClient.isFetching() && !queryClient.isMutating()) {
+        dispatch(setSettingsPageTab(tabNo))
+      }
+    }
+  }
+
+  const onMakePaymentBtnClick = () => {
+    window.open(FULL_ACCOUNT_PAYMENT_LINK, '_blank')
+  }
+
+  const onTransactionDetailsBtnClick = () => {
     window.open(user.config.payment.data.object.receipt_url, '_blank')
+  }
 
   return (
     <SectionContainer name={PageKey.SettingsPage}>
