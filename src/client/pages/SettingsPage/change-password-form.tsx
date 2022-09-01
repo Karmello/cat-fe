@@ -18,13 +18,6 @@ import {
   checkAlphaChars,
 } from 'client/validation'
 
-const initialValues = {
-  currentPassword: '',
-  newPassword: '',
-}
-
-let _setErrors
-
 const ChangePasswordForm = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
@@ -32,30 +25,34 @@ const ChangePasswordForm = () => {
   const { mutateAsync: updatePassword } = useUpdatePassword()
   const { parseApiErrors } = useApiDataMapper()
 
-  useEffect(() => {
-    if (apiErrors) _setErrors(apiErrors)
-  }, [apiErrors])
-
-  const onSubmit = (values: UpdatePasswordFormValues, { resetForm }) => {
-    return updatePassword(values)
-      .then(() => {
-        resetForm(initialValues)
+  const onSubmit = (values: UpdatePasswordFormValues, { resetForm, setSubmitting }) => {
+    updatePassword(values).then(
+      () => {
+        resetForm({})
         dispatch(
           toggleSnackBar(
             AppSnackBarType.Success,
             t('settingsPage.password.messages.saved')
           )
         )
-      })
-      .catch(err => {
+      },
+      err => {
         setApiErrors(parseApiErrors(err))
-      })
+        setSubmitting()
+      }
+    )
   }
 
   return (
     <Formik
-      initialValues={initialValues}
-      initialErrors={initialValues}
+      initialValues={{
+        currentPassword: '',
+        newPassword: '',
+      }}
+      initialErrors={{
+        currentPassword: '',
+        newPassword: '',
+      }}
       onSubmit={onSubmit}
       validateOnChange={false}
       validateOnBlur={false}
@@ -74,7 +71,9 @@ const ChangePasswordForm = () => {
           dirty,
         } = formik
 
-        _setErrors = setErrors
+        useEffect(() => {
+          if (apiErrors) setErrors(apiErrors)
+        }, [apiErrors])
 
         const onCurrentPasswordChange = (e, { value }) => {
           const err = checkPresence(value)
@@ -146,7 +145,12 @@ const ChangePasswordForm = () => {
                     onClearBtnClick()
                   }}
                 />
-                <Button type="submit" color="blue" disabled={!dirty || !isValid}>
+                <Button
+                  type="submit"
+                  color="blue"
+                  disabled={!dirty || !isValid}
+                  loading={isSubmitting}
+                >
                   {t('settingsPage.buttons.save')}
                 </Button>
               </Button.Group>

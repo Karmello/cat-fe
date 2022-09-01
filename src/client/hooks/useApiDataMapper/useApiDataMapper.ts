@@ -24,7 +24,8 @@ export default () => {
   ): Record<string, string> => {
     const parsed = {}
     keys(errors).forEach(
-      key => (parsed[String(key)] = errors[key].properties.message || errors[key].message)
+      key =>
+        (parsed[String(key)] = errors[key].properties?.message || errors[key].message)
     )
     return parsed
   }
