@@ -1,6 +1,6 @@
 import qs from 'qs'
 
-import { getHistory } from 'client/setup/render'
+import { getHistory, getQueryClient } from 'client/setup/render'
 
 export default () => {
   const navigateTo = (
@@ -8,6 +8,11 @@ export default () => {
     query?: { [key: string]: string },
     replaceInHistory?: boolean
   ) => {
+    const queryClient = getQueryClient()
+    if (queryClient.isFetching() || queryClient.isMutating()) {
+      return
+    }
+
     const { push, replace, location } = getHistory()
     let currentPath = location.pathname
     if (location.search) currentPath += location.search

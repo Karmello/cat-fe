@@ -8,8 +8,10 @@ import { Question } from 'client/components'
 import { useStoreData } from 'client/hooks'
 import { isAccountConfirmed } from 'client/hooks/useStoreData'
 import { useGetQuestion } from 'client/api'
+import { getQueryClient } from 'client/setup/render'
 
 const QuestionModal = () => {
+  const queryClient = getQueryClient()
   const { modal } = useStoreData()
 
   const questionModal = modal[ModalName.QuestionModal]
@@ -26,7 +28,9 @@ const QuestionModal = () => {
   }, [questionModal.questionId])
 
   const onClose = () => {
-    dispatch(toggleModal(ModalName.QuestionModal, false, null))
+    if (!queryClient.isFetching() && !queryClient.isMutating()) {
+      dispatch(toggleModal(ModalName.QuestionModal, false, null))
+    }
   }
 
   return useMemo(() => {

@@ -2,8 +2,9 @@ import { useMutation } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
+import { useLocalStorage, useSnackBar } from 'client/hooks'
 import { QuestionSubmitFormValues } from 'client/utils'
+import { getAbortController } from 'client/helpers/http'
 
 type UpdateAnswerData = {
   count: number
@@ -15,6 +16,7 @@ type Args = {
 }
 
 export default (question: IQuestion) => {
+  const { displaySomethingWentWrongError } = useSnackBar()
   const { API_PATH } = getStore().getState().environment
 
   const url = API_PATH + ApiUrlPath.Answer
@@ -35,21 +37,29 @@ export default (question: IQuestion) => {
 
     await new Promise(resolve => setTimeout(resolve, 500))
 
+    const abortController = getAbortController(25)
+
     const res = await fetch(
       url + '?' + new URLSearchParams({ questionId: String(question._id) }),
       {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
         body: JSON.stringify(selectedIndexes),
+        signal: abortController.signal,
       }
     )
 
-    const body = (await res.json()) as UpdateAnswerData
+    abortController.clear()
 
     if (res.ok) {
+      const body = (await res.json()) as UpdateAnswerData
       return body
+    } else if (res.status === 400) {
+      const err = await res.json()
+      return Promise.reject(err)
     } else {
-      return Promise.reject(body)
+      displaySomethingWentWrongError()
+      return Promise.reject()
     }
   }
 

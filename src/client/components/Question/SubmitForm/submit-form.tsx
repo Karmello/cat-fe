@@ -35,25 +35,31 @@ const SubmitForm = ({ currentQuestion }: Props) => {
   const { isInReanswerMode, setIsInReanswerMode, setIsSubmitting } =
     useCurrentQuestionContext()
 
-  const onSubmit = async (
+  const onSubmit = (
     values: QuestionSubmitFormValues,
     { resetForm }
   ): Promise<unknown> => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
     if (isInReanswerMode) {
       setIsSubmitting(true)
-      await updateAnswer({ formValues: values })
-      await refetchQuestion()
-      setIsInReanswerMode(false)
-      setIsSubmitting(false)
-      resetForm()
+      const onReqEnd = () => {
+        setIsInReanswerMode(false)
+        setIsSubmitting(false)
+        resetForm()
+      }
+      updateAnswer({ formValues: values }).then(() => {
+        refetchQuestion().then(onReqEnd, onReqEnd)
+      }, onReqEnd)
     } else {
       if (isAccountConfirmed()) {
         setIsSubmitting(true)
-        await createAnswer({ formValues: values })
-        await refetchQuestion()
-        resetForm()
-        setIsSubmitting(false)
+        const onReqEnd = () => {
+          resetForm()
+          setIsSubmitting(false)
+        }
+        createAnswer({ formValues: values }).then(() => {
+          refetchQuestion().then(onReqEnd, onReqEnd)
+        }, onReqEnd)
       } else {
         dispatch(toggleModal(ModalName.NoAccessModal, true))
       }
