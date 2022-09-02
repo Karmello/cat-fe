@@ -1,7 +1,8 @@
-import { ActionName, AppSnackBarType } from 'client/utils'
+import { AppResType } from 'atw-shared/utils'
+import { ActionName } from 'client/utils'
 
 export default (
-  type: AppSnackBarType = null,
+  type: AppResType = null,
   msg = '',
   link: { text: string; href: string } = null
 ) => ({

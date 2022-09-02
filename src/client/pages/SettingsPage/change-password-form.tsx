@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { Formik } from 'formik'
 import { Form, Loader, Button, Divider } from 'semantic-ui-react'
 
-import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
-import { UpdatePasswordFormValues, AppSnackBarType } from 'client/utils'
+import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH, AppResType } from 'atw-shared/utils'
+import { UpdatePasswordFormValues } from 'client/utils'
 import { handleError } from 'client/helpers'
 import { toggleSnackBar } from 'client/store/actions'
 import { useApiDataMapper } from 'client/hooks'
@@ -30,10 +30,7 @@ const ChangePasswordForm = () => {
       () => {
         resetForm({})
         dispatch(
-          toggleSnackBar(
-            AppSnackBarType.Success,
-            t('settingsPage.password.messages.saved')
-          )
+          toggleSnackBar(AppResType.Success, t('settingsPage.password.messages.saved'))
         )
       },
       err => {

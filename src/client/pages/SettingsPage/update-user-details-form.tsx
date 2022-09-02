@@ -11,6 +11,7 @@ import {
   USERNAME_MIN_LENGTH,
   USERNAME_MAX_LENGTH,
   Sex,
+  AppResType,
 } from 'atw-shared/utils'
 
 import {
@@ -20,7 +21,7 @@ import {
   checkAlphaChars,
 } from 'client/validation'
 
-import { UpdateUserDetailsFormValues, AppSnackBarType } from 'client/utils'
+import { UpdateUserDetailsFormValues } from 'client/utils'
 import { toggleSnackBar, setUser, setAccountStatus } from 'client/store/actions'
 import { handleError } from 'client/helpers'
 import { useStoreData, useApiDataMapper } from 'client/hooks'
@@ -49,10 +50,7 @@ const UpdateUserDetailsForm = () => {
     return updateUser(values)
       .then(data => {
         dispatch(
-          toggleSnackBar(
-            AppSnackBarType.Success,
-            t('settingsPage.userDetails.messages.saved')
-          )
+          toggleSnackBar(AppResType.Success, t('settingsPage.userDetails.messages.saved'))
         )
         dispatch(setUser(data))
         dispatch(setAccountStatus(getAccountStatus(data)))

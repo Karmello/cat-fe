@@ -3,8 +3,8 @@ import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
-import { AccountStatus, IQuestion } from 'atw-shared/utils'
-import { APP_ICONS, ModalName, AppSnackBarType } from 'client/utils'
+import { AccountStatus, IQuestion, AppResType } from 'atw-shared/utils'
+import { APP_ICONS, ModalName } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
 import { useCurrentQuestionContext, useStoreData } from 'client/hooks'
@@ -86,14 +86,10 @@ const ContextMenu = ({ question }: Props) => {
         const href = window.location.origin + '/question?_id=' + question._id
         copyToClipboard(href)
         dispatch(
-          toggleSnackBar(
-            AppSnackBarType.Success,
-            t('question.contextMenu.msgs.linkCopied'),
-            {
-              text: t('question.contextMenu.msgs.open'),
-              href,
-            }
-          )
+          toggleSnackBar(AppResType.Success, t('question.contextMenu.msgs.linkCopied'), {
+            text: t('question.contextMenu.msgs.open'),
+            href,
+          })
         )
       },
     },

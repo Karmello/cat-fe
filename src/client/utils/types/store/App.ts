@@ -1,10 +1,9 @@
-import { AccountStatus } from 'atw-shared/utils'
-import { AppSnackBarType } from 'client/utils'
+import { AccountStatus, AppResType } from 'atw-shared/utils'
 
 type App = {
   accountStatus: AccountStatus
   snackBar: {
-    type?: AppSnackBarType
+    type?: AppResType
     msg?: string
     link?: {
       text: string
