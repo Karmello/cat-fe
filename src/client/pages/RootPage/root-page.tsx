@@ -74,22 +74,20 @@ const RootPage = () => {
     return <Loader isLoading />
   }
 
+  if (isUserLoggedIn && ['/auth'].includes(pathname)) {
+    navigateTo({ path: '/home', replaceInHistory: true })
+  } else if (!isUserLoggedIn && ['/profile', '/settings'].includes(pathname)) {
+    navigateTo({ path: '/auth', replaceInHistory: true })
+  }
+
   return (
     <>
       <TopBar />
       <PageContainer>
         <AccountActivationMsg />
-        {!isUserLoggedIn && (
-          <>
-            <Route exact path="/auth" component={pages.AuthPage} />
-          </>
-        )}
-        {isUserLoggedIn && (
-          <>
-            <Route exact path="/profile" component={pages.ProfilePage} />
-            <Route exact path="/settings" component={pages.SettingsPage} />
-          </>
-        )}
+        <Route exact path="/auth" component={pages.AuthPage} />
+        <Route exact path="/profile" component={pages.ProfilePage} />
+        <Route exact path="/settings" component={pages.SettingsPage} />
         <Route exact path="/question" component={pages.QuestionPage} />
         <Route exact path="/home" component={pages.HomePage} />
         <Route exact path="/browse" component={pages.BrowseQuestionsPage} />

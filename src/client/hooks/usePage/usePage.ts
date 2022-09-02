@@ -33,9 +33,9 @@ export default () => {
 
     if (finalPath !== currentPath) {
       if (replaceInHistory) {
-        replace(path)
+        replace(finalPath)
       } else {
-        push(path)
+        push(finalPath)
       }
     }
   }
