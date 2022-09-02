@@ -2,18 +2,23 @@ import { Header, Icon, Divider, Segment, Button, Loader } from 'semantic-ui-reac
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
-import { AccountStatus, Filter, SortBy } from 'atw-shared/utils'
+import { AccountStatus, Filter, IUser, SortBy } from 'atw-shared/utils'
 import { COUNTRY_FLAG_SIZE, FormName } from 'client/utils'
 import { useDate, useStoreData, useUrlManager, usePage } from 'client/hooks'
 import { setFormState } from 'client/store/actions'
 import { useGetCountries } from 'client/api'
 import { isAccountFull } from 'client/hooks/useStoreData'
-import type { GetUserData } from 'client/api/useGetUser/useGetUser'
 
 import Stats from './stats'
 
 type Props = {
-  data: GetUserData
+  data: {
+    count: {
+      questions: number
+      answers: number
+    }
+    user: IUser
+  }
   isLoading: boolean
 }
 

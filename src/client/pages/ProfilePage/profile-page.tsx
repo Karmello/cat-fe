@@ -7,14 +7,14 @@ import qs from 'qs'
 import { PageKey } from 'client/utils'
 import { UserAvatar, SectionContainer } from 'client/components'
 import { useGetUser } from 'client/api'
-import { useStoreData, usePage, useUrlManager, useAvatarBlobs } from 'client/hooks'
+import { useStoreData, useUrlManager, useAvatarBlobs, usePage } from 'client/hooks'
 
 import Badge from './badge'
 
 const ProfilePage = () => {
-  const { navigateTo } = usePage()
   const { getUserAvatarUrl } = useUrlManager()
   const { remove } = useAvatarBlobs()
+  const { navigateTo } = usePage()
 
   const {
     api: { user },
@@ -22,7 +22,18 @@ const ProfilePage = () => {
 
   const dispatch = useDispatch()
   const { pathname, search } = useLocation()
-  const { data, refetch, isFetching, isSuccess, isError } = useGetUser()
+
+  const {
+    data: profilePageData,
+    refetch,
+    isFetching,
+    isSuccess,
+    isError,
+  } = useGetUser({
+    onError: () => {
+      navigateTo({ path: '/profile?_id=' + user._id.toString() })
+    },
+  })
 
   useEffect(() => {
     if (pathname === '/profile') {
@@ -41,13 +52,19 @@ const ProfilePage = () => {
       {!isError && (
         <Grid columns={2} stackable>
           <Grid.Column width={6}>
-            {!isFetching && data && (
-              <UserAvatar customUserId={data && data.user._id.toString()} size="L" />
+            {!isFetching && profilePageData && (
+              <UserAvatar
+                customUserId={profilePageData.data?.user._id.toString()}
+                size="L"
+              />
             )}
           </Grid.Column>
           <Grid.Column width={10}>
             <div style={{ maxWidth: '400px', margin: '0 auto' }}>
-              <Badge data={data} isLoading={isFetching || (!isSuccess && !isError)} />
+              <Badge
+                data={profilePageData?.data}
+                isLoading={isFetching || (!isSuccess && !isError)}
+              />
             </div>
           </Grid.Column>
         </Grid>

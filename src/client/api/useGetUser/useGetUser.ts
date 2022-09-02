@@ -2,27 +2,37 @@ import { useLocation } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import qs from 'qs'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { getAbortController } from 'client/helpers'
 
-export type GetUserData = {
-  count: {
-    questions: number
-    answers: number
+type TData = {
+  data: {
+    count: {
+      questions: number
+      answers: number
+    }
+    user: IUser
   }
-  user: IUser
 }
 
-export default () => {
+type TError = {
+  msg: AppMsg
+}
+
+type Args = {
+  onError: (err: TError) => void
+}
+
+export default ({ onError }: Args) => {
   const { search } = useLocation()
   const { API_PATH } = getStore().getState().environment
 
   const url = API_PATH + ApiUrlPath.User
   const { _id } = qs.parse(search.substring(1))
 
-  const getUser = async (): Promise<GetUserData> => {
+  const getUser = async () => {
     const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
@@ -38,18 +48,17 @@ export default () => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as GetUserData
+      const body = (await res.json()) as TData
       return Promise.resolve(body)
-    } else if (res.status === 404) {
-      const err = await res.json()
-      return Promise.reject(err)
     } else {
-      return Promise.reject()
+      const err = (await res.json()) as TError
+      return Promise.reject(err)
     }
   }
 
-  return useQuery<GetUserData>([url, _id], getUser, {
+  return useQuery<TData, TError>([url, _id], getUser, {
     enabled: false,
     cacheTime: 0,
+    onError,
   })
 }

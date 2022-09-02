@@ -36,7 +36,7 @@ const RootPage = () => {
     onSuccess: data => {
       setLoggedIn(data.user)
       if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
-        navigateTo({ path: '/home' })
+        navigateTo({ path: '/profile?_id=' + data.user._id })
       }
     },
     onError: err => {

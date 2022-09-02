@@ -26,7 +26,7 @@ const AuthPage = () => {
     authType: 'CREDENTIALS',
     onSuccess: data => {
       setLoggedIn(data.user)
-      navigateTo({ path: '/home' })
+      navigateTo({ path: '/profile?_id=' + data.user._id })
     },
     onError: err => {
       if (err?.msg) {
