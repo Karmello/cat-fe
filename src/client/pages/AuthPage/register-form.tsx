@@ -45,7 +45,17 @@ const RegisterForm = ({
   setRegisApiErrors,
 }: Props) => {
   const { t } = useTranslation()
-  const { data: countries, isLoading: isLoadingCountries } = useGetCountries()
+
+  const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
+    onError: err => {
+      if (err?.msg) {
+        setRegisApiErrors({
+          ...regisApiErrors,
+          country: err.msg.text,
+        })
+      }
+    },
+  })
 
   return (
     <Formik

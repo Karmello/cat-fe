@@ -28,7 +28,8 @@ const Badge = ({ data, isLoading }: Props) => {
   const { passedSince } = useDate()
   const { navigateTo } = usePage()
   const { getCountryFlagUrl } = useUrlManager()
-  const { data: countries } = useGetCountries()
+
+  const { data: countries } = useGetCountries({})
 
   const {
     app: { accountStatus },

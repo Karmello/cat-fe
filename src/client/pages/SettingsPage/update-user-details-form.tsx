@@ -37,7 +37,17 @@ const UpdateUserDetailsForm = () => {
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
   const { getAccountStatus, parseApiErrors } = useApiDataMapper()
-  const { data: countries, isLoading: isLoadingCountries } = useGetCountries()
+
+  const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
+    onError: err => {
+      if (err?.msg) {
+        setApiErrors({
+          ...apiErrors,
+          country: err.msg.text,
+        })
+      }
+    },
+  })
 
   const { mutateAsync: updateUser } = useUpdateUser({
     onSuccess: data => {
