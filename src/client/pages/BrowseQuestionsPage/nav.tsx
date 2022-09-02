@@ -15,11 +15,9 @@ type Props = {
 
 const Nav = ({ data = { count: 0, data: [] }, onPageNoChange }: Props) => {
   const { t } = useTranslation()
-  const { activePage, setActivePage } = useBrowseQuestionsContext()
+  const { activePage } = useBrowseQuestionsContext()
 
   const totalPages = Math.ceil(data.count / READ_QUESTIONS_MAX)
-
-  if (!data?.count) setActivePage(1)
 
   const NavDropdown = (
     <Dropdown

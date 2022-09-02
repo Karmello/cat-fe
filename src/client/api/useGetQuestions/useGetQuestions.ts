@@ -1,18 +1,29 @@
 import { useQuery } from '@tanstack/react-query'
 import { useLocation } from 'react-router-dom'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, SortBy } from 'atw-shared/utils'
+import {
+  ApiUrlPath,
+  X_AUTH_TOKEN,
+  IQuestion,
+  Filter,
+  SortBy,
+  AppMsg,
+} from 'atw-shared/utils'
 import { ModalName, FormName } from 'client/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage, useBrowseQuestionsContext } from 'client/hooks'
 import { getAbortController } from 'client/helpers'
 
-type GetQuestionsData = {
+type TData = {
   count: number
   data: IQuestion[]
 }
 
-type GetQuestionsParams = {
+type TError = {
+  msg: AppMsg
+}
+
+type ReqParams = {
   pageNo: string
   userId: string
   filter: Filter
@@ -21,7 +32,11 @@ type GetQuestionsParams = {
   keywordsMode: string
 }
 
-export default () => {
+type Args = {
+  onError?: (err: TError) => void
+}
+
+export default ({ onError }: Args) => {
   const { environment, form, modal } = getStore().getState()
   const { activePage } = useBrowseQuestionsContext()
   const { pathname } = useLocation()
@@ -29,11 +44,11 @@ export default () => {
   const url = environment.API_PATH + ApiUrlPath.Questions
   const formValues = form[FormName.BrowseQuestionsForm]
 
-  const getParams = (): GetQuestionsParams => {
+  const getParams = (): ReqParams => {
     const { api } = getStore().getState()
     const { userFilter, filter, sortBy, keywords, keywordsMode } = formValues
 
-    const params = {} as GetQuestionsParams
+    const params = {} as ReqParams
     params.pageNo = String(activePage)
     params.filter = filter
     if (sortBy) params.sortBy = sortBy
@@ -52,9 +67,8 @@ export default () => {
     return params
   }
 
-  const getQuestions = async (): Promise<GetQuestionsData> => {
+  const getQuestions = async () => {
     const { getItem } = useLocalStorage()
-
     const token = getItem(X_AUTH_TOKEN)
 
     await new Promise(resolve => setTimeout(resolve, 200))
@@ -68,16 +82,18 @@ export default () => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as GetQuestionsData
+      const body = (await res.json()) as TData
       return Promise.resolve(body)
     } else {
-      return Promise.reject()
+      const err = (await res.json()) as TError
+      return Promise.reject(err)
     }
   }
 
-  return useQuery<GetQuestionsData>([url, formValues, activePage], getQuestions, {
+  return useQuery<TData, TError>([url, formValues, activePage], getQuestions, {
     enabled: pathname === '/browse' && !modal[ModalName.QuestionModal].open,
     keepPreviousData: true,
     cacheTime: 0,
+    onError,
   })
 }

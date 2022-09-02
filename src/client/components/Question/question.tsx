@@ -32,8 +32,8 @@ const Question = () => {
   const { pathname } = useLocation()
 
   const { isLoading, isFetching, data } = useGetQuestion()
-  const { data: questionsData } = useGetQuestions()
-  const { data: topQuestionsData } = useGetTopQuestions()
+  const { data: questionsData } = useGetQuestions({})
+  const { data: topQuestionsData } = useGetTopQuestions({})
 
   let currentQuestion = data?.data[0]
 

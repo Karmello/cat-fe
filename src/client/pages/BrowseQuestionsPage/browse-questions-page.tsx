@@ -4,7 +4,7 @@ import { Formik, FormikProps } from 'formik'
 
 import { setFormState } from 'client/store/actions'
 import { SectionContainer, QuestionsList } from 'client/components'
-import { useStoreData, useBrowseQuestionsContext } from 'client/hooks'
+import { useStoreData, useBrowseQuestionsContext, useSnackBar } from 'client/hooks'
 import { isAccountFull } from 'client/hooks/useStoreData'
 import { useGetQuestions } from 'client/api'
 
@@ -25,14 +25,24 @@ const BrowseQuestionsPage = () => {
   const { form } = useStoreData()
   const dispatch = useDispatch()
   const { activePage, setActivePage } = useBrowseQuestionsContext()
-  const questions = useGetQuestions()
+  const { displaySnackBar } = useSnackBar()
+
+  const questions = useGetQuestions({
+    onError: err => {
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
   const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
   const showMenu = isAccountFull() && !filterByOtherUser
 
   const onPageNoChange = (pageNo: number) => {
-    setActivePage(pageNo)
+    if (!questions.isLoading && !questions.isFetching) {
+      setActivePage(pageNo)
+    }
   }
 
   return (
@@ -61,6 +71,9 @@ const BrowseQuestionsPage = () => {
                   })
                 )
               } else {
+                if (!questions.data?.data?.length) {
+                  setActivePage(1)
+                }
                 questions.refetch()
               }
               handleSubmit(e)

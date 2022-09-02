@@ -9,7 +9,7 @@ const style = {
   margin: '0 auto',
   padding: '8em 1em 8em 1em',
   maxWidth: '1000px',
-  height: '2500px',
+  minHeight: '2500px',
 }
 
 const PageContainer = ({ children }: Props) => {
