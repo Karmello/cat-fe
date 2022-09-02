@@ -2,17 +2,18 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Message, Button, Icon, Divider } from 'semantic-ui-react'
 
-import { IUser, AccountStatus } from 'atw-shared/utils'
+import { AccountStatus } from 'atw-shared/utils'
 import { useGetActivationLink } from 'client/api'
+import { useStoreData } from 'client/hooks'
 
-type Props = {
-  user: IUser
-  accountStatus: AccountStatus
-}
-
-const AccountActivationMsg = ({ user, accountStatus }: Props) => {
+const AccountActivationMsg = () => {
   const { t } = useTranslation()
   const { refetch: getActivationLink, isFetching } = useGetActivationLink()
+
+  const {
+    api: { user },
+    app: { accountStatus },
+  } = useStoreData()
 
   const [done, setDone] = useState(false)
 

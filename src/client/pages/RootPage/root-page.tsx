@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Route, useLocation, useHistory } from 'react-router-dom'
 
 import { X_AUTH_TOKEN, AppError } from 'atw-shared/utils'
-import { useStoreData, useLocalStorage, useSnackBar } from 'client/hooks'
+import { useLocalStorage, useSnackBar } from 'client/hooks'
 import { useAuthenticateUser } from 'client/api'
 import * as pages from 'client/pages'
 import { setLoggedIn, isLoggedIn } from 'client/hooks/useStoreData'
@@ -27,16 +27,7 @@ const paths = [
 ]
 
 const RootPage = () => {
-  const {
-    app: { accountStatus },
-  } = useStoreData()
-
-  const {
-    mutateAsync: authenticate,
-    data: user,
-    isSuccess,
-    isError,
-  } = useAuthenticateUser()
+  const { mutateAsync: authenticate, isSuccess, isError } = useAuthenticateUser()
 
   const { pathname } = useLocation()
   const { push } = useHistory()
@@ -82,7 +73,7 @@ const RootPage = () => {
     <>
       <TopBar />
       <PageContainer>
-        <AccountActivationMsg user={user} accountStatus={accountStatus} />
+        <AccountActivationMsg />
         {!isUserLoggedIn && (
           <>
             <Route exact path="/auth" component={pages.AuthPage} />

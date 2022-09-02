@@ -27,12 +27,10 @@ const ProfilePage = () => {
   useEffect(() => {
     if (pathname === '/profile') {
       const { _id } = qs.parse(search.substring(1))
-      if (!_id) {
-        navigateTo('/home')
-      } else {
+      if (_id) {
         remove(getUserAvatarUrl(_id.toString()))
-        refetch()
       }
+      refetch()
     }
   }, [dispatch, pathname, search])
 

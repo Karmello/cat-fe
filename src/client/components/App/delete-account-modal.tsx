@@ -1,4 +1,3 @@
-import { useCallback } from 'react'
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Modal, Header, Button, Icon, Segment, Form, Loader } from 'semantic-ui-react'
@@ -7,8 +6,10 @@ import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { useStoreData, useSnackBar } from 'client/hooks'
 import { useGetDeactivationLink } from 'client/api'
+import { getQueryClient } from 'client/setup/render'
 
 const DeleteAccountModal = () => {
+  const queryClient = getQueryClient()
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const { displayInfo } = useSnackBar()
@@ -20,9 +21,11 @@ const DeleteAccountModal = () => {
     },
   } = useStoreData()
 
-  const onCancelClick = useCallback(() => {
-    dispatch(toggleModal(ModalName.DeleteAccountModal, false))
-  }, [])
+  const onCancelClick = () => {
+    if (!queryClient.isFetching() && !queryClient.isMutating()) {
+      dispatch(toggleModal(ModalName.DeleteAccountModal, false))
+    }
+  }
 
   const onProceedClick = async () => {
     const res = await getDeactivationLink()
