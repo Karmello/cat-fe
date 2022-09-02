@@ -54,7 +54,7 @@ const UpdateUserDetailsForm = () => {
         dispatch(setAccountStatus(getAccountStatus(data.user)))
 
         if (data?.msg?.code === AppMsgCode.SuccessfullyUpdated) {
-          displaySnackBar(data.msg.type, data.msg.message)
+          displaySnackBar(data.msg.type, data.msg.text)
         }
       })
       .catch(err => {

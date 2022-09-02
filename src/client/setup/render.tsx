@@ -37,7 +37,7 @@ const handleError = err => {
   if (err && globalErrors.includes(err.code)) {
     setLoggedOut()
     history.push('/auth')
-    displaySnackBar(err.type, err.message)
+    displaySnackBar(err.type, err.text)
   }
 }
 

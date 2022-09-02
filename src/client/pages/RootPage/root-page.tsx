@@ -49,7 +49,7 @@ const RootPage = () => {
         err => {
           push('/auth')
           if (err && err.code === AppMsgCode.AuthenticationFailed) {
-            displayError(err.message)
+            displayError(err.text)
           }
         }
       )
