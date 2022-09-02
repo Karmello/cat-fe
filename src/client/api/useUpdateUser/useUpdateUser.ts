@@ -12,12 +12,12 @@ type TData = {
   msg: AppMsg
 }
 
-type TVariables = UpdateUserDetailsFormValues
-
 type TError = {
   msg: AppMsg
   valErr: { [field: string]: Error.ValidatorError }
 }
+
+type TVariables = UpdateUserDetailsFormValues
 
 type Args = {
   onSuccess: (data: TData) => void

@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react'
-import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Formik } from 'formik'
 import { Form, Loader, Button, Divider } from 'semantic-ui-react'
 
-import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH, AppMsgType } from 'atw-shared/utils'
+import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
 import { UpdatePasswordFormValues } from 'client/utils'
 import { handleError } from 'client/helpers'
-import { toggleSnackBar } from 'client/store/actions'
-import { useApiDataMapper } from 'client/hooks'
+import { useApiDataMapper, useSnackBar } from 'client/hooks'
 import { useUpdatePassword } from 'client/api'
 
 import {
@@ -20,22 +18,24 @@ import {
 
 const ChangePasswordForm = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch()
   const [apiErrors, setApiErrors] = useState(null)
   const { mutateAsync: updatePassword } = useUpdatePassword()
   const { parseApiErrors } = useApiDataMapper()
+  const { displaySnackBar } = useSnackBar()
 
   const onSubmit = (values: UpdatePasswordFormValues, { resetForm, setSubmitting }) => {
     updatePassword(values).then(
-      () => {
+      data => {
         resetForm({})
-        dispatch(
-          toggleSnackBar(AppMsgType.Success, t('settingsPage.password.messages.saved'))
-        )
+        if (data?.msg) {
+          displaySnackBar(data.msg)
+        }
       },
       err => {
-        setApiErrors(parseApiErrors(err))
         setSubmitting()
+        if (err?.valErr) {
+          setApiErrors(parseApiErrors(err?.valErr))
+        }
       }
     )
   }

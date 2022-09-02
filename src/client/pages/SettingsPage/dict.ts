@@ -41,9 +41,6 @@ export default {
         currentPassword: 'Current password',
         newPassword: 'New password',
       },
-      messages: {
-        saved: 'Saved !',
-      },
     },
     payment: {
       freeAccountInfo: 'This account is free of charge.',
