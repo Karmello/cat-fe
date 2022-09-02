@@ -33,7 +33,7 @@ const SubmitForm = ({ currentQuestion }: Props) => {
   const { mutateAsync: updateAnswer } = useUpdateAnswer(currentQuestion)
   const { refetch: refetchQuestion } = useGetQuestion()
 
-  const { isInReanswerMode, setIsInReanswerMode, setIsSubmitting } =
+  const { isInReanswerMode, setIsInReanswerMode, isSubmitting, setIsSubmitting } =
     useCurrentQuestionContext()
 
   const onSubmit = (
@@ -71,15 +71,7 @@ const SubmitForm = ({ currentQuestion }: Props) => {
 
   return (
     <Formik initialValues={initialValues} onSubmit={onSubmit}>
-      {({
-        values,
-        isSubmitting,
-        isValid,
-        dirty,
-        setFieldValue,
-        handleSubmit,
-        resetForm,
-      }) => {
+      {({ values, isValid, dirty, setFieldValue, handleSubmit, resetForm }) => {
         const onSubmitClick = () => {
           if (!isSubmitting) handleSubmit()
         }
