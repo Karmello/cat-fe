@@ -7,7 +7,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 
 import { createBrowserHistory, History } from 'history'
 
-import { AppResCode } from 'atw-shared/utils'
+import { AppMsgCode } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import createStore from 'client/store'
 import { App } from 'client/components'
@@ -24,12 +24,12 @@ const parseDomInitState = (): State | null => {
 }
 
 const globalErrors = [
-  AppResCode.AuthenticationFailed,
-  AppResCode.NoCredentialsProvided,
-  AppResCode.NoSuchUser,
-  AppResCode.EmailNotConfirmed,
-  AppResCode.NotFullAccount,
-  AppResCode.IllegalAction,
+  AppMsgCode.AuthenticationFailed,
+  AppMsgCode.NoCredentialsProvided,
+  AppMsgCode.NoSuchUser,
+  AppMsgCode.EmailNotConfirmed,
+  AppMsgCode.NotFullAccount,
+  AppMsgCode.IllegalAction,
 ]
 
 const handleError = err => {

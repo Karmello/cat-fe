@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Message, Button, Divider } from 'semantic-ui-react'
 
-import { AccountStatus, AppResCode } from 'atw-shared/utils'
+import { AccountStatus, AppMsgCode } from 'atw-shared/utils'
 import { useGetActivationLink } from 'client/api'
 import { useStoreData, useSnackBar } from 'client/hooks'
 
@@ -10,12 +10,12 @@ const AccountActivationMsg = () => {
   const { t } = useTranslation()
   const { refetch: getActivationLink, isFetching } = useGetActivationLink({
     onSuccess: data => {
-      if (data.data.code === AppResCode.ActivationLinkSent) {
+      if (data.data.code === AppMsgCode.ActivationLinkSent) {
         displaySnackBar(data.data.type, data.data.message)
       }
     },
     onError: err => {
-      if (err && err.code === AppResCode.SomethingWentWrong) {
+      if (err && err.code === AppMsgCode.SomethingWentWrong) {
         displaySnackBar(err.type, err.message)
       }
     },

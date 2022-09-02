@@ -1,4 +1,4 @@
-import { AppResType } from 'atw-shared/utils'
+import { AppMsgType } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { toggleSnackBar } from 'client/store/actions'
 import i18n from 'client/dictionary/i18n'
@@ -7,24 +7,24 @@ export default () => {
   const { t } = i18n
   const { dispatch } = getStore()
 
-  const displaySnackBar = (type: AppResType, msg: string) => {
+  const displaySnackBar = (type: AppMsgType, msg: string) => {
     dispatch(toggleSnackBar(type, msg))
   }
 
   const displayInfo = (info: string) => {
-    dispatch(toggleSnackBar(AppResType.Info, info))
+    dispatch(toggleSnackBar(AppMsgType.Info, info))
   }
 
   const displayError = (err: string) => {
-    dispatch(toggleSnackBar(AppResType.Error, err))
+    dispatch(toggleSnackBar(AppMsgType.Error, err))
   }
 
   const displayRequestTimeoutError = () => {
-    dispatch(toggleSnackBar(AppResType.Error, t('common.errors.requestTimeout')))
+    dispatch(toggleSnackBar(AppMsgType.Error, t('common.errors.requestTimeout')))
   }
 
   const displaySomethingWentWrongError = () => {
-    dispatch(toggleSnackBar(AppResType.Error, t('common.errors.somethingWentWrong')))
+    dispatch(toggleSnackBar(AppMsgType.Error, t('common.errors.somethingWentWrong')))
   }
 
   return {

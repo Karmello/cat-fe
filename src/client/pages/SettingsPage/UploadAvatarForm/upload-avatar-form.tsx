@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
-import { AppResType } from 'atw-shared/utils'
+import { AppMsgType } from 'atw-shared/utils'
 import { AVATAR_SIZE } from 'client/utils'
 import { uploadToBucket } from 'client/aws'
 import { toggleSnackBar } from 'client/store/actions'
@@ -55,7 +55,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const onChoose = (e: ChangeEvent<HTMLInputElement>) => {
     if (!/(\.jpg|\.jpeg|\.png)$/i.exec(imageInputElem.value)) {
       dispatch(
-        toggleSnackBar(AppResType.Warning, t('settingsPage.avatar.messages.warning'))
+        toggleSnackBar(AppMsgType.Warning, t('settingsPage.avatar.messages.warning'))
       )
       return
     }
@@ -92,7 +92,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             setLoading(false)
             dispatch(
               toggleSnackBar(
-                AppResType.Success,
+                AppMsgType.Success,
                 t('settingsPage.avatar.messages.success')
               )
             )
@@ -102,7 +102,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             setCropper(cropperDefaults)
             setLoading(false)
             dispatch(
-              toggleSnackBar(AppResType.Error, t('settingsPage.avatar.messages.error'))
+              toggleSnackBar(AppMsgType.Error, t('settingsPage.avatar.messages.error'))
             )
             imageInputElem.value = ''
           })

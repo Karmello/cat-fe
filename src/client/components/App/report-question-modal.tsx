@@ -4,7 +4,7 @@ import { Formik } from 'formik'
 import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
-import { ReportReason, AppResType } from 'atw-shared/utils'
+import { ReportReason, AppMsgType } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 import { useStoreData } from 'client/hooks'
 import { useCreateReport } from 'client/api'
@@ -34,7 +34,7 @@ const ReportQuestionModal = () => {
           dispatch(toggleModal(ModalName.ReportQuestionModal, false))
           dispatch(
             toggleSnackBar(
-              AppResType.Success,
+              AppMsgType.Success,
               t('app.modals.reportQuestion.msgs.questionReportedMsg')
             )
           )

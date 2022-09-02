@@ -1,8 +1,8 @@
-import { AppResType } from 'atw-shared/utils'
+import { AppMsgType } from 'atw-shared/utils'
 import { ActionName } from 'client/utils'
 
 export default (
-  type: AppResType = null,
+  type: AppMsgType = null,
   msg = '',
   link: { text: string; href: string } = null
 ) => ({

@@ -1,14 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { ApiUrlPath, AppResCode, AppResType, X_AUTH_TOKEN } from 'atw-shared/utils'
+import { ApiUrlPath, AppMsgCode, AppMsgType, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { getAbortController } from 'client/helpers/http'
 
 type GetActivationLinkData = {
-  code: AppResCode
+  code: AppMsgCode
   message: string
-  type: AppResType
+  type: AppMsgType
 }
 
 export default ({ onSuccess, onError }) => {

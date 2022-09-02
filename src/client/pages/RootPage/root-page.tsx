@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Route, useLocation, useHistory } from 'react-router-dom'
 
-import { X_AUTH_TOKEN, AppResCode } from 'atw-shared/utils'
+import { X_AUTH_TOKEN, AppMsgCode } from 'atw-shared/utils'
 import { useLocalStorage, useSnackBar } from 'client/hooks'
 import { useAuthenticateUser } from 'client/api'
 import * as pages from 'client/pages'
@@ -48,7 +48,7 @@ const RootPage = () => {
         },
         err => {
           push('/auth')
-          if (err && err.code === AppResCode.AuthenticationFailed) {
+          if (err && err.code === AppMsgCode.AuthenticationFailed) {
             displayError(err.message)
           }
         }

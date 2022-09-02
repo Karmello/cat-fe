@@ -11,7 +11,7 @@ import {
   USERNAME_MIN_LENGTH,
   USERNAME_MAX_LENGTH,
   Sex,
-  AppResType,
+  AppMsgType,
 } from 'atw-shared/utils'
 
 import {
@@ -50,7 +50,7 @@ const UpdateUserDetailsForm = () => {
     return updateUser(values)
       .then(data => {
         dispatch(
-          toggleSnackBar(AppResType.Success, t('settingsPage.userDetails.messages.saved'))
+          toggleSnackBar(AppMsgType.Success, t('settingsPage.userDetails.messages.saved'))
         )
         dispatch(setUser(data))
         dispatch(setAccountStatus(getAccountStatus(data)))
