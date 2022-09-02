@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
 import { SectionContainer } from 'client/components'
-import { usePage, useApiDataMapper } from 'client/hooks'
+import { usePage, useApiDataMapper, useSnackBar } from 'client/hooks'
 import { useAuthenticateUser, useRegisterUser } from 'client/api'
 import { setFormState } from 'client/store/actions'
 import { setLoggedIn } from 'client/hooks/useStoreData'
@@ -13,12 +13,14 @@ import { FormName, AuthenticationFormValues, RegisterFormValues } from 'client/u
 
 import LoginForm from './login-form'
 import RegisterForm from './register-form'
+import { AppError } from 'atw-shared/utils'
 
 const AuthPage = () => {
   const { navigateTo } = usePage()
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const { parseApiErrors } = useApiDataMapper()
+  const { displayError } = useSnackBar()
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser()
@@ -30,7 +32,7 @@ const AuthPage = () => {
     return register().then(
       data => {
         setLoggedIn(data)
-        navigateTo('/home')
+        navigateTo('/profile?_id=' + data._id)
       },
       err => {
         setRegisApiErrors(parseApiErrors(err))

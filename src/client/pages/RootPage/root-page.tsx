@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { Route, useLocation, useHistory } from 'react-router-dom'
 
-import { X_AUTH_TOKEN } from 'atw-shared/utils'
-import { useStoreData, useLocalStorage } from 'client/hooks'
+import { X_AUTH_TOKEN, AppError } from 'atw-shared/utils'
+import { useStoreData, useLocalStorage, useSnackBar } from 'client/hooks'
 import { useAuthenticateUser } from 'client/api'
 import * as pages from 'client/pages'
 import { setLoggedIn, isLoggedIn } from 'client/hooks/useStoreData'
@@ -41,6 +41,7 @@ const RootPage = () => {
   const { pathname } = useLocation()
   const { push } = useHistory()
   const { getItem } = useLocalStorage()
+  const { displayError } = useSnackBar()
 
   const token = getItem(X_AUTH_TOKEN)
   const isUserLoggedIn = isLoggedIn()
@@ -54,8 +55,11 @@ const RootPage = () => {
             push('/home')
           }
         },
-        () => {
+        err => {
           push('/auth')
+          if (err && err.code === AppError.AuthenticationFailed) {
+            displayError(err.message)
+          }
         }
       )
     } else if (

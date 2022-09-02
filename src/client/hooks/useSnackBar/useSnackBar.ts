@@ -7,28 +7,26 @@ export default () => {
   const { t } = i18n
   const { dispatch } = getStore()
 
-  const displayError = (err?: string) => {
-    dispatch(
-      toggleSnackBar(AppSnackBarType.Error, err || t('common.errors.somethingWentWrong'))
-    )
-  }
-
   const displayInfo = (info: string) => {
     dispatch(toggleSnackBar(AppSnackBarType.Info, info))
   }
 
-  const displaySomethingWentWrongError = () => {
-    dispatch(toggleSnackBar(AppSnackBarType.Error, t('common.errors.somethingWentWrong')))
+  const displayError = (err: string) => {
+    dispatch(toggleSnackBar(AppSnackBarType.Error, err))
   }
 
   const displayRequestTimeoutError = () => {
     dispatch(toggleSnackBar(AppSnackBarType.Error, t('common.errors.requestTimeout')))
   }
 
+  const displaySomethingWentWrongError = () => {
+    dispatch(toggleSnackBar(AppSnackBarType.Error, t('common.errors.somethingWentWrong')))
+  }
+
   return {
-    displayError,
     displayInfo,
-    displaySomethingWentWrongError,
+    displayError,
     displayRequestTimeoutError,
+    displaySomethingWentWrongError,
   }
 }

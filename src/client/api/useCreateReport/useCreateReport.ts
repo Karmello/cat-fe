@@ -40,7 +40,7 @@ export default () => {
 
     if (res.ok) {
       const body = (await res.json()) as IReport
-      return body
+      return Promise.resolve(body)
     } else if (res.status === 400) {
       const err = await res.json()
       return Promise.reject(err)

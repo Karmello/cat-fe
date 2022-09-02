@@ -34,6 +34,7 @@ const SnackBar = () => {
     return (
       <MaterialSnackbar
         open={true}
+        autoHideDuration={10000}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         onClose={onClose}
       >

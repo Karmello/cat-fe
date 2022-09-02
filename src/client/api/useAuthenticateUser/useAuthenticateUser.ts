@@ -31,10 +31,10 @@ export default () => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as IUser
       const token = res.headers.get(X_AUTH_TOKEN)
       setItem(X_AUTH_TOKEN, token)
-      return body
+      const body = (await res.json()) as IUser
+      return Promise.resolve(body)
     } else {
       removeItem(X_AUTH_TOKEN)
       if (res.status === 401) {
