@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
 import { SectionContainer } from 'client/components'
-import { usePage, useApiDataMapper } from 'client/hooks'
+import { usePage, useApiDataMapper, useSnackBar } from 'client/hooks'
 import { useAuthenticateUser, useRegisterUser } from 'client/api'
 import { setFormState } from 'client/store/actions'
 import { setLoggedIn } from 'client/hooks/useStoreData'
@@ -19,14 +19,26 @@ const AuthPage = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const { parseApiErrors } = useApiDataMapper()
+  const { displaySnackBar } = useSnackBar()
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
-  const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser()
+  const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
+    authType: 'CREDENTIALS',
+    onSuccess: data => {
+      setLoggedIn(data.user)
+      navigateTo({ path: '/home' })
+    },
+    onError: err => {
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
   const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
     onSuccess: data => {
       setLoggedIn(data.user)
-      navigateTo('/profile?_id=' + data.user._id)
+      navigateTo({ path: '/profile?_id=' + data.user._id })
     },
     onError: err => {
       if (err?.valErr) setRegisApiErrors(parseApiErrors(err.valErr))
@@ -42,10 +54,7 @@ const AuthPage = () => {
   const handleLogin = (values: AuthenticationFormValues) => {
     if (isRegistering) return Promise.reject()
     dispatch(setFormState(FormName.AuthenticationForm, values))
-    return authenticate().then(data => {
-      setLoggedIn(data)
-      navigateTo('/home')
-    })
+    return authenticate()
   }
 
   const registerForm = (

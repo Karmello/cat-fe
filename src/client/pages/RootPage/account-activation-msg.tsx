@@ -11,12 +11,12 @@ const AccountActivationMsg = () => {
   const { refetch: getActivationLink, isFetching } = useGetActivationLink({
     onSuccess: data => {
       if (data.data.code === AppMsgCode.ActivationLinkSent) {
-        displaySnackBar(data.data.type, data.data.text)
+        displaySnackBar(data.data)
       }
     },
     onError: err => {
       if (err && err.code === AppMsgCode.SomethingWentWrong) {
-        displaySnackBar(err.type, err.text)
+        displaySnackBar(err)
       }
     },
   })

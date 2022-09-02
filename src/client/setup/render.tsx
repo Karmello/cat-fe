@@ -37,7 +37,7 @@ const handleError = err => {
   if (err?.msg && globalErrors.includes(err.msg.code)) {
     setLoggedOut()
     history.push('/auth')
-    displaySnackBar(err.msg.type, err.msg.text)
+    displaySnackBar(err.msg)
   }
 }
 
@@ -66,11 +66,11 @@ export default () => {
       queries: {
         refetchOnWindowFocus: false,
         retry: false,
-        onError: handleError,
+        // onError: handleError,
       },
       mutations: {
         retry: false,
-        onError: handleError,
+        // onError: handleError,
       },
     },
   })

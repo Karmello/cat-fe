@@ -21,10 +21,15 @@ const TopBar = () => {
 
   const getOnClickHandler = (path?: string) => {
     return path
-      ? () => navigateTo(path, path === '/profile' ? { _id: user._id.toString() } : null)
+      ? () =>
+          navigateTo({
+            path,
+            query: path === '/profile' ? { _id: user._id.toString() } : null,
+            blockIfReqOn: true,
+          })
       : () => {
           setLoggedOut()
-          navigateTo('/auth')
+          navigateTo({ path: '/auth', blockIfReqOn: true })
         }
   }
 

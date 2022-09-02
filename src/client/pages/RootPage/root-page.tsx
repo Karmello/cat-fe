@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
-import { Route, useLocation, useHistory } from 'react-router-dom'
+import { Route, useLocation } from 'react-router-dom'
 
-import { X_AUTH_TOKEN, AppMsgCode } from 'atw-shared/utils'
-import { useLocalStorage, useSnackBar } from 'client/hooks'
+import { X_AUTH_TOKEN } from 'atw-shared/utils'
+import { useLocalStorage, useSnackBar, usePage } from 'client/hooks'
 import { useAuthenticateUser } from 'client/api'
 import * as pages from 'client/pages'
 import { setLoggedIn, isLoggedIn } from 'client/hooks/useStoreData'
@@ -27,37 +27,42 @@ const paths = [
 ]
 
 const RootPage = () => {
-  const { mutateAsync: authenticate, isSuccess, isError } = useAuthenticateUser()
+  const {
+    mutateAsync: authenticate,
+    isSuccess,
+    isError,
+  } = useAuthenticateUser({
+    authType: 'TOKEN',
+    onSuccess: data => {
+      setLoggedIn(data.user)
+      if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
+        navigateTo({ path: '/home' })
+      }
+    },
+    onError: err => {
+      navigateTo({ path: '/auth' })
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
   const { pathname } = useLocation()
-  const { push } = useHistory()
   const { getItem } = useLocalStorage()
-  const { displayError } = useSnackBar()
+  const { displaySnackBar } = useSnackBar()
+  const { navigateTo } = usePage()
 
   const token = getItem(X_AUTH_TOKEN)
   const isUserLoggedIn = isLoggedIn()
 
   useEffect(() => {
     if (token) {
-      authenticate().then(
-        data => {
-          setLoggedIn(data)
-          if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
-            push('/home')
-          }
-        },
-        err => {
-          push('/auth')
-          if (err && err.code === AppMsgCode.AuthenticationFailed) {
-            displayError(err.text)
-          }
-        }
-      )
+      authenticate()
     } else if (
       ['/', '/profile', '/settings'].includes(pathname) ||
       !paths.includes(pathname)
     ) {
-      push('/auth')
+      navigateTo({ path: '/auth' })
     }
   }, [])
 

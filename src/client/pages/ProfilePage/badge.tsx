@@ -49,7 +49,7 @@ const Badge = ({ data, isLoading }: Props) => {
       }
     }
     dispatch(setFormState(FormName.BrowseQuestionsForm, values))
-    navigateTo('/browse')
+    navigateTo({ path: '/browse', blockIfReqOn: true })
   }
 
   return (

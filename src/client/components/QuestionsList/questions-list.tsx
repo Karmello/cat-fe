@@ -55,7 +55,12 @@ const QuestionsList = ({
             )
 
           const onAvatarClick = () =>
-            !isLoading && navigateTo('/profile', { _id: item.creatorId.toString() })
+            !isLoading &&
+            navigateTo({
+              path: '/profile',
+              query: { _id: item.creatorId.toString() },
+              blockIfReqOn: true,
+            })
 
           return (
             <div

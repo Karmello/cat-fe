@@ -1,4 +1,4 @@
-import { AppMsgType } from 'atw-shared/utils'
+import { AppMsg, AppMsgType } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { toggleSnackBar } from 'client/store/actions'
 import i18n from 'client/dictionary/i18n'
@@ -7,8 +7,8 @@ export default () => {
   const { t } = i18n
   const { dispatch } = getStore()
 
-  const displaySnackBar = (type: AppMsgType, msg: string) => {
-    dispatch(toggleSnackBar(type, msg))
+  const displaySnackBar = ({ type, text }: AppMsg) => {
+    dispatch(toggleSnackBar(type, text))
   }
 
   const displayInfo = (info: string) => {

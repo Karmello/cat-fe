@@ -1,16 +1,30 @@
 import { useMutation } from '@tanstack/react-query'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { FormName } from 'client/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { getAbortController } from 'client/helpers'
 
-export default () => {
+type TData = {
+  user: IUser
+}
+
+type TError = {
+  msg: AppMsg
+}
+
+type Args = {
+  authType: 'TOKEN' | 'CREDENTIALS'
+  onSuccess: (data: TData) => void
+  onError: (err: TError) => void
+}
+
+export default ({ authType, onSuccess, onError }: Args) => {
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.UserAuthenticate
 
-  const authenticateUser = async (): Promise<IUser> => {
+  const authenticateUser = async () => {
     const { getState } = getStore()
     const { getItem, setItem, removeItem } = useLocalStorage()
 
@@ -33,18 +47,17 @@ export default () => {
     if (res.ok) {
       const token = res.headers.get(X_AUTH_TOKEN)
       setItem(X_AUTH_TOKEN, token)
-      const body = (await res.json()) as IUser
+      const body = (await res.json()) as TData
       return Promise.resolve(body)
     } else {
       removeItem(X_AUTH_TOKEN)
-      if (res.status === 401) {
-        const err = await res.json()
-        return Promise.reject(err)
-      } else {
-        return Promise.reject()
-      }
+      const err = (await res.json()) as TError
+      return Promise.reject(err)
     }
   }
 
-  return useMutation<IUser>([url], authenticateUser)
+  return useMutation<TData, TError>([url, authType], authenticateUser, {
+    onSuccess,
+    onError,
+  })
 }
