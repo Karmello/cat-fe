@@ -22,20 +22,21 @@ const AuthPage = () => {
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser()
-  const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser()
+
+  const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
+    onSuccess: data => {
+      setLoggedIn(data.user)
+      navigateTo('/profile?_id=' + data.user._id)
+    },
+    onError: err => {
+      if (err?.valErr) setRegisApiErrors(parseApiErrors(err.valErr))
+    },
+  })
 
   const handleRegistration = (values: RegisterFormValues) => {
     if (isAuthenticating) return Promise.reject()
     dispatch(setFormState(FormName.RegistrationForm, values))
-    return register().then(
-      data => {
-        setLoggedIn(data)
-        navigateTo('/profile?_id=' + data._id)
-      },
-      err => {
-        setRegisApiErrors(parseApiErrors(err))
-      }
-    )
+    return register()
   }
 
   const handleLogin = (values: AuthenticationFormValues) => {

@@ -38,7 +38,22 @@ const UpdateUserDetailsForm = () => {
   const { displaySnackBar } = useSnackBar()
   const { getAccountStatus, parseApiErrors } = useApiDataMapper()
   const { data: countries, isLoading: isLoadingCountries } = useGetCountries()
-  const { mutateAsync: updateUser } = useUpdateUser()
+
+  const { mutateAsync: updateUser } = useUpdateUser({
+    onSuccess: data => {
+      dispatch(setUser(data.user))
+      dispatch(setAccountStatus(getAccountStatus(data.user)))
+
+      if (data?.msg?.code === AppMsgCode.SuccessfullyUpdated) {
+        displaySnackBar(data.msg.type, data.msg.text)
+      }
+    },
+    onError: err => {
+      if (err?.valErr) {
+        setApiErrors(parseApiErrors(err.valErr))
+      }
+    },
+  })
 
   const {
     api: { user },
@@ -49,17 +64,6 @@ const UpdateUserDetailsForm = () => {
 
   const handleUserDetailsUpdate = (values: UpdateUserDetailsFormValues) => {
     return updateUser(values)
-      .then(data => {
-        dispatch(setUser(data.user))
-        dispatch(setAccountStatus(getAccountStatus(data.user)))
-
-        if (data?.msg?.code === AppMsgCode.SuccessfullyUpdated) {
-          displaySnackBar(data.msg.type, data.msg.text)
-        }
-      })
-      .catch(err => {
-        setApiErrors(parseApiErrors(err))
-      })
   }
 
   return (

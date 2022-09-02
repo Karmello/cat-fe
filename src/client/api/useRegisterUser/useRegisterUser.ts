@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
+import { Error } from 'mongoose'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
 import { FormName } from 'client/utils'
@@ -6,11 +7,24 @@ import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { getAbortController } from 'client/helpers'
 
-export default () => {
+type TData = {
+  user: IUser
+}
+
+type TError = {
+  valErr: Record<string, Error.ValidatorError>
+}
+
+type Args = {
+  onSuccess: (data: TData) => void
+  onError: (err: TError) => void
+}
+
+export default ({ onSuccess, onError }: Args) => {
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.User
 
-  const registerUser = async (): Promise<IUser> => {
+  const registerUser = async () => {
     const { getState } = getStore()
     const { setItem } = useLocalStorage()
 
@@ -30,17 +44,18 @@ export default () => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as IUser
       const token = res.headers.get(X_AUTH_TOKEN)
       setItem(X_AUTH_TOKEN, token)
+      const body = (await res.json()) as TData
       return Promise.resolve(body)
-    } else if (res.status === 400) {
-      const err = await res.json()
-      return Promise.reject(err)
     } else {
-      return Promise.reject()
+      const err = (await res.json()) as TError
+      return Promise.reject(err)
     }
   }
 
-  return useMutation<IUser>(registerUser)
+  return useMutation<TData, TError>(registerUser, {
+    onSuccess,
+    onError,
+  })
 }

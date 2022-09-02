@@ -34,10 +34,10 @@ const globalErrors = [
 
 const handleError = err => {
   const { displaySnackBar } = useSnackBar()
-  if (err && globalErrors.includes(err.code)) {
+  if (err?.msg && globalErrors.includes(err.msg.code)) {
     setLoggedOut()
     history.push('/auth')
-    displaySnackBar(err.type, err.text)
+    displaySnackBar(err.msg.type, err.msg.text)
   }
 }
 

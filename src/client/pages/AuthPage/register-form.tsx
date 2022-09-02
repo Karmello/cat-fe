@@ -118,8 +118,9 @@ const RegisterForm = ({
           const err = checkPresence(value)
           setFieldError('dateOfBirth', err || undefined)
           if (value) {
-            value.setHours(-value.getTimezoneOffset() / 60)
-            setFieldValue('dateOfBirth', value.toISOString().substring(0, 10))
+            const dateValue = new Date(value)
+            dateValue.setHours(-new Date(dateValue).getTimezoneOffset() / 60)
+            setFieldValue('dateOfBirth', dateValue.toISOString().substring(0, 10))
           }
         }
 
