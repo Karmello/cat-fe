@@ -7,6 +7,10 @@ export default () => {
   const { t } = i18n
   const { dispatch } = getStore()
 
+  const displaySnackBar = (type: AppResType, msg: string) => {
+    dispatch(toggleSnackBar(type, msg))
+  }
+
   const displayInfo = (info: string) => {
     dispatch(toggleSnackBar(AppResType.Info, info))
   }
@@ -24,6 +28,7 @@ export default () => {
   }
 
   return {
+    displaySnackBar,
     displayInfo,
     displayError,
     displayRequestTimeoutError,

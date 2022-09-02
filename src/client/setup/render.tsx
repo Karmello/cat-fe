@@ -23,7 +23,7 @@ const parseDomInitState = (): State | null => {
   return JSON.parse(decodeURIComponent(initialStateElement.innerHTML))
 }
 
-const apiMiddlewareErrors = [
+const globalErrors = [
   AppResCode.AuthenticationFailed,
   AppResCode.NoCredentialsProvided,
   AppResCode.NoSuchUser,
@@ -33,11 +33,11 @@ const apiMiddlewareErrors = [
 ]
 
 const handleError = err => {
-  const { displayError } = useSnackBar()
-  if (err && apiMiddlewareErrors.includes(err.code)) {
+  const { displaySnackBar } = useSnackBar()
+  if (err && globalErrors.includes(err.code)) {
     setLoggedOut()
     history.push('/auth')
-    displayError(err.message)
+    displaySnackBar(err.type, err.message)
   }
 }
 

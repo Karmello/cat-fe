@@ -37,5 +37,6 @@ export default () => {
 
   return useQuery([url], getDeactivationLink, {
     enabled: false,
+    cacheTime: 0,
   })
 }

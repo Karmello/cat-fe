@@ -1,35 +1,33 @@
-import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Message, Button, Icon, Divider } from 'semantic-ui-react'
+import { Message, Button, Divider } from 'semantic-ui-react'
 
-import { AccountStatus } from 'atw-shared/utils'
+import { AccountStatus, AppResCode } from 'atw-shared/utils'
 import { useGetActivationLink } from 'client/api'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, useSnackBar } from 'client/hooks'
 
 const AccountActivationMsg = () => {
+  const { displaySnackBar } = useSnackBar()
   const { t } = useTranslation()
-  const { refetch: getActivationLink, isFetching } = useGetActivationLink()
+  const { refetch: getActivationLink, isFetching } = useGetActivationLink({
+    onSuccess: data => {
+      if (data.data.code === AppResCode.ActivationLinkSent) {
+        displaySnackBar(data.data.type, data.data.message)
+      }
+    },
+    onError: err => {
+      if (err && err.code === AppResCode.SomethingWentWrong) {
+        displaySnackBar(err.type, err.message)
+      }
+    },
+  })
 
   const {
     api: { user },
     app: { accountStatus },
   } = useStoreData()
 
-  const [done, setDone] = useState(false)
-
-  useEffect(() => {
-    user && setDone(false)
-  }, [user])
-
   const onClick = () => {
-    getActivationLink().then(
-      () => {
-        setDone(true)
-      },
-      () => {
-        setDone(false)
-      }
-    )
+    getActivationLink()
   }
 
   if (!user || accountStatus !== AccountStatus.CREATED) return null
@@ -63,14 +61,9 @@ const AccountActivationMsg = () => {
             <div>
               <Button
                 loading={isFetching}
-                icon={done ? <Icon name="check circle outline" /> : undefined}
-                content={
-                  !done
-                    ? t('rootPage.activationBox.buttons.send')
-                    : t('rootPage.activationBox.buttons.sent')
-                }
+                content={t('rootPage.activationBox.buttons.send')}
                 onClick={onClick}
-                disabled={isFetching || done}
+                disabled={isFetching}
               />
             </div>
           </div>
