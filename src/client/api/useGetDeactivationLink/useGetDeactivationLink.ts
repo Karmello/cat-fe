@@ -1,16 +1,29 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { ApiUrlPath, X_AUTH_TOKEN } from 'atw-shared/utils'
+import { ApiUrlPath, AppMsg, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { getAbortController } from 'client/helpers/http'
 
-export default () => {
+type TData = {
+  msg: AppMsg
+}
+
+type TError = {
+  msg: AppMsg
+}
+
+type Args = {
+  onSuccess: (data: TData) => void
+  onError: (err: TError) => void
+}
+
+export default ({ onSuccess, onError }: Args) => {
   const { API_PATH } = getStore().getState().environment
 
   const url = API_PATH + ApiUrlPath.UserDeactivationLink
 
-  const getDeactivationLink = async (): Promise<boolean> => {
+  const getDeactivationLink = async () => {
     const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
@@ -26,17 +39,18 @@ export default () => {
     abortController.clear()
 
     if (res.ok) {
-      return Promise.resolve(true)
-    } else if ([400, 404].includes(res.status)) {
-      const err = await res.json()
-      return Promise.reject(err)
+      const body = (await res.json()) as TData
+      return Promise.resolve(body)
     } else {
-      return Promise.reject()
+      const err = (await res.json()) as TError
+      return Promise.reject(err)
     }
   }
 
-  return useQuery([url], getDeactivationLink, {
+  return useQuery<TData, TError>([url], getDeactivationLink, {
     enabled: false,
     cacheTime: 0,
+    onSuccess,
+    onError,
   })
 }

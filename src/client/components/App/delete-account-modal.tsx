@@ -12,8 +12,22 @@ const DeleteAccountModal = () => {
   const queryClient = getQueryClient()
   const { t } = useTranslation()
   const dispatch = useDispatch()
-  const { displayInfo } = useSnackBar()
-  const { isFetching, refetch: getDeactivationLink } = useGetDeactivationLink()
+  const { displaySnackBar } = useSnackBar()
+
+  const { isFetching, refetch: getDeactivationLink } = useGetDeactivationLink({
+    onSuccess: data => {
+      onCancelClick()
+      if (data?.msg) {
+        displaySnackBar(data.msg)
+      }
+    },
+    onError: err => {
+      onCancelClick()
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
   const {
     modal: {
@@ -27,13 +41,8 @@ const DeleteAccountModal = () => {
     }
   }
 
-  const onProceedClick = async () => {
-    const res = await getDeactivationLink()
-    onCancelClick()
-
-    if (res.isSuccess) {
-      displayInfo(t('app.modals.deleteAccount.onSuccessMsg'))
-    }
+  const onProceedClick = () => {
+    getDeactivationLink()
   }
 
   return (

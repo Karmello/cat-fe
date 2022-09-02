@@ -32,7 +32,6 @@ export default {
       deleteAccount: {
         header: 'Deactivation',
         content: 'Are you sure you want to proceed with this action ?',
-        onSuccessMsg: 'Please check your mailbox for deactivation link.',
       },
     },
   },
