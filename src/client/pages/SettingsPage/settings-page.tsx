@@ -2,14 +2,13 @@ import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
-import { IUser, AccountStatus, SocketEvent } from 'atw-shared/utils'
+import { AccountStatus } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'client/utils'
-import { getSocket } from 'client/setup/socket'
 import { SectionContainer } from 'client/components'
 import { useStoreData, useUrlManager } from 'client/hooks'
 import { getQueryClient } from 'client/setup/render'
 
-import { setSettingsPageTab, setUser, setAccountStatus } from 'client/store/actions'
+import { setSettingsPageTab } from 'client/store/actions'
 
 import UpdateUserDetailsForm from './update-user-details-form'
 import DeactivateAccounForm from './deactivate-account-form'
@@ -35,12 +34,6 @@ const SettingsPage = () => {
   if (!user) return null
 
   const dispatch = useDispatch()
-  const socket = getSocket()
-
-  socket.on(SocketEvent.FullAccountUpdate, (data: IUser) => {
-    dispatch(setUser(data))
-    if (data.config.payment) dispatch(setAccountStatus(AccountStatus.PAID))
-  })
 
   const onTabSwitch = (tabNo: number) => {
     return () => {
