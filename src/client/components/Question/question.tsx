@@ -67,7 +67,7 @@ const Question = () => {
           {displayNav && (
             <Nav
               currentQuestions={pathname === '/home' ? topQuestionsData : questionsData}
-              isBlocked={isLoading || isFetching}
+              isBlocked={isFetching}
             />
           )}
         </div>
@@ -75,7 +75,7 @@ const Question = () => {
           question={currentQuestion}
           isInReanswerMode={isInReanswerMode}
           setIsInReanswerMode={setIsInReanswerMode}
-          isDisabled={isLoading || isFetching || isCreatingAnswer || isUpdatingAnswer}
+          isDisabled={isFetching || isCreatingAnswer || isUpdatingAnswer}
         />
       </div>
       <Divider hidden />

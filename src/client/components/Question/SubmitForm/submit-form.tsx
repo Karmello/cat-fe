@@ -65,6 +65,7 @@ const SubmitForm = ({
         }, onReqEnd)
       } else {
         dispatch(toggleModal(ModalName.NoAccessModal, true))
+        return Promise.reject()
       }
     }
   }
