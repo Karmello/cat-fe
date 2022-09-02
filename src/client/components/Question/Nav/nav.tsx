@@ -6,16 +6,17 @@ import { IQuestion } from 'atw-shared/utils'
 import { Direction, ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 
-import { useStoreData, useCurrentQuestionContext } from 'client/hooks'
+import { useStoreData } from 'client/hooks'
 
 type Props = {
   currentQuestions: {
     count: number
     data: IQuestion[]
   }
+  isBlocked: boolean
 }
 
-const Nav = ({ currentQuestions }: Props) => {
+const Nav = ({ currentQuestions, isBlocked }: Props) => {
   const {
     modal: {
       [ModalName.QuestionModal]: { questionId, questionNo },
@@ -23,13 +24,12 @@ const Nav = ({ currentQuestions }: Props) => {
   } = useStoreData()
 
   const { t } = useTranslation()
-  const { isSubmitting } = useCurrentQuestionContext()
   const dispatch = useDispatch()
 
   if (!currentQuestions || currentQuestions.count <= 1) return null
 
   const onNavigate = (direction: Direction) => {
-    if (isSubmitting) return
+    if (isBlocked) return
 
     document.getElementById('submit-form-clear-btn')?.click()
 

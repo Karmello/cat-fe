@@ -7,7 +7,7 @@ import { render, RenderOptions } from '@testing-library/react'
 
 import createStore from 'client/store'
 import { setHistory } from 'client/setup/render'
-import { CurrentQuestionProvider, BrowseQuestionsProvider } from 'client/hooks'
+import { BrowseQuestionsProvider } from 'client/hooks'
 
 const AllTheProviders: FC<{ children: React.ReactNode }> = ({ children }) => {
   const store = createStore({})
@@ -20,9 +20,7 @@ const AllTheProviders: FC<{ children: React.ReactNode }> = ({ children }) => {
     <Provider store={store}>
       <Router history={history}>
         <QueryClientProvider client={queryClient}>
-          <BrowseQuestionsProvider>
-            <CurrentQuestionProvider>{children}</CurrentQuestionProvider>
-          </BrowseQuestionsProvider>
+          <BrowseQuestionsProvider>{children}</BrowseQuestionsProvider>
         </QueryClientProvider>
       </Router>
     </Provider>

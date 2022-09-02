@@ -5,7 +5,7 @@ import { AppEnv } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { RootPage } from 'client/pages'
-import { CurrentQuestionProvider, BrowseQuestionsProvider } from 'client/hooks'
+import { BrowseQuestionsProvider } from 'client/hooks'
 
 import SnackBar from './snack-bar'
 import NoAccessModal from './no-access-modal'
@@ -35,15 +35,13 @@ const App = () => {
   return (
     <div id="App">
       <BrowseQuestionsProvider>
-        <CurrentQuestionProvider>
-          <SnackBar />
-          <NoAccessModal />
-          <QuestionModal />
-          <DeleteQuestionModal />
-          <ReportQuestionModal />
-          <DeleteAccountModal />
-          <RootPage />
-        </CurrentQuestionProvider>
+        <SnackBar />
+        <NoAccessModal />
+        <QuestionModal />
+        <DeleteQuestionModal />
+        <ReportQuestionModal />
+        <DeleteAccountModal />
+        <RootPage />
       </BrowseQuestionsProvider>
     </div>
   )

@@ -15,26 +15,32 @@ import {
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues, ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { useCurrentQuestionContext } from 'client/hooks'
 import { isAccountConfirmed } from 'client/hooks/useStoreData'
-import { useCreateAnswer, useUpdateAnswer, useGetQuestion } from 'client/api'
+import { useGetQuestion } from 'client/api'
 
 import initialValues from './initial-values'
 
 type Props = {
   currentQuestion: IQuestion
+  isInReanswerMode: boolean
+  setIsInReanswerMode: (isInReanswerMode: boolean) => void
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  createAnswer: any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  updateAnswer: any
 }
 
-const SubmitForm = ({ currentQuestion }: Props) => {
+const SubmitForm = ({
+  currentQuestion,
+  isInReanswerMode,
+  setIsInReanswerMode,
+  createAnswer,
+  updateAnswer,
+}: Props) => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
 
-  const { mutateAsync: createAnswer } = useCreateAnswer(currentQuestion)
-  const { mutateAsync: updateAnswer } = useUpdateAnswer(currentQuestion)
   const { refetch: refetchQuestion } = useGetQuestion()
-
-  const { isInReanswerMode, setIsInReanswerMode, isSubmitting, setIsSubmitting } =
-    useCurrentQuestionContext()
 
   const onSubmit = (
     values: QuestionSubmitFormValues,
@@ -42,23 +48,19 @@ const SubmitForm = ({ currentQuestion }: Props) => {
   ): Promise<unknown> => {
     if (!values.answer && !values.answers.some(item => item.selected)) return
     if (isInReanswerMode) {
-      setIsSubmitting(true)
       const onReqEnd = () => {
         setIsInReanswerMode(false)
-        setIsSubmitting(false)
         resetForm()
       }
-      updateAnswer({ formValues: values }).then(() => {
+      return updateAnswer({ formValues: values }).then(() => {
         refetchQuestion().then(onReqEnd, onReqEnd)
       }, onReqEnd)
     } else {
       if (isAccountConfirmed()) {
-        setIsSubmitting(true)
         const onReqEnd = () => {
           resetForm()
-          setIsSubmitting(false)
         }
-        createAnswer({ formValues: values }).then(() => {
+        return createAnswer({ formValues: values }).then(() => {
           refetchQuestion().then(onReqEnd, onReqEnd)
         }, onReqEnd)
       } else {
@@ -71,7 +73,15 @@ const SubmitForm = ({ currentQuestion }: Props) => {
 
   return (
     <Formik initialValues={initialValues} onSubmit={onSubmit}>
-      {({ values, isValid, dirty, setFieldValue, handleSubmit, resetForm }) => {
+      {({
+        values,
+        isValid,
+        dirty,
+        setFieldValue,
+        handleSubmit,
+        resetForm,
+        isSubmitting,
+      }) => {
         const onSubmitClick = () => {
           if (!isSubmitting) handleSubmit()
         }

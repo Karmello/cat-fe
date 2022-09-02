@@ -1,9 +1,4 @@
 export {
-  useContext as useCurrentQuestionContext,
-  Provider as CurrentQuestionProvider,
-} from './useCurrentQuestionContext/useCurrentQuestionContext'
-
-export {
   useContext as useBrowseQuestionsContext,
   Provider as BrowseQuestionsProvider,
 } from './useBrowseQuestionsContext/useBrowseQuestionsContext'

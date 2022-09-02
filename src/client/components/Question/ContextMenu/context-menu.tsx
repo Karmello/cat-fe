@@ -7,16 +7,24 @@ import { AccountStatus, IQuestion, AppResType } from 'atw-shared/utils'
 import { APP_ICONS, ModalName } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
-import { useCurrentQuestionContext, useStoreData } from 'client/hooks'
+import { useStoreData } from 'client/hooks'
 import { useGetQuestion, useFollowQuestion, useUnfollowQuestion } from 'client/api'
 
 import { copyToClipboard } from './helpers'
 
 type Props = {
   question: IQuestion
+  isInReanswerMode: boolean
+  setIsInReanswerMode: (isInReanswerMode: boolean) => void
+  isDisabled: boolean
 }
 
-const ContextMenu = ({ question }: Props) => {
+const ContextMenu = ({
+  question,
+  isInReanswerMode,
+  setIsInReanswerMode,
+  isDisabled,
+}: Props) => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const {
@@ -25,7 +33,7 @@ const ContextMenu = ({ question }: Props) => {
   } = useStoreData()
 
   const { pathname } = useLocation()
-  const { isFetching, refetch, data: questionData } = useGetQuestion()
+  const { refetch, data: questionData } = useGetQuestion()
 
   const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion({
@@ -42,9 +50,6 @@ const ContextMenu = ({ question }: Props) => {
         refetch()
       },
     })
-
-  const { isSubmitting, isInReanswerMode, setIsInReanswerMode } =
-    useCurrentQuestionContext()
 
   let isDeletable = false
   let isFollowable = false
@@ -144,7 +149,7 @@ const ContextMenu = ({ question }: Props) => {
   return (
     <ReusableContextMenu
       label={t('question.contextMenu.label')}
-      isDisabled={isFetching || isSubmitting}
+      isDisabled={isDisabled}
       isLoading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
       items={menuItems}
       style={{ width: 120 }}
