@@ -1,16 +1,23 @@
 import { useMutation } from '@tanstack/react-query'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { UpdateUserDetailsFormValues } from 'client/utils'
 import { getAbortController } from 'client/helpers/http'
 
+type UpdateUserData = {
+  user: IUser
+  msg: AppMsg
+}
+
 export default () => {
   const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.User
 
-  const updateUser = async (formValues: UpdateUserDetailsFormValues): Promise<IUser> => {
+  const updateUser = async (
+    formValues: UpdateUserDetailsFormValues
+  ): Promise<UpdateUserData> => {
     const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
@@ -28,7 +35,7 @@ export default () => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as IUser
+      const body = (await res.json()) as UpdateUserData
       return Promise.resolve(body)
     } else if (res.status === 400) {
       const err = await res.json()

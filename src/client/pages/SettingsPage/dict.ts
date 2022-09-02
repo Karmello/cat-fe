@@ -24,9 +24,6 @@ export default {
         },
         sex: 'Sex',
       },
-      messages: {
-        saved: 'Saved !',
-      },
     },
     avatar: {
       sliders: {

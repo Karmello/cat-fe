@@ -11,7 +11,7 @@ import {
   USERNAME_MIN_LENGTH,
   USERNAME_MAX_LENGTH,
   Sex,
-  AppMsgType,
+  AppMsgCode,
 } from 'atw-shared/utils'
 
 import {
@@ -22,9 +22,9 @@ import {
 } from 'client/validation'
 
 import { UpdateUserDetailsFormValues } from 'client/utils'
-import { toggleSnackBar, setUser, setAccountStatus } from 'client/store/actions'
+import { setUser, setAccountStatus } from 'client/store/actions'
 import { handleError } from 'client/helpers'
-import { useStoreData, useApiDataMapper } from 'client/hooks'
+import { useStoreData, useApiDataMapper, useSnackBar } from 'client/hooks'
 import { useGetCountries, useUpdateUser } from 'client/api'
 
 let maxDateOfBirth = new Date()
@@ -35,6 +35,7 @@ maxDateOfBirth.setFullYear(maxDateOfBirth.getFullYear() - USER_MIN_AGE)
 
 const UpdateUserDetailsForm = () => {
   const { t } = useTranslation()
+  const { displaySnackBar } = useSnackBar()
   const { getAccountStatus, parseApiErrors } = useApiDataMapper()
   const { data: countries, isLoading: isLoadingCountries } = useGetCountries()
   const { mutateAsync: updateUser } = useUpdateUser()
@@ -49,11 +50,12 @@ const UpdateUserDetailsForm = () => {
   const handleUserDetailsUpdate = (values: UpdateUserDetailsFormValues) => {
     return updateUser(values)
       .then(data => {
-        dispatch(
-          toggleSnackBar(AppMsgType.Success, t('settingsPage.userDetails.messages.saved'))
-        )
-        dispatch(setUser(data))
-        dispatch(setAccountStatus(getAccountStatus(data)))
+        dispatch(setUser(data.user))
+        dispatch(setAccountStatus(getAccountStatus(data.user)))
+
+        if (data?.msg?.code === AppMsgCode.SuccessfullyUpdated) {
+          displaySnackBar(data.msg.type, data.msg.message)
+        }
       })
       .catch(err => {
         setApiErrors(parseApiErrors(err))
