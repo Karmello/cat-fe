@@ -7,7 +7,7 @@ import { AccountStatus, IQuestion, AppMsgType } from 'atw-shared/utils'
 import { APP_ICONS, ModalName } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, useSnackBar } from 'client/hooks'
 import { useGetQuestion, useFollowQuestion, useUnfollowQuestion } from 'client/api'
 
 import { copyToClipboard } from './helpers'
@@ -28,6 +28,7 @@ const ContextMenu = ({
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { pathname } = useLocation()
+  const { displaySnackBar } = useSnackBar()
 
   const {
     api: { user },
@@ -38,17 +39,25 @@ const ContextMenu = ({
 
   const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion({
-      questionId: String(question?._id),
       onSuccess: () => {
         refetchQuestion()
+      },
+      onError: err => {
+        if (err?.msg) {
+          displaySnackBar(err.msg)
+        }
       },
     })
 
   const { mutate: unfollowQuestion, isLoading: isLoadingUnfollowQuestion } =
     useUnfollowQuestion({
-      questionId: String(question?._id),
       onSuccess: () => {
         refetchQuestion()
+      },
+      onError: err => {
+        if (err?.msg) {
+          displaySnackBar(err.msg)
+        }
       },
     })
 
@@ -107,9 +116,9 @@ const ContextMenu = ({
       onClick: () => {
         if (isFollowable) {
           if (!question.isFollowedByRequestor) {
-            followQuestion()
+            followQuestion({ questionId: String(question?._id) })
           } else {
-            unfollowQuestion()
+            unfollowQuestion({ questionId: String(question?._id) })
           }
         }
       },
