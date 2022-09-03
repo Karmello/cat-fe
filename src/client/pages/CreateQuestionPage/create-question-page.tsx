@@ -36,12 +36,14 @@ const CreateQuestionPage = () => {
         ...values,
         answers: values.answers.filter(({ text }) => text).map(item => item.text),
       }).then(
-        (data: IQuestion) => {
+        data => {
           resetForm({ values: '' })
           setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
           setCurrentViewNum(1)
-          dispatch(setNewQuestion(data))
-          dispatch(toggleModal(ModalName.QuestionModal, true, data._id.toString()))
+          dispatch(setNewQuestion(data.question))
+          dispatch(
+            toggleModal(ModalName.QuestionModal, true, data.question._id.toString())
+          )
         },
         () => {
           resetForm({ values: '' })

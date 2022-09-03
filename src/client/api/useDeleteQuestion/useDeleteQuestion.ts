@@ -1,20 +1,36 @@
 import { useMutation } from '@tanstack/react-query'
 
-import { ApiUrlPath, X_AUTH_TOKEN } from 'atw-shared/utils'
+import { ApiUrlPath, AppMsg, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { getAbortController } from 'client/helpers/http'
 
-export default (questionId: string) => {
+type TData = {
+  msg: AppMsg
+}
+
+type TError = {
+  msg: AppMsg
+}
+
+type TVariables = {
+  questionId: string
+}
+
+type Args = {
+  onSuccess: (data: TData) => void
+  onError: (err: TError) => void
+}
+
+export default ({ onSuccess, onError }: Args) => {
   const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.Question
 
-  const deleteQuestion = async (): Promise<boolean> => {
+  const deleteQuestion = async ({ questionId }: TVariables) => {
     const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
     await new Promise(resolve => setTimeout(resolve, 200))
-
     const abortController = getAbortController(25)
 
     const res = await fetch(
@@ -33,11 +49,16 @@ export default (questionId: string) => {
     abortController.clear()
 
     if (res.ok) {
-      return Promise.resolve(true)
+      const body = (await res.json()) as TData
+      return Promise.resolve(body)
     } else {
-      return Promise.reject()
+      const err = (await res.json()) as TError
+      return Promise.reject(err)
     }
   }
 
-  return useMutation(deleteQuestion)
+  return useMutation<TData, TError, TVariables>(deleteQuestion, {
+    onSuccess,
+    onError,
+  })
 }
