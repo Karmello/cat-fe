@@ -27,27 +27,28 @@ const ContextMenu = ({
 }: Props) => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
+  const { pathname } = useLocation()
+
   const {
     api: { user },
     app: { accountStatus },
   } = useStoreData()
 
-  const { pathname } = useLocation()
-  const { refetch, data: questionData } = useGetQuestion()
+  const { refetch: refetchQuestion } = useGetQuestion()
 
   const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion({
-      questionId: String(questionData?.data[0]._id),
+      questionId: String(question?._id),
       onSuccess: () => {
-        refetch()
+        refetchQuestion()
       },
     })
 
   const { mutate: unfollowQuestion, isLoading: isLoadingUnfollowQuestion } =
     useUnfollowQuestion({
-      questionId: String(questionData?.data[0]._id),
+      questionId: String(question?._id),
       onSuccess: () => {
-        refetch()
+        refetchQuestion()
       },
     })
 
@@ -70,7 +71,7 @@ const ContextMenu = ({
       label: t('question.contextMenu.items.refresh'),
       icon: APP_ICONS.refresh,
       onClick: () => {
-        refetch()
+        refetchQuestion()
       },
       hide: !isReanswerable || isInReanswerMode,
     },

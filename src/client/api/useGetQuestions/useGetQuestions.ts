@@ -33,10 +33,10 @@ type ReqParams = {
 }
 
 type Args = {
-  onError?: (err: TError) => void
+  onError: (err: TError) => void
 }
 
-export default ({ onError }: Args) => {
+export default (args?: Args) => {
   const { environment, form, modal } = getStore().getState()
   const { activePage } = useBrowseQuestionsContext()
   const { pathname } = useLocation()
@@ -94,6 +94,6 @@ export default ({ onError }: Args) => {
     enabled: pathname === '/browse' && !modal[ModalName.QuestionModal].open,
     keepPreviousData: true,
     cacheTime: 0,
-    onError,
+    onError: args?.onError,
   })
 }

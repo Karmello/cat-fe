@@ -3,12 +3,12 @@ import { Placeholder, Divider } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
 import { useLocation } from 'react-router-dom'
 
+import { IQuestion } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 import { useStoreData } from 'client/hooks'
 import { isAccountConfirmed } from 'client/hooks/useStoreData'
 
 import {
-  useGetQuestion,
   useGetTopQuestions,
   useGetQuestions,
   useCreateAnswer,
@@ -21,7 +21,13 @@ import Nav from './Nav/nav'
 import SubmitForm from './SubmitForm/submit-form'
 import Stats from './Stats/stats'
 
-const Question = () => {
+type Props = {
+  data: IQuestion
+  isLoading: boolean
+  isFetching: boolean
+}
+
+const Question = ({ data, isLoading, isFetching }: Props) => {
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
 
   const {
@@ -30,35 +36,33 @@ const Question = () => {
   } = useStoreData()
 
   const { pathname } = useLocation()
+  const { data: questionsData } = useGetQuestions()
+  const { data: topQuestionsData } = useGetTopQuestions()
 
-  const { isLoading, isFetching, data } = useGetQuestion()
-  const { data: questionsData } = useGetQuestions({})
-  const { data: topQuestionsData } = useGetTopQuestions({})
+  let question = data
 
-  let currentQuestion = data?.data[0]
-
-  if (!currentQuestion) {
+  if (!question) {
     const { questionId } = modal[ModalName.QuestionModal]
     if (pathname === '/home') {
-      currentQuestion = topQuestionsData.data.find(q => q._id === questionId)
+      question = topQuestionsData.data.find(q => q._id === questionId)
     } else if (pathname === '/browse') {
-      currentQuestion = questionsData.data.find(q => q._id === questionId)
+      question = questionsData.data.find(q => q._id === questionId)
     } else if (pathname === '/create') {
-      currentQuestion = newQuestion
+      question = newQuestion
     } else {
       return null
     }
   }
 
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } =
-    useCreateAnswer(currentQuestion)
+    useCreateAnswer(question)
 
   const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } =
-    useUpdateAnswer(currentQuestion)
+    useUpdateAnswer(question)
 
   const displayNav = pathname !== '/question'
   const displayLoader = (isLoading || isFetching) && isAccountConfirmed()
-  const displaySubmitForm = isEmpty(currentQuestion.voting) || isInReanswerMode
+  const displaySubmitForm = isEmpty(question.voting) || isInReanswerMode
 
   return (
     <>
@@ -72,28 +76,28 @@ const Question = () => {
           )}
         </div>
         <ContextMenu
-          question={currentQuestion}
+          question={question}
           isInReanswerMode={isInReanswerMode}
           setIsInReanswerMode={setIsInReanswerMode}
           isDisabled={isFetching || isCreatingAnswer || isUpdatingAnswer}
         />
       </div>
       <Divider hidden />
-      <Heading data={currentQuestion} />
+      <Heading data={question} />
       {displayLoader ? (
         <Placeholder fluid style={{ height: '8px' }}>
           <Placeholder.Image rectangular />
         </Placeholder>
       ) : displaySubmitForm ? (
         <SubmitForm
-          currentQuestion={currentQuestion}
+          currentQuestion={question}
           isInReanswerMode={isInReanswerMode}
           setIsInReanswerMode={setIsInReanswerMode}
           createAnswer={createAnswer}
           updateAnswer={updateAnswer}
         />
       ) : (
-        <Stats currentQuestion={currentQuestion} />
+        <Stats currentQuestion={question} />
       )}
     </>
   )

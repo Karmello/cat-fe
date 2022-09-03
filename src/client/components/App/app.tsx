@@ -5,7 +5,7 @@ import { AppEnv } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { RootPage } from 'client/pages'
-import { BrowseQuestionsProvider } from 'client/hooks'
+import { BrowseQuestionsProvider, useStoreData } from 'client/hooks'
 
 import SnackBar from './snack-bar'
 import NoAccessModal from './no-access-modal'
@@ -15,21 +15,24 @@ import QuestionModal from './question-modal'
 import DeleteAccountModal from './delete-account-modal'
 
 const App = () => {
-  if (process.env.NODE_ENV === AppEnv.Test) return null
+  if (process.env.NODE_ENV === AppEnv.Test) {
+    return null
+  }
 
   const dispatch = useDispatch()
+  const { modal } = useStoreData()
 
   useEffect(() => {
     const jssStyles = document.querySelector('#jss-server-side')
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
 
-    window.addEventListener('popstate', () =>
+    window.addEventListener('popstate', () => {
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
-    )
+    })
 
-    return window.removeEventListener('popstate', () =>
+    return window.removeEventListener('popstate', () => {
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
-    )
+    })
   }, [])
 
   return (
@@ -37,10 +40,10 @@ const App = () => {
       <BrowseQuestionsProvider>
         <SnackBar />
         <NoAccessModal />
-        <QuestionModal />
         <DeleteQuestionModal />
         <ReportQuestionModal />
         <DeleteAccountModal />
+        {modal?.[ModalName.QuestionModal].open && <QuestionModal />}
         <RootPage />
       </BrowseQuestionsProvider>
     </div>

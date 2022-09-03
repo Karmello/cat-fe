@@ -17,10 +17,10 @@ type TError = {
 }
 
 type Args = {
-  onError?: (err: TError) => void
+  onError: (err: TError) => void
 }
 
-export default ({ onError }: Args) => {
+export default (args?: Args) => {
   const { pathname } = useLocation()
   const { environment, modal } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.Questions
@@ -58,6 +58,6 @@ export default ({ onError }: Args) => {
   return useQuery<TData, TError>([url, Filter.Top], getTopQuestions, {
     enabled: pathname === '/home' && !modal[ModalName.QuestionModal].open,
     refetchInterval: 1000 * 60 * 10,
-    onError,
+    onError: args?.onError,
   })
 }
