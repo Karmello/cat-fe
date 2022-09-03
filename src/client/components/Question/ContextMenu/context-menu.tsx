@@ -35,7 +35,9 @@ const ContextMenu = ({
     app: { accountStatus },
   } = useStoreData()
 
-  const { refetch: refetchQuestion } = useGetQuestion()
+  const { refetch: refetchQuestion } = useGetQuestion({
+    questionId: question._id.toString(),
+  })
 
   const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion({

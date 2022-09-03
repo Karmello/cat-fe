@@ -39,17 +39,7 @@ const NoAccessModal = () => {
 
   return useMemo(() => {
     return (
-      <Modal
-        size="mini"
-        open={open}
-        onClose={onClose}
-        centered={true}
-        style={{
-          position: 'absolute',
-          top: '50%',
-          transform: 'translateY(-50%)',
-        }}
-      >
+      <Modal size="tiny" open={open} onClose={onClose} centered={true}>
         <Modal.Header>
           {icon}
           {t('app.modals.noAccess.header')}

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Segment, Placeholder } from 'semantic-ui-react'
+import qs from 'qs'
 
 import { Question } from 'client/components'
 import { useGetQuestion } from 'client/api'
@@ -11,12 +12,15 @@ const QuestionPage = () => {
   const { displaySnackBar } = useSnackBar()
   const { navigateTo } = usePage()
 
+  const { _id } = qs.parse(search.substring(1))
+
   const {
     data,
     refetch,
     isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
   } = useGetQuestion({
+    questionId: String(_id),
     onError: err => {
       navigateTo({ path: '/browse', replaceInHistory: true })
       if (err?.msg) {

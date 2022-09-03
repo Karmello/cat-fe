@@ -6,7 +6,6 @@ import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { Question } from 'client/components'
 import { useStoreData, useSnackBar } from 'client/hooks'
-import { isAccountConfirmed } from 'client/hooks/useStoreData'
 import { useGetQuestion } from 'client/api'
 import { getQueryClient } from 'client/setup/render'
 
@@ -19,6 +18,7 @@ const QuestionModal = () => {
   const questionModal = modal[ModalName.QuestionModal]
   const deleteQuestionModal = modal[ModalName.DeleteQuestionModal]
   const reportQuestionModal = modal[ModalName.ReportQuestionModal]
+  const noAccessModal = modal[ModalName.NoAccessModal]
 
   const {
     data,
@@ -26,6 +26,7 @@ const QuestionModal = () => {
     isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
   } = useGetQuestion({
+    questionId: questionModal.questionId,
     onError: err => {
       onClose()
       if (err?.msg) {
@@ -35,7 +36,7 @@ const QuestionModal = () => {
   })
 
   useEffect(() => {
-    if (questionModal.questionId && isAccountConfirmed()) {
+    if (questionModal.questionId) {
       refetch()
     }
   }, [questionModal.questionId])
@@ -53,7 +54,10 @@ const QuestionModal = () => {
     return (
       <Modal
         open={
-          questionModal.open && !deleteQuestionModal.open && !reportQuestionModal.open
+          questionModal.open &&
+          !deleteQuestionModal.open &&
+          !reportQuestionModal.open &&
+          !noAccessModal.open
         }
         centered={true}
         onClose={onClose}
@@ -71,6 +75,7 @@ const QuestionModal = () => {
     questionModal.questionId,
     deleteQuestionModal.open,
     reportQuestionModal.open,
+    noAccessModal.open,
     isLoadingQuestion,
     isFetchingQuestion,
   ])

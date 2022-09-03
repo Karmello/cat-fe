@@ -46,11 +46,14 @@ export const setLoggedIn = (user: IUser) => {
   const { getAccountStatus } = useApiDataMapper()
   dispatch(setUser(user))
   dispatch(setAccountStatus(getAccountStatus(user)))
-  dispatch(
-    setFormState(FormName.BrowseQuestionsForm, {
-      filter: Filter.NotAnswered,
-    })
-  )
+
+  if (user.config.confirmed) {
+    dispatch(
+      setFormState(FormName.BrowseQuestionsForm, {
+        filter: Filter.NotAnswered,
+      })
+    )
+  }
 }
 
 export const setLoggedOut = () => {

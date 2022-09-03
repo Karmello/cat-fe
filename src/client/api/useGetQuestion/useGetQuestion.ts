@@ -1,11 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import { useLocation } from 'react-router-dom'
-import qs from 'qs'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
-import { ModalName } from 'client/utils'
 import { getAbortController } from 'client/helpers/http'
 
 type TData = {
@@ -18,16 +15,13 @@ type TError = {
 }
 
 type Args = {
-  onError: (err: TError) => void
+  questionId: string
+  onError?: (err: TError) => void
 }
 
-export default (args?: Args) => {
-  const { environment, modal } = getStore().getState()
+export default (args: Args) => {
+  const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.Question
-
-  const { search } = useLocation()
-  const { questionId } = modal[ModalName.QuestionModal]
-  const { _id } = qs.parse(search.substring(1))
 
   const getQuestion = async () => {
     const { getItem } = useLocalStorage()
@@ -40,7 +34,7 @@ export default (args?: Args) => {
       url +
         '?' +
         new URLSearchParams({
-          _id: String(questionId || _id),
+          _id: String(args.questionId),
         }),
       {
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
@@ -59,9 +53,9 @@ export default (args?: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([url, questionId || _id], getQuestion, {
+  return useQuery<TData, TError>([url, args.questionId], getQuestion, {
     enabled: false,
     cacheTime: 0,
-    onError: args?.onError,
+    onError: args.onError,
   })
 }

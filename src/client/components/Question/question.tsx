@@ -40,10 +40,6 @@ const Question = ({ data, isMakingRequest }: Props) => {
     api: { newQuestion },
   } = useStoreData()
 
-  const { data: questionsData } = useGetQuestions()
-  const { data: topQuestionsData } = useGetTopQuestions()
-  const { refetch: refetchQuestion } = useGetQuestion()
-
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer({
     onError: err => {
       if (err?.msg) {
@@ -60,6 +56,9 @@ const Question = ({ data, isMakingRequest }: Props) => {
     },
   })
 
+  const { data: questionsData } = useGetQuestions()
+  const { data: topQuestionsData } = useGetTopQuestions()
+
   let question = data
 
   if (!question) {
@@ -74,6 +73,10 @@ const Question = ({ data, isMakingRequest }: Props) => {
       return null
     }
   }
+
+  const { refetch: refetchQuestion } = useGetQuestion({
+    questionId: question._id.toString(),
+  })
 
   const onSubmit = async (
     values: QuestionSubmitFormValues,
@@ -103,7 +106,6 @@ const Question = ({ data, isMakingRequest }: Props) => {
   }
 
   const displayNav = pathname !== '/question'
-  const displayLoader = isMakingRequest && isAccountConfirmed()
   const displaySubmitForm = isEmpty(question.voting) || isInReanswerMode
 
   return (
@@ -126,7 +128,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
       </div>
       <Divider hidden />
       <Heading data={question} />
-      {displayLoader ? (
+      {isMakingRequest ? (
         <Placeholder fluid style={{ height: '8px' }}>
           <Placeholder.Image rectangular />
         </Placeholder>
