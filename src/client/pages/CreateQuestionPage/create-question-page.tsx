@@ -4,11 +4,12 @@ import { useTranslation } from 'react-i18next'
 import { Divider, Loader } from 'semantic-ui-react'
 import { Formik } from 'formik'
 
-import { MIN_NUM_OF_ANSWERS, IQuestion } from 'atw-shared/utils'
+import { MIN_NUM_OF_ANSWERS } from 'atw-shared/utils'
 import { PageKey, ModalName } from 'client/utils'
 import { SectionContainer } from 'client/components'
 import { toggleModal, setNewQuestion } from 'client/store/actions'
 import { useCreateQuestion } from 'client/api'
+import { useSnackBar } from 'client/hooks'
 import { isAccountFull } from 'client/hooks/useStoreData'
 
 import NewQuestionForm from './new-question-form'
@@ -19,10 +20,31 @@ import { Provider, useContext } from './context'
 
 const CreateQuestionPage = () => {
   const { t } = useTranslation()
+  const { displaySnackBar } = useSnackBar()
 
   const { setCurrentViewNum, setCurrentNumOfAnswers } = useContext()
   const dispatch = useDispatch()
-  const { mutateAsync: createQuestion } = useCreateQuestion()
+
+  const { mutateAsync: createQuestion } = useCreateQuestion({
+    onSuccess: data => {
+      setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
+      setCurrentViewNum(1)
+      dispatch(setNewQuestion(data.question))
+      dispatch(toggleModal(ModalName.QuestionModal, true, data.question._id.toString()))
+
+      if (data?.msg) {
+        displaySnackBar(data.msg)
+      }
+    },
+    onError: err => {
+      setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
+      setCurrentViewNum(1)
+
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
   useEffect(() => {
     return () => {
@@ -30,27 +52,14 @@ const CreateQuestionPage = () => {
     }
   }, [])
 
-  const onSubmit = (values, { resetForm }) => {
+  const onSubmit = async (values, { resetForm }) => {
     if (isAccountFull()) {
       return createQuestion({
         ...values,
         answers: values.answers.filter(({ text }) => text).map(item => item.text),
-      }).then(
-        data => {
-          resetForm({ values: '' })
-          setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
-          setCurrentViewNum(1)
-          dispatch(setNewQuestion(data.question))
-          dispatch(
-            toggleModal(ModalName.QuestionModal, true, data.question._id.toString())
-          )
-        },
-        () => {
-          resetForm({ values: '' })
-          setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
-          setCurrentViewNum(1)
-        }
-      )
+      }).then(() => {
+        resetForm({ values: '' })
+      })
     } else {
       dispatch(toggleModal(ModalName.NoAccessModal, true))
     }

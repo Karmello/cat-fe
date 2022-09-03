@@ -8,6 +8,7 @@ import { getAbortController } from 'client/helpers/http'
 
 type TData = {
   question: IQuestion
+  msg: AppMsg
 }
 
 type TError = {
@@ -16,7 +17,12 @@ type TError = {
 
 type TVariables = CreateQuestionFormValues
 
-export default () => {
+type Args = {
+  onSuccess: (data: TData) => void
+  onError: (err: TError) => void
+}
+
+export default ({ onSuccess, onError }: Args) => {
   const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.Question
 
@@ -45,5 +51,8 @@ export default () => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(createQuestion)
+  return useMutation<TData, TError, TVariables>(createQuestion, {
+    onSuccess,
+    onError,
+  })
 }
