@@ -1,22 +1,35 @@
-import { useState, useMemo, useCallback } from 'react'
+import { useMemo, useCallback } from 'react'
 import { useDispatch } from 'react-redux'
 import { Formik } from 'formik'
 import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
-import { ReportReason, AppMsgType } from 'atw-shared/utils'
+import { ReportReason } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
-import { useStoreData } from 'client/hooks'
+import { useStoreData, useSnackBar } from 'client/hooks'
 import { useCreateReport } from 'client/api'
-import { toggleModal, toggleSnackBar } from 'client/store/actions'
+import { toggleModal } from 'client/store/actions'
 import { getQueryClient } from 'client/setup/render'
 
 const ReportQuestionModal = () => {
-  const [isLoading, setIsLoading] = useState<boolean>(false)
   const dispatch = useDispatch()
   const { t } = useTranslation()
-  const { mutateAsync: createReport } = useCreateReport()
+  const { displaySnackBar } = useSnackBar()
   const queryClient = getQueryClient()
+
+  const { mutateAsync: createReport, isLoading: isCreatingReport } = useCreateReport({
+    onSuccess: data => {
+      dispatch(toggleModal(ModalName.ReportQuestionModal, false))
+      if (data?.msg) {
+        displaySnackBar(data.msg)
+      }
+    },
+    onError: err => {
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
   const {
     modal: {
@@ -27,22 +40,7 @@ const ReportQuestionModal = () => {
 
   const handleSubmit = useCallback(
     ({ reason }: { reason: ReportReason }) => {
-      setIsLoading(true)
-      createReport({ questionId, reportReason: reason }).then(
-        () => {
-          setIsLoading(false)
-          dispatch(toggleModal(ModalName.ReportQuestionModal, false))
-          dispatch(
-            toggleSnackBar(
-              AppMsgType.Success,
-              t('app.modals.reportQuestion.msgs.questionReportedMsg')
-            )
-          )
-        },
-        () => {
-          setIsLoading(false)
-        }
-      )
+      createReport({ questionId, reportReason: reason })
     },
     [questionId]
   )
@@ -79,7 +77,7 @@ const ReportQuestionModal = () => {
               <Modal.Content>
                 <Segment basic>
                   <Header as="h5">{t('app.modals.reportQuestion.description')}</Header>
-                  <Form loading={isLoading} onSubmit={handleSubmit}>
+                  <Form loading={isCreatingReport} onSubmit={handleSubmit}>
                     <Form.Checkbox
                       label={t('app.modals.reportQuestion.reasons.duplicate')}
                       value={ReportReason.Duplicate}
@@ -109,13 +107,13 @@ const ReportQuestionModal = () => {
               <Modal.Actions>
                 <Button.Group>
                   <Button
-                    disabled={isLoading}
+                    disabled={isCreatingReport}
                     content={t('common.buttons.cancel')}
                     onClick={onCancel}
                   />
                   <Button
                     type="submit"
-                    disabled={!dirty || !isValid || isSubmitting || isLoading}
+                    disabled={!dirty || !isValid || isSubmitting || isCreatingReport}
                     content={t('common.buttons.report')}
                     color="red"
                     onClick={onSubmit}
@@ -127,7 +125,7 @@ const ReportQuestionModal = () => {
         }}
       </Formik>
     )
-  }, [open, isLoading])
+  }, [open, isCreatingReport])
 }
 
 export default ReportQuestionModal

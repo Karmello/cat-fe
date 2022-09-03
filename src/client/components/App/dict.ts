@@ -16,9 +16,6 @@ export default {
           badContent: 'It has got an inappropriate content',
           wrongLanguage: 'It is written in a wrong language',
         },
-        msgs: {
-          questionReportedMsg: 'We have got your report',
-        },
       },
       noAccess: {
         header: 'Stop',
