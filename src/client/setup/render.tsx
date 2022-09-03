@@ -7,10 +7,14 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 
 import { createBrowserHistory, History } from 'history'
 
+import { AppMsgCode, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import createStore from 'client/store'
 import { App } from 'client/components'
+import { useLocalStorage, useSnackBar } from 'client/hooks'
+import { setLoggedOut } from 'client/hooks/useStoreData/useStoreData'
 
+let store: Store<State>
 let history: History
 let queryClient: QueryClient
 
@@ -20,11 +24,20 @@ const parseDomInitState = (): State | null => {
   return JSON.parse(decodeURIComponent(initialStateElement.innerHTML))
 }
 
+const onSettled = (data, err) => {
+  const { displaySnackBar } = useSnackBar()
+  const { getItem } = useLocalStorage()
+  const token = getItem(X_AUTH_TOKEN)
+  if (token && err?.msg?.code === AppMsgCode.AuthenticationFailed) {
+    setLoggedOut()
+    history.push('/auth')
+    displaySnackBar(err.msg)
+  }
+}
+
 export default () => {
   const rootElement = document.getElementById('root')
   const initialState = parseDomInitState()
-
-  let store: Store<State>
 
   if (!history) history = createBrowserHistory()
 
@@ -45,9 +58,11 @@ export default () => {
       queries: {
         refetchOnWindowFocus: false,
         retry: false,
+        onSettled,
       },
       mutations: {
         retry: false,
+        onSettled,
       },
     },
   })
