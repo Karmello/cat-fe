@@ -1,16 +1,19 @@
 import { useState } from 'react'
+import { useDispatch } from 'react-redux'
 import { Placeholder, Divider } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
 import { useLocation } from 'react-router-dom'
 
 import { IQuestion } from 'atw-shared/utils'
-import { ModalName } from 'client/utils'
-import { useStoreData } from 'client/hooks'
+import { ModalName, QuestionSubmitFormValues } from 'client/utils'
+import { toggleModal } from 'client/store/actions'
+import { useStoreData, useSnackBar } from 'client/hooks'
 import { isAccountConfirmed } from 'client/hooks/useStoreData'
 
 import {
   useGetTopQuestions,
   useGetQuestions,
+  useGetQuestion,
   useCreateAnswer,
   useUpdateAnswer,
 } from 'client/api'
@@ -23,21 +26,39 @@ import Stats from './Stats/stats'
 
 type Props = {
   data: IQuestion
-  isLoading: boolean
-  isFetching: boolean
+  isMakingRequest: boolean
 }
 
-const Question = ({ data, isLoading, isFetching }: Props) => {
+const Question = ({ data, isMakingRequest }: Props) => {
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
+  const { pathname } = useLocation()
+  const dispatch = useDispatch()
+  const { displaySnackBar } = useSnackBar()
 
   const {
     modal,
     api: { newQuestion },
   } = useStoreData()
 
-  const { pathname } = useLocation()
   const { data: questionsData } = useGetQuestions()
   const { data: topQuestionsData } = useGetTopQuestions()
+  const { refetch: refetchQuestion } = useGetQuestion()
+
+  const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer({
+    onError: err => {
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
+
+  const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer({
+    onError: err => {
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
   let question = data
 
@@ -54,14 +75,35 @@ const Question = ({ data, isLoading, isFetching }: Props) => {
     }
   }
 
-  const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } =
-    useCreateAnswer(question)
+  const onSubmit = async (
+    values: QuestionSubmitFormValues,
+    { resetForm }
+  ): Promise<unknown> => {
+    if (isAccountConfirmed()) {
+      if (!values.answer && !values.answers.some(item => item.selected)) return
 
-  const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } =
-    useUpdateAnswer(question)
+      if (!isInReanswerMode) {
+        return createAnswer({ question, formValues: values }).then(() => {
+          refetchQuestion().then(() => {
+            resetForm()
+          })
+        })
+      } else {
+        return updateAnswer({ question, formValues: values }).then(() => {
+          refetchQuestion().then(() => {
+            resetForm()
+            setIsInReanswerMode(false)
+          })
+        })
+      }
+    } else {
+      dispatch(toggleModal(ModalName.NoAccessModal, true))
+      return Promise.reject()
+    }
+  }
 
   const displayNav = pathname !== '/question'
-  const displayLoader = (isLoading || isFetching) && isAccountConfirmed()
+  const displayLoader = isMakingRequest && isAccountConfirmed()
   const displaySubmitForm = isEmpty(question.voting) || isInReanswerMode
 
   return (
@@ -71,7 +113,7 @@ const Question = ({ data, isLoading, isFetching }: Props) => {
           {displayNav && (
             <Nav
               currentQuestions={pathname === '/home' ? topQuestionsData : questionsData}
-              isBlocked={isFetching}
+              isBlocked={isMakingRequest}
             />
           )}
         </div>
@@ -79,7 +121,7 @@ const Question = ({ data, isLoading, isFetching }: Props) => {
           question={question}
           isInReanswerMode={isInReanswerMode}
           setIsInReanswerMode={setIsInReanswerMode}
-          isDisabled={isFetching || isCreatingAnswer || isUpdatingAnswer}
+          isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
         />
       </div>
       <Divider hidden />
@@ -90,11 +132,10 @@ const Question = ({ data, isLoading, isFetching }: Props) => {
         </Placeholder>
       ) : displaySubmitForm ? (
         <SubmitForm
-          currentQuestion={question}
+          question={question}
           isInReanswerMode={isInReanswerMode}
           setIsInReanswerMode={setIsInReanswerMode}
-          createAnswer={createAnswer}
-          updateAnswer={updateAnswer}
+          onSubmit={onSubmit}
         />
       ) : (
         <Stats currentQuestion={question} />

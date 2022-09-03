@@ -1,29 +1,36 @@
 import { useMutation } from '@tanstack/react-query'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IQuestion } from 'atw-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { getAbortController } from 'client/helpers/http'
 
-type UpdateAnswerData = {
+type TData = {
   count: number
   data: IQuestion[]
 }
 
-type Args = {
+type TError = {
+  msg: AppMsg
+}
+
+type TVariables = {
+  question: IQuestion
   formValues: QuestionSubmitFormValues
 }
 
-export default (question: IQuestion) => {
-  const { API_PATH } = getStore().getState().environment
+type Args = {
+  onError: (err: TError) => void
+}
 
+export default ({ onError }: Args) => {
+  const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.Answer
 
-  const updateAnswer = async ({ formValues }: Args): Promise<UpdateAnswerData> => {
+  const updateAnswer = async ({ question, formValues }: TVariables) => {
     const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
-
     const selectedIndexes = []
 
     if (question.options.multipleChoice) {
@@ -35,7 +42,6 @@ export default (question: IQuestion) => {
     }
 
     await new Promise(resolve => setTimeout(resolve, 500))
-
     const abortController = getAbortController(25)
 
     const res = await fetch(
@@ -51,15 +57,15 @@ export default (question: IQuestion) => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as UpdateAnswerData
+      const body = (await res.json()) as TData
       return Promise.resolve(body)
-    } else if (res.status === 400) {
-      const err = await res.json()
-      return Promise.reject(err)
     } else {
-      return Promise.reject()
+      const err = (await res.json()) as TError
+      return Promise.reject(err)
     }
   }
 
-  return useMutation(updateAnswer)
+  return useMutation<TData, TError, TVariables>(updateAnswer, {
+    onError,
+  })
 }

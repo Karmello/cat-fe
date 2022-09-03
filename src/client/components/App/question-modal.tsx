@@ -20,7 +20,12 @@ const QuestionModal = () => {
   const deleteQuestionModal = modal[ModalName.DeleteQuestionModal]
   const reportQuestionModal = modal[ModalName.ReportQuestionModal]
 
-  const { data, refetch, isLoading, isFetching } = useGetQuestion({
+  const {
+    data,
+    refetch,
+    isLoading: isLoadingQuestion,
+    isFetching: isFetchingQuestion,
+  } = useGetQuestion({
     onError: err => {
       onClose()
       if (err?.msg) {
@@ -42,7 +47,9 @@ const QuestionModal = () => {
   }
 
   return useMemo(() => {
-    if (!questionModal.questionId) return null
+    if (!questionModal.questionId) {
+      return null
+    }
     return (
       <Modal
         open={
@@ -53,7 +60,10 @@ const QuestionModal = () => {
         style={{ height: 'calc(92vh)', overflowY: 'scroll' }}
       >
         <Modal.Content>
-          <Question data={data?.data[0]} isLoading={isLoading} isFetching={isFetching} />
+          <Question
+            data={data?.data[0]}
+            isMakingRequest={isLoadingQuestion || isFetchingQuestion}
+          />
         </Modal.Content>
       </Modal>
     )
@@ -61,8 +71,8 @@ const QuestionModal = () => {
     questionModal.questionId,
     deleteQuestionModal.open,
     reportQuestionModal.open,
-    isLoading,
-    isFetching,
+    isLoadingQuestion,
+    isFetchingQuestion,
   ])
 }
 

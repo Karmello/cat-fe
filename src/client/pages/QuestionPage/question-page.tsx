@@ -11,7 +11,12 @@ const QuestionPage = () => {
   const { displaySnackBar } = useSnackBar()
   const { navigateTo } = usePage()
 
-  const { data, refetch, isLoading, isFetching } = useGetQuestion({
+  const {
+    data,
+    refetch,
+    isLoading: isLoadingQuestion,
+    isFetching: isFetchingQuestion,
+  } = useGetQuestion({
     onError: err => {
       navigateTo({ path: '/browse', replaceInHistory: true })
       if (err?.msg) {
@@ -34,7 +39,10 @@ const QuestionPage = () => {
 
   return (
     <Segment raised>
-      <Question data={data.data[0]} isLoading={isLoading} isFetching={isFetching} />
+      <Question
+        data={data.data[0]}
+        isMakingRequest={isLoadingQuestion || isFetchingQuestion}
+      />
     </Segment>
   )
 }
