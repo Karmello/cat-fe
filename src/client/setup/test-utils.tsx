@@ -2,16 +2,16 @@ import React, { FC, ReactElement } from 'react'
 import { Provider } from 'react-redux'
 import { Router } from 'react-router-dom'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
-import { createBrowserHistory } from 'history'
+import { createMemoryHistory } from 'history'
 import { render, RenderOptions } from '@testing-library/react'
 
 import createStore from 'client/store'
 import { setHistory } from 'client/setup/render'
-import { CurrentQuestionProvider, BrowseQuestionsProvider } from 'client/hooks'
+import { BrowseQuestionsProvider } from 'client/hooks'
 
 const AllTheProviders: FC<{ children: React.ReactNode }> = ({ children }) => {
   const store = createStore({})
-  const history = createBrowserHistory()
+  const history = createMemoryHistory()
   const queryClient = new QueryClient()
 
   setHistory(history)
@@ -20,9 +20,7 @@ const AllTheProviders: FC<{ children: React.ReactNode }> = ({ children }) => {
     <Provider store={store}>
       <Router history={history}>
         <QueryClientProvider client={queryClient}>
-          <BrowseQuestionsProvider>
-            <CurrentQuestionProvider>{children}</CurrentQuestionProvider>
-          </BrowseQuestionsProvider>
+          <BrowseQuestionsProvider>{children}</BrowseQuestionsProvider>
         </QueryClientProvider>
       </Router>
     </Provider>

@@ -33,16 +33,20 @@
       "path": "src/client/validation"
     },
     {
-      "name": "hooks",
-      "path": "src/client/hooks"
-    },
-    {
       "name": "pages",
       "path": "src/client/pages"
     },
     {
       "name": "components",
       "path": "src/client/components"
+    },
+    {
+      "name": "hooks",
+      "path": "src/client/hooks"
+    },
+    {
+      "name": "api",
+      "path": "src/client/api"
     }
   ],
   "settings": {}

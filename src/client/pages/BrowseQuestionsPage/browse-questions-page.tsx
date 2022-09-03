@@ -2,11 +2,11 @@ import { useDispatch } from 'react-redux'
 import { Divider, Form, Grid, Button } from 'semantic-ui-react'
 import { Formik, FormikProps } from 'formik'
 
-import { AccountStatus } from 'atw-shared/utils'
-import { storeFormState } from 'client/store/actions'
-import { submitBrowseQuestionsForm } from 'client/helpers'
+import { setFormState } from 'client/store/actions'
 import { SectionContainer, QuestionsList } from 'client/components'
-import { useStoreData, useGetQuestions, useBrowseQuestionsContext } from 'client/hooks'
+import { useStoreData, useBrowseQuestionsContext, useSnackBar } from 'client/hooks'
+import { isAccountFull } from 'client/hooks/useStoreData'
+import { useGetQuestions } from 'client/api'
 
 import {
   PageKey,
@@ -21,41 +21,28 @@ import Nav from './nav'
 import { FORM_CONFIG } from './constants'
 import { scrollToQuestionListSection } from './helpers'
 
-const onScrollUpBtnClick = () => scrollToQuestionListSection()
-
 const BrowseQuestionsPage = () => {
-  const {
-    app: { currentAccountStatus },
-    form,
-  } = useStoreData()
-
+  const { form } = useStoreData()
   const dispatch = useDispatch()
   const { activePage, setActivePage } = useBrowseQuestionsContext()
+  const { displaySnackBar } = useSnackBar()
+
+  const questions = useGetQuestions({
+    onError: err => {
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
-
   const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
-  const showMenu = currentAccountStatus === AccountStatus.PAID && !filterByOtherUser
-
-  const questions = useGetQuestions()
-
-  const onSubmit = (values: BrowseQuestionsFormValues) => {
-    dispatch(
-      storeFormState(FormName.BrowseQuestionsForm, {
-        ...values,
-        sortBy: FORM_CONFIG.find(c => c.filter === values.filter).sortOptions.includes(
-          values.sortBy
-        )
-          ? values.sortBy
-          : null,
-      })
-    )
-  }
+  const showMenu = isAccountFull() && !filterByOtherUser
 
   const onPageNoChange = (pageNo: number) => {
-    scrollToQuestionListSection()
-    setActivePage(pageNo)
-    submitBrowseQuestionsForm()
+    if (!questions.isLoading && !questions.isFetching) {
+      setActivePage(pageNo)
+    }
   }
 
   return (
@@ -63,15 +50,37 @@ const BrowseQuestionsPage = () => {
       <SectionContainer name={PageKey.BrowseQuestionsPage}>
         <Formik
           initialValues={browseQuestionsForm}
-          onSubmit={onSubmit}
+          onSubmit={null}
           validateOnChange={false}
           validateOnBlur={false}
+          enableReinitialize={true}
         >
           {(formikProps: FormikProps<BrowseQuestionsFormValues>) => {
-            const { handleSubmit } = formikProps
+            const { handleSubmit, values, dirty } = formikProps
+
+            const onSubmit = e => {
+              if (dirty) {
+                dispatch(
+                  setFormState(FormName.BrowseQuestionsForm, {
+                    ...values,
+                    sortBy: FORM_CONFIG.find(
+                      c => c.filter === values.filter
+                    ).sortOptions.includes(values.sortBy)
+                      ? values.sortBy
+                      : null,
+                  })
+                )
+              } else {
+                if (!questions.data?.data?.length) {
+                  setActivePage(1)
+                }
+                questions.refetch()
+              }
+              handleSubmit(e)
+            }
 
             return (
-              <Form onSubmit={handleSubmit}>
+              <Form onSubmit={onSubmit}>
                 <Grid columns={showMenu ? 1 : 2} centered stackable divided>
                   {showMenu && (
                     <Grid.Column width={5}>
@@ -114,9 +123,11 @@ const BrowseQuestionsPage = () => {
       {questions.data?.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
         <>
           <Divider hidden section />
-          <Nav data={questions.data} onPageNoChange={onPageNoChange} hideTotal />
-          <Divider hidden />
-          <Button floated="right" icon="angle double up" onClick={onScrollUpBtnClick} />
+          <Button
+            floated="right"
+            icon="angle double up"
+            onClick={scrollToQuestionListSection}
+          />
         </>
       )}
     </>

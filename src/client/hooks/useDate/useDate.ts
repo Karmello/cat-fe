@@ -5,6 +5,7 @@ import { getStore } from 'client/store'
 
 export default () => {
   const passedSince = (timestamp: number): string => {
+    if (!timestamp) return null
     const { APP_LANG } = getStore().getState().environment
 
     return formatDistance(timestamp, Date.now(), {

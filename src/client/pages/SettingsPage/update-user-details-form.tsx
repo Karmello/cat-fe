@@ -11,6 +11,7 @@ import {
   USERNAME_MIN_LENGTH,
   USERNAME_MAX_LENGTH,
   Sex,
+  AppMsgCode,
 } from 'atw-shared/utils'
 
 import {
@@ -20,15 +21,11 @@ import {
   checkAlphaChars,
 } from 'client/validation'
 
-import { UpdateUserDetailsFormValues, AppSnackBarType } from 'client/utils'
-import { toggleSnackBar, storeUser, setCurrentAccountStatus } from 'client/store/actions'
+import { UpdateUserDetailsFormValues } from 'client/utils'
+import { setUser, setAccountStatus } from 'client/store/actions'
 import { handleError } from 'client/helpers'
-import {
-  useStoreData,
-  useGetCountries,
-  useUpdateUser,
-  useApiDataMapper,
-} from 'client/hooks'
+import { useStoreData, useApiDataMapper, useSnackBar } from 'client/hooks'
+import { useGetCountries, useUpdateUser } from 'client/api'
 
 let maxDateOfBirth = new Date()
 if (process.env.NODE_ENV === AppEnv.Test) {
@@ -38,9 +35,35 @@ maxDateOfBirth.setFullYear(maxDateOfBirth.getFullYear() - USER_MIN_AGE)
 
 const UpdateUserDetailsForm = () => {
   const { t } = useTranslation()
+  const { displaySnackBar } = useSnackBar()
   const { getAccountStatus, parseApiErrors } = useApiDataMapper()
-  const { data: countries, isLoading: isLoadingCountries } = useGetCountries()
-  const { mutateAsync: updateUser } = useUpdateUser()
+
+  const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
+    onError: err => {
+      if (err?.msg) {
+        setApiErrors({
+          ...apiErrors,
+          country: err.msg.text,
+        })
+      }
+    },
+  })
+
+  const { mutateAsync: updateUser } = useUpdateUser({
+    onSuccess: data => {
+      dispatch(setUser(data.user))
+      dispatch(setAccountStatus(getAccountStatus(data.user)))
+
+      if (data?.msg?.code === AppMsgCode.SuccessfullyUpdated) {
+        displaySnackBar(data.msg)
+      }
+    },
+    onError: err => {
+      if (err?.valErr) {
+        setApiErrors(parseApiErrors(err.valErr))
+      }
+    },
+  })
 
   const {
     api: { user },
@@ -51,19 +74,6 @@ const UpdateUserDetailsForm = () => {
 
   const handleUserDetailsUpdate = (values: UpdateUserDetailsFormValues) => {
     return updateUser(values)
-      .then(data => {
-        dispatch(
-          toggleSnackBar(
-            AppSnackBarType.Success,
-            t('settingsPage.userDetails.messages.saved')
-          )
-        )
-        dispatch(storeUser(data))
-        dispatch(setCurrentAccountStatus(getAccountStatus(data)))
-      })
-      .catch(err => {
-        setApiErrors(parseApiErrors(err))
-      })
   }
 
   return (

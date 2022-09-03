@@ -1,6 +1,5 @@
-import { Formik } from 'formik'
+import { Formik, FormikHelpers } from 'formik'
 import { useTranslation } from 'react-i18next'
-import { useDispatch } from 'react-redux'
 
 import {
   Divider,
@@ -13,82 +12,55 @@ import {
 } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
-import { QuestionSubmitFormValues, ModalName } from 'client/utils'
-import { toggleModal } from 'client/store/actions'
-import { canUserCreateAnswer } from 'client/hooks/useStoreData'
-
-import {
-  useCurrentQuestionContext,
-  useCreateAnswer,
-  useUpdateAnswer,
-  useGetQuestion,
-} from 'client/hooks'
+import { QuestionSubmitFormValues } from 'client/utils'
 
 import initialValues from './initial-values'
 
 type Props = {
-  currentQuestion: IQuestion
+  question: IQuestion
+  isInReanswerMode: boolean
+  setIsInReanswerMode: (isInReanswerMode: boolean) => void
+  onSubmit: (
+    values: QuestionSubmitFormValues,
+    formikHelpers: FormikHelpers<QuestionSubmitFormValues>
+  ) => void
 }
 
-const SubmitForm = ({ currentQuestion }: Props) => {
+const SubmitForm = ({
+  question,
+  isInReanswerMode,
+  setIsInReanswerMode,
+  onSubmit,
+}: Props) => {
   const { t } = useTranslation()
-  const dispatch = useDispatch()
-  const { mutateAsync: createAnswer } = useCreateAnswer(currentQuestion)
-  const { mutateAsync: updateAnswer } = useUpdateAnswer(currentQuestion)
-  const { refetch: refetchQuestion } = useGetQuestion()
-
-  const { isInReanswerMode, setIsInReanswerMode, setIsSubmitting } =
-    useCurrentQuestionContext()
-
-  const onSubmit = async (
-    values: QuestionSubmitFormValues,
-    { resetForm }
-  ): Promise<unknown> => {
-    if (!values.answer && !values.answers.some(item => item.selected)) return
-    if (isInReanswerMode) {
-      setIsSubmitting(true)
-      await updateAnswer({ formValues: values })
-      await refetchQuestion()
-      setIsInReanswerMode(false)
-      setIsSubmitting(false)
-      resetForm()
-    } else {
-      if (canUserCreateAnswer()) {
-        setIsSubmitting(true)
-        await createAnswer({ formValues: values })
-        await refetchQuestion()
-        resetForm()
-        setIsSubmitting(false)
-      } else {
-        dispatch(toggleModal(ModalName.NoAccessModal, true))
-      }
-    }
-  }
-
-  const onCancelClick = () => setIsInReanswerMode(false)
 
   return (
     <Formik initialValues={initialValues} onSubmit={onSubmit}>
       {({
         values,
-        isSubmitting,
         isValid,
         dirty,
         setFieldValue,
         handleSubmit,
         resetForm,
+        isSubmitting,
       }) => {
-        const onSubmitClick = () => {
-          if (!isSubmitting) handleSubmit()
+        const onCancelClick = () => {
+          setIsInReanswerMode(false)
         }
+
         const onClearClick = () => {
           if (!isSubmitting) resetForm()
+        }
+
+        const onSubmitClick = () => {
+          if (!isSubmitting) handleSubmit()
         }
 
         const {
           options: { multipleChoice, maxSelectable },
           answers,
-        } = currentQuestion
+        } = question
 
         return (
           <>
@@ -126,7 +98,7 @@ const SubmitForm = ({ currentQuestion }: Props) => {
 
                   return (
                     <div
-                      key={currentQuestion._id.toString() + '_' + i}
+                      key={question._id.toString() + '_' + i}
                       style={{ marginBottom: i < answers.length - 1 ? '10px' : '0' }}
                     >
                       <Form.Field

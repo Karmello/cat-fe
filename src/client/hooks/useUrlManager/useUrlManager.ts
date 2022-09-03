@@ -5,6 +5,7 @@ import { getStore } from 'client/store'
 
 export default () => {
   const getCountryFlagUrl = (user: IUser) => {
+    if (!user) return null
     return `https://countryflagsapi.com/png/${user.country.toLowerCase()}`
   }
 

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Formik } from 'formik'
-import { Form, Button, Loader, Message, Divider } from 'semantic-ui-react'
+import { Form, Button, Loader, Divider } from 'semantic-ui-react'
 
 import {
   USERNAME_MIN_LENGTH,
@@ -21,11 +21,9 @@ import { handleError } from 'client/helpers'
 
 type Props = {
   handleLogin: (values: AuthenticationFormValues) => void
-  loginApiError: string
-  setLoginApiError: (error: string) => void
 }
 
-const LoginForm = ({ handleLogin, loginApiError, setLoginApiError }: Props) => {
+const LoginForm = ({ handleLogin }: Props) => {
   const { t } = useTranslation()
 
   return (
@@ -50,12 +48,10 @@ const LoginForm = ({ handleLogin, loginApiError, setLoginApiError }: Props) => {
           e.preventDefault()
           if (!isSubmitting) {
             resetForm()
-            setLoginApiError('')
           }
         }
 
         const onUsernameChange = (e: React.ChangeEvent<HTMLInputElement>, { value }) => {
-          if (loginApiError) setLoginApiError('')
           const err =
             checkPresence(value) ||
             checkAlphaChars()(value) ||
@@ -66,7 +62,6 @@ const LoginForm = ({ handleLogin, loginApiError, setLoginApiError }: Props) => {
         }
 
         const onPasswordChange = (e: React.ChangeEvent<HTMLInputElement>, { value }) => {
-          if (loginApiError) setLoginApiError('')
           const err =
             checkPresence(value) ||
             checkAlphaChars(true)(value) ||
@@ -81,11 +76,7 @@ const LoginForm = ({ handleLogin, loginApiError, setLoginApiError }: Props) => {
             <Loader indeterminate active={isSubmitting}>
               {t('authPage.login.loader')}
             </Loader>
-            <Form
-              onSubmit={e => !isSubmitting && isValid && handleSubmit(e)}
-              error={Boolean(loginApiError)}
-            >
-              {loginApiError && <Message error size="small" content={loginApiError} />}
+            <Form onSubmit={e => !isSubmitting && isValid && handleSubmit(e)}>
               <Form.Input
                 name="username"
                 label={t('authPage.login.fields.username')}

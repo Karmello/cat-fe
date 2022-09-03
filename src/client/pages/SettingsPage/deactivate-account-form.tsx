@@ -1,26 +1,17 @@
+import { useDispatch } from 'react-redux'
 import { Formik } from 'formik'
 import { useTranslation } from 'react-i18next'
 import { Button, Divider, Form, Checkbox, Message } from 'semantic-ui-react'
 
-import { useGetDeactivationLink } from 'client/hooks'
-
-import ConfirmModal from './confirm-modal'
-
-let showModal
+import { ModalName } from 'client/utils'
+import { toggleModal } from 'client/store/actions'
 
 const DeactivateAccounForm = () => {
   const { t } = useTranslation()
-  const { refetch: getDeactivationLink } = useGetDeactivationLink()
+  const dispatch = useDispatch()
 
   return (
     <>
-      <ConfirmModal
-        header={t('settingsPage.deactivation.confirmModal.header')}
-        snackBarMsg={t('settingsPage.deactivation.confirmModal.snackBarMsg')}
-        onProceedRequest={getDeactivationLink}
-      >
-        {_showModal => (showModal = _showModal)}
-      </ConfirmModal>
       <Message content={t('settingsPage.deactivation.info')} />
       <Divider hidden />
       <Formik initialValues={{ confirmed: false }} onSubmit={null}>
@@ -29,7 +20,7 @@ const DeactivateAccounForm = () => {
 
           const onSubmit = () => {
             setFieldValue('confirmed', false)
-            showModal()
+            dispatch(toggleModal(ModalName.DeleteAccountModal, true))
           }
 
           return (

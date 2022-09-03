@@ -24,9 +24,6 @@ export default {
         },
         sex: 'Sex',
       },
-      messages: {
-        saved: 'Saved !',
-      },
     },
     avatar: {
       sliders: {
@@ -44,9 +41,6 @@ export default {
         currentPassword: 'Current password',
         newPassword: 'New password',
       },
-      messages: {
-        saved: 'Saved !',
-      },
     },
     payment: {
       freeAccountInfo: 'This account is free of charge.',
@@ -58,10 +52,6 @@ export default {
     deactivation: {
       info: 'You can use this form to completely deactivate your account. Deactivation means your profile, all questions you ever created and all your answers to questions created by others will be removed. After submitting this form, you will receive an email with deactivation link which you have to click to confirm your decision and finalize deactivation. You will be able to use the same email to register with us again, but your content will never be restored.',
       label: 'I would like to deactivate my account.',
-      confirmModal: {
-        header: 'Deactivation',
-        snackBarMsg: 'Please check your mailbox for deactivation link.',
-      },
     },
     buttons: {
       submit: 'Submit',

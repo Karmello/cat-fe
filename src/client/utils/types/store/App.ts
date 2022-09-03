@@ -1,18 +1,15 @@
-import { AppError, AccountStatus } from 'atw-shared/utils'
-import { AppSnackBarType, PageKey } from 'client/utils'
+import { AccountStatus, AppMsgType } from 'atw-shared/utils'
 
 type App = {
-  currentAccountStatus: AccountStatus
-  currentPageKey: PageKey
+  accountStatus: AccountStatus
   snackBar: {
-    type?: AppSnackBarType
+    type?: AppMsgType
     msg?: string
     link?: {
       text: string
       href: string
     }
   }
-  error: AppError
 }
 
 export default App

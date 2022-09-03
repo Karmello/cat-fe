@@ -16,7 +16,7 @@ const ListItem = (props: Props) => {
   const { item, onItemClick, onAvatarClick } = props
 
   const {
-    app: { currentAccountStatus },
+    app: { accountStatus },
   } = useStoreData()
 
   const [isTextHovered, setIsTextHovered] = useState<boolean>(false)
@@ -33,7 +33,7 @@ const ListItem = (props: Props) => {
           <UserAvatar
             customUserId={item.creatorId.toString()}
             size="S"
-            onClick={currentAccountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
+            onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
           />
         </div>
         <div

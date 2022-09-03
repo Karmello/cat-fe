@@ -1,16 +1,22 @@
+import { useState } from 'react'
+import { useDispatch } from 'react-redux'
 import { Placeholder, Divider } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
+import { useLocation } from 'react-router-dom'
 
-import { ModalName, PageKey } from 'client/utils'
-import { canUserFetchQuestionDetails } from 'client/hooks/useStoreData'
+import { IQuestion } from 'atw-shared/utils'
+import { ModalName, QuestionSubmitFormValues } from 'client/utils'
+import { toggleModal } from 'client/store/actions'
+import { useStoreData, useSnackBar } from 'client/hooks'
+import { isAccountConfirmed } from 'client/hooks/useStoreData'
 
 import {
-  useCurrentQuestionContext,
-  useGetQuestion,
   useGetTopQuestions,
   useGetQuestions,
-  useStoreData,
-} from 'client/hooks'
+  useGetQuestion,
+  useCreateAnswer,
+  useUpdateAnswer,
+} from 'client/api'
 
 import ContextMenu from './ContextMenu/context-menu'
 import Heading from './Heading/heading'
@@ -18,33 +24,87 @@ import Nav from './Nav/nav'
 import SubmitForm from './SubmitForm/submit-form'
 import Stats from './Stats/stats'
 
-const Question = () => {
+type Props = {
+  data: IQuestion
+  isMakingRequest: boolean
+}
+
+const Question = ({ data, isMakingRequest }: Props) => {
+  const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
+  const { pathname } = useLocation()
+  const dispatch = useDispatch()
+  const { displaySnackBar } = useSnackBar()
+
   const {
-    app: { currentPageKey },
     modal,
+    api: { newQuestion },
   } = useStoreData()
 
-  const { isInReanswerMode } = useCurrentQuestionContext()
-
-  const { isLoading, isFetching, data } = useGetQuestion()
   const { data: questionsData } = useGetQuestions()
   const { data: topQuestionsData } = useGetTopQuestions()
+  const { refetch: refetchQuestion } = useGetQuestion()
 
-  let currentQuestion = data?.data[0]
-  if (!currentQuestion) {
+  const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer({
+    onError: err => {
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
+
+  const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer({
+    onError: err => {
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
+
+  let question = data
+
+  if (!question) {
     const { questionId } = modal[ModalName.QuestionModal]
-    if (currentPageKey === PageKey.HomePage) {
-      currentQuestion = topQuestionsData.data.find(q => q._id === questionId)
-    } else if (currentPageKey === PageKey.BrowseQuestionsPage) {
-      currentQuestion = questionsData.data.find(q => q._id === questionId)
+    if (pathname === '/home') {
+      question = topQuestionsData.data.find(q => q._id === questionId)
+    } else if (pathname === '/browse') {
+      question = questionsData.data.find(q => q._id === questionId)
+    } else if (pathname === '/create') {
+      question = newQuestion
     } else {
       return null
     }
   }
 
-  const displayNav = currentPageKey !== PageKey.QuestionPage
-  const displayLoader = (isLoading || isFetching) && canUserFetchQuestionDetails()
-  const displaySubmitForm = isEmpty(currentQuestion.voting) || isInReanswerMode
+  const onSubmit = async (
+    values: QuestionSubmitFormValues,
+    { resetForm }
+  ): Promise<unknown> => {
+    if (isAccountConfirmed()) {
+      if (!values.answer && !values.answers.some(item => item.selected)) return
+
+      if (!isInReanswerMode) {
+        return createAnswer({ question, formValues: values }).then(() => {
+          refetchQuestion().then(() => {
+            resetForm()
+          })
+        })
+      } else {
+        return updateAnswer({ question, formValues: values }).then(() => {
+          refetchQuestion().then(() => {
+            resetForm()
+            setIsInReanswerMode(false)
+          })
+        })
+      }
+    } else {
+      dispatch(toggleModal(ModalName.NoAccessModal, true))
+      return Promise.reject()
+    }
+  }
+
+  const displayNav = pathname !== '/question'
+  const displayLoader = isMakingRequest && isAccountConfirmed()
+  const displaySubmitForm = isEmpty(question.voting) || isInReanswerMode
 
   return (
     <>
@@ -52,24 +112,33 @@ const Question = () => {
         <div style={{ flex: 1 }}>
           {displayNav && (
             <Nav
-              currentQuestions={
-                currentPageKey === PageKey.HomePage ? topQuestionsData : questionsData
-              }
+              currentQuestions={pathname === '/home' ? topQuestionsData : questionsData}
+              isBlocked={isMakingRequest}
             />
           )}
         </div>
-        <ContextMenu question={currentQuestion} />
+        <ContextMenu
+          question={question}
+          isInReanswerMode={isInReanswerMode}
+          setIsInReanswerMode={setIsInReanswerMode}
+          isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
+        />
       </div>
       <Divider hidden />
-      <Heading data={currentQuestion} />
+      <Heading data={question} />
       {displayLoader ? (
         <Placeholder fluid style={{ height: '8px' }}>
           <Placeholder.Image rectangular />
         </Placeholder>
       ) : displaySubmitForm ? (
-        <SubmitForm currentQuestion={currentQuestion} />
+        <SubmitForm
+          question={question}
+          isInReanswerMode={isInReanswerMode}
+          setIsInReanswerMode={setIsInReanswerMode}
+          onSubmit={onSubmit}
+        />
       ) : (
-        <Stats currentQuestion={currentQuestion} />
+        <Stats currentQuestion={question} />
       )}
     </>
   )

@@ -1,27 +1,35 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Segment, Placeholder } from 'semantic-ui-react'
-import qs from 'qs'
 
-import { PageKey } from 'client/utils'
 import { Question } from 'client/components'
-import { usePage, useGetQuestion } from 'client/hooks'
+import { useGetQuestion } from 'client/api'
+import { useSnackBar, usePage } from 'client/hooks'
 
 const QuestionPage = () => {
-  const { getPageByKey } = usePage()
   const { pathname, search } = useLocation()
+  const { displaySnackBar } = useSnackBar()
+  const { navigateTo } = usePage()
 
-  const question = useGetQuestion()
+  const {
+    data,
+    refetch,
+    isLoading: isLoadingQuestion,
+    isFetching: isFetchingQuestion,
+  } = useGetQuestion({
+    onError: err => {
+      navigateTo({ path: '/browse', replaceInHistory: true })
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
   useEffect(() => {
-    const pagePath = getPageByKey(PageKey.QuestionPage)
-    if (pathname === pagePath.path) {
-      const { _id } = qs.parse(search.substring(1))
-      if (_id) question.refetch()
-    }
+    refetch()
   }, [pathname, search])
 
-  if (!question?.data?.data) {
+  if (!data?.data?.length) {
     return (
       <Placeholder fluid style={{ height: '75px' }}>
         <Placeholder.Image rectangular />
@@ -31,7 +39,10 @@ const QuestionPage = () => {
 
   return (
     <Segment raised>
-      <Question />
+      <Question
+        data={data.data[0]}
+        isMakingRequest={isLoadingQuestion || isFetchingQuestion}
+      />
     </Segment>
   )
 }

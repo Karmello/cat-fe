@@ -1,37 +1,36 @@
-import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Message, Button, Icon, Divider } from 'semantic-ui-react'
+import { Message, Button, Divider } from 'semantic-ui-react'
 
-import { IUser, AccountStatus } from 'atw-shared/utils'
-import { useGetActivationLink } from 'client/hooks'
+import { AccountStatus } from 'atw-shared/utils'
+import { useGetActivationLink } from 'client/api'
+import { useStoreData, useSnackBar } from 'client/hooks'
 
-type Props = {
-  user: IUser
-  currentAccountStatus: AccountStatus
-}
-
-const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
+const AccountActivationMsg = () => {
+  const { displaySnackBar } = useSnackBar()
   const { t } = useTranslation()
-  const { refetch: getActivationLink, isFetching } = useGetActivationLink()
+  const { refetch: getActivationLink, isFetching } = useGetActivationLink({
+    onSuccess: data => {
+      if (data?.msg) {
+        displaySnackBar(data.msg)
+      }
+    },
+    onError: err => {
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
-  const [done, setDone] = useState(false)
-
-  useEffect(() => {
-    user && setDone(false)
-  }, [user])
+  const {
+    api: { user },
+    app: { accountStatus },
+  } = useStoreData()
 
   const onClick = () => {
-    getActivationLink().then(
-      () => {
-        setDone(true)
-      },
-      () => {
-        setDone(false)
-      }
-    )
+    getActivationLink()
   }
 
-  if (!user || currentAccountStatus !== AccountStatus.CREATED) return null
+  if (!user || accountStatus !== AccountStatus.CREATED) return null
 
   return (
     <>
@@ -62,14 +61,9 @@ const AccountActivationMsg = ({ user, currentAccountStatus }: Props) => {
             <div>
               <Button
                 loading={isFetching}
-                icon={done ? <Icon name="check circle outline" /> : undefined}
-                content={
-                  !done
-                    ? t('rootPage.activationBox.buttons.send')
-                    : t('rootPage.activationBox.buttons.sent')
-                }
+                content={t('rootPage.activationBox.buttons.send')}
                 onClick={onClick}
-                disabled={isFetching || done}
+                disabled={isFetching}
               />
             </div>
           </div>

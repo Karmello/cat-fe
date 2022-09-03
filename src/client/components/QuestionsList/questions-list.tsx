@@ -1,10 +1,10 @@
 import { useDispatch } from 'react-redux'
-import { Placeholder, Divider } from 'semantic-ui-react'
+import { Placeholder, Divider, Header } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
-import { PageKey, ModalName, FormName } from 'client/utils'
+import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { useStoreData, usePage } from 'client/hooks'
+import { usePage } from 'client/hooks'
 
 import ListItem from './list-item'
 
@@ -12,24 +12,32 @@ type Props = {
   activePage?: number
   isLoading?: boolean
   data: IQuestion[]
+  title?: string
 }
 
-const QuestionsList = ({ activePage = 1, isLoading = false, data = [] }: Props) => {
-  const { form } = useStoreData()
+const QuestionsList = ({
+  activePage = 1,
+  isLoading = false,
+  data = [],
+  title,
+}: Props) => {
   const { navigateTo } = usePage()
   const dispatch = useDispatch()
 
-  const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
-
   return (
     <>
-      <div style={{ height: '15px' }}>
+      <div style={{ height: 15 }}>
         {isLoading && (
           <Placeholder fluid>
             <Placeholder.Line />
           </Placeholder>
         )}
       </div>
+      {title && (
+        <Header as="h4" color="blue">
+          {title}
+        </Header>
+      )}
       <Divider hidden />
       <div
         style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-around' }}
@@ -48,16 +56,15 @@ const QuestionsList = ({ activePage = 1, isLoading = false, data = [] }: Props) 
 
           const onAvatarClick = () =>
             !isLoading &&
-            navigateTo(PageKey.ProfilePage, { _id: item.creatorId.toString() })
-
-          let key = `${browseQuestionsForm.filter}_${item._id}`
-          if (browseQuestionsForm.userFilter) {
-            key += `_${browseQuestionsForm.userFilter._id}`
-          }
+            navigateTo({
+              path: '/profile',
+              query: { _id: item.creatorId.toString() },
+              blockIfReqOn: true,
+            })
 
           return (
             <div
-              key={key}
+              key={i}
               style={{
                 flexGrow: 1,
                 flexBasis: '33%',

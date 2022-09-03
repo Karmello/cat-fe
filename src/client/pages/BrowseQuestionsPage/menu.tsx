@@ -39,7 +39,6 @@ const Menu = ({ formikProps, isLoading = false }: Props) => {
                 content={label}
                 icon={<Icon {...icon} />}
                 onClick={onClick}
-                type="submit"
               />
             </div>
           )

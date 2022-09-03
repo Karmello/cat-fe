@@ -9,7 +9,6 @@ enum PageKey {
   BrowseQuestionsPage = 'BROWSE_QUESTIONS_PAGE',
   RandomQuestionPage = 'RANDOM_QUESTION_PAGE',
   QuestionPage = 'QUESTION_PAGE',
-  ErrorPage = 'ERROR_PAGE',
 }
 
 export default PageKey

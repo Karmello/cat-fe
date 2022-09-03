@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
-import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Formik } from 'formik'
 import { Form, Loader, Button, Divider } from 'semantic-ui-react'
 
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
-import { UpdatePasswordFormValues, AppSnackBarType } from 'client/utils'
+import { UpdatePasswordFormValues } from 'client/utils'
 import { handleError } from 'client/helpers'
-import { toggleSnackBar } from 'client/store/actions'
-import { useUpdatePassword, useApiDataMapper } from 'client/hooks'
+import { useApiDataMapper, useSnackBar } from 'client/hooks'
+import { useUpdatePassword } from 'client/api'
 
 import {
   checkPresence,
@@ -17,44 +16,40 @@ import {
   checkAlphaChars,
 } from 'client/validation'
 
-const initialValues = {
-  currentPassword: '',
-  newPassword: '',
-}
-
-let _setErrors
-
 const ChangePasswordForm = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch()
   const [apiErrors, setApiErrors] = useState(null)
   const { mutateAsync: updatePassword } = useUpdatePassword()
   const { parseApiErrors } = useApiDataMapper()
+  const { displaySnackBar } = useSnackBar()
 
-  useEffect(() => {
-    if (apiErrors) _setErrors(apiErrors)
-  }, [apiErrors])
-
-  const onSubmit = (values: UpdatePasswordFormValues, { resetForm }) => {
-    return updatePassword(values)
-      .then(() => {
-        resetForm(initialValues)
-        dispatch(
-          toggleSnackBar(
-            AppSnackBarType.Success,
-            t('settingsPage.password.messages.saved')
-          )
-        )
-      })
-      .catch(err => {
-        setApiErrors(parseApiErrors(err))
-      })
+  const onSubmit = (values: UpdatePasswordFormValues, { resetForm, setSubmitting }) => {
+    updatePassword(values).then(
+      data => {
+        resetForm({})
+        if (data?.msg) {
+          displaySnackBar(data.msg)
+        }
+      },
+      err => {
+        setSubmitting()
+        if (err?.valErr) {
+          setApiErrors(parseApiErrors(err?.valErr))
+        }
+      }
+    )
   }
 
   return (
     <Formik
-      initialValues={initialValues}
-      initialErrors={initialValues}
+      initialValues={{
+        currentPassword: '',
+        newPassword: '',
+      }}
+      initialErrors={{
+        currentPassword: '',
+        newPassword: '',
+      }}
       onSubmit={onSubmit}
       validateOnChange={false}
       validateOnBlur={false}
@@ -70,9 +65,12 @@ const ChangePasswordForm = () => {
           isValid,
           resetForm,
           setErrors,
+          dirty,
         } = formik
 
-        _setErrors = setErrors
+        useEffect(() => {
+          if (apiErrors) setErrors(apiErrors)
+        }, [apiErrors])
 
         const onCurrentPasswordChange = (e, { value }) => {
           const err = checkPresence(value)
@@ -144,7 +142,12 @@ const ChangePasswordForm = () => {
                     onClearBtnClick()
                   }}
                 />
-                <Button type="submit" color="blue">
+                <Button
+                  type="submit"
+                  color="blue"
+                  disabled={!dirty || !isValid}
+                  loading={isSubmitting}
+                >
                   {t('settingsPage.buttons.save')}
                 </Button>
               </Button.Group>

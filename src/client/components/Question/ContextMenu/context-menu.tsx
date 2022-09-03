@@ -1,56 +1,65 @@
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
+import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
-import { AccountStatus, IQuestion } from 'atw-shared/utils'
-import { APP_ICONS, PageKey, ModalName, AppSnackBarType } from 'client/utils'
+import { AccountStatus, IQuestion, AppMsgType } from 'atw-shared/utils'
+import { APP_ICONS, ModalName } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
-
-import {
-  useCurrentQuestionContext,
-  useStoreData,
-  useGetQuestion,
-  usePage,
-  useFollowQuestion,
-  useUnfollowQuestion,
-} from 'client/hooks'
+import { useStoreData, useSnackBar } from 'client/hooks'
+import { useGetQuestion, useFollowQuestion, useUnfollowQuestion } from 'client/api'
 
 import { copyToClipboard } from './helpers'
 
 type Props = {
   question: IQuestion
+  isInReanswerMode: boolean
+  setIsInReanswerMode: (isInReanswerMode: boolean) => void
+  isDisabled: boolean
 }
 
-const ContextMenu = ({ question }: Props) => {
+const ContextMenu = ({
+  question,
+  isInReanswerMode,
+  setIsInReanswerMode,
+  isDisabled,
+}: Props) => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
+  const { pathname } = useLocation()
+  const { displaySnackBar } = useSnackBar()
+
   const {
     api: { user },
-    app: { currentAccountStatus, currentPageKey },
+    app: { accountStatus },
   } = useStoreData()
 
-  const { getPageByKey } = usePage()
-  const { isFetching, refetch, data: questionData } = useGetQuestion()
+  const { refetch: refetchQuestion } = useGetQuestion()
 
   const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion({
-      questionId: String(questionData?.data[0]._id),
       onSuccess: () => {
-        refetch()
+        refetchQuestion()
+      },
+      onError: err => {
+        if (err?.msg) {
+          displaySnackBar(err.msg)
+        }
       },
     })
 
   const { mutate: unfollowQuestion, isLoading: isLoadingUnfollowQuestion } =
     useUnfollowQuestion({
-      questionId: String(questionData?.data[0]._id),
       onSuccess: () => {
-        refetch()
+        refetchQuestion()
+      },
+      onError: err => {
+        if (err?.msg) {
+          displaySnackBar(err.msg)
+        }
       },
     })
-
-  const { isSubmitting, isInReanswerMode, setIsInReanswerMode } =
-    useCurrentQuestionContext()
 
   let isDeletable = false
   let isFollowable = false
@@ -58,7 +67,7 @@ const ContextMenu = ({ question }: Props) => {
   let isReanswerable = false
 
   if (user) {
-    if (currentAccountStatus === AccountStatus.PAID) {
+    if (accountStatus === AccountStatus.PAID) {
       isDeletable = user._id === question.creatorId
       isFollowable = user._id !== question.creatorId
       isReportable = user._id !== question.creatorId
@@ -71,7 +80,7 @@ const ContextMenu = ({ question }: Props) => {
       label: t('question.contextMenu.items.refresh'),
       icon: APP_ICONS.refresh,
       onClick: () => {
-        refetch()
+        refetchQuestion()
       },
       hide: !isReanswerable || isInReanswerMode,
     },
@@ -89,21 +98,13 @@ const ContextMenu = ({ question }: Props) => {
       label: t('question.contextMenu.items.share'),
       icon: APP_ICONS.share,
       onClick: () => {
-        const href =
-          window.location.origin +
-          getPageByKey(PageKey.QuestionPage).path +
-          '?_id=' +
-          question._id
+        const href = window.location.origin + '/question?_id=' + question._id
         copyToClipboard(href)
         dispatch(
-          toggleSnackBar(
-            AppSnackBarType.Success,
-            t('question.contextMenu.msgs.linkCopied'),
-            {
-              text: t('question.contextMenu.msgs.open'),
-              href,
-            }
-          )
+          toggleSnackBar(AppMsgType.Success, t('question.contextMenu.msgs.linkCopied'), {
+            text: t('question.contextMenu.msgs.open'),
+            href,
+          })
         )
       },
     },
@@ -115,9 +116,9 @@ const ContextMenu = ({ question }: Props) => {
       onClick: () => {
         if (isFollowable) {
           if (!question.isFollowedByRequestor) {
-            followQuestion()
+            followQuestion({ questionId: String(question?._id) })
           } else {
-            unfollowQuestion()
+            unfollowQuestion({ questionId: String(question?._id) })
           }
         }
       },
@@ -145,7 +146,7 @@ const ContextMenu = ({ question }: Props) => {
     },
   ]
 
-  if (currentPageKey !== PageKey.QuestionPage) {
+  if (pathname !== '/question') {
     menuItems.push({
       label: t('question.contextMenu.items.close'),
       icon: APP_ICONS.close,
@@ -158,7 +159,7 @@ const ContextMenu = ({ question }: Props) => {
   return (
     <ReusableContextMenu
       label={t('question.contextMenu.label')}
-      isDisabled={isFetching || isSubmitting}
+      isDisabled={isDisabled}
       isLoading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
       items={menuItems}
       style={{ width: 120 }}

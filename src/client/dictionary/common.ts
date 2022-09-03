@@ -13,6 +13,11 @@ export default {
       clear: 'Clear',
       deactivate: 'Deactivate',
     },
+    errors: {
+      somethingWentWrong: 'Something went wrong !',
+      requestTimeout: 'Request timeout !',
+      noSuchUser: 'No such user',
+    },
     sex: {
       female: 'Female',
       male: 'Male',

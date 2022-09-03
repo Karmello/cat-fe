@@ -1,22 +1,16 @@
 enum ActionName {
   // app
-  StoreStatsData = 'STORE_STATS_DATA',
-  StoreAuthToken = 'STORE_AUTH_TOKEN',
-  SetError = 'SET_ERROR',
-  SwitchPage = 'SWITCH_PAGE',
   ToggleModal = 'TOGGLE_MODAL',
   ToggleSnackBar = 'TOGGLE_SNACK_BAR',
   // form
-  StoreFormState = 'STORE_FORM_STATE',
+  SetFormState = 'SET_FORM_STATE',
   ResetFormState = 'RESET_FORM_STATE',
   // page
-  SwitchSettingsPageTab = 'SWITCH_SETTINGS_PAGE_TAB',
+  SetSettingsPageTab = 'SET_SETTINGS_PAGE_TAB',
   // user
-  StoreUser = 'STORE_USER',
-  SetCurrentAccountStatus = 'SET_CURRENT_ACCOUNT_STATUS',
-  // question
-  StoreQuestionData = 'STORE_QUESTION_DATA',
-  ResetQuestionsData = 'RESET_QUESTIONS_DATA',
+  SetUser = 'SET_USER',
+  SetNewQuestion = 'SET_NEW_QUESTION',
+  SetAccountStatus = 'SET_ACCOUNT_STATUS',
 }
 
 export default ActionName

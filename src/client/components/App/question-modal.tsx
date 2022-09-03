@@ -3,34 +3,53 @@ import { useDispatch } from 'react-redux'
 import { Modal } from 'semantic-ui-react'
 
 import { ModalName } from 'client/utils'
-import { storeQuestionData, toggleModal } from 'client/store/actions'
-import { canUserFetchQuestionDetails } from 'client/hooks/useStoreData'
+import { toggleModal } from 'client/store/actions'
 import { Question } from 'client/components'
-import { useStoreData, useGetQuestion } from 'client/hooks'
+import { useStoreData, useSnackBar } from 'client/hooks'
+import { isAccountConfirmed } from 'client/hooks/useStoreData'
+import { useGetQuestion } from 'client/api'
+import { getQueryClient } from 'client/setup/render'
 
 const QuestionModal = () => {
+  const queryClient = getQueryClient()
   const { modal } = useStoreData()
+  const dispatch = useDispatch()
+  const { displaySnackBar } = useSnackBar()
 
   const questionModal = modal[ModalName.QuestionModal]
   const deleteQuestionModal = modal[ModalName.DeleteQuestionModal]
   const reportQuestionModal = modal[ModalName.ReportQuestionModal]
 
-  const dispatch = useDispatch()
-  const question = useGetQuestion()
+  const {
+    data,
+    refetch,
+    isLoading: isLoadingQuestion,
+    isFetching: isFetchingQuestion,
+  } = useGetQuestion({
+    onError: err => {
+      onClose()
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
   useEffect(() => {
-    if (questionModal.questionId && canUserFetchQuestionDetails()) {
-      question.refetch()
+    if (questionModal.questionId && isAccountConfirmed()) {
+      refetch()
     }
   }, [questionModal.questionId])
 
   const onClose = () => {
-    dispatch(toggleModal(ModalName.QuestionModal, false, null))
-    dispatch(storeQuestionData(null))
+    if (!queryClient.isFetching() && !queryClient.isMutating()) {
+      dispatch(toggleModal(ModalName.QuestionModal, false, null))
+    }
   }
 
   return useMemo(() => {
-    if (!questionModal.questionId) return null
+    if (!questionModal.questionId) {
+      return null
+    }
     return (
       <Modal
         open={
@@ -41,11 +60,20 @@ const QuestionModal = () => {
         style={{ height: 'calc(92vh)', overflowY: 'scroll' }}
       >
         <Modal.Content>
-          <Question />
+          <Question
+            data={data?.data[0]}
+            isMakingRequest={isLoadingQuestion || isFetchingQuestion}
+          />
         </Modal.Content>
       </Modal>
     )
-  }, [questionModal.questionId, deleteQuestionModal.open, reportQuestionModal.open])
+  }, [
+    questionModal.questionId,
+    deleteQuestionModal.open,
+    reportQuestionModal.open,
+    isLoadingQuestion,
+    isFetchingQuestion,
+  ])
 }
 
 export default QuestionModal

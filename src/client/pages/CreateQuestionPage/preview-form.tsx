@@ -83,7 +83,11 @@ const PreviewForm = ({ formikProps }: Props) => {
           <Button color="blue" onClick={() => !isSubmitting && onGoBack()} basic>
             {t('createQuestionPage.buttons.back')}
           </Button>
-          <Button color="blue" onClick={() => !isSubmitting && onSubmitBtnClick()}>
+          <Button
+            color="blue"
+            loading={isSubmitting}
+            onClick={() => !isSubmitting && onSubmitBtnClick()}
+          >
             {t('createQuestionPage.buttons.create')}
           </Button>
         </Button.Group>

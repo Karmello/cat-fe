@@ -28,13 +28,11 @@ export default (state: State) => {
       ...state.configuration,
     },
     app: {
-      currentAccountStatus: AccountStatus.UNKNOWN,
-      currentPageKey: PageKey.RootPage,
+      accountStatus: AccountStatus.UNKNOWN,
       snackBar: {
         type: null,
         msg: '',
       },
-      error: null,
     },
     modal: {
       [ModalName.QuestionModal]: {
@@ -50,7 +48,7 @@ export default (state: State) => {
       [ModalName.NoAccessModal]: {
         open: false,
       },
-      [ModalName.ConfirmModal]: {
+      [ModalName.DeleteAccountModal]: {
         open: false,
       },
     },
@@ -62,18 +60,7 @@ export default (state: State) => {
     },
     api: {
       user: null,
-      question: null,
-      questions: {
-        data: [],
-        count: 0,
-      },
-      stats: {
-        count: {
-          users: 0,
-          questions: 0,
-          answers: 0,
-        },
-      },
+      newQuestion: null,
     },
   }
 }

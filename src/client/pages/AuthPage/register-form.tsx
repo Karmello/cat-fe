@@ -25,7 +25,7 @@ import {
 
 import { RegisterFormValues } from 'client/utils'
 import { handleError } from 'client/helpers'
-import { useGetCountries } from 'client/hooks'
+import { useGetCountries } from 'client/api'
 
 let maxDateOfBirth = new Date()
 if (process.env.NODE_ENV === AppEnv.Test) {
@@ -45,7 +45,17 @@ const RegisterForm = ({
   setRegisApiErrors,
 }: Props) => {
   const { t } = useTranslation()
-  const { data: countries, isLoading: isLoadingCountries } = useGetCountries()
+
+  const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
+    onError: err => {
+      if (err?.msg) {
+        setRegisApiErrors({
+          ...regisApiErrors,
+          country: err.msg.text,
+        })
+      }
+    },
+  })
 
   return (
     <Formik
@@ -118,8 +128,9 @@ const RegisterForm = ({
           const err = checkPresence(value)
           setFieldError('dateOfBirth', err || undefined)
           if (value) {
-            value.setHours(-value.getTimezoneOffset() / 60)
-            setFieldValue('dateOfBirth', value.toISOString().substring(0, 10))
+            const dateValue = new Date(value)
+            dateValue.setHours(-new Date(dateValue).getTimezoneOffset() / 60)
+            setFieldValue('dateOfBirth', dateValue.toISOString().substring(0, 10))
           }
         }
 

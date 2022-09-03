@@ -1,0 +1,160 @@
+import { Header, Icon, Divider, Segment, Button, Loader } from 'semantic-ui-react'
+import { useDispatch } from 'react-redux'
+import { useTranslation } from 'react-i18next'
+
+import { AccountStatus, Filter, IUser, SortBy } from 'atw-shared/utils'
+import { COUNTRY_FLAG_SIZE, FormName } from 'client/utils'
+import { useDate, useStoreData, useUrlManager, usePage } from 'client/hooks'
+import { setFormState } from 'client/store/actions'
+import { useGetCountries } from 'client/api'
+import { isAccountFull } from 'client/hooks/useStoreData'
+
+import Stats from './stats'
+
+type Props = {
+  data: {
+    count: {
+      questions: number
+      answers: number
+    }
+    user: IUser
+  }
+  isLoading: boolean
+}
+
+const Badge = ({ data, isLoading }: Props) => {
+  const { t } = useTranslation()
+  const dispatch = useDispatch()
+  const { passedSince } = useDate()
+  const { navigateTo } = usePage()
+  const { getCountryFlagUrl } = useUrlManager()
+
+  const { data: countries } = useGetCountries({})
+
+  const {
+    app: { accountStatus },
+    api: { user },
+  } = useStoreData()
+
+  const countryLabel =
+    data && countries?.find(item => item.value === data.user.country).text
+
+  const src = getCountryFlagUrl(data?.user)
+  const showGoToQuestionsButton = isAccountFull() && data?.count.questions > 0
+
+  const onUserQuestionsClick = () => {
+    const values = {
+      filter: Filter.Created,
+      sortBy: SortBy.DateCreated,
+      userFilter: null,
+    }
+    if (data.user._id !== user._id) {
+      values.userFilter = {
+        _id: data.user._id,
+        username: data.user.username,
+      }
+    }
+    dispatch(setFormState(FormName.BrowseQuestionsForm, values))
+    navigateTo({ path: '/browse', blockIfReqOn: true })
+  }
+
+  return (
+    <Segment padded>
+      {isLoading && (
+        <div style={{ margin: 25 }}>
+          <Loader active />
+        </div>
+      )}
+      {!isLoading && (
+        <>
+          <div style={{ display: 'flex' }}>
+            <div style={{ flex: 1 }}>
+              <Header>
+                <span style={{ textDecoration: 'underline' }}>{data?.user.username}</span>
+                {user._id === data?.user._id && user.config.payment && (
+                  <span
+                    style={{
+                      marginLeft: '7px',
+                      position: 'relative',
+                      bottom: '1px',
+                    }}
+                  >
+                    <Icon
+                      title={t('profilePage.badge.fullAccount')}
+                      name="star"
+                      color="yellow"
+                    />
+                  </span>
+                )}
+              </Header>
+              <Header.Subheader>
+                <div style={{ display: 'flex', alignItems: 'flex-end' }}>
+                  <div>
+                    <a href={'mailto:' + data?.user.email}>{data?.user.email}</a>
+                  </div>
+                  <div>
+                    {user._id === data?.user._id && (
+                      <span
+                        style={{
+                          marginLeft: '7px',
+                          position: 'relative',
+                          top: '-2px',
+                        }}
+                      >
+                        {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
+                          accountStatus
+                        ) && (
+                          <Icon
+                            title={t('profilePage.badge.emailStatus.confirmed')}
+                            name="check"
+                            color="green"
+                            size="large"
+                          />
+                        )}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </Header.Subheader>
+              <Header.Subheader style={{ marginTop: 5 }}>
+                {t('profilePage.badge.userSinceInfo', {
+                  timePassed: passedSince(data?.user.config.registeredAt),
+                })}
+              </Header.Subheader>
+            </div>
+            <div>
+              <img
+                src={src}
+                title={countryLabel}
+                alt={countryLabel}
+                width={COUNTRY_FLAG_SIZE}
+                height={COUNTRY_FLAG_SIZE / 1.5}
+                style={{
+                  position: 'relative',
+                  top: '-8px',
+                  border: '1px dotted',
+                }}
+              />
+            </div>
+          </div>
+          <Divider section />
+          <Stats count={data?.count} />
+          {showGoToQuestionsButton && (
+            <>
+              <Divider section />
+              <div style={{ textAlign: 'center' }}>
+                <Button
+                  color="blue"
+                  content={t('profilePage.buttons.goToQuestions')}
+                  onClick={onUserQuestionsClick}
+                />
+              </div>
+            </>
+          )}
+        </>
+      )}
+    </Segment>
+  )
+}
+
+export default Badge

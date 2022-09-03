@@ -114,6 +114,18 @@ const NewQuestionForm = ({ formikProps }: Props) => {
     }
   }
 
+  const onAddAnswerClick = e => {
+    if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) {
+      onChangeNumOfAnswersBtnClick(e, { value: currentNumOfAnswers + 1 })
+    }
+  }
+
+  const onRemoveAnswerClick = e => {
+    if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) {
+      onChangeNumOfAnswersBtnClick(e, { value: currentNumOfAnswers - 1 })
+    }
+  }
+
   const onClearBtnClick = () => {
     window.scrollTo(0, 0)
     resetForm({
@@ -166,6 +178,23 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                 error={handleError(errors, 'text')}
               />
               <Divider hidden />
+              <Button
+                basic
+                floated="right"
+                icon="plus"
+                size="tiny"
+                disabled={currentNumOfAnswers === MAX_NUM_OF_ANSWERS}
+                onClick={onAddAnswerClick}
+              />
+              <Button
+                basic
+                floated="right"
+                icon="minus"
+                size="tiny"
+                disabled={currentNumOfAnswers === MIN_NUM_OF_ANSWERS}
+                onClick={onRemoveAnswerClick}
+              />
+              <Divider hidden />
               {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => {
                 const name = `answers[${n - 1}].text`
                 const errorFieldName = `answer${n}`
@@ -179,7 +208,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                       autoComplete="off"
                       error={handleError(errors, errorFieldName)}
                     />
-                    <Divider hidden />
+                    <div style={{ marginBottom: 10 }} />
                   </div>
                 )
               })}
@@ -204,7 +233,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                     style={{ whiteSpace: 'nowrap', marginLeft: '15px' }}
                   />
                 </div>
-                <div style={optionCellStyle}>
+                {/* <div style={optionCellStyle}>
                   <Form.Dropdown
                     label={t('createQuestionPage.fields.numOfAnswers')}
                     text={String(currentNumOfAnswers)}
@@ -217,7 +246,7 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                     inline
                     pointing="top right"
                   />
-                </div>
+                </div> */}
                 <div style={optionCellStyle}>
                   <Form.Dropdown
                     name="options.maxSelectable"

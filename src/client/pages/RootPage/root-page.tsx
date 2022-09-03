@@ -1,30 +1,11 @@
-import { useEffect, useMemo } from 'react'
-import { useDispatch } from 'react-redux'
-import { useLocation } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
+import { useEffect } from 'react'
+import { Route, useLocation } from 'react-router-dom'
 
-import { X_AUTH_TOKEN, AccountStatus, Filter } from 'atw-shared/utils'
-import { PageKey, AppSnackBarType, FormName } from 'client/utils'
-
-import {
-  useStoreData,
-  useLocalStorage,
-  usePage,
-  useAuthenticateUser,
-  useApiDataMapper,
-} from 'client/hooks'
-
-import {
-  switchPage,
-  toggleSnackBar,
-  storeUser,
-  storeAuthToken,
-  resetFormState,
-  resetQuestionsData,
-  switchSettingsPageTab,
-  setCurrentAccountStatus,
-  storeFormState,
-} from 'client/store/actions'
+import { X_AUTH_TOKEN } from 'atw-shared/utils'
+import { useLocalStorage, useSnackBar, usePage } from 'client/hooks'
+import { useAuthenticateUser } from 'client/api'
+import * as pages from 'client/pages'
+import { setLoggedIn, isLoggedIn } from 'client/hooks/useStoreData'
 
 import Loader from './loader'
 import TopBar from './top-bar'
@@ -32,144 +13,91 @@ import Footer from './footer'
 import AccountActivationMsg from './account-activation-msg'
 import PageContainer from './page-container'
 
+const paths = [
+  '/',
+  '/auth',
+  '/home',
+  '/browse',
+  '/random',
+  '/create',
+  '/question',
+  '/profile',
+  '/settings',
+  '/about',
+]
+
 const RootPage = () => {
-  const { getPageByKey, getPageByPath, navigateTo } = usePage()
-  const { getItem, removeItem } = useLocalStorage()
-  const { t } = useTranslation()
-  const { getAccountStatus } = useApiDataMapper()
-
   const {
-    app: { currentAccountStatus, currentPageKey },
-    api: { user },
-  } = useStoreData()
+    mutateAsync: authenticate,
+    isSuccess,
+    isError,
+  } = useAuthenticateUser({
+    authType: 'TOKEN',
+    onSuccess: data => {
+      setLoggedIn(data.user)
+      if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
+        navigateTo({ path: '/profile?_id=' + data.user._id })
+      }
+    },
+    onError: err => {
+      navigateTo({ path: '/auth' })
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
-  const dispatch = useDispatch()
   const { pathname } = useLocation()
+  const { getItem } = useLocalStorage()
+  const { displaySnackBar } = useSnackBar()
+  const { navigateTo } = usePage()
 
-  const updateCurrentPageKey = (targetPageKey: PageKey) => {
-    if (targetPageKey !== currentPageKey) {
-      dispatch(switchPage(targetPageKey))
+  const token = getItem(X_AUTH_TOKEN)
+  const isUserLoggedIn = isLoggedIn()
+
+  useEffect(() => {
+    if (token) {
+      authenticate()
+    } else if (
+      ['/', '/profile', '/settings'].includes(pathname) ||
+      !paths.includes(pathname)
+    ) {
+      navigateTo({ path: '/auth' })
     }
+  }, [])
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  if (token && !isUserLoggedIn && !isSuccess && !isError) {
+    return <Loader isLoading />
   }
 
-  const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser()
+  if (isUserLoggedIn && ['/auth'].includes(pathname)) {
+    navigateTo({ path: '/home', replaceInHistory: true })
+  } else if (!isUserLoggedIn && ['/profile', '/settings'].includes(pathname)) {
+    navigateTo({ path: '/auth', replaceInHistory: true })
+  }
 
-  // redirecting unknown user to authorization page on initial app enter
-  useEffect(() => {
-    const authToken = getItem(X_AUTH_TOKEN)
-    if (!authToken) {
-      const targetPage = getPageByPath(pathname)
-      if (targetPage?.disableRedirectToAuth) {
-        updateCurrentPageKey(targetPage.key)
-      } else {
-        navigateTo(PageKey.AuthPage, undefined, true)
-        updateCurrentPageKey(PageKey.AuthPage)
-      }
-    }
-  }, [])
-
-  // authenticating user on initial app enter when token available
-  useEffect(() => {
-    const authToken = getItem(X_AUTH_TOKEN)
-    if (authToken) {
-      authenticate().then(
-        data => {
-          dispatch(storeUser(data))
-          dispatch(setCurrentAccountStatus(getAccountStatus(data)))
-          dispatch(
-            storeFormState(FormName.BrowseQuestionsForm, {
-              filter: Filter.NotAnswered,
-            })
-          )
-          const targetPage = getPageByPath(pathname)
-          if (!targetPage || targetPage.disableOnInitEnter) {
-            navigateTo(PageKey.HomePage)
-            updateCurrentPageKey(PageKey.HomePage)
-          } else {
-            updateCurrentPageKey(targetPage.key)
-          }
-        },
-        () => {
-          removeItem(X_AUTH_TOKEN)
-          dispatch(storeUser(null))
-          dispatch(storeAuthToken(null))
-          dispatch(resetQuestionsData())
-          dispatch(resetFormState(FormName.BrowseQuestionsForm))
-          dispatch(resetFormState(FormName.AuthenticationForm))
-          dispatch(switchSettingsPageTab(1))
-          dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
-
-          const targetPage = getPageByPath(pathname)
-          if (targetPage.key !== PageKey.AuthPage) {
-            navigateTo(PageKey.AuthPage)
-          }
-          updateCurrentPageKey(PageKey.AuthPage)
-          dispatch(toggleSnackBar(AppSnackBarType.Info, t('rootPage.sessionExpired')))
-        }
-      )
-    }
-  }, [])
-
-  // handling unknown user page change
-  useEffect(() => {
-    const authToken = getItem(X_AUTH_TOKEN)
-    // making sure it's unknown user and it's not an initial app enter
-    if (!authToken && currentPageKey !== PageKey.RootPage) {
-      const targetPage = getPageByPath(pathname)
-      // when navigating to any other page then root
-      if (![PageKey.RootPage].includes(targetPage.key)) {
-        // when target page requires authentication
-        if (targetPage.authRequired) {
-          navigateTo(PageKey.AuthPage, undefined, true)
-          updateCurrentPageKey(PageKey.AuthPage)
-        } else {
-          updateCurrentPageKey(targetPage.key)
-        }
-      }
-    }
-  }, [pathname])
-
-  // handling authenticated user page change
-  useEffect(() => {
-    const authToken = getItem(X_AUTH_TOKEN)
-    // making sure it's authenticated user and it's not an initial app enter
-    if (authToken && currentPageKey !== PageKey.RootPage) {
-      const targetPage = getPageByPath(pathname)
-      // when trying to navigate to authorization page
-      if (targetPage.key === PageKey.AuthPage) {
-        navigateTo(PageKey.HomePage, undefined, true)
-        updateCurrentPageKey(PageKey.HomePage)
-      } else {
-        // navigating to any other page then auth page
-        updateCurrentPageKey(targetPage.key)
-      }
-    }
-  }, [pathname])
-
-  return useMemo(() => {
-    // Showing white empty page when root page as current page
-    if (currentPageKey === PageKey.RootPage) {
-      return <Loader isLoading={isAuthenticating} />
-    }
-
-    const currentPage = getPageByKey(currentPageKey)
-
-    return (
-      <>
-        <TopBar />
-        <PageContainer>
-          {currentPageKey !== PageKey.ErrorPage && (
-            <AccountActivationMsg
-              user={user}
-              currentAccountStatus={currentAccountStatus}
-            />
-          )}
-          <currentPage.component />
-        </PageContainer>
-        <Footer />
-      </>
-    )
-  }, [currentPageKey, isAuthenticating])
+  return (
+    <>
+      <TopBar />
+      <PageContainer>
+        <AccountActivationMsg />
+        <Route exact path="/auth" component={pages.AuthPage} />
+        <Route exact path="/profile" component={pages.ProfilePage} />
+        <Route exact path="/settings" component={pages.SettingsPage} />
+        <Route exact path="/question" component={pages.QuestionPage} />
+        <Route exact path="/home" component={pages.HomePage} />
+        <Route exact path="/browse" component={pages.BrowseQuestionsPage} />
+        <Route exact path="/random" component={pages.RandomQuestionPage} />
+        <Route exact path="/create" component={pages.CreateQuestionPage} />
+        <Route exact path="/about" component={pages.AboutPage} />
+      </PageContainer>
+      <Footer />
+    </>
+  )
 }
 
 export default RootPage

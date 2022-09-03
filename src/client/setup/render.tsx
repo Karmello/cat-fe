@@ -46,6 +46,9 @@ export default () => {
         refetchOnWindowFocus: false,
         retry: false,
       },
+      mutations: {
+        retry: false,
+      },
     },
   })
 

@@ -1,4 +1,5 @@
 import keys from 'lodash/keys'
+import { Error } from 'mongoose'
 
 import { IUser, AccountStatus } from 'atw-shared/utils'
 
@@ -19,12 +20,13 @@ export default () => {
     return accountStatus
   }
 
-  const parseApiErrors = (
-    errors: Record<string, { properties: { message: string }; message: string }>
-  ): Record<string, string> => {
+  const parseApiErrors = (errors: {
+    [field: string]: Error.ValidatorError
+  }): Record<string, string> => {
     const parsed = {}
     keys(errors).forEach(
-      key => (parsed[String(key)] = errors[key].properties.message || errors[key].message)
+      key =>
+        (parsed[String(key)] = errors[key].properties?.message || errors[key].message)
     )
     return parsed
   }

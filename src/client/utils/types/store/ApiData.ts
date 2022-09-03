@@ -1,13 +1,8 @@
-import { IQuestion, IUser, IStats } from 'atw-shared/utils'
+import { IQuestion, IUser } from 'atw-shared/utils'
 
 type ApiData = {
   user?: IUser
-  question?: IQuestion
-  questions: {
-    count: number
-    data: IQuestion[]
-  }
-  stats: IStats
+  newQuestion?: IQuestion
 }
 
 export default ApiData

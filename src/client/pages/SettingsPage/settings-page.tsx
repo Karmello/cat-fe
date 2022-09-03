@@ -2,17 +2,13 @@ import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
-import { IUser, AccountStatus, SocketEvent } from 'atw-shared/utils'
+import { AccountStatus } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'client/utils'
-import { getSocket } from 'client/setup/socket'
 import { SectionContainer } from 'client/components'
 import { useStoreData, useUrlManager } from 'client/hooks'
+import { getQueryClient } from 'client/setup/render'
 
-import {
-  switchSettingsPageTab,
-  storeUser,
-  setCurrentAccountStatus,
-} from 'client/store/actions'
+import { setSettingsPageTab } from 'client/store/actions'
 
 import UpdateUserDetailsForm from './update-user-details-form'
 import DeactivateAccounForm from './deactivate-account-form'
@@ -24,9 +20,10 @@ import styles from 'client/styles.module.css'
 const SettingsPage = () => {
   const { t } = useTranslation()
   const { getAssetUrl } = useUrlManager()
+  const queryClient = getQueryClient()
 
   const {
-    app: { currentAccountStatus },
+    app: { accountStatus },
     environment: { FULL_ACCOUNT_PAYMENT_LINK },
     page: {
       [PageKey.SettingsPage]: { activeTabNo },
@@ -37,17 +34,22 @@ const SettingsPage = () => {
   if (!user) return null
 
   const dispatch = useDispatch()
-  const socket = getSocket()
 
-  socket.on(SocketEvent.FullAccountUpdate, (data: IUser) => {
-    dispatch(storeUser(data))
-    if (data.config.payment) dispatch(setCurrentAccountStatus(AccountStatus.PAID))
-  })
+  const onTabSwitch = (tabNo: number) => {
+    return () => {
+      if (!queryClient.isFetching() && !queryClient.isMutating()) {
+        dispatch(setSettingsPageTab(tabNo))
+      }
+    }
+  }
 
-  const onTabSwitch = (tabNo: number) => () => dispatch(switchSettingsPageTab(tabNo))
-  const onMakePaymentBtnClick = () => window.open(FULL_ACCOUNT_PAYMENT_LINK, '_blank')
-  const onTransactionDetailsBtnClick = () =>
+  const onMakePaymentBtnClick = () => {
+    window.open(FULL_ACCOUNT_PAYMENT_LINK, '_blank')
+  }
+
+  const onTransactionDetailsBtnClick = () => {
     window.open(user.config.payment.data.object.receipt_url, '_blank')
+  }
 
   return (
     <SectionContainer name={PageKey.SettingsPage}>
@@ -80,7 +82,7 @@ const SettingsPage = () => {
                   <Button
                     disabled={
                       ![AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
-                        currentAccountStatus
+                        accountStatus
                       )
                     }
                     basic
@@ -95,7 +97,7 @@ const SettingsPage = () => {
                   <Button
                     disabled={
                       ![AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
-                        currentAccountStatus
+                        accountStatus
                       )
                     }
                     basic
@@ -121,7 +123,7 @@ const SettingsPage = () => {
           </Grid>
         </Grid.Column>
         <Grid.Column width={11}>
-          {activeTabNo === 1 && (
+          <div style={{ display: activeTabNo === 1 ? 'initial' : 'none' }}>
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={9}>
@@ -129,8 +131,8 @@ const SettingsPage = () => {
                 </Grid.Column>
               </Grid.Row>
             </Grid>
-          )}
-          {activeTabNo === 2 && (
+          </div>
+          <div style={{ display: activeTabNo === 2 ? 'initial' : 'none' }}>
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={9}>
@@ -138,8 +140,8 @@ const SettingsPage = () => {
                 </Grid.Column>
               </Grid.Row>
             </Grid>
-          )}
-          {activeTabNo === 3 && (
+          </div>
+          <div style={{ display: activeTabNo === 3 ? 'initial' : 'none' }}>
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={15}>
@@ -147,8 +149,8 @@ const SettingsPage = () => {
                 </Grid.Column>
               </Grid.Row>
             </Grid>
-          )}
-          {activeTabNo === 4 && (
+          </div>
+          <div style={{ display: activeTabNo === 4 ? 'initial' : 'none' }}>
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={10}>
@@ -188,8 +190,8 @@ const SettingsPage = () => {
                 </Grid.Column>
               </Grid.Row>
             </Grid>
-          )}
-          {activeTabNo === 5 && (
+          </div>
+          <div style={{ display: activeTabNo === 5 ? 'initial' : 'none' }}>
             <Grid stackable centered>
               <Grid.Row verticalAlign="top">
                 <Grid.Column width={13}>
@@ -197,7 +199,7 @@ const SettingsPage = () => {
                 </Grid.Column>
               </Grid.Row>
             </Grid>
-          )}
+          </div>
         </Grid.Column>
       </Grid>
     </SectionContainer>

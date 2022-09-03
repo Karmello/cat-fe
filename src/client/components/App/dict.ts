@@ -16,10 +16,6 @@ export default {
           badContent: 'It has got an inappropriate content',
           wrongLanguage: 'It is written in a wrong language',
         },
-        msgs: {
-          questionReportedMsg: 'We have got your report',
-          questionAlreadyReportedMsg: 'You cannot report the same question twice',
-        },
       },
       noAccess: {
         header: 'Stop',
@@ -30,7 +26,8 @@ export default {
             'To activate all the features for good, please go to settings and make one time payment.',
         },
       },
-      confirm: {
+      deleteAccount: {
+        header: 'Deactivation',
         content: 'Are you sure you want to proceed with this action ?',
       },
     },

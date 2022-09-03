@@ -1,35 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
 
-import { X_AUTH_TOKEN, AccountStatus, Filter } from 'atw-shared/utils'
 import { SectionContainer } from 'client/components'
+import { usePage, useApiDataMapper, useSnackBar } from 'client/hooks'
+import { useAuthenticateUser, useRegisterUser } from 'client/api'
+import { setFormState } from 'client/store/actions'
+import { setLoggedIn } from 'client/hooks/useStoreData'
 
-import {
-  FormName,
-  AuthenticationFormValues,
-  RegisterFormValues,
-  PageKey,
-} from 'client/utils'
-
-import {
-  usePage,
-  useAuthenticateUser,
-  useRegisterUser,
-  useApiDataMapper,
-  useLocalStorage,
-} from 'client/hooks'
-
-import {
-  storeFormState,
-  resetQuestionsData,
-  resetFormState,
-  switchSettingsPageTab,
-  storeUser,
-  storeAuthToken,
-  setCurrentAccountStatus,
-} from 'client/store/actions'
+import { FormName, AuthenticationFormValues, RegisterFormValues } from 'client/utils'
 
 import LoginForm from './login-form'
 import RegisterForm from './register-form'
@@ -38,63 +18,43 @@ const AuthPage = () => {
   const { navigateTo } = usePage()
   const { t } = useTranslation()
   const dispatch = useDispatch()
-  const { parseApiErrors, getAccountStatus } = useApiDataMapper()
-  const { removeItem } = useLocalStorage()
-
-  const [loginApiError, setLoginApiError] = useState<string>('')
+  const { parseApiErrors } = useApiDataMapper()
+  const { displaySnackBar } = useSnackBar()
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
-  useEffect(() => setLoginApiError(''), [])
+  const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
+    authType: 'CREDENTIALS',
+    onSuccess: data => {
+      setLoggedIn(data.user)
+      navigateTo({ path: '/profile?_id=' + data.user._id })
+    },
+    onError: err => {
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
-  const { mutateAsync: authenticate } = useAuthenticateUser()
-
-  const { mutateAsync: register } = useRegisterUser()
+  const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
+    onSuccess: data => {
+      setLoggedIn(data.user)
+      navigateTo({ path: '/profile?_id=' + data.user._id })
+    },
+    onError: err => {
+      if (err?.valErr) setRegisApiErrors(parseApiErrors(err.valErr))
+    },
+  })
 
   const handleRegistration = (values: RegisterFormValues) => {
-    dispatch(storeFormState(FormName.RegistrationForm, values))
-    return register().then(
-      data => {
-        dispatch(storeUser(data))
-        dispatch(setCurrentAccountStatus(getAccountStatus(data)))
-        dispatch(
-          storeFormState(FormName.BrowseQuestionsForm, {
-            filter: Filter.NotAnswered,
-          })
-        )
-        navigateTo(PageKey.HomePage)
-      },
-      err => {
-        setRegisApiErrors(parseApiErrors(err))
-      }
-    )
+    if (isAuthenticating) return Promise.reject()
+    dispatch(setFormState(FormName.RegistrationForm, values))
+    return register()
   }
 
   const handleLogin = (values: AuthenticationFormValues) => {
-    dispatch(storeFormState(FormName.AuthenticationForm, values))
-    return authenticate().then(
-      data => {
-        dispatch(storeUser(data))
-        dispatch(setCurrentAccountStatus(getAccountStatus(data)))
-        dispatch(
-          storeFormState(FormName.BrowseQuestionsForm, {
-            filter: Filter.NotAnswered,
-          })
-        )
-        navigateTo(PageKey.HomePage)
-      },
-      err => {
-        removeItem(X_AUTH_TOKEN)
-        dispatch(storeUser(null))
-        dispatch(storeAuthToken(null))
-        dispatch(resetQuestionsData())
-        dispatch(resetFormState(FormName.BrowseQuestionsForm))
-        dispatch(resetFormState(FormName.AuthenticationForm))
-        dispatch(switchSettingsPageTab(1))
-        dispatch(setCurrentAccountStatus(AccountStatus.UNKNOWN))
-        navigateTo(PageKey.AuthPage)
-        setLoginApiError(err)
-      }
-    )
+    if (isRegistering) return Promise.reject()
+    dispatch(setFormState(FormName.AuthenticationForm, values))
+    return authenticate()
   }
 
   const registerForm = (
@@ -105,13 +65,7 @@ const AuthPage = () => {
     />
   )
 
-  const loginForm = (
-    <LoginForm
-      handleLogin={handleLogin}
-      loginApiError={loginApiError}
-      setLoginApiError={setLoginApiError}
-    />
-  )
+  const loginForm = <LoginForm handleLogin={handleLogin} />
 
   return (
     <Grid columns={2} stackable>

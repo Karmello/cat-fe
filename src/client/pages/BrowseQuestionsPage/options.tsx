@@ -4,8 +4,7 @@ import { Button, Form, Divider, Header, Label, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
 import { Filter, QUESTION_KEYWORDS_MAX_LENGTH } from 'atw-shared/utils'
-import { storeFormState } from 'client/store/actions'
-import { submitBrowseQuestionsForm } from 'client/helpers'
+import { setFormState } from 'client/store/actions'
 import { useStoreData, useBrowseQuestionsContext } from 'client/hooks'
 import { BrowseQuestionsFormValues, FormName } from 'client/utils'
 import { checkMaxLength } from 'client/validation'
@@ -25,9 +24,8 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
 
   const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
 
-  const { values, setFieldValue, setFieldError, setValues } = formikProps
+  const { values, setFieldValue, setFieldError, setValues, dirty } = formikProps
   const { sortOptions } = FORM_CONFIG.find(c => c.filter === values.filter)
-  const disabled = sortOptions.length === 1 || isLoading
 
   const onUserFilterClear = () => {
     const formState = {
@@ -36,8 +34,7 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
     }
     setActivePage(1)
     setValues(formState)
-    dispatch(storeFormState(FormName.BrowseQuestionsForm, formState))
-    submitBrowseQuestionsForm()
+    dispatch(setFormState(FormName.BrowseQuestionsForm, formState))
   }
 
   return (
@@ -70,14 +67,10 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
         </div>
         <div style={{ marginLeft: '10px' }}>
           <Button
-            type="button"
             basic
-            disabled={!values.keywords}
-            onClick={() => {
-              if (isLoading || !values.keywords) return
+            onClick={e => {
               setFieldValue('keywords', '')
-              setActivePage(1)
-              submitBrowseQuestionsForm()
+              e.preventDefault()
             }}
             style={{ height: '38px' }}
           >
@@ -106,10 +99,7 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
               checked={values.keywordsMode === radioValues[Number(i)]}
               disabled={!values.keywords}
               onChange={(e, { value }) => {
-                if (isLoading) return
                 setFieldValue('keywordsMode', value)
-                setActivePage(1)
-                submitBrowseQuestionsForm()
               }}
             />
           )
@@ -132,10 +122,7 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
                 value={SORT_OPTIONS[value].value}
                 checked={values.sortBy === SORT_OPTIONS[value].value}
                 onChange={(e, { value }) => {
-                  if (disabled) return
                   setFieldValue('sortBy', value)
-                  setActivePage(1)
-                  submitBrowseQuestionsForm()
                 }}
               />
             ))}
@@ -144,19 +131,13 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
       )}
       <Divider section />
       <Button
-        id="hiddenSearchQuestionsButton"
-        type="submit"
-        style={{ display: 'none' }}
-      />
-      <Button
-        type="submit"
         floated="right"
         color="blue"
         loading={isLoading}
-        onClick={() => setActivePage(1)}
-      >
-        {t('browseQuestionsPage.buttons.search')}
-      </Button>
+        labelPosition="right"
+        icon={!dirty ? 'checkmark' : 'hand point left outline'}
+        content={t('browseQuestionsPage.buttons.search')}
+      />
     </>
   )
 }
