@@ -15,14 +15,24 @@ export default {
       {
         icon: 'cube',
         header: 'Rules',
+        content: [
+          '- use English language only',
+          '- do not use offensive words',
+          '- do not duplicate data, check for similar questions before creating new one',
+          '- report questions you think do not meet criteria',
+        ],
       },
       {
         icon: 'payment',
         header: 'Payment',
+        content: [
+          'The service is free at the moment, although after some time it will become half available and new users will have to make payment in order to obtain a full account.',
+        ],
       },
       {
         icon: 'protect',
         header: 'Security',
+        content: ['Authorization token expires after 24h.'],
       },
     ],
   },
