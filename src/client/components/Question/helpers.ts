@@ -1,6 +1,15 @@
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionStatsData } from 'client/utils'
 
+export const getVotesData = (question: IQuestion) => {
+  return question.answers.map((value: string, index: number) => {
+    return {
+      numOfVotes: question.voting.all[index],
+      didAuthUserVote: question.voting.requestor.includes(index),
+    }
+  })
+}
+
 export const getStatsData = (
   votesData: { numOfVotes: number; didAuthUserVote: boolean }[],
   totalVotesNum: number
@@ -16,15 +25,6 @@ export const getStatsData = (
         y: item.numOfVotes + 'x',
         label: percentage + '%',
       },
-    }
-  })
-}
-
-export const getVotesData = (question: IQuestion) => {
-  return question.answers.map((value: string, index: number) => {
-    return {
-      numOfVotes: question.voting.all[index],
-      didAuthUserVote: question.voting.requestor.includes(index),
     }
   })
 }

@@ -14,7 +14,7 @@ import {
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
 
-import initialValues from './initial-values'
+import getInitialValues from './initial-values'
 
 type Props = {
   question: IQuestion
@@ -33,6 +33,8 @@ const SubmitForm = ({
   onSubmit,
 }: Props) => {
   const { t } = useTranslation()
+
+  const initialValues = getInitialValues(isInReanswerMode ? question : null)
 
   return (
     <Formik initialValues={initialValues} onSubmit={onSubmit}>
