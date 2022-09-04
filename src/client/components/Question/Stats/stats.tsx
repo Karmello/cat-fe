@@ -35,8 +35,9 @@ const Stats = ({ currentQuestion }: Props) => {
               >
                 <div
                   style={{
-                    paddingRight: '15px',
                     visibility: i < currentQuestion.answers.length ? 'visible' : 'hidden',
+                    textAlign: 'right',
+                    width: '20px',
                   }}
                 >
                   <Header size="small">{i + 1})</Header>
@@ -47,6 +48,7 @@ const Stats = ({ currentQuestion }: Props) => {
                     color={color}
                     style={{
                       fontStyle: i < currentQuestion.answers.length ? 'italic' : 'normal',
+                      paddingLeft: 15,
                     }}
                   >
                     {text}
