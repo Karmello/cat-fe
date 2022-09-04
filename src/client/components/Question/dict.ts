@@ -26,6 +26,8 @@ export default {
       creationDateInfo: 'Created {{ timePassed }} ({{ dateTime }})',
       numOfVotesInfo: 'Answered by {{ count }} user(s)',
       together: 'All together',
+      myAnswer: 'My answer',
+      followed: 'Followed',
     },
     submitForm: {
       maxSelectableInfo: 'Select up to {{ maxSelectable }} answers',

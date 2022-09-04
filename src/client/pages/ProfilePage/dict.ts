@@ -6,8 +6,8 @@ export default {
     badge: {
       userSinceInfo: 'Joined {{ timePassed }}',
       emailStatus: {
-        confirmed: 'Confirmed',
-        notConfirmed: 'Not confirmed',
+        confirmed: 'Email confirmed',
+        notConfirmed: 'Email not confirmed',
       },
       fullAccount: 'Full account',
     },

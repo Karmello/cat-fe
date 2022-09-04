@@ -1,4 +1,4 @@
-import { Header, Icon, Divider, Segment, Button, Loader } from 'semantic-ui-react'
+import { Header, Icon, Divider, Segment, Button, Loader, Popup } from 'semantic-ui-react'
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
@@ -77,10 +77,10 @@ const Badge = ({ data, isLoading }: Props) => {
                       bottom: '1px',
                     }}
                   >
-                    <Icon
-                      title={t('profilePage.badge.fullAccount')}
-                      name="star"
-                      color="yellow"
+                    <Popup
+                      inverted
+                      content={t('profilePage.badge.fullAccount')}
+                      trigger={<Icon name="star" color="yellow" />}
                     />
                   </span>
                 )}
@@ -100,11 +100,10 @@ const Badge = ({ data, isLoading }: Props) => {
                         }}
                       >
                         {isAccountConfirmed() && (
-                          <Icon
-                            title={t('profilePage.badge.emailStatus.confirmed')}
-                            name="check"
-                            color="green"
-                            size="large"
+                          <Popup
+                            inverted
+                            content={t('profilePage.badge.emailStatus.confirmed')}
+                            trigger={<Icon name="check" color="green" size="large" />}
                           />
                         )}
                       </span>
@@ -119,17 +118,21 @@ const Badge = ({ data, isLoading }: Props) => {
               </Header.Subheader>
             </div>
             <div>
-              <img
-                src={src}
-                title={countryLabel}
-                alt={countryLabel}
-                width={COUNTRY_FLAG_SIZE}
-                height={COUNTRY_FLAG_SIZE / 1.5}
-                style={{
-                  position: 'relative',
-                  top: '-8px',
-                  border: '1px dotted',
-                }}
+              <Popup
+                inverted
+                content={countryLabel}
+                trigger={
+                  <img
+                    src={src}
+                    width={COUNTRY_FLAG_SIZE}
+                    height={COUNTRY_FLAG_SIZE / 1.5}
+                    style={{
+                      position: 'relative',
+                      top: '-8px',
+                      border: '1px dotted',
+                    }}
+                  />
+                }
               />
             </div>
           </div>

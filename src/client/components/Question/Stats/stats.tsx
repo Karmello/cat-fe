@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Header, Divider, Icon, Segment } from 'semantic-ui-react'
+import { Header, Divider, Icon, Segment, Popup } from 'semantic-ui-react'
 
 import { APP_ICONS } from 'client/utils'
 import { ColumnChart } from 'client/components'
@@ -84,12 +84,19 @@ const Stats = ({ currentQuestion }: Props) => {
                 </div>
                 <div style={{ width: '18px' }}>
                   {votesData[i] && votesData[i].didAuthUserVote && (
-                    <Icon {...APP_ICONS.answered} />
+                    <Popup
+                      inverted
+                      content={t('question.content.myAnswer')}
+                      trigger={<Icon {...APP_ICONS.answered} />}
+                    />
                   )}
                 </div>
               </div>
-              {i < currentQuestion.answers.length && (
+              {i < currentQuestion.answers.length - 1 && (
                 <Divider style={{ margin: '7px 0 8px 0' }} />
+              )}
+              {i === currentQuestion.answers.length - 1 && (
+                <Divider style={{ margin: '7px 0 18px 0' }} />
               )}
             </div>
           )

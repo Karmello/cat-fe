@@ -1,36 +1,35 @@
-import { Lang } from 'atw-shared/utils'
+import { Lang, Filter } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
     header: 'Browse questions',
     fields: {
       filter: {
-        all: 'All',
-        created: 'You created',
-        answered: 'You answered',
-        notAnswered: 'To be answered',
-        followed: 'You followed',
+        [Filter.All]: 'All',
+        [Filter.Created]: 'My questions',
+        [Filter.Answered]: 'How I voted',
+        [Filter.NotAnswered]: 'To be answered',
+        [Filter.Followed]: 'My follows',
       },
       sort: {
-        label: 'Sort by',
-        dateCreated: 'Date created',
-        dateAnswered: 'Date answered',
-        mostPopular: 'Most popular',
+        label: 'Display first',
+        dateCreated: 'Latest questions',
+        dateAnswered: '',
+        mostPopular: 'Most answered questions',
       },
       keywords: {
-        label: 'Filter',
-        placeholder: 'Separate words with space',
+        label: 'Search in question text',
+        placeholder: 'words separated with space',
       },
       mustInclude: {
-        label: 'Must include',
+        label: 'Question text should contain',
         options: {
-          all: 'All',
-          any: 'Any',
+          all: 'All words',
+          any: 'Any word',
         },
       },
     },
     list: {
-      found: 'Found',
       pagination: {
         placeholder: 'Select ...',
         pageNo: 'Page #{{ pageNo }}',

@@ -2,8 +2,9 @@ import { useTranslation } from 'react-i18next'
 import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
+import { FormName } from 'client/utils'
 import { formatNumber } from 'client/helpers'
-import { useBrowseQuestionsContext } from 'client/hooks'
+import { useBrowseQuestionsContext, useStoreData } from 'client/hooks'
 
 type Props = {
   data: {
@@ -16,6 +17,12 @@ type Props = {
 const Nav = ({ data = { count: 0, data: [] }, onPageNoChange }: Props) => {
   const { t } = useTranslation()
   const { activePage } = useBrowseQuestionsContext()
+
+  const {
+    form: {
+      [FormName.BrowseQuestionsForm]: { filter },
+    },
+  } = useStoreData()
 
   const totalPages = Math.ceil(data.count / READ_QUESTIONS_MAX)
 
@@ -57,7 +64,9 @@ const Nav = ({ data = { count: 0, data: [] }, onPageNoChange }: Props) => {
           <div>
             <Statistic
               size="tiny"
-              label={t('browseQuestionsPage.list.found')}
+              label={
+                t('browseQuestionsPage.fields.filter', { returnObjects: true })[filter]
+              }
               style={{ whiteSpace: 'nowrap', paddingRight: '10px' }}
             />
           </div>

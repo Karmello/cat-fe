@@ -22,25 +22,33 @@ export const SORT_OPTIONS = {
 export const FORM_CONFIG = [
   {
     filter: Filter.NotAnswered,
-    label: t('browseQuestionsPage.fields.filter.notAnswered'),
+    label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+      Filter.NotAnswered
+    ],
     icon: APP_ICONS.notAnswered,
     sortOptions: [],
   },
   {
     filter: Filter.Answered,
-    label: t('browseQuestionsPage.fields.filter.answered'),
+    label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+      Filter.Answered
+    ],
     icon: APP_ICONS.answered,
     sortOptions: [],
   },
   {
     filter: Filter.Created,
-    label: t('browseQuestionsPage.fields.filter.created'),
+    label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+      Filter.Created
+    ],
     icon: APP_ICONS.created,
     sortOptions: [SortBy.DateCreated, SortBy.MostPopular],
   },
   {
     filter: Filter.Followed,
-    label: t('browseQuestionsPage.fields.filter.followed'),
+    label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+      Filter.Followed
+    ],
     icon: APP_ICONS.followed,
     sortOptions: [],
   },

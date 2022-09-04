@@ -1,10 +1,11 @@
-import { Header, Segment } from 'semantic-ui-react'
+import { Header, Segment, Popup, Icon } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
 
+import { IQuestion } from 'atw-shared/utils'
+import { APP_ICONS } from 'client/utils'
 import { UserAvatar } from 'client/components'
 import { useDate } from 'client/hooks'
-import { IQuestion } from 'atw-shared/utils'
 
 type Props = {
   data: IQuestion
@@ -18,26 +19,39 @@ const Heading = ({ data }: Props) => {
 
   return (
     <Segment basic>
-      <div style={{ display: 'flex', alignItems: 'center' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start' }}>
         <div style={{ paddingRight: '25px' }}>
           <UserAvatar customUserId={String(data.creatorId)} size="M" />
         </div>
         <div style={{ flex: 1 }}>
           <Header as="h5">
             <Header style={{ fontStyle: 'italic' }}>{data.text}</Header>
-            <Header.Subheader>
-              {t('question.content.creationDateInfo', {
-                timePassed: passedSince(data.createdAt),
-                dateTime: new Date(data.createdAt).toLocaleString(),
-              })}
-            </Header.Subheader>
-            <Header.Subheader
-              style={{ visibility: hideAnswersCountInfo ? 'hidden' : 'visible' }}
-            >
-              {t('question.content.numOfVotesInfo', {
-                count: data.voting?.answersCount,
-              })}
-            </Header.Subheader>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+              <div style={{ paddingRight: 15, paddingBottom: 5 }}>
+                <Header.Subheader>
+                  {t('question.content.creationDateInfo', {
+                    timePassed: passedSince(data.createdAt),
+                    dateTime: new Date(data.createdAt).toLocaleString(),
+                  })}
+                </Header.Subheader>
+                {!hideAnswersCountInfo && (
+                  <Header.Subheader>
+                    {t('question.content.numOfVotesInfo', {
+                      count: data.voting?.answersCount,
+                    })}
+                  </Header.Subheader>
+                )}
+              </div>
+              {data.isFollowedByRequestor && (
+                <div>
+                  <Popup
+                    inverted
+                    content={t('question.content.followed')}
+                    trigger={<Icon {...APP_ICONS.followed} size="large" />}
+                  />
+                </div>
+              )}
+            </div>
           </Header>
         </div>
       </div>
