@@ -9,6 +9,7 @@ import {
   SortBy,
   AppMsg,
 } from 'atw-shared/utils'
+
 import { ModalName, FormName } from 'client/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage, useBrowseQuestionsContext } from 'client/hooks'
@@ -51,7 +52,7 @@ export default (args?: Args) => {
     const params = {} as ReqParams
     params.pageNo = String(activePage)
     params.filter = filter
-    if (sortBy) params.sortBy = sortBy
+    if (sortBy && filter === Filter.Created) params.sortBy = sortBy
 
     if (keywords) {
       params.keywords = keywords

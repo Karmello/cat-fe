@@ -23,7 +23,7 @@ export default {
       },
     },
     content: {
-      creationDateInfo: 'Created {{ timePassed }}',
+      creationDateInfo: 'Created {{ timePassed }} ({{ dateTime }})',
       numOfVotesInfo: 'Answered by {{ count }} user(s)',
       together: 'All together',
     },

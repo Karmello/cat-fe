@@ -27,6 +27,8 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
   const { values, setFieldValue, setFieldError, setValues, dirty } = formikProps
   const { sortOptions } = FORM_CONFIG.find(c => c.filter === values.filter)
 
+  console.log(values)
+
   const onUserFilterClear = () => {
     const formState = {
       ...browseQuestionsForm,

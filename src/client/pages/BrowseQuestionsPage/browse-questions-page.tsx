@@ -18,7 +18,6 @@ import {
 import Menu from './menu'
 import Options from './options'
 import Nav from './nav'
-import { FORM_CONFIG } from './constants'
 import { scrollToQuestionListSection } from './helpers'
 
 const BrowseQuestionsPage = () => {
@@ -60,16 +59,7 @@ const BrowseQuestionsPage = () => {
 
             const onSubmit = e => {
               if (dirty) {
-                dispatch(
-                  setFormState(FormName.BrowseQuestionsForm, {
-                    ...values,
-                    sortBy: FORM_CONFIG.find(
-                      c => c.filter === values.filter
-                    ).sortOptions.includes(values.sortBy)
-                      ? values.sortBy
-                      : null,
-                  })
-                )
+                dispatch(setFormState(FormName.BrowseQuestionsForm, values))
               } else {
                 if (!questions.data?.data?.length) {
                   setActivePage(1)

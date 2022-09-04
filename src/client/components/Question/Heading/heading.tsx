@@ -28,6 +28,7 @@ const Heading = ({ data }: Props) => {
             <Header.Subheader>
               {t('question.content.creationDateInfo', {
                 timePassed: passedSince(data.createdAt),
+                dateTime: new Date(data.createdAt).toLocaleString(),
               })}
             </Header.Subheader>
             <Header.Subheader

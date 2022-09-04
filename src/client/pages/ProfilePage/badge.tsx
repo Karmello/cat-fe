@@ -2,7 +2,7 @@ import { Header, Icon, Divider, Segment, Button, Loader } from 'semantic-ui-reac
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
-import { Filter, IUser, SortBy } from 'atw-shared/utils'
+import { Filter, IUser } from 'atw-shared/utils'
 import { COUNTRY_FLAG_SIZE, FormName } from 'client/utils'
 import { useDate, useStoreData, useUrlManager, usePage } from 'client/hooks'
 import { setFormState } from 'client/store/actions'
@@ -44,7 +44,6 @@ const Badge = ({ data, isLoading }: Props) => {
   const onUserQuestionsClick = () => {
     const values = {
       filter: Filter.Created,
-      sortBy: SortBy.DateCreated,
       userFilter: null,
     }
     if (data.user._id !== user._id) {

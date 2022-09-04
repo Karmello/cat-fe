@@ -1,4 +1,4 @@
-import { Filter, AccountStatus } from 'atw-shared/utils'
+import { Filter, AccountStatus, SortBy } from 'atw-shared/utils'
 import { State, PageKey, FormName, ModalName, Env } from 'client/utils'
 import { getEnv } from 'client/helpers'
 
@@ -6,7 +6,7 @@ export const formDefaultState = {
   [FormName.BrowseQuestionsForm]: {
     userFilter: null,
     filter: Filter.All,
-    sortBy: null,
+    sortBy: SortBy.DateCreated,
     keywords: '',
     keywordsMode: Filter.All,
   },
