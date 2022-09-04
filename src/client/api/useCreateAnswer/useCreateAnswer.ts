@@ -1,14 +1,13 @@
 import { useMutation } from '@tanstack/react-query'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg, IAnswer } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { getAbortController } from 'client/helpers/http'
 
 type TData = {
-  count: number
-  data: IQuestion[]
+  answer: IAnswer
 }
 
 type TError = {
