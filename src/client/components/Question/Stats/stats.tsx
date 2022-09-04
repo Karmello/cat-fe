@@ -42,7 +42,7 @@ const Stats = ({ currentQuestion }: Props) => {
                 >
                   <Header size="small">{i + 1})</Header>
                 </div>
-                <div style={{ flex: 3 }}>
+                <div style={{ flex: 4 }}>
                   <Header
                     size="small"
                     color={color}
@@ -54,26 +54,16 @@ const Stats = ({ currentQuestion }: Props) => {
                     {text}
                   </Header>
                 </div>
-                <div
-                  style={{
-                    flex: 1,
-                    textAlign: 'center',
-                  }}
-                >
-                  <Header size="small" color="blue">
-                    {statsData[i]
-                      ? statsData[i].votes > 0
-                        ? `${statsData[i].votes}x`
-                        : '-'
-                      : `${totalVotesNum}x`}
-                  </Header>
+                <div style={{ flex: 1, textAlign: 'center' }}>
+                  {votesData[i] && votesData[i].didAuthUserVote && (
+                    <Popup
+                      inverted
+                      content={t('question.content.myAnswer')}
+                      trigger={<Icon {...APP_ICONS.answered} />}
+                    />
+                  )}
                 </div>
-                <div
-                  style={{
-                    flex: 1,
-                    textAlign: 'center',
-                  }}
-                >
+                <div style={{ flex: 1, textAlign: 'center' }}>
                   <Header size="small" color="blue">
                     {statsData[i]
                       ? statsData[i].votes > 0
@@ -82,14 +72,14 @@ const Stats = ({ currentQuestion }: Props) => {
                       : ''}
                   </Header>
                 </div>
-                <div style={{ width: '18px' }}>
-                  {votesData[i] && votesData[i].didAuthUserVote && (
-                    <Popup
-                      inverted
-                      content={t('question.content.myAnswer')}
-                      trigger={<Icon {...APP_ICONS.answered} />}
-                    />
-                  )}
+                <div style={{ flex: 1, textAlign: 'center' }}>
+                  <Header size="small" color="blue">
+                    {statsData[i]
+                      ? statsData[i].votes > 0
+                        ? `${statsData[i].votes}x`
+                        : '-'
+                      : `${totalVotesNum}x`}
+                  </Header>
                 </div>
               </div>
               {i < currentQuestion.answers.length - 1 && (
