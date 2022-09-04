@@ -20,7 +20,7 @@ const Stats = ({ currentQuestion }: Props) => {
 
   return (
     <>
-      <Segment basic>
+      <Segment id="question-stats-list" basic>
         {[...currentQuestion.answers, t('question.content.together')].map((text, i) => {
           const color = i < currentQuestion.answers.length ? undefined : 'blue'
 
