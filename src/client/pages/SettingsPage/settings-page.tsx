@@ -7,6 +7,7 @@ import { APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'client/utils'
 import { SectionContainer } from 'client/components'
 import { useStoreData, useUrlManager } from 'client/hooks'
 import { getQueryClient } from 'client/setup/render'
+import { isAccountConfirmed } from 'client/hooks/useStoreData/useStoreData'
 
 import { setSettingsPageTab } from 'client/store/actions'
 
@@ -23,7 +24,6 @@ const SettingsPage = () => {
   const queryClient = getQueryClient()
 
   const {
-    app: { accountStatus },
     environment: { FULL_ACCOUNT_PAYMENT_LINK },
     page: {
       [PageKey.SettingsPage]: { activeTabNo },
@@ -80,11 +80,7 @@ const SettingsPage = () => {
                 </div>
                 <div className={styles.fluidMenuItem}>
                   <Button
-                    disabled={
-                      ![AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
-                        accountStatus
-                      )
-                    }
+                    disabled={!isAccountConfirmed()}
                     basic
                     fluid
                     color={activeTabNo === 3 ? 'blue' : undefined}
@@ -93,21 +89,19 @@ const SettingsPage = () => {
                     onClick={onTabSwitch(3)}
                   />
                 </div>
-                <div className={styles.fluidMenuItem}>
-                  <Button
-                    disabled={
-                      ![AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
-                        accountStatus
-                      )
-                    }
-                    basic
-                    fluid
-                    color={activeTabNo === 4 ? 'blue' : undefined}
-                    content={t('settingsPage.tabs.payment')}
-                    icon={APP_ICONS.payment}
-                    onClick={onTabSwitch(4)}
-                  />
-                </div>
+                {user.config.payment?.type !== AccountStatus.FREE && (
+                  <div className={styles.fluidMenuItem}>
+                    <Button
+                      disabled={!isAccountConfirmed()}
+                      basic
+                      fluid
+                      color={activeTabNo === 4 ? 'blue' : undefined}
+                      content={t('settingsPage.tabs.payment')}
+                      icon={APP_ICONS.payment}
+                      onClick={onTabSwitch(4)}
+                    />
+                  </div>
+                )}
                 <div className={styles.fluidMenuItem}>
                   <Button
                     basic

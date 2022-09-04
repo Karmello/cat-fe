@@ -8,12 +8,15 @@ export default () => {
     let accountStatus = AccountStatus.UNKNOWN
 
     if (user) {
-      if (user.config.payment) {
-        accountStatus = AccountStatus.PAID
-      } else if (user.config.confirmed) {
+      accountStatus = AccountStatus.CREATED
+      if (user.config.confirmed) {
         accountStatus = AccountStatus.CONFIRMED
-      } else {
-        accountStatus = AccountStatus.CREATED
+        if (user.config.payment) {
+          accountStatus = AccountStatus.PAID
+          if (user.config.payment.type === AccountStatus.FREE) {
+            accountStatus = AccountStatus.FREE
+          }
+        }
       }
     }
 

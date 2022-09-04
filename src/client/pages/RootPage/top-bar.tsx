@@ -3,6 +3,7 @@ import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { useStoreData, usePage } from 'client/hooks'
+import { isAccountFull } from 'client/hooks/useStoreData/useStoreData'
 
 import styles from './styles.module.css'
 import { setLoggedOut } from 'client/hooks/useStoreData'
@@ -72,7 +73,7 @@ const TopBar = () => {
                 </Dropdown.Item>
               </>
             )}
-            {accountStatus === AccountStatus.PAID && (
+            {isAccountFull() && (
               <Dropdown.Item onClick={onDonationClick}>
                 {t('rootPage.topBar.menu.items.donation')}
               </Dropdown.Item>

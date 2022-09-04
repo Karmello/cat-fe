@@ -3,12 +3,13 @@ import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
-import { AccountStatus, IQuestion, AppMsgType } from 'atw-shared/utils'
+import { IQuestion, AppMsgType } from 'atw-shared/utils'
 import { APP_ICONS, ModalName } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
 import { useStoreData, useSnackBar } from 'client/hooks'
 import { useGetQuestion, useFollowQuestion, useUnfollowQuestion } from 'client/api'
+import { isAccountFull } from 'client/hooks/useStoreData/useStoreData'
 
 import { copyToClipboard } from './helpers'
 
@@ -32,7 +33,6 @@ const ContextMenu = ({
 
   const {
     api: { user },
-    app: { accountStatus },
   } = useStoreData()
 
   const { refetch: refetchQuestion } = useGetQuestion({
@@ -69,7 +69,7 @@ const ContextMenu = ({
   let isReanswerable = false
 
   if (user) {
-    if (accountStatus === AccountStatus.PAID) {
+    if (isAccountFull()) {
       isDeletable = user._id === question.creatorId
       isFollowable = user._id !== question.creatorId
       isReportable = user._id !== question.creatorId

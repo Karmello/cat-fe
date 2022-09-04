@@ -1,13 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import { Message, Button, Divider } from 'semantic-ui-react'
 
-import { AccountStatus } from 'atw-shared/utils'
 import { useGetActivationLink } from 'client/api'
 import { useStoreData, useSnackBar } from 'client/hooks'
+import { isAccountConfirmed } from 'client/hooks/useStoreData/useStoreData'
 
 const AccountActivationMsg = () => {
   const { displaySnackBar } = useSnackBar()
   const { t } = useTranslation()
+
   const { refetch: getActivationLink, isFetching } = useGetActivationLink({
     onSuccess: data => {
       if (data?.msg) {
@@ -23,14 +24,13 @@ const AccountActivationMsg = () => {
 
   const {
     api: { user },
-    app: { accountStatus },
   } = useStoreData()
 
   const onClick = () => {
     getActivationLink()
   }
 
-  if (!user || accountStatus !== AccountStatus.CREATED) return null
+  if (!user || isAccountConfirmed()) return null
 
   return (
     <>

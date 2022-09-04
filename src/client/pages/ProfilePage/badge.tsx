@@ -2,12 +2,12 @@ import { Header, Icon, Divider, Segment, Button, Loader } from 'semantic-ui-reac
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
-import { AccountStatus, Filter, IUser, SortBy } from 'atw-shared/utils'
+import { Filter, IUser, SortBy } from 'atw-shared/utils'
 import { COUNTRY_FLAG_SIZE, FormName } from 'client/utils'
 import { useDate, useStoreData, useUrlManager, usePage } from 'client/hooks'
 import { setFormState } from 'client/store/actions'
 import { useGetCountries } from 'client/api'
-import { isAccountFull } from 'client/hooks/useStoreData'
+import { isAccountFull, isAccountConfirmed } from 'client/hooks/useStoreData'
 
 import Stats from './stats'
 
@@ -32,7 +32,6 @@ const Badge = ({ data, isLoading }: Props) => {
   const { data: countries } = useGetCountries({})
 
   const {
-    app: { accountStatus },
     api: { user },
   } = useStoreData()
 
@@ -101,9 +100,7 @@ const Badge = ({ data, isLoading }: Props) => {
                           top: '-2px',
                         }}
                       >
-                        {[AccountStatus.CONFIRMED, AccountStatus.PAID].includes(
-                          accountStatus
-                        ) && (
+                        {isAccountConfirmed() && (
                           <Icon
                             title={t('profilePage.badge.emailStatus.confirmed')}
                             name="check"
