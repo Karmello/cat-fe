@@ -30,6 +30,9 @@ export default {
         plural: 'Users',
       },
     },
+    topUsers: {
+      header: 'Most active users',
+    },
     topQuestions: {
       header: 'Most popular questions',
     },

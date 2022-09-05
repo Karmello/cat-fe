@@ -41,8 +41,8 @@ const HomePage = () => {
         <Divider hidden section />
         <Stats isLoading={stats.isFetching} stats={stats.data} />
         <Divider hidden section />
-        <Divider hidden section />
-        <UsersList />
+        <UsersList title={t('homePage.topUsers.header')} />
+        <Divider hidden />
         <QuestionsList
           isLoading={topQuestions.isFetching}
           data={topQuestions.data?.data}
