@@ -14,8 +14,12 @@ enum AppMsgCode {
   ActivationLinkSent = 'ACTIVATION_LINK_SENT',
   DeactivationLinkSent = 'DEACTIVATION_LINK_SENT',
   SuccessfullyUpdated = 'SUCCESSFULLY_UPDATED',
+  SuccessfullyDeleted = 'SUCCESSFULLY_DELETED',
+  SuccessfullyCreated = 'SUCCESSFULLY_CREATED',
   EmailSuccessfullyConfirmed = 'EMAIL_SUCCESSFULLY_CONFIRMED',
   AccountSuccessfullyRemoved = 'ACCOUNT_SUCCESSFULLY_REMOVED',
+  CouldNotGetData = 'COULD_NOT_GET_DATA',
+  SuccessfullyReported = 'SUCCESSFULLY_REPORTED',
 }
 
 export default AppMsgCode
