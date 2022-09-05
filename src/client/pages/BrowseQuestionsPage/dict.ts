@@ -11,12 +11,6 @@ export default {
         [Filter.NotAnswered]: 'To be answered',
         [Filter.Followed]: 'My follows',
       },
-      sort: {
-        label: 'Display first',
-        dateCreated: 'Latest questions',
-        dateAnswered: '',
-        mostPopular: 'Most answered questions',
-      },
       search: {
         label: 'Search for words or exact phrase ("")',
         placeholder: '...',

@@ -1,14 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useLocation } from 'react-router-dom'
 
-import {
-  ApiUrlPath,
-  X_AUTH_TOKEN,
-  IQuestion,
-  Filter,
-  Sort,
-  AppMsg,
-} from 'atw-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'atw-shared/utils'
 
 import { ModalName, FormName } from 'client/utils'
 import { getStore } from 'client/store'
@@ -28,7 +21,6 @@ type ReqParams = {
   pageNo: string
   userId: string
   filter: Filter
-  sort: Sort
   search: string
 }
 
@@ -46,12 +38,11 @@ export default (args?: Args) => {
 
   const getParams = (): ReqParams => {
     const { api } = getStore().getState()
-    const { userFilter, filter, sort, search } = formValues
+    const { userFilter, filter, search } = formValues
 
     const params = {} as ReqParams
     params.pageNo = String(activePage)
     params.filter = filter
-    if (sort && filter === Filter.Created) params.sort = sort
 
     if (search) {
       params.search = search
