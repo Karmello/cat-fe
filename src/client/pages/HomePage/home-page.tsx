@@ -4,7 +4,7 @@ import { Divider } from 'semantic-ui-react'
 
 import { Filter, ApiUrlPath } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
-import { QuestionsList } from 'client/components'
+import { QuestionsList, UsersList } from 'client/components'
 import { useStoreData, useSnackBar } from 'client/hooks'
 import { useGetStats, useGetTopQuestions } from 'client/api'
 import { getQueryClient } from 'client/setup/render'
@@ -42,6 +42,7 @@ const HomePage = () => {
         <Stats isLoading={stats.isFetching} stats={stats.data} />
         <Divider hidden section />
         <Divider hidden section />
+        <UsersList />
         <QuestionsList
           isLoading={topQuestions.isFetching}
           data={topQuestions.data?.data}

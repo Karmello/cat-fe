@@ -23,7 +23,7 @@ type Args = {
 export default (args?: Args) => {
   const { pathname } = useLocation()
   const { environment, modal } = getStore().getState()
-  const url = environment.API_PATH + ApiUrlPath.U
+  const url = environment.API_PATH + ApiUrlPath.UsersTop
 
   const getTopUsers = async () => {
     const { getItem } = useLocalStorage()
@@ -31,17 +31,10 @@ export default (args?: Args) => {
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(
-      url +
-        '?' +
-        new URLSearchParams({
-          filter: Filter.Top,
-        }),
-      {
-        headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-        signal: abortController.signal,
-      }
-    )
+    const res = await fetch(url, {
+      headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+      signal: abortController.signal,
+    })
 
     abortController.clear()
 
