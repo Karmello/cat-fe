@@ -6,7 +6,7 @@ import {
   X_AUTH_TOKEN,
   IQuestion,
   Filter,
-  SortBy,
+  Sort,
   AppMsg,
 } from 'atw-shared/utils'
 
@@ -28,9 +28,8 @@ type ReqParams = {
   pageNo: string
   userId: string
   filter: Filter
-  sortBy: SortBy
-  keywords: string
-  keywordsMode: string
+  sort: Sort
+  search: string
 }
 
 type Args = {
@@ -47,16 +46,15 @@ export default (args?: Args) => {
 
   const getParams = (): ReqParams => {
     const { api } = getStore().getState()
-    const { userFilter, filter, sortBy, keywords, keywordsMode } = formValues
+    const { userFilter, filter, sort, search } = formValues
 
     const params = {} as ReqParams
     params.pageNo = String(activePage)
     params.filter = filter
-    if (sortBy && filter === Filter.Created) params.sortBy = sortBy
+    if (sort && filter === Filter.Created) params.sort = sort
 
-    if (keywords) {
-      params.keywords = keywords
-      params.keywordsMode = keywordsMode
+    if (search) {
+      params.search = search
     }
 
     if (userFilter) {

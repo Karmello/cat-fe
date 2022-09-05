@@ -17,16 +17,9 @@ export default {
         dateAnswered: '',
         mostPopular: 'Most answered questions',
       },
-      keywords: {
-        label: 'Search in question text',
-        placeholder: 'words separated with space',
-      },
-      mustInclude: {
-        label: 'Question text should contain',
-        options: {
-          all: 'All words',
-          any: 'Any word',
-        },
+      search: {
+        label: 'Search for words or exact phrase ("")',
+        placeholder: '...',
       },
     },
     list: {

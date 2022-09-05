@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Button, Form, Divider, Header, Label, Icon } from 'semantic-ui-react'
 import { FormikProps } from 'formik'
 
-import { Filter, QUESTION_KEYWORDS_MAX_LENGTH } from 'atw-shared/utils'
+import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
 import { setFormState } from 'client/store/actions'
 import { useStoreData, useBrowseQuestionsContext } from 'client/hooks'
 import { BrowseQuestionsFormValues, FormName } from 'client/utils'
@@ -51,17 +51,17 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
       <div style={{ display: 'flex', alignItems: 'flex-end' }}>
         <div style={{ flex: 1 }}>
           <Form.Input
-            name="keywords"
-            label={t('browseQuestionsPage.fields.keywords.label')}
-            placeholder={t('browseQuestionsPage.fields.keywords.placeholder')}
-            value={values.keywords}
+            name="search"
+            label={t('browseQuestionsPage.fields.search.label')}
+            placeholder={t('browseQuestionsPage.fields.search.placeholder')}
+            value={values.search}
             onChange={(e, { value }) => {
-              const err = checkMaxLength(QUESTION_KEYWORDS_MAX_LENGTH)(value)
-              setFieldError('keywords', err || undefined)
-              setFieldValue('keywords', value)
+              const err = checkMaxLength(QUESTION_SEARCH_MAX_LENGTH)(value)
+              setFieldError('search', err || undefined)
+              setFieldValue('search', value)
             }}
             autoComplete="off"
-            maxLength={QUESTION_KEYWORDS_MAX_LENGTH}
+            maxLength={QUESTION_SEARCH_MAX_LENGTH}
             style={{ marginTop: 10 }}
           />
         </div>
@@ -69,7 +69,7 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
           <Button
             basic
             onClick={e => {
-              setFieldValue('keywords', '')
+              setFieldValue('search', '')
               e.preventDefault()
             }}
             style={{ height: '38px' }}
@@ -79,32 +79,6 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
         </div>
       </div>
       <Divider hidden />
-      <Header
-        as="label"
-        content={t('browseQuestionsPage.fields.mustInclude.label')}
-        style={{ fontSize: '13px', fontWeight: 'bold' }}
-      />
-      <Form.Group inline style={{ marginTop: 10 }}>
-        {[
-          t('browseQuestionsPage.fields.mustInclude.options.all'),
-          t('browseQuestionsPage.fields.mustInclude.options.any'),
-        ].map((label, i) => {
-          const radioValues = [Filter.All, Filter.Any]
-          return (
-            <Form.Radio
-              key={i}
-              name="keywordsMode"
-              label={label}
-              value={radioValues[Number(i)]}
-              checked={values.keywordsMode === radioValues[Number(i)]}
-              disabled={!values.keywords}
-              onChange={(e, { value }) => {
-                setFieldValue('keywordsMode', value)
-              }}
-            />
-          )
-        })}
-      </Form.Group>
       {sortOptions.length > 1 && (
         <>
           <Divider section />
@@ -117,12 +91,12 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
             {sortOptions.map((value, i) => (
               <Form.Radio
                 key={i}
-                name="sortBy"
+                name="sort"
                 label={SORT_OPTIONS[value].label}
                 value={SORT_OPTIONS[value].value}
-                checked={values.sortBy === SORT_OPTIONS[value].value}
+                checked={values.sort === SORT_OPTIONS[value].value}
                 onChange={(e, { value }) => {
-                  setFieldValue('sortBy', value)
+                  setFieldValue('sort', value)
                 }}
               />
             ))}

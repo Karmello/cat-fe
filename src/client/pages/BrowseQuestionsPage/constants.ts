@@ -1,20 +1,20 @@
-import { Filter, SortBy } from 'atw-shared/utils'
+import { Filter, Sort } from 'atw-shared/utils'
 import { APP_ICONS } from 'client/utils'
 import i18n from 'client/dictionary/i18n'
 
 const { t } = i18n
 
 export const SORT_OPTIONS = {
-  [SortBy.DateCreated]: {
-    value: SortBy.DateCreated,
+  [Sort.DateCreated]: {
+    value: Sort.DateCreated,
     label: t('browseQuestionsPage.fields.sort.dateCreated'),
   },
-  [SortBy.MostPopular]: {
-    value: SortBy.MostPopular,
+  [Sort.MostPopular]: {
+    value: Sort.MostPopular,
     label: t('browseQuestionsPage.fields.sort.mostPopular'),
   },
-  [SortBy.DateAnswered]: {
-    value: SortBy.DateAnswered,
+  [Sort.DateAnswered]: {
+    value: Sort.DateAnswered,
     label: t('browseQuestionsPage.fields.sort.dateAnswered'),
   },
 }
@@ -42,7 +42,7 @@ export const FORM_CONFIG = [
       Filter.Created
     ],
     icon: APP_ICONS.created,
-    sortOptions: [SortBy.DateCreated, SortBy.MostPopular],
+    sortOptions: [Sort.DateCreated, Sort.MostPopular],
   },
   {
     filter: Filter.Followed,
