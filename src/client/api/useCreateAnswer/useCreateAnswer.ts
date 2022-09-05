@@ -4,7 +4,7 @@ import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg, IAnswer } from 'atw-shared
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { QuestionSubmitFormValues } from 'client/utils'
-import { getAbortController } from 'client/helpers/http'
+import { getAbortController, fetch } from 'client/helpers'
 
 type TData = {
   answer: IAnswer
@@ -40,7 +40,6 @@ export default ({ onError }: Args) => {
       selectedIndexes.push(Number(formValues.answer))
     }
 
-    await new Promise(resolve => setTimeout(resolve, 500))
     const abortController = getAbortController(25)
 
     const res = await fetch(

@@ -5,7 +5,7 @@ import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { UpdatePasswordFormValues } from 'client/utils'
-import { getAbortController } from 'client/helpers/http'
+import { getAbortController, fetch } from 'client/helpers'
 
 type TData = {
   data: {
@@ -28,8 +28,6 @@ export default () => {
   const updatePassword = async (formValues: TVariables) => {
     const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
-
-    await new Promise(resolve => setTimeout(resolve, 200))
 
     const abortController = getAbortController(25)
 

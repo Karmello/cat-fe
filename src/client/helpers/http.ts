@@ -25,3 +25,22 @@ export const getAbortController = (
     },
   }
 }
+
+const MIN_REQ_TIME_MS = 200
+
+export const fetch = async (
+  input: RequestInfo | URL,
+  init?: RequestInit
+): Promise<Response> => {
+  const timestamp = Date.now()
+
+  const res = await global.fetch(input, init)
+
+  if (Date.now() - timestamp < MIN_REQ_TIME_MS) {
+    await new Promise(resolve =>
+      setTimeout(resolve, MIN_REQ_TIME_MS - (Date.now() - timestamp))
+    )
+  }
+
+  return res
+}

@@ -13,7 +13,7 @@ import {
 import { ModalName, FormName } from 'client/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage, useBrowseQuestionsContext } from 'client/hooks'
-import { getAbortController } from 'client/helpers'
+import { getAbortController, fetch } from 'client/helpers'
 
 type TData = {
   count: number
@@ -72,7 +72,6 @@ export default (args?: Args) => {
     const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
-    await new Promise(resolve => setTimeout(resolve, 200))
     const abortController = getAbortController(25)
 
     const res = await fetch(url + '?' + new URLSearchParams(getParams()), {

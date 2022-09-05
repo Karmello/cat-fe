@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsg, ICountry } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { getAbortController } from 'client/helpers'
+import { getAbortController, fetch } from 'client/helpers'
 
 type TBody = { countries: ICountry[] }
 
@@ -37,8 +37,6 @@ export default ({ onError }: Args) => {
   const url = API_PATH + ApiUrlPath.Countries
 
   const getCountries = async () => {
-    await new Promise(resolve => setTimeout(resolve, 1000))
-
     const abortController = getAbortController(25)
     const res = await fetch(url, { signal: abortController.signal })
     abortController.clear()
