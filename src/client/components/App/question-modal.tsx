@@ -60,6 +60,7 @@ const QuestionModal = () => {
           !noAccessModal.open
         }
         centered={true}
+        size="large"
         onClose={onClose}
         style={{ height: 'calc(92vh)', overflowY: 'scroll' }}
       >

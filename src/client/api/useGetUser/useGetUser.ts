@@ -5,7 +5,7 @@ import qs from 'qs'
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
-import { getAbortController } from 'client/helpers'
+import { getAbortController, fetch } from 'client/helpers'
 
 type TData = {
   data: {
@@ -35,8 +35,6 @@ export default ({ onError }: Args) => {
   const getUser = async () => {
     const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
-
-    await new Promise(resolve => setTimeout(resolve, 500))
 
     const abortController = getAbortController(25)
 

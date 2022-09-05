@@ -1,4 +1,4 @@
-import { Filter, SortBy } from 'atw-shared/utils'
+import { Filter } from 'atw-shared/utils'
 
 type BrowseQuestionsFormValues = {
   userFilter?: {
@@ -6,9 +6,7 @@ type BrowseQuestionsFormValues = {
     username: string
   }
   filter?: Filter
-  sortBy?: SortBy
-  keywords?: string
-  keywordsMode?: string
+  search?: string
 }
 
 export default BrowseQuestionsFormValues

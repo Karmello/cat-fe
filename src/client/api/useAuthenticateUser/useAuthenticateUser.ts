@@ -4,7 +4,7 @@ import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { FormName } from 'client/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
-import { getAbortController } from 'client/helpers'
+import { getAbortController, fetch } from 'client/helpers'
 
 type TData = {
   user: IUser
@@ -30,8 +30,6 @@ export default ({ authType, onSuccess, onError }: Args) => {
 
     const token = getItem(X_AUTH_TOKEN)
     const authFormValues = getState().form[FormName.AuthenticationForm]
-
-    await new Promise(resolve => setTimeout(resolve, authFormValues ? 500 : 2000))
 
     const abortController = getAbortController(25)
 

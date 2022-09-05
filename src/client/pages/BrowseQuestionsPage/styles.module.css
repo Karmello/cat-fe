@@ -1,0 +1,24 @@
+.Nav {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  align-items: center;
+}
+
+@media screen and (min-width: 701px) {
+  .Nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .NavItem {
+    margin-left: 25px;
+    margin-right: 25px;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .NavItem:first-child {
+    padding-bottom: 25px;
+  }
+}

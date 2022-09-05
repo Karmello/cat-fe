@@ -5,31 +5,19 @@ export default {
     header: 'Browse questions',
     fields: {
       filter: {
-        [Filter.All]: 'All',
+        [Filter.All]: 'Questions',
         [Filter.Created]: 'My questions',
         [Filter.Answered]: 'How I voted',
         [Filter.NotAnswered]: 'To be answered',
         [Filter.Followed]: 'My follows',
       },
-      sort: {
-        label: 'Display first',
-        dateCreated: 'Latest questions',
-        dateAnswered: '',
-        mostPopular: 'Most answered questions',
-      },
-      keywords: {
-        label: 'Search in question text',
-        placeholder: 'words separated with space',
-      },
-      mustInclude: {
-        label: 'Question text should contain',
-        options: {
-          all: 'All words',
-          any: 'Any word',
-        },
+      search: {
+        label: 'Search for words or exact phrase ("")',
+        placeholder: '...',
       },
     },
     list: {
+      total: 'Total',
       pagination: {
         placeholder: 'Select ...',
         pageNo: 'Page #{{ pageNo }}',

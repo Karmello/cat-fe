@@ -2,9 +2,10 @@ import { useTranslation } from 'react-i18next'
 import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
-import { FormName } from 'client/utils'
 import { formatNumber } from 'client/helpers'
-import { useBrowseQuestionsContext, useStoreData } from 'client/hooks'
+import { useBrowseQuestionsContext } from 'client/hooks'
+
+import styles from './styles.module.css'
 
 type Props = {
   data: {
@@ -17,12 +18,6 @@ type Props = {
 const Nav = ({ data = { count: 0, data: [] }, onPageNoChange }: Props) => {
   const { t } = useTranslation()
   const { activePage } = useBrowseQuestionsContext()
-
-  const {
-    form: {
-      [FormName.BrowseQuestionsForm]: { filter },
-    },
-  } = useStoreData()
 
   const totalPages = Math.ceil(data.count / READ_QUESTIONS_MAX)
 
@@ -54,34 +49,17 @@ const Nav = ({ data = { count: 0, data: [] }, onPageNoChange }: Props) => {
   )
 
   return (
-    <div
-      style={{ display: 'flex', flexFlow: 'row wrap', justifyContent: 'space-evenly' }}
-    >
-      {
-        <div
-          style={{ display: 'flex', alignItems: 'flex-end', margin: '7px 15px 7px 15px' }}
-        >
-          <div>
-            <Statistic
-              size="tiny"
-              label={
-                t('browseQuestionsPage.fields.filter', { returnObjects: true })[filter]
-              }
-              style={{ whiteSpace: 'nowrap', paddingRight: '10px' }}
-            />
-          </div>
-          <div>
-            <Statistic
-              size="tiny"
-              color="yellow"
-              value={formatNumber(data.count)}
-              style={{ whiteSpace: 'nowrap' }}
-            />
-          </div>
-        </div>
-      }
-      {totalPages > 1 && (
-        <div style={{ margin: '7px 15px 7px 15px' }}>
+    <div className={styles.Nav}>
+      <div className={styles.NavItem}>
+        <Statistic size="tiny" color="yellow">
+          <Statistic.Value>{formatNumber(data.count)}</Statistic.Value>
+          <Statistic.Label style={{ marginTop: 10 }}>
+            {t('browseQuestionsPage.list.total')}
+          </Statistic.Label>
+        </Statistic>
+      </div>
+      <div className={styles.NavItem}>
+        {totalPages > 1 && (
           <Pagination
             style={{ height: '40px' }}
             siblingRange={0}
@@ -110,8 +88,8 @@ const Nav = ({ data = { count: 0, data: [] }, onPageNoChange }: Props) => {
             }}
             pageItem={{ content: NavDropdown }}
           />
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 }

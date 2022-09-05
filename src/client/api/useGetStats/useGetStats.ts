@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { getAbortController } from 'client/helpers'
+import { getAbortController, fetch } from 'client/helpers'
 
 type TData = {
   count: {
@@ -21,8 +21,6 @@ export default () => {
   const url = API_PATH + ApiUrlPath.Stats
 
   const getStats = async () => {
-    await new Promise(resolve => setTimeout(resolve, 500))
-
     const abortController = getAbortController(25)
     const res = await fetch(url, { signal: abortController.signal })
     abortController.clear()

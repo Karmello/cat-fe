@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
-import { getAbortController } from 'client/helpers/http'
+import { getAbortController, fetch } from 'client/helpers'
 
 type TData = {
   count: number
@@ -27,7 +27,6 @@ export default (args: Args) => {
     const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
-    await new Promise(resolve => setTimeout(resolve, 350))
     const abortController = getAbortController(25)
 
     const res = await fetch(
