@@ -1,0 +1,62 @@
+import { useQuery } from '@tanstack/react-query'
+import { useLocation } from 'react-router-dom'
+
+import { ApiUrlPath, X_AUTH_TOKEN, IUser, Filter, AppMsg } from 'atw-shared/utils'
+import { getStore } from 'client/store'
+import { useLocalStorage } from 'client/hooks'
+import { ModalName } from 'client/utils'
+import { getAbortController, fetch } from 'client/helpers'
+
+type TData = {
+  count: number
+  data: IUser[]
+}
+
+type TError = {
+  msg: AppMsg
+}
+
+type Args = {
+  onError: (err: TError) => void
+}
+
+export default (args?: Args) => {
+  const { pathname } = useLocation()
+  const { environment, modal } = getStore().getState()
+  const url = environment.API_PATH + ApiUrlPath.U
+
+  const getTopUsers = async () => {
+    const { getItem } = useLocalStorage()
+    const token = getItem(X_AUTH_TOKEN)
+
+    const abortController = getAbortController(25)
+
+    const res = await fetch(
+      url +
+        '?' +
+        new URLSearchParams({
+          filter: Filter.Top,
+        }),
+      {
+        headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+        signal: abortController.signal,
+      }
+    )
+
+    abortController.clear()
+
+    if (res.ok) {
+      const body = (await res.json()) as TData
+      return Promise.resolve(body)
+    } else {
+      const err = (await res.json()) as TError
+      return Promise.reject(err)
+    }
+  }
+
+  return useQuery<TData, TError>([url, Filter.Top], getTopUsers, {
+    enabled: pathname === '/home' && !modal[ModalName.QuestionModal].open,
+    refetchInterval: 1000 * 60 * 10,
+    onError: args?.onError,
+  })
+}
