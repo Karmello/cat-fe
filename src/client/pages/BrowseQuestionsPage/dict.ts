@@ -17,6 +17,7 @@ export default {
       },
     },
     list: {
+      total: 'Total',
       pagination: {
         placeholder: 'Select ...',
         pageNo: 'Page #{{ pageNo }}',

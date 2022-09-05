@@ -99,11 +99,10 @@ const BrowseQuestionsPage = () => {
             )
           }}
         </Formik>
-      </SectionContainer>
-      <Divider hidden section />
-      <div id="questionListSection" style={{ minHeight: '700px' }}>
+        <Divider section />
         <Nav data={questions.data} onPageNoChange={onPageNoChange} />
-        <Divider hidden />
+      </SectionContainer>
+      <div id="questionListSection" style={{ minHeight: '700px' }}>
         <QuestionsList
           activePage={activePage}
           isLoading={questions.isFetching}

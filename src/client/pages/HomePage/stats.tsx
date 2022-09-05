@@ -40,7 +40,7 @@ const Stats = ({ isLoading, stats }: Props) => {
     const answersCount = formatNumber(stats.count.answers)
 
     return (
-      <Statistic.Group size="tiny" widths="3" color="yellow">
+      <Statistic.Group size="small" widths="3" color="yellow">
         <Statistic>
           <Statistic.Value>{isLoading ? Spinner : usersCount}</Statistic.Value>
           <Statistic.Label>
