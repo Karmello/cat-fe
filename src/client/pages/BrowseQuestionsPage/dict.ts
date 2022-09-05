@@ -5,7 +5,7 @@ export default {
     header: 'Browse questions',
     fields: {
       filter: {
-        [Filter.All]: 'All',
+        [Filter.All]: 'Questions',
         [Filter.Created]: 'My questions',
         [Filter.Answered]: 'How I voted',
         [Filter.NotAnswered]: 'To be answered',
