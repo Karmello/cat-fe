@@ -20,6 +20,8 @@ type Args = {
   onError: (err: TError) => void
 }
 
+const TEN_MINUTES = 1000 * 60 * 10
+
 export default (args?: Args) => {
   const { pathname } = useLocation()
   const { environment, modal } = getStore().getState()
@@ -49,7 +51,9 @@ export default (args?: Args) => {
 
   return useQuery<TData, TError>([url, Filter.Top], getTopUsers, {
     enabled: pathname === '/home' && !modal[ModalName.QuestionModal].open,
-    refetchInterval: 1000 * 60 * 10,
+    refetchInterval: TEN_MINUTES,
+    refetchIntervalInBackground: true,
+    staleTime: TEN_MINUTES,
     onError: args?.onError,
   })
 }

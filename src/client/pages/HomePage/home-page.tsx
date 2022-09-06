@@ -4,13 +4,14 @@ import { Divider } from 'semantic-ui-react'
 
 import { Filter, ApiUrlPath } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
-import { QuestionsList, UsersList } from 'client/components'
+import { QuestionsList } from 'client/components'
 import { useStoreData, useSnackBar } from 'client/hooks'
 import { useGetStats, useGetTopQuestions } from 'client/api'
 import { getQueryClient } from 'client/setup/render'
 
 import Steps from './steps'
 import Stats from './stats'
+import UsersList from './users-list'
 
 const HomePage = () => {
   const { environment, modal } = useStoreData()
@@ -41,7 +42,7 @@ const HomePage = () => {
         <Divider hidden section />
         <Stats isLoading={stats.isFetching} stats={stats.data} />
         <Divider hidden section />
-        <UsersList title={t('homePage.topUsers.header')} />
+        <UsersList />
         <Divider hidden />
         <QuestionsList
           isLoading={topQuestions.isFetching}

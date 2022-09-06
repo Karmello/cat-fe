@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
+import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 import { getAbortController, fetch } from 'client/helpers'
+import { ModalName } from 'client/utils'
 
 type TData = {
   count: {
@@ -16,9 +18,12 @@ type TError = {
   msg: AppMsg
 }
 
+const TEN_MINUTES = 1000 * 60 * 10
+
 export default () => {
-  const { API_PATH } = getStore().getState().environment
-  const url = API_PATH + ApiUrlPath.Stats
+  const { pathname } = useLocation()
+  const { environment, modal } = getStore().getState()
+  const url = environment.API_PATH + ApiUrlPath.Stats
 
   const getStats = async () => {
     const abortController = getAbortController(25)
@@ -35,6 +40,9 @@ export default () => {
   }
 
   return useQuery<TData, TError>([url], getStats, {
-    refetchInterval: 1000 * 60 * 10,
+    enabled: pathname === '/home' && !modal[ModalName.QuestionModal].open,
+    refetchInterval: TEN_MINUTES,
+    refetchIntervalInBackground: true,
+    staleTime: TEN_MINUTES,
   })
 }
