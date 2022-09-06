@@ -5,15 +5,17 @@ export default {
     steps: {
       browse: {
         title: 'Browse',
-        description: 'Find some interesting questions other people asked.',
+        description:
+          'Check out what kind of questions other people have been asking so far.',
       },
       answer: {
-        title: 'Answer',
-        description: 'State your opinion by giving answers.',
+        title: 'Vote',
+        description:
+          'Contribute by voting on questions that seem to be of more importance to you.',
       },
       create: {
-        title: 'Create',
-        description: 'Create your own questions for other people to answer.',
+        title: 'Ask',
+        description: 'Think of a question the service is missing and just create it !',
       },
     },
     stats: {
