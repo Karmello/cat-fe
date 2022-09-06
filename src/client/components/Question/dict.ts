@@ -24,7 +24,7 @@ export default {
     },
     content: {
       creationDateInfo: 'Created {{ timePassed }} ({{ dateTime }})',
-      numOfVotesInfo: 'Answered by {{ count }} user(s)',
+      numOfVotesInfo: '{{ count }} user(s) voted',
       together: 'All together',
       myAnswer: 'My answer',
       followed: 'Followed',

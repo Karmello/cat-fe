@@ -17,7 +17,7 @@ type Props = {
 
 const labelStyle = { marginTop: '10px' }
 
-const Spinner = <Loader active inline size="mini" />
+const Spinner = <Loader active inline size="tiny" style={{ fontSize: 'initial' }} />
 
 const Stats = ({ isLoading, stats }: Props) => {
   const { t } = useTranslation()

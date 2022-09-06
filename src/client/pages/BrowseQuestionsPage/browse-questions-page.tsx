@@ -1,5 +1,5 @@
 import { useDispatch } from 'react-redux'
-import { Divider, Form, Grid, Button } from 'semantic-ui-react'
+import { Divider, Form, Grid } from 'semantic-ui-react'
 import { Formik, FormikProps } from 'formik'
 
 import { setFormState } from 'client/store/actions'
@@ -7,18 +7,11 @@ import { SectionContainer, QuestionsList } from 'client/components'
 import { useStoreData, useBrowseQuestionsContext, useSnackBar } from 'client/hooks'
 import { isAccountFull } from 'client/hooks/useStoreData'
 import { useGetQuestions } from 'client/api'
-
-import {
-  PageKey,
-  BrowseQuestionsFormValues,
-  FormName,
-  SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS,
-} from 'client/utils'
+import { PageKey, BrowseQuestionsFormValues, FormName } from 'client/utils'
 
 import Menu from './menu'
 import Options from './options'
 import Nav from './nav'
-import { scrollToQuestionListSection } from './helpers'
 
 const BrowseQuestionsPage = () => {
   const { form } = useStoreData()
@@ -102,23 +95,14 @@ const BrowseQuestionsPage = () => {
         <Divider section />
         <Nav data={questions.data} onPageNoChange={onPageNoChange} />
       </SectionContainer>
-      <div id="questionListSection" style={{ minHeight: '700px' }}>
+      <div style={{ minHeight: '700px' }}>
+        <Divider hidden section />
         <QuestionsList
           activePage={activePage}
           isLoading={questions.isFetching}
           data={questions.data?.data}
         />
       </div>
-      {questions.data?.count >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS && (
-        <>
-          <Divider hidden section />
-          <Button
-            floated="right"
-            icon="angle double up"
-            onClick={scrollToQuestionListSection}
-          />
-        </>
-      )}
     </>
   )
 }

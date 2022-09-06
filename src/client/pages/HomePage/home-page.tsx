@@ -11,6 +11,7 @@ import { getQueryClient } from 'client/setup/render'
 
 import Steps from './steps'
 import Stats from './stats'
+import UsersList from './users-list'
 
 const HomePage = () => {
   const { environment, modal } = useStoreData()
@@ -41,7 +42,8 @@ const HomePage = () => {
         <Divider hidden section />
         <Stats isLoading={stats.isFetching} stats={stats.data} />
         <Divider hidden section />
-        <Divider hidden section />
+        <UsersList />
+        <Divider hidden />
         <QuestionsList
           isLoading={topQuestions.isFetching}
           data={topQuestions.data?.data}

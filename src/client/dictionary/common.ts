@@ -22,5 +22,8 @@ export default {
       female: 'Female',
       male: 'Male',
     },
+    info: {
+      nothingToDisplay: 'Nothing to display',
+    },
   },
 }
