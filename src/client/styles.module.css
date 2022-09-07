@@ -1,6 +1,6 @@
 .fluidMenu {
   display: flex;
-  flex-flow: column nowrap;
+  flex-flow: row wrap;
   align-items: center;
 }
 
@@ -8,8 +8,8 @@
   white-space: nowrap;
   margin: 3px;
   flex: 1;
-  width: 100%;
-  max-width: 350px;
+  /* width: 100%; */
+  /* max-width: 350px; */
 }
 
 .fluidMenuItem > * {

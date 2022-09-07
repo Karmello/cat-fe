@@ -35,5 +35,7 @@ export const FORM_CONFIG = [
   },
   {
     filter: Filter.All,
+    label: '',
+    icon: null,
   },
 ]

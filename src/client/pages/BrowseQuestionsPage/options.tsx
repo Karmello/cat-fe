@@ -60,24 +60,26 @@ const Options = ({ formikProps, isLoading = false }: Props) => {
         style={{ marginTop: 10 }}
       />
       <Divider hidden />
-      <Button.Group floated="right">
-        <Button
-          onClick={e => {
-            setFieldValue('search', '')
-            e.preventDefault()
-          }}
-          style={{ height: '38px' }}
-        >
-          {t('browseQuestionsPage.buttons.clear')}
-        </Button>
-        <Button
-          color="blue"
-          loading={isLoading}
-          labelPosition="right"
-          icon={!dirty ? 'checkmark' : 'hand point left outline'}
-          content={t('browseQuestionsPage.buttons.search')}
-        />
-      </Button.Group>
+      <div style={{ textAlign: 'right' }}>
+        <Button.Group>
+          <Button
+            onClick={e => {
+              setFieldValue('search', '')
+              e.preventDefault()
+            }}
+            style={{ height: '38px' }}
+          >
+            {t('browseQuestionsPage.buttons.clear')}
+          </Button>
+          <Button
+            color="blue"
+            loading={isLoading}
+            labelPosition="right"
+            icon={!dirty ? 'checkmark' : 'hand point left outline'}
+            content={t('browseQuestionsPage.buttons.search')}
+          />
+        </Button.Group>
+      </div>
     </>
   )
 }
