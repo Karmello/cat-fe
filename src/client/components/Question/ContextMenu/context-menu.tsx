@@ -85,6 +85,22 @@ const ContextMenu = ({
       hide: !isReanswerable || isInReanswerMode,
     },
     {
+      label: question.isFollowedByRequestor
+        ? t('question.contextMenu.items.unfollow')
+        : t('question.contextMenu.items.follow'),
+      icon: question.isFollowedByRequestor ? APP_ICONS.unfollow : APP_ICONS.followed,
+      onClick: () => {
+        if (isFollowable) {
+          if (!question.isFollowedByRequestor) {
+            followQuestion({ questionId: String(question?._id) })
+          } else {
+            unfollowQuestion({ questionId: String(question?._id) })
+          }
+        }
+      },
+      hide: !isFollowable,
+    },
+    {
       label: t('question.contextMenu.items.reanswer'),
       icon: APP_ICONS.reanswer,
       onClick: () => {
@@ -107,22 +123,6 @@ const ContextMenu = ({
           })
         )
       },
-    },
-    {
-      label: question.isFollowedByRequestor
-        ? t('question.contextMenu.items.unfollow')
-        : t('question.contextMenu.items.follow'),
-      icon: question.isFollowedByRequestor ? APP_ICONS.unfollow : APP_ICONS.followed,
-      onClick: () => {
-        if (isFollowable) {
-          if (!question.isFollowedByRequestor) {
-            followQuestion({ questionId: String(question?._id) })
-          } else {
-            unfollowQuestion({ questionId: String(question?._id) })
-          }
-        }
-      },
-      hide: !isFollowable,
     },
     {
       label: t('question.contextMenu.items.report'),
