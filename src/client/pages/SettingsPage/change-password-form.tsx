@@ -133,25 +133,27 @@ const ChangePasswordForm = () => {
                   maxLength={PASSWORD_MAX_LENGTH}
                 />
                 <Divider section />
-                <Button.Group floated="right">
-                  <Button
-                    basic
-                    color="blue"
-                    content={t('settingsPage.buttons.reset')}
-                    onClick={e => {
-                      e.preventDefault()
-                      onClearBtnClick()
-                    }}
-                  />
-                  <Button
-                    type="submit"
-                    color="blue"
-                    disabled={!dirty || !isValid}
-                    loading={isSubmitting}
-                  >
-                    {t('settingsPage.buttons.save')}
-                  </Button>
-                </Button.Group>
+                <div style={{ textAlign: 'right' }}>
+                  <Button.Group>
+                    <Button
+                      basic
+                      color="blue"
+                      content={t('settingsPage.buttons.reset')}
+                      onClick={e => {
+                        e.preventDefault()
+                        onClearBtnClick()
+                      }}
+                    />
+                    <Button
+                      type="submit"
+                      color="blue"
+                      disabled={!dirty || !isValid}
+                      loading={isSubmitting}
+                    >
+                      {t('settingsPage.buttons.save')}
+                    </Button>
+                  </Button.Group>
+                </div>
               </Form>
             </>
           )

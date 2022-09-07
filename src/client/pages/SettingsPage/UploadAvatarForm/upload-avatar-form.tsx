@@ -164,17 +164,19 @@ const UploadAvatarForm = ({ userId }: Props) => {
         </Grid.Column>
       </Grid>
       <Divider section />
-      <Button.Group floated="right">
-        <Button basic color="blue" disabled={disabled} onClick={onResetClick}>
-          {t('settingsPage.buttons.reset')}
-        </Button>
-        <Button basic color="blue" onClick={onClearClick} disabled={disabled}>
-          {t('settingsPage.buttons.clear')}
-        </Button>
-        <Button color="blue" onClick={onUploadClick} disabled={disabled}>
-          {t('settingsPage.buttons.upload')}
-        </Button>
-      </Button.Group>
+      <div style={{ textAlign: 'right' }}>
+        <Button.Group>
+          <Button basic color="blue" disabled={disabled} onClick={onResetClick}>
+            {t('settingsPage.buttons.reset')}
+          </Button>
+          <Button basic color="blue" onClick={onClearClick} disabled={disabled}>
+            {t('settingsPage.buttons.clear')}
+          </Button>
+          <Button color="blue" onClick={onUploadClick} disabled={disabled}>
+            {t('settingsPage.buttons.upload')}
+          </Button>
+        </Button.Group>
+      </div>
     </div>
   )
 }

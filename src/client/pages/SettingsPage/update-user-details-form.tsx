@@ -248,22 +248,24 @@ const UpdateUserDetailsForm = () => {
                   </Grid.Row>
                 </Grid>
                 <Divider section />
-                <Button.Group floated="right">
-                  <Button
-                    basic
-                    color="blue"
-                    content={t('settingsPage.buttons.reset')}
-                    onClick={onResetBtnClick}
-                  />
-                  <Button
-                    type="submit"
-                    color="blue"
-                    loading={isSubmitting}
-                    disabled={isLoadingCountries || !dirty || !isValid}
-                  >
-                    {t('settingsPage.buttons.save')}
-                  </Button>
-                </Button.Group>
+                <div style={{ textAlign: 'right' }}>
+                  <Button.Group>
+                    <Button
+                      basic
+                      color="blue"
+                      content={t('settingsPage.buttons.reset')}
+                      onClick={onResetBtnClick}
+                    />
+                    <Button
+                      type="submit"
+                      color="blue"
+                      loading={isSubmitting}
+                      disabled={isLoadingCountries || !dirty || !isValid}
+                    >
+                      {t('settingsPage.buttons.save')}
+                    </Button>
+                  </Button.Group>
+                </div>
               </Form>
             </>
           )
