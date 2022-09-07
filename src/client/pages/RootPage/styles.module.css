@@ -1,5 +1,17 @@
 @media only screen and (max-width: 475px) {
-  .appNameContainer {
-    display: none !important;
+  .appName {
+    display: none;
+  }
+}
+
+@media only screen and (min-width: 475px) {
+  .appNameMobile {
+    display: none;
+  }
+  .mainMenu {
+    position: fixed;
+    z-index: 101;
+    width: 100%;
+    background-color: black;
   }
 }
