@@ -25,31 +25,34 @@ const FluidMenu = ({ children, menuItems, activeItemIndex, hideMenu = false }: P
   return (
     <div className={styles.fluidMenu}>
       {!hideMenu && (
-        <div className={styles.menuItems}>
-          {menuItems.map(({ label, icon, disabled, hide, onClick }, i) => {
-            if (hide) return null
+        <>
+          <div className={styles.menuItems}>
+            {menuItems.map(({ label, icon, disabled, hide, onClick }, i) => {
+              if (hide) return null
 
-            const onItemClick = () => {
-              if (!disabled) {
-                onClick(i)
+              const onItemClick = () => {
+                if (!disabled) {
+                  onClick(i)
+                }
               }
-            }
 
-            return (
-              <div className={styles.menuItem} key={i}>
-                <Button
-                  basic
-                  fluid
-                  disabled={disabled}
-                  content={label}
-                  color={i === activeItemIndex ? 'blue' : undefined}
-                  icon={<Icon {...icon} />}
-                  onClick={onItemClick}
-                />
-              </div>
-            )
-          })}
-        </div>
+              return (
+                <div className={styles.menuItem} key={i}>
+                  <Button
+                    basic
+                    fluid
+                    disabled={disabled}
+                    content={label}
+                    color={i === activeItemIndex ? 'blue' : undefined}
+                    icon={<Icon {...icon} />}
+                    onClick={onItemClick}
+                  />
+                </div>
+              )
+            })}
+          </div>
+          <div className={styles.divider} />
+        </>
       )}
       <div className={styles.content}>{children}</div>
     </div>
