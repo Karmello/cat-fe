@@ -7,7 +7,7 @@ type Props = {
 
 const style = {
   margin: '0 auto',
-  padding: '8em 1em 8em 1em',
+  padding: '8em 2em 8em 2em',
   maxWidth: '1000px',
   minHeight: '2500px',
 }

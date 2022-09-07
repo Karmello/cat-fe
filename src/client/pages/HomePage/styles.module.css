@@ -1,0 +1,11 @@
+@media only screen and (min-width: 475px) {
+  .horizontalStats {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 475px) {
+  .verticalStats {
+    display: none;
+  }
+}

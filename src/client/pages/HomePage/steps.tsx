@@ -6,7 +6,7 @@ const Steps = () => {
   const { t } = useTranslation()
 
   return (
-    <Grid columns="3" stackable divided padded>
+    <Grid columns="3" stackable divided>
       <Grid.Column>
         <Header as="h4">
           <div style={{ marginBottom: '8px' }}>
