@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
-import { Grid, Divider, Message, Segment } from 'semantic-ui-react'
+import { Divider, Message, Segment } from 'semantic-ui-react'
 
 import { SectionContainer } from 'client/components'
 import { usePage, useApiDataMapper, useSnackBar } from 'client/hooks'
@@ -13,6 +13,8 @@ import { FormName, AuthenticationFormValues, RegisterFormValues } from 'client/u
 
 import LoginForm from './login-form'
 import RegisterForm from './register-form'
+
+import styles from './styles.module.css'
 
 const AuthPage = () => {
   const { navigateTo } = usePage()
@@ -68,30 +70,22 @@ const AuthPage = () => {
   const loginForm = <LoginForm handleLogin={handleLogin} />
 
   return (
-    <Grid columns={2} stackable>
-      <Grid.Column width="8">
-        <Grid centered>
-          <Grid.Column width={14}>
-            <SectionContainer name={FormName.RegistrationForm} noTopSpacing>
-              <Segment basic>
-                <Message info content={t('authPage.register.info')} />
-                <Divider hidden />
-                {registerForm}
-              </Segment>
-            </SectionContainer>
-          </Grid.Column>
-        </Grid>
-      </Grid.Column>
-      <Grid.Column width="8">
-        <Grid centered>
-          <Grid.Column width={14}>
-            <SectionContainer name={FormName.AuthenticationForm} noTopSpacing>
-              <Segment basic>{loginForm}</Segment>
-            </SectionContainer>
-          </Grid.Column>
-        </Grid>
-      </Grid.Column>
-    </Grid>
+    <div className={styles.authPage}>
+      <div>
+        <SectionContainer name={FormName.RegistrationForm} noTopSpacing>
+          <Segment basic>
+            <Message info content={t('authPage.register.info')} />
+            <Divider hidden />
+            {registerForm}
+          </Segment>
+        </SectionContainer>
+      </div>
+      <div>
+        <SectionContainer name={FormName.AuthenticationForm} noTopSpacing>
+          <Segment basic>{loginForm}</Segment>
+        </SectionContainer>
+      </div>
+    </div>
   )
 }
 
