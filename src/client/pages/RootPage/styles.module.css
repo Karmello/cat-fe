@@ -1,12 +1,16 @@
+.topBar {
+  display: initial !important;
+}
+
 @media only screen and (max-width: 475px) {
-  .appNameMobile {
-    display: initial !important;
+  .appName {
+    display: none;
   }
 }
 
 @media only screen and (min-width: 475px) {
-  .appName {
-    display: initial !important;
+  .appNameMobile {
+    display: none;
   }
   .mainMenu {
     position: fixed;

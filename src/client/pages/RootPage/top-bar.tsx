@@ -35,17 +35,17 @@ const TopBar = () => {
   }
 
   return (
-    <div style={{ backgroundColor: 'black' }}>
-      <div style={{ display: 'none' }} className={styles.appNameMobile}>
+    <div style={{ display: 'none' }} className={styles.topBar}>
+      <div style={{ backgroundColor: 'black' }} className={styles.appNameMobile}>
         <Menu inverted>
           <Menu.Item link header as="h3" onClick={getOnClickHandler('/home')}>
             {t('rootPage.topBar.appName')}
           </Menu.Item>
         </Menu>
       </div>
-      <div className={styles.mainMenu}>
+      <div style={{ backgroundColor: 'black' }} className={styles.mainMenu}>
         <Menu inverted>
-          <div style={{ display: 'none' }} className={styles.appName}>
+          <div className={styles.appName}>
             <Menu.Item link header as="h3" onClick={getOnClickHandler('/home')}>
               {t('rootPage.topBar.appName')}
             </Menu.Item>
