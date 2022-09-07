@@ -77,7 +77,7 @@ const UpdateUserDetailsForm = () => {
   }
 
   return (
-    <div style={{ maxWidth: 400, margin: '0 auto' }}>
+    <div style={{ maxWidth: 400, margin: '0 auto', position: 'relative' }}>
       <Formik
         initialValues={user}
         onSubmit={handleUserDetailsUpdate}

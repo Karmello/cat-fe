@@ -41,7 +41,7 @@ const ChangePasswordForm = () => {
   }
 
   return (
-    <div style={{ maxWidth: 400, margin: '0 auto' }}>
+    <div style={{ maxWidth: 400, margin: '0 auto', position: 'relative' }}>
       <Formik
         initialValues={{
           currentPassword: '',
