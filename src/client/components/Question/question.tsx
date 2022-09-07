@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Placeholder, Divider } from 'semantic-ui-react'
-import isEmpty from 'lodash/isEmpty'
 import { useLocation } from 'react-router-dom'
+import { useSwipeable } from 'react-swipeable'
+import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion } from 'atw-shared/utils'
 import { ModalName, QuestionSubmitFormValues } from 'client/utils'
@@ -107,6 +108,18 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   const displayNav = pathname !== '/question'
   const displaySubmitForm = isEmpty(question.voting) || isInReanswerMode
+  let swipeHandlers = {}
+
+  if (displayNav) {
+    swipeHandlers = useSwipeable({
+      onSwipedLeft: () => {
+        document.getElementById('question-nav-prev').click()
+      },
+      onSwipedRight: () => {
+        document.getElementById('question-nav-next').click()
+      },
+    })
+  }
 
   return (
     <>
@@ -127,21 +140,23 @@ const Question = ({ data, isMakingRequest }: Props) => {
         />
       </div>
       <Divider hidden />
-      <Heading data={question} />
-      {isMakingRequest ? (
-        <Placeholder fluid style={{ height: '8px' }}>
-          <Placeholder.Image rectangular />
-        </Placeholder>
-      ) : displaySubmitForm ? (
-        <SubmitForm
-          question={question}
-          isInReanswerMode={isInReanswerMode}
-          setIsInReanswerMode={setIsInReanswerMode}
-          onSubmit={onSubmit}
-        />
-      ) : (
-        <Stats currentQuestion={question} />
-      )}
+      <div {...swipeHandlers}>
+        <Heading data={question} />
+        {isMakingRequest ? (
+          <Placeholder fluid style={{ height: '8px' }}>
+            <Placeholder.Image rectangular />
+          </Placeholder>
+        ) : displaySubmitForm ? (
+          <SubmitForm
+            question={question}
+            isInReanswerMode={isInReanswerMode}
+            setIsInReanswerMode={setIsInReanswerMode}
+            onSubmit={onSubmit}
+          />
+        ) : (
+          <Stats currentQuestion={question} />
+        )}
+      </div>
     </>
   )
 }
