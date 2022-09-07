@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { Placeholder, Divider } from 'semantic-ui-react'
+import { Placeholder, Divider, Icon } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
 import isEmpty from 'lodash/isEmpty'
@@ -106,6 +106,10 @@ const Question = ({ data, isMakingRequest }: Props) => {
     }
   }
 
+  const onCloseIconClick = () => {
+    dispatch(toggleModal(ModalName.QuestionModal, false, null))
+  }
+
   const displayNav = pathname !== '/question'
   const displaySubmitForm = isEmpty(question.voting) || isInReanswerMode
   let swipeHandlers = {}
@@ -113,17 +117,17 @@ const Question = ({ data, isMakingRequest }: Props) => {
   if (displayNav) {
     swipeHandlers = useSwipeable({
       onSwipedLeft: () => {
-        document.getElementById('question-nav-prev').click()
+        document.getElementById('question-nav-next').click()
       },
       onSwipedRight: () => {
-        document.getElementById('question-nav-next').click()
+        document.getElementById('question-nav-prev').click()
       },
     })
   }
 
   return (
     <>
-      <div style={{ display: 'flex' }}>
+      <div style={{ display: 'flex', alignItems: 'center' }}>
         <div style={{ flex: 1 }}>
           {displayNav && (
             <Nav
@@ -138,6 +142,15 @@ const Question = ({ data, isMakingRequest }: Props) => {
           setIsInReanswerMode={setIsInReanswerMode}
           isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
         />
+        {displayNav && (
+          <Icon
+            name="window close"
+            size="big"
+            color="grey"
+            style={{ marginLeft: 15, cursor: 'pointer' }}
+            onClick={onCloseIconClick}
+          />
+        )}
       </div>
       <Divider hidden />
       <div {...swipeHandlers}>
