@@ -11,7 +11,7 @@ const DeactivateAccounForm = () => {
   const dispatch = useDispatch()
 
   return (
-    <>
+    <div style={{ maxWidth: 500, margin: '0 auto' }}>
       <Message content={t('settingsPage.deactivation.info')} />
       <Divider hidden />
       <Formik initialValues={{ confirmed: false }} onSubmit={null}>
@@ -44,7 +44,7 @@ const DeactivateAccounForm = () => {
           )
         }}
       </Formik>
-    </>
+    </div>
   )
 }
 

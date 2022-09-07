@@ -113,7 +113,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const disabled = !cropper.image || isLoading
 
   return (
-    <>
+    <div style={{ maxWidth: 500, margin: '0 auto' }}>
       <input
         id={IMAGE_INPUT_ID}
         type="file"
@@ -175,7 +175,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
           {t('settingsPage.buttons.upload')}
         </Button>
       </Button.Group>
-    </>
+    </div>
   )
 }
 
