@@ -1,13 +1,13 @@
 @media only screen and (max-width: 475px) {
-  .appName {
-    display: none;
-  }
   .appNameMobile {
     display: initial !important;
   }
 }
 
 @media only screen and (min-width: 475px) {
+  .appName {
+    display: initial !important;
+  }
   .mainMenu {
     position: fixed;
     z-index: 101;
