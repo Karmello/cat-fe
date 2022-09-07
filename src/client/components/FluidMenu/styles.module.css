@@ -21,6 +21,10 @@
   text-align: left !important;
 }
 
+.menuItem button i {
+  margin-right: 10px !important;
+}
+
 @media only screen and (min-width: 740px) {
   .menuItems {
     display: flex;
