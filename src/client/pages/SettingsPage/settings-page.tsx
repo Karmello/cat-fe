@@ -1,10 +1,11 @@
+import { useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Grid, Button, Image, Divider } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, STRIPE_HOME_PAGE } from 'client/utils'
-import { SectionContainer } from 'client/components'
+import { SectionContainer, FluidMenu } from 'client/components'
 import { useStoreData, useUrlManager } from 'client/hooks'
 import { getQueryClient } from 'client/setup/render'
 import { isAccountConfirmed } from 'client/hooks/useStoreData/useStoreData'
@@ -15,8 +16,6 @@ import UpdateUserDetailsForm from './update-user-details-form'
 import DeactivateAccounForm from './deactivate-account-form'
 import ChangePasswordForm from './change-password-form'
 import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
-
-import styles from 'client/styles.module.css'
 
 const SettingsPage = () => {
   const { t } = useTranslation()
@@ -51,71 +50,44 @@ const SettingsPage = () => {
     window.open(user.config.payment.data.object.receipt_url, '_blank')
   }
 
+  const accountConfirmed = isAccountConfirmed()
+
+  const menuItems = useMemo(() => {
+    return [
+      {
+        label: t('settingsPage.tabs.personalDetails'),
+        icon: APP_ICONS.personalDetails,
+        onClick: onTabSwitch(1),
+      },
+      {
+        label: t('settingsPage.tabs.password'),
+        icon: APP_ICONS.password,
+        onClick: onTabSwitch(2),
+      },
+      {
+        label: t('settingsPage.tabs.profilePicture'),
+        icon: APP_ICONS.profilePicture,
+        onClick: onTabSwitch(3),
+        disabled: !accountConfirmed,
+      },
+      {
+        label: t('settingsPage.tabs.payment'),
+        icon: APP_ICONS.payment,
+        onClick: onTabSwitch(4),
+        disabled: !accountConfirmed,
+        hide: user.config.payment?.type === AccountStatus.FREE,
+      },
+      {
+        label: t('settingsPage.tabs.deactivation'),
+        icon: APP_ICONS.deactivation,
+        onClick: onTabSwitch(5),
+      },
+    ]
+  }, [accountConfirmed, user.config.payment?.type])
+
   return (
     <SectionContainer name={PageKey.SettingsPage}>
-      <Grid columns={2} stackable centered divided>
-        <Grid.Column width={5}>
-          <Grid centered>
-            <Grid.Column width={14}>
-              <div className={styles.fluidMenu}>
-                <div className={styles.fluidMenuItem}>
-                  <Button
-                    basic
-                    fluid
-                    color={activeTabNo === 1 ? 'blue' : undefined}
-                    content={t('settingsPage.tabs.personalDetails')}
-                    icon={APP_ICONS.personalDetails}
-                    onClick={onTabSwitch(1)}
-                  />
-                </div>
-                <div className={styles.fluidMenuItem}>
-                  <Button
-                    basic
-                    fluid
-                    color={activeTabNo === 2 ? 'blue' : undefined}
-                    content={t('settingsPage.tabs.password')}
-                    icon={APP_ICONS.password}
-                    onClick={onTabSwitch(2)}
-                  />
-                </div>
-                <div className={styles.fluidMenuItem}>
-                  <Button
-                    disabled={!isAccountConfirmed()}
-                    basic
-                    fluid
-                    color={activeTabNo === 3 ? 'blue' : undefined}
-                    content={t('settingsPage.tabs.profilePicture')}
-                    icon={APP_ICONS.profilePicture}
-                    onClick={onTabSwitch(3)}
-                  />
-                </div>
-                {user.config.payment?.type !== AccountStatus.FREE && (
-                  <div className={styles.fluidMenuItem}>
-                    <Button
-                      disabled={!isAccountConfirmed()}
-                      basic
-                      fluid
-                      color={activeTabNo === 4 ? 'blue' : undefined}
-                      content={t('settingsPage.tabs.payment')}
-                      icon={APP_ICONS.payment}
-                      onClick={onTabSwitch(4)}
-                    />
-                  </div>
-                )}
-                <div className={styles.fluidMenuItem}>
-                  <Button
-                    basic
-                    fluid
-                    color={activeTabNo === 5 ? 'blue' : undefined}
-                    content={t('settingsPage.tabs.deactivation')}
-                    icon={APP_ICONS.deactivation}
-                    onClick={onTabSwitch(5)}
-                  />
-                </div>
-              </div>
-            </Grid.Column>
-          </Grid>
-        </Grid.Column>
+      <FluidMenu menuItems={menuItems} activeItemIndex={activeTabNo - 1}>
         <Grid.Column width={11}>
           <div style={{ display: activeTabNo === 1 ? 'initial' : 'none' }}>
             <Grid stackable centered>
@@ -195,7 +167,7 @@ const SettingsPage = () => {
             </Grid>
           </div>
         </Grid.Column>
-      </Grid>
+      </FluidMenu>
     </SectionContainer>
   )
 }

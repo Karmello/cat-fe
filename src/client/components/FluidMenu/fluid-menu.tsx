@@ -9,6 +9,8 @@ type MenuItem = {
     name: SemanticICONS
     color: SemanticCOLORS
   } | null
+  disabled?: boolean
+  hide?: boolean
   onClick: (itemIndex: number) => void
 }
 
@@ -24,9 +26,13 @@ const FluidMenu = ({ children, menuItems, activeItemIndex, hideMenu = false }: P
     <div className={styles.fluidMenu}>
       {!hideMenu && (
         <div className={styles.menuItems}>
-          {menuItems.map(({ label, icon }, i) => {
+          {menuItems.map(({ label, icon, disabled, hide, onClick }, i) => {
+            if (hide) return null
+
             const onItemClick = () => {
-              menuItems[i].onClick(i)
+              if (!disabled) {
+                onClick(i)
+              }
             }
 
             return (
@@ -34,6 +40,7 @@ const FluidMenu = ({ children, menuItems, activeItemIndex, hideMenu = false }: P
                 <Button
                   basic
                   fluid
+                  disabled={disabled}
                   content={label}
                   color={i === activeItemIndex ? 'blue' : undefined}
                   icon={<Icon {...icon} />}
