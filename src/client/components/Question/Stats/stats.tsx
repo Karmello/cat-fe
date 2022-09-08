@@ -20,7 +20,7 @@ const Stats = ({ currentQuestion }: Props) => {
 
   return (
     <div style={{ display: 'flex', flexFlow: 'row wrap', alignItems: 'flex-start' }}>
-      <div style={{ width: 510 }}>
+      <div>
         <Segment id="question-stats-list" basic>
           {[...currentQuestion.answers, t('question.content.together')].map((text, i) => {
             const color = i < currentQuestion.answers.length ? undefined : 'blue'
@@ -57,7 +57,13 @@ const Stats = ({ currentQuestion }: Props) => {
                       {text}
                     </Header>
                   </div>
-                  <div style={{ flex: 1, textAlign: 'center' }}>
+                  <div
+                    style={{
+                      flex: 1,
+                      textAlign: 'center',
+                      borderRight: '1px solid rgba(34, 36, 38, 0.15)',
+                    }}
+                  >
                     {votesData[i] && votesData[i].didAuthUserVote && (
                       <Popup
                         inverted
@@ -66,7 +72,13 @@ const Stats = ({ currentQuestion }: Props) => {
                       />
                     )}
                   </div>
-                  <div style={{ flex: 1, textAlign: 'center' }}>
+                  <div
+                    style={{
+                      flex: 1,
+                      textAlign: 'center',
+                      borderRight: '1px solid rgba(34, 36, 38, 0.15)',
+                    }}
+                  >
                     <Header size="small" color="blue">
                       {statsData[i]
                         ? statsData[i].votes > 0
@@ -96,7 +108,7 @@ const Stats = ({ currentQuestion }: Props) => {
           })}
         </Segment>
       </div>
-      <div style={{ margin: '0 auto' }}>
+      <div style={{ margin: '0 auto', marginTop: 50 }}>
         <ColumnChart
           data={statsData.filter(item => item.votes > 0)}
           totalVotes={totalVotesNum}
