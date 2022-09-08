@@ -67,8 +67,6 @@ const AuthPage = () => {
     />
   )
 
-  const loginForm = <LoginForm handleLogin={handleLogin} />
-
   return (
     <div className={styles.authPage}>
       <div>
@@ -82,7 +80,9 @@ const AuthPage = () => {
       </div>
       <div>
         <SectionContainer name={FormName.AuthenticationForm} noTopSpacing>
-          <Segment basic>{loginForm}</Segment>
+          <Segment basic>
+            <LoginForm handleLogin={handleLogin} />
+          </Segment>
         </SectionContainer>
       </div>
     </div>

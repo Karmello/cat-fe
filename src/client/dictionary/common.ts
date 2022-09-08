@@ -25,5 +25,10 @@ export default {
     info: {
       nothingToDisplay: 'Nothing to display',
     },
+    validation: {
+      required: 'is required',
+      minLength: 'must be {{ min }} characters at min',
+      maxLength: 'must be {{ max }} characters at max',
+    },
   },
 }

@@ -1,23 +1,11 @@
+import { useCallback } from 'react'
+import { useForm } from 'react-hook-form'
+import { DevTool } from '@hookform/devtools'
+import { Form, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
-import { Formik } from 'formik'
-import { Form, Button, Loader, Divider } from 'semantic-ui-react'
 
-import {
-  USERNAME_MIN_LENGTH,
-  USERNAME_MAX_LENGTH,
-  PASSWORD_MIN_LENGTH,
-  PASSWORD_MAX_LENGTH,
-} from 'atw-shared/utils'
-
-import {
-  checkPresence,
-  checkMinLength,
-  checkMaxLength,
-  checkAlphaChars,
-} from 'client/validation'
-
+import { USERNAME_MAX_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
 import { AuthenticationFormValues } from 'client/utils'
-import { handleError } from 'client/helpers'
 
 type Props = {
   handleLogin: (values: AuthenticationFormValues) => void
@@ -26,96 +14,95 @@ type Props = {
 const LoginForm = ({ handleLogin }: Props) => {
   const { t } = useTranslation()
 
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm({
+    mode: 'all',
+    defaultValues: {
+      username: '',
+      password: '',
+    },
+  })
+
+  const onClearClick = () => {
+    reset()
+  }
+
+  const usernameInput = useCallback(() => {
+    return (
+      <input
+        {...register('username', {
+          required: t('common.validation.required'),
+        })}
+        maxLength={USERNAME_MAX_LENGTH}
+      />
+    )
+  }, [])
+
+  const passwordInput = useCallback(() => {
+    return (
+      <input
+        {...register('password', {
+          required: t('common.validation.required'),
+        })}
+        type="password"
+        maxLength={PASSWORD_MAX_LENGTH}
+      />
+    )
+  }, [])
+
   return (
-    <Formik
-      initialValues={{ username: '', password: '' }}
-      initialErrors={{ username: '', password: '' }}
-      onSubmit={handleLogin}
-      validateOnChange={false}
-      validateOnBlur={false}
-    >
-      {({
-        values,
-        errors,
-        isSubmitting,
-        handleSubmit,
-        setFieldError,
-        setFieldValue,
-        isValid,
-        resetForm,
-      }) => {
-        const onClearBtnClick = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-          e.preventDefault()
-          if (!isSubmitting) {
-            resetForm()
+    <>
+      <Form
+        onSubmit={handleSubmit(data => {
+          return handleLogin(data)
+        })}
+        loading={isSubmitting}
+      >
+        <Form.Input
+          label={t('authPage.login.fields.username')}
+          control={usernameInput}
+          error={
+            errors.username
+              ? { content: errors.username.message, pointing: 'below' }
+              : null
           }
-        }
-
-        const onUsernameChange = (e: React.ChangeEvent<HTMLInputElement>, { value }) => {
-          const err =
-            checkPresence(value) ||
-            checkAlphaChars()(value) ||
-            checkMinLength(USERNAME_MIN_LENGTH)(value) ||
-            checkMaxLength(USERNAME_MAX_LENGTH)(value)
-          setFieldError('username', err || undefined)
-          setFieldValue('username', value)
-        }
-
-        const onPasswordChange = (e: React.ChangeEvent<HTMLInputElement>, { value }) => {
-          const err =
-            checkPresence(value) ||
-            checkAlphaChars(true)(value) ||
-            checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
-            checkMaxLength(PASSWORD_MAX_LENGTH)(value)
-          setFieldError('password', err || undefined)
-          setFieldValue('password', value)
-        }
-
-        return (
-          <>
-            <Loader indeterminate active={isSubmitting}>
-              {t('authPage.login.loader')}
-            </Loader>
-            <Form onSubmit={e => !isSubmitting && isValid && handleSubmit(e)}>
-              <Form.Input
-                name="username"
-                label={t('authPage.login.fields.username')}
-                value={values.username}
-                onChange={onUsernameChange}
-                disabled={isSubmitting}
-                autoComplete="new-password"
-                error={handleError(errors, 'username')}
-                maxLength={USERNAME_MAX_LENGTH}
-              />
-              <Divider hidden />
-              <Form.Input
-                name="password"
-                type="password"
-                label={t('authPage.login.fields.password')}
-                value={values.password}
-                onChange={onPasswordChange}
-                disabled={isSubmitting}
-                autoComplete="off"
-                error={handleError(errors, 'password')}
-                maxLength={PASSWORD_MAX_LENGTH}
-              />
-              <Divider section />
-              <Button.Group floated="right">
-                <Button
-                  basic
-                  color="blue"
-                  content={t('authPage.login.clear')}
-                  onClick={onClearBtnClick}
-                />
-                <Button type="submit" floated="right" color="blue" loading={isSubmitting}>
-                  {t('authPage.login.submit')}
-                </Button>
-              </Button.Group>
-            </Form>
-          </>
-        )
-      }}
-    </Formik>
+        />
+        <Divider hidden />
+        <Form.Input
+          label={t('authPage.login.fields.password')}
+          control={passwordInput}
+          error={
+            errors.password
+              ? { content: errors.password.message, pointing: 'below' }
+              : null
+          }
+        />
+        <Divider hidden />
+        <Button.Group floated="right">
+          <Button
+            type="reset"
+            basic
+            color="blue"
+            content={t('authPage.login.clear')}
+            onClick={onClearClick}
+          />
+          <Button
+            type="submit"
+            color="blue"
+            loading={isSubmitting}
+            disabled={isSubmitting}
+          >
+            {t('authPage.login.submit')}
+          </Button>
+        </Button.Group>
+      </Form>
+      <DevTool control={control} placement="top-left" />
+    </>
   )
 }
 
