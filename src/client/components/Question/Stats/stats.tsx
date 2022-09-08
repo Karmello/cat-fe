@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { Header, Divider, Icon, Segment, Popup } from 'semantic-ui-react'
 
-import { APP_ICONS } from 'client/utils'
-import { ColumnChart } from 'client/components'
-
-import { getStatsData, getVotesData } from '../helpers'
 import { IQuestion } from 'atw-shared/utils'
+import { APP_ICONS } from 'client/utils'
+
+import ColumnChart from './column-chart'
+import { getStatsData, getVotesData } from './helpers'
 
 type Props = {
   currentQuestion: IQuestion
