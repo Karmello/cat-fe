@@ -1,17 +1,17 @@
 import { useDispatch } from 'react-redux'
-import { Divider, Form, Grid } from 'semantic-ui-react'
+import { Divider, Form } from 'semantic-ui-react'
 import { Formik, FormikProps } from 'formik'
 
 import { setFormState } from 'client/store/actions'
-import { SectionContainer, QuestionsList } from 'client/components'
+import { SectionContainer, QuestionsList, FluidMenu } from 'client/components'
 import { useStoreData, useBrowseQuestionsContext, useSnackBar } from 'client/hooks'
 import { isAccountFull } from 'client/hooks/useStoreData'
 import { useGetQuestions } from 'client/api'
 import { PageKey, BrowseQuestionsFormValues, FormName } from 'client/utils'
 
-import Menu from './menu'
 import Options from './options'
 import Nav from './nav'
+import { FORM_CONFIG } from './constants'
 
 const BrowseQuestionsPage = () => {
   const { form } = useStoreData()
@@ -48,7 +48,7 @@ const BrowseQuestionsPage = () => {
           enableReinitialize={true}
         >
           {(formikProps: FormikProps<BrowseQuestionsFormValues>) => {
-            const { handleSubmit, values, dirty } = formikProps
+            const { handleSubmit, values, dirty, setFieldValue } = formikProps
 
             const onSubmit = e => {
               if (dirty) {
@@ -62,32 +62,30 @@ const BrowseQuestionsPage = () => {
               handleSubmit(e)
             }
 
+            const visibleMenuItems = FORM_CONFIG.filter(({ label }) => label)
+
             return (
               <Form onSubmit={onSubmit}>
-                <Grid columns={showMenu ? 1 : 2} centered stackable divided>
-                  {showMenu && (
-                    <Grid.Column width={5}>
-                      <Grid centered>
-                        <Grid.Column width={14}>
-                          <Menu
-                            formikProps={formikProps}
-                            isLoading={questions.isFetching}
-                          />
-                        </Grid.Column>
-                      </Grid>
-                    </Grid.Column>
+                <FluidMenu
+                  menuItems={visibleMenuItems.map(({ label, icon }) => ({
+                    label,
+                    icon,
+                    onClick: i => {
+                      if (!questions.isFetching) {
+                        setFieldValue('filter', visibleMenuItems[i].filter)
+                        setActivePage(1)
+                      }
+                    },
+                  }))}
+                  activeItemIndex={visibleMenuItems.findIndex(
+                    item => item.filter === values.filter
                   )}
-                  <Grid.Column width={11}>
-                    <Grid centered>
-                      <Grid.Column width={14}>
-                        <Options
-                          formikProps={formikProps}
-                          isLoading={questions.isFetching}
-                        />
-                      </Grid.Column>
-                    </Grid>
-                  </Grid.Column>
-                </Grid>
+                  hideMenu={!showMenu}
+                >
+                  <div style={{ maxWidth: 450, margin: '0 auto' }}>
+                    <Options formikProps={formikProps} isLoading={questions.isFetching} />
+                  </div>
+                </FluidMenu>
               </Form>
             )
           }}
@@ -95,14 +93,12 @@ const BrowseQuestionsPage = () => {
         <Divider section />
         <Nav data={questions.data} onPageNoChange={onPageNoChange} />
       </SectionContainer>
-      <div style={{ minHeight: '700px' }}>
-        <Divider hidden section />
-        <QuestionsList
-          activePage={activePage}
-          isLoading={questions.isFetching}
-          data={questions.data?.data}
-        />
-      </div>
+      <Divider hidden section />
+      <QuestionsList
+        activePage={activePage}
+        isLoading={questions.isFetching}
+        data={questions.data?.data}
+      />
     </>
   )
 }

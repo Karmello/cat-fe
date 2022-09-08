@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { Placeholder, Divider } from 'semantic-ui-react'
-import isEmpty from 'lodash/isEmpty'
+import { Divider, Icon, Form } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
+import { useSwipeable } from 'react-swipeable'
+import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion } from 'atw-shared/utils'
 import { ModalName, QuestionSubmitFormValues } from 'client/utils'
@@ -27,13 +28,20 @@ import Stats from './Stats/stats'
 type Props = {
   data: IQuestion
   isMakingRequest: boolean
+  setModalSize?: (size: 'tiny' | 'large') => void
 }
 
-const Question = ({ data, isMakingRequest }: Props) => {
+const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
   const { pathname } = useLocation()
   const dispatch = useDispatch()
   const { displaySnackBar } = useSnackBar()
+
+  useEffect(() => {
+    if (!isEmpty(data?.voting) && setModalSize) {
+      setModalSize(isInReanswerMode ? 'tiny' : 'large')
+    }
+  }, [isInReanswerMode])
 
   const {
     modal,
@@ -105,43 +113,72 @@ const Question = ({ data, isMakingRequest }: Props) => {
     }
   }
 
+  const onCloseIconClick = () => {
+    dispatch(toggleModal(ModalName.QuestionModal, false, null))
+  }
+
   const displayNav = pathname !== '/question'
   const displaySubmitForm = isEmpty(question.voting) || isInReanswerMode
+  let swipeHandlers = {}
+
+  if (displayNav) {
+    swipeHandlers = useSwipeable({
+      onSwipedLeft: () => {
+        document.getElementById('question-nav-next').click()
+      },
+      onSwipedRight: () => {
+        document.getElementById('question-nav-prev').click()
+      },
+    })
+  }
 
   return (
     <>
-      <div style={{ display: 'flex' }}>
+      <div style={{ display: 'flex', alignItems: 'center' }}>
         <div style={{ flex: 1 }}>
-          {displayNav && (
+          <ContextMenu
+            question={question}
+            isInReanswerMode={isInReanswerMode}
+            setIsInReanswerMode={setIsInReanswerMode}
+            isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
+          />
+        </div>
+        {displayNav && (
+          <>
             <Nav
               currentQuestions={pathname === '/home' ? topQuestionsData : questionsData}
               isBlocked={isMakingRequest}
             />
-          )}
-        </div>
-        <ContextMenu
-          question={question}
-          isInReanswerMode={isInReanswerMode}
-          setIsInReanswerMode={setIsInReanswerMode}
-          isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
-        />
+            <Icon
+              name="window close"
+              size="big"
+              color="grey"
+              style={{ marginLeft: 15, cursor: 'pointer' }}
+              onClick={onCloseIconClick}
+            />
+          </>
+        )}
       </div>
       <Divider hidden />
-      <Heading data={question} />
-      {isMakingRequest ? (
-        <Placeholder fluid style={{ height: '8px' }}>
-          <Placeholder.Image rectangular />
-        </Placeholder>
-      ) : displaySubmitForm ? (
-        <SubmitForm
-          question={question}
-          isInReanswerMode={isInReanswerMode}
-          setIsInReanswerMode={setIsInReanswerMode}
-          onSubmit={onSubmit}
-        />
-      ) : (
-        <Stats currentQuestion={question} />
-      )}
+      <div {...swipeHandlers}>
+        <Heading data={question} />
+        {isMakingRequest ? (
+          <>
+            <Divider hidden section />
+            <Divider hidden section />
+            <Form loading />
+          </>
+        ) : displaySubmitForm ? (
+          <SubmitForm
+            question={question}
+            isInReanswerMode={isInReanswerMode}
+            setIsInReanswerMode={setIsInReanswerMode}
+            onSubmit={onSubmit}
+          />
+        ) : (
+          <Stats currentQuestion={question} />
+        )}
+      </div>
     </>
   )
 }

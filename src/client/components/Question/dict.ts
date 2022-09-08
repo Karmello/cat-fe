@@ -26,7 +26,7 @@ export default {
       creationDateInfo: 'Created {{ timePassed }} ({{ dateTime }})',
       numOfVotesInfo: '{{ count }} user(s) voted',
       together: 'All together',
-      myAnswer: 'My answer',
+      myAnswer: 'You selected',
       followed: 'Followed',
     },
     submitForm: {

@@ -11,7 +11,7 @@ const DeactivateAccounForm = () => {
   const dispatch = useDispatch()
 
   return (
-    <>
+    <div style={{ maxWidth: 500, margin: '0 auto' }}>
       <Message content={t('settingsPage.deactivation.info')} />
       <Divider hidden />
       <Formik initialValues={{ confirmed: false }} onSubmit={null}>
@@ -33,18 +33,19 @@ const DeactivateAccounForm = () => {
                 />
               </Form.Field>
               <Divider section />
-              <Button
-                content={t('common.buttons.deactivate')}
-                color="red"
-                floated="right"
-                disabled={!dirty || !values.confirmed}
-                onClick={onSubmit}
-              />
+              <div style={{ textAlign: 'right' }}>
+                <Button
+                  content={t('common.buttons.deactivate')}
+                  color="red"
+                  disabled={!dirty || !values.confirmed}
+                  onClick={onSubmit}
+                />
+              </div>
             </Form>
           )
         }}
       </Formik>
-    </>
+    </div>
   )
 }
 

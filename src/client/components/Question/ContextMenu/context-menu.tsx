@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
-import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion, AppMsgType } from 'atw-shared/utils'
@@ -28,7 +27,6 @@ const ContextMenu = ({
 }: Props) => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
-  const { pathname } = useLocation()
   const { displaySnackBar } = useSnackBar()
 
   const {
@@ -87,6 +85,22 @@ const ContextMenu = ({
       hide: !isReanswerable || isInReanswerMode,
     },
     {
+      label: question.isFollowedByRequestor
+        ? t('question.contextMenu.items.unfollow')
+        : t('question.contextMenu.items.follow'),
+      icon: question.isFollowedByRequestor ? APP_ICONS.unfollow : APP_ICONS.followed,
+      onClick: () => {
+        if (isFollowable) {
+          if (!question.isFollowedByRequestor) {
+            followQuestion({ questionId: String(question?._id) })
+          } else {
+            unfollowQuestion({ questionId: String(question?._id) })
+          }
+        }
+      },
+      hide: !isFollowable,
+    },
+    {
       label: t('question.contextMenu.items.reanswer'),
       icon: APP_ICONS.reanswer,
       onClick: () => {
@@ -111,22 +125,6 @@ const ContextMenu = ({
       },
     },
     {
-      label: question.isFollowedByRequestor
-        ? t('question.contextMenu.items.unfollow')
-        : t('question.contextMenu.items.follow'),
-      icon: question.isFollowedByRequestor ? APP_ICONS.unfollow : APP_ICONS.followed,
-      onClick: () => {
-        if (isFollowable) {
-          if (!question.isFollowedByRequestor) {
-            followQuestion({ questionId: String(question?._id) })
-          } else {
-            unfollowQuestion({ questionId: String(question?._id) })
-          }
-        }
-      },
-      hide: !isFollowable,
-    },
-    {
       label: t('question.contextMenu.items.report'),
       icon: APP_ICONS.ban,
       onClick: () => {
@@ -147,16 +145,6 @@ const ContextMenu = ({
       hide: !isDeletable,
     },
   ]
-
-  if (pathname !== '/question') {
-    menuItems.push({
-      label: t('question.contextMenu.items.close'),
-      icon: APP_ICONS.close,
-      onClick: () => {
-        dispatch(toggleModal(ModalName.QuestionModal, false))
-      },
-    })
-  }
 
   return (
     <ReusableContextMenu

@@ -1,0 +1,57 @@
+.menuItems {
+  padding-bottom: 50px;
+  justify-content: center;
+}
+
+.divider {
+  align-self: stretch;
+  border-left: 1px solid rgba(34, 36, 38, 0.15);
+  padding-right: 25px;
+}
+
+.content {
+  flex: 1;
+}
+
+.menuItem:not(:last-child) {
+  padding-bottom: 7px;
+}
+
+.menuItem button {
+  white-space: nowrap;
+  text-align: left !important;
+}
+
+.menuItem button i {
+  margin-right: 10px !important;
+}
+
+@media only screen and (min-width: 640px) {
+  .menuItems {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .menuItem:not(:last-child) {
+    padding-right: 5px;
+  }
+}
+
+@media only screen and (min-width: 1000px) {
+  .fluidMenu {
+    display: flex;
+    align-items: flex-start;
+  }
+  .menuItems {
+    flex-direction: column;
+    padding-bottom: 0;
+    padding-right: 25px;
+  }
+  .menuItem {
+    width: 225px;
+    flex: initial;
+  }
+  .menuItem:not(:last-child) {
+    padding-bottom: 7px !important;
+    padding-right: 0;
+  }
+}

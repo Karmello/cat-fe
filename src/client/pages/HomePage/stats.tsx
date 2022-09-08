@@ -4,6 +4,8 @@ import { Statistic, Loader } from 'semantic-ui-react'
 
 import { formatNumber } from 'client/helpers'
 
+import styles from './styles.module.css'
+
 type Props = {
   isLoading: boolean
   stats: {
@@ -39,8 +41,8 @@ const Stats = ({ isLoading, stats }: Props) => {
     const questionsCount = formatNumber(stats.count.questions)
     const answersCount = formatNumber(stats.count.answers)
 
-    return (
-      <Statistic.Group size="small" widths="3" color="yellow">
+    const StatisticGroup = ({ horizontal = false }: { horizontal?: boolean }) => (
+      <Statistic.Group size="small" widths="3" color="yellow" horizontal={horizontal}>
         <Statistic>
           <Statistic.Value>{isLoading ? Spinner : usersCount}</Statistic.Value>
           <Statistic.Label>
@@ -60,6 +62,17 @@ const Stats = ({ isLoading, stats }: Props) => {
           </Statistic.Label>
         </Statistic>
       </Statistic.Group>
+    )
+
+    return (
+      <>
+        <div className={styles.horizontalStats}>
+          <StatisticGroup horizontal />
+        </div>
+        <div className={styles.verticalStats}>
+          <StatisticGroup />
+        </div>
+      </>
     )
   }, [stats, isLoading])
 }

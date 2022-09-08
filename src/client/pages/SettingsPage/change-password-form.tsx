@@ -41,121 +41,125 @@ const ChangePasswordForm = () => {
   }
 
   return (
-    <Formik
-      initialValues={{
-        currentPassword: '',
-        newPassword: '',
-      }}
-      initialErrors={{
-        currentPassword: '',
-        newPassword: '',
-      }}
-      onSubmit={onSubmit}
-      validateOnChange={false}
-      validateOnBlur={false}
-    >
-      {formik => {
-        const {
-          values,
-          errors,
-          handleSubmit,
-          setFieldValue,
-          setFieldError,
-          isSubmitting,
-          isValid,
-          resetForm,
-          setErrors,
-          dirty,
-        } = formik
+    <div style={{ maxWidth: 400, margin: '0 auto', position: 'relative' }}>
+      <Formik
+        initialValues={{
+          currentPassword: '',
+          newPassword: '',
+        }}
+        initialErrors={{
+          currentPassword: '',
+          newPassword: '',
+        }}
+        onSubmit={onSubmit}
+        validateOnChange={false}
+        validateOnBlur={false}
+      >
+        {formik => {
+          const {
+            values,
+            errors,
+            handleSubmit,
+            setFieldValue,
+            setFieldError,
+            isSubmitting,
+            isValid,
+            resetForm,
+            setErrors,
+            dirty,
+          } = formik
 
-        useEffect(() => {
-          if (apiErrors) setErrors(apiErrors)
-        }, [apiErrors])
+          useEffect(() => {
+            if (apiErrors) setErrors(apiErrors)
+          }, [apiErrors])
 
-        const onCurrentPasswordChange = (e, { value }) => {
-          const err = checkPresence(value)
-          setFieldError('currentPassword', err || undefined)
-          setFieldValue('currentPassword', value)
-        }
-
-        const onNewPasswordChange = (e, { value }) => {
-          const err =
-            checkPresence(value) ||
-            checkAlphaChars(true)(value) ||
-            checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
-            checkMaxLength(PASSWORD_MAX_LENGTH)(value)
-          setFieldError('newPassword', err || undefined)
-          setFieldValue('newPassword', value)
-        }
-
-        const onClearBtnClick = () => {
-          if (!isSubmitting) {
-            resetForm()
-            setApiErrors(null)
+          const onCurrentPasswordChange = (e, { value }) => {
+            const err = checkPresence(value)
+            setFieldError('currentPassword', err || undefined)
+            setFieldValue('currentPassword', value)
           }
-        }
 
-        return (
-          <>
-            <Loader indeterminate active={isSubmitting}>
-              {t('settingsPage.loader')}
-            </Loader>
-            <Form
-              onSubmit={e => {
-                onCurrentPasswordChange(e, { value: values.currentPassword })
-                onNewPasswordChange(e, { value: values.newPassword })
-                if (isValid && !isSubmitting) handleSubmit(e)
-              }}
-            >
-              <Form.Input
-                name="currentPassword"
-                type="password"
-                label={t('settingsPage.password.fields.currentPassword')}
-                value={values.currentPassword}
-                onChange={onCurrentPasswordChange}
-                disabled={isSubmitting}
-                autoComplete="off"
-                error={handleError(errors, 'currentPassword')}
-                maxLength={PASSWORD_MAX_LENGTH}
-              />
-              <Divider hidden />
-              <Form.Input
-                name="newPassword"
-                type="password"
-                label={t('settingsPage.password.fields.newPassword')}
-                placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
-                value={values.newPassword}
-                onChange={onNewPasswordChange}
-                disabled={isSubmitting}
-                autoComplete="off"
-                error={handleError(errors, 'newPassword')}
-                maxLength={PASSWORD_MAX_LENGTH}
-              />
-              <Divider section />
-              <Button.Group floated="right">
-                <Button
-                  basic
-                  color="blue"
-                  content={t('settingsPage.buttons.reset')}
-                  onClick={e => {
-                    e.preventDefault()
-                    onClearBtnClick()
-                  }}
+          const onNewPasswordChange = (e, { value }) => {
+            const err =
+              checkPresence(value) ||
+              checkAlphaChars(true)(value) ||
+              checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
+              checkMaxLength(PASSWORD_MAX_LENGTH)(value)
+            setFieldError('newPassword', err || undefined)
+            setFieldValue('newPassword', value)
+          }
+
+          const onClearBtnClick = () => {
+            if (!isSubmitting) {
+              resetForm()
+              setApiErrors(null)
+            }
+          }
+
+          return (
+            <>
+              <Loader indeterminate active={isSubmitting}>
+                {t('settingsPage.loader')}
+              </Loader>
+              <Form
+                onSubmit={e => {
+                  onCurrentPasswordChange(e, { value: values.currentPassword })
+                  onNewPasswordChange(e, { value: values.newPassword })
+                  if (isValid && !isSubmitting) handleSubmit(e)
+                }}
+              >
+                <Form.Input
+                  name="currentPassword"
+                  type="password"
+                  label={t('settingsPage.password.fields.currentPassword')}
+                  value={values.currentPassword}
+                  onChange={onCurrentPasswordChange}
+                  disabled={isSubmitting}
+                  autoComplete="off"
+                  error={handleError(errors, 'currentPassword')}
+                  maxLength={PASSWORD_MAX_LENGTH}
                 />
-                <Button
-                  type="submit"
-                  color="blue"
-                  disabled={!dirty || !isValid}
-                  loading={isSubmitting}
-                >
-                  {t('settingsPage.buttons.save')}
-                </Button>
-              </Button.Group>
-            </Form>
-          </>
-        )
-      }}
-    </Formik>
+                <Divider hidden />
+                <Form.Input
+                  name="newPassword"
+                  type="password"
+                  label={t('settingsPage.password.fields.newPassword')}
+                  placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
+                  value={values.newPassword}
+                  onChange={onNewPasswordChange}
+                  disabled={isSubmitting}
+                  autoComplete="off"
+                  error={handleError(errors, 'newPassword')}
+                  maxLength={PASSWORD_MAX_LENGTH}
+                />
+                <Divider section />
+                <div style={{ textAlign: 'right' }}>
+                  <Button.Group>
+                    <Button
+                      basic
+                      color="blue"
+                      content={t('settingsPage.buttons.reset')}
+                      onClick={e => {
+                        e.preventDefault()
+                        onClearBtnClick()
+                      }}
+                    />
+                    <Button
+                      type="submit"
+                      color="blue"
+                      disabled={!dirty || !isValid}
+                      loading={isSubmitting}
+                    >
+                      {t('settingsPage.buttons.save')}
+                    </Button>
+                  </Button.Group>
+                </div>
+              </Form>
+            </>
+          )
+        }}
+      </Formik>
+    </div>
   )
 }
 

@@ -31,6 +31,18 @@ button {
   margin: 0 !important;
 }
 
+.ui.checkbox {
+  min-height: 13px !important;
+}
+
+.ui.dimmer {
+  padding: 0 !important;
+}
+
+.modals.dimmer .ui.scrolling.modal {
+  margin: 0 !important;
+}
+
 .ui.pagination.menu .item {
   padding-left: 0;
   padding-right: 0;
@@ -43,5 +55,11 @@ i.bordered.icon {
 @media only screen and (min-width: 768px) {
   .ui.steps .step {
     align-items: flex-start !important;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .ui.large.modal {
+    width: 100% !important;
   }
 }
