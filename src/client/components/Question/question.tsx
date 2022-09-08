@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { Placeholder, Divider, Icon } from 'semantic-ui-react'
+import { Divider, Icon, Form } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
 import isEmpty from 'lodash/isEmpty'
@@ -36,6 +36,12 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
   const { pathname } = useLocation()
   const dispatch = useDispatch()
   const { displaySnackBar } = useSnackBar()
+
+  useEffect(() => {
+    if (!isEmpty(data?.voting) && setModalSize) {
+      setModalSize(isInReanswerMode ? 'tiny' : 'large')
+    }
+  }, [isInReanswerMode])
 
   const {
     modal,
@@ -134,7 +140,6 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
             question={question}
             isInReanswerMode={isInReanswerMode}
             setIsInReanswerMode={setIsInReanswerMode}
-            setModalSize={setModalSize}
             isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
           />
         </div>
@@ -158,9 +163,11 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
       <div {...swipeHandlers}>
         <Heading data={question} />
         {isMakingRequest ? (
-          <Placeholder fluid style={{ height: '8px' }}>
-            <Placeholder.Image rectangular />
-          </Placeholder>
+          <>
+            <Divider hidden section />
+            <Divider hidden section />
+            <Form loading />
+          </>
         ) : displaySubmitForm ? (
           <SubmitForm
             question={question}

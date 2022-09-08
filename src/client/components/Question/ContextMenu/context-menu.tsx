@@ -16,7 +16,6 @@ type Props = {
   question: IQuestion
   isInReanswerMode: boolean
   setIsInReanswerMode: (isInReanswerMode: boolean) => void
-  setModalSize?: (size: 'tiny' | 'large') => void
   isDisabled: boolean
 }
 
@@ -24,7 +23,6 @@ const ContextMenu = ({
   question,
   isInReanswerMode,
   setIsInReanswerMode,
-  setModalSize,
   isDisabled,
 }: Props) => {
   const dispatch = useDispatch()
@@ -107,9 +105,6 @@ const ContextMenu = ({
       icon: APP_ICONS.reanswer,
       onClick: () => {
         if (isReanswerable) {
-          if (!isInReanswerMode && setModalSize) {
-            setModalSize('tiny')
-          }
           setIsInReanswerMode(!isInReanswerMode)
         }
       },
