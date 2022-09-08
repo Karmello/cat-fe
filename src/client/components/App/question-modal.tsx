@@ -81,6 +81,7 @@ const QuestionModal = () => {
           <Question
             data={data?.data[0]}
             isMakingRequest={isLoadingQuestion || isFetchingQuestion}
+            setModalSize={setModalSize}
           />
         </Modal.Content>
       </Modal>

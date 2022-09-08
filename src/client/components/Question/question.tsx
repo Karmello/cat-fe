@@ -28,9 +28,10 @@ import Stats from './Stats/stats'
 type Props = {
   data: IQuestion
   isMakingRequest: boolean
+  setModalSize?: (size: 'tiny' | 'large') => void
 }
 
-const Question = ({ data, isMakingRequest }: Props) => {
+const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
   const { pathname } = useLocation()
   const dispatch = useDispatch()
@@ -133,6 +134,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
             question={question}
             isInReanswerMode={isInReanswerMode}
             setIsInReanswerMode={setIsInReanswerMode}
+            setModalSize={setModalSize}
             isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
           />
         </div>

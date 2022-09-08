@@ -1,15 +1,6 @@
 import { Formik, FormikHelpers } from 'formik'
 import { useTranslation } from 'react-i18next'
-
-import {
-  Divider,
-  Form,
-  Checkbox,
-  Segment,
-  Button,
-  Header,
-  ButtonGroup,
-} from 'semantic-ui-react'
+import { Divider, Form, Segment, Button, Header, ButtonGroup } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
@@ -101,22 +92,43 @@ const SubmitForm = ({
                   return (
                     <div
                       key={question._id.toString() + '_' + i}
-                      style={{ marginBottom: i < answers.length - 1 ? '10px' : '0' }}
+                      style={{
+                        marginBottom: i < answers.length - 1 ? '10px' : '0',
+                      }}
                     >
-                      <Form.Field
-                        control={Checkbox}
-                        name={name}
-                        label={answer}
-                        value={String(i)}
-                        checked={
-                          multipleChoice
-                            ? values.answers[i].selected
-                            : values.answer === String(i)
-                        }
-                        onChange={onAnswerChange}
-                        radio={!multipleChoice}
-                        disabled={isSubmitting}
-                      />
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <Form.Checkbox
+                          name={name}
+                          value={String(i)}
+                          checked={
+                            multipleChoice
+                              ? values.answers[i].selected
+                              : values.answer === String(i)
+                          }
+                          onChange={onAnswerChange}
+                          disabled={isSubmitting}
+                          radio={!multipleChoice}
+                        />
+                        <label
+                          style={{
+                            cursor: 'pointer',
+                            lineHeight: '22px',
+                            paddingLeft: 15,
+                          }}
+                          onClick={() => {
+                            onAnswerChange(null, { value: String(i) })
+                          }}
+                        >
+                          <b>
+                            <i>{answer}</i>
+                          </b>
+                        </label>
+                      </div>
                     </div>
                   )
                 })}
