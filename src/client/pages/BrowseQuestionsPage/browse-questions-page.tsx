@@ -82,7 +82,9 @@ const BrowseQuestionsPage = () => {
                   )}
                   hideMenu={!showMenu}
                 >
-                  <Options formikProps={formikProps} isLoading={questions.isFetching} />
+                  <div style={{ maxWidth: 450, margin: '0 auto' }}>
+                    <Options formikProps={formikProps} isLoading={questions.isFetching} />
+                  </div>
                 </FluidMenu>
               </Form>
             )

@@ -129,27 +129,27 @@ const Question = ({ data, isMakingRequest }: Props) => {
     <>
       <div style={{ display: 'flex', alignItems: 'center' }}>
         <div style={{ flex: 1 }}>
-          {displayNav && (
+          <ContextMenu
+            question={question}
+            isInReanswerMode={isInReanswerMode}
+            setIsInReanswerMode={setIsInReanswerMode}
+            isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
+          />
+        </div>
+        {displayNav && (
+          <>
             <Nav
               currentQuestions={pathname === '/home' ? topQuestionsData : questionsData}
               isBlocked={isMakingRequest}
             />
-          )}
-        </div>
-        <ContextMenu
-          question={question}
-          isInReanswerMode={isInReanswerMode}
-          setIsInReanswerMode={setIsInReanswerMode}
-          isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
-        />
-        {displayNav && (
-          <Icon
-            name="window close"
-            size="big"
-            color="grey"
-            style={{ marginLeft: 15, cursor: 'pointer' }}
-            onClick={onCloseIconClick}
-          />
+            <Icon
+              name="window close"
+              size="big"
+              color="grey"
+              style={{ marginLeft: 15, cursor: 'pointer' }}
+              onClick={onCloseIconClick}
+            />
+          </>
         )}
       </div>
       <Divider hidden />
