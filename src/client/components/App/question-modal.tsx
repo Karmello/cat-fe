@@ -75,7 +75,7 @@ const QuestionModal = () => {
         centered={true}
         size={modalSize}
         onClose={onClose}
-        style={{ height: 'calc(100vh)', overflowY: 'scroll' }}
+        style={{ height: '100%', overflowY: 'scroll' }}
       >
         <Modal.Content>
           <Question
