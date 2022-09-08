@@ -19,8 +19,8 @@ const Stats = ({ currentQuestion }: Props) => {
   const statsData = getStatsData(votesData, totalVotesNum)
 
   return (
-    <div style={{ display: 'flex', flexFlow: 'row wrap', alignItems: 'flex-start' }}>
-      <div>
+    <div style={{ display: 'flex', flexFlow: 'column nowrap', alignItems: 'flex-start' }}>
+      <div style={{ width: '100%' }}>
         <Segment id="question-stats-list" basic>
           {[...currentQuestion.answers, t('question.content.together')].map((text, i) => {
             const color = i < currentQuestion.answers.length ? undefined : 'blue'

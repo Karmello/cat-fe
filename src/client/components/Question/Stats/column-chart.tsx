@@ -34,7 +34,7 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
     return () => {
       window.removeEventListener('resize', updateSize)
     }
-  }, [])
+  }, [data])
 
   const getColumnColor = ({ index }: { index: number }) => {
     return alpha(GREEN, Number(data[index].votes / totalVotes))
@@ -50,7 +50,7 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
       height={400}
     >
       <VictoryBar
-        barWidth={(width - 100) / data.length}
+        barWidth={(width - 100) / data.length / 2}
         categories={columnLabels}
         labelComponent={<VictoryLabel />}
         style={{
