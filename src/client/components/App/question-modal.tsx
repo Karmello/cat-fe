@@ -1,6 +1,7 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { Modal } from 'semantic-ui-react'
+import isEmpty from 'lodash/isEmpty'
 
 import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
@@ -10,6 +11,8 @@ import { useGetQuestion } from 'client/api'
 import { getQueryClient } from 'client/setup/render'
 
 const QuestionModal = () => {
+  const [modalSize, setModalSize] = useState<'tiny' | 'large'>('tiny')
+
   const queryClient = getQueryClient()
   const { modal } = useStoreData()
   const dispatch = useDispatch()
@@ -41,6 +44,16 @@ const QuestionModal = () => {
     }
   }, [questionModal.questionId])
 
+  useEffect(() => {
+    if (!isFetchingQuestion && data) {
+      if (isEmpty(data.data[0].voting)) {
+        setModalSize('tiny')
+      } else {
+        setModalSize('large')
+      }
+    }
+  }, [isFetchingQuestion])
+
   const onClose = () => {
     if (!queryClient.isFetching() && !queryClient.isMutating()) {
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
@@ -60,7 +73,7 @@ const QuestionModal = () => {
           !noAccessModal.open
         }
         centered={true}
-        size="large"
+        size={modalSize}
         onClose={onClose}
         style={{ height: 'calc(100vh)', overflowY: 'scroll' }}
       >
@@ -73,6 +86,7 @@ const QuestionModal = () => {
       </Modal>
     )
   }, [
+    modalSize,
     questionModal.questionId,
     deleteQuestionModal.open,
     reportQuestionModal.open,
