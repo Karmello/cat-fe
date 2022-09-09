@@ -81,7 +81,7 @@ const LoginForm = ({ handleLogin }: Props) => {
               : null
           }
         />
-        <Divider hidden />
+        <Divider hidden section />
         <Button.Group floated="right">
           <Button
             type="reset"

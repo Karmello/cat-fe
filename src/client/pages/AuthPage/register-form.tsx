@@ -1,37 +1,23 @@
-import { useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
-import { Formik } from 'formik'
-import { Form, Button, Loader, Grid, Divider } from 'semantic-ui-react'
+import { useEffect, useCallback } from 'react'
+import { useForm, Controller } from 'react-hook-form'
+import { DevTool } from '@hookform/devtools'
+import { Form, Button, Divider, Grid } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
+import { useTranslation } from 'react-i18next'
 
 import {
-  USER_MIN_AGE,
-  AppEnv,
+  USERNAME_MAX_LENGTH,
+  PASSWORD_MAX_LENGTH,
   EMAIL_MAX_LENGTH,
   USERNAME_MIN_LENGTH,
-  USERNAME_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
-  PASSWORD_MAX_LENGTH,
   Sex,
 } from 'atw-shared/utils'
 
-import {
-  checkPresence,
-  checkMinLength,
-  checkMaxLength,
-  checkAlphaChars,
-  checkEmail,
-} from 'client/validation'
-
+import { isEmailValid, hasCredentialAllCharsValid } from 'atw-shared/validation'
 import { RegisterFormValues } from 'client/utils'
-import { handleError } from 'client/helpers'
+import { useDate } from 'client/hooks'
 import { useGetCountries } from 'client/api'
-
-let maxDateOfBirth = new Date()
-if (process.env.NODE_ENV === AppEnv.Test) {
-  maxDateOfBirth = new Date('2007-08-22T16:58:45.343Z')
-}
-maxDateOfBirth.setFullYear(maxDateOfBirth.getFullYear() - USER_MIN_AGE)
 
 type Props = {
   handleRegistration: (values: RegisterFormValues) => Promise<unknown>
@@ -39,12 +25,9 @@ type Props = {
   setRegisApiErrors: (errors: RegisterFormValues) => void
 }
 
-const RegisterForm = ({
-  handleRegistration,
-  regisApiErrors,
-  setRegisApiErrors,
-}: Props) => {
+const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Props) => {
   const { t } = useTranslation()
+  const { getNewUserMaxDateOfBirth } = useDate()
 
   const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
     onError: err => {
@@ -57,256 +40,293 @@ const RegisterForm = ({
     },
   })
 
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+    setError,
+  } = useForm({
+    mode: 'onChange',
+    defaultValues: {
+      email: '',
+      username: '',
+      password: '',
+      dateOfBirth: null,
+      country: '',
+      sex: '',
+    },
+  })
+
+  const onClearClick = () => {
+    reset()
+    setRegisApiErrors(null)
+  }
+
+  useEffect(() => {
+    if (regisApiErrors) {
+      Object.keys(regisApiErrors).forEach((key: any) => {
+        setError(key, {
+          message: regisApiErrors[key],
+        })
+      })
+    }
+  }, [regisApiErrors])
+
+  const emailInput = useCallback(() => {
+    return (
+      <input
+        {...register('email', {
+          required: t('common.validation.required'),
+          validate: value => isEmailValid(value) || t('common.validation.invalid'),
+        })}
+        placeholder={t('authPage.register.fields.email.placeholder')}
+        maxLength={EMAIL_MAX_LENGTH}
+      />
+    )
+  }, [])
+
+  const usernameInput = useCallback(() => {
+    return (
+      <input
+        {...register('username', {
+          required: t('common.validation.required'),
+          minLength: {
+            value: USERNAME_MIN_LENGTH,
+            message: t('common.validation.minLength', { min: USERNAME_MIN_LENGTH }),
+          },
+          maxLength: {
+            value: USERNAME_MAX_LENGTH,
+            message: t('common.validation.maxLength', { max: USERNAME_MAX_LENGTH }),
+          },
+          validate: value =>
+            hasCredentialAllCharsValid(value) || t('common.validation.invalidChars'),
+        })}
+        placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
+        maxLength={USERNAME_MAX_LENGTH}
+      />
+    )
+  }, [])
+
+  const passwordInput = useCallback(() => {
+    return (
+      <input
+        {...register('password', {
+          required: t('common.validation.required'),
+          minLength: {
+            value: PASSWORD_MIN_LENGTH,
+            message: t('common.validation.minLength', { min: PASSWORD_MIN_LENGTH }),
+          },
+          maxLength: {
+            value: PASSWORD_MAX_LENGTH,
+            message: t('common.validation.maxLength', { max: PASSWORD_MAX_LENGTH }),
+          },
+          validate: value =>
+            hasCredentialAllCharsValid(value) || t('common.validation.invalidChars'),
+        })}
+        type="password"
+        placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
+        maxLength={PASSWORD_MAX_LENGTH}
+      />
+    )
+  }, [])
+
   return (
-    <Formik
-      initialValues={{
-        email: '',
-        username: '',
-        password: '',
-        dateOfBirth: '',
-        country: '',
-        sex: '',
-      }}
-      initialErrors={{
-        email: '',
-        username: '',
-        password: '',
-        dateOfBirth: '',
-        country: '',
-        sex: '',
-      }}
-      onSubmit={handleRegistration}
-      validateOnChange={false}
-      validateOnBlur={false}
-      enableReinitialize={false}
-    >
-      {formik => {
-        const {
-          values,
-          errors,
-          isSubmitting,
-          handleSubmit,
-          setErrors,
-          setFieldError,
-          setFieldValue,
-          resetForm,
-          isValid,
-        } = formik
-
-        useEffect(() => {
-          if (regisApiErrors) setErrors(regisApiErrors)
-        }, [regisApiErrors])
-
-        const onEmailChange = (e, { value }) => {
-          const err = checkPresence(value) || checkEmail(value)
-          setFieldError('email', err || undefined)
-          setFieldValue('email', value)
-        }
-
-        const onUsernameChange = (e, { value }) => {
-          const err =
-            checkPresence(value) ||
-            checkAlphaChars()(value) ||
-            checkMinLength(USERNAME_MIN_LENGTH)(value) ||
-            checkMaxLength(USERNAME_MAX_LENGTH)(value)
-          setFieldError('username', err || undefined)
-          setFieldValue('username', value)
-        }
-
-        const onPasswordChange = (e, { value }) => {
-          const err =
-            checkPresence(value) ||
-            checkAlphaChars(true)(value) ||
-            checkMinLength(PASSWORD_MIN_LENGTH)(value) ||
-            checkMaxLength(PASSWORD_MAX_LENGTH)(value)
-          setFieldError('password', err || undefined)
-          setFieldValue('password', value)
-        }
-
-        const onDateOfBirthChange = (e, { value }) => {
-          if (value === null) return
-          const err = checkPresence(value)
-          setFieldError('dateOfBirth', err || undefined)
-          if (value) {
-            const dateValue = new Date(value)
-            dateValue.setHours(-new Date(dateValue).getTimezoneOffset() / 60)
-            setFieldValue('dateOfBirth', dateValue.toISOString().substring(0, 10))
+    <>
+      <Form
+        onSubmit={handleSubmit(data => {
+          return handleRegistration({
+            ...data,
+            dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
+          })
+        })}
+        loading={isSubmitting}
+      >
+        <Form.Input
+          control={emailInput}
+          label={t('authPage.register.fields.email.label')}
+          error={
+            errors.email ? { content: errors.email.message, pointing: 'below' } : null
           }
-        }
-
-        const onCountryChange = (e, { value }) => {
-          const err = checkPresence(String(value))
-          setFieldError('country', err || undefined)
-          e.target.name = 'country'
-          setFieldValue('country', value)
-        }
-
-        const onSexChange = (e, { value }) => {
-          const err = checkPresence(String(value))
-          setFieldError('sex', err || undefined)
-          e.target.name = 'sex'
-          setFieldValue('sex', value)
-        }
-
-        const onClearBtnClick = () => {
-          if (!isSubmitting) {
-            resetForm()
-            setRegisApiErrors(null)
+        />
+        <Divider hidden />
+        <Form.Input
+          control={usernameInput}
+          label={t('authPage.register.fields.username')}
+          error={
+            errors.username
+              ? { content: errors.username.message, pointing: 'below' }
+              : null
           }
-        }
-
-        const onSubmit = e => {
-          if (!isSubmitting) {
-            if (!isValid) {
-              if (regisApiErrors) {
-                setErrors(regisApiErrors)
-              } else {
-                onEmailChange(e, { value: values.email })
-                onUsernameChange(e, { value: values.username })
-                onPasswordChange(e, { value: values.password })
-                onDateOfBirthChange(e, { value: values.dateOfBirth })
-                onCountryChange(e, { value: values.country })
-                onSexChange(e, { value: values.sex })
-              }
-            } else {
-              handleSubmit(e)
-            }
+        />
+        <Divider hidden />
+        <Form.Input
+          control={passwordInput}
+          label={t('authPage.register.fields.password')}
+          error={
+            errors.password
+              ? { content: errors.password.message, pointing: 'below' }
+              : null
           }
-        }
+        />
+        <Divider hidden />
+        <Controller
+          control={control}
+          name="dateOfBirth"
+          rules={{
+            required: t('common.validation.required'),
+          }}
+          render={({ field: { name, value, ref, onChange } }) => {
+            const control = useCallback(
+              () => (
+                <SemanticDatepicker
+                  name={name}
+                  ref={ref}
+                  onChange={(e, data) => {
+                    if (e) {
+                      const date = data.value as Date
+                      if (date) {
+                        date.setHours(-new Date(date).getTimezoneOffset() / 60)
+                      }
+                      ;(e.target as any).value = date
+                      onChange(e)
+                    }
+                  }}
+                  value={value ? new Date(value) : null}
+                  format={t('authPage.register.fields.dateOfBirth.format')}
+                  placeholder={t('authPage.register.fields.dateOfBirth.placeholder')}
+                  maxDate={getNewUserMaxDateOfBirth()}
+                  showToday={false}
+                  datePickerOnly
+                />
+              ),
+              [value]
+            )
 
-        return (
-          <>
-            <Loader indeterminate active={isSubmitting}>
-              {t('authPage.register.loader')}
-            </Loader>
-            <Form onSubmit={onSubmit}>
-              <Form.Input
-                name="email"
-                label={t('authPage.register.fields.email.label')}
-                placeholder={t('authPage.register.fields.email.placeholder')}
-                value={values.email}
-                onChange={onEmailChange}
-                disabled={isSubmitting}
-                autoComplete="off"
-                error={handleError(errors, 'email')}
-                maxLength={EMAIL_MAX_LENGTH}
-              />
-              <Divider hidden />
-              <Form.Input
-                name="username"
-                label={t('authPage.register.fields.username')}
-                placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
-                value={values.username}
-                onChange={onUsernameChange}
-                disabled={isSubmitting}
-                autoComplete="off"
-                error={handleError(errors, 'username')}
-                maxLength={USERNAME_MAX_LENGTH}
-              />
-              <Divider hidden />
-              <Form.Input
-                name="password"
-                type="password"
-                label={t('authPage.register.fields.password')}
-                placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
-                value={values.password}
-                onChange={onPasswordChange}
-                disabled={isSubmitting}
-                autoComplete="off"
-                error={handleError(errors, 'password')}
-                maxLength={PASSWORD_MAX_LENGTH}
-              />
-              <Divider hidden />
+            return (
               <Form.Field
-                name="dateOfBirth"
-                control={SemanticDatepicker}
+                control={control}
                 label={t('authPage.register.fields.dateOfBirth.label')}
-                placeholder={t('authPage.register.fields.dateOfBirth.placeholder')}
-                value={values.dateOfBirth ? new Date(values.dateOfBirth) : ''}
-                maxDate={maxDateOfBirth}
-                onChange={onDateOfBirthChange}
-                disabled={isSubmitting}
-                clearable={false}
-                showToday={false}
-                datePickerOnly
-                format={t('authPage.register.fields.dateOfBirth.format')}
-                icon={false}
-                error={handleError(errors, 'dateOfBirth')}
+                error={
+                  errors.dateOfBirth
+                    ? { content: errors.dateOfBirth.message, pointing: 'below' }
+                    : null
+                }
               />
-              <Divider hidden />
+            )
+          }}
+        />
+        <Divider hidden />
+        <Controller
+          control={control}
+          name="country"
+          rules={{
+            required: t('common.validation.required'),
+          }}
+          render={({ field: { name, value, ref, onChange } }) => {
+            return (
               <Form.Dropdown
-                name="country"
                 label={t('authPage.register.fields.country.label')}
                 placeholder={t('authPage.register.fields.country.placeholder')}
-                value={values.country}
+                value={value}
                 options={countries || []}
-                onChange={onCountryChange}
-                disabled={isSubmitting || isLoadingCountries}
+                onChange={(e, data) => {
+                  if (e) {
+                    ;(e.target as any).value = data.value
+                    onChange(e)
+                  }
+                }}
                 search
                 selection
                 clearable
-                error={handleError(errors, 'country')}
                 loading={isLoadingCountries}
+                error={
+                  errors.country
+                    ? { content: errors.country.message, pointing: 'below' }
+                    : null
+                }
               />
-              <Divider hidden />
-              <Form.Field
-                label={t('authPage.register.fields.sex')}
-                error={handleError(errors, 'sex')}
-                style={{ margin: 0 }}
-                disabled={isSubmitting}
-              />
-              <Grid>
-                <Grid.Row columns={2}>
-                  <Grid.Column width="5">
-                    <Form.Checkbox
-                      name="sex"
-                      label={t('common.sex.female')}
-                      value={Sex.Female}
-                      checked={values.sex === Sex.Female}
-                      onChange={onSexChange}
-                      radio
-                      disabled={isSubmitting}
-                    />
-                  </Grid.Column>
-                  <Grid.Column width="5">
-                    <Form.Checkbox
-                      name="sex"
-                      label={t('common.sex.male')}
-                      value={Sex.Male}
-                      checked={values.sex === Sex.Male}
-                      onChange={onSexChange}
-                      radio
-                      disabled={isSubmitting}
-                    />
-                  </Grid.Column>
-                </Grid.Row>
-              </Grid>
-              <Divider section />
-              <Button.Group floated="right">
-                <Button
-                  basic
-                  color="blue"
-                  content={t('authPage.register.clear')}
-                  onClick={e => {
-                    e.preventDefault()
-                    onClearBtnClick()
-                  }}
+            )
+          }}
+        />
+        <Divider hidden />
+        <Controller
+          control={control}
+          name="sex"
+          rules={{
+            required: t('common.validation.required'),
+          }}
+          render={({ field: { name, value, ref, onChange } }) => {
+            return (
+              <>
+                <Form.Field
+                  label={t('authPage.register.fields.sex')}
+                  style={{ margin: 0 }}
+                  error={
+                    errors.sex ? { content: errors.sex.message, pointing: 'below' } : null
+                  }
                 />
-                <Button
-                  type="submit"
-                  color="blue"
-                  loading={isSubmitting}
-                  disabled={isLoadingCountries}
-                >
-                  {t('authPage.register.submit')}
-                </Button>
-              </Button.Group>
-            </Form>
-          </>
-        )
-      }}
-    </Formik>
+                <Grid>
+                  <Grid.Row columns={2}>
+                    <Grid.Column width="5">
+                      <Form.Checkbox
+                        name="sex"
+                        label={t('common.sex.female')}
+                        value={Sex.Female}
+                        checked={value === Sex.Female}
+                        onChange={(e, data) => {
+                          if (e) {
+                            ;(e.target as any).value = data.value
+                            onChange(e)
+                          }
+                        }}
+                        radio
+                      />
+                    </Grid.Column>
+                    <Grid.Column width="5">
+                      <Form.Checkbox
+                        name="sex"
+                        label={t('common.sex.male')}
+                        value={Sex.Male}
+                        checked={value === Sex.Male}
+                        onChange={(e, data) => {
+                          if (e) {
+                            ;(e.target as any).value = data.value
+                            onChange(e)
+                          }
+                        }}
+                        radio
+                      />
+                    </Grid.Column>
+                  </Grid.Row>
+                </Grid>
+              </>
+            )
+          }}
+        />
+        <Divider hidden section />
+        <Button.Group floated="right">
+          <Button
+            type="reset"
+            basic
+            color="blue"
+            content={t('authPage.register.clear')}
+            onClick={onClearClick}
+          />
+          <Button
+            type="submit"
+            color="blue"
+            loading={isSubmitting}
+            disabled={isSubmitting}
+          >
+            {t('authPage.register.submit')}
+          </Button>
+        </Button.Group>
+      </Form>
+      <DevTool control={control} placement="top-left" />
+    </>
   )
 }
 
-export default RegisterForm
+export default LoginForm
