@@ -16,12 +16,11 @@ const LoginForm = ({ handleLogin }: Props) => {
 
   const {
     register,
-    control,
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
   } = useForm({
-    mode: 'all',
+    mode: 'onChange',
     defaultValues: {
       username: '',
       password: '',
@@ -64,8 +63,8 @@ const LoginForm = ({ handleLogin }: Props) => {
         loading={isSubmitting}
       >
         <Form.Input
-          label={t('authPage.login.fields.username')}
           control={usernameInput}
+          label={t('authPage.login.fields.username')}
           error={
             errors.username
               ? { content: errors.username.message, pointing: 'below' }
@@ -74,8 +73,8 @@ const LoginForm = ({ handleLogin }: Props) => {
         />
         <Divider hidden />
         <Form.Input
-          label={t('authPage.login.fields.password')}
           control={passwordInput}
+          label={t('authPage.login.fields.password')}
           error={
             errors.password
               ? { content: errors.password.message, pointing: 'below' }
@@ -101,7 +100,7 @@ const LoginForm = ({ handleLogin }: Props) => {
           </Button>
         </Button.Group>
       </Form>
-      <DevTool control={control} placement="top-left" />
+      {/* <DevTool control={control} placement="top-left" /> */}
     </>
   )
 }

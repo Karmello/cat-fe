@@ -13,6 +13,7 @@ import { FormName, AuthenticationFormValues, RegisterFormValues } from 'client/u
 
 import LoginForm from './login-form'
 import RegisterForm from './register-form'
+import RegisterForm2 from './register-form-2'
 
 import styles from './styles.module.css'
 
@@ -74,7 +75,12 @@ const AuthPage = () => {
           <Segment basic>
             <Message info content={t('authPage.register.info')} />
             <Divider hidden />
-            {registerForm}
+            {/* {registerForm} */}
+            <RegisterForm2
+              handleRegistration={handleRegistration}
+              regisApiErrors={regisApiErrors}
+              setRegisApiErrors={setRegisApiErrors}
+            />
           </Segment>
         </SectionContainer>
       </div>

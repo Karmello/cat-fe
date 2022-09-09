@@ -1,6 +1,6 @@
 import { formatDistance, format } from 'date-fns'
 
-import { DATE_TIME_FORMAT } from 'atw-shared/utils'
+import { DATE_TIME_FORMAT, USER_MIN_AGE } from 'atw-shared/utils'
 import { getStore } from 'client/store'
 
 export default () => {
@@ -18,8 +18,16 @@ export default () => {
     return format(timestamp, DATE_TIME_FORMAT)
   }
 
+  const getNewUserMaxDateOfBirth = (): Date => {
+    const date = new Date()
+    const fullYear = date.getFullYear()
+    date.setFullYear(fullYear - USER_MIN_AGE)
+    return date
+  }
+
   return {
     passedSince,
     timestampToDateTime,
+    getNewUserMaxDateOfBirth,
   }
 }
