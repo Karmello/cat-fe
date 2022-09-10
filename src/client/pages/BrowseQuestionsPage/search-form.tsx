@@ -2,67 +2,56 @@ import { useCallback } from 'react'
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Divider, Label, Icon, Form } from 'semantic-ui-react'
-import { useForm } from 'react-hook-form'
+import { DevTool } from '@hookform/devtools'
 
 import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
-import { setBrowseQuestionsUserFilter } from 'client/store/actions'
-import { useStoreData, useBrowseQuestionsContext, useSnackBar } from 'client/hooks'
-import { useGetQuestions } from 'client/api'
+import { PageKey } from 'client/utils'
+import { setPageState } from 'client/store/actions'
+import { useStoreData } from 'client/hooks'
+import { UseFormReturn } from 'react-hook-form'
 
 type Props = {
+  form: UseFormReturn<{ search: string }>
   isLoading: boolean
+  onSubmit: () => void
 }
 
-const SearchForm = ({ isLoading = false }: Props) => {
+const SearchForm = ({ isLoading = false, form, onSubmit }: Props) => {
   const { t } = useTranslation()
-  const { displaySnackBar } = useSnackBar()
   const dispatch = useDispatch()
-  const { setActivePage } = useBrowseQuestionsContext()
   const { page } = useStoreData()
 
   const {
-    register,
     control,
+    register,
     handleSubmit,
-    formState: { errors, isSubmitting, isDirty },
-    reset,
-    setError,
-    getValues,
-  } = useForm({
-    mode: 'onChange',
-    defaultValues: {
-      search: '',
-    },
-  })
+    formState: { isDirty },
+  } = form
 
-  const questions = useGetQuestions({
-    params: {
-      filter: page.browseQuestionsFilter,
-      userFilter: page.browseQuestionsUserFilter,
-      search: getValues().search,
-    },
-    onError: err => {
-      if (err?.msg) {
-        displaySnackBar(err.msg)
-      }
-    },
-  })
+  const onClearClick = () => {
+    // reset({ search: '' }, { keepDirtyValues: true })
+  }
 
   const onUserFilterClear = () => {
-    setActivePage(1)
-    dispatch(setBrowseQuestionsUserFilter(null))
+    dispatch(setPageState(PageKey.BrowseQuestionsPage, { user: null, pageNo: 1 }))
   }
 
   const searchInput = useCallback(() => {
-    return <input {...register('search')} maxLength={QUESTION_SEARCH_MAX_LENGTH} />
+    return (
+      <input
+        {...register('search')}
+        placeholder={t('browseQuestionsPage.fields.search.placeholder')}
+        maxLength={QUESTION_SEARCH_MAX_LENGTH}
+      />
+    )
   }, [])
 
   return (
     <>
-      {page.browseQuestionsUserFilter && (
+      {page.BROWSE_QUESTIONS_PAGE.user && (
         <div style={{ textAlign: 'right' }}>
           <Label size="large">
-            {page.browseQuestionsUserFilter.username}
+            {page.BROWSE_QUESTIONS_PAGE.user.username}
             <Icon name="delete" onClick={onUserFilterClear} />
           </Label>
           <Divider hidden />
@@ -70,23 +59,20 @@ const SearchForm = ({ isLoading = false }: Props) => {
       )}
       <Form
         onSubmit={handleSubmit(() => {
-          if (!questions.data?.data?.length) {
-            setActivePage(1)
-          }
-          questions.refetch()
+          // if (!questions.data?.data?.length) {
+          //   setActivePage(1)
+          // }
+          onSubmit()
         })}
       >
         <Form.Input
           control={searchInput}
           label={t('browseQuestionsPage.fields.search.label')}
-          placeholder={t('browseQuestionsPage.fields.search.placeholder')}
-          autoComplete="off"
-          style={{ marginTop: 10 }}
         />
         <Divider hidden />
         <div style={{ textAlign: 'right' }}>
           <Button.Group>
-            <Button type="reset" style={{ height: '38px' }}>
+            <Button type="reset" onClick={onClearClick}>
               {t('browseQuestionsPage.buttons.clear')}
             </Button>
             <Button
@@ -98,6 +84,7 @@ const SearchForm = ({ isLoading = false }: Props) => {
             />
           </Button.Group>
         </div>
+        <DevTool control={control} placement="top-left" />
       </Form>
     </>
   )

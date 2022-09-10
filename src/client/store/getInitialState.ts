@@ -1,5 +1,5 @@
 import { Filter, AccountStatus } from 'atw-shared/utils'
-import { State, ModalName, Env } from 'client/utils'
+import { State, ModalName, Env, PageKey } from 'client/utils'
 import { getEnv } from 'client/helpers'
 
 export default (state: State) => {
@@ -43,9 +43,15 @@ export default (state: State) => {
       },
     },
     page: {
-      browseQuestionsFilter: Filter.All,
-      browseQuestionsUserFilter: null,
-      settingsTabNo: 1,
+      [PageKey.BrowseQuestionsPage]: {
+        tab: Filter.All,
+        user: null,
+        pageNo: 1,
+        search: '',
+      },
+      [PageKey.SettingsPage]: {
+        tabNo: 1,
+      },
     },
     api: {
       user: null,

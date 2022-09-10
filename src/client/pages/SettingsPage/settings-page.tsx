@@ -8,7 +8,7 @@ import { SectionContainer, FluidMenu } from 'client/components'
 import { useStoreData } from 'client/hooks'
 import { getQueryClient } from 'client/setup/render'
 import { isAccountConfirmed } from 'client/hooks/useStoreData/useStoreData'
-import { setSettingsTabNo } from 'client/store/actions'
+import { setPageState } from 'client/store/actions'
 
 import UpdateUserDetailsForm from './update-user-details-form'
 import DeactivateAccounForm from './deactivate-account-form'
@@ -21,7 +21,7 @@ const SettingsPage = () => {
   const queryClient = getQueryClient()
 
   const {
-    page: { settingsTabNo },
+    page,
     api: { user },
   } = useStoreData()
 
@@ -32,7 +32,7 @@ const SettingsPage = () => {
   const onTabSwitch = (tabNo: number) => {
     return () => {
       if (!queryClient.isFetching() && !queryClient.isMutating()) {
-        dispatch(setSettingsTabNo(tabNo))
+        dispatch(setPageState(PageKey.SettingsPage, { tabNo }))
       }
     }
   }
@@ -72,22 +72,24 @@ const SettingsPage = () => {
     ]
   }, [accountConfirmed, user.config.payment?.type])
 
+  const tabNo = page.SETTINGS_PAGE.tabNo
+
   return (
     <SectionContainer name={PageKey.SettingsPage}>
-      <FluidMenu menuItems={menuItems} activeItemIndex={settingsTabNo - 1}>
-        <div style={{ display: settingsTabNo === 1 ? 'initial' : 'none' }}>
+      <FluidMenu menuItems={menuItems} activeItemIndex={tabNo - 1}>
+        <div style={{ display: tabNo === 1 ? 'initial' : 'none' }}>
           <UpdateUserDetailsForm />
         </div>
-        <div style={{ display: settingsTabNo === 2 ? 'initial' : 'none' }}>
+        <div style={{ display: tabNo === 2 ? 'initial' : 'none' }}>
           <ChangePasswordForm />
         </div>
-        <div style={{ display: settingsTabNo === 3 ? 'initial' : 'none' }}>
+        <div style={{ display: tabNo === 3 ? 'initial' : 'none' }}>
           <UploadAvatarForm userId={user._id.toString()} />
         </div>
-        <div style={{ display: settingsTabNo === 4 ? 'initial' : 'none' }}>
+        <div style={{ display: tabNo === 4 ? 'initial' : 'none' }}>
           <Payment />
         </div>
-        <div style={{ display: settingsTabNo === 5 ? 'initial' : 'none' }}>
+        <div style={{ display: tabNo === 5 ? 'initial' : 'none' }}>
           <DeactivateAccounForm />
         </div>
       </FluidMenu>

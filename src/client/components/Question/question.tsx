@@ -44,6 +44,7 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
   }, [isInReanswerMode])
 
   const {
+    page,
     modal,
     api: { newQuestion },
   } = useStoreData()
@@ -64,7 +65,14 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
     },
   })
 
-  const { data: questionsData } = useGetQuestions()
+  const { data: questionsData } = useGetQuestions({
+    params: {
+      filter: page.BROWSE_QUESTIONS_PAGE.tab,
+      userFilter: page.BROWSE_QUESTIONS_PAGE.user,
+      search: page.BROWSE_QUESTIONS_PAGE.search,
+      pageNo: page.BROWSE_QUESTIONS_PAGE.pageNo,
+    },
+  })
   const { data: topQuestionsData } = useGetTopQuestions()
 
   let question = data

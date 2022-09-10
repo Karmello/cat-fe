@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage, useBrowseQuestionsContext } from 'client/hooks'
+import { useLocalStorage } from 'client/hooks'
 import { getAbortController, fetch } from 'client/helpers'
 
 type TData = {
@@ -24,8 +24,10 @@ type Args = {
       username: string
     }
     search: string
+    pageNo: number
   }
-  onError: (err: TError) => void
+  onSuccess?: (data: TData) => void
+  onError?: (err: TError) => void
 }
 
 type ReqParams = {
@@ -35,19 +37,18 @@ type ReqParams = {
   search: string
 }
 
-export default (args?: Args) => {
+export default (args: Args) => {
   const { environment, modal } = getStore().getState()
-  const { activePage } = useBrowseQuestionsContext()
   const { pathname } = useLocation()
 
   const url = environment.API_PATH + ApiUrlPath.Questions
 
   const getParams = (): ReqParams => {
     const { api } = getStore().getState()
-    const { filter, userFilter, search } = args.params
+    const { filter, userFilter, search, pageNo } = args.params
 
     const params = {} as ReqParams
-    params.pageNo = String(activePage)
+    params.pageNo = String(pageNo)
     params.filter = filter
 
     if (search) {
@@ -85,10 +86,11 @@ export default (args?: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([url], getQuestions, {
+  return useQuery<TData, TError>([url, args.params], getQuestions, {
     enabled: pathname === '/browse' && !modal[ModalName.QuestionModal].open,
     keepPreviousData: true,
     cacheTime: 0,
-    onError: args?.onError,
+    onSuccess: args.onSuccess,
+    onError: args.onError,
   })
 }

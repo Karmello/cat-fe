@@ -3,15 +3,11 @@ import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
 import { Filter, IUser } from 'atw-shared/utils'
-import { COUNTRY_FLAG_SIZE, FormName } from 'client/utils'
+import { COUNTRY_FLAG_SIZE, PageKey } from 'client/utils'
 import { useDate, useStoreData, useUrlManager, usePage } from 'client/hooks'
 import { useGetCountries } from 'client/api'
 import { isAccountFull, isAccountConfirmed } from 'client/hooks/useStoreData'
-
-import {
-  setBrowseQuestionsFilter,
-  setBrowseQuestionsUserFilter,
-} from 'client/store/actions'
+import { setPageState } from 'client/store/actions'
 
 import Stats from './stats'
 
@@ -48,15 +44,17 @@ const Badge = ({ data, isLoading }: Props) => {
   const onUserQuestionsClick = () => {
     if (data.user._id !== user._id) {
       dispatch(
-        setBrowseQuestionsUserFilter({
-          userId: data.user._id.toString(),
-          username: data.user.username,
+        setPageState(PageKey.BrowseQuestionsPage, {
+          tab: Filter.Created,
+          user: {
+            id: data.user._id.toString(),
+            username: data.user.username,
+          },
         })
       )
     } else {
-      dispatch(setBrowseQuestionsUserFilter(null))
+      setPageState(PageKey.BrowseQuestionsPage, { tab: Filter.Created, user: null })
     }
-    dispatch(setBrowseQuestionsFilter(Filter.Created))
 
     navigateTo({ path: '/browse', blockIfReqOn: true })
   }

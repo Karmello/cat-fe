@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux'
 
 import { AccountStatus, IUser, Filter, X_AUTH_TOKEN } from 'atw-shared/utils'
-import { State } from 'client/utils'
+import { State, PageKey } from 'client/utils'
 import { getStore } from 'client/store'
 import { useApiDataMapper, useLocalStorage } from 'client/hooks'
 
@@ -9,9 +9,7 @@ import {
   setUser,
   setNewQuestion,
   setAccountStatus,
-  setSettingsTabNo,
-  setBrowseQuestionsFilter,
-  setBrowseQuestionsUserFilter,
+  setPageState,
 } from 'client/store/actions'
 
 const useStoreData = () => useSelector((state: State) => state)
@@ -48,7 +46,7 @@ export const setLoggedIn = (user: IUser) => {
   dispatch(setAccountStatus(getAccountStatus(user)))
 
   if (user.config.confirmed) {
-    dispatch(setBrowseQuestionsFilter(Filter.NotAnswered))
+    dispatch(setPageState(PageKey.BrowseQuestionsPage, { tab: Filter.NotAnswered }))
   }
 }
 
@@ -58,9 +56,8 @@ export const setLoggedOut = () => {
   removeItem(X_AUTH_TOKEN)
   dispatch(setUser(null))
   dispatch(setNewQuestion(null))
-  dispatch(setBrowseQuestionsFilter(Filter.All))
-  dispatch(setBrowseQuestionsUserFilter(null))
-  dispatch(setSettingsTabNo(1))
+  dispatch(setPageState(PageKey.BrowseQuestionsPage, { tab: Filter.All, user: null }))
+  dispatch(setPageState(PageKey.SettingsPage, { tabNo: 1 }))
   dispatch(setAccountStatus(AccountStatus.UNKNOWN))
 }
 
