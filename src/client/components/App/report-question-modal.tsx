@@ -1,6 +1,7 @@
-import { useMemo, useCallback } from 'react'
+import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import { Formik } from 'formik'
+import { useForm, Controller } from 'react-hook-form'
+// import { DevTool } from '@hookform/devtools'
 import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
@@ -16,6 +17,18 @@ const ReportQuestionModal = () => {
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
   const queryClient = getQueryClient()
+
+  const {
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting, isDirty },
+    reset,
+  } = useForm({
+    mode: 'onChange',
+    defaultValues: {
+      reason: '' as ReportReason,
+    },
+  })
 
   const { mutateAsync: createReport, isLoading: isCreatingReport } = useCreateReport({
     onSuccess: data => {
@@ -38,12 +51,11 @@ const ReportQuestionModal = () => {
     },
   } = useStoreData()
 
-  const handleSubmit = useCallback(
-    ({ reason }: { reason: ReportReason }) => {
-      return createReport({ questionId, reportReason: reason })
-    },
-    [questionId]
-  )
+  useEffect(() => {
+    if (!open) {
+      reset()
+    }
+  }, [open])
 
   const onCancel = () => {
     if (!queryClient.isFetching() && !queryClient.isMutating()) {
@@ -51,81 +63,99 @@ const ReportQuestionModal = () => {
     }
   }
 
-  return useMemo(() => {
-    if (!open) return null
+  if (!open) return null
 
-    return (
-      <Formik
-        initialValues={{
-          reason: '',
-        }}
-        onSubmit={handleSubmit}
-      >
-        {({ dirty, isValid, isSubmitting, handleSubmit, setFieldValue, values }) => {
-          const onSubmit = () => handleSubmit()
-
-          return (
-            <Modal size="tiny" open={open} onClose={onCancel} centered={true}>
-              <Modal.Header
-                content={
+  return (
+    <Modal size="tiny" open={open} onClose={onCancel} centered={true}>
+      <Modal.Header
+        content={
+          <>
+            <Icon name="bug" color="red" style={{ marginRight: 10 }} />
+            {t('app.modals.reportQuestion.header')}
+          </>
+        }
+      />
+      <Modal.Content>
+        <Segment basic>
+          <Header as="h5">{t('app.modals.reportQuestion.description')}</Header>
+          <Form loading={isCreatingReport}>
+            <Controller
+              control={control}
+              name="reason"
+              rules={{
+                required: true,
+              }}
+              render={({ field: { value, onChange } }) => {
+                return (
                   <>
-                    <Icon name="bug" color="red" style={{ marginRight: 10 }} />
-                    {t('app.modals.reportQuestion.header')}
-                  </>
-                }
-              />
-              <Modal.Content>
-                <Segment basic>
-                  <Header as="h5">{t('app.modals.reportQuestion.description')}</Header>
-                  <Form loading={isCreatingReport} onSubmit={handleSubmit}>
                     <Form.Checkbox
                       label={t('app.modals.reportQuestion.reasons.duplicate')}
                       value={ReportReason.Duplicate}
-                      checked={values.reason === ReportReason.Duplicate}
-                      onChange={(e, data) => setFieldValue('reason', data.value)}
+                      checked={value === ReportReason.Duplicate}
+                      onChange={(e, data) => {
+                        if (e) {
+                          ;(e.target as any).value = data.value
+                          onChange(e)
+                        }
+                      }}
                       radio
                       style={{ marginBottom: 10 }}
                     />
                     <Form.Checkbox
                       label={t('app.modals.reportQuestion.reasons.badContent')}
                       value={ReportReason.BadContent}
-                      checked={values.reason === ReportReason.BadContent}
-                      onChange={(e, data) => setFieldValue('reason', data.value)}
+                      checked={value === ReportReason.BadContent}
+                      onChange={(e, data) => {
+                        if (e) {
+                          ;(e.target as any).value = data.value
+                          onChange(e)
+                        }
+                      }}
                       radio
                       style={{ marginBottom: 10 }}
                     />
                     <Form.Checkbox
                       label={t('app.modals.reportQuestion.reasons.wrongLanguage')}
                       value={ReportReason.WrongLanguage}
-                      checked={values.reason === ReportReason.WrongLanguage}
-                      onChange={(e, data) => setFieldValue('reason', data.value)}
+                      checked={value === ReportReason.WrongLanguage}
+                      onChange={(e, data) => {
+                        if (e) {
+                          ;(e.target as any).value = data.value
+                          onChange(e)
+                        }
+                      }}
                       radio
                     />
-                  </Form>
-                </Segment>
-              </Modal.Content>
-              <Modal.Actions>
-                <Button.Group>
-                  <Button
-                    disabled={isCreatingReport}
-                    content={t('common.buttons.cancel')}
-                    onClick={onCancel}
-                  />
-                  <Button
-                    type="submit"
-                    disabled={!dirty || !isValid || isSubmitting || isCreatingReport}
-                    content={t('common.buttons.report')}
-                    color="red"
-                    onClick={onSubmit}
-                  />
-                </Button.Group>
-              </Modal.Actions>
-            </Modal>
-          )
-        }}
-      </Formik>
-    )
-  }, [open, isCreatingReport])
+                  </>
+                )
+              }}
+            />
+          </Form>
+          {/* <DevTool control={control} placement="top-left" /> */}
+        </Segment>
+      </Modal.Content>
+      <Modal.Actions>
+        <Button.Group>
+          <Button
+            disabled={isCreatingReport}
+            content={t('common.buttons.cancel')}
+            onClick={onCancel}
+          />
+          <Button
+            type="submit"
+            disabled={
+              Boolean(errors.reason) || !isDirty || isSubmitting || isCreatingReport
+            }
+            content={t('common.buttons.report')}
+            color="red"
+            onClick={handleSubmit(({ reason }) => {
+              return createReport({ questionId, reportReason: reason })
+            })}
+          />
+        </Button.Group>
+      </Modal.Actions>
+    </Modal>
+  )
 }
 
 export default ReportQuestionModal

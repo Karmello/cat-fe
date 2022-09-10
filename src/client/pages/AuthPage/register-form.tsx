@@ -1,6 +1,6 @@
 import { useEffect, useCallback } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import { DevTool } from '@hookform/devtools'
+// import { DevTool } from '@hookform/devtools'
 import { Form, Button, Divider, Grid } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 import { useTranslation } from 'react-i18next'
@@ -324,7 +324,7 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
           </Button>
         </Button.Group>
       </Form>
-      <DevTool control={control} placement="top-left" />
+      {/* <DevTool control={control} placement="top-left" /> */}
     </>
   )
 }
