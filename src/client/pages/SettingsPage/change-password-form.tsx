@@ -127,14 +127,14 @@ const ChangePasswordForm = () => {
           <Button
             basic
             color="blue"
-            content={t('settingsPage.buttons.reset')}
+            content={t('common.buttons.clear')}
             onClick={e => {
               e.preventDefault()
               onClearBtnClick()
             }}
           />
           <Button type="submit" color="blue" disabled={!isDirty} loading={isSubmitting}>
-            {t('settingsPage.buttons.save')}
+            {t('common.buttons.save')}
           </Button>
         </Button.Group>
         <DevTool control={control} placement="top-left" />

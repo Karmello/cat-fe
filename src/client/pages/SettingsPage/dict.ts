@@ -54,13 +54,10 @@ export default {
       label: 'I would like to deactivate my account.',
     },
     buttons: {
-      submit: 'Submit',
       upload: 'Upload',
       open: 'Open ...',
       clear: 'Clear',
       reset: 'Reset',
-      deactivate: 'Deactivate',
-      save: 'Save',
     },
   },
 }

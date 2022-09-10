@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-extra-semi */
 import { useEffect, useCallback } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 // import { DevTool } from '@hookform/devtools'
@@ -188,9 +189,10 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
                       const date = data.value as Date
                       if (date) {
                         date.setHours(-new Date(date).getTimezoneOffset() / 60)
+                        ;(e.target as HTMLInputElement).value = date.toString()
+                      } else {
+                        ;(e.target as HTMLInputElement).value = null
                       }
-                      // eslint-disable-next-line @typescript-eslint/no-extra-semi
-                      ;(e.target as HTMLInputElement).value = date.toString()
                       onChange(e)
                     }
                   }}
@@ -234,7 +236,6 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
                 options={countries || []}
                 onChange={(e, data) => {
                   if (e) {
-                    // eslint-disable-next-line @typescript-eslint/no-extra-semi
                     ;(e.target as HTMLInputElement).value = String(data.value)
                     onChange(e)
                   }
@@ -279,7 +280,6 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
                         checked={value === Sex.Female}
                         onChange={(e, data) => {
                           if (e) {
-                            // eslint-disable-next-line @typescript-eslint/no-extra-semi
                             ;(e.target as HTMLInputElement).value = data.value as Sex
                             onChange(e)
                           }
@@ -295,7 +295,6 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
                         checked={value === Sex.Male}
                         onChange={(e, data) => {
                           if (e) {
-                            // eslint-disable-next-line @typescript-eslint/no-extra-semi
                             ;(e.target as HTMLInputElement).value = data.value as Sex
                             onChange(e)
                           }
