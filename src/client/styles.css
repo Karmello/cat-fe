@@ -69,3 +69,13 @@ i.bordered.icon {
   pointer-events: auto !important;
   touch-action: auto !important;
 }
+
+i.clear.dropdown.icon {
+  height: 37px !important;
+  right: 10px !important;
+}
+
+i.clear.dropdown.icon::before {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.57);
+}
