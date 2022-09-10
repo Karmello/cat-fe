@@ -305,7 +305,7 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
             )
           }}
         />
-        <Divider hidden section />
+        <Divider section />
         <Button.Group floated="right">
           <Button
             type="reset"

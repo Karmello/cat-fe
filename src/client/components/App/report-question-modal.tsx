@@ -40,7 +40,7 @@ const ReportQuestionModal = () => {
 
   const handleSubmit = useCallback(
     ({ reason }: { reason: ReportReason }) => {
-      createReport({ questionId, reportReason: reason })
+      return createReport({ questionId, reportReason: reason })
     },
     [questionId]
   )
