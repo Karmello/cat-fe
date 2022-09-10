@@ -57,7 +57,9 @@ const RootPage = () => {
 
   useEffect(() => {
     if (token) {
-      authenticate()
+      authenticate({
+        token,
+      })
     } else if (
       ['/', '/profile', '/settings'].includes(pathname) ||
       !paths.includes(pathname)

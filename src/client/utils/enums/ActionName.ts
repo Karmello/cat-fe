@@ -2,11 +2,10 @@ enum ActionName {
   // app
   ToggleModal = 'TOGGLE_MODAL',
   ToggleSnackBar = 'TOGGLE_SNACK_BAR',
-  // form
-  SetFormState = 'SET_FORM_STATE',
-  ResetFormState = 'RESET_FORM_STATE',
   // page
-  SetSettingsPageTab = 'SET_SETTINGS_PAGE_TAB',
+  SetBrowseQuestionsFilter = 'SET_BROWSE_QUESTIONS_FILTER',
+  SetBrowseQuestionsUserFilter = 'SET_BROWSE_QUESTIONS_USER_FILTER',
+  SetSettingsTabNo = 'SET_SETTINGS_TAB_NO',
   // user
   SetUser = 'SET_USER',
   SetNewQuestion = 'SET_NEW_QUESTION',

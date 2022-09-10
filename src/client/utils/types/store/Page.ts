@@ -1,9 +1,12 @@
-import { PageKey } from 'client/utils'
+import { Filter } from 'atw-shared/utils'
 
 type Page = {
-  [PageKey.SettingsPage]: {
-    activeTabNo: number
-  }
+  browseQuestionsFilter?: Filter
+  browseQuestionsUserFilter?: {
+    id: string
+    username: string
+  } | null
+  settingsTabNo?: number
 }
 
 export default Page

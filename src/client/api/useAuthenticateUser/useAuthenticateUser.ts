@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
-import { FormName } from 'client/utils'
+import { AuthenticationFormValues } from 'client/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { getAbortController, fetch } from 'client/helpers'
@@ -14,6 +14,11 @@ type TError = {
   msg: AppMsg
 }
 
+type TVariables = {
+  credentials?: AuthenticationFormValues
+  token?: string
+}
+
 type Args = {
   authType: 'TOKEN' | 'CREDENTIALS'
   onSuccess: (data: TData) => void
@@ -24,19 +29,15 @@ export default ({ authType, onSuccess, onError }: Args) => {
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.UserAuthenticate
 
-  const authenticateUser = async () => {
-    const { getState } = getStore()
+  const authenticateUser = async ({ credentials, token = '' }: TVariables) => {
     const { getItem, setItem, removeItem } = useLocalStorage()
-
-    const token = getItem(X_AUTH_TOKEN)
-    const authFormValues = getState().form[FormName.AuthenticationForm]
 
     const abortController = getAbortController(25)
 
     const res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-      body: JSON.stringify(authFormValues),
+      headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token },
+      body: credentials ? JSON.stringify(credentials) : null,
       signal: abortController.signal,
     })
 
@@ -54,7 +55,7 @@ export default ({ authType, onSuccess, onError }: Args) => {
     }
   }
 
-  return useMutation<TData, TError>([url, authType], authenticateUser, {
+  return useMutation<TData, TError, TVariables>([url, authType], authenticateUser, {
     onSuccess,
     onError,
   })

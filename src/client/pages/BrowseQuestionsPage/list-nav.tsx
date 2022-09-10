@@ -12,14 +12,20 @@ type Props = {
     count: number
     data: IQuestion[]
   }
-  onPageNoChange: (pageNo: number) => void
+  isLoading: boolean
 }
 
-const Nav = ({ data = { count: 0, data: [] }, onPageNoChange }: Props) => {
+const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
   const { t } = useTranslation()
-  const { activePage } = useBrowseQuestionsContext()
+  const { activePage, setActivePage } = useBrowseQuestionsContext()
 
   const totalPages = Math.ceil(data.count / READ_QUESTIONS_MAX)
+
+  const onPageNoChange = (pageNo: number) => {
+    if (!isLoading) {
+      setActivePage(pageNo)
+    }
+  }
 
   const NavDropdown = (
     <Dropdown
@@ -94,4 +100,4 @@ const Nav = ({ data = { count: 0, data: [] }, onPageNoChange }: Props) => {
   )
 }
 
-export default Nav
+export default ListNav

@@ -1,14 +1,6 @@
 import { Filter, AccountStatus } from 'atw-shared/utils'
-import { State, PageKey, FormName, ModalName, Env } from 'client/utils'
+import { State, ModalName, Env } from 'client/utils'
 import { getEnv } from 'client/helpers'
-
-export const formDefaultState = {
-  [FormName.BrowseQuestionsForm]: {
-    userFilter: null,
-    filter: Filter.All,
-    search: '',
-  },
-}
 
 export default (state: State) => {
   const { configuration } = state
@@ -50,11 +42,10 @@ export default (state: State) => {
         open: false,
       },
     },
-    form: formDefaultState,
     page: {
-      [PageKey.SettingsPage]: {
-        activeTabNo: 1,
-      },
+      browseQuestionsFilter: Filter.All,
+      browseQuestionsUserFilter: null,
+      settingsTabNo: 1,
     },
     api: {
       user: null,

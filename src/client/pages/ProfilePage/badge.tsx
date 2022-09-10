@@ -5,9 +5,13 @@ import { useTranslation } from 'react-i18next'
 import { Filter, IUser } from 'atw-shared/utils'
 import { COUNTRY_FLAG_SIZE, FormName } from 'client/utils'
 import { useDate, useStoreData, useUrlManager, usePage } from 'client/hooks'
-import { setFormState } from 'client/store/actions'
 import { useGetCountries } from 'client/api'
 import { isAccountFull, isAccountConfirmed } from 'client/hooks/useStoreData'
+
+import {
+  setBrowseQuestionsFilter,
+  setBrowseQuestionsUserFilter,
+} from 'client/store/actions'
 
 import Stats from './stats'
 
@@ -42,17 +46,18 @@ const Badge = ({ data, isLoading }: Props) => {
   const showGoToQuestionsButton = isAccountFull() && data?.count.questions > 0
 
   const onUserQuestionsClick = () => {
-    const values = {
-      filter: Filter.Created,
-      userFilter: null,
-    }
     if (data.user._id !== user._id) {
-      values.userFilter = {
-        _id: data.user._id,
-        username: data.user.username,
-      }
+      dispatch(
+        setBrowseQuestionsUserFilter({
+          userId: data.user._id.toString(),
+          username: data.user.username,
+        })
+      )
+    } else {
+      dispatch(setBrowseQuestionsUserFilter(null))
     }
-    dispatch(setFormState(FormName.BrowseQuestionsForm, values))
+    dispatch(setBrowseQuestionsFilter(Filter.Created))
+
     navigateTo({ path: '/browse', blockIfReqOn: true })
   }
 

@@ -1,12 +1,10 @@
 import { useState } from 'react'
-import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Divider, Message, Segment } from 'semantic-ui-react'
 
 import { SectionContainer } from 'client/components'
 import { usePage, useApiDataMapper, useSnackBar } from 'client/hooks'
 import { useAuthenticateUser, useRegisterUser } from 'client/api'
-import { setFormState } from 'client/store/actions'
 import { setLoggedIn } from 'client/hooks/useStoreData'
 
 import { FormName, AuthenticationFormValues, RegisterFormValues } from 'client/utils'
@@ -19,7 +17,6 @@ import styles from './styles.module.css'
 const AuthPage = () => {
   const { navigateTo } = usePage()
   const { t } = useTranslation()
-  const dispatch = useDispatch()
   const { parseApiErrors } = useApiDataMapper()
   const { displaySnackBar } = useSnackBar()
   const [regisApiErrors, setRegisApiErrors] = useState(null)
@@ -49,14 +46,16 @@ const AuthPage = () => {
 
   const handleRegistration = (values: RegisterFormValues) => {
     if (isAuthenticating) return Promise.reject()
-    dispatch(setFormState(FormName.RegistrationForm, values))
-    return register()
+    return register(values)
   }
 
   const handleLogin = (values: AuthenticationFormValues) => {
-    if (isRegistering) return Promise.reject()
-    dispatch(setFormState(FormName.AuthenticationForm, values))
-    return authenticate()
+    if (isRegistering) {
+      return Promise.reject()
+    }
+    return authenticate({
+      credentials: values,
+    })
   }
 
   return (

@@ -21,7 +21,6 @@ export { default as UpdateUserDetailsFormValues } from './types/form/UpdateUserD
 export { default as Action } from './types/store/Action'
 export { default as App } from './types/store/App'
 export { default as Env } from './types/store/Env'
-export { default as Form } from './types/store/Form'
 export { default as Modal } from './types/store/Modal'
 export { default as Page } from './types/store/Page'
 export { default as ApiData } from './types/store/ApiData'

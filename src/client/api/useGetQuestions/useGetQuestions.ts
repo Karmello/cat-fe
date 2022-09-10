@@ -2,8 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'atw-shared/utils'
-
-import { ModalName, FormName } from 'client/utils'
+import { ModalName } from 'client/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage, useBrowseQuestionsContext } from 'client/hooks'
 import { getAbortController, fetch } from 'client/helpers'
@@ -17,6 +16,18 @@ type TError = {
   msg: AppMsg
 }
 
+type Args = {
+  params: {
+    filter: Filter
+    userFilter: {
+      id: string
+      username: string
+    }
+    search: string
+  }
+  onError: (err: TError) => void
+}
+
 type ReqParams = {
   pageNo: string
   userId: string
@@ -24,21 +35,16 @@ type ReqParams = {
   search: string
 }
 
-type Args = {
-  onError: (err: TError) => void
-}
-
 export default (args?: Args) => {
-  const { environment, form, modal } = getStore().getState()
+  const { environment, modal } = getStore().getState()
   const { activePage } = useBrowseQuestionsContext()
   const { pathname } = useLocation()
 
   const url = environment.API_PATH + ApiUrlPath.Questions
-  const formValues = form[FormName.BrowseQuestionsForm]
 
   const getParams = (): ReqParams => {
     const { api } = getStore().getState()
-    const { userFilter, filter, search } = formValues
+    const { filter, userFilter, search } = args.params
 
     const params = {} as ReqParams
     params.pageNo = String(activePage)
@@ -49,7 +55,7 @@ export default (args?: Args) => {
     }
 
     if (userFilter) {
-      params.userId = userFilter._id
+      params.userId = userFilter.id
     } else if (filter === Filter.Created) {
       params.userId = api.user._id.toString()
     }
@@ -79,7 +85,7 @@ export default (args?: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([url, formValues, activePage], getQuestions, {
+  return useQuery<TData, TError>([url], getQuestions, {
     enabled: pathname === '/browse' && !modal[ModalName.QuestionModal].open,
     keepPreviousData: true,
     cacheTime: 0,

@@ -1,18 +1,26 @@
 import { Action, ActionName, PageKey } from 'client/utils'
 
-const { SetSettingsPageTab } = ActionName
+const { SetBrowseQuestionsFilter, SetBrowseQuestionsUserFilter, SetSettingsTabNo } =
+  ActionName
 
 export default (state = {}, action: Action) => {
   const { type, payload } = action
 
   switch (type) {
-    case SetSettingsPageTab:
+    case SetBrowseQuestionsFilter:
       return {
         ...state,
-        [PageKey.SettingsPage]: {
-          ...state[PageKey.SettingsPage],
-          activeTabNo: payload,
-        },
+        browseQuestionsFilter: payload,
+      }
+    case SetBrowseQuestionsUserFilter:
+      return {
+        ...state,
+        browseQuestionsUserFilter: payload,
+      }
+    case SetSettingsTabNo:
+      return {
+        ...state,
+        settingsTabNo: payload,
       }
     default:
       return state

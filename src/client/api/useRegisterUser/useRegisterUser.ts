@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 import { Error } from 'mongoose'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
-import { FormName } from 'client/utils'
+import { RegisterFormValues } from 'client/utils'
 import { getStore } from 'client/store'
 import { useLocalStorage } from 'client/hooks'
 import { getAbortController, fetch } from 'client/helpers'
@@ -15,6 +15,8 @@ type TError = {
   valErr: Record<string, Error.ValidatorError>
 }
 
+type TVariables = RegisterFormValues
+
 type Args = {
   onSuccess: (data: TData) => void
   onError: (err: TError) => void
@@ -24,18 +26,15 @@ export default ({ onSuccess, onError }: Args) => {
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.User
 
-  const registerUser = async () => {
-    const { getState } = getStore()
+  const registerUser = async (formValues: TVariables) => {
     const { setItem } = useLocalStorage()
-
-    const registerFormValues = getState().form[FormName.RegistrationForm]
 
     const abortController = getAbortController(25)
 
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(registerFormValues),
+      body: JSON.stringify(formValues),
       signal: abortController.signal,
     })
 
@@ -52,7 +51,7 @@ export default ({ onSuccess, onError }: Args) => {
     }
   }
 
-  return useMutation<TData, TError>(registerUser, {
+  return useMutation<TData, TError, TVariables>(registerUser, {
     onSuccess,
     onError,
   })
