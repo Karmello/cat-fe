@@ -34,10 +34,10 @@ const RootPage = () => {
   } = useAuthenticateUser({
     authType: 'TOKEN',
     onSuccess: data => {
-      setLoggedIn(data.user)
       if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
         navigateTo({ path: '/profile?_id=' + data.user._id })
       }
+      setLoggedIn(data.user)
     },
     onError: err => {
       navigateTo({ path: '/auth' })
@@ -76,8 +76,10 @@ const RootPage = () => {
 
   if (isUserLoggedIn && ['/auth'].includes(pathname)) {
     navigateTo({ path: '/home', replaceInHistory: true })
+    return null
   } else if (!isUserLoggedIn && ['/profile', '/settings'].includes(pathname)) {
     navigateTo({ path: '/auth', replaceInHistory: true })
+    return null
   }
 
   return (

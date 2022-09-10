@@ -39,8 +39,8 @@ const AuthPage = () => {
 
   const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
     onSuccess: data => {
-      setLoggedIn(data.user)
       navigateTo({ path: '/profile?_id=' + data.user._id })
+      setLoggedIn(data.user)
     },
     onError: err => {
       if (err?.valErr) setRegisApiErrors(parseApiErrors(err.valErr))
