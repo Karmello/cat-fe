@@ -13,10 +13,10 @@ import { UseFormReturn } from 'react-hook-form'
 type Props = {
   form: UseFormReturn<{ search: string }>
   isLoading: boolean
-  onSubmit: () => void
+  onSubmitClick: (data: { search: string }) => void
 }
 
-const SearchForm = ({ isLoading = false, form, onSubmit }: Props) => {
+const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const { page } = useStoreData()
@@ -29,7 +29,7 @@ const SearchForm = ({ isLoading = false, form, onSubmit }: Props) => {
   } = form
 
   const onClearClick = () => {
-    // reset({ search: '' }, { keepDirtyValues: true })
+    form.setValue('search', '', { shouldDirty: true })
   }
 
   const onUserFilterClear = () => {
@@ -58,11 +58,8 @@ const SearchForm = ({ isLoading = false, form, onSubmit }: Props) => {
         </div>
       )}
       <Form
-        onSubmit={handleSubmit(() => {
-          // if (!questions.data?.data?.length) {
-          //   setActivePage(1)
-          // }
-          onSubmit()
+        onSubmit={handleSubmit(data => {
+          onSubmitClick(data)
         })}
       >
         <Form.Input

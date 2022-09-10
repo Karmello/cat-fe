@@ -12,6 +12,7 @@ import { setPageState } from 'client/store/actions'
 import SearchForm from './search-form'
 import ListNav from './list-nav'
 import { FORM_CONFIG } from './constants'
+import { Filter } from 'atw-shared/utils'
 
 const BrowseQuestionsPage = () => {
   const dispatch = useDispatch()
@@ -32,8 +33,13 @@ const BrowseQuestionsPage = () => {
       search: page.BROWSE_QUESTIONS_PAGE.search,
       pageNo: page.BROWSE_QUESTIONS_PAGE.pageNo,
     },
-    onSuccess: () => {
-      // reset(null, { keepValues: true, de })
+    onSuccess: data => {
+      form.reset({
+        search: page.BROWSE_QUESTIONS_PAGE.search,
+      })
+      if (!data?.data?.length) {
+        dispatch(setPageState(PageKey.BrowseQuestionsPage, { pageNo: 1 }))
+      }
     },
     onError: err => {
       if (err?.msg) {
@@ -42,7 +48,19 @@ const BrowseQuestionsPage = () => {
     },
   })
 
-  const showMenu = isAccountFull() && !page.BROWSE_QUESTIONS_PAGE.tab
+  const onSubmitClick = ({ search }) => {
+    if (search !== page.BROWSE_QUESTIONS_PAGE.search) {
+      dispatch(setPageState(PageKey.BrowseQuestionsPage, { search }))
+    } else {
+      refetch()
+    }
+  }
+
+  const showMenu =
+    isAccountFull() &&
+    page.BROWSE_QUESTIONS_PAGE.tab !== Filter.All &&
+    !page.BROWSE_QUESTIONS_PAGE.user
+
   const visibleMenuItems = FORM_CONFIG.filter(({ label }) => label)
 
   return (
@@ -69,7 +87,11 @@ const BrowseQuestionsPage = () => {
           hideMenu={!showMenu}
         >
           <div style={{ maxWidth: 450, margin: '0 auto' }}>
-            <SearchForm form={form} isLoading={isFetching} onSubmit={refetch} />
+            <SearchForm
+              form={form}
+              isLoading={isFetching}
+              onSubmitClick={onSubmitClick}
+            />
           </div>
         </FluidMenu>
         <Divider section />

@@ -44,23 +44,12 @@ export default (args: Args) => {
   const url = environment.API_PATH + ApiUrlPath.Questions
 
   const getParams = (): ReqParams => {
-    const { api } = getStore().getState()
     const { filter, userFilter, search, pageNo } = args.params
-
     const params = {} as ReqParams
     params.pageNo = String(pageNo)
     params.filter = filter
-
-    if (search) {
-      params.search = search
-    }
-
-    if (userFilter) {
-      params.userId = userFilter.id
-    } else if (filter === Filter.Created) {
-      params.userId = api.user._id.toString()
-    }
-
+    if (search) params.search = search
+    if (userFilter) params.userId = userFilter.id
     return params
   }
 

@@ -42,20 +42,15 @@ const Badge = ({ data, isLoading }: Props) => {
   const showGoToQuestionsButton = isAccountFull() && data?.count.questions > 0
 
   const onUserQuestionsClick = () => {
-    if (data.user._id !== user._id) {
-      dispatch(
-        setPageState(PageKey.BrowseQuestionsPage, {
-          tab: Filter.Created,
-          user: {
-            id: data.user._id.toString(),
-            username: data.user.username,
-          },
-        })
-      )
-    } else {
-      setPageState(PageKey.BrowseQuestionsPage, { tab: Filter.Created, user: null })
-    }
-
+    dispatch(
+      setPageState(PageKey.BrowseQuestionsPage, {
+        tab: Filter.Created,
+        user: {
+          id: data.user._id.toString(),
+          username: data.user.username,
+        },
+      })
+    )
     navigateTo({ path: '/browse', blockIfReqOn: true })
   }
 

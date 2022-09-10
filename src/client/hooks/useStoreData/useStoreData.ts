@@ -56,7 +56,14 @@ export const setLoggedOut = () => {
   removeItem(X_AUTH_TOKEN)
   dispatch(setUser(null))
   dispatch(setNewQuestion(null))
-  dispatch(setPageState(PageKey.BrowseQuestionsPage, { tab: Filter.All, user: null }))
+  dispatch(
+    setPageState(PageKey.BrowseQuestionsPage, {
+      tab: Filter.All,
+      user: null,
+      search: '',
+      pageNo: 1,
+    })
+  )
   dispatch(setPageState(PageKey.SettingsPage, { tabNo: 1 }))
   dispatch(setAccountStatus(AccountStatus.UNKNOWN))
 }
