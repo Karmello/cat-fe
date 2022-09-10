@@ -2,7 +2,7 @@ import { useCallback } from 'react'
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Divider, Label, Icon, Form } from 'semantic-ui-react'
-import { DevTool } from '@hookform/devtools'
+// import { DevTool } from '@hookform/devtools'
 
 import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
 import { PageKey } from 'client/utils'
@@ -22,7 +22,6 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
   const { page } = useStoreData()
 
   const {
-    control,
     register,
     handleSubmit,
     formState: { isDirty },
@@ -81,7 +80,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
             />
           </Button.Group>
         </div>
-        <DevTool control={control} placement="top-left" />
+        {/* <DevTool control={control} placement="top-left" /> */}
       </Form>
     </>
   )
