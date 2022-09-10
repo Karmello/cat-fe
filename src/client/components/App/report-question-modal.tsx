@@ -94,7 +94,8 @@ const ReportQuestionModal = () => {
                       checked={value === ReportReason.Duplicate}
                       onChange={(e, data) => {
                         if (e) {
-                          ;(e.target as any).value = data.value
+                          // eslint-disable-next-line @typescript-eslint/no-extra-semi
+                          ;(e.target as HTMLInputElement).value = String(data.value)
                           onChange(e)
                         }
                       }}
@@ -107,7 +108,8 @@ const ReportQuestionModal = () => {
                       checked={value === ReportReason.BadContent}
                       onChange={(e, data) => {
                         if (e) {
-                          ;(e.target as any).value = data.value
+                          // eslint-disable-next-line @typescript-eslint/no-extra-semi
+                          ;(e.target as HTMLInputElement).value = String(data.value)
                           onChange(e)
                         }
                       }}
@@ -120,7 +122,8 @@ const ReportQuestionModal = () => {
                       checked={value === ReportReason.WrongLanguage}
                       onChange={(e, data) => {
                         if (e) {
-                          ;(e.target as any).value = data.value
+                          // eslint-disable-next-line @typescript-eslint/no-extra-semi
+                          ;(e.target as HTMLInputElement).value = String(data.value)
                           onChange(e)
                         }
                       }}

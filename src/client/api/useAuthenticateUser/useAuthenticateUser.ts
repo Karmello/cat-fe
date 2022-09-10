@@ -30,7 +30,7 @@ export default ({ authType, onSuccess, onError }: Args) => {
   const url = API_PATH + ApiUrlPath.UserAuthenticate
 
   const authenticateUser = async ({ credentials, token = '' }: TVariables) => {
-    const { getItem, setItem, removeItem } = useLocalStorage()
+    const { setItem, removeItem } = useLocalStorage()
 
     const abortController = getAbortController(25)
 

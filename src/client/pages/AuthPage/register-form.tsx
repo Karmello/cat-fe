@@ -66,7 +66,7 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
 
   useEffect(() => {
     if (regisApiErrors) {
-      Object.keys(regisApiErrors).forEach((key: any) => {
+      Object.keys(regisApiErrors).forEach((key: keyof RegisterFormValues) => {
         setError(key, {
           message: regisApiErrors[key],
         })
@@ -189,7 +189,8 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
                       if (date) {
                         date.setHours(-new Date(date).getTimezoneOffset() / 60)
                       }
-                      ;(e.target as any).value = date
+                      // eslint-disable-next-line @typescript-eslint/no-extra-semi
+                      ;(e.target as HTMLInputElement).value = date.toString()
                       onChange(e)
                     }
                   }}
@@ -224,7 +225,7 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
           rules={{
             required: t('common.validation.required'),
           }}
-          render={({ field: { name, value, ref, onChange } }) => {
+          render={({ field: { value, onChange } }) => {
             return (
               <Form.Dropdown
                 label={t('authPage.register.fields.country.label')}
@@ -233,7 +234,8 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
                 options={countries || []}
                 onChange={(e, data) => {
                   if (e) {
-                    ;(e.target as any).value = data.value
+                    // eslint-disable-next-line @typescript-eslint/no-extra-semi
+                    ;(e.target as HTMLInputElement).value = String(data.value)
                     onChange(e)
                   }
                 }}
@@ -257,7 +259,7 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
           rules={{
             required: t('common.validation.required'),
           }}
-          render={({ field: { name, value, ref, onChange } }) => {
+          render={({ field: { value, onChange } }) => {
             return (
               <>
                 <Form.Field
@@ -277,7 +279,8 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
                         checked={value === Sex.Female}
                         onChange={(e, data) => {
                           if (e) {
-                            ;(e.target as any).value = data.value
+                            // eslint-disable-next-line @typescript-eslint/no-extra-semi
+                            ;(e.target as HTMLInputElement).value = data.value as Sex
                             onChange(e)
                           }
                         }}
@@ -292,7 +295,8 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
                         checked={value === Sex.Male}
                         onChange={(e, data) => {
                           if (e) {
-                            ;(e.target as any).value = data.value
+                            // eslint-disable-next-line @typescript-eslint/no-extra-semi
+                            ;(e.target as HTMLInputElement).value = data.value as Sex
                             onChange(e)
                           }
                         }}

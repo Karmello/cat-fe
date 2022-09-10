@@ -1,4 +1,4 @@
-import { Action, ActionName, PageKey } from 'client/utils'
+import { Action, ActionName } from 'client/utils'
 
 const { SetPageState } = ActionName
 
