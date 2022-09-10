@@ -62,6 +62,5 @@ export default {
       deactivate: 'Deactivate',
       save: 'Save',
     },
-    loader: 'Submitting ...',
   },
 }
