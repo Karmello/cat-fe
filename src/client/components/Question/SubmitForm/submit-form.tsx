@@ -42,7 +42,7 @@ const SubmitForm = ({
           setIsInReanswerMode(false)
         }
 
-        const onClearClick = () => {
+        const onResetClick = () => {
           if (!isSubmitting) resetForm()
         }
 
@@ -141,17 +141,17 @@ const SubmitForm = ({
                   <Button content={t('common.buttons.cancel')} onClick={onCancelClick} />
                 )}
                 <Button
-                  id="submit-form-clear-btn"
-                  content={t('common.buttons.clear')}
+                  id="submit-form-reset-btn"
+                  content={t('common.buttons.reset')}
                   disabled={!isValid || !dirty}
-                  onClick={onClearClick}
+                  onClick={onResetClick}
                 />
                 <Button
                   positive
                   type="submit"
                   labelPosition="right"
                   icon="checkmark"
-                  content={t('common.buttons.answer')}
+                  content={t('common.buttons.vote')}
                   disabled={!isValid || !dirty}
                   loading={isSubmitting}
                   onClick={onSubmitClick}

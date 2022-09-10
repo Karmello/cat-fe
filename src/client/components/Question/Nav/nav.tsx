@@ -31,7 +31,7 @@ const Nav = ({ currentQuestions, isBlocked }: Props) => {
   const onNavigate = (direction: Direction) => {
     if (isBlocked) return
 
-    document.getElementById('submit-form-clear-btn')?.click()
+    document.getElementById('submit-form-reset-btn')?.click()
 
     const currentIndex = currentQuestions.data.findIndex(q => q._id === questionId)
     let newIndex: number, newNo: number

@@ -136,12 +136,14 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
     <>
       <div style={{ display: 'flex', alignItems: 'center' }}>
         <div style={{ flex: 1 }}>
-          <ContextMenu
-            question={question}
-            isInReanswerMode={isInReanswerMode}
-            setIsInReanswerMode={setIsInReanswerMode}
-            isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
-          />
+          {!isInReanswerMode && (
+            <ContextMenu
+              question={question}
+              isInReanswerMode={isInReanswerMode}
+              setIsInReanswerMode={setIsInReanswerMode}
+              isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
+            />
+          )}
         </div>
         {displayNav && (
           <>

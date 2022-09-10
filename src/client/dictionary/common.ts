@@ -9,8 +9,10 @@ export default {
       close: 'Close',
       report: 'Report',
       proceed: 'Proceed',
+      vote: 'Vote',
       cancel: 'Cancel',
       clear: 'Clear',
+      reset: 'Reset',
       deactivate: 'Deactivate',
     },
     errors: {
