@@ -29,8 +29,7 @@ export type CreateQuestionFormValues = {
 }
 
 export type QuestionSubmitFormValues = {
-  answers: { selected: boolean }[]
-  answer: string
+  votes: Record<number, boolean>
 }
 
 export type RegisterFormValues = {

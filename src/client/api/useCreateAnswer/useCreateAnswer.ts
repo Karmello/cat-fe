@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
+import values from 'lodash/values'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg, IAnswer } from 'atw-shared/utils'
 import { getStore } from 'client/store'
@@ -30,15 +31,9 @@ export default ({ onError }: Args) => {
   const createAnswer = async ({ question, formValues }: TVariables) => {
     const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
-    const selectedIndexes = []
 
-    if (question.options.multipleChoice) {
-      formValues.answers.forEach(
-        (answer, i) => answer.selected && selectedIndexes.push(i)
-      )
-    } else {
-      selectedIndexes.push(Number(formValues.answer))
-    }
+    const selectedIndexes = []
+    values(formValues.votes).forEach((selected, i) => selected && selectedIndexes.push(i))
 
     const abortController = getAbortController(25)
 

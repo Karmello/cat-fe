@@ -3,7 +3,9 @@ import { useDispatch } from 'react-redux'
 import { Divider, Icon, Form } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
+import { UseFormReset } from 'react-hook-form'
 import isEmpty from 'lodash/isEmpty'
+import values from 'lodash/values'
 
 import { IQuestion } from 'atw-shared/utils'
 import { ModalName, QuestionSubmitFormValues } from 'client/utils'
@@ -95,22 +97,22 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
   })
 
   const onSubmit = async (
-    values: QuestionSubmitFormValues,
-    { resetForm }
+    formValues: QuestionSubmitFormValues,
+    reset: UseFormReset<QuestionSubmitFormValues>
   ): Promise<unknown> => {
     if (isAccountConfirmed()) {
-      if (!values.answer && !values.answers.some(item => item.selected)) return
+      if (!values(formValues.votes).some(selected => selected)) return
 
       if (!isInReanswerMode) {
-        return createAnswer({ question, formValues: values }).then(() => {
+        return createAnswer({ question, formValues }).then(() => {
           refetchQuestion().then(() => {
-            resetForm()
+            reset()
           })
         })
       } else {
-        return updateAnswer({ question, formValues: values }).then(() => {
+        return updateAnswer({ question, formValues }).then(() => {
           refetchQuestion().then(() => {
-            resetForm()
+            reset()
             setIsInReanswerMode(false)
           })
         })

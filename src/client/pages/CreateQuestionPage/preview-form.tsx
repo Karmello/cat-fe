@@ -49,11 +49,11 @@ const PreviewForm = ({ formikProps }: Props) => {
             const name = multipleChoice ? `answers[${i}].selected` : 'answer'
             const onAnswerChange = (e, { value }) => {
               if (multipleChoice) {
-                const numOfSelected = _values.answers.filter(item => item.selected).length
-                setFieldValue(
-                  name,
-                  numOfSelected < maxSelectable ? !_values.answers[i].selected : false
-                )
+                // const numOfSelected = _values.answers.filter(item => item.selected).length
+                // setFieldValue(
+                //   name,
+                //   numOfSelected < maxSelectable ? !_values.answers[i].selected : false
+                // )
               } else {
                 setFieldValue(name, value)
               }
@@ -65,11 +65,11 @@ const PreviewForm = ({ formikProps }: Props) => {
                   control={Checkbox}
                   label={text}
                   value={String(i)}
-                  checked={
-                    multipleChoice
-                      ? _values.answers[i].selected
-                      : _values.answer === String(i)
-                  }
+                  // checked={
+                  //   multipleChoice
+                  //     ? _values.answers[i].selected
+                  //     : _values.answer === String(i)
+                  // }
                   onChange={onAnswerChange}
                   radio={!multipleChoice}
                   disabled={isSubmitting}
