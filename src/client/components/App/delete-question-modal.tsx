@@ -14,13 +14,7 @@ const DeleteQuestionModal = () => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
-
-  const {
-    modal: {
-      [ModalName.DeleteQuestionModal]: { open },
-      [ModalName.QuestionModal]: { questionId },
-    },
-  } = useStoreData()
+  const { modal } = useStoreData()
 
   const { mutateAsync: deleteQuestion, isLoading: isDeleting } = useDeleteQuestion({
     onSuccess: data => {
@@ -40,7 +34,7 @@ const DeleteQuestionModal = () => {
 
   const onDelete = () => {
     deleteQuestion({
-      questionId,
+      questionId: modal.QUESTION_MODAL.questionId,
     })
   }
 
@@ -54,7 +48,12 @@ const DeleteQuestionModal = () => {
     if (!open) return null
 
     return (
-      <Modal size="tiny" open={open} onClose={onCloseClick} centered={true}>
+      <Modal
+        size="tiny"
+        open={modal.DELETE_QUESTION_MODAL.open}
+        onClose={onCloseClick}
+        centered={true}
+      >
         <Modal.Header>
           <Icon name="remove" color="red" style={{ marginRight: 10 }} />
           {t('app.modals.deleteQuestion.header')}

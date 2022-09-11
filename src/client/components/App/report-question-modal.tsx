@@ -17,6 +17,7 @@ const ReportQuestionModal = () => {
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
   const queryClient = getQueryClient()
+  const { modal } = useStoreData()
 
   const {
     control,
@@ -44,13 +45,6 @@ const ReportQuestionModal = () => {
     },
   })
 
-  const {
-    modal: {
-      [ModalName.ReportQuestionModal]: { open },
-      [ModalName.QuestionModal]: { questionId },
-    },
-  } = useStoreData()
-
   useEffect(() => {
     if (!open) {
       reset()
@@ -66,7 +60,12 @@ const ReportQuestionModal = () => {
   if (!open) return null
 
   return (
-    <Modal size="tiny" open={open} onClose={onCancel} centered={true}>
+    <Modal
+      size="tiny"
+      open={modal.REPORT_QUESTION_MODAL.open}
+      onClose={onCancel}
+      centered={true}
+    >
       <Modal.Header
         content={
           <>
@@ -152,7 +151,10 @@ const ReportQuestionModal = () => {
             content={t('common.buttons.report')}
             color="red"
             onClick={handleSubmit(({ reason }) => {
-              return createReport({ questionId, reportReason: reason })
+              return createReport({
+                questionId: modal.QUESTION_MODAL.questionId,
+                reportReason: reason,
+              })
             })}
           />
         </Button.Group>

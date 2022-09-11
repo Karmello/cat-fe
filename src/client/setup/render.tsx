@@ -50,7 +50,7 @@ export default () => {
       configuration: {
         serverSideRendered: false,
       },
-    })
+    } as State)
   }
 
   queryClient = new QueryClient({

@@ -13,9 +13,7 @@ const NoAccessModal = () => {
 
   const {
     app: { accountStatus },
-    modal: {
-      [ModalName.NoAccessModal]: { open },
-    },
+    modal,
   } = useStoreData()
 
   const dispatch = useDispatch()
@@ -39,7 +37,12 @@ const NoAccessModal = () => {
 
   return useMemo(() => {
     return (
-      <Modal size="tiny" open={open} onClose={onClose} centered={true}>
+      <Modal
+        size="tiny"
+        open={modal.NO_ACCESS_MODAL.open}
+        onClose={onClose}
+        centered={true}
+      >
         <Modal.Header>
           {icon}
           {t('app.modals.noAccess.header')}

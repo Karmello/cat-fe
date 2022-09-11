@@ -13,6 +13,7 @@ const DeleteAccountModal = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const { displaySnackBar } = useSnackBar()
+  const { modal } = useStoreData()
 
   const { isFetching, refetch: getDeactivationLink } = useGetDeactivationLink({
     onSuccess: data => {
@@ -29,12 +30,6 @@ const DeleteAccountModal = () => {
     },
   })
 
-  const {
-    modal: {
-      [ModalName.DeleteAccountModal]: { open },
-    },
-  } = useStoreData()
-
   const onCancelClick = () => {
     if (!queryClient.isFetching() && !queryClient.isMutating()) {
       dispatch(toggleModal(ModalName.DeleteAccountModal, false))
@@ -46,7 +41,7 @@ const DeleteAccountModal = () => {
   }
 
   return (
-    <Modal size="tiny" open={open} onClose={onCancelClick}>
+    <Modal size="tiny" open={modal.DELETE_ACCOUNT_MODAL.open} onClose={onCancelClick}>
       <Header
         icon={<Icon name="warning sign" color="red" />}
         content={t('app.modals.deleteAccount.header')}

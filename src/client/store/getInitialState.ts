@@ -1,10 +1,10 @@
 import { Filter, AccountStatus } from 'atw-shared/utils'
-import { State, ModalName, Env, PageKey } from 'client/utils'
+import { State, ModalName, EnvState, PageKey } from 'client/utils'
 import { getEnv } from 'client/helpers'
 
 export default (state: State) => {
   const { configuration } = state
-  let environment: Env
+  let environment: EnvState
 
   if (configuration && configuration.serverSideRendered) {
     environment = state.environment
@@ -28,6 +28,7 @@ export default (state: State) => {
       [ModalName.QuestionModal]: {
         open: false,
         questionId: null,
+        questionNo: undefined,
       },
       [ModalName.DeleteQuestionModal]: {
         open: false,

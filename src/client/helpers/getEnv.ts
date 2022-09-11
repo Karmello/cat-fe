@@ -1,6 +1,6 @@
-import { Env } from 'client/utils'
+import { EnvState } from 'client/utils'
 
-export default (): Env => ({
+export default (): EnvState => ({
   NODE_ENV: process.env.NODE_ENV,
   APP_ENV: process.env.APP_ENV,
   APP_LANG: process.env.APP_LANG,

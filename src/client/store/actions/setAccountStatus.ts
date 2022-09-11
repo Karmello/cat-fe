@@ -3,5 +3,7 @@ import { ActionName } from 'client/utils'
 
 export default (accountStatus: AccountStatus) => ({
   type: ActionName.SetAccountStatus,
-  payload: accountStatus,
+  payload: {
+    accountStatus,
+  },
 })

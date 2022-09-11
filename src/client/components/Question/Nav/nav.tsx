@@ -17,12 +17,7 @@ type Props = {
 }
 
 const Nav = ({ currentQuestions, isBlocked }: Props) => {
-  const {
-    modal: {
-      [ModalName.QuestionModal]: { questionId, questionNo },
-    },
-  } = useStoreData()
-
+  const { modal } = useStoreData()
   const { t } = useTranslation()
   const dispatch = useDispatch()
 
@@ -32,6 +27,8 @@ const Nav = ({ currentQuestions, isBlocked }: Props) => {
     if (isBlocked) return
 
     document.getElementById('submit-form-reset-btn')?.click()
+
+    const { questionId, questionNo } = modal.QUESTION_MODAL
 
     const currentIndex = currentQuestions.data.findIndex(q => q._id === questionId)
     let newIndex: number, newNo: number
@@ -72,7 +69,8 @@ const Nav = ({ currentQuestions, isBlocked }: Props) => {
     onNavigate(Direction.Next)
   }
 
-  const current = currentQuestions.data.findIndex(q => q._id === questionId) + 1
+  const current =
+    currentQuestions.data.findIndex(q => q._id === modal.QUESTION_MODAL.questionId) + 1
   const total = currentQuestions.data.length
 
   return (

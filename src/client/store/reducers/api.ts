@@ -1,24 +1,20 @@
-import { Action, ActionName, ApiData } from 'client/utils'
+import { Action, ActionName, ApiState } from 'client/utils'
 
 const { SetUser, SetNewQuestion } = ActionName
 
-export const initialState = {
-  user: null,
-}
-
-export default (state: ApiData = initialState, action: Action) => {
+export default (state = {} as ApiState, action: Action) => {
   const { payload } = action
 
   switch (action.type) {
     case SetUser:
       return {
         ...state,
-        user: payload,
+        user: payload.user,
       }
     case SetNewQuestion:
       return {
         ...state,
-        newQuestion: payload,
+        newQuestion: payload.question,
       }
     default:
       return state
