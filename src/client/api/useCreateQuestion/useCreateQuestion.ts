@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
+import values from 'lodash/values'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
@@ -35,7 +36,10 @@ export default ({ onSuccess, onError }: Args) => {
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-      body: JSON.stringify(formValues),
+      body: JSON.stringify({
+        ...formValues,
+        answers: values(formValues.answers).filter(answer => answer),
+      }),
       signal: abortController.signal,
     })
 

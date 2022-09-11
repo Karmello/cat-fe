@@ -11,12 +11,10 @@ export default {
       answerNumber: 'Answer {{ n }}',
     },
     buttons: {
-      preview: 'Preview',
       create: 'Create',
       back: 'Back',
       add: 'Add',
       remove: 'Remove',
-      clear: 'Clear',
     },
     loader: 'Submitting ...',
     error: 'Could not create new question. Please try again.',

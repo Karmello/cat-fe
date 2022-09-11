@@ -15,6 +15,7 @@ export default {
       reset: 'Reset',
       deactivate: 'Deactivate',
       save: 'Save',
+      preview: 'Preview',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',

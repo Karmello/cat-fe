@@ -1,29 +1,31 @@
 import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import { useTranslation } from 'react-i18next'
-import { Divider, Loader } from 'semantic-ui-react'
-import { Formik } from 'formik'
+import { Divider } from 'semantic-ui-react'
+import { useForm } from 'react-hook-form'
 
 import { MIN_NUM_OF_ANSWERS } from 'atw-shared/utils'
 import { PageKey, ModalName } from 'client/utils'
 import { SectionContainer } from 'client/components'
 import { toggleModal, setNewQuestion } from 'client/store/actions'
 import { useCreateQuestion } from 'client/api'
-import { useSnackBar } from 'client/hooks'
+import { useSnackBar, useAppForm } from 'client/hooks'
 import { isAccountFull } from 'client/hooks/useStoreData'
 
 import NewQuestionForm from './new-question-form'
 import PreviewForm from './preview-form'
-import initialValues from './initial-values'
-import initialErrors from './initial-errors'
 import { Provider, useContext } from './context'
 
 const CreateQuestionPage = () => {
-  const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
-
   const { setCurrentViewNum, setCurrentNumOfAnswers } = useContext()
   const dispatch = useDispatch()
+  const { getCreateQuestionInitialValues } = useAppForm()
+
+  useEffect(() => {
+    return () => {
+      dispatch(setNewQuestion(null))
+    }
+  }, [])
 
   const { mutateAsync: createQuestion } = useCreateQuestion({
     onSuccess: data => {
@@ -46,19 +48,18 @@ const CreateQuestionPage = () => {
     },
   })
 
-  useEffect(() => {
-    return () => {
-      dispatch(setNewQuestion(null))
-    }
-  }, [])
+  const defaultValues = getCreateQuestionInitialValues()
 
-  const onSubmit = async (values, { resetForm }) => {
+  const form = useForm({
+    mode: 'onChange',
+    defaultValues,
+  })
+
+  const handleCreateQuestion = async () => {
     if (isAccountFull()) {
-      return createQuestion({
-        ...values,
-        answers: values.answers.filter(({ text }) => text).map(item => item.text),
-      }).then(() => {
-        resetForm({ values: '' })
+      const values = form.getValues()
+      return createQuestion(values).then(() => {
+        form.reset()
       })
     } else {
       dispatch(toggleModal(ModalName.NoAccessModal, true))
@@ -67,27 +68,11 @@ const CreateQuestionPage = () => {
 
   return (
     <SectionContainer name={PageKey.CreateQuestionPage}>
-      <Formik
-        initialValues={initialValues}
-        initialErrors={initialErrors}
-        onSubmit={onSubmit}
-        validateOnChange={false}
-        validateOnBlur={false}
-      >
-        {formikProps => {
-          const { isSubmitting } = formikProps
-
-          return (
-            <>
-              <Loader indeterminate active={isSubmitting}>
-                {t('createQuestionPage.loader')}
-              </Loader>
-              <NewQuestionForm formikProps={formikProps} />
-              <PreviewForm formikProps={formikProps} />
-            </>
-          )
-        }}
-      </Formik>
+      <NewQuestionForm form={form} />
+      <PreviewForm
+        handleCreateQuestion={handleCreateQuestion}
+        newQuestionValues={form.getValues()}
+      />
       <Divider hidden section />
     </SectionContainer>
   )

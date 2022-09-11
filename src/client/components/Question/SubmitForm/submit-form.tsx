@@ -5,8 +5,7 @@ import values from 'lodash/values'
 
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
-
-import getInitialValues from './initial-values'
+import { useAppForm } from 'client/hooks'
 
 type Props = {
   question: IQuestion
@@ -25,8 +24,9 @@ const SubmitForm = ({
   onSubmit,
 }: Props) => {
   const { t } = useTranslation()
+  const { getSubmitQuestionInitialValues } = useAppForm()
 
-  const defaultValues = getInitialValues(isInReanswerMode ? question : null)
+  const defaultValues = getSubmitQuestionInitialValues(isInReanswerMode ? question : null)
 
   const {
     control,
