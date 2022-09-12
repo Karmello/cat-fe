@@ -188,9 +188,6 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
                   <Controller
                     control={control}
                     name="options.multipleChoice"
-                    rules={{
-                      required: t('common.validation.required'),
-                    }}
                     render={({ field: { value, onChange } }) => {
                       return (
                         <Form.Field
@@ -215,9 +212,6 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
                   <Controller
                     control={control}
                     name="options.maxSelectable"
-                    rules={{
-                      required: t('common.validation.required'),
-                    }}
                     render={({ field: { value, onChange } }) => {
                       return (
                         <Form.Dropdown

@@ -18,7 +18,11 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
 
   const defaultValues = getSubmitQuestionInitialValues()
 
-  const { control } = useForm({
+  const {
+    control,
+    handleSubmit,
+    formState: { isSubmitting },
+  } = useForm({
     mode: 'onChange',
     defaultValues,
   })
@@ -40,82 +44,91 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
           </div>
         </div>
         <Divider section />
-        <Controller
-          control={control}
-          name="votes"
-          render={({ field: { value: votes, onChange } }) => {
-            return (
-              <>
-                {values(answers).map((answer, i) => {
-                  const onClick = () => {
-                    if (!multipleChoice) {
-                      Object.keys(votes).forEach(key => {
-                        votes[key] = false
-                      })
-                      votes[i] = true
-                    } else {
-                      if (!votes[i]) {
-                        const selectedCount = values(votes).filter(
-                          selected => selected
-                        ).length
-                        if (selectedCount < maxSelectable) {
-                          votes[i] = !votes[i]
+        <Form
+          onSubmit={handleSubmit(() => {
+            return handleCreateQuestion()
+          })}
+          loading={isSubmitting}
+        >
+          <Controller
+            control={control}
+            name="votes"
+            render={({ field: { value: votes, onChange } }) => {
+              return (
+                <>
+                  {values(answers)
+                    .filter(text => text)
+                    .map((answer, i) => {
+                      const onClick = () => {
+                        if (!multipleChoice) {
+                          Object.keys(votes).forEach(key => {
+                            votes[key] = false
+                          })
+                          votes[i] = true
+                        } else {
+                          if (!votes[i]) {
+                            const selectedCount = values(votes).filter(
+                              selected => selected
+                            ).length
+                            if (selectedCount < maxSelectable) {
+                              votes[i] = !votes[i]
+                            }
+                          } else {
+                            votes[i] = !votes[i]
+                          }
                         }
-                      } else {
-                        votes[i] = !votes[i]
+                        onChange({ target: { value: votes } })
                       }
-                    }
-                    onChange({ target: { value: votes } })
-                  }
 
-                  return (
-                    <div
-                      key={i}
-                      style={{
-                        marginBottom: i < values(answers).length - 1 ? '10px' : '0',
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                        }}
-                      >
-                        <Form.Checkbox
-                          value={i}
-                          checked={Boolean(votes[i])}
-                          radio={!multipleChoice}
-                          onClick={onClick}
-                        />
-                        <label
+                      return (
+                        <div
+                          key={i}
                           style={{
-                            cursor: 'pointer',
-                            lineHeight: '22px',
-                            marginLeft: 15,
+                            marginBottom: i < values(answers).length - 1 ? '10px' : '0',
                           }}
-                          onClick={onClick}
                         >
-                          <b>
-                            <i>{answer}</i>
-                          </b>
-                        </label>
-                      </div>
-                    </div>
-                  )
-                })}
-              </>
-            )
-          }}
-        />
-        <Divider section />
-        <Button.Group floated="right">
-          <Button basic color="blue" onClick={onGoBack}>
-            {t('createQuestionPage.buttons.back')}
-          </Button>
-          <Button color="blue" onClick={handleCreateQuestion}>
-            {t('createQuestionPage.buttons.create')}
-          </Button>
-        </Button.Group>
+                          <div
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                            }}
+                          >
+                            <Form.Checkbox
+                              value={i}
+                              checked={Boolean(votes[i])}
+                              radio={!multipleChoice}
+                              onClick={onClick}
+                            />
+                            <label
+                              style={{
+                                cursor: 'pointer',
+                                lineHeight: '22px',
+                                marginLeft: 15,
+                              }}
+                              onClick={onClick}
+                            >
+                              <b>
+                                <i>{answer}</i>
+                              </b>
+                            </label>
+                          </div>
+                        </div>
+                      )
+                    })}
+                </>
+              )
+            }}
+          />
+          <Divider section />
+          <Button.Group floated="right">
+            <Button basic color="blue" onClick={onGoBack}>
+              {t('createQuestionPage.buttons.back')}
+            </Button>
+            <Button color="blue" type="submit">
+              {t('createQuestionPage.buttons.create')}
+            </Button>
+          </Button.Group>
+        </Form>
       </Segment>
     </div>
   )
