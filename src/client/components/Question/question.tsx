@@ -50,7 +50,6 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
   )
 
   const { accountStatus } = useSelector((state: State) => state.app)
-
   const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
   const { newQuestion } = useSelector((state: State) => state.api)
 
@@ -78,6 +77,7 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
       pageNo: pageNo,
     },
   })
+
   const { data: topQuestionsData } = useGetTopQuestions()
 
   let question = data

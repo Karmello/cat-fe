@@ -42,6 +42,7 @@ export default (args: Args) => {
   const { pathname } = useLocation()
   const { getItem } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
+
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL.open
   )
