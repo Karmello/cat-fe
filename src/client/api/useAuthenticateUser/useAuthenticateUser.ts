@@ -26,12 +26,11 @@ type Args = {
 }
 
 export default ({ authType, onSuccess, onError }: Args) => {
+  const { setItem, removeItem } = useLocalStorage()
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.UserAuthenticate
 
   const authenticateUser = async ({ credentials, token = '' }: TVariables) => {
-    const { setItem, removeItem } = useLocalStorage()
-
     const abortController = getAbortController(25)
 
     const res = await fetch(url, {

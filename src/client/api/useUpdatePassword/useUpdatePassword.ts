@@ -22,11 +22,11 @@ type TError = {
 type TVariables = UpdatePasswordFormValues
 
 export default () => {
+  const { getItem } = useLocalStorage()
   const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.UserPassword
 
   const updatePassword = async (formValues: TVariables) => {
-    const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
     const abortController = getAbortController(25)

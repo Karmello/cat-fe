@@ -27,13 +27,13 @@ type Args = {
 
 export default ({ onError }: Args) => {
   const { search } = useLocation()
+  const { getItem } = useLocalStorage()
   const { API_PATH } = getStore().getState().environment
 
   const url = API_PATH + ApiUrlPath.User
   const { _id } = qs.parse(search.substring(1))
 
   const getUser = async () => {
-    const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
     const abortController = getAbortController(25)

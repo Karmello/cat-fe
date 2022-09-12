@@ -40,6 +40,7 @@ type ReqParams = {
 export default (args: Args) => {
   const { environment, modal } = getStore().getState()
   const { pathname } = useLocation()
+  const { getItem } = useLocalStorage()
 
   const url = environment.API_PATH + ApiUrlPath.Questions
 
@@ -54,7 +55,6 @@ export default (args: Args) => {
   }
 
   const getQuestions = async () => {
-    const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
     const abortController = getAbortController(25)

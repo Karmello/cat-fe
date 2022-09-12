@@ -20,11 +20,11 @@ type Args = {
 }
 
 export default (args: Args) => {
+  const { getItem } = useLocalStorage()
   const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.Question
 
   const getQuestion = async () => {
-    const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
     const abortController = getAbortController(25)

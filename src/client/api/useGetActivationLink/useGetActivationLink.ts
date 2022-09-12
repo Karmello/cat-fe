@@ -19,12 +19,11 @@ type Args = {
 }
 
 export default ({ onSuccess, onError }: Args) => {
+  const { getItem } = useLocalStorage()
   const { API_PATH } = getStore().getState().environment
-
   const url = API_PATH + ApiUrlPath.UserActivationLink
 
   const getActivationLink = async () => {
-    const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
     const abortController = getAbortController(25)

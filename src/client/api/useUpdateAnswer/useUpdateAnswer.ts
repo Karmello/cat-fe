@@ -25,11 +25,11 @@ type Args = {
 }
 
 export default ({ onError }: Args) => {
+  const { getItem } = useLocalStorage()
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.Answer
 
   const updateAnswer = async ({ question, formValues }: TVariables) => {
-    const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
     const selectedIndexes = []

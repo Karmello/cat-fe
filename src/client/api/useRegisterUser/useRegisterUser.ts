@@ -23,12 +23,11 @@ type Args = {
 }
 
 export default ({ onSuccess, onError }: Args) => {
+  const { setItem } = useLocalStorage()
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.User
 
   const registerUser = async (formValues: TVariables) => {
-    const { setItem } = useLocalStorage()
-
     const abortController = getAbortController(25)
 
     const res = await fetch(url, {

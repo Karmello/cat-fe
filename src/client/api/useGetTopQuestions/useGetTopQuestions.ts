@@ -23,12 +23,12 @@ type Args = {
 const TEN_MINUTES = 1000 * 60 * 10
 
 export default (args?: Args) => {
+  const { getItem } = useLocalStorage()
   const { pathname } = useLocation()
   const { environment, modal } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.Questions
 
   const getTopQuestions = async () => {
-    const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
     const abortController = getAbortController(25)

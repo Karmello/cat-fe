@@ -87,13 +87,11 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
       question = questionsData.data.find(q => q._id === questionId)
     } else if (pathname === '/create') {
       question = newQuestion
-    } else {
-      return null
     }
   }
 
   const { refetch: refetchQuestion } = useGetQuestion({
-    questionId: question._id.toString(),
+    questionId: question?._id.toString(),
   })
 
   const onSubmit = async (
@@ -128,19 +126,18 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
   }
 
   const displayNav = pathname !== '/question'
-  const displaySubmitForm = isEmpty(question.voting) || isInReanswerMode
-  let swipeHandlers = {}
+  const displaySubmitForm = isEmpty(question?.voting) || isInReanswerMode
 
-  if (displayNav) {
-    swipeHandlers = useSwipeable({
-      onSwipedLeft: () => {
-        document.getElementById('question-nav-next').click()
-      },
-      onSwipedRight: () => {
-        document.getElementById('question-nav-prev').click()
-      },
-    })
-  }
+  const swipeHandlers = useSwipeable({
+    onSwipedLeft: () => {
+      document.getElementById('question-nav-next').click()
+    },
+    onSwipedRight: () => {
+      document.getElementById('question-nav-prev').click()
+    },
+  })
+
+  if (!question) return null
 
   return (
     <>
@@ -172,7 +169,7 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
         )}
       </div>
       <Divider hidden />
-      <div {...swipeHandlers}>
+      <div {...(displayNav ? swipeHandlers : {})}>
         <Heading data={question} />
         {isMakingRequest ? (
           <Form loading style={{ paddingTop: 50, paddingBottom: 50 }} />

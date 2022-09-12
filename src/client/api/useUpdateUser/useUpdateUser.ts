@@ -25,11 +25,11 @@ type Args = {
 }
 
 export default ({ onSuccess, onError }: Args) => {
+  const { getItem } = useLocalStorage()
   const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.User
 
   const updateUser = async (formValues: TVariables): Promise<TData> => {
-    const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
     const abortController = getAbortController(25)
