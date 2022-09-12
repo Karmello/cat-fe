@@ -4,8 +4,7 @@ import qs from 'qs'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
-import { getAbortController, fetch } from 'client/helpers'
+import { useLocalStorage, useAppRequest } from 'client/hooks'
 
 type TData = {
   data: {
@@ -26,6 +25,7 @@ type Args = {
 }
 
 export default ({ onError }: Args) => {
+  const { getAbortController, fetch } = useAppRequest()
   const { search } = useLocation()
   const { getItem } = useLocalStorage()
   const { API_PATH } = getStore().getState().environment

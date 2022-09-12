@@ -2,8 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsg, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
-import { getAbortController, fetch } from 'client/helpers'
+import { useLocalStorage, useAppRequest } from 'client/hooks'
 
 type TData = {
   msg: AppMsg
@@ -19,6 +18,7 @@ type Args = {
 }
 
 export default ({ onSuccess, onError }: Args) => {
+  const { getAbortController, fetch } = useAppRequest()
   const { getItem } = useLocalStorage()
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.UserDeactivationLink

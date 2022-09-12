@@ -3,8 +3,8 @@ import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { getAbortController, fetch } from 'client/helpers'
 import { ModalName } from 'client/utils'
+import { useAppRequest } from 'client/hooks'
 
 type TData = {
   count: {
@@ -21,6 +21,7 @@ type TError = {
 const TEN_MINUTES = 1000 * 60 * 10
 
 export default () => {
+  const { getAbortController, fetch } = useAppRequest()
   const { pathname } = useLocation()
   const { environment, modal } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.Stats

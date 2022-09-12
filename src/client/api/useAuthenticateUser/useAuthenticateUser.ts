@@ -3,8 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { AuthenticationFormValues } from 'client/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
-import { getAbortController, fetch } from 'client/helpers'
+import { useLocalStorage, useAppRequest } from 'client/hooks'
 
 type TData = {
   user: IUser
@@ -26,6 +25,7 @@ type Args = {
 }
 
 export default ({ authType, onSuccess, onError }: Args) => {
+  const { getAbortController, fetch } = useAppRequest()
   const { setItem, removeItem } = useLocalStorage()
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.UserAuthenticate

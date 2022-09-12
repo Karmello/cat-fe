@@ -2,8 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
-import { getAbortController, fetch } from 'client/helpers'
+import { useLocalStorage, useAppRequest } from 'client/hooks'
 
 type TData = {
   count: number
@@ -20,6 +19,7 @@ type Args = {
 }
 
 export default (args: Args) => {
+  const { getAbortController, fetch } = useAppRequest()
   const { getItem } = useLocalStorage()
   const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.Question

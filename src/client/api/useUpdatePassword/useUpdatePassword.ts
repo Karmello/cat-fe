@@ -3,9 +3,8 @@ import { Error } from 'mongoose'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
+import { useLocalStorage, useAppRequest } from 'client/hooks'
 import { UpdatePasswordFormValues } from 'client/utils'
-import { getAbortController, fetch } from 'client/helpers'
 
 type TData = {
   data: {
@@ -22,6 +21,7 @@ type TError = {
 type TVariables = UpdatePasswordFormValues
 
 export default () => {
+  const { getAbortController, fetch } = useAppRequest()
   const { getItem } = useLocalStorage()
   const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.UserPassword

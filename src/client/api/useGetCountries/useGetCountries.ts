@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsg, ICountry } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { getAbortController, fetch } from 'client/helpers'
+import { useAppRequest } from 'client/hooks'
 
 type TBody = { countries: ICountry[] }
 
@@ -33,6 +33,7 @@ const transformData = (body: TBody): TData => {
 }
 
 export default ({ onError }: Args) => {
+  const { getAbortController, fetch } = useAppRequest()
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.Countries
 
