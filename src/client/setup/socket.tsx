@@ -4,13 +4,14 @@ import { SocketEvent } from 'atw-shared/utils'
 import { SOCKET_IO_PATH } from 'client/utils'
 import { getStore } from 'client/store'
 import { getHistory } from 'client/setup/render'
-import { setLoggedOut } from 'client/hooks/useStoreData/useStoreData'
+import { useStoreData } from 'client/hooks'
 
 let socket: Socket
 
 export const setupSocket = () => {
   const { push } = getHistory()
   const { getState } = getStore()
+  const { setLoggedOut } = useStoreData()
 
   const { API_PATH } = getState().environment
 

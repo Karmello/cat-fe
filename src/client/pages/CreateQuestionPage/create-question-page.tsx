@@ -7,8 +7,7 @@ import { PageKey, ModalName } from 'client/utils'
 import { SectionContainer } from 'client/components'
 import { toggleModal, setNewQuestion } from 'client/store/actions'
 import { useCreateQuestion } from 'client/api'
-import { useSnackBar, useAppForm } from 'client/hooks'
-import { isAccountFull } from 'client/hooks/useStoreData'
+import { useSnackBar, useAppForm, useStoreData } from 'client/hooks'
 
 import NewQuestionForm from './new-question-form'
 import PreviewForm from './preview-form'
@@ -20,6 +19,7 @@ const CreateQuestionPage = () => {
   const { displaySnackBar } = useSnackBar()
   const dispatch = useDispatch()
   const { getCreateQuestionInitialValues } = useAppForm()
+  const { isAccountFull } = useStoreData()
 
   useEffect(() => {
     return () => {

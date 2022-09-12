@@ -6,7 +6,7 @@ import { AccountStatus } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, State } from 'client/utils'
 import { SectionContainer, FluidMenu } from 'client/components'
 import { getQueryClient } from 'client/setup/render'
-import { isAccountConfirmed } from 'client/hooks/useStoreData/useStoreData'
+import { useStoreData } from 'client/hooks'
 import { setPageState } from 'client/store/actions'
 
 import UpdateUserDetailsForm from './update-user-details-form'
@@ -18,6 +18,7 @@ import Payment from './payment'
 const SettingsPage = () => {
   const { t } = useTranslation()
   const queryClient = getQueryClient()
+  const { isAccountConfirmed } = useStoreData()
 
   const user = useSelector((state: State) => state.api.user)
   const { tabNo } = useSelector((state: State) => state.page.SETTINGS_PAGE)

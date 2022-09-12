@@ -3,9 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Divider, Message, Segment } from 'semantic-ui-react'
 
 import { SectionContainer } from 'client/components'
-import { usePage, useApiDataMapper, useSnackBar } from 'client/hooks'
+import { usePage, useApiDataMapper, useSnackBar, useStoreData } from 'client/hooks'
 import { useAuthenticateUser, useRegisterUser } from 'client/api'
-import { setLoggedIn } from 'client/hooks/useStoreData'
 
 import { FormName, AuthenticationFormValues, RegisterFormValues } from 'client/utils'
 
@@ -19,6 +18,7 @@ const AuthPage = () => {
   const { t } = useTranslation()
   const { parseApiErrors } = useApiDataMapper()
   const { displaySnackBar } = useSnackBar()
+  const { setLoggedIn } = useStoreData()
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({

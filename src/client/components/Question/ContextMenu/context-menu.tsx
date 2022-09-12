@@ -8,7 +8,7 @@ import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
 import { useSnackBar } from 'client/hooks'
 import { useGetQuestion, useFollowQuestion, useUnfollowQuestion } from 'client/api'
-import { isAccountFull } from 'client/hooks/useStoreData/useStoreData'
+import { useStoreData } from 'client/hooks'
 
 import { copyToClipboard } from './helpers'
 
@@ -28,6 +28,7 @@ const ContextMenu = ({
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
+  const { isAccountFull } = useStoreData()
 
   const { user } = useSelector((state: State) => state.api)
 

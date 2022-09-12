@@ -3,16 +3,15 @@ import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { usePage } from 'client/hooks'
-import { isAccountFull } from 'client/hooks/useStoreData/useStoreData'
+import { State } from 'client/utils'
+import { usePage, useStoreData } from 'client/hooks'
 
 import styles from './styles.module.css'
-import { setLoggedOut } from 'client/hooks/useStoreData'
-import { State } from 'client/utils'
 
 const TopBar = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
+  const { setLoggedOut, isAccountFull } = useStoreData()
 
   const user = useSelector((state: State) => state.api.user)
   const accountStatus = useSelector((state: State) => state.app.accountStatus)

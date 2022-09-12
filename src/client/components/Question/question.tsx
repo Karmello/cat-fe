@@ -10,8 +10,7 @@ import values from 'lodash/values'
 import { IQuestion } from 'atw-shared/utils'
 import { ModalName, QuestionSubmitFormValues, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { useSnackBar } from 'client/hooks'
-import { isAccountConfirmed } from 'client/hooks/useStoreData'
+import { useSnackBar, useStoreData } from 'client/hooks'
 
 import {
   useGetTopQuestions,
@@ -38,6 +37,7 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
   const { pathname } = useLocation()
   const dispatch = useDispatch()
   const { displaySnackBar } = useSnackBar()
+  const { isAccountConfirmed } = useStoreData()
 
   useEffect(() => {
     if (!isEmpty(data?.voting) && setModalSize) {

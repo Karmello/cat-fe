@@ -11,8 +11,7 @@ import { AppMsgCode, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import createStore from 'client/store'
 import { App } from 'client/components'
-import { useLocalStorage, useSnackBar } from 'client/hooks'
-import { setLoggedOut } from 'client/hooks/useStoreData/useStoreData'
+import { useLocalStorage, useSnackBar, useStoreData } from 'client/hooks'
 
 let store: Store<State>
 let history: History
@@ -27,6 +26,7 @@ const parseDomInitState = (): State | null => {
 const onSettled = (data, err) => {
   const { displaySnackBar } = useSnackBar()
   const { getItem } = useLocalStorage()
+  const { setLoggedOut } = useStoreData()
   const token = getItem(X_AUTH_TOKEN)
   if (token && err?.msg?.code === AppMsgCode.AuthenticationFailed) {
     setLoggedOut()

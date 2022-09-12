@@ -4,12 +4,12 @@ import { useTranslation } from 'react-i18next'
 import { IUser } from 'atw-shared/utils'
 import { useGetTopUsers } from 'client/api'
 import { List, UserAvatar } from 'client/components'
-import { usePage } from 'client/hooks'
-import { isLoggedIn } from 'client/hooks/useStoreData'
+import { usePage, useStoreData } from 'client/hooks'
 
 const UsersList = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
+  const { isLoggedIn } = useStoreData()
   const { data, isLoading, isFetching } = useGetTopUsers()
 
   const loggedIn = isLoggedIn()

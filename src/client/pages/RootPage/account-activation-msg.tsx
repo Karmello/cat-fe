@@ -3,13 +3,14 @@ import { Message, Button, Divider } from 'semantic-ui-react'
 
 import { useGetActivationLink } from 'client/api'
 import { useSnackBar } from 'client/hooks'
-import { isAccountConfirmed } from 'client/hooks/useStoreData/useStoreData'
+import { useStoreData } from 'client/hooks'
 import { useSelector } from 'react-redux'
 import { State } from 'client/utils'
 
 const AccountActivationMsg = () => {
   const { displaySnackBar } = useSnackBar()
   const { t } = useTranslation()
+  const { isAccountConfirmed } = useStoreData()
 
   const { refetch: getActivationLink, isFetching } = useGetActivationLink({
     onSuccess: data => {

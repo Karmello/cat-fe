@@ -41,7 +41,8 @@ const ProfilePage = () => {
       }
       refetch()
     }
-  }, [dispatch, pathname, search, getUserAvatarUrl, refetch, remove])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, search])
 
   if (!user) return null
 

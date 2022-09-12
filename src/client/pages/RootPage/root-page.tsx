@@ -2,10 +2,9 @@ import { useEffect } from 'react'
 import { Route, useLocation } from 'react-router-dom'
 
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
-import { useLocalStorage, useSnackBar, usePage } from 'client/hooks'
+import { useLocalStorage, useSnackBar, usePage, useStoreData } from 'client/hooks'
 import { useAuthenticateUser } from 'client/api'
 import * as pages from 'client/pages'
-import { setLoggedIn, isLoggedIn } from 'client/hooks/useStoreData'
 
 import Loader from './loader'
 import TopBar from './top-bar'
@@ -27,6 +26,8 @@ const paths = [
 ]
 
 const RootPage = () => {
+  const { setLoggedIn, isLoggedIn } = useStoreData()
+
   const {
     mutateAsync: authenticate,
     isSuccess,

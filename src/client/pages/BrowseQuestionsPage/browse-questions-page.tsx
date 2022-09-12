@@ -3,8 +3,7 @@ import { Divider } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
 
 import { SectionContainer, QuestionsList, FluidMenu } from 'client/components'
-import { useSnackBar } from 'client/hooks'
-import { isAccountFull } from 'client/hooks/useStoreData'
+import { useSnackBar, useStoreData } from 'client/hooks'
 import { useGetQuestions } from 'client/api'
 import { PageKey, State } from 'client/utils'
 import { setPageState } from 'client/store/actions'
@@ -17,6 +16,7 @@ import { Filter } from 'atw-shared/utils'
 const BrowseQuestionsPage = () => {
   const dispatch = useDispatch()
   const { displaySnackBar } = useSnackBar()
+  const { isAccountFull } = useStoreData()
 
   const { tab, user, search, pageNo } = useSelector(
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE
