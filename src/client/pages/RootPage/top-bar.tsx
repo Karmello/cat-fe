@@ -2,9 +2,9 @@ import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
-import { AccountStatus } from 'atw-shared/utils'
+import { AccountStatus, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { State } from 'client/utils'
-import { usePage, useStoreData } from 'client/hooks'
+import { usePage, useStoreData, useLocalStorage } from 'client/hooks'
 
 import styles from './styles.module.css'
 
@@ -12,6 +12,7 @@ const TopBar = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
   const { setLoggedOut, isAccountFull } = useStoreData()
+  const { removeItem } = useLocalStorage()
 
   const user = useSelector((state: State) => state.api.user)
   const accountStatus = useSelector((state: State) => state.app.accountStatus)
@@ -28,6 +29,7 @@ const TopBar = () => {
             blockIfReqOn: true,
           })
       : () => {
+          removeItem(X_AUTH_TOKEN)
           setLoggedOut()
           navigateTo({ path: '/auth', blockIfReqOn: true })
         }

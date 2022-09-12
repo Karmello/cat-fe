@@ -1,7 +1,6 @@
-import { AccountStatus, IUser, Filter, X_AUTH_TOKEN } from 'atw-shared/utils'
+import { AccountStatus, IUser, Filter } from 'atw-shared/utils'
 import { PageKey } from 'client/utils'
 import { getStore } from 'client/store'
-import { useApiDataMapper, useLocalStorage } from 'client/hooks'
 
 import {
   setUser,
@@ -36,11 +35,10 @@ const useStoreData = () => {
     return Boolean(user)
   }
 
-  const setLoggedIn = (user: IUser) => {
+  const setLoggedIn = (user: IUser, accountStatus: AccountStatus) => {
     const { dispatch } = getStore()
-    const { getAccountStatus } = useApiDataMapper()
     dispatch(setUser(user))
-    dispatch(setAccountStatus(getAccountStatus(user)))
+    dispatch(setAccountStatus(accountStatus))
 
     if (user.config.confirmed) {
       dispatch(setPageState(PageKey.BrowseQuestionsPage, { tab: Filter.NotAnswered }))
@@ -48,9 +46,7 @@ const useStoreData = () => {
   }
 
   const setLoggedOut = () => {
-    const { removeItem } = useLocalStorage()
     const { dispatch } = getStore()
-    removeItem(X_AUTH_TOKEN)
     dispatch(setUser(null))
     dispatch(setNewQuestion(null))
     dispatch(

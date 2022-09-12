@@ -16,7 +16,7 @@ import styles from './styles.module.css'
 const AuthPage = () => {
   const { navigateTo } = usePage()
   const { t } = useTranslation()
-  const { parseApiErrors } = useApiDataMapper()
+  const { parseApiErrors, getAccountStatus } = useApiDataMapper()
   const { displaySnackBar } = useSnackBar()
   const { setLoggedIn } = useStoreData()
   const [regisApiErrors, setRegisApiErrors] = useState(null)
@@ -24,7 +24,7 @@ const AuthPage = () => {
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
     authType: 'CREDENTIALS',
     onSuccess: data => {
-      setLoggedIn(data.user)
+      setLoggedIn(data.user, getAccountStatus(data.user))
       navigateTo({ path: '/profile?_id=' + data.user._id })
     },
     onError: err => {
@@ -37,7 +37,7 @@ const AuthPage = () => {
   const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
     onSuccess: data => {
       navigateTo({ path: '/profile?_id=' + data.user._id })
-      setLoggedIn(data.user)
+      setLoggedIn(data.user, getAccountStatus(data.user))
     },
     onError: err => {
       if (err?.valErr) setRegisApiErrors(parseApiErrors(err.valErr))

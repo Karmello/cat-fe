@@ -25,10 +25,12 @@ const parseDomInitState = (): State | null => {
 
 const onSettled = (data, err) => {
   const { displaySnackBar } = useSnackBar()
-  const { getItem } = useLocalStorage()
+  const { getItem, removeItem } = useLocalStorage()
   const { setLoggedOut } = useStoreData()
   const token = getItem(X_AUTH_TOKEN)
+
   if (token && err?.msg?.code === AppMsgCode.AuthenticationFailed) {
+    removeItem(X_AUTH_TOKEN)
     setLoggedOut()
     history.push('/auth')
     displaySnackBar(err.msg)

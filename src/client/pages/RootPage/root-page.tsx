@@ -2,9 +2,16 @@ import { useEffect } from 'react'
 import { Route, useLocation } from 'react-router-dom'
 
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
-import { useLocalStorage, useSnackBar, usePage, useStoreData } from 'client/hooks'
 import { useAuthenticateUser } from 'client/api'
 import * as pages from 'client/pages'
+
+import {
+  useLocalStorage,
+  useSnackBar,
+  usePage,
+  useStoreData,
+  useApiDataMapper,
+} from 'client/hooks'
 
 import Loader from './loader'
 import TopBar from './top-bar'
@@ -27,6 +34,7 @@ const paths = [
 
 const RootPage = () => {
   const { setLoggedIn, isLoggedIn } = useStoreData()
+  const { getAccountStatus } = useApiDataMapper()
 
   const {
     mutateAsync: authenticate,
@@ -38,7 +46,7 @@ const RootPage = () => {
       if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
         navigateTo({ path: '/profile?_id=' + data.user._id })
       }
-      setLoggedIn(data.user)
+      setLoggedIn(data.user, getAccountStatus(data.user))
     },
     onError: err => {
       navigateTo({ path: '/auth' })
