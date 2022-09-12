@@ -1,9 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Divider } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
 
-import { MIN_NUM_OF_ANSWERS } from 'atw-shared/utils'
 import { PageKey, ModalName } from 'client/utils'
 import { SectionContainer } from 'client/components'
 import { toggleModal, setNewQuestion } from 'client/store/actions'
@@ -13,11 +12,12 @@ import { isAccountFull } from 'client/hooks/useStoreData'
 
 import NewQuestionForm from './new-question-form'
 import PreviewForm from './preview-form'
-import { Provider, useContext } from './context'
 
 const CreateQuestionPage = () => {
+  const [visibleForm, setVisibleForm] = useState<'NEW_QUESTION_FORM' | 'PREVIEW_FORM'>(
+    'NEW_QUESTION_FORM'
+  )
   const { displaySnackBar } = useSnackBar()
-  const { setCurrentViewNum, setCurrentNumOfAnswers } = useContext()
   const dispatch = useDispatch()
   const { getCreateQuestionInitialValues } = useAppForm()
 
@@ -29,8 +29,8 @@ const CreateQuestionPage = () => {
 
   const { mutateAsync: createQuestion } = useCreateQuestion({
     onSuccess: data => {
-      setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
-      setCurrentViewNum(1)
+      // setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
+      setVisibleForm('NEW_QUESTION_FORM')
       dispatch(setNewQuestion(data.question))
       dispatch(toggleModal(ModalName.QuestionModal, true, data.question._id.toString()))
 
@@ -39,8 +39,8 @@ const CreateQuestionPage = () => {
       }
     },
     onError: err => {
-      setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
-      setCurrentViewNum(1)
+      // setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
+      setVisibleForm('NEW_QUESTION_FORM')
 
       if (err?.msg) {
         displaySnackBar(err.msg)
@@ -68,20 +68,28 @@ const CreateQuestionPage = () => {
 
   return (
     <SectionContainer name={PageKey.CreateQuestionPage}>
-      <NewQuestionForm form={form} />
-      <PreviewForm
-        handleCreateQuestion={handleCreateQuestion}
-        newQuestionValues={form.getValues()}
-      />
+      {visibleForm === 'NEW_QUESTION_FORM' && (
+        <NewQuestionForm
+          form={form}
+          onSubmit={() => {
+            window.scrollTo(0, 0)
+            setVisibleForm('PREVIEW_FORM')
+          }}
+        />
+      )}
+      {visibleForm === 'PREVIEW_FORM' && (
+        <PreviewForm
+          onGoBack={() => {
+            window.scrollTo(0, 0)
+            setVisibleForm('NEW_QUESTION_FORM')
+          }}
+          handleCreateQuestion={handleCreateQuestion}
+          newQuestionValues={form.getValues()}
+        />
+      )}
       <Divider hidden section />
     </SectionContainer>
   )
 }
 
-const WithContext = () => (
-  <Provider>
-    <CreateQuestionPage />
-  </Provider>
-)
-
-export default WithContext
+export default CreateQuestionPage

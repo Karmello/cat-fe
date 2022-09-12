@@ -1,6 +1,6 @@
 import times from 'lodash/times'
 
-import { IQuestion, MAX_NUM_OF_ANSWERS } from 'atw-shared/utils'
+import { IQuestion, MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'atw-shared/utils'
 import { CreateQuestionFormValues, QuestionSubmitFormValues } from 'client/utils'
 
 const useAppForm = () => {
@@ -12,6 +12,7 @@ const useAppForm = () => {
         multipleChoice: false,
         maxSelectable: 1,
       },
+      answersCount: MIN_NUM_OF_ANSWERS,
     }
 
     values.answers = {}

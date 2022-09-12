@@ -37,6 +37,7 @@ export type CreateQuestionFormValues = {
     multipleChoice: boolean
     maxSelectable: number
   }
+  answersCount: number
 }
 
 export type QuestionSubmitFormValues = {

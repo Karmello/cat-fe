@@ -6,19 +6,15 @@ import values from 'lodash/values'
 import { CreateQuestionFormValues } from 'client/utils'
 import { useAppForm } from 'client/hooks'
 
-import { useContext } from './context'
-
 type Props = {
+  onGoBack: () => void
   handleCreateQuestion: () => void
   newQuestionValues: CreateQuestionFormValues
 }
 
-const PreviewForm = ({ handleCreateQuestion, newQuestionValues }: Props) => {
+const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Props) => {
   const { t } = useTranslation()
-  const { currentViewNum, setCurrentViewNum } = useContext()
   const { getSubmitQuestionInitialValues } = useAppForm()
-
-  if (currentViewNum !== 2) return null
 
   const defaultValues = getSubmitQuestionInitialValues()
 
@@ -26,11 +22,6 @@ const PreviewForm = ({ handleCreateQuestion, newQuestionValues }: Props) => {
     mode: 'onChange',
     defaultValues,
   })
-
-  const onGoBack = () => {
-    setCurrentViewNum(1)
-    window.scrollTo(0, 0)
-  }
 
   const {
     text,
