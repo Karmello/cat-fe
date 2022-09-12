@@ -113,7 +113,14 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const disabled = !cropper.image || isLoading
 
   return (
-    <div style={{ maxWidth: 500, margin: '0 auto' }}>
+    <div
+      style={{
+        maxWidth: 500,
+        margin: '0 auto',
+        position: 'relative',
+        border: '1px solid white',
+      }}
+    >
       <input
         id={IMAGE_INPUT_ID}
         type="file"
@@ -130,7 +137,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
             style={{
               width: AVATAR_SIZE + 'px',
               height: AVATAR_SIZE + 'px',
-              margin: '0 auto',
               padding: 0,
             }}
           >

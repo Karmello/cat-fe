@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from 'react'
+import { useEffect, useCallback, useMemo } from 'react'
 import { Divider, Form, Button, Grid, Checkbox } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import { UseFormReturn, Controller } from 'react-hook-form'
@@ -57,9 +57,10 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
       }
     })
     return () => subscription.unsubscribe()
-  }, [watch])
+  }, [watch, setValue])
 
-  const onClearBtnClick = () => {
+  const onClearBtnClick = e => {
+    e.preventDefault()
     window.scrollTo(0, 0)
     reset()
   }
@@ -80,7 +81,27 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
         })}
       />
     )
-  }, [])
+  }, [register, t])
+
+  const answersInputs = useMemo(() => {
+    const inputs = []
+    times(answersCount, i => {
+      inputs.push(() => (
+        <input
+          {...register(`answers.${i + 1}` as never, {
+            required: t('common.validation.required'),
+            maxLength: {
+              value: ANSWER_INPUT_MAX_LENGTH,
+              message: t('common.validation.maxLength', {
+                max: ANSWER_INPUT_MAX_LENGTH,
+              }),
+            },
+          })}
+        />
+      ))
+    })
+    return inputs
+  }, [answersCount, register, t])
 
   return (
     <Form
@@ -133,32 +154,16 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
                 }}
               />
               <Divider hidden />
-              {Array.from({ length: answersCount }, (v, i) => i + 1).map(n => {
-                const control = () => {
-                  return (
-                    <input
-                      {...register(`answers.${n}` as never, {
-                        required: t('common.validation.required'),
-                        maxLength: {
-                          value: ANSWER_INPUT_MAX_LENGTH,
-                          message: t('common.validation.maxLength', {
-                            max: ANSWER_INPUT_MAX_LENGTH,
-                          }),
-                        },
-                      })}
-                    />
-                  )
-                }
-
+              {answersInputs.map((control, i) => {
                 return (
-                  <div key={n}>
+                  <div key={i}>
                     <Form.Input
                       control={control}
-                      label={t('createQuestionPage.fields.answerNumber', { n })}
+                      label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}
                       error={
-                        errors[`answers.${n}`]
+                        errors.answers?.[i + 1]
                           ? {
-                              content: errors[`answers.${n}`].message,
+                              content: errors.answers[i + 1].message,
                               pointing: 'below',
                             }
                           : null

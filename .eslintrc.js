@@ -21,7 +21,7 @@ module.exports = {
     ecmaVersion: 'latest',
     sourceType: 'module',
   },
-  plugins: ['react', '@typescript-eslint'],
+  plugins: ['react', 'react-hooks', '@typescript-eslint'],
   rules: {
     indent: ['error', 2, { SwitchCase: 1, offsetTernaryExpressions: true }],
     'linebreak-style': ['error', 'unix'],
@@ -29,6 +29,8 @@ module.exports = {
     semi: ['error', 'never'],
     '@typescript-eslint/no-var-requires': 'off',
     'react/jsx-uses-react': 2,
+    'react-hooks/rules-of-hooks': 'warn',
+    'react-hooks/exhaustive-deps': 'warn',
   },
   settings: {
     react: {

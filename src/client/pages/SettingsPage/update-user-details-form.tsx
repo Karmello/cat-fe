@@ -91,7 +91,7 @@ const UpdateUserDetailsForm = () => {
         })
       })
     }
-  }, [apiErrors])
+  }, [apiErrors, setError])
 
   const usernameInput = useCallback(() => {
     return (
@@ -113,7 +113,7 @@ const UpdateUserDetailsForm = () => {
         maxLength={USERNAME_MAX_LENGTH}
       />
     )
-  }, [])
+  }, [register, t])
 
   return (
     <div style={{ maxWidth: 400, margin: '0 auto', position: 'relative' }}>
@@ -140,39 +140,34 @@ const UpdateUserDetailsForm = () => {
             required: t('common.validation.required'),
           }}
           render={({ field: { name, value, ref, onChange } }) => {
-            const control = useCallback(
-              () => (
-                <SemanticDatepicker
-                  name={name}
-                  ref={ref}
-                  onChange={(e, data) => {
-                    if (e) {
-                      const date = data.value as Date
-                      if (date) {
-                        date.setHours(-new Date(date).getTimezoneOffset() / 60)
-                        ;(e.target as HTMLInputElement).value = date.toString()
-                      } else {
-                        ;(e.target as HTMLInputElement).value = null
-                      }
-                      onChange(e)
-                    }
-                  }}
-                  value={value ? new Date(value) : null}
-                  format={t('settingsPage.userDetails.fields.dateOfBirth.format')}
-                  placeholder={t(
-                    'settingsPage.userDetails.fields.dateOfBirth.placeholder'
-                  )}
-                  maxDate={getNewUserMaxDateOfBirth()}
-                  showToday={false}
-                  datePickerOnly
-                />
-              ),
-              [value]
-            )
-
             return (
               <Form.Field
-                control={control}
+                control={() => (
+                  <SemanticDatepicker
+                    name={name}
+                    ref={ref}
+                    onChange={(e, data) => {
+                      if (e) {
+                        const date = data.value as Date
+                        if (date) {
+                          date.setHours(-new Date(date).getTimezoneOffset() / 60)
+                          ;(e.target as HTMLInputElement).value = date.toString()
+                        } else {
+                          ;(e.target as HTMLInputElement).value = null
+                        }
+                        onChange(e)
+                      }
+                    }}
+                    value={value ? new Date(value) : null}
+                    format={t('settingsPage.userDetails.fields.dateOfBirth.format')}
+                    placeholder={t(
+                      'settingsPage.userDetails.fields.dateOfBirth.placeholder'
+                    )}
+                    maxDate={getNewUserMaxDateOfBirth()}
+                    showToday={false}
+                    datePickerOnly
+                  />
+                )}
                 label={t('settingsPage.userDetails.fields.dateOfBirth.label')}
                 error={
                   errors.dateOfBirth

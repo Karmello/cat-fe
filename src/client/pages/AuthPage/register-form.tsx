@@ -73,7 +73,7 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
         })
       })
     }
-  }, [regisApiErrors])
+  }, [regisApiErrors, setError])
 
   const emailInput = useCallback(() => {
     return (
@@ -86,7 +86,7 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
         maxLength={EMAIL_MAX_LENGTH}
       />
     )
-  }, [])
+  }, [register, t])
 
   const usernameInput = useCallback(() => {
     return (
@@ -108,7 +108,7 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
         maxLength={USERNAME_MAX_LENGTH}
       />
     )
-  }, [])
+  }, [register, t])
 
   const passwordInput = useCallback(() => {
     return (
@@ -131,7 +131,7 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
         maxLength={PASSWORD_MAX_LENGTH}
       />
     )
-  }, [])
+  }, [register, t])
 
   return (
     <>
@@ -179,37 +179,32 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
             required: t('common.validation.required'),
           }}
           render={({ field: { name, value, ref, onChange } }) => {
-            const control = useCallback(
-              () => (
-                <SemanticDatepicker
-                  name={name}
-                  ref={ref}
-                  onChange={(e, data) => {
-                    if (e) {
-                      const date = data.value as Date
-                      if (date) {
-                        date.setHours(-new Date(date).getTimezoneOffset() / 60)
-                        ;(e.target as HTMLInputElement).value = date.toString()
-                      } else {
-                        ;(e.target as HTMLInputElement).value = null
-                      }
-                      onChange(e)
-                    }
-                  }}
-                  value={value ? new Date(value) : null}
-                  format={t('authPage.register.fields.dateOfBirth.format')}
-                  placeholder={t('authPage.register.fields.dateOfBirth.placeholder')}
-                  maxDate={getNewUserMaxDateOfBirth()}
-                  showToday={false}
-                  datePickerOnly
-                />
-              ),
-              [value]
-            )
-
             return (
               <Form.Field
-                control={control}
+                control={() => (
+                  <SemanticDatepicker
+                    name={name}
+                    ref={ref}
+                    onChange={(e, data) => {
+                      if (e) {
+                        const date = data.value as Date
+                        if (date) {
+                          date.setHours(-new Date(date).getTimezoneOffset() / 60)
+                          ;(e.target as HTMLInputElement).value = date.toString()
+                        } else {
+                          ;(e.target as HTMLInputElement).value = null
+                        }
+                        onChange(e)
+                      }
+                    }}
+                    value={value ? new Date(value) : null}
+                    format={t('authPage.register.fields.dateOfBirth.format')}
+                    placeholder={t('authPage.register.fields.dateOfBirth.placeholder')}
+                    maxDate={getNewUserMaxDateOfBirth()}
+                    showToday={false}
+                    datePickerOnly
+                  />
+                )}
                 label={t('authPage.register.fields.dateOfBirth.label')}
                 error={
                   errors.dateOfBirth

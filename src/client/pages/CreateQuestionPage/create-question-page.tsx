@@ -25,7 +25,7 @@ const CreateQuestionPage = () => {
     return () => {
       dispatch(setNewQuestion(null))
     }
-  }, [])
+  }, [dispatch])
 
   const { mutateAsync: createQuestion } = useCreateQuestion({
     onSuccess: data => {
