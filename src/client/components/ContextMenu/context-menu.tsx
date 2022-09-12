@@ -52,7 +52,7 @@ const ContextMenu = ({
         </Dropdown.Menu>
       </Dropdown>
     )
-  }, [items, isLoading, isDisabled])
+  }, [items, isLoading, isDisabled, label, style])
 }
 
 export default ContextMenu

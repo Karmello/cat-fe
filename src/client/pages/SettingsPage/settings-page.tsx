@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useCallback } from 'react'
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
@@ -25,17 +25,18 @@ const SettingsPage = () => {
     api: { user },
   } = useStoreData()
 
-  if (!user) return null
-
   const dispatch = useDispatch()
 
-  const onTabSwitch = (tabNo: number) => {
-    return () => {
-      if (!queryClient.isFetching() && !queryClient.isMutating()) {
-        dispatch(setPageState(PageKey.SettingsPage, { tabNo }))
+  const onTabSwitch = useCallback(
+    (tabNo: number) => {
+      return () => {
+        if (!queryClient.isFetching() && !queryClient.isMutating()) {
+          dispatch(setPageState(PageKey.SettingsPage, { tabNo }))
+        }
       }
-    }
-  }
+    },
+    [dispatch, queryClient]
+  )
 
   const accountConfirmed = isAccountConfirmed()
 
@@ -70,9 +71,11 @@ const SettingsPage = () => {
         onClick: onTabSwitch(5),
       },
     ]
-  }, [accountConfirmed, user.config.payment?.type])
+  }, [accountConfirmed, user.config.payment?.type, onTabSwitch, t])
 
   const tabNo = page.SETTINGS_PAGE.tabNo
+
+  if (!user) return null
 
   return (
     <SectionContainer name={PageKey.SettingsPage}>

@@ -14,7 +14,10 @@ import Stats from './stats'
 import UsersList from './users-list'
 
 const HomePage = () => {
-  const { environment, modal } = useStoreData()
+  const {
+    environment: { API_PATH },
+    modal,
+  } = useStoreData()
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
   const queryClient = getQueryClient()
@@ -29,11 +32,13 @@ const HomePage = () => {
     },
   })
 
+  const isQuestionModalOpen = modal[ModalName.QuestionModal].open
+
   useEffect(() => {
-    if (modal[ModalName.QuestionModal].open) {
-      queryClient.cancelQueries([environment.API_PATH + ApiUrlPath.Questions, Filter.Top])
+    if (isQuestionModalOpen) {
+      queryClient.cancelQueries([API_PATH + ApiUrlPath.Questions, Filter.Top])
     }
-  }, [modal[ModalName.QuestionModal].open])
+  }, [isQuestionModalOpen, API_PATH, queryClient])
 
   return useMemo(() => {
     return (
@@ -52,7 +57,7 @@ const HomePage = () => {
         <Divider hidden section />
       </>
     )
-  }, [stats.data, stats.isFetching, topQuestions.data, topQuestions.isFetching])
+  }, [stats.data, stats.isFetching, topQuestions.data, topQuestions.isFetching, t])
 }
 
 export default HomePage

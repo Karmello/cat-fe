@@ -43,7 +43,7 @@ const ProfilePage = () => {
       }
       refetch()
     }
-  }, [dispatch, pathname, search])
+  }, [dispatch, pathname, search, getUserAvatarUrl, refetch, remove])
 
   if (!user) return null
 

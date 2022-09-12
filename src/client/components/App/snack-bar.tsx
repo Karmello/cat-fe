@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { Snackbar as MaterialSnackbar } from '@material-ui/core'
 import Alert from '@material-ui/lab/Alert'
@@ -18,7 +18,10 @@ const SnackBar = () => {
   } = useStoreData()
 
   const dispatch = useDispatch()
-  const onClose = () => dispatch(toggleSnackBar())
+
+  const onClose = useCallback(() => {
+    dispatch(toggleSnackBar())
+  }, [dispatch])
 
   return useMemo(() => {
     if (!type || !msg) return null
@@ -44,7 +47,7 @@ const SnackBar = () => {
         </Alert>
       </MaterialSnackbar>
     )
-  }, [type, msg, link])
+  }, [type, msg, link, onClose])
 }
 
 export default SnackBar

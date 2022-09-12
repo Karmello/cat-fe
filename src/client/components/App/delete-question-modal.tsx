@@ -32,20 +32,20 @@ const DeleteQuestionModal = () => {
     },
   })
 
-  const onDelete = () => {
-    deleteQuestion({
-      questionId: modal.QUESTION_MODAL.questionId,
-    })
-  }
-
-  const onCloseClick = () => {
-    if (!queryClient.isFetching() && !queryClient.isMutating()) {
-      dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
-    }
-  }
-
   return useMemo(() => {
-    if (!open) return null
+    if (!modal.DELETE_QUESTION_MODAL.open) return null
+
+    const onDelete = () => {
+      deleteQuestion({
+        questionId: modal.QUESTION_MODAL.questionId,
+      })
+    }
+
+    const onCloseClick = () => {
+      if (!queryClient.isFetching() && !queryClient.isMutating()) {
+        dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
+      }
+    }
 
     return (
       <Modal
@@ -86,7 +86,15 @@ const DeleteQuestionModal = () => {
         </Modal.Actions>
       </Modal>
     )
-  }, [open, isDeleting])
+  }, [
+    modal.DELETE_QUESTION_MODAL.open,
+    modal.QUESTION_MODAL.questionId,
+    isDeleting,
+    deleteQuestion,
+    dispatch,
+    t,
+    queryClient,
+  ])
 }
 
 export default DeleteQuestionModal

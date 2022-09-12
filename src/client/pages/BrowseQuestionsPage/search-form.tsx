@@ -43,7 +43,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
         maxLength={QUESTION_SEARCH_MAX_LENGTH}
       />
     )
-  }, [])
+  }, [register, t])
 
   return (
     <>

@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Modal } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
@@ -23,6 +23,12 @@ const QuestionModal = () => {
   const reportQuestionModal = modal[ModalName.ReportQuestionModal]
   const noAccessModal = modal[ModalName.NoAccessModal]
 
+  const onClose = () => {
+    if (!queryClient.isFetching() && !queryClient.isMutating()) {
+      dispatch(toggleModal(ModalName.QuestionModal, false, null))
+    }
+  }
+
   const {
     data,
     refetch,
@@ -42,7 +48,7 @@ const QuestionModal = () => {
     if (questionModal.questionId) {
       refetch()
     }
-  }, [questionModal.questionId])
+  }, [questionModal.questionId, refetch])
 
   useEffect(() => {
     if (!isFetchingQuestion && data) {
@@ -52,49 +58,34 @@ const QuestionModal = () => {
         setModalSize('large')
       }
     }
-  }, [isFetchingQuestion])
+  }, [isFetchingQuestion, data])
 
-  const onClose = () => {
-    if (!queryClient.isFetching() && !queryClient.isMutating()) {
-      dispatch(toggleModal(ModalName.QuestionModal, false, null))
-    }
+  if (!questionModal.questionId) {
+    return null
   }
 
-  return useMemo(() => {
-    if (!questionModal.questionId) {
-      return null
-    }
-    return (
-      <Modal
-        open={
-          questionModal.open &&
-          !deleteQuestionModal.open &&
-          !reportQuestionModal.open &&
-          !noAccessModal.open
-        }
-        centered={true}
-        size={modalSize}
-        onClose={onClose}
-        style={{ height: '100%', overflowY: 'scroll' }}
-      >
-        <Modal.Content>
-          <Question
-            data={data?.data[0]}
-            isMakingRequest={isLoadingQuestion || isFetchingQuestion}
-            setModalSize={setModalSize}
-          />
-        </Modal.Content>
-      </Modal>
-    )
-  }, [
-    modalSize,
-    questionModal.questionId,
-    deleteQuestionModal.open,
-    reportQuestionModal.open,
-    noAccessModal.open,
-    isLoadingQuestion,
-    isFetchingQuestion,
-  ])
+  return (
+    <Modal
+      open={
+        questionModal.open &&
+        !deleteQuestionModal.open &&
+        !reportQuestionModal.open &&
+        !noAccessModal.open
+      }
+      centered={true}
+      size={modalSize}
+      onClose={onClose}
+      style={{ height: '100%', overflowY: 'scroll' }}
+    >
+      <Modal.Content>
+        <Question
+          data={data?.data[0]}
+          isMakingRequest={isLoadingQuestion || isFetchingQuestion}
+          setModalSize={setModalSize}
+        />
+      </Modal.Content>
+    </Modal>
+  )
 }
 
 export default QuestionModal

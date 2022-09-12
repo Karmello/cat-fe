@@ -17,9 +17,6 @@ const NoAccessModal = () => {
   } = useStoreData()
 
   const dispatch = useDispatch()
-  const onClose = () => dispatch(toggleModal(ModalName.NoAccessModal, false))
-
-  const icon = <Icon name="lock" color="red" style={{ marginRight: 10 }} />
 
   const MSG_TEXT = useMemo(() => {
     return {
@@ -33,9 +30,12 @@ const NoAccessModal = () => {
         'app.modals.noAccess.description.actionNotAllowedReasonThree'
       ),
     }
-  }, [])
+  }, [t])
 
   return useMemo(() => {
+    const onClose = () => dispatch(toggleModal(ModalName.NoAccessModal, false))
+    const icon = <Icon name="lock" color="red" style={{ marginRight: 10 }} />
+
     return (
       <Modal
         size="tiny"
@@ -55,7 +55,7 @@ const NoAccessModal = () => {
         </Modal.Actions>
       </Modal>
     )
-  }, [open, accountStatus])
+  }, [modal.NO_ACCESS_MODAL.open, accountStatus, MSG_TEXT, dispatch, t])
 }
 
 export default NoAccessModal

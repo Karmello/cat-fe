@@ -60,6 +60,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
         setBlobUrl(blobToSet)
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src, defaultImg])
 
   const style = {

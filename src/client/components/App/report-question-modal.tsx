@@ -46,10 +46,10 @@ const ReportQuestionModal = () => {
   })
 
   useEffect(() => {
-    if (!open) {
+    if (!modal.REPORT_QUESTION_MODAL.open) {
       reset()
     }
-  }, [open])
+  }, [modal.REPORT_QUESTION_MODAL.open, reset])
 
   const onCancel = () => {
     if (!queryClient.isFetching() && !queryClient.isMutating()) {
@@ -57,7 +57,7 @@ const ReportQuestionModal = () => {
     }
   }
 
-  if (!open) return null
+  if (!modal.REPORT_QUESTION_MODAL.open) return null
 
   return (
     <Modal

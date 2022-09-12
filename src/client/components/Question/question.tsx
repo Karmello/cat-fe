@@ -43,7 +43,7 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
     if (!isEmpty(data?.voting) && setModalSize) {
       setModalSize(isInReanswerMode ? 'tiny' : 'large')
     }
-  }, [isInReanswerMode])
+  }, [isInReanswerMode, data?.voting, setModalSize])
 
   const {
     page,

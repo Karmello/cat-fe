@@ -40,7 +40,7 @@ const LoginForm = ({ handleLogin }: Props) => {
         maxLength={USERNAME_MAX_LENGTH}
       />
     )
-  }, [])
+  }, [register, t])
 
   const passwordInput = useCallback(() => {
     return (
@@ -52,7 +52,7 @@ const LoginForm = ({ handleLogin }: Props) => {
         maxLength={PASSWORD_MAX_LENGTH}
       />
     )
-  }, [])
+  }, [register, t])
 
   return (
     <>

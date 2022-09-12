@@ -41,7 +41,7 @@ const ChangePasswordForm = () => {
         maxLength={PASSWORD_MAX_LENGTH}
       />
     )
-  }, [])
+  }, [register, t])
 
   const newPasswordInput = useCallback(() => {
     return (
@@ -64,7 +64,7 @@ const ChangePasswordForm = () => {
         maxLength={PASSWORD_MAX_LENGTH}
       />
     )
-  }, [])
+  }, [register, t])
 
   const onSubmit = handleSubmit(data => {
     return updatePassword(data).then(
@@ -97,7 +97,7 @@ const ChangePasswordForm = () => {
         })
       })
     }
-  }, [apiErrors])
+  }, [apiErrors, setError])
 
   return (
     <div style={{ maxWidth: 400, margin: '0 auto', position: 'relative' }}>
