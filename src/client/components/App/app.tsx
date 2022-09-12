@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useHistory } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -52,19 +52,22 @@ const App = () => {
     }
   }
 
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        refetchOnWindowFocus: false,
-        retry: false,
-        onSettled,
+  const queryClient = useMemo(() => {
+    return new QueryClient({
+      defaultOptions: {
+        queries: {
+          refetchOnWindowFocus: false,
+          retry: false,
+          onSettled,
+        },
+        mutations: {
+          retry: false,
+          onSettled,
+        },
       },
-      mutations: {
-        retry: false,
-        onSettled,
-      },
-    },
-  })
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
     <QueryClientProvider client={queryClient}>

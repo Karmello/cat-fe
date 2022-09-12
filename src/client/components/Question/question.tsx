@@ -84,7 +84,7 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
 
   if (!question) {
     if (pathname === '/home') {
-      question = topQuestionsData.data.find(q => q._id === questionId)
+      question = topQuestionsData?.data.find(q => q._id === questionId)
     } else if (pathname === '/browse') {
       question = questionsData.data.find(q => q._id === questionId)
     } else if (pathname === '/create') {
