@@ -1,25 +1,51 @@
-import { useDispatch } from 'react-redux'
-import { Divider, Form } from 'semantic-ui-react'
-import { Formik, FormikProps } from 'formik'
+import { useDispatch, useSelector } from 'react-redux'
+import { Divider } from 'semantic-ui-react'
+import { useForm } from 'react-hook-form'
 
-import { setFormState } from 'client/store/actions'
 import { SectionContainer, QuestionsList, FluidMenu } from 'client/components'
-import { useStoreData, useBrowseQuestionsContext, useSnackBar } from 'client/hooks'
-import { isAccountFull } from 'client/hooks/useStoreData'
+import { useSnackBar, useStoreData } from 'client/hooks'
 import { useGetQuestions } from 'client/api'
-import { PageKey, BrowseQuestionsFormValues, FormName } from 'client/utils'
+import { PageKey, State } from 'client/utils'
+import { setPageState } from 'client/store/actions'
 
-import Options from './options'
-import Nav from './nav'
+import SearchForm from './search-form'
+import ListNav from './list-nav'
 import { FORM_CONFIG } from './constants'
+import { Filter } from 'atw-shared/utils'
 
 const BrowseQuestionsPage = () => {
-  const { form } = useStoreData()
   const dispatch = useDispatch()
-  const { activePage, setActivePage } = useBrowseQuestionsContext()
   const { displaySnackBar } = useSnackBar()
+  const { isAccountFull } = useStoreData()
 
-  const questions = useGetQuestions({
+  const { tab, user, search, pageNo } = useSelector(
+    (state: State) => state.page.BROWSE_QUESTIONS_PAGE
+  )
+
+  const { accountStatus } = useSelector((state: State) => state.app)
+
+  const form = useForm({
+    mode: 'onChange',
+    defaultValues: {
+      search: '',
+    },
+  })
+
+  const { data, refetch, isFetching, isLoading } = useGetQuestions({
+    params: {
+      filter: tab,
+      userFilter: user,
+      search,
+      pageNo,
+    },
+    onSuccess: data => {
+      form.reset({
+        search,
+      })
+      if (!data?.data?.length) {
+        dispatch(setPageState(PageKey.BrowseQuestionsPage, { pageNo: 1 }))
+      }
+    },
     onError: err => {
       if (err?.msg) {
         displaySnackBar(err.msg)
@@ -27,78 +53,52 @@ const BrowseQuestionsPage = () => {
     },
   })
 
-  const browseQuestionsForm = form[FormName.BrowseQuestionsForm]
-  const filterByOtherUser = Boolean(browseQuestionsForm.userFilter)
-  const showMenu = isAccountFull() && !filterByOtherUser
-
-  const onPageNoChange = (pageNo: number) => {
-    if (!questions.isLoading && !questions.isFetching) {
-      setActivePage(pageNo)
+  const onSubmitClick = data => {
+    if (data.search !== search) {
+      dispatch(setPageState(PageKey.BrowseQuestionsPage, { search }))
+    } else {
+      refetch()
     }
   }
+
+  const showMenu = isAccountFull(accountStatus) && tab !== Filter.All && !user
+
+  const visibleMenuItems = FORM_CONFIG.filter(({ label }) => label)
 
   return (
     <>
       <SectionContainer name={PageKey.BrowseQuestionsPage}>
-        <Formik
-          initialValues={browseQuestionsForm}
-          onSubmit={null}
-          validateOnChange={false}
-          validateOnBlur={false}
-          enableReinitialize={true}
-        >
-          {(formikProps: FormikProps<BrowseQuestionsFormValues>) => {
-            const { handleSubmit, values, dirty, setFieldValue } = formikProps
-
-            const onSubmit = e => {
-              if (dirty) {
-                dispatch(setFormState(FormName.BrowseQuestionsForm, values))
-              } else {
-                if (!questions.data?.data?.length) {
-                  setActivePage(1)
-                }
-                questions.refetch()
+        <FluidMenu
+          menuItems={visibleMenuItems.map(({ label, icon }) => ({
+            label,
+            icon,
+            onClick: i => {
+              if (!isFetching) {
+                dispatch(
+                  setPageState(PageKey.BrowseQuestionsPage, {
+                    tab: visibleMenuItems[i].filter,
+                    pageNo: 1,
+                  })
+                )
               }
-              handleSubmit(e)
-            }
-
-            const visibleMenuItems = FORM_CONFIG.filter(({ label }) => label)
-
-            return (
-              <Form onSubmit={onSubmit}>
-                <FluidMenu
-                  menuItems={visibleMenuItems.map(({ label, icon }) => ({
-                    label,
-                    icon,
-                    onClick: i => {
-                      if (!questions.isFetching) {
-                        setFieldValue('filter', visibleMenuItems[i].filter)
-                        setActivePage(1)
-                      }
-                    },
-                  }))}
-                  activeItemIndex={visibleMenuItems.findIndex(
-                    item => item.filter === values.filter
-                  )}
-                  hideMenu={!showMenu}
-                >
-                  <div style={{ maxWidth: 450, margin: '0 auto' }}>
-                    <Options formikProps={formikProps} isLoading={questions.isFetching} />
-                  </div>
-                </FluidMenu>
-              </Form>
-            )
-          }}
-        </Formik>
+            },
+          }))}
+          activeItemIndex={visibleMenuItems.findIndex(item => item.filter === tab)}
+          hideMenu={!showMenu}
+        >
+          <div style={{ maxWidth: 450, margin: '0 auto' }}>
+            <SearchForm
+              form={form}
+              isLoading={isFetching}
+              onSubmitClick={onSubmitClick}
+            />
+          </div>
+        </FluidMenu>
         <Divider section />
-        <Nav data={questions.data} onPageNoChange={onPageNoChange} />
+        <ListNav data={data} isLoading={isLoading || isFetching} />
       </SectionContainer>
       <Divider hidden section />
-      <QuestionsList
-        activePage={activePage}
-        isLoading={questions.isFetching}
-        data={questions.data?.data}
-      />
+      <QuestionsList activePage={pageNo} isLoading={isFetching} data={data?.data} />
     </>
   )
 }

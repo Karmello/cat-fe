@@ -4,10 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { Divider, Message, Segment } from 'semantic-ui-react'
 
 import { SectionContainer } from 'client/components'
-import { usePage, useApiDataMapper, useSnackBar } from 'client/hooks'
+import { usePage, useApiDataMapper, useSnackBar, useStoreData } from 'client/hooks'
 import { useAuthenticateUser, useRegisterUser } from 'client/api'
-import { setFormState } from 'client/store/actions'
-import { setLoggedIn } from 'client/hooks/useStoreData'
 
 import { FormName, AuthenticationFormValues, RegisterFormValues } from 'client/utils'
 
@@ -17,17 +15,18 @@ import RegisterForm from './register-form'
 import styles from './styles.module.css'
 
 const AuthPage = () => {
+  const dispatch = useDispatch()
   const { navigateTo } = usePage()
   const { t } = useTranslation()
-  const dispatch = useDispatch()
-  const { parseApiErrors } = useApiDataMapper()
+  const { parseApiErrors, getAccountStatus } = useApiDataMapper()
   const { displaySnackBar } = useSnackBar()
+  const { setLoggedIn } = useStoreData()
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
     authType: 'CREDENTIALS',
     onSuccess: data => {
-      setLoggedIn(data.user)
+      setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
       navigateTo({ path: '/profile?_id=' + data.user._id })
     },
     onError: err => {
@@ -39,8 +38,8 @@ const AuthPage = () => {
 
   const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
     onSuccess: data => {
-      setLoggedIn(data.user)
       navigateTo({ path: '/profile?_id=' + data.user._id })
+      setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
     },
     onError: err => {
       if (err?.valErr) setRegisApiErrors(parseApiErrors(err.valErr))
@@ -49,25 +48,17 @@ const AuthPage = () => {
 
   const handleRegistration = (values: RegisterFormValues) => {
     if (isAuthenticating) return Promise.reject()
-    dispatch(setFormState(FormName.RegistrationForm, values))
-    return register()
+    return register(values)
   }
 
   const handleLogin = (values: AuthenticationFormValues) => {
-    if (isRegistering) return Promise.reject()
-    dispatch(setFormState(FormName.AuthenticationForm, values))
-    return authenticate()
+    if (isRegistering) {
+      return Promise.reject()
+    }
+    return authenticate({
+      credentials: values,
+    })
   }
-
-  const registerForm = (
-    <RegisterForm
-      handleRegistration={handleRegistration}
-      regisApiErrors={regisApiErrors}
-      setRegisApiErrors={setRegisApiErrors}
-    />
-  )
-
-  const loginForm = <LoginForm handleLogin={handleLogin} />
 
   return (
     <div className={styles.authPage}>
@@ -76,13 +67,19 @@ const AuthPage = () => {
           <Segment basic>
             <Message info content={t('authPage.register.info')} />
             <Divider hidden />
-            {registerForm}
+            <RegisterForm
+              handleRegistration={handleRegistration}
+              regisApiErrors={regisApiErrors}
+              setRegisApiErrors={setRegisApiErrors}
+            />
           </Segment>
         </SectionContainer>
       </div>
       <div>
         <SectionContainer name={FormName.AuthenticationForm} noTopSpacing>
-          <Segment basic>{loginForm}</Segment>
+          <Segment basic>
+            <LoginForm handleLogin={handleLogin} />
+          </Segment>
         </SectionContainer>
       </div>
     </div>

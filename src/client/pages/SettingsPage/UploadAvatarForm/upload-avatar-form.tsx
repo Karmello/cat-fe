@@ -1,10 +1,10 @@
 import { useEffect, useState, ChangeEvent } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
 import { AppMsgType } from 'atw-shared/utils'
-import { AVATAR_SIZE } from 'client/utils'
+import { AVATAR_SIZE, State } from 'client/utils'
 import { uploadToBucket } from 'client/aws'
 import { toggleSnackBar } from 'client/store/actions'
 import { useUrlManager, useAvatarBlobs } from 'client/hooks'
@@ -32,6 +32,10 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const { t } = useTranslation()
   const { getUserAvatarUrl } = useUrlManager()
   const { remove } = useAvatarBlobs()
+
+  const { AWS_BUCKET_URL, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = useSelector(
+    (state: State) => state.environment
+  )
 
   useEffect(() => {
     imageInputElem = document.getElementById(IMAGE_INPUT_ID) as HTMLInputElement
@@ -80,12 +84,12 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const onUploadClick = () => {
     setLoading(true)
     setTimeout(() => {
-      const url = getUserAvatarUrl(userId)
+      const url = getUserAvatarUrl(userId, AWS_BUCKET_URL)
       const file = base64ToFile(cropper.image, 'avatar.png')
       const fileUrl = URL.createObjectURL(file)
       getCroppedImg(fileUrl, croppedAreaPixels, cropper.rotation).then(croppedBase64 => {
         const data = base64ToFile(croppedBase64, 'avatar.png')
-        uploadToBucket(url, data)
+        uploadToBucket(url, data, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)
           .then(() => {
             remove(url)
             setCropper(cropperDefaults)
@@ -113,7 +117,14 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const disabled = !cropper.image || isLoading
 
   return (
-    <div style={{ maxWidth: 500, margin: '0 auto' }}>
+    <div
+      style={{
+        maxWidth: 500,
+        margin: '0 auto',
+        position: 'relative',
+        border: '1px solid white',
+      }}
+    >
       <input
         id={IMAGE_INPUT_ID}
         type="file"
@@ -130,7 +141,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
             style={{
               width: AVATAR_SIZE + 'px',
               height: AVATAR_SIZE + 'px',
-              margin: '0 auto',
               padding: 0,
             }}
           >

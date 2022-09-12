@@ -1,14 +1,14 @@
 import { useTranslation } from 'react-i18next'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion, AppMsgType } from 'atw-shared/utils'
-import { APP_ICONS, ModalName } from 'client/utils'
+import { APP_ICONS, ModalName, State } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
-import { useStoreData, useSnackBar } from 'client/hooks'
+import { useSnackBar } from 'client/hooks'
 import { useGetQuestion, useFollowQuestion, useUnfollowQuestion } from 'client/api'
-import { isAccountFull } from 'client/hooks/useStoreData/useStoreData'
+import { useStoreData } from 'client/hooks'
 
 import { copyToClipboard } from './helpers'
 
@@ -28,10 +28,10 @@ const ContextMenu = ({
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
+  const { isAccountFull } = useStoreData()
 
-  const {
-    api: { user },
-  } = useStoreData()
+  const { user } = useSelector((state: State) => state.api)
+  const { accountStatus } = useSelector((state: State) => state.app)
 
   const { refetch: refetchQuestion } = useGetQuestion({
     questionId: question._id.toString(),
@@ -67,7 +67,7 @@ const ContextMenu = ({
   let isReanswerable = false
 
   if (user) {
-    if (isAccountFull()) {
+    if (isAccountFull(accountStatus)) {
       isDeletable = user._id === question.creatorId
       isFollowable = user._id !== question.creatorId
       isReportable = user._id !== question.creatorId

@@ -31,7 +31,7 @@ const QuestionPage = () => {
 
   useEffect(() => {
     refetch()
-  }, [pathname, search])
+  }, [pathname, search, refetch])
 
   if (!data?.data?.length) {
     return (

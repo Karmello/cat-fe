@@ -7,5 +7,7 @@ export default (
   link: { text: string; href: string } = null
 ) => ({
   type: ActionName.ToggleSnackBar,
-  payload: { type, msg, link },
+  payload: {
+    snackBarConfig: { type, msg, link },
+  },
 })

@@ -1,13 +1,12 @@
 import { Header, Icon, Divider, Segment, Button, Loader, Popup } from 'semantic-ui-react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
 import { Filter, IUser } from 'atw-shared/utils'
-import { COUNTRY_FLAG_SIZE, FormName } from 'client/utils'
-import { useDate, useStoreData, useUrlManager, usePage } from 'client/hooks'
-import { setFormState } from 'client/store/actions'
+import { COUNTRY_FLAG_SIZE, PageKey, State } from 'client/utils'
+import { useDate, useUrlManager, usePage, useStoreData } from 'client/hooks'
 import { useGetCountries } from 'client/api'
-import { isAccountFull, isAccountConfirmed } from 'client/hooks/useStoreData'
+import { setPageState } from 'client/store/actions'
 
 import Stats from './stats'
 
@@ -28,31 +27,31 @@ const Badge = ({ data, isLoading }: Props) => {
   const { passedSince } = useDate()
   const { navigateTo } = usePage()
   const { getCountryFlagUrl } = useUrlManager()
+  const { isAccountFull, isAccountConfirmed } = useStoreData()
+  const { APP_LANG } = useSelector((state: State) => state.environment)
 
   const { data: countries } = useGetCountries({})
 
-  const {
-    api: { user },
-  } = useStoreData()
+  const user = useSelector((state: State) => state.api.user)
+  const { accountStatus } = useSelector((state: State) => state.app)
 
   const countryLabel =
     data && countries?.find(item => item.value === data.user.country).text
 
   const src = getCountryFlagUrl(data?.user)
-  const showGoToQuestionsButton = isAccountFull() && data?.count.questions > 0
+  const showGoToQuestionsButton =
+    isAccountFull(accountStatus) && data?.count.questions > 0
 
   const onUserQuestionsClick = () => {
-    const values = {
-      filter: Filter.Created,
-      userFilter: null,
-    }
-    if (data.user._id !== user._id) {
-      values.userFilter = {
-        _id: data.user._id,
-        username: data.user.username,
-      }
-    }
-    dispatch(setFormState(FormName.BrowseQuestionsForm, values))
+    dispatch(
+      setPageState(PageKey.BrowseQuestionsPage, {
+        tab: Filter.Created,
+        user: {
+          id: data.user._id.toString(),
+          username: data.user.username,
+        },
+      })
+    )
     navigateTo({ path: '/browse', blockIfReqOn: true })
   }
 
@@ -99,7 +98,7 @@ const Badge = ({ data, isLoading }: Props) => {
                           top: '-2px',
                         }}
                       >
-                        {isAccountConfirmed() && (
+                        {isAccountConfirmed(accountStatus) && (
                           <Popup
                             inverted
                             content={t('profilePage.badge.emailStatus.confirmed')}
@@ -113,7 +112,7 @@ const Badge = ({ data, isLoading }: Props) => {
               </Header.Subheader>
               <Header.Subheader style={{ marginTop: 5 }}>
                 {t('profilePage.badge.userSinceInfo', {
-                  timePassed: passedSince(data?.user.config.registeredAt),
+                  timePassed: passedSince(data?.user.config.registeredAt, APP_LANG),
                 })}
               </Header.Subheader>
             </div>

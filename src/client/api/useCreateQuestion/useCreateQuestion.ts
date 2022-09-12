@@ -1,10 +1,10 @@
 import { useMutation } from '@tanstack/react-query'
+import { useSelector } from 'react-redux'
+import values from 'lodash/values'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
-import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
-import { CreateQuestionFormValues } from 'client/utils'
-import { getAbortController, fetch } from 'client/helpers'
+import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
+import { CreateQuestionFormValues, State } from 'client/utils'
 
 type TData = {
   question: IQuestion
@@ -23,11 +23,14 @@ type Args = {
 }
 
 export default ({ onSuccess, onError }: Args) => {
-  const { environment } = getStore().getState()
-  const url = environment.API_PATH + ApiUrlPath.Question
+  const { displayRequestTimeoutError } = useSnackBar()
+  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
+  const { getItem } = useLocalStorage()
+  const { API_PATH } = useSelector((state: State) => state.environment)
+
+  const url = API_PATH + ApiUrlPath.Question
 
   const createQuestion = async (formValues: CreateQuestionFormValues) => {
-    const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
     const abortController = getAbortController(25)
@@ -35,7 +38,10 @@ export default ({ onSuccess, onError }: Args) => {
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-      body: JSON.stringify(formValues),
+      body: JSON.stringify({
+        ...formValues,
+        answers: values(formValues.answers).filter(answer => answer),
+      }),
       signal: abortController.signal,
     })
 

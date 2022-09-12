@@ -1,10 +1,10 @@
 import { useMutation } from '@tanstack/react-query'
+import { useSelector } from 'react-redux'
+import values from 'lodash/values'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg, IAnswer } from 'atw-shared/utils'
-import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
-import { QuestionSubmitFormValues } from 'client/utils'
-import { getAbortController, fetch } from 'client/helpers'
+import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
+import { QuestionSubmitFormValues, State } from 'client/utils'
 
 type TData = {
   answer: IAnswer
@@ -24,21 +24,18 @@ type Args = {
 }
 
 export default ({ onError }: Args) => {
-  const { API_PATH } = getStore().getState().environment
+  const { displayRequestTimeoutError } = useSnackBar()
+  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
+  const { getItem } = useLocalStorage()
+  const { API_PATH } = useSelector((state: State) => state.environment)
+
   const url = API_PATH + ApiUrlPath.Answer
 
   const createAnswer = async ({ question, formValues }: TVariables) => {
-    const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
-    const selectedIndexes = []
 
-    if (question.options.multipleChoice) {
-      formValues.answers.forEach(
-        (answer, i) => answer.selected && selectedIndexes.push(i)
-      )
-    } else {
-      selectedIndexes.push(Number(formValues.answer))
-    }
+    const selectedIndexes = []
+    values(formValues.votes).forEach((selected, i) => selected && selectedIndexes.push(i))
 
     const abortController = getAbortController(25)
 

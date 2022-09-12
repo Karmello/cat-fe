@@ -1,18 +1,10 @@
 import { Filter, AccountStatus } from 'atw-shared/utils'
-import { State, PageKey, FormName, ModalName, Env } from 'client/utils'
+import { State, ModalName, EnvState, PageKey } from 'client/utils'
 import { getEnv } from 'client/helpers'
-
-export const formDefaultState = {
-  [FormName.BrowseQuestionsForm]: {
-    userFilter: null,
-    filter: Filter.All,
-    search: '',
-  },
-}
 
 export default (state: State) => {
   const { configuration } = state
-  let environment: Env
+  let environment: EnvState
 
   if (configuration && configuration.serverSideRendered) {
     environment = state.environment
@@ -36,6 +28,7 @@ export default (state: State) => {
       [ModalName.QuestionModal]: {
         open: false,
         questionId: null,
+        questionNo: undefined,
       },
       [ModalName.DeleteQuestionModal]: {
         open: false,
@@ -50,10 +43,15 @@ export default (state: State) => {
         open: false,
       },
     },
-    form: formDefaultState,
     page: {
+      [PageKey.BrowseQuestionsPage]: {
+        tab: Filter.All,
+        user: null,
+        pageNo: 1,
+        search: '',
+      },
       [PageKey.SettingsPage]: {
-        activeTabNo: 1,
+        tabNo: 1,
       },
     },
     api: {

@@ -6,6 +6,7 @@ import { Provider } from 'react-redux'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 import { ServerStyleSheets } from '@material-ui/core/styles'
 
+import { State } from 'client/utils'
 import createStore from 'client/store'
 import { App } from 'client/components'
 import { getEnv } from 'client/helpers'
@@ -16,7 +17,7 @@ export default (req: Request, res: Response) => {
     configuration: {
       serverSideRendered: true,
     },
-  })
+  } as State)
 
   const sheets = new ServerStyleSheets()
 

@@ -1,20 +1,20 @@
-import { useEffect, useState, useMemo } from 'react'
-import { useDispatch } from 'react-redux'
+import { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { useQueryClient } from '@tanstack/react-query'
 import { Modal } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
 
-import { ModalName } from 'client/utils'
+import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { Question } from 'client/components'
-import { useStoreData, useSnackBar } from 'client/hooks'
+import { useSnackBar } from 'client/hooks'
 import { useGetQuestion } from 'client/api'
-import { getQueryClient } from 'client/setup/render'
 
 const QuestionModal = () => {
   const [modalSize, setModalSize] = useState<'tiny' | 'large'>('tiny')
+  const modal = useSelector((state: State) => state.modal)
 
-  const queryClient = getQueryClient()
-  const { modal } = useStoreData()
+  const queryClient = useQueryClient()
   const dispatch = useDispatch()
   const { displaySnackBar } = useSnackBar()
 
@@ -22,6 +22,12 @@ const QuestionModal = () => {
   const deleteQuestionModal = modal[ModalName.DeleteQuestionModal]
   const reportQuestionModal = modal[ModalName.ReportQuestionModal]
   const noAccessModal = modal[ModalName.NoAccessModal]
+
+  const onClose = () => {
+    if (!queryClient.isFetching() && !queryClient.isMutating()) {
+      dispatch(toggleModal(ModalName.QuestionModal, false, null))
+    }
+  }
 
   const {
     data,
@@ -42,7 +48,7 @@ const QuestionModal = () => {
     if (questionModal.questionId) {
       refetch()
     }
-  }, [questionModal.questionId])
+  }, [questionModal.questionId, refetch])
 
   useEffect(() => {
     if (!isFetchingQuestion && data) {
@@ -52,49 +58,34 @@ const QuestionModal = () => {
         setModalSize('large')
       }
     }
-  }, [isFetchingQuestion])
+  }, [isFetchingQuestion, data])
 
-  const onClose = () => {
-    if (!queryClient.isFetching() && !queryClient.isMutating()) {
-      dispatch(toggleModal(ModalName.QuestionModal, false, null))
-    }
+  if (!questionModal.questionId) {
+    return null
   }
 
-  return useMemo(() => {
-    if (!questionModal.questionId) {
-      return null
-    }
-    return (
-      <Modal
-        open={
-          questionModal.open &&
-          !deleteQuestionModal.open &&
-          !reportQuestionModal.open &&
-          !noAccessModal.open
-        }
-        centered={true}
-        size={modalSize}
-        onClose={onClose}
-        style={{ height: '100%', overflowY: 'scroll' }}
-      >
-        <Modal.Content>
-          <Question
-            data={data?.data[0]}
-            isMakingRequest={isLoadingQuestion || isFetchingQuestion}
-            setModalSize={setModalSize}
-          />
-        </Modal.Content>
-      </Modal>
-    )
-  }, [
-    modalSize,
-    questionModal.questionId,
-    deleteQuestionModal.open,
-    reportQuestionModal.open,
-    noAccessModal.open,
-    isLoadingQuestion,
-    isFetchingQuestion,
-  ])
+  return (
+    <Modal
+      open={
+        questionModal.open &&
+        !deleteQuestionModal.open &&
+        !reportQuestionModal.open &&
+        !noAccessModal.open
+      }
+      centered={true}
+      size={modalSize}
+      onClose={onClose}
+      style={{ height: '100%', overflowY: 'scroll' }}
+    >
+      <Modal.Content>
+        <Question
+          data={data?.data[0]}
+          isMakingRequest={isLoadingQuestion || isFetchingQuestion}
+          setModalSize={setModalSize}
+        />
+      </Modal.Content>
+    </Modal>
+  )
 }
 
 export default QuestionModal

@@ -1,19 +1,15 @@
-import { Action, ActionName } from 'client/utils'
+import { Action, ActionName, ModalState } from 'client/utils'
 
 const { ToggleModal } = ActionName
 
-export default (state = {}, action: Action) => {
+export default (state = {} as ModalState, action: Action) => {
   const { type, payload } = action
 
   switch (type) {
     case ToggleModal:
       return {
         ...state,
-        [payload.name]: {
-          open: payload.open,
-          questionId: payload.questionId,
-          questionNo: payload.questionNo,
-        },
+        [payload.modalConfig.name]: payload.modalConfig,
       }
     default:
       return state

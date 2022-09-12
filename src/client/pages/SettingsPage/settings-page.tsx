@@ -1,15 +1,13 @@
-import { useMemo } from 'react'
-import { useDispatch } from 'react-redux'
+import { useMemo, useCallback } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { APP_ICONS, PageKey } from 'client/utils'
+import { APP_ICONS, PageKey, State } from 'client/utils'
 import { SectionContainer, FluidMenu } from 'client/components'
 import { useStoreData } from 'client/hooks'
-import { getQueryClient } from 'client/setup/render'
-import { isAccountConfirmed } from 'client/hooks/useStoreData/useStoreData'
-
-import { setSettingsPageTab } from 'client/store/actions'
+import { setPageState } from 'client/store/actions'
 
 import UpdateUserDetailsForm from './update-user-details-form'
 import DeactivateAccounForm from './deactivate-account-form'
@@ -19,28 +17,27 @@ import Payment from './payment'
 
 const SettingsPage = () => {
   const { t } = useTranslation()
-  const queryClient = getQueryClient()
+  const queryClient = useQueryClient()
+  const { isAccountConfirmed } = useStoreData()
 
-  const {
-    page: {
-      [PageKey.SettingsPage]: { activeTabNo },
-    },
-    api: { user },
-  } = useStoreData()
-
-  if (!user) return null
+  const user = useSelector((state: State) => state.api.user)
+  const { accountStatus } = useSelector((state: State) => state.app)
+  const { tabNo } = useSelector((state: State) => state.page.SETTINGS_PAGE)
 
   const dispatch = useDispatch()
 
-  const onTabSwitch = (tabNo: number) => {
-    return () => {
-      if (!queryClient.isFetching() && !queryClient.isMutating()) {
-        dispatch(setSettingsPageTab(tabNo))
+  const onTabSwitch = useCallback(
+    (tabNo: number) => {
+      return () => {
+        if (!queryClient.isFetching() && !queryClient.isMutating()) {
+          dispatch(setPageState(PageKey.SettingsPage, { tabNo }))
+        }
       }
-    }
-  }
+    },
+    [dispatch, queryClient]
+  )
 
-  const accountConfirmed = isAccountConfirmed()
+  const accountConfirmed = isAccountConfirmed(accountStatus)
 
   const menuItems = useMemo(() => {
     return [
@@ -73,24 +70,26 @@ const SettingsPage = () => {
         onClick: onTabSwitch(5),
       },
     ]
-  }, [accountConfirmed, user.config.payment?.type])
+  }, [accountConfirmed, user.config.payment?.type, onTabSwitch, t])
+
+  if (!user) return null
 
   return (
     <SectionContainer name={PageKey.SettingsPage}>
-      <FluidMenu menuItems={menuItems} activeItemIndex={activeTabNo - 1}>
-        <div style={{ display: activeTabNo === 1 ? 'initial' : 'none' }}>
+      <FluidMenu menuItems={menuItems} activeItemIndex={tabNo - 1}>
+        <div style={{ display: tabNo === 1 ? 'initial' : 'none' }}>
           <UpdateUserDetailsForm />
         </div>
-        <div style={{ display: activeTabNo === 2 ? 'initial' : 'none' }}>
+        <div style={{ display: tabNo === 2 ? 'initial' : 'none' }}>
           <ChangePasswordForm />
         </div>
-        <div style={{ display: activeTabNo === 3 ? 'initial' : 'none' }}>
+        <div style={{ display: tabNo === 3 ? 'initial' : 'none' }}>
           <UploadAvatarForm userId={user._id.toString()} />
         </div>
-        <div style={{ display: activeTabNo === 4 ? 'initial' : 'none' }}>
+        <div style={{ display: tabNo === 4 ? 'initial' : 'none' }}>
           <Payment />
         </div>
-        <div style={{ display: activeTabNo === 5 ? 'initial' : 'none' }}>
+        <div style={{ display: tabNo === 5 ? 'initial' : 'none' }}>
           <DeactivateAccounForm />
         </div>
       </FluidMenu>

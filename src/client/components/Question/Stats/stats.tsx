@@ -22,6 +22,7 @@ const Stats = ({ currentQuestion }: Props) => {
     <div style={{ display: 'flex', flexFlow: 'column nowrap', alignItems: 'flex-start' }}>
       <div style={{ width: '100%' }}>
         <Segment id="question-stats-list" basic>
+          <Divider style={{ margin: '7px 0 8px 0' }} />
           {[...currentQuestion.answers, t('question.content.together')].map((text, i) => {
             const color = i < currentQuestion.answers.length ? undefined : 'blue'
 
@@ -57,13 +58,7 @@ const Stats = ({ currentQuestion }: Props) => {
                       {text}
                     </Header>
                   </div>
-                  <div
-                    style={{
-                      flex: 1,
-                      textAlign: 'center',
-                      borderRight: '1px solid rgba(34, 36, 38, 0.15)',
-                    }}
-                  >
+                  <div style={{ flex: 1, textAlign: 'center' }}>
                     {votesData[i] && votesData[i].didAuthUserVote && (
                       <Popup
                         inverted
@@ -76,6 +71,7 @@ const Stats = ({ currentQuestion }: Props) => {
                     style={{
                       flex: 1,
                       textAlign: 'center',
+                      borderLeft: '1px solid rgba(34, 36, 38, 0.15)',
                       borderRight: '1px solid rgba(34, 36, 38, 0.15)',
                     }}
                   >

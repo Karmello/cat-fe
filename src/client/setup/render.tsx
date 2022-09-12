@@ -2,21 +2,13 @@ import ReactDOM from 'react-dom'
 import { Store } from 'redux'
 import { Provider } from 'react-redux'
 import { Router } from 'react-router-dom'
-import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { createBrowserHistory } from 'history'
 
-import { createBrowserHistory, History } from 'history'
-
-import { AppMsgCode, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import createStore from 'client/store'
 import { App } from 'client/components'
-import { useLocalStorage, useSnackBar } from 'client/hooks'
-import { setLoggedOut } from 'client/hooks/useStoreData/useStoreData'
 
-let store: Store<State>
-let history: History
-let queryClient: QueryClient
+import { setupSocket } from './socket'
 
 const parseDomInitState = (): State | null => {
   const initialStateElement = document.getElementById('initialState')
@@ -24,22 +16,12 @@ const parseDomInitState = (): State | null => {
   return JSON.parse(decodeURIComponent(initialStateElement.innerHTML))
 }
 
-const onSettled = (data, err) => {
-  const { displaySnackBar } = useSnackBar()
-  const { getItem } = useLocalStorage()
-  const token = getItem(X_AUTH_TOKEN)
-  if (token && err?.msg?.code === AppMsgCode.AuthenticationFailed) {
-    setLoggedOut()
-    history.push('/auth')
-    displaySnackBar(err.msg)
-  }
-}
-
 export default () => {
   const rootElement = document.getElementById('root')
   const initialState = parseDomInitState()
+  const history = createBrowserHistory()
 
-  if (!history) history = createBrowserHistory()
+  let store: Store<State>
 
   // SSR on
   if (initialState) {
@@ -50,40 +32,20 @@ export default () => {
       configuration: {
         serverSideRendered: false,
       },
-    })
+      environment: {
+        API_PATH: process.env.API_PATH,
+      },
+    } as State)
   }
 
-  queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        refetchOnWindowFocus: false,
-        retry: false,
-        onSettled,
-      },
-      mutations: {
-        retry: false,
-        onSettled,
-      },
-    },
-  })
+  setupSocket(store)
 
   ReactDOM.render(
     <Provider store={store}>
       <Router history={history}>
-        <QueryClientProvider client={queryClient}>
-          <App />
-          <ReactQueryDevtools />
-        </QueryClientProvider>
+        <App />
       </Router>
     </Provider>,
     rootElement
   )
 }
-
-export const getHistory = (): History => history
-
-export const setHistory = (newHistory: History) => {
-  history = newHistory
-}
-
-export const getQueryClient = (): QueryClient => queryClient

@@ -18,7 +18,7 @@ const Loader = ({ isLoading }: Props) => {
         content={t('rootPage.loader.content')}
       />
     )
-  }, [isLoading])
+  }, [isLoading, t])
 }
 
 export default Loader

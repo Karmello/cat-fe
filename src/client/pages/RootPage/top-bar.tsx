@@ -1,22 +1,23 @@
+import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
-import { AccountStatus } from 'atw-shared/utils'
-import { useStoreData, usePage } from 'client/hooks'
-import { isAccountFull } from 'client/hooks/useStoreData/useStoreData'
+import { AccountStatus, X_AUTH_TOKEN } from 'atw-shared/utils'
+import { State } from 'client/utils'
+import { usePage, useStoreData, useLocalStorage } from 'client/hooks'
 
 import styles from './styles.module.css'
-import { setLoggedOut } from 'client/hooks/useStoreData'
 
 const TopBar = () => {
+  const dispatch = useDispatch()
   const { t } = useTranslation()
   const { navigateTo } = usePage()
+  const { setLoggedOut, isAccountFull } = useStoreData()
+  const { removeItem } = useLocalStorage()
 
-  const {
-    app: { accountStatus },
-    environment: { DONATION_PAYMENT_LINK },
-    api: { user },
-  } = useStoreData()
+  const user = useSelector((state: State) => state.api.user)
+  const accountStatus = useSelector((state: State) => state.app.accountStatus)
+  const { DONATION_PAYMENT_LINK } = useSelector((state: State) => state.environment)
 
   const onDonationClick = () => window.open(DONATION_PAYMENT_LINK, '_blank')
 
@@ -29,7 +30,8 @@ const TopBar = () => {
             blockIfReqOn: true,
           })
       : () => {
-          setLoggedOut()
+          removeItem(X_AUTH_TOKEN)
+          setLoggedOut(dispatch)
           navigateTo({ path: '/auth', blockIfReqOn: true })
         }
   }
@@ -78,7 +80,7 @@ const TopBar = () => {
                     </Dropdown.Item>
                   </>
                 )}
-                {isAccountFull() && (
+                {isAccountFull(accountStatus) && (
                   <Dropdown.Item onClick={onDonationClick}>
                     {t('rootPage.topBar.menu.items.donation')}
                   </Dropdown.Item>

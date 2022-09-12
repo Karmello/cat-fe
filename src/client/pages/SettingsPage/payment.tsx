@@ -1,17 +1,16 @@
 import { Button, Image, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
-import { STRIPE_HOME_PAGE } from 'client/utils'
-import { useUrlManager, useStoreData } from 'client/hooks'
+import { State, STRIPE_HOME_PAGE } from 'client/utils'
+import { useUrlManager } from 'client/hooks'
+import { useSelector } from 'react-redux'
 
 const Payment = () => {
   const { t } = useTranslation()
   const { getAssetUrl } = useUrlManager()
 
-  const {
-    environment: { FULL_ACCOUNT_PAYMENT_LINK },
-    api: { user },
-  } = useStoreData()
+  const user = useSelector((state: State) => state.api.user)
+  const { FULL_ACCOUNT_PAYMENT_LINK } = useSelector((state: State) => state.environment)
 
   const onMakePaymentBtnClick = () => {
     window.open(FULL_ACCOUNT_PAYMENT_LINK, '_blank')

@@ -1,42 +1,54 @@
-import { useEffect, useState } from 'react'
-import { useDispatch } from 'react-redux'
-import { useTranslation } from 'react-i18next'
-import { Formik } from 'formik'
-import { Form, Button, Loader, Grid, Divider } from 'semantic-ui-react'
+/* eslint-disable @typescript-eslint/no-extra-semi */
+import { useEffect, useState, useCallback } from 'react'
+import { useForm, Controller } from 'react-hook-form'
+import { useDispatch, useSelector } from 'react-redux'
+// import { DevTool } from '@hookform/devtools'
+import { Form, Button, Divider, Grid } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
+import { useTranslation } from 'react-i18next'
 
 import {
-  USER_MIN_AGE,
-  AppEnv,
-  USERNAME_MIN_LENGTH,
   USERNAME_MAX_LENGTH,
+  USERNAME_MIN_LENGTH,
   Sex,
   AppMsgCode,
 } from 'atw-shared/utils'
 
-import {
-  checkPresence,
-  checkMinLength,
-  checkMaxLength,
-  checkAlphaChars,
-} from 'client/validation'
-
-import { UpdateUserDetailsFormValues } from 'client/utils'
-import { setUser, setAccountStatus } from 'client/store/actions'
-import { handleError } from 'client/helpers'
-import { useStoreData, useApiDataMapper, useSnackBar } from 'client/hooks'
+import { hasCredentialAllCharsValid } from 'atw-shared/validation'
+import { State, UpdateUserDetailsFormValues } from 'client/utils'
+import { useDate, useApiDataMapper, useSnackBar } from 'client/hooks'
 import { useGetCountries, useUpdateUser } from 'client/api'
-
-let maxDateOfBirth = new Date()
-if (process.env.NODE_ENV === AppEnv.Test) {
-  maxDateOfBirth = new Date('2007-08-22T16:58:45.343Z')
-}
-maxDateOfBirth.setFullYear(maxDateOfBirth.getFullYear() - USER_MIN_AGE)
+import { setUser, setAccountStatus } from 'client/store/actions'
 
 const UpdateUserDetailsForm = () => {
   const { t } = useTranslation()
-  const { displaySnackBar } = useSnackBar()
+  const { getNewUserMaxDateOfBirth } = useDate()
+  const dispatch = useDispatch()
   const { getAccountStatus, parseApiErrors } = useApiDataMapper()
+  const { displaySnackBar } = useSnackBar()
+
+  const { username, dateOfBirth, country, sex } = useSelector(
+    (state: State) => state.api.user
+  )
+
+  const [apiErrors, setApiErrors] = useState(null)
+
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting, isDirty },
+    reset,
+    setError,
+  } = useForm({
+    mode: 'onChange',
+    defaultValues: {
+      username,
+      dateOfBirth,
+      country,
+      sex,
+    },
+  })
 
   const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
     onError: err => {
@@ -57,6 +69,9 @@ const UpdateUserDetailsForm = () => {
       if (data?.msg?.code === AppMsgCode.SuccessfullyUpdated) {
         displaySnackBar(data.msg)
       }
+
+      const { username, dateOfBirth, country, sex } = data.user
+      reset({ username, dateOfBirth, country, sex })
     },
     onError: err => {
       if (err?.valErr) {
@@ -65,161 +80,156 @@ const UpdateUserDetailsForm = () => {
     },
   })
 
-  const {
-    api: { user },
-  } = useStoreData()
-
-  const dispatch = useDispatch()
-  const [apiErrors, setApiErrors] = useState(null)
-
-  const handleUserDetailsUpdate = (values: UpdateUserDetailsFormValues) => {
-    return updateUser(values)
+  const onResetClick = e => {
+    e.preventDefault()
+    reset()
+    setApiErrors(null)
   }
+
+  useEffect(() => {
+    if (apiErrors) {
+      Object.keys(apiErrors).forEach((key: keyof UpdateUserDetailsFormValues) => {
+        setError(key, {
+          message: apiErrors[key],
+        })
+      })
+    }
+  }, [apiErrors, setError])
+
+  const usernameInput = useCallback(() => {
+    return (
+      <input
+        {...register('username', {
+          required: t('common.validation.required'),
+          minLength: {
+            value: USERNAME_MIN_LENGTH,
+            message: t('common.validation.minLength', { min: USERNAME_MIN_LENGTH }),
+          },
+          maxLength: {
+            value: USERNAME_MAX_LENGTH,
+            message: t('common.validation.maxLength', { max: USERNAME_MAX_LENGTH }),
+          },
+          validate: value =>
+            hasCredentialAllCharsValid(value) || t('common.validation.invalidChars'),
+        })}
+        placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
+        maxLength={USERNAME_MAX_LENGTH}
+      />
+    )
+  }, [register, t])
 
   return (
     <div style={{ maxWidth: 400, margin: '0 auto', position: 'relative' }}>
-      <Formik
-        initialValues={user}
-        onSubmit={handleUserDetailsUpdate}
-        validateOnChange={false}
-        validateOnBlur={false}
-        enableReinitialize={true}
-        isInitialValid={true}
+      <Form
+        onSubmit={handleSubmit(data => {
+          return updateUser(data)
+        })}
+        loading={isSubmitting}
       >
-        {formik => {
-          const {
-            values,
-            errors,
-            isSubmitting,
-            handleSubmit,
-            setFieldError,
-            setFieldValue,
-            setErrors,
-            resetForm,
-            isValid,
-            dirty,
-          } = formik
-
-          useEffect(() => {
-            if (apiErrors) setErrors(apiErrors)
-          }, [apiErrors, setErrors])
-
-          const onUsernameChange = (e, { value }) => {
-            const err =
-              checkPresence(value) ||
-              checkAlphaChars()(value) ||
-              checkMinLength(USERNAME_MIN_LENGTH)(value) ||
-              checkMaxLength(USERNAME_MAX_LENGTH)(value)
-            setFieldError('username', err || undefined)
-            setFieldValue('username', value)
+        <Form.Input
+          control={usernameInput}
+          label={t('settingsPage.userDetails.fields.username')}
+          error={
+            errors.username
+              ? { content: errors.username.message, pointing: 'below' }
+              : null
           }
-
-          const onDateOfBirthChange = (e, { value }) => {
-            if (value === null) return
-            const err = checkPresence(value)
-            setFieldError('dateOfBirth', err || undefined)
-            if (value) {
-              value.setHours(-value.getTimezoneOffset() / 60)
-              setFieldValue('dateOfBirth', value.toISOString().substring(0, 10))
-            }
-          }
-
-          const onCountryChange = (e, { value }) => {
-            const err = checkPresence(String(value))
-            setFieldError('country', err || undefined)
-            e.target.name = 'country'
-            setFieldValue('country', value)
-          }
-
-          const onSexChange = (e, { value }) => {
-            const err = checkPresence(String(value))
-            setFieldError('sex', err || undefined)
-            e.target.name = 'sex'
-            setFieldValue('sex', value)
-          }
-
-          const onSubmit = e => {
-            if (!isSubmitting) {
-              if (!isValid) {
-                if (apiErrors) {
-                  setApiErrors(apiErrors)
-                } else {
-                  onUsernameChange(e, { value: values.username })
-                  onDateOfBirthChange(e, { value: new Date(values.dateOfBirth) })
-                  onCountryChange(e, { value: values.country })
-                  onSexChange(e, { value: values.sex })
+        />
+        <Divider hidden />
+        <Controller
+          control={control}
+          name="dateOfBirth"
+          rules={{
+            required: t('common.validation.required'),
+          }}
+          render={({ field: { name, value, ref, onChange } }) => {
+            return (
+              <Form.Field
+                control={() => (
+                  <SemanticDatepicker
+                    name={name}
+                    ref={ref}
+                    onChange={(e, data) => {
+                      if (e) {
+                        const date = data.value as Date
+                        if (date) {
+                          date.setHours(-new Date(date).getTimezoneOffset() / 60)
+                          ;(e.target as HTMLInputElement).value = date.toString()
+                        } else {
+                          ;(e.target as HTMLInputElement).value = null
+                        }
+                        onChange(e)
+                      }
+                    }}
+                    value={value ? new Date(value) : null}
+                    format={t('settingsPage.userDetails.fields.dateOfBirth.format')}
+                    placeholder={t(
+                      'settingsPage.userDetails.fields.dateOfBirth.placeholder'
+                    )}
+                    maxDate={getNewUserMaxDateOfBirth()}
+                    showToday={false}
+                    datePickerOnly
+                  />
+                )}
+                label={t('settingsPage.userDetails.fields.dateOfBirth.label')}
+                error={
+                  errors.dateOfBirth
+                    ? { content: errors.dateOfBirth.message, pointing: 'below' }
+                    : null
                 }
-              } else {
-                handleSubmit(e)
-              }
-            }
-          }
-
-          const onResetBtnClick = e => {
-            e.preventDefault()
-            if (!isSubmitting) {
-              resetForm()
-              setApiErrors(null)
-            }
-          }
-
-          return (
-            <>
-              <Loader indeterminate active={isSubmitting}>
-                {t('settingsPage.loader')}
-              </Loader>
-              <Form onSubmit={onSubmit}>
-                <Form.Input
-                  name="username"
-                  label={t('settingsPage.userDetails.fields.username')}
-                  placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
-                  value={values.username}
-                  onChange={onUsernameChange}
-                  disabled={isSubmitting}
-                  autoComplete="off"
-                  error={handleError(errors, 'username')}
-                  maxLength={USERNAME_MAX_LENGTH}
-                />
-                <Divider hidden />
-                <Form.Field
-                  name="dateOfBirth"
-                  control={SemanticDatepicker}
-                  label={t('settingsPage.userDetails.fields.dateOfBirth.label')}
-                  placeholder={t(
-                    'settingsPage.userDetails.fields.dateOfBirth.placeholder'
-                  )}
-                  value={values.dateOfBirth ? new Date(values.dateOfBirth) : ''}
-                  maxDate={maxDateOfBirth}
-                  onChange={onDateOfBirthChange}
-                  disabled={isSubmitting}
-                  clearable={false}
-                  showToday={false}
-                  datePickerOnly
-                  format={t('settingsPage.userDetails.fields.dateOfBirth.format')}
-                  icon={false}
-                  error={handleError(errors, 'dateOfBirth')}
-                />
-                <Divider hidden />
-                <Form.Dropdown
-                  name="country"
-                  label={t('settingsPage.userDetails.fields.country.label')}
-                  placeholder={t('settingsPage.userDetails.fields.country.placeholder')}
-                  value={values.country}
-                  options={countries || []}
-                  onChange={onCountryChange}
-                  disabled={isSubmitting || isLoadingCountries}
-                  loading={isLoadingCountries}
-                  search
-                  selection
-                  clearable
-                  error={handleError(errors, 'country')}
-                />
-                <Divider hidden />
+              />
+            )
+          }}
+        />
+        <Divider hidden />
+        <Controller
+          control={control}
+          name="country"
+          rules={{
+            required: t('common.validation.required'),
+          }}
+          render={({ field: { value, onChange } }) => {
+            return (
+              <Form.Dropdown
+                label={t('settingsPage.userDetails.fields.country.label')}
+                placeholder={t('settingsPage.userDetails.fields.country.placeholder')}
+                value={value}
+                options={countries || []}
+                onChange={(e, data) => {
+                  if (e) {
+                    ;(e.target as HTMLInputElement).value = String(data.value)
+                    onChange(e)
+                  }
+                }}
+                search
+                selection
+                clearable
+                loading={isLoadingCountries}
+                error={
+                  errors.country
+                    ? { content: errors.country.message, pointing: 'below' }
+                    : null
+                }
+              />
+            )
+          }}
+        />
+        <Divider hidden />
+        <Controller
+          control={control}
+          name="sex"
+          rules={{
+            required: t('common.validation.required'),
+          }}
+          render={({ field: { value, onChange } }) => {
+            return (
+              <>
                 <Form.Field
                   label={t('settingsPage.userDetails.fields.sex')}
-                  error={handleError(errors, 'sex')}
                   style={{ margin: 0 }}
-                  disabled={isSubmitting}
+                  error={
+                    errors.sex ? { content: errors.sex.message, pointing: 'below' } : null
+                  }
                 />
                 <Grid>
                   <Grid.Row columns={2}>
@@ -228,10 +238,14 @@ const UpdateUserDetailsForm = () => {
                         name="sex"
                         label={t('common.sex.female')}
                         value={Sex.Female}
-                        checked={values.sex === Sex.Female}
-                        onChange={onSexChange}
+                        checked={value === Sex.Female}
+                        onChange={(e, data) => {
+                          if (e) {
+                            ;(e.target as HTMLInputElement).value = data.value as Sex
+                            onChange(e)
+                          }
+                        }}
                         radio
-                        disabled={isSubmitting}
                       />
                     </Grid.Column>
                     <Grid.Column width="5">
@@ -239,38 +253,41 @@ const UpdateUserDetailsForm = () => {
                         name="sex"
                         label={t('common.sex.male')}
                         value={Sex.Male}
-                        checked={values.sex === Sex.Male}
-                        onChange={onSexChange}
+                        checked={value === Sex.Male}
+                        onChange={(e, data) => {
+                          if (e) {
+                            ;(e.target as HTMLInputElement).value = data.value as Sex
+                            onChange(e)
+                          }
+                        }}
                         radio
-                        disabled={isSubmitting}
                       />
                     </Grid.Column>
                   </Grid.Row>
                 </Grid>
-                <Divider section />
-                <div style={{ textAlign: 'right' }}>
-                  <Button.Group>
-                    <Button
-                      basic
-                      color="blue"
-                      content={t('settingsPage.buttons.reset')}
-                      onClick={onResetBtnClick}
-                    />
-                    <Button
-                      type="submit"
-                      color="blue"
-                      loading={isSubmitting}
-                      disabled={isLoadingCountries || !dirty || !isValid}
-                    >
-                      {t('settingsPage.buttons.save')}
-                    </Button>
-                  </Button.Group>
-                </div>
-              </Form>
-            </>
-          )
-        }}
-      </Formik>
+              </>
+            )
+          }}
+        />
+        <Divider section />
+        <Button.Group floated="right">
+          <Button
+            basic
+            color="blue"
+            content={t('common.buttons.reset')}
+            onClick={onResetClick}
+          />
+          <Button
+            type="submit"
+            color="blue"
+            loading={isSubmitting}
+            disabled={isSubmitting || !isDirty}
+          >
+            {t('common.buttons.save')}
+          </Button>
+        </Button.Group>
+      </Form>
+      {/* <DevTool control={control} placement="top-left" /> */}
     </div>
   )
 }

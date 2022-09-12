@@ -1,7 +1,9 @@
 import { ActionName } from 'client/utils'
 import { IUser } from 'atw-shared/utils'
 
-export default (data: IUser) => ({
+export default (user: IUser) => ({
   type: ActionName.SetUser,
-  payload: data,
+  payload: {
+    user,
+  },
 })

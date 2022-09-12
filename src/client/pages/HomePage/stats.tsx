@@ -74,7 +74,7 @@ const Stats = ({ isLoading, stats }: Props) => {
         </div>
       </>
     )
-  }, [stats, isLoading])
+  }, [stats, isLoading, t])
 }
 
 Stats.defaultProps = {

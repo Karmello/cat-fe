@@ -1,17 +1,17 @@
-import { Action, ActionName, PageKey } from 'client/utils'
+import { Action, ActionName, PageState } from 'client/utils'
 
-const { SetSettingsPageTab } = ActionName
+const { SetPageState } = ActionName
 
-export default (state = {}, action: Action) => {
+export default (state = {} as PageState, action: Action) => {
   const { type, payload } = action
 
   switch (type) {
-    case SetSettingsPageTab:
+    case SetPageState:
       return {
         ...state,
-        [PageKey.SettingsPage]: {
-          ...state[PageKey.SettingsPage],
-          activeTabNo: payload,
+        [payload.pageConfig.pageKey]: {
+          ...state[payload.pageConfig.pageKey],
+          ...payload.pageConfig.config,
         },
       }
     default:

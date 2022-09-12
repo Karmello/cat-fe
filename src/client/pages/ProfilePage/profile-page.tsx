@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
-import { useDispatch } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { Grid } from 'semantic-ui-react'
 import qs from 'qs'
 
-import { PageKey } from 'client/utils'
+import { PageKey, State } from 'client/utils'
 import { UserAvatar, SectionContainer } from 'client/components'
 import { useGetUser } from 'client/api'
-import { useStoreData, useUrlManager, useAvatarBlobs, usePage } from 'client/hooks'
+import { useUrlManager, useAvatarBlobs, usePage } from 'client/hooks'
 
 import Badge from './badge'
 
@@ -16,11 +16,9 @@ const ProfilePage = () => {
   const { remove } = useAvatarBlobs()
   const { navigateTo } = usePage()
 
-  const {
-    api: { user },
-  } = useStoreData()
+  const user = useSelector((state: State) => state.api.user)
+  const { AWS_BUCKET_URL } = useSelector((state: State) => state.environment)
 
-  const dispatch = useDispatch()
   const { pathname, search } = useLocation()
 
   const {
@@ -39,11 +37,12 @@ const ProfilePage = () => {
     if (pathname === '/profile') {
       const { _id } = qs.parse(search.substring(1))
       if (_id) {
-        remove(getUserAvatarUrl(_id.toString()))
+        remove(getUserAvatarUrl(_id.toString(), AWS_BUCKET_URL))
       }
       refetch()
     }
-  }, [dispatch, pathname, search])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, search])
 
   if (!user) return null
 

@@ -1,12 +1,10 @@
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Grid } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
-import { Direction, ModalName } from 'client/utils'
+import { Direction, ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-
-import { useStoreData } from 'client/hooks'
 
 type Props = {
   currentQuestions: {
@@ -17,21 +15,19 @@ type Props = {
 }
 
 const Nav = ({ currentQuestions, isBlocked }: Props) => {
-  const {
-    modal: {
-      [ModalName.QuestionModal]: { questionId, questionNo },
-    },
-  } = useStoreData()
-
   const { t } = useTranslation()
   const dispatch = useDispatch()
+
+  const { questionId, questionNo } = useSelector(
+    (state: State) => state.modal.QUESTION_MODAL
+  )
 
   if (!currentQuestions || currentQuestions.count <= 1) return null
 
   const onNavigate = (direction: Direction) => {
     if (isBlocked) return
 
-    document.getElementById('submit-form-clear-btn')?.click()
+    document.getElementById('submit-form-reset-btn')?.click()
 
     const currentIndex = currentQuestions.data.findIndex(q => q._id === questionId)
     let newIndex: number, newNo: number

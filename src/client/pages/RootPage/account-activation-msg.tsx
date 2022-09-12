@@ -2,12 +2,15 @@ import { useTranslation } from 'react-i18next'
 import { Message, Button, Divider } from 'semantic-ui-react'
 
 import { useGetActivationLink } from 'client/api'
-import { useStoreData, useSnackBar } from 'client/hooks'
-import { isAccountConfirmed } from 'client/hooks/useStoreData/useStoreData'
+import { useSnackBar } from 'client/hooks'
+import { useStoreData } from 'client/hooks'
+import { useSelector } from 'react-redux'
+import { State } from 'client/utils'
 
 const AccountActivationMsg = () => {
   const { displaySnackBar } = useSnackBar()
   const { t } = useTranslation()
+  const { isAccountConfirmed } = useStoreData()
 
   const { refetch: getActivationLink, isFetching } = useGetActivationLink({
     onSuccess: data => {
@@ -22,15 +25,14 @@ const AccountActivationMsg = () => {
     },
   })
 
-  const {
-    api: { user },
-  } = useStoreData()
+  const user = useSelector((state: State) => state.api.user)
+  const { accountStatus } = useSelector((state: State) => state.app)
 
   const onClick = () => {
     getActivationLink()
   }
 
-  if (!user || isAccountConfirmed()) return null
+  if (!user || isAccountConfirmed(accountStatus)) return null
 
   return (
     <>

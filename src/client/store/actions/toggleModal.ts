@@ -7,5 +7,7 @@ export default (
   questionNo?: number
 ) => ({
   type: ActionName.ToggleModal,
-  payload: { name, open, questionId, questionNo },
+  payload: {
+    modalConfig: { name, open, questionId, questionNo },
+  },
 })

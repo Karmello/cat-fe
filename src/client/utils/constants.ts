@@ -1,8 +1,35 @@
 import { SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
 
+import { Lang } from 'atw-shared/utils'
+import { Currency } from './enums'
+
+export const APP_NAME = 'Ask The World'
+export const APP_EMAIL = 'app.ask.the.world@gmail.com'
+export const STRIPE_HOME_PAGE = 'https://stripe.com'
+export const SOCKET_IO_PATH = '/socket.io'
+
+export const REQUEST_TIMEOUT = 25000
 export const AVATAR_SIZE = 300
 export const COUNTRY_FLAG_SIZE = 48
 export const SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS = 50
+
+export const BLACK = '#000000'
+export const DARK_BROWN = '#654321'
+export const GREEN = '#008000'
+
+export const CURRENCIES = {
+  [Lang.PL]: Currency.PLN,
+  [Lang.EN]: Currency.USD,
+}
+
+export const YES = 'yes'
+export const NO = 'no'
+
+export const AVATAR_DISPLAY_SIZE = {
+  S: { width: '50px', height: '50px' },
+  M: { width: '70px', height: '70px' },
+  L: { width: '200px', height: '200px' },
+}
 
 export const APP_ICONS = {
   all: { name: 'database', color: 'brown' },
@@ -24,10 +51,4 @@ export const APP_ICONS = {
   close: { name: 'window close outline', color: 'black' },
 } as {
   [key: string]: { name: SemanticICONS; color: SemanticCOLORS }
-}
-
-export const AVATAR_DISPLAY_SIZE = {
-  S: { width: '50px', height: '50px' },
-  M: { width: '70px', height: '70px' },
-  L: { width: '200px', height: '200px' },
 }

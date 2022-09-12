@@ -1,6 +1,6 @@
+import { useHistory } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
 import qs from 'qs'
-
-import { getHistory, getQueryClient } from 'client/setup/render'
 
 type Args = {
   path: string
@@ -10,6 +10,9 @@ type Args = {
 }
 
 export default () => {
+  const { push, replace, location } = useHistory()
+  const queryClient = useQueryClient()
+
   const navigateTo = ({
     path,
     query,
@@ -17,14 +20,12 @@ export default () => {
     blockIfReqOn = false,
   }: Args) => {
     if (blockIfReqOn) {
-      const queryClient = getQueryClient()
       if (queryClient.isFetching() || queryClient.isMutating()) {
         console.info('History navigation skipped')
         return
       }
     }
 
-    const { push, replace, location } = getHistory()
     let currentPath = location.pathname
     if (location.search) currentPath += location.search
 
@@ -37,6 +38,7 @@ export default () => {
       } else {
         push(finalPath)
       }
+      window.scrollTo(0, 0)
     }
   }
 

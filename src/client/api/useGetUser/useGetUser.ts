@@ -1,11 +1,11 @@
 import { useLocation } from 'react-router-dom'
+import { useSelector } from 'react-redux'
 import { useQuery } from '@tanstack/react-query'
 import qs from 'qs'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
-import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
-import { getAbortController, fetch } from 'client/helpers'
+import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
+import { State } from 'client/utils'
 
 type TData = {
   data: {
@@ -26,14 +26,16 @@ type Args = {
 }
 
 export default ({ onError }: Args) => {
+  const { displayRequestTimeoutError } = useSnackBar()
+  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { search } = useLocation()
-  const { API_PATH } = getStore().getState().environment
+  const { getItem } = useLocalStorage()
+  const { API_PATH } = useSelector((state: State) => state.environment)
 
   const url = API_PATH + ApiUrlPath.User
   const { _id } = qs.parse(search.substring(1))
 
   const getUser = async () => {
-    const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
     const abortController = getAbortController(25)

@@ -5,23 +5,18 @@ import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 import { createMemoryHistory } from 'history'
 import { render, RenderOptions } from '@testing-library/react'
 
+import { State } from 'client/utils'
 import createStore from 'client/store'
-import { setHistory } from 'client/setup/render'
-import { BrowseQuestionsProvider } from 'client/hooks'
 
 const AllTheProviders: FC<{ children: React.ReactNode }> = ({ children }) => {
-  const store = createStore({})
+  const store = createStore({} as State)
   const history = createMemoryHistory()
   const queryClient = new QueryClient()
-
-  setHistory(history)
 
   return (
     <Provider store={store}>
       <Router history={history}>
-        <QueryClientProvider client={queryClient}>
-          <BrowseQuestionsProvider>{children}</BrowseQuestionsProvider>
-        </QueryClientProvider>
+        <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
       </Router>
     </Provider>
   )

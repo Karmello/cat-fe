@@ -1,11 +1,14 @@
-import { useEffect } from 'react'
-import { useDispatch } from 'react-redux'
+import { useEffect, useMemo } from 'react'
+import { useHistory } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
-import { AppEnv } from 'atw-shared/utils'
-import { ModalName } from 'client/utils'
+import { X_AUTH_TOKEN, AppMsgCode } from 'atw-shared/utils'
+import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { RootPage } from 'client/pages'
-import { BrowseQuestionsProvider, useStoreData } from 'client/hooks'
+import { useSnackBar, useLocalStorage, useStoreData } from 'client/hooks'
 
 import SnackBar from './snack-bar'
 import NoAccessModal from './no-access-modal'
@@ -15,12 +18,15 @@ import QuestionModal from './question-modal'
 import DeleteAccountModal from './delete-account-modal'
 
 const App = () => {
-  if (process.env.NODE_ENV === AppEnv.Test) {
-    return null
-  }
-
   const dispatch = useDispatch()
-  const { modal } = useStoreData()
+  const { push } = useHistory()
+  const { displaySnackBar } = useSnackBar()
+  const { getItem, removeItem } = useLocalStorage()
+  const { setLoggedOut } = useStoreData()
+
+  const isQuestionModalOpen = useSelector(
+    (state: State) => state.modal.QUESTION_MODAL
+  ).open
 
   useEffect(() => {
     const jssStyles = document.querySelector('#jss-server-side')
@@ -33,20 +39,49 @@ const App = () => {
     return window.removeEventListener('popstate', () => {
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
     })
+  }, [dispatch])
+
+  const onSettled = (data, err) => {
+    const token = getItem(X_AUTH_TOKEN)
+
+    if (token && err?.msg?.code === AppMsgCode.AuthenticationFailed) {
+      removeItem(X_AUTH_TOKEN)
+      setLoggedOut(dispatch)
+      push('/auth')
+      displaySnackBar(err.msg)
+    }
+  }
+
+  const queryClient = useMemo(() => {
+    return new QueryClient({
+      defaultOptions: {
+        queries: {
+          refetchOnWindowFocus: false,
+          retry: false,
+          onSettled,
+        },
+        mutations: {
+          retry: false,
+          onSettled,
+        },
+      },
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (
-    <div id="App">
-      <BrowseQuestionsProvider>
+    <QueryClientProvider client={queryClient}>
+      <div id="App">
         <SnackBar />
         <NoAccessModal />
         <DeleteQuestionModal />
         <ReportQuestionModal />
         <DeleteAccountModal />
-        {modal?.[ModalName.QuestionModal].open && <QuestionModal />}
+        {isQuestionModalOpen && <QuestionModal />}
         <RootPage />
-      </BrowseQuestionsProvider>
-    </div>
+      </div>
+      <ReactQueryDevtools />
+    </QueryClientProvider>
   )
 }
 

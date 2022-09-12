@@ -9,9 +9,13 @@ export default {
       close: 'Close',
       report: 'Report',
       proceed: 'Proceed',
+      vote: 'Vote',
       cancel: 'Cancel',
       clear: 'Clear',
+      reset: 'Reset',
       deactivate: 'Deactivate',
+      save: 'Save',
+      preview: 'Preview',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',
@@ -24,6 +28,13 @@ export default {
     },
     info: {
       nothingToDisplay: 'Nothing to display',
+    },
+    validation: {
+      required: 'is required',
+      minLength: 'must be {{ min }} characters at min',
+      maxLength: 'must be {{ max }} characters at max',
+      invalid: 'is invalid',
+      invalidChars: 'contains invalid character(s)',
     },
   },
 }

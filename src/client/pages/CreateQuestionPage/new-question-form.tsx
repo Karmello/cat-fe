@@ -1,6 +1,8 @@
+import { useEffect, useCallback, useMemo } from 'react'
 import { Divider, Form, Button, Grid, Checkbox } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
-import { FormikProps } from 'formik'
+import { UseFormReturn, Controller } from 'react-hook-form'
+import { DevTool } from '@hookform/devtools'
 import times from 'lodash/times'
 
 import {
@@ -12,11 +14,6 @@ import {
 } from 'atw-shared/utils'
 
 import { CreateQuestionFormValues } from 'client/utils'
-import { handleError } from 'client/helpers'
-import { checkPresence, checkMinLength, checkMaxLength } from 'client/validation'
-
-import initialValues from './initial-values'
-import { useContext } from './context'
 
 const optionCellStyle = {
   display: 'flex',
@@ -28,185 +25,149 @@ const optionCellStyle = {
 } as Record<string, string>
 
 type Props = {
-  formikProps: FormikProps<CreateQuestionFormValues>
+  form: UseFormReturn<CreateQuestionFormValues>
+  onSubmit: () => void
 }
 
-const NewQuestionForm = ({ formikProps }: Props) => {
+const NewQuestionForm = ({ form, onSubmit }: Props) => {
   const { t } = useTranslation()
 
   const {
-    values,
-    setFieldValue,
-    setFieldError,
-    resetForm,
-    setErrors,
-    isSubmitting,
-    errors,
-  } = formikProps
-  const {
-    currentViewNum,
-    currentNumOfAnswers,
-    setCurrentViewNum,
-    setCurrentNumOfAnswers,
-  } = useContext()
+    control,
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+    setValue,
+    watch,
+  } = form
 
-  if (currentViewNum !== 1) return null
+  const answersCount = watch('answersCount')
+  const multipleChoice = watch('options.multipleChoice')
 
-  const {
-    text,
-    answers,
-    options: { maxSelectable, multipleChoice },
-  } = values
+  useEffect(() => {
+    const subscription = watch(values => {
+      const {
+        options: { multipleChoice, maxSelectable },
+        answersCount,
+      } = values
 
-  const onChangeNumOfAnswers = (newNumOfAnswers: number) => {
-    setCurrentNumOfAnswers(newNumOfAnswers)
-  }
-
-  const onPreview = () => {
-    setCurrentViewNum(2)
-  }
-
-  const onMultipleChoiceModeChange = (e, { checked }) => {
-    setFieldValue('options.multipleChoice', checked)
-    setFieldValue('options.maxSelectable', checked ? MIN_NUM_OF_ANSWERS : 1)
-  }
-
-  const onMaxSelectableChange = (e, { value }) => {
-    setFieldValue('options.maxSelectable', value)
-  }
-
-  const onTextChange = (e, { value }) => {
-    const err =
-      checkPresence(value) ||
-      checkMinLength(QUESTION_INPUT_MIN_LENGTH)(value) ||
-      checkMaxLength(QUESTION_INPUT_MAX_LENGTH)(value)
-    setFieldError('text', err || undefined)
-    setFieldValue('text', value)
-  }
-
-  const onAnswerChange = (name, errorFieldName) => {
-    return (e, { value }) => {
-      const err = checkPresence(value) || checkMaxLength(ANSWER_INPUT_MAX_LENGTH)(value)
-      setFieldError(errorFieldName, err || undefined)
-      setFieldValue(name, value)
-    }
-  }
-
-  const onChangeNumOfAnswersBtnClick = (e, { value }) => {
-    if (value !== currentNumOfAnswers) {
-      if (multipleChoice && value < values.options.maxSelectable) {
-        setFieldValue('options.maxSelectable', value)
+      if (multipleChoice && answersCount < maxSelectable) {
+        setValue('options.maxSelectable', answersCount)
       }
-      onChangeNumOfAnswers(value)
-    }
-    if (value > currentNumOfAnswers) {
-      times(value - currentNumOfAnswers, i => {
-        errors[`answer${currentNumOfAnswers + 1 + i}`] = ''
-      })
-    } else if (value < currentNumOfAnswers) {
-      setFieldValue(
-        'answers',
-        values.answers.filter((a, i) => i < value)
-      )
-      times(currentNumOfAnswers - value, i => {
-        delete errors[`answer${currentNumOfAnswers - i}`]
-      })
-    }
-  }
-
-  const onAddAnswerClick = e => {
-    if (currentNumOfAnswers < MAX_NUM_OF_ANSWERS) {
-      onChangeNumOfAnswersBtnClick(e, { value: currentNumOfAnswers + 1 })
-    }
-  }
-
-  const onRemoveAnswerClick = e => {
-    if (currentNumOfAnswers > MIN_NUM_OF_ANSWERS) {
-      onChangeNumOfAnswersBtnClick(e, { value: currentNumOfAnswers - 1 })
-    }
-  }
-
-  const onClearBtnClick = () => {
-    window.scrollTo(0, 0)
-    resetForm({
-      values: {
-        ...initialValues,
-        options: {
-          maxSelectable: values.options.maxSelectable,
-          multipleChoice: values.options.multipleChoice,
-        },
-      },
     })
-  }
+    return () => subscription.unsubscribe()
+  }, [watch, setValue])
 
-  const onPreviewBtnClick = () => {
+  const onClearBtnClick = e => {
+    e.preventDefault()
     window.scrollTo(0, 0)
-
-    const errs = {
-      text:
-        checkPresence(values.text) ||
-        checkMinLength(QUESTION_INPUT_MIN_LENGTH)(values.text) ||
-        checkMaxLength(QUESTION_INPUT_MAX_LENGTH)(values.text),
-    }
-
-    Array.from({ length: currentNumOfAnswers }, (v, i) => i).map(i => {
-      errs[`answer${i + 1}`] =
-        checkPresence(values.answers[i] && values.answers[i].text) ||
-        checkMaxLength(ANSWER_INPUT_MAX_LENGTH)(values.answers[i].text)
-    })
-
-    if (Object.values(errs).some(err => err)) {
-      setErrors(errs)
-    } else {
-      onPreview()
-    }
+    reset()
   }
+
+  const textInput = useCallback(() => {
+    return (
+      <input
+        {...register('text', {
+          required: t('common.validation.required'),
+          minLength: {
+            value: QUESTION_INPUT_MIN_LENGTH,
+            message: t('common.validation.minLength', { min: QUESTION_INPUT_MIN_LENGTH }),
+          },
+          maxLength: {
+            value: QUESTION_INPUT_MAX_LENGTH,
+            message: t('common.validation.maxLength', { max: QUESTION_INPUT_MAX_LENGTH }),
+          },
+        })}
+      />
+    )
+  }, [register, t])
+
+  const answersInputs = useMemo(() => {
+    const inputs = []
+    times(answersCount, i => {
+      inputs.push(() => (
+        <input
+          {...register(`answers.${i + 1}` as never, {
+            required: t('common.validation.required'),
+            maxLength: {
+              value: ANSWER_INPUT_MAX_LENGTH,
+              message: t('common.validation.maxLength', {
+                max: ANSWER_INPUT_MAX_LENGTH,
+              }),
+            },
+          })}
+        />
+      ))
+    })
+    return inputs
+  }, [answersCount, register, t])
 
   return (
-    <Form>
+    <Form
+      onSubmit={handleSubmit(() => {
+        return onSubmit()
+      })}
+    >
       <Grid columns={2} stackable divided reversed="mobile">
         <Grid.Column width={10}>
           <Grid centered>
             <Grid.Column width="12">
               <Form.Input
-                name="text"
+                control={textInput}
                 label={t('createQuestionPage.fields.yourQuestion')}
-                value={text}
-                onChange={onTextChange}
-                disabled={isSubmitting}
-                autoComplete="off"
-                error={handleError(errors, 'text')}
+                error={
+                  errors.text ? { content: errors.text.message, pointing: 'below' } : null
+                }
               />
               <Divider hidden />
-              <Button
-                basic
-                floated="right"
-                icon="plus"
-                size="tiny"
-                disabled={currentNumOfAnswers === MAX_NUM_OF_ANSWERS}
-                onClick={onAddAnswerClick}
-              />
-              <Button
-                basic
-                floated="right"
-                icon="minus"
-                size="tiny"
-                disabled={currentNumOfAnswers === MIN_NUM_OF_ANSWERS}
-                onClick={onRemoveAnswerClick}
+              <Controller
+                control={control}
+                name="answersCount"
+                render={({ field: { value: answersCount, onChange } }) => {
+                  return (
+                    <>
+                      <Button
+                        basic
+                        floated="right"
+                        icon="plus"
+                        size="tiny"
+                        disabled={answersCount === MAX_NUM_OF_ANSWERS}
+                        onClick={e => {
+                          e.preventDefault()
+                          onChange({ target: { value: answersCount + 1 } })
+                        }}
+                      />
+                      <Button
+                        basic
+                        floated="right"
+                        icon="minus"
+                        size="tiny"
+                        disabled={answersCount === MIN_NUM_OF_ANSWERS}
+                        onClick={e => {
+                          e.preventDefault()
+                          onChange({ target: { value: answersCount - 1 } })
+                        }}
+                      />
+                    </>
+                  )
+                }}
               />
               <Divider hidden />
-              {Array.from({ length: currentNumOfAnswers }, (v, i) => i + 1).map(n => {
-                const name = `answers[${n - 1}].text`
-                const errorFieldName = `answer${n}`
+              {answersInputs.map((control, i) => {
                 return (
-                  <div key={n}>
+                  <div key={i}>
                     <Form.Input
-                      name={name}
-                      label={t('createQuestionPage.fields.answerNumber', { n })}
-                      value={answers[n - 1] && answers[n - 1].text}
-                      onChange={onAnswerChange(name, errorFieldName)}
-                      autoComplete="off"
-                      error={handleError(errors, errorFieldName)}
+                      control={control}
+                      label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}
+                      error={
+                        errors.answers?.[i + 1]
+                          ? {
+                              content: errors.answers[i + 1].message,
+                              pointing: 'below',
+                            }
+                          : null
+                      }
                     />
                     <div style={{ marginBottom: 10 }} />
                   </div>
@@ -224,45 +185,53 @@ const NewQuestionForm = ({ formikProps }: Props) => {
                   <label style={{ fontSize: '13px', fontWeight: 'bold' }}>
                     {t('createQuestionPage.fields.multipleChoiceMode')}
                   </label>
-                  <Form.Field
-                    control={Checkbox}
+                  <Controller
+                    control={control}
                     name="options.multipleChoice"
-                    checked={multipleChoice}
-                    onChange={onMultipleChoiceModeChange}
-                    toggle
-                    style={{ whiteSpace: 'nowrap', marginLeft: '15px' }}
+                    render={({ field: { value, onChange } }) => {
+                      return (
+                        <Form.Field
+                          control={Checkbox}
+                          name="options.multipleChoice"
+                          checked={value}
+                          onChange={(e, { checked }) => {
+                            setValue(
+                              'options.maxSelectable',
+                              checked ? MIN_NUM_OF_ANSWERS : 1
+                            )
+                            onChange({ target: { value: checked } })
+                          }}
+                          toggle
+                          style={{ whiteSpace: 'nowrap', marginLeft: '15px' }}
+                        />
+                      )
+                    }}
                   />
                 </div>
-                {/* <div style={optionCellStyle}>
-                  <Form.Dropdown
-                    label={t('createQuestionPage.fields.numOfAnswers')}
-                    text={String(currentNumOfAnswers)}
-                    options={times(MAX_NUM_OF_ANSWERS - 1, i => ({
-                      value: i + 2,
-                      label: i + 2,
-                    }))}
-                    value={currentNumOfAnswers}
-                    onChange={onChangeNumOfAnswersBtnClick}
-                    inline
-                    pointing="top right"
-                  />
-                </div> */}
                 <div style={optionCellStyle}>
-                  <Form.Dropdown
+                  <Controller
+                    control={control}
                     name="options.maxSelectable"
-                    label={t('createQuestionPage.fields.maxSelectableAnswers')}
-                    text={String(maxSelectable)}
-                    value={maxSelectable}
-                    options={times(currentNumOfAnswers - MIN_NUM_OF_ANSWERS + 1, i => ({
-                      value: i + MIN_NUM_OF_ANSWERS,
-                      label: i + MIN_NUM_OF_ANSWERS,
-                    }))}
-                    onChange={onMaxSelectableChange}
-                    disabled={
-                      !multipleChoice || currentNumOfAnswers <= MIN_NUM_OF_ANSWERS
-                    }
-                    inline
-                    pointing="top right"
+                    render={({ field: { value, onChange } }) => {
+                      return (
+                        <Form.Dropdown
+                          name="options.maxSelectable"
+                          label={t('createQuestionPage.fields.maxSelectableAnswers')}
+                          text={String(value)}
+                          value={value}
+                          options={times(answersCount - MIN_NUM_OF_ANSWERS + 1, i => ({
+                            value: i + MIN_NUM_OF_ANSWERS,
+                            label: i + MIN_NUM_OF_ANSWERS,
+                          }))}
+                          onChange={(e, { value }) => {
+                            onChange({ target: { value } })
+                          }}
+                          disabled={!multipleChoice || answersCount <= MIN_NUM_OF_ANSWERS}
+                          inline
+                          pointing="top right"
+                        />
+                      )
+                    }}
                   />
                 </div>
               </div>
@@ -275,15 +244,12 @@ const NewQuestionForm = ({ formikProps }: Props) => {
         <Button
           basic
           color="blue"
-          content={t('createQuestionPage.buttons.clear')}
+          content={t('common.buttons.clear')}
           onClick={onClearBtnClick}
         />
-        <Button
-          color="blue"
-          content={t('createQuestionPage.buttons.preview')}
-          onClick={onPreviewBtnClick}
-        />
+        <Button type="submit" color="blue" content={t('common.buttons.preview')} />
       </Button.Group>
+      <DevTool control={control} placement="top-left" />
     </Form>
   )
 }

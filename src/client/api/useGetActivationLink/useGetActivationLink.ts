@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
+import { useSelector } from 'react-redux'
 
 import { ApiUrlPath, AppMsg, X_AUTH_TOKEN } from 'atw-shared/utils'
-import { getStore } from 'client/store'
-import { useLocalStorage } from 'client/hooks'
-import { getAbortController, fetch } from 'client/helpers'
+import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
+import { State } from 'client/utils'
 
 type TData = {
   msg: AppMsg
@@ -19,12 +19,13 @@ type Args = {
 }
 
 export default ({ onSuccess, onError }: Args) => {
-  const { API_PATH } = getStore().getState().environment
-
+  const { displayRequestTimeoutError } = useSnackBar()
+  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
+  const { getItem } = useLocalStorage()
+  const { API_PATH } = useSelector((state: State) => state.environment)
   const url = API_PATH + ApiUrlPath.UserActivationLink
 
   const getActivationLink = async () => {
-    const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
     const abortController = getAbortController(25)

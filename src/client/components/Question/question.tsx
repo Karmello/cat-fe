@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { Divider, Icon, Form } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
+import { UseFormReset } from 'react-hook-form'
 import isEmpty from 'lodash/isEmpty'
+import values from 'lodash/values'
 
 import { IQuestion } from 'atw-shared/utils'
-import { ModalName, QuestionSubmitFormValues } from 'client/utils'
+import { ModalName, QuestionSubmitFormValues, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { useStoreData, useSnackBar } from 'client/hooks'
-import { isAccountConfirmed } from 'client/hooks/useStoreData'
+import { useSnackBar, useStoreData } from 'client/hooks'
 
 import {
   useGetTopQuestions,
@@ -36,17 +37,21 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
   const { pathname } = useLocation()
   const dispatch = useDispatch()
   const { displaySnackBar } = useSnackBar()
+  const { isAccountConfirmed } = useStoreData()
 
   useEffect(() => {
     if (!isEmpty(data?.voting) && setModalSize) {
       setModalSize(isInReanswerMode ? 'tiny' : 'large')
     }
-  }, [isInReanswerMode])
+  }, [isInReanswerMode, data?.voting, setModalSize])
 
-  const {
-    modal,
-    api: { newQuestion },
-  } = useStoreData()
+  const { tab, user, search, pageNo } = useSelector(
+    (state: State) => state.page.BROWSE_QUESTIONS_PAGE
+  )
+
+  const { accountStatus } = useSelector((state: State) => state.app)
+  const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
+  const { newQuestion } = useSelector((state: State) => state.api)
 
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer({
     onError: err => {
@@ -64,45 +69,50 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
     },
   })
 
-  const { data: questionsData } = useGetQuestions()
+  const { data: questionsData } = useGetQuestions({
+    params: {
+      filter: tab,
+      userFilter: user,
+      search: search,
+      pageNo: pageNo,
+    },
+  })
+
   const { data: topQuestionsData } = useGetTopQuestions()
 
   let question = data
 
   if (!question) {
-    const { questionId } = modal[ModalName.QuestionModal]
     if (pathname === '/home') {
-      question = topQuestionsData.data.find(q => q._id === questionId)
+      question = topQuestionsData?.data.find(q => q._id === questionId)
     } else if (pathname === '/browse') {
       question = questionsData.data.find(q => q._id === questionId)
     } else if (pathname === '/create') {
       question = newQuestion
-    } else {
-      return null
     }
   }
 
   const { refetch: refetchQuestion } = useGetQuestion({
-    questionId: question._id.toString(),
+    questionId: question?._id.toString(),
   })
 
   const onSubmit = async (
-    values: QuestionSubmitFormValues,
-    { resetForm }
+    formValues: QuestionSubmitFormValues,
+    reset: UseFormReset<QuestionSubmitFormValues>
   ): Promise<unknown> => {
-    if (isAccountConfirmed()) {
-      if (!values.answer && !values.answers.some(item => item.selected)) return
+    if (isAccountConfirmed(accountStatus)) {
+      if (!values(formValues.votes).some(selected => selected)) return
 
       if (!isInReanswerMode) {
-        return createAnswer({ question, formValues: values }).then(() => {
+        return createAnswer({ question, formValues }).then(() => {
           refetchQuestion().then(() => {
-            resetForm()
+            reset()
           })
         })
       } else {
-        return updateAnswer({ question, formValues: values }).then(() => {
+        return updateAnswer({ question, formValues }).then(() => {
           refetchQuestion().then(() => {
-            resetForm()
+            reset()
             setIsInReanswerMode(false)
           })
         })
@@ -118,30 +128,31 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
   }
 
   const displayNav = pathname !== '/question'
-  const displaySubmitForm = isEmpty(question.voting) || isInReanswerMode
-  let swipeHandlers = {}
+  const displaySubmitForm = isEmpty(question?.voting) || isInReanswerMode
 
-  if (displayNav) {
-    swipeHandlers = useSwipeable({
-      onSwipedLeft: () => {
-        document.getElementById('question-nav-next').click()
-      },
-      onSwipedRight: () => {
-        document.getElementById('question-nav-prev').click()
-      },
-    })
-  }
+  const swipeHandlers = useSwipeable({
+    onSwipedLeft: () => {
+      document.getElementById('question-nav-next').click()
+    },
+    onSwipedRight: () => {
+      document.getElementById('question-nav-prev').click()
+    },
+  })
+
+  if (!question) return null
 
   return (
     <>
       <div style={{ display: 'flex', alignItems: 'center' }}>
         <div style={{ flex: 1 }}>
-          <ContextMenu
-            question={question}
-            isInReanswerMode={isInReanswerMode}
-            setIsInReanswerMode={setIsInReanswerMode}
-            isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
-          />
+          {!isInReanswerMode && (
+            <ContextMenu
+              question={question}
+              isInReanswerMode={isInReanswerMode}
+              setIsInReanswerMode={setIsInReanswerMode}
+              isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
+            />
+          )}
         </div>
         {displayNav && (
           <>
@@ -160,14 +171,10 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
         )}
       </div>
       <Divider hidden />
-      <div {...swipeHandlers}>
+      <div {...(displayNav ? swipeHandlers : {})}>
         <Heading data={question} />
         {isMakingRequest ? (
-          <>
-            <Divider hidden section />
-            <Divider hidden section />
-            <Form loading />
-          </>
+          <Form loading style={{ paddingTop: 50, paddingBottom: 50 }} />
         ) : displaySubmitForm ? (
           <SubmitForm
             question={question}

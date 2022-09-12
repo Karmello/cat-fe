@@ -1,26 +1,25 @@
 import { useMemo } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { useQueryClient } from '@tanstack/react-query'
 import { Form, Button, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
-import { ModalName } from 'client/utils'
-import { useStoreData, useSnackBar } from 'client/hooks'
+import { ModalName, State } from 'client/utils'
+import { useSnackBar } from 'client/hooks'
 import { useDeleteQuestion } from 'client/api'
 import { toggleModal } from 'client/store/actions'
-import { getQueryClient } from 'client/setup/render'
 
 const DeleteQuestionModal = () => {
-  const queryClient = getQueryClient()
+  const queryClient = useQueryClient()
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
 
-  const {
-    modal: {
-      [ModalName.DeleteQuestionModal]: { open },
-      [ModalName.QuestionModal]: { questionId },
-    },
-  } = useStoreData()
+  const isDeleteQuestionModalOpen = useSelector(
+    (state: State) => state.modal.DELETE_QUESTION_MODAL
+  ).open
+
+  const questionId = useSelector((state: State) => state.modal.QUESTION_MODAL.questionId)
 
   const { mutateAsync: deleteQuestion, isLoading: isDeleting } = useDeleteQuestion({
     onSuccess: data => {
@@ -38,23 +37,28 @@ const DeleteQuestionModal = () => {
     },
   })
 
-  const onDelete = () => {
-    deleteQuestion({
-      questionId,
-    })
-  }
-
-  const onCloseClick = () => {
-    if (!queryClient.isFetching() && !queryClient.isMutating()) {
-      dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
-    }
-  }
-
   return useMemo(() => {
-    if (!open) return null
+    if (!isDeleteQuestionModalOpen) return null
+
+    const onDelete = () => {
+      deleteQuestion({
+        questionId,
+      })
+    }
+
+    const onCloseClick = () => {
+      if (!queryClient.isFetching() && !queryClient.isMutating()) {
+        dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
+      }
+    }
 
     return (
-      <Modal size="tiny" open={open} onClose={onCloseClick} centered={true}>
+      <Modal
+        size="tiny"
+        open={isDeleteQuestionModalOpen}
+        onClose={onCloseClick}
+        centered={true}
+      >
         <Modal.Header>
           <Icon name="remove" color="red" style={{ marginRight: 10 }} />
           {t('app.modals.deleteQuestion.header')}
@@ -87,7 +91,15 @@ const DeleteQuestionModal = () => {
         </Modal.Actions>
       </Modal>
     )
-  }, [open, isDeleting])
+  }, [
+    isDeleteQuestionModalOpen,
+    questionId,
+    isDeleting,
+    deleteQuestion,
+    dispatch,
+    t,
+    queryClient,
+  ])
 }
 
 export default DeleteQuestionModal

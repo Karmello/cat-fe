@@ -1,12 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
+import { useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'atw-shared/utils'
-
-import { ModalName, FormName } from 'client/utils'
-import { getStore } from 'client/store'
-import { useLocalStorage, useBrowseQuestionsContext } from 'client/hooks'
-import { getAbortController, fetch } from 'client/helpers'
+import { State } from 'client/utils'
+import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
 
 type TData = {
   count: number
@@ -17,6 +15,20 @@ type TError = {
   msg: AppMsg
 }
 
+type Args = {
+  params: {
+    filter: Filter
+    userFilter: {
+      id: string
+      username: string
+    }
+    search: string
+    pageNo: number
+  }
+  onSuccess?: (data: TData) => void
+  onError?: (err: TError) => void
+}
+
 type ReqParams = {
   pageNo: string
   userId: string
@@ -24,41 +36,30 @@ type ReqParams = {
   search: string
 }
 
-type Args = {
-  onError: (err: TError) => void
-}
-
-export default (args?: Args) => {
-  const { environment, form, modal } = getStore().getState()
-  const { activePage } = useBrowseQuestionsContext()
+export default (args: Args) => {
+  const { displayRequestTimeoutError } = useSnackBar()
+  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { pathname } = useLocation()
+  const { getItem } = useLocalStorage()
+  const { API_PATH } = useSelector((state: State) => state.environment)
 
-  const url = environment.API_PATH + ApiUrlPath.Questions
-  const formValues = form[FormName.BrowseQuestionsForm]
+  const isQuestionModalOpen = useSelector(
+    (state: State) => state.modal.QUESTION_MODAL.open
+  )
+
+  const url = API_PATH + ApiUrlPath.Questions
 
   const getParams = (): ReqParams => {
-    const { api } = getStore().getState()
-    const { userFilter, filter, search } = formValues
-
+    const { filter, userFilter, search, pageNo } = args.params
     const params = {} as ReqParams
-    params.pageNo = String(activePage)
+    params.pageNo = String(pageNo)
     params.filter = filter
-
-    if (search) {
-      params.search = search
-    }
-
-    if (userFilter) {
-      params.userId = userFilter._id
-    } else if (filter === Filter.Created) {
-      params.userId = api.user._id.toString()
-    }
-
+    if (search) params.search = search
+    if (userFilter) params.userId = userFilter.id
     return params
   }
 
   const getQuestions = async () => {
-    const { getItem } = useLocalStorage()
     const token = getItem(X_AUTH_TOKEN)
 
     const abortController = getAbortController(25)
@@ -79,10 +80,11 @@ export default (args?: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([url, formValues, activePage], getQuestions, {
-    enabled: pathname === '/browse' && !modal[ModalName.QuestionModal].open,
+  return useQuery<TData, TError>([url, args.params], getQuestions, {
+    enabled: pathname === '/browse' && !isQuestionModalOpen,
     keepPreviousData: true,
     cacheTime: 0,
-    onError: args?.onError,
+    onSuccess: args.onSuccess,
+    onError: args.onError,
   })
 }

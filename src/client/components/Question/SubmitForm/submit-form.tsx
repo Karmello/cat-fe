@@ -1,11 +1,11 @@
-import { Formik, FormikHelpers } from 'formik'
 import { useTranslation } from 'react-i18next'
+import { useForm, UseFormReset, Controller } from 'react-hook-form'
 import { Divider, Form, Segment, Button, Header, ButtonGroup } from 'semantic-ui-react'
+import values from 'lodash/values'
 
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
-
-import getInitialValues from './initial-values'
+import { useAppForm } from 'client/hooks'
 
 type Props = {
   question: IQuestion
@@ -13,7 +13,7 @@ type Props = {
   setIsInReanswerMode: (isInReanswerMode: boolean) => void
   onSubmit: (
     values: QuestionSubmitFormValues,
-    formikHelpers: FormikHelpers<QuestionSubmitFormValues>
+    reset: UseFormReset<QuestionSubmitFormValues>
   ) => void
 }
 
@@ -24,144 +24,150 @@ const SubmitForm = ({
   onSubmit,
 }: Props) => {
   const { t } = useTranslation()
+  const { getSubmitQuestionInitialValues } = useAppForm()
 
-  const initialValues = getInitialValues(isInReanswerMode ? question : null)
+  const defaultValues = getSubmitQuestionInitialValues(isInReanswerMode ? question : null)
+
+  const {
+    control,
+    handleSubmit,
+    formState: { isSubmitting, isDirty, isValid },
+    reset,
+  } = useForm({
+    mode: 'onChange',
+    defaultValues,
+  })
+
+  const onCancelClick = () => {
+    setIsInReanswerMode(false)
+  }
+
+  const onResetClick = () => {
+    if (!isSubmitting) reset()
+  }
+
+  const {
+    options: { multipleChoice, maxSelectable },
+    answers,
+  } = question
 
   return (
-    <Formik initialValues={initialValues} onSubmit={onSubmit}>
-      {({
-        values,
-        isValid,
-        dirty,
-        setFieldValue,
-        handleSubmit,
-        resetForm,
-        isSubmitting,
-      }) => {
-        const onCancelClick = () => {
-          setIsInReanswerMode(false)
-        }
-
-        const onClearClick = () => {
-          if (!isSubmitting) resetForm()
-        }
-
-        const onSubmitClick = () => {
-          if (!isSubmitting) handleSubmit()
-        }
-
-        const {
-          options: { multipleChoice, maxSelectable },
-          answers,
-        } = question
-
-        return (
+    <>
+      <Segment basic>
+        {multipleChoice && maxSelectable < answers.length && (
           <>
-            <Segment basic>
-              {multipleChoice && maxSelectable < answers.length && (
+            <Header
+              as="h5"
+              color="blue"
+              content={t('question.submitForm.maxSelectableInfo', {
+                maxSelectable,
+              })}
+            />
+            <Divider hidden />
+          </>
+        )}
+        <Form
+          loading={isSubmitting}
+          onSubmit={handleSubmit(data => {
+            return onSubmit(data, reset)
+          })}
+        >
+          <Controller
+            control={control}
+            name="votes"
+            rules={{
+              required: t('common.validation.required'),
+            }}
+            render={({ field: { value: votes, onChange } }) => {
+              return (
                 <>
-                  <Header
-                    as="h5"
-                    color="blue"
-                    content={t('question.submitForm.maxSelectableInfo', {
-                      maxSelectable,
-                    })}
-                  />
-                  <Divider hidden />
-                </>
-              )}
-              <Form loading={isSubmitting}>
-                {answers.map((answer, i) => {
-                  const name = multipleChoice ? `answers[${i}].selected` : 'answer'
-                  const onAnswerChange = (e, { value }) => {
-                    if (multipleChoice) {
-                      const numOfSelected = values.answers.filter(
-                        item => item.selected
-                      ).length
-                      setFieldValue(
-                        name,
-                        numOfSelected < maxSelectable
-                          ? !values.answers[i].selected
-                          : false
-                      )
-                    } else {
-                      setFieldValue(name, value)
+                  {answers.map((answer, i) => {
+                    const onClick = () => {
+                      if (!multipleChoice) {
+                        Object.keys(votes).forEach(key => {
+                          votes[key] = false
+                        })
+                        votes[i] = true
+                      } else {
+                        if (!votes[i]) {
+                          const selectedCount = values(votes).filter(
+                            selected => selected
+                          ).length
+                          if (selectedCount < maxSelectable) {
+                            votes[i] = !votes[i]
+                          }
+                        } else {
+                          votes[i] = !votes[i]
+                        }
+                      }
+                      onChange({ target: { value: votes } })
                     }
-                  }
 
-                  return (
-                    <div
-                      key={question._id.toString() + '_' + i}
-                      style={{
-                        marginBottom: i < answers.length - 1 ? '10px' : '0',
-                      }}
-                    >
+                    return (
                       <div
+                        key={question._id.toString() + '_' + i}
                         style={{
-                          display: 'flex',
-                          alignItems: 'center',
+                          marginBottom: i < answers.length - 1 ? '10px' : '0',
                         }}
                       >
-                        <Form.Checkbox
-                          name={name}
-                          value={String(i)}
-                          checked={
-                            multipleChoice
-                              ? values.answers[i].selected
-                              : values.answer === String(i)
-                          }
-                          onChange={onAnswerChange}
-                          disabled={isSubmitting}
-                          radio={!multipleChoice}
-                        />
-                        <label
+                        <div
                           style={{
-                            cursor: 'pointer',
-                            lineHeight: '22px',
-                            paddingLeft: 15,
-                          }}
-                          onClick={() => {
-                            onAnswerChange(null, { value: String(i) })
+                            display: 'flex',
+                            alignItems: 'center',
                           }}
                         >
-                          <b>
-                            <i>{answer}</i>
-                          </b>
-                        </label>
+                          <Form.Checkbox
+                            value={i}
+                            checked={Boolean(votes[i])}
+                            disabled={isSubmitting}
+                            radio={!multipleChoice}
+                            onClick={onClick}
+                          />
+                          <label
+                            style={{
+                              cursor: 'pointer',
+                              lineHeight: '22px',
+                              marginLeft: 15,
+                            }}
+                            onClick={onClick}
+                          >
+                            <b>
+                              <i>{answer}</i>
+                            </b>
+                          </label>
+                        </div>
                       </div>
-                    </div>
-                  )
-                })}
-              </Form>
-            </Segment>
-            <Divider section />
-            <div style={{ textAlign: 'right' }}>
-              <ButtonGroup>
-                {isInReanswerMode && (
-                  <Button content={t('common.buttons.cancel')} onClick={onCancelClick} />
-                )}
-                <Button
-                  id="submit-form-clear-btn"
-                  content={t('common.buttons.clear')}
-                  disabled={!isValid || !dirty}
-                  onClick={onClearClick}
-                />
-                <Button
-                  positive
-                  type="submit"
-                  labelPosition="right"
-                  icon="checkmark"
-                  content={t('common.buttons.answer')}
-                  disabled={!isValid || !dirty}
-                  loading={isSubmitting}
-                  onClick={onSubmitClick}
-                />
-              </ButtonGroup>
-            </div>
-          </>
-        )
-      }}
-    </Formik>
+                    )
+                  })}
+                </>
+              )
+            }}
+          />
+          <Divider section />
+          <ButtonGroup floated="right">
+            {isInReanswerMode && (
+              <Button content={t('common.buttons.cancel')} onClick={onCancelClick} />
+            )}
+            <Button
+              id="submit-form-reset-btn"
+              type="reset"
+              content={t('common.buttons.reset')}
+              disabled={!isValid || !isDirty}
+              onClick={onResetClick}
+            />
+            <Button
+              positive
+              type="submit"
+              labelPosition="right"
+              icon="checkmark"
+              content={t('common.buttons.vote')}
+              disabled={!isValid || !isDirty}
+              loading={isSubmitting}
+            />
+          </ButtonGroup>
+        </Form>
+      </Segment>
+    </>
   )
 }
 
