@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsg, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage, useAppRequest } from 'client/hooks'
+import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
 
 type TData = {
   msg: AppMsg
@@ -18,7 +18,8 @@ type Args = {
 }
 
 export default ({ onSuccess, onError }: Args) => {
-  const { getAbortController, fetch } = useAppRequest()
+  const { displayRequestTimeoutError } = useSnackBar()
+  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { getItem } = useLocalStorage()
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.UserActivationLink

@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage, useAppRequest } from 'client/hooks'
+import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
 import { ModalName } from 'client/utils'
 
 type TData = {
@@ -22,7 +22,8 @@ type Args = {
 const TEN_MINUTES = 1000 * 60 * 10
 
 export default (args?: Args) => {
-  const { getAbortController, fetch } = useAppRequest()
+  const { displayRequestTimeoutError } = useSnackBar()
+  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { getItem } = useLocalStorage()
   const { pathname } = useLocation()
   const { environment, modal } = getStore().getState()

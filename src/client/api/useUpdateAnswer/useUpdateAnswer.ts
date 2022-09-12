@@ -3,7 +3,7 @@ import values from 'lodash/values'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg, IAnswer } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage, useAppRequest } from 'client/hooks'
+import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
 import { QuestionSubmitFormValues } from 'client/utils'
 
 type TData = {
@@ -24,7 +24,8 @@ type Args = {
 }
 
 export default ({ onError }: Args) => {
-  const { getAbortController, fetch } = useAppRequest()
+  const { displayRequestTimeoutError } = useSnackBar()
+  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { getItem } = useLocalStorage()
   const { API_PATH } = getStore().getState().environment
   const url = API_PATH + ApiUrlPath.Answer

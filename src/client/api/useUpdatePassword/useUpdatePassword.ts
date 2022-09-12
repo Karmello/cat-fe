@@ -3,7 +3,7 @@ import { Error } from 'mongoose'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { getStore } from 'client/store'
-import { useLocalStorage, useAppRequest } from 'client/hooks'
+import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
 import { UpdatePasswordFormValues } from 'client/utils'
 
 type TData = {
@@ -21,7 +21,8 @@ type TError = {
 type TVariables = UpdatePasswordFormValues
 
 export default () => {
-  const { getAbortController, fetch } = useAppRequest()
+  const { displayRequestTimeoutError } = useSnackBar()
+  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { getItem } = useLocalStorage()
   const { environment } = getStore().getState()
   const url = environment.API_PATH + ApiUrlPath.UserPassword

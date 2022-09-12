@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { Grid } from 'semantic-ui-react'
 import qs from 'qs'
@@ -18,7 +18,6 @@ const ProfilePage = () => {
 
   const user = useSelector((state: State) => state.api.user)
 
-  const dispatch = useDispatch()
   const { pathname, search } = useLocation()
 
   const {

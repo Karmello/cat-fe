@@ -1,15 +1,12 @@
-import { useSnackBar } from 'client/hooks'
-
 const MIN_REQ_TIME_MS = 200
 
-const useAppRequest = () => {
+const useAppRequest = (displayRequestTimeoutError: () => void) => {
   const getAbortController = (
     timeout: number // in seconds
   ): {
     signal: AbortSignal
     clear: () => void
   } => {
-    const { displayRequestTimeoutError } = useSnackBar()
     const controller = new AbortController()
 
     controller.signal.addEventListener('abort', () => {
