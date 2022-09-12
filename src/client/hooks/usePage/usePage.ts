@@ -38,6 +38,7 @@ export default () => {
       } else {
         push(finalPath)
       }
+      window.scrollTo(0, 0)
     }
   }
 

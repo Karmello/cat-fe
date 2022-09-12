@@ -81,10 +81,6 @@ const RootPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
-
   if (token && !isUserLoggedIn && !isSuccess && !isError) {
     return <Loader isLoading />
   }
