@@ -175,11 +175,7 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
       <div {...swipeHandlers}>
         <Heading data={question} />
         {isMakingRequest ? (
-          <>
-            <Divider hidden section />
-            <Divider hidden section />
-            <Form loading />
-          </>
+          <Form loading style={{ paddingTop: 50, paddingBottom: 50 }} />
         ) : displaySubmitForm ? (
           <SubmitForm
             question={question}
