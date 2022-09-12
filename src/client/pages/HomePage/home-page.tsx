@@ -3,21 +3,18 @@ import { useTranslation } from 'react-i18next'
 import { Divider } from 'semantic-ui-react'
 
 import { Filter, ApiUrlPath } from 'atw-shared/utils'
-import { ModalName } from 'client/utils'
+import { State } from 'client/utils'
 import { QuestionsList } from 'client/components'
-import { useStoreData, useSnackBar } from 'client/hooks'
+import { useSnackBar } from 'client/hooks'
 import { useGetStats, useGetTopQuestions } from 'client/api'
 import { getQueryClient } from 'client/setup/render'
 
 import Steps from './steps'
 import Stats from './stats'
 import UsersList from './users-list'
+import { useSelector } from 'react-redux'
 
 const HomePage = () => {
-  const {
-    environment: { API_PATH },
-    modal,
-  } = useStoreData()
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
   const queryClient = getQueryClient()
@@ -32,7 +29,10 @@ const HomePage = () => {
     },
   })
 
-  const isQuestionModalOpen = modal[ModalName.QuestionModal].open
+  const isQuestionModalOpen = useSelector(
+    (state: State) => state.modal.QUESTION_MODAL.open
+  )
+  const { API_PATH } = useSelector((state: State) => state.environment)
 
   useEffect(() => {
     if (isQuestionModalOpen) {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { Divider, Icon, Form } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
@@ -8,9 +8,9 @@ import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
 import { IQuestion } from 'atw-shared/utils'
-import { ModalName, QuestionSubmitFormValues } from 'client/utils'
+import { ModalName, QuestionSubmitFormValues, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { useStoreData, useSnackBar } from 'client/hooks'
+import { useSnackBar } from 'client/hooks'
 import { isAccountConfirmed } from 'client/hooks/useStoreData'
 
 import {
@@ -45,11 +45,12 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
     }
   }, [isInReanswerMode, data?.voting, setModalSize])
 
-  const {
-    page,
-    modal,
-    api: { newQuestion },
-  } = useStoreData()
+  const { tab, user, search, pageNo } = useSelector(
+    (state: State) => state.page.BROWSE_QUESTIONS_PAGE
+  )
+
+  const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
+  const { newQuestion } = useSelector((state: State) => state.api)
 
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer({
     onError: err => {
@@ -69,10 +70,10 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
 
   const { data: questionsData } = useGetQuestions({
     params: {
-      filter: page.BROWSE_QUESTIONS_PAGE.tab,
-      userFilter: page.BROWSE_QUESTIONS_PAGE.user,
-      search: page.BROWSE_QUESTIONS_PAGE.search,
-      pageNo: page.BROWSE_QUESTIONS_PAGE.pageNo,
+      filter: tab,
+      userFilter: user,
+      search: search,
+      pageNo: pageNo,
     },
   })
   const { data: topQuestionsData } = useGetTopQuestions()
@@ -80,7 +81,6 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
   let question = data
 
   if (!question) {
-    const { questionId } = modal[ModalName.QuestionModal]
     if (pathname === '/home') {
       question = topQuestionsData.data.find(q => q._id === questionId)
     } else if (pathname === '/browse') {

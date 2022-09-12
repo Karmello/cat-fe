@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
 import { useEffect, useState, useCallback } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 // import { DevTool } from '@hookform/devtools'
 import { Form, Button, Divider, Grid } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
@@ -15,8 +15,8 @@ import {
 } from 'atw-shared/utils'
 
 import { hasCredentialAllCharsValid } from 'atw-shared/validation'
-import { UpdateUserDetailsFormValues } from 'client/utils'
-import { useDate, useApiDataMapper, useSnackBar, useStoreData } from 'client/hooks'
+import { State, UpdateUserDetailsFormValues } from 'client/utils'
+import { useDate, useApiDataMapper, useSnackBar } from 'client/hooks'
 import { useGetCountries, useUpdateUser } from 'client/api'
 import { setUser, setAccountStatus } from 'client/store/actions'
 
@@ -26,7 +26,10 @@ const UpdateUserDetailsForm = () => {
   const dispatch = useDispatch()
   const { getAccountStatus, parseApiErrors } = useApiDataMapper()
   const { displaySnackBar } = useSnackBar()
-  const { api } = useStoreData()
+
+  const { username, dateOfBirth, country, sex } = useSelector(
+    (state: State) => state.api.user
+  )
 
   const [apiErrors, setApiErrors] = useState(null)
 
@@ -40,10 +43,10 @@ const UpdateUserDetailsForm = () => {
   } = useForm({
     mode: 'onChange',
     defaultValues: {
-      username: api.user.username,
-      dateOfBirth: api.user.dateOfBirth,
-      country: api.user.country,
-      sex: api.user.sex,
+      username,
+      dateOfBirth,
+      country,
+      sex,
     },
   })
 

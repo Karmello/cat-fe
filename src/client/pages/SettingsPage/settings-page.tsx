@@ -1,11 +1,10 @@
 import { useMemo, useCallback } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { APP_ICONS, PageKey } from 'client/utils'
+import { APP_ICONS, PageKey, State } from 'client/utils'
 import { SectionContainer, FluidMenu } from 'client/components'
-import { useStoreData } from 'client/hooks'
 import { getQueryClient } from 'client/setup/render'
 import { isAccountConfirmed } from 'client/hooks/useStoreData/useStoreData'
 import { setPageState } from 'client/store/actions'
@@ -20,10 +19,8 @@ const SettingsPage = () => {
   const { t } = useTranslation()
   const queryClient = getQueryClient()
 
-  const {
-    page,
-    api: { user },
-  } = useStoreData()
+  const user = useSelector((state: State) => state.api.user)
+  const { tabNo } = useSelector((state: State) => state.page.SETTINGS_PAGE)
 
   const dispatch = useDispatch()
 
@@ -72,8 +69,6 @@ const SettingsPage = () => {
       },
     ]
   }, [accountConfirmed, user.config.payment?.type, onTabSwitch, t])
-
-  const tabNo = page.SETTINGS_PAGE.tabNo
 
   if (!user) return null
 

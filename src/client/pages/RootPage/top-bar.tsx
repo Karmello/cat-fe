@@ -1,22 +1,22 @@
+import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { useStoreData, usePage } from 'client/hooks'
+import { usePage } from 'client/hooks'
 import { isAccountFull } from 'client/hooks/useStoreData/useStoreData'
 
 import styles from './styles.module.css'
 import { setLoggedOut } from 'client/hooks/useStoreData'
+import { State } from 'client/utils'
 
 const TopBar = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
 
-  const {
-    app: { accountStatus },
-    environment: { DONATION_PAYMENT_LINK },
-    api: { user },
-  } = useStoreData()
+  const user = useSelector((state: State) => state.api.user)
+  const accountStatus = useSelector((state: State) => state.app.accountStatus)
+  const { DONATION_PAYMENT_LINK } = useSelector((state: State) => state.environment)
 
   const onDonationClick = () => window.open(DONATION_PAYMENT_LINK, '_blank')
 

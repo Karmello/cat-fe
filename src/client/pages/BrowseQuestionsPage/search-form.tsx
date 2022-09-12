@@ -1,13 +1,12 @@
 import { useCallback } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Divider, Label, Icon, Form } from 'semantic-ui-react'
 // import { DevTool } from '@hookform/devtools'
 
 import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
-import { PageKey } from 'client/utils'
+import { PageKey, State } from 'client/utils'
 import { setPageState } from 'client/store/actions'
-import { useStoreData } from 'client/hooks'
 import { UseFormReturn } from 'react-hook-form'
 
 type Props = {
@@ -19,7 +18,8 @@ type Props = {
 const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
-  const { page } = useStoreData()
+
+  const user = useSelector((state: State) => state.page.BROWSE_QUESTIONS_PAGE.user)
 
   const {
     register,
@@ -47,10 +47,10 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
 
   return (
     <>
-      {page.BROWSE_QUESTIONS_PAGE.user && (
+      {user && (
         <div style={{ textAlign: 'right' }}>
           <Label size="large">
-            {page.BROWSE_QUESTIONS_PAGE.user.username}
+            {user.username}
             <Icon name="delete" onClick={onUserFilterClear} />
           </Label>
           <Divider hidden />

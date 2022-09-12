@@ -1,20 +1,19 @@
 import { useMemo } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { Icon, Modal, Button } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { ModalName } from 'client/utils'
+import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { useStoreData } from 'client/hooks'
 
 const NoAccessModal = () => {
   const { t } = useTranslation()
 
-  const {
-    app: { accountStatus },
-    modal,
-  } = useStoreData()
+  const accountStatus = useSelector((state: State) => state.app.accountStatus)
+  const isNoAccessModalOpen = useSelector(
+    (state: State) => state.modal.NO_ACCESS_MODAL.open
+  )
 
   const dispatch = useDispatch()
 
@@ -37,12 +36,7 @@ const NoAccessModal = () => {
     const icon = <Icon name="lock" color="red" style={{ marginRight: 10 }} />
 
     return (
-      <Modal
-        size="tiny"
-        open={modal.NO_ACCESS_MODAL.open}
-        onClose={onClose}
-        centered={true}
-      >
+      <Modal size="tiny" open={isNoAccessModalOpen} onClose={onClose} centered={true}>
         <Modal.Header>
           {icon}
           {t('app.modals.noAccess.header')}
@@ -55,7 +49,7 @@ const NoAccessModal = () => {
         </Modal.Actions>
       </Modal>
     )
-  }, [modal.NO_ACCESS_MODAL.open, accountStatus, MSG_TEXT, dispatch, t])
+  }, [isNoAccessModalOpen, accountStatus, MSG_TEXT, dispatch, t])
 }
 
 export default NoAccessModal

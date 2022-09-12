@@ -1,21 +1,17 @@
 import { useCallback, useMemo } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { Snackbar as MaterialSnackbar } from '@material-ui/core'
 import Alert from '@material-ui/lab/Alert'
 
 import { toggleSnackBar } from 'client/store/actions'
-import { useStoreData } from 'client/hooks'
+import { State } from 'client/utils'
 
 const msgStyle = { fontSize: '14px' }
 const linkContainerStyle = { paddingTop: '3px' }
 const linkStyle = { fontSize: '14px', color: 'black' }
 
 const SnackBar = () => {
-  const {
-    app: {
-      snackBar: { type, msg, link },
-    },
-  } = useStoreData()
+  const { link, msg, type } = useSelector((state: State) => state.app.snackBar)
 
   const dispatch = useDispatch()
 

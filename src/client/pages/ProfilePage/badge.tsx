@@ -1,10 +1,10 @@
 import { Header, Icon, Divider, Segment, Button, Loader, Popup } from 'semantic-ui-react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
 import { Filter, IUser } from 'atw-shared/utils'
-import { COUNTRY_FLAG_SIZE, PageKey } from 'client/utils'
-import { useDate, useStoreData, useUrlManager, usePage } from 'client/hooks'
+import { COUNTRY_FLAG_SIZE, PageKey, State } from 'client/utils'
+import { useDate, useUrlManager, usePage } from 'client/hooks'
 import { useGetCountries } from 'client/api'
 import { isAccountFull, isAccountConfirmed } from 'client/hooks/useStoreData'
 import { setPageState } from 'client/store/actions'
@@ -31,9 +31,7 @@ const Badge = ({ data, isLoading }: Props) => {
 
   const { data: countries } = useGetCountries({})
 
-  const {
-    api: { user },
-  } = useStoreData()
+  const user = useSelector((state: State) => state.api.user)
 
   const countryLabel =
     data && countries?.find(item => item.value === data.user.country).text

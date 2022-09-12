@@ -1,10 +1,9 @@
 import { useEffect } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
-import { ModalName } from 'client/utils'
+import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { RootPage } from 'client/pages'
-import { useStoreData } from 'client/hooks'
 
 import SnackBar from './snack-bar'
 import NoAccessModal from './no-access-modal'
@@ -15,7 +14,9 @@ import DeleteAccountModal from './delete-account-modal'
 
 const App = () => {
   const dispatch = useDispatch()
-  const { modal } = useStoreData()
+  const isQuestionModalOpen = useSelector(
+    (state: State) => state.modal.QUESTION_MODAL
+  ).open
 
   useEffect(() => {
     const jssStyles = document.querySelector('#jss-server-side')
@@ -37,7 +38,7 @@ const App = () => {
       <DeleteQuestionModal />
       <ReportQuestionModal />
       <DeleteAccountModal />
-      {modal?.[ModalName.QuestionModal].open && <QuestionModal />}
+      {isQuestionModalOpen && <QuestionModal />}
       <RootPage />
     </div>
   )

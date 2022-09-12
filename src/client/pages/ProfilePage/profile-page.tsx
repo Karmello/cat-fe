@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { Grid } from 'semantic-ui-react'
 import qs from 'qs'
 
-import { PageKey } from 'client/utils'
+import { PageKey, State } from 'client/utils'
 import { UserAvatar, SectionContainer } from 'client/components'
 import { useGetUser } from 'client/api'
-import { useStoreData, useUrlManager, useAvatarBlobs, usePage } from 'client/hooks'
+import { useUrlManager, useAvatarBlobs, usePage } from 'client/hooks'
 
 import Badge from './badge'
 
@@ -16,9 +16,7 @@ const ProfilePage = () => {
   const { remove } = useAvatarBlobs()
   const { navigateTo } = usePage()
 
-  const {
-    api: { user },
-  } = useStoreData()
+  const user = useSelector((state: State) => state.api.user)
 
   const dispatch = useDispatch()
   const { pathname, search } = useLocation()

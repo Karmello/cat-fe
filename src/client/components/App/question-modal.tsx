@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { Modal } from 'semantic-ui-react'
 import isEmpty from 'lodash/isEmpty'
 
-import { ModalName } from 'client/utils'
+import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { Question } from 'client/components'
-import { useStoreData, useSnackBar } from 'client/hooks'
+import { useSnackBar } from 'client/hooks'
 import { useGetQuestion } from 'client/api'
 import { getQueryClient } from 'client/setup/render'
 
 const QuestionModal = () => {
   const [modalSize, setModalSize] = useState<'tiny' | 'large'>('tiny')
+  const modal = useSelector((state: State) => state.modal)
 
   const queryClient = getQueryClient()
-  const { modal } = useStoreData()
   const dispatch = useDispatch()
   const { displaySnackBar } = useSnackBar()
 

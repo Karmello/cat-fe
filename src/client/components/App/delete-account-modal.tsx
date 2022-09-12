@@ -1,10 +1,10 @@
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Modal, Header, Button, Icon, Segment, Form, Loader } from 'semantic-ui-react'
 
-import { ModalName } from 'client/utils'
+import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { useStoreData, useSnackBar } from 'client/hooks'
+import { useSnackBar } from 'client/hooks'
 import { useGetDeactivationLink } from 'client/api'
 import { getQueryClient } from 'client/setup/render'
 
@@ -13,7 +13,10 @@ const DeleteAccountModal = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const { displaySnackBar } = useSnackBar()
-  const { modal } = useStoreData()
+
+  const isDeleteAccountModalOpen = useSelector(
+    (state: State) => state.modal.DELETE_ACCOUNT_MODAL
+  ).open
 
   const { isFetching, refetch: getDeactivationLink } = useGetDeactivationLink({
     onSuccess: data => {
@@ -41,7 +44,7 @@ const DeleteAccountModal = () => {
   }
 
   return (
-    <Modal size="tiny" open={modal.DELETE_ACCOUNT_MODAL.open} onClose={onCancelClick}>
+    <Modal size="tiny" open={isDeleteAccountModalOpen} onClose={onCancelClick}>
       <Header
         icon={<Icon name="warning sign" color="red" />}
         content={t('app.modals.deleteAccount.header')}

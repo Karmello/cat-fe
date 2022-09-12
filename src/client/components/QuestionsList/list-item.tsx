@@ -3,7 +3,8 @@ import { Header, Segment } from 'semantic-ui-react'
 
 import { IQuestion, AccountStatus } from 'atw-shared/utils'
 import { UserAvatar } from 'client/components'
-import { useStoreData } from 'client/hooks'
+import { useSelector } from 'react-redux'
+import { State } from 'client/utils'
 
 type Props = {
   activePage: number
@@ -15,9 +16,7 @@ type Props = {
 const ListItem = (props: Props) => {
   const { item, onItemClick, onAvatarClick } = props
 
-  const {
-    app: { accountStatus },
-  } = useStoreData()
+  const { accountStatus } = useSelector((state: State) => state.app)
 
   const [isTextHovered, setIsTextHovered] = useState<boolean>(false)
 

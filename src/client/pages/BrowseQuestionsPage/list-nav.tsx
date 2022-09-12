@@ -1,12 +1,11 @@
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
-import { PageKey } from 'client/utils'
+import { PageKey, State } from 'client/utils'
 import { formatNumber } from 'client/helpers'
 import { setPageState } from 'client/store/actions'
-import { useStoreData } from 'client/hooks'
 
 import styles from './styles.module.css'
 
@@ -21,7 +20,10 @@ type Props = {
 const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
-  const { page } = useStoreData()
+
+  const { pageNo: activePage } = useSelector(
+    (state: State) => state.page.BROWSE_QUESTIONS_PAGE
+  )
 
   const totalPages = Math.ceil(data.count / READ_QUESTIONS_MAX)
 
@@ -30,8 +32,6 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
       dispatch(setPageState(PageKey.BrowseQuestionsPage, { pageNo }))
     }
   }
-
-  const activePage = page.BROWSE_QUESTIONS_PAGE.pageNo
 
   const NavDropdown = (
     <Dropdown

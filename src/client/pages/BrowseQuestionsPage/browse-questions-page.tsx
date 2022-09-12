@@ -1,12 +1,12 @@
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { Divider } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
 
 import { SectionContainer, QuestionsList, FluidMenu } from 'client/components'
-import { useStoreData, useSnackBar } from 'client/hooks'
+import { useSnackBar } from 'client/hooks'
 import { isAccountFull } from 'client/hooks/useStoreData'
 import { useGetQuestions } from 'client/api'
-import { PageKey } from 'client/utils'
+import { PageKey, State } from 'client/utils'
 import { setPageState } from 'client/store/actions'
 
 import SearchForm from './search-form'
@@ -16,8 +16,11 @@ import { Filter } from 'atw-shared/utils'
 
 const BrowseQuestionsPage = () => {
   const dispatch = useDispatch()
-  const { page } = useStoreData()
   const { displaySnackBar } = useSnackBar()
+
+  const { tab, user, search, pageNo } = useSelector(
+    (state: State) => state.page.BROWSE_QUESTIONS_PAGE
+  )
 
   const form = useForm({
     mode: 'onChange',
@@ -28,14 +31,14 @@ const BrowseQuestionsPage = () => {
 
   const { data, refetch, isFetching, isLoading } = useGetQuestions({
     params: {
-      filter: page.BROWSE_QUESTIONS_PAGE.tab,
-      userFilter: page.BROWSE_QUESTIONS_PAGE.user,
-      search: page.BROWSE_QUESTIONS_PAGE.search,
-      pageNo: page.BROWSE_QUESTIONS_PAGE.pageNo,
+      filter: tab,
+      userFilter: user,
+      search,
+      pageNo,
     },
     onSuccess: data => {
       form.reset({
-        search: page.BROWSE_QUESTIONS_PAGE.search,
+        search,
       })
       if (!data?.data?.length) {
         dispatch(setPageState(PageKey.BrowseQuestionsPage, { pageNo: 1 }))
@@ -48,18 +51,15 @@ const BrowseQuestionsPage = () => {
     },
   })
 
-  const onSubmitClick = ({ search }) => {
-    if (search !== page.BROWSE_QUESTIONS_PAGE.search) {
+  const onSubmitClick = data => {
+    if (data.search !== search) {
       dispatch(setPageState(PageKey.BrowseQuestionsPage, { search }))
     } else {
       refetch()
     }
   }
 
-  const showMenu =
-    isAccountFull() &&
-    page.BROWSE_QUESTIONS_PAGE.tab !== Filter.All &&
-    !page.BROWSE_QUESTIONS_PAGE.user
+  const showMenu = isAccountFull() && tab !== Filter.All && !user
 
   const visibleMenuItems = FORM_CONFIG.filter(({ label }) => label)
 
@@ -81,9 +81,7 @@ const BrowseQuestionsPage = () => {
               }
             },
           }))}
-          activeItemIndex={visibleMenuItems.findIndex(
-            item => item.filter === page.BROWSE_QUESTIONS_PAGE.tab
-          )}
+          activeItemIndex={visibleMenuItems.findIndex(item => item.filter === tab)}
           hideMenu={!showMenu}
         >
           <div style={{ maxWidth: 450, margin: '0 auto' }}>
@@ -98,11 +96,7 @@ const BrowseQuestionsPage = () => {
         <ListNav data={data} isLoading={isLoading || isFetching} />
       </SectionContainer>
       <Divider hidden section />
-      <QuestionsList
-        activePage={page.BROWSE_QUESTIONS_PAGE.pageNo}
-        isLoading={isFetching}
-        data={data?.data}
-      />
+      <QuestionsList activePage={pageNo} isLoading={isFetching} data={data?.data} />
     </>
   )
 }

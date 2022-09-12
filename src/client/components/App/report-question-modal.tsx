@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useForm, Controller } from 'react-hook-form'
 // import { DevTool } from '@hookform/devtools'
 import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { ReportReason } from 'atw-shared/utils'
-import { ModalName } from 'client/utils'
-import { useStoreData, useSnackBar } from 'client/hooks'
+import { ModalName, State } from 'client/utils'
+import { useSnackBar } from 'client/hooks'
 import { useCreateReport } from 'client/api'
 import { toggleModal } from 'client/store/actions'
 import { getQueryClient } from 'client/setup/render'
@@ -17,7 +17,11 @@ const ReportQuestionModal = () => {
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
   const queryClient = getQueryClient()
-  const { modal } = useStoreData()
+
+  const isReportQuestionModalOpen = useSelector(
+    (state: State) => state.modal.REPORT_QUESTION_MODAL.open
+  )
+  const questionId = useSelector((state: State) => state.modal.QUESTION_MODAL.questionId)
 
   const {
     control,
@@ -46,10 +50,10 @@ const ReportQuestionModal = () => {
   })
 
   useEffect(() => {
-    if (!modal.REPORT_QUESTION_MODAL.open) {
+    if (!isReportQuestionModalOpen) {
       reset()
     }
-  }, [modal.REPORT_QUESTION_MODAL.open, reset])
+  }, [isReportQuestionModalOpen, reset])
 
   const onCancel = () => {
     if (!queryClient.isFetching() && !queryClient.isMutating()) {
@@ -57,12 +61,12 @@ const ReportQuestionModal = () => {
     }
   }
 
-  if (!modal.REPORT_QUESTION_MODAL.open) return null
+  if (!isReportQuestionModalOpen) return null
 
   return (
     <Modal
       size="tiny"
-      open={modal.REPORT_QUESTION_MODAL.open}
+      open={isReportQuestionModalOpen}
       onClose={onCancel}
       centered={true}
     >
@@ -152,7 +156,7 @@ const ReportQuestionModal = () => {
             color="red"
             onClick={handleSubmit(({ reason }) => {
               return createReport({
-                questionId: modal.QUESTION_MODAL.questionId,
+                questionId,
                 reportReason: reason,
               })
             })}

@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { Form, Button, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
-import { ModalName } from 'client/utils'
-import { useStoreData, useSnackBar } from 'client/hooks'
+import { ModalName, State } from 'client/utils'
+import { useSnackBar } from 'client/hooks'
 import { useDeleteQuestion } from 'client/api'
 import { toggleModal } from 'client/store/actions'
 import { getQueryClient } from 'client/setup/render'
@@ -14,7 +14,12 @@ const DeleteQuestionModal = () => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
-  const { modal } = useStoreData()
+
+  const isDeleteQuestionModalOpen = useSelector(
+    (state: State) => state.modal.DELETE_QUESTION_MODAL
+  ).open
+
+  const questionId = useSelector((state: State) => state.modal.QUESTION_MODAL.questionId)
 
   const { mutateAsync: deleteQuestion, isLoading: isDeleting } = useDeleteQuestion({
     onSuccess: data => {
@@ -33,11 +38,11 @@ const DeleteQuestionModal = () => {
   })
 
   return useMemo(() => {
-    if (!modal.DELETE_QUESTION_MODAL.open) return null
+    if (!isDeleteQuestionModalOpen) return null
 
     const onDelete = () => {
       deleteQuestion({
-        questionId: modal.QUESTION_MODAL.questionId,
+        questionId,
       })
     }
 
@@ -50,7 +55,7 @@ const DeleteQuestionModal = () => {
     return (
       <Modal
         size="tiny"
-        open={modal.DELETE_QUESTION_MODAL.open}
+        open={isDeleteQuestionModalOpen}
         onClose={onCloseClick}
         centered={true}
       >
@@ -87,8 +92,8 @@ const DeleteQuestionModal = () => {
       </Modal>
     )
   }, [
-    modal.DELETE_QUESTION_MODAL.open,
-    modal.QUESTION_MODAL.questionId,
+    isDeleteQuestionModalOpen,
+    questionId,
     isDeleting,
     deleteQuestion,
     dispatch,
