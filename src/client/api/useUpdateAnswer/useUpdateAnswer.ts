@@ -1,10 +1,10 @@
 import { useMutation } from '@tanstack/react-query'
+import { useSelector } from 'react-redux'
 import values from 'lodash/values'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg, IAnswer } from 'atw-shared/utils'
-import { getStore } from 'client/store'
 import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
-import { QuestionSubmitFormValues } from 'client/utils'
+import { QuestionSubmitFormValues, State } from 'client/utils'
 
 type TData = {
   answer: IAnswer
@@ -27,7 +27,8 @@ export default ({ onError }: Args) => {
   const { displayRequestTimeoutError } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { getItem } = useLocalStorage()
-  const { API_PATH } = getStore().getState().environment
+  const { API_PATH } = useSelector((state: State) => state.environment)
+
   const url = API_PATH + ApiUrlPath.Answer
 
   const updateAnswer = async ({ question, formValues }: TVariables) => {

@@ -1,6 +1,7 @@
+import { useHistory } from 'react-router-dom'
 import qs from 'qs'
 
-import { getHistory, getQueryClient } from 'client/setup/render'
+import { getQueryClient } from 'client/setup/render'
 
 type Args = {
   path: string
@@ -10,6 +11,8 @@ type Args = {
 }
 
 export default () => {
+  const { push, replace, location } = useHistory()
+
   const navigateTo = ({
     path,
     query,
@@ -24,7 +27,6 @@ export default () => {
       }
     }
 
-    const { push, replace, location } = getHistory()
     let currentPath = location.pathname
     if (location.search) currentPath += location.search
 

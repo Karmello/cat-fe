@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
+import { useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'atw-shared/utils'
-import { ModalName } from 'client/utils'
-import { getStore } from 'client/store'
+import { State } from 'client/utils'
 import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
 
 type TData = {
@@ -39,11 +39,14 @@ type ReqParams = {
 export default (args: Args) => {
   const { displayRequestTimeoutError } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
-  const { environment, modal } = getStore().getState()
   const { pathname } = useLocation()
   const { getItem } = useLocalStorage()
+  const { API_PATH } = useSelector((state: State) => state.environment)
+  const isQuestionModalOpen = useSelector(
+    (state: State) => state.modal.QUESTION_MODAL.open
+  )
 
-  const url = environment.API_PATH + ApiUrlPath.Questions
+  const url = API_PATH + ApiUrlPath.Questions
 
   const getParams = (): ReqParams => {
     const { filter, userFilter, search, pageNo } = args.params
@@ -77,7 +80,7 @@ export default (args: Args) => {
   }
 
   return useQuery<TData, TError>([url, args.params], getQuestions, {
-    enabled: pathname === '/browse' && !modal[ModalName.QuestionModal].open,
+    enabled: pathname === '/browse' && !isQuestionModalOpen,
     keepPreviousData: true,
     cacheTime: 0,
     onSuccess: args.onSuccess,

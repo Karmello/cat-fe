@@ -1,11 +1,11 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import ReactDOM from 'react-dom'
 import { Store } from 'redux'
 import { Provider } from 'react-redux'
 import { Router } from 'react-router-dom'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-
-import { createBrowserHistory, History } from 'history'
+import { createBrowserHistory } from 'history'
 
 import { AppMsgCode, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { State } from 'client/utils'
@@ -14,7 +14,6 @@ import { App } from 'client/components'
 import { useLocalStorage, useSnackBar, useStoreData } from 'client/hooks'
 
 let store: Store<State>
-let history: History
 let queryClient: QueryClient
 
 const parseDomInitState = (): State | null => {
@@ -23,25 +22,24 @@ const parseDomInitState = (): State | null => {
   return JSON.parse(decodeURIComponent(initialStateElement.innerHTML))
 }
 
-const onSettled = (data, err) => {
-  const { displaySnackBar } = useSnackBar()
-  const { getItem, removeItem } = useLocalStorage()
-  const { setLoggedOut } = useStoreData()
-  const token = getItem(X_AUTH_TOKEN)
-
-  if (token && err?.msg?.code === AppMsgCode.AuthenticationFailed) {
-    removeItem(X_AUTH_TOKEN)
-    setLoggedOut()
-    history.push('/auth')
-    displaySnackBar(err.msg)
-  }
-}
-
 export default () => {
+  const onSettled = (data, err) => {
+    const { displaySnackBar } = useSnackBar()
+    const { getItem, removeItem } = useLocalStorage()
+    const { setLoggedOut } = useStoreData()
+    const token = getItem(X_AUTH_TOKEN)
+
+    if (token && err?.msg?.code === AppMsgCode.AuthenticationFailed) {
+      removeItem(X_AUTH_TOKEN)
+      setLoggedOut()
+      history.push('/auth')
+      displaySnackBar(err.msg)
+    }
+  }
+
   const rootElement = document.getElementById('root')
   const initialState = parseDomInitState()
-
-  if (!history) history = createBrowserHistory()
+  const history = createBrowserHistory()
 
   // SSR on
   if (initialState) {
@@ -80,12 +78,6 @@ export default () => {
     </Provider>,
     rootElement
   )
-}
-
-export const getHistory = (): History => history
-
-export const setHistory = (newHistory: History) => {
-  history = newHistory
 }
 
 export const getQueryClient = (): QueryClient => queryClient

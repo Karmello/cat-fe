@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
+import { useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, AppMsg } from 'atw-shared/utils'
-import { getStore } from 'client/store'
-import { ModalName } from 'client/utils'
+import { State } from 'client/utils'
 import { useAppRequest, useSnackBar } from 'client/hooks'
 
 type TData = {
@@ -24,8 +24,12 @@ export default () => {
   const { displayRequestTimeoutError } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { pathname } = useLocation()
-  const { environment, modal } = getStore().getState()
-  const url = environment.API_PATH + ApiUrlPath.Stats
+  const { API_PATH } = useSelector((state: State) => state.environment)
+  const isQuestionModalOpen = useSelector(
+    (state: State) => state.modal.QUESTION_MODAL.open
+  )
+
+  const url = API_PATH + ApiUrlPath.Stats
 
   const getStats = async () => {
     const abortController = getAbortController(25)
@@ -42,7 +46,7 @@ export default () => {
   }
 
   return useQuery<TData, TError>([url], getStats, {
-    enabled: pathname === '/home' && !modal[ModalName.QuestionModal].open,
+    enabled: pathname === '/home' && !isQuestionModalOpen,
     refetchInterval: TEN_MINUTES,
     refetchIntervalInBackground: true,
     staleTime: TEN_MINUTES,

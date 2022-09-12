@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
+import { useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'atw-shared/utils'
-import { getStore } from 'client/store'
 import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
-import { ModalName } from 'client/utils'
+import { State } from 'client/utils'
 
 type TData = {
   count: number
@@ -26,8 +26,12 @@ export default (args?: Args) => {
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { getItem } = useLocalStorage()
   const { pathname } = useLocation()
-  const { environment, modal } = getStore().getState()
-  const url = environment.API_PATH + ApiUrlPath.Questions
+  const { API_PATH } = useSelector((state: State) => state.environment)
+  const isQuestionModalOpen = useSelector(
+    (state: State) => state.modal.QUESTION_MODAL.open
+  )
+
+  const url = API_PATH + ApiUrlPath.Questions
 
   const getTopQuestions = async () => {
     const token = getItem(X_AUTH_TOKEN)
@@ -58,7 +62,7 @@ export default (args?: Args) => {
   }
 
   return useQuery<TData, TError>([url, Filter.Top], getTopQuestions, {
-    enabled: pathname === '/home' && !modal[ModalName.QuestionModal].open,
+    enabled: pathname === '/home' && !isQuestionModalOpen,
     refetchInterval: TEN_MINUTES,
     refetchIntervalInBackground: true,
     staleTime: TEN_MINUTES,

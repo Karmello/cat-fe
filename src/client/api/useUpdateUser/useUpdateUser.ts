@@ -1,10 +1,10 @@
 import { useMutation } from '@tanstack/react-query'
+import { useSelector } from 'react-redux'
 import { Error } from 'mongoose'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
-import { getStore } from 'client/store'
 import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
-import { UpdateUserDetailsFormValues } from 'client/utils'
+import { State, UpdateUserDetailsFormValues } from 'client/utils'
 
 type TData = {
   user: IUser
@@ -27,8 +27,9 @@ export default ({ onSuccess, onError }: Args) => {
   const { displayRequestTimeoutError } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { getItem } = useLocalStorage()
-  const { environment } = getStore().getState()
-  const url = environment.API_PATH + ApiUrlPath.User
+  const { API_PATH } = useSelector((state: State) => state.environment)
+
+  const url = API_PATH + ApiUrlPath.User
 
   const updateUser = async (formValues: TVariables): Promise<TData> => {
     const token = getItem(X_AUTH_TOKEN)

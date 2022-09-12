@@ -1,10 +1,10 @@
 import { useMutation } from '@tanstack/react-query'
+import { useSelector } from 'react-redux'
 import values from 'lodash/values'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
-import { getStore } from 'client/store'
 import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
-import { CreateQuestionFormValues } from 'client/utils'
+import { CreateQuestionFormValues, State } from 'client/utils'
 
 type TData = {
   question: IQuestion
@@ -26,8 +26,9 @@ export default ({ onSuccess, onError }: Args) => {
   const { displayRequestTimeoutError } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { getItem } = useLocalStorage()
-  const { environment } = getStore().getState()
-  const url = environment.API_PATH + ApiUrlPath.Question
+  const { API_PATH } = useSelector((state: State) => state.environment)
+
+  const url = API_PATH + ApiUrlPath.Question
 
   const createQuestion = async (formValues: CreateQuestionFormValues) => {
     const token = getItem(X_AUTH_TOKEN)

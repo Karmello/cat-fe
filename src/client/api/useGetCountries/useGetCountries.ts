@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
+import { useSelector } from 'react-redux'
 
 import { ApiUrlPath, AppMsg, ICountry } from 'atw-shared/utils'
-import { getStore } from 'client/store'
 import { useAppRequest, useSnackBar } from 'client/hooks'
+import { State } from 'client/utils'
 
 type TBody = { countries: ICountry[] }
 
@@ -35,7 +36,8 @@ const transformData = (body: TBody): TData => {
 export default ({ onError }: Args) => {
   const { displayRequestTimeoutError } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
-  const { API_PATH } = getStore().getState().environment
+  const { API_PATH } = useSelector((state: State) => state.environment)
+
   const url = API_PATH + ApiUrlPath.Countries
 
   const getCountries = async () => {

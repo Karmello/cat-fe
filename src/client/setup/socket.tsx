@@ -1,15 +1,15 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { io, Socket } from 'socket.io-client'
+import { useHistory } from 'react-router-dom'
 
 import { SocketEvent, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { SOCKET_IO_PATH } from 'client/utils'
 import { getStore } from 'client/store'
-import { getHistory } from 'client/setup/render'
 import { useStoreData, useLocalStorage } from 'client/hooks'
 
 let socket: Socket
 
 export const setupSocket = () => {
-  const { push } = getHistory()
   const { getState } = getStore()
   const { setLoggedOut } = useStoreData()
   const { removeItem } = useLocalStorage()
@@ -23,6 +23,7 @@ export const setupSocket = () => {
   })
 
   socket.on(SocketEvent.Logout, () => {
+    const { push } = useHistory()
     removeItem(X_AUTH_TOKEN)
     setLoggedOut()
     push('/auth')
