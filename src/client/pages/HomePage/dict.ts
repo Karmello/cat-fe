@@ -17,6 +17,10 @@ export default {
         title: 'Ask',
         description: 'Think of a question the service is missing and just create it !',
       },
+      share: {
+        title: 'Share',
+        description: "Share question links with people who don't know this app yet.",
+      },
     },
     stats: {
       answer: {

@@ -6,7 +6,7 @@ const Steps = () => {
   const { t } = useTranslation()
 
   return (
-    <Grid columns="3" stackable divided>
+    <Grid columns="4" stackable divided>
       <Grid.Column>
         <Header as="h4">
           <div style={{ marginBottom: '8px' }}>
@@ -32,6 +32,15 @@ const Steps = () => {
             <Icon name="write" color="red" />
           </div>
           <Header.Subheader>{t('homePage.steps.create.description')}</Header.Subheader>
+        </Header>
+      </Grid.Column>
+      <Grid.Column>
+        <Header as="h4">
+          <div style={{ marginBottom: '8px' }}>
+            <span style={{ marginRight: '8px' }}>{t('homePage.steps.share.title')}</span>
+            <Icon name="share square" color="red" />
+          </div>
+          <Header.Subheader>{t('homePage.steps.share.description')}</Header.Subheader>
         </Header>
       </Grid.Column>
     </Grid>
