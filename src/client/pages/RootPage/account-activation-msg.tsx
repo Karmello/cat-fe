@@ -26,12 +26,13 @@ const AccountActivationMsg = () => {
   })
 
   const user = useSelector((state: State) => state.api.user)
+  const { accountStatus } = useSelector((state: State) => state.app)
 
   const onClick = () => {
     getActivationLink()
   }
 
-  if (!user || isAccountConfirmed()) return null
+  if (!user || isAccountConfirmed(accountStatus)) return null
 
   return (
     <>

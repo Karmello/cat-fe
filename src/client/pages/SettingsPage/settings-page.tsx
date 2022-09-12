@@ -1,11 +1,11 @@
 import { useMemo, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, State } from 'client/utils'
 import { SectionContainer, FluidMenu } from 'client/components'
-import { getQueryClient } from 'client/setup/render'
 import { useStoreData } from 'client/hooks'
 import { setPageState } from 'client/store/actions'
 
@@ -17,10 +17,11 @@ import Payment from './payment'
 
 const SettingsPage = () => {
   const { t } = useTranslation()
-  const queryClient = getQueryClient()
+  const queryClient = useQueryClient()
   const { isAccountConfirmed } = useStoreData()
 
   const user = useSelector((state: State) => state.api.user)
+  const { accountStatus } = useSelector((state: State) => state.app)
   const { tabNo } = useSelector((state: State) => state.page.SETTINGS_PAGE)
 
   const dispatch = useDispatch()
@@ -36,7 +37,7 @@ const SettingsPage = () => {
     [dispatch, queryClient]
   )
 
-  const accountConfirmed = isAccountConfirmed()
+  const accountConfirmed = isAccountConfirmed(accountStatus)
 
   const menuItems = useMemo(() => {
     return [

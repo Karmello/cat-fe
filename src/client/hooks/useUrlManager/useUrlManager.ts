@@ -1,7 +1,6 @@
 import { AxiosResponse } from 'axios'
 
 import { IUser } from 'atw-shared/utils'
-import { getStore } from 'client/store'
 
 export default () => {
   const getCountryFlagUrl = (user: IUser) => {
@@ -9,11 +8,9 @@ export default () => {
     return `https://countryflagsapi.com/png/${user.country.toLowerCase()}`
   }
 
-  const getUserAvatarUrl = (userId: string): string => {
-    const store = getStore()
-    if (userId && store) {
-      const state = store.getState()
-      return `${state.environment.AWS_BUCKET_URL}/users/${userId}/avatar.png`
+  const getUserAvatarUrl = (userId: string, awsBucketUrl: string): string => {
+    if (userId) {
+      return `${awsBucketUrl}/users/${userId}/avatar.png`
     }
     return ''
   }

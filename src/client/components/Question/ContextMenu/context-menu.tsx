@@ -31,6 +31,7 @@ const ContextMenu = ({
   const { isAccountFull } = useStoreData()
 
   const { user } = useSelector((state: State) => state.api)
+  const { accountStatus } = useSelector((state: State) => state.app)
 
   const { refetch: refetchQuestion } = useGetQuestion({
     questionId: question._id.toString(),
@@ -66,7 +67,7 @@ const ContextMenu = ({
   let isReanswerable = false
 
   if (user) {
-    if (isAccountFull()) {
+    if (isAccountFull(accountStatus)) {
       isDeletable = user._id === question.creatorId
       isFollowable = user._id !== question.creatorId
       isReportable = user._id !== question.creatorId

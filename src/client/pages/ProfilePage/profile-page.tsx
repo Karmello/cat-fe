@@ -17,6 +17,7 @@ const ProfilePage = () => {
   const { navigateTo } = usePage()
 
   const user = useSelector((state: State) => state.api.user)
+  const { AWS_BUCKET_URL } = useSelector((state: State) => state.environment)
 
   const { pathname, search } = useLocation()
 
@@ -36,7 +37,7 @@ const ProfilePage = () => {
     if (pathname === '/profile') {
       const { _id } = qs.parse(search.substring(1))
       if (_id) {
-        remove(getUserAvatarUrl(_id.toString()))
+        remove(getUserAvatarUrl(_id.toString(), AWS_BUCKET_URL))
       }
       refetch()
     }

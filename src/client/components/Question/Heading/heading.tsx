@@ -1,9 +1,10 @@
 import { Header, Segment, Popup, Icon } from 'semantic-ui-react'
+import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion } from 'atw-shared/utils'
-import { APP_ICONS } from 'client/utils'
+import { APP_ICONS, State } from 'client/utils'
 import { UserAvatar } from 'client/components'
 import { useDate } from 'client/hooks'
 
@@ -14,6 +15,7 @@ type Props = {
 const Heading = ({ data }: Props) => {
   const { t } = useTranslation()
   const { passedSince } = useDate()
+  const { APP_LANG } = useSelector((state: State) => state.environment)
 
   const hideAnswersCountInfo = !data?.voting || isEmpty(data.voting)
 
@@ -30,7 +32,7 @@ const Heading = ({ data }: Props) => {
               <div style={{ paddingRight: 15, paddingBottom: 5 }}>
                 <Header.Subheader>
                   {t('question.content.creationDateInfo', {
-                    timePassed: passedSince(data.createdAt),
+                    timePassed: passedSince(data.createdAt, APP_LANG),
                     dateTime: new Date(data.createdAt).toLocaleString(),
                   })}
                 </Header.Subheader>

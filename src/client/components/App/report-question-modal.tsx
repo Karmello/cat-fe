@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useForm, Controller } from 'react-hook-form'
+import { useQueryClient } from '@tanstack/react-query'
 // import { DevTool } from '@hookform/devtools'
 import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
@@ -10,13 +11,12 @@ import { ModalName, State } from 'client/utils'
 import { useSnackBar } from 'client/hooks'
 import { useCreateReport } from 'client/api'
 import { toggleModal } from 'client/store/actions'
-import { getQueryClient } from 'client/setup/render'
 
 const ReportQuestionModal = () => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
-  const queryClient = getQueryClient()
+  const queryClient = useQueryClient()
 
   const isReportQuestionModalOpen = useSelector(
     (state: State) => state.modal.REPORT_QUESTION_MODAL.open

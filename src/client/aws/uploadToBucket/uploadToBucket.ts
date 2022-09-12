@@ -1,10 +1,13 @@
 import aws4 from 'aws4'
 
 import instance from 'client/aws'
-import { getStore } from 'client/store'
 
-export default async (url: string, data: unknown): Promise<unknown> => {
-  const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = getStore().getState().environment
+export default async (
+  url: string,
+  data: unknown,
+  accessKeyId: string,
+  secretAccessKey: string
+): Promise<unknown> => {
   const { hostname, pathname } = new URL(url)
 
   const signedRequest = aws4.sign(
@@ -20,8 +23,8 @@ export default async (url: string, data: unknown): Promise<unknown> => {
       data,
     },
     {
-      accessKeyId: AWS_ACCESS_KEY_ID,
-      secretAccessKey: AWS_SECRET_ACCESS_KEY,
+      accessKeyId,
+      secretAccessKey,
     }
   )
 

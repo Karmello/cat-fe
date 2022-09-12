@@ -1,15 +1,15 @@
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
+import { useQueryClient } from '@tanstack/react-query'
 import { Modal, Header, Button, Icon, Segment, Form, Loader } from 'semantic-ui-react'
 
 import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { useSnackBar } from 'client/hooks'
 import { useGetDeactivationLink } from 'client/api'
-import { getQueryClient } from 'client/setup/render'
 
 const DeleteAccountModal = () => {
-  const queryClient = getQueryClient()
+  const queryClient = useQueryClient()
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const { displaySnackBar } = useSnackBar()

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Divider, Message, Segment } from 'semantic-ui-react'
 
@@ -14,6 +15,7 @@ import RegisterForm from './register-form'
 import styles from './styles.module.css'
 
 const AuthPage = () => {
+  const dispatch = useDispatch()
   const { navigateTo } = usePage()
   const { t } = useTranslation()
   const { parseApiErrors, getAccountStatus } = useApiDataMapper()
@@ -24,7 +26,7 @@ const AuthPage = () => {
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
     authType: 'CREDENTIALS',
     onSuccess: data => {
-      setLoggedIn(data.user, getAccountStatus(data.user))
+      setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
       navigateTo({ path: '/profile?_id=' + data.user._id })
     },
     onError: err => {
@@ -37,7 +39,7 @@ const AuthPage = () => {
   const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
     onSuccess: data => {
       navigateTo({ path: '/profile?_id=' + data.user._id })
-      setLoggedIn(data.user, getAccountStatus(data.user))
+      setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
     },
     onError: err => {
       if (err?.valErr) setRegisApiErrors(parseApiErrors(err.valErr))

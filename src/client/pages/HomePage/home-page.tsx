@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useQueryClient } from '@tanstack/react-query'
 import { Divider } from 'semantic-ui-react'
 
 import { Filter, ApiUrlPath } from 'atw-shared/utils'
@@ -7,7 +8,6 @@ import { State } from 'client/utils'
 import { QuestionsList } from 'client/components'
 import { useSnackBar } from 'client/hooks'
 import { useGetStats, useGetTopQuestions } from 'client/api'
-import { getQueryClient } from 'client/setup/render'
 
 import Steps from './steps'
 import Stats from './stats'
@@ -17,7 +17,7 @@ import { useSelector } from 'react-redux'
 const HomePage = () => {
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
-  const queryClient = getQueryClient()
+  const queryClient = useQueryClient()
 
   const stats = useGetStats()
 

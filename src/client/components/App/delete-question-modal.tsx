@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { useQueryClient } from '@tanstack/react-query'
 import { Form, Button, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
@@ -7,10 +8,9 @@ import { ModalName, State } from 'client/utils'
 import { useSnackBar } from 'client/hooks'
 import { useDeleteQuestion } from 'client/api'
 import { toggleModal } from 'client/store/actions'
-import { getQueryClient } from 'client/setup/render'
 
 const DeleteQuestionModal = () => {
-  const queryClient = getQueryClient()
+  const queryClient = useQueryClient()
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()

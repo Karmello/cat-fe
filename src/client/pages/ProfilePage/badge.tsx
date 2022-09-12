@@ -28,16 +28,19 @@ const Badge = ({ data, isLoading }: Props) => {
   const { navigateTo } = usePage()
   const { getCountryFlagUrl } = useUrlManager()
   const { isAccountFull, isAccountConfirmed } = useStoreData()
+  const { APP_LANG } = useSelector((state: State) => state.environment)
 
   const { data: countries } = useGetCountries({})
 
   const user = useSelector((state: State) => state.api.user)
+  const { accountStatus } = useSelector((state: State) => state.app)
 
   const countryLabel =
     data && countries?.find(item => item.value === data.user.country).text
 
   const src = getCountryFlagUrl(data?.user)
-  const showGoToQuestionsButton = isAccountFull() && data?.count.questions > 0
+  const showGoToQuestionsButton =
+    isAccountFull(accountStatus) && data?.count.questions > 0
 
   const onUserQuestionsClick = () => {
     dispatch(
@@ -95,7 +98,7 @@ const Badge = ({ data, isLoading }: Props) => {
                           top: '-2px',
                         }}
                       >
-                        {isAccountConfirmed() && (
+                        {isAccountConfirmed(accountStatus) && (
                           <Popup
                             inverted
                             content={t('profilePage.badge.emailStatus.confirmed')}
@@ -109,7 +112,7 @@ const Badge = ({ data, isLoading }: Props) => {
               </Header.Subheader>
               <Header.Subheader style={{ marginTop: 5 }}>
                 {t('profilePage.badge.userSinceInfo', {
-                  timePassed: passedSince(data?.user.config.registeredAt),
+                  timePassed: passedSince(data?.user.config.registeredAt, APP_LANG),
                 })}
               </Header.Subheader>
             </div>

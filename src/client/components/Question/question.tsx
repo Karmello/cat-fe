@@ -49,6 +49,8 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE
   )
 
+  const { accountStatus } = useSelector((state: State) => state.app)
+
   const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
   const { newQuestion } = useSelector((state: State) => state.api)
 
@@ -98,7 +100,7 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
     formValues: QuestionSubmitFormValues,
     reset: UseFormReset<QuestionSubmitFormValues>
   ): Promise<unknown> => {
-    if (isAccountConfirmed()) {
+    if (isAccountConfirmed(accountStatus)) {
       if (!values(formValues.votes).some(selected => selected)) return
 
       if (!isInReanswerMode) {

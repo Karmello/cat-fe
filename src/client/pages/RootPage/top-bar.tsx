@@ -1,4 +1,4 @@
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
@@ -9,6 +9,7 @@ import { usePage, useStoreData, useLocalStorage } from 'client/hooks'
 import styles from './styles.module.css'
 
 const TopBar = () => {
+  const dispatch = useDispatch()
   const { t } = useTranslation()
   const { navigateTo } = usePage()
   const { setLoggedOut, isAccountFull } = useStoreData()
@@ -30,7 +31,7 @@ const TopBar = () => {
           })
       : () => {
           removeItem(X_AUTH_TOKEN)
-          setLoggedOut()
+          setLoggedOut(dispatch)
           navigateTo({ path: '/auth', blockIfReqOn: true })
         }
   }
@@ -79,7 +80,7 @@ const TopBar = () => {
                     </Dropdown.Item>
                   </>
                 )}
-                {isAccountFull() && (
+                {isAccountFull(accountStatus) && (
                   <Dropdown.Item onClick={onDonationClick}>
                     {t('rootPage.topBar.menu.items.donation')}
                   </Dropdown.Item>

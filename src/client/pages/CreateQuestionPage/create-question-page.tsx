@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { Divider } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
 
-import { PageKey, ModalName } from 'client/utils'
+import { PageKey, ModalName, State } from 'client/utils'
 import { SectionContainer } from 'client/components'
 import { toggleModal, setNewQuestion } from 'client/store/actions'
 import { useCreateQuestion } from 'client/api'
@@ -20,6 +20,7 @@ const CreateQuestionPage = () => {
   const dispatch = useDispatch()
   const { getCreateQuestionInitialValues } = useAppForm()
   const { isAccountFull } = useStoreData()
+  const { accountStatus } = useSelector((state: State) => state.app)
 
   useEffect(() => {
     return () => {
@@ -56,7 +57,7 @@ const CreateQuestionPage = () => {
   })
 
   const handleCreateQuestion = async () => {
-    if (isAccountFull()) {
+    if (isAccountFull(accountStatus)) {
       const values = form.getValues()
       return createQuestion(values).then(() => {
         form.reset()

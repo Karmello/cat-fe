@@ -22,6 +22,8 @@ const BrowseQuestionsPage = () => {
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE
   )
 
+  const { accountStatus } = useSelector((state: State) => state.app)
+
   const form = useForm({
     mode: 'onChange',
     defaultValues: {
@@ -59,7 +61,7 @@ const BrowseQuestionsPage = () => {
     }
   }
 
-  const showMenu = isAccountFull() && tab !== Filter.All && !user
+  const showMenu = isAccountFull(accountStatus) && tab !== Filter.All && !user
 
   const visibleMenuItems = FORM_CONFIG.filter(({ label }) => label)
 

@@ -1,6 +1,7 @@
+import { Dispatch } from 'redux'
+
 import { AccountStatus, IUser, Filter } from 'atw-shared/utils'
 import { PageKey } from 'client/utils'
-import { getStore } from 'client/store'
 
 import {
   setUser,
@@ -10,33 +11,21 @@ import {
 } from 'client/store/actions'
 
 const useStoreData = () => {
-  const isAccountConfirmed = () => {
-    const {
-      app: { accountStatus },
-    } = getStore().getState()
-
+  const isAccountConfirmed = (accountStatus: AccountStatus) => {
     const allowed = [AccountStatus.CONFIRMED, AccountStatus.FREE, AccountStatus.PAID]
     return allowed.includes(accountStatus)
   }
 
-  const isAccountFull = () => {
-    const {
-      app: { accountStatus },
-    } = getStore().getState()
-
+  const isAccountFull = (accountStatus: AccountStatus) => {
     const allowed = [AccountStatus.FREE, AccountStatus.PAID]
     return allowed.includes(accountStatus)
   }
 
-  const isLoggedIn = (): boolean => {
-    const {
-      api: { user },
-    } = getStore().getState()
+  const isLoggedIn = (user: IUser): boolean => {
     return Boolean(user)
   }
 
-  const setLoggedIn = (user: IUser, accountStatus: AccountStatus) => {
-    const { dispatch } = getStore()
+  const setLoggedIn = (dispatch: Dispatch, user: IUser, accountStatus: AccountStatus) => {
     dispatch(setUser(user))
     dispatch(setAccountStatus(accountStatus))
 
@@ -45,8 +34,7 @@ const useStoreData = () => {
     }
   }
 
-  const setLoggedOut = () => {
-    const { dispatch } = getStore()
+  const setLoggedOut = (dispatch: Dispatch) => {
     dispatch(setUser(null))
     dispatch(setNewQuestion(null))
     dispatch(
