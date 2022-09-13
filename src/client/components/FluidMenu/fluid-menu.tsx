@@ -16,12 +16,19 @@ type MenuItem = {
 
 type Props = {
   children: ReactNode
-  menuItems: MenuItem[]
-  activeItemIndex: number
+  menuItems?: MenuItem[]
+  menuNodes?: ReactNode[]
+  activeItemIndex?: number
   hideMenu?: boolean
 }
 
-const FluidMenu = ({ children, menuItems, activeItemIndex, hideMenu = false }: Props) => {
+const FluidMenu = ({
+  children,
+  menuItems = [],
+  menuNodes = [],
+  activeItemIndex = -1,
+  hideMenu = false,
+}: Props) => {
   return (
     <div className={styles.fluidMenu}>
       {!hideMenu && (
@@ -43,10 +50,19 @@ const FluidMenu = ({ children, menuItems, activeItemIndex, hideMenu = false }: P
                     fluid
                     disabled={disabled}
                     content={label}
-                    color={i === activeItemIndex ? 'blue' : undefined}
+                    color={
+                      activeItemIndex !== -1 && i === activeItemIndex ? 'blue' : undefined
+                    }
                     icon={<Icon {...icon} />}
                     onClick={onItemClick}
                   />
+                </div>
+              )
+            })}
+            {menuNodes.map((menuNode, i) => {
+              return (
+                <div className={styles.menuItem} key={i}>
+                  {menuNode}
                 </div>
               )
             })}
