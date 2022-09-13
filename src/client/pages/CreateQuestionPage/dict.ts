@@ -5,10 +5,11 @@ export default {
     header: 'Create new question',
     fields: {
       yourQuestion: 'Question',
-      maxSelectableAnswers: 'Max selectable answers:',
-      numOfAnswers: 'Number of answers:',
-      multipleChoiceMode: 'Multiple choice mode',
       answerNumber: 'Answer {{ n }}',
+      numOfAnswers: 'Number of answers',
+      exactNumOfVotes: 'Exact number of votes',
+      numOfVotes: 'Number of votes',
+      rangeOfVotes: 'Range of votes',
     },
     buttons: {
       create: 'Create',

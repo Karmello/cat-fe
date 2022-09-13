@@ -27,11 +27,7 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
     defaultValues,
   })
 
-  const {
-    text,
-    answers,
-    options: { multipleChoice, maxSelectable },
-  } = newQuestionValues
+  const { text, answers } = newQuestionValues
 
   return (
     <div style={{ maxWidth: '450px', margin: ' 0 auto' }}>
@@ -60,24 +56,24 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
                     .filter(text => text)
                     .map((answer, i) => {
                       const onClick = () => {
-                        if (!multipleChoice) {
-                          Object.keys(votes).forEach(key => {
-                            votes[key] = false
-                          })
-                          votes[i] = true
-                        } else {
-                          if (!votes[i]) {
-                            const selectedCount = values(votes).filter(
-                              selected => selected
-                            ).length
-                            if (selectedCount < maxSelectable) {
-                              votes[i] = !votes[i]
-                            }
-                          } else {
-                            votes[i] = !votes[i]
-                          }
-                        }
-                        onChange({ target: { value: votes } })
+                        // if (!multipleChoice) {
+                        //   Object.keys(votes).forEach(key => {
+                        //     votes[key] = false
+                        //   })
+                        //   votes[i] = true
+                        // } else {
+                        //   if (!votes[i]) {
+                        //     const selectedCount = values(votes).filter(
+                        //       selected => selected
+                        //     ).length
+                        //     if (selectedCount < maxSelectable) {
+                        //       votes[i] = !votes[i]
+                        //     }
+                        //   } else {
+                        //     votes[i] = !votes[i]
+                        //   }
+                        // }
+                        // onChange({ target: { value: votes } })
                       }
 
                       return (
@@ -96,7 +92,6 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
                             <Form.Checkbox
                               value={i}
                               checked={Boolean(votes[i])}
-                              radio={!multipleChoice}
                               onClick={onClick}
                             />
                             <label

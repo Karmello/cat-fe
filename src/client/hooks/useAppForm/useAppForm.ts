@@ -8,11 +8,13 @@ const useAppForm = () => {
     const values = {
       text: '',
       answers: undefined,
-      options: {
-        multipleChoice: false,
-        maxSelectable: 1,
+      numOfAnswers: MIN_NUM_OF_ANSWERS,
+      exactNumOfVotes: true,
+      numOfVotes: {
+        exact: 1,
+        min: 1,
+        max: 1,
       },
-      answersCount: MIN_NUM_OF_ANSWERS,
     }
 
     values.answers = {}

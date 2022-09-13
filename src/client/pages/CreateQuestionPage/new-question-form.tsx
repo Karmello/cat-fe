@@ -34,19 +34,12 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
     watch,
   } = form
 
-  const answersCount = watch('answersCount')
-  const multipleChoice = watch('options.multipleChoice')
+  const numOfAnswers = watch('numOfAnswers')
+  const exactNumOfVotes = watch('exactNumOfVotes')
 
   useEffect(() => {
     const subscription = watch(values => {
-      const {
-        options: { multipleChoice, maxSelectable },
-        answersCount,
-      } = values
-
-      if (multipleChoice && answersCount < maxSelectable) {
-        setValue('options.maxSelectable', answersCount)
-      }
+      //
     })
     return () => subscription.unsubscribe()
   }, [watch, setValue])
@@ -91,13 +84,13 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
         <input
           {...register(
             `answers.${i + 1}` as never,
-            i + 1 <= answersCount ? validationRules : {}
+            i + 1 <= numOfAnswers ? validationRules : {}
           )}
         />
       ))
     })
     return inputs
-  }, [register, t, answersCount])
+  }, [register, t, numOfAnswers])
 
   return (
     <Form
@@ -107,122 +100,122 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
     >
       <FluidMenu
         menuNodes={[
-          <Controller
-            key={0}
-            control={control}
-            name="options.multipleChoice"
-            render={({ field: { value, onChange } }) => {
-              return (
-                <Segment style={{ height: '55px' }}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      position: 'relative',
-                      top: '3px',
-                    }}
-                  >
-                    <Form.Checkbox
-                      label={
-                        <label style={{ fontSize: '13px', fontWeight: 'bold' }}>
-                          {t('createQuestionPage.fields.multipleChoiceMode')}
-                        </label>
-                      }
-                      name="options.multipleChoice"
-                      checked={value}
-                      onChange={(e, { checked }) => {
-                        setValue(
-                          'options.maxSelectable',
-                          checked ? MIN_NUM_OF_ANSWERS : 1
-                        )
-                        onChange({ target: { value: checked } })
-                      }}
-                      style={{ whiteSpace: 'nowrap' }}
-                    />
-                  </div>
-                </Segment>
-              )
-            }}
-          />,
-          <Controller
-            key={1}
-            control={control}
-            name="answersCount"
-            render={({ field: { value: answersCount, onChange } }) => {
-              return (
-                <Segment style={{ height: '55px', padding: '7px 15px 7px 15px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center' }}>
-                    <label
-                      style={{
-                        fontSize: '13px',
-                        fontWeight: 'bold',
-                        paddingRight: '15px',
-                        lineHeight: '14px',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      {t('createQuestionPage.fields.numOfAnswers')}
-                    </label>
+          <Segment key={0}>
+            <Controller
+              control={control}
+              name="numOfAnswers"
+              render={({ field: { value: answersCount, onChange } }) => {
+                return (
+                  <>
+                    <label>{t('createQuestionPage.fields.numOfAnswers')}</label>
                     <Form.Input
                       type="number"
                       min={MIN_NUM_OF_ANSWERS}
                       max={MAX_NUM_OF_ANSWERS}
                       name="answersCount"
                       value={answersCount}
-                      // options={times(MAX_NUM_OF_ANSWERS - 1, i => ({
-                      //   value: i + 2,
-                      //   label: i + 2,
-                      // }))}
                       onChange={(e, { value }) => {
                         onChange({ target: { value } })
                       }}
-                      style={{ width: '65px' }}
                     />
-                  </div>
-                </Segment>
-              )
-            }}
-          />,
-          <Controller
-            key={2}
-            control={control}
-            name="options.maxSelectable"
-            render={({ field: { value, onChange } }) => {
-              return (
-                <Segment
-                  disabled={!multipleChoice || answersCount <= MIN_NUM_OF_ANSWERS}
-                  style={{ height: '55px', padding: '7px 15px 7px 15px' }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center' }}>
-                    <label
-                      style={{
-                        fontSize: '13px',
-                        fontWeight: 'bold',
-                        paddingRight: '15px',
-                        lineHeight: '14px',
-                      }}
-                    >
-                      {t('createQuestionPage.fields.maxSelectableAnswers')}
-                    </label>
-                    <Form.Input
-                      type="number"
-                      name="options.maxSelectable"
-                      value={value}
-                      // options={times(answersCount - MIN_NUM_OF_ANSWERS + 1, i => ({
-                      //   value: i + MIN_NUM_OF_ANSWERS,
-                      //   label: i + MIN_NUM_OF_ANSWERS,
-                      // }))}
-                      onChange={(e, { value }) => {
-                        onChange({ target: { value } })
-                      }}
-                      disabled={!multipleChoice || answersCount <= MIN_NUM_OF_ANSWERS}
-                      style={{ width: '65px' }}
-                    />
-                  </div>
-                </Segment>
-              )
-            }}
-          />,
+                  </>
+                )
+              }}
+            />
+          </Segment>,
+          <Segment key={1}>
+            <Controller
+              control={control}
+              name="exactNumOfVotes"
+              render={({ field: { value, onChange } }) => {
+                return (
+                  <Form.Checkbox
+                    label={
+                      <label>{t('createQuestionPage.fields.exactNumOfVotes')}</label>
+                    }
+                    checked={value}
+                    onChange={(e, { checked }) => {
+                      onChange({ target: { value: checked } })
+                    }}
+                  />
+                )
+              }}
+            />
+          </Segment>,
+          <div key={2}>
+            {exactNumOfVotes && (
+              <Segment>
+                <Controller
+                  control={control}
+                  name="numOfVotes.exact"
+                  render={({ field: { value: answersCount, onChange } }) => {
+                    return (
+                      <>
+                        <label>{t('createQuestionPage.fields.numOfVotes')}</label>
+                        <Form.Input
+                          type="number"
+                          min={MIN_NUM_OF_ANSWERS}
+                          max={MAX_NUM_OF_ANSWERS}
+                          name="answersCount"
+                          value={answersCount}
+                          onChange={(e, { value }) => {
+                            onChange({ target: { value } })
+                          }}
+                        />
+                      </>
+                    )
+                  }}
+                />
+              </Segment>
+            )}
+          </div>,
+          <div key={3}>
+            {!exactNumOfVotes && (
+              <Segment>
+                <label>{t('createQuestionPage.fields.rangeOfVotes')}</label>
+                <div style={{ display: 'flex' }}>
+                  <Controller
+                    control={control}
+                    name="numOfVotes.min"
+                    render={({ field: { value: answersCount, onChange } }) => {
+                      return (
+                        <Form.Input
+                          type="number"
+                          min={MIN_NUM_OF_ANSWERS}
+                          max={MAX_NUM_OF_ANSWERS}
+                          name="answersCount"
+                          value={answersCount}
+                          onChange={(e, { value }) => {
+                            onChange({ target: { value } })
+                          }}
+                          style={{ width: '65px' }}
+                        />
+                      )
+                    }}
+                  />
+                  <Controller
+                    control={control}
+                    name="numOfVotes.max"
+                    render={({ field: { value: answersCount, onChange } }) => {
+                      return (
+                        <Form.Input
+                          type="number"
+                          min={MIN_NUM_OF_ANSWERS}
+                          max={MAX_NUM_OF_ANSWERS}
+                          name="answersCount"
+                          value={answersCount}
+                          onChange={(e, { value }) => {
+                            onChange({ target: { value } })
+                          }}
+                          style={{ width: '65px' }}
+                        />
+                      )
+                    }}
+                  />
+                </div>
+              </Segment>
+            )}
+          </div>,
         ]}
       >
         <>
@@ -253,7 +246,7 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
                   <Form.Input
                     control={control}
                     label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}
-                    disabled={i + 1 > answersCount}
+                    disabled={i + 1 > numOfAnswers}
                     error={
                       errors.answers?.[i + 1]
                         ? {
