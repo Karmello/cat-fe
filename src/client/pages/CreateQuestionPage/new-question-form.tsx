@@ -55,7 +55,7 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
     return () => subscription.unsubscribe()
   }, [watch, setValue, errors, clearErrors, resetField])
 
-  const onClearBtnClick = e => {
+  const onResetBtnClick = e => {
     e.preventDefault()
     window.scrollTo(0, 0)
     reset()
@@ -274,8 +274,8 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
               <Button
                 basic
                 color="blue"
-                content={t('common.buttons.clear')}
-                onClick={onClearBtnClick}
+                content={t('common.buttons.reset')}
+                onClick={onResetBtnClick}
               />
               <Button type="submit" color="blue" content={t('common.buttons.preview')} />
             </Button.Group>
