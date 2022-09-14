@@ -16,7 +16,7 @@ const style = {
   fontWeight: 'bold',
 }
 
-const MAX_BAR_WIDTH = 100
+const MAX_BAR_WIDTH = 125
 
 VictoryTheme.material.axis.style.tickLabels = {
   ...VictoryTheme.material.axis.style.tickLabels,
@@ -44,12 +44,12 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
 
   const columnLabels = getColumnsLabels(data)
 
-  const barWidth = (width - 100) / data.length / 2
+  const barWidth = (width - 100) / data.length / 1.5
 
   return (
     <VictoryChart
       theme={VictoryTheme.material}
-      domainPadding={{ x: (width - 100) / data.length / 2 }}
+      domainPadding={{ x: (width - 100) / data.length / 1.5 }}
       width={width}
       height={400}
     >

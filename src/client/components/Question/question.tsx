@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Divider, Icon, Form } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
@@ -29,21 +29,14 @@ import Stats from './Stats/stats'
 type Props = {
   data: IQuestion
   isMakingRequest: boolean
-  setModalSize?: (size: 'tiny' | 'large') => void
 }
 
-const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
+const Question = ({ data, isMakingRequest }: Props) => {
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
   const { pathname } = useLocation()
   const dispatch = useDispatch()
   const { displaySnackBar } = useSnackBar()
   const { isAccountConfirmed } = useStoreData()
-
-  useEffect(() => {
-    if (!isEmpty(data?.voting) && setModalSize) {
-      setModalSize(isInReanswerMode ? 'tiny' : 'large')
-    }
-  }, [isInReanswerMode, data?.voting, setModalSize])
 
   const { tab, user, search, pageNo } = useSelector(
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE
