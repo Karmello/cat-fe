@@ -53,13 +53,14 @@ const DeactivateAccounForm = () => {
           }}
         />
         <Divider section />
-        <Button
-          floated="right"
-          type="submit"
-          content={t('common.buttons.deactivate')}
-          color="red"
-          disabled={!isDirty || Boolean(errors?.confirmed)}
-        />
+        <div style={{ textAlign: 'right' }}>
+          <Button
+            type="submit"
+            content={t('common.buttons.deactivate')}
+            color="red"
+            disabled={!isDirty || Boolean(errors?.confirmed)}
+          />
+        </div>
       </Form>
     </div>
   )

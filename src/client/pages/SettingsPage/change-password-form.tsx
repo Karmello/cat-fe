@@ -122,20 +122,22 @@ const ChangePasswordForm = () => {
           }
         />
         <Divider section hidden />
-        <Button.Group floated="right">
-          <Button
-            basic
-            color="blue"
-            content={t('common.buttons.clear')}
-            onClick={e => {
-              e.preventDefault()
-              onClearBtnClick()
-            }}
-          />
-          <Button type="submit" color="blue" disabled={!isDirty} loading={isSubmitting}>
-            {t('common.buttons.save')}
-          </Button>
-        </Button.Group>
+        <div style={{ textAlign: 'right' }}>
+          <Button.Group>
+            <Button
+              basic
+              color="blue"
+              content={t('common.buttons.clear')}
+              onClick={e => {
+                e.preventDefault()
+                onClearBtnClick()
+              }}
+            />
+            <Button type="submit" color="blue" disabled={!isDirty} loading={isSubmitting}>
+              {t('common.buttons.save')}
+            </Button>
+          </Button.Group>
+        </div>
         {/* <DevTool control={control} placement="top-left" /> */}
       </Form>
     </div>
