@@ -1,0 +1,34 @@
+.numInputContStyle,
+.checkboxContStyle {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  min-height: 55px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.numInputContStyle > label,
+.checkboxContStyle > label {
+  flex: 1;
+}
+
+.rangeInputsContStyle {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.rangeInputsContStyle > :first-child {
+  padding-right: 7px;
+}
+
+.numInputStyle {
+  width: 65px;
+}
+
+.labelStyle {
+  font-size: 13px !important;
+  font-weight: bold;
+  line-height: 15px;
+  padding-right: 10px;
+}

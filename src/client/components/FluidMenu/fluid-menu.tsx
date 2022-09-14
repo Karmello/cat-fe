@@ -14,10 +14,15 @@ type MenuItem = {
   onClick: (itemIndex: number) => void
 }
 
+type CustomMenuItem = {
+  node: ReactNode
+  hide?: boolean
+}
+
 type Props = {
   children: ReactNode
   menuItems?: MenuItem[]
-  menuNodes?: ReactNode[]
+  customMenuItems?: CustomMenuItem[]
   activeItemIndex?: number
   hideMenu?: boolean
 }
@@ -25,7 +30,7 @@ type Props = {
 const FluidMenu = ({
   children,
   menuItems = [],
-  menuNodes = [],
+  customMenuItems = [],
   activeItemIndex = -1,
   hideMenu = false,
 }: Props) => {
@@ -59,10 +64,11 @@ const FluidMenu = ({
                 </div>
               )
             })}
-            {menuNodes.map((menuNode, i) => {
+            {customMenuItems.map(({ node, hide }, i) => {
+              if (hide) return null
               return (
                 <div className={styles.menuItem} key={i}>
-                  {menuNode}
+                  {node}
                 </div>
               )
             })}
