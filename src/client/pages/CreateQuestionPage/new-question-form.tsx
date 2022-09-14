@@ -32,7 +32,9 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
     handleSubmit,
     formState: { errors },
     reset,
+    resetField,
     setValue,
+    clearErrors,
     watch,
   } = form
 
@@ -40,13 +42,18 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
   const exactNumOfVotes = watch('exactNumOfVotes')
 
   useEffect(() => {
-    const subscription = watch(({ numOfAnswers, numOfVotes: { exact } }) => {
-      if (exact >= numOfAnswers) {
-        setValue('numOfVotes.exact', numOfAnswers - 1)
+    const subscription = watch(({ numOfAnswers, numOfVotes: { exact } }, { name }) => {
+      if (name === 'numOfAnswers') {
+        if (exact >= numOfAnswers) {
+          setValue('numOfVotes.exact', numOfAnswers - 1)
+        }
+        for (let n = Number(numOfAnswers) + 1; n <= MAX_NUM_OF_ANSWERS; n++) {
+          resetField(`answers.${n}` as never)
+        }
       }
     })
     return () => subscription.unsubscribe()
-  }, [watch, setValue])
+  }, [watch, setValue, errors, clearErrors, resetField])
 
   const onClearBtnClick = e => {
     e.preventDefault()
@@ -75,26 +82,25 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
   const answersInputs = useMemo(() => {
     const inputs = []
     times(MAX_NUM_OF_ANSWERS, i => {
-      const validationRules = {
-        required: t('common.validation.required'),
-        maxLength: {
-          value: ANSWER_INPUT_MAX_LENGTH,
-          message: t('common.validation.maxLength', {
-            max: ANSWER_INPUT_MAX_LENGTH,
-          }),
-        },
-      }
-      inputs.push(() => (
-        <input
-          {...register(
-            `answers.${i + 1}` as never,
-            i + 1 <= numOfAnswers ? validationRules : {}
-          )}
-        />
-      ))
+      const validate = i + 1 <= numOfAnswers
+      inputs.push(() => {
+        return (
+          <input
+            {...register(`answers.${i + 1}` as never, {
+              required: validate ? t('common.validation.required') : false,
+              maxLength: {
+                value: ANSWER_INPUT_MAX_LENGTH,
+                message: t('common.validation.maxLength', {
+                  max: ANSWER_INPUT_MAX_LENGTH,
+                }),
+              },
+            })}
+          />
+        )
+      })
     })
     return inputs
-  }, [register, t, numOfAnswers])
+  }, [t, register, numOfAnswers])
 
   return (
     <Form
