@@ -55,7 +55,7 @@ const BrowseQuestionsPage = () => {
 
   const onSubmitClick = data => {
     if (data.search !== search) {
-      dispatch(setPageState(PageKey.BrowseQuestionsPage, { search }))
+      dispatch(setPageState(PageKey.BrowseQuestionsPage, { search: data.search }))
     } else {
       refetch()
     }
