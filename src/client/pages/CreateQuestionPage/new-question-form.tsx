@@ -40,18 +40,28 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
 
   const numOfAnswers = watch('numOfAnswers')
   const exactNumOfVotes = watch('exactNumOfVotes')
+  const minNumOfVotes = watch('numOfVotes.min')
+  const maxNumOfVotes = watch('numOfVotes.max')
 
   useEffect(() => {
-    const subscription = watch(({ numOfAnswers, numOfVotes: { exact } }, { name }) => {
-      if (name === 'numOfAnswers') {
-        if (exact >= numOfAnswers) {
-          setValue('numOfVotes.exact', numOfAnswers - 1)
-        }
-        for (let n = Number(numOfAnswers) + 1; n <= MAX_NUM_OF_ANSWERS; n++) {
-          resetField(`answers.${n}` as never)
+    const subscription = watch(
+      ({ numOfAnswers, numOfVotes: { exact, min, max } }, { name }) => {
+        if (name === 'numOfAnswers') {
+          if (exact >= numOfAnswers) {
+            setValue('numOfVotes.exact', numOfAnswers - 1)
+          }
+          if (max > numOfAnswers) {
+            setValue('numOfVotes.max', numOfAnswers)
+            if (min === numOfAnswers) {
+              setValue('numOfVotes.min', min - 1)
+            }
+          }
+          for (let n = numOfAnswers + 1; n <= MAX_NUM_OF_ANSWERS; n++) {
+            resetField(`answers.${n}` as never)
+          }
         }
       }
-    })
+    )
     return () => subscription.unsubscribe()
   }, [watch, setValue, errors, clearErrors, resetField])
 
@@ -128,13 +138,14 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
                           max={MAX_NUM_OF_ANSWERS}
                           value={numOfAnswers}
                           onChange={(e, { value }) => {
+                            const numOfAnswers = Number(value)
                             if (
-                              Number(value) < MIN_NUM_OF_ANSWERS ||
-                              Number(value) > MAX_NUM_OF_ANSWERS
+                              numOfAnswers < MIN_NUM_OF_ANSWERS ||
+                              numOfAnswers > MAX_NUM_OF_ANSWERS
                             ) {
                               return
                             }
-                            onChange({ target: { value } })
+                            onChange({ target: { value: numOfAnswers } })
                           }}
                           className={styles.numInputStyle}
                         />
@@ -179,7 +190,7 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
             node: (
               <div key={2}>
                 <Segment
-                  disabled={Number(numOfAnswers) === MIN_NUM_OF_ANSWERS}
+                  disabled={numOfAnswers === MIN_NUM_OF_ANSWERS}
                   style={{ padding: 0 }}
                 >
                   <Controller
@@ -195,13 +206,14 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
                             type="number"
                             value={value}
                             min={1}
-                            max={Number(numOfAnswers) - 1}
-                            disabled={Number(numOfAnswers) === MIN_NUM_OF_ANSWERS}
+                            max={numOfAnswers - 1}
+                            disabled={numOfAnswers === MIN_NUM_OF_ANSWERS}
                             onChange={(e, { value }) => {
-                              if (Number(value) < 1 || Number(value) > numOfAnswers - 1) {
+                              const numOfVotes = Number(value)
+                              if (numOfVotes < 1 || numOfVotes > numOfAnswers - 1) {
                                 return
                               }
-                              onChange({ target: { value } })
+                              onChange({ target: { value: numOfVotes } })
                             }}
                             className={styles.numInputStyle}
                           />
@@ -226,15 +238,19 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
                       <Controller
                         control={control}
                         name="numOfVotes.min"
-                        render={({ field: { value: answersCount, onChange } }) => {
+                        render={({ field: { value: min, onChange } }) => {
                           return (
                             <Form.Input
                               type="number"
-                              min={MIN_NUM_OF_ANSWERS}
-                              max={MAX_NUM_OF_ANSWERS}
-                              value={answersCount}
+                              min={1}
+                              max={maxNumOfVotes - 1}
+                              value={min}
                               onChange={(e, { value }) => {
-                                onChange({ target: { value } })
+                                const min = Number(value)
+                                if (min < 1 || min > maxNumOfVotes - 1) {
+                                  return
+                                }
+                                onChange({ target: { value: min } })
                               }}
                               className={styles.numInputStyle}
                             />
@@ -244,15 +260,19 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
                       <Controller
                         control={control}
                         name="numOfVotes.max"
-                        render={({ field: { value: answersCount, onChange } }) => {
+                        render={({ field: { value: max, onChange } }) => {
                           return (
                             <Form.Input
                               type="number"
-                              min={MIN_NUM_OF_ANSWERS}
-                              max={MAX_NUM_OF_ANSWERS}
-                              value={answersCount}
+                              min={minNumOfVotes + 1}
+                              max={numOfAnswers}
+                              value={max}
                               onChange={(e, { value }) => {
-                                onChange({ target: { value } })
+                                const max = Number(value)
+                                if (max < minNumOfVotes + 1 || max > numOfAnswers) {
+                                  return
+                                }
+                                onChange({ target: { value: max } })
                               }}
                               className={styles.numInputStyle}
                             />

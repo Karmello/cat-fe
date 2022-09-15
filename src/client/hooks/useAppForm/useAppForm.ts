@@ -13,7 +13,7 @@ const useAppForm = () => {
       numOfVotes: {
         exact: 1,
         min: 1,
-        max: 1,
+        max: 2,
       },
     }
 

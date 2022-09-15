@@ -9,7 +9,7 @@ export default {
       numOfAnswers: 'Number of answers',
       exactNumOfVotes: 'Exact number of votes',
       numOfVotes: 'Number of votes',
-      rangeOfVotes: 'Range of votes',
+      rangeOfVotes: 'Number of votes (min, max)',
     },
     buttons: {
       create: 'Create',
