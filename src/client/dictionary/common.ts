@@ -36,5 +36,9 @@ export default {
       invalid: 'is invalid',
       invalidChars: 'contains invalid character(s)',
     },
+    question: {
+      selectExactly: 'Select exactly {{ exact }} answer(s)',
+      selectBetween: 'Select between {{ min }} and {{ max }} answers',
+    },
   },
 }

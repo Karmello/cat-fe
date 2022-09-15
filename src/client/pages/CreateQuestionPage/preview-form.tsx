@@ -27,25 +27,36 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
     defaultValues,
   })
 
-  const { text, answers } = newQuestionValues
+  const {
+    text,
+    answers,
+    exactNumOfVotes,
+    numOfVotes: { exact, min, max },
+  } = newQuestionValues
 
   return (
-    <div style={{ maxWidth: '450px', margin: ' 0 auto' }}>
+    <div style={{ maxWidth: '750px', margin: ' 0 auto' }}>
       <Segment basic>
-        <div style={{ display: 'flex', alignItems: 'center' }}>
-          <div style={{ flex: 1 }}>
-            <Header as="h5">
-              <Header style={{ fontStyle: 'italic' }}>{text}</Header>
-            </Header>
-          </div>
-        </div>
-        <Divider section />
+        <Header as="h5">
+          <Header style={{ fontStyle: 'italic' }}>{text}</Header>
+        </Header>
+        <Divider hidden />
         <Form
+          loading={isSubmitting}
           onSubmit={handleSubmit(() => {
             return handleCreateQuestion()
           })}
-          loading={isSubmitting}
         >
+          <Header
+            as="h5"
+            color="blue"
+            content={
+              exactNumOfVotes
+                ? t('common.question.selectExactly', { exact })
+                : t('common.question.selectBetween', { min, max })
+            }
+          />
+          <Divider hidden />
           <Controller
             control={control}
             name="votes"
@@ -56,24 +67,24 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
                     .filter(text => text)
                     .map((answer, i) => {
                       const onClick = () => {
-                        // if (!multipleChoice) {
-                        //   Object.keys(votes).forEach(key => {
-                        //     votes[key] = false
-                        //   })
-                        //   votes[i] = true
-                        // } else {
-                        //   if (!votes[i]) {
-                        //     const selectedCount = values(votes).filter(
-                        //       selected => selected
-                        //     ).length
-                        //     if (selectedCount < maxSelectable) {
-                        //       votes[i] = !votes[i]
-                        //     }
-                        //   } else {
-                        //     votes[i] = !votes[i]
-                        //   }
-                        // }
-                        // onChange({ target: { value: votes } })
+                        if (exactNumOfVotes) {
+                          Object.keys(votes).forEach(key => {
+                            votes[key] = false
+                          })
+                          votes[i] = true
+                        } else {
+                          if (!votes[i]) {
+                            const selectedCount = values(votes).filter(
+                              selected => selected
+                            ).length
+                            if (selectedCount < max) {
+                              votes[i] = !votes[i]
+                            }
+                          } else {
+                            votes[i] = !votes[i]
+                          }
+                        }
+                        onChange({ target: { value: votes } })
                       }
 
                       return (
@@ -115,14 +126,16 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
             }}
           />
           <Divider section />
-          <Button.Group floated="right">
-            <Button basic color="blue" onClick={onGoBack}>
-              {t('createQuestionPage.buttons.back')}
-            </Button>
-            <Button color="blue" type="submit">
-              {t('createQuestionPage.buttons.create')}
-            </Button>
-          </Button.Group>
+          <div style={{ textAlign: 'right' }}>
+            <Button.Group>
+              <Button basic color="blue" onClick={onGoBack}>
+                {t('createQuestionPage.buttons.back')}
+              </Button>
+              <Button color="blue" type="submit">
+                {t('createQuestionPage.buttons.create')}
+              </Button>
+            </Button.Group>
+          </div>
         </Form>
       </Segment>
     </div>

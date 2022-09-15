@@ -189,10 +189,7 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
           {
             node: (
               <div key={2}>
-                <Segment
-                  disabled={numOfAnswers === MIN_NUM_OF_ANSWERS}
-                  style={{ padding: 0 }}
-                >
+                <Segment style={{ padding: 0 }}>
                   <Controller
                     control={control}
                     name="numOfVotes.exact"
@@ -207,10 +204,13 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
                             value={value}
                             min={1}
                             max={numOfAnswers - 1}
-                            disabled={numOfAnswers === MIN_NUM_OF_ANSWERS}
                             onChange={(e, { value }) => {
                               const numOfVotes = Number(value)
-                              if (numOfVotes < 1 || numOfVotes > numOfAnswers - 1) {
+                              if (
+                                numOfAnswers === MIN_NUM_OF_ANSWERS ||
+                                numOfVotes < 1 ||
+                                numOfVotes > numOfAnswers - 1
+                              ) {
                                 return
                               }
                               onChange({ target: { value: numOfVotes } })
