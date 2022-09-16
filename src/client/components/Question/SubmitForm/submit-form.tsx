@@ -47,25 +47,25 @@ const SubmitForm = ({
   }
 
   const {
-    options: { multipleChoice, maxSelectable },
     answers,
+    numOfVotes: { exact, range },
   } = question
 
   return (
     <>
       <Segment basic>
-        {multipleChoice && maxSelectable < answers.length && (
-          <>
-            <Header
-              as="h5"
-              color="blue"
-              content={t('question.submitForm.maxSelectableInfo', {
-                maxSelectable,
-              })}
-            />
-            <Divider hidden />
-          </>
-        )}
+        <>
+          <Header
+            as="h5"
+            color="blue"
+            content={
+              exact
+                ? t('common.question.selectExactly', { exact })
+                : t('common.question.selectBetween', range)
+            }
+          />
+          <Divider hidden />
+        </>
         <Form
           loading={isSubmitting}
           onSubmit={handleSubmit(data => {
@@ -83,23 +83,7 @@ const SubmitForm = ({
                 <>
                   {answers.map((answer, i) => {
                     const onClick = () => {
-                      if (!multipleChoice) {
-                        Object.keys(votes).forEach(key => {
-                          votes[key] = false
-                        })
-                        votes[i] = true
-                      } else {
-                        if (!votes[i]) {
-                          const selectedCount = values(votes).filter(
-                            selected => selected
-                          ).length
-                          if (selectedCount < maxSelectable) {
-                            votes[i] = !votes[i]
-                          }
-                        } else {
-                          votes[i] = !votes[i]
-                        }
-                      }
+                      // TODO
                       onChange({ target: { value: votes } })
                     }
 
@@ -120,7 +104,6 @@ const SubmitForm = ({
                             value={i}
                             checked={Boolean(votes[i])}
                             disabled={isSubmitting}
-                            radio={!multipleChoice}
                             onClick={onClick}
                           />
                           <label

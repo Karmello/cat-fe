@@ -17,7 +17,7 @@ const Heading = ({ data }: Props) => {
   const { passedSince } = useDate()
   const { APP_LANG } = useSelector((state: State) => state.environment)
 
-  const hideAnswersCountInfo = !data?.voting || isEmpty(data.voting)
+  const hideAnswersCountInfo = !data?.meta?.voting || isEmpty(data.meta?.voting)
 
   return (
     <Segment basic>
@@ -47,12 +47,12 @@ const Heading = ({ data }: Props) => {
                 {!hideAnswersCountInfo && (
                   <Header.Subheader>
                     {t('question.content.numOfVotesInfo', {
-                      count: data.voting?.answersCount,
+                      count: data.meta?.voting?.answersCount,
                     })}
                   </Header.Subheader>
                 )}
               </div>
-              {data.isFollowedByRequestor && (
+              {data.meta?.isFollowedByRequestor && (
                 <div>
                   <Popup
                     inverted

@@ -121,7 +121,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
   }
 
   const displayNav = pathname !== '/question'
-  const displaySubmitForm = isEmpty(question?.voting) || isInReanswerMode
+  const displaySubmitForm = isEmpty(question?.meta?.voting) || isInReanswerMode
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => {

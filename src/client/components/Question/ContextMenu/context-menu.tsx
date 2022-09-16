@@ -72,7 +72,7 @@ const ContextMenu = ({
       isFollowable = user._id !== question.creatorId
       isReportable = user._id !== question.creatorId
     }
-    isReanswerable = question.voting && !isEmpty(question.voting)
+    isReanswerable = question.meta?.voting && !isEmpty(question.meta?.voting)
   }
 
   const menuItems = [
@@ -85,13 +85,15 @@ const ContextMenu = ({
       hide: !isReanswerable || isInReanswerMode,
     },
     {
-      label: question.isFollowedByRequestor
+      label: question.meta?.isFollowedByRequestor
         ? t('question.contextMenu.items.unfollow')
         : t('question.contextMenu.items.follow'),
-      icon: question.isFollowedByRequestor ? APP_ICONS.unfollow : APP_ICONS.followed,
+      icon: question.meta?.isFollowedByRequestor
+        ? APP_ICONS.unfollow
+        : APP_ICONS.followed,
       onClick: () => {
         if (isFollowable) {
-          if (!question.isFollowedByRequestor) {
+          if (!question.meta?.isFollowedByRequestor) {
             followQuestion({ questionId: String(question?._id) })
           } else {
             unfollowQuestion({ questionId: String(question?._id) })

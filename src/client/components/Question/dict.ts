@@ -30,8 +30,5 @@ export default {
       myAnswer: 'You selected',
       followed: 'Followed',
     },
-    submitForm: {
-      maxSelectableInfo: 'Select up to {{ maxSelectable }} answers',
-    },
   },
 }
