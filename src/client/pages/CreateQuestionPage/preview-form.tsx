@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller } from 'react-hook-form'
 import { Divider, Button, Form, Segment, Header } from 'semantic-ui-react'
@@ -22,10 +23,18 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
     control,
     handleSubmit,
     formState: { isSubmitting },
+    watch,
   } = useForm({
     mode: 'onChange',
     defaultValues,
   })
+
+  const votes = watch('votes')
+
+  useEffect(() => {
+    const subscription = watch(() => null)
+    return () => subscription.unsubscribe()
+  }, [watch])
 
   const {
     text,
@@ -33,6 +42,12 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
     exactNumOfVotes,
     numOfVotes: { exact, min, max },
   } = newQuestionValues
+
+  const selectedAnswersCount = values(votes).filter(selected => selected).length
+
+  const missingAnswersNo = exactNumOfVotes
+    ? exact - selectedAnswersCount
+    : min - selectedAnswersCount
 
   return (
     <div style={{ maxWidth: '750px', margin: ' 0 auto' }}>
@@ -47,15 +62,30 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
             return handleCreateQuestion()
           })}
         >
-          <Header
-            as="h5"
-            color="blue"
-            content={
-              exactNumOfVotes
-                ? t('common.question.selectExactly', { exact })
-                : t('common.question.selectBetween', { min, max })
-            }
-          />
+          <div style={{ display: 'flex' }}>
+            <div>
+              <Header
+                as="h5"
+                color="blue"
+                content={
+                  exactNumOfVotes
+                    ? t('common.question.selectExactly', { count: exact })
+                    : t('common.question.selectBetween', { min, max })
+                }
+              />
+            </div>
+            {missingAnswersNo > 0 && (
+              <div style={{ marginLeft: 5 }}>
+                <Header
+                  as="h5"
+                  color="red"
+                  content={t('common.question.stillMissing', {
+                    no: missingAnswersNo,
+                  })}
+                />
+              </div>
+            )}
+          </div>
           <Divider hidden />
           <Controller
             control={control}
@@ -67,22 +97,22 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
                     .filter(text => text)
                     .map((answer, i) => {
                       const onClick = () => {
-                        if (exactNumOfVotes) {
-                          Object.keys(votes).forEach(key => {
-                            votes[key] = false
-                          })
-                          votes[i] = true
-                        } else {
-                          if (!votes[i]) {
-                            const selectedCount = values(votes).filter(
-                              selected => selected
-                            ).length
-                            if (selectedCount < max) {
-                              votes[i] = !votes[i]
-                            }
-                          } else {
-                            votes[i] = !votes[i]
+                        // selecting not selected
+                        if (!votes[i]) {
+                          const selectedCount = values(votes).filter(
+                            selected => selected
+                          ).length
+                          if (
+                            (exactNumOfVotes && selectedCount === exact) ||
+                            (!exactNumOfVotes && selectedCount === max)
+                          ) {
+                            return
                           }
+                          votes[i] = true
+
+                          // deselecting
+                        } else {
+                          votes[i] = false
                         }
                         onChange({ target: { value: votes } })
                       }
