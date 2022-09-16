@@ -6,18 +6,24 @@ interface IQuestion {
   createdAt: number
   text: string
   answers: string[]
-  options: {
-    multipleChoice: boolean
-    maxSelectable: number
-  }
-  voting?: {
-    answersCount: number
-    all: {
-      [key: number]: number
+  numOfVotes: {
+    exact?: number
+    range?: {
+      min: number
+      max: number
     }
-    requestor: number[]
   }
-  isFollowedByRequestor?: boolean
+  isStopped: boolean
+  meta: {
+    voting?: {
+      answersCount: number
+      all: {
+        [key: number]: number
+      }
+      requestor: number[]
+    }
+    isFollowedByRequestor?: boolean
+  }
 }
 
 export default IQuestion
