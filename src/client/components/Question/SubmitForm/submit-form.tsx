@@ -1,3 +1,5 @@
+/* eslint-disable indent */
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm, UseFormReset, Controller } from 'react-hook-form'
 import { Divider, Form, Segment, Button, Header, ButtonGroup } from 'semantic-ui-react'
@@ -33,10 +35,29 @@ const SubmitForm = ({
     handleSubmit,
     formState: { isSubmitting, isDirty, isValid },
     reset,
+    watch,
   } = useForm({
     mode: 'onChange',
     defaultValues,
   })
+
+  const votes = watch('votes')
+
+  useEffect(() => {
+    const subscription = watch(() => null)
+    return () => subscription.unsubscribe()
+  }, [watch])
+
+  const {
+    answers,
+    numOfVotes: { exact, range },
+  } = question
+
+  const selectedAnswersCount = values(votes).filter(selected => selected).length
+
+  const missingAnswersNo = exact
+    ? exact - selectedAnswersCount
+    : range.min - selectedAnswersCount
 
   const onCancelClick = () => {
     setIsInReanswerMode(false)
@@ -46,24 +67,37 @@ const SubmitForm = ({
     if (!isSubmitting) reset()
   }
 
-  const {
-    answers,
-    numOfVotes: { exact, range },
-  } = question
-
   return (
     <>
       <Segment basic>
         <>
-          <Header
-            as="h5"
-            color="blue"
-            content={
-              exact
-                ? t('common.question.selectExactly', { exact })
-                : t('common.question.selectBetween', range)
-            }
-          />
+          <div style={{ display: 'flex' }}>
+            <div>
+              <Header
+                as="h5"
+                color="blue"
+                content={
+                  exact
+                    ? t('common.question.selectExactly', { count: exact })
+                    : t('common.question.selectBetween', {
+                        min: range.min,
+                        max: range.max,
+                      })
+                }
+              />
+            </div>
+            {missingAnswersNo > 0 && (
+              <div style={{ marginLeft: 5 }}>
+                <Header
+                  as="h5"
+                  color="red"
+                  content={t('common.question.stillMissing', {
+                    no: missingAnswersNo,
+                  })}
+                />
+              </div>
+            )}
+          </div>
           <Divider hidden />
         </>
         <Form
@@ -83,7 +117,23 @@ const SubmitForm = ({
                 <>
                   {answers.map((answer, i) => {
                     const onClick = () => {
-                      // TODO
+                      // selecting not selected
+                      if (!votes[i]) {
+                        const selectedCount = values(votes).filter(
+                          selected => selected
+                        ).length
+                        if (
+                          (exact && selectedCount === exact) ||
+                          (!exact && selectedCount === range.max)
+                        ) {
+                          return
+                        }
+                        votes[i] = true
+
+                        // deselecting
+                      } else {
+                        votes[i] = false
+                      }
                       onChange({ target: { value: votes } })
                     }
 
@@ -145,7 +195,7 @@ const SubmitForm = ({
                 labelPosition="right"
                 icon="checkmark"
                 content={t('common.buttons.vote')}
-                disabled={!isValid || !isDirty}
+                disabled={!isValid || !isDirty || missingAnswersNo > 0}
                 loading={isSubmitting}
               />
             </ButtonGroup>
