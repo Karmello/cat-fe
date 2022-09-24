@@ -44,14 +44,14 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
 
   const columnLabels = getColumnsLabels(data)
 
-  const barWidth = (width - 100) / data.length / 1.5
+  const barWidth = (width - 100) / data.length / 1.4
 
   return (
     <VictoryChart
       theme={VictoryTheme.material}
-      domainPadding={{ x: (width - 100) / data.length / 1.5 }}
+      domainPadding={{ x: (width - 100) / data.length / 1.4 }}
       width={width}
-      height={400}
+      height={300}
     >
       <VictoryBar
         barWidth={barWidth <= MAX_BAR_WIDTH ? barWidth : MAX_BAR_WIDTH}
