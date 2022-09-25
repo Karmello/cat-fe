@@ -17,14 +17,14 @@ const ListItem = (props: Props) => {
   const [isTextHovered, setIsTextHovered] = useState<boolean>(false)
 
   return (
-    <Segment basic style={{ height: '100%' }}>
+    <Segment basic style={{ height: '100%', padding: '10px' }}>
       <div
         style={{
           display: 'flex',
           alignItems: 'flex-start',
           border: '1px solid lightgray',
           borderRadius: '10px',
-          padding: '5px',
+          padding: '10px',
           backgroundColor: isTextHovered ? 'lightyellow' : 'initial',
           cursor: 'pointer',
         }}
