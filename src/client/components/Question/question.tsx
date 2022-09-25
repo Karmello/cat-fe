@@ -125,10 +125,10 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => {
-      document.getElementById('question-nav-next').click()
+      document.getElementById('question-nav-next')?.click()
     },
     onSwipedRight: () => {
-      document.getElementById('question-nav-prev').click()
+      document.getElementById('question-nav-prev')?.click()
     },
   })
 
@@ -139,20 +139,24 @@ const Question = ({ data, isMakingRequest }: Props) => {
       <div style={{ display: 'flex', alignItems: 'center' }}>
         <div style={{ flex: 1, display: 'flex' }}>
           {!isInReanswerMode && (
-            <ContextMenu
-              question={question}
-              isInReanswerMode={isInReanswerMode}
-              setIsInReanswerMode={setIsInReanswerMode}
-              isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
-            />
-          )}
-          {displayNav && (
-            <div style={{ marginLeft: '5px' }}>
-              <Nav
-                currentQuestions={pathname === '/home' ? topQuestionsData : questionsData}
-                isBlocked={isMakingRequest}
+            <>
+              <ContextMenu
+                question={question}
+                isInReanswerMode={isInReanswerMode}
+                setIsInReanswerMode={setIsInReanswerMode}
+                isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
               />
-            </div>
+              {displayNav && (
+                <div style={{ marginLeft: '5px' }}>
+                  <Nav
+                    currentQuestions={
+                      pathname === '/home' ? topQuestionsData : questionsData
+                    }
+                    isBlocked={isMakingRequest}
+                  />
+                </div>
+              )}
+            </>
           )}
         </div>
         {displayNav && (
