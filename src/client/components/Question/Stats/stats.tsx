@@ -22,6 +22,8 @@ const Stats = ({ currentQuestion }: Props) => {
   const statsData = getStatsData(votesData, totalVotesNum)
   const columnChartData = statsData.filter(item => item.votes > 0)
 
+  console.log(columnChartData.length)
+
   return (
     <div className={styles.stats}>
       <div className={styles.tableContainer}>

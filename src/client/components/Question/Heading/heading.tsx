@@ -1,29 +1,42 @@
 import { Header, Segment, Popup, Icon } from 'semantic-ui-react'
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
 
-import { IQuestion } from 'atw-shared/utils'
-import { APP_ICONS, State } from 'client/utils'
+import { AccountStatus, IQuestion } from 'atw-shared/utils'
+import { APP_ICONS, ModalName, State } from 'client/utils'
 import { UserAvatar } from 'client/components'
-import { useDate } from 'client/hooks'
+import { useDate, usePage } from 'client/hooks'
+import { toggleModal } from 'client/store/actions'
 
 type Props = {
   data: IQuestion
 }
 
 const Heading = ({ data }: Props) => {
+  const dispatch = useDispatch()
   const { t } = useTranslation()
   const { passedSince } = useDate()
+  const { navigateTo } = usePage()
   const { APP_LANG } = useSelector((state: State) => state.environment)
+  const { accountStatus } = useSelector((state: State) => state.app)
 
   const hideAnswersCountInfo = !data?.meta?.voting || isEmpty(data.meta?.voting)
+
+  const onAvatarClick = () => {
+    dispatch(toggleModal(ModalName.QuestionModal, false, null))
+    navigateTo({ path: '/profile?_id=' + data.creatorId })
+  }
 
   return (
     <Segment basic>
       <div style={{ display: 'flex', alignItems: 'flex-start' }}>
         <div style={{ paddingRight: '25px' }}>
-          <UserAvatar customUserId={String(data.creatorId)} size="M" />
+          <UserAvatar
+            customUserId={String(data.creatorId)}
+            size="M"
+            onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
+          />
         </div>
         <div style={{ flex: 1 }}>
           <Header as="h5">
