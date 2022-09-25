@@ -176,18 +176,19 @@ const SubmitForm = ({
                             disabled={isSubmitting}
                             onClick={onClick}
                           />
-                          <label
-                            style={{
-                              cursor: 'pointer',
-                              lineHeight: '22px',
-                              marginLeft: 15,
-                            }}
-                            onClick={onClick}
-                          >
-                            <b>
+                          <span>
+                            <Header
+                              as="h4"
+                              style={{
+                                cursor: 'pointer',
+                                lineHeight: '22px',
+                                marginLeft: 15,
+                              }}
+                              onClick={onClick}
+                            >
                               <i>{answer}</i>
-                            </b>
-                          </label>
+                            </Header>
+                          </span>
                         </div>
                       </div>
                     )
