@@ -19,6 +19,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
 
+  const apiUser = useSelector((state: State) => state.api.user)
   const user = useSelector((state: State) => state.page.BROWSE_QUESTIONS_PAGE.user)
 
   const {
@@ -47,7 +48,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
 
   return (
     <>
-      {user && (
+      {user && user.id !== apiUser._id && (
         <div style={{ textAlign: 'right' }}>
           <Label size="large">
             {user.username}

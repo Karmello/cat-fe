@@ -18,6 +18,8 @@ const BrowseQuestionsPage = () => {
   const { displaySnackBar } = useSnackBar()
   const { isAccountFull } = useStoreData()
 
+  const apiUser = useSelector((state: State) => state.api.user)
+
   const { tab, user, search, pageNo } = useSelector(
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE
   )
@@ -61,7 +63,10 @@ const BrowseQuestionsPage = () => {
     }
   }
 
-  const showMenu = isAccountFull(accountStatus) && tab !== Filter.All && !user
+  const showMenu =
+    isAccountFull(accountStatus) &&
+    tab !== Filter.All &&
+    (!user || user.id === apiUser._id)
 
   const visibleMenuItems = FORM_CONFIG.filter(({ label }) => label)
 
