@@ -2,7 +2,15 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm, UseFormReset, Controller } from 'react-hook-form'
-import { Divider, Form, Segment, Button, Header, ButtonGroup } from 'semantic-ui-react'
+import {
+  Divider,
+  Form,
+  Segment,
+  Button,
+  Header,
+  ButtonGroup,
+  Icon,
+} from 'semantic-ui-react'
 import values from 'lodash/values'
 
 import { IQuestion } from 'atw-shared/utils'
@@ -71,7 +79,13 @@ const SubmitForm = ({
     <>
       <Segment basic>
         <>
-          <div style={{ display: 'flex' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'flex-end',
+              height: '20px',
+            }}
+          >
             <div>
               <Header
                 as="h5"
@@ -86,8 +100,8 @@ const SubmitForm = ({
                 }
               />
             </div>
-            {missingAnswersNo > 0 && (
-              <div style={{ marginLeft: 5 }}>
+            <div style={{ marginLeft: 5 }}>
+              {missingAnswersNo > 0 ? (
                 <Header
                   as="h5"
                   color="red"
@@ -95,8 +109,14 @@ const SubmitForm = ({
                     no: missingAnswersNo,
                   })}
                 />
-              </div>
-            )}
+              ) : (
+                <Icon
+                  name="check"
+                  color="green"
+                  style={{ position: 'relative', top: '1px' }}
+                />
+              )}
+            </div>
           </div>
           <Divider hidden />
         </>

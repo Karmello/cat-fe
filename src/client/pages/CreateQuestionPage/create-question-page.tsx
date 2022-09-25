@@ -78,12 +78,12 @@ const CreateQuestionPage = () => {
       )}
       {visibleForm === 'PREVIEW_FORM' && (
         <PreviewForm
+          form={form}
           onGoBack={() => {
             window.scrollTo(0, 0)
             setVisibleForm('NEW_QUESTION_FORM')
           }}
           handleCreateQuestion={handleCreateQuestion}
-          newQuestionValues={form.getValues()}
         />
       )}
       <Divider hidden section />

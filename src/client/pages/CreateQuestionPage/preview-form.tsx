@@ -1,19 +1,19 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useForm, Controller } from 'react-hook-form'
-import { Divider, Button, Form, Segment, Header } from 'semantic-ui-react'
+import { useForm, Controller, UseFormReturn } from 'react-hook-form'
+import { Divider, Button, Form, Segment, Header, Icon } from 'semantic-ui-react'
 import values from 'lodash/values'
 
 import { CreateQuestionFormValues } from 'client/utils'
 import { useAppForm } from 'client/hooks'
 
 type Props = {
+  form: UseFormReturn<CreateQuestionFormValues>
   onGoBack: () => void
   handleCreateQuestion: () => void
-  newQuestionValues: CreateQuestionFormValues
 }
 
-const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Props) => {
+const PreviewForm = ({ form, onGoBack, handleCreateQuestion }: Props) => {
   const { t } = useTranslation()
   const { getSubmitQuestionInitialValues } = useAppForm()
 
@@ -41,7 +41,7 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
     answers,
     exactNumOfVotes,
     numOfVotes: { exact, min, max },
-  } = newQuestionValues
+  } = form.getValues()
 
   const selectedAnswersCount = values(votes).filter(selected => selected).length
 
@@ -62,7 +62,13 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
             return handleCreateQuestion()
           })}
         >
-          <div style={{ display: 'flex' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'flex-end',
+              height: '20px',
+            }}
+          >
             <div>
               <Header
                 as="h5"
@@ -74,8 +80,8 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
                 }
               />
             </div>
-            {missingAnswersNo > 0 && (
-              <div style={{ marginLeft: 5 }}>
+            <div style={{ marginLeft: 5 }}>
+              {missingAnswersNo > 0 ? (
                 <Header
                   as="h5"
                   color="red"
@@ -83,8 +89,14 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
                     no: missingAnswersNo,
                   })}
                 />
-              </div>
-            )}
+              ) : (
+                <Icon
+                  name="check"
+                  color="green"
+                  style={{ position: 'relative', top: '1px' }}
+                />
+              )}
+            </div>
           </div>
           <Divider hidden />
           <Controller
