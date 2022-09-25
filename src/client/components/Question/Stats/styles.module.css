@@ -56,8 +56,11 @@
 
 .columnChartContainer {
   margin: 0 auto;
-  margin-top: 50px;
-  border: 1px solid;
-  min-width: 700px;
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+}
+
+.columnChartContainer > div {
+  margin: 0 auto;
 }

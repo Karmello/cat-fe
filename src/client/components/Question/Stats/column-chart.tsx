@@ -1,60 +1,49 @@
-import { useLayoutEffect, useState } from 'react'
-import { VictoryChart, VictoryBar, VictoryLabel, VictoryTheme } from 'victory'
+import {
+  VictoryChart,
+  VictoryBar,
+  VictoryLabel,
+  VictoryTheme,
+  VictoryAxis,
+} from 'victory'
+
 import { alpha } from '@material-ui/core/styles'
 
 import { BLACK, GREEN, QuestionStatsData } from 'client/utils'
 import { getColumnsLabels } from './helpers'
+import { SIZE_CONFIG } from './constants'
 
 type Props = {
   data: QuestionStatsData
   totalVotes: number
 }
 
-const style = {
-  fontFamily: "Lato,'Helvetica Neue',Arial,Helvetica,sans-serif",
-  fontSize: '15px',
-  fontWeight: 'bold',
-}
-
-const MAX_BAR_WIDTH = 125
-
-VictoryTheme.material.axis.style.tickLabels = {
-  ...VictoryTheme.material.axis.style.tickLabels,
-  ...style,
-}
-
 const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
-  const [width, setWidth] = useState<number>(0)
-
-  useLayoutEffect(() => {
-    const element = document.getElementById('question-stats-list')
-    const updateSize = () => {
-      setWidth(element.clientWidth)
-    }
-    window.addEventListener('resize', updateSize)
-    updateSize()
-    return () => {
-      window.removeEventListener('resize', updateSize)
-    }
-  }, [data])
-
   const getColumnColor = ({ index }: { index: number }) => {
     return alpha(GREEN, Number(data[index].votes / totalVotes))
   }
 
-  const columnLabels = getColumnsLabels(data)
+  const style = {
+    fontFamily: "Lato,'Helvetica Neue',Arial,Helvetica,sans-serif",
+    fontWeight: 'bold',
+    fontSize: SIZE_CONFIG[data.length].fontSize + 'px',
+  }
 
-  const barWidth = (width - 100) / data.length / 1.4
+  VictoryTheme.material.axis.style.tickLabels = {
+    ...VictoryTheme.material.axis.style.tickLabels,
+    ...style,
+  }
+
+  const columnLabels = getColumnsLabels(data)
 
   return (
     <VictoryChart
       theme={VictoryTheme.material}
-      domainPadding={{ x: (width - 100) / data.length / 1.4 }}
-      width={width}
+      domainPadding={{ x: 25 }}
+      width={SIZE_CONFIG[data.length].chartWidth}
       height={300}
     >
       <VictoryBar
-        barWidth={barWidth <= MAX_BAR_WIDTH ? barWidth : MAX_BAR_WIDTH}
+        barWidth={50}
         categories={columnLabels}
         labelComponent={<VictoryLabel />}
         style={{
@@ -68,6 +57,8 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
         }}
         data={data.map(item => item.chart)}
       />
+      <VictoryAxis dependentAxis style={{ tickLabels: { fill: BLACK } }} />
+      <VictoryAxis style={{ grid: { stroke: 'none' }, tickLabels: { fill: BLACK } }} />
     </VictoryChart>
   )
 }

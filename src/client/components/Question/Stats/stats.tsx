@@ -5,7 +5,8 @@ import { IQuestion } from 'atw-shared/utils'
 import { APP_ICONS } from 'client/utils'
 
 import ColumnChart from './column-chart'
-import { getStatsData, getVotesData } from './helpers'
+import { getStatsData, getVotesData, NoSwipeable } from './helpers'
+import { SIZE_CONFIG } from './constants'
 
 import styles from './styles.module.css'
 
@@ -19,6 +20,7 @@ const Stats = ({ currentQuestion }: Props) => {
   const votesData = getVotesData(currentQuestion)
   const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
   const statsData = getStatsData(votesData, totalVotesNum)
+  const columnChartData = statsData.filter(item => item.votes > 0)
 
   return (
     <div className={styles.stats}>
@@ -99,10 +101,15 @@ const Stats = ({ currentQuestion }: Props) => {
         </Segment>
       </div>
       <div className={styles.columnChartContainer}>
-        <ColumnChart
-          data={statsData.filter(item => item.votes > 0)}
-          totalVotes={totalVotesNum}
-        />
+        <div
+          style={{
+            width: SIZE_CONFIG[columnChartData.length].chartContainerWidth + 'px',
+          }}
+        >
+          <NoSwipeable>
+            <ColumnChart data={columnChartData} totalVotes={totalVotesNum} />
+          </NoSwipeable>
+        </div>
       </div>
     </div>
   )
