@@ -23,6 +23,9 @@ type Props = {
   onSubmit: () => void
 }
 
+const segmentStyle = { padding: 0 }
+const dropdownStyle = { width: '70px' }
+
 const NewQuestionForm = ({ form, onSubmit }: Props) => {
   const { t } = useTranslation()
 
@@ -47,17 +50,17 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
     const subscription = watch(
       ({ numOfAnswers, numOfVotes: { exact, min, max } }, { name }) => {
         if (name === 'numOfAnswers') {
+          for (let n = numOfAnswers + 1; n <= MAX_NUM_OF_ANSWERS; n++) {
+            resetField(`answers.${n}` as never)
+          }
           if (exact >= numOfAnswers) {
             setValue('numOfVotes.exact', numOfAnswers - 1)
           }
           if (max > numOfAnswers) {
             setValue('numOfVotes.max', numOfAnswers)
-            if (min === numOfAnswers) {
-              setValue('numOfVotes.min', min - 1)
-            }
           }
-          for (let n = numOfAnswers + 1; n <= MAX_NUM_OF_ANSWERS; n++) {
-            resetField(`answers.${n}` as never)
+          if (min >= max) {
+            setValue('numOfVotes.min', max - 1)
           }
         }
       }
@@ -112,6 +115,29 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
     return inputs
   }, [t, register, numOfAnswers])
 
+  const exactNumOfVotesOptions = Array.from({ length: numOfAnswers - 1 }).map((v, i) => {
+    return {
+      value: i + 1,
+      text: i + 1,
+    }
+  })
+
+  const minNumOfVotesOptions = Array.from({ length: maxNumOfVotes - 1 }).map((v, i) => {
+    return {
+      value: i + 1,
+      text: i + 1,
+    }
+  })
+
+  const maxNumOfVotesOptions = Array.from({
+    length: numOfAnswers - minNumOfVotes,
+  }).map((v, i) => {
+    return {
+      value: minNumOfVotes + 1 + i,
+      text: minNumOfVotes + 1 + i,
+    }
+  })
+
   return (
     <Form
       onSubmit={handleSubmit(() => {
@@ -122,7 +148,7 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
         customMenuItems={[
           {
             node: (
-              <Segment key={0} style={{ padding: 0, backgroundColor: '#dcddde' }}>
+              <Segment key={0} style={segmentStyle}>
                 <Controller
                   control={control}
                   name="numOfAnswers"
@@ -132,7 +158,7 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
                         <label className={styles.labelStyle}>
                           {t('createQuestionPage.fields.numOfAnswers')}
                         </label>
-                        <Button.Group color="blue">
+                        <Button.Group>
                           <Form.Dropdown
                             button
                             compact
@@ -148,6 +174,7 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
                             onChange={(e, { value }) => {
                               onChange({ target: { value: Number(value) } })
                             }}
+                            style={dropdownStyle}
                           />
                         </Button.Group>
                       </div>
@@ -159,127 +186,7 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
           },
           {
             node: (
-              <div key={1}>
-                <Segment style={{ padding: 0, backgroundColor: '#dcddde' }}>
-                  <Controller
-                    control={control}
-                    name="numOfVotes.exact"
-                    render={({ field: { value, onChange } }) => {
-                      return (
-                        <div className={styles.ctrlContStyle}>
-                          <label className={styles.labelStyle}>
-                            {t('createQuestionPage.fields.numOfVotes')}
-                          </label>
-                          <Button.Group color="blue">
-                            <Form.Dropdown
-                              button
-                              compact
-                              options={Array.from({ length: numOfAnswers - 1 }).map(
-                                (v, i) => {
-                                  return {
-                                    value: i + 1,
-                                    text: i + 1,
-                                  }
-                                }
-                              )}
-                              value={value}
-                              onChange={(e, { value }) => {
-                                onChange({ target: { value: Number(value) } })
-                              }}
-                            />
-                          </Button.Group>
-                        </div>
-                      )
-                    }}
-                  />
-                </Segment>
-              </div>
-            ),
-            hide: !exactNumOfVotes,
-          },
-          {
-            node: (
-              <div key={2}>
-                <Segment style={{ padding: 0, backgroundColor: '#dcddde' }}>
-                  <Controller
-                    control={control}
-                    name="numOfVotes.min"
-                    render={({ field: { value: min, onChange } }) => {
-                      return (
-                        <div className={styles.ctrlContStyle}>
-                          <label className={styles.labelStyle}>
-                            {t('createQuestionPage.fields.minNumOfVotes')}
-                          </label>
-                          <Button.Group color="blue">
-                            <Form.Dropdown
-                              button
-                              compact
-                              options={Array.from({ length: maxNumOfVotes - 1 }).map(
-                                (v, i) => {
-                                  return {
-                                    value: i + 1,
-                                    text: i + 1,
-                                  }
-                                }
-                              )}
-                              value={min}
-                              onChange={(e, { value }) => {
-                                onChange({ target: { value: Number(value) } })
-                              }}
-                            />
-                          </Button.Group>
-                        </div>
-                      )
-                    }}
-                  />
-                </Segment>
-              </div>
-            ),
-            hide: exactNumOfVotes,
-          },
-          {
-            node: (
-              <div key={3}>
-                <Segment style={{ padding: 0, backgroundColor: '#dcddde' }}>
-                  <Controller
-                    control={control}
-                    name="numOfVotes.max"
-                    render={({ field: { value: max, onChange } }) => {
-                      return (
-                        <div className={styles.ctrlContStyle}>
-                          <label className={styles.labelStyle}>
-                            {t('createQuestionPage.fields.maxNumOfVotes')}
-                          </label>
-                          <Button.Group color="blue">
-                            <Form.Dropdown
-                              button
-                              compact
-                              options={Array.from({
-                                length: numOfAnswers - minNumOfVotes,
-                              }).map((v, i) => {
-                                return {
-                                  value: minNumOfVotes + 1 + i,
-                                  text: minNumOfVotes + 1 + i,
-                                }
-                              })}
-                              value={max}
-                              onChange={(e, { value }) => {
-                                onChange({ target: { value: Number(value) } })
-                              }}
-                            />
-                          </Button.Group>
-                        </div>
-                      )
-                    }}
-                  />
-                </Segment>
-              </div>
-            ),
-            hide: exactNumOfVotes,
-          },
-          {
-            node: (
-              <Segment key={4} style={{ padding: 0, backgroundColor: '#dcddde' }}>
+              <Segment key={1} style={segmentStyle}>
                 <Controller
                   control={control}
                   name="exactNumOfVotes"
@@ -306,6 +213,111 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
                 />
               </Segment>
             ),
+          },
+          {
+            node: (
+              <div key={2}>
+                <Segment style={segmentStyle}>
+                  <Controller
+                    control={control}
+                    name="numOfVotes.exact"
+                    render={({ field: { value, onChange } }) => {
+                      return (
+                        <div className={styles.ctrlContStyle}>
+                          <label className={styles.labelStyle}>
+                            {t('createQuestionPage.fields.numOfVotes')}
+                          </label>
+                          <Button.Group>
+                            <Form.Dropdown
+                              button
+                              compact
+                              options={exactNumOfVotesOptions}
+                              value={value}
+                              onChange={(e, { value }) => {
+                                onChange({ target: { value: Number(value) } })
+                              }}
+                              disabled={exactNumOfVotesOptions.length < 2}
+                              style={dropdownStyle}
+                            />
+                          </Button.Group>
+                        </div>
+                      )
+                    }}
+                  />
+                </Segment>
+              </div>
+            ),
+            hide: !exactNumOfVotes,
+          },
+          {
+            node: (
+              <div key={3}>
+                <Segment style={segmentStyle}>
+                  <Controller
+                    control={control}
+                    name="numOfVotes.min"
+                    render={({ field: { value: min, onChange } }) => {
+                      return (
+                        <div className={styles.ctrlContStyle}>
+                          <label className={styles.labelStyle}>
+                            {t('createQuestionPage.fields.minNumOfVotes')}
+                          </label>
+                          <Button.Group>
+                            <Form.Dropdown
+                              button
+                              compact
+                              options={minNumOfVotesOptions}
+                              value={min}
+                              onChange={(e, { value }) => {
+                                onChange({ target: { value: Number(value) } })
+                              }}
+                              disabled={minNumOfVotesOptions.length < 2}
+                              style={dropdownStyle}
+                            />
+                          </Button.Group>
+                        </div>
+                      )
+                    }}
+                  />
+                </Segment>
+              </div>
+            ),
+            hide: exactNumOfVotes,
+          },
+          {
+            node: (
+              <div key={4}>
+                <Segment style={segmentStyle}>
+                  <Controller
+                    control={control}
+                    name="numOfVotes.max"
+                    render={({ field: { value: max, onChange } }) => {
+                      return (
+                        <div className={styles.ctrlContStyle}>
+                          <label className={styles.labelStyle}>
+                            {t('createQuestionPage.fields.maxNumOfVotes')}
+                          </label>
+                          <Button.Group>
+                            <Form.Dropdown
+                              button
+                              compact
+                              options={maxNumOfVotesOptions}
+                              value={max}
+                              onChange={(e, { value }) => {
+                                onChange({ target: { value: Number(value) } })
+                              }}
+                              disabled={maxNumOfVotesOptions.length < 2}
+                              style={dropdownStyle}
+                            />
+                          </Button.Group>
+                        </div>
+                      )
+                    }}
+                  />
+                </Segment>
+              </div>
+            ),
+            hide: exactNumOfVotes,
           },
         ]}
       >

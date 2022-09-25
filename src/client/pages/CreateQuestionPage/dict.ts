@@ -6,11 +6,11 @@ export default {
     fields: {
       yourQuestion: 'Question',
       answerNumber: 'Answer {{ n }}',
-      numOfAnswers: 'Number of answers',
-      exactNumOfVotes: 'Exact number of votes',
-      numOfVotes: 'Number of votes',
-      minNumOfVotes: 'Min number of votes',
-      maxNumOfVotes: 'Max number of votes',
+      numOfAnswers: 'Answers',
+      exactNumOfVotes: 'Exact number of selectable answers',
+      numOfVotes: 'Selectable answers',
+      minNumOfVotes: 'Selectable answers (min)',
+      maxNumOfVotes: 'Selectable answers (max)',
     },
     buttons: {
       create: 'Create',
