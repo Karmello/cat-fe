@@ -58,9 +58,9 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
           }
           if (max > numOfAnswers) {
             setValue('numOfVotes.max', numOfAnswers)
-          }
-          if (min >= max) {
-            setValue('numOfVotes.min', max - 1)
+            if (min >= numOfAnswers) {
+              setValue('numOfVotes.min', numOfAnswers - 1)
+            }
           }
         }
       }
