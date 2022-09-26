@@ -65,7 +65,7 @@ const Heading = ({ data }: Props) => {
                   </Header.Subheader>
                 )}
               </div>
-              {data.isStopped && (
+              {data.isTerminated && (
                 <div>
                   <Popup
                     inverted

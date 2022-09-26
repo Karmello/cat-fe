@@ -49,7 +49,7 @@ const ListItem = (props: Props) => {
             }}
             content={<>{item.text}</>}
           />
-          {item.isStopped && (
+          {item.isTerminated && (
             <div style={{ marginTop: '5px' }}>
               <Icon {...APP_ICONS.terminate} size="large" />
             </div>

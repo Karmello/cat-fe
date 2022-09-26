@@ -70,7 +70,7 @@ const ContextMenu = ({
   if (user) {
     if (isAccountFull(accountStatus)) {
       isDeletable = user._id === question.creatorId
-      isTerminatable = user._id === question.creatorId && !question.isStopped
+      isTerminatable = user._id === question.creatorId && !question.isTerminated
       isFollowable = user._id !== question.creatorId
       isReportable = user._id !== question.creatorId
     }
