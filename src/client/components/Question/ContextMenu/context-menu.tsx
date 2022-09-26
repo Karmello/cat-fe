@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
+import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion, AppMsgType } from 'atw-shared/utils'
@@ -27,6 +28,7 @@ const ContextMenu = ({
 }: Props) => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
+  const { pathname } = useLocation()
   const { displaySnackBar } = useSnackBar()
   const { isAccountFull } = useStoreData()
 
@@ -69,8 +71,11 @@ const ContextMenu = ({
 
   if (user) {
     if (isAccountFull(accountStatus)) {
-      isDeletable = user._id === question.creatorId
-      isTerminatable = user._id === question.creatorId && !question.isTerminated
+      isDeletable = user._id === question.creatorId && pathname !== '/question'
+      isTerminatable =
+        user._id === question.creatorId &&
+        !question.isTerminated &&
+        pathname !== '/question'
       isFollowable = user._id !== question.creatorId
       isReportable = user._id !== question.creatorId
     }
