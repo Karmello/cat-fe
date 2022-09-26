@@ -1,10 +1,8 @@
 import { useState } from 'react'
 import { Header, Segment } from 'semantic-ui-react'
 
-import { IQuestion, AccountStatus } from 'atw-shared/utils'
+import { IQuestion } from 'atw-shared/utils'
 import { UserAvatar } from 'client/components'
-import { useSelector } from 'react-redux'
-import { State } from 'client/utils'
 
 type Props = {
   activePage: number
@@ -14,48 +12,41 @@ type Props = {
 }
 
 const ListItem = (props: Props) => {
-  const { item, onItemClick, onAvatarClick } = props
-
-  const { accountStatus } = useSelector((state: State) => state.app)
+  const { item, onItemClick } = props
 
   const [isTextHovered, setIsTextHovered] = useState<boolean>(false)
 
   return (
-    <Segment basic style={{ height: '100%' }}>
+    <Segment basic style={{ height: '100%', padding: '10px' }}>
       <div
         style={{
           display: 'flex',
-          alignItems: 'center',
+          alignItems: 'flex-start',
+          border: '1px solid lightgray',
+          borderRadius: '10px',
+          padding: '10px',
+          backgroundColor: isTextHovered ? 'lightyellow' : 'initial',
+          cursor: 'pointer',
         }}
+        onMouseEnter={() => {
+          setIsTextHovered(true)
+        }}
+        onMouseLeave={() => {
+          setIsTextHovered(false)
+        }}
+        onClick={onItemClick}
       >
         <div style={{ marginRight: '15px' }}>
-          <UserAvatar
-            customUserId={item.creatorId.toString()}
-            size="S"
-            onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
-          />
+          <UserAvatar customUserId={item.creatorId.toString()} size="S" />
         </div>
-        <div
-          style={{
-            cursor: 'pointer',
-            flex: 1,
-          }}
-        >
+        <div style={{ flex: 1 }}>
           <Header
             as="h4"
             style={{
               margin: 0,
               fontStyle: 'italic',
-              backgroundColor: isTextHovered ? 'lightyellow' : 'initial',
             }}
             content={item.text}
-            onMouseEnter={() => {
-              setIsTextHovered(true)
-            }}
-            onMouseLeave={() => {
-              setIsTextHovered(false)
-            }}
-            onClick={onItemClick}
           />
         </div>
       </div>

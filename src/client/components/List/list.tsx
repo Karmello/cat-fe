@@ -1,5 +1,5 @@
 import { ReactNode } from 'react'
-import { Placeholder, Header, Button } from 'semantic-ui-react'
+import { Placeholder, Header, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 type Props = {
@@ -60,7 +60,10 @@ const List = ({
         </div>
       </div>
       {displayScrollTopBtn && (
-        <Button floated="right" icon="angle double up" onClick={scrollToTop} />
+        <div style={{ textAlign: 'right' }}>
+          <Divider hidden />
+          <Button icon="angle double up" onClick={scrollToTop} />
+        </div>
       )}
     </>
   )

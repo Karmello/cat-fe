@@ -142,6 +142,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
               width: AVATAR_SIZE + 'px',
               height: AVATAR_SIZE + 'px',
               padding: 0,
+              margin: '0 auto',
             }}
           >
             <div

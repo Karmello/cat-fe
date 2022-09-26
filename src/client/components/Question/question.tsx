@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Divider, Icon, Form } from 'semantic-ui-react'
+import { Divider, Form, Button } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
 import { UseFormReset } from 'react-hook-form'
@@ -29,21 +29,14 @@ import Stats from './Stats/stats'
 type Props = {
   data: IQuestion
   isMakingRequest: boolean
-  setModalSize?: (size: 'tiny' | 'large') => void
 }
 
-const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
+const Question = ({ data, isMakingRequest }: Props) => {
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
   const { pathname } = useLocation()
   const dispatch = useDispatch()
   const { displaySnackBar } = useSnackBar()
   const { isAccountConfirmed } = useStoreData()
-
-  useEffect(() => {
-    if (!isEmpty(data?.voting) && setModalSize) {
-      setModalSize(isInReanswerMode ? 'tiny' : 'large')
-    }
-  }, [isInReanswerMode, data?.voting, setModalSize])
 
   const { tab, user, search, pageNo } = useSelector(
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE
@@ -128,14 +121,14 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
   }
 
   const displayNav = pathname !== '/question'
-  const displaySubmitForm = isEmpty(question?.voting) || isInReanswerMode
+  const displaySubmitForm = isEmpty(question?.meta?.voting) || isInReanswerMode
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => {
-      document.getElementById('question-nav-next').click()
+      document.getElementById('question-nav-next')?.click()
     },
     onSwipedRight: () => {
-      document.getElementById('question-nav-prev').click()
+      document.getElementById('question-nav-prev')?.click()
     },
   })
 
@@ -144,31 +137,29 @@ const Question = ({ data, isMakingRequest, setModalSize }: Props) => {
   return (
     <>
       <div style={{ display: 'flex', alignItems: 'center' }}>
-        <div style={{ flex: 1 }}>
+        <div style={{ flex: 1, display: 'flex' }}>
           {!isInReanswerMode && (
-            <ContextMenu
-              question={question}
-              isInReanswerMode={isInReanswerMode}
-              setIsInReanswerMode={setIsInReanswerMode}
-              isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
-            />
+            <>
+              <ContextMenu
+                question={question}
+                isInReanswerMode={isInReanswerMode}
+                setIsInReanswerMode={setIsInReanswerMode}
+                isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
+              />
+              {displayNav && (
+                <div style={{ marginLeft: '5px' }}>
+                  <Nav
+                    currentQuestions={
+                      pathname === '/home' ? topQuestionsData : questionsData
+                    }
+                    isBlocked={isMakingRequest}
+                  />
+                </div>
+              )}
+            </>
           )}
         </div>
-        {displayNav && (
-          <>
-            <Nav
-              currentQuestions={pathname === '/home' ? topQuestionsData : questionsData}
-              isBlocked={isMakingRequest}
-            />
-            <Icon
-              name="window close"
-              size="big"
-              color="grey"
-              style={{ marginLeft: 15, cursor: 'pointer' }}
-              onClick={onCloseIconClick}
-            />
-          </>
-        )}
+        {displayNav && <Button icon="close" onClick={onCloseIconClick} />}
       </div>
       <Divider hidden />
       <div {...(displayNav ? swipeHandlers : {})}>

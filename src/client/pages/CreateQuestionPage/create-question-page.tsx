@@ -30,7 +30,6 @@ const CreateQuestionPage = () => {
 
   const { mutateAsync: createQuestion } = useCreateQuestion({
     onSuccess: data => {
-      // setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
       setVisibleForm('NEW_QUESTION_FORM')
       dispatch(setNewQuestion(data.question))
       dispatch(toggleModal(ModalName.QuestionModal, true, data.question._id.toString()))
@@ -40,7 +39,6 @@ const CreateQuestionPage = () => {
       }
     },
     onError: err => {
-      // setCurrentNumOfAnswers(MIN_NUM_OF_ANSWERS)
       setVisibleForm('NEW_QUESTION_FORM')
 
       if (err?.msg) {
@@ -80,12 +78,12 @@ const CreateQuestionPage = () => {
       )}
       {visibleForm === 'PREVIEW_FORM' && (
         <PreviewForm
+          form={form}
           onGoBack={() => {
             window.scrollTo(0, 0)
             setVisibleForm('NEW_QUESTION_FORM')
           }}
           handleCreateQuestion={handleCreateQuestion}
-          newQuestionValues={form.getValues()}
         />
       )}
       <Divider hidden section />

@@ -36,5 +36,11 @@ export default {
       invalid: 'is invalid',
       invalidChars: 'contains invalid character(s)',
     },
+    question: {
+      selectExactly_one: 'Select exactly {{ count }} answer',
+      selectExactly_other: 'Select exactly {{ count }} answers',
+      selectBetween: 'Select between {{ min }} and {{ max }} answers',
+      stillMissing: '({{ no }} still missing)',
+    },
   },
 }

@@ -8,11 +8,13 @@ const useAppForm = () => {
     const values = {
       text: '',
       answers: undefined,
-      options: {
-        multipleChoice: false,
-        maxSelectable: 1,
+      numOfAnswers: MIN_NUM_OF_ANSWERS,
+      exactNumOfVotes: true,
+      numOfVotes: {
+        exact: 1,
+        min: 1,
+        max: 2,
       },
-      answersCount: MIN_NUM_OF_ANSWERS,
     }
 
     values.answers = {}
@@ -35,13 +37,14 @@ const useAppForm = () => {
       values.votes[i] = false
     })
 
+    // when reanswering
     if (question) {
-      if (question.options.multipleChoice) {
+      if (question.numOfVotes.range) {
         times(MAX_NUM_OF_ANSWERS, i => {
-          values.votes[i] = question.voting.requestor.includes(i)
+          values.votes[i] = question.meta?.voting.requestor.includes(i)
         })
       } else {
-        values.votes[question.voting.requestor[0]] = true
+        values.votes[question.meta?.voting.requestor[0]] = true
       }
     }
 

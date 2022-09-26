@@ -47,7 +47,7 @@
     padding-right: 25px;
   }
   .menuItem {
-    width: 225px;
+    width: 300px;
     flex: initial;
   }
   .menuItem:not(:last-child) {

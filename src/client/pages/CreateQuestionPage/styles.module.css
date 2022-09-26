@@ -1,0 +1,19 @@
+.ctrlContStyle {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  min-height: 55px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.ctrlContStyle > label {
+  flex: 1;
+}
+
+.labelStyle {
+  font-size: 13px !important;
+  font-weight: bold;
+  line-height: 15px;
+  padding-right: 10px;
+}

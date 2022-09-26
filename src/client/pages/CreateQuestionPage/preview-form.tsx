@@ -1,18 +1,19 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useForm, Controller } from 'react-hook-form'
-import { Divider, Button, Form, Segment, Header } from 'semantic-ui-react'
+import { useForm, Controller, UseFormReturn } from 'react-hook-form'
+import { Divider, Button, Form, Segment, Header, Icon } from 'semantic-ui-react'
 import values from 'lodash/values'
 
 import { CreateQuestionFormValues } from 'client/utils'
 import { useAppForm } from 'client/hooks'
 
 type Props = {
+  form: UseFormReturn<CreateQuestionFormValues>
   onGoBack: () => void
   handleCreateQuestion: () => void
-  newQuestionValues: CreateQuestionFormValues
 }
 
-const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Props) => {
+const PreviewForm = ({ form, onGoBack, handleCreateQuestion }: Props) => {
   const { t } = useTranslation()
   const { getSubmitQuestionInitialValues } = useAppForm()
 
@@ -22,34 +23,82 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
     control,
     handleSubmit,
     formState: { isSubmitting },
+    watch,
   } = useForm({
     mode: 'onChange',
     defaultValues,
   })
 
+  const votes = watch('votes')
+
+  useEffect(() => {
+    const subscription = watch(() => null)
+    return () => subscription.unsubscribe()
+  }, [watch])
+
   const {
     text,
     answers,
-    options: { multipleChoice, maxSelectable },
-  } = newQuestionValues
+    exactNumOfVotes,
+    numOfVotes: { exact, min, max },
+  } = form.getValues()
+
+  const selectedAnswersCount = values(votes).filter(selected => selected).length
+
+  const missingAnswersNo = exactNumOfVotes
+    ? exact - selectedAnswersCount
+    : min - selectedAnswersCount
 
   return (
-    <div style={{ maxWidth: '450px', margin: ' 0 auto' }}>
+    <div style={{ maxWidth: '750px', margin: ' 0 auto' }}>
       <Segment basic>
-        <div style={{ display: 'flex', alignItems: 'center' }}>
-          <div style={{ flex: 1 }}>
-            <Header as="h5">
-              <Header style={{ fontStyle: 'italic' }}>{text}</Header>
-            </Header>
-          </div>
-        </div>
-        <Divider section />
+        <Header as="h5">
+          <Header style={{ fontStyle: 'italic' }}>{text}</Header>
+        </Header>
+        <Divider hidden />
         <Form
+          loading={isSubmitting}
           onSubmit={handleSubmit(() => {
             return handleCreateQuestion()
           })}
-          loading={isSubmitting}
         >
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'flex-end',
+              height: '20px',
+            }}
+          >
+            <div>
+              <Header
+                as="h5"
+                color="blue"
+                content={
+                  exactNumOfVotes
+                    ? t('common.question.selectExactly', { count: exact })
+                    : t('common.question.selectBetween', { min, max })
+                }
+              />
+            </div>
+            <div style={{ marginLeft: 5 }}>
+              {missingAnswersNo > 0 ? (
+                <Header
+                  as="h5"
+                  color="red"
+                  content={t('common.question.stillMissing', {
+                    no: missingAnswersNo,
+                  })}
+                />
+              ) : (
+                <Icon
+                  name="check"
+                  color="green"
+                  style={{ position: 'relative', top: '1px' }}
+                />
+              )}
+            </div>
+          </div>
+          <Divider hidden />
           <Controller
             control={control}
             name="votes"
@@ -60,22 +109,22 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
                     .filter(text => text)
                     .map((answer, i) => {
                       const onClick = () => {
-                        if (!multipleChoice) {
-                          Object.keys(votes).forEach(key => {
-                            votes[key] = false
-                          })
-                          votes[i] = true
-                        } else {
-                          if (!votes[i]) {
-                            const selectedCount = values(votes).filter(
-                              selected => selected
-                            ).length
-                            if (selectedCount < maxSelectable) {
-                              votes[i] = !votes[i]
-                            }
-                          } else {
-                            votes[i] = !votes[i]
+                        // selecting not selected
+                        if (!votes[i]) {
+                          const selectedCount = values(votes).filter(
+                            selected => selected
+                          ).length
+                          if (
+                            (exactNumOfVotes && selectedCount === exact) ||
+                            (!exactNumOfVotes && selectedCount === max)
+                          ) {
+                            return
                           }
+                          votes[i] = true
+
+                          // deselecting
+                        } else {
+                          votes[i] = false
                         }
                         onChange({ target: { value: votes } })
                       }
@@ -96,21 +145,21 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
                             <Form.Checkbox
                               value={i}
                               checked={Boolean(votes[i])}
-                              radio={!multipleChoice}
                               onClick={onClick}
                             />
-                            <label
-                              style={{
-                                cursor: 'pointer',
-                                lineHeight: '22px',
-                                marginLeft: 15,
-                              }}
-                              onClick={onClick}
-                            >
-                              <b>
+                            <span>
+                              <Header
+                                as="h4"
+                                style={{
+                                  cursor: 'pointer',
+                                  lineHeight: '22px',
+                                  marginLeft: 15,
+                                }}
+                                onClick={onClick}
+                              >
                                 <i>{answer}</i>
-                              </b>
-                            </label>
+                              </Header>
+                            </span>
                           </div>
                         </div>
                       )
@@ -120,14 +169,16 @@ const PreviewForm = ({ onGoBack, handleCreateQuestion, newQuestionValues }: Prop
             }}
           />
           <Divider section />
-          <Button.Group floated="right">
-            <Button basic color="blue" onClick={onGoBack}>
-              {t('createQuestionPage.buttons.back')}
-            </Button>
-            <Button color="blue" type="submit">
-              {t('createQuestionPage.buttons.create')}
-            </Button>
-          </Button.Group>
+          <div style={{ textAlign: 'right' }}>
+            <Button.Group>
+              <Button basic color="blue" onClick={onGoBack}>
+                {t('createQuestionPage.buttons.back')}
+              </Button>
+              <Button color="blue" type="submit">
+                {t('createQuestionPage.buttons.create')}
+              </Button>
+            </Button.Group>
+          </div>
         </Form>
       </Segment>
     </div>

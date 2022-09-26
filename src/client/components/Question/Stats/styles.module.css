@@ -1,0 +1,66 @@
+.stats {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: flex-start;
+}
+
+.tableContainer {
+  width: 100%;
+}
+
+.row {
+  min-width: 200px;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+}
+
+.row > div:first-child {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.row > div:last-child {
+  text-align: center;
+}
+
+@media only screen and (min-width: 769px) {
+  .row > div:last-child {
+    display: flex;
+  }
+}
+
+.noCell {
+  width: 20px;
+  text-align: right;
+}
+
+.textCell {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.myAnswerArrowContainer {
+  width: 40px;
+  margin-top: 5px;
+}
+
+.percentageCell {
+  min-width: 75px;
+}
+
+.votesCountCell {
+  min-width: 75px;
+}
+
+.columnChartContainer {
+  margin: 0 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+}
+
+.columnChartContainer > div {
+  margin: 0 auto;
+}

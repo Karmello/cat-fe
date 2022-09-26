@@ -81,8 +81,10 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
         circular
         src={blobUrl}
         onClick={e => {
-          e.stopPropagation()
-          if (onClick) onClick()
+          if (onClick) {
+            e.stopPropagation()
+            onClick()
+          }
         }}
       />
     </div>
@@ -92,8 +94,10 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
         circular
         src={defaultImg}
         onClick={e => {
-          e.stopPropagation()
-          if (onClick) onClick()
+          if (onClick) {
+            e.stopPropagation()
+            onClick()
+          }
         }}
       />
     </div>

@@ -23,14 +23,12 @@ export default {
       },
     },
     content: {
-      creationDateInfo: 'Created {{ timePassed }} ({{ dateTime }})',
+      creationTimePassed: 'Created {{ timePassed }}',
+      creationDateTime: '({{ dateTime }})',
       numOfVotesInfo: '{{ count }} user(s) voted',
       together: 'All together',
       myAnswer: 'You selected',
       followed: 'Followed',
-    },
-    submitForm: {
-      maxSelectableInfo: 'Select up to {{ maxSelectable }} answers',
     },
   },
 }

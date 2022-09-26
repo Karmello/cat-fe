@@ -1,5 +1,6 @@
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionStatsData } from 'client/utils'
+import { ReactNode, useLayoutEffect, useRef } from 'react'
 
 export const getColumnsLabels = (filteredData: QuestionStatsData) => {
   const labels = {
@@ -14,8 +15,8 @@ export const getColumnsLabels = (filteredData: QuestionStatsData) => {
 export const getVotesData = (question: IQuestion) => {
   return question.answers.map((value: string, index: number) => {
     return {
-      numOfVotes: question.voting.all[index],
-      didAuthUserVote: question.voting.requestor.includes(index),
+      numOfVotes: question.meta?.voting.all[index],
+      didAuthUserVote: question.meta?.voting.requestor.includes(index),
     }
   })
 }
@@ -37,4 +38,19 @@ export const getStatsData = (
       },
     }
   })
+}
+
+export const NoSwipeable = ({ children }: { children: ReactNode }) => {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const stopBubble = e => e.stopPropagation()
+    ref.current?.addEventListener('touchmove', stopBubble)
+
+    return () => {
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      ref.current?.removeEventListener('touchmove', stopBubble)
+    }
+  }, [])
+
+  return <div ref={ref}>{children}</div>
 }

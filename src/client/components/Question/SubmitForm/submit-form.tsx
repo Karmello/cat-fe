@@ -1,6 +1,16 @@
+/* eslint-disable indent */
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm, UseFormReset, Controller } from 'react-hook-form'
-import { Divider, Form, Segment, Button, Header, ButtonGroup } from 'semantic-ui-react'
+import {
+  Divider,
+  Form,
+  Segment,
+  Button,
+  Header,
+  ButtonGroup,
+  Icon,
+} from 'semantic-ui-react'
 import values from 'lodash/values'
 
 import { IQuestion } from 'atw-shared/utils'
@@ -33,10 +43,29 @@ const SubmitForm = ({
     handleSubmit,
     formState: { isSubmitting, isDirty, isValid },
     reset,
+    watch,
   } = useForm({
     mode: 'onChange',
     defaultValues,
   })
+
+  const votes = watch('votes')
+
+  useEffect(() => {
+    const subscription = watch(() => null)
+    return () => subscription.unsubscribe()
+  }, [watch])
+
+  const {
+    answers,
+    numOfVotes: { exact, range },
+  } = question
+
+  const selectedAnswersCount = values(votes).filter(selected => selected).length
+
+  const missingAnswersNo = exact
+    ? exact - selectedAnswersCount
+    : range.min - selectedAnswersCount
 
   const onCancelClick = () => {
     setIsInReanswerMode(false)
@@ -46,26 +75,51 @@ const SubmitForm = ({
     if (!isSubmitting) reset()
   }
 
-  const {
-    options: { multipleChoice, maxSelectable },
-    answers,
-  } = question
-
   return (
     <>
       <Segment basic>
-        {multipleChoice && maxSelectable < answers.length && (
-          <>
-            <Header
-              as="h5"
-              color="blue"
-              content={t('question.submitForm.maxSelectableInfo', {
-                maxSelectable,
-              })}
-            />
-            <Divider hidden />
-          </>
-        )}
+        <>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'flex-end',
+              height: '20px',
+            }}
+          >
+            <div>
+              <Header
+                as="h5"
+                color="blue"
+                content={
+                  exact
+                    ? t('common.question.selectExactly', { count: exact })
+                    : t('common.question.selectBetween', {
+                        min: range.min,
+                        max: range.max,
+                      })
+                }
+              />
+            </div>
+            <div style={{ marginLeft: 5 }}>
+              {missingAnswersNo > 0 ? (
+                <Header
+                  as="h5"
+                  color="red"
+                  content={t('common.question.stillMissing', {
+                    no: missingAnswersNo,
+                  })}
+                />
+              ) : (
+                <Icon
+                  name="check"
+                  color="green"
+                  style={{ position: 'relative', top: '1px' }}
+                />
+              )}
+            </div>
+          </div>
+          <Divider hidden />
+        </>
         <Form
           loading={isSubmitting}
           onSubmit={handleSubmit(data => {
@@ -83,22 +137,22 @@ const SubmitForm = ({
                 <>
                   {answers.map((answer, i) => {
                     const onClick = () => {
-                      if (!multipleChoice) {
-                        Object.keys(votes).forEach(key => {
-                          votes[key] = false
-                        })
-                        votes[i] = true
-                      } else {
-                        if (!votes[i]) {
-                          const selectedCount = values(votes).filter(
-                            selected => selected
-                          ).length
-                          if (selectedCount < maxSelectable) {
-                            votes[i] = !votes[i]
-                          }
-                        } else {
-                          votes[i] = !votes[i]
+                      // selecting not selected
+                      if (!votes[i]) {
+                        const selectedCount = values(votes).filter(
+                          selected => selected
+                        ).length
+                        if (
+                          (exact && selectedCount === exact) ||
+                          (!exact && selectedCount === range.max)
+                        ) {
+                          return
                         }
+                        votes[i] = true
+
+                        // deselecting
+                      } else {
+                        votes[i] = false
                       }
                       onChange({ target: { value: votes } })
                     }
@@ -120,21 +174,21 @@ const SubmitForm = ({
                             value={i}
                             checked={Boolean(votes[i])}
                             disabled={isSubmitting}
-                            radio={!multipleChoice}
                             onClick={onClick}
                           />
-                          <label
-                            style={{
-                              cursor: 'pointer',
-                              lineHeight: '22px',
-                              marginLeft: 15,
-                            }}
-                            onClick={onClick}
-                          >
-                            <b>
+                          <span>
+                            <Header
+                              as="h4"
+                              style={{
+                                cursor: 'pointer',
+                                lineHeight: '22px',
+                                marginLeft: 15,
+                              }}
+                              onClick={onClick}
+                            >
                               <i>{answer}</i>
-                            </b>
-                          </label>
+                            </Header>
+                          </span>
                         </div>
                       </div>
                     )
@@ -144,27 +198,29 @@ const SubmitForm = ({
             }}
           />
           <Divider section />
-          <ButtonGroup floated="right">
-            {isInReanswerMode && (
-              <Button content={t('common.buttons.cancel')} onClick={onCancelClick} />
-            )}
-            <Button
-              id="submit-form-reset-btn"
-              type="reset"
-              content={t('common.buttons.reset')}
-              disabled={!isValid || !isDirty}
-              onClick={onResetClick}
-            />
-            <Button
-              positive
-              type="submit"
-              labelPosition="right"
-              icon="checkmark"
-              content={t('common.buttons.vote')}
-              disabled={!isValid || !isDirty}
-              loading={isSubmitting}
-            />
-          </ButtonGroup>
+          <div style={{ textAlign: 'right' }}>
+            <ButtonGroup>
+              {isInReanswerMode && (
+                <Button content={t('common.buttons.cancel')} onClick={onCancelClick} />
+              )}
+              <Button
+                id="submit-form-reset-btn"
+                type="reset"
+                content={t('common.buttons.reset')}
+                disabled={!isValid || !isDirty}
+                onClick={onResetClick}
+              />
+              <Button
+                positive
+                type="submit"
+                labelPosition="right"
+                icon="checkmark"
+                content={t('common.buttons.vote')}
+                disabled={!isValid || !isDirty || missingAnswersNo > 0}
+                loading={isSubmitting}
+              />
+            </ButtonGroup>
+          </div>
         </Form>
       </Segment>
     </>

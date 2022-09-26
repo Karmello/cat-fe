@@ -60,9 +60,10 @@ i.bordered.icon {
   }
 }
 
-@media only screen and (max-width: 767px) {
+@media only screen and (max-width: 768px) {
   .ui.large.modal {
     width: 100% !important;
+    height: 100% !important;
   }
 }
 

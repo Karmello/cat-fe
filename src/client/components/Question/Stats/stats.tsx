@@ -5,7 +5,10 @@ import { IQuestion } from 'atw-shared/utils'
 import { APP_ICONS } from 'client/utils'
 
 import ColumnChart from './column-chart'
-import { getStatsData, getVotesData } from './helpers'
+import { getStatsData, getVotesData, NoSwipeable } from './helpers'
+import { SIZE_CONFIG } from './constants'
+
+import styles from './styles.module.css'
 
 type Props = {
   currentQuestion: IQuestion
@@ -17,80 +20,75 @@ const Stats = ({ currentQuestion }: Props) => {
   const votesData = getVotesData(currentQuestion)
   const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
   const statsData = getStatsData(votesData, totalVotesNum)
+  const columnChartData = statsData.filter(item => item.votes > 0)
+
+  console.log(columnChartData.length)
 
   return (
-    <div style={{ display: 'flex', flexFlow: 'column nowrap', alignItems: 'flex-start' }}>
-      <div style={{ width: '100%' }}>
+    <div className={styles.stats}>
+      <div className={styles.tableContainer}>
         <Segment id="question-stats-list" basic>
           <Divider style={{ margin: '7px 0 8px 0' }} />
           {[...currentQuestion.answers, t('question.content.together')].map((text, i) => {
             const color = i < currentQuestion.answers.length ? undefined : 'blue'
 
+            const votesCount = statsData[i]
+              ? statsData[i].votes > 0
+                ? `${statsData[i].votes}x`
+                : '-'
+              : `${totalVotesNum}x`
+
             return (
               <div key={i}>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    minWidth: '200px',
-                  }}
-                >
-                  <div
-                    style={{
-                      visibility:
-                        i < currentQuestion.answers.length ? 'visible' : 'hidden',
-                      textAlign: 'right',
-                      width: '20px',
-                    }}
-                  >
-                    <Header size="small">{i + 1})</Header>
-                  </div>
-                  <div style={{ flex: 4 }}>
-                    <Header
-                      size="small"
-                      color={color}
+                <div className={styles.row}>
+                  <div>
+                    <div
+                      className={styles.noCell}
                       style={{
-                        fontStyle:
-                          i < currentQuestion.answers.length ? 'italic' : 'normal',
-                        paddingLeft: 15,
+                        visibility:
+                          i < currentQuestion.answers.length ? 'visible' : 'hidden',
                       }}
                     >
-                      {text}
-                    </Header>
+                      <Header size="small">{i + 1})</Header>
+                    </div>
+                    <div className={styles.textCell}>
+                      <Header
+                        size="small"
+                        color={color}
+                        style={{
+                          fontStyle:
+                            i < currentQuestion.answers.length ? 'italic' : 'normal',
+                        }}
+                      >
+                        {text}
+                        <div className={styles.myAnswerArrowContainer}>
+                          {votesData[i] && votesData[i].didAuthUserVote && (
+                            <Popup
+                              inverted
+                              content={t('question.content.myAnswer')}
+                              trigger={
+                                <Icon {...APP_ICONS.answered} style={{ width: '16px' }} />
+                              }
+                            />
+                          )}
+                        </div>
+                      </Header>
+                    </div>
                   </div>
-                  <div style={{ flex: 1, textAlign: 'center' }}>
-                    {votesData[i] && votesData[i].didAuthUserVote && (
-                      <Popup
-                        inverted
-                        content={t('question.content.myAnswer')}
-                        trigger={<Icon {...APP_ICONS.answered} />}
-                      />
-                    )}
-                  </div>
-                  <div
-                    style={{
-                      flex: 1,
-                      textAlign: 'center',
-                      borderLeft: '1px solid rgba(34, 36, 38, 0.15)',
-                      borderRight: '1px solid rgba(34, 36, 38, 0.15)',
-                    }}
-                  >
-                    <Header size="small" color="blue">
-                      {statsData[i]
-                        ? statsData[i].votes > 0
-                          ? `${statsData[i].percentage}%`
-                          : '-'
-                        : ''}
-                    </Header>
-                  </div>
-                  <div style={{ flex: 1, textAlign: 'center' }}>
-                    <Header size="small" color="blue">
-                      {statsData[i]
-                        ? statsData[i].votes > 0
-                          ? `${statsData[i].votes}x`
-                          : '-'
-                        : `${totalVotesNum}x`}
-                    </Header>
+                  <div>
+                    <div
+                      className={styles.votesCountCell}
+                      style={{
+                        borderLeft:
+                          votesCount && i < currentQuestion.answers.length
+                            ? '1px solid rgba(34, 36, 38, 0.15)'
+                            : 'none',
+                      }}
+                    >
+                      <Header size="small" color="blue">
+                        {votesCount}
+                      </Header>
+                    </div>
                   </div>
                 </div>
                 {i < currentQuestion.answers.length - 1 && (
@@ -104,11 +102,16 @@ const Stats = ({ currentQuestion }: Props) => {
           })}
         </Segment>
       </div>
-      <div style={{ margin: '0 auto', marginTop: 50 }}>
-        <ColumnChart
-          data={statsData.filter(item => item.votes > 0)}
-          totalVotes={totalVotesNum}
-        />
+      <div className={styles.columnChartContainer}>
+        <div
+          style={{
+            width: SIZE_CONFIG[columnChartData.length].chartContainerWidth + 'px',
+          }}
+        >
+          <NoSwipeable>
+            <ColumnChart data={columnChartData} totalVotes={totalVotesNum} />
+          </NoSwipeable>
+        </div>
       </div>
     </div>
   )

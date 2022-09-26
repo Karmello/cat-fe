@@ -33,11 +33,13 @@ export type CreateQuestionFormValues = {
     '9': string
     '10': string
   }
-  options: {
-    multipleChoice: boolean
-    maxSelectable: number
+  numOfAnswers: number
+  exactNumOfVotes: boolean
+  numOfVotes: {
+    exact: number
+    min: number
+    max: number
   }
-  answersCount: number
 }
 
 export type QuestionSubmitFormValues = {

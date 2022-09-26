@@ -32,6 +32,7 @@ export default ({ onSuccess, onError }: Args) => {
 
   const createQuestion = async (formValues: CreateQuestionFormValues) => {
     const token = getItem(X_AUTH_TOKEN)
+    const { text, answers, numOfVotes, exactNumOfVotes } = formValues
 
     const abortController = getAbortController(25)
 
@@ -39,8 +40,11 @@ export default ({ onSuccess, onError }: Args) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
       body: JSON.stringify({
-        ...formValues,
-        answers: values(formValues.answers).filter(answer => answer),
+        text,
+        answers: values(answers).filter(answer => answer),
+        numOfVotes: exactNumOfVotes
+          ? { exact: numOfVotes.exact }
+          : { min: numOfVotes.min, max: numOfVotes.max },
       }),
       signal: abortController.signal,
     })
