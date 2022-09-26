@@ -74,7 +74,8 @@ const ContextMenu = ({
       isFollowable = user._id !== question.creatorId
       isReportable = user._id !== question.creatorId
     }
-    isReanswerable = question.meta?.voting && !isEmpty(question.meta?.voting)
+    isReanswerable =
+      !question.isTerminated && question.meta?.voting && !isEmpty(question.meta?.voting)
   }
 
   const menuItems = [

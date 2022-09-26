@@ -20,6 +20,13 @@ export const FORM_CONFIG = [
     icon: APP_ICONS.answered,
   },
   {
+    filter: Filter.Terminated,
+    label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+      Filter.Terminated
+    ],
+    icon: APP_ICONS.terminate,
+  },
+  {
     filter: Filter.Created,
     label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
       Filter.Created

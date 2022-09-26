@@ -6,7 +6,7 @@ import isEmpty from 'lodash/isEmpty'
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { APP_ICONS, ModalName, State } from 'client/utils'
 import { UserAvatar } from 'client/components'
-import { useDate, usePage } from 'client/hooks'
+import { useDate, usePage, useStoreData } from 'client/hooks'
 import { toggleModal } from 'client/store/actions'
 
 type Props = {
@@ -18,8 +18,10 @@ const Heading = ({ data }: Props) => {
   const { t } = useTranslation()
   const { passedSince } = useDate()
   const { navigateTo } = usePage()
+  const { isLoggedIn } = useStoreData()
   const { APP_LANG } = useSelector((state: State) => state.environment)
   const { accountStatus } = useSelector((state: State) => state.app)
+  const { user } = useSelector((state: State) => state.api)
 
   const hideAnswersCountInfo = !data?.meta?.voting || isEmpty(data.meta?.voting)
 
@@ -65,7 +67,7 @@ const Heading = ({ data }: Props) => {
                   </Header.Subheader>
                 )}
               </div>
-              {data.isTerminated && (
+              {isLoggedIn(user) && data.isTerminated && (
                 <div>
                   <Popup
                     inverted

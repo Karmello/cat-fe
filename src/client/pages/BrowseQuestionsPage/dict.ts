@@ -10,6 +10,7 @@ export default {
         [Filter.Answered]: 'How I voted',
         [Filter.NotAnswered]: 'To be answered',
         [Filter.Followed]: 'My follows',
+        [Filter.Terminated]: 'Terminated',
       },
       search: {
         label: 'Search for words or exact phrase ("")',
