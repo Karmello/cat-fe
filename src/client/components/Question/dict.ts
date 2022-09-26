@@ -13,6 +13,7 @@ export default {
         follow: 'Follow',
         unfollow: 'Unfollow',
         report: 'Report',
+        terminate: 'Terminate',
         delete: 'Delete',
         reanswer: 'Reanswer',
         close: 'Close',
@@ -29,6 +30,7 @@ export default {
       together: 'All together',
       myAnswer: 'You selected',
       followed: 'Followed',
+      terminated: 'Terminated',
     },
   },
 }

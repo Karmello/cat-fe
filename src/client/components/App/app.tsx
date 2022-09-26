@@ -13,6 +13,7 @@ import { useSnackBar, useLocalStorage, useStoreData } from 'client/hooks'
 import SnackBar from './snack-bar'
 import NoAccessModal from './no-access-modal'
 import DeleteQuestionModal from './delete-question-modal'
+import TerminateQuestionModal from './terminate-question-modal'
 import ReportQuestionModal from './report-question-modal'
 import QuestionModal from './question-modal'
 import DeleteAccountModal from './delete-account-modal'
@@ -75,6 +76,7 @@ const App = () => {
         <SnackBar />
         <NoAccessModal />
         <DeleteQuestionModal />
+        <TerminateQuestionModal />
         <ReportQuestionModal />
         <DeleteAccountModal />
         {isQuestionModalOpen && <QuestionModal />}

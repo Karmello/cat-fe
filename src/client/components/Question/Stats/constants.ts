@@ -1,4 +1,9 @@
 export const SIZE_CONFIG = {
+  0: {
+    chartContainerWidth: 0,
+    chartWidth: 0,
+    fontSize: 0,
+  },
   1: {
     chartContainerWidth: 380,
     chartWidth: 190,

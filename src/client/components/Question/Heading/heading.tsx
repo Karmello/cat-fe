@@ -65,6 +65,15 @@ const Heading = ({ data }: Props) => {
                   </Header.Subheader>
                 )}
               </div>
+              {data.isStopped && (
+                <div>
+                  <Popup
+                    inverted
+                    content={t('question.content.terminated')}
+                    trigger={<Icon {...APP_ICONS.terminate} size="large" />}
+                  />
+                </div>
+              )}
               {data.meta?.isFollowedByRequestor && (
                 <div>
                   <Popup

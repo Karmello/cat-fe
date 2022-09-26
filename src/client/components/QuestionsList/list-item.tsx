@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Header, Segment } from 'semantic-ui-react'
+import { Header, Icon, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
+import { APP_ICONS } from 'client/utils'
 import { UserAvatar } from 'client/components'
 
 type Props = {
@@ -46,8 +47,13 @@ const ListItem = (props: Props) => {
               margin: 0,
               fontStyle: 'italic',
             }}
-            content={item.text}
+            content={<>{item.text}</>}
           />
+          {item.isStopped && (
+            <div style={{ marginTop: '5px' }}>
+              <Icon {...APP_ICONS.terminate} size="large" />
+            </div>
+          )}
         </div>
       </div>
     </Segment>

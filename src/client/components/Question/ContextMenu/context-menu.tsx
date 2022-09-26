@@ -62,6 +62,7 @@ const ContextMenu = ({
     })
 
   let isDeletable = false
+  let isTerminatable = false
   let isFollowable = false
   let isReportable = false
   let isReanswerable = false
@@ -69,6 +70,7 @@ const ContextMenu = ({
   if (user) {
     if (isAccountFull(accountStatus)) {
       isDeletable = user._id === question.creatorId
+      isTerminatable = user._id === question.creatorId && !question.isStopped
       isFollowable = user._id !== question.creatorId
       isReportable = user._id !== question.creatorId
     }
@@ -135,6 +137,16 @@ const ContextMenu = ({
         }
       },
       hide: !isReportable,
+    },
+    {
+      label: t('question.contextMenu.items.terminate'),
+      icon: APP_ICONS.terminate,
+      onClick: () => {
+        if (isTerminatable) {
+          dispatch(toggleModal(ModalName.TerminateQuestionModal, true))
+        }
+      },
+      hide: !isTerminatable,
     },
     {
       label: t('question.contextMenu.items.delete'),
