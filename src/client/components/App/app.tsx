@@ -45,7 +45,10 @@ const App = () => {
   const onSettled = (data, err) => {
     const token = getItem(X_AUTH_TOKEN)
 
-    if (token && err?.msg?.code === AppMsgCode.AuthenticationFailed) {
+    if (
+      (token && err?.msg?.code === AppMsgCode.AuthenticationFailed) ||
+      (!token && err?.msg?.code === AppMsgCode.IllegalAction)
+    ) {
       removeItem(X_AUTH_TOKEN)
       setLoggedOut(dispatch)
       push('/auth')
