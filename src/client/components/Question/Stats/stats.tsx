@@ -100,17 +100,19 @@ const Stats = ({ currentQuestion }: Props) => {
           })}
         </Segment>
       </div>
-      <div className={styles.columnChartContainer}>
-        <div
-          style={{
-            width: SIZE_CONFIG[columnChartData.length].chartContainerWidth + 'px',
-          }}
-        >
-          <NoSwipeable>
-            <ColumnChart data={columnChartData} totalVotes={totalVotesNum} />
-          </NoSwipeable>
+      {!currentQuestion.isTerminated && (
+        <div className={styles.columnChartContainer}>
+          <div
+            style={{
+              width: SIZE_CONFIG[columnChartData.length].chartContainerWidth + 'px',
+            }}
+          >
+            <NoSwipeable>
+              <ColumnChart data={columnChartData} totalVotes={totalVotesNum} />
+            </NoSwipeable>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }
