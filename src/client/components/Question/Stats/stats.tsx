@@ -100,7 +100,7 @@ const Stats = ({ currentQuestion }: Props) => {
           })}
         </Segment>
       </div>
-      {!currentQuestion.isTerminated && (
+      {columnChartData.length > 0 && (
         <div className={styles.columnChartContainer}>
           <div
             style={{
