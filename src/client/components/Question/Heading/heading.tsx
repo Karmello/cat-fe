@@ -37,9 +37,10 @@ const Heading = ({ data }: Props) => {
           <Header
             content={t('question.content.terminated')}
             color="red"
-            style={{ opacity: 0.5, letterSpacing: '1px' }}
+            size="small"
+            style={{ opacity: 0.5, letterSpacing: '1px', marginBottom: '5px' }}
           />
-          <Divider hidden />
+          <Divider section style={{ marginTop: 0 }} />
         </>
       )}
       <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start' }}>
