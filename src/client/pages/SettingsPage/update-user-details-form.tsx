@@ -66,7 +66,7 @@ const UpdateUserDetailsForm = () => {
       dispatch(setUser(data.user))
       dispatch(setAccountStatus(getAccountStatus(data.user)))
 
-      if (data?.msg?.code === AppMsgCode.SuccessfullyUpdated) {
+      if (data?.msg?.code === AppMsgCode.UserDetailsUpdated) {
         displaySnackBar(data.msg)
       }
 

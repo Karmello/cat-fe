@@ -27,6 +27,7 @@ export enum FormName {
 export enum ModalName {
   QuestionModal = 'QUESTION_MODAL',
   DeleteQuestionModal = 'DELETE_QUESTION_MODAL',
+  TerminateQuestionModal = 'TERMINATE_QUESTION_MODAL',
   ReportQuestionModal = 'REPORT_QUESTION_MODAL',
   NoAccessModal = 'NO_ACCESS_MODAL',
   DeleteAccountModal = 'DELETE_ACCOUNT_MODAL',

@@ -19,6 +19,7 @@ export default {
           '- do not use offensive words',
           '- do not duplicate data, check for similar questions before creating new one',
           '- report questions you think do not meet criteria',
+          '- the list of most active users is created based on a number of answered questions',
         ],
       },
       {

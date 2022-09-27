@@ -39,13 +39,9 @@ const useAppForm = () => {
 
     // when reanswering
     if (question) {
-      if (question.numOfVotes.range) {
-        times(MAX_NUM_OF_ANSWERS, i => {
-          values.votes[i] = question.meta?.voting.requestor.includes(i)
-        })
-      } else {
-        values.votes[question.meta?.voting.requestor[0]] = true
-      }
+      times(question.meta?.voting.requestor.length, i => {
+        values.votes[question.meta?.voting.requestor[i]] = true
+      })
     }
 
     return values

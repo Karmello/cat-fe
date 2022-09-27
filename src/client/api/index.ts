@@ -14,6 +14,7 @@ export { default as useGetTopQuestions } from './useGetTopQuestions/useGetTopQue
 export { default as useGetTopUsers } from './useGetTopUsers/useGetTopUsers'
 export { default as useGetUser } from './useGetUser/useGetUser'
 export { default as useRegisterUser } from './useRegisterUser/useRegisterUser'
+export { default as useTerminateQuestion } from './useTerminateQuestion/useTerminateQuestion'
 export { default as useUnfollowQuestion } from './useUnfollowQuestion/useUnfollowQuestion'
 export { default as useUpdateAnswer } from './useUpdateAnswer/useUpdateAnswer'
 export { default as useUpdatePassword } from './useUpdatePassword/useUpdatePassword'

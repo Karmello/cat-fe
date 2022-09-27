@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
+import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion, AppMsgType } from 'atw-shared/utils'
@@ -27,6 +28,7 @@ const ContextMenu = ({
 }: Props) => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
+  const { pathname } = useLocation()
   const { displaySnackBar } = useSnackBar()
   const { isAccountFull } = useStoreData()
 
@@ -62,17 +64,23 @@ const ContextMenu = ({
     })
 
   let isDeletable = false
+  let isTerminatable = false
   let isFollowable = false
   let isReportable = false
   let isReanswerable = false
 
   if (user) {
     if (isAccountFull(accountStatus)) {
-      isDeletable = user._id === question.creatorId
+      isDeletable = user._id === question.creatorId && pathname !== '/question'
+      isTerminatable =
+        user._id === question.creatorId &&
+        !question.isTerminated &&
+        pathname !== '/question'
       isFollowable = user._id !== question.creatorId
       isReportable = user._id !== question.creatorId
     }
-    isReanswerable = question.meta?.voting && !isEmpty(question.meta?.voting)
+    isReanswerable =
+      !question.isTerminated && question.meta?.voting && !isEmpty(question.meta?.voting)
   }
 
   const menuItems = [
@@ -82,7 +90,7 @@ const ContextMenu = ({
       onClick: () => {
         refetchQuestion()
       },
-      hide: !isReanswerable || isInReanswerMode,
+      hide: isInReanswerMode,
     },
     {
       label: question.meta?.isFollowedByRequestor
@@ -135,6 +143,16 @@ const ContextMenu = ({
         }
       },
       hide: !isReportable,
+    },
+    {
+      label: t('question.contextMenu.items.terminate'),
+      icon: APP_ICONS.terminate,
+      onClick: () => {
+        if (isTerminatable) {
+          dispatch(toggleModal(ModalName.TerminateQuestionModal, true))
+        }
+      },
+      hide: !isTerminatable,
     },
     {
       label: t('question.contextMenu.items.delete'),

@@ -18,6 +18,7 @@ const QuestionModal = () => {
 
   const questionModal = modal[ModalName.QuestionModal]
   const deleteQuestionModal = modal[ModalName.DeleteQuestionModal]
+  const terminateQuestionModal = modal[ModalName.TerminateQuestionModal]
   const reportQuestionModal = modal[ModalName.ReportQuestionModal]
   const noAccessModal = modal[ModalName.NoAccessModal]
 
@@ -57,6 +58,7 @@ const QuestionModal = () => {
       open={
         questionModal.open &&
         !deleteQuestionModal.open &&
+        !terminateQuestionModal.open &&
         !reportQuestionModal.open &&
         !noAccessModal.open
       }

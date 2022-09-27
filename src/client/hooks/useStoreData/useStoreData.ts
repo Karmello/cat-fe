@@ -1,13 +1,14 @@
 import { Dispatch } from 'redux'
 
 import { AccountStatus, IUser, Filter } from 'atw-shared/utils'
-import { PageKey } from 'client/utils'
+import { ModalName, PageKey } from 'client/utils'
 
 import {
   setUser,
   setNewQuestion,
   setAccountStatus,
   setPageState,
+  toggleModal,
 } from 'client/store/actions'
 
 const useStoreData = () => {
@@ -47,6 +48,12 @@ const useStoreData = () => {
     )
     dispatch(setPageState(PageKey.SettingsPage, { tabNo: 1 }))
     dispatch(setAccountStatus(AccountStatus.UNKNOWN))
+    dispatch(toggleModal(ModalName.DeleteAccountModal, false))
+    dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
+    dispatch(toggleModal(ModalName.NoAccessModal, false))
+    dispatch(toggleModal(ModalName.QuestionModal, false))
+    dispatch(toggleModal(ModalName.ReportQuestionModal, false))
+    dispatch(toggleModal(ModalName.TerminateQuestionModal, false))
   }
 
   return {

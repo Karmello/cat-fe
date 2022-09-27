@@ -1,8 +1,11 @@
 import { useState } from 'react'
+import { useSelector } from 'react-redux'
 import { Header, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
+import { State } from 'client/utils'
 import { UserAvatar } from 'client/components'
+import { useStoreData } from 'client/hooks'
 
 type Props = {
   activePage: number
@@ -16,6 +19,9 @@ const ListItem = (props: Props) => {
 
   const [isTextHovered, setIsTextHovered] = useState<boolean>(false)
 
+  const { user } = useSelector((state: State) => state.api)
+  const { isLoggedIn } = useStoreData()
+
   return (
     <Segment basic style={{ height: '100%', padding: '10px' }}>
       <div
@@ -23,7 +29,7 @@ const ListItem = (props: Props) => {
           display: 'flex',
           alignItems: 'flex-start',
           border: '1px solid lightgray',
-          borderRadius: '10px',
+          borderRadius: '25px',
           padding: '10px',
           backgroundColor: isTextHovered ? 'lightyellow' : 'initial',
           cursor: 'pointer',
@@ -46,7 +52,8 @@ const ListItem = (props: Props) => {
               margin: 0,
               fontStyle: 'italic',
             }}
-            content={item.text}
+            color={isLoggedIn(user) && item.isTerminated ? 'red' : 'black'}
+            content={<>{item.text}</>}
           />
         </div>
       </div>

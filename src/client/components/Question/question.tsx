@@ -46,22 +46,6 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
   const { newQuestion } = useSelector((state: State) => state.api)
 
-  const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer({
-    onError: err => {
-      if (err?.msg) {
-        displaySnackBar(err.msg)
-      }
-    },
-  })
-
-  const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer({
-    onError: err => {
-      if (err?.msg) {
-        displaySnackBar(err.msg)
-      }
-    },
-  })
-
   const { data: questionsData } = useGetQuestions({
     params: {
       filter: tab,
@@ -87,6 +71,24 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   const { refetch: refetchQuestion } = useGetQuestion({
     questionId: question?._id.toString(),
+  })
+
+  const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer({
+    onError: err => {
+      refetchQuestion()
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
+
+  const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer({
+    onError: err => {
+      refetchQuestion()
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
   })
 
   const onSubmit = async (

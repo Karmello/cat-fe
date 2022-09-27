@@ -22,8 +22,6 @@ const Stats = ({ currentQuestion }: Props) => {
   const statsData = getStatsData(votesData, totalVotesNum)
   const columnChartData = statsData.filter(item => item.votes > 0)
 
-  console.log(columnChartData.length)
-
   return (
     <div className={styles.stats}>
       <div className={styles.tableContainer}>
@@ -61,8 +59,8 @@ const Stats = ({ currentQuestion }: Props) => {
                         }}
                       >
                         {text}
-                        <div className={styles.myAnswerArrowContainer}>
-                          {votesData[i] && votesData[i].didAuthUserVote && (
+                        {votesData[i] && votesData[i].didAuthUserVote && (
+                          <div className={styles.myAnswerArrowContainer}>
                             <Popup
                               inverted
                               content={t('question.content.myAnswer')}
@@ -70,8 +68,8 @@ const Stats = ({ currentQuestion }: Props) => {
                                 <Icon {...APP_ICONS.answered} style={{ width: '16px' }} />
                               }
                             />
-                          )}
-                        </div>
+                          </div>
+                        )}
                       </Header>
                     </div>
                   </div>
@@ -102,17 +100,19 @@ const Stats = ({ currentQuestion }: Props) => {
           })}
         </Segment>
       </div>
-      <div className={styles.columnChartContainer}>
-        <div
-          style={{
-            width: SIZE_CONFIG[columnChartData.length].chartContainerWidth + 'px',
-          }}
-        >
-          <NoSwipeable>
-            <ColumnChart data={columnChartData} totalVotes={totalVotesNum} />
-          </NoSwipeable>
+      {columnChartData.length > 0 && (
+        <div className={styles.columnChartContainer}>
+          <div
+            style={{
+              width: SIZE_CONFIG[columnChartData.length].chartContainerWidth + 'px',
+            }}
+          >
+            <NoSwipeable>
+              <ColumnChart data={columnChartData} totalVotes={totalVotesNum} />
+            </NoSwipeable>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

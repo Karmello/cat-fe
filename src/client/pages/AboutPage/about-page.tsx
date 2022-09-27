@@ -12,7 +12,7 @@ const AboutPage = () => {
   const { t } = useTranslation()
 
   return (
-    <>
+    <div style={{ maxWidth: '700px', margin: '0 auto' }}>
       {(t('aboutPage.sections', { returnObjects: true }) as Section[]).map(
         (section: Section, i: number) => {
           const icon = section.icon && <Icon name={section.icon} color="brown" />
@@ -39,7 +39,7 @@ const AboutPage = () => {
           )
         }
       )}
-    </>
+    </div>
   )
 }
 

@@ -1,4 +1,4 @@
-import { Header, Segment, Popup, Icon } from 'semantic-ui-react'
+import { Header, Segment, Popup, Icon, Divider } from 'semantic-ui-react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
@@ -6,7 +6,7 @@ import isEmpty from 'lodash/isEmpty'
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { APP_ICONS, ModalName, State } from 'client/utils'
 import { UserAvatar } from 'client/components'
-import { useDate, usePage } from 'client/hooks'
+import { useDate, usePage, useStoreData } from 'client/hooks'
 import { toggleModal } from 'client/store/actions'
 
 type Props = {
@@ -18,8 +18,10 @@ const Heading = ({ data }: Props) => {
   const { t } = useTranslation()
   const { passedSince } = useDate()
   const { navigateTo } = usePage()
+  const { isLoggedIn } = useStoreData()
   const { APP_LANG } = useSelector((state: State) => state.environment)
   const { accountStatus } = useSelector((state: State) => state.app)
+  const { user } = useSelector((state: State) => state.api)
 
   const hideAnswersCountInfo = !data?.meta?.voting || isEmpty(data.meta?.voting)
 
@@ -30,7 +32,18 @@ const Heading = ({ data }: Props) => {
 
   return (
     <Segment basic>
-      <div style={{ display: 'flex', alignItems: 'flex-start' }}>
+      {isLoggedIn(user) && data.isTerminated && (
+        <>
+          <Header
+            content={t('question.content.terminated')}
+            color="red"
+            size="small"
+            style={{ opacity: 0.5, letterSpacing: '1px', marginBottom: '5px' }}
+          />
+          <Divider section style={{ marginTop: 0 }} />
+        </>
+      )}
+      <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start' }}>
         <div style={{ paddingRight: '25px' }}>
           <UserAvatar
             customUserId={String(data.creatorId)}
@@ -40,12 +53,12 @@ const Heading = ({ data }: Props) => {
         </div>
         <div style={{ flex: 1 }}>
           <Header as="h5">
-            <Header style={{ fontStyle: 'italic' }}>{data.text}</Header>
+            <Header style={{ fontStyle: 'italic', marginTop: 0 }}>{data.text}</Header>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start' }}>
-              <div style={{ paddingRight: 15, paddingBottom: 5 }}>
+              <div style={{ paddingRight: '15px', paddingBottom: '5px' }}>
                 <Header.Subheader>
                   <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
-                    <span style={{ whiteSpace: 'nowrap', marginRight: 5 }}>
+                    <span style={{ whiteSpace: 'nowrap', marginRight: '5px' }}>
                       {t('question.content.creationTimePassed', {
                         timePassed: passedSince(data.createdAt, APP_LANG),
                       })}
@@ -66,13 +79,11 @@ const Heading = ({ data }: Props) => {
                 )}
               </div>
               {data.meta?.isFollowedByRequestor && (
-                <div>
-                  <Popup
-                    inverted
-                    content={t('question.content.followed')}
-                    trigger={<Icon {...APP_ICONS.followed} size="large" />}
-                  />
-                </div>
+                <Popup
+                  inverted
+                  content={t('question.content.followed')}
+                  trigger={<Icon {...APP_ICONS.followed} size="large" />}
+                />
               )}
             </div>
           </Header>

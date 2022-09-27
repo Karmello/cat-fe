@@ -33,6 +33,9 @@ export default (state: State) => {
       [ModalName.DeleteQuestionModal]: {
         open: false,
       },
+      [ModalName.TerminateQuestionModal]: {
+        open: false,
+      },
       [ModalName.ReportQuestionModal]: {
         open: false,
       },
