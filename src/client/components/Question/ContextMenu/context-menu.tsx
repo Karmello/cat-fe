@@ -90,7 +90,7 @@ const ContextMenu = ({
       onClick: () => {
         refetchQuestion()
       },
-      hide: !isReanswerable || isInReanswerMode,
+      hide: isInReanswerMode,
     },
     {
       label: question.meta?.isFollowedByRequestor
