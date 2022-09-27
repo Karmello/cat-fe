@@ -50,7 +50,6 @@ export const APP_ICONS = {
   deactivation: { name: 'user delete', color: 'red' },
   refresh: { name: 'refresh', color: 'green' },
   close: { name: 'window close outline', color: 'black' },
-  terminate: { name: 'stop circle outline', color: 'orange' },
 } as {
   [key: string]: { name: SemanticICONS; color: SemanticCOLORS }
 }

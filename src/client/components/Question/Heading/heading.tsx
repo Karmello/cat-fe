@@ -42,14 +42,12 @@ const Heading = ({ data }: Props) => {
         </div>
         <div style={{ flex: 1 }}>
           <Header as="h5">
-            <Header style={{ fontStyle: 'italic' }}>
-              {data.text}
-              {isLoggedIn(user) && data.isTerminated && (
-                <Header as="span" color="red">
-                  {t('question.content.terminated')}
-                </Header>
-              )}
-            </Header>
+            {isLoggedIn(user) && data.isTerminated && (
+              <Header as="span" color="red">
+                {t('question.content.terminated')}
+              </Header>
+            )}
+            <Header style={{ fontStyle: 'italic', marginTop: 0 }}>{data.text}</Header>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start' }}>
               <div style={{ paddingRight: 15, paddingBottom: 5 }}>
                 <Header.Subheader>
