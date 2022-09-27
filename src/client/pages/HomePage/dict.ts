@@ -24,8 +24,8 @@ export default {
     },
     stats: {
       answer: {
-        singular: 'Vote',
-        plural: 'Votes',
+        singular: 'Answer',
+        plural: 'Answers',
       },
       question: {
         singular: 'Question',
