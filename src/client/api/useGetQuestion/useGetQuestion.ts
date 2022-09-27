@@ -58,6 +58,7 @@ export default (args: Args) => {
   return useQuery<TData, TError>([url, args.questionId], getQuestion, {
     enabled: false,
     cacheTime: 0,
+    keepPreviousData: true,
     onError: args.onError,
   })
 }

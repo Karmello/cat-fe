@@ -47,13 +47,7 @@ const RandomQuestionPage = () => {
 
   return (
     <Segment loading={isLoadingQuestion} style={{ minHeight: '500px' }}>
-      <Button
-        icon="arrow right"
-        size="huge"
-        color="blue"
-        floated="right"
-        onClick={onNextClick}
-      />
+      <Button icon="arrow right" color="blue" floated="right" onClick={onNextClick} />
       <Question
         isMakingRequest={isLoadingQuestion || isFetchingQuestion || !questionData}
         data={questionData?.data[0]}
