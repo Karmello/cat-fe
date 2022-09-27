@@ -122,7 +122,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
     dispatch(toggleModal(ModalName.QuestionModal, false, null))
   }
 
-  const displayNav = pathname !== '/question'
+  const displayNav = pathname !== '/question' && pathname !== '/random'
   const displaySubmitForm = isEmpty(question?.meta?.voting) || isInReanswerMode
 
   const swipeHandlers = useSwipeable({
@@ -138,7 +138,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   return (
     <>
-      <div style={{ display: 'flex', alignItems: 'center' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start' }}>
         <div style={{ flex: 1, display: 'flex' }}>
           {!isInReanswerMode && (
             <>
