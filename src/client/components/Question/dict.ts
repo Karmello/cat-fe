@@ -30,7 +30,7 @@ export default {
       together: 'All together',
       myAnswer: 'You selected',
       followed: 'Followed',
-      terminated: '[TERMINATED]',
+      terminated: 'TERMINATED',
     },
   },
 }

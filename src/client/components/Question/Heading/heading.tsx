@@ -1,4 +1,4 @@
-import { Header, Segment, Popup, Icon } from 'semantic-ui-react'
+import { Header, Segment, Popup, Icon, Divider } from 'semantic-ui-react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
@@ -32,7 +32,17 @@ const Heading = ({ data }: Props) => {
 
   return (
     <Segment basic>
-      <div style={{ display: 'flex', alignItems: 'flex-start' }}>
+      {isLoggedIn(user) && data.isTerminated && (
+        <>
+          <Header
+            content={t('question.content.terminated')}
+            color="red"
+            style={{ opacity: 0.5, letterSpacing: '1px' }}
+          />
+          <Divider hidden />
+        </>
+      )}
+      <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start' }}>
         <div style={{ paddingRight: '25px' }}>
           <UserAvatar
             customUserId={String(data.creatorId)}
@@ -42,17 +52,12 @@ const Heading = ({ data }: Props) => {
         </div>
         <div style={{ flex: 1 }}>
           <Header as="h5">
-            {isLoggedIn(user) && data.isTerminated && (
-              <Header as="span" color="red">
-                {t('question.content.terminated')}
-              </Header>
-            )}
             <Header style={{ fontStyle: 'italic', marginTop: 0 }}>{data.text}</Header>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start' }}>
-              <div style={{ paddingRight: 15, paddingBottom: 5 }}>
+              <div style={{ paddingRight: '15px', paddingBottom: '5px' }}>
                 <Header.Subheader>
                   <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
-                    <span style={{ whiteSpace: 'nowrap', marginRight: 5 }}>
+                    <span style={{ whiteSpace: 'nowrap', marginRight: '5px' }}>
                       {t('question.content.creationTimePassed', {
                         timePassed: passedSince(data.createdAt, APP_LANG),
                       })}
