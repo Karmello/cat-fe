@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { useSelector } from 'react-redux'
-import { Header, Icon, Segment } from 'semantic-ui-react'
+import { Header, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
-import { APP_ICONS, State } from 'client/utils'
+import { State } from 'client/utils'
 import { UserAvatar } from 'client/components'
 import { useStoreData } from 'client/hooks'
 
@@ -29,7 +29,7 @@ const ListItem = (props: Props) => {
           display: 'flex',
           alignItems: 'flex-start',
           border: '1px solid lightgray',
-          borderRadius: '10px',
+          borderRadius: '25px',
           padding: '10px',
           backgroundColor: isTextHovered ? 'lightyellow' : 'initial',
           cursor: 'pointer',
@@ -52,13 +52,9 @@ const ListItem = (props: Props) => {
               margin: 0,
               fontStyle: 'italic',
             }}
+            color={isLoggedIn(user) && item.isTerminated ? 'red' : 'black'}
             content={<>{item.text}</>}
           />
-          {isLoggedIn(user) && item.isTerminated && (
-            <div style={{ marginTop: '5px' }}>
-              <Icon {...APP_ICONS.terminate} size="large" />
-            </div>
-          )}
         </div>
       </div>
     </Segment>

@@ -16,6 +16,7 @@ export const SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS = 50
 export const BLACK = '#000000'
 export const DARK_BROWN = '#654321'
 export const GREEN = '#008000'
+export const RED = '#db2828'
 
 export const CURRENCIES = {
   [Lang.PL]: Currency.PLN,

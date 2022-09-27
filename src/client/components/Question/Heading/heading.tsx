@@ -42,7 +42,14 @@ const Heading = ({ data }: Props) => {
         </div>
         <div style={{ flex: 1 }}>
           <Header as="h5">
-            <Header style={{ fontStyle: 'italic' }}>{data.text}</Header>
+            <Header style={{ fontStyle: 'italic' }}>
+              {data.text}
+              {isLoggedIn(user) && data.isTerminated && (
+                <Header as="span" color="red">
+                  {t('question.content.terminated')}
+                </Header>
+              )}
+            </Header>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start' }}>
               <div style={{ paddingRight: 15, paddingBottom: 5 }}>
                 <Header.Subheader>
@@ -67,23 +74,12 @@ const Heading = ({ data }: Props) => {
                   </Header.Subheader>
                 )}
               </div>
-              {isLoggedIn(user) && data.isTerminated && (
-                <div>
-                  <Popup
-                    inverted
-                    content={t('question.content.terminated')}
-                    trigger={<Icon {...APP_ICONS.terminate} size="large" />}
-                  />
-                </div>
-              )}
               {data.meta?.isFollowedByRequestor && (
-                <div>
-                  <Popup
-                    inverted
-                    content={t('question.content.followed')}
-                    trigger={<Icon {...APP_ICONS.followed} size="large" />}
-                  />
-                </div>
+                <Popup
+                  inverted
+                  content={t('question.content.followed')}
+                  trigger={<Icon {...APP_ICONS.followed} size="large" />}
+                />
               )}
             </div>
           </Header>
