@@ -6,7 +6,6 @@ import { Modal } from 'semantic-ui-react'
 import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { Question } from 'client/components'
-import { useSnackBar } from 'client/hooks'
 import { useGetQuestion } from 'client/api'
 
 const QuestionModal = () => {
@@ -14,7 +13,6 @@ const QuestionModal = () => {
 
   const queryClient = useQueryClient()
   const dispatch = useDispatch()
-  const { displaySnackBar } = useSnackBar()
 
   const questionModal = modal[ModalName.QuestionModal]
   const deleteQuestionModal = modal[ModalName.DeleteQuestionModal]
@@ -33,15 +31,7 @@ const QuestionModal = () => {
     refetch,
     isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
-  } = useGetQuestion({
-    questionId: questionModal.questionId,
-    onError: err => {
-      onClose()
-      if (err?.msg) {
-        displaySnackBar(err.msg)
-      }
-    },
-  })
+  } = useGetQuestion({ questionId: questionModal.questionId })
 
   useEffect(() => {
     if (questionModal.questionId) {

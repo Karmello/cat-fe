@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
 import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
-import { State } from 'client/utils'
+import { toggleModal } from 'client/store/actions'
+import { State, ModalName } from 'client/utils'
 
 type TData = {
   count: number
@@ -20,10 +21,11 @@ type Args = {
 }
 
 export default (args: Args) => {
-  const { displayRequestTimeoutError } = useSnackBar()
+  const { displayRequestTimeoutError, displaySnackBar } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { getItem } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
+  const dispatch = useDispatch()
 
   const url = API_PATH + ApiUrlPath.Question
 
@@ -58,6 +60,14 @@ export default (args: Args) => {
   return useQuery<TData, TError>([url, args.questionId], getQuestion, {
     enabled: false,
     cacheTime: 0,
-    onError: args.onError,
+    keepPreviousData: true,
+    onError: err => {
+      dispatch(toggleModal(ModalName.QuestionModal, false, null))
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+
+      args.onError?.(err)
+    },
   })
 }
