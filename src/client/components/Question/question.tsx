@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Divider, Form, Button } from 'semantic-ui-react'
+import { Divider, Segment, Button } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
 import { UseFormReset } from 'react-hook-form'
@@ -165,18 +165,22 @@ const Question = ({ data, isMakingRequest }: Props) => {
       </div>
       <Divider hidden />
       <div {...(displayNav ? swipeHandlers : {})}>
-        <Heading data={question} />
-        {isMakingRequest ? (
-          <Form loading style={{ paddingTop: 50, paddingBottom: 50 }} />
-        ) : displaySubmitForm ? (
-          <SubmitForm
-            question={question}
-            isInReanswerMode={isInReanswerMode}
-            setIsInReanswerMode={setIsInReanswerMode}
-            onSubmit={onSubmit}
-          />
-        ) : (
-          <Stats currentQuestion={question} />
+        <Segment basic loading={isMakingRequest} style={{ padding: 0 }}>
+          <Heading data={question} />
+        </Segment>
+        {!isMakingRequest && (
+          <div>
+            {displaySubmitForm ? (
+              <SubmitForm
+                question={question}
+                isInReanswerMode={isInReanswerMode}
+                setIsInReanswerMode={setIsInReanswerMode}
+                onSubmit={onSubmit}
+              />
+            ) : (
+              <Stats currentQuestion={question} />
+            )}
+          </div>
         )}
       </div>
     </>
