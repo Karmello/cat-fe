@@ -1,5 +1,4 @@
 /* eslint-disable indent */
-import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm, UseFormReset, Controller } from 'react-hook-form'
 import values from 'lodash/values'
@@ -52,11 +51,6 @@ const SubmitForm = ({
 
   const votes = watch('votes')
 
-  useEffect(() => {
-    const subscription = watch(() => null)
-    return () => subscription.unsubscribe()
-  }, [watch])
-
   const {
     answers,
     numOfVotes: { exact, range },
@@ -101,15 +95,7 @@ const SubmitForm = ({
             />
           </div>
           <div style={{ marginLeft: 5 }}>
-            {missingAnswersNo > 0 ? (
-              <Header
-                as="h5"
-                color="red"
-                content={t('common.question.stillMissing', {
-                  no: missingAnswersNo,
-                })}
-              />
-            ) : (
+            {missingAnswersNo <= 0 && (
               <Icon
                 name="check"
                 color="green"

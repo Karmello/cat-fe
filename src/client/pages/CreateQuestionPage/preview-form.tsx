@@ -81,15 +81,7 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion }: Props) => {
               />
             </div>
             <div style={{ marginLeft: 5 }}>
-              {missingAnswersNo > 0 ? (
-                <Header
-                  as="h5"
-                  color="red"
-                  content={t('common.question.stillMissing', {
-                    no: missingAnswersNo,
-                  })}
-                />
-              ) : (
+              {missingAnswersNo <= 0 && (
                 <Icon
                   name="check"
                   color="green"
