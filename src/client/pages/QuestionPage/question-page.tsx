@@ -5,11 +5,10 @@ import qs from 'qs'
 
 import { Question } from 'client/components'
 import { useGetQuestion } from 'client/api'
-import { useSnackBar, usePage } from 'client/hooks'
+import { usePage } from 'client/hooks'
 
 const QuestionPage = () => {
   const { pathname, search } = useLocation()
-  const { displaySnackBar } = useSnackBar()
   const { navigateTo } = usePage()
 
   const { _id } = qs.parse(search.substring(1))
@@ -21,11 +20,8 @@ const QuestionPage = () => {
     isFetching: isFetchingQuestion,
   } = useGetQuestion({
     questionId: String(_id),
-    onError: err => {
+    onError: () => {
       navigateTo({ path: '/browse', replaceInHistory: true })
-      if (err?.msg) {
-        displaySnackBar(err.msg)
-      }
     },
   })
 

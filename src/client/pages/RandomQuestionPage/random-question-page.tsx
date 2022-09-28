@@ -1,57 +1,82 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Segment, Button } from 'semantic-ui-react'
 
 import { useGetRandomQuestionsIds, useGetQuestion } from 'client/api'
 import { Question } from 'client/components'
+import { useSnackBar } from 'client/hooks'
 
 const RandomQuestionPage = () => {
-  const [randomIds, setRandomIds] = useState<string[]>([])
-  const [activeId, setActiveId] = useState<string>('')
+  const { t } = useTranslation()
+  const { displaySnackBar } = useSnackBar()
+  const [activeIndex, setActiveIndex] = useState<number>(null)
+  const [isMakingRequest, setIsMakingRequest] = useState<boolean>(false)
+  const [isInitialRequest, setIsInitialRequest] = useState<boolean>(true)
 
-  const { refetch: fetchRandomIds } = useGetRandomQuestionsIds({
+  const { data: randomIdsData, refetch: fetchRandomIds } = useGetRandomQuestionsIds({
     onSuccess: data => {
-      setRandomIds(data.data)
-      setActiveId(data.data[0])
+      if (data.data.length) {
+        setActiveIndex(0)
+      } else {
+        setIsMakingRequest(false)
+      }
     },
     onError: err => {
-      //
+      setIsMakingRequest(false)
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
     },
   })
 
   const {
     data: questionData,
     refetch: fetchQuestion,
-    isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
-  } = useGetQuestion({ questionId: activeId })
+  } = useGetQuestion({
+    questionId: randomIdsData?.data[activeIndex],
+  })
 
   useEffect(() => {
-    if (!randomIds.length) {
+    if (activeIndex === null || activeIndex > randomIdsData.data.length - 1) {
+      setIsMakingRequest(true)
       fetchRandomIds()
+    } else if (activeIndex < randomIdsData?.data.length) {
+      setIsMakingRequest(true)
+      fetchQuestion().then(() => {
+        setIsMakingRequest(false)
+        setIsInitialRequest(false)
+      })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [randomIds])
-
-  useEffect(() => {
-    if (activeId) {
-      fetchQuestion()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeId])
+  }, [activeIndex])
 
   const onNextClick = () => {
-    const sliced = randomIds.slice(1, randomIds.length)
-    setRandomIds(sliced)
-    setActiveId(sliced[0])
+    setActiveIndex(activeIndex + 1)
   }
 
   return (
-    <Segment loading={isLoadingQuestion} style={{ minHeight: '500px' }}>
-      <Button icon="arrow right" color="blue" floated="right" onClick={onNextClick} />
-      <Question
-        isMakingRequest={isLoadingQuestion || isFetchingQuestion || !questionData}
-        data={questionData?.data[0]}
-      />
+    <Segment loading={isMakingRequest && isInitialRequest} style={{ minHeight: '500px' }}>
+      {!isMakingRequest && !randomIdsData?.data.length ? (
+        <div
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+          }}
+        >
+          {t('common.info.nothingToDisplay')}
+        </div>
+      ) : (
+        <div>
+          <Button icon="arrow right" color="blue" floated="right" onClick={onNextClick} />
+          <Question
+            isMakingRequest={isMakingRequest || isFetchingQuestion}
+            data={questionData?.data[0]}
+          />
+        </div>
+      )}
     </Segment>
   )
 }
