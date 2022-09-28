@@ -56,7 +56,11 @@ const RandomQuestionPage = () => {
   }
 
   return (
-    <Segment loading={isMakingRequest && isInitialRequest} style={{ minHeight: '500px' }}>
+    <Segment
+      raised
+      loading={isMakingRequest && isInitialRequest}
+      style={{ minHeight: '500px' }}
+    >
       {!isMakingRequest && !randomIdsData?.data.length ? (
         <div
           style={{
