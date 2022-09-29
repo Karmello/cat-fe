@@ -365,6 +365,9 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
                         placeholder={t(
                           'createQuestionPage.fields.categories.placeholder'
                         )}
+                        noResultsMessage={t(
+                          'createQuestionPage.fields.categories.noResultsMessage'
+                        )}
                         search
                         selection
                         fluid

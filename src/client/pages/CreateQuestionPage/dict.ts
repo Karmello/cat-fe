@@ -14,6 +14,7 @@ export default {
       categories: {
         label: 'Categories',
         placeholder: 'Choose (max 3) ...',
+        noResultsMessage: 'Nothing to display',
       },
     },
     buttons: {

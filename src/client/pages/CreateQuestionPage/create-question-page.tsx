@@ -22,23 +22,6 @@ const CreateQuestionPage = () => {
   const { isAccountFull } = useStoreData()
   const { accountStatus } = useSelector((state: State) => state.app)
 
-  const {
-    refetch: fetchQuestionCategories,
-    isFetching: isFetchingCategories,
-    data: categories,
-  } = useGetQuestionCategories({
-    onError: err => {
-      //
-    },
-  })
-
-  useEffect(() => {
-    fetchQuestionCategories()
-    return () => {
-      dispatch(setNewQuestion(null))
-    }
-  }, [dispatch, fetchQuestionCategories])
-
   const { mutateAsync: createQuestion } = useCreateQuestion({
     onSuccess: data => {
       setVisibleForm('NEW_QUESTION_FORM')
@@ -64,6 +47,27 @@ const CreateQuestionPage = () => {
     mode: 'onChange',
     defaultValues,
   })
+
+  const {
+    refetch: fetchQuestionCategories,
+    isFetching: isFetchingCategories,
+    data: categories,
+  } = useGetQuestionCategories({
+    onError: err => {
+      if (err?.msg) {
+        form.setError('categories', {
+          message: err.msg.text,
+        })
+      }
+    },
+  })
+
+  useEffect(() => {
+    fetchQuestionCategories()
+    return () => {
+      dispatch(setNewQuestion(null))
+    }
+  }, [dispatch, fetchQuestionCategories])
 
   const handleCreateQuestion = async () => {
     if (isAccountFull(accountStatus)) {

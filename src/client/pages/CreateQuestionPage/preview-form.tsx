@@ -1,11 +1,12 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller, UseFormReturn } from 'react-hook-form'
-import { Divider, Button, Form, Segment, Header, Icon } from 'semantic-ui-react'
+import { Divider, Button, Form, Segment, Header, Icon, Label } from 'semantic-ui-react'
 import values from 'lodash/values'
 
 import { CreateQuestionFormValues } from 'client/utils'
 import { useAppForm } from 'client/hooks'
+import { useGetQuestionCategories } from 'client/api'
 
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
@@ -16,6 +17,7 @@ type Props = {
 const PreviewForm = ({ form, onGoBack, handleCreateQuestion }: Props) => {
   const { t } = useTranslation()
   const { getSubmitQuestionInitialValues } = useAppForm()
+  const { data: questionCategories } = useGetQuestionCategories({})
 
   const defaultValues = getSubmitQuestionInitialValues()
 
@@ -37,6 +39,7 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion }: Props) => {
   }, [watch])
 
   const {
+    categories,
     text,
     answers,
     exactNumOfVotes,
@@ -52,6 +55,16 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion }: Props) => {
   return (
     <div style={{ maxWidth: '750px', margin: ' 0 auto' }}>
       <Segment basic>
+        {questionCategories &&
+          categories?.map(categoryId => (
+            <Label
+              key={categoryId}
+              content={questionCategories.find(c => c.key === categoryId).text}
+              color="blue"
+              basic
+              style={{ margin: '0 5px 0 0' }}
+            />
+          ))}
         <Header as="h5">
           <Header style={{ fontStyle: 'italic' }}>{text}</Header>
         </Header>
