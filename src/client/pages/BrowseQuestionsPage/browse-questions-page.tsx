@@ -20,7 +20,7 @@ const BrowseQuestionsPage = () => {
 
   const apiUser = useSelector((state: State) => state.api.user)
 
-  const { tab, user, search, pageNo } = useSelector(
+  const { tab, user, categories, search, pageNo } = useSelector(
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE
   )
 
@@ -29,6 +29,7 @@ const BrowseQuestionsPage = () => {
   const form = useForm({
     mode: 'onChange',
     defaultValues: {
+      categories: [],
       search: '',
     },
   })
@@ -37,11 +38,13 @@ const BrowseQuestionsPage = () => {
     params: {
       filter: tab,
       userFilter: user,
+      categories,
       search,
       pageNo,
     },
     onSuccess: data => {
       form.reset({
+        categories,
         search,
       })
       if (!data?.data?.length) {
@@ -56,8 +59,13 @@ const BrowseQuestionsPage = () => {
   })
 
   const onSubmitClick = data => {
-    if (data.search !== search) {
-      dispatch(setPageState(PageKey.BrowseQuestionsPage, { search: data.search }))
+    if (data.search !== search || data.categories !== categories) {
+      dispatch(
+        setPageState(PageKey.BrowseQuestionsPage, {
+          categories: data.categories,
+          search: data.search,
+        })
+      )
     } else {
       refetch()
     }

@@ -1,18 +1,19 @@
 import { useCallback } from 'react'
+import { UseFormReturn, Controller } from 'react-hook-form'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
-import { Button, Divider, Label, Icon, Form } from 'semantic-ui-react'
+import { Button, Divider, Label, Icon, Form, Dropdown } from 'semantic-ui-react'
 // import { DevTool } from '@hookform/devtools'
 
 import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
-import { PageKey, State } from 'client/utils'
+import { PageKey, State, BrowseQuestionsFormValues } from 'client/utils'
 import { setPageState } from 'client/store/actions'
-import { UseFormReturn } from 'react-hook-form'
+import { useGetQuestionCategories } from 'client/api'
 
 type Props = {
-  form: UseFormReturn<{ search: string }>
+  form: UseFormReturn<BrowseQuestionsFormValues>
   isLoading: boolean
-  onSubmitClick: (data: { search: string }) => void
+  onSubmitClick: (data: BrowseQuestionsFormValues) => void
 }
 
 const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
@@ -22,6 +23,18 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
   const apiUser = useSelector((state: State) => state.api.user)
   const user = useSelector((state: State) => state.page.BROWSE_QUESTIONS_PAGE.user)
 
+  const { isFetching: isFetchingCategories, data: categories } = useGetQuestionCategories(
+    {
+      onError: err => {
+        if (err?.msg) {
+          form.setError('categories', {
+            message: err.msg.text,
+          })
+        }
+      },
+    }
+  )
+
   const {
     register,
     handleSubmit,
@@ -29,6 +42,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
   } = form
 
   const onClearClick = () => {
+    form.setValue('categories', [], { shouldDirty: true })
     form.setValue('search', '', { shouldDirty: true })
   }
 
@@ -62,6 +76,36 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
           onSubmitClick(data)
         })}
       >
+        <Form.Dropdown
+          label={t('browseQuestionsPage.fields.categories.label')}
+          control={() => (
+            <Controller
+              control={form.control}
+              name="categories"
+              render={({ field: { value, onChange } }) => {
+                return (
+                  <Dropdown
+                    options={categories || []}
+                    value={value}
+                    onChange={(e, data) => {
+                      onChange({ target: { value: data.value } })
+                    }}
+                    loading={isFetchingCategories}
+                    placeholder={t('browseQuestionsPage.fields.categories.placeholder')}
+                    noResultsMessage={t(
+                      'browseQuestionsPage.fields.categories.noResultsMessage'
+                    )}
+                    search
+                    selection
+                    fluid
+                    multiple
+                  />
+                )
+              }}
+            />
+          )}
+        />
+        <Divider hidden />
         <Form.Input
           control={searchInput}
           label={t('browseQuestionsPage.fields.search.label')}

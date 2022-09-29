@@ -12,6 +12,11 @@ export default {
         [Filter.Followed]: 'My follows',
         [Filter.Terminated]: 'Terminated',
       },
+      categories: {
+        label: 'Categories',
+        placeholder: '...',
+        noResultsMessage: 'Nothing to display',
+      },
       search: {
         label: 'Search for words or exact phrase ("")',
         placeholder: '...',

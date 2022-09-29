@@ -47,6 +47,11 @@ export type QuestionSubmitFormValues = {
   votes: Record<number, boolean>
 }
 
+export type BrowseQuestionsFormValues = {
+  categories: string[]
+  search: string
+}
+
 export type RegisterFormValues = {
   email: string
   username: string
@@ -125,6 +130,7 @@ export type PageState = {
       username: string
     } | null
     pageNo: number
+    categories: string[]
     search: string
   }
   [PageKey.SettingsPage]: {

@@ -48,26 +48,23 @@ const CreateQuestionPage = () => {
     defaultValues,
   })
 
-  const {
-    refetch: fetchQuestionCategories,
-    isFetching: isFetchingCategories,
-    data: categories,
-  } = useGetQuestionCategories({
-    onError: err => {
-      if (err?.msg) {
-        form.setError('categories', {
-          message: err.msg.text,
-        })
-      }
-    },
-  })
+  const { isFetching: isFetchingCategories, data: categories } = useGetQuestionCategories(
+    {
+      onError: err => {
+        if (err?.msg) {
+          form.setError('categories', {
+            message: err.msg.text,
+          })
+        }
+      },
+    }
+  )
 
   useEffect(() => {
-    fetchQuestionCategories()
     return () => {
       dispatch(setNewQuestion(null))
     }
-  }, [dispatch, fetchQuestionCategories])
+  }, [dispatch])
 
   const handleCreateQuestion = async () => {
     if (isAccountFull(accountStatus)) {

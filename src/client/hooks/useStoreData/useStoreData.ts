@@ -42,6 +42,7 @@ const useStoreData = () => {
       setPageState(PageKey.BrowseQuestionsPage, {
         tab: Filter.All,
         user: null,
+        categories: [],
         search: '',
         pageNo: 1,
       })

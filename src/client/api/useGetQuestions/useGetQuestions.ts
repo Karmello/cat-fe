@@ -22,6 +22,7 @@ type Args = {
       id: string
       username: string
     }
+    categories: string[]
     search: string
     pageNo: number
   }
@@ -33,6 +34,7 @@ type ReqParams = {
   pageNo: string
   userId: string
   filter: Filter
+  categories: string
   search: string
 }
 
@@ -50,10 +52,11 @@ export default (args: Args) => {
   const url = API_PATH + ApiUrlPath.Questions
 
   const getParams = (): ReqParams => {
-    const { filter, userFilter, search, pageNo } = args.params
+    const { filter, userFilter, categories, search, pageNo } = args.params
     const params = {} as ReqParams
     params.pageNo = String(pageNo)
     params.filter = filter
+    if (categories) params.categories = categories.join('_')
     if (search) params.search = search
     if (userFilter) params.userId = userFilter.id
     return params
