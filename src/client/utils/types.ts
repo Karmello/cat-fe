@@ -20,6 +20,7 @@ export type AuthenticationFormValues = {
 }
 
 export type CreateQuestionFormValues = {
+  categories: string[]
   text: string
   answers: {
     '1': string

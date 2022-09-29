@@ -1,5 +1,5 @@
 import { useEffect, useCallback, useMemo } from 'react'
-import { Divider, Form, Button, Segment } from 'semantic-ui-react'
+import { Divider, Form, Button, Segment, Dropdown } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import { UseFormReturn, Controller } from 'react-hook-form'
 // import { DevTool } from '@hookform/devtools'
@@ -335,6 +335,35 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
           </div>
           <Divider section />
           <div style={{ maxWidth: 500, margin: '0 auto', paddingTop: 25 }}>
+            <Controller
+              control={control}
+              name="categories"
+              render={({ field: { value: categories, onChange } }) => {
+                return (
+                  <>
+                    <label className={styles.labelStyle}>
+                      {t('createQuestionPage.fields.categories.label')}
+                    </label>
+                    <Dropdown
+                      loading
+                      disabled
+                      options={[]}
+                      placeholder={t('createQuestionPage.fields.categories.placeholder')}
+                      search
+                      selection
+                      fluid
+                      multiple
+                      // allowAdditions
+                      value={''}
+                      style={{ marginTop: '3px' }}
+                      // onAddItem={this.handleAddition}
+                      // onChange={this.handleChange}
+                    />
+                  </>
+                )
+              }}
+            />
+            <Divider hidden />
             <Form.Input
               control={textInput}
               label={t('createQuestionPage.fields.yourQuestion')}
