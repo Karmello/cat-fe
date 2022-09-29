@@ -340,28 +340,40 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
             <Controller
               control={control}
               name="categories"
+              rules={{
+                required: t('common.validation.required'),
+              }}
               render={({ field: { value, onChange } }) => {
                 return (
-                  <>
-                    <label className={styles.labelStyle}>
-                      {t('createQuestionPage.fields.categories.label')}
-                    </label>
-                    <Dropdown
-                      options={categories || []}
-                      value={value}
-                      onChange={(e, data) => {
-                        onChange({ target: { value: data.value } })
-                      }}
-                      loading={isFetchingCategories}
-                      disabled={isFetchingCategories}
-                      placeholder={t('createQuestionPage.fields.categories.placeholder')}
-                      search
-                      selection
-                      fluid
-                      multiple
-                      style={{ marginTop: '3px' }}
-                    />
-                  </>
+                  <Form.Dropdown
+                    label={t('createQuestionPage.fields.categories.label')}
+                    disabled={isFetchingCategories}
+                    control={() => (
+                      <Dropdown
+                        options={categories || []}
+                        value={value}
+                        onChange={(e, data) => {
+                          onChange({ target: { value: data.value } })
+                        }}
+                        loading={isFetchingCategories}
+                        placeholder={t(
+                          'createQuestionPage.fields.categories.placeholder'
+                        )}
+                        search
+                        selection
+                        fluid
+                        multiple
+                      />
+                    )}
+                    error={
+                      errors.categories
+                        ? {
+                            content: errors.categories.message,
+                            pointing: 'below',
+                          }
+                        : null
+                    }
+                  />
                 )
               }}
             />
