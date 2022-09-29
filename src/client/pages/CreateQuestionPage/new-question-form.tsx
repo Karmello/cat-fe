@@ -10,6 +10,7 @@ import {
   MIN_NUM_OF_ANSWERS,
   QUESTION_INPUT_MIN_LENGTH,
   QUESTION_INPUT_MAX_LENGTH,
+  QUESTION_MAX_NUM_OF_CATEGORIES,
   ANSWER_INPUT_MAX_LENGTH,
 } from 'atw-shared/utils'
 
@@ -353,7 +354,11 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
                         options={categories || []}
                         value={value}
                         onChange={(e, data) => {
-                          if ((data.value as string[]).length > 3) return
+                          if (
+                            (data.value as string[]).length >
+                            QUESTION_MAX_NUM_OF_CATEGORIES
+                          )
+                            return
                           onChange({ target: { value: data.value } })
                         }}
                         loading={isFetchingCategories}
