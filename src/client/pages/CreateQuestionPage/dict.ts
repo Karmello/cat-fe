@@ -13,7 +13,7 @@ export default {
       maxNumOfVotes: 'Selectable answers (max)',
       categories: {
         label: 'Categories',
-        placeholder: 'Choose ...',
+        placeholder: 'Choose (max 3) ...',
       },
     },
     buttons: {

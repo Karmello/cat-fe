@@ -353,6 +353,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
                         options={categories || []}
                         value={value}
                         onChange={(e, data) => {
+                          if ((data.value as string[]).length > 3) return
                           onChange({ target: { value: data.value } })
                         }}
                         loading={isFetchingCategories}
