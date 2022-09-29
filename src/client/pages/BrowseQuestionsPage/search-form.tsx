@@ -2,7 +2,7 @@ import { useCallback } from 'react'
 import { UseFormReturn, Controller } from 'react-hook-form'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
-import { Button, Divider, Label, Icon, Form, Dropdown } from 'semantic-ui-react'
+import { Button, Divider, Label, Icon, Form, Dropdown, Input } from 'semantic-ui-react'
 // import { DevTool } from '@hookform/devtools'
 
 import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
@@ -36,10 +36,17 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
   )
 
   const {
+    watch,
     register,
     handleSubmit,
     formState: { isDirty },
   } = form
+
+  const search = watch('search')
+
+  const onSearchClearClick = () => {
+    form.setValue('search', '', { shouldDirty: true })
+  }
 
   const onClearClick = () => {
     form.setValue('categories', [], { shouldDirty: true })
@@ -52,13 +59,22 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
 
   const searchInput = useCallback(() => {
     return (
-      <input
-        {...register('search')}
-        placeholder={t('browseQuestionsPage.fields.search.placeholder')}
-        maxLength={QUESTION_SEARCH_MAX_LENGTH}
+      <Input
+        input={() => (
+          <input
+            {...register('search')}
+            placeholder={t('browseQuestionsPage.fields.search.placeholder')}
+            maxLength={QUESTION_SEARCH_MAX_LENGTH}
+          />
+        )}
+        icon={
+          search ? <Icon name="close" link onClick={onSearchClearClick} /> : undefined
+        }
+        fluid
       />
     )
-  }, [register, t])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [register, t, search])
 
   return (
     <>
@@ -99,6 +115,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
                     selection
                     fluid
                     multiple
+                    clearable
                   />
                 )
               }}
@@ -107,8 +124,8 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
         />
         <Divider hidden />
         <Form.Input
-          control={searchInput}
           label={t('browseQuestionsPage.fields.search.label')}
+          input={searchInput}
         />
         <Divider hidden />
         <div style={{ textAlign: 'right' }}>
