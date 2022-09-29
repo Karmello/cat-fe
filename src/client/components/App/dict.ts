@@ -1,4 +1,4 @@
-import { Lang } from 'atw-shared/utils'
+import { Lang, ReportReason } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
@@ -17,9 +17,10 @@ export default {
         header: 'Reporting the question',
         description: 'What is the reason you are reporting the question ?',
         reasons: {
-          duplicate: 'It is a duplicate',
-          badContent: 'It has got an inappropriate content',
-          wrongLanguage: 'It is written in a wrong language',
+          [ReportReason.BadContent]: 'It has got an inappropriate content',
+          [ReportReason.Duplicate]: 'It is a duplicate',
+          [ReportReason.WrongLanguage]: 'It is written in a wrong language',
+          [ReportReason.WrongCategory]: 'It has got a wrong category',
         },
       },
       noAccess: {

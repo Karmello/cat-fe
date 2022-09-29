@@ -3,8 +3,9 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useForm, Controller } from 'react-hook-form'
 import { useQueryClient } from '@tanstack/react-query'
 // import { DevTool } from '@hookform/devtools'
-import { Form, Button, Header, Modal, Icon, Segment } from 'semantic-ui-react'
+import { Form, Button, Header, Modal, Icon, Segment, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
+import values from 'lodash/values'
 
 import { ReportReason } from 'atw-shared/utils'
 import { ModalName, State } from 'client/utils'
@@ -81,6 +82,7 @@ const ReportQuestionModal = () => {
       <Modal.Content>
         <Segment basic>
           <Header as="h5">{t('app.modals.reportQuestion.description')}</Header>
+          <Divider hidden />
           <Form loading={isCreatingReport}>
             <Controller
               control={control}
@@ -91,47 +93,27 @@ const ReportQuestionModal = () => {
               render={({ field: { value, onChange } }) => {
                 return (
                   <>
-                    <Form.Checkbox
-                      label={t('app.modals.reportQuestion.reasons.duplicate')}
-                      value={ReportReason.Duplicate}
-                      checked={value === ReportReason.Duplicate}
-                      onChange={(e, data) => {
-                        if (e) {
-                          // eslint-disable-next-line @typescript-eslint/no-extra-semi
-                          ;(e.target as HTMLInputElement).value = String(data.value)
-                          onChange(e)
+                    {values(ReportReason).map(key => (
+                      <Form.Checkbox
+                        key={key}
+                        label={
+                          t('app.modals.reportQuestion.reasons', {
+                            returnObjects: true,
+                          })[key]
                         }
-                      }}
-                      radio
-                      style={{ marginBottom: 10 }}
-                    />
-                    <Form.Checkbox
-                      label={t('app.modals.reportQuestion.reasons.badContent')}
-                      value={ReportReason.BadContent}
-                      checked={value === ReportReason.BadContent}
-                      onChange={(e, data) => {
-                        if (e) {
-                          // eslint-disable-next-line @typescript-eslint/no-extra-semi
-                          ;(e.target as HTMLInputElement).value = String(data.value)
-                          onChange(e)
-                        }
-                      }}
-                      radio
-                      style={{ marginBottom: 10 }}
-                    />
-                    <Form.Checkbox
-                      label={t('app.modals.reportQuestion.reasons.wrongLanguage')}
-                      value={ReportReason.WrongLanguage}
-                      checked={value === ReportReason.WrongLanguage}
-                      onChange={(e, data) => {
-                        if (e) {
-                          // eslint-disable-next-line @typescript-eslint/no-extra-semi
-                          ;(e.target as HTMLInputElement).value = String(data.value)
-                          onChange(e)
-                        }
-                      }}
-                      radio
-                    />
+                        value={key}
+                        checked={value === key}
+                        onChange={(e, data) => {
+                          if (e) {
+                            // eslint-disable-next-line @typescript-eslint/no-extra-semi
+                            ;(e.target as HTMLInputElement).value = String(data.value)
+                            onChange(e)
+                          }
+                        }}
+                        radio
+                        style={{ marginBottom: 10 }}
+                      />
+                    ))}
                   </>
                 )
               }}
