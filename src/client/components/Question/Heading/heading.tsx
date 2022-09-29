@@ -56,16 +56,18 @@ const Heading = ({ data }: Props) => {
         </div>
         <div style={{ flex: 1 }}>
           <Header as="h5">
-            {questionCategories &&
-              data.categories?.map(categoryId => (
-                <Label
-                  key={categoryId}
-                  content={questionCategories.find(c => c.key === categoryId).text}
-                  color="blue"
-                  basic
-                  style={{ margin: '0 5px 15px 0' }}
-                />
-              ))}
+            <div style={{ height: '45px' }}>
+              {questionCategories &&
+                data.categories?.map(categoryId => (
+                  <Label
+                    key={categoryId}
+                    content={questionCategories.find(c => c.key === categoryId).text}
+                    color="blue"
+                    basic
+                    style={{ margin: '0 5px 0 0' }}
+                  />
+                ))}
+            </div>
             <Header style={{ fontStyle: 'italic', marginTop: 0 }}>{data.text}</Header>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start' }}>
               <div style={{ paddingRight: '15px', paddingBottom: '5px' }}>
