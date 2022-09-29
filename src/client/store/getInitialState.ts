@@ -51,6 +51,7 @@ export default (state: State) => {
         tab: Filter.All,
         user: null,
         pageNo: 1,
+        categories: [],
         search: '',
       },
       [PageKey.SettingsPage]: {

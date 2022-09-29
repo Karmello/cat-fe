@@ -11,6 +11,11 @@ export default {
       numOfVotes: 'Selectable answers',
       minNumOfVotes: 'Selectable answers (min)',
       maxNumOfVotes: 'Selectable answers (max)',
+      categories: {
+        label: 'Categories',
+        placeholder: 'Choose (max 3) ...',
+        noResultsMessage: 'Nothing to display',
+      },
     },
     buttons: {
       create: 'Create',

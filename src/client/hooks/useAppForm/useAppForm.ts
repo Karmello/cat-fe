@@ -6,6 +6,7 @@ import { CreateQuestionFormValues, QuestionSubmitFormValues } from 'client/utils
 const useAppForm = () => {
   const getCreateQuestionInitialValues = (): CreateQuestionFormValues => {
     const values = {
+      categories: [],
       text: '',
       answers: undefined,
       numOfAnswers: MIN_NUM_OF_ANSWERS,

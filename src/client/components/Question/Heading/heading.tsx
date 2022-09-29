@@ -1,4 +1,4 @@
-import { Header, Segment, Popup, Icon, Divider } from 'semantic-ui-react'
+import { Header, Segment, Popup, Icon, Divider, Label } from 'semantic-ui-react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
@@ -7,6 +7,7 @@ import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { APP_ICONS, ModalName, State } from 'client/utils'
 import { UserAvatar } from 'client/components'
 import { useDate, usePage, useStoreData } from 'client/hooks'
+import { useGetQuestionCategories } from 'client/api'
 import { toggleModal } from 'client/store/actions'
 
 type Props = {
@@ -22,6 +23,8 @@ const Heading = ({ data }: Props) => {
   const { APP_LANG } = useSelector((state: State) => state.environment)
   const { accountStatus } = useSelector((state: State) => state.app)
   const { user } = useSelector((state: State) => state.api)
+
+  const { data: questionCategories } = useGetQuestionCategories({})
 
   const hideAnswersCountInfo = !data?.meta?.voting || isEmpty(data.meta?.voting)
 
@@ -53,6 +56,16 @@ const Heading = ({ data }: Props) => {
         </div>
         <div style={{ flex: 1 }}>
           <Header as="h5">
+            {questionCategories &&
+              data.categories?.map(categoryId => (
+                <Label
+                  key={categoryId}
+                  content={questionCategories.find(c => c.key === categoryId).text}
+                  color="blue"
+                  basic
+                  style={{ margin: '0 5px 15px 0' }}
+                />
+              ))}
             <Header style={{ fontStyle: 'italic', marginTop: 0 }}>{data.text}</Header>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start' }}>
               <div style={{ paddingRight: '15px', paddingBottom: '5px' }}>

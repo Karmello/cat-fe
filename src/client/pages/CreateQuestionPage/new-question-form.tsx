@@ -1,5 +1,5 @@
 import { useEffect, useCallback, useMemo } from 'react'
-import { Divider, Form, Button, Segment } from 'semantic-ui-react'
+import { Divider, Form, Button, Segment, Dropdown } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import { UseFormReturn, Controller } from 'react-hook-form'
 // import { DevTool } from '@hookform/devtools'
@@ -10,6 +10,7 @@ import {
   MIN_NUM_OF_ANSWERS,
   QUESTION_INPUT_MIN_LENGTH,
   QUESTION_INPUT_MAX_LENGTH,
+  QUESTION_MAX_NUM_OF_CATEGORIES,
   ANSWER_INPUT_MAX_LENGTH,
 } from 'atw-shared/utils'
 
@@ -21,12 +22,14 @@ import styles from './styles.module.css'
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
   onSubmit: () => void
+  isFetchingCategories: boolean
+  categories: { key: string; value: string; text: string }[]
 }
 
 const segmentStyle = { padding: 0 }
 const dropdownStyle = { width: '70px' }
 
-const NewQuestionForm = ({ form, onSubmit }: Props) => {
+const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: Props) => {
   const { t } = useTranslation()
 
   const {
@@ -335,6 +338,55 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
           </div>
           <Divider section />
           <div style={{ maxWidth: 500, margin: '0 auto', paddingTop: 25 }}>
+            <Controller
+              control={control}
+              name="categories"
+              rules={{
+                required: t('common.validation.required'),
+              }}
+              render={({ field: { value, onChange } }) => {
+                return (
+                  <Form.Dropdown
+                    label={t('createQuestionPage.fields.categories.label')}
+                    disabled={isFetchingCategories}
+                    control={() => (
+                      <Dropdown
+                        options={categories || []}
+                        value={value}
+                        onChange={(e, data) => {
+                          if (
+                            (data.value as string[]).length >
+                            QUESTION_MAX_NUM_OF_CATEGORIES
+                          )
+                            return
+                          onChange({ target: { value: data.value } })
+                        }}
+                        loading={isFetchingCategories}
+                        placeholder={t(
+                          'createQuestionPage.fields.categories.placeholder'
+                        )}
+                        noResultsMessage={t(
+                          'createQuestionPage.fields.categories.noResultsMessage'
+                        )}
+                        search
+                        selection
+                        fluid
+                        multiple
+                      />
+                    )}
+                    error={
+                      errors.categories
+                        ? {
+                            content: errors.categories.message,
+                            pointing: 'below',
+                          }
+                        : null
+                    }
+                  />
+                )
+              }}
+            />
+            <Divider hidden />
             <Form.Input
               control={textInput}
               label={t('createQuestionPage.fields.yourQuestion')}

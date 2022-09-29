@@ -38,7 +38,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const { displaySnackBar } = useSnackBar()
   const { isAccountConfirmed } = useStoreData()
 
-  const { tab, user, search, pageNo } = useSelector(
+  const { tab, user, categories, search, pageNo } = useSelector(
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE
   )
 
@@ -50,8 +50,9 @@ const Question = ({ data, isMakingRequest }: Props) => {
     params: {
       filter: tab,
       userFilter: user,
-      search: search,
-      pageNo: pageNo,
+      search,
+      categories,
+      pageNo,
     },
   })
 

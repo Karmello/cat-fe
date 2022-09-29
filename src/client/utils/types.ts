@@ -20,6 +20,7 @@ export type AuthenticationFormValues = {
 }
 
 export type CreateQuestionFormValues = {
+  categories: string[]
   text: string
   answers: {
     '1': string
@@ -44,6 +45,11 @@ export type CreateQuestionFormValues = {
 
 export type QuestionSubmitFormValues = {
   votes: Record<number, boolean>
+}
+
+export type BrowseQuestionsFormValues = {
+  categories: string[]
+  search: string
 }
 
 export type RegisterFormValues = {
@@ -124,6 +130,7 @@ export type PageState = {
       username: string
     } | null
     pageNo: number
+    categories: string[]
     search: string
   }
   [PageKey.SettingsPage]: {
