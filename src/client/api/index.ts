@@ -8,6 +8,7 @@ export { default as useGetActivationLink } from './useGetActivationLink/useGetAc
 export { default as useGetCountries } from './useGetCountries/useGetCountries'
 export { default as useGetDeactivationLink } from './useGetDeactivationLink/useGetDeactivationLink'
 export { default as useGetQuestion } from './useGetQuestion/useGetQuestion'
+export { default as useGetQuestionCategories } from './useGetQuestionCategories/useGetQuestionCategories'
 export { default as useGetQuestions } from './useGetQuestions/useGetQuestions'
 export { default as useGetRandomQuestionsIds } from './useGetRandomQuestionsIds/useGetRandomQuestionsIds'
 export { default as useGetStats } from './useGetStats/useGetStats'

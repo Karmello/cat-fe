@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form'
 import { PageKey, ModalName, State } from 'client/utils'
 import { SectionContainer } from 'client/components'
 import { toggleModal, setNewQuestion } from 'client/store/actions'
-import { useCreateQuestion } from 'client/api'
+import { useGetQuestionCategories, useCreateQuestion } from 'client/api'
 import { useSnackBar, useAppForm, useStoreData } from 'client/hooks'
 
 import NewQuestionForm from './new-question-form'
@@ -22,11 +22,22 @@ const CreateQuestionPage = () => {
   const { isAccountFull } = useStoreData()
   const { accountStatus } = useSelector((state: State) => state.app)
 
+  const {
+    refetch: fetchQuestionCategories,
+    isFetching: isFetchingCategories,
+    data: categories,
+  } = useGetQuestionCategories({
+    onError: err => {
+      //
+    },
+  })
+
   useEffect(() => {
+    fetchQuestionCategories()
     return () => {
       dispatch(setNewQuestion(null))
     }
-  }, [dispatch])
+  }, [dispatch, fetchQuestionCategories])
 
   const { mutateAsync: createQuestion } = useCreateQuestion({
     onSuccess: data => {
@@ -74,6 +85,8 @@ const CreateQuestionPage = () => {
             window.scrollTo(0, 0)
             setVisibleForm('PREVIEW_FORM')
           }}
+          isFetchingCategories={isFetchingCategories}
+          categories={categories}
         />
       )}
       {visibleForm === 'PREVIEW_FORM' && (

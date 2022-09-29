@@ -36,9 +36,9 @@ export default ({ onError }: Args) => {
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { API_PATH } = useSelector((state: State) => state.environment)
 
-  const url = API_PATH + ApiUrlPath.Countries
+  const url = API_PATH + ApiUrlPath.QuestionCategories
 
-  const getCountries = async () => {
+  const getQuestionCategories = async () => {
     const abortController = getAbortController(25)
     const res = await fetch(url, { signal: abortController.signal })
     abortController.clear()
@@ -52,7 +52,7 @@ export default ({ onError }: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([url], getCountries, {
+  return useQuery<TData, TError>([url], getQuestionCategories, {
     staleTime: 1000 * 60 * 60 * 24 * 30,
     onError,
   })

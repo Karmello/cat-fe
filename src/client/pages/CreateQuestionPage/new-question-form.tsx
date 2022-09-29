@@ -21,12 +21,14 @@ import styles from './styles.module.css'
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
   onSubmit: () => void
+  isFetchingCategories: boolean
+  categories: { key: string; value: string; text: string }[]
 }
 
 const segmentStyle = { padding: 0 }
 const dropdownStyle = { width: '70px' }
 
-const NewQuestionForm = ({ form, onSubmit }: Props) => {
+const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: Props) => {
   const { t } = useTranslation()
 
   const {
@@ -338,26 +340,26 @@ const NewQuestionForm = ({ form, onSubmit }: Props) => {
             <Controller
               control={control}
               name="categories"
-              render={({ field: { value: categories, onChange } }) => {
+              render={({ field: { value, onChange } }) => {
                 return (
                   <>
                     <label className={styles.labelStyle}>
                       {t('createQuestionPage.fields.categories.label')}
                     </label>
                     <Dropdown
-                      loading
-                      disabled
-                      options={[]}
+                      options={categories || []}
+                      value={value}
+                      onChange={(e, data) => {
+                        onChange({ target: { value: data.value } })
+                      }}
+                      loading={isFetchingCategories}
+                      disabled={isFetchingCategories}
                       placeholder={t('createQuestionPage.fields.categories.placeholder')}
                       search
                       selection
                       fluid
                       multiple
-                      // allowAdditions
-                      value={''}
                       style={{ marginTop: '3px' }}
-                      // onAddItem={this.handleAddition}
-                      // onChange={this.handleChange}
                     />
                   </>
                 )
