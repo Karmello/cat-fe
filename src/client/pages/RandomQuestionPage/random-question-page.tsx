@@ -74,7 +74,13 @@ const RandomQuestionPage = () => {
         </div>
       ) : (
         <div>
-          <Button icon="arrow right" color="blue" floated="right" onClick={onNextClick} />
+          <Button
+            id="question-nav-next"
+            icon="arrow right"
+            color="blue"
+            floated="right"
+            onClick={onNextClick}
+          />
           <Question
             isMakingRequest={isMakingRequest || isFetchingQuestion}
             data={questionData?.data[0]}

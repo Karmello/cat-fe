@@ -47,13 +47,6 @@ const Heading = ({ data }: Props) => {
         </>
       )}
       <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start' }}>
-        <div style={{ paddingRight: '25px' }}>
-          <UserAvatar
-            customUserId={String(data.creatorId)}
-            size="M"
-            onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
-          />
-        </div>
         <div style={{ flex: 1 }}>
           <Header as="h5">
             <div style={{ height: '45px' }}>
@@ -102,6 +95,13 @@ const Heading = ({ data }: Props) => {
               )}
             </div>
           </Header>
+        </div>
+        <div style={{ paddingLeft: '25px' }}>
+          <UserAvatar
+            customUserId={String(data.creatorId)}
+            size="M"
+            onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
+          />
         </div>
       </div>
     </Segment>

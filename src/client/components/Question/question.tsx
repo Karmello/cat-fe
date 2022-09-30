@@ -124,6 +124,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
   }
 
   const displayNav = pathname !== '/question' && pathname !== '/random'
+  const useSwipeHandlers = pathname !== '/question'
   const displaySubmitForm = isEmpty(question?.meta?.voting) || isInReanswerMode
 
   const swipeHandlers = useSwipeable({
@@ -165,7 +166,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
         {displayNav && <Button icon="close" onClick={onCloseIconClick} />}
       </div>
       <Divider hidden />
-      <div {...(displayNav ? swipeHandlers : {})}>
+      <div {...(useSwipeHandlers ? swipeHandlers : {})}>
         <Segment basic loading={isMakingRequest} style={{ padding: 0 }}>
           <Heading data={question} />
         </Segment>

@@ -23,11 +23,21 @@ type Args = {
 
 const transformData = (body: TBody): TData => {
   return [
-    ...body.categories.map(({ _id, name }) => ({
-      key: _id,
-      value: _id,
-      text: name,
-    })),
+    ...body.categories
+      .map(({ _id, name }) => ({
+        key: _id,
+        value: _id,
+        text: name,
+      }))
+      .sort(function (a, b) {
+        if (a.text < b.text) {
+          return -1
+        }
+        if (a.text > b.text) {
+          return 1
+        }
+        return 0
+      }),
   ]
 }
 
