@@ -49,7 +49,7 @@ const Heading = ({ data }: Props) => {
       <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start' }}>
         <div style={{ flex: 1 }}>
           <Header as="h5">
-            <div style={{ height: '45px' }}>
+            <div style={{ minHeight: '35px', marginBottom: '10px' }}>
               {questionCategories &&
                 data.categories?.map(categoryId => (
                   <Label
@@ -57,7 +57,7 @@ const Heading = ({ data }: Props) => {
                     content={questionCategories.find(c => c.key === categoryId).text}
                     color="blue"
                     basic
-                    style={{ margin: '0 5px 0 0' }}
+                    style={{ margin: '0 5px 5px 0' }}
                   />
                 ))}
             </div>

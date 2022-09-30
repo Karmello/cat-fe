@@ -170,20 +170,18 @@ const Question = ({ data, isMakingRequest }: Props) => {
         <Segment basic loading={isMakingRequest} style={{ padding: 0 }}>
           <Heading data={question} />
         </Segment>
-        {!isMakingRequest && (
-          <div>
-            {displaySubmitForm ? (
-              <SubmitForm
-                question={question}
-                isInReanswerMode={isInReanswerMode}
-                setIsInReanswerMode={setIsInReanswerMode}
-                onSubmit={onSubmit}
-              />
-            ) : (
-              <Stats currentQuestion={question} />
-            )}
-          </div>
-        )}
+        <div style={{ visibility: isMakingRequest ? 'hidden' : 'visible' }}>
+          {displaySubmitForm ? (
+            <SubmitForm
+              question={question}
+              isInReanswerMode={isInReanswerMode}
+              setIsInReanswerMode={setIsInReanswerMode}
+              onSubmit={onSubmit}
+            />
+          ) : (
+            <Stats currentQuestion={question} />
+          )}
+        </div>
       </div>
     </>
   )
