@@ -40,14 +40,10 @@ const Stats = ({ currentQuestion }: Props) => {
               <div key={i}>
                 <div className={styles.row}>
                   <div>
-                    <div
-                      className={styles.noCell}
-                      style={{
-                        visibility:
-                          i < currentQuestion.answers.length ? 'visible' : 'hidden',
-                      }}
-                    >
-                      <Header size="small">{i + 1})</Header>
+                    <div className={styles.noCell}>
+                      {i < currentQuestion.answers.length && (
+                        <Header size="small">{i + 1})</Header>
+                      )}
                     </div>
                     <div className={styles.textCell}>
                       <Header
