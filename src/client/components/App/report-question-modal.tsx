@@ -32,7 +32,7 @@ const ReportQuestionModal = () => {
   } = useForm({
     mode: 'onChange',
     defaultValues: {
-      reason: '' as ReportReason,
+      reasons: [] as ReportReason[],
     },
   })
 
@@ -86,11 +86,11 @@ const ReportQuestionModal = () => {
           <Form loading={isCreatingReport}>
             <Controller
               control={control}
-              name="reason"
+              name="reasons"
               rules={{
                 required: true,
               }}
-              render={({ field: { value, onChange } }) => {
+              render={({ field: { value: reasons, onChange } }) => {
                 return (
                   <>
                     {values(ReportReason).map(key => (
@@ -102,15 +102,18 @@ const ReportQuestionModal = () => {
                           })[key]
                         }
                         value={key}
-                        checked={value === key}
+                        checked={reasons.includes(key)}
                         onChange={(e, data) => {
                           if (e) {
-                            // eslint-disable-next-line @typescript-eslint/no-extra-semi
-                            ;(e.target as HTMLInputElement).value = String(data.value)
-                            onChange(e)
+                            const index = reasons.indexOf(data.value as ReportReason)
+                            if (index > -1) {
+                              reasons.splice(index, 1)
+                            } else {
+                              reasons.push(data.value as ReportReason)
+                            }
+                            onChange({ target: { value: reasons } })
                           }
                         }}
-                        radio
                         style={{ marginBottom: 10 }}
                       />
                     ))}
@@ -132,15 +135,12 @@ const ReportQuestionModal = () => {
           <Button
             type="submit"
             disabled={
-              Boolean(errors.reason) || !isDirty || isSubmitting || isCreatingReport
+              Boolean(errors.reasons) || !isDirty || isSubmitting || isCreatingReport
             }
             content={t('common.buttons.report')}
             color="red"
-            onClick={handleSubmit(({ reason }) => {
-              return createReport({
-                questionId,
-                reportReason: reason,
-              })
+            onClick={handleSubmit(({ reasons }) => {
+              return createReport({ questionId, reasons })
             })}
           />
         </Button.Group>

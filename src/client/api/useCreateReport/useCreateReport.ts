@@ -16,7 +16,7 @@ type TError = {
 
 type TVariables = {
   questionId: string
-  reportReason: ReportReason
+  reasons: ReportReason[]
 }
 
 type Args = {
@@ -32,7 +32,7 @@ export default ({ onSuccess, onError }: Args) => {
 
   const url = API_PATH + ApiUrlPath.Report
 
-  const createReport = async ({ questionId, reportReason }: TVariables) => {
+  const createReport = async ({ questionId, reasons }: TVariables) => {
     const token = getItem(X_AUTH_TOKEN)
 
     const abortController = getAbortController(25)
@@ -42,7 +42,7 @@ export default ({ onSuccess, onError }: Args) => {
         '?' +
         new URLSearchParams({
           questionId: String(questionId),
-          reportReason: String(reportReason),
+          reportReasons: reasons.join('-'),
         }),
       {
         method: 'POST',
