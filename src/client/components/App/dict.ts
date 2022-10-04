@@ -21,6 +21,7 @@ export default {
           [ReportReason.Duplicate]: 'It is a duplicate',
           [ReportReason.WrongLanguage]: 'It is written in a wrong language',
           [ReportReason.WrongCategory]: 'It has got a wrong category',
+          [ReportReason.Other]: 'Other',
         },
       },
       noAccess: {
