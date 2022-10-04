@@ -6,6 +6,7 @@ import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
 import { X_AUTH_TOKEN, AppMsgCode } from 'atw-shared/utils'
 import { ModalName, State } from 'client/utils'
+import { setupSocket } from 'client/setup/socket'
 import { toggleModal } from 'client/store/actions'
 import { RootPage } from 'client/pages'
 import { useSnackBar, useLocalStorage, useStoreData } from 'client/hooks'
@@ -25,11 +26,15 @@ const App = () => {
   const { getItem, removeItem } = useLocalStorage()
   const { setLoggedOut } = useStoreData()
 
+  const apiPath = useSelector((state: State) => state.environment.API_PATH)
+
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL
   ).open
 
   useEffect(() => {
+    setupSocket(dispatch, push, removeItem, setLoggedOut, apiPath)
+
     const jssStyles = document.querySelector('#jss-server-side')
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
 
@@ -40,7 +45,8 @@ const App = () => {
     return window.removeEventListener('popstate', () => {
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
     })
-  }, [dispatch])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const onSettled = (data, err) => {
     const token = getItem(X_AUTH_TOKEN)

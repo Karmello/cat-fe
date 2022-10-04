@@ -8,8 +8,6 @@ import { State } from 'client/utils'
 import createStore from 'client/store'
 import { App } from 'client/components'
 
-import { setupSocket } from './socket'
-
 const parseDomInitState = (): State | null => {
   const initialStateElement = document.getElementById('initialState')
   if (!initialStateElement) return null
@@ -37,8 +35,6 @@ export default () => {
       },
     } as State)
   }
-
-  setupSocket(store)
 
   ReactDOM.render(
     <Provider store={store}>
