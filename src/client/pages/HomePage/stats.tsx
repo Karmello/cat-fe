@@ -17,6 +17,7 @@ type Props = {
   }
 }
 
+const valueStyle = { fontWeight: 'bold' }
 const labelStyle = { marginTop: '10px' }
 
 const Spinner = <Loader active inline size="tiny" style={{ fontSize: 'initial' }} />
@@ -44,19 +45,25 @@ const Stats = ({ isLoading, stats }: Props) => {
     const StatisticGroup = ({ horizontal = false }: { horizontal?: boolean }) => (
       <Statistic.Group size="small" widths="3" color="yellow" horizontal={horizontal}>
         <Statistic>
-          <Statistic.Value>{isLoading ? Spinner : usersCount}</Statistic.Value>
+          <Statistic.Value>
+            <div style={valueStyle}>{isLoading ? Spinner : usersCount}</div>
+          </Statistic.Value>
           <Statistic.Label>
             <div style={labelStyle}>{usersLabel}</div>
           </Statistic.Label>
         </Statistic>
         <Statistic>
-          <Statistic.Value>{isLoading ? Spinner : questionsCount}</Statistic.Value>
+          <Statistic.Value>
+            <div style={valueStyle}>{isLoading ? Spinner : questionsCount}</div>
+          </Statistic.Value>
           <Statistic.Label>
             <div style={labelStyle}>{questionsLabel}</div>
           </Statistic.Label>
         </Statistic>
         <Statistic>
-          <Statistic.Value>{isLoading ? Spinner : answersCount}</Statistic.Value>
+          <Statistic.Value>
+            <div style={valueStyle}>{isLoading ? Spinner : answersCount}</div>
+          </Statistic.Value>
           <Statistic.Label>
             <div style={labelStyle}>{answersLabel}</div>
           </Statistic.Label>

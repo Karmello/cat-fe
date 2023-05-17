@@ -64,7 +64,9 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
     <div className={styles.Nav}>
       <div className={styles.NavItem}>
         <Statistic size="tiny" color="yellow">
-          <Statistic.Value>{formatNumber(data.count)}</Statistic.Value>
+          <Statistic.Value style={{ fontWeight: 'bold' }}>
+            {formatNumber(data.count)}
+          </Statistic.Value>
           <Statistic.Label style={{ marginTop: 10 }}>
             {t('browseQuestionsPage.list.total')}
           </Statistic.Label>
