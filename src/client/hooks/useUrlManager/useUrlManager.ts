@@ -1,11 +1,12 @@
 import { AxiosResponse } from 'axios'
 
 import { IUser } from 'atw-shared/utils'
+import { COUNTRY_FLAG_SIZE } from 'client/utils'
 
 export default () => {
   const getCountryFlagUrl = (user: IUser) => {
     if (!user) return null
-    return `https://countryflagsapi.com/png/${user.country.toLowerCase()}`
+    return `https://flagsapi.com/${user.country}/shiny/${COUNTRY_FLAG_SIZE}.png`
   }
 
   const getUserAvatarUrl = (userId: string, awsBucketUrl: string): string => {
