@@ -16,7 +16,9 @@ const Stats = ({ count }: Props) => {
   return (
     <Statistic.Group size="tiny" widths="2" color="yellow">
       <Statistic>
-        <Statistic.Value>{formatNumber(count?.questions)}</Statistic.Value>
+        <Statistic.Value style={{ fontWeight: 'bold' }}>
+          {formatNumber(count?.questions)}
+        </Statistic.Value>
         <Statistic.Label>
           <div style={{ marginTop: '10px' }}>
             {
@@ -28,7 +30,9 @@ const Stats = ({ count }: Props) => {
         </Statistic.Label>
       </Statistic>
       <Statistic>
-        <Statistic.Value>{formatNumber(count?.answers)}</Statistic.Value>
+        <Statistic.Value style={{ fontWeight: 'bold' }}>
+          {formatNumber(count?.answers)}
+        </Statistic.Value>
         <Statistic.Label>
           <div style={{ marginTop: '10px' }}>
             {

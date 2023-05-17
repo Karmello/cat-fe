@@ -124,11 +124,11 @@ const Badge = ({ data, isLoading }: Props) => {
                   <img
                     src={src}
                     width={COUNTRY_FLAG_SIZE}
-                    height={COUNTRY_FLAG_SIZE / 1.5}
+                    height={COUNTRY_FLAG_SIZE / 1.2}
                     style={{
                       position: 'relative',
                       top: '-8px',
-                      border: '1px dotted',
+                      // border: '1px dotted',
                     }}
                   />
                 }

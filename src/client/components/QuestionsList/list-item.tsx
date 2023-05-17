@@ -31,7 +31,7 @@ const ListItem = (props: Props) => {
           border: '1px solid lightgray',
           borderRadius: '25px',
           padding: '10px',
-          backgroundColor: isTextHovered ? 'lightyellow' : 'initial',
+          backgroundColor: isTextHovered ? 'lightyellow' : 'white',
           cursor: 'pointer',
         }}
         onMouseEnter={() => {
