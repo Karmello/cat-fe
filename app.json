@@ -2,7 +2,7 @@
   "environments": {
     "test": {
       "scripts": {
-        "test": "yarn prettier && yarn lint && yarn typecheck && yarn test-ci"
+        "test": "./ci/run_tests.sh"
       }
     }
   }
