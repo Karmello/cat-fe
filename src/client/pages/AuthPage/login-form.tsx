@@ -9,15 +9,16 @@ import { AuthenticationFormValues } from 'client/utils'
 
 type Props = {
   handleLogin: (values: AuthenticationFormValues) => void
+  isLoading: boolean
 }
 
-const LoginForm = ({ handleLogin }: Props) => {
+const LoginForm = ({ handleLogin, isLoading }: Props) => {
   const { t } = useTranslation()
 
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
     reset,
   } = useForm({
     mode: 'onChange',
@@ -60,7 +61,7 @@ const LoginForm = ({ handleLogin }: Props) => {
         onSubmit={handleSubmit(data => {
           return handleLogin(data)
         })}
-        loading={isSubmitting}
+        loading={isLoading}
       >
         <Form.Input
           control={usernameInput}
@@ -90,12 +91,7 @@ const LoginForm = ({ handleLogin }: Props) => {
             content={t('authPage.login.clear')}
             onClick={onClearClick}
           />
-          <Button
-            type="submit"
-            color="blue"
-            loading={isSubmitting}
-            disabled={isSubmitting}
-          >
+          <Button type="submit" color="blue" loading={isLoading} disabled={isLoading}>
             {t('authPage.login.submit')}
           </Button>
         </Button.Group>

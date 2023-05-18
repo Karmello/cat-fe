@@ -13,14 +13,15 @@ import { UpdatePasswordFormValues } from 'client/utils'
 const ChangePasswordForm = () => {
   const { t } = useTranslation()
   const [apiErrors, setApiErrors] = useState(null)
-  const { mutateAsync: updatePassword } = useUpdatePassword()
+  const { mutateAsync: updatePassword, isLoading: isUpdatingPassword } =
+    useUpdatePassword()
   const { parseApiErrors } = useApiDataMapper()
   const { displaySnackBar } = useSnackBar()
 
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting, isDirty },
+    formState: { errors, isDirty },
     reset,
     setError,
   } = useForm({
@@ -83,7 +84,7 @@ const ChangePasswordForm = () => {
   })
 
   const onClearBtnClick = () => {
-    if (!isSubmitting) {
+    if (!isUpdatingPassword) {
       reset()
       setApiErrors(null)
     }
@@ -101,7 +102,7 @@ const ChangePasswordForm = () => {
 
   return (
     <div style={{ maxWidth: 400, margin: '0 auto', position: 'relative' }}>
-      <Form onSubmit={onSubmit} loading={isSubmitting}>
+      <Form onSubmit={onSubmit} loading={isUpdatingPassword}>
         <Form.Input
           control={currentPasswordInput}
           label={t('settingsPage.password.fields.currentPassword')}
@@ -133,7 +134,12 @@ const ChangePasswordForm = () => {
                 onClearBtnClick()
               }}
             />
-            <Button type="submit" color="blue" disabled={!isDirty} loading={isSubmitting}>
+            <Button
+              type="submit"
+              color="blue"
+              disabled={!isDirty}
+              loading={isUpdatingPassword}
+            >
               {t('common.buttons.save')}
             </Button>
           </Button.Group>

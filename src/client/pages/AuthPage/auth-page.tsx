@@ -69,6 +69,7 @@ const AuthPage = () => {
             <Divider hidden />
             <RegisterForm
               handleRegistration={handleRegistration}
+              isLoading={isRegistering}
               regisApiErrors={regisApiErrors}
               setRegisApiErrors={setRegisApiErrors}
             />
@@ -78,7 +79,7 @@ const AuthPage = () => {
       <div>
         <SectionContainer name={FormName.AuthenticationForm} noTopSpacing>
           <Segment basic>
-            <LoginForm handleLogin={handleLogin} />
+            <LoginForm handleLogin={handleLogin} isLoading={isAuthenticating} />
           </Segment>
         </SectionContainer>
       </div>

@@ -22,11 +22,17 @@ import { useGetCountries } from 'client/api'
 
 type Props = {
   handleRegistration: (values: RegisterFormValues) => Promise<unknown>
+  isLoading: boolean
   regisApiErrors: RegisterFormValues
   setRegisApiErrors: (errors: RegisterFormValues) => void
 }
 
-const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Props) => {
+const LoginForm = ({
+  handleRegistration,
+  isLoading,
+  regisApiErrors,
+  setRegisApiErrors,
+}: Props) => {
   const { t } = useTranslation()
   const { getNewUserMaxDateOfBirth } = useDate()
 
@@ -45,7 +51,7 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
     register,
     control,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
     reset,
     setError,
   } = useForm({
@@ -142,7 +148,7 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
             dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
           })
         })}
-        loading={isSubmitting}
+        loading={isLoading}
       >
         <Form.Input
           control={emailInput}
@@ -312,12 +318,7 @@ const LoginForm = ({ handleRegistration, regisApiErrors, setRegisApiErrors }: Pr
             content={t('authPage.register.clear')}
             onClick={onClearClick}
           />
-          <Button
-            type="submit"
-            color="blue"
-            loading={isSubmitting}
-            disabled={isSubmitting}
-          >
+          <Button type="submit" color="blue" loading={isLoading} disabled={isLoading}>
             {t('authPage.register.submit')}
           </Button>
         </Button.Group>

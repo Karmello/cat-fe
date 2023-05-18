@@ -37,7 +37,7 @@ const UpdateUserDetailsForm = () => {
     register,
     control,
     handleSubmit,
-    formState: { errors, isSubmitting, isDirty },
+    formState: { errors, isDirty },
     reset,
     setError,
   } = useForm({
@@ -61,7 +61,7 @@ const UpdateUserDetailsForm = () => {
     },
   })
 
-  const { mutateAsync: updateUser } = useUpdateUser({
+  const { mutateAsync: updateUser, isLoading: isUpdatingUser } = useUpdateUser({
     onSuccess: data => {
       dispatch(setUser(data.user))
       dispatch(setAccountStatus(getAccountStatus(data.user)))
@@ -124,7 +124,7 @@ const UpdateUserDetailsForm = () => {
         onSubmit={handleSubmit(data => {
           return updateUser(data)
         })}
-        loading={isSubmitting}
+        loading={isUpdatingUser}
       >
         <Form.Input
           control={usernameInput}
@@ -281,8 +281,8 @@ const UpdateUserDetailsForm = () => {
             <Button
               type="submit"
               color="blue"
-              loading={isSubmitting}
-              disabled={isSubmitting || !isDirty}
+              loading={isUpdatingUser}
+              disabled={isUpdatingUser || !isDirty}
             >
               {t('common.buttons.save')}
             </Button>

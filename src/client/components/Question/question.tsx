@@ -177,6 +177,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
               isInReanswerMode={isInReanswerMode}
               setIsInReanswerMode={setIsInReanswerMode}
               onSubmit={onSubmit}
+              isLoading={isCreatingAnswer || isUpdatingAnswer}
             />
           ) : (
             <Stats currentQuestion={question} />

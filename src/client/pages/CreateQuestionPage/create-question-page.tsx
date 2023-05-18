@@ -22,24 +22,25 @@ const CreateQuestionPage = () => {
   const { isAccountFull } = useStoreData()
   const { accountStatus } = useSelector((state: State) => state.app)
 
-  const { mutateAsync: createQuestion } = useCreateQuestion({
-    onSuccess: data => {
-      setVisibleForm('NEW_QUESTION_FORM')
-      dispatch(setNewQuestion(data.question))
-      dispatch(toggleModal(ModalName.QuestionModal, true, data.question._id.toString()))
+  const { mutateAsync: createQuestion, isLoading: isCreatingQuestion } =
+    useCreateQuestion({
+      onSuccess: data => {
+        setVisibleForm('NEW_QUESTION_FORM')
+        dispatch(setNewQuestion(data.question))
+        dispatch(toggleModal(ModalName.QuestionModal, true, data.question._id.toString()))
 
-      if (data?.msg) {
-        displaySnackBar(data.msg)
-      }
-    },
-    onError: err => {
-      setVisibleForm('NEW_QUESTION_FORM')
+        if (data?.msg) {
+          displaySnackBar(data.msg)
+        }
+      },
+      onError: err => {
+        setVisibleForm('NEW_QUESTION_FORM')
 
-      if (err?.msg) {
-        displaySnackBar(err.msg)
-      }
-    },
-  })
+        if (err?.msg) {
+          displaySnackBar(err.msg)
+        }
+      },
+    })
 
   const defaultValues = getCreateQuestionInitialValues()
 
@@ -98,6 +99,7 @@ const CreateQuestionPage = () => {
             setVisibleForm('NEW_QUESTION_FORM')
           }}
           handleCreateQuestion={handleCreateQuestion}
+          isLoading={isCreatingQuestion}
         />
       )}
       <Divider hidden section />

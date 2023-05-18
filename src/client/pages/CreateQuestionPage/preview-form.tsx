@@ -12,21 +12,17 @@ type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
   onGoBack: () => void
   handleCreateQuestion: () => void
+  isLoading: boolean
 }
 
-const PreviewForm = ({ form, onGoBack, handleCreateQuestion }: Props) => {
+const PreviewForm = ({ form, onGoBack, handleCreateQuestion, isLoading }: Props) => {
   const { t } = useTranslation()
   const { getSubmitQuestionInitialValues } = useAppForm()
   const { data: questionCategories } = useGetQuestionCategories({})
 
   const defaultValues = getSubmitQuestionInitialValues()
 
-  const {
-    control,
-    handleSubmit,
-    formState: { isSubmitting },
-    watch,
-  } = useForm({
+  const { control, handleSubmit, watch } = useForm({
     mode: 'onChange',
     defaultValues,
   })
@@ -70,7 +66,7 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion }: Props) => {
         </Header>
         <Divider hidden />
         <Form
-          loading={isSubmitting}
+          loading={isLoading}
           onSubmit={handleSubmit(() => {
             return handleCreateQuestion()
           })}

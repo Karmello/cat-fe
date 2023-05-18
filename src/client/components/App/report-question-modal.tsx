@@ -27,7 +27,7 @@ const ReportQuestionModal = () => {
   const {
     control,
     handleSubmit,
-    formState: { errors, isSubmitting, isDirty },
+    formState: { errors, isDirty },
     reset,
   } = useForm({
     mode: 'onChange',
@@ -134,9 +134,7 @@ const ReportQuestionModal = () => {
           />
           <Button
             type="submit"
-            disabled={
-              Boolean(errors.reasons) || !isDirty || isSubmitting || isCreatingReport
-            }
+            disabled={Boolean(errors.reasons) || !isDirty || isCreatingReport}
             content={t('common.buttons.report')}
             color="red"
             onClick={handleSubmit(({ reasons }) => {

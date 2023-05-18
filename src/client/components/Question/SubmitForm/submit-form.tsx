@@ -25,6 +25,7 @@ type Props = {
     values: QuestionSubmitFormValues,
     reset: UseFormReset<QuestionSubmitFormValues>
   ) => void
+  isLoading: boolean
 }
 
 const SubmitForm = ({
@@ -32,6 +33,7 @@ const SubmitForm = ({
   isInReanswerMode,
   setIsInReanswerMode,
   onSubmit,
+  isLoading,
 }: Props) => {
   const { t } = useTranslation()
   const { getSubmitQuestionInitialValues } = useAppForm()
@@ -41,7 +43,7 @@ const SubmitForm = ({
   const {
     control,
     handleSubmit,
-    formState: { isSubmitting, isDirty, isValid },
+    formState: { isDirty, isValid },
     reset,
     watch,
   } = useForm({
@@ -67,7 +69,7 @@ const SubmitForm = ({
   }
 
   const onResetClick = () => {
-    if (!isSubmitting) reset()
+    if (!isLoading) reset()
   }
 
   return (
@@ -107,7 +109,7 @@ const SubmitForm = ({
         <Divider hidden />
       </>
       <Form
-        loading={isSubmitting}
+        loading={isLoading}
         onSubmit={handleSubmit(data => {
           return onSubmit(data, reset)
         })}
@@ -159,7 +161,7 @@ const SubmitForm = ({
                         <Form.Checkbox
                           value={i}
                           checked={Boolean(votes[i])}
-                          disabled={isSubmitting}
+                          disabled={isLoading}
                           onClick={onClick}
                         />
                         <span>
@@ -203,7 +205,7 @@ const SubmitForm = ({
               icon="checkmark"
               content={t('common.buttons.vote')}
               disabled={!isValid || !isDirty || missingAnswersNo > 0}
-              loading={isSubmitting}
+              loading={isLoading}
             />
           </ButtonGroup>
         </div>
