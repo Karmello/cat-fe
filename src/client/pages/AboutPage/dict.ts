@@ -5,9 +5,9 @@ export default {
     sections: [
       {
         icon: 'idea',
-        header: 'About the app',
+        header: 'About the Ask The World App',
         content: [
-          'Ask The World app was created to collect opinions and to show reliable statistics with no manipulation whatsoever. It can be considered a tool for building an authentic source of truth for all of us.',
+          'This app was created to collect opinions and show reliable statistics without manipulating them. It can be considered a tool for building an authentic source of truth for all of us.',
           'Please contribute.',
         ],
       },
@@ -15,11 +15,11 @@ export default {
         icon: 'cube',
         header: 'Rules',
         content: [
-          '- use English language only',
+          '- use only English language',
           '- do not use offensive words',
-          '- do not duplicate data, check for similar questions before creating new one',
-          '- report questions you think do not meet criteria',
-          '- the list of most active users is created based on a number of answered questions',
+          '- do not duplicate data, check for similar question before creating one',
+          '- report any question that in your opinion does not follow the rules',
+          '- the most active users list is based on a number of surveys taken',
         ],
       },
       {

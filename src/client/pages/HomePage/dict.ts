@@ -6,30 +6,32 @@ export default {
       browse: {
         title: 'Browse',
         description:
-          'Check out what kind of questions other people have been asking so far.',
+          'Browse through current list of surveys to see what other users have been getting information about so far.',
       },
       answer: {
         title: 'Vote',
         description:
-          'Contribute by voting on questions that seem to be of more importance to you.',
+          'Contribute by taking part in existing surveys. Leave your vote to make our stats more reliable.',
       },
       create: {
         title: 'Ask',
-        description: 'Think of a question the service is missing and just create it !',
+        description:
+          'Think of an original survey this service is missing. Create it and watch how users responde to it.',
       },
       share: {
         title: 'Share',
-        description: "Share question links with people who don't know this app yet.",
+        description:
+          'You can share a direct link to any survey with anyone, even with people who has not been registered here yet.',
       },
     },
     stats: {
       answer: {
-        singular: 'Answer',
-        plural: 'Answers',
+        singular: 'participation',
+        plural: 'participations',
       },
       question: {
-        singular: 'Question',
-        plural: 'Questions',
+        singular: 'Survey',
+        plural: 'Surveys',
       },
       user: {
         singular: 'User',
@@ -40,7 +42,7 @@ export default {
       header: 'Most active users',
     },
     topQuestions: {
-      header: 'Most popular questions',
+      header: 'Most popular surveys',
     },
   },
 }

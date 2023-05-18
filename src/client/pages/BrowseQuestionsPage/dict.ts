@@ -2,13 +2,13 @@ import { Lang, Filter } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'Browse questions',
+    header: 'Browse surveys',
     fields: {
       filter: {
         [Filter.All]: 'Questions',
-        [Filter.Created]: 'My questions',
-        [Filter.Answered]: 'How I voted',
-        [Filter.NotAnswered]: 'To be answered',
+        [Filter.Created]: 'My surveys',
+        [Filter.Answered]: 'Participated in',
+        [Filter.NotAnswered]: 'Waiting',
         [Filter.Followed]: 'My follows',
         [Filter.Terminated]: 'Terminated',
       },

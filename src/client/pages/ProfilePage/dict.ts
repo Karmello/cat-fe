@@ -13,16 +13,16 @@ export default {
     },
     stats: {
       question: {
-        singular: 'Question',
-        plural: 'Questions',
+        singular: 'Survey',
+        plural: 'Surveys',
       },
       answer: {
-        singular: 'Answer',
-        plural: 'Answers',
+        singular: 'Participation',
+        plural: 'Participations',
       },
     },
     buttons: {
-      goToQuestions: 'Browse questions',
+      goToQuestions: 'Browse surveys',
     },
   },
 }
