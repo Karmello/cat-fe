@@ -8,7 +8,7 @@ const Steps = () => {
   return (
     <Grid columns="4" stackable divided>
       <Grid.Column>
-        <Header as="h4">
+        <Header as="h3">
           <div style={{ marginBottom: '8px' }}>
             <span style={{ marginRight: '8px' }}>{t('homePage.steps.browse.title')}</span>
             <Icon name="search" color="red" />
@@ -17,7 +17,7 @@ const Steps = () => {
         </Header>
       </Grid.Column>
       <Grid.Column>
-        <Header as="h4">
+        <Header as="h3">
           <div style={{ marginBottom: '8px' }}>
             <span style={{ marginRight: '8px' }}>{t('homePage.steps.answer.title')}</span>
             <Icon name="checkmark" color="red" />
@@ -26,7 +26,7 @@ const Steps = () => {
         </Header>
       </Grid.Column>
       <Grid.Column>
-        <Header as="h4">
+        <Header as="h3">
           <div style={{ marginBottom: '8px' }}>
             <span style={{ marginRight: '8px' }}>{t('homePage.steps.create.title')}</span>
             <Icon name="write" color="red" />
@@ -35,7 +35,7 @@ const Steps = () => {
         </Header>
       </Grid.Column>
       <Grid.Column>
-        <Header as="h4">
+        <Header as="h3">
           <div style={{ marginBottom: '8px' }}>
             <span style={{ marginRight: '8px' }}>{t('homePage.steps.share.title')}</span>
             <Icon name="share square" color="red" />
