@@ -59,7 +59,7 @@ const BrowseQuestionsPage = () => {
   })
 
   const onSubmitClick = data => {
-    if (data.search !== search || data.categories !== categories) {
+    if (data.search !== search || data.categories.toString() !== categories.toString()) {
       dispatch(
         setPageState(PageKey.BrowseQuestionsPage, {
           categories: data.categories,
