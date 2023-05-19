@@ -396,6 +396,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
             />
             <Divider hidden />
             {answersInputs.map((control, i) => {
+              if (i + 1 > numOfAnswers) return null
               return (
                 <div key={i}>
                   <Form.Input
