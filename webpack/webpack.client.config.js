@@ -50,7 +50,7 @@ module.exports = {
   },
   devServer: isDevMode
     ? {
-        contentBase: path.resolve(__dirname, '../public'),
+        static: path.resolve(__dirname, '../public'),
         compress: false,
         host: '0.0.0.0',
         port: 3000,
