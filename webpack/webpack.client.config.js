@@ -9,7 +9,7 @@ const CopyPlugin = require('copy-webpack-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 // const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
 
-const { HotModuleReplacementPlugin, ProvidePlugin } = webpack
+const { ProvidePlugin } = webpack
 
 const {
   NODE_ENV,
@@ -50,6 +50,7 @@ module.exports = {
   },
   devServer: isDevMode
     ? {
+        hot: true,
         static: path.resolve(__dirname, '../public'),
         compress: false,
         host: '0.0.0.0',
@@ -76,7 +77,6 @@ module.exports = {
     ...(isDevMode
       ? [
           new Dotenv({ path: path.resolve(__dirname, '../env/.env') }),
-          new HotModuleReplacementPlugin(),
           // new BundleAnalyzerPlugin({ openAnalyzer: false }),
         ]
       : [
