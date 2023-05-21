@@ -123,7 +123,6 @@ const Question = ({ data, isMakingRequest }: Props) => {
     dispatch(toggleModal(ModalName.QuestionModal, false, null))
   }
 
-  const displayNav = pathname !== '/question' && pathname !== '/random'
   const useSwipeHandlers = pathname !== '/question'
   const displaySubmitForm = isEmpty(question?.meta?.voting) || isInReanswerMode
 
@@ -137,6 +136,10 @@ const Question = ({ data, isMakingRequest }: Props) => {
   })
 
   if (!question) return null
+
+  const currentQuestions = pathname === '/home' ? topQuestionsData : questionsData
+  const displayNav =
+    pathname !== '/question' && pathname !== '/random' && currentQuestions.data.length > 1
 
   return (
     <>
@@ -158,13 +161,8 @@ const Question = ({ data, isMakingRequest }: Props) => {
                 isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
               />
               {displayNav && (
-                <div style={{ marginLeft: '5px' }}>
-                  <Nav
-                    currentQuestions={
-                      pathname === '/home' ? topQuestionsData : questionsData
-                    }
-                    isBlocked={isMakingRequest}
-                  />
+                <div style={{ marginLeft: '7px' }}>
+                  <Nav currentQuestions={currentQuestions} isBlocked={isMakingRequest} />
                 </div>
               )}
             </>

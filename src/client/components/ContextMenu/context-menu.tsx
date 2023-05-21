@@ -38,7 +38,10 @@ const ContextMenu = ({
         pointing="top right"
         loading={isLoading}
         disabled={disabled}
-        style={style}
+        style={{
+          margin: 0,
+          ...style,
+        }}
       >
         <Dropdown.Menu>
           {items
