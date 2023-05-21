@@ -92,6 +92,11 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
           onSubmitClick(data)
         })}
       >
+        <Form.Input
+          label={t('browseQuestionsPage.fields.search.label')}
+          input={searchInput}
+        />
+        <Divider hidden />
         <Form.Dropdown
           label={t('browseQuestionsPage.fields.categories.label')}
           control={() => (
@@ -121,11 +126,6 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
               }}
             />
           )}
-        />
-        <Divider hidden />
-        <Form.Input
-          label={t('browseQuestionsPage.fields.search.label')}
-          input={searchInput}
         />
         <Divider hidden />
         <div style={{ textAlign: 'right' }}>

@@ -138,13 +138,13 @@ const Question = ({ data, isMakingRequest }: Props) => {
   if (!question) return null
 
   const currentQuestions = pathname === '/home' ? topQuestionsData : questionsData
-  const displayNav =
-    pathname !== '/question' && pathname !== '/random' && currentQuestions.data.length > 1
+  const displayCloseBtn = pathname !== '/question' && pathname !== '/random'
+  const displayNav = displayCloseBtn && currentQuestions.data.length > 1
 
   return (
     <>
       <div style={{ display: 'flex', alignItems: 'flex-start' }}>
-        {displayNav && <Button icon="close" onClick={onCloseIconClick} />}
+        {displayCloseBtn && <Button icon="close" onClick={onCloseIconClick} />}
         <div
           style={{
             flex: 1,
