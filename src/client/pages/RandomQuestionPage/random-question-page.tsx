@@ -80,6 +80,7 @@ const RandomQuestionPage = () => {
             color="blue"
             floated="right"
             onClick={onNextClick}
+            style={{ marginLeft: '7px' }}
           />
           <Question
             isMakingRequest={isMakingRequest || isFetchingQuestion}
