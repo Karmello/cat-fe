@@ -141,7 +141,14 @@ const Question = ({ data, isMakingRequest }: Props) => {
   return (
     <>
       <div style={{ display: 'flex', alignItems: 'flex-start' }}>
-        <div style={{ flex: 1, display: 'flex' }}>
+        {displayNav && <Button icon="close" onClick={onCloseIconClick} />}
+        <div
+          style={{
+            flex: 1,
+            display: 'flex',
+            justifyContent: 'flex-end',
+          }}
+        >
           {!isInReanswerMode && (
             <>
               <ContextMenu
@@ -163,7 +170,6 @@ const Question = ({ data, isMakingRequest }: Props) => {
             </>
           )}
         </div>
-        {displayNav && <Button icon="close" onClick={onCloseIconClick} />}
       </div>
       <Divider hidden />
       <div {...(useSwipeHandlers ? swipeHandlers : {})}>

@@ -1,4 +1,3 @@
-import { Popup } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import { useSelector } from 'react-redux'
 
@@ -29,24 +28,14 @@ const UsersList = () => {
     }
 
     return (
-      <Popup
-        key={_id}
-        content={user.username}
-        position="top center"
-        mouseEnterDelay={0}
-        mouseLeaveDelay={0}
-        trigger={
-          <div style={{ margin: 10 }}>
-            <UserAvatar
-              key={_id}
-              customUserId={_id}
-              size="M"
-              onClick={loggedIn ? onAvatarClick : undefined}
-            />
-          </div>
-        }
-        inverted
-      />
+      <div key={_id} style={{ margin: 10 }}>
+        <UserAvatar
+          size="M"
+          customUserId={_id}
+          popupContent={user.username}
+          onClick={loggedIn ? onAvatarClick : undefined}
+        />
+      </div>
     )
   }
 

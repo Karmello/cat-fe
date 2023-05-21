@@ -1,4 +1,5 @@
 import { useSelector } from 'react-redux'
+import { Popup } from 'semantic-ui-react'
 
 import { useUrlManager } from 'client/hooks'
 import { State } from 'client/utils'
@@ -6,16 +7,17 @@ import { State } from 'client/utils'
 import BucketImgLoader from './bucket-img-loader'
 
 type Props = {
-  customUserId?: string
   size?: 'S' | 'M' | 'L'
+  customUserId?: string
+  popupContent?: string
   onClick?: () => void
 }
 
-const UserAvatar = ({ customUserId, size, onClick }: Props) => {
+const UserAvatar = ({ size, customUserId, popupContent, onClick }: Props) => {
   const { getUserAvatarUrl, getAssetUrl } = useUrlManager()
   const { AWS_BUCKET_URL } = useSelector((state: State) => state.environment)
 
-  return (
+  const Base = (
     <BucketImgLoader
       size={size}
       src={getUserAvatarUrl(customUserId, AWS_BUCKET_URL)}
@@ -23,6 +25,22 @@ const UserAvatar = ({ customUserId, size, onClick }: Props) => {
       onClick={onClick}
     />
   )
+
+  if (popupContent) {
+    return (
+      <Popup
+        key={customUserId}
+        content={popupContent}
+        position="top center"
+        mouseEnterDelay={0}
+        mouseLeaveDelay={0}
+        trigger={<div>{Base}</div>}
+        inverted
+      />
+    )
+  }
+
+  return Base
 }
 
 export default UserAvatar

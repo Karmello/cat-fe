@@ -98,8 +98,8 @@ const Heading = ({ data }: Props) => {
         </div>
         <div style={{ paddingLeft: '25px' }}>
           <UserAvatar
-            customUserId={String(data.creatorId)}
             size="M"
+            customUserId={String(data.creatorId)}
             onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
           />
         </div>
