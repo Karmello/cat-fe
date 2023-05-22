@@ -137,8 +137,13 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
               color="blue"
               loading={isLoading}
               labelPosition="right"
-              icon={!isDirty ? 'checkmark' : 'hand point left outline'}
-              content={t('browseQuestionsPage.buttons.search')}
+              icon={isDirty ? 'search' : 'refresh'}
+              content={
+                isDirty
+                  ? t('browseQuestionsPage.buttons.search')
+                  : t('browseQuestionsPage.buttons.refresh')
+              }
+              style={{ width: 125 }}
             />
           </Button.Group>
         </div>

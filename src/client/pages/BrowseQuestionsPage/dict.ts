@@ -32,6 +32,7 @@ export default {
     buttons: {
       search: 'Search',
       clear: 'Clear',
+      refresh: 'Refresh',
     },
     loader: 'Searching ...',
   },

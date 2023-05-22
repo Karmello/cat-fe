@@ -49,18 +49,6 @@ const Heading = ({ data }: Props) => {
       <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start' }}>
         <div style={{ flex: 1 }}>
           <Header as="h5">
-            <div style={{ minHeight: '35px', marginBottom: '10px' }}>
-              {questionCategories &&
-                data.categories?.map(categoryId => (
-                  <Label
-                    key={categoryId}
-                    content={questionCategories.find(c => c.key === categoryId).text}
-                    color="blue"
-                    basic
-                    style={{ margin: '0 5px 5px 0' }}
-                  />
-                ))}
-            </div>
             <Header style={{ fontStyle: 'italic', marginTop: 0 }}>{data.text}</Header>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start' }}>
               <div style={{ paddingRight: '15px', paddingBottom: '5px' }}>
@@ -93,6 +81,18 @@ const Heading = ({ data }: Props) => {
                   trigger={<Icon {...APP_ICONS.followed} size="large" />}
                 />
               )}
+            </div>
+            <div style={{ minHeight: '35px', marginTop: '15px' }}>
+              {questionCategories &&
+                data.categories?.map(categoryId => (
+                  <Label
+                    key={categoryId}
+                    content={questionCategories.find(c => c.key === categoryId).text}
+                    color="blue"
+                    basic
+                    style={{ margin: '0 5px 5px 0' }}
+                  />
+                ))}
             </div>
           </Header>
         </div>
