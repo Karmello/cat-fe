@@ -63,7 +63,7 @@ const TerminateQuestionModal = () => {
         centered={true}
       >
         <Modal.Header>
-          <Icon name="stop circle outline" color="orange" style={{ marginRight: 10 }} />
+          <Icon name="stop circle outline" color="black" style={{ marginRight: 10 }} />
           {t('app.modals.terminateQuestion.header')}
         </Modal.Header>
         <Modal.Content>
@@ -88,7 +88,7 @@ const TerminateQuestionModal = () => {
               disabled={isTerminating}
               content={t('common.buttons.terminate')}
               onClick={onTerminate}
-              color="orange"
+              color="black"
             />
           </Button.Group>
         </Modal.Actions>

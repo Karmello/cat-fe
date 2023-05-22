@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Divider } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
@@ -33,6 +34,14 @@ const BrowseQuestionsPage = () => {
       search: '',
     },
   })
+
+  useEffect(() => {
+    form.reset({
+      categories,
+      search,
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const { data, refetch, isFetching, isLoading } = useGetQuestions({
     params: {

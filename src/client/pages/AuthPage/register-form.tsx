@@ -90,6 +90,7 @@ const LoginForm = ({
         })}
         placeholder={t('authPage.register.fields.email.placeholder')}
         maxLength={EMAIL_MAX_LENGTH}
+        autoComplete="off"
       />
     )
   }, [register, t])
@@ -112,6 +113,7 @@ const LoginForm = ({
         })}
         placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
         maxLength={USERNAME_MAX_LENGTH}
+        autoComplete="off"
       />
     )
   }, [register, t])
@@ -135,6 +137,7 @@ const LoginForm = ({
         type="password"
         placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
         maxLength={PASSWORD_MAX_LENGTH}
+        autoComplete="off"
       />
     )
   }, [register, t])

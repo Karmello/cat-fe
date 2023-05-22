@@ -77,7 +77,7 @@ const RandomQuestionPage = () => {
           <Button
             id="question-nav-next"
             icon="arrow right"
-            color="blue"
+            // basic
             floated="right"
             onClick={onNextClick}
             style={{ marginLeft: '7px' }}

@@ -22,6 +22,8 @@ const ListItem = (props: Props) => {
   const { user } = useSelector((state: State) => state.api)
   const { isLoggedIn } = useStoreData()
 
+  const isTerminated = isLoggedIn(user) && item.isTerminated
+
   return (
     <Segment basic style={{ height: '100%', padding: '10px' }}>
       <div
@@ -52,7 +54,7 @@ const ListItem = (props: Props) => {
               margin: 0,
               fontStyle: 'italic',
             }}
-            color={isLoggedIn(user) && item.isTerminated ? 'red' : 'black'}
+            color={isTerminated ? 'red' : 'black'}
             content={<>{item.text}</>}
           />
         </div>

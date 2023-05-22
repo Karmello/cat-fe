@@ -65,6 +65,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
             {...register('search')}
             placeholder={t('browseQuestionsPage.fields.search.placeholder')}
             maxLength={QUESTION_SEARCH_MAX_LENGTH}
+            autoComplete="off"
           />
         )}
         icon={
@@ -134,15 +135,11 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
               {t('browseQuestionsPage.buttons.clear')}
             </Button>
             <Button
-              color="blue"
+              color={isDirty ? 'blue' : 'green'}
               loading={isLoading}
               labelPosition="right"
-              icon={isDirty ? 'search' : 'refresh'}
-              content={
-                isDirty
-                  ? t('browseQuestionsPage.buttons.search')
-                  : t('browseQuestionsPage.buttons.refresh')
-              }
+              icon={isDirty ? 'hand point left outline' : 'search'}
+              content={t('browseQuestionsPage.buttons.search')}
               style={{ width: 125 }}
             />
           </Button.Group>

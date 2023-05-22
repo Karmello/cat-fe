@@ -1,4 +1,4 @@
-import { Header, Segment, Popup, Icon, Divider, Label } from 'semantic-ui-react'
+import { Header, Segment, Popup, Icon, Label } from 'semantic-ui-react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
@@ -33,24 +33,28 @@ const Heading = ({ data }: Props) => {
     navigateTo({ path: '/profile?_id=' + data.creatorId })
   }
 
+  const isTerminated = isLoggedIn(user) && data.isTerminated
+
   return (
     <Segment basic>
-      {isLoggedIn(user) && data.isTerminated && (
-        <>
-          <Header
-            content={t('question.content.terminated')}
-            color="red"
-            size="small"
-            style={{ opacity: 0.5, letterSpacing: '1px', marginBottom: '5px' }}
-          />
-          <Divider section style={{ marginTop: 0 }} />
-        </>
-      )}
       <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start' }}>
         <div style={{ flex: 1 }}>
           <Header as="h5">
-            <Header style={{ fontStyle: 'italic', marginTop: 0 }}>{data.text}</Header>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+            <Header
+              style={{
+                fontStyle: 'italic',
+                marginTop: 0,
+              }}
+            >
+              {data.text}
+            </Header>
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'flex-start',
+              }}
+            >
               <div style={{ paddingRight: '15px', paddingBottom: '5px' }}>
                 <Header.Subheader>
                   <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
@@ -74,13 +78,6 @@ const Heading = ({ data }: Props) => {
                   </Header.Subheader>
                 )}
               </div>
-              {data.meta?.isFollowedByRequestor && (
-                <Popup
-                  inverted
-                  content={t('question.content.followed')}
-                  trigger={<Icon {...APP_ICONS.followed} size="large" />}
-                />
-              )}
             </div>
             <div style={{ minHeight: '35px', marginTop: '15px' }}>
               {questionCategories &&
@@ -94,6 +91,30 @@ const Heading = ({ data }: Props) => {
                   />
                 ))}
             </div>
+            {(isTerminated || data.meta?.isFollowedByRequestor) && (
+              <div style={{ marginTop: '15px' }}>
+                {isTerminated && (
+                  <Popup
+                    inverted
+                    content={t('question.content.terminated')}
+                    trigger={
+                      <Icon
+                        {...APP_ICONS.terminate}
+                        size="large"
+                        style={{ marginRight: '5px' }}
+                      />
+                    }
+                  />
+                )}
+                {data.meta?.isFollowedByRequestor && (
+                  <Popup
+                    inverted
+                    content={t('question.content.followed')}
+                    trigger={<Icon {...APP_ICONS.followed} size="large" />}
+                  />
+                )}
+              </div>
+            )}
           </Header>
         </div>
         <div style={{ paddingLeft: '25px' }}>

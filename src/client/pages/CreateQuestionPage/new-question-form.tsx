@@ -91,6 +91,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
             message: t('common.validation.maxLength', { max: QUESTION_INPUT_MAX_LENGTH }),
           },
         })}
+        autoComplete="off"
       />
     )
   }, [register, t])
@@ -111,6 +112,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
                 }),
               },
             })}
+            autoComplete="off"
           />
         )
       })
@@ -325,19 +327,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
         ]}
       >
         <>
-          <div style={{ textAlign: 'right' }}>
-            <Button.Group>
-              <Button
-                basic
-                color="blue"
-                content={t('common.buttons.reset')}
-                onClick={onResetBtnClick}
-              />
-              <Button type="submit" color="blue" content={t('common.buttons.preview')} />
-            </Button.Group>
-          </div>
-          <Divider section />
-          <div style={{ maxWidth: 500, margin: '0 auto', paddingTop: 25 }}>
+          <div style={{ maxWidth: 500, margin: '0 auto' }}>
             <Controller
               control={control}
               name="categories"
@@ -416,6 +406,22 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
                 </div>
               )
             })}
+            <Divider section hidden />
+            <div style={{ textAlign: 'right' }}>
+              <Button.Group>
+                <Button
+                  basic
+                  color="blue"
+                  content={t('common.buttons.reset')}
+                  onClick={onResetBtnClick}
+                />
+                <Button
+                  type="submit"
+                  color="blue"
+                  content={t('common.buttons.preview')}
+                />
+              </Button.Group>
+            </div>
           </div>
           {/* <DevTool control={control} placement="top-left" /> */}
         </>

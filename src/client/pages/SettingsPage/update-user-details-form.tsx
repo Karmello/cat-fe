@@ -114,6 +114,7 @@ const UpdateUserDetailsForm = () => {
         })}
         placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
         maxLength={USERNAME_MAX_LENGTH}
+        autoComplete="off"
       />
     )
   }, [register, t])

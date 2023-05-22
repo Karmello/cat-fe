@@ -39,6 +39,7 @@ const LoginForm = ({ handleLogin, isLoading }: Props) => {
           required: t('common.validation.required'),
         })}
         maxLength={USERNAME_MAX_LENGTH}
+        autoComplete="off"
       />
     )
   }, [register, t])
@@ -51,6 +52,7 @@ const LoginForm = ({ handleLogin, isLoading }: Props) => {
         })}
         type="password"
         maxLength={PASSWORD_MAX_LENGTH}
+        autoComplete="off"
       />
     )
   }, [register, t])

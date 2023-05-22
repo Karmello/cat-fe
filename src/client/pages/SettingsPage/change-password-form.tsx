@@ -40,6 +40,7 @@ const ChangePasswordForm = () => {
         })}
         type="password"
         maxLength={PASSWORD_MAX_LENGTH}
+        autoComplete="off"
       />
     )
   }, [register, t])
@@ -63,6 +64,7 @@ const ChangePasswordForm = () => {
         type="password"
         placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
         maxLength={PASSWORD_MAX_LENGTH}
+        autoComplete="off"
       />
     )
   }, [register, t])
