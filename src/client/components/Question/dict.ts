@@ -29,7 +29,7 @@ export default {
       numOfVotesInfo: '{{ count }} user(s) voted',
       together: 'All together',
       myAnswer: 'You selected',
-      followed: 'Followed',
+      followed: 'Followed by you',
       terminated: 'Terminated',
     },
   },

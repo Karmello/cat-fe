@@ -1,12 +1,12 @@
-import { Header, Segment, Popup, Icon, Label } from 'semantic-ui-react'
+import { Header, Segment, Label } from 'semantic-ui-react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
 
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
-import { APP_ICONS, ModalName, State } from 'client/utils'
+import { ModalName, State } from 'client/utils'
 import { UserAvatar } from 'client/components'
-import { useDate, usePage, useStoreData } from 'client/hooks'
+import { useDate, usePage } from 'client/hooks'
 import { useGetQuestionCategories } from 'client/api'
 import { toggleModal } from 'client/store/actions'
 
@@ -19,10 +19,8 @@ const Heading = ({ data }: Props) => {
   const { t } = useTranslation()
   const { passedSince } = useDate()
   const { navigateTo } = usePage()
-  const { isLoggedIn } = useStoreData()
   const { APP_LANG } = useSelector((state: State) => state.environment)
   const { accountStatus } = useSelector((state: State) => state.app)
-  const { user } = useSelector((state: State) => state.api)
 
   const { data: questionCategories } = useGetQuestionCategories({})
 
@@ -32,8 +30,6 @@ const Heading = ({ data }: Props) => {
     dispatch(toggleModal(ModalName.QuestionModal, false, null))
     navigateTo({ path: '/profile?_id=' + data.creatorId })
   }
-
-  const isTerminated = isLoggedIn(user) && data.isTerminated
 
   return (
     <Segment basic>
@@ -91,30 +87,6 @@ const Heading = ({ data }: Props) => {
                   />
                 ))}
             </div>
-            {(isTerminated || data.meta?.isFollowedByRequestor) && (
-              <div style={{ marginTop: '15px' }}>
-                {isTerminated && (
-                  <Popup
-                    inverted
-                    content={t('question.content.terminated')}
-                    trigger={
-                      <Icon
-                        {...APP_ICONS.terminate}
-                        size="large"
-                        style={{ marginRight: '5px' }}
-                      />
-                    }
-                  />
-                )}
-                {data.meta?.isFollowedByRequestor && (
-                  <Popup
-                    inverted
-                    content={t('question.content.followed')}
-                    trigger={<Icon {...APP_ICONS.followed} size="large" />}
-                  />
-                )}
-              </div>
-            )}
           </Header>
         </div>
         <div style={{ paddingLeft: '25px' }}>

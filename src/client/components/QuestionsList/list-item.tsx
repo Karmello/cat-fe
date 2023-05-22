@@ -53,8 +53,9 @@ const ListItem = (props: Props) => {
             style={{
               margin: 0,
               fontStyle: 'italic',
+              textDecoration: isTerminated ? 'line-through' : 'initial',
             }}
-            color={isTerminated ? 'red' : 'black'}
+            color={isTerminated ? 'black' : 'black'}
             content={<>{item.text}</>}
           />
         </div>
