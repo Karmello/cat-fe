@@ -26,9 +26,12 @@ const List = ({
   return (
     <>
       {title && (
-        <Header as="h4" color="blue">
-          {title}
-        </Header>
+        <>
+          <Header as="h4" color="blue">
+            {title}
+          </Header>
+          <Divider />
+        </>
       )}
       <div style={{ position: 'relative', minHeight: 7 }}>
         <div
