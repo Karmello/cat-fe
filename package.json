@@ -33,7 +33,7 @@
     "dotenv": "^16.0.3",
     "express": "^4.17.1",
     "helmet": "^4.4.1",
-    "http-proxy-middleware": "^1.0.6",
+    "http-proxy-middleware": "^2.0.6",
     "i18next": "^22.5.0",
     "lodash": "^4.17.21",
     "mongoose": "^7.2.0",
