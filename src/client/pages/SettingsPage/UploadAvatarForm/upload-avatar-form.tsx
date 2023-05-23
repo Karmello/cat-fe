@@ -133,7 +133,12 @@ const UploadAvatarForm = ({ userId }: Props) => {
         onChange={onChoose}
       />
       <Grid stackable centered columns={2}>
-        <Grid.Column width={11}>
+        <Grid.Column width={6}>
+          <div style={{ maxWidth: AVATAR_SIZE + 'px', margin: '0 auto' }}>
+            <ToolsSection cropper={cropper} setCropper={setCropper} disabled={disabled} />
+          </div>
+        </Grid.Column>
+        <Grid.Column width={10}>
           <Segment
             basic
             secondary
@@ -169,9 +174,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
               />
             </div>
           </Segment>
-        </Grid.Column>
-        <Grid.Column width={5}>
-          <ToolsSection cropper={cropper} setCropper={setCropper} disabled={disabled} />
         </Grid.Column>
       </Grid>
       <Divider section />

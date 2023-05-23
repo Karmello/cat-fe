@@ -2,9 +2,19 @@
   display: initial !important;
 }
 
+.pageContainer {
+  margin: 0 auto;
+  padding: 8em 2em 8em 2em;
+  max-width: 1200px;
+  min-height: 100vh;
+}
+
 @media only screen and (max-width: 475px) {
   .appName {
     display: none;
+  }
+  .pageContainer {
+    padding-top: 3em;
   }
 }
 

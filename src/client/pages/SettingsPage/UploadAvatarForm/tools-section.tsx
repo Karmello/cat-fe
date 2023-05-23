@@ -24,7 +24,7 @@ const ToolsSection = ({ cropper, setCropper, disabled }: Props) => {
       <Grid centered columns={1}>
         <Grid.Column width={16}>
           <Grid.Row>
-            <Segment>
+            <Segment style={{ marginBottom: '15px' }}>
               <Header as="h5" content={t('settingsPage.avatar.sliders.zoom')} />
               <div style={{ marginLeft: '5px', marginRight: '5px' }}>
                 <Slider
@@ -39,7 +39,6 @@ const ToolsSection = ({ cropper, setCropper, disabled }: Props) => {
               </div>
             </Segment>
           </Grid.Row>
-          <Divider hidden />
           <Grid.Row>
             <Segment>
               <Header as="h5" content={t('settingsPage.avatar.sliders.rotation')} />

@@ -40,7 +40,13 @@ const TopBar = () => {
     <div style={{ display: 'none' }} className={styles.topBar}>
       <div style={{ backgroundColor: 'black' }} className={styles.appNameMobile}>
         <Menu inverted>
-          <Menu.Item link header as="h3" onClick={getOnClickHandler('/home')}>
+          <Menu.Item
+            position="right"
+            link
+            header
+            as="h3"
+            onClick={getOnClickHandler('/home')}
+          >
             {t('rootPage.topBar.appName')}
           </Menu.Item>
         </Menu>
