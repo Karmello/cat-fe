@@ -71,7 +71,7 @@ const RootPage = () => {
     if (token) {
       authenticate({
         token,
-      })
+      }).catch(() => null)
     } else if (
       ['/', '/profile', '/settings'].includes(pathname) ||
       !paths.includes(pathname)

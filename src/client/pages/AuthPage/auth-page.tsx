@@ -48,7 +48,7 @@ const AuthPage = () => {
 
   const handleRegistration = (values: RegisterFormValues) => {
     if (isAuthenticating) return Promise.reject()
-    return register(values)
+    return register(values).catch(() => null)
   }
 
   const handleLogin = (values: AuthenticationFormValues) => {
@@ -57,7 +57,7 @@ const AuthPage = () => {
     }
     return authenticate({
       credentials: values,
-    })
+    }).catch(() => null)
   }
 
   return (
