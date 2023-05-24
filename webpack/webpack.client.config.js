@@ -124,19 +124,12 @@ module.exports = {
           path.resolve(__dirname, '../src/client/assets'),
           /[/\\]node_modules[/\\](semantic-ui-css)[/\\]/,
         ],
-        // use: {
-        //   loader: 'file-loader',
-        //   options: { esModule: false, outputPath: 'assets/imgs' },
-        // },
         type: 'asset/resource',
       },
       {
         test: /\.svg$/,
         include: /[/\\]node_modules[/\\](semantic-ui-css)[/\\]/,
-        use: {
-          loader: 'file-loader',
-          options: { esModule: false, outputPath: 'assets/svgs' },
-        },
+        type: 'asset/resource',
       },
     ],
   },
