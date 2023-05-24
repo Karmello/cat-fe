@@ -65,6 +65,7 @@ const CreateQuestionPage = () => {
     return () => {
       dispatch(setNewQuestion(null))
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch])
 
   const handleCreateQuestion = async () => {

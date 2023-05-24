@@ -8,7 +8,6 @@ export const APP_EMAIL = 'app.ask.the.world@gmail.com'
 export const STRIPE_HOME_PAGE = 'https://stripe.com'
 export const SOCKET_IO_PATH = '/socket.io'
 
-export const REQUEST_TIMEOUT = 25000
 export const AVATAR_SIZE = 300
 export const COUNTRY_FLAG_SIZE = 48
 export const SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS = 50
