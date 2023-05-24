@@ -116,10 +116,7 @@ module.exports = {
       {
         test: /\.(ttf|eot|woff|woff2)$/,
         include: /[/\\]node_modules[/\\](semantic-ui-css)[/\\]/,
-        use: {
-          loader: 'file-loader',
-          options: { esModule: false, outputPath: 'assets/fonts' },
-        },
+        type: 'asset/resource',
       },
       {
         test: /\.(png|jpe?g|gif)$/,
