@@ -119,6 +119,7 @@ const RootPage = () => {
           <Route path="/random" element={<RandomQuestionPage />} />
           <Route path="/create" element={<CreateQuestionPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/" element={null} />
         </Routes>
       </PageContainer>
       <Footer />
