@@ -1,11 +1,22 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Route, useLocation } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
-import * as pages from 'client/pages'
+
+import {
+  AuthPage,
+  ProfilePage,
+  SettingsPage,
+  QuestionPage,
+  HomePage,
+  BrowseQuestionsPage,
+  RandomQuestionPage,
+  CreateQuestionPage,
+  AboutPage,
+} from 'client/pages'
 
 import {
   useLocalStorage,
@@ -98,15 +109,18 @@ const RootPage = () => {
       <TopBar />
       <PageContainer>
         <AccountActivationMsg />
-        <Route exact path="/auth" component={pages.AuthPage} />
-        <Route exact path="/profile" component={pages.ProfilePage} />
-        <Route exact path="/settings" component={pages.SettingsPage} />
-        <Route exact path="/question" component={pages.QuestionPage} />
-        <Route exact path="/home" component={pages.HomePage} />
-        <Route exact path="/browse" component={pages.BrowseQuestionsPage} />
-        <Route exact path="/random" component={pages.RandomQuestionPage} />
-        <Route exact path="/create" component={pages.CreateQuestionPage} />
-        <Route exact path="/about" component={pages.AboutPage} />
+        <Routes>
+          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/question" element={<QuestionPage />} />
+          <Route path="/home" element={<HomePage />} />
+          <Route path="/browse" element={<BrowseQuestionsPage />} />
+          <Route path="/random" element={<RandomQuestionPage />} />
+          <Route path="/create" element={<CreateQuestionPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/" element={null} />
+        </Routes>
       </PageContainer>
       <Footer />
     </>
