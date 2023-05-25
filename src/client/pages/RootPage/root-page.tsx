@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Route, useLocation } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
 import { State } from 'client/utils'
@@ -109,15 +109,17 @@ const RootPage = () => {
       <TopBar />
       <PageContainer>
         <AccountActivationMsg />
-        <Route path="/auth" element={<AuthPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-        <Route path="/question" element={<QuestionPage />} />
-        <Route path="/home" element={<HomePage />} />
-        <Route path="/browse" element={<BrowseQuestionsPage />} />
-        <Route path="/random" element={<RandomQuestionPage />} />
-        <Route path="/create" element={<CreateQuestionPage />} />
-        <Route path="/about" element={<AboutPage />} />
+        <Routes>
+          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/question" element={<QuestionPage />} />
+          <Route path="/home" element={<HomePage />} />
+          <Route path="/browse" element={<BrowseQuestionsPage />} />
+          <Route path="/random" element={<RandomQuestionPage />} />
+          <Route path="/create" element={<CreateQuestionPage />} />
+          <Route path="/about" element={<AboutPage />} />
+        </Routes>
       </PageContainer>
       <Footer />
     </>
