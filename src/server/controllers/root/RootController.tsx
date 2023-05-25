@@ -1,6 +1,7 @@
 import { Request, Response } from 'express'
 import fs from 'fs'
 import ReactDOMServer from 'react-dom/server'
+import { createMemoryHistory } from 'history'
 import { StaticRouter } from 'react-router-dom/server'
 import { Provider } from 'react-redux'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
@@ -12,6 +13,8 @@ import { App } from 'client/components'
 import { getEnv } from 'client/helpers'
 
 export default (req: Request, res: Response) => {
+  const { location } = createMemoryHistory()
+
   const store = createStore({
     environment: getEnv(),
     configuration: {
@@ -32,13 +35,13 @@ export default (req: Request, res: Response) => {
 
   const app = ReactDOMServer.renderToString(
     sheets.collect(
-      <Provider store={store}>
-        <StaticRouter location={req.url}>
+      <StaticRouter location={location}>
+        <Provider store={store}>
           <QueryClientProvider client={queryClient}>
             <App />
           </QueryClientProvider>
-        </StaticRouter>
-      </Provider>
+        </Provider>
+      </StaticRouter>
     )
   )
 
