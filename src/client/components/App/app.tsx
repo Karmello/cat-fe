@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { useHistory } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
@@ -21,7 +21,7 @@ import DeleteAccountModal from './delete-account-modal'
 
 const App = () => {
   const dispatch = useDispatch()
-  const { push } = useHistory()
+  const navigate = useNavigate()
   const { displaySnackBar } = useSnackBar()
   const { getItem, removeItem } = useLocalStorage()
   const { setLoggedOut } = useStoreData()
@@ -33,7 +33,7 @@ const App = () => {
   ).open
 
   useEffect(() => {
-    setupSocket(dispatch, push, removeItem, setLoggedOut, apiPath)
+    setupSocket(dispatch, navigate, removeItem, setLoggedOut, apiPath)
 
     const jssStyles = document.querySelector('#jss-server-side')
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
@@ -57,7 +57,7 @@ const App = () => {
     ) {
       removeItem(X_AUTH_TOKEN)
       setLoggedOut(dispatch)
-      push('/auth')
+      navigate('/auth')
       displaySnackBar(err.msg)
     }
   }

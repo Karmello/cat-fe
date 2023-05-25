@@ -1,7 +1,7 @@
 import ReactDOM from 'react-dom'
 import { Store } from 'redux'
 import { Provider } from 'react-redux'
-import { Router } from 'react-router-dom'
+import { Router, useLocation } from 'react-router-dom'
 import { createBrowserHistory } from 'history'
 
 import { State } from 'client/utils'
@@ -18,6 +18,7 @@ export default () => {
   const rootElement = document.getElementById('root')
   const initialState = parseDomInitState()
   const history = createBrowserHistory()
+  const location = useLocation()
 
   let store: Store<State>
 
@@ -38,7 +39,7 @@ export default () => {
 
   ReactDOM.render(
     <Provider store={store}>
-      <Router history={history}>
+      <Router navigator={history} location={location}>
         <App />
       </Router>
     </Provider>,

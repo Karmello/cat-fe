@@ -1,4 +1,4 @@
-import { useHistory } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import qs from 'qs'
 
@@ -10,7 +10,8 @@ type Args = {
 }
 
 export default () => {
-  const { push, replace, location } = useHistory()
+  const location = useLocation()
+  const navigate = useNavigate()
   const queryClient = useQueryClient()
 
   const navigateTo = ({
@@ -34,9 +35,9 @@ export default () => {
 
     if (finalPath !== currentPath) {
       if (replaceInHistory) {
-        replace(finalPath)
+        navigate(finalPath, { replace: true })
       } else {
-        push(finalPath)
+        navigate(finalPath)
       }
       window.scrollTo(0, 0)
     }
