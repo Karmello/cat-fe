@@ -2,7 +2,6 @@ import { Request, Response } from 'express'
 import fs from 'fs'
 import ReactDOMServer from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom/server'
-import { useLocation } from 'react-router-dom'
 import { Provider } from 'react-redux'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 import { ServerStyleSheets } from '@material-ui/core/styles'
@@ -13,8 +12,6 @@ import { App } from 'client/components'
 import { getEnv } from 'client/helpers'
 
 export default (req: Request, res: Response) => {
-  const location = useLocation()
-
   const store = createStore({
     environment: getEnv(),
     configuration: {
@@ -36,7 +33,7 @@ export default (req: Request, res: Response) => {
   const app = ReactDOMServer.renderToString(
     sheets.collect(
       <Provider store={store}>
-        <StaticRouter location={location}>
+        <StaticRouter location={req.url}>
           <QueryClientProvider client={queryClient}>
             <App />
           </QueryClientProvider>
