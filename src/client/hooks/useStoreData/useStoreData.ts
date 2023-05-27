@@ -49,6 +49,10 @@ const useStoreData = () => {
     )
     dispatch(setPageState(PageKey.SettingsPage, { tabNo: 1 }))
     dispatch(setAccountStatus(AccountStatus.UNKNOWN))
+    closeAllModals(dispatch)
+  }
+
+  const closeAllModals = (dispatch: Dispatch) => {
     dispatch(toggleModal(ModalName.DeleteAccountModal, false))
     dispatch(toggleModal(ModalName.DeleteQuestionModal, false))
     dispatch(toggleModal(ModalName.NoAccessModal, false))
@@ -63,6 +67,7 @@ const useStoreData = () => {
     isLoggedIn,
     setLoggedIn,
     setLoggedOut,
+    closeAllModals,
   }
 }
 

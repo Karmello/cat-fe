@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Divider, Segment, Button } from 'semantic-ui-react'
+import { Divider, Segment } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
 import { UseFormReset } from 'react-hook-form'
@@ -119,10 +119,6 @@ const Question = ({ data, isMakingRequest }: Props) => {
     }
   }
 
-  const onCloseIconClick = () => {
-    dispatch(toggleModal(ModalName.QuestionModal, false, null))
-  }
-
   const useSwipeHandlers = pathname !== '/question'
   const displaySubmitForm = isEmpty(question?.meta?.voting) || isInReanswerMode
 
@@ -138,34 +134,25 @@ const Question = ({ data, isMakingRequest }: Props) => {
   if (!question) return null
 
   const currentQuestions = pathname === '/home' ? topQuestionsData : questionsData
-  const displayCloseBtn = pathname !== '/question' && pathname !== '/random'
-  const displayNav = displayCloseBtn && currentQuestions.data.length > 1
+  const displayNav =
+    pathname !== '/question' && pathname !== '/random' && currentQuestions.data.length > 1
 
   return (
     <>
       <div style={{ display: 'flex', alignItems: 'flex-start' }}>
-        {displayCloseBtn && <Button icon="close" onClick={onCloseIconClick} />}
-        <div
-          style={{
-            flex: 1,
-            display: 'flex',
-            justifyContent: 'flex-end',
-          }}
-        >
-          {!isInReanswerMode && (
-            <>
-              <ContextMenu
-                question={question}
-                isInReanswerMode={isInReanswerMode}
-                setIsInReanswerMode={setIsInReanswerMode}
-                isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
-              />
-              {displayNav && (
-                <div style={{ marginLeft: '7px' }}>
-                  <Nav currentQuestions={currentQuestions} isBlocked={isMakingRequest} />
-                </div>
-              )}
-            </>
+        <div style={{ flex: 1 }}>
+          <ContextMenu
+            question={question}
+            isInReanswerMode={isInReanswerMode}
+            setIsInReanswerMode={setIsInReanswerMode}
+            isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
+          />
+        </div>
+        <div>
+          {!isInReanswerMode && displayNav && (
+            <div style={{ marginLeft: '7px' }}>
+              <Nav currentQuestions={currentQuestions} isBlocked={isMakingRequest} />
+            </div>
           )}
         </div>
       </div>

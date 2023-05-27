@@ -38,12 +38,10 @@ const TopBar = () => {
 
   return (
     <div className={styles.topBar}>
-      <Menu inverted>
-        <div className={styles.appName}>
-          <Menu.Item link header as="h3" onClick={getOnClickHandler('/home')}>
-            {t('rootPage.topBar.appName')}
-          </Menu.Item>
-        </div>
+      <Menu inverted stackable fluid size="large">
+        <Menu.Item link header as="h3" onClick={getOnClickHandler('/home')}>
+          {t('rootPage.topBar.appName')}
+        </Menu.Item>
         <Menu.Menu>
           <Dropdown item text={t('rootPage.topBar.browse.label')}>
             <Dropdown.Menu>

@@ -24,7 +24,7 @@ const App = () => {
   const navigate = useNavigate()
   const { displaySnackBar } = useSnackBar()
   const { getItem, removeItem } = useLocalStorage()
-  const { setLoggedOut } = useStoreData()
+  const { setLoggedOut, closeAllModals } = useStoreData()
 
   const apiPath = useSelector((state: State) => state.environment.API_PATH)
 
@@ -39,11 +39,11 @@ const App = () => {
     if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
 
     window.addEventListener('popstate', () => {
-      dispatch(toggleModal(ModalName.QuestionModal, false, null))
+      closeAllModals(dispatch)
     })
 
     return window.removeEventListener('popstate', () => {
-      dispatch(toggleModal(ModalName.QuestionModal, false, null))
+      closeAllModals(dispatch)
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
