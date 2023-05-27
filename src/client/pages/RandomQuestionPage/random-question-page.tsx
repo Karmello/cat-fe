@@ -73,12 +73,11 @@ const RandomQuestionPage = () => {
           {t('common.info.nothingToDisplay')}
         </div>
       ) : (
-        <div>
+        <>
           <Button
             id="question-nav-next"
             icon="arrow right"
-            // basic
-            floated="right"
+            floated="left"
             onClick={onNextClick}
             style={{ marginLeft: '7px' }}
           />
@@ -86,7 +85,7 @@ const RandomQuestionPage = () => {
             isMakingRequest={isMakingRequest || isFetchingQuestion}
             data={questionData?.data[0]}
           />
-        </div>
+        </>
       )}
     </Segment>
   )
