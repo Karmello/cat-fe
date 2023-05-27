@@ -47,7 +47,6 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
         minWidth: '125px',
       }}
       icon={null}
-      search
       selection
       compact
       placeholder={t('browseQuestionsPage.list.pagination.placeholder')}
@@ -57,11 +56,53 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
         text: index + 1,
       }))}
       onChange={(e, data) => onPageNoChange(Number(data.value))}
+      disabled={isLoading}
     />
   )
 
   return (
     <div className={styles.Nav}>
+      <div className={styles.NavItem}>
+        <Pagination
+          disabled={isLoading}
+          style={{ height: '40px' }}
+          siblingRange={0}
+          boundaryRange={0}
+          ellipsisItem={null}
+          activePage={activePage}
+          totalPages={totalPages}
+          onPageChange={(e, data) => onPageNoChange(Number(data.activePage))}
+          firstItem={{
+            content: (
+              <Icon name="angle double left" disabled={isLoading || activePage === 1} />
+            ),
+            icon: true,
+          }}
+          lastItem={{
+            content: (
+              <Icon
+                name="angle double right"
+                disabled={isLoading || activePage === totalPages}
+              />
+            ),
+            icon: true,
+          }}
+          prevItem={{
+            content: <Icon name="angle left" disabled={isLoading || activePage === 1} />,
+            icon: true,
+          }}
+          nextItem={{
+            content: (
+              <Icon
+                name="angle right"
+                disabled={isLoading || activePage === totalPages}
+              />
+            ),
+            icon: true,
+          }}
+          pageItem={{ content: NavDropdown }}
+        />
+      </div>
       <div className={styles.NavItem}>
         <Statistic size="tiny" color="yellow">
           <Statistic.Value style={{ fontWeight: 'bold' }}>
@@ -71,38 +112,6 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
             {t('browseQuestionsPage.list.total')}
           </Statistic.Label>
         </Statistic>
-      </div>
-      <div className={styles.NavItem}>
-        {totalPages > 1 && (
-          <Pagination
-            style={{ height: '40px' }}
-            siblingRange={0}
-            boundaryRange={0}
-            ellipsisItem={null}
-            activePage={activePage}
-            totalPages={totalPages}
-            onPageChange={(e, data) => onPageNoChange(Number(data.activePage))}
-            firstItem={{
-              content: <Icon name="angle double left" disabled={activePage === 1} />,
-              icon: true,
-            }}
-            lastItem={{
-              content: (
-                <Icon name="angle double right" disabled={activePage === totalPages} />
-              ),
-              icon: true,
-            }}
-            prevItem={{
-              content: <Icon name="angle left" disabled={activePage === 1} />,
-              icon: true,
-            }}
-            nextItem={{
-              content: <Icon name="angle right" disabled={activePage === totalPages} />,
-              icon: true,
-            }}
-            pageItem={{ content: NavDropdown }}
-          />
-        )}
       </div>
     </div>
   )
