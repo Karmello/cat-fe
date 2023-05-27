@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Header, Divider, Icon, Segment, Popup } from 'semantic-ui-react'
 
@@ -16,6 +17,10 @@ type Props = {
 
 const Stats = ({ currentQuestion }: Props) => {
   const { t } = useTranslation()
+
+  useEffect(() => {
+    document.getElementById('columnChartContainer').scrollTo(0, 0)
+  }, [currentQuestion._id])
 
   const votesData = getVotesData(currentQuestion)
   const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
@@ -97,7 +102,7 @@ const Stats = ({ currentQuestion }: Props) => {
         </Segment>
       </div>
       {columnChartData.length > 0 && (
-        <div className={styles.columnChartContainer}>
+        <div id="columnChartContainer" className={styles.columnChartContainer}>
           <div
             style={{
               width: SIZE_CONFIG[columnChartData.length].chartContainerWidth + 'px',

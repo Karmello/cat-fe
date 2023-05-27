@@ -34,6 +34,7 @@ const QuestionModal = () => {
 
   useEffect(() => {
     if (questionModal.questionId) {
+      document.getElementById('question-modal').scrollTo(0, 0)
       refetch()
     }
   }, [questionModal.questionId, refetch])
@@ -46,6 +47,7 @@ const QuestionModal = () => {
 
   return (
     <Modal
+      id="question-modal"
       open={
         questionModal.open &&
         !deleteQuestionModal.open &&
@@ -56,7 +58,7 @@ const QuestionModal = () => {
       centered={true}
       size="large"
       onClose={onClose}
-      style={{ height: '85vh', overflowY: 'scroll' }}
+      style={{ height: '100vh', overflowY: 'scroll' }}
     >
       <Modal.Content>
         <Question data={data?.data[0]} isMakingRequest={isMakingRequest} />

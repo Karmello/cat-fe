@@ -190,7 +190,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   const currentQuestions = pathname === '/home' ? topQuestionsData : questionsData
   const displayCloseBtn = pathname !== '/question' && pathname !== '/random'
-  const displayNav = displayCloseBtn && currentQuestions.data.length > 1
+  const displayNav = displayCloseBtn && currentQuestions?.data.length > 1
   const isFollowable = authUser._id !== question.creatorId
 
   return (
