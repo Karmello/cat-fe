@@ -185,30 +185,28 @@ const SubmitForm = ({
             )
           }}
         />
-        <Divider section />
-        <div style={{ textAlign: 'right' }}>
-          <ButtonGroup>
-            {isInReanswerMode && (
-              <Button content={t('common.buttons.cancel')} onClick={onCancelClick} />
-            )}
-            <Button
-              id="submit-form-reset-btn"
-              type="reset"
-              content={t('common.buttons.reset')}
-              disabled={!isValid || !isDirty}
-              onClick={onResetClick}
-            />
-            <Button
-              positive
-              type="submit"
-              labelPosition="right"
-              icon="checkmark"
-              content={t('common.buttons.vote')}
-              disabled={!isValid || !isDirty || missingAnswersNo > 0}
-              loading={isLoading}
-            />
-          </ButtonGroup>
-        </div>
+        <Divider hidden />
+        <ButtonGroup>
+          <Button
+            positive
+            type="submit"
+            labelPosition="right"
+            icon="checkmark"
+            content={t('common.buttons.vote')}
+            disabled={!isValid || !isDirty || missingAnswersNo > 0}
+            loading={isLoading}
+          />
+          <Button
+            id="submit-form-reset-btn"
+            type="reset"
+            content={t('common.buttons.reset')}
+            disabled={!isValid || !isDirty}
+            onClick={onResetClick}
+          />
+          {isInReanswerMode && (
+            <Button content={t('common.buttons.cancel')} onClick={onCancelClick} />
+          )}
+        </ButtonGroup>
       </Form>
     </Segment>
   )

@@ -170,16 +170,14 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion, isLoading }: Props)
             }}
           />
           <Divider section />
-          <div style={{ textAlign: 'right' }}>
-            <Button.Group>
-              <Button basic color="blue" onClick={onGoBack}>
-                {t('createQuestionPage.buttons.back')}
-              </Button>
-              <Button color="blue" type="submit">
-                {t('createQuestionPage.buttons.create')}
-              </Button>
-            </Button.Group>
-          </div>
+          <Button.Group>
+            <Button color="blue" type="submit">
+              {t('createQuestionPage.buttons.create')}
+            </Button>
+            <Button basic color="blue" onClick={onGoBack}>
+              {t('createQuestionPage.buttons.back')}
+            </Button>
+          </Button.Group>
         </Form>
       </Segment>
     </div>

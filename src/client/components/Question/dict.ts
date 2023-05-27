@@ -9,7 +9,6 @@ export default {
       label: 'Options',
       items: {
         refresh: 'Refresh',
-        share: 'Share',
         follow: 'Follow',
         unfollow: 'Unfollow',
         report: 'Report',

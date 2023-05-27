@@ -129,21 +129,19 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
           )}
         />
         <Divider hidden />
-        <div style={{ textAlign: 'right' }}>
-          <Button.Group>
-            <Button type="reset" onClick={onClearClick}>
-              {t('browseQuestionsPage.buttons.clear')}
-            </Button>
-            <Button
-              color={isDirty ? 'blue' : 'green'}
-              loading={isLoading}
-              labelPosition="right"
-              icon={isDirty ? 'hand point left outline' : 'search'}
-              content={t('browseQuestionsPage.buttons.search')}
-              style={{ width: 125 }}
-            />
-          </Button.Group>
-        </div>
+        <Button.Group>
+          <Button
+            color={isDirty ? 'blue' : 'green'}
+            loading={isLoading}
+            labelPosition="right"
+            icon={isDirty ? 'hand point left outline' : 'search'}
+            content={t('browseQuestionsPage.buttons.search')}
+            style={{ width: 125 }}
+          />
+          <Button type="reset" onClick={onClearClick}>
+            {t('browseQuestionsPage.buttons.clear')}
+          </Button>
+        </Button.Group>
         {/* <DevTool control={control} placement="top-left" /> */}
       </Form>
     </>

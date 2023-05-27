@@ -271,24 +271,22 @@ const UpdateUserDetailsForm = () => {
           }}
         />
         <Divider section />
-        <div style={{ textAlign: 'right' }}>
-          <Button.Group>
-            <Button
-              basic
-              color="blue"
-              content={t('common.buttons.reset')}
-              onClick={onResetClick}
-            />
-            <Button
-              type="submit"
-              color="blue"
-              loading={isUpdatingUser}
-              disabled={isUpdatingUser || !isDirty}
-            >
-              {t('common.buttons.save')}
-            </Button>
-          </Button.Group>
-        </div>
+        <Button.Group>
+          <Button
+            type="submit"
+            color="blue"
+            loading={isUpdatingUser}
+            disabled={isUpdatingUser || !isDirty}
+          >
+            {t('common.buttons.save')}
+          </Button>
+          <Button
+            basic
+            color="blue"
+            content={t('common.buttons.reset')}
+            onClick={onResetClick}
+          />
+        </Button.Group>
       </Form>
       {/* <DevTool control={control} placement="top-left" /> */}
     </div>

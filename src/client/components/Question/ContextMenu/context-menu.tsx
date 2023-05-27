@@ -3,15 +3,12 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
-import { IQuestion, AppMsgType } from 'atw-shared/utils'
+import { IQuestion } from 'atw-shared/utils'
 import { APP_ICONS, ModalName, State } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
-import { toggleModal, toggleSnackBar } from 'client/store/actions'
-import { useSnackBar } from 'client/hooks'
-import { useGetQuestion, useFollowQuestion, useUnfollowQuestion } from 'client/api'
+import { toggleModal } from 'client/store/actions'
+import { useGetQuestion } from 'client/api'
 import { useStoreData } from 'client/hooks'
-
-import { copyToClipboard } from './helpers'
 
 type Props = {
   question: IQuestion
@@ -29,7 +26,6 @@ const ContextMenu = ({
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { pathname } = useLocation()
-  const { displaySnackBar } = useSnackBar()
   const { isAccountFull } = useStoreData()
 
   const { user } = useSelector((state: State) => state.api)
@@ -39,33 +35,8 @@ const ContextMenu = ({
     questionId: question._id.toString(),
   })
 
-  const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
-    useFollowQuestion({
-      onSuccess: () => {
-        refetchQuestion()
-      },
-      onError: err => {
-        if (err?.msg) {
-          displaySnackBar(err.msg)
-        }
-      },
-    })
-
-  const { mutate: unfollowQuestion, isLoading: isLoadingUnfollowQuestion } =
-    useUnfollowQuestion({
-      onSuccess: () => {
-        refetchQuestion()
-      },
-      onError: err => {
-        if (err?.msg) {
-          displaySnackBar(err.msg)
-        }
-      },
-    })
-
   let isDeletable = false
   let isTerminatable = false
-  let isFollowable = false
   let isReportable = false
   let isReanswerable = false
 
@@ -76,7 +47,6 @@ const ContextMenu = ({
         user._id === question.creatorId &&
         !question.isTerminated &&
         pathname !== '/question'
-      isFollowable = user._id !== question.creatorId
       isReportable = user._id !== question.creatorId
     }
     isReanswerable =
@@ -93,24 +63,6 @@ const ContextMenu = ({
       hide: isInReanswerMode,
     },
     {
-      label: question.meta?.isFollowedByRequestor
-        ? t('question.contextMenu.items.unfollow')
-        : t('question.contextMenu.items.follow'),
-      icon: question.meta?.isFollowedByRequestor
-        ? APP_ICONS.unfollow
-        : APP_ICONS.followed,
-      onClick: () => {
-        if (isFollowable) {
-          if (!question.meta?.isFollowedByRequestor) {
-            followQuestion({ questionId: String(question?._id) })
-          } else {
-            unfollowQuestion({ questionId: String(question?._id) })
-          }
-        }
-      },
-      hide: !isFollowable,
-    },
-    {
       label: t('question.contextMenu.items.reanswer'),
       icon: APP_ICONS.reanswer,
       onClick: () => {
@@ -119,20 +71,6 @@ const ContextMenu = ({
         }
       },
       hide: !isReanswerable || isInReanswerMode,
-    },
-    {
-      label: t('question.contextMenu.items.share'),
-      icon: APP_ICONS.share,
-      onClick: () => {
-        const href = window.location.origin + '/question?_id=' + question._id
-        copyToClipboard(href)
-        dispatch(
-          toggleSnackBar(AppMsgType.Success, t('question.contextMenu.msgs.linkCopied'), {
-            text: t('question.contextMenu.msgs.open'),
-            href,
-          })
-        )
-      },
     },
     {
       label: t('question.contextMenu.items.report'),
@@ -170,7 +108,6 @@ const ContextMenu = ({
     <ReusableContextMenu
       label={t('question.contextMenu.label')}
       isDisabled={isDisabled}
-      isLoading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
       items={menuItems}
       style={{ width: 120 }}
     />

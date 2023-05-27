@@ -1,4 +1,4 @@
-export const copyToClipboard = (text: string) => {
+export default (text: string) => {
   const el = document.createElement('textarea')
   el.value = text
   el.setAttribute('readonly', '')

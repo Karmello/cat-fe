@@ -1,16 +1,18 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Divider, Segment } from 'semantic-ui-react'
+import { Divider, Segment, Button } from 'semantic-ui-react'
+import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
 import { UseFormReset } from 'react-hook-form'
 import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
-import { IQuestion } from 'atw-shared/utils'
-import { ModalName, QuestionSubmitFormValues, State } from 'client/utils'
-import { toggleModal } from 'client/store/actions'
+import { IQuestion, AppMsgType } from 'atw-shared/utils'
+import { ModalName, QuestionSubmitFormValues, State, APP_ICONS } from 'client/utils'
+import { toggleModal, toggleSnackBar } from 'client/store/actions'
 import { useSnackBar, useStoreData } from 'client/hooks'
+import { copyToClipboard } from 'client/helpers'
 
 import {
   useGetTopQuestions,
@@ -18,6 +20,8 @@ import {
   useGetQuestion,
   useCreateAnswer,
   useUpdateAnswer,
+  useFollowQuestion,
+  useUnfollowQuestion,
 } from 'client/api'
 
 import ContextMenu from './ContextMenu/context-menu'
@@ -32,6 +36,7 @@ type Props = {
 }
 
 const Question = ({ data, isMakingRequest }: Props) => {
+  const { t } = useTranslation()
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
   const { pathname } = useLocation()
   const dispatch = useDispatch()
@@ -45,6 +50,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const { accountStatus } = useSelector((state: State) => state.app)
   const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
   const { newQuestion } = useSelector((state: State) => state.api)
+  const { user: authUser } = useSelector((state: State) => state.api)
 
   const { data: questionsData } = useGetQuestions({
     params: {
@@ -64,7 +70,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
     if (pathname === '/home') {
       question = topQuestionsData?.data.find(q => q._id === questionId)
     } else if (pathname === '/browse') {
-      question = questionsData.data.find(q => q._id === questionId)
+      question = questionsData?.data.find(q => q._id === questionId)
     } else if (pathname === '/create') {
       question = newQuestion
     }
@@ -91,6 +97,30 @@ const Question = ({ data, isMakingRequest }: Props) => {
       }
     },
   })
+
+  const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
+    useFollowQuestion({
+      onSuccess: () => {
+        refetchQuestion()
+      },
+      onError: err => {
+        if (err?.msg) {
+          displaySnackBar(err.msg)
+        }
+      },
+    })
+
+  const { mutate: unfollowQuestion, isLoading: isLoadingUnfollowQuestion } =
+    useUnfollowQuestion({
+      onSuccess: () => {
+        refetchQuestion()
+      },
+      onError: err => {
+        if (err?.msg) {
+          displaySnackBar(err.msg)
+        }
+      },
+    })
 
   const onSubmit = async (
     formValues: QuestionSubmitFormValues,
@@ -119,6 +149,31 @@ const Question = ({ data, isMakingRequest }: Props) => {
     }
   }
 
+  const onCloseBtnClick = () => {
+    dispatch(toggleModal(ModalName.QuestionModal, false, null))
+  }
+
+  const onShareBtnClick = () => {
+    const href = window.location.origin + '/question?_id=' + question._id
+    copyToClipboard(href)
+    dispatch(
+      toggleSnackBar(AppMsgType.Success, t('question.contextMenu.msgs.linkCopied'), {
+        text: t('question.contextMenu.msgs.open'),
+        href,
+      })
+    )
+  }
+
+  const onFollowBtnClick = () => {
+    if (isFollowable) {
+      if (!question.meta?.isFollowedByRequestor) {
+        followQuestion({ questionId: String(question?._id) })
+      } else {
+        unfollowQuestion({ questionId: String(question?._id) })
+      }
+    }
+  }
+
   const useSwipeHandlers = pathname !== '/question'
   const displaySubmitForm = isEmpty(question?.meta?.voting) || isInReanswerMode
 
@@ -134,26 +189,27 @@ const Question = ({ data, isMakingRequest }: Props) => {
   if (!question) return null
 
   const currentQuestions = pathname === '/home' ? topQuestionsData : questionsData
-  const displayNav =
-    pathname !== '/question' && pathname !== '/random' && currentQuestions.data.length > 1
+  const displayCloseBtn = pathname !== '/question' && pathname !== '/random'
+  const displayNav = displayCloseBtn && currentQuestions.data.length > 1
+  const isFollowable = authUser._id !== question.creatorId
 
   return (
     <>
       <div style={{ display: 'flex', alignItems: 'flex-start' }}>
         <div style={{ flex: 1 }}>
+          {!isInReanswerMode && displayNav && (
+            <div style={{ marginLeft: '7px' }}>
+              <Nav currentQuestions={currentQuestions} isBlocked={isMakingRequest} />
+            </div>
+          )}
+        </div>
+        <div>
           <ContextMenu
             question={question}
             isInReanswerMode={isInReanswerMode}
             setIsInReanswerMode={setIsInReanswerMode}
             isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
           />
-        </div>
-        <div>
-          {!isInReanswerMode && displayNav && (
-            <div style={{ marginLeft: '7px' }}>
-              <Nav currentQuestions={currentQuestions} isBlocked={isMakingRequest} />
-            </div>
-          )}
         </div>
       </div>
       <Divider hidden />
@@ -172,6 +228,37 @@ const Question = ({ data, isMakingRequest }: Props) => {
             />
           ) : (
             <Stats currentQuestion={question} />
+          )}
+          <Divider section />
+          {!isInReanswerMode && (
+            <div style={{ textAlign: 'center' }}>
+              <Button.Group basic>
+                {isFollowable && (
+                  <Button
+                    icon={
+                      question.meta?.isFollowedByRequestor
+                        ? APP_ICONS.unfollow
+                        : APP_ICONS.followed
+                    }
+                    content={
+                      question.meta?.isFollowedByRequestor
+                        ? t('question.contextMenu.items.unfollow')
+                        : t('question.contextMenu.items.follow')
+                    }
+                    onClick={onFollowBtnClick}
+                    loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
+                  />
+                )}
+                <Button
+                  icon={APP_ICONS.share}
+                  content={t('common.buttons.share')}
+                  onClick={onShareBtnClick}
+                />
+                {displayCloseBtn && (
+                  <Button content={t('common.buttons.close')} onClick={onCloseBtnClick} />
+                )}
+              </Button.Group>
+            </div>
           )}
         </div>
       </div>

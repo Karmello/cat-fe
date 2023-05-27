@@ -133,11 +133,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
         onChange={onChoose}
       />
       <Grid stackable centered columns={2}>
-        <Grid.Column width={6}>
-          <div style={{ maxWidth: AVATAR_SIZE + 'px', margin: '0 auto' }}>
-            <ToolsSection cropper={cropper} setCropper={setCropper} disabled={disabled} />
-          </div>
-        </Grid.Column>
         <Grid.Column width={10}>
           <Segment
             basic
@@ -175,21 +170,24 @@ const UploadAvatarForm = ({ userId }: Props) => {
             </div>
           </Segment>
         </Grid.Column>
+        <Grid.Column width={6}>
+          <div style={{ maxWidth: AVATAR_SIZE + 'px', margin: '0 auto' }}>
+            <ToolsSection cropper={cropper} setCropper={setCropper} disabled={disabled} />
+          </div>
+        </Grid.Column>
       </Grid>
       <Divider section />
-      <div style={{ textAlign: 'right' }}>
-        <Button.Group>
-          <Button basic color="blue" disabled={disabled} onClick={onResetClick}>
-            {t('settingsPage.buttons.reset')}
-          </Button>
-          <Button basic color="blue" onClick={onClearClick} disabled={disabled}>
-            {t('settingsPage.buttons.clear')}
-          </Button>
-          <Button color="blue" onClick={onUploadClick} disabled={disabled}>
-            {t('settingsPage.buttons.upload')}
-          </Button>
-        </Button.Group>
-      </div>
+      <Button.Group>
+        <Button color="blue" onClick={onUploadClick} disabled={disabled}>
+          {t('settingsPage.buttons.upload')}
+        </Button>
+        <Button basic color="blue" onClick={onClearClick} disabled={disabled}>
+          {t('settingsPage.buttons.clear')}
+        </Button>
+        <Button basic color="blue" disabled={disabled} onClick={onResetClick}>
+          {t('settingsPage.buttons.reset')}
+        </Button>
+      </Button.Group>
     </div>
   )
 }
