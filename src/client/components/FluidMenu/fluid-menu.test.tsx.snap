@@ -1,6 +1,120 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`FluidMenu matches snapshot 1`] = `
+exports[`FluidMenu snapshots has a single custom menu item hidden 1`] = `
+<div
+  className="fluidMenu"
+>
+  <div
+    className="menuItems"
+  >
+    <div
+      className="menuItem"
+    >
+      <div>
+        Node 1
+      </div>
+    </div>
+  </div>
+  <div
+    className="divider"
+  />
+  <div
+    className="content"
+  >
+    child
+  </div>
+</div>
+`;
+
+exports[`FluidMenu snapshots has a single menu item disabled 1`] = `
+<div
+  className="fluidMenu"
+>
+  <div
+    className="menuItems"
+  >
+    <div
+      className="menuItem"
+    >
+      <button
+        className="ui basic fluid button"
+        data-testid="fluid-menu-btn"
+        onClick={[Function]}
+      >
+        <i
+          aria-hidden="true"
+          className="blue user icon"
+          onClick={[Function]}
+        />
+        Option 1
+      </button>
+    </div>
+    <div
+      className="menuItem"
+    >
+      <button
+        className="ui basic fluid disabled button"
+        data-testid="fluid-menu-btn"
+        disabled={true}
+        onClick={[Function]}
+        tabIndex={-1}
+      >
+        <i
+          aria-hidden="true"
+          className="yellow star icon"
+          onClick={[Function]}
+        />
+        Option 2
+      </button>
+    </div>
+  </div>
+  <div
+    className="divider"
+  />
+  <div
+    className="content"
+  >
+    child
+  </div>
+</div>
+`;
+
+exports[`FluidMenu snapshots has a single menu item hidden 1`] = `
+<div
+  className="fluidMenu"
+>
+  <div
+    className="menuItems"
+  >
+    <div
+      className="menuItem"
+    >
+      <button
+        className="ui basic fluid button"
+        data-testid="fluid-menu-btn"
+        onClick={[Function]}
+      >
+        <i
+          aria-hidden="true"
+          className="blue user icon"
+          onClick={[Function]}
+        />
+        Option 1
+      </button>
+    </div>
+  </div>
+  <div
+    className="divider"
+  />
+  <div
+    className="content"
+  >
+    child
+  </div>
+</div>
+`;
+
+exports[`FluidMenu snapshots has all props default 1`] = `
 <div
   className="fluidMenu"
 >
@@ -10,6 +124,153 @@ exports[`FluidMenu matches snapshot 1`] = `
   <div
     className="divider"
   />
+  <div
+    className="content"
+  >
+    child
+  </div>
+</div>
+`;
+
+exports[`FluidMenu snapshots has an active item index set 1`] = `
+<div
+  className="fluidMenu"
+>
+  <div
+    className="menuItems"
+  >
+    <div
+      className="menuItem"
+    >
+      <button
+        className="ui blue basic fluid button"
+        data-testid="fluid-menu-btn"
+        onClick={[Function]}
+      >
+        <i
+          aria-hidden="true"
+          className="blue user icon"
+          onClick={[Function]}
+        />
+        Option 1
+      </button>
+    </div>
+    <div
+      className="menuItem"
+    >
+      <button
+        className="ui basic fluid button"
+        data-testid="fluid-menu-btn"
+        onClick={[Function]}
+      >
+        <i
+          aria-hidden="true"
+          className="yellow star icon"
+          onClick={[Function]}
+        />
+        Option 2
+      </button>
+    </div>
+  </div>
+  <div
+    className="divider"
+  />
+  <div
+    className="content"
+  >
+    child
+  </div>
+</div>
+`;
+
+exports[`FluidMenu snapshots has custom menu items 1`] = `
+<div
+  className="fluidMenu"
+>
+  <div
+    className="menuItems"
+  >
+    <div
+      className="menuItem"
+    >
+      <div>
+        Node 1
+      </div>
+    </div>
+    <div
+      className="menuItem"
+    >
+      <div>
+        Node 2
+      </div>
+    </div>
+  </div>
+  <div
+    className="divider"
+  />
+  <div
+    className="content"
+  >
+    child
+  </div>
+</div>
+`;
+
+exports[`FluidMenu snapshots has menu items 1`] = `
+<div
+  className="fluidMenu"
+>
+  <div
+    className="menuItems"
+  >
+    <div
+      className="menuItem"
+    >
+      <button
+        className="ui basic fluid button"
+        data-testid="fluid-menu-btn"
+        onClick={[Function]}
+      >
+        <i
+          aria-hidden="true"
+          className="blue user icon"
+          onClick={[Function]}
+        />
+        Option 1
+      </button>
+    </div>
+    <div
+      className="menuItem"
+    >
+      <button
+        className="ui basic fluid button"
+        data-testid="fluid-menu-btn"
+        onClick={[Function]}
+      >
+        <i
+          aria-hidden="true"
+          className="yellow star icon"
+          onClick={[Function]}
+        />
+        Option 2
+      </button>
+    </div>
+  </div>
+  <div
+    className="divider"
+  />
+  <div
+    className="content"
+  >
+    child
+  </div>
+</div>
+`;
+
+exports[`FluidMenu snapshots is hidden 1`] = `
+<div
+  className="fluidMenu"
+>
   <div
     className="content"
   >
