@@ -16,6 +16,7 @@
     "lint": "eslint src/**/*.{ts,tsx}",
     "typecheck": "tsc --noEmit",
     "test": "jest --watch",
+    "test-coverage": "jest --watch --coverage",
     "test-ci": "jest",
     "pull-shared": "git subtree pull --prefix src/ext/atw-shared https://$PAT@github.com/Karmello/ask-the-world-shared.git main --squash"
   },
