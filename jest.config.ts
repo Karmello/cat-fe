@@ -9,4 +9,5 @@ module.exports = {
   },
   modulePathIgnorePatterns: ['<rootDir>/src/ext'],
   setupFiles: ['<rootDir>/src/client/setup/test-setup.ts'],
+  snapshotResolver: './snapshotResolver.js',
 }

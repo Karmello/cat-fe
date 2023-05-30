@@ -106,6 +106,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
       onError: err => {
         if (err?.msg) {
           displaySnackBar(err.msg)
+          refetchQuestion()
         }
       },
     })
@@ -118,6 +119,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
       onError: err => {
         if (err?.msg) {
           displaySnackBar(err.msg)
+          refetchQuestion()
         }
       },
     })

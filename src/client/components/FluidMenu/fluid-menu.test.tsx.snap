@@ -1,0 +1,19 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`FluidMenu matches snapshot 1`] = `
+<div
+  className="fluidMenu"
+>
+  <div
+    className="menuItems"
+  />
+  <div
+    className="divider"
+  />
+  <div
+    className="content"
+  >
+    child
+  </div>
+</div>
+`;
