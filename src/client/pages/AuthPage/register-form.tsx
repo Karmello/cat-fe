@@ -27,6 +27,15 @@ type Props = {
   setRegisApiErrors: (errors: RegisterFormValues) => void
 }
 
+type FormValues = {
+  email: string
+  username: string
+  password: string
+  dateOfBirth: string | Date | null
+  country: string
+  sex: string
+}
+
 const LoginForm = ({
   handleRegistration,
   isLoading,
@@ -54,7 +63,7 @@ const LoginForm = ({
     formState: { errors },
     reset,
     setError,
-  } = useForm({
+  } = useForm<FormValues, undefined, FormValues>({
     mode: 'onChange',
     defaultValues: {
       email: '',
