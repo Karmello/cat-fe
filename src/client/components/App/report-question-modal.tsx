@@ -13,6 +13,10 @@ import { useSnackBar } from 'client/hooks'
 import { useCreateReport } from 'client/api'
 import { toggleModal } from 'client/store/actions'
 
+type FormValues = {
+  reasons: ReportReason[]
+}
+
 const ReportQuestionModal = () => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
@@ -29,10 +33,10 @@ const ReportQuestionModal = () => {
     handleSubmit,
     formState: { errors, isDirty },
     reset,
-  } = useForm({
+  } = useForm<FormValues, undefined, FormValues>({
     mode: 'onChange',
     defaultValues: {
-      reasons: [] as ReportReason[],
+      reasons: [],
     },
   })
 
