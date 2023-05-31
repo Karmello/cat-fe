@@ -3,11 +3,11 @@ import { Placeholder, Header, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 type Props = {
-  isLoading: boolean
   data: unknown[]
+  renderItem: (item: unknown, i: number) => ReactNode
   title?: string
-  mapCallback: (item: unknown, i: number) => ReactNode
   displayScrollTopBtn?: boolean
+  isLoading?: boolean
 }
 
 const scrollToTop = () => {
@@ -15,11 +15,11 @@ const scrollToTop = () => {
 }
 
 const List = ({
-  isLoading = false,
   data = [],
+  renderItem,
   title = '',
-  mapCallback,
   displayScrollTopBtn = false,
+  isLoading = false,
 }: Props) => {
   const { t } = useTranslation()
 
@@ -58,14 +58,18 @@ const List = ({
         >
           <>
             {!data.length && !isLoading && t('common.info.nothingToDisplay')}
-            {data.map(mapCallback)}
+            {data.map(renderItem)}
           </>
         </div>
       </div>
       {displayScrollTopBtn && (
         <div style={{ textAlign: 'right' }}>
           <Divider hidden />
-          <Button icon="angle double up" onClick={scrollToTop} />
+          <Button
+            data-testid="scroll-top-btn"
+            icon="angle double up"
+            onClick={scrollToTop}
+          />
         </div>
       )}
     </>

@@ -24,7 +24,7 @@ const QuestionsList = ({
   const { navigateTo } = usePage()
   const dispatch = useDispatch()
 
-  const mapCallback = (item: IQuestion, i: number) => {
+  const renderItem = (item: IQuestion, i: number) => {
     const onItemClick = () =>
       !isLoading &&
       dispatch(
@@ -68,11 +68,11 @@ const QuestionsList = ({
 
   return (
     <List
-      isLoading={isLoading}
       data={data}
+      renderItem={renderItem}
       title={title}
-      mapCallback={mapCallback}
       displayScrollTopBtn={data?.length >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS}
+      isLoading={isLoading}
     />
   )
 }
