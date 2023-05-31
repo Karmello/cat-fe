@@ -244,8 +244,8 @@ const Question = ({ data, isMakingRequest }: Props) => {
                     }
                     content={
                       question.meta?.isFollowedByRequestor
-                        ? t('question.contextMenu.items.unfollow')
-                        : t('question.contextMenu.items.follow')
+                        ? t('question.buttons.unfollow')
+                        : t('question.buttons.follow')
                     }
                     onClick={onFollowBtnClick}
                     loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}

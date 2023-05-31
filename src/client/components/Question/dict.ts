@@ -6,21 +6,22 @@ export default {
       info: '{{ current }} of {{ total }}',
     },
     contextMenu: {
-      label: 'Options',
       items: {
         refresh: 'Refresh',
-        follow: 'Follow',
-        unfollow: 'Unfollow',
         report: 'Report',
         terminate: 'Terminate',
         delete: 'Delete',
         reanswer: 'Reanswer',
-        close: 'Close',
       },
       msgs: {
         linkCopied: 'Link copied to clipboard',
         open: 'Open',
       },
+    },
+    buttons: {
+      follow: 'Follow',
+      unfollow: 'Unfollow',
+      close: 'Close',
     },
     content: {
       creationTimePassed: 'Created {{ timePassed }}',

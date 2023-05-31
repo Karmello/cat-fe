@@ -4,7 +4,7 @@ import { Dropdown, Icon, SemanticICONS, SemanticCOLORS } from 'semantic-ui-react
 const menuItemLabelStyle = { position: 'relative', left: '-5px' } as CSSProperties
 
 type Props = {
-  label: string
+  label?: string
   items: {
     label: string
     icon: {
@@ -20,7 +20,7 @@ type Props = {
 }
 
 const ContextMenu = ({
-  label = 'Context menu',
+  label,
   items = [],
   isLoading = false,
   isDisabled = false,
@@ -33,7 +33,7 @@ const ContextMenu = ({
     return (
       <Dropdown
         button
-        icon="dropdown"
+        icon={label ? 'dropdown' : 'ellipsis horizontal'}
         text={label}
         pointing="top right"
         loading={isLoading}
@@ -41,6 +41,7 @@ const ContextMenu = ({
         style={{
           margin: 0,
           ...style,
+          width: style.width || '52px',
         }}
       >
         <Dropdown.Menu>
