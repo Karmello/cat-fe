@@ -141,7 +141,8 @@ const LoginForm = ({
             message: t('common.validation.maxLength', { max: PASSWORD_MAX_LENGTH }),
           },
           validate: value =>
-            hasCredentialAllCharsValid(value) || t('common.validation.invalidChars'),
+            hasCredentialAllCharsValid(value, true) ||
+            t('common.validation.invalidChars'),
         })}
         type="password"
         placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
