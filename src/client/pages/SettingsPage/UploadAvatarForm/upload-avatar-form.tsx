@@ -87,31 +87,37 @@ const UploadAvatarForm = ({ userId }: Props) => {
       const url = getUserAvatarUrl(userId, AWS_BUCKET_URL)
       const file = base64ToFile(cropper.image, 'avatar.png')
       const fileUrl = URL.createObjectURL(file)
-      getCroppedImg(fileUrl, croppedAreaPixels, cropper.rotation).then(croppedBase64 => {
-        const data = base64ToFile(croppedBase64, 'avatar.png')
-        uploadToBucket(url, data, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)
-          .then(() => {
-            remove(url)
-            setCropper(cropperDefaults)
-            setLoading(false)
-            dispatch(
-              toggleSnackBar(
-                AppMsgType.Success,
-                t('settingsPage.avatar.messages.success')
+      getCroppedImg(fileUrl, croppedAreaPixels, cropper.rotation)
+        .then(croppedBase64 => {
+          const data = base64ToFile(croppedBase64, 'avatar.png')
+          uploadToBucket(url, data, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)
+            .then(() => {
+              remove(url)
+              setCropper(cropperDefaults)
+              setLoading(false)
+              dispatch(
+                toggleSnackBar(
+                  AppMsgType.Success,
+                  t('settingsPage.avatar.messages.success')
+                )
               )
-            )
-            imageInputElem.value = ''
-          })
-          .catch(() => {
-            setCropper(cropperDefaults)
-            setLoading(false)
-            dispatch(
-              toggleSnackBar(AppMsgType.Error, t('settingsPage.avatar.messages.error'))
-            )
-            imageInputElem.value = ''
-          })
-      })
+              imageInputElem.value = ''
+            })
+            .catch(() => {
+              handleError()
+            })
+        })
+        .catch(() => {
+          handleError()
+        })
     }, 250)
+  }
+
+  const handleError = () => {
+    setCropper(cropperDefaults)
+    setLoading(false)
+    dispatch(toggleSnackBar(AppMsgType.Error, t('settingsPage.avatar.messages.error')))
+    imageInputElem.value = ''
   }
 
   const disabled = !cropper.image || isLoading

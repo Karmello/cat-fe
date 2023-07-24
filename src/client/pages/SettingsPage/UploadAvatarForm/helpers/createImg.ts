@@ -1,4 +1,4 @@
-export default (url: string): Promise<CanvasImageSource> =>
+export default (url: string): Promise<HTMLImageElement | ErrorEvent> =>
   new Promise((resolve, reject) => {
     const image = new Image()
     image.addEventListener('load', () => resolve(image))

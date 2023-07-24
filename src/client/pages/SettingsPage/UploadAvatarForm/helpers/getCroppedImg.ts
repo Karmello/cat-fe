@@ -8,6 +8,9 @@ export default async (
   rotation = 0
 ) => {
   const image = await createImage(imageSrc)
+  if (image instanceof ErrorEvent) {
+    throw image
+  }
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d')
   const maxSize = Math.max(Number(image.width), Number(image.height))
@@ -36,7 +39,7 @@ export default async (
   const ctx2 = canvas2.getContext('2d')
   canvas2.width = AVATAR_SIZE
   canvas2.height = AVATAR_SIZE
-  ctx2.drawImage(image2, 0, 0, AVATAR_SIZE, AVATAR_SIZE)
+  ctx2.drawImage(image2 as HTMLImageElement, 0, 0, AVATAR_SIZE, AVATAR_SIZE)
   const data2 = ctx2.getImageData(0, 0, AVATAR_SIZE, AVATAR_SIZE)
   ctx2.putImageData(data2, 0, 0)
   return canvas2.toDataURL('image/png')
