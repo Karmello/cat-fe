@@ -24,12 +24,13 @@ export default {
     },
     content: {
       creationTimePassed: 'Created {{ timePassed }}',
+      terminationTimePassed: 'Terminated {{ timePassed }}',
       creationDateTime: '({{ dateTime }})',
+      terminationDateTime: '({{ dateTime }})',
       numOfVotesInfo: '{{ count }} user(s) voted',
       together: 'All together',
       myAnswer: 'You selected',
       followed: 'Followed by you',
-      terminated: 'Terminated',
     },
   },
 }

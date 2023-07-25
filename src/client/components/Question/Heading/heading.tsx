@@ -66,6 +66,22 @@ const Heading = ({ data }: Props) => {
                     </span>
                   </div>
                 </Header.Subheader>
+                {data.terminatedAt && (
+                  <Header.Subheader>
+                    <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
+                      <span style={{ whiteSpace: 'nowrap', marginRight: '5px' }}>
+                        {t('question.content.terminationTimePassed', {
+                          timePassed: passedSince(data.terminatedAt, APP_LANG),
+                        })}
+                      </span>
+                      <span style={{ whiteSpace: 'nowrap' }}>
+                        {t('question.content.terminationDateTime', {
+                          dateTime: new Date(data.terminatedAt).toLocaleString(),
+                        })}
+                      </span>
+                    </div>
+                  </Header.Subheader>
+                )}
                 {!hideAnswersCountInfo && (
                   <Header.Subheader>
                     {t('question.content.numOfVotesInfo', {
