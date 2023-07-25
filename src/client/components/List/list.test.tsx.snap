@@ -46,9 +46,7 @@ exports[`list snapshots has no items 1`] = `
           "padding": 0,
         }
       }
-    >
-      common.info.nothingToDisplay
-    </div>
+    />
   </div>,
 ]
 `;
@@ -100,8 +98,12 @@ exports[`list snapshots has two items 1`] = `
         }
       }
     >
-      Item 1
-      Item 2
+      <div>
+        Item 1
+      </div>
+      <div>
+        Item 2
+      </div>
     </div>
   </div>,
 ]
@@ -161,8 +163,12 @@ exports[`list snapshots has two items, title and is loading 1`] = `
         }
       }
     >
-      Item 1
-      Item 2
+      <div>
+        Item 1
+      </div>
+      <div>
+        Item 2
+      </div>
     </div>
   </div>,
 ]
@@ -214,9 +220,7 @@ exports[`list snapshots has undefined data prop 1`] = `
           "padding": 0,
         }
       }
-    >
-      common.info.nothingToDisplay
-    </div>
+    />
   </div>,
 ]
 `;

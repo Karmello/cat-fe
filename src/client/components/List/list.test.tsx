@@ -3,19 +3,24 @@ import renderer from 'react-test-renderer'
 
 import List from './list'
 
+jest.mock('react-i18next', () => ({
+  ...jest.requireActual('react-i18next'),
+  useTranslation: () => ({ t: () => null }),
+}))
+
+const renderItem = ({ label, key }) => <div key={key}>{label}</div>
+
 describe('list', () => {
   describe('snapshots', () => {
     it('has undefined data prop', () => {
       const tree = renderer
-        .create(<List data={undefined} renderItem={({ label }) => <>{label}</>} />)
+        .create(<List data={undefined} renderItem={renderItem} />)
         .toJSON()
       expect(tree).toMatchSnapshot()
     })
 
     it('has no items', () => {
-      const tree = renderer
-        .create(<List data={[]} renderItem={({ label }) => <>{label}</>} />)
-        .toJSON()
+      const tree = renderer.create(<List data={[]} renderItem={renderItem} />).toJSON()
       expect(tree).toMatchSnapshot()
     })
 
@@ -23,8 +28,11 @@ describe('list', () => {
       const tree = renderer
         .create(
           <List
-            data={[{ label: 'Item 1' }, { label: 'Item 2' }]}
-            renderItem={({ label }) => <>{label}</>}
+            data={[
+              { label: 'Item 1', key: '1' },
+              { label: 'Item 2', key: '2' },
+            ]}
+            renderItem={renderItem}
           />
         )
         .toJSON()
@@ -35,8 +43,11 @@ describe('list', () => {
       const tree = renderer
         .create(
           <List
-            data={[{ label: 'Item 1' }, { label: 'Item 2' }]}
-            renderItem={({ label }) => <>{label}</>}
+            data={[
+              { label: 'Item 1', key: '1' },
+              { label: 'Item 2', key: '2' },
+            ]}
+            renderItem={renderItem}
             title="my-list"
             isLoading
           />
@@ -51,8 +62,11 @@ describe('list', () => {
       window.scrollTo = jest.fn()
       render(
         <List
-          data={[{ label: 'Item 1' }, { label: 'Item 2' }]}
-          renderItem={({ label }) => <>{label}</>}
+          data={[
+            { label: 'Item 1', key: '1' },
+            { label: 'Item 2', key: '2' },
+          ]}
+          renderItem={renderItem}
           displayScrollTopBtn
         />
       )
