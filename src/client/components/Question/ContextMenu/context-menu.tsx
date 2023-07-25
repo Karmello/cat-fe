@@ -45,12 +45,12 @@ const ContextMenu = ({
       isDeletable = user._id === question.creatorId && pathname !== '/question'
       isTerminatable =
         user._id === question.creatorId &&
-        !question.isTerminated &&
+        !question.terminatedAt &&
         pathname !== '/question'
       isReportable = user._id !== question.creatorId
     }
     isReanswerable =
-      !question.isTerminated && question.meta?.voting && !isEmpty(question.meta?.voting)
+      !question.terminatedAt && question.meta?.voting && !isEmpty(question.meta?.voting)
   }
 
   const menuItems = [
