@@ -1,0 +1,233 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ContextMenu snapshots has 3 items and label 1`] = `
+<div
+  aria-busy={false}
+  aria-disabled={false}
+  aria-expanded={false}
+  className="ui button top right pointing dropdown"
+  onBlur={[Function]}
+  onChange={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onKeyDown={[Function]}
+  onMouseDown={[Function]}
+  role="listbox"
+  style={
+    {
+      "margin": 0,
+      "width": "52px",
+    }
+  }
+  tabIndex={0}
+>
+  <div
+    aria-atomic={true}
+    aria-live="polite"
+    className="divider text"
+    role="alert"
+  >
+    Menu
+  </div>
+  <i
+    aria-hidden="true"
+    className="dropdown icon"
+    onClick={[Function]}
+  />
+  <div
+    className="menu transition"
+  >
+    <div
+      className="item"
+      onClick={[Function]}
+      role="option"
+    >
+      <i
+        aria-hidden="true"
+        className="blue user icon"
+        onClick={[Function]}
+      />
+      <b
+        style={
+          {
+            "left": "-5px",
+            "position": "relative",
+          }
+        }
+      >
+        Item 1
+      </b>
+    </div>
+    <div
+      className="item"
+      onClick={[Function]}
+      role="option"
+    >
+      <i
+        aria-hidden="true"
+        className="green check icon"
+        onClick={[Function]}
+      />
+      <b
+        style={
+          {
+            "left": "-5px",
+            "position": "relative",
+          }
+        }
+      >
+        Item 2
+      </b>
+    </div>
+    <div
+      className="item"
+      onClick={[Function]}
+      role="option"
+    >
+      <i
+        aria-hidden="true"
+        className="red bug icon"
+        onClick={[Function]}
+      />
+      <b
+        style={
+          {
+            "left": "-5px",
+            "position": "relative",
+          }
+        }
+      >
+        Item 3
+      </b>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ContextMenu snapshots has 3 items and no label 1`] = `
+<div
+  aria-busy={false}
+  aria-disabled={false}
+  aria-expanded={false}
+  className="ui button top right pointing dropdown"
+  onBlur={[Function]}
+  onChange={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onKeyDown={[Function]}
+  onMouseDown={[Function]}
+  role="listbox"
+  style={
+    {
+      "margin": 0,
+      "width": "52px",
+    }
+  }
+  tabIndex={0}
+>
+  <i
+    aria-hidden="true"
+    className="ellipsis horizontal icon"
+    onClick={[Function]}
+  />
+  <div
+    className="menu transition"
+  >
+    <div
+      className="item"
+      onClick={[Function]}
+      role="option"
+    >
+      <i
+        aria-hidden="true"
+        className="blue user icon"
+        onClick={[Function]}
+      />
+      <b
+        style={
+          {
+            "left": "-5px",
+            "position": "relative",
+          }
+        }
+      >
+        Item 1
+      </b>
+    </div>
+    <div
+      className="item"
+      onClick={[Function]}
+      role="option"
+    >
+      <i
+        aria-hidden="true"
+        className="green check icon"
+        onClick={[Function]}
+      />
+      <b
+        style={
+          {
+            "left": "-5px",
+            "position": "relative",
+          }
+        }
+      >
+        Item 2
+      </b>
+    </div>
+    <div
+      className="item"
+      onClick={[Function]}
+      role="option"
+    >
+      <i
+        aria-hidden="true"
+        className="red bug icon"
+        onClick={[Function]}
+      />
+      <b
+        style={
+          {
+            "left": "-5px",
+            "position": "relative",
+          }
+        }
+      >
+        Item 3
+      </b>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ContextMenu snapshots has items undefined 1`] = `
+<div
+  aria-busy={false}
+  aria-disabled={true}
+  aria-expanded={false}
+  className="ui disabled button top right pointing dropdown"
+  onBlur={[Function]}
+  onChange={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onKeyDown={[Function]}
+  onMouseDown={[Function]}
+  role="listbox"
+  style={
+    {
+      "margin": 0,
+      "width": "52px",
+    }
+  }
+  tabIndex={-1}
+>
+  <i
+    aria-hidden="true"
+    className="ellipsis horizontal icon"
+    onClick={[Function]}
+  />
+  <div
+    className="menu transition"
+  />
+</div>
+`;

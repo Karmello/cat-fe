@@ -104,14 +104,7 @@ const ContextMenu = ({
     },
   ]
 
-  return (
-    <ReusableContextMenu
-      label={t('question.contextMenu.label')}
-      isDisabled={isDisabled}
-      items={menuItems}
-      style={{ width: 120 }}
-    />
-  )
+  return <ReusableContextMenu isDisabled={isDisabled} items={menuItems} />
 }
 
 export default ContextMenu

@@ -16,7 +16,7 @@ const UsersList = () => {
 
   const loggedIn = isLoggedIn(user)
 
-  const mapCallback = (user: IUser) => {
+  const renderItem = (user: IUser) => {
     const _id = user._id.toString()
 
     const onAvatarClick = () => {
@@ -41,10 +41,10 @@ const UsersList = () => {
 
   return (
     <List
-      isLoading={isLoading || isFetching}
       data={data?.data}
+      renderItem={renderItem}
       title={t('homePage.topUsers.header')}
-      mapCallback={mapCallback}
+      isLoading={isLoading || isFetching}
     />
   )
 }

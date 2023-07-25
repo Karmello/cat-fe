@@ -1,0 +1,226 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`list snapshots has no items 1`] = `
+[
+  "",
+  <div
+    style={
+      {
+        "minHeight": 7,
+        "position": "relative",
+      }
+    }
+  >
+    <div
+      style={
+        {
+          "display": "none",
+          "height": "100%",
+          "left": 0,
+          "position": "absolute",
+          "top": 0,
+          "width": "100%",
+        }
+      }
+    >
+      <div
+        className="ui fluid placeholder"
+        style={
+          {
+            "height": "100%",
+            "minHeight": 20,
+          }
+        }
+      >
+        <div
+          className="image"
+        />
+      </div>
+    </div>
+    <div
+      style={
+        {
+          "display": "flex",
+          "flexFlow": "row wrap",
+          "justifyContent": "center",
+          "padding": 0,
+        }
+      }
+    />
+  </div>,
+]
+`;
+
+exports[`list snapshots has two items 1`] = `
+[
+  "",
+  <div
+    style={
+      {
+        "minHeight": 7,
+        "position": "relative",
+      }
+    }
+  >
+    <div
+      style={
+        {
+          "display": "none",
+          "height": "100%",
+          "left": 0,
+          "position": "absolute",
+          "top": 0,
+          "width": "100%",
+        }
+      }
+    >
+      <div
+        className="ui fluid placeholder"
+        style={
+          {
+            "height": "100%",
+            "minHeight": 20,
+          }
+        }
+      >
+        <div
+          className="image"
+        />
+      </div>
+    </div>
+    <div
+      style={
+        {
+          "display": "flex",
+          "flexFlow": "row wrap",
+          "justifyContent": "center",
+          "padding": 15,
+        }
+      }
+    >
+      <div>
+        Item 1
+      </div>
+      <div>
+        Item 2
+      </div>
+    </div>
+  </div>,
+]
+`;
+
+exports[`list snapshots has two items, title and is loading 1`] = `
+[
+  <h4
+    className="ui blue header"
+  >
+    my-list
+  </h4>,
+  <div
+    className="ui divider"
+  />,
+  <div
+    style={
+      {
+        "minHeight": 7,
+        "position": "relative",
+      }
+    }
+  >
+    <div
+      style={
+        {
+          "display": "initial",
+          "height": "100%",
+          "left": 0,
+          "position": "absolute",
+          "top": 0,
+          "width": "100%",
+        }
+      }
+    >
+      <div
+        className="ui fluid placeholder"
+        style={
+          {
+            "height": "100%",
+            "minHeight": 20,
+          }
+        }
+      >
+        <div
+          className="image"
+        />
+      </div>
+    </div>
+    <div
+      style={
+        {
+          "display": "flex",
+          "flexFlow": "row wrap",
+          "justifyContent": "center",
+          "padding": 15,
+        }
+      }
+    >
+      <div>
+        Item 1
+      </div>
+      <div>
+        Item 2
+      </div>
+    </div>
+  </div>,
+]
+`;
+
+exports[`list snapshots has undefined data prop 1`] = `
+[
+  "",
+  <div
+    style={
+      {
+        "minHeight": 7,
+        "position": "relative",
+      }
+    }
+  >
+    <div
+      style={
+        {
+          "display": "none",
+          "height": "100%",
+          "left": 0,
+          "position": "absolute",
+          "top": 0,
+          "width": "100%",
+        }
+      }
+    >
+      <div
+        className="ui fluid placeholder"
+        style={
+          {
+            "height": "100%",
+            "minHeight": 20,
+          }
+        }
+      >
+        <div
+          className="image"
+        />
+      </div>
+    </div>
+    <div
+      style={
+        {
+          "display": "flex",
+          "flexFlow": "row wrap",
+          "justifyContent": "center",
+          "padding": 0,
+        }
+      }
+    />
+  </div>,
+]
+`;

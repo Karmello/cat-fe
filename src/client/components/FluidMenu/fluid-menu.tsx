@@ -43,14 +43,13 @@ const FluidMenu = ({
               if (hide) return null
 
               const onItemClick = () => {
-                if (!disabled) {
-                  onClick(i)
-                }
+                onClick(i)
               }
 
               return (
                 <div className={styles.menuItem} key={i}>
                   <Button
+                    data-testid="fluid-menu-btn"
                     basic
                     fluid
                     disabled={disabled}
