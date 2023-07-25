@@ -5,6 +5,11 @@
   align-items: center;
 }
 
+.NavItem:first-child {
+  display: flex;
+  flex-grow: 1;
+}
+
 @media screen and (min-width: 701px) {
   .Nav {
     flex-direction: row;

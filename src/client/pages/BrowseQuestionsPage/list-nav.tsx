@@ -63,45 +63,49 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
   return (
     <div className={styles.Nav}>
       <div className={styles.NavItem}>
-        <Pagination
-          disabled={isLoading}
-          style={{ height: '40px' }}
-          siblingRange={0}
-          boundaryRange={0}
-          ellipsisItem={null}
-          activePage={activePage}
-          totalPages={totalPages}
-          onPageChange={(e, data) => onPageNoChange(Number(data.activePage))}
-          firstItem={{
-            content: (
-              <Icon name="angle double left" disabled={isLoading || activePage === 1} />
-            ),
-            icon: true,
-          }}
-          lastItem={{
-            content: (
-              <Icon
-                name="angle double right"
-                disabled={isLoading || activePage === totalPages}
-              />
-            ),
-            icon: true,
-          }}
-          prevItem={{
-            content: <Icon name="angle left" disabled={isLoading || activePage === 1} />,
-            icon: true,
-          }}
-          nextItem={{
-            content: (
-              <Icon
-                name="angle right"
-                disabled={isLoading || activePage === totalPages}
-              />
-            ),
-            icon: true,
-          }}
-          pageItem={{ content: NavDropdown }}
-        />
+        {totalPages ? (
+          <Pagination
+            disabled={isLoading}
+            style={{ height: '40px' }}
+            siblingRange={0}
+            boundaryRange={0}
+            ellipsisItem={null}
+            activePage={activePage}
+            totalPages={totalPages}
+            onPageChange={(e, data) => onPageNoChange(Number(data.activePage))}
+            firstItem={{
+              content: (
+                <Icon name="angle double left" disabled={isLoading || activePage === 1} />
+              ),
+              icon: true,
+            }}
+            lastItem={{
+              content: (
+                <Icon
+                  name="angle double right"
+                  disabled={isLoading || activePage === totalPages}
+                />
+              ),
+              icon: true,
+            }}
+            prevItem={{
+              content: (
+                <Icon name="angle left" disabled={isLoading || activePage === 1} />
+              ),
+              icon: true,
+            }}
+            nextItem={{
+              content: (
+                <Icon
+                  name="angle right"
+                  disabled={isLoading || activePage === totalPages}
+                />
+              ),
+              icon: true,
+            }}
+            pageItem={{ content: NavDropdown }}
+          />
+        ) : null}
       </div>
       <div className={styles.NavItem}>
         <Statistic size="tiny" color="yellow">
