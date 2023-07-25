@@ -38,7 +38,7 @@ const TopBar = () => {
 
   return (
     <div className={styles.topBar}>
-      <Menu inverted stackable fluid size="large">
+      <Menu inverted stackable fluid>
         <Menu.Item link header as="h3" onClick={getOnClickHandler('/home')}>
           {t('rootPage.topBar.appName')}
         </Menu.Item>
