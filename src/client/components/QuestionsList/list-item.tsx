@@ -22,7 +22,7 @@ const ListItem = (props: Props) => {
   const { user } = useSelector((state: State) => state.api)
   const { isLoggedIn } = useStoreData()
 
-  const isTerminated = isLoggedIn(user) && item.isTerminated
+  const isTerminated = isLoggedIn(user) && item.terminatedAt
 
   return (
     <Segment basic style={{ height: '100%', padding: '10px' }}>
