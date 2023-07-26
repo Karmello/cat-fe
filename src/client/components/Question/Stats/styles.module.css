@@ -39,11 +39,13 @@
 .textCell {
   padding-left: 15px;
   padding-right: 15px;
+  display: flex;
+  flex-flow: row wrap;
 }
 
 .myAnswerArrowContainer {
   width: 40px;
-  margin-top: 5px;
+  /* margin-top: 5px; */
 }
 
 .percentageCell {

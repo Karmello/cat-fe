@@ -1,9 +1,8 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Header, Divider, Icon, Segment, Popup } from 'semantic-ui-react'
+import { Header, Divider, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
-import { APP_ICONS } from 'client/utils'
 
 import ColumnChart from './column-chart'
 import { getStatsData, getVotesData, NoSwipeable } from './helpers'
@@ -31,7 +30,6 @@ const Stats = ({ currentQuestion }: Props) => {
     <div className={styles.stats}>
       <div className={styles.tableContainer}>
         <Segment id="question-stats-list" basic>
-          <Divider style={{ margin: '7px 0 8px 0' }} />
           {[...currentQuestion.answers, t('question.content.together')].map((text, i) => {
             const color = i < currentQuestion.answers.length ? undefined : 'blue'
 
@@ -47,7 +45,7 @@ const Stats = ({ currentQuestion }: Props) => {
                   <div>
                     <div className={styles.noCell}>
                       {i < currentQuestion.answers.length && (
-                        <Header size="small">{i + 1})</Header>
+                        <Header size="small">{i + 1}.</Header>
                       )}
                     </div>
                     <div className={styles.textCell}>
@@ -55,22 +53,17 @@ const Stats = ({ currentQuestion }: Props) => {
                         size="small"
                         color={color}
                         style={{
+                          backgroundColor:
+                            i < currentQuestion.answers.length &&
+                            votesData[i] &&
+                            votesData[i].didAuthUserVote
+                              ? 'lightyellow'
+                              : 'initial',
                           fontStyle:
                             i < currentQuestion.answers.length ? 'italic' : 'normal',
                         }}
                       >
                         {text}
-                        {votesData[i] && votesData[i].didAuthUserVote && (
-                          <div className={styles.myAnswerArrowContainer}>
-                            <Popup
-                              inverted
-                              content={t('question.content.myAnswer')}
-                              trigger={
-                                <Icon {...APP_ICONS.answered} style={{ width: '16px' }} />
-                              }
-                            />
-                          </div>
-                        )}
                       </Header>
                     </div>
                   </div>

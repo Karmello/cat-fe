@@ -102,10 +102,12 @@ const Heading = ({ data }: Props) => {
       </div>
       <Header
         as="h3"
-        dividing
         style={{
           fontStyle: 'italic',
           marginTop: '40px',
+          backgroundColor: 'lightblue',
+          borderRadius: '5px',
+          padding: '10px 20px 10px 20px',
         }}
       >
         {data.text}
