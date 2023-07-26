@@ -54,13 +54,13 @@ const Heading = ({ data }: Props) => {
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'flex-start',
+              minHeight: '60px',
             }}
           >
             <div
               style={{
                 paddingRight: '15px',
                 paddingBottom: '5px',
-                minHeight: '60px',
               }}
             >
               <Header as="h5" color="grey">

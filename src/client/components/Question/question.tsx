@@ -197,11 +197,20 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   return (
     <>
-      <div style={{ display: 'flex', alignItems: 'flex-start' }}>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'flex-start',
+          minHeight: '35px',
+        }}
+      >
         <div style={{ flex: 1 }}>
-          {!isInReanswerMode && displayNav && (
+          {displayNav && (
             <div style={{ marginLeft: '7px' }}>
-              <Nav currentQuestions={currentQuestions} isBlocked={isMakingRequest} />
+              <Nav
+                currentQuestions={currentQuestions}
+                isBlocked={isInReanswerMode || isMakingRequest}
+              />
             </div>
           )}
         </div>
@@ -210,7 +219,9 @@ const Question = ({ data, isMakingRequest }: Props) => {
             question={question}
             isInReanswerMode={isInReanswerMode}
             setIsInReanswerMode={setIsInReanswerMode}
-            isDisabled={isMakingRequest || isCreatingAnswer || isUpdatingAnswer}
+            isDisabled={
+              isMakingRequest || isCreatingAnswer || isUpdatingAnswer || isInReanswerMode
+            }
           />
         </div>
       </div>
