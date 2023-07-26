@@ -32,6 +32,7 @@ const ContextMenu = ({
 
     return (
       <Dropdown
+        compact
         button
         icon={label ? 'dropdown' : 'ellipsis horizontal'}
         text={label}
@@ -41,7 +42,7 @@ const ContextMenu = ({
         style={{
           margin: 0,
           ...style,
-          width: style.width || '52px',
+          width: style.width || '42px',
         }}
       >
         <Dropdown.Menu>

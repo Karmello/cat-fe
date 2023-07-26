@@ -73,7 +73,7 @@ const Nav = ({ currentQuestions, isBlocked }: Props) => {
 
   return (
     <Grid.Column verticalAlign="middle">
-      <Button.Group>
+      <Button.Group size="small">
         <Button id="question-nav-prev" icon="left chevron" onClick={onNavPrevClick} />
         <Button>{t('question.nav.info', { current, total })}</Button>
         <Button id="question-nav-next" icon="right chevron" onClick={onNavNextClick} />

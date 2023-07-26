@@ -51,9 +51,6 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion, isLoading }: Props)
   return (
     <div style={{ maxWidth: '750px', margin: ' 0 auto' }}>
       <Segment basic>
-        <Header as="h5">
-          <Header style={{ fontStyle: 'italic' }}>{text}</Header>
-        </Header>
         {questionCategories &&
           categories?.map(categoryId => (
             <Label
@@ -64,6 +61,9 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion, isLoading }: Props)
               style={{ margin: '0 5px 0 0' }}
             />
           ))}
+        <Header as="h3" dividing style={{ fontStyle: 'italic' }}>
+          {text}
+        </Header>
         <Divider hidden />
         <Form
           loading={isLoading}
