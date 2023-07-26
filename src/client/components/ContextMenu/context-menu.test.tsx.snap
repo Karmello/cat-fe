@@ -5,7 +5,7 @@ exports[`ContextMenu snapshots has 3 items and label 1`] = `
   aria-busy={false}
   aria-disabled={false}
   aria-expanded={false}
-  className="ui button top right pointing dropdown"
+  className="ui button compact top right pointing dropdown"
   onBlur={[Function]}
   onChange={[Function]}
   onClick={[Function]}
@@ -16,7 +16,7 @@ exports[`ContextMenu snapshots has 3 items and label 1`] = `
   style={
     {
       "margin": 0,
-      "width": "52px",
+      "width": "42px",
     }
   }
   tabIndex={0}
@@ -109,7 +109,7 @@ exports[`ContextMenu snapshots has 3 items and no label 1`] = `
   aria-busy={false}
   aria-disabled={false}
   aria-expanded={false}
-  className="ui button top right pointing dropdown"
+  className="ui button compact top right pointing dropdown"
   onBlur={[Function]}
   onChange={[Function]}
   onClick={[Function]}
@@ -120,7 +120,7 @@ exports[`ContextMenu snapshots has 3 items and no label 1`] = `
   style={
     {
       "margin": 0,
-      "width": "52px",
+      "width": "42px",
     }
   }
   tabIndex={0}
@@ -205,7 +205,7 @@ exports[`ContextMenu snapshots has items undefined 1`] = `
   aria-busy={false}
   aria-disabled={true}
   aria-expanded={false}
-  className="ui disabled button top right pointing dropdown"
+  className="ui disabled button compact top right pointing dropdown"
   onBlur={[Function]}
   onChange={[Function]}
   onClick={[Function]}
@@ -216,7 +216,7 @@ exports[`ContextMenu snapshots has items undefined 1`] = `
   style={
     {
       "margin": 0,
-      "width": "52px",
+      "width": "42px",
     }
   }
   tabIndex={-1}
