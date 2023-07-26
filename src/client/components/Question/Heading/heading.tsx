@@ -56,7 +56,13 @@ const Heading = ({ data }: Props) => {
               alignItems: 'flex-start',
             }}
           >
-            <div style={{ paddingRight: '15px', paddingBottom: '5px' }}>
+            <div
+              style={{
+                paddingRight: '15px',
+                paddingBottom: '5px',
+                minHeight: '60px',
+              }}
+            >
               <Header as="h5" color="grey">
                 <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
                   <span style={{ whiteSpace: 'nowrap', marginRight: '5px' }}>
@@ -104,7 +110,7 @@ const Heading = ({ data }: Props) => {
         as="h3"
         style={{
           fontStyle: 'italic',
-          marginTop: '40px',
+          marginTop: '25px',
           backgroundColor: 'lightblue',
           borderRadius: '5px',
           padding: '10px 20px 10px 20px',
