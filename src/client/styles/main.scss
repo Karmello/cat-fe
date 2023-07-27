@@ -1,0 +1,14 @@
+@import 'src/client/styles/variables.scss';
+
+body {
+  overflow-y: scroll;
+  background-color: $page-bg;
+}
+
+button {
+  cursor: pointer !important;
+}
+
+label {
+  color: $text !important;
+}

@@ -6,7 +6,7 @@ import { AccountStatus, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { usePage, useStoreData, useLocalStorage } from 'client/hooks'
 
-import styles from './styles.module.css'
+import styles from './top-bar.module.scss'
 
 const TopBar = () => {
   const dispatch = useDispatch()
@@ -37,8 +37,8 @@ const TopBar = () => {
   }
 
   return (
-    <div className={styles.topBar}>
-      <Menu inverted stackable fluid>
+    <div>
+      <Menu inverted stackable fluid className={styles.topBar}>
         <Menu.Item link header as="h3" onClick={getOnClickHandler('/home')}>
           {t('rootPage.topBar.appName')}
         </Menu.Item>

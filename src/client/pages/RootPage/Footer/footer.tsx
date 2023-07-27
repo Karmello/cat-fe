@@ -4,6 +4,8 @@ import { Segment, Grid, Header } from 'semantic-ui-react'
 
 import { APP_EMAIL } from 'client/utils'
 
+import styles from './footer.module.scss'
+
 const sectionHeight = '300px'
 const sectionPadding = '0 15px 0 15px'
 
@@ -11,7 +13,7 @@ const Footer = () => {
   const { t } = useTranslation()
 
   return (
-    <Segment inverted vertical>
+    <Segment inverted vertical className={styles.footer}>
       <Grid stackable inverted divided columns={1} textAlign="center">
         <Grid.Column width={16} textAlign="center">
           <div style={{ height: sectionHeight, padding: sectionPadding }}>

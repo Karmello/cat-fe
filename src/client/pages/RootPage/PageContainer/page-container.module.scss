@@ -1,9 +1,8 @@
 .pageContainer {
   padding: 4em 2em 8em 2em;
-}
-
-.topBar {
-  background-color: black;
+  margin: 0 auto;
+  max-width: 1200px;
+  min-height: 100vh;
 }
 
 @media only screen and (max-width: 475px) {

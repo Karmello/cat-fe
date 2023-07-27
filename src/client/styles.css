@@ -1,12 +1,3 @@
-body {
-  overflow-y: scroll;
-  background-color: #fffafa;
-}
-
-button {
-  cursor: pointer !important;
-}
-
 .reactEasyCrop_CropArea {
   box-shadow: none !important;
 }
@@ -82,11 +73,6 @@ i.clear.dropdown.icon::before {
   color: rgba(0, 0, 0, 0.57);
 }
 
-.inverted,
-.ui.inverted.popup {
-  background: #232b2b !important;
-}
-
 .ui.inverted.popup {
   font-weight: bold;
 }
@@ -133,8 +119,4 @@ i.yellow.icon {
 .ui.blue.button {
   background: #002e63 !important;
   color: #fffafa !important;
-}
-
-label {
-  color: #002e63 !important;
 }

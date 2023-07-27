@@ -102,6 +102,7 @@ module.exports = {
         include: path.resolve(__dirname, '../src'),
         loader: 'ts-loader',
       },
+      { test: /\.scss$/, use: ['style-loader', 'css-loader', 'sass-loader'] },
       {
         test: /\.css$/,
         include: path.resolve(__dirname, '../src'),

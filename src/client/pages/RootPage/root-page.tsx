@@ -26,11 +26,11 @@ import {
   useApiDataMapper,
 } from 'client/hooks'
 
-import Loader from './loader'
-import TopBar from './top-bar'
-import Footer from './footer'
-import AccountActivationMsg from './account-activation-msg'
-import PageContainer from './page-container'
+import Loader from './Loader/loader'
+import TopBar from './TopBar/top-bar'
+import Footer from './Footer/footer'
+import AccountActivationMsg from './AccountActivationMsg/account-activation-msg'
+import PageContainer from './PageContainer/page-container'
 
 const paths = [
   '/',
