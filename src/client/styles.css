@@ -83,8 +83,7 @@ i.clear.dropdown.icon::before {
 }
 
 .inverted,
-.ui.inverted.popup,
-.button.secondary {
+.ui.inverted.popup {
   background: #232b2b !important;
 }
 
@@ -102,11 +101,12 @@ i.clear.dropdown.icon::before {
 }
 
 .inverted .header {
-  color: white !important;
+  color: #fffafa !important;
+  font-weight: bold !important;
 }
 
 .menu .header {
-  color: lightblue !important;
+  color: #7289da !important;
 }
 
 i.yellow.icon {
@@ -127,5 +127,14 @@ i.yellow.icon {
 }
 
 .ui.menu .dropdown.item .menu > .item:hover {
-  color: lightblue !important;
+  color: #7289da !important;
+}
+
+.ui.blue.button {
+  background: #002e63 !important;
+  color: #fffafa !important;
+}
+
+label {
+  color: #002e63 !important;
 }

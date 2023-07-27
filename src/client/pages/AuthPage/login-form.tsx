@@ -85,18 +85,21 @@ const LoginForm = ({ handleLogin, isLoading }: Props) => {
           }
         />
         <Divider hidden section />
-        <Button.Group>
-          <Button type="submit" color="blue" loading={isLoading} disabled={isLoading}>
-            {t('authPage.login.submit')}
-          </Button>
-          <Button
-            type="reset"
-            basic
-            color="blue"
-            content={t('authPage.login.clear')}
-            onClick={onClearClick}
-          />
-        </Button.Group>
+        <Button
+          type="submit"
+          color="blue"
+          loading={isLoading}
+          disabled={isLoading}
+          style={{ marginRight: '6px' }}
+        >
+          {t('authPage.login.submit')}
+        </Button>
+        <Button
+          type="reset"
+          color="blue"
+          content={t('authPage.login.clear')}
+          onClick={onClearClick}
+        />
       </Form>
       {/* <DevTool control={control} placement="top-left" /> */}
     </>

@@ -65,8 +65,6 @@ const List = ({
           <Divider hidden />
           <Button
             data-testid="scroll-top-btn"
-            secondary
-            basic
             size="small"
             icon="angle double up"
             onClick={scrollToTop}

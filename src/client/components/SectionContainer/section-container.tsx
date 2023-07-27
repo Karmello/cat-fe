@@ -27,7 +27,6 @@ const SectionContainer = ({ name, noTopSpacing, children }: Props) => {
   return (
     <>
       <Segment
-        tertiary
         style={{
           height,
           padding: '0 20px 0 20px',
@@ -75,7 +74,10 @@ const SectionContainer = ({ name, noTopSpacing, children }: Props) => {
             : { visibility: 'visible', height: 'initial' }
         }
       >
-        <Segment attached="bottom" style={{ position: 'relative', top: '-1px' }}>
+        <Segment
+          attached="bottom"
+          style={{ position: 'relative', top: '-1px', backgroundColor: '#F8F8FF' }}
+        >
           {!noTopSpacing && <Divider hidden />}
           {children}
           <Divider hidden />

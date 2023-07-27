@@ -407,15 +407,17 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
               )
             })}
             <Divider section hidden />
-            <Button.Group>
-              <Button type="submit" color="blue" content={t('common.buttons.preview')} />
-              <Button
-                basic
-                color="blue"
-                content={t('common.buttons.reset')}
-                onClick={onResetBtnClick}
-              />
-            </Button.Group>
+            <Button
+              type="submit"
+              color="blue"
+              content={t('common.buttons.preview')}
+              style={{ marginRight: '6px' }}
+            />
+            <Button
+              color="blue"
+              content={t('common.buttons.reset')}
+              onClick={onResetBtnClick}
+            />
           </div>
           {/* <DevTool control={control} placement="top-left" /> */}
         </>

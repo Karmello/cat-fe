@@ -78,7 +78,6 @@ const TopBar = () => {
               <Dropdown.Item onClick={getOnClickHandler('/about')}>
                 {t('rootPage.topBar.menu.items.about')}
               </Dropdown.Item>
-              <Dropdown.Divider />
               {accountStatus !== AccountStatus.UNKNOWN ? (
                 <Dropdown.Item onClick={getOnClickHandler()}>
                   {t('rootPage.topBar.menu.items.logout')}

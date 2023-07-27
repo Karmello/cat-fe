@@ -323,18 +323,21 @@ const LoginForm = ({
           }}
         />
         <Divider section />
-        <Button.Group>
-          <Button type="submit" color="blue" loading={isLoading} disabled={isLoading}>
-            {t('authPage.register.submit')}
-          </Button>
-          <Button
-            type="reset"
-            basic
-            color="blue"
-            content={t('authPage.register.clear')}
-            onClick={onClearClick}
-          />
-        </Button.Group>
+        <Button
+          type="submit"
+          color="blue"
+          loading={isLoading}
+          disabled={isLoading}
+          style={{ marginRight: '6px' }}
+        >
+          {t('authPage.register.submit')}
+        </Button>
+        <Button
+          type="reset"
+          // color="white"
+          content={t('authPage.register.clear')}
+          onClick={onClearClick}
+        />
       </Form>
       {/* <DevTool control={control} placement="top-left" /> */}
     </>
