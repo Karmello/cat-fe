@@ -11,7 +11,7 @@ type Props = {
 }
 
 const scrollToTop = () => {
-  window.scrollTo(0, 0)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 const List = ({
@@ -27,9 +27,7 @@ const List = ({
     <>
       {title && (
         <>
-          <Header as="h4" color="blue">
-            {title}
-          </Header>
+          <Header as="h4">{title}</Header>
           <Divider />
         </>
       )}
@@ -67,6 +65,9 @@ const List = ({
           <Divider hidden />
           <Button
             data-testid="scroll-top-btn"
+            secondary
+            basic
+            size="small"
             icon="angle double up"
             onClick={scrollToTop}
           />

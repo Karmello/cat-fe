@@ -10,8 +10,8 @@ const Steps = () => {
       <Grid.Column>
         <Header as="h3">
           <div style={{ marginBottom: '8px' }}>
-            <span style={{ marginRight: '8px' }}>{t('homePage.steps.browse.title')}</span>
-            <Icon name="search" color="red" />
+            <Icon name="search" color="yellow" />
+            <span style={{ marginLeft: '8px' }}>{t('homePage.steps.browse.title')}</span>
           </div>
           <Header.Subheader>{t('homePage.steps.browse.description')}</Header.Subheader>
         </Header>
@@ -19,8 +19,8 @@ const Steps = () => {
       <Grid.Column>
         <Header as="h3">
           <div style={{ marginBottom: '8px' }}>
-            <span style={{ marginRight: '8px' }}>{t('homePage.steps.answer.title')}</span>
-            <Icon name="checkmark" color="red" />
+            <Icon name="checkmark" color="yellow" />
+            <span style={{ marginLeft: '8px' }}>{t('homePage.steps.answer.title')}</span>
           </div>
           <Header.Subheader>{t('homePage.steps.answer.description')}</Header.Subheader>
         </Header>
@@ -28,8 +28,8 @@ const Steps = () => {
       <Grid.Column>
         <Header as="h3">
           <div style={{ marginBottom: '8px' }}>
-            <span style={{ marginRight: '8px' }}>{t('homePage.steps.create.title')}</span>
-            <Icon name="write" color="red" />
+            <Icon name="write" color="yellow" />
+            <span style={{ marginLeft: '8px' }}>{t('homePage.steps.create.title')}</span>
           </div>
           <Header.Subheader>{t('homePage.steps.create.description')}</Header.Subheader>
         </Header>
@@ -37,8 +37,8 @@ const Steps = () => {
       <Grid.Column>
         <Header as="h3">
           <div style={{ marginBottom: '8px' }}>
-            <span style={{ marginRight: '8px' }}>{t('homePage.steps.share.title')}</span>
-            <Icon name="share square" color="red" />
+            <Icon name="share square" color="yellow" />
+            <span style={{ marginLeft: '8px' }}>{t('homePage.steps.share.title')}</span>
           </div>
           <Header.Subheader>{t('homePage.steps.share.description')}</Header.Subheader>
         </Header>

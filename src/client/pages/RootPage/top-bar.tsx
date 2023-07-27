@@ -43,7 +43,7 @@ const TopBar = () => {
           {t('rootPage.topBar.appName')}
         </Menu.Item>
         <Menu.Menu>
-          <Dropdown item text={t('rootPage.topBar.browse.label')}>
+          <Dropdown simple item text={t('rootPage.topBar.browse.label')}>
             <Dropdown.Menu>
               <Dropdown.Item onClick={getOnClickHandler('/browse')}>
                 {t('rootPage.topBar.browse.items.all')}
@@ -58,7 +58,7 @@ const TopBar = () => {
           {t('rootPage.topBar.create')}
         </Menu.Item>
         <Menu.Menu position="right">
-          <Dropdown item text={t('rootPage.topBar.menu.label')}>
+          <Dropdown simple item text={t('rootPage.topBar.menu.label')}>
             <Dropdown.Menu>
               {accountStatus !== AccountStatus.UNKNOWN && (
                 <>

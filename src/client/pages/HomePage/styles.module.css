@@ -1,3 +1,17 @@
+.stats {
+  background-color: #f8f8ff;
+  border-radius: 10px;
+}
+
+.horizontalStats {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.verticalStats {
+  padding: 20px;
+}
+
 @media only screen and (min-width: 475px) {
   .horizontalStats {
     display: none;

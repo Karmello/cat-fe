@@ -43,7 +43,7 @@ const Stats = ({ isLoading, stats }: Props) => {
     const answersCount = formatNumber(stats.count.answers)
 
     const StatisticGroup = ({ horizontal = false }: { horizontal?: boolean }) => (
-      <Statistic.Group size="small" widths="3" color="yellow" horizontal={horizontal}>
+      <Statistic.Group size="small" widths="3" color="black" horizontal={horizontal}>
         <Statistic>
           <Statistic.Value>
             <div style={valueStyle}>{isLoading ? Spinner : usersCount}</div>
@@ -72,14 +72,14 @@ const Stats = ({ isLoading, stats }: Props) => {
     )
 
     return (
-      <>
+      <div className={styles.stats}>
         <div className={styles.horizontalStats}>
           <StatisticGroup horizontal />
         </div>
         <div className={styles.verticalStats}>
           <StatisticGroup />
         </div>
-      </>
+      </div>
     )
   }, [stats, isLoading, t])
 }

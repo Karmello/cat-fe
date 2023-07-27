@@ -30,10 +30,9 @@ const ListItem = (props: Props) => {
         style={{
           display: 'flex',
           alignItems: 'flex-start',
-          border: '1px solid lightgray',
           borderRadius: '25px',
           padding: '10px',
-          backgroundColor: isTextHovered ? 'lightyellow' : 'white',
+          backgroundColor: isTextHovered ? '#FFFFF0' : '#F8F8FF',
           cursor: 'pointer',
         }}
         onMouseEnter={() => {
