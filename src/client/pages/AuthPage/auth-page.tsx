@@ -65,7 +65,11 @@ const AuthPage = () => {
       <div>
         <SectionContainer name={FormName.RegistrationForm} noTopSpacing>
           <Segment basic>
-            <Message info content={t('authPage.register.info')} />
+            <Message
+              info
+              content={t('authPage.register.info')}
+              className={styles.message}
+            />
             <Divider hidden />
             <RegisterForm
               handleRegistration={handleRegistration}

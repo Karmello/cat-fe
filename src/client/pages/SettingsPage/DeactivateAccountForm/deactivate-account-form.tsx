@@ -7,6 +7,7 @@ import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './deactivate-account-form.module.scss'
 
 const DeactivateAccounForm = () => {
   const { t } = useTranslation()
@@ -25,8 +26,8 @@ const DeactivateAccounForm = () => {
   })
 
   return (
-    <div style={{ maxWidth: 500, margin: '0 auto' }}>
-      <Message content={t('settingsPage.deactivation.info')} />
+    <div className={styles.deactivateAccountForm}>
+      <Message content={t('settingsPage.deactivation.info')} className={styles.message} />
       <Divider hidden />
       <Form
         onSubmit={handleSubmit(() => {

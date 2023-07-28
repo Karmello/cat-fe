@@ -38,7 +38,7 @@ const AboutPage = () => {
 
           return (
             <div key={i}>
-              <Message header={header} content={content} />
+              <Message header={header} content={content} className={styles.message} />
               <Divider hidden />
             </div>
           )
