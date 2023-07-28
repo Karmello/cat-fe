@@ -8,6 +8,9 @@ import { CreateQuestionFormValues } from 'client/utils'
 import { useAppForm } from 'client/hooks'
 import { useGetQuestionCategories } from 'client/api'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './preview-form.module.scss'
+
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
   onGoBack: () => void
@@ -49,7 +52,7 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion, isLoading }: Props)
     : min - selectedAnswersCount
 
   return (
-    <div style={{ maxWidth: '750px', margin: ' 0 auto' }}>
+    <div className={styles.previewForm}>
       <Segment basic>
         {questionCategories &&
           categories?.map(categoryId => (
@@ -58,7 +61,7 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion, isLoading }: Props)
               content={questionCategories.find(c => c.key === categoryId).text}
               color="blue"
               basic
-              style={{ margin: '0 5px 0 0' }}
+              className={styles.categoryChip}
             />
           ))}
         <Header as="h3" dividing style={{ fontStyle: 'italic' }}>
@@ -170,14 +173,12 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion, isLoading }: Props)
             }}
           />
           <Divider section />
-          <Button.Group>
-            <Button color="blue" type="submit">
-              {t('createQuestionPage.buttons.create')}
-            </Button>
-            <Button basic color="blue" onClick={onGoBack}>
-              {t('createQuestionPage.buttons.back')}
-            </Button>
-          </Button.Group>
+          <Button type="submit" className={globalStyles.primaryBtn}>
+            {t('createQuestionPage.buttons.create')}
+          </Button>
+          <Button onClick={onGoBack} className={globalStyles.secondaryBtn}>
+            {t('createQuestionPage.buttons.back')}
+          </Button>
         </Form>
       </Segment>
     </div>

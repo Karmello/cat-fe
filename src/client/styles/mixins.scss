@@ -1,0 +1,12 @@
+@import 'src/client/styles/variables.scss';
+
+@mixin primary-btn {
+  margin-right: 6px !important;
+  background-color: $primary-action-btn !important;
+  color: $primary-action-btn-text !important;
+}
+
+@mixin secondary-btn {
+  background-color: $secondary-action-btn !important;
+  color: $secondary-action-btn-text !important;
+}

@@ -17,7 +17,8 @@ import {
 import { FluidMenu } from 'client/components'
 import { CreateQuestionFormValues } from 'client/utils'
 
-import styles from './styles.module.css'
+import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './new-question-form.module.scss'
 
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
@@ -25,9 +26,6 @@ type Props = {
   isFetchingCategories: boolean
   categories: { key: string; value: string; text: string }[]
 }
-
-const segmentStyle = { padding: 0 }
-const dropdownStyle = { width: '70px' }
 
 const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: Props) => {
   const { t } = useTranslation()
@@ -153,7 +151,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
         customMenuItems={[
           {
             node: (
-              <Segment key={0} style={segmentStyle}>
+              <Segment key={0} className={styles.segment}>
                 <Controller
                   control={control}
                   name="numOfAnswers"
@@ -179,7 +177,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
                             onChange={(e, { value }) => {
                               onChange({ target: { value: Number(value) } })
                             }}
-                            style={dropdownStyle}
+                            className={styles.dropdown}
                           />
                         </Button.Group>
                       </div>
@@ -191,7 +189,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
           },
           {
             node: (
-              <Segment key={1} style={segmentStyle}>
+              <Segment key={1} className={styles.segment}>
                 <Controller
                   control={control}
                   name="exactNumOfVotes"
@@ -222,7 +220,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
           {
             node: (
               <div key={2}>
-                <Segment style={segmentStyle}>
+                <Segment className={styles.segment}>
                   <Controller
                     control={control}
                     name="numOfVotes.exact"
@@ -242,7 +240,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
                                 onChange({ target: { value: Number(value) } })
                               }}
                               disabled={exactNumOfVotesOptions.length < 2}
-                              style={dropdownStyle}
+                              className={styles.dropdown}
                             />
                           </Button.Group>
                         </div>
@@ -257,7 +255,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
           {
             node: (
               <div key={3}>
-                <Segment style={segmentStyle}>
+                <Segment className={styles.segment}>
                   <Controller
                     control={control}
                     name="numOfVotes.min"
@@ -277,7 +275,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
                                 onChange({ target: { value: Number(value) } })
                               }}
                               disabled={minNumOfVotesOptions.length < 2}
-                              style={dropdownStyle}
+                              className={styles.dropdown}
                             />
                           </Button.Group>
                         </div>
@@ -292,7 +290,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
           {
             node: (
               <div key={4}>
-                <Segment style={segmentStyle}>
+                <Segment className={styles.segment}>
                   <Controller
                     control={control}
                     name="numOfVotes.max"
@@ -312,7 +310,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
                                 onChange({ target: { value: Number(value) } })
                               }}
                               disabled={maxNumOfVotesOptions.length < 2}
-                              style={dropdownStyle}
+                              className={styles.dropdown}
                             />
                           </Button.Group>
                         </div>
@@ -327,7 +325,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
         ]}
       >
         <>
-          <div style={{ maxWidth: 500, margin: '0 auto' }}>
+          <div className={styles.formContainer}>
             <Controller
               control={control}
               name="categories"
@@ -409,14 +407,13 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
             <Divider section hidden />
             <Button
               type="submit"
-              color="blue"
               content={t('common.buttons.preview')}
-              style={{ marginRight: '6px' }}
+              className={globalStyles.primaryBtn}
             />
             <Button
-              color="blue"
               content={t('common.buttons.reset')}
               onClick={onResetBtnClick}
+              className={globalStyles.secondaryBtn}
             />
           </div>
           {/* <DevTool control={control} placement="top-left" /> */}

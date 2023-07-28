@@ -1,3 +1,6 @@
+@use 'src/client/styles/mixins.scss';
+@import 'src/client/styles/variables.scss';
+
 .ctrlContStyle {
   display: flex;
   flex-flow: row wrap;
@@ -16,4 +19,17 @@
   font-weight: bold;
   line-height: 15px;
   padding-right: 10px;
+}
+
+.segment {
+  padding: 0 !important;
+}
+
+.dropdown {
+  width: 70px !important;
+}
+
+.formContainer {
+  max-width: 500px;
+  margin: 0 auto;
 }

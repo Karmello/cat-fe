@@ -9,10 +9,10 @@ import { useAuthenticateUser, useRegisterUser } from 'client/api'
 
 import { FormName, AuthenticationFormValues, RegisterFormValues } from 'client/utils'
 
-import LoginForm from './login-form'
-import RegisterForm from './register-form'
+import LoginForm from './LoginForm/login-form'
+import RegisterForm from './RegisterForm/register-form'
 
-import styles from './styles.module.css'
+import styles from './auth-page.module.scss'
 
 const AuthPage = () => {
   const dispatch = useDispatch()

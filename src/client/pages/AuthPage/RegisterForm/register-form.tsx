@@ -20,6 +20,8 @@ import { RegisterFormValues } from 'client/utils'
 import { useDate } from 'client/hooks'
 import { useGetCountries } from 'client/api'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
+
 type Props = {
   handleRegistration: (values: RegisterFormValues) => Promise<unknown>
   isLoading: boolean
@@ -325,18 +327,17 @@ const LoginForm = ({
         <Divider section />
         <Button
           type="submit"
-          color="blue"
           loading={isLoading}
           disabled={isLoading}
-          style={{ marginRight: '6px' }}
+          className={globalStyles.primaryBtn}
         >
           {t('authPage.register.submit')}
         </Button>
         <Button
           type="reset"
-          // color="white"
           content={t('authPage.register.clear')}
           onClick={onClearClick}
+          className={globalStyles.secondaryBtn}
         />
       </Form>
       {/* <DevTool control={control} placement="top-left" /> */}

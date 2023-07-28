@@ -1,0 +1,9 @@
+@use 'src/client/styles/mixins.scss';
+
+.primaryBtn {
+  @include mixins.primary-btn;
+}
+
+.secondaryBtn {
+  @include mixins.secondary-btn;
+}

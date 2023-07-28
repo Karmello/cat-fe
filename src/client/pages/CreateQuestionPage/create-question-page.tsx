@@ -9,8 +9,8 @@ import { toggleModal, setNewQuestion } from 'client/store/actions'
 import { useGetQuestionCategories, useCreateQuestion } from 'client/api'
 import { useSnackBar, useAppForm, useStoreData } from 'client/hooks'
 
-import NewQuestionForm from './new-question-form'
-import PreviewForm from './preview-form'
+import NewQuestionForm from './NewQuestionForm/new-question-form'
+import PreviewForm from './PreviewForm/preview-form'
 
 const CreateQuestionPage = () => {
   const [visibleForm, setVisibleForm] = useState<'NEW_QUESTION_FORM' | 'PREVIEW_FORM'>(

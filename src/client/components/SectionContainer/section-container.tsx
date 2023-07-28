@@ -4,13 +4,13 @@ import { Segment, Divider, Header, Icon } from 'semantic-ui-react'
 import { PageKey, FormName } from 'client/utils'
 import { PAGE_SECTIONS_CONFIG } from './constants'
 
+import styles from './section-container.module.scss'
+
 type Props = {
   name: PageKey | FormName
   noTopSpacing?: boolean
   children: ReactNode
 }
-
-const height = '50px'
 
 const SectionContainer = ({ name, noTopSpacing, children }: Props) => {
   const { iconName, header } = PAGE_SECTIONS_CONFIG[name]
@@ -27,38 +27,28 @@ const SectionContainer = ({ name, noTopSpacing, children }: Props) => {
   return (
     <>
       <Segment
+        className={styles.headerSection}
         style={{
-          height,
-          padding: '0 20px 0 20px',
           borderRadius: expandable && !isExpanded ? '4px' : undefined,
         }}
         attached="top"
       >
         <Header as="h4">
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              height,
-              position: 'relative',
-              top: '2px',
-            }}
-          >
-            <div style={{ flex: 1 }}>
+          <div className={styles.headerSectionContent}>
+            <div>
               <span>
-                <Icon name={iconName} color="blue" />
+                <Icon name={iconName} className={styles.sectionIcon} />
               </span>
               <span
                 style={{ cursor: expandable ? 'pointer' : undefined }}
                 onClick={expandable ? toggleExpansion : undefined}
               >
-                <span>{header}</span>
+                <span className={styles.headerText}>{header}</span>
                 {expandable && (
                   <span>
                     <Icon
+                      className={styles.expandIcon}
                       name={isExpanded ? 'angle up' : 'angle down'}
-                      color="blue"
-                      style={{ width: '2px', marginLeft: '7px' }}
                     />
                   </span>
                 )}
@@ -74,10 +64,7 @@ const SectionContainer = ({ name, noTopSpacing, children }: Props) => {
             : { visibility: 'visible', height: 'initial' }
         }
       >
-        <Segment
-          attached="bottom"
-          style={{ position: 'relative', top: '-1px', backgroundColor: '#F8F8FF' }}
-        >
+        <Segment className={styles.contentSection} attached="bottom">
           {!noTopSpacing && <Divider hidden />}
           {children}
           <Divider hidden />

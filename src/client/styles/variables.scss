@@ -1,3 +1,5 @@
+// colors
+$white: #ffffff;
 $snow-white: #fffafa;
 $ghost-white: #f8f8ff;
 $ivory-white: #fffff0;
@@ -6,9 +8,19 @@ $charleston-green: #232b2b;
 $spanish-red: #e60026;
 $pear-yellow: #d1e231;
 
+// background
 $page-bg: $snow-white;
 $top-bar-bg: $charleston-green;
 $footer-bg: $charleston-green;
-$text: $cool-black;
 $list-item-bg: $ghost-white;
 $list-item-bg-hover: $ivory-white;
+$section-container-bg: $ghost-white;
+
+// text
+$text: $cool-black;
+
+// button
+$primary-action-btn: $cool-black;
+$primary-action-btn-text: $snow-white;
+$secondary-action-btn: $white;
+$secondary-action-btn-text: $cool-black;

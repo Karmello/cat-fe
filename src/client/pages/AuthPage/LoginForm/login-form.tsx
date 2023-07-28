@@ -7,6 +7,8 @@ import { useTranslation } from 'react-i18next'
 import { USERNAME_MAX_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
 import { AuthenticationFormValues } from 'client/utils'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
+
 type Props = {
   handleLogin: (values: AuthenticationFormValues) => void
   isLoading: boolean
@@ -86,17 +88,16 @@ const LoginForm = ({ handleLogin, isLoading }: Props) => {
         />
         <Divider hidden section />
         <Button
+          className={globalStyles.primaryBtn}
           type="submit"
-          color="blue"
           loading={isLoading}
           disabled={isLoading}
-          style={{ marginRight: '6px' }}
         >
           {t('authPage.login.submit')}
         </Button>
         <Button
+          className={globalStyles.secondaryBtn}
           type="reset"
-          color="blue"
           content={t('authPage.login.clear')}
           onClick={onClearClick}
         />
