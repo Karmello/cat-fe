@@ -30,6 +30,7 @@ import Nav from './Nav/nav'
 import SubmitForm from './SubmitForm/submit-form'
 import Stats from './Stats/stats'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './question.module.scss'
 
 type Props = {
@@ -240,33 +241,38 @@ const Question = ({ data, isMakingRequest }: Props) => {
           )}
           <Divider section />
           {!isInReanswerMode && (
-            <div style={{ textAlign: 'center' }}>
-              <Button.Group basic>
-                {isFollowable && (
-                  <Button
-                    icon={
-                      question.meta?.isFollowedByRequestor
-                        ? APP_ICONS.unfollow
-                        : APP_ICONS.followed
-                    }
-                    content={
-                      question.meta?.isFollowedByRequestor
-                        ? t('question.buttons.unfollow')
-                        : t('question.buttons.follow')
-                    }
-                    onClick={onFollowBtnClick}
-                    loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
-                  />
-                )}
+            <div className={styles.actionBtnsContainer}>
+              {isFollowable && (
                 <Button
-                  icon={APP_ICONS.share}
-                  content={t('common.buttons.share')}
-                  onClick={onShareBtnClick}
+                  className={globalStyles.secondaryBtn}
+                  icon={
+                    question.meta?.isFollowedByRequestor
+                      ? APP_ICONS.unfollow
+                      : APP_ICONS.followed
+                  }
+                  content={
+                    question.meta?.isFollowedByRequestor
+                      ? t('question.buttons.unfollow')
+                      : t('question.buttons.follow')
+                  }
+                  onClick={onFollowBtnClick}
+                  loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
                 />
-                {displayCloseBtn && (
-                  <Button content={t('common.buttons.close')} onClick={onCloseBtnClick} />
-                )}
-              </Button.Group>
+              )}
+              <Button
+                className={globalStyles.secondaryBtn}
+                icon={APP_ICONS.share}
+                content={t('common.buttons.share')}
+                onClick={onShareBtnClick}
+              />
+              {displayCloseBtn && (
+                <Button
+                  className={globalStyles.secondaryBtn}
+                  icon={APP_ICONS.close}
+                  content={t('common.buttons.close')}
+                  onClick={onCloseBtnClick}
+                />
+              )}
             </div>
           )}
         </div>

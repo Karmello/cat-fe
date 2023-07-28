@@ -1,0 +1,19 @@
+@import 'src/client/styles/variables.scss';
+
+.dropdown {
+  margin: 0 !important;
+  background-color: transparent !important;
+  color: $text !important;
+}
+
+.menuItemIcon {
+  color: $turkey-red !important;
+}
+
+.menuItemText {
+  position: relative;
+  left: -5px;
+  font-weight: bold;
+  color: $text;
+  margin-left: 2px;
+}

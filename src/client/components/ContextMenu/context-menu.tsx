@@ -1,7 +1,7 @@
 import { useMemo, CSSProperties } from 'react'
 import { Dropdown, Icon, SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
 
-const menuItemLabelStyle = { position: 'relative', left: '-5px' } as CSSProperties
+import styles from './context-menu.module.scss'
 
 type Props = {
   label?: string
@@ -40,18 +40,18 @@ const ContextMenu = ({
         loading={isLoading}
         disabled={disabled}
         style={{
-          margin: 0,
           ...style,
           width: style.width || '42px',
         }}
+        className={styles.dropdown}
       >
         <Dropdown.Menu>
           {items
             .filter(item => !item.hide)
             .map((item, i) => (
               <Dropdown.Item key={i} onClick={item.onClick}>
-                <Icon {...item.icon} />
-                <b style={menuItemLabelStyle}>{item.label}</b>
+                <Icon {...item.icon} className={styles.menuItemIcon} />
+                <span className={styles.menuItemText}>{item.label}</span>
               </Dropdown.Item>
             ))}
         </Dropdown.Menu>

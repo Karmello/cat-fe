@@ -6,6 +6,8 @@ import { IQuestion } from 'atw-shared/utils'
 import { Direction, ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 
+import styles from './nav.module.scss'
+
 type Props = {
   currentQuestions: {
     count: number
@@ -74,9 +76,21 @@ const Nav = ({ currentQuestions, isBlocked }: Props) => {
   return (
     <Grid.Column verticalAlign="middle">
       <Button.Group size="small">
-        <Button id="question-nav-prev" icon="left chevron" onClick={onNavPrevClick} />
-        <Button>{t('question.nav.info', { current, total })}</Button>
-        <Button id="question-nav-next" icon="right chevron" onClick={onNavNextClick} />
+        <Button
+          className={styles.navBtn}
+          id="question-nav-prev"
+          icon="left chevron"
+          onClick={onNavPrevClick}
+        />
+        <Button className={styles.navBtn}>
+          {t('question.nav.info', { current, total })}
+        </Button>
+        <Button
+          className={styles.navBtn}
+          id="question-nav-next"
+          icon="right chevron"
+          onClick={onNavNextClick}
+        />
       </Button.Group>
     </Grid.Column>
   )

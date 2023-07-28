@@ -21,6 +21,8 @@
 
 .categoryChip {
   margin: 0 6px 6px 0 !important;
+  background-color: $gold-yellow !important;
+  color: $text !important;
 }
 
 .textInfoContainerOuter {
@@ -31,6 +33,7 @@
 }
 
 .textInfoContainerInner {
+  margin-left: 5px;
   padding-right: 15px;
   padding-bottom: 5px;
 }
