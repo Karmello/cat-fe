@@ -163,11 +163,11 @@ const LoginForm = ({
             dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
           })
         })}
-        loading={isLoading}
       >
         <Form.Input
           control={emailInput}
           label={t('authPage.register.fields.email.label')}
+          disabled={isLoading}
           error={
             errors.email ? { content: errors.email.message, pointing: 'below' } : null
           }
@@ -176,6 +176,7 @@ const LoginForm = ({
         <Form.Input
           control={usernameInput}
           label={t('authPage.register.fields.username')}
+          disabled={isLoading}
           error={
             errors.username
               ? { content: errors.username.message, pointing: 'below' }
@@ -186,6 +187,7 @@ const LoginForm = ({
         <Form.Input
           control={passwordInput}
           label={t('authPage.register.fields.password')}
+          disabled={isLoading}
           error={
             errors.password
               ? { content: errors.password.message, pointing: 'below' }
@@ -227,6 +229,7 @@ const LoginForm = ({
                   />
                 )}
                 label={t('authPage.register.fields.dateOfBirth.label')}
+                disabled={isLoading}
                 error={
                   errors.dateOfBirth
                     ? { content: errors.dateOfBirth.message, pointing: 'below' }
@@ -260,6 +263,7 @@ const LoginForm = ({
                 selection
                 clearable
                 loading={isLoadingCountries}
+                disabled={isLoading}
                 error={
                   errors.country
                     ? { content: errors.country.message, pointing: 'below' }
@@ -282,6 +286,7 @@ const LoginForm = ({
                 <Form.Field
                   label={t('authPage.register.fields.sex')}
                   style={{ margin: 0 }}
+                  disabled={isLoading}
                   error={
                     errors.sex ? { content: errors.sex.message, pointing: 'below' } : null
                   }
@@ -301,6 +306,7 @@ const LoginForm = ({
                           }
                         }}
                         radio
+                        disabled={isLoading}
                       />
                     </Grid.Column>
                     <Grid.Column width="5">
@@ -316,6 +322,7 @@ const LoginForm = ({
                           }
                         }}
                         radio
+                        disabled={isLoading}
                       />
                     </Grid.Column>
                   </Grid.Row>
@@ -325,12 +332,7 @@ const LoginForm = ({
           }}
         />
         <Divider section />
-        <Button
-          type="submit"
-          loading={isLoading}
-          disabled={isLoading}
-          className={globalStyles.primaryBtn}
-        >
+        <Button type="submit" loading={isLoading} className={globalStyles.primaryBtn}>
           {t('authPage.register.submit')}
         </Button>
         <Button
@@ -338,6 +340,7 @@ const LoginForm = ({
           content={t('authPage.register.clear')}
           onClick={onClearClick}
           className={globalStyles.secondaryBtn}
+          disabled={isLoading}
         />
       </Form>
       {/* <DevTool control={control} placement="top-left" /> */}

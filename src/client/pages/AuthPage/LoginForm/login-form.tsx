@@ -65,11 +65,12 @@ const LoginForm = ({ handleLogin, isLoading }: Props) => {
         onSubmit={handleSubmit(data => {
           return handleLogin(data)
         })}
-        loading={isLoading}
+        // loading={isLoading}
       >
         <Form.Input
           control={usernameInput}
           label={t('authPage.login.fields.username')}
+          disabled={isLoading}
           error={
             errors.username
               ? { content: errors.username.message, pointing: 'below' }
@@ -80,6 +81,7 @@ const LoginForm = ({ handleLogin, isLoading }: Props) => {
         <Form.Input
           control={passwordInput}
           label={t('authPage.login.fields.password')}
+          disabled={isLoading}
           error={
             errors.password
               ? { content: errors.password.message, pointing: 'below' }
@@ -87,12 +89,7 @@ const LoginForm = ({ handleLogin, isLoading }: Props) => {
           }
         />
         <Divider hidden section />
-        <Button
-          className={globalStyles.primaryBtn}
-          type="submit"
-          loading={isLoading}
-          disabled={isLoading}
-        >
+        <Button className={globalStyles.primaryBtn} type="submit" loading={isLoading}>
           {t('authPage.login.submit')}
         </Button>
         <Button
@@ -100,6 +97,7 @@ const LoginForm = ({ handleLogin, isLoading }: Props) => {
           type="reset"
           content={t('authPage.login.clear')}
           onClick={onClearClick}
+          disabled={isLoading}
         />
       </Form>
       {/* <DevTool control={control} placement="top-left" /> */}
