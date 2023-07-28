@@ -6,6 +6,7 @@ $ivory-white: #fffff0;
 $cool-black: #002e63;
 $charleston-green: #232b2b;
 $spanish-red: #e60026;
+$turkey-red: #a91101;
 $pear-yellow: #d1e231;
 $light-yellow: #ffffe0;
 
@@ -21,7 +22,9 @@ $section-container-bg: $ghost-white;
 $text: $cool-black;
 
 // button
-$primary-action-btn: $cool-black;
-$primary-action-btn-text: $snow-white;
-$secondary-action-btn: $white;
-$secondary-action-btn-text: $cool-black;
+$primary-btn: $cool-black;
+$primary-btn-text: $snow-white;
+$secondary-btn: $white;
+$secondary-btn-text: $cool-black;
+$warning-btn: $turkey-red;
+$warning-btn-text: $snow-white;

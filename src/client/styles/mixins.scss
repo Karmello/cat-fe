@@ -2,11 +2,16 @@
 
 @mixin primary-btn {
   margin-right: 6px !important;
-  background-color: $primary-action-btn !important;
-  color: $primary-action-btn-text !important;
+  background-color: $primary-btn !important;
+  color: $primary-btn-text !important;
 }
 
 @mixin secondary-btn {
-  background-color: $secondary-action-btn !important;
-  color: $secondary-action-btn-text !important;
+  background-color: $secondary-btn !important;
+  color: $secondary-btn-text !important;
+}
+
+@mixin warning-btn {
+  background-color: $warning-btn !important;
+  color: $warning-btn-text !important;
 }

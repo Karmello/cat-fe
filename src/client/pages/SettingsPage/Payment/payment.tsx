@@ -5,6 +5,8 @@ import { State, STRIPE_HOME_PAGE } from 'client/utils'
 import { useUrlManager } from 'client/hooks'
 import { useSelector } from 'react-redux'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
+
 const Payment = () => {
   const { t } = useTranslation()
   const { getAssetUrl } = useUrlManager()
@@ -39,8 +41,8 @@ const Payment = () => {
       <Divider section />
       <div style={{ textAlign: 'center' }}>
         <Button
-          icon={user.config.payment ? 'check' : 'payment'}
-          color={user.config.payment ? 'vk' : 'blue'}
+          className={globalStyles.secondaryBtn}
+          icon={user.config.payment ? 'check' : undefined}
           content={
             user.config.payment
               ? t('settingsPage.payment.buttons.seeTransactionDetails')

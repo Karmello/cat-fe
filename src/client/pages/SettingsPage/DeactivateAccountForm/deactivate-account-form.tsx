@@ -6,6 +6,8 @@ import { Button, Divider, Form, Checkbox, Message } from 'semantic-ui-react'
 import { ModalName } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
+
 const DeactivateAccounForm = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
@@ -54,9 +56,9 @@ const DeactivateAccounForm = () => {
         />
         <Divider section />
         <Button
+          className={globalStyles.warningBtn}
           type="submit"
           content={t('common.buttons.deactivate')}
-          color="red"
           disabled={!isDirty || Boolean(errors?.confirmed)}
         />
       </Form>

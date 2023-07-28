@@ -20,6 +20,8 @@ import { useDate, useApiDataMapper, useSnackBar } from 'client/hooks'
 import { useGetCountries, useUpdateUser } from 'client/api'
 import { setUser, setAccountStatus } from 'client/store/actions'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
+
 const UpdateUserDetailsForm = () => {
   const { t } = useTranslation()
   const { getNewUserMaxDateOfBirth } = useDate()
@@ -125,11 +127,11 @@ const UpdateUserDetailsForm = () => {
         onSubmit={handleSubmit(data => {
           return updateUser(data)
         })}
-        loading={isUpdatingUser}
       >
         <Form.Input
           control={usernameInput}
           label={t('settingsPage.userDetails.fields.username')}
+          disabled={isUpdatingUser}
           error={
             errors.username
               ? { content: errors.username.message, pointing: 'below' }
@@ -173,6 +175,7 @@ const UpdateUserDetailsForm = () => {
                   />
                 )}
                 label={t('settingsPage.userDetails.fields.dateOfBirth.label')}
+                disabled={isUpdatingUser}
                 error={
                   errors.dateOfBirth
                     ? { content: errors.dateOfBirth.message, pointing: 'below' }
@@ -206,6 +209,7 @@ const UpdateUserDetailsForm = () => {
                 selection
                 clearable
                 loading={isLoadingCountries}
+                disabled={isUpdatingUser}
                 error={
                   errors.country
                     ? { content: errors.country.message, pointing: 'below' }
@@ -228,6 +232,7 @@ const UpdateUserDetailsForm = () => {
                 <Form.Field
                   label={t('settingsPage.userDetails.fields.sex')}
                   style={{ margin: 0 }}
+                  disabled={isUpdatingUser}
                   error={
                     errors.sex ? { content: errors.sex.message, pointing: 'below' } : null
                   }
@@ -247,6 +252,7 @@ const UpdateUserDetailsForm = () => {
                           }
                         }}
                         radio
+                        disabled={isUpdatingUser}
                       />
                     </Grid.Column>
                     <Grid.Column width="5">
@@ -262,6 +268,7 @@ const UpdateUserDetailsForm = () => {
                           }
                         }}
                         radio
+                        disabled={isUpdatingUser}
                       />
                     </Grid.Column>
                   </Grid.Row>
@@ -271,22 +278,20 @@ const UpdateUserDetailsForm = () => {
           }}
         />
         <Divider section />
-        <Button.Group>
-          <Button
-            type="submit"
-            color="blue"
-            loading={isUpdatingUser}
-            disabled={isUpdatingUser || !isDirty}
-          >
-            {t('common.buttons.save')}
-          </Button>
-          <Button
-            basic
-            color="blue"
-            content={t('common.buttons.reset')}
-            onClick={onResetClick}
-          />
-        </Button.Group>
+        <Button
+          className={globalStyles.primaryBtn}
+          type="submit"
+          loading={isUpdatingUser}
+          disabled={!isDirty}
+        >
+          {t('common.buttons.save')}
+        </Button>
+        <Button
+          className={globalStyles.secondaryBtn}
+          content={t('common.buttons.reset')}
+          onClick={onResetClick}
+          disabled={isUpdatingUser || !isDirty}
+        />
       </Form>
       {/* <DevTool control={control} placement="top-left" /> */}
     </div>

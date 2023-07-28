@@ -15,6 +15,8 @@ import cropperDefaults from './defaults'
 import getCroppedImg from './helpers/getCroppedImg'
 import base64ToFile from './helpers/base64ToFile'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
+
 const IMAGE_INPUT_ID = 'imageInput'
 
 type Props = {
@@ -183,17 +185,27 @@ const UploadAvatarForm = ({ userId }: Props) => {
         </Grid.Column>
       </Grid>
       <Divider section />
-      <Button.Group>
-        <Button color="blue" onClick={onUploadClick} disabled={disabled}>
-          {t('settingsPage.buttons.upload')}
-        </Button>
-        <Button basic color="blue" onClick={onClearClick} disabled={disabled}>
-          {t('settingsPage.buttons.clear')}
-        </Button>
-        <Button basic color="blue" disabled={disabled} onClick={onResetClick}>
-          {t('settingsPage.buttons.reset')}
-        </Button>
-      </Button.Group>
+      <Button
+        className={globalStyles.primaryBtn}
+        onClick={onUploadClick}
+        disabled={disabled}
+      >
+        {t('settingsPage.buttons.upload')}
+      </Button>
+      <Button
+        className={globalStyles.secondaryBtn}
+        onClick={onClearClick}
+        disabled={disabled}
+      >
+        {t('settingsPage.buttons.clear')}
+      </Button>
+      <Button
+        className={globalStyles.secondaryBtn}
+        disabled={disabled}
+        onClick={onResetClick}
+      >
+        {t('settingsPage.buttons.reset')}
+      </Button>
     </div>
   )
 }

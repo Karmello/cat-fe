@@ -9,11 +9,13 @@ import { SectionContainer, FluidMenu } from 'client/components'
 import { useStoreData } from 'client/hooks'
 import { setPageState } from 'client/store/actions'
 
-import UpdateUserDetailsForm from './update-user-details-form'
-import DeactivateAccounForm from './deactivate-account-form'
-import ChangePasswordForm from './change-password-form'
+import UpdateUserDetailsForm from './UpdateUserDetailsForm/update-user-details-form'
+import DeactivateAccounForm from './DeactivateAccountForm/deactivate-account-form'
+import ChangePasswordForm from './ChangePasswordForm/change-password-form'
 import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
-import Payment from './payment'
+import Payment from './Payment/payment'
+
+import styles from './settings-page.module.scss'
 
 const SettingsPage = () => {
   const { t } = useTranslation()
@@ -42,32 +44,37 @@ const SettingsPage = () => {
   const menuItems = useMemo(() => {
     return [
       {
+        label: t('settingsPage.tabs.appSettings'),
+        icon: APP_ICONS.settings,
+        onClick: onTabSwitch(1),
+      },
+      {
         label: t('settingsPage.tabs.personalDetails'),
         icon: APP_ICONS.personalDetails,
-        onClick: onTabSwitch(1),
+        onClick: onTabSwitch(2),
       },
       {
         label: t('settingsPage.tabs.password'),
         icon: APP_ICONS.password,
-        onClick: onTabSwitch(2),
+        onClick: onTabSwitch(3),
       },
       {
         label: t('settingsPage.tabs.profilePicture'),
         icon: APP_ICONS.profilePicture,
-        onClick: onTabSwitch(3),
+        onClick: onTabSwitch(4),
         disabled: !accountConfirmed,
       },
       {
         label: t('settingsPage.tabs.payment'),
         icon: APP_ICONS.payment,
-        onClick: onTabSwitch(4),
+        onClick: onTabSwitch(5),
         disabled: !accountConfirmed,
         hide: user.config.payment?.type === AccountStatus.FREE,
       },
       {
         label: t('settingsPage.tabs.deactivation'),
         icon: APP_ICONS.deactivation,
-        onClick: onTabSwitch(5),
+        onClick: onTabSwitch(6),
       },
     ]
   }, [accountConfirmed, user.config.payment?.type, onTabSwitch, t])
@@ -76,23 +83,28 @@ const SettingsPage = () => {
 
   return (
     <SectionContainer name={PageKey.SettingsPage}>
-      <FluidMenu menuItems={menuItems} activeItemIndex={tabNo - 1}>
-        <div style={{ display: tabNo === 1 ? 'initial' : 'none' }}>
-          <UpdateUserDetailsForm />
-        </div>
-        <div style={{ display: tabNo === 2 ? 'initial' : 'none' }}>
-          <ChangePasswordForm />
-        </div>
-        <div style={{ display: tabNo === 3 ? 'initial' : 'none' }}>
-          <UploadAvatarForm userId={user._id.toString()} />
-        </div>
-        <div style={{ display: tabNo === 4 ? 'initial' : 'none' }}>
-          <Payment />
-        </div>
-        <div style={{ display: tabNo === 5 ? 'initial' : 'none' }}>
-          <DeactivateAccounForm />
-        </div>
-      </FluidMenu>
+      <div className={styles.sectionContainerInner}>
+        <FluidMenu menuItems={menuItems} activeItemIndex={tabNo - 1}>
+          <div style={{ display: tabNo === 1 ? 'initial' : 'none' }}>
+            light / dark mode
+          </div>
+          <div style={{ display: tabNo === 2 ? 'initial' : 'none' }}>
+            <UpdateUserDetailsForm />
+          </div>
+          <div style={{ display: tabNo === 3 ? 'initial' : 'none' }}>
+            <ChangePasswordForm />
+          </div>
+          <div style={{ display: tabNo === 4 ? 'initial' : 'none' }}>
+            <UploadAvatarForm userId={user._id.toString()} />
+          </div>
+          <div style={{ display: tabNo === 5 ? 'initial' : 'none' }}>
+            <Payment />
+          </div>
+          <div style={{ display: tabNo === 6 ? 'initial' : 'none' }}>
+            <DeactivateAccounForm />
+          </div>
+        </FluidMenu>
+      </div>
     </SectionContainer>
   )
 }

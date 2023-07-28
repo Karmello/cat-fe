@@ -7,3 +7,7 @@
 .secondaryBtn {
   @include mixins.secondary-btn;
 }
+
+.warningBtn {
+  @include mixins.warning-btn;
+}

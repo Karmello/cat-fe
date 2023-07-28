@@ -50,6 +50,7 @@ export const APP_ICONS = {
   refresh: { name: 'refresh', color: 'green' },
   close: { name: 'window close outline', color: 'black' },
   terminate: { name: 'stop circle outline', color: undefined },
+  settings: { name: 'setting', color: undefined },
 } as {
   [key: string]: { name: SemanticICONS; color: SemanticCOLORS }
 }
