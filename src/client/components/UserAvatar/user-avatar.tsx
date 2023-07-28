@@ -6,7 +6,7 @@ import { State } from 'client/utils'
 
 import BucketImgLoader from './BuckerImgLoader/bucket-img-loader'
 
-import styles from './user-avatar.module.scss'
+import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   size?: 'S' | 'M' | 'L'
@@ -38,7 +38,7 @@ const UserAvatar = ({ size, customUserId, popupContent, onClick }: Props) => {
         mouseLeaveDelay={0}
         trigger={<div>{Base}</div>}
         inverted
-        className={styles.popup}
+        className={globalStyles.popup}
       />
     )
   }

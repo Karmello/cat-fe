@@ -11,6 +11,7 @@ import { setPageState } from 'client/store/actions'
 import Stats from './Stats/stats'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './badge.module.scss'
 
 type Props = {
   data: {
@@ -60,63 +61,53 @@ const Badge = ({ data, isLoading }: Props) => {
   return (
     <Segment padded>
       {isLoading && (
-        <div style={{ margin: 25 }}>
+        <div className={styles.loaderContainer}>
           <Loader active />
         </div>
       )}
       {!isLoading && (
         <>
-          <div style={{ display: 'flex' }}>
-            <div style={{ flex: 1 }}>
-              <Header>
-                <span style={{ textDecoration: 'underline' }}>{data?.user.username}</span>
+          <div className={styles.userInfoSection}>
+            <div>
+              <Header as="h3">
+                <span className={globalStyles.text}>{data?.user.username}</span>
                 {user._id === data?.user._id && user.config.payment && (
-                  <span
-                    style={{
-                      marginLeft: '7px',
-                      position: 'relative',
-                      bottom: '1px',
-                    }}
-                  >
+                  <span className={styles.fullAccountIconContainer}>
                     <Popup
                       inverted
                       content={t('profilePage.badge.fullAccount')}
                       trigger={<Icon name="star" color="yellow" />}
+                      className={globalStyles.popup}
                     />
                   </span>
                 )}
               </Header>
-              <Header.Subheader>
-                <div style={{ display: 'flex', alignItems: 'flex-end' }}>
+              <Header as="h4">
+                <div className={styles.emailInfoContainer}>
                   <div>
                     <a href={'mailto:' + data?.user.email}>{data?.user.email}</a>
                   </div>
                   <div>
                     {user._id === data?.user._id && (
-                      <span
-                        style={{
-                          marginLeft: '7px',
-                          position: 'relative',
-                          top: '-2px',
-                        }}
-                      >
+                      <span className={styles.emailConfirmedIconContainer}>
                         {isAccountConfirmed(accountStatus) && (
                           <Popup
                             inverted
                             content={t('profilePage.badge.emailStatus.confirmed')}
-                            trigger={<Icon name="check" color="green" size="large" />}
+                            trigger={<Icon name="check" color="green" />}
+                            className={globalStyles.popup}
                           />
                         )}
                       </span>
                     )}
                   </div>
                 </div>
-              </Header.Subheader>
-              <Header.Subheader style={{ marginTop: 5 }}>
-                {t('profilePage.badge.userSinceInfo', {
-                  timePassed: passedSince(data?.user.config.registeredAt, APP_LANG),
-                })}
-              </Header.Subheader>
+                <div className={globalStyles.text}>
+                  {t('profilePage.badge.userSinceInfo', {
+                    timePassed: passedSince(data?.user.config.registeredAt, APP_LANG),
+                  })}
+                </div>
+              </Header>
             </div>
             <div>
               <Popup
@@ -127,12 +118,10 @@ const Badge = ({ data, isLoading }: Props) => {
                     src={src}
                     width={COUNTRY_FLAG_SIZE}
                     height={COUNTRY_FLAG_SIZE / 1.2}
-                    style={{
-                      position: 'relative',
-                      top: '-8px',
-                    }}
+                    className={styles.flagImg}
                   />
                 }
+                className={globalStyles.popup}
               />
             </div>
           </div>
@@ -141,7 +130,7 @@ const Badge = ({ data, isLoading }: Props) => {
           {showGoToQuestionsButton && (
             <>
               <Divider section />
-              <div style={{ textAlign: 'center' }}>
+              <div className={styles.btnContainer}>
                 <Button
                   content={t('profilePage.buttons.goToQuestions')}
                   onClick={onUserQuestionsClick}

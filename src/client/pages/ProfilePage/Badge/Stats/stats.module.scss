@@ -1,0 +1,11 @@
+@import 'src/client/styles/variables.scss';
+
+.statsValue,
+.statsLabel {
+  font-weight: bold !important;
+  color: $text !important;
+}
+
+.statsLabel {
+  margin-top: 10px !important;
+}

@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 
 import { formatNumber } from 'client/helpers'
 
+import styles from './stats.module.scss'
+
 type Props = {
   count: {
     questions: number
@@ -16,31 +18,27 @@ const Stats = ({ count }: Props) => {
   return (
     <Statistic.Group size="tiny" widths="2" color="yellow">
       <Statistic>
-        <Statistic.Value style={{ fontWeight: 'bold' }}>
+        <Statistic.Value className={styles.statsValue}>
           {formatNumber(count?.questions)}
         </Statistic.Value>
-        <Statistic.Label>
-          <div style={{ marginTop: '10px' }}>
-            {
-              t('profilePage.stats.question', { returnObjects: true })[
-                count?.questions === 1 ? 'singular' : 'plural'
-              ]
-            }
-          </div>
+        <Statistic.Label className={styles.statsLabel}>
+          {
+            t('profilePage.stats.question', { returnObjects: true })[
+              count?.questions === 1 ? 'singular' : 'plural'
+            ]
+          }
         </Statistic.Label>
       </Statistic>
       <Statistic>
-        <Statistic.Value style={{ fontWeight: 'bold' }}>
+        <Statistic.Value className={styles.statsValue}>
           {formatNumber(count?.answers)}
         </Statistic.Value>
-        <Statistic.Label>
-          <div style={{ marginTop: '10px' }}>
-            {
-              t('profilePage.stats.answer', { returnObjects: true })[
-                count?.answers === 1 ? 'singular' : 'plural'
-              ]
-            }
-          </div>
+        <Statistic.Label className={styles.statsLabel}>
+          {
+            t('profilePage.stats.answer', { returnObjects: true })[
+              count?.answers === 1 ? 'singular' : 'plural'
+            ]
+          }
         </Statistic.Label>
       </Statistic>
     </Statistic.Group>
