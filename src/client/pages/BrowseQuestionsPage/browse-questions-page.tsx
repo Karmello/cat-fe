@@ -9,8 +9,8 @@ import { useGetQuestions } from 'client/api'
 import { PageKey, State } from 'client/utils'
 import { setPageState } from 'client/store/actions'
 
-import SearchForm from './search-form'
-import ListNav from './list-nav'
+import SearchForm from './SearchForm/search-form'
+import ListNav from './ListNav/list-nav'
 import { FORM_CONFIG } from './constants'
 import { Filter } from 'atw-shared/utils'
 

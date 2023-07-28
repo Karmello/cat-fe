@@ -7,7 +7,7 @@ import { PageKey, State } from 'client/utils'
 import { formatNumber } from 'client/helpers'
 import { setPageState } from 'client/store/actions'
 
-import styles from './styles.module.css'
+import styles from './list-nav.module.scss'
 
 type Props = {
   data: {
@@ -35,17 +35,9 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
 
   const NavDropdown = (
     <Dropdown
+      className={styles.navDropdown}
       text={t('browseQuestionsPage.list.pagination.pageNo', { pageNo: activePage })}
       value={activePage}
-      style={{
-        border: 'none',
-        borderRight: '1px solid lightgray',
-        borderRadius: 0,
-        whiteSpace: 'nowrap',
-        display: 'flex',
-        alignItems: 'center',
-        minWidth: '125px',
-      }}
       icon={null}
       selection
       compact
@@ -61,12 +53,12 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
   )
 
   return (
-    <div className={styles.Nav}>
-      <div className={styles.NavItem}>
+    <div className={styles.nav}>
+      <div className={styles.navItem}>
         {totalPages ? (
           <Pagination
+            className={styles.navPagination}
             disabled={isLoading}
-            style={{ height: '40px' }}
             siblingRange={0}
             boundaryRange={0}
             ellipsisItem={null}
@@ -107,12 +99,12 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
           />
         ) : null}
       </div>
-      <div className={styles.NavItem}>
-        <Statistic size="tiny" color="yellow">
-          <Statistic.Value style={{ fontWeight: 'bold' }}>
+      <div className={styles.navItem}>
+        <Statistic size="tiny">
+          <Statistic.Value className={styles.statsValue}>
             {formatNumber(data.count)}
           </Statistic.Value>
-          <Statistic.Label style={{ marginTop: 10 }}>
+          <Statistic.Label className={styles.statsLabel}>
             {t('browseQuestionsPage.list.total')}
           </Statistic.Label>
         </Statistic>

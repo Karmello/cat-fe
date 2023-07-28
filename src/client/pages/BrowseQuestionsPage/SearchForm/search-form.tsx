@@ -10,6 +10,8 @@ import { PageKey, State, BrowseQuestionsFormValues } from 'client/utils'
 import { setPageState } from 'client/store/actions'
 import { useGetQuestionCategories } from 'client/api'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
+
 type Props = {
   form: UseFormReturn<BrowseQuestionsFormValues>
   isLoading: boolean
@@ -96,10 +98,12 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
         <Form.Input
           label={t('browseQuestionsPage.fields.search.label')}
           input={searchInput}
+          disabled={isLoading}
         />
         <Divider hidden />
         <Form.Dropdown
           label={t('browseQuestionsPage.fields.categories.label')}
+          disabled={isLoading}
           control={() => (
             <Controller
               control={form.control}
@@ -129,19 +133,23 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
           )}
         />
         <Divider hidden />
-        <Button.Group>
-          <Button
-            color={isDirty ? 'blue' : 'green'}
-            loading={isLoading}
-            labelPosition="right"
-            icon={isDirty ? 'hand point left outline' : 'search'}
-            content={t('browseQuestionsPage.buttons.search')}
-            style={{ width: 125 }}
-          />
-          <Button type="reset" onClick={onClearClick}>
-            {t('browseQuestionsPage.buttons.clear')}
-          </Button>
-        </Button.Group>
+        <Button
+          className={globalStyles.primaryBtn}
+          // color={isDirty ? 'blue' : 'green'}
+          loading={isLoading}
+          // labelPosition="right"
+          // icon={isDirty ? 'hand point left outline' : 'search'}
+          content={t('browseQuestionsPage.buttons.search')}
+          // style={{ width: 125 }}
+        />
+        <Button
+          className={globalStyles.secondaryBtn}
+          type="reset"
+          onClick={onClearClick}
+          disabled={isLoading}
+        >
+          {t('browseQuestionsPage.buttons.clear')}
+        </Button>
         {/* <DevTool control={control} placement="top-left" /> */}
       </Form>
     </>
