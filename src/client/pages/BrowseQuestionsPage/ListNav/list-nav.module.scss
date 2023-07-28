@@ -40,8 +40,17 @@
   min-width: 125px !important;
 }
 
+.navDropdown div {
+  color: $text !important;
+  font-weight: bold !important;
+}
+
 .navPagination {
   height: 40px !important;
+}
+
+.navPagination i {
+  color: $text !important;
 }
 
 .navDropdown,

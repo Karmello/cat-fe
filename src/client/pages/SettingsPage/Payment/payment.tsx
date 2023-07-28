@@ -6,6 +6,7 @@ import { useUrlManager } from 'client/hooks'
 import { useSelector } from 'react-redux'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './payment.module.scss'
 
 const Payment = () => {
   const { t } = useTranslation()
@@ -25,15 +26,7 @@ const Payment = () => {
   return (
     <div style={{ margin: '0 auto', width: '350px' }}>
       <a rel="noreferrer" href={STRIPE_HOME_PAGE} target="_blank">
-        <Image
-          src={getAssetUrl('stripe-logo.png')}
-          style={{
-            border: '1px solid grey',
-            width: '350px',
-            height: '85px',
-            margin: '0 auto',
-          }}
-        />
+        <Image src={getAssetUrl('stripe-logo.png')} className={styles.img} />
       </a>
       <Divider hidden />
       <Divider hidden />

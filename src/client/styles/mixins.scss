@@ -7,11 +7,13 @@
 }
 
 @mixin secondary-btn {
+  margin-right: 6px !important;
   background-color: $secondary-btn !important;
   color: $secondary-btn-text !important;
 }
 
 @mixin warning-btn {
+  margin-right: 6px !important;
   background-color: $warning-btn !important;
   color: $warning-btn-text !important;
 }

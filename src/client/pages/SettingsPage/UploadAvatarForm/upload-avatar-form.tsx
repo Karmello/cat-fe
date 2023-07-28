@@ -4,18 +4,19 @@ import { useTranslation } from 'react-i18next'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
 import { AppMsgType } from 'atw-shared/utils'
-import { AVATAR_SIZE, State } from 'client/utils'
+import { State } from 'client/utils'
 import { uploadToBucket } from 'client/aws'
 import { toggleSnackBar } from 'client/store/actions'
 import { useUrlManager, useAvatarBlobs } from 'client/hooks'
 
 import CropperSection from './CropperSection/cropper-section'
-import ToolsSection from './tools-section'
+import ToolsSection from './ToolsSection/tools-section'
 import cropperDefaults from './defaults'
 import getCroppedImg from './helpers/getCroppedImg'
 import base64ToFile from './helpers/base64ToFile'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './upload-avatar-form.module.scss'
 
 const IMAGE_INPUT_ID = 'imageInput'
 
@@ -125,14 +126,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const disabled = !cropper.image || isLoading
 
   return (
-    <div
-      style={{
-        maxWidth: 500,
-        margin: '0 auto',
-        position: 'relative',
-        border: '1px solid white',
-      }}
-    >
+    <div className={styles.uploadAvatarForm}>
       <input
         id={IMAGE_INPUT_ID}
         type="file"
@@ -142,30 +136,15 @@ const UploadAvatarForm = ({ userId }: Props) => {
       />
       <Grid stackable centered columns={2}>
         <Grid.Column width={10}>
-          <Segment
-            basic
-            secondary
-            loading={isLoading}
-            style={{
-              width: AVATAR_SIZE + 'px',
-              height: AVATAR_SIZE + 'px',
-              padding: 0,
-              margin: '0 auto',
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                width: AVATAR_SIZE + 'px',
-                height: AVATAR_SIZE + 'px',
-                margin: '0 auto',
-              }}
-            >
+          <Segment basic loading={isLoading} className={styles.uploadImgContainerOuter}>
+            <div className={styles.uploadImgContainerInner}>
               {!cropper.image && (
                 <div style={{ visibility: isLoading ? 'hidden' : 'visible' }}>
-                  <Button color="blue" onClick={onOpenClick} disabled={isLoading} basic>
+                  <Button
+                    onClick={onOpenClick}
+                    disabled={isLoading}
+                    className={globalStyles.secondaryBtn}
+                  >
                     {t('settingsPage.buttons.open')}
                   </Button>
                 </div>
@@ -179,7 +158,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
           </Segment>
         </Grid.Column>
         <Grid.Column width={6}>
-          <div style={{ maxWidth: AVATAR_SIZE + 'px', margin: '0 auto' }}>
+          <div className={styles.toolsSectionContainer}>
             <ToolsSection cropper={cropper} setCropper={setCropper} disabled={disabled} />
           </div>
         </Grid.Column>

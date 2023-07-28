@@ -1,8 +1,8 @@
 import Cropper from 'react-easy-crop'
 import { Area } from 'react-easy-crop/types'
 
+import { AVATAR_SIZE } from 'client/utils'
 import { TCropper } from './../types'
-import styles from './styles'
 
 type Props = {
   cropper: TCropper
@@ -17,7 +17,14 @@ const CropperSection = ({ cropper, setCropper, setCroppedAreaPixels }: Props) =>
 
   return cropper.image ? (
     <Cropper
-      style={styles}
+      style={{
+        containerStyle: {
+          position: 'relative',
+          margin: '0 auto',
+          width: `${AVATAR_SIZE}px`,
+          height: `${AVATAR_SIZE}px`,
+        },
+      }}
       onCropChange={onCropChange}
       onCropComplete={onCropComplete}
       {...cropper}

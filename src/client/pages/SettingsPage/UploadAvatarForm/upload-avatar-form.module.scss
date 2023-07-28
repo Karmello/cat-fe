@@ -1,0 +1,31 @@
+@import 'src/client/styles/variables.scss';
+
+.uploadAvatarForm {
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+  border: 1px solid white;
+}
+
+.uploadImgContainerOuter,
+.uploadImgContainerInner {
+  width: $avatar-size !important;
+  height: $avatar-size !important;
+  margin: 0 auto !important;
+}
+
+.uploadImgContainerOuter {
+  padding: 0 !important;
+}
+
+.uploadImgContainerInner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+}
+
+.toolsSectionContainer {
+  max-width: $avatar-size;
+  margin: 0 auto;
+}

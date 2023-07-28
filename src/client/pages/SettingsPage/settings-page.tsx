@@ -2,6 +2,7 @@ import { useMemo, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import { Divider } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, State } from 'client/utils'
@@ -86,21 +87,27 @@ const SettingsPage = () => {
       <div className={styles.sectionContainerInner}>
         <FluidMenu menuItems={menuItems} activeItemIndex={tabNo - 1}>
           <div style={{ display: tabNo === 1 ? 'initial' : 'none' }}>
+            <Divider hidden />
             light / dark mode
           </div>
           <div style={{ display: tabNo === 2 ? 'initial' : 'none' }}>
+            <Divider hidden />
             <UpdateUserDetailsForm />
           </div>
           <div style={{ display: tabNo === 3 ? 'initial' : 'none' }}>
+            <Divider hidden />
             <ChangePasswordForm />
           </div>
           <div style={{ display: tabNo === 4 ? 'initial' : 'none' }}>
+            <Divider hidden />
             <UploadAvatarForm userId={user._id.toString()} />
           </div>
           <div style={{ display: tabNo === 5 ? 'initial' : 'none' }}>
+            <Divider hidden />
             <Payment />
           </div>
           <div style={{ display: tabNo === 6 ? 'initial' : 'none' }}>
+            <Divider hidden />
             <DeactivateAccounForm />
           </div>
         </FluidMenu>

@@ -1,0 +1,15 @@
+@import 'src/client/styles/variables.scss';
+
+.zoomContainer,
+.rotationContainer {
+  background-color: $ivory-white !important;
+}
+
+.zoomContainer {
+  margin-bottom: 15px !important;
+}
+
+.sliderContainer {
+  margin-left: 5px;
+  margin-right: 5px;
+}
