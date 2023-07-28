@@ -33,23 +33,23 @@ export const AVATAR_DISPLAY_SIZE = {
 
 export const APP_ICONS = {
   all: { name: 'database', color: 'brown' },
-  created: { name: 'user', color: 'blue' },
-  answered: { name: 'check', color: 'green' },
-  notAnswered: { name: 'hourglass two', color: 'red' },
-  followed: { name: 'eye', color: 'yellow' },
+  created: { name: 'user', color: undefined },
+  answered: { name: 'check', color: undefined },
+  notAnswered: { name: 'hourglass two', color: undefined },
+  followed: { name: 'eye', color: undefined },
   unfollow: { name: 'eye slash', color: 'yellow' },
   delete: { name: 'remove', color: 'red' },
   reanswer: { name: 'edit outline', color: 'green' },
   ban: { name: 'bug', color: 'red' },
   share: { name: 'share square', color: 'blue' },
-  personalDetails: { name: 'user', color: 'violet' },
-  profilePicture: { name: 'picture', color: 'violet' },
-  password: { name: 'lock', color: 'violet' },
-  payment: { name: 'payment', color: 'blue' },
-  deactivation: { name: 'user delete', color: 'red' },
+  personalDetails: { name: 'user', color: undefined },
+  profilePicture: { name: 'picture', color: undefined },
+  password: { name: 'lock', color: undefined },
+  payment: { name: 'payment', color: undefined },
+  deactivation: { name: 'user delete', color: undefined },
   refresh: { name: 'refresh', color: 'green' },
   close: { name: 'window close outline', color: 'black' },
-  terminate: { name: 'stop circle outline', color: 'black' },
+  terminate: { name: 'stop circle outline', color: undefined },
 } as {
   [key: string]: { name: SemanticICONS; color: SemanticCOLORS }
 }

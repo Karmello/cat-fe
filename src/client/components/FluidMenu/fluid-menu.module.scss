@@ -1,3 +1,5 @@
+@import 'src/client/styles/variables.scss';
+
 .menuItems {
   padding-bottom: 50px;
   justify-content: center;
@@ -17,13 +19,25 @@
   padding-bottom: 7px;
 }
 
-.menuItem button {
-  white-space: nowrap;
+.menuItemBtn,
+.activeMenuItemBtn {
+  white-space: nowrap !important;
   text-align: left !important;
 }
 
-.menuItem button i {
+.menuItemBtn {
+  background-color: $white !important;
+  color: $text !important;
+}
+
+.activeMenuItemBtn {
+  background-color: $primary-action-btn !important;
+  color: $primary-action-btn-text !important;
+}
+
+.menuItem i {
   margin-right: 10px !important;
+  color: $spanish-red !important;
 }
 
 @media only screen and (min-width: 640px) {

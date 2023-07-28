@@ -28,6 +28,5 @@
 
 .text {
   margin: 0;
-  font-style: italic;
-  color: $text;
+  color: $text !important;
 }

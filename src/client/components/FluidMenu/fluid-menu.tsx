@@ -1,7 +1,7 @@
 import { ReactNode } from 'react'
 import { Button, Icon, SemanticCOLORS, SemanticICONS } from 'semantic-ui-react'
 
-import styles from './styles.module.css'
+import styles from './fluid-menu.module.scss'
 
 type MenuItem = {
   label: string
@@ -50,15 +50,16 @@ const FluidMenu = ({
                 <div className={styles.menuItem} key={i}>
                   <Button
                     data-testid="fluid-menu-btn"
-                    basic
                     fluid
                     disabled={disabled}
                     content={label}
-                    color={
-                      activeItemIndex !== -1 && i === activeItemIndex ? 'blue' : undefined
-                    }
                     icon={<Icon {...icon} />}
                     onClick={onItemClick}
+                    className={
+                      activeItemIndex !== -1 && i === activeItemIndex
+                        ? styles.activeMenuItemBtn
+                        : styles.menuItemBtn
+                    }
                   />
                 </div>
               )
