@@ -1,0 +1,55 @@
+.infoSection {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+
+.infoSection > div:first-child {
+  flex: 1;
+}
+
+.infoSection > div:last-child {
+  padding-left: 125px;
+}
+
+.categoriesContainer {
+  min-height: 35px;
+  margin-bottom: 15px;
+}
+
+.categoryChip {
+  margin: 0 6px 6px 0 !important;
+}
+
+.textInfoContainerOuter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  min-height: 60px;
+}
+
+.textInfoContainerInner {
+  padding-right: 15px;
+  padding-bottom: 5px;
+}
+
+.textInfoParagraphContainer {
+  display: flex;
+  flex-flow: row wrap;
+}
+
+.textInfoParagraphContainer span {
+  white-space: nowrap;
+}
+
+.textInfoParagraphContainer span:first-child {
+  margin-right: 5px;
+}
+
+.questionTextHeader {
+  font-style: italic !important;
+  margin-top: 25px !important;
+  background-color: lightblue !important;
+  border-radius: 5px !important;
+  padding: 10px 20px 10px 20px !important;
+}

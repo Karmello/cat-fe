@@ -1,0 +1,25 @@
+.numOfAnswersInfoSection {
+  display: flex;
+  align-items: flex-end;
+  height: 20px;
+}
+
+.numOfAnswersInfoSection > div:last-child {
+  margin-left: 7px;
+}
+
+.numOfAnswersIcon {
+  position: relative !important;
+  top: 1px !important;
+}
+
+.answerParagraphContainer {
+  display: flex;
+  align-items: center;
+}
+
+.answerParagraphText {
+  cursor: pointer !important;
+  line-height: 22px !important;
+  margin-left: 15px !important;
+}

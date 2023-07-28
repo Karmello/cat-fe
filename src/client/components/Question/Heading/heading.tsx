@@ -11,6 +11,8 @@ import { useDate, usePage } from 'client/hooks'
 import { useGetQuestionCategories } from 'client/api'
 import { toggleModal } from 'client/store/actions'
 
+import styles from './heading.module.scss'
+
 type Props = {
   data: IQuestion
 }
@@ -34,9 +36,9 @@ const Heading = ({ data }: Props) => {
 
   return (
     <Segment basic>
-      <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start' }}>
-        <div style={{ flex: 1 }}>
-          <div style={{ minHeight: '35px', marginBottom: '15px' }}>
+      <div className={styles.infoSection}>
+        <div>
+          <div className={styles.categoriesContainer}>
             {questionCategories &&
               data.categories?.map(categoryId => (
                 <Label
@@ -45,45 +47,33 @@ const Heading = ({ data }: Props) => {
                   color="blue"
                   basic
                   size="large"
-                  style={{ margin: '0 5px 5px 0' }}
+                  className={styles.categoryChip}
                 />
               ))}
           </div>
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'flex-start',
-              minHeight: '60px',
-            }}
-          >
-            <div
-              style={{
-                paddingRight: '15px',
-                paddingBottom: '5px',
-              }}
-            >
+          <div className={styles.textInfoContainerOuter}>
+            <div className={styles.textInfoContainerInner}>
               <Header as="h5" color="grey">
-                <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
-                  <span style={{ whiteSpace: 'nowrap', marginRight: '5px' }}>
+                <div className={styles.textInfoParagraphContainer}>
+                  <span>
                     {t('question.content.creationTimePassed', {
                       timePassed: passedSince(data.createdAt, APP_LANG),
                     })}
                   </span>
-                  <span style={{ whiteSpace: 'nowrap' }}>
+                  <span>
                     {t('question.content.creationDateTime', {
                       dateTime: moment(data.createdAt).format(DATE_TIME_FORMAT),
                     })}
                   </span>
                 </div>
                 {data.terminatedAt && (
-                  <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
-                    <span style={{ whiteSpace: 'nowrap', marginRight: '5px' }}>
+                  <div className={styles.textInfoParagraphContainer}>
+                    <span>
                       {t('question.content.terminationTimePassed', {
                         timePassed: passedSince(data.terminatedAt, APP_LANG),
                       })}
                     </span>
-                    <span style={{ whiteSpace: 'nowrap' }}>
+                    <span>
                       {t('question.content.terminationDateTime', {
                         dateTime: moment(data.terminatedAt).format(DATE_TIME_FORMAT),
                       })}
@@ -98,7 +88,7 @@ const Heading = ({ data }: Props) => {
             </div>
           </div>
         </div>
-        <div style={{ paddingLeft: '25px' }}>
+        <div>
           <UserAvatar
             size="M"
             customUserId={String(data.creatorId)}
@@ -106,16 +96,7 @@ const Heading = ({ data }: Props) => {
           />
         </div>
       </div>
-      <Header
-        as="h3"
-        style={{
-          fontStyle: 'italic',
-          marginTop: '25px',
-          backgroundColor: 'lightblue',
-          borderRadius: '5px',
-          padding: '10px 20px 10px 20px',
-        }}
-      >
+      <Header as="h3" className={styles.questionTextHeader}>
         {data.text}
       </Header>
     </Segment>

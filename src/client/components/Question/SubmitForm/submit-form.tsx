@@ -17,6 +17,8 @@ import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { useAppForm } from 'client/hooks'
 
+import styles from './submit-form.module.scss'
+
 type Props = {
   question: IQuestion
   isInReanswerMode: boolean
@@ -75,13 +77,7 @@ const SubmitForm = ({
   return (
     <Segment basic>
       <>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-end',
-            height: '20px',
-          }}
-        >
+        <div className={styles.numOfAnswersInfoSection}>
           <div>
             <Header
               as="h5"
@@ -96,13 +92,9 @@ const SubmitForm = ({
               }
             />
           </div>
-          <div style={{ marginLeft: 5 }}>
+          <div>
             {missingAnswersNo <= 0 && (
-              <Icon
-                name="check"
-                color="green"
-                style={{ position: 'relative', top: '1px' }}
-              />
+              <Icon name="check" color="green" className={styles.numOfAnswersIcon} />
             )}
           </div>
         </div>
@@ -152,12 +144,7 @@ const SubmitForm = ({
                         marginBottom: i < answers.length - 1 ? '10px' : '0',
                       }}
                     >
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                        }}
-                      >
+                      <div className={styles.answerParagraphContainer}>
                         <Form.Checkbox
                           value={i}
                           checked={Boolean(votes[i])}
@@ -167,11 +154,7 @@ const SubmitForm = ({
                         <span>
                           <Header
                             as="h4"
-                            style={{
-                              cursor: 'pointer',
-                              lineHeight: '22px',
-                              marginLeft: 15,
-                            }}
+                            className={styles.answerParagraphText}
                             onClick={onClick}
                           >
                             <i>{answer}</i>

@@ -30,6 +30,8 @@ import Nav from './Nav/nav'
 import SubmitForm from './SubmitForm/submit-form'
 import Stats from './Stats/stats'
 
+import styles from './question.module.scss'
+
 type Props = {
   data: IQuestion
   isMakingRequest: boolean
@@ -197,16 +199,10 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   return (
     <>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'flex-start',
-          minHeight: '35px',
-        }}
-      >
-        <div style={{ flex: 1 }}>
+      <div className={styles.topSection}>
+        <div>
           {displayNav && (
-            <div style={{ marginLeft: '7px' }}>
+            <div className={styles.navContainer}>
               <Nav
                 currentQuestions={currentQuestions}
                 isBlocked={isInReanswerMode || isMakingRequest}
