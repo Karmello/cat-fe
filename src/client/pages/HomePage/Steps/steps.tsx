@@ -2,18 +2,22 @@ import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Header, Icon, Grid } from 'semantic-ui-react'
 
+import styles from './steps.module.scss'
+
 const Steps = () => {
   const { t } = useTranslation()
 
   return (
-    <Grid columns="4" stackable divided>
+    <Grid columns="4" stackable divided className={styles.steps}>
       <Grid.Column>
         <Header as="h3">
           <div style={{ marginBottom: '8px' }}>
             <Icon name="search" color="yellow" />
             <span style={{ marginLeft: '8px' }}>{t('homePage.steps.browse.title')}</span>
           </div>
-          <Header.Subheader>{t('homePage.steps.browse.description')}</Header.Subheader>
+          <Header.Subheader>
+            <span>{t('homePage.steps.browse.description')}</span>
+          </Header.Subheader>
         </Header>
       </Grid.Column>
       <Grid.Column>
@@ -22,7 +26,9 @@ const Steps = () => {
             <Icon name="checkmark" color="yellow" />
             <span style={{ marginLeft: '8px' }}>{t('homePage.steps.answer.title')}</span>
           </div>
-          <Header.Subheader>{t('homePage.steps.answer.description')}</Header.Subheader>
+          <Header.Subheader>
+            <span>{t('homePage.steps.answer.description')}</span>
+          </Header.Subheader>
         </Header>
       </Grid.Column>
       <Grid.Column>
@@ -31,7 +37,9 @@ const Steps = () => {
             <Icon name="write" color="yellow" />
             <span style={{ marginLeft: '8px' }}>{t('homePage.steps.create.title')}</span>
           </div>
-          <Header.Subheader>{t('homePage.steps.create.description')}</Header.Subheader>
+          <Header.Subheader>
+            <span>{t('homePage.steps.create.description')}</span>
+          </Header.Subheader>
         </Header>
       </Grid.Column>
       <Grid.Column>
@@ -40,7 +48,9 @@ const Steps = () => {
             <Icon name="share square" color="yellow" />
             <span style={{ marginLeft: '8px' }}>{t('homePage.steps.share.title')}</span>
           </div>
-          <Header.Subheader>{t('homePage.steps.share.description')}</Header.Subheader>
+          <Header.Subheader>
+            <span>{t('homePage.steps.share.description')}</span>
+          </Header.Subheader>
         </Header>
       </Grid.Column>
     </Grid>

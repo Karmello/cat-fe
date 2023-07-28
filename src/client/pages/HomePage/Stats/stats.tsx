@@ -4,7 +4,7 @@ import { Statistic, Loader } from 'semantic-ui-react'
 
 import { formatNumber } from 'client/helpers'
 
-import styles from './styles.module.css'
+import styles from './stats.module.scss'
 
 type Props = {
   isLoading: boolean

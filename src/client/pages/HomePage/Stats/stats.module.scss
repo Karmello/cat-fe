@@ -1,6 +1,12 @@
+@import 'src/client/styles/variables.scss';
+
 .stats {
-  background-color: #f8f8ff;
+  background-color: $ghost-white;
   border-radius: 10px;
+}
+
+.stats div {
+  color: $text;
 }
 
 .horizontalStats {

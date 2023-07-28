@@ -1,5 +1,25 @@
 @import 'src/client/styles/variables.scss';
 
+.topBarContainer,
 .topBar {
   background-color: $top-bar-bg !important;
+}
+
+.menuItem:first-child {
+  color: $spanish-red !important;
+}
+
+.dropdown,
+.menuItem,
+.dropdownItem span {
+  font-weight: bold !important;
+  color: $snow-white !important;
+}
+
+.dropdownMenu {
+  background-color: $top-bar-bg !important;
+}
+
+.dropdownItem:hover > span {
+  color: $spanish-red !important;
 }

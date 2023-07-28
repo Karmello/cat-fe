@@ -37,54 +37,91 @@ const TopBar = () => {
   }
 
   return (
-    <div>
+    <div className={styles.topBarContainer}>
       <Menu inverted stackable fluid className={styles.topBar}>
-        <Menu.Item link header as="h3" onClick={getOnClickHandler('/home')}>
+        <Menu.Item
+          className={styles.menuItem}
+          link
+          header
+          as="h3"
+          onClick={getOnClickHandler('/home')}
+        >
           {t('rootPage.topBar.appName')}
         </Menu.Item>
         <Menu.Menu>
-          <Dropdown simple item text={t('rootPage.topBar.browse.label')}>
-            <Dropdown.Menu>
-              <Dropdown.Item onClick={getOnClickHandler('/browse')}>
-                {t('rootPage.topBar.browse.items.all')}
+          <Dropdown
+            simple
+            item
+            text={t('rootPage.topBar.browse.label')}
+            className={styles.dropdown}
+          >
+            <Dropdown.Menu className={styles.dropdownMenu}>
+              <Dropdown.Item
+                className={styles.dropdownItem}
+                onClick={getOnClickHandler('/browse')}
+              >
+                <span>{t('rootPage.topBar.browse.items.all')}</span>
               </Dropdown.Item>
-              <Dropdown.Item onClick={getOnClickHandler('/random')}>
-                {t('rootPage.topBar.browse.items.random')}
+              <Dropdown.Item
+                className={styles.dropdownItem}
+                onClick={getOnClickHandler('/random')}
+              >
+                <span>{t('rootPage.topBar.browse.items.random')}</span>
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>
         </Menu.Menu>
-        <Menu.Item onClick={getOnClickHandler('/create')}>
+        <Menu.Item onClick={getOnClickHandler('/create')} className={styles.menuItem}>
           {t('rootPage.topBar.create')}
         </Menu.Item>
         <Menu.Menu position="right">
-          <Dropdown simple item text={t('rootPage.topBar.menu.label')}>
-            <Dropdown.Menu>
+          <Dropdown
+            simple
+            item
+            text={t('rootPage.topBar.menu.label')}
+            className={styles.dropdown}
+          >
+            <Dropdown.Menu className={styles.dropdownMenu}>
               {accountStatus !== AccountStatus.UNKNOWN && (
                 <>
-                  <Dropdown.Item onClick={getOnClickHandler('/profile')}>
-                    {t('rootPage.topBar.menu.items.profile')}
+                  <Dropdown.Item
+                    className={styles.dropdownItem}
+                    onClick={getOnClickHandler('/profile')}
+                  >
+                    <span>{t('rootPage.topBar.menu.items.profile')}</span>
                   </Dropdown.Item>
-                  <Dropdown.Item onClick={getOnClickHandler('/settings')}>
-                    {t('rootPage.topBar.menu.items.settings')}
+                  <Dropdown.Item
+                    className={styles.dropdownItem}
+                    onClick={getOnClickHandler('/settings')}
+                  >
+                    <span>{t('rootPage.topBar.menu.items.settings')}</span>
                   </Dropdown.Item>
                 </>
               )}
               {isAccountFull(accountStatus) && (
-                <Dropdown.Item onClick={onDonationClick}>
-                  {t('rootPage.topBar.menu.items.donation')}
+                <Dropdown.Item className={styles.dropdownItem} onClick={onDonationClick}>
+                  <span>{t('rootPage.topBar.menu.items.donation')}</span>
                 </Dropdown.Item>
               )}
-              <Dropdown.Item onClick={getOnClickHandler('/about')}>
-                {t('rootPage.topBar.menu.items.about')}
+              <Dropdown.Item
+                className={styles.dropdownItem}
+                onClick={getOnClickHandler('/about')}
+              >
+                <span>{t('rootPage.topBar.menu.items.about')}</span>
               </Dropdown.Item>
               {accountStatus !== AccountStatus.UNKNOWN ? (
-                <Dropdown.Item onClick={getOnClickHandler()}>
-                  {t('rootPage.topBar.menu.items.logout')}
+                <Dropdown.Item
+                  className={styles.dropdownItem}
+                  onClick={getOnClickHandler()}
+                >
+                  <span>{t('rootPage.topBar.menu.items.logout')}</span>
                 </Dropdown.Item>
               ) : (
-                <Dropdown.Item onClick={getOnClickHandler('/auth')}>
-                  {t('rootPage.topBar.menu.items.login')}
+                <Dropdown.Item
+                  className={styles.dropdownItem}
+                  onClick={getOnClickHandler('/auth')}
+                >
+                  <span>{t('rootPage.topBar.menu.items.login')}</span>
                 </Dropdown.Item>
               )}
             </Dropdown.Menu>
