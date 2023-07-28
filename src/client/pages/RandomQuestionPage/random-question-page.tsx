@@ -6,6 +6,9 @@ import { useGetRandomQuestionsIds, useGetQuestion } from 'client/api'
 import { Question } from 'client/components'
 import { useSnackBar } from 'client/hooks'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './random-question-page.module.scss'
+
 const RandomQuestionPage = () => {
   const { t } = useTranslation()
   const { displaySnackBar } = useSnackBar()
@@ -59,17 +62,10 @@ const RandomQuestionPage = () => {
     <Segment
       raised
       loading={isMakingRequest && isInitialRequest}
-      style={{ minHeight: '500px' }}
+      className={styles.container}
     >
       {!isMakingRequest && !randomIdsData?.data.length ? (
-        <div
-          style={{
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-          }}
-        >
+        <div className={styles.nothingToDisplayInfoContainer}>
           {t('common.info.nothingToDisplay')}
         </div>
       ) : (
@@ -79,7 +75,7 @@ const RandomQuestionPage = () => {
             icon="arrow right"
             floated="left"
             onClick={onNextClick}
-            style={{ marginLeft: '7px' }}
+            className={globalStyles.secondaryBtn}
           />
           <Question
             isMakingRequest={isMakingRequest || isFetchingQuestion}

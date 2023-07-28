@@ -60,6 +60,7 @@ const List = ({
             size="small"
             icon="angle double up"
             onClick={scrollToTop}
+            className={globalStyles.secondaryBtn}
           />
         </div>
       )}

@@ -5,7 +5,7 @@ exports[`ContextMenu snapshots has 3 items and label 1`] = `
   aria-busy={false}
   aria-disabled={false}
   aria-expanded={false}
-  className="ui button compact top right pointing dropdown"
+  className="ui button compact top right pointing dropdown dropdown"
   onBlur={[Function]}
   onChange={[Function]}
   onClick={[Function]}
@@ -15,7 +15,6 @@ exports[`ContextMenu snapshots has 3 items and label 1`] = `
   role="listbox"
   style={
     {
-      "margin": 0,
       "width": "42px",
     }
   }
@@ -44,19 +43,14 @@ exports[`ContextMenu snapshots has 3 items and label 1`] = `
     >
       <i
         aria-hidden="true"
-        className="blue user icon"
+        className="blue user icon menuItemIcon"
         onClick={[Function]}
       />
-      <b
-        style={
-          {
-            "left": "-5px",
-            "position": "relative",
-          }
-        }
+      <span
+        className="menuItemText"
       >
         Item 1
-      </b>
+      </span>
     </div>
     <div
       className="item"
@@ -65,19 +59,14 @@ exports[`ContextMenu snapshots has 3 items and label 1`] = `
     >
       <i
         aria-hidden="true"
-        className="green check icon"
+        className="green check icon menuItemIcon"
         onClick={[Function]}
       />
-      <b
-        style={
-          {
-            "left": "-5px",
-            "position": "relative",
-          }
-        }
+      <span
+        className="menuItemText"
       >
         Item 2
-      </b>
+      </span>
     </div>
     <div
       className="item"
@@ -86,19 +75,14 @@ exports[`ContextMenu snapshots has 3 items and label 1`] = `
     >
       <i
         aria-hidden="true"
-        className="red bug icon"
+        className="red bug icon menuItemIcon"
         onClick={[Function]}
       />
-      <b
-        style={
-          {
-            "left": "-5px",
-            "position": "relative",
-          }
-        }
+      <span
+        className="menuItemText"
       >
         Item 3
-      </b>
+      </span>
     </div>
   </div>
 </div>
@@ -109,7 +93,7 @@ exports[`ContextMenu snapshots has 3 items and no label 1`] = `
   aria-busy={false}
   aria-disabled={false}
   aria-expanded={false}
-  className="ui button compact top right pointing dropdown"
+  className="ui button compact top right pointing dropdown dropdown"
   onBlur={[Function]}
   onChange={[Function]}
   onClick={[Function]}
@@ -119,7 +103,6 @@ exports[`ContextMenu snapshots has 3 items and no label 1`] = `
   role="listbox"
   style={
     {
-      "margin": 0,
       "width": "42px",
     }
   }
@@ -140,19 +123,14 @@ exports[`ContextMenu snapshots has 3 items and no label 1`] = `
     >
       <i
         aria-hidden="true"
-        className="blue user icon"
+        className="blue user icon menuItemIcon"
         onClick={[Function]}
       />
-      <b
-        style={
-          {
-            "left": "-5px",
-            "position": "relative",
-          }
-        }
+      <span
+        className="menuItemText"
       >
         Item 1
-      </b>
+      </span>
     </div>
     <div
       className="item"
@@ -161,19 +139,14 @@ exports[`ContextMenu snapshots has 3 items and no label 1`] = `
     >
       <i
         aria-hidden="true"
-        className="green check icon"
+        className="green check icon menuItemIcon"
         onClick={[Function]}
       />
-      <b
-        style={
-          {
-            "left": "-5px",
-            "position": "relative",
-          }
-        }
+      <span
+        className="menuItemText"
       >
         Item 2
-      </b>
+      </span>
     </div>
     <div
       className="item"
@@ -182,19 +155,14 @@ exports[`ContextMenu snapshots has 3 items and no label 1`] = `
     >
       <i
         aria-hidden="true"
-        className="red bug icon"
+        className="red bug icon menuItemIcon"
         onClick={[Function]}
       />
-      <b
-        style={
-          {
-            "left": "-5px",
-            "position": "relative",
-          }
-        }
+      <span
+        className="menuItemText"
       >
         Item 3
-      </b>
+      </span>
     </div>
   </div>
 </div>
@@ -205,7 +173,7 @@ exports[`ContextMenu snapshots has items undefined 1`] = `
   aria-busy={false}
   aria-disabled={true}
   aria-expanded={false}
-  className="ui disabled button compact top right pointing dropdown"
+  className="ui disabled button compact top right pointing dropdown dropdown"
   onBlur={[Function]}
   onChange={[Function]}
   onClick={[Function]}
@@ -215,7 +183,6 @@ exports[`ContextMenu snapshots has items undefined 1`] = `
   role="listbox"
   style={
     {
-      "margin": 0,
       "width": "42px",
     }
   }

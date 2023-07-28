@@ -8,7 +8,7 @@ import {
 
 import { alpha } from '@material-ui/core/styles'
 
-import { BLACK, GREEN, QuestionStatsData } from 'client/utils'
+import { BLACK, QuestionStatsData } from 'client/utils'
 import { getColumnsLabels } from '../helpers'
 import { SIZE_CONFIG } from '../constants'
 
@@ -19,7 +19,7 @@ type Props = {
 
 const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
   const getColumnColor = ({ index }: { index: number }) => {
-    return alpha(GREEN, Number(data[index].votes / totalVotes))
+    return alpha(BLACK, Number(data[index].votes / totalVotes))
   }
 
   const style = {

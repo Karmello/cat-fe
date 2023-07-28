@@ -1,8 +1,8 @@
 @import 'src/client/styles/variables.scss';
 
 .listItemContainer {
-  height: 100%;
-  padding: 10px;
+  height: 100% !important;
+  padding: 5px !important;
 }
 
 .listItem {

@@ -51,7 +51,7 @@ const Heading = ({ data }: Props) => {
           </div>
           <div className={styles.textInfoContainerOuter}>
             <div className={styles.textInfoContainerInner}>
-              <Header as="h5" color="grey">
+              <Header as="h5">
                 <div className={styles.textInfoParagraphContainer}>
                   <span>
                     {t('question.content.creationTimePassed', {
