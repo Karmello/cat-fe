@@ -5,6 +5,7 @@ import { Slider } from 'rsuite'
 import cropperDefaults from '../defaults'
 import { TCropper } from '../types'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './tools-section.module.scss'
 
 type Props = {
@@ -29,7 +30,7 @@ const ToolsSection = ({ cropper, setCropper, disabled }: Props) => {
             <Header
               as="h5"
               content={t('settingsPage.avatar.sliders.zoom')}
-              className={styles.text}
+              className={globalStyles.text}
             />
             <div className={styles.sliderContainer}>
               <Slider
@@ -49,7 +50,7 @@ const ToolsSection = ({ cropper, setCropper, disabled }: Props) => {
             <Header
               as="h5"
               content={t('settingsPage.avatar.sliders.rotation')}
-              className={styles.text}
+              className={globalStyles.text}
             />
             <div className={styles.sliderContainer}>
               <Slider

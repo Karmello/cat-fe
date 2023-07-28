@@ -9,8 +9,8 @@ import {
 import { alpha } from '@material-ui/core/styles'
 
 import { BLACK, GREEN, QuestionStatsData } from 'client/utils'
-import { getColumnsLabels } from './helpers'
-import { SIZE_CONFIG } from './constants'
+import { getColumnsLabels } from '../helpers'
+import { SIZE_CONFIG } from '../constants'
 
 type Props = {
   data: QuestionStatsData

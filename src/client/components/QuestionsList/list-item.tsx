@@ -6,6 +6,7 @@ import { State } from 'client/utils'
 import { UserAvatar } from 'client/components'
 import { useStoreData } from 'client/hooks'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './list-item.module.scss'
 
 type Props = {
@@ -31,9 +32,10 @@ const ListItem = (props: Props) => {
         </div>
         <div className={styles.textContainer}>
           <Header
-            className={styles.text}
+            className={globalStyles.text}
             style={{
               textDecoration: isTerminated ? 'line-through' : 'initial',
+              margin: 0,
             }}
             as="h4"
             content={item.text}

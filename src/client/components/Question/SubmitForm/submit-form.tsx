@@ -2,21 +2,13 @@
 import { useTranslation } from 'react-i18next'
 import { useForm, UseFormReset, Controller } from 'react-hook-form'
 import values from 'lodash/values'
-
-import {
-  Divider,
-  Form,
-  Segment,
-  Button,
-  Header,
-  ButtonGroup,
-  Icon,
-} from 'semantic-ui-react'
+import { Divider, Form, Segment, Button, Header, Icon } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { useAppForm } from 'client/hooks'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './submit-form.module.scss'
 
 type Props = {
@@ -81,7 +73,6 @@ const SubmitForm = ({
           <div>
             <Header
               as="h5"
-              color="blue"
               content={
                 exact
                   ? t('common.question.selectExactly', { count: exact })
@@ -90,6 +81,7 @@ const SubmitForm = ({
                       max: range.max,
                     })
               }
+              className={globalStyles.text}
             />
           </div>
           <div>
@@ -101,7 +93,6 @@ const SubmitForm = ({
         <Divider hidden />
       </>
       <Form
-        loading={isLoading}
         onSubmit={handleSubmit(data => {
           return onSubmit(data, reset)
         })}
@@ -157,7 +148,7 @@ const SubmitForm = ({
                             className={styles.answerParagraphText}
                             onClick={onClick}
                           >
-                            <i>{answer}</i>
+                            {answer}
                           </Header>
                         </span>
                       </div>
@@ -169,27 +160,24 @@ const SubmitForm = ({
           }}
         />
         <Divider hidden />
-        <ButtonGroup>
-          <Button
-            positive
-            type="submit"
-            labelPosition="right"
-            icon="checkmark"
-            content={t('common.buttons.vote')}
-            disabled={!isValid || !isDirty || missingAnswersNo > 0}
-            loading={isLoading}
-          />
-          <Button
-            id="submit-form-reset-btn"
-            type="reset"
-            content={t('common.buttons.reset')}
-            disabled={!isValid || !isDirty}
-            onClick={onResetClick}
-          />
-          {isInReanswerMode && (
-            <Button content={t('common.buttons.cancel')} onClick={onCancelClick} />
-          )}
-        </ButtonGroup>
+        <Button
+          type="submit"
+          content={t('common.buttons.vote')}
+          disabled={!isValid || !isDirty || missingAnswersNo > 0}
+          loading={isLoading}
+          className={globalStyles.primaryBtn}
+        />
+        <Button
+          id="submit-form-reset-btn"
+          type="reset"
+          content={t('common.buttons.reset')}
+          disabled={isLoading || !isValid || !isDirty}
+          onClick={onResetClick}
+          className={globalStyles.secondaryBtn}
+        />
+        {isInReanswerMode && (
+          <Button content={t('common.buttons.cancel')} onClick={onCancelClick} />
+        )}
       </Form>
     </Segment>
   )

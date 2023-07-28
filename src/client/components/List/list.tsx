@@ -2,6 +2,7 @@ import { ReactNode } from 'react'
 import { Placeholder, Header, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './list.module.scss'
 
 type Props = {
@@ -29,7 +30,7 @@ const List = ({
     <>
       {title && (
         <>
-          <Header as="h4" className={styles.text}>
+          <Header as="h4" className={globalStyles.text}>
             {title}
           </Header>
           <Divider />

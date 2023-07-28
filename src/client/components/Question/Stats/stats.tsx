@@ -4,11 +4,12 @@ import { Header, Divider, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
 
-import ColumnChart from './column-chart'
+import ColumnChart from './ColumnChart/column-chart'
 import { getStatsData, getVotesData, NoSwipeable } from './helpers'
 import { SIZE_CONFIG } from './constants'
 
-import styles from './styles.module.css'
+import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './stats.module.scss'
 
 type Props = {
   currentQuestion: IQuestion
@@ -31,8 +32,6 @@ const Stats = ({ currentQuestion }: Props) => {
       <div className={styles.tableContainer}>
         <Segment id="question-stats-list" basic>
           {[...currentQuestion.answers, t('question.content.together')].map((text, i) => {
-            const color = i < currentQuestion.answers.length ? undefined : 'blue'
-
             const votesCount = statsData[i]
               ? statsData[i].votes > 0
                 ? `${statsData[i].votes}x`
@@ -51,7 +50,6 @@ const Stats = ({ currentQuestion }: Props) => {
                     <div className={styles.textCell}>
                       <Header
                         size="small"
-                        color={color}
                         style={{
                           backgroundColor:
                             i < currentQuestion.answers.length &&
@@ -59,9 +57,8 @@ const Stats = ({ currentQuestion }: Props) => {
                             votesData[i].didAuthUserVote
                               ? 'lightyellow'
                               : 'initial',
-                          fontStyle:
-                            i < currentQuestion.answers.length ? 'italic' : 'normal',
                         }}
+                        className={globalStyles.text}
                       >
                         {text}
                       </Header>
@@ -77,7 +74,7 @@ const Stats = ({ currentQuestion }: Props) => {
                             : 'none',
                       }}
                     >
-                      <Header size="small" color="blue">
+                      <Header size="small" className={globalStyles.text}>
                         {votesCount}
                       </Header>
                     </div>

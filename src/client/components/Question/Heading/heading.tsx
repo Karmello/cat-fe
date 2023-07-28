@@ -44,8 +44,6 @@ const Heading = ({ data }: Props) => {
                 <Label
                   key={categoryId}
                   content={questionCategories.find(c => c.key === categoryId).text}
-                  color="blue"
-                  basic
                   size="large"
                   className={styles.categoryChip}
                 />
@@ -80,10 +78,15 @@ const Heading = ({ data }: Props) => {
                     </span>
                   </div>
                 )}
-                {!hideAnswersCountInfo &&
-                  t('question.content.numOfVotesInfo', {
-                    count: data.meta?.voting?.answersCount,
-                  })}
+                {!hideAnswersCountInfo && (
+                  <div className={styles.textInfoParagraphContainer}>
+                    <span>
+                      {t('question.content.numOfVotesInfo', {
+                        count: data.meta?.voting?.answersCount,
+                      })}
+                    </span>
+                  </div>
+                )}
               </Header>
             </div>
           </div>

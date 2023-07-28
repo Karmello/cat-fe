@@ -1,3 +1,5 @@
+@import 'src/client/styles/variables.scss';
+
 .stats {
   display: flex;
   flex-flow: column nowrap;
@@ -41,10 +43,6 @@
   padding-right: 15px;
   display: flex;
   flex-flow: row wrap;
-}
-
-.myAnswerArrowContainer {
-  width: 40px;
 }
 
 .percentageCell {

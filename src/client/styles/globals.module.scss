@@ -1,13 +1,26 @@
-@use 'src/client/styles/mixins.scss';
+@import 'src/client/styles/variables.scss';
+
+.primaryBtn,
+.secondaryBtn,
+.warningBtn {
+  margin-right: 6px !important;
+}
 
 .primaryBtn {
-  @include mixins.primary-btn;
+  background-color: $primary-btn !important;
+  color: $primary-btn-text !important;
 }
 
 .secondaryBtn {
-  @include mixins.secondary-btn;
+  background-color: $secondary-btn !important;
+  color: $secondary-btn-text !important;
 }
 
 .warningBtn {
-  @include mixins.warning-btn;
+  background-color: $warning-btn !important;
+  color: $warning-btn-text !important;
+}
+
+.text {
+  color: $text !important;
 }
