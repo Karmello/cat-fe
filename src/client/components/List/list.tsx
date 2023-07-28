@@ -2,6 +2,8 @@ import { ReactNode } from 'react'
 import { Placeholder, Header, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
+import styles from './list.module.scss'
+
 type Props = {
   data: unknown[]
   renderItem: (item: unknown, i: number) => ReactNode
@@ -27,33 +29,22 @@ const List = ({
     <>
       {title && (
         <>
-          <Header as="h4">{title}</Header>
+          <Header as="h4" className={styles.text}>
+            {title}
+          </Header>
           <Divider />
         </>
       )}
-      <div style={{ position: 'relative', minHeight: 7 }}>
+      <div className={styles.list}>
         <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            display: isLoading ? 'initial' : 'none',
-          }}
+          className={styles.loaderContainer}
+          style={{ display: isLoading ? 'initial' : 'none' }}
         >
-          <Placeholder fluid style={{ height: '100%', minHeight: 20 }}>
+          <Placeholder fluid className={styles.placeholder}>
             <Placeholder.Image />
           </Placeholder>
         </div>
-        <div
-          style={{
-            display: 'flex',
-            flexFlow: 'row wrap',
-            justifyContent: 'center',
-            padding: data?.length ? 15 : 0,
-          }}
-        >
+        <div className={styles.itemsContainer} style={{ padding: data?.length ? 15 : 0 }}>
           <>
             {!data.length && !isLoading && t('common.info.nothingToDisplay')}
             {data.map(renderItem)}
@@ -61,7 +52,7 @@ const List = ({
         </div>
       </div>
       {displayScrollTopBtn && (
-        <div style={{ textAlign: 'right' }}>
+        <div className={styles.scrollTopBtnContainer}>
           <Divider hidden />
           <Button
             data-testid="scroll-top-btn"

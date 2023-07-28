@@ -12,7 +12,7 @@ const Steps = () => {
       <Grid.Column>
         <Header as="h3">
           <div style={{ marginBottom: '8px' }}>
-            <Icon name="search" color="yellow" />
+            <Icon name="search" className={styles.icon} />
             <span style={{ marginLeft: '8px' }}>{t('homePage.steps.browse.title')}</span>
           </div>
           <Header.Subheader>
@@ -23,7 +23,7 @@ const Steps = () => {
       <Grid.Column>
         <Header as="h3">
           <div style={{ marginBottom: '8px' }}>
-            <Icon name="checkmark" color="yellow" />
+            <Icon name="checkmark" className={styles.icon} />
             <span style={{ marginLeft: '8px' }}>{t('homePage.steps.answer.title')}</span>
           </div>
           <Header.Subheader>
@@ -34,7 +34,7 @@ const Steps = () => {
       <Grid.Column>
         <Header as="h3">
           <div style={{ marginBottom: '8px' }}>
-            <Icon name="write" color="yellow" />
+            <Icon name="write" className={styles.icon} />
             <span style={{ marginLeft: '8px' }}>{t('homePage.steps.create.title')}</span>
           </div>
           <Header.Subheader>
@@ -45,7 +45,7 @@ const Steps = () => {
       <Grid.Column>
         <Header as="h3">
           <div style={{ marginBottom: '8px' }}>
-            <Icon name="share square" color="yellow" />
+            <Icon name="share square" className={styles.icon} />
             <span style={{ marginLeft: '8px' }}>{t('homePage.steps.share.title')}</span>
           </div>
           <Header.Subheader>

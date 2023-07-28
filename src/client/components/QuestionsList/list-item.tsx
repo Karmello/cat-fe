@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useSelector } from 'react-redux'
 import { Header, Segment } from 'semantic-ui-react'
 
@@ -6,6 +5,8 @@ import { IQuestion } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { UserAvatar } from 'client/components'
 import { useStoreData } from 'client/hooks'
+
+import styles from './list-item.module.scss'
 
 type Props = {
   activePage: number
@@ -17,45 +18,25 @@ type Props = {
 const ListItem = (props: Props) => {
   const { item, onItemClick } = props
 
-  const [isTextHovered, setIsTextHovered] = useState<boolean>(false)
-
   const { user } = useSelector((state: State) => state.api)
   const { isLoggedIn } = useStoreData()
 
   const isTerminated = isLoggedIn(user) && item.terminatedAt
 
   return (
-    <Segment basic style={{ height: '100%', padding: '10px' }}>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'flex-start',
-          borderRadius: '25px',
-          padding: '10px',
-          backgroundColor: isTextHovered ? '#FFFFF0' : '#F8F8FF',
-          cursor: 'pointer',
-        }}
-        onMouseEnter={() => {
-          setIsTextHovered(true)
-        }}
-        onMouseLeave={() => {
-          setIsTextHovered(false)
-        }}
-        onClick={onItemClick}
-      >
-        <div style={{ marginRight: '15px' }}>
+    <Segment basic className={styles.listItemContainer}>
+      <div className={styles.listItem} onClick={onItemClick}>
+        <div className={styles.avatarContainer}>
           <UserAvatar customUserId={item.creatorId.toString()} size="S" />
         </div>
-        <div style={{ flex: 1 }}>
+        <div className={styles.textContainer}>
           <Header
-            as="h4"
+            className={styles.text}
             style={{
-              margin: 0,
-              fontStyle: 'italic',
               textDecoration: isTerminated ? 'line-through' : 'initial',
             }}
-            color={isTerminated ? 'black' : 'black'}
-            content={<>{item.text}</>}
+            as="h4"
+            content={item.text}
           />
         </div>
       </div>

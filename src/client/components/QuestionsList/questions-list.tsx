@@ -7,6 +7,7 @@ import { usePage } from 'client/hooks'
 import { List } from 'client/components'
 
 import ListItem from './list-item'
+import styles from './question-list.modules.scss'
 
 type Props = {
   activePage?: number
@@ -45,16 +46,8 @@ const QuestionsList = ({
       })
 
     return (
-      <div
-        key={i}
-        style={{
-          flexGrow: 1,
-          flexBasis: '33%',
-          minWidth: '300px',
-          maxWidth: '400px',
-        }}
-      >
-        <div style={{ height: '100%' }}>
+      <div key={i} className={styles.questionList}>
+        <div className={styles.listItemContainer}>
           <ListItem
             activePage={activePage}
             item={item}
