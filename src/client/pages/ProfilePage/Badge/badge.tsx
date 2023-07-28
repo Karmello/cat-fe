@@ -8,7 +8,9 @@ import { useDate, useUrlManager, usePage, useStoreData } from 'client/hooks'
 import { useGetCountries } from 'client/api'
 import { setPageState } from 'client/store/actions'
 
-import Stats from './stats'
+import Stats from './Stats/stats'
+
+import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   data: {
@@ -128,7 +130,6 @@ const Badge = ({ data, isLoading }: Props) => {
                     style={{
                       position: 'relative',
                       top: '-8px',
-                      // border: '1px dotted',
                     }}
                   />
                 }
@@ -142,9 +143,9 @@ const Badge = ({ data, isLoading }: Props) => {
               <Divider section />
               <div style={{ textAlign: 'center' }}>
                 <Button
-                  color="blue"
                   content={t('profilePage.buttons.goToQuestions')}
                   onClick={onUserQuestionsClick}
+                  className={globalStyles.secondaryBtn}
                 />
               </div>
             </>

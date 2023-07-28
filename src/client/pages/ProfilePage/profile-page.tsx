@@ -9,7 +9,7 @@ import { UserAvatar, SectionContainer } from 'client/components'
 import { useGetUser } from 'client/api'
 import { useUrlManager, useAvatarBlobs, usePage } from 'client/hooks'
 
-import Badge from './badge'
+import Badge from './Badge/badge'
 
 const ProfilePage = () => {
   const { getUserAvatarUrl } = useUrlManager()

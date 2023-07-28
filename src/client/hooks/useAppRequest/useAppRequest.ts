@@ -1,4 +1,4 @@
-const MIN_REQ_TIME_MS = 350
+const MIN_REQ_TIME_MS = 300
 
 const useAppRequest = (displayRequestTimeoutError: () => void) => {
   const getAbortController = (

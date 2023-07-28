@@ -2,6 +2,8 @@ import { useMemo } from 'react'
 import { Loader as SemanticLoader } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
+import styles from './loader.module.scss'
+
 type Props = {
   isLoading: boolean
 }
@@ -11,9 +13,10 @@ const Loader = ({ isLoading }: Props) => {
 
   return useMemo(() => {
     if (!isLoading) return null
+
     return (
       <SemanticLoader
-        indeterminate
+        className={styles.loader}
         active={true}
         content={t('rootPage.loader.content')}
       />
