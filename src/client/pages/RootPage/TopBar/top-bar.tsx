@@ -98,17 +98,17 @@ const TopBar = () => {
                   </Dropdown.Item>
                 </>
               )}
-              {isAccountFull(accountStatus) && (
-                <Dropdown.Item className={styles.dropdownItem} onClick={onDonationClick}>
-                  <span>{t('rootPage.topBar.menu.items.donation')}</span>
-                </Dropdown.Item>
-              )}
               <Dropdown.Item
                 className={styles.dropdownItem}
                 onClick={getOnClickHandler('/about')}
               >
                 <span>{t('rootPage.topBar.menu.items.about')}</span>
               </Dropdown.Item>
+              {isAccountFull(accountStatus) && (
+                <Dropdown.Item className={styles.dropdownItem} onClick={onDonationClick}>
+                  <span>{t('rootPage.topBar.menu.items.donation')}</span>
+                </Dropdown.Item>
+              )}
               {accountStatus !== AccountStatus.UNKNOWN ? (
                 <Dropdown.Item
                   className={styles.dropdownItem}

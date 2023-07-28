@@ -5,7 +5,7 @@ export default {
     sections: [
       {
         icon: 'idea',
-        header: 'About the Ask The World App',
+        header: 'About',
         content: [
           'This app was created to collect opinions and show reliable statistics without manipulating them. It can be considered a tool for building an authentic source of truth for all of us.',
           'Please contribute.',

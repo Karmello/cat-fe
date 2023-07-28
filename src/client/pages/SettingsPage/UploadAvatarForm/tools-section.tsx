@@ -20,44 +20,42 @@ const ToolsSection = ({ cropper, setCropper, disabled }: Props) => {
   const { minZoom, maxZoom } = cropperDefaults
 
   return (
-    <>
-      <Grid centered columns={1}>
-        <Grid.Column width={16}>
-          <Grid.Row>
-            <Segment style={{ marginBottom: '15px' }}>
-              <Header as="h5" content={t('settingsPage.avatar.sliders.zoom')} />
-              <div style={{ marginLeft: '5px', marginRight: '5px' }}>
-                <Slider
-                  value={cropper.zoom}
-                  min={minZoom}
-                  max={maxZoom}
-                  step={0.001}
-                  tooltip={false}
-                  disabled={disabled}
-                  onChange={onZoomChange}
-                />
-              </div>
-            </Segment>
-          </Grid.Row>
-          <Grid.Row>
-            <Segment>
-              <Header as="h5" content={t('settingsPage.avatar.sliders.rotation')} />
-              <div style={{ marginLeft: '5px', marginRight: '5px' }}>
-                <Slider
-                  value={cropper.rotation}
-                  min={0}
-                  max={360}
-                  step={0.001}
-                  tooltip={false}
-                  disabled={disabled}
-                  onChange={onRotationChange}
-                />
-              </div>
-            </Segment>
-          </Grid.Row>
-        </Grid.Column>
-      </Grid>
-    </>
+    <Grid centered columns={1}>
+      <Grid.Column width={16}>
+        <Grid.Row>
+          <Segment style={{ marginBottom: '15px' }}>
+            <Header as="h5" content={t('settingsPage.avatar.sliders.zoom')} />
+            <div style={{ marginLeft: '5px', marginRight: '5px' }}>
+              <Slider
+                value={cropper.zoom}
+                min={minZoom}
+                max={maxZoom}
+                step={0.001}
+                tooltip={false}
+                disabled={disabled}
+                onChange={onZoomChange}
+              />
+            </div>
+          </Segment>
+        </Grid.Row>
+        <Grid.Row>
+          <Segment>
+            <Header as="h5" content={t('settingsPage.avatar.sliders.rotation')} />
+            <div style={{ marginLeft: '5px', marginRight: '5px' }}>
+              <Slider
+                value={cropper.rotation}
+                min={0}
+                max={360}
+                step={0.001}
+                tooltip={false}
+                disabled={disabled}
+                onChange={onRotationChange}
+              />
+            </div>
+          </Segment>
+        </Grid.Row>
+      </Grid.Column>
+    </Grid>
   )
 }
 

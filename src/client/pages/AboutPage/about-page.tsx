@@ -2,29 +2,34 @@ import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Message, Header, Divider, Icon, SemanticICONS } from 'semantic-ui-react'
 
-type Section = { icon: SemanticICONS; header: string; content: string[] }
+import styles from './about-page.module.scss'
 
-const headerStyle = { marginTop: '10px', marginBottom: '20px' }
-const contentStyle = { marginLeft: '10px', marginRight: '10px' }
-const paragraphStyle = { marginBottom: '10px' }
+type Section = { icon: SemanticICONS; header: string; content: string[] }
 
 const AboutPage = () => {
   const { t } = useTranslation()
 
   return (
-    <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+    <div className={styles.aboutPage}>
       {(t('aboutPage.sections', { returnObjects: true }) as Section[]).map(
         (section: Section, i: number) => {
-          const icon = section.icon && <Icon name={section.icon} color="brown" />
+          const icon = section.icon && (
+            <Icon name={section.icon} className={styles.icon} />
+          )
 
           const header = (
-            <Header style={headerStyle} icon={icon} as="h4" content={section.header} />
+            <Header
+              className={styles.header}
+              icon={icon}
+              as="h4"
+              content={section.header}
+            />
           )
 
           const content = section.content ? (
-            <div style={contentStyle}>
+            <div className={styles.content}>
               {section.content.map((paragraph: string, i: number) => (
-                <div key={i} style={paragraphStyle}>
+                <div key={i} className={styles.paragraph}>
                   {paragraph}
                 </div>
               ))}
@@ -33,7 +38,7 @@ const AboutPage = () => {
 
           return (
             <div key={i}>
-              <Message success header={header} content={content} />
+              <Message header={header} content={content} />
               <Divider hidden />
             </div>
           )

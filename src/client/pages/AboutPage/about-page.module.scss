@@ -1,0 +1,31 @@
+@import 'src/client/styles/variables.scss';
+
+.aboutPage {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-top: 10px !important;
+  margin-bottom: 20px !important;
+  text-transform: uppercase !important;
+}
+
+.content {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.paragraph {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.header,
+.paragraph {
+  color: $text !important;
+}
+
+.icon {
+  color: $pear-yellow !important;
+}
