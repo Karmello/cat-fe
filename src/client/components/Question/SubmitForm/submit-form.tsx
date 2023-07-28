@@ -176,7 +176,11 @@ const SubmitForm = ({
           className={globalStyles.secondaryBtn}
         />
         {isInReanswerMode && (
-          <Button content={t('common.buttons.cancel')} onClick={onCancelClick} />
+          <Button
+            className={globalStyles.secondaryBtn}
+            content={t('common.buttons.cancel')}
+            onClick={onCancelClick}
+          />
         )}
       </Form>
     </Segment>

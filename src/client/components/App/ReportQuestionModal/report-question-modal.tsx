@@ -13,6 +13,9 @@ import { useSnackBar } from 'client/hooks'
 import { useCreateReport } from 'client/api'
 import { toggleModal } from 'client/store/actions'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './report-question-modal.module.scss'
+
 type FormValues = {
   reasons: ReportReason[]
 }
@@ -34,7 +37,6 @@ const ReportQuestionModal = () => {
     formState: { errors, isDirty },
     reset,
   } = useForm<FormValues, undefined, FormValues>({
-    mode: 'onChange',
     defaultValues: {
       reasons: [],
     },
@@ -77,17 +79,21 @@ const ReportQuestionModal = () => {
     >
       <Modal.Header
         content={
-          <>
-            <Icon name="bug" color="red" style={{ marginRight: 10 }} />
-            {t('app.modals.reportQuestion.header')}
-          </>
+          <Header
+            as="h4"
+            icon={<Icon name="bug" />}
+            content={t('app.modals.reportQuestion.header')}
+            className={globalStyles.text}
+          />
         }
       />
       <Modal.Content>
         <Segment basic>
-          <Header as="h5">{t('app.modals.reportQuestion.description')}</Header>
+          <Header as="h4" className={globalStyles.text}>
+            {t('app.modals.reportQuestion.description')}
+          </Header>
           <Divider hidden />
-          <Form loading={isCreatingReport}>
+          <Form>
             <Controller
               control={control}
               name="reasons"
@@ -99,6 +105,7 @@ const ReportQuestionModal = () => {
                   <>
                     {values(ReportReason).map(key => (
                       <Form.Checkbox
+                        className={styles.reasonParagraph}
                         key={key}
                         label={
                           t('app.modals.reportQuestion.reasons', {
@@ -107,6 +114,7 @@ const ReportQuestionModal = () => {
                         }
                         value={key}
                         checked={reasons.includes(key)}
+                        disabled={isCreatingReport}
                         onChange={(e, data) => {
                           if (e) {
                             const index = reasons.indexOf(data.value as ReportReason)
@@ -118,7 +126,6 @@ const ReportQuestionModal = () => {
                             onChange({ target: { value: reasons } })
                           }
                         }}
-                        style={{ marginBottom: 10 }}
                       />
                     ))}
                   </>
@@ -130,22 +137,22 @@ const ReportQuestionModal = () => {
         </Segment>
       </Modal.Content>
       <Modal.Actions>
-        <Button.Group>
-          <Button
-            disabled={isCreatingReport}
-            content={t('common.buttons.cancel')}
-            onClick={onCancel}
-          />
-          <Button
-            type="submit"
-            disabled={Boolean(errors.reasons) || !isDirty || isCreatingReport}
-            content={t('common.buttons.report')}
-            color="red"
-            onClick={handleSubmit(({ reasons }) => {
-              return createReport({ questionId, reasons })
-            })}
-          />
-        </Button.Group>
+        <Button
+          type="submit"
+          loading={isCreatingReport}
+          disabled={Boolean(errors.reasons) || !isDirty}
+          content={t('common.buttons.report')}
+          onClick={handleSubmit(({ reasons }) => {
+            return createReport({ questionId, reasons })
+          })}
+          className={globalStyles.warningBtn}
+        />
+        <Button
+          disabled={isCreatingReport}
+          content={t('common.buttons.cancel')}
+          onClick={onCancel}
+          className={globalStyles.secondaryBtn}
+        />
       </Modal.Actions>
     </Modal>
   )

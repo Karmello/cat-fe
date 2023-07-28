@@ -72,3 +72,11 @@ i.clear.dropdown.icon::before {
   font-size: 14px;
   color: rgba(0, 0, 0, 0.57);
 }
+
+.ui.modal > .actions {
+  text-align: left;
+}
+
+.ui.modal .actions > .button {
+  margin-left: 0;
+}

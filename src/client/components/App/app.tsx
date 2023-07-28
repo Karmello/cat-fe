@@ -10,13 +10,13 @@ import { setupSocket } from 'client/setup/socket'
 import { RootPage } from 'client/pages'
 import { useSnackBar, useLocalStorage, useStoreData } from 'client/hooks'
 
-import SnackBar from './snack-bar'
-import NoAccessModal from './no-access-modal'
-import DeleteQuestionModal from './delete-question-modal'
-import TerminateQuestionModal from './terminate-question-modal'
-import ReportQuestionModal from './report-question-modal'
-import QuestionModal from './question-modal'
-import DeleteAccountModal from './delete-account-modal'
+import SnackBar from './SnackBar/snack-bar'
+import NoAccessModal from './NoAccessModal/no-access-modal'
+import DeleteQuestionModal from './DeleteQuestionModal/delete-question-modal'
+import TerminateQuestionModal from './TerminateQuestionModal/terminate-question-modal'
+import ReportQuestionModal from './ReportQuestionModal/report-question-modal'
+import QuestionModal from './QuestionModal/question-modal'
+import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
 
 const App = () => {
   const dispatch = useDispatch()
