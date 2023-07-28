@@ -37,12 +37,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
     }
   )
 
-  const {
-    watch,
-    register,
-    handleSubmit,
-    formState: { isDirty },
-  } = form
+  const { watch, register, handleSubmit } = form
 
   const search = watch('search')
 

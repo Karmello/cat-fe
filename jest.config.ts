@@ -3,7 +3,7 @@ module.exports = {
   moduleNameMapper: {
     '\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
       '<rootDir>/src/client/setup/fileMock.js',
-    '\\.(css)$': 'identity-obj-proxy',
+    '\\.(css|scss)$': 'identity-obj-proxy',
     '^atw-shared/(.+)$': '<rootDir>/src/ext/atw-shared/source/$1',
     '^client/(.+)$': '<rootDir>/src/client/$1',
   },

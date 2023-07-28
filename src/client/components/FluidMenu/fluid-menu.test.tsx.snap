@@ -37,7 +37,7 @@ exports[`FluidMenu snapshots has a single menu item disabled 1`] = `
       className="menuItem"
     >
       <button
-        className="ui basic fluid button"
+        className="ui fluid button menuItemBtn"
         data-testid="fluid-menu-btn"
         onClick={[Function]}
       >
@@ -53,7 +53,7 @@ exports[`FluidMenu snapshots has a single menu item disabled 1`] = `
       className="menuItem"
     >
       <button
-        className="ui basic fluid disabled button"
+        className="ui fluid disabled button menuItemBtn"
         data-testid="fluid-menu-btn"
         disabled={true}
         onClick={[Function]}
@@ -90,7 +90,7 @@ exports[`FluidMenu snapshots has a single menu item hidden 1`] = `
       className="menuItem"
     >
       <button
-        className="ui basic fluid button"
+        className="ui fluid button menuItemBtn"
         data-testid="fluid-menu-btn"
         onClick={[Function]}
       >
@@ -143,7 +143,7 @@ exports[`FluidMenu snapshots has an active item index set 1`] = `
       className="menuItem"
     >
       <button
-        className="ui blue basic fluid button"
+        className="ui fluid button activeMenuItemBtn"
         data-testid="fluid-menu-btn"
         onClick={[Function]}
       >
@@ -159,7 +159,7 @@ exports[`FluidMenu snapshots has an active item index set 1`] = `
       className="menuItem"
     >
       <button
-        className="ui basic fluid button"
+        className="ui fluid button menuItemBtn"
         data-testid="fluid-menu-btn"
         onClick={[Function]}
       >
@@ -227,7 +227,7 @@ exports[`FluidMenu snapshots has menu items 1`] = `
       className="menuItem"
     >
       <button
-        className="ui basic fluid button"
+        className="ui fluid button menuItemBtn"
         data-testid="fluid-menu-btn"
         onClick={[Function]}
       >
@@ -243,7 +243,7 @@ exports[`FluidMenu snapshots has menu items 1`] = `
       className="menuItem"
     >
       <button
-        className="ui basic fluid button"
+        className="ui fluid button menuItemBtn"
         data-testid="fluid-menu-btn"
         onClick={[Function]}
       >
