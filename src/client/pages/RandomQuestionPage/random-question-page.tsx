@@ -73,7 +73,7 @@ const RandomQuestionPage = () => {
           <Button
             id="question-nav-next"
             icon="arrow right"
-            floated="left"
+            floated="right"
             onClick={onNextClick}
             className={globalStyles.secondaryBtn}
           />

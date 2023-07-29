@@ -37,7 +37,7 @@ const ContextMenu = ({
         button
         icon={label ? 'dropdown' : 'ellipsis horizontal'}
         text={label}
-        pointing="top right"
+        pointing="top left"
         loading={isLoading}
         disabled={disabled}
         style={{

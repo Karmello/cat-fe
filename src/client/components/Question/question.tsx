@@ -201,16 +201,6 @@ const Question = ({ data, isMakingRequest }: Props) => {
     <>
       <div className={styles.topSection}>
         <div>
-          {displayNav && (
-            <div className={styles.navContainer}>
-              <Nav
-                currentQuestions={currentQuestions}
-                isBlocked={isInReanswerMode || isMakingRequest}
-              />
-            </div>
-          )}
-        </div>
-        <div>
           <ContextMenu
             question={question}
             isInReanswerMode={isInReanswerMode}
@@ -219,6 +209,14 @@ const Question = ({ data, isMakingRequest }: Props) => {
               isMakingRequest || isCreatingAnswer || isUpdatingAnswer || isInReanswerMode
             }
           />
+        </div>
+        <div>
+          {displayNav && (
+            <Nav
+              currentQuestions={currentQuestions}
+              isBlocked={isInReanswerMode || isMakingRequest}
+            />
+          )}
         </div>
       </div>
       <Divider hidden />
