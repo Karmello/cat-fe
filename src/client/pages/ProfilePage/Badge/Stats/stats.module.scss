@@ -1,9 +1,7 @@
-@import 'src/client/styles/variables.scss';
-
 .statsValue,
 .statsLabel {
   font-weight: bold !important;
-  color: $text !important;
+  color: var(--text) !important;
 }
 
 .statsLabel {

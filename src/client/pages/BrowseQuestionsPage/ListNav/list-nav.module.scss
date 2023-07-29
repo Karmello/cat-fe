@@ -1,5 +1,3 @@
-@import 'src/client/styles/variables.scss';
-
 .nav {
   display: flex;
   flex-direction: column;
@@ -41,7 +39,7 @@
 }
 
 .navDropdown div {
-  color: $text !important;
+  color: var(--text) !important;
   font-weight: bold !important;
 }
 
@@ -50,12 +48,12 @@
 }
 
 .navPagination i {
-  color: $text !important;
+  color: var(--text) !important;
 }
 
 .navDropdown,
 .navPagination {
-  background-color: $list-nav-bg !important;
+  background-color: var(--list-nav-bg) !important;
 }
 
 .statsValue {
@@ -68,5 +66,5 @@
 
 .statsValue,
 .statsLabel {
-  color: $text !important;
+  color: var(--text) !important;
 }

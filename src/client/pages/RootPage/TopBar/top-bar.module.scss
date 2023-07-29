@@ -1,25 +1,23 @@
-@import 'src/client/styles/variables.scss';
-
 .topBarContainer,
 .topBar {
-  background-color: $top-bar-bg !important;
+  background-color: var(--top-bar-bg) !important;
 }
 
 .menuItem:first-child {
-  color: $top-bar-app-name-text !important;
+  color: var(--top-bar-app-name-text) !important;
 }
 
 .dropdown,
 .menuItem,
 .dropdownItem span {
   font-weight: bold !important;
-  color: $top-bar-menu-text !important;
+  color: var(--top-bar-menu-text) !important;
 }
 
 .dropdownMenu {
-  background-color: $top-bar-bg !important;
+  background-color: var(--top-bar-bg) !important;
 }
 
 .dropdownItem:hover > span {
-  color: $top-bar-menu-text-hover !important;
+  color: var(--top-bar-menu-text-hover) !important;
 }

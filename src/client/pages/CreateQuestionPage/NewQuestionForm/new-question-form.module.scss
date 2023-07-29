@@ -1,5 +1,3 @@
-@import 'src/client/styles/variables.scss';
-
 .ctrlContStyle {
   display: flex;
   flex-flow: row wrap;
@@ -22,7 +20,7 @@
 
 .segment {
   padding: 0 !important;
-  background-color: $create-question-options-bg !important;
+  background-color: var(--create-question-options-bg) !important;
 }
 
 .dropdown {

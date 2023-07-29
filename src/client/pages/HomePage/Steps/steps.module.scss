@@ -1,10 +1,8 @@
-@import 'src/client/styles/variables.scss';
-
 .steps div span {
-  color: $text;
+  color: var(--text);
   font-weight: bold;
 }
 
 .icon {
-  color: $home-page-steps-icon;
+  color: var(--home-page-steps-icon);
 }

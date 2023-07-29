@@ -1,12 +1,10 @@
-@import 'src/client/styles/variables.scss';
-
 .aboutPage {
   max-width: 1000px;
   margin: 0 auto;
 }
 
 .message {
-  background-color: $about-section-bg !important;
+  background-color: var(--about-section-bg) !important;
 }
 
 .header {
@@ -27,10 +25,10 @@
 
 .header,
 .paragraph {
-  color: $text !important;
+  color: var(--text) !important;
 }
 
 .icon {
-  color: $about-page-icon !important;
+  color: var(--about-page-icon) !important;
   font-size: 18px !important;
 }

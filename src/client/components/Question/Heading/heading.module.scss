@@ -1,5 +1,3 @@
-@import 'src/client/styles/variables.scss';
-
 .infoSection {
   position: relative;
   display: flex;
@@ -35,7 +33,7 @@
 .textInfoParagraphContainer {
   display: flex;
   flex-flow: row wrap;
-  color: $text;
+  color: var(--text);
 }
 
 .textInfoParagraphContainer span {
@@ -48,8 +46,8 @@
 
 .questionTextHeader {
   margin-top: 25px !important;
-  background-color: $question-text-container !important;
-  color: $text !important;
+  background-color: var(--question-text-container) !important;
+  color: var(--text) !important;
   border-radius: 5px !important;
   padding: 10px 20px 10px 20px !important;
 }

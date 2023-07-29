@@ -1,8 +1,8 @@
-@import 'src/client/styles/variables.scss';
+@use 'src/client/styles/themes.scss';
 
 body {
   overflow-y: scroll;
-  background-color: $page-bg;
+  background-color: var(--page-bg);
 }
 
 button {
@@ -10,5 +10,5 @@ button {
 }
 
 label {
-  color: $text !important;
+  color: var(--text) !important;
 }

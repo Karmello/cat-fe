@@ -1,6 +1,4 @@
-@import 'src/client/styles/variables.scss';
-
 .navBtn {
   background-color: transparent !important;
-  color: $text !important;
+  color: var(--text) !important;
 }

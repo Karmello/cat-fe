@@ -1,5 +1,3 @@
-@import 'src/client/styles/variables.scss';
-
 .uploadAvatarForm {
   max-width: 500px;
   margin: 0 auto;
@@ -8,8 +6,8 @@
 
 .uploadImgContainerOuter,
 .uploadImgContainerInner {
-  width: $avatar-size !important;
-  height: $avatar-size !important;
+  width: var(--avatar-size) !important;
+  height: var(--avatar-size) !important;
   margin: 0 auto !important;
 }
 
@@ -21,10 +19,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: $upload-avatar-cropper-bg;
+  background-color: var(--upload-avatar-cropper-bg);
 }
 
 .toolsSectionContainer {
-  max-width: $avatar-size;
+  max-width: var(--avatar-size);
   margin: 0 auto;
 }

@@ -1,5 +1,3 @@
-@import 'src/client/styles/variables.scss';
-
 .authPage {
   display: flex;
   flex-direction: column-reverse;
@@ -15,8 +13,8 @@
 }
 
 .message {
-  background-color: $message-box-bg !important;
-  color: $text !important;
+  background-color: var(--message-box-bg) !important;
+  color: var(--text) !important;
 }
 
 @media only screen and (min-width: 1000px) {

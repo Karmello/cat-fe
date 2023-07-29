@@ -1,5 +1,3 @@
-@import 'src/client/styles/variables.scss';
-
 .menuItems {
   padding-bottom: 50px;
   justify-content: center;
@@ -26,18 +24,18 @@
 }
 
 .menuItemBtn {
-  background-color: $fluid-menu-btn !important;
-  color: $text !important;
+  background-color: var(--fluid-menu-btn) !important;
+  color: var(--text) !important;
 }
 
 .activeMenuItemBtn {
-  background-color: $primary-btn !important;
-  color: $primary-btn-text !important;
+  background-color: var(--primary-btn) !important;
+  color: var(--primary-btn-text) !important;
 }
 
 .menuItem i {
   margin-right: 10px !important;
-  color: $fluid-menu-icon !important;
+  color: var(--fluid-menu-icon) !important;
 }
 
 @media only screen and (min-width: 640px) {

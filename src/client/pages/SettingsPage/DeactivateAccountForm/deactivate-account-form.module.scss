@@ -1,12 +1,10 @@
-@import 'src/client/styles/variables.scss';
-
 .deactivateAccountForm {
   max-width: 500px;
   margin: 0 auto;
 }
 
 .message {
-  background-color: $message-box-bg !important;
-  color: $text !important;
+  background-color: var(--message-box-bg) !important;
+  color: var(--text) !important;
   font-weight: bold !important;
 }

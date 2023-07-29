@@ -1,12 +1,10 @@
-@import 'src/client/styles/variables.scss';
-
 .stats {
-  background-color: $home-page-stats-bg;
+  background-color: var(--home-page-stats-bg);
   border-radius: 10px;
 }
 
 .stats div {
-  color: $text;
+  color: var(--text);
 }
 
 .horizontalStats {

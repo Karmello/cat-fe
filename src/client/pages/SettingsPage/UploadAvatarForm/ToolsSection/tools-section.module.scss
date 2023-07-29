@@ -1,8 +1,6 @@
-@import 'src/client/styles/variables.scss';
-
 .zoomContainer,
 .rotationContainer {
-  background-color: $upload-avatar-options-bg !important;
+  background-color: var(--upload-avatar-options-bg) !important;
 }
 
 .zoomContainer {
