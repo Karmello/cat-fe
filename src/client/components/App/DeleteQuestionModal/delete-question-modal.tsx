@@ -1,13 +1,16 @@
 import { useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useQueryClient } from '@tanstack/react-query'
-import { Form, Button, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
+import { Button, Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { ModalName, State } from 'client/utils'
 import { useSnackBar } from 'client/hooks'
 import { useDeleteQuestion } from 'client/api'
 import { toggleModal } from 'client/store/actions'
+import { ModalDialog } from 'client/components'
+
+import globalStyles from 'src/client/styles/globals.module.scss'
 
 const DeleteQuestionModal = () => {
   const queryClient = useQueryClient()
@@ -53,43 +56,32 @@ const DeleteQuestionModal = () => {
     }
 
     return (
-      <Modal
-        size="tiny"
+      <ModalDialog
         open={isDeleteQuestionModalOpen}
+        iconName="remove"
+        title={t('app.modals.deleteQuestion.header')}
         onClose={onCloseClick}
-        centered={true}
-      >
-        <Modal.Header>
-          <Icon name="remove" color="red" style={{ marginRight: 10 }} />
-          {t('app.modals.deleteQuestion.header')}
-        </Modal.Header>
-        <Modal.Content>
-          {t('app.modals.deleteQuestion.description')}
-          {isDeleting && (
-            <Segment basic padded>
-              <Divider hidden />
-              <Form loading={true}>
-                <Loader />
-              </Form>
-            </Segment>
-          )}
-        </Modal.Content>
-        <Modal.Actions>
-          <Button.Group>
-            <Button
-              disabled={isDeleting}
-              content={t('common.buttons.cancel')}
-              onClick={onCloseClick}
-            />
+        Content={() => (
+          <Header as="h4" className={globalStyles.text}>
+            {t('app.modals.deleteQuestion.description')}
+          </Header>
+        )}
+        Actions={() => (
+          <>
             <Button
               disabled={isDeleting}
               content={t('common.buttons.delete')}
               onClick={onDelete}
               color="red"
             />
-          </Button.Group>
-        </Modal.Actions>
-      </Modal>
+            <Button
+              disabled={isDeleting}
+              content={t('common.buttons.cancel')}
+              onClick={onCloseClick}
+            />
+          </>
+        )}
+      />
     )
   }, [
     isDeleteQuestionModalOpen,

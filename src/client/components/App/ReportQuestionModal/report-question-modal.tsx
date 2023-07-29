@@ -2,8 +2,7 @@ import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useForm, Controller } from 'react-hook-form'
 import { useQueryClient } from '@tanstack/react-query'
-// import { DevTool } from '@hookform/devtools'
-import { Form, Button, Header, Modal, Icon, Segment, Divider } from 'semantic-ui-react'
+import { Form, Button, Header, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import values from 'lodash/values'
 
@@ -12,6 +11,7 @@ import { ModalName, State } from 'client/utils'
 import { useSnackBar } from 'client/hooks'
 import { useCreateReport } from 'client/api'
 import { toggleModal } from 'client/store/actions'
+import { ModalDialog } from 'client/components'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './report-question-modal.module.scss'
@@ -62,7 +62,7 @@ const ReportQuestionModal = () => {
     }
   }, [isReportQuestionModalOpen, reset])
 
-  const onCancel = () => {
+  const onClose = () => {
     if (!queryClient.isFetching() && !queryClient.isMutating()) {
       dispatch(toggleModal(ModalName.ReportQuestionModal, false))
     }
@@ -71,24 +71,12 @@ const ReportQuestionModal = () => {
   if (!isReportQuestionModalOpen) return null
 
   return (
-    <Modal
-      size="tiny"
+    <ModalDialog
       open={isReportQuestionModalOpen}
-      onClose={onCancel}
-      centered={true}
-    >
-      <Modal.Header
-        content={
-          <Header
-            as="h4"
-            icon={<Icon name="bug" />}
-            content={t('app.modals.reportQuestion.header')}
-            className={globalStyles.text}
-          />
-        }
-      />
-      <Modal.Content>
-        <Segment basic>
+      iconName="bug"
+      title={t('app.modals.reportQuestion.header')}
+      Content={() => (
+        <>
           <Header as="h4" className={globalStyles.text}>
             {t('app.modals.reportQuestion.description')}
           </Header>
@@ -133,28 +121,30 @@ const ReportQuestionModal = () => {
               }}
             />
           </Form>
-          {/* <DevTool control={control} placement="top-left" /> */}
-        </Segment>
-      </Modal.Content>
-      <Modal.Actions>
-        <Button
-          type="submit"
-          loading={isCreatingReport}
-          disabled={Boolean(errors.reasons) || !isDirty}
-          content={t('common.buttons.report')}
-          onClick={handleSubmit(({ reasons }) => {
-            return createReport({ questionId, reasons })
-          })}
-          className={globalStyles.warningBtn}
-        />
-        <Button
-          disabled={isCreatingReport}
-          content={t('common.buttons.cancel')}
-          onClick={onCancel}
-          className={globalStyles.secondaryBtn}
-        />
-      </Modal.Actions>
-    </Modal>
+        </>
+      )}
+      Actions={() => (
+        <>
+          <Button
+            type="submit"
+            loading={isCreatingReport}
+            disabled={Boolean(errors.reasons) || !isDirty}
+            content={t('common.buttons.report')}
+            onClick={handleSubmit(({ reasons }) => {
+              return createReport({ questionId, reasons })
+            })}
+            className={globalStyles.warningBtn}
+          />
+          <Button
+            disabled={isCreatingReport}
+            content={t('common.buttons.cancel')}
+            onClick={onClose}
+            className={globalStyles.secondaryBtn}
+          />
+        </>
+      )}
+      onClose={onClose}
+    />
   )
 }
 

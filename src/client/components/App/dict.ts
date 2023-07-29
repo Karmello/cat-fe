@@ -6,7 +6,7 @@ export default {
       deleteQuestion: {
         header: 'Warning',
         description:
-          'You are about to delete your question. Are you sure you wanna do this ?',
+          'You are about to delete your question. Are you sure you want to do this ?',
       },
       terminateQuestion: {
         header: 'Terminating',
