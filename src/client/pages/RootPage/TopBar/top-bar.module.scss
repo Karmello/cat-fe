@@ -6,14 +6,14 @@
 }
 
 .menuItem:first-child {
-  color: $gold-yellow !important;
+  color: $top-bar-app-name-text !important;
 }
 
 .dropdown,
 .menuItem,
 .dropdownItem span {
   font-weight: bold !important;
-  color: $snow-white !important;
+  color: $top-bar-menu-text !important;
 }
 
 .dropdownMenu {
@@ -21,5 +21,5 @@
 }
 
 .dropdownItem:hover > span {
-  color: $gold-yellow !important;
+  color: $top-bar-menu-text-hover !important;
 }

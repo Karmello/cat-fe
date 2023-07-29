@@ -4,7 +4,6 @@
   max-width: 500px;
   margin: 0 auto;
   position: relative;
-  border: 1px solid white;
 }
 
 .uploadImgContainerOuter,
@@ -22,7 +21,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: white;
+  background-color: $upload-avatar-cropper-bg;
 }
 
 .toolsSectionContainer {

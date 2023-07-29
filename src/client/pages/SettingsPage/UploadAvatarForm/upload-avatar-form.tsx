@@ -173,17 +173,17 @@ const UploadAvatarForm = ({ userId }: Props) => {
       </Button>
       <Button
         className={globalStyles.secondaryBtn}
-        onClick={onClearClick}
-        disabled={disabled}
-      >
-        {t('settingsPage.buttons.clear')}
-      </Button>
-      <Button
-        className={globalStyles.secondaryBtn}
         disabled={disabled}
         onClick={onResetClick}
       >
         {t('settingsPage.buttons.reset')}
+      </Button>
+      <Button
+        className={globalStyles.secondaryBtn}
+        onClick={onClearClick}
+        disabled={disabled}
+      >
+        {t('settingsPage.buttons.clear')}
       </Button>
     </div>
   )
