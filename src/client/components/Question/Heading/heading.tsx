@@ -11,6 +11,7 @@ import { useDate, usePage } from 'client/hooks'
 import { useGetQuestionCategories } from 'client/api'
 import { toggleModal } from 'client/store/actions'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './heading.module.scss'
 
 type Props = {
@@ -45,7 +46,7 @@ const Heading = ({ data }: Props) => {
                   key={categoryId}
                   content={questionCategories.find(c => c.key === categoryId).text}
                   size="large"
-                  className={styles.categoryChip}
+                  className={globalStyles.categoryChip}
                 />
               ))}
           </div>

@@ -7,6 +7,7 @@ import values from 'lodash/values'
 import { CreateQuestionFormValues } from 'client/utils'
 import { useAppForm } from 'client/hooks'
 import { useGetQuestionCategories } from 'client/api'
+import SubmitForm from '../../../components/Question/SubmitForm/submit-form'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './preview-form.module.scss'
@@ -58,18 +59,16 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion, isLoading }: Props)
           categories?.map(categoryId => (
             <Label
               key={categoryId}
+              size="large"
               content={questionCategories.find(c => c.key === categoryId).text}
-              color="blue"
-              basic
-              className={styles.categoryChip}
+              className={globalStyles.categoryChip}
             />
           ))}
-        <Header as="h3" dividing style={{ fontStyle: 'italic' }}>
+        <Header as="h3" dividing className={styles.questionText}>
           {text}
         </Header>
         <Divider hidden />
         <Form
-          loading={isLoading}
           onSubmit={handleSubmit(() => {
             return handleCreateQuestion()
           })}
@@ -83,8 +82,8 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion, isLoading }: Props)
           >
             <div>
               <Header
-                as="h5"
-                color="blue"
+                className={globalStyles.text}
+                as="h4"
                 content={
                   exactNumOfVotes
                     ? t('common.question.selectExactly', { count: exact })
@@ -92,7 +91,7 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion, isLoading }: Props)
                 }
               />
             </div>
-            <div style={{ marginLeft: 5 }}>
+            <div style={{ marginLeft: '6px' }}>
               {missingAnswersNo <= 0 && (
                 <Icon
                   name="check"
@@ -149,6 +148,7 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion, isLoading }: Props)
                             <Form.Checkbox
                               value={i}
                               checked={Boolean(votes[i])}
+                              disabled={isLoading}
                               onClick={onClick}
                             />
                             <span>
@@ -173,7 +173,7 @@ const PreviewForm = ({ form, onGoBack, handleCreateQuestion, isLoading }: Props)
             }}
           />
           <Divider section />
-          <Button type="submit" className={globalStyles.primaryBtn}>
+          <Button type="submit" loading={isLoading} className={globalStyles.primaryBtn}>
             {t('createQuestionPage.buttons.create')}
           </Button>
           <Button onClick={onGoBack} className={globalStyles.secondaryBtn}>
