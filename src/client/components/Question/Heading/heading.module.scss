@@ -9,7 +9,7 @@
 }
 
 .infoSection > div:last-child {
-  padding-left: 125px;
+  padding-left: 25px;
 }
 
 .categoriesContainer {
@@ -46,7 +46,7 @@
 
 .questionTextHeader {
   margin-top: 25px !important;
-  background-color: var(--question-text-container) !important;
+  background-color: var(--question-text-bg) !important;
   color: var(--text) !important;
   border-radius: 5px !important;
   padding: 10px 20px 10px 20px !important;

@@ -4,6 +4,7 @@ import { Segment, Divider, Header, Icon } from 'semantic-ui-react'
 import { PageKey, FormName } from 'client/utils'
 import { PAGE_SECTIONS_CONFIG } from './constants'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './section-container.module.scss'
 
 type Props = {
@@ -37,7 +38,7 @@ const SectionContainer = ({ name, noTopSpacing, children }: Props) => {
           <div className={styles.headerSectionContent}>
             <div>
               <span>
-                <Icon name={iconName} className={styles.sectionIcon} />
+                <Icon name={iconName} className={globalStyles.icon} />
               </span>
               <span
                 style={{ cursor: expandable ? 'pointer' : undefined }}

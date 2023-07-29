@@ -10,8 +10,8 @@
 }
 
 .secondaryBtn {
-  background-color: var(--secondary-btn) !important;
-  color: var(--secondary-btn-text) !important;
+  background-color: transparent !important;
+  color: var(--text) !important;
 }
 
 .warningBtn {
@@ -23,10 +23,18 @@
   color: var(--text) !important;
 }
 
+.icon {
+  color: var(--icon) !important;
+}
+
 .popup {
-  background-color: var(--popup-bg) !important;
-  color: var(--popup-text) !important;
+  background-color: var(--bg-inverted) !important;
+  color: var(--text-inverted) !important;
   font-weight: bold !important;
+}
+
+.popup::before {
+  background-color: var(--bg-inverted) !important;
 }
 
 .categoryChip {

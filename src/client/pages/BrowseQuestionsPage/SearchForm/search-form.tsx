@@ -129,12 +129,8 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
         <Divider hidden />
         <Button
           className={globalStyles.primaryBtn}
-          // color={isDirty ? 'blue' : 'green'}
           loading={isLoading}
-          // labelPosition="right"
-          // icon={isDirty ? 'hand point left outline' : 'search'}
           content={t('browseQuestionsPage.buttons.search')}
-          // style={{ width: 125 }}
         />
         <Button
           className={globalStyles.secondaryBtn}

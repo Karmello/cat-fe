@@ -2,6 +2,7 @@ import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Message, Header, Divider, Icon, SemanticICONS } from 'semantic-ui-react'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './about-page.module.scss'
 
 type Section = { icon: SemanticICONS; header: string; content: string[] }
@@ -14,7 +15,7 @@ const AboutPage = () => {
       {(t('aboutPage.sections', { returnObjects: true }) as Section[]).map(
         (section: Section, i: number) => {
           const icon = section.icon && (
-            <Icon name={section.icon} className={styles.icon} />
+            <Icon name={section.icon} className={globalStyles.icon} />
           )
 
           const header = (

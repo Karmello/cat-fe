@@ -1,23 +1,23 @@
 .topBarContainer,
 .topBar {
-  background-color: var(--top-bar-bg) !important;
+  background-color: var(--dark-bg) !important;
 }
 
 .menuItem:first-child {
-  color: var(--top-bar-app-name-text) !important;
+  color: var(--light-text-highlighted) !important;
 }
 
 .dropdown,
 .menuItem,
 .dropdownItem span {
   font-weight: bold !important;
-  color: var(--top-bar-menu-text) !important;
+  color: var(--light-text) !important;
 }
 
 .dropdownMenu {
-  background-color: var(--top-bar-bg) !important;
+  background-color: var(--dark-bg) !important;
 }
 
 .dropdownItem:hover > span {
-  color: var(--top-bar-menu-text-hover) !important;
+  color: var(--light-text-highlighted) !important;
 }

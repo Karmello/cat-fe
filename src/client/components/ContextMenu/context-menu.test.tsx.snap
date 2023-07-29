@@ -43,7 +43,7 @@ exports[`ContextMenu snapshots has 3 items and label 1`] = `
     >
       <i
         aria-hidden="true"
-        className="blue user icon menuItemIcon"
+        className="blue user icon icon"
         onClick={[Function]}
       />
       <span
@@ -59,7 +59,7 @@ exports[`ContextMenu snapshots has 3 items and label 1`] = `
     >
       <i
         aria-hidden="true"
-        className="green check icon menuItemIcon"
+        className="green check icon icon"
         onClick={[Function]}
       />
       <span
@@ -75,7 +75,7 @@ exports[`ContextMenu snapshots has 3 items and label 1`] = `
     >
       <i
         aria-hidden="true"
-        className="red bug icon menuItemIcon"
+        className="red bug icon icon"
         onClick={[Function]}
       />
       <span
@@ -123,7 +123,7 @@ exports[`ContextMenu snapshots has 3 items and no label 1`] = `
     >
       <i
         aria-hidden="true"
-        className="blue user icon menuItemIcon"
+        className="blue user icon icon"
         onClick={[Function]}
       />
       <span
@@ -139,7 +139,7 @@ exports[`ContextMenu snapshots has 3 items and no label 1`] = `
     >
       <i
         aria-hidden="true"
-        className="green check icon menuItemIcon"
+        className="green check icon icon"
         onClick={[Function]}
       />
       <span
@@ -155,7 +155,7 @@ exports[`ContextMenu snapshots has 3 items and no label 1`] = `
     >
       <i
         aria-hidden="true"
-        className="red bug icon menuItemIcon"
+        className="red bug icon icon"
         onClick={[Function]}
       />
       <span

@@ -4,7 +4,7 @@
 }
 
 .message {
-  background-color: var(--about-section-bg) !important;
+  background-color: var(--container) !important;
 }
 
 .header {
@@ -28,7 +28,6 @@
   color: var(--text) !important;
 }
 
-.icon {
-  color: var(--about-page-icon) !important;
+.header i {
   font-size: 18px !important;
 }

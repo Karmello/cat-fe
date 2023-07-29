@@ -1,6 +1,7 @@
 import { ReactNode } from 'react'
 import { Button, Icon, SemanticCOLORS, SemanticICONS } from 'semantic-ui-react'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './fluid-menu.module.scss'
 
 type MenuItem = {
@@ -46,6 +47,8 @@ const FluidMenu = ({
                 onClick(i)
               }
 
+              const isActive = activeItemIndex !== -1 && i === activeItemIndex
+
               return (
                 <div className={styles.menuItem} key={i}>
                   <Button
@@ -53,13 +56,9 @@ const FluidMenu = ({
                     fluid
                     disabled={disabled}
                     content={label}
-                    icon={<Icon {...icon} />}
+                    icon={<Icon {...icon} className={globalStyles.icon} />}
                     onClick={onItemClick}
-                    className={
-                      activeItemIndex !== -1 && i === activeItemIndex
-                        ? styles.activeMenuItemBtn
-                        : styles.menuItemBtn
-                    }
+                    className={isActive ? styles.activeMenuItemBtn : styles.menuItemBtn}
                   />
                 </div>
               )

@@ -1,5 +1,5 @@
 .footer {
-  background-color: var(--top-bar-bg) !important;
+  background-color: var(--dark-bg) !important;
 }
 
 .sectionContainer {
@@ -9,6 +9,8 @@
 
 .header {
   margin-bottom: 5px !important;
+  color: var(--light-text) !important;
+  font-weight: bold !important;
 }
 
 .link {

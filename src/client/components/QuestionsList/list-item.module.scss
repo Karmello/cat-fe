@@ -9,11 +9,11 @@
   border-radius: 25px;
   padding: 10px;
   cursor: pointer;
-  background-color: var(--list-item-bg);
+  background-color: var(--container);
 }
 
 .listItem:hover {
-  background-color: var(--list-item-bg-hover);
+  background-color: var(--container-hover);
 }
 
 .avatarContainer {

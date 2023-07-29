@@ -1,113 +1,74 @@
+$white: #ffffff;
+$snow-white: #fffafa;
+$ghost-white: #f8f8ff;
+$ivory-white: #fffff0;
+$cool-black: #002e63;
+$charleston-green: #232b2b;
+$raisin-black: #242124;
+$eerie-black: #1b1b1b;
+$spanish-red: #e60026;
+$turkey-red: #a91101;
+$gold-yellow: #ffd700;
+$pear-yellow: #d1e231;
+$twinbed-blue: #bedbed;
+
+$light-bg: $snow-white;
+$dark-bg: $charleston-green;
+
+$light-text: $ivory-white;
+$light-text-highlighted: $gold-yellow;
+$dark-text: $cool-black;
+
+$light-container: $ghost-white;
+$light-container-hover: $ivory-white;
+$dark-container: $raisin-black;
+$dark-container-hover: $eerie-black;
+
 html {
   --avatar-size: 300px;
+
+  --light-bg: #{$light-bg};
+  --dark-bg: #{$dark-bg};
+
+  --light-text: #{$light-text};
+  --light-text-highlighted: #{$light-text-highlighted};
+  --dark-text: #{$dark-text};
 }
 
 html[data-theme='light'] {
-  // white
-  --message-box-bg: #ffffff;
-  --upload-avatar-cropper-bg: #ffffff;
-  --secondary-btn: #ffffff;
-  --fluid-menu-btn: #ffffff;
+  --bg: #{$light-bg};
+  --bg-inverted: #{$dark-bg};
+  --text: #{$dark-text};
+  --text-inverted: #{$light-text};
+  --container: #{$light-container};
+  --container-hover: #{$light-container-hover};
+  --icon: #{$turkey-red};
 
-  // snow white
-  --page-bg: #fffafa;
-  --top-bar-menu-text: #fffafa;
-  --primary-btn-text: #fffafa;
-  --warning-btn-text: #fffafa;
+  --primary-btn: #{$cool-black};
+  --primary-btn-text: #{$snow-white};
+  --warning-btn: #{$turkey-red};
+  --warning-btn-text: #{$snow-white};
+  --fluid-menu-btn: #{$snow-white};
+  --fluid-menu-btn-text: #{$cool-black};
+  --fluid-menu-active-btn: #{$twinbed-blue};
+  --fluid-menu-active-btn-text: #{$cool-black};
 
-  // ghost white
-  --list-item-bg: #f8f8ff;
-  --section-container-bg: #f8f8ff;
-  --question-text-container: #f8f8ff;
-  --about-section-bg: #f8f8ff;
-  --home-page-stats-bg: #f8f8ff;
-
-  // ivory white
-  --list-item-bg-hover: #fffff0;
-  --list-nav-bg: #fffff0;
-  --create-question-options-bg: #fffff0;
-  --upload-avatar-options-bg: #fffff0;
-
-  // cool black
-  --text: #002e63;
-  --primary-btn: #002e63;
-  --secondary-btn-text: #002e63;
-  --popup-bg: #002e63;
-
-  // charleston green
-  --top-bar-bg: #232b2b;
-  --footer-bg: #232b2b;
-
-  // spanish red
-  --fluid-menu-icon: #e60026;
-
-  // turkey red
-  --warning-btn: #a91101;
-  --context-menu-icon: #a91101;
-  --about-page-icon: #a91101;
-
-  // gold yellow
-  --category-chip-bg: #ffd700;
-  --top-bar-menu-text-hover: #ffd700;
-  --top-bar-app-name-text: #ffd700;
-  --popup-text: #ffd700;
-
-  // pear yellow
-  --page-section-icon: #d1e231;
-  --home-page-steps-icon: #d1e231;
+  --message-box-bg: #{$white};
+  --upload-avatar-cropper-bg: #{$snow-white};
+  --upload-avatar-options-bg: #{$snow-white};
+  --question-text-bg: #{$ghost-white};
+  --list-nav-bg: #{$snow-white};
+  --create-question-options-bg: #{$snow-white};
+  --category-chip-bg: #{$gold-yellow};
 }
 
 html[data-theme='dark'] {
-  // white
-  --message-box-bg: #ffffff;
-  --upload-avatar-cropper-bg: #ffffff;
-  --secondary-btn: #ffffff;
-  --fluid-menu-btn: #ffffff;
+  --bg: #{$dark-bg};
+  --bg-inverted: #{$light-bg};
+  --text: #{$light-text};
+  --text-inverted: #{$dark-text};
+  --container: #{$dark-container};
+  --container-hover: #{$dark-container-hover};
 
-  // snow white
-  --page-bg: red;
-  --top-bar-menu-text: #fffafa;
-  --primary-btn-text: #fffafa;
-  --warning-btn-text: #fffafa;
-
-  // ghost white
-  --list-item-bg: #f8f8ff;
-  --section-container-bg: #f8f8ff;
-  --question-text-container: #f8f8ff;
-  --about-section-bg: #f8f8ff;
-  --home-page-stats-bg: #f8f8ff;
-
-  // ivory white
-  --list-item-bg-hover: #fffff0;
-  --list-nav-bg: #fffff0;
-  --create-question-options-bg: #fffff0;
-  --upload-avatar-options-bg: #fffff0;
-
-  // cool black
-  --text: #002e63;
-  --primary-btn: #002e63;
-  --secondary-btn-text: #002e63;
-  --popup-bg: #002e63;
-
-  // charleston green
-  --top-bar-bg: #232b2b;
-  --footer-bg: #232b2b;
-
-  // spanish red
-  --fluid-menu-icon: #e60026;
-
-  // turkey red
-  --warning-btn: #a91101;
-  --context-menu-icon: #a91101;
-  --about-page-icon: #a91101;
-
-  // gold yellow
-  --category-chip-bg: #ffd700;
-  --top-bar-menu-text-hover: #ffd700;
-  --top-bar-app-name-text: #ffd700;
-  --popup-text: #ffd700;
-
-  // pear yellow
-  --page-section-icon: #d1e231;
-  --home-page-steps-icon: #d1e231;
+  --home-page-steps-icon: #{$pear-yellow};
 }
