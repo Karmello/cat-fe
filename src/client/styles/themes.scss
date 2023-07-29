@@ -56,3 +56,58 @@ html[data-theme='light'] {
   --page-section-icon: #d1e231;
   --home-page-steps-icon: #d1e231;
 }
+
+html[data-theme='dark'] {
+  // white
+  --message-box-bg: #ffffff;
+  --upload-avatar-cropper-bg: #ffffff;
+  --secondary-btn: #ffffff;
+  --fluid-menu-btn: #ffffff;
+
+  // snow white
+  --page-bg: red;
+  --top-bar-menu-text: #fffafa;
+  --primary-btn-text: #fffafa;
+  --warning-btn-text: #fffafa;
+
+  // ghost white
+  --list-item-bg: #f8f8ff;
+  --section-container-bg: #f8f8ff;
+  --question-text-container: #f8f8ff;
+  --about-section-bg: #f8f8ff;
+  --home-page-stats-bg: #f8f8ff;
+
+  // ivory white
+  --list-item-bg-hover: #fffff0;
+  --list-nav-bg: #fffff0;
+  --create-question-options-bg: #fffff0;
+  --upload-avatar-options-bg: #fffff0;
+
+  // cool black
+  --text: #002e63;
+  --primary-btn: #002e63;
+  --secondary-btn-text: #002e63;
+  --popup-bg: #002e63;
+
+  // charleston green
+  --top-bar-bg: #232b2b;
+  --footer-bg: #232b2b;
+
+  // spanish red
+  --fluid-menu-icon: #e60026;
+
+  // turkey red
+  --warning-btn: #a91101;
+  --context-menu-icon: #a91101;
+  --about-page-icon: #a91101;
+
+  // gold yellow
+  --category-chip-bg: #ffd700;
+  --top-bar-menu-text-hover: #ffd700;
+  --top-bar-app-name-text: #ffd700;
+  --popup-text: #ffd700;
+
+  // pear yellow
+  --page-section-icon: #d1e231;
+  --home-page-steps-icon: #d1e231;
+}

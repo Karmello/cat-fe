@@ -1,7 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
-// import { DevTool } from '@hookform/devtools'
 import { Form, Button, Divider } from 'semantic-ui-react'
 
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
@@ -146,7 +145,6 @@ const ChangePasswordForm = () => {
             onClearBtnClick()
           }}
         />
-        {/* <DevTool control={control} placement="top-left" /> */}
       </Form>
     </div>
   )

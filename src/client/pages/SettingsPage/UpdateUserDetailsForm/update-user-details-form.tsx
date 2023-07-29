@@ -2,7 +2,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { useDispatch, useSelector } from 'react-redux'
-// import { DevTool } from '@hookform/devtools'
 import { Form, Button, Divider, Grid } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 import { useTranslation } from 'react-i18next'
@@ -293,7 +292,6 @@ const UpdateUserDetailsForm = () => {
           disabled={isUpdatingUser || !isDirty}
         />
       </Form>
-      {/* <DevTool control={control} placement="top-left" /> */}
     </div>
   )
 }

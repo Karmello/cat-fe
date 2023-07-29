@@ -11,6 +11,17 @@ export default {
       payment: 'Payment',
       deactivation: 'Account deactivation',
     },
+    appSettings: {
+      fields: {
+        theme: {
+          label: 'Theme',
+          options: {
+            light: 'Light',
+            dark: 'Dark',
+          },
+        },
+      },
+    },
     userDetails: {
       fields: {
         username: 'Username',

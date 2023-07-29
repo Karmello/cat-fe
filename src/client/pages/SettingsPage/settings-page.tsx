@@ -10,6 +10,7 @@ import { SectionContainer, FluidMenu } from 'client/components'
 import { useStoreData } from 'client/hooks'
 import { setPageState } from 'client/store/actions'
 
+import AppSettingsForm from './AppSettingsForm/app-settings-form'
 import UpdateUserDetailsForm from './UpdateUserDetailsForm/update-user-details-form'
 import DeactivateAccounForm from './DeactivateAccountForm/deactivate-account-form'
 import ChangePasswordForm from './ChangePasswordForm/change-password-form'
@@ -88,7 +89,7 @@ const SettingsPage = () => {
         <FluidMenu menuItems={menuItems} activeItemIndex={tabNo - 1}>
           <div style={{ display: tabNo === 1 ? 'initial' : 'none' }}>
             <Divider hidden />
-            light / dark mode
+            <AppSettingsForm />
           </div>
           <div style={{ display: tabNo === 2 ? 'initial' : 'none' }}>
             <Divider hidden />

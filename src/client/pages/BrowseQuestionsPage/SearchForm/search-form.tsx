@@ -3,7 +3,6 @@ import { UseFormReturn, Controller } from 'react-hook-form'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Divider, Label, Icon, Form, Dropdown, Input } from 'semantic-ui-react'
-// import { DevTool } from '@hookform/devtools'
 
 import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
 import { PageKey, State, BrowseQuestionsFormValues } from 'client/utils'
@@ -145,7 +144,6 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
         >
           {t('browseQuestionsPage.buttons.clear')}
         </Button>
-        {/* <DevTool control={control} placement="top-left" /> */}
       </Form>
     </>
   )

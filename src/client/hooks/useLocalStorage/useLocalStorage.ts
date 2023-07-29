@@ -1,12 +1,12 @@
 export default () => {
   const getItem = (key: string): string | null => {
-    let token: string
+    let value: string
     try {
-      token = window.localStorage.getItem(key)
+      value = window.localStorage.getItem(key)
     } catch {
-      token = null
+      value = null
     }
-    return token
+    return value
   }
 
   const setItem = (key: string, value: string): void => {

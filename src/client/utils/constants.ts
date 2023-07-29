@@ -13,6 +13,7 @@ export const COUNTRY_FLAG_SIZE = 48
 export const SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS = 50
 
 export const BLACK = '#002e63'
+export const DEFAULT_THEME = 'light'
 
 export const CURRENCIES = {
   [Lang.PL]: Currency.PLN,

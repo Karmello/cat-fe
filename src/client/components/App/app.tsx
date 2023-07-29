@@ -5,7 +5,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
 import { X_AUTH_TOKEN, AppMsgCode } from 'atw-shared/utils'
-import { State } from 'client/utils'
+import { DEFAULT_THEME, State } from 'client/utils'
 import { setupSocket } from 'client/setup/socket'
 import { RootPage } from 'client/pages'
 import { useSnackBar, useLocalStorage, useStoreData } from 'client/hooks'
@@ -32,6 +32,9 @@ const App = () => {
   ).open
 
   useEffect(() => {
+    const html = document.querySelector('html')
+    html.dataset.theme = getItem('THEME') || DEFAULT_THEME
+
     setupSocket(dispatch, navigate, removeItem, setLoggedOut, apiPath)
 
     const jssStyles = document.querySelector('#jss-server-side')

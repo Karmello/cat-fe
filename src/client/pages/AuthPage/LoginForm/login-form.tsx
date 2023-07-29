@@ -1,6 +1,5 @@
 import { useCallback } from 'react'
 import { useForm } from 'react-hook-form'
-// import { DevTool } from '@hookform/devtools'
 import { Form, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
@@ -100,7 +99,6 @@ const LoginForm = ({ handleLogin, isLoading }: Props) => {
           disabled={isLoading}
         />
       </Form>
-      {/* <DevTool control={control} placement="top-left" /> */}
     </>
   )
 }
