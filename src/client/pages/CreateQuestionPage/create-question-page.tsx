@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Divider } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
@@ -10,12 +10,8 @@ import { useGetQuestionCategories, useCreateQuestion } from 'client/api'
 import { useSnackBar, useAppForm, useStoreData } from 'client/hooks'
 
 import NewQuestionForm from './NewQuestionForm/new-question-form'
-import PreviewForm from './PreviewForm/preview-form'
 
 const CreateQuestionPage = () => {
-  const [visibleForm, setVisibleForm] = useState<'NEW_QUESTION_FORM' | 'PREVIEW_FORM'>(
-    'NEW_QUESTION_FORM'
-  )
   const { displaySnackBar } = useSnackBar()
   const dispatch = useDispatch()
   const { getCreateQuestionInitialValues } = useAppForm()
@@ -25,7 +21,6 @@ const CreateQuestionPage = () => {
   const { mutateAsync: createQuestion, isLoading: isCreatingQuestion } =
     useCreateQuestion({
       onSuccess: data => {
-        setVisibleForm('NEW_QUESTION_FORM')
         dispatch(setNewQuestion(data.question))
         dispatch(toggleModal(ModalName.QuestionModal, true, data.question._id.toString()))
 
@@ -34,8 +29,6 @@ const CreateQuestionPage = () => {
         }
       },
       onError: err => {
-        setVisibleForm('NEW_QUESTION_FORM')
-
         if (err?.msg) {
           displaySnackBar(err.msg)
         }
@@ -81,28 +74,16 @@ const CreateQuestionPage = () => {
 
   return (
     <SectionContainer name={PageKey.CreateQuestionPage}>
-      {visibleForm === 'NEW_QUESTION_FORM' && (
-        <NewQuestionForm
-          form={form}
-          onSubmit={() => {
-            window.scrollTo(0, 0)
-            setVisibleForm('PREVIEW_FORM')
-          }}
-          isFetchingCategories={isFetchingCategories}
-          categories={categories}
-        />
-      )}
-      {visibleForm === 'PREVIEW_FORM' && (
-        <PreviewForm
-          form={form}
-          onGoBack={() => {
-            window.scrollTo(0, 0)
-            setVisibleForm('NEW_QUESTION_FORM')
-          }}
-          handleCreateQuestion={handleCreateQuestion}
-          isLoading={isCreatingQuestion}
-        />
-      )}
+      <NewQuestionForm
+        form={form}
+        onSubmit={() => {
+          window.scrollTo(0, 0)
+          handleCreateQuestion()
+        }}
+        isCreatingQuestion={isCreatingQuestion}
+        isFetchingCategories={isFetchingCategories}
+        categories={categories}
+      />
       <Divider hidden section />
     </SectionContainer>
   )

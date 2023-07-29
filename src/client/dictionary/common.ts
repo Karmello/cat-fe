@@ -18,6 +18,7 @@ export default {
       preview: 'Preview',
       terminate: 'Terminate',
       share: 'Share',
+      create: 'Create',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',

@@ -2,8 +2,8 @@ import { useEffect, useCallback, useMemo } from 'react'
 import { Divider, Form, Button, Segment, Dropdown } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import { UseFormReturn, Controller } from 'react-hook-form'
-// import { DevTool } from '@hookform/devtools'
 import times from 'lodash/times'
+import isEmpty from 'lodash/isEmpty'
 
 import {
   MAX_NUM_OF_ANSWERS,
@@ -23,18 +23,25 @@ import styles from './new-question-form.module.scss'
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
   onSubmit: () => void
+  isCreatingQuestion: boolean
   isFetchingCategories: boolean
   categories: { key: string; value: string; text: string }[]
 }
 
-const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: Props) => {
+const NewQuestionForm = ({
+  form,
+  onSubmit,
+  isCreatingQuestion,
+  isFetchingCategories,
+  categories,
+}: Props) => {
   const { t } = useTranslation()
 
   const {
     control,
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isDirty },
     reset,
     resetField,
     setValue,
@@ -360,6 +367,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
                         selection
                         fluid
                         multiple
+                        disabled={isCreatingQuestion}
                       />
                     )}
                     error={
@@ -378,6 +386,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
             <Form.Input
               control={textInput}
               label={t('createQuestionPage.fields.yourQuestion')}
+              disabled={isCreatingQuestion}
               error={
                 errors.text ? { content: errors.text.message, pointing: 'below' } : null
               }
@@ -390,7 +399,7 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
                   <Form.Input
                     control={control}
                     label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}
-                    disabled={i + 1 > numOfAnswers}
+                    disabled={isCreatingQuestion || i + 1 > numOfAnswers}
                     error={
                       errors.answers?.[i + 1]
                         ? {
@@ -407,16 +416,17 @@ const NewQuestionForm = ({ form, onSubmit, isFetchingCategories, categories }: P
             <Divider section hidden />
             <Button
               type="submit"
-              content={t('common.buttons.preview')}
+              loading={isCreatingQuestion}
+              content={t('common.buttons.create')}
               className={globalStyles.primaryBtn}
             />
             <Button
               content={t('common.buttons.reset')}
+              disabled={isCreatingQuestion || (!isDirty && isEmpty(errors))}
               onClick={onResetBtnClick}
               className={globalStyles.secondaryBtn}
             />
           </div>
-          {/* <DevTool control={control} placement="top-left" /> */}
         </>
       </FluidMenu>
     </Form>
