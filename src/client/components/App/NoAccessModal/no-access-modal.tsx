@@ -1,11 +1,14 @@
 import { useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Icon, Modal, Button } from 'semantic-ui-react'
+import { Button, Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
+import { ModalDialog } from 'client/components'
+
+import globalStyles from 'src/client/styles/globals.module.scss'
 
 const NoAccessModal = () => {
   const { t } = useTranslation()
@@ -33,21 +36,26 @@ const NoAccessModal = () => {
 
   return useMemo(() => {
     const onClose = () => dispatch(toggleModal(ModalName.NoAccessModal, false))
-    const icon = <Icon name="lock" color="red" style={{ marginRight: 10 }} />
 
     return (
-      <Modal size="tiny" open={isNoAccessModalOpen} onClose={onClose} centered={true}>
-        <Modal.Header>
-          {icon}
-          {t('app.modals.noAccess.header')}
-        </Modal.Header>
-        <Modal.Content>{MSG_TEXT[accountStatus]}</Modal.Content>
-        <Modal.Actions>
-          <Button.Group>
-            <Button content={t('common.buttons.close')} onClick={onClose} />
-          </Button.Group>
-        </Modal.Actions>
-      </Modal>
+      <ModalDialog
+        open={isNoAccessModalOpen}
+        iconName="lock"
+        title={t('app.modals.noAccess.header')}
+        onClose={onClose}
+        Content={() => (
+          <Header as="h4" className={globalStyles.text}>
+            {MSG_TEXT[accountStatus]}
+          </Header>
+        )}
+        Actions={() => (
+          <Button
+            className={globalStyles.secondaryBtn}
+            content={t('common.buttons.close')}
+            onClick={onClose}
+          />
+        )}
+      />
     )
   }, [isNoAccessModalOpen, accountStatus, MSG_TEXT, dispatch, t])
 }

@@ -150,7 +150,6 @@ const Question = ({ data, isMakingRequest }: Props) => {
       }
     } else {
       dispatch(toggleModal(ModalName.NoAccessModal, true))
-      return Promise.reject()
     }
   }
 

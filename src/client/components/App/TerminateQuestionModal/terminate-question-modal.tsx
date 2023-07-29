@@ -1,13 +1,16 @@
 import { useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useQueryClient } from '@tanstack/react-query'
-import { Form, Button, Modal, Icon, Loader, Segment, Divider } from 'semantic-ui-react'
+import { Button, Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { ModalName, State } from 'client/utils'
 import { useSnackBar } from 'client/hooks'
 import { useTerminateQuestion, useGetQuestion } from 'client/api'
 import { toggleModal } from 'client/store/actions'
+import { ModalDialog } from 'client/components'
+
+import globalStyles from 'src/client/styles/globals.module.scss'
 
 const TerminateQuestionModal = () => {
   const queryClient = useQueryClient()
@@ -56,43 +59,33 @@ const TerminateQuestionModal = () => {
     }
 
     return (
-      <Modal
-        size="tiny"
+      <ModalDialog
         open={isTerminateQuestionModalOpen}
+        iconName="stop circle outline"
+        title={t('app.modals.terminateQuestion.header')}
         onClose={onCloseClick}
-        centered={true}
-      >
-        <Modal.Header>
-          <Icon name="stop circle outline" color="black" style={{ marginRight: 10 }} />
-          {t('app.modals.terminateQuestion.header')}
-        </Modal.Header>
-        <Modal.Content>
-          {t('app.modals.terminateQuestion.description')}
-          {isTerminating && (
-            <Segment basic padded>
-              <Divider hidden />
-              <Form loading={true}>
-                <Loader />
-              </Form>
-            </Segment>
-          )}
-        </Modal.Content>
-        <Modal.Actions>
-          <Button.Group>
+        Content={() => (
+          <Header as="h4" className={globalStyles.text}>
+            {t('app.modals.terminateQuestion.description')}
+          </Header>
+        )}
+        Actions={() => (
+          <>
+            <Button
+              loading={isTerminating}
+              content={t('common.buttons.terminate')}
+              onClick={onTerminate}
+              className={globalStyles.warningBtn}
+            />
             <Button
               disabled={isTerminating}
               content={t('common.buttons.cancel')}
               onClick={onCloseClick}
+              className={globalStyles.secondaryBtn}
             />
-            <Button
-              disabled={isTerminating}
-              content={t('common.buttons.terminate')}
-              onClick={onTerminate}
-              color="black"
-            />
-          </Button.Group>
-        </Modal.Actions>
-      </Modal>
+          </>
+        )}
+      />
     )
   }, [
     isTerminateQuestionModalOpen,
