@@ -10,11 +10,14 @@ export default () => {
     toast[type](text)
   }
 
-  const displaySnackBarWithLink = ({ type, text }: AppMsg, href: string) => {
+  const displaySnackBarWithLink = (
+    { type, text }: AppMsg,
+    { linkText, href }: { linkText: string; href: string }
+  ) => {
     toast[type](() => (
       <>
         <div>{text}</div>
-        <div>{href}</div>
+        <a href={href}>{linkText}</a>
       </>
     ))
   }

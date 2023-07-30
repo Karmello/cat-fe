@@ -166,7 +166,10 @@ const Question = ({ data, isMakingRequest }: Props) => {
         type: AppMsgType.Success,
         text: t('question.contextMenu.msgs.linkCopied'),
       },
-      t('question.contextMenu.msgs.open')
+      {
+        linkText: t('question.contextMenu.msgs.open'),
+        href,
+      }
     )
   }
 
