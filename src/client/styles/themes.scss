@@ -1,4 +1,3 @@
-$white: #ffffff;
 $snow-white: #fffafa;
 $ghost-white: #f8f8ff;
 $ivory-white: #fffff0;
@@ -7,8 +6,6 @@ $charleston-green: #232b2b;
 $raisin-black: #242124;
 $eerie-black: #1b1b1b;
 $rose-red: #ab4e52;
-$gold-yellow: #ffd700;
-$pear-yellow: #d1e231;
 $twinbed-blue: #bedbed;
 
 $light-bg: $snow-white;
@@ -36,6 +33,10 @@ html {
   --icon: #{$rose-red};
   --category-chip: #{$dark-text};
   --category-chip-bg: #{$twinbed-blue};
+  --warning-btn: #{$rose-red};
+  --warning-btn-text: #{$snow-white};
+  --fluid-menu-active-btn: #{$twinbed-blue};
+  --fluid-menu-active-btn-text: #{$cool-black};
 }
 
 html[data-theme='light'] {
@@ -50,12 +51,8 @@ html[data-theme='light'] {
   --container-element: #{$snow-white};
   --primary-btn: #{$cool-black};
   --primary-btn-text: #{$snow-white};
-  --warning-btn: #{$rose-red};
-  --warning-btn-text: #{$snow-white};
   --fluid-menu-btn: #{$snow-white};
   --fluid-menu-btn-text: #{$cool-black};
-  --fluid-menu-active-btn: #{$twinbed-blue};
-  --fluid-menu-active-btn-text: #{$cool-black};
   --border: #{$light-border};
   --dimmer: #{$dark-dimmer};
 }
@@ -72,12 +69,8 @@ html[data-theme='dark'] {
   --container-element: #{$eerie-black};
   --primary-btn: #{$twinbed-blue};
   --primary-btn-text: #{$cool-black};
-  --warning-btn: #{$rose-red};
-  --warning-btn-text: #{$snow-white};
   --fluid-menu-btn: #{$eerie-black};
   --fluid-menu-btn-text: #{$light-text};
-  --fluid-menu-active-btn: #{$twinbed-blue};
-  --fluid-menu-active-btn-text: #{$cool-black};
   --border: #{$dark-border};
   --dimmer: #{$light-dimmer};
 }
