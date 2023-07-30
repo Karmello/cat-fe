@@ -1,4 +1,4 @@
-import { Filter, IQuestion, IUser, AccountStatus, AppMsgType } from 'atw-shared/utils'
+import { Filter, IQuestion, IUser, AccountStatus } from 'atw-shared/utils'
 import { YES, NO, PageKey, ModalName } from 'client/utils'
 
 export type QuestionStatsData = {
@@ -89,12 +89,6 @@ export type Action = {
       questionNo?: number
     }
   } & {
-    snackBarConfig: {
-      type: AppMsgType
-      msg: string
-      link: { text: string; href: string }
-    }
-  } & {
     pageConfig: {
       pageKey: PageKey
       config: Record<string, unknown>
@@ -160,12 +154,4 @@ export type ApiState = {
 
 export type AppState = {
   accountStatus: AccountStatus
-  snackBar: {
-    type: AppMsgType
-    msg: string
-    link?: {
-      text: string
-      href: string
-    }
-  }
 }

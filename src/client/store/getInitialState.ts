@@ -19,10 +19,6 @@ export default (state: State) => {
     },
     app: {
       accountStatus: AccountStatus.UNKNOWN,
-      snackBar: {
-        type: null,
-        msg: '',
-      },
     },
     modal: {
       [ModalName.QuestionModal]: {

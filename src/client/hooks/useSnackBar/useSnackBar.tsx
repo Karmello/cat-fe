@@ -10,6 +10,15 @@ export default () => {
     toast[type](text)
   }
 
+  const displaySnackBarWithLink = ({ type, text }: AppMsg, href: string) => {
+    toast[type](() => (
+      <>
+        <div>{text}</div>
+        <div>{href}</div>
+      </>
+    ))
+  }
+
   const displayRequestTimeoutError = () => {
     toast.error(t('common.errors.requestTimeout'))
   }
@@ -20,6 +29,7 @@ export default () => {
 
   return {
     displaySnackBar,
+    displaySnackBarWithLink,
     displayRequestTimeoutError,
     displaySomethingWentWrongError,
   }

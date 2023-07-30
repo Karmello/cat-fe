@@ -10,7 +10,7 @@ import values from 'lodash/values'
 
 import { IQuestion, AppMsgType } from 'atw-shared/utils'
 import { ModalName, QuestionSubmitFormValues, State, APP_ICONS } from 'client/utils'
-import { toggleModal, toggleSnackBar } from 'client/store/actions'
+import { toggleModal } from 'client/store/actions'
 import { useSnackBar, useStoreData } from 'client/hooks'
 import { copyToClipboard } from 'client/helpers'
 import { Loader } from 'client/components'
@@ -44,7 +44,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
   const { pathname } = useLocation()
   const dispatch = useDispatch()
-  const { displaySnackBar } = useSnackBar()
+  const { displaySnackBar, displaySnackBarWithLink } = useSnackBar()
   const { isAccountConfirmed } = useStoreData()
 
   const { tab, user, categories, search, pageNo } = useSelector(
@@ -161,11 +161,12 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const onShareBtnClick = () => {
     const href = window.location.origin + '/question?_id=' + question._id
     copyToClipboard(href)
-    dispatch(
-      toggleSnackBar(AppMsgType.Success, t('question.contextMenu.msgs.linkCopied'), {
-        text: t('question.contextMenu.msgs.open'),
-        href,
-      })
+    displaySnackBarWithLink(
+      {
+        type: AppMsgType.Success,
+        text: t('question.contextMenu.msgs.linkCopied'),
+      },
+      t('question.contextMenu.msgs.open')
     )
   }
 

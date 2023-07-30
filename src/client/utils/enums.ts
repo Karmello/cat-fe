@@ -4,7 +4,6 @@ export enum ActionName {
   SetPageState = 'SET_PAGE_STATE',
   SetUser = 'SET_USER',
   ToggleModal = 'TOGGLE_MODAL',
-  ToggleSnackBar = 'TOGGLE_SNACK_BAR',
 }
 
 export enum Currency {
