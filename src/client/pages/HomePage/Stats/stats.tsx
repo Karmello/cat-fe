@@ -1,13 +1,12 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Statistic, Loader, Segment } from 'semantic-ui-react'
+import { Statistic, Segment } from 'semantic-ui-react'
 
 import { formatNumber } from 'client/helpers'
 
 import styles from './stats.module.scss'
 
 type Props = {
-  isLoading: boolean
   stats: {
     count: {
       users: number
@@ -20,9 +19,7 @@ type Props = {
 const valueStyle = { fontWeight: 'bold' }
 const labelStyle = { marginTop: '10px' }
 
-const Spinner = <Loader active inline size="tiny" style={{ fontSize: 'initial' }} />
-
-const Stats = ({ isLoading, stats }: Props) => {
+const Stats = ({ stats }: Props) => {
   const { t } = useTranslation()
 
   return useMemo(() => {
@@ -43,10 +40,10 @@ const Stats = ({ isLoading, stats }: Props) => {
     const answersCount = formatNumber(stats.count.answers)
 
     const StatisticGroup = ({ horizontal = false }: { horizontal?: boolean }) => (
-      <Statistic.Group size="small" widths="3" color="black" horizontal={horizontal}>
+      <Statistic.Group size="small" widths="3" horizontal={horizontal}>
         <Statistic>
           <Statistic.Value>
-            <div style={valueStyle}>{isLoading ? Spinner : usersCount}</div>
+            <div style={valueStyle}>{usersCount}</div>
           </Statistic.Value>
           <Statistic.Label>
             <div style={labelStyle}>{usersLabel}</div>
@@ -54,7 +51,7 @@ const Stats = ({ isLoading, stats }: Props) => {
         </Statistic>
         <Statistic>
           <Statistic.Value>
-            <div style={valueStyle}>{isLoading ? Spinner : questionsCount}</div>
+            <div style={valueStyle}>{questionsCount}</div>
           </Statistic.Value>
           <Statistic.Label>
             <div style={labelStyle}>{questionsLabel}</div>
@@ -62,7 +59,7 @@ const Stats = ({ isLoading, stats }: Props) => {
         </Statistic>
         <Statistic>
           <Statistic.Value>
-            <div style={valueStyle}>{isLoading ? Spinner : answersCount}</div>
+            <div style={valueStyle}>{answersCount}</div>
           </Statistic.Value>
           <Statistic.Label>
             <div style={labelStyle}>{answersLabel}</div>
@@ -83,7 +80,7 @@ const Stats = ({ isLoading, stats }: Props) => {
         </div>
       </Segment>
     )
-  }, [stats, isLoading, t])
+  }, [stats, t])
 }
 
 Stats.defaultProps = {

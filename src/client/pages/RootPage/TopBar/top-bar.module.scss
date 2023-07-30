@@ -8,7 +8,8 @@
 }
 
 .menuItem:first-child {
-  color: var(--light-text-highlighted) !important;
+  color: var(--highlighted-text) !important;
+  text-shadow: var(--highlighted-text) 0 0 2px;
 }
 
 .dropdown,
@@ -23,5 +24,5 @@
 }
 
 .dropdownItem:hover > span {
-  color: var(--light-text-highlighted) !important;
+  color: var(--highlighted-text) !important;
 }

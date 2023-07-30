@@ -1,10 +1,7 @@
 .container {
   background-color: var(--container-element) !important;
   border: none !important;
-}
-
-.loaderContainer {
-  margin: 25px;
+  min-height: 336px;
 }
 
 .userInfoSection {

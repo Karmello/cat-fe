@@ -48,6 +48,11 @@
   border-radius: 5px;
 }
 
+.textMarked {
+  color: var(--text-inverted) !important;
+  background-color: var(--bg-inverted) !important;
+}
+
 .percentageCell {
   min-width: 75px;
 }
@@ -65,4 +70,8 @@
 
 .columnChartContainer > div {
   margin: 0 auto;
+}
+
+.divider {
+  margin: 6px 0 6px 0 !important;
 }

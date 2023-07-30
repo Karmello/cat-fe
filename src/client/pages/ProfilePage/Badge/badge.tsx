@@ -1,4 +1,4 @@
-import { Header, Icon, Divider, Segment, Button, Loader, Popup } from 'semantic-ui-react'
+import { Header, Icon, Divider, Segment, Button, Popup } from 'semantic-ui-react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
@@ -7,6 +7,7 @@ import { COUNTRY_FLAG_SIZE, PageKey, State } from 'client/utils'
 import { useDate, useUrlManager, usePage, useStoreData } from 'client/hooks'
 import { useGetCountries } from 'client/api'
 import { setPageState } from 'client/store/actions'
+import { Loader } from 'client/components'
 
 import Stats from './Stats/stats'
 
@@ -60,11 +61,7 @@ const Badge = ({ data, isLoading }: Props) => {
 
   return (
     <Segment padded className={styles.container}>
-      {isLoading && (
-        <div className={styles.loaderContainer}>
-          <Loader active />
-        </div>
-      )}
+      <Loader active={isLoading} />
       {!isLoading && (
         <>
           <div className={styles.userInfoSection}>

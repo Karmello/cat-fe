@@ -45,7 +45,7 @@ const HomePage = () => {
       <>
         <Steps />
         <Divider hidden section />
-        <Stats isLoading={stats.isFetching} stats={stats.data} />
+        <Stats stats={stats.data} />
         <Divider hidden section />
         <UsersList />
         <Divider hidden />
@@ -57,7 +57,7 @@ const HomePage = () => {
         <Divider hidden section />
       </>
     )
-  }, [stats.data, stats.isFetching, topQuestions.data, topQuestions.isFetching, t])
+  }, [stats.data, topQuestions.data, topQuestions.isFetching, t])
 }
 
 export default HomePage

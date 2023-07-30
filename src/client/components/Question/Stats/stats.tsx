@@ -56,7 +56,7 @@ const Stats = ({ currentQuestion }: Props) => {
                           i < currentQuestion.answers.length &&
                           votesData[i] &&
                           votesData[i].didAuthUserVote
-                            ? globalStyles.textHighlightedBg
+                            ? styles.textMarked
                             : globalStyles.text
                         }
                       >
@@ -70,7 +70,7 @@ const Stats = ({ currentQuestion }: Props) => {
                       style={{
                         borderLeft:
                           votesCount && i < currentQuestion.answers.length
-                            ? '1px solid rgba(34, 36, 38, 0.15)'
+                            ? '1px solid var(--border)'
                             : 'none',
                       }}
                     >
@@ -80,11 +80,9 @@ const Stats = ({ currentQuestion }: Props) => {
                     </div>
                   </div>
                 </div>
-                {i < currentQuestion.answers.length - 1 && (
-                  <Divider style={{ margin: '7px 0 8px 0' }} />
-                )}
+                <Divider hidden className={styles.divider} />
                 {i === currentQuestion.answers.length - 1 && (
-                  <Divider style={{ margin: '7px 0 18px 0' }} />
+                  <Divider section className={styles.divider} />
                 )}
               </div>
             )

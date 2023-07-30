@@ -10,7 +10,9 @@ type Props = {
 const PageContainer = ({ children }: Props) => {
   return (
     <Container fluid>
-      <div className={styles.pageContainer}>{children}</div>
+      <div style={{ minHeight: '100vh' }} className={styles.pageContainer}>
+        {children}
+      </div>
     </Container>
   )
 }

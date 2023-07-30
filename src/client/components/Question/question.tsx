@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Divider, Segment, Button } from 'semantic-ui-react'
+import { Divider, Button } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
@@ -13,6 +13,7 @@ import { ModalName, QuestionSubmitFormValues, State, APP_ICONS } from 'client/ut
 import { toggleModal, toggleSnackBar } from 'client/store/actions'
 import { useSnackBar, useStoreData } from 'client/hooks'
 import { copyToClipboard } from 'client/helpers'
+import { Loader } from 'client/components'
 
 import {
   useGetTopQuestions,
@@ -221,59 +222,58 @@ const Question = ({ data, isMakingRequest }: Props) => {
       </div>
       <Divider hidden />
       <div {...(useSwipeHandlers ? swipeHandlers : {})}>
-        <Segment basic loading={isMakingRequest} style={{ padding: 0 }}>
-          <Heading data={question} />
-          <div style={{ visibility: isMakingRequest ? 'hidden' : 'visible' }}>
-            {displaySubmitForm ? (
-              <SubmitForm
-                question={question}
-                isInReanswerMode={isInReanswerMode}
-                setIsInReanswerMode={setIsInReanswerMode}
-                onSubmit={onSubmit}
-                isLoading={isCreatingAnswer || isUpdatingAnswer}
-              />
-            ) : (
-              <Stats currentQuestion={question} />
-            )}
-            <Divider section />
-            {!isInReanswerMode && (
-              <div className={styles.actionBtnsContainer}>
-                {isFollowable && (
-                  <Button
-                    className={globalStyles.secondaryBtn}
-                    icon={
-                      question.meta?.isFollowedByRequestor
-                        ? APP_ICONS.unfollow
-                        : APP_ICONS.followed
-                    }
-                    content={
-                      question.meta?.isFollowedByRequestor
-                        ? t('question.buttons.unfollow')
-                        : t('question.buttons.follow')
-                    }
-                    onClick={onFollowBtnClick}
-                    loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
-                  />
-                )}
+        <Heading data={question} />
+        <div style={{ visibility: isMakingRequest ? 'hidden' : 'visible' }}>
+          {displaySubmitForm ? (
+            <SubmitForm
+              question={question}
+              isInReanswerMode={isInReanswerMode}
+              setIsInReanswerMode={setIsInReanswerMode}
+              onSubmit={onSubmit}
+              isLoading={isCreatingAnswer || isUpdatingAnswer}
+            />
+          ) : (
+            <Stats currentQuestion={question} />
+          )}
+          <Divider section />
+          {!isInReanswerMode && (
+            <div className={styles.actionBtnsContainer}>
+              {isFollowable && (
                 <Button
                   className={globalStyles.secondaryBtn}
-                  icon={APP_ICONS.share}
-                  content={t('common.buttons.share')}
-                  onClick={onShareBtnClick}
+                  icon={
+                    question.meta?.isFollowedByRequestor
+                      ? APP_ICONS.unfollow
+                      : APP_ICONS.followed
+                  }
+                  content={
+                    question.meta?.isFollowedByRequestor
+                      ? t('question.buttons.unfollow')
+                      : t('question.buttons.follow')
+                  }
+                  onClick={onFollowBtnClick}
+                  loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
                 />
-                {displayCloseBtn && (
-                  <Button
-                    className={globalStyles.secondaryBtn}
-                    icon={APP_ICONS.close}
-                    content={t('common.buttons.close')}
-                    onClick={onCloseBtnClick}
-                  />
-                )}
-              </div>
-            )}
-          </div>
-        </Segment>
+              )}
+              <Button
+                className={globalStyles.secondaryBtn}
+                icon={APP_ICONS.share}
+                content={t('common.buttons.share')}
+                onClick={onShareBtnClick}
+              />
+              {displayCloseBtn && (
+                <Button
+                  className={globalStyles.secondaryBtn}
+                  icon={APP_ICONS.close}
+                  content={t('common.buttons.close')}
+                  onClick={onCloseBtnClick}
+                />
+              )}
+            </div>
+          )}
+        </div>
       </div>
+      <Loader active={isMakingRequest} />
     </>
   )
 }

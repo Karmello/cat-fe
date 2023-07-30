@@ -1,19 +1,14 @@
 import { useMemo } from 'react'
-import { Loader as SemanticLoader } from 'semantic-ui-react'
+import { Loader as SemanticLoader, LoaderProps } from 'semantic-ui-react'
 
 import styles from './loader.module.scss'
 
-type Props = {
-  isLoading: boolean
-  text?: string
-}
-
-const Loader = ({ isLoading, text = '' }: Props) => {
+const Loader = (props: LoaderProps) => {
   return useMemo(() => {
-    if (!isLoading) return null
+    if (!props.active) return null
 
-    return <SemanticLoader className={styles.loader} active={true} content={text} />
-  }, [isLoading, text])
+    return <SemanticLoader className={styles.loader} {...props} />
+  }, [props])
 }
 
 export default Loader

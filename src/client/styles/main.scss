@@ -1,8 +1,8 @@
 @use 'src/client/styles/themes.scss';
 
 body {
-  overflow-y: scroll;
   background-color: var(--bg);
+  overflow-y: scroll;
 }
 
 button {

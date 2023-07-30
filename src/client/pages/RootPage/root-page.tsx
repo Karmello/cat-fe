@@ -96,7 +96,7 @@ const RootPage = () => {
   }, [])
 
   if (token && !isUserLoggedIn && !isSuccess && !isError) {
-    return <Loader isLoading text={t('rootPage.loader.content')} />
+    return <Loader active content={t('rootPage.loader.content')} />
   }
 
   if (isUserLoggedIn && ['/auth'].includes(pathname)) {
