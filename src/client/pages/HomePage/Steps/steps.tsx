@@ -9,49 +9,49 @@ const Steps = () => {
   const { t } = useTranslation()
 
   return (
-    <Grid columns="4" stackable divided className={styles.steps}>
+    <Grid columns="4" stackable divided>
       <Grid.Column>
         <Header as="h3">
-          <div style={{ marginBottom: '8px' }}>
+          <div>
             <Icon name="search" className={globalStyles.icon} />
-            <span style={{ marginLeft: '8px' }}>{t('homePage.steps.browse.title')}</span>
+            <span className={styles.title}>{t('homePage.steps.browse.title')}</span>
           </div>
-          <Header.Subheader>
-            <span>{t('homePage.steps.browse.description')}</span>
-          </Header.Subheader>
+        </Header>
+        <Header as="h4">
+          <div className={styles.content}>{t('homePage.steps.browse.description')}</div>
         </Header>
       </Grid.Column>
       <Grid.Column>
         <Header as="h3">
-          <div style={{ marginBottom: '8px' }}>
+          <div>
             <Icon name="checkmark" className={globalStyles.icon} />
-            <span style={{ marginLeft: '8px' }}>{t('homePage.steps.answer.title')}</span>
+            <span className={styles.title}>{t('homePage.steps.answer.title')}</span>
           </div>
-          <Header.Subheader>
-            <span>{t('homePage.steps.answer.description')}</span>
-          </Header.Subheader>
+        </Header>
+        <Header as="h4">
+          <div className={styles.content}>{t('homePage.steps.answer.description')}</div>
         </Header>
       </Grid.Column>
       <Grid.Column>
         <Header as="h3">
-          <div style={{ marginBottom: '8px' }}>
+          <div>
             <Icon name="write" className={globalStyles.icon} />
-            <span style={{ marginLeft: '8px' }}>{t('homePage.steps.create.title')}</span>
+            <span className={styles.title}>{t('homePage.steps.create.title')}</span>
           </div>
-          <Header.Subheader>
-            <span>{t('homePage.steps.create.description')}</span>
-          </Header.Subheader>
+        </Header>
+        <Header as="h4">
+          <div className={styles.content}>{t('homePage.steps.create.description')}</div>
         </Header>
       </Grid.Column>
       <Grid.Column>
         <Header as="h3">
-          <div style={{ marginBottom: '8px' }}>
+          <div>
             <Icon name="share square" className={globalStyles.icon} />
-            <span style={{ marginLeft: '8px' }}>{t('homePage.steps.share.title')}</span>
+            <span className={styles.title}>{t('homePage.steps.share.title')}</span>
           </div>
-          <Header.Subheader>
-            <span>{t('homePage.steps.share.description')}</span>
-          </Header.Subheader>
+        </Header>
+        <Header as="h4">
+          <div className={styles.content}>{t('homePage.steps.share.description')}</div>
         </Header>
       </Grid.Column>
     </Grid>
