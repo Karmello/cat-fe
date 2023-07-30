@@ -7,7 +7,6 @@ const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
 const CopyPlugin = require('copy-webpack-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
-// const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
 
 const { ProvidePlugin } = webpack
 
@@ -75,10 +74,7 @@ module.exports = {
     new ProvidePlugin({ process: 'process/browser' }),
     new MiniCssExtractPlugin(),
     ...(isDevMode
-      ? [
-          new Dotenv({ path: path.resolve(__dirname, '../env/.env') }),
-          // new BundleAnalyzerPlugin({ openAnalyzer: false }),
-        ]
+      ? [new Dotenv({ path: path.resolve(__dirname, '../env/.env') })]
       : [
           new CopyPlugin({
             patterns: [

@@ -43,7 +43,7 @@ const TopBar = () => {
           className={styles.menuItem}
           link
           header
-          as="h3"
+          as="h5"
           onClick={getOnClickHandler('/home')}
         >
           {t('rootPage.topBar.appName')}

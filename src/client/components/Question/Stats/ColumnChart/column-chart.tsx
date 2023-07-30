@@ -1,3 +1,5 @@
+import hexToRgba from 'hex-to-rgba'
+
 import {
   VictoryChart,
   VictoryBar,
@@ -5,8 +7,6 @@ import {
   VictoryTheme,
   VictoryAxis,
 } from 'victory'
-
-import { alpha } from '@material-ui/core/styles'
 
 import { useLocalStorage } from 'client/hooks'
 import { DARK_COLOR, LIGHT_COLOR, QuestionStatsData } from 'client/utils'
@@ -24,7 +24,7 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
   const color = getItem('THEME') === 'dark' ? LIGHT_COLOR : DARK_COLOR
 
   const getColumnColor = ({ index }: { index: number }) => {
-    return alpha(color, Number(data[index].votes / totalVotes))
+    return hexToRgba(color, Number(data[index].votes / totalVotes))
   }
 
   const style = {
@@ -62,10 +62,6 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
         }}
         data={data.map(item => item.chart)}
       />
-      {/* <VictoryAxis
-        dependentAxis
-        style={{ tickLabels: { fill: color }, grid: { stroke: DARK_COLOR } }}
-      /> */}
       <VictoryAxis style={{ grid: { stroke: 'none' }, tickLabels: { fill: color } }} />
     </VictoryChart>
   )

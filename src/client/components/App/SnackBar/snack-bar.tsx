@@ -1,7 +1,5 @@
 import { useCallback, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Snackbar as MaterialSnackbar } from '@material-ui/core'
-import Alert from '@material-ui/lab/Alert'
 
 import { toggleSnackBar } from 'client/store/actions'
 import { State } from 'client/utils'
@@ -30,20 +28,22 @@ const SnackBar = () => {
       </div>
     ) : null
 
-    return (
-      <MaterialSnackbar
-        open={true}
-        autoHideDuration={10000}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-        onClose={onClose}
-      >
-        <Alert elevation={6} severity={type} variant="filled">
-          <div style={msgStyle}>{msg}</div>
-          {Link}
-        </Alert>
-      </MaterialSnackbar>
-    )
-  }, [type, msg, link, onClose])
+    // return (
+    //   <MaterialSnackbar
+    //     open={true}
+    //     autoHideDuration={10000}
+    //     anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+    //     onClose={onClose}
+    //   >
+    //     <Alert elevation={6} severity={type} variant="filled">
+    //       <div style={msgStyle}>{msg}</div>
+    //       {Link}
+    //     </Alert>
+    //   </MaterialSnackbar>
+    // )
+
+    return null
+  }, [type, msg, link])
 }
 
 export default SnackBar

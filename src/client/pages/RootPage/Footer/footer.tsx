@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Segment, Grid, Header } from 'semantic-ui-react'
+import { Segment, Grid, Header, Divider } from 'semantic-ui-react'
 
 import { APP_EMAIL } from 'client/utils'
 
@@ -14,12 +14,13 @@ const Footer = () => {
       <Grid stackable inverted divided columns={1} textAlign="center">
         <Grid.Column width={16} textAlign="center">
           <div className={styles.sectionContainer}>
-            <Header inverted dividing>
-              <Header.Subheader
-                content={t('rootPage.footer.section1.header')}
-                className={styles.header}
-              />
-            </Header>
+            <Header
+              as="h4"
+              inverted
+              content={t('rootPage.footer.section1.header')}
+              className={styles.header}
+            ></Header>
+            <Divider />
             <a href={'mailto:' + APP_EMAIL} className={styles.link}>
               {APP_EMAIL}
             </a>
