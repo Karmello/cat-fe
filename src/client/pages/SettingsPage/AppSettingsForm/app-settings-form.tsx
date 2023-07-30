@@ -83,7 +83,7 @@ const AppSettingsForm = () => {
             )
           }}
         />
-        <Divider section />
+        <Divider section hidden />
         <Button className={globalStyles.primaryBtn} type="submit" disabled={!isDirty}>
           {t('common.buttons.save')}
         </Button>

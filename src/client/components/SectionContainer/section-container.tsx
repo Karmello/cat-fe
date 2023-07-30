@@ -28,10 +28,9 @@ const SectionContainer = ({ name, noTopSpacing, children }: Props) => {
   return (
     <Segment raised className={styles.container}>
       <Segment
-        className={styles.headerSection}
-        style={{
-          borderRadius: expandable && !isExpanded ? '4px' : undefined,
-        }}
+        className={
+          !expandable || isExpanded ? styles.headerSectionExpanded : styles.headerSection
+        }
         attached="top"
       >
         <Header as="h4">

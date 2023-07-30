@@ -23,12 +23,17 @@
   margin: 0 !important;
 }
 
+.ui.menu .item:before {
+  background: none !important;
+}
+
 .ui.checkbox {
   min-height: 13px !important;
 }
 
 .ui.dimmer {
   padding: 0 !important;
+  background-color: var(--dimmer) !important;
 }
 
 .modals.dimmer .ui.scrolling.modal {

@@ -3,6 +3,10 @@
   background-color: var(--dark-bg) !important;
 }
 
+.topBarContainer {
+  border-bottom: 1px solid var(--border);
+}
+
 .menuItem:first-child {
   color: var(--light-text-highlighted) !important;
 }

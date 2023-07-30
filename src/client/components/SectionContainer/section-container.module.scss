@@ -5,15 +5,21 @@
 
 .container,
 .headerSection,
+.headerSectionExpanded,
 .contentSection {
   background-color: var(--container) !important;
   border: none !important;
 }
 
-.headerSection {
+.headerSection,
+.headerSectionExpanded {
+  border: none !important;
   height: 50px !important;
   padding: 0 20px 0 20px !important;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.headerSectionExpanded {
+  border-bottom: 3px solid var(--border) !important;
 }
 
 .contentSection {

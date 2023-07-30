@@ -115,6 +115,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
                     noResultsMessage={t(
                       'browseQuestionsPage.fields.categories.noResultsMessage'
                     )}
+                    disabled={isLoading}
                     search
                     selection
                     fluid
