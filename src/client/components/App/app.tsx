@@ -1,16 +1,16 @@
 import { useLayoutEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
+import { Theme, ToastContainer } from 'react-toastify'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
 import { X_AUTH_TOKEN, AppMsgCode } from 'atw-shared/utils'
-import { State } from 'client/utils'
+import { DEFAULT_THEME, State } from 'client/utils'
 import { setupSocket } from 'client/setup/socket'
 import { RootPage } from 'client/pages'
 import { useSnackBar, useLocalStorage, useStoreData } from 'client/hooks'
 
-import SnackBar from './SnackBar/snack-bar'
 import NoAccessModal from './NoAccessModal/no-access-modal'
 import DeleteQuestionModal from './DeleteQuestionModal/delete-question-modal'
 import TerminateQuestionModal from './TerminateQuestionModal/terminate-question-modal'
@@ -25,16 +25,17 @@ const App = () => {
   const { getItem, removeItem } = useLocalStorage()
   const { setLoggedOut, closeAllModals } = useStoreData()
 
-  const apiPath = useSelector((state: State) => state.environment.API_PATH)
+  const theme = window.localStorage.getItem('THEME') || DEFAULT_THEME
 
+  const apiPath = useSelector((state: State) => state.environment.API_PATH)
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL
   ).open
 
   useLayoutEffect(() => {
+    document.querySelector('html').setAttribute('data-theme', theme)
     setupSocket(dispatch, navigate, removeItem, setLoggedOut, apiPath)
-    const jssStyles = document.querySelector('#jss-server-side')
-    if (jssStyles) jssStyles.parentElement.removeChild(jssStyles)
+
     window.addEventListener('popstate', () => {
       closeAllModals(dispatch)
     })
@@ -78,7 +79,13 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <div id="App">
-        <SnackBar />
+        <ToastContainer
+          position="bottom-right"
+          autoClose={10000}
+          theme={theme as Theme}
+          closeOnClick
+          hideProgressBar
+        />
         <NoAccessModal />
         <DeleteQuestionModal />
         <TerminateQuestionModal />

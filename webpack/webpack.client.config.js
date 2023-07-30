@@ -107,7 +107,7 @@ module.exports = {
       {
         test: /\.css$/,
         include:
-          /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite)[/\\]/,
+          /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite|react-toastify)[/\\]/,
         use: [MiniCssExtractPlugin.loader, 'css-loader'],
       },
       {

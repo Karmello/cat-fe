@@ -1,37 +1,25 @@
-import { useDispatch } from 'react-redux'
+import { toast } from 'react-toastify'
 
-import { AppMsg, AppMsgType } from 'atw-shared/utils'
-import { toggleSnackBar } from 'client/store/actions'
+import { AppMsg } from 'atw-shared/utils'
 import i18n from 'client/dictionary/i18n'
 
 export default () => {
   const { t } = i18n
-  const dispatch = useDispatch()
 
   const displaySnackBar = ({ type, text }: AppMsg) => {
-    dispatch(toggleSnackBar(type, text))
-  }
-
-  const displayInfo = (info: string) => {
-    dispatch(toggleSnackBar(AppMsgType.Info, info))
-  }
-
-  const displayError = (err: string) => {
-    dispatch(toggleSnackBar(AppMsgType.Error, err))
+    toast.success(text)
   }
 
   const displayRequestTimeoutError = () => {
-    dispatch(toggleSnackBar(AppMsgType.Error, t('common.errors.requestTimeout')))
+    toast.error(t('common.errors.requestTimeout'))
   }
 
   const displaySomethingWentWrongError = () => {
-    dispatch(toggleSnackBar(AppMsgType.Error, t('common.errors.somethingWentWrong')))
+    toast.error(t('common.errors.somethingWentWrong'))
   }
 
   return {
     displaySnackBar,
-    displayInfo,
-    displayError,
     displayRequestTimeoutError,
     displaySomethingWentWrongError,
   }
