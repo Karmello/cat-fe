@@ -223,56 +223,56 @@ const Question = ({ data, isMakingRequest }: Props) => {
       <div {...(useSwipeHandlers ? swipeHandlers : {})}>
         <Segment basic loading={isMakingRequest} style={{ padding: 0 }}>
           <Heading data={question} />
-        </Segment>
-        <div style={{ visibility: isMakingRequest ? 'hidden' : 'visible' }}>
-          {displaySubmitForm ? (
-            <SubmitForm
-              question={question}
-              isInReanswerMode={isInReanswerMode}
-              setIsInReanswerMode={setIsInReanswerMode}
-              onSubmit={onSubmit}
-              isLoading={isCreatingAnswer || isUpdatingAnswer}
-            />
-          ) : (
-            <Stats currentQuestion={question} />
-          )}
-          <Divider section />
-          {!isInReanswerMode && (
-            <div className={styles.actionBtnsContainer}>
-              {isFollowable && (
-                <Button
-                  className={globalStyles.secondaryBtn}
-                  icon={
-                    question.meta?.isFollowedByRequestor
-                      ? APP_ICONS.unfollow
-                      : APP_ICONS.followed
-                  }
-                  content={
-                    question.meta?.isFollowedByRequestor
-                      ? t('question.buttons.unfollow')
-                      : t('question.buttons.follow')
-                  }
-                  onClick={onFollowBtnClick}
-                  loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
-                />
-              )}
-              <Button
-                className={globalStyles.secondaryBtn}
-                icon={APP_ICONS.share}
-                content={t('common.buttons.share')}
-                onClick={onShareBtnClick}
+          <div style={{ visibility: isMakingRequest ? 'hidden' : 'visible' }}>
+            {displaySubmitForm ? (
+              <SubmitForm
+                question={question}
+                isInReanswerMode={isInReanswerMode}
+                setIsInReanswerMode={setIsInReanswerMode}
+                onSubmit={onSubmit}
+                isLoading={isCreatingAnswer || isUpdatingAnswer}
               />
-              {displayCloseBtn && (
+            ) : (
+              <Stats currentQuestion={question} />
+            )}
+            <Divider section />
+            {!isInReanswerMode && (
+              <div className={styles.actionBtnsContainer}>
+                {isFollowable && (
+                  <Button
+                    className={globalStyles.secondaryBtn}
+                    icon={
+                      question.meta?.isFollowedByRequestor
+                        ? APP_ICONS.unfollow
+                        : APP_ICONS.followed
+                    }
+                    content={
+                      question.meta?.isFollowedByRequestor
+                        ? t('question.buttons.unfollow')
+                        : t('question.buttons.follow')
+                    }
+                    onClick={onFollowBtnClick}
+                    loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
+                  />
+                )}
                 <Button
                   className={globalStyles.secondaryBtn}
-                  icon={APP_ICONS.close}
-                  content={t('common.buttons.close')}
-                  onClick={onCloseBtnClick}
+                  icon={APP_ICONS.share}
+                  content={t('common.buttons.share')}
+                  onClick={onShareBtnClick}
                 />
-              )}
-            </div>
-          )}
-        </div>
+                {displayCloseBtn && (
+                  <Button
+                    className={globalStyles.secondaryBtn}
+                    icon={APP_ICONS.close}
+                    content={t('common.buttons.close')}
+                    onClick={onCloseBtnClick}
+                  />
+                )}
+              </div>
+            )}
+          </div>
+        </Segment>
       </div>
     </>
   )

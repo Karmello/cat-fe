@@ -8,7 +8,8 @@ import {
 
 import { alpha } from '@material-ui/core/styles'
 
-import { BLACK, QuestionStatsData } from 'client/utils'
+import { useLocalStorage } from 'client/hooks'
+import { DARK_COLOR, LIGHT_COLOR, QuestionStatsData } from 'client/utils'
 import { getColumnsLabels } from '../helpers'
 import { SIZE_CONFIG } from '../constants'
 
@@ -18,8 +19,12 @@ type Props = {
 }
 
 const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
+  const { getItem } = useLocalStorage()
+
+  const color = getItem('THEME') === 'dark' ? LIGHT_COLOR : DARK_COLOR
+
   const getColumnColor = ({ index }: { index: number }) => {
-    return alpha(BLACK, Number(data[index].votes / totalVotes))
+    return alpha(color, Number(data[index].votes / totalVotes))
   }
 
   const style = {
@@ -51,14 +56,14 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
             fill: getColumnColor,
           },
           labels: {
-            fill: BLACK,
+            fill: color,
             ...style,
           },
         }}
         data={data.map(item => item.chart)}
       />
-      <VictoryAxis dependentAxis style={{ tickLabels: { fill: BLACK } }} />
-      <VictoryAxis style={{ grid: { stroke: 'none' }, tickLabels: { fill: BLACK } }} />
+      <VictoryAxis dependentAxis style={{ tickLabels: { fill: color } }} />
+      <VictoryAxis style={{ grid: { stroke: 'none' }, tickLabels: { fill: color } }} />
     </VictoryChart>
   )
 }

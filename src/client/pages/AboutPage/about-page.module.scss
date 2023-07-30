@@ -3,8 +3,14 @@
   margin: 0 auto;
 }
 
+.messageContainer {
+  padding: 0 !important;
+  border: none !important;
+}
+
 .message {
   background-color: var(--container) !important;
+  box-shadow: none !important;
 }
 
 .header {

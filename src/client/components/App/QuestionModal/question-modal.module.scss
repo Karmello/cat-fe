@@ -1,0 +1,9 @@
+.container,
+.content {
+  background-color: var(--container) !important;
+}
+
+.container {
+  height: 100vh !important;
+  overflow-y: scroll !important;
+}

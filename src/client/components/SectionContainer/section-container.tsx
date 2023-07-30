@@ -26,7 +26,7 @@ const SectionContainer = ({ name, noTopSpacing, children }: Props) => {
   }
 
   return (
-    <>
+    <Segment raised className={styles.container}>
       <Segment
         className={styles.headerSection}
         style={{
@@ -71,7 +71,7 @@ const SectionContainer = ({ name, noTopSpacing, children }: Props) => {
           <Divider hidden />
         </Segment>
       </div>
-    </>
+    </Segment>
   )
 }
 

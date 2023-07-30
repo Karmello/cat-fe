@@ -80,3 +80,7 @@ i.clear.dropdown.icon::before {
 .ui.modal .actions > .button {
   margin-left: 0;
 }
+
+.ui.loading.segment::before {
+  background: transparent !important;
+}

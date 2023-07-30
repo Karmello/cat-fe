@@ -12,6 +12,7 @@ import { FormName, AuthenticationFormValues, RegisterFormValues } from 'client/u
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './auth-page.module.scss'
 
 const AuthPage = () => {
@@ -68,7 +69,7 @@ const AuthPage = () => {
             <Message
               info
               content={t('authPage.register.info')}
-              className={styles.message}
+              className={globalStyles.message}
             />
             <Divider hidden />
             <RegisterForm

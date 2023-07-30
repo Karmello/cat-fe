@@ -1,3 +1,9 @@
+.container {
+  padding: 0 !important;
+  border: none !important;
+  background-color: var(--container) !important;
+}
+
 .stats {
   background-color: var(--container);
   border-radius: 10px;

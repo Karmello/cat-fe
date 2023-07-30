@@ -7,6 +7,8 @@ import { Question } from 'client/components'
 import { useGetQuestion } from 'client/api'
 import { usePage } from 'client/hooks'
 
+import styles from './question-page.module.scss'
+
 const QuestionPage = () => {
   const { pathname, search } = useLocation()
   const { navigateTo } = usePage()
@@ -30,7 +32,7 @@ const QuestionPage = () => {
   }, [pathname, search, refetch])
 
   return (
-    <Segment raised loading={isLoadingQuestion} style={{ minHeight: '500px' }}>
+    <Segment raised loading={isLoadingQuestion} className={styles.container}>
       <Question
         data={data?.data[0]}
         isMakingRequest={isFetchingQuestion || !data?.data?.length}

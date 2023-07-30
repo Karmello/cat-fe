@@ -12,11 +12,6 @@
   margin-bottom: 50px;
 }
 
-.message {
-  background-color: var(--message-box-bg) !important;
-  color: var(--text) !important;
-}
-
 @media only screen and (min-width: 1000px) {
   .authPage {
     flex-direction: row;

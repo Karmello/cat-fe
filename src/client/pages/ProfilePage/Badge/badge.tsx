@@ -59,7 +59,7 @@ const Badge = ({ data, isLoading }: Props) => {
   }
 
   return (
-    <Segment padded>
+    <Segment padded className={styles.container}>
       {isLoading && (
         <div className={styles.loaderContainer}>
           <Loader active />

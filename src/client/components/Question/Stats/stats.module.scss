@@ -43,6 +43,11 @@
   flex-flow: row wrap;
 }
 
+.textCell > div {
+  padding: 5px 10px 5px 10px !important;
+  border-radius: 5px;
+}
+
 .percentageCell {
   min-width: 75px;
 }

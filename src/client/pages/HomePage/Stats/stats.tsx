@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Statistic, Loader } from 'semantic-ui-react'
+import { Statistic, Loader, Segment } from 'semantic-ui-react'
 
 import { formatNumber } from 'client/helpers'
 
@@ -72,14 +72,16 @@ const Stats = ({ isLoading, stats }: Props) => {
     )
 
     return (
-      <div className={styles.stats}>
-        <div className={styles.horizontalStats}>
-          <StatisticGroup horizontal />
+      <Segment className={styles.container}>
+        <div className={styles.stats}>
+          <div className={styles.horizontalStats}>
+            <StatisticGroup horizontal />
+          </div>
+          <div className={styles.verticalStats}>
+            <StatisticGroup />
+          </div>
         </div>
-        <div className={styles.verticalStats}>
-          <StatisticGroup />
-        </div>
-      </div>
+      </Segment>
     )
   }, [stats, isLoading, t])
 }

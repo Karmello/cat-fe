@@ -27,7 +27,11 @@ const DeactivateAccounForm = () => {
 
   return (
     <div className={styles.deactivateAccountForm}>
-      <Message content={t('settingsPage.deactivation.info')} className={styles.message} />
+      <Message
+        info
+        content={t('settingsPage.deactivation.info')}
+        className={globalStyles.message}
+      />
       <Divider hidden />
       <Form
         onSubmit={handleSubmit(() => {

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Routes, Route, useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 import { X_AUTH_TOKEN } from 'atw-shared/utils'
 import { State } from 'client/utils'
@@ -26,7 +27,8 @@ import {
   useApiDataMapper,
 } from 'client/hooks'
 
-import Loader from './Loader/loader'
+import { Loader } from 'client/components'
+
 import TopBar from './TopBar/top-bar'
 import Footer from './Footer/footer'
 import AccountActivationMsg from './AccountActivationMsg/account-activation-msg'
@@ -46,6 +48,7 @@ const paths = [
 ]
 
 const RootPage = () => {
+  const { t } = useTranslation()
   const { user } = useSelector((state: State) => state.api)
   const dispatch = useDispatch()
   const { pathname } = useLocation()
@@ -93,7 +96,7 @@ const RootPage = () => {
   }, [])
 
   if (token && !isUserLoggedIn && !isSuccess && !isError) {
-    return <Loader isLoading />
+    return <Loader isLoading text={t('rootPage.loader.content')} />
   }
 
   if (isUserLoggedIn && ['/auth'].includes(pathname)) {

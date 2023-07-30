@@ -44,21 +44,21 @@ const Stats = ({ currentQuestion }: Props) => {
                   <div>
                     <div className={styles.noCell}>
                       {i < currentQuestion.answers.length && (
-                        <Header size="small">{i + 1}.</Header>
+                        <Header size="small" className={globalStyles.text}>
+                          {i + 1}.
+                        </Header>
                       )}
                     </div>
                     <div className={styles.textCell}>
                       <Header
                         size="small"
-                        style={{
-                          backgroundColor:
-                            i < currentQuestion.answers.length &&
-                            votesData[i] &&
-                            votesData[i].didAuthUserVote
-                              ? 'lightyellow'
-                              : 'initial',
-                        }}
-                        className={globalStyles.text}
+                        className={
+                          i < currentQuestion.answers.length &&
+                          votesData[i] &&
+                          votesData[i].didAuthUserVote
+                            ? globalStyles.textHighlightedBg
+                            : globalStyles.text
+                        }
                       >
                         {text}
                       </Header>

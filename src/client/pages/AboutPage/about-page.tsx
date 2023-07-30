@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Message, Header, Divider, Icon, SemanticICONS } from 'semantic-ui-react'
+import { Segment, Message, Header, Divider, Icon, SemanticICONS } from 'semantic-ui-react'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './about-page.module.scss'
@@ -39,7 +39,9 @@ const AboutPage = () => {
 
           return (
             <div key={i}>
-              <Message header={header} content={content} className={styles.message} />
+              <Segment className={styles.messageContainer}>
+                <Message header={header} content={content} className={styles.message} />
+              </Segment>
               <Divider hidden />
             </div>
           )

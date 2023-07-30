@@ -8,6 +8,8 @@ import { toggleModal } from 'client/store/actions'
 import { Question } from 'client/components'
 import { useGetQuestion } from 'client/api'
 
+import styles from './question-modal.module.scss'
+
 const QuestionModal = () => {
   const modal = useSelector((state: State) => state.modal)
   const queryClient = useQueryClient()
@@ -58,9 +60,9 @@ const QuestionModal = () => {
       centered={true}
       size="large"
       onClose={onClose}
-      style={{ height: '100vh', overflowY: 'scroll' }}
+      className={styles.container}
     >
-      <Modal.Content>
+      <Modal.Content className={styles.content}>
         <Question data={data?.data[0]} isMakingRequest={isMakingRequest} />
       </Modal.Content>
     </Modal>
