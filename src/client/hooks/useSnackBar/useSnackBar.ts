@@ -7,7 +7,7 @@ export default () => {
   const { t } = i18n
 
   const displaySnackBar = ({ type, text }: AppMsg) => {
-    toast.success(text)
+    toast[type](text)
   }
 
   const displayRequestTimeoutError = () => {

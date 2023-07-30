@@ -3,11 +3,11 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 
-import { AppMsgType } from 'atw-shared/utils'
+import { AppMsgCode, AppMsgType } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { uploadToBucket } from 'client/aws'
 import { toggleSnackBar } from 'client/store/actions'
-import { useUrlManager, useAvatarBlobs } from 'client/hooks'
+import { useUrlManager, useAvatarBlobs, useSnackBar } from 'client/hooks'
 
 import CropperSection from './CropperSection/cropper-section'
 import ToolsSection from './ToolsSection/tools-section'
@@ -35,6 +35,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const { t } = useTranslation()
   const { getUserAvatarUrl } = useUrlManager()
   const { remove } = useAvatarBlobs()
+  const { displaySnackBar } = useSnackBar()
 
   const { AWS_BUCKET_URL, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = useSelector(
     (state: State) => state.environment
@@ -61,9 +62,9 @@ const UploadAvatarForm = ({ userId }: Props) => {
 
   const onChoose = (e: ChangeEvent<HTMLInputElement>) => {
     if (!/(\.jpg|\.jpeg|\.png)$/i.exec(imageInputElem.value)) {
-      dispatch(
-        toggleSnackBar(AppMsgType.Warning, t('settingsPage.avatar.messages.warning'))
-      )
+      displaySnackBar({
+        text: t('settingsPage.avatar.messages.warning'),
+      })
       return
     }
     setLoading(true)
