@@ -11,6 +11,8 @@ import { useUrlManager, useAvatarBlobs, usePage } from 'client/hooks'
 
 import Badge from './Badge/badge'
 
+import styles from './profile-page.module.scss'
+
 const ProfilePage = () => {
   const { getUserAvatarUrl } = useUrlManager()
   const { remove } = useAvatarBlobs()
@@ -59,7 +61,7 @@ const ProfilePage = () => {
             )}
           </Grid.Column>
           <Grid.Column width={10}>
-            <div style={{ maxWidth: '400px', margin: '0 auto' }}>
+            <div className={styles.badgeContainer}>
               <Badge
                 data={profilePageData?.data}
                 isLoading={isFetching || (!isSuccess && !isError)}

@@ -36,6 +36,7 @@
 
 .icon {
   color: var(--icon) !important;
+  font-size: 16px !important;
 }
 
 .popup {
@@ -51,5 +52,5 @@
 .categoryChip {
   margin: 0 6px 6px 0 !important;
   background-color: var(--category-chip-bg) !important;
-  color: var(--text) !important;
+  color: var(--category-chip) !important;
 }

@@ -26,7 +26,7 @@ type Args = {
 
 export default ({ authType, onSuccess, onError }: Args) => {
   const { displayRequestTimeoutError } = useSnackBar()
-  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
+  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError, 1000)
   const { setItem, removeItem } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 

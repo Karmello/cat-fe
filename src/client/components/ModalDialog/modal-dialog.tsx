@@ -2,6 +2,7 @@ import { FunctionComponent } from 'react'
 import { Icon, Modal, Header, Segment, SemanticICONS } from 'semantic-ui-react'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './modal-dialog.module.scss'
 
 type Props = {
   open: boolean
@@ -14,23 +15,30 @@ type Props = {
 
 const ModalDialog = ({ open, iconName, title, onClose, Content, Actions }: Props) => {
   return (
-    <Modal size="tiny" centered={true} open={open} onClose={onClose}>
+    <Modal
+      size="tiny"
+      centered={true}
+      open={open}
+      onClose={onClose}
+      className={styles.container}
+    >
       <Modal.Header
         content={
           <Header
             as="h4"
-            icon={<Icon name={iconName} />}
+            icon={<Icon name={iconName} className={globalStyles.icon} />}
             content={title}
             className={globalStyles.text}
           />
         }
+        className={styles.header}
       />
-      <Modal.Content>
+      <Modal.Content className={styles.content}>
         <Segment basic>
           <Content />
         </Segment>
       </Modal.Content>
-      <Modal.Actions>
+      <Modal.Actions className={styles.actions}>
         <Actions />
       </Modal.Actions>
     </Modal>

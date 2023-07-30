@@ -6,7 +6,7 @@ $cool-black: #002e63;
 $charleston-green: #232b2b;
 $raisin-black: #242124;
 $eerie-black: #1b1b1b;
-$turkey-red: #a91101;
+$rose-red: #ab4e52;
 $gold-yellow: #ffd700;
 $pear-yellow: #d1e231;
 $twinbed-blue: #bedbed;
@@ -14,13 +14,15 @@ $twinbed-blue: #bedbed;
 $light-bg: $snow-white;
 $dark-bg: $charleston-green;
 $light-text: $ivory-white;
-$light-text-highlighted: $pear-yellow;
+$light-text-highlighted: $twinbed-blue;
 $dark-text: $cool-black;
-$dark-text-highlighted: $cool-black;
+$dark-text-highlighted: $raisin-black;
 $light-container: $ghost-white;
 $light-container-hover: $ivory-white;
 $dark-container: $raisin-black;
 $dark-container-hover: $eerie-black;
+$light-border: rgba(0, 0, 0, 0.1);
+$dark-border: rgba(255, 255, 255, 0.1);
 
 html {
   --avatar-size: 300px;
@@ -29,7 +31,9 @@ html {
   --light-text: #{$light-text};
   --light-text-highlighted: #{$light-text-highlighted};
   --dark-text: #{$dark-text};
-  --icon: #{$turkey-red};
+  --icon: #{$rose-red};
+  --category-chip: #{$dark-text};
+  --category-chip-bg: #{$twinbed-blue};
 }
 
 html[data-theme='light'] {
@@ -42,15 +46,15 @@ html[data-theme='light'] {
   --container: #{$light-container};
   --container-hover: #{$light-container-hover};
   --container-element: #{$snow-white};
-  --category-chip-bg: #{$twinbed-blue};
   --primary-btn: #{$cool-black};
   --primary-btn-text: #{$snow-white};
-  --warning-btn: #{$turkey-red};
+  --warning-btn: #{$rose-red};
   --warning-btn-text: #{$snow-white};
   --fluid-menu-btn: #{$snow-white};
   --fluid-menu-btn-text: #{$cool-black};
   --fluid-menu-active-btn: #{$twinbed-blue};
   --fluid-menu-active-btn-text: #{$cool-black};
+  --border: #{$light-border};
 }
 
 html[data-theme='dark'] {
@@ -62,15 +66,14 @@ html[data-theme='dark'] {
   --text-highlighted-bg: #{$eerie-black};
   --container: #{$dark-container};
   --container-hover: #{$dark-container-hover};
-
   --container-element: #{$eerie-black};
-  --category-chip-bg: #{$twinbed-blue};
   --primary-btn: #{$twinbed-blue};
   --primary-btn-text: #{$cool-black};
-  --warning-btn: #{$turkey-red};
+  --warning-btn: #{$rose-red};
   --warning-btn-text: #{$snow-white};
   --fluid-menu-btn: #{$eerie-black};
   --fluid-menu-btn-text: #{$light-text};
   --fluid-menu-active-btn: #{$twinbed-blue};
   --fluid-menu-active-btn-text: #{$cool-black};
+  --border: #{$dark-border};
 }

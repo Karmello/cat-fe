@@ -1,0 +1,20 @@
+.container,
+.header,
+.content,
+.actions {
+  background-color: var(--container) !important;
+}
+
+.header {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 50px !important;
+}
+
+.header {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.actions {
+  border-top: 1px solid var(--border) !important;
+}

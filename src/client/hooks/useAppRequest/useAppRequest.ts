@@ -1,6 +1,9 @@
 const MIN_REQ_TIME_MS = 300
 
-const useAppRequest = (displayRequestTimeoutError: () => void) => {
+const useAppRequest = (
+  displayRequestTimeoutError: () => void,
+  minReqTimeMs = MIN_REQ_TIME_MS
+) => {
   const getAbortController = (
     timeout: number // in seconds
   ): {
@@ -34,9 +37,9 @@ const useAppRequest = (displayRequestTimeoutError: () => void) => {
 
     const res = await global.fetch(input, init)
 
-    if (Date.now() - timestamp < MIN_REQ_TIME_MS) {
+    if (Date.now() - timestamp < minReqTimeMs) {
       await new Promise(resolve =>
-        setTimeout(resolve, MIN_REQ_TIME_MS - (Date.now() - timestamp))
+        setTimeout(resolve, minReqTimeMs - (Date.now() - timestamp))
       )
     }
 
