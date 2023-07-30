@@ -3,7 +3,7 @@ import { Store } from 'redux'
 import { Provider } from 'react-redux'
 import { BrowserRouter } from 'react-router-dom'
 
-import { DEFAULT_THEME, State } from 'client/utils'
+import { State } from 'client/utils'
 import createStore from 'client/store'
 import { App } from 'client/components'
 
@@ -14,9 +14,6 @@ const parseDomInitState = (): State | null => {
 }
 
 export default () => {
-  const html = document.querySelector('html')
-  html.dataset.theme = window.localStorage.getItem('THEME') || DEFAULT_THEME
-
   const rootElement = document.getElementById('root')
   const initialState = parseDomInitState()
 
