@@ -1,4 +1,4 @@
-import { useLayoutEffect, useEffect, useMemo } from 'react'
+import { useLayoutEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -34,10 +34,7 @@ const App = () => {
   useLayoutEffect(() => {
     const html = document.querySelector('html')
     html.dataset.theme = getItem('THEME') || DEFAULT_THEME
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
 
-  useEffect(() => {
     setupSocket(dispatch, navigate, removeItem, setLoggedOut, apiPath)
 
     const jssStyles = document.querySelector('#jss-server-side')

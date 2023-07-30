@@ -21,7 +21,7 @@ export default {
       share: {
         title: 'Share',
         description:
-          'You can share a direct link to any survey with anyone, even with people who has not been registered here yet.',
+          'You can share a direct link to any survey with anyone, even with people who have not been registered here yet.',
       },
     },
     stats: {
