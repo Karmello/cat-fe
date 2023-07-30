@@ -62,7 +62,10 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
         }}
         data={data.map(item => item.chart)}
       />
-      <VictoryAxis dependentAxis style={{ tickLabels: { fill: color } }} />
+      {/* <VictoryAxis
+        dependentAxis
+        style={{ tickLabels: { fill: color }, grid: { stroke: DARK_COLOR } }}
+      /> */}
       <VictoryAxis style={{ grid: { stroke: 'none' }, tickLabels: { fill: color } }} />
     </VictoryChart>
   )
