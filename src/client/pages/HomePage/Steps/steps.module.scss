@@ -4,21 +4,21 @@
 
 .title,
 .content {
-  color: var(--text);
+  color: var(--text) !important;
 }
 
-.title {
-  margin-left: 10px;
-  text-decoration: underline;
+.title div {
+  text-decoration: underline !important;
 }
 
 .content {
-  padding-left: 5px;
-  padding-right: 5px;
+  padding-left: 3px !important;
+  padding-right: 3px !important;
   font-weight: normal !important;
+  margin: 0 !important;
 }
 
 .container i {
   position: relative;
-  left: 3px;
+  left: 1px;
 }
