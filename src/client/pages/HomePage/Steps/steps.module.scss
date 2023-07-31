@@ -5,16 +5,17 @@
 .title,
 .content {
   color: var(--text);
-  font-weight: bold;
 }
 
 .title {
   margin-left: 10px;
+  text-decoration: underline;
 }
 
 .content {
   padding-left: 5px;
   padding-right: 5px;
+  font-weight: normal !important;
 }
 
 .container i {

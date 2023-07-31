@@ -79,32 +79,30 @@ const Badge = ({ data, isLoading }: Props) => {
                   </span>
                 )}
               </Header>
-              <Header as="h4">
-                <div className={styles.emailInfoContainer}>
-                  <div>
-                    <a href={'mailto:' + data?.user.email}>{data?.user.email}</a>
-                  </div>
-                  <div>
-                    {user._id === data?.user._id && (
-                      <span className={styles.emailConfirmedIconContainer}>
-                        {isAccountConfirmed(accountStatus) && (
-                          <Popup
-                            inverted
-                            content={t('profilePage.badge.emailStatus.confirmed')}
-                            trigger={<Icon name="check" color="green" />}
-                            className={globalStyles.popup}
-                          />
-                        )}
-                      </span>
-                    )}
-                  </div>
+              <div className={styles.emailInfoContainer}>
+                <div>
+                  <a href={'mailto:' + data?.user.email}>{data?.user.email}</a>
                 </div>
-                <div className={globalStyles.text}>
-                  {t('profilePage.badge.userSinceInfo', {
-                    timePassed: passedSince(data?.user.config.registeredAt, APP_LANG),
-                  })}
+                <div>
+                  {user._id === data?.user._id && (
+                    <span className={styles.emailConfirmedIconContainer}>
+                      {isAccountConfirmed(accountStatus) && (
+                        <Popup
+                          inverted
+                          content={t('profilePage.badge.emailStatus.confirmed')}
+                          trigger={<Icon name="check" color="green" />}
+                          className={globalStyles.popup}
+                        />
+                      )}
+                    </span>
+                  )}
                 </div>
-              </Header>
+              </div>
+              <div className={globalStyles.text}>
+                {t('profilePage.badge.userSinceInfo', {
+                  timePassed: passedSince(data?.user.config.registeredAt, APP_LANG),
+                })}
+              </div>
             </div>
             <div>
               <Popup

@@ -16,6 +16,7 @@ type Props = {
 type Style = {
   margin: string
   borderRadius: string
+  boxShadow: string
   width: string
   height: string
   cursor: string
@@ -75,6 +76,10 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
 
   if (onClick) style.cursor = 'pointer'
 
+  if (src && blobUrl) {
+    style.boxShadow = 'black 0 0 8px 0'
+  }
+
   return src && blobUrl ? (
     <div style={style}>
       <SemanticImage
@@ -86,6 +91,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
             onClick()
           }
         }}
+        // style={{ boxShadow: 'var(--bg-inverted) 5px 5px 10px !important' }}
       />
     </div>
   ) : (
@@ -99,6 +105,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
             onClick()
           }
         }}
+        // style={{ boxshadow: 'var(--bg-inverted) 5px 5px 10px !important' }}
       />
     </div>
   )

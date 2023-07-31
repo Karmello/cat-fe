@@ -1,5 +1,5 @@
 import { useMemo, CSSProperties } from 'react'
-import { Dropdown, Icon, SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
+import { Dropdown, Icon, Header, SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './context-menu.module.scss'
@@ -51,8 +51,12 @@ const ContextMenu = ({
             .filter(item => !item.hide)
             .map((item, i) => (
               <Dropdown.Item key={i} onClick={item.onClick}>
-                <Icon {...item.icon} className={globalStyles.icon} />
-                <span className={styles.menuItemText}>{item.label}</span>
+                <Header
+                  as="h5"
+                  icon={<Icon {...item.icon} className={globalStyles.icon} />}
+                  content={item.label}
+                  className={styles.menuItemText}
+                />
               </Dropdown.Item>
             ))}
         </Dropdown.Menu>

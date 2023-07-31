@@ -52,20 +52,22 @@ const ProfilePage = () => {
     <SectionContainer name={PageKey.ProfilePage}>
       {!isError && (
         <Grid columns={2} stackable>
-          <Grid.Column width={6}>
-            {!isFetching && profilePageData && (
-              <UserAvatar
-                customUserId={profilePageData.data?.user._id.toString()}
-                size="L"
-              />
-            )}
-          </Grid.Column>
           <Grid.Column width={10}>
             <div className={styles.badgeContainer}>
               <Badge
                 data={profilePageData?.data}
                 isLoading={isFetching || (!isSuccess && !isError)}
               />
+            </div>
+          </Grid.Column>
+          <Grid.Column width={6} verticalAlign="middle">
+            <div className={styles.avatarContainer}>
+              {!isFetching && profilePageData && (
+                <UserAvatar
+                  customUserId={profilePageData.data?.user._id.toString()}
+                  size="L"
+                />
+              )}
             </div>
           </Grid.Column>
         </Grid>

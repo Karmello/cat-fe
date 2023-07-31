@@ -5,10 +5,5 @@
 }
 
 .menuItemText {
-  position: relative;
-  left: -5px;
-  font-weight: bold;
-  color: var(--text);
-  margin-left: 2px;
-  color: var(--dark-text);
+  color: var(--dark-text) !important;
 }
