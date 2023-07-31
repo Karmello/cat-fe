@@ -41,48 +41,60 @@ exports[`ContextMenu snapshots has 3 items and label 1`] = `
       onClick={[Function]}
       role="option"
     >
-      <i
-        aria-hidden="true"
-        className="blue user icon icon"
-        onClick={[Function]}
-      />
-      <span
-        className="menuItemText"
+      <h5
+        className="ui header menuItemText"
       >
-        Item 1
-      </span>
+        <i
+          aria-hidden="true"
+          className="blue user icon icon"
+          onClick={[Function]}
+        />
+        <div
+          className="content"
+        >
+          Item 1
+        </div>
+      </h5>
     </div>
     <div
       className="item"
       onClick={[Function]}
       role="option"
     >
-      <i
-        aria-hidden="true"
-        className="green check icon icon"
-        onClick={[Function]}
-      />
-      <span
-        className="menuItemText"
+      <h5
+        className="ui header menuItemText"
       >
-        Item 2
-      </span>
+        <i
+          aria-hidden="true"
+          className="green check icon icon"
+          onClick={[Function]}
+        />
+        <div
+          className="content"
+        >
+          Item 2
+        </div>
+      </h5>
     </div>
     <div
       className="item"
       onClick={[Function]}
       role="option"
     >
-      <i
-        aria-hidden="true"
-        className="red bug icon icon"
-        onClick={[Function]}
-      />
-      <span
-        className="menuItemText"
+      <h5
+        className="ui header menuItemText"
       >
-        Item 3
-      </span>
+        <i
+          aria-hidden="true"
+          className="red bug icon icon"
+          onClick={[Function]}
+        />
+        <div
+          className="content"
+        >
+          Item 3
+        </div>
+      </h5>
     </div>
   </div>
 </div>
@@ -121,48 +133,60 @@ exports[`ContextMenu snapshots has 3 items and no label 1`] = `
       onClick={[Function]}
       role="option"
     >
-      <i
-        aria-hidden="true"
-        className="blue user icon icon"
-        onClick={[Function]}
-      />
-      <span
-        className="menuItemText"
+      <h5
+        className="ui header menuItemText"
       >
-        Item 1
-      </span>
+        <i
+          aria-hidden="true"
+          className="blue user icon icon"
+          onClick={[Function]}
+        />
+        <div
+          className="content"
+        >
+          Item 1
+        </div>
+      </h5>
     </div>
     <div
       className="item"
       onClick={[Function]}
       role="option"
     >
-      <i
-        aria-hidden="true"
-        className="green check icon icon"
-        onClick={[Function]}
-      />
-      <span
-        className="menuItemText"
+      <h5
+        className="ui header menuItemText"
       >
-        Item 2
-      </span>
+        <i
+          aria-hidden="true"
+          className="green check icon icon"
+          onClick={[Function]}
+        />
+        <div
+          className="content"
+        >
+          Item 2
+        </div>
+      </h5>
     </div>
     <div
       className="item"
       onClick={[Function]}
       role="option"
     >
-      <i
-        aria-hidden="true"
-        className="red bug icon icon"
-        onClick={[Function]}
-      />
-      <span
-        className="menuItemText"
+      <h5
+        className="ui header menuItemText"
       >
-        Item 3
-      </span>
+        <i
+          aria-hidden="true"
+          className="red bug icon icon"
+          onClick={[Function]}
+        />
+        <div
+          className="content"
+        >
+          Item 3
+        </div>
+      </h5>
     </div>
   </div>
 </div>
