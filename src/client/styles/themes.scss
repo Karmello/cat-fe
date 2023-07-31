@@ -6,6 +6,7 @@ $charleston-green: #232b2b;
 $raisin-black: #242124;
 $eerie-black: #1b1b1b;
 $rose-red: #ab4e52;
+$crayola-red: #8c1127;
 $twinbed-blue: #bedbed;
 $chartreuse-yellow: #dfff00;
 
@@ -39,6 +40,7 @@ $dark-dimmer: rgba(0, 0, 0, 0.85);
   --fluid-menu-active-btn: #{$twinbed-blue};
   --fluid-menu-active-btn-text: #{$cool-black};
   --dark-border: #{$dark-border};
+  --error: #{$crayola-red};
 }
 
 html[data-theme='light'] {

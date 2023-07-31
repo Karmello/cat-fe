@@ -31,7 +31,7 @@ const Stats = ({ currentQuestion }: Props) => {
     <div className={styles.stats}>
       <div className={styles.tableContainer}>
         <Segment id="question-stats-list" basic>
-          {[...currentQuestion.answers, t('question.content.together')].map((text, i) => {
+          {[...currentQuestion.answers, ''].map((text, i) => {
             const votesCount = statsData[i]
               ? statsData[i].votes > 0
                 ? `${statsData[i].votes}x`

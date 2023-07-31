@@ -30,7 +30,6 @@ export default {
       terminationDateTime: '({{ dateTime }})',
       numOfVotesInfo_one: '{{ count }} user voted',
       numOfVotesInfo_other: '{{ count }} user(s) voted',
-      together: 'All together',
       myAnswer: 'You selected',
       followed: 'Followed by you',
     },

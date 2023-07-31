@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Statistic, Segment } from 'semantic-ui-react'
+import { Statistic, Segment, Header } from 'semantic-ui-react'
 
 import { formatNumber } from 'client/helpers'
 
@@ -15,9 +15,6 @@ type Props = {
     }
   }
 }
-
-const valueStyle = { fontWeight: 'bold' }
-const labelStyle = { marginTop: '10px' }
 
 const Stats = ({ stats }: Props) => {
   const { t } = useTranslation()
@@ -43,26 +40,32 @@ const Stats = ({ stats }: Props) => {
       <Statistic.Group size="small" widths="3" horizontal={horizontal}>
         <Statistic>
           <Statistic.Value>
-            <div style={valueStyle}>{usersCount}</div>
+            <div className={styles.value}>{usersCount}</div>
           </Statistic.Value>
           <Statistic.Label>
-            <div style={labelStyle}>{usersLabel}</div>
+            <Header as="h4" className={styles.label}>
+              {usersLabel}
+            </Header>
           </Statistic.Label>
         </Statistic>
         <Statistic>
           <Statistic.Value>
-            <div style={valueStyle}>{questionsCount}</div>
+            <div className={styles.value}>{questionsCount}</div>
           </Statistic.Value>
           <Statistic.Label>
-            <div style={labelStyle}>{questionsLabel}</div>
+            <Header as="h4" className={styles.label}>
+              {questionsLabel}
+            </Header>
           </Statistic.Label>
         </Statistic>
         <Statistic>
           <Statistic.Value>
-            <div style={valueStyle}>{answersCount}</div>
+            <div className={styles.value}>{answersCount}</div>
           </Statistic.Value>
           <Statistic.Label>
-            <div style={labelStyle}>{answersLabel}</div>
+            <Header as="h4" className={styles.label}>
+              {answersLabel}
+            </Header>
           </Statistic.Label>
         </Statistic>
       </Statistic.Group>
