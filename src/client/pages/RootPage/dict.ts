@@ -4,7 +4,7 @@ import { APP_NAME } from 'client/utils'
 export default {
   [Lang.EN]: {
     loader: {
-      content: 'Authenticating ...',
+      content: 'Loading ...',
     },
     topBar: {
       appName: APP_NAME,

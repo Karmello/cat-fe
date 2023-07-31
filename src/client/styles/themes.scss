@@ -22,7 +22,7 @@ $dark-border: rgba(255, 255, 255, 0.1);
 $light-dimmer: rgba(255, 255, 255, 0.85);
 $dark-dimmer: rgba(0, 0, 0, 0.85);
 
-html {
+:root {
   --avatar-size: 300px;
   --light-bg: #{$light-bg};
   --dark-bg: #{$dark-bg};

@@ -1,5 +1,97 @@
 @use 'src/client/styles/themes.scss';
 
+.reactEasyCrop_CropArea {
+  box-shadow: none !important;
+}
+
+.field {
+  display: block !important;
+}
+
+.ui.container {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.ui.form .field {
+  margin: 0 0 0.1em;
+}
+
+.hidden {
+  display: block !important;
+}
+
+.ui.menu {
+  margin: 0 !important;
+}
+
+.ui.menu .item:before {
+  background: none !important;
+}
+
+.ui.checkbox {
+  min-height: 13px !important;
+}
+
+.ui.dimmer {
+  padding: 0 !important;
+  background-color: var(--dimmer) !important;
+}
+
+.modals.dimmer .ui.scrolling.modal {
+  margin: 0 !important;
+}
+
+.ui.pagination.menu .item {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+i.bordered.icon {
+  padding: 0.52em 0 !important;
+}
+
+@media only screen and (min-width: 768px) {
+  .ui.steps .step {
+    align-items: flex-start !important;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .ui.large.modal {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+.VictoryContainer {
+  user-select: auto !important;
+  pointer-events: auto !important;
+  touch-action: auto !important;
+}
+
+i.clear.dropdown.icon {
+  height: 37px !important;
+  right: 10px !important;
+}
+
+i.clear.dropdown.icon::before {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.57);
+}
+
+.ui.modal > .actions {
+  text-align: left;
+}
+
+.ui.modal .actions > .button {
+  margin-left: 0;
+}
+
+.ui.loading.segment::before {
+  background: transparent !important;
+}
+
 body {
   background-color: var(--bg);
   overflow-y: scroll;

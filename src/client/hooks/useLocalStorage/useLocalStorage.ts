@@ -3,7 +3,7 @@ export default () => {
     let value: string
     try {
       value = window.localStorage.getItem(key)
-    } catch {
+    } catch (ex) {
       value = null
     }
     return value

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -58,11 +58,9 @@ const RootPage = () => {
   const { setLoggedIn, isLoggedIn } = useStoreData()
   const { getAccountStatus } = useApiDataMapper()
 
-  const {
-    mutateAsync: authenticate,
-    isSuccess,
-    isError,
-  } = useAuthenticateUser({
+  const [isLoading, setIsLoading] = useState<boolean>(true)
+
+  const { mutateAsync: authenticate } = useAuthenticateUser({
     authType: 'TOKEN',
     onSuccess: data => {
       if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
@@ -78,26 +76,43 @@ const RootPage = () => {
     },
   })
 
-  const token = getItem(X_AUTH_TOKEN)
-  const isUserLoggedIn = isLoggedIn(user)
-
   useEffect(() => {
-    if (token) {
+    const token = getItem(X_AUTH_TOKEN)
+
+    if (!token) {
+      if (
+        ['/', '/profile', '/settings'].includes(pathname) ||
+        !paths.includes(pathname)
+      ) {
+        setTimeout(() => {
+          setIsLoading(false)
+          navigateTo({ path: '/auth' })
+        }, 1000)
+      } else {
+        setTimeout(() => {
+          setIsLoading(false)
+        }, 1000)
+      }
+    } else {
       authenticate({
         token,
-      }).catch(() => null)
-    } else if (
-      ['/', '/profile', '/settings'].includes(pathname) ||
-      !paths.includes(pathname)
-    ) {
-      navigateTo({ path: '/auth' })
+      }).then(
+        () => {
+          setIsLoading(false)
+        },
+        () => {
+          setIsLoading(false)
+        }
+      )
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  if (token && !isUserLoggedIn && !isSuccess && !isError) {
+  if (isLoading) {
     return <Loader active content={t('rootPage.loader.content')} />
   }
+
+  const isUserLoggedIn = isLoggedIn(user)
 
   if (isUserLoggedIn && ['/auth'].includes(pathname)) {
     navigateTo({ path: '/home', replaceInHistory: true })

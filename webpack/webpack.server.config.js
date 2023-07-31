@@ -38,11 +38,10 @@ module.exports = {
         loader: 'babel-loader',
       },
       {
-        test: /\.(css|png)$/,
+        test: /\.(scss|css|png)$/,
         include: path.resolve(__dirname, '../src'),
         loader: 'ignore-loader',
       },
-      { test: /\.scss$/, use: ['style-loader', 'css-loader', 'sass-loader'] },
     ],
   },
   plugins: [

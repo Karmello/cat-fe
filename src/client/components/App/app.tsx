@@ -25,15 +25,12 @@ const App = () => {
   const { getItem, removeItem } = useLocalStorage()
   const { setLoggedOut, closeAllModals } = useStoreData()
 
-  const theme = window.localStorage.getItem('THEME') || DEFAULT_THEME
-
   const apiPath = useSelector((state: State) => state.environment.API_PATH)
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL
   ).open
 
   useLayoutEffect(() => {
-    document.querySelector('html').setAttribute('data-theme', theme)
     setupSocket(dispatch, navigate, removeItem, setLoggedOut, apiPath)
 
     window.addEventListener('popstate', () => {
@@ -82,7 +79,7 @@ const App = () => {
         <ToastContainer
           position="bottom-right"
           autoClose={10000}
-          theme={theme as Theme}
+          theme={(getItem('THEME') || DEFAULT_THEME) as Theme}
           closeOnClick
           hideProgressBar
         />

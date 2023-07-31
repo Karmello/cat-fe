@@ -11,6 +11,11 @@
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="vendor.css">
   <link rel="stylesheet" href="main.css">
+  <script async>
+    document
+      .querySelector('html')
+      .setAttribute('data-theme', window.localStorage.getItem('THEME') || 'light')
+  </script>
 </head>
 
 <body>
