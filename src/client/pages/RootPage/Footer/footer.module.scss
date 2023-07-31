@@ -3,6 +3,11 @@
   border-top: 1px solid var(--border) !important;
 }
 
+.footer > * {
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+}
+
 .sectionContainerOuter:not(:last-child) {
   border-right: 1px solid var(--dark-border) !important;
 }
@@ -23,6 +28,7 @@
 
 .content {
   font-weight: normal !important;
+  text-align: left;
 }
 
 .link {
