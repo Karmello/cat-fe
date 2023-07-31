@@ -38,15 +38,18 @@ const TopBar = () => {
 
   return (
     <div className={styles.topBarContainer}>
-      <Menu inverted stackable fluid className={styles.topBar}>
+      <Menu inverted fluid className={styles.topBar}>
         <Menu.Item
           className={styles.menuItem}
           link
           header
-          as="h5"
+          as="h6"
           onClick={getOnClickHandler('/home')}
         >
           {t('rootPage.topBar.appName')}
+        </Menu.Item>
+        <Menu.Item onClick={getOnClickHandler('/create')} className={styles.menuItem}>
+          {t('rootPage.topBar.create')}
         </Menu.Item>
         <Menu.Menu>
           <Dropdown
@@ -71,9 +74,6 @@ const TopBar = () => {
             </Dropdown.Menu>
           </Dropdown>
         </Menu.Menu>
-        <Menu.Item onClick={getOnClickHandler('/create')} className={styles.menuItem}>
-          {t('rootPage.topBar.create')}
-        </Menu.Item>
         <Menu.Menu position="right">
           <Dropdown
             simple
@@ -98,7 +98,7 @@ const TopBar = () => {
                   </Dropdown.Item>
                 </>
               )}
-              <Dropdown.Item
+              {/* <Dropdown.Item
                 className={styles.dropdownItem}
                 onClick={getOnClickHandler('/about')}
               >
@@ -108,7 +108,7 @@ const TopBar = () => {
                 <Dropdown.Item className={styles.dropdownItem} onClick={onDonationClick}>
                   <span>{t('rootPage.topBar.menu.items.donation')}</span>
                 </Dropdown.Item>
-              )}
+              )} */}
               {accountStatus !== AccountStatus.UNKNOWN ? (
                 <Dropdown.Item
                   className={styles.dropdownItem}

@@ -11,13 +11,35 @@ const Footer = () => {
 
   return (
     <Segment inverted vertical className={styles.footer}>
-      <Grid stackable inverted divided columns={1} textAlign="center">
-        <Grid.Column width={16} textAlign="center">
+      <Grid stackable inverted divided columns={3} textAlign="center">
+        <Grid.Column width={5} textAlign="center">
           <div className={styles.sectionContainer}>
             <Header
               as="h4"
               inverted
               content={t('rootPage.footer.section1.header')}
+              className={styles.header}
+            ></Header>
+            <Divider />
+          </div>
+        </Grid.Column>
+        <Grid.Column width={5} textAlign="center">
+          <div className={styles.sectionContainer}>
+            <Header
+              as="h4"
+              inverted
+              content={t('rootPage.footer.section2.header')}
+              className={styles.header}
+            ></Header>
+            <Divider />
+          </div>
+        </Grid.Column>
+        <Grid.Column width={6} textAlign="center">
+          <div className={styles.sectionContainer}>
+            <Header
+              as="h4"
+              inverted
+              content={t('rootPage.footer.section3.header')}
               className={styles.header}
             ></Header>
             <Divider />

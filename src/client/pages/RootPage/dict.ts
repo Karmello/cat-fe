@@ -17,7 +17,7 @@ export default {
       },
       create: 'Create',
       menu: {
-        label: 'Menu',
+        label: 'Account',
         items: {
           profile: 'Profile',
           settings: 'Settings',
@@ -30,6 +30,12 @@ export default {
     },
     footer: {
       section1: {
+        header: 'About',
+      },
+      section2: {
+        header: 'Donation',
+      },
+      section3: {
         header: 'Contact',
       },
     },

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -108,41 +108,44 @@ const RootPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  if (isLoading) {
-    return <Loader active content={t('rootPage.loader.content')} />
-  }
+  return useMemo(() => {
+    if (isLoading) {
+      return <Loader active content={t('rootPage.loader.content')} />
+    }
 
-  const isUserLoggedIn = isLoggedIn(user)
+    const isUserLoggedIn = isLoggedIn(user)
 
-  if (isUserLoggedIn && ['/auth'].includes(pathname)) {
-    navigateTo({ path: '/home', replaceInHistory: true })
-    return null
-  } else if (!isUserLoggedIn && ['/profile', '/settings'].includes(pathname)) {
-    navigateTo({ path: '/auth', replaceInHistory: true })
-    return null
-  }
+    if (pathname === '/auth' && isUserLoggedIn) {
+      navigateTo({ path: '/home', replaceInHistory: true })
+      return null
+    } else if (['/profile', '/settings'].includes(pathname) && !isUserLoggedIn) {
+      navigateTo({ path: '/auth', replaceInHistory: true })
+      return null
+    }
 
-  return (
-    <>
-      <TopBar />
-      <PageContainer>
-        <AccountActivationMsg />
-        <Routes>
-          <Route path="/auth" element={<AuthPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/settings" element={<SettingsPage />} />
-          <Route path="/question" element={<QuestionPage />} />
-          <Route path="/home" element={<HomePage />} />
-          <Route path="/browse" element={<BrowseQuestionsPage />} />
-          <Route path="/random" element={<RandomQuestionPage />} />
-          <Route path="/create" element={<CreateQuestionPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/" element={null} />
-        </Routes>
-      </PageContainer>
-      <Footer />
-    </>
-  )
+    return (
+      <>
+        <TopBar />
+        <PageContainer>
+          <AccountActivationMsg />
+          <Routes>
+            <Route path="/auth" element={<AuthPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/question" element={<QuestionPage />} />
+            <Route path="/home" element={<HomePage />} />
+            <Route path="/browse" element={<BrowseQuestionsPage />} />
+            <Route path="/random" element={<RandomQuestionPage />} />
+            <Route path="/create" element={<CreateQuestionPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/" element={null} />
+          </Routes>
+        </PageContainer>
+        <Footer />
+      </>
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, isLoading])
 }
 
 export default RootPage
