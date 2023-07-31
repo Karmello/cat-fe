@@ -4,6 +4,11 @@
   margin-right: 6px !important;
 }
 
+.btn {
+  background-color: var(--btn) !important;
+  color: var(--btn-text) !important;
+}
+
 .primaryBtn {
   background-color: var(--primary-btn) !important;
   color: var(--primary-btn-text) !important;
@@ -26,7 +31,6 @@
 .message {
   background-color: transparent !important;
   color: var(--text) !important;
-  font-weight: bold !important;
 }
 
 .icon {
@@ -48,4 +52,5 @@
   margin: 0 6px 6px 0 !important;
   background-color: var(--category-chip-bg) !important;
   color: var(--category-chip) !important;
+  font-weight: normal !important;
 }

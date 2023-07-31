@@ -31,9 +31,12 @@ export default {
     footer: {
       section1: {
         header: 'About',
+        content:
+          'This app was created to collect opinions and show reliable statistics without manipulating them. It can be considered a tool for building an authentic source of truth for all of us.',
       },
       section2: {
         header: 'Donation',
+        content: 'If you wish, you can donate some money to us using STRIPE PAYMENTS.',
       },
       section3: {
         header: 'Contact',

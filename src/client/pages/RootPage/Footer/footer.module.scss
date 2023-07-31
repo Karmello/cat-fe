@@ -1,14 +1,25 @@
 .footer {
   background-color: var(--dark-bg) !important;
+  border-top: 1px solid var(--border) !important;
 }
 
 .sectionContainer {
-  height: 300px;
+  height: 275px;
+  padding: 10px 25px 0 25px;
+}
+
+.header,
+.content {
+  color: var(--light-text) !important;
 }
 
 .header {
-  color: var(--light-text) !important;
   font-weight: bold !important;
+}
+
+.content {
+  margin: 0 25px 0 25px !important;
+  font-weight: normal !important;
 }
 
 .link {

@@ -19,6 +19,7 @@ export default {
       terminate: 'Terminate',
       share: 'Share',
       create: 'Create',
+      more: 'More',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',

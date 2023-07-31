@@ -17,7 +17,9 @@ export default () => {
     toast[type](() => (
       <>
         <div>{text}</div>
-        <a href={href}>{linkText}</a>
+        <a href={href} target="_blank" rel="noreferrer">
+          {linkText}
+        </a>
       </>
     ))
   }

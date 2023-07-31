@@ -1,13 +1,26 @@
 import { memo } from 'react'
+import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
-import { Segment, Grid, Header, Divider } from 'semantic-ui-react'
+import { Segment, Grid, Header, Divider, Button } from 'semantic-ui-react'
 
-import { APP_EMAIL } from 'client/utils'
+import { APP_EMAIL, State } from 'client/utils'
+import { usePage } from 'client/hooks'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './footer.module.scss'
 
 const Footer = () => {
   const { t } = useTranslation()
+  const { navigateTo } = usePage()
+  const { DONATION_PAYMENT_LINK } = useSelector((state: State) => state.environment)
+
+  const onAboutMoreClick = () => {
+    navigateTo({ path: '/about', blockIfReqOn: true })
+  }
+
+  const onDonationMoreClick = () => {
+    window.open(DONATION_PAYMENT_LINK, '_blank')
+  }
 
   return (
     <Segment inverted vertical className={styles.footer}>
@@ -20,7 +33,19 @@ const Footer = () => {
               content={t('rootPage.footer.section1.header')}
               className={styles.header}
             ></Header>
-            <Divider />
+            <Divider hidden />
+            <Header
+              as="h4"
+              inverted
+              content={t('rootPage.footer.section1.content')}
+              className={styles.content}
+            ></Header>
+            <Divider hidden />
+            <Button
+              content={t('common.buttons.more')}
+              className={globalStyles.btn}
+              onClick={onAboutMoreClick}
+            />
           </div>
         </Grid.Column>
         <Grid.Column width={5} textAlign="center">
@@ -31,7 +56,19 @@ const Footer = () => {
               content={t('rootPage.footer.section2.header')}
               className={styles.header}
             ></Header>
-            <Divider />
+            <Divider hidden />
+            <Header
+              as="h4"
+              inverted
+              content={t('rootPage.footer.section2.content')}
+              className={styles.content}
+            ></Header>
+            <Divider hidden />
+            <Button
+              content={t('common.buttons.more')}
+              className={globalStyles.btn}
+              onClick={onDonationMoreClick}
+            />
           </div>
         </Grid.Column>
         <Grid.Column width={6} textAlign="center">
@@ -42,9 +79,9 @@ const Footer = () => {
               content={t('rootPage.footer.section3.header')}
               className={styles.header}
             ></Header>
-            <Divider />
+            <Divider hidden />
             <a href={'mailto:' + APP_EMAIL} className={styles.link}>
-              {APP_EMAIL}
+              <Button className={globalStyles.btn}>{APP_EMAIL}</Button>
             </a>
           </div>
         </Grid.Column>
