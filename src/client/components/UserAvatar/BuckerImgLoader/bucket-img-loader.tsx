@@ -91,7 +91,6 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
             onClick()
           }
         }}
-        // style={{ boxShadow: 'var(--bg-inverted) 5px 5px 10px !important' }}
       />
     </div>
   ) : (
@@ -105,7 +104,6 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
             onClick()
           }
         }}
-        // style={{ boxshadow: 'var(--bg-inverted) 5px 5px 10px !important' }}
       />
     </div>
   )
