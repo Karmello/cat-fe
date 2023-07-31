@@ -29,7 +29,11 @@ exports[`list snapshots has no items 1`] = `
           "padding": 0,
         }
       }
-    />
+    >
+      <h4
+        className="ui header text"
+      />
+    </div>
   </div>,
 ]
 `;
@@ -152,7 +156,11 @@ exports[`list snapshots has undefined data prop 1`] = `
           "padding": 0,
         }
       }
-    />
+    >
+      <h4
+        className="ui header text"
+      />
+    </div>
   </div>,
 ]
 `;
