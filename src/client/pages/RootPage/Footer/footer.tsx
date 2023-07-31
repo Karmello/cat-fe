@@ -36,13 +36,13 @@ const Footer = () => {
               inverted
               content={t('rootPage.footer.section1.header')}
               className={styles.header}
-            ></Header>
+            />
             <Header
               as="h4"
               inverted
               content={t('rootPage.footer.section1.content')}
               className={styles.content}
-            ></Header>
+            />
             <Divider hidden />
             <Button
               content={t('common.buttons.more')}
@@ -62,13 +62,13 @@ const Footer = () => {
               inverted
               content={t('rootPage.footer.section2.header')}
               className={styles.header}
-            ></Header>
+            />
             <Header
               as="h4"
               inverted
               content={t('rootPage.footer.section2.content')}
               className={styles.content}
-            ></Header>
+            />
             <Divider hidden />
             <Button
               content={t('common.buttons.more')}
@@ -88,13 +88,13 @@ const Footer = () => {
               inverted
               content={t('rootPage.footer.section3.header')}
               className={styles.header}
-            ></Header>
+            />
             <Header
               as="h4"
               inverted
               content={t('rootPage.footer.section3.content')}
               className={styles.content}
-            ></Header>
+            />
             <Divider hidden />
             <a href={'mailto:' + APP_EMAIL} className={styles.link}>
               <Button className={globalStyles.btn}>{APP_EMAIL}</Button>

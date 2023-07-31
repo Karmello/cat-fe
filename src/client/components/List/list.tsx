@@ -47,7 +47,13 @@ const List = ({
         </div>
         <div className={styles.itemsContainer} style={{ padding: data?.length ? 15 : 0 }}>
           <>
-            {!data.length && !isLoading && t('common.info.nothingToDisplay')}
+            {!data.length && !isLoading && (
+              <Header
+                as="h4"
+                content={t('common.info.nothingToDisplay')}
+                className={globalStyles.text}
+              />
+            )}
             {data.map(renderItem)}
           </>
         </div>

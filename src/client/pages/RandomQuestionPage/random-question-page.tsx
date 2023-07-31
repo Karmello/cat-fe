@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Segment, Button } from 'semantic-ui-react'
+import { Segment, Button, Header } from 'semantic-ui-react'
 
 import { useGetRandomQuestionsIds, useGetQuestion } from 'client/api'
 import { Question } from 'client/components'
@@ -66,7 +66,11 @@ const RandomQuestionPage = () => {
     >
       {!isMakingRequest && !randomIdsData?.data.length ? (
         <div className={styles.nothingToDisplayInfoContainer}>
-          {t('common.info.nothingToDisplay')}
+          <Header
+            as="h4"
+            content={t('common.info.nothingToDisplay')}
+            className={globalStyles.text}
+          />
         </div>
       ) : (
         <>

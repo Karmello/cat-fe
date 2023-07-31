@@ -110,7 +110,7 @@ module.exports = {
       },
       {
         test: /\.(ttf|eot|woff|woff2)$/,
-        include: /[/\\]node_modules[/\\](semantic-ui-css)[/\\]/,
+        include: [/[/\\]node_modules[/\\](semantic-ui-css)[/\\]/],
         type: 'asset/resource',
       },
       {

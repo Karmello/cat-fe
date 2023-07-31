@@ -4,7 +4,6 @@
 }
 
 .footer > * {
-  max-width: 1400px !important;
   margin: 0 auto !important;
 }
 
@@ -15,6 +14,8 @@
 .sectionContainer {
   height: 275px;
   padding: 5px;
+  max-width: 400px;
+  margin: 0 auto;
 }
 
 .header,
