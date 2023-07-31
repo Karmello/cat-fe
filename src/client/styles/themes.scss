@@ -38,6 +38,7 @@ $dark-dimmer: rgba(0, 0, 0, 0.85);
   --warning-btn-text: #{$snow-white};
   --fluid-menu-active-btn: #{$twinbed-blue};
   --fluid-menu-active-btn-text: #{$cool-black};
+  --dark-border: #{$dark-border};
 }
 
 html[data-theme='light'] {
@@ -54,6 +55,7 @@ html[data-theme='light'] {
   --fluid-menu-btn-text: #{$cool-black};
   --border: #{$light-border};
   --dimmer: #{$dark-dimmer};
+  --header-footer-bg: #{$charleston-green};
 }
 
 html[data-theme='dark'] {
@@ -70,4 +72,5 @@ html[data-theme='dark'] {
   --fluid-menu-btn-text: #{$light-text};
   --border: #{$dark-border};
   --dimmer: #{$light-dimmer};
+  --header-footer-bg: #{$raisin-black};
 }

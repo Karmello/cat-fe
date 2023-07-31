@@ -1,10 +1,14 @@
 .topBarContainer,
 .topBar {
-  background-color: var(--dark-bg) !important;
+  background-color: var(--header-footer-bg) !important;
 }
 
 .topBarContainer {
   border-bottom: 1px solid var(--border);
+}
+
+.topBar {
+  height: 55px !important;
 }
 
 .menuItem:first-child {

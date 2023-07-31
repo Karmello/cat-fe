@@ -1,11 +1,15 @@
 .footer {
-  background-color: var(--dark-bg) !important;
+  background-color: var(--header-footer-bg) !important;
   border-top: 1px solid var(--border) !important;
+}
+
+.sectionContainerOuter:not(:last-child) {
+  border-right: 1px solid var(--dark-border) !important;
 }
 
 .sectionContainer {
   height: 275px;
-  padding: 10px 25px 0 25px;
+  padding: 5px;
 }
 
 .header,
@@ -18,7 +22,6 @@
 }
 
 .content {
-  margin: 0 25px 0 25px !important;
   font-weight: normal !important;
 }
 

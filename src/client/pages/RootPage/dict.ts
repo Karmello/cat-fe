@@ -40,6 +40,7 @@ export default {
       },
       section3: {
         header: 'Contact',
+        content: '',
       },
     },
     activationBox: {

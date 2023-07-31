@@ -24,8 +24,12 @@ const Footer = () => {
 
   return (
     <Segment inverted vertical className={styles.footer}>
-      <Grid stackable inverted divided columns={3} textAlign="center">
-        <Grid.Column width={5} textAlign="center">
+      <Grid stackable inverted divided="vertically" columns={3} textAlign="center">
+        <Grid.Column
+          width={5}
+          textAlign="center"
+          className={styles.sectionContainerOuter}
+        >
           <div className={styles.sectionContainer}>
             <Header
               as="h4"
@@ -33,7 +37,6 @@ const Footer = () => {
               content={t('rootPage.footer.section1.header')}
               className={styles.header}
             ></Header>
-            <Divider hidden />
             <Header
               as="h4"
               inverted
@@ -48,7 +51,11 @@ const Footer = () => {
             />
           </div>
         </Grid.Column>
-        <Grid.Column width={5} textAlign="center">
+        <Grid.Column
+          width={5}
+          textAlign="center"
+          className={styles.sectionContainerOuter}
+        >
           <div className={styles.sectionContainer}>
             <Header
               as="h4"
@@ -56,7 +63,6 @@ const Footer = () => {
               content={t('rootPage.footer.section2.header')}
               className={styles.header}
             ></Header>
-            <Divider hidden />
             <Header
               as="h4"
               inverted
@@ -71,13 +77,23 @@ const Footer = () => {
             />
           </div>
         </Grid.Column>
-        <Grid.Column width={6} textAlign="center">
+        <Grid.Column
+          width={5}
+          textAlign="center"
+          className={styles.sectionContainerOuter}
+        >
           <div className={styles.sectionContainer}>
             <Header
               as="h4"
               inverted
               content={t('rootPage.footer.section3.header')}
               className={styles.header}
+            ></Header>
+            <Header
+              as="h4"
+              inverted
+              content={t('rootPage.footer.section3.content')}
+              className={styles.content}
             ></Header>
             <Divider hidden />
             <a href={'mailto:' + APP_EMAIL} className={styles.link}>
