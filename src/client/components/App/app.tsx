@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { Theme, ToastContainer } from 'react-toastify'
@@ -30,7 +30,7 @@ const App = () => {
     (state: State) => state.modal.QUESTION_MODAL
   ).open
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     setupSocket(dispatch, navigate, removeItem, setLoggedOut, apiPath)
 
     window.addEventListener('popstate', () => {
