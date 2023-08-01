@@ -59,11 +59,11 @@ const List = ({
         </div>
       </div>
       {displayScrollTopBtn && (
-        <div className={styles.scrollTopBtnContainer}>
-          <Divider hidden />
+        <div className={globalStyles.centered}>
+          <Divider hidden section />
           <Button
             data-testid="scroll-top-btn"
-            size="small"
+            size="large"
             icon="angle double up"
             onClick={scrollToTop}
             className={globalStyles.secondaryBtn}

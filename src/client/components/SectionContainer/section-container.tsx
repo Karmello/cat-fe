@@ -67,7 +67,6 @@ const SectionContainer = ({ name, noTopSpacing, children }: Props) => {
         <Segment className={styles.contentSection} attached="bottom">
           {!noTopSpacing && <Divider hidden />}
           {children}
-          <Divider hidden />
         </Segment>
       </div>
     </Segment>

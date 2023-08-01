@@ -64,7 +64,6 @@ const LoginForm = ({ handleLogin, isLoading }: Props) => {
         onSubmit={handleSubmit(data => {
           return handleLogin(data)
         })}
-        // loading={isLoading}
       >
         <Form.Input
           control={usernameInput}
@@ -88,16 +87,18 @@ const LoginForm = ({ handleLogin, isLoading }: Props) => {
           }
         />
         <Divider hidden section />
-        <Button className={globalStyles.primaryBtn} type="submit" loading={isLoading}>
-          {t('authPage.login.submit')}
-        </Button>
-        <Button
-          className={globalStyles.secondaryBtn}
-          type="reset"
-          content={t('authPage.login.clear')}
-          onClick={onClearClick}
-          disabled={isLoading}
-        />
+        <div className={globalStyles.centered}>
+          <Button className={globalStyles.primaryBtn} type="submit" loading={isLoading}>
+            {t('authPage.login.submit')}
+          </Button>
+          <Button
+            className={globalStyles.secondaryBtn}
+            type="reset"
+            content={t('authPage.login.clear')}
+            onClick={onClearClick}
+            disabled={isLoading}
+          />
+        </div>
       </Form>
     </>
   )

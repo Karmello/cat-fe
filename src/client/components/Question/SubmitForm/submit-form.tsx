@@ -159,29 +159,31 @@ const SubmitForm = ({
             )
           }}
         />
-        <Divider hidden />
-        <Button
-          type="submit"
-          content={t('common.buttons.vote')}
-          disabled={!isValid || !isDirty || missingAnswersNo > 0}
-          loading={isLoading}
-          className={globalStyles.primaryBtn}
-        />
-        <Button
-          id="submit-form-reset-btn"
-          type="reset"
-          content={t('common.buttons.reset')}
-          disabled={isLoading || !isValid || !isDirty}
-          onClick={onResetClick}
-          className={globalStyles.secondaryBtn}
-        />
-        {isInReanswerMode && (
+        <Divider hidden section />
+        <div className={globalStyles.centered}>
           <Button
-            className={globalStyles.secondaryBtn}
-            content={t('common.buttons.cancel')}
-            onClick={onCancelClick}
+            type="submit"
+            content={t('common.buttons.vote')}
+            disabled={!isValid || !isDirty || missingAnswersNo > 0}
+            loading={isLoading}
+            className={globalStyles.primaryBtn}
           />
-        )}
+          <Button
+            id="submit-form-reset-btn"
+            type="reset"
+            content={t('common.buttons.reset')}
+            disabled={isLoading || !isValid || !isDirty}
+            onClick={onResetClick}
+            className={globalStyles.secondaryBtn}
+          />
+          {isInReanswerMode && (
+            <Button
+              className={globalStyles.secondaryBtn}
+              content={t('common.buttons.cancel')}
+              onClick={onCancelClick}
+            />
+          )}
+        </div>
       </Form>
     </Segment>
   )

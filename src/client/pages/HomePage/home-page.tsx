@@ -71,11 +71,13 @@ const HomePage = () => {
         <Divider hidden section />
         <Stats stats={stats.data} />
         <Divider hidden section />
-        <Button
-          className={globalStyles.primaryBtn}
-          content={t('homePage.latestSurveys.button')}
-          onClick={onLatestSurveysClick}
-        />
+        <div className={globalStyles.centered}>
+          <Button
+            className={globalStyles.primaryBtn}
+            content={t('homePage.latestSurveys.button')}
+            onClick={onLatestSurveysClick}
+          />
+        </div>
         <Divider hidden section />
         <UsersList />
         <Divider hidden />

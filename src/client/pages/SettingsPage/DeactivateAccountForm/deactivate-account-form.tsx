@@ -60,12 +60,14 @@ const DeactivateAccounForm = () => {
           }}
         />
         <Divider section />
-        <Button
-          className={globalStyles.warningBtn}
-          type="submit"
-          content={t('common.buttons.deactivate')}
-          disabled={!isDirty || Boolean(errors?.confirmed)}
-        />
+        <div className={globalStyles.centered}>
+          <Button
+            className={globalStyles.warningBtn}
+            type="submit"
+            content={t('common.buttons.deactivate')}
+            disabled={!isDirty || Boolean(errors?.confirmed)}
+          />
+        </div>
       </Form>
     </div>
   )

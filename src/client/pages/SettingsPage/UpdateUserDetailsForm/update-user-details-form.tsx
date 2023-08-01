@@ -277,20 +277,22 @@ const UpdateUserDetailsForm = () => {
           }}
         />
         <Divider section />
-        <Button
-          className={globalStyles.primaryBtn}
-          type="submit"
-          loading={isUpdatingUser}
-          disabled={!isDirty}
-        >
-          {t('common.buttons.save')}
-        </Button>
-        <Button
-          className={globalStyles.secondaryBtn}
-          content={t('common.buttons.reset')}
-          onClick={onResetClick}
-          disabled={isUpdatingUser || !isDirty}
-        />
+        <div className={globalStyles.centered}>
+          <Button
+            className={globalStyles.primaryBtn}
+            type="submit"
+            loading={isUpdatingUser}
+            disabled={!isDirty}
+          >
+            {t('common.buttons.save')}
+          </Button>
+          <Button
+            className={globalStyles.secondaryBtn}
+            content={t('common.buttons.reset')}
+            onClick={onResetClick}
+            disabled={isUpdatingUser || !isDirty}
+          />
+        </div>
       </Form>
     </div>
   )

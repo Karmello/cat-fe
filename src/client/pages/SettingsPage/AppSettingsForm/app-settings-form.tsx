@@ -84,15 +84,17 @@ const AppSettingsForm = () => {
           }}
         />
         <Divider section hidden />
-        <Button className={globalStyles.primaryBtn} type="submit" disabled={!isDirty}>
-          {t('common.buttons.save')}
-        </Button>
-        <Button
-          className={globalStyles.secondaryBtn}
-          content={t('common.buttons.reset')}
-          onClick={onResetClick}
-          disabled={!isDirty}
-        />
+        <div className={globalStyles.centered}>
+          <Button className={globalStyles.primaryBtn} type="submit" disabled={!isDirty}>
+            {t('common.buttons.save')}
+          </Button>
+          <Button
+            className={globalStyles.secondaryBtn}
+            content={t('common.buttons.reset')}
+            onClick={onResetClick}
+            disabled={!isDirty}
+          />
+        </div>
       </Form>
     </div>
   )

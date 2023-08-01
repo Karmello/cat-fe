@@ -406,18 +406,20 @@ const NewQuestionForm = ({
               )
             })}
             <Divider section hidden />
-            <Button
-              type="submit"
-              loading={isCreatingQuestion}
-              content={t('common.buttons.create')}
-              className={globalStyles.primaryBtn}
-            />
-            <Button
-              content={t('common.buttons.reset')}
-              disabled={isCreatingQuestion || (!isDirty && isEmpty(errors))}
-              onClick={onResetBtnClick}
-              className={globalStyles.secondaryBtn}
-            />
+            <div className={globalStyles.centered}>
+              <Button
+                type="submit"
+                loading={isCreatingQuestion}
+                content={t('common.buttons.create')}
+                className={globalStyles.primaryBtn}
+              />
+              <Button
+                content={t('common.buttons.reset')}
+                disabled={isCreatingQuestion || (!isDirty && isEmpty(errors))}
+                onClick={onResetBtnClick}
+                className={globalStyles.secondaryBtn}
+              />
+            </div>
           </div>
         </>
       </FluidMenu>

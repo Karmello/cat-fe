@@ -331,16 +331,18 @@ const LoginForm = ({
           }}
         />
         <Divider section />
-        <Button type="submit" loading={isLoading} className={globalStyles.primaryBtn}>
-          {t('authPage.register.submit')}
-        </Button>
-        <Button
-          type="reset"
-          content={t('authPage.register.clear')}
-          onClick={onClearClick}
-          className={globalStyles.secondaryBtn}
-          disabled={isLoading}
-        />
+        <div className={globalStyles.centered}>
+          <Button type="submit" loading={isLoading} className={globalStyles.primaryBtn}>
+            {t('authPage.register.submit')}
+          </Button>
+          <Button
+            type="reset"
+            content={t('authPage.register.clear')}
+            onClick={onClearClick}
+            className={globalStyles.secondaryBtn}
+            disabled={isLoading}
+          />
+        </div>
       </Form>
     </>
   )

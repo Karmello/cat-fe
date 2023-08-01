@@ -39,7 +39,9 @@ const ModalDialog = ({ open, iconName, title, onClose, Content, Actions }: Props
         </Segment>
       </Modal.Content>
       <Modal.Actions className={styles.actions}>
-        <Actions />
+        <div className={globalStyles.centered}>
+          <Actions />
+        </div>
       </Modal.Actions>
     </Modal>
   )

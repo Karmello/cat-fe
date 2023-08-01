@@ -1,7 +1,7 @@
 .primaryBtn,
 .secondaryBtn,
 .warningBtn {
-  margin-right: 6px !important;
+  margin: 0 4px 0 4px !important;
 }
 
 .btn {
@@ -57,4 +57,10 @@
   background-color: var(--category-chip-bg) !important;
   color: var(--category-chip) !important;
   font-weight: normal !important;
+}
+
+.centered {
+  width: 100%;
+  text-align: center;
+  margin: 0 auto;
 }

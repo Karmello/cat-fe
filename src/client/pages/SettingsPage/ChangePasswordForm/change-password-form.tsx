@@ -128,23 +128,25 @@ const ChangePasswordForm = () => {
           }
         />
         <Divider section hidden />
-        <Button
-          className={globalStyles.primaryBtn}
-          type="submit"
-          disabled={!isDirty}
-          loading={isUpdatingPassword}
-        >
-          {t('common.buttons.save')}
-        </Button>
-        <Button
-          className={globalStyles.secondaryBtn}
-          content={t('common.buttons.clear')}
-          disabled={!isDirty || isUpdatingPassword}
-          onClick={e => {
-            e.preventDefault()
-            onClearBtnClick()
-          }}
-        />
+        <div className={globalStyles.centered}>
+          <Button
+            className={globalStyles.primaryBtn}
+            type="submit"
+            disabled={!isDirty}
+            loading={isUpdatingPassword}
+          >
+            {t('common.buttons.save')}
+          </Button>
+          <Button
+            className={globalStyles.secondaryBtn}
+            content={t('common.buttons.clear')}
+            disabled={!isDirty || isUpdatingPassword}
+            onClick={e => {
+              e.preventDefault()
+              onClearBtnClick()
+            }}
+          />
+        </div>
       </Form>
     </div>
   )

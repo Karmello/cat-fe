@@ -165,27 +165,29 @@ const UploadAvatarForm = ({ userId }: Props) => {
         </Grid.Column>
       </Grid>
       <Divider section />
-      <Button
-        className={globalStyles.primaryBtn}
-        onClick={onUploadClick}
-        disabled={disabled}
-      >
-        {t('settingsPage.buttons.upload')}
-      </Button>
-      <Button
-        className={globalStyles.secondaryBtn}
-        disabled={disabled}
-        onClick={onResetClick}
-      >
-        {t('settingsPage.buttons.reset')}
-      </Button>
-      <Button
-        className={globalStyles.secondaryBtn}
-        onClick={onClearClick}
-        disabled={disabled}
-      >
-        {t('settingsPage.buttons.clear')}
-      </Button>
+      <div className={globalStyles.centered}>
+        <Button
+          className={globalStyles.primaryBtn}
+          onClick={onUploadClick}
+          disabled={disabled}
+        >
+          {t('settingsPage.buttons.upload')}
+        </Button>
+        <Button
+          className={globalStyles.secondaryBtn}
+          disabled={disabled}
+          onClick={onResetClick}
+        >
+          {t('settingsPage.buttons.reset')}
+        </Button>
+        <Button
+          className={globalStyles.secondaryBtn}
+          onClick={onClearClick}
+          disabled={disabled}
+        >
+          {t('settingsPage.buttons.clear')}
+        </Button>
+      </div>
     </div>
   )
 }

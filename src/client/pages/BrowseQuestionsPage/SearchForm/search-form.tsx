@@ -128,19 +128,21 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
           )}
         />
         <Divider hidden />
-        <Button
-          className={globalStyles.primaryBtn}
-          loading={isLoading}
-          content={t('browseQuestionsPage.buttons.search')}
-        />
-        <Button
-          className={globalStyles.secondaryBtn}
-          type="reset"
-          onClick={onClearClick}
-          disabled={isLoading}
-        >
-          {t('browseQuestionsPage.buttons.clear')}
-        </Button>
+        <div className={globalStyles.centered}>
+          <Button
+            className={globalStyles.primaryBtn}
+            loading={isLoading}
+            content={t('browseQuestionsPage.buttons.search')}
+          />
+          <Button
+            className={globalStyles.secondaryBtn}
+            type="reset"
+            onClick={onClearClick}
+            disabled={isLoading}
+          >
+            {t('browseQuestionsPage.buttons.clear')}
+          </Button>
+        </div>
       </Form>
     </>
   )
