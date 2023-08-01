@@ -36,7 +36,7 @@ const HomePage = () => {
   })
 
   const { API_PATH } = useSelector((state: State) => state.environment)
-  const user = useSelector((state: State) => state.api.user)
+  const authUser = useSelector((state: State) => state.api.user)
 
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL.open
@@ -51,18 +51,18 @@ const HomePage = () => {
   const onLatestSurveysClick = useCallback(() => {
     dispatch(
       setPageState(PageKey.BrowseQuestionsPage, {
-        tab: user ? Filter.NotAnswered : Filter.All,
-        user: user
+        tab: authUser ? Filter.NotAnswered : Filter.All,
+        user: authUser
           ? {
-              id: user._id.toString(),
-              username: user.username,
+              id: authUser._id.toString(),
+              username: authUser.username,
             }
           : null,
         pageNo: 1,
       })
     )
     navigateTo({ path: '/browse', blockIfReqOn: true })
-  }, [dispatch, navigateTo, user])
+  }, [dispatch, navigateTo, authUser])
 
   return useMemo(() => {
     return (

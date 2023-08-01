@@ -52,12 +52,10 @@ const Badge = ({ data, isLoading }: Props) => {
     dispatch(
       setPageState(PageKey.BrowseQuestionsPage, {
         tab: Filter.Created,
-        user: !isProfileUserAuthUser
-          ? {
-              id: data.user._id.toString(),
-              username: data.user.username,
-            }
-          : null,
+        user: {
+          id: data.user._id.toString(),
+          username: data.user.username,
+        },
         pageNo: 1,
       })
     )
