@@ -5,7 +5,7 @@ export default {
     header: 'Browse surveys',
     fields: {
       filter: {
-        [Filter.All]: 'Questions',
+        [Filter.All]: 'All surveys',
         [Filter.Created]: 'My surveys',
         [Filter.Answered]: 'Submitted',
         [Filter.NotAnswered]: 'Waiting',

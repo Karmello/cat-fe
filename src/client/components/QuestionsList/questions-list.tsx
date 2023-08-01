@@ -1,7 +1,9 @@
-import { useDispatch } from 'react-redux'
+import { useLocation } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
-import { ModalName, SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'client/utils'
+import { ModalName, SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { usePage } from 'client/hooks'
 import { List } from 'client/components'
@@ -22,8 +24,13 @@ const QuestionsList = ({
   data = [],
   title,
 }: Props) => {
-  const { navigateTo } = usePage()
+  const { t } = useTranslation()
+  const { pathname } = useLocation()
   const dispatch = useDispatch()
+  const { navigateTo } = usePage()
+  const activeQuestionsFilter = useSelector(
+    (state: State) => state.page.BROWSE_QUESTIONS_PAGE.tab
+  )
 
   const renderItem = (item: IQuestion, i: number) => {
     const onItemClick = () =>
@@ -59,6 +66,11 @@ const QuestionsList = ({
     )
   }
 
+  const noItemMsg =
+    pathname === '/browse'
+      ? t('questionsList.noItemsMsgs', { returnObjects: true })[activeQuestionsFilter]
+      : undefined
+
   return (
     <List
       data={data}
@@ -66,6 +78,7 @@ const QuestionsList = ({
       title={title}
       displayScrollTopBtn={data?.length >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS}
       isLoading={isLoading}
+      noItemsMsg={noItemMsg}
     />
   )
 }

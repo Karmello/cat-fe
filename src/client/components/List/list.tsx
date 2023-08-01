@@ -11,6 +11,7 @@ type Props = {
   title?: string
   displayScrollTopBtn?: boolean
   isLoading?: boolean
+  noItemsMsg?: string
 }
 
 const scrollToTop = () => {
@@ -23,6 +24,7 @@ const List = ({
   title = '',
   displayScrollTopBtn = false,
   isLoading = false,
+  noItemsMsg,
 }: Props) => {
   const { t } = useTranslation()
 
@@ -41,6 +43,7 @@ const List = ({
           className={styles.loaderContainer}
           style={{ display: isLoading ? 'initial' : 'none' }}
         >
+          <Divider hidden />
           <Placeholder fluid className={styles.placeholder}>
             <Placeholder.Image />
           </Placeholder>
@@ -48,11 +51,14 @@ const List = ({
         <div className={styles.itemsContainer} style={{ padding: data?.length ? 15 : 0 }}>
           <>
             {!data.length && !isLoading && (
-              <Header
-                as="h4"
-                content={t('common.info.nothingToDisplay')}
-                className={globalStyles.text}
-              />
+              <>
+                <Divider hidden />
+                <Header
+                  as="h4"
+                  content={noItemsMsg || t('common.info.nothingToDisplay')}
+                  className={globalStyles.text}
+                />
+              </>
             )}
             {data.map(renderItem)}
           </>

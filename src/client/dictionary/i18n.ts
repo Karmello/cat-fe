@@ -11,6 +11,7 @@ import homePageDict from 'client/pages/HomePage/dict'
 import profilePageDict from 'client/pages/ProfilePage/dict'
 import rootPageDict from 'client/pages/RootPage/dict'
 import settingsPageDict from 'client/pages/SettingsPage/dict'
+import questionsList from 'client/components/QuestionsList/dict'
 
 import appDict from 'client/components/App/dict'
 import questionDict from 'client/components/Question/dict'
@@ -31,6 +32,7 @@ const resources = {
       app: appDict[Lang.EN],
       question: questionDict[Lang.EN],
       common: commonDict[Lang.EN],
+      questionsList: questionsList[Lang.EN],
     },
   },
 }
