@@ -78,7 +78,7 @@ const App = () => {
       <div id="App">
         <ToastContainer
           position="bottom-right"
-          autoClose={10000}
+          autoClose={5000}
           theme={(getItem('THEME') || DEFAULT_THEME) as Theme}
           closeOnClick
           hideProgressBar

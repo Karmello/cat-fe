@@ -41,9 +41,9 @@ export default {
       invalidChars: 'contains invalid character(s)',
     },
     question: {
-      selectExactly_one: 'Select {{ count }} answer',
-      selectExactly_other: 'Select {{ count }} answers',
-      selectBetween: 'Select {{ min }}-{{ max }} answers',
+      selectExactly_one: 'Select exactly {{ count }} answer',
+      selectExactly_other: 'Select exactly {{ count }} answers',
+      selectBetween: 'Select between {{ min }} and {{ max }} answers',
     },
   },
 }

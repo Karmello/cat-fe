@@ -64,9 +64,12 @@ const CreateQuestionPage = () => {
   const handleCreateQuestion = async () => {
     if (isAccountFull(accountStatus)) {
       const values = form.getValues()
-      return createQuestion(values).then(() => {
-        form.reset()
-      })
+      return createQuestion(values).then(
+        () => {
+          form.reset()
+        },
+        () => null
+      )
     } else {
       dispatch(toggleModal(ModalName.NoAccessModal, true))
     }

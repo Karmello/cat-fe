@@ -53,7 +53,7 @@ const DeleteAccountModal = () => {
       title={t('app.modals.deleteAccount.header')}
       onClose={onCancelClick}
       Content={() => (
-        <Header as="h4" className={globalStyles.text}>
+        <Header as="h4" className={globalStyles.normalWeightText}>
           {t('app.modals.deleteAccount.content')}
         </Header>
       )}

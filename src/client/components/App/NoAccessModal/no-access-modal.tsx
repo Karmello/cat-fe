@@ -44,7 +44,7 @@ const NoAccessModal = () => {
         title={t('app.modals.noAccess.header')}
         onClose={onClose}
         Content={() => (
-          <Header as="h4" className={globalStyles.text}>
+          <Header as="h4" className={globalStyles.normalWeightText}>
             {MSG_TEXT[accountStatus]}
           </Header>
         )}

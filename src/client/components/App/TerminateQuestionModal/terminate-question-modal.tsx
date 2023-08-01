@@ -65,7 +65,7 @@ const TerminateQuestionModal = () => {
         title={t('app.modals.terminateQuestion.header')}
         onClose={onCloseClick}
         Content={() => (
-          <Header as="h4" className={globalStyles.text}>
+          <Header as="h4" className={globalStyles.normalWeightText}>
             {t('app.modals.terminateQuestion.description')}
           </Header>
         )}

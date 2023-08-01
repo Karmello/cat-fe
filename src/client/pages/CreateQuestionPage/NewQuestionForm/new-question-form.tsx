@@ -168,25 +168,23 @@ const NewQuestionForm = ({
                         <label className={styles.labelStyle}>
                           {t('createQuestionPage.fields.numOfAnswers')}
                         </label>
-                        <Button.Group>
-                          <Form.Dropdown
-                            button
-                            compact
-                            options={Array.from({
-                              length: MAX_NUM_OF_ANSWERS - MIN_NUM_OF_ANSWERS + 1,
-                            }).map((v, i) => {
-                              return {
-                                value: i + MIN_NUM_OF_ANSWERS,
-                                text: i + MIN_NUM_OF_ANSWERS,
-                              }
-                            })}
-                            value={numOfAnswers}
-                            onChange={(e, { value }) => {
-                              onChange({ target: { value: Number(value) } })
-                            }}
-                            className={styles.dropdown}
-                          />
-                        </Button.Group>
+                        <Form.Dropdown
+                          button
+                          compact
+                          options={Array.from({
+                            length: MAX_NUM_OF_ANSWERS - MIN_NUM_OF_ANSWERS + 1,
+                          }).map((v, i) => {
+                            return {
+                              value: i + MIN_NUM_OF_ANSWERS,
+                              text: i + MIN_NUM_OF_ANSWERS,
+                            }
+                          })}
+                          value={numOfAnswers}
+                          onChange={(e, { value }) => {
+                            onChange({ target: { value: Number(value) } })
+                          }}
+                          className={styles.dropdown}
+                        />
                       </div>
                     )
                   }}
@@ -237,19 +235,17 @@ const NewQuestionForm = ({
                           <label className={styles.labelStyle}>
                             {t('createQuestionPage.fields.numOfVotes')}
                           </label>
-                          <Button.Group>
-                            <Form.Dropdown
-                              button
-                              compact
-                              options={exactNumOfVotesOptions}
-                              value={value}
-                              onChange={(e, { value }) => {
-                                onChange({ target: { value: Number(value) } })
-                              }}
-                              disabled={exactNumOfVotesOptions.length < 2}
-                              className={styles.dropdown}
-                            />
-                          </Button.Group>
+                          <Form.Dropdown
+                            button
+                            compact
+                            options={exactNumOfVotesOptions}
+                            value={value}
+                            onChange={(e, { value }) => {
+                              onChange({ target: { value: Number(value) } })
+                            }}
+                            disabled={exactNumOfVotesOptions.length < 2}
+                            className={styles.dropdown}
+                          />
                         </div>
                       )
                     }}
@@ -272,19 +268,17 @@ const NewQuestionForm = ({
                           <label className={styles.labelStyle}>
                             {t('createQuestionPage.fields.minNumOfVotes')}
                           </label>
-                          <Button.Group>
-                            <Form.Dropdown
-                              button
-                              compact
-                              options={minNumOfVotesOptions}
-                              value={min}
-                              onChange={(e, { value }) => {
-                                onChange({ target: { value: Number(value) } })
-                              }}
-                              disabled={minNumOfVotesOptions.length < 2}
-                              className={styles.dropdown}
-                            />
-                          </Button.Group>
+                          <Form.Dropdown
+                            button
+                            compact
+                            options={minNumOfVotesOptions}
+                            value={min}
+                            onChange={(e, { value }) => {
+                              onChange({ target: { value: Number(value) } })
+                            }}
+                            disabled={minNumOfVotesOptions.length < 2}
+                            className={styles.dropdown}
+                          />
                         </div>
                       )
                     }}
@@ -307,19 +301,17 @@ const NewQuestionForm = ({
                           <label className={styles.labelStyle}>
                             {t('createQuestionPage.fields.maxNumOfVotes')}
                           </label>
-                          <Button.Group>
-                            <Form.Dropdown
-                              button
-                              compact
-                              options={maxNumOfVotesOptions}
-                              value={max}
-                              onChange={(e, { value }) => {
-                                onChange({ target: { value: Number(value) } })
-                              }}
-                              disabled={maxNumOfVotesOptions.length < 2}
-                              className={styles.dropdown}
-                            />
-                          </Button.Group>
+                          <Form.Dropdown
+                            button
+                            compact
+                            options={maxNumOfVotesOptions}
+                            value={max}
+                            onChange={(e, { value }) => {
+                              onChange({ target: { value: Number(value) } })
+                            }}
+                            disabled={maxNumOfVotesOptions.length < 2}
+                            className={styles.dropdown}
+                          />
                         </div>
                       )
                     }}
@@ -409,7 +401,7 @@ const NewQuestionForm = ({
                         : null
                     }
                   />
-                  <div style={{ marginBottom: 10 }} />
+                  {i < numOfAnswers - 1 && <Divider hidden />}
                 </div>
               )
             })}

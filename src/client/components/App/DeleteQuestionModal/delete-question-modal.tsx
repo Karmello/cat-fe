@@ -62,7 +62,7 @@ const DeleteQuestionModal = () => {
         title={t('app.modals.deleteQuestion.header')}
         onClose={onCloseClick}
         Content={() => (
-          <Header as="h4" className={globalStyles.text}>
+          <Header as="h4" className={globalStyles.normalWeightText}>
             {t('app.modals.deleteQuestion.description')}
           </Header>
         )}

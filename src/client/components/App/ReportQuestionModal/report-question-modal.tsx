@@ -77,7 +77,7 @@ const ReportQuestionModal = () => {
       title={t('app.modals.reportQuestion.header')}
       Content={() => (
         <>
-          <Header as="h4" className={globalStyles.text}>
+          <Header as="h4" className={globalStyles.normalWeightText}>
             {t('app.modals.reportQuestion.description')}
           </Header>
           <Divider hidden />

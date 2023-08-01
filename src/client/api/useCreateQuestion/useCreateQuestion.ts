@@ -45,7 +45,7 @@ export default ({ onSuccess, onError }: Args) => {
         answers: values(answers).filter(answer => answer),
         numOfVotes: exactNumOfVotes
           ? { exact: numOfVotes.exact }
-          : { min: numOfVotes.min, max: numOfVotes.max },
+          : { range: { min: numOfVotes.min, max: numOfVotes.max } },
       }),
       signal: abortController.signal,
     })
