@@ -79,7 +79,7 @@ const Stats = ({ currentQuestion }: Props) => {
                 </div>
                 <Divider hidden className={styles.divider} />
                 {i === currentQuestion.answers.length - 1 && (
-                  <Divider section className={styles.divider} />
+                  <Divider section className={styles.lastDivider} />
                 )}
               </div>
             )
