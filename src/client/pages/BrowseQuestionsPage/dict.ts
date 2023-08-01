@@ -32,6 +32,7 @@ export default {
     buttons: {
       search: 'Search',
       clear: 'Clear',
+      createdBy: 'Created by {{ username }}',
     },
     loader: 'Searching ...',
   },

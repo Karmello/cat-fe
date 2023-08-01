@@ -28,6 +28,9 @@ const QuestionsList = ({
   const { pathname } = useLocation()
   const dispatch = useDispatch()
   const { navigateTo } = usePage()
+
+  const user = useSelector((state: State) => state.page.BROWSE_QUESTIONS_PAGE.user)
+
   const activeQuestionsFilter = useSelector(
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE.tab
   )
@@ -68,7 +71,9 @@ const QuestionsList = ({
 
   const noItemMsg =
     pathname === '/browse'
-      ? t('questionsList.noItemsMsgs', { returnObjects: true })[activeQuestionsFilter]
+      ? user
+        ? t('questionsList.noItemsMsgs.otherUser', { username: user.username })
+        : t('questionsList.noItemsMsgs', { returnObjects: true })[activeQuestionsFilter]
       : undefined
 
   return (

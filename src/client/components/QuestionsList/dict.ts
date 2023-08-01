@@ -9,6 +9,7 @@ export default {
       [Filter.NotAnswered]: 'All surveys answered',
       [Filter.Followed]: "You haven't followed any surveys yet",
       [Filter.Terminated]: "You haven't terminated any surveys yet",
+      otherUser: "{{ username }} hasn't created any surveys yet",
     },
   },
 }

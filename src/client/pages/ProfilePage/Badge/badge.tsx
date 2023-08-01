@@ -36,7 +36,7 @@ const Badge = ({ data, isLoading }: Props) => {
 
   const { data: countries } = useGetCountries({})
 
-  const user = useSelector((state: State) => state.api.user)
+  const authUser = useSelector((state: State) => state.api.user)
   const { accountStatus } = useSelector((state: State) => state.app)
 
   const countryLabel =
@@ -46,14 +46,18 @@ const Badge = ({ data, isLoading }: Props) => {
   const showGoToQuestionsButton =
     isAccountFull(accountStatus) && data?.count.questions > 0
 
+  const isProfileUserAuthUser = authUser._id.toString() === data?.user._id.toString()
+
   const onUserQuestionsClick = () => {
     dispatch(
       setPageState(PageKey.BrowseQuestionsPage, {
         tab: Filter.Created,
-        user: {
-          id: data.user._id.toString(),
-          username: data.user.username,
-        },
+        user: !isProfileUserAuthUser
+          ? {
+              id: data.user._id.toString(),
+              username: data.user.username,
+            }
+          : null,
         pageNo: 1,
       })
     )
@@ -69,7 +73,7 @@ const Badge = ({ data, isLoading }: Props) => {
             <div>
               <Header as="h3">
                 <span className={globalStyles.text}>{data?.user.username}</span>
-                {user._id === data?.user._id && user.config.payment && (
+                {isProfileUserAuthUser && authUser.config.payment && (
                   <span className={styles.fullAccountIconContainer}>
                     <Popup
                       inverted
@@ -85,7 +89,7 @@ const Badge = ({ data, isLoading }: Props) => {
                   <a href={'mailto:' + data?.user.email}>{data?.user.email}</a>
                 </div>
                 <div>
-                  {user._id === data?.user._id && (
+                  {isProfileUserAuthUser && (
                     <span className={styles.emailConfirmedIconContainer}>
                       {isAccountConfirmed(accountStatus) && (
                         <Popup

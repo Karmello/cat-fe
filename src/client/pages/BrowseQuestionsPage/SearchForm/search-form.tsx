@@ -50,6 +50,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
   }
 
   const onUserFilterClear = () => {
+    if (isLoading) return
     dispatch(setPageState(PageKey.BrowseQuestionsPage, { user: null, pageNo: 1 }))
   }
 
@@ -76,12 +77,12 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
   return (
     <>
       {user && user.id !== apiUser._id && (
-        <div style={{ textAlign: 'right' }}>
-          <Label size="large">
-            {user.username}
+        <div className={globalStyles.centered}>
+          <Label size="large" className={globalStyles.categoryChip}>
+            {t('browseQuestionsPage.buttons.createdBy', { username: user.username })}
             <Icon name="delete" onClick={onUserFilterClear} />
           </Label>
-          <Divider hidden />
+          <Divider hidden section />
         </div>
       )}
       <Form
