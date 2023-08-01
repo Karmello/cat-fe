@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
@@ -48,7 +48,7 @@ const HomePage = () => {
     }
   }, [isQuestionModalOpen, API_PATH, queryClient])
 
-  const onLatestSurveysClick = () => {
+  const onLatestSurveysClick = useCallback(() => {
     dispatch(
       setPageState(PageKey.BrowseQuestionsPage, {
         tab: user ? Filter.NotAnswered : Filter.All,
@@ -62,7 +62,7 @@ const HomePage = () => {
       })
     )
     navigateTo({ path: '/browse', blockIfReqOn: true })
-  }
+  }, [dispatch, navigateTo, user])
 
   return useMemo(() => {
     return (
@@ -87,7 +87,7 @@ const HomePage = () => {
         <Divider hidden section />
       </>
     )
-  }, [stats.data, topQuestions.data, topQuestions.isFetching, t])
+  }, [stats.data, topQuestions.data, topQuestions.isFetching, t, onLatestSurveysClick])
 }
 
 export default HomePage
