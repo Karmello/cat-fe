@@ -59,48 +59,42 @@ const LoginForm = ({ handleLogin, isLoading }: Props) => {
   }, [register, t])
 
   return (
-    <>
-      <Form
-        onSubmit={handleSubmit(data => {
-          return handleLogin(data)
-        })}
-      >
-        <Form.Input
-          control={usernameInput}
-          label={t('authPage.login.fields.username')}
+    <Form
+      onSubmit={handleSubmit(data => {
+        return handleLogin(data)
+      })}
+    >
+      <Form.Input
+        control={usernameInput}
+        label={t('authPage.login.fields.username')}
+        disabled={isLoading}
+        error={
+          errors.username ? { content: errors.username.message, pointing: 'below' } : null
+        }
+      />
+      <Divider hidden />
+      <Form.Input
+        control={passwordInput}
+        label={t('authPage.login.fields.password')}
+        disabled={isLoading}
+        error={
+          errors.password ? { content: errors.password.message, pointing: 'below' } : null
+        }
+      />
+      <Divider hidden section />
+      <div className={globalStyles.centered}>
+        <Button className={globalStyles.primaryBtn} type="submit" loading={isLoading}>
+          {t('authPage.login.submit')}
+        </Button>
+        <Button
+          className={globalStyles.secondaryBtn}
+          type="reset"
+          content={t('authPage.login.clear')}
+          onClick={onClearClick}
           disabled={isLoading}
-          error={
-            errors.username
-              ? { content: errors.username.message, pointing: 'below' }
-              : null
-          }
         />
-        <Divider hidden />
-        <Form.Input
-          control={passwordInput}
-          label={t('authPage.login.fields.password')}
-          disabled={isLoading}
-          error={
-            errors.password
-              ? { content: errors.password.message, pointing: 'below' }
-              : null
-          }
-        />
-        <Divider hidden section />
-        <div className={globalStyles.centered}>
-          <Button className={globalStyles.primaryBtn} type="submit" loading={isLoading}>
-            {t('authPage.login.submit')}
-          </Button>
-          <Button
-            className={globalStyles.secondaryBtn}
-            type="reset"
-            content={t('authPage.login.clear')}
-            onClick={onClearClick}
-            disabled={isLoading}
-          />
-        </div>
-      </Form>
-    </>
+      </div>
+    </Form>
   )
 }
 

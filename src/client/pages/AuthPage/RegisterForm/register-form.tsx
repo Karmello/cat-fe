@@ -16,7 +16,6 @@ import {
 
 import { isEmailValid, hasCredentialAllCharsValid } from 'atw-shared/validation'
 import { RegisterFormValues } from 'client/utils'
-import { useDate } from 'client/hooks'
 import { useGetCountries } from 'client/api'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -44,7 +43,6 @@ const LoginForm = ({
   setRegisApiErrors,
 }: Props) => {
   const { t } = useTranslation()
-  const { getNewUserMaxDateOfBirth } = useDate()
 
   const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
     onError: err => {
@@ -222,7 +220,8 @@ const LoginForm = ({
                     value={value ? new Date(value) : null}
                     format={t('authPage.register.fields.dateOfBirth.format')}
                     placeholder={t('authPage.register.fields.dateOfBirth.placeholder')}
-                    maxDate={getNewUserMaxDateOfBirth()}
+                    minDate={new Date('1900-01-01')}
+                    maxDate={new Date()}
                     showToday={false}
                     datePickerOnly
                   />

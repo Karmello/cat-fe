@@ -15,7 +15,7 @@ import {
 
 import { hasCredentialAllCharsValid } from 'atw-shared/validation'
 import { State, UpdateUserDetailsFormValues } from 'client/utils'
-import { useDate, useApiDataMapper, useSnackBar } from 'client/hooks'
+import { useApiDataMapper, useSnackBar } from 'client/hooks'
 import { useGetCountries, useUpdateUser } from 'client/api'
 import { setUser, setAccountStatus } from 'client/store/actions'
 
@@ -23,7 +23,6 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 
 const UpdateUserDetailsForm = () => {
   const { t } = useTranslation()
-  const { getNewUserMaxDateOfBirth } = useDate()
   const dispatch = useDispatch()
   const { getAccountStatus, parseApiErrors } = useApiDataMapper()
   const { displaySnackBar } = useSnackBar()
@@ -168,7 +167,8 @@ const UpdateUserDetailsForm = () => {
                     placeholder={t(
                       'settingsPage.userDetails.fields.dateOfBirth.placeholder'
                     )}
-                    maxDate={getNewUserMaxDateOfBirth()}
+                    minDate={new Date('1900-01-01')}
+                    maxDate={new Date()}
                     showToday={false}
                     datePickerOnly
                   />

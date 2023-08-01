@@ -1,10 +1,9 @@
-import { USER_MIN_AGE, Lang } from 'atw-shared/utils'
+import { Lang } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
     register: {
       header: 'Register',
-      info: `You must be at least ${USER_MIN_AGE} years old to create an account.`,
       fields: {
         email: {
           label: 'Email',

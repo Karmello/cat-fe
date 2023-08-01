@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { useTranslation } from 'react-i18next'
-import { Divider, Message, Segment } from 'semantic-ui-react'
+import { Segment } from 'semantic-ui-react'
 
 import { SectionContainer } from 'client/components'
 import { usePage, useApiDataMapper, useSnackBar, useStoreData } from 'client/hooks'
@@ -12,13 +11,11 @@ import { FormName, AuthenticationFormValues, RegisterFormValues } from 'client/u
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './auth-page.module.scss'
 
 const AuthPage = () => {
   const dispatch = useDispatch()
   const { navigateTo } = usePage()
-  const { t } = useTranslation()
   const { parseApiErrors, getAccountStatus } = useApiDataMapper()
   const { displaySnackBar } = useSnackBar()
   const { setLoggedIn } = useStoreData()
@@ -66,12 +63,6 @@ const AuthPage = () => {
       <div>
         <SectionContainer name={FormName.RegistrationForm} noTopSpacing>
           <Segment basic>
-            <Message
-              info
-              content={t('authPage.register.info')}
-              className={globalStyles.message}
-            />
-            <Divider hidden />
             <RegisterForm
               handleRegistration={handleRegistration}
               isLoading={isRegistering}
