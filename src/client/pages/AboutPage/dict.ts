@@ -19,7 +19,7 @@ export default {
           '- do not use offensive words',
           '- do not duplicate data, check for similar question before creating one',
           '- report any question that in your opinion does not follow the rules',
-          '- the most active users list is based on a number of surveys taken',
+          '- the most active users list is based on a number of survey submissions',
         ],
       },
       {

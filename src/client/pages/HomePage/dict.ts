@@ -26,17 +26,20 @@ export default {
     },
     stats: {
       answer: {
-        singular: 'participation',
-        plural: 'participations',
+        singular: 'survey submission',
+        plural: 'survey submissions',
       },
       question: {
-        singular: 'Survey',
-        plural: 'Surveys',
+        singular: 'survey created',
+        plural: 'surveys created',
       },
       user: {
-        singular: 'User',
-        plural: 'Users',
+        singular: 'registered user',
+        plural: 'registered users',
       },
+    },
+    latestSurveys: {
+      button: 'Latest surveys',
     },
     topUsers: {
       header: 'Most active users',

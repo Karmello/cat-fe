@@ -1,7 +1,3 @@
-.container {
-  padding: 0 15px 0 15px !important;
-}
-
 .title,
 .content {
   color: var(--text) !important;
@@ -12,13 +8,13 @@
 }
 
 .content {
-  padding-left: 3px !important;
-  padding-right: 3px !important;
+  padding-right: 25px !important;
+  padding-bottom: 25px !important;
   font-weight: normal !important;
   margin: 0 !important;
 }
 
 .container i {
   position: relative;
-  left: 1px;
+  left: -1px;
 }

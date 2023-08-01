@@ -7,7 +7,7 @@ export default {
       filter: {
         [Filter.All]: 'Questions',
         [Filter.Created]: 'My surveys',
-        [Filter.Answered]: 'Participated in',
+        [Filter.Answered]: 'Submitted',
         [Filter.NotAnswered]: 'Waiting',
         [Filter.Followed]: 'My follows',
         [Filter.Terminated]: 'Terminated',

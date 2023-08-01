@@ -1,21 +1,27 @@
 import { useEffect, useMemo } from 'react'
+import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { useSelector } from 'react-redux'
-import { Divider } from 'semantic-ui-react'
+import { Divider, Button } from 'semantic-ui-react'
 
 import { Filter, ApiUrlPath } from 'atw-shared/utils'
-import { State } from 'client/utils'
+import { PageKey, State } from 'client/utils'
 import { QuestionsList } from 'client/components'
-import { useSnackBar } from 'client/hooks'
+import { usePage, useSnackBar } from 'client/hooks'
 import { useGetStats, useGetTopQuestions } from 'client/api'
+import { setPageState } from 'client/store/actions'
 
 import Steps from './Steps/steps'
 import Stats from './Stats/stats'
 import UsersList from './UsersList/users-list'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
+
 const HomePage = () => {
   const { t } = useTranslation()
+  const dispatch = useDispatch()
+  const { navigateTo } = usePage()
   const { displaySnackBar } = useSnackBar()
   const queryClient = useQueryClient()
 
@@ -29,10 +35,12 @@ const HomePage = () => {
     },
   })
 
+  const { API_PATH } = useSelector((state: State) => state.environment)
+  const user = useSelector((state: State) => state.api.user)
+
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL.open
   )
-  const { API_PATH } = useSelector((state: State) => state.environment)
 
   useEffect(() => {
     if (isQuestionModalOpen) {
@@ -40,12 +48,34 @@ const HomePage = () => {
     }
   }, [isQuestionModalOpen, API_PATH, queryClient])
 
+  const onLatestSurveysClick = () => {
+    dispatch(
+      setPageState(PageKey.BrowseQuestionsPage, {
+        tab: user ? Filter.NotAnswered : Filter.All,
+        user: user
+          ? {
+              id: user._id.toString(),
+              username: user.username,
+            }
+          : null,
+        pageNo: 1,
+      })
+    )
+    navigateTo({ path: '/browse', blockIfReqOn: true })
+  }
+
   return useMemo(() => {
     return (
       <>
         <Steps />
         <Divider hidden section />
         <Stats stats={stats.data} />
+        <Divider hidden section />
+        <Button
+          className={globalStyles.primaryBtn}
+          content={t('homePage.latestSurveys.button')}
+          onClick={onLatestSurveysClick}
+        />
         <Divider hidden section />
         <UsersList />
         <Divider hidden />

@@ -54,6 +54,7 @@ const Badge = ({ data, isLoading }: Props) => {
           id: data.user._id.toString(),
           username: data.user.username,
         },
+        pageNo: 1,
       })
     )
     navigateTo({ path: '/browse', blockIfReqOn: true })

@@ -13,6 +13,14 @@
   margin-right: 0 !important;
 }
 
+.ui.grid {
+  margin: 0 !important;
+}
+
+.ui.stackable.grid > .column:not(.row) {
+  padding: 0 !important;
+}
+
 .ui.form .field {
   margin: 0 0 0.1em;
 }

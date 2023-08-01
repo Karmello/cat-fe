@@ -17,8 +17,8 @@ export default {
         plural: 'Surveys',
       },
       answer: {
-        singular: 'Participation',
-        plural: 'Participations',
+        singular: 'survey submission',
+        plural: 'survey submissions',
       },
     },
     buttons: {
