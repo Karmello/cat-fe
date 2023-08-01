@@ -8,7 +8,8 @@
 .header {
   display: flex !important;
   align-items: center !important;
-  min-height: 50px !important;
+  height: 45px !important;
+  margin-top: 5px !important;
 }
 
 .header {
@@ -17,4 +18,5 @@
 
 .actions {
   border-top: 1px solid var(--border) !important;
+  min-height: 70px !important;
 }
