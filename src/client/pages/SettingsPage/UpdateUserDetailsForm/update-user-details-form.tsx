@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next'
 import {
   USERNAME_MAX_LENGTH,
   USERNAME_MIN_LENGTH,
+  USER_MIN_DATE_OF_BIRTH,
   Sex,
   AppMsgCode,
 } from 'atw-shared/utils'
@@ -167,7 +168,7 @@ const UpdateUserDetailsForm = () => {
                     placeholder={t(
                       'settingsPage.userDetails.fields.dateOfBirth.placeholder'
                     )}
-                    minDate={new Date('1900-01-01')}
+                    minDate={new Date(USER_MIN_DATE_OF_BIRTH)}
                     maxDate={new Date()}
                     showToday={false}
                     datePickerOnly

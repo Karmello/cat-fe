@@ -12,6 +12,7 @@ import {
   USERNAME_MIN_LENGTH,
   PASSWORD_MIN_LENGTH,
   Sex,
+  USER_MIN_DATE_OF_BIRTH,
 } from 'atw-shared/utils'
 
 import { isEmailValid, hasCredentialAllCharsValid } from 'atw-shared/validation'
@@ -220,7 +221,7 @@ const LoginForm = ({
                     value={value ? new Date(value) : null}
                     format={t('authPage.register.fields.dateOfBirth.format')}
                     placeholder={t('authPage.register.fields.dateOfBirth.placeholder')}
-                    minDate={new Date('1900-01-01')}
+                    minDate={new Date(USER_MIN_DATE_OF_BIRTH)}
                     maxDate={new Date()}
                     showToday={false}
                     datePickerOnly

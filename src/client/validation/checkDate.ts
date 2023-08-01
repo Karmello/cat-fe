@@ -1,6 +1,6 @@
 import dict from 'atw-shared/validation/dictionary'
-import { isDateLessOrEqualMax } from 'atw-shared/validation'
+import { isDateLowerOrEqualMax } from 'atw-shared/validation'
 
 export default (maxDate: string) =>
   (value: string): string =>
-    !isDateLessOrEqualMax(value, maxDate) && dict.incorrectMsg
+    !isDateLowerOrEqualMax(value, maxDate) && dict.incorrectMsg
