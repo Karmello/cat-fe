@@ -8,20 +8,15 @@ exports[`list snapshots has no items 1`] = `
   >
     <div
       className="loaderContainer"
-      style={
-        {
-          "display": "none",
-        }
-      }
     >
       <div
-        className="ui hidden divider"
-      />
-      <div
-        className="ui fluid placeholder placeholder"
+        className="centered"
       >
         <div
-          className="image"
+          className="ui hidden section divider"
+        />
+        <h4
+          className="ui header text"
         />
       </div>
     </div>
@@ -32,14 +27,7 @@ exports[`list snapshots has no items 1`] = `
           "padding": 0,
         }
       }
-    >
-      <div
-        className="ui hidden divider"
-      />
-      <h4
-        className="ui header text"
-      />
-    </div>
+    />
   </div>,
 ]
 `;
@@ -52,23 +40,7 @@ exports[`list snapshots has two items 1`] = `
   >
     <div
       className="loaderContainer"
-      style={
-        {
-          "display": "none",
-        }
-      }
-    >
-      <div
-        className="ui hidden divider"
-      />
-      <div
-        className="ui fluid placeholder placeholder"
-      >
-        <div
-          className="image"
-        />
-      </div>
-    </div>
+    />
     <div
       className="itemsContainer"
       style={
@@ -103,15 +75,7 @@ exports[`list snapshots has two items, title and is loading 1`] = `
   >
     <div
       className="loaderContainer"
-      style={
-        {
-          "display": "initial",
-        }
-      }
     >
-      <div
-        className="ui hidden divider"
-      />
       <div
         className="ui fluid placeholder placeholder"
       >
@@ -147,20 +111,15 @@ exports[`list snapshots has undefined data prop 1`] = `
   >
     <div
       className="loaderContainer"
-      style={
-        {
-          "display": "none",
-        }
-      }
     >
       <div
-        className="ui hidden divider"
-      />
-      <div
-        className="ui fluid placeholder placeholder"
+        className="centered"
       >
         <div
-          className="image"
+          className="ui hidden section divider"
+        />
+        <h4
+          className="ui header text"
         />
       </div>
     </div>
@@ -171,14 +130,7 @@ exports[`list snapshots has undefined data prop 1`] = `
           "padding": 0,
         }
       }
-    >
-      <div
-        className="ui hidden divider"
-      />
-      <h4
-        className="ui header text"
-      />
-    </div>
+    />
   </div>,
 ]
 `;
