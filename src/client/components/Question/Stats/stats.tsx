@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
 import { Header, Divider, Segment } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
@@ -16,8 +15,6 @@ type Props = {
 }
 
 const Stats = ({ currentQuestion }: Props) => {
-  const { t } = useTranslation()
-
   useEffect(() => {
     document.getElementById('columnChartContainer').scrollTo(0, 0)
   }, [currentQuestion._id])
