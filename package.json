@@ -88,6 +88,7 @@
     "eslint": "^8.45.0",
     "eslint-plugin-react": "^7.32.2",
     "eslint-plugin-react-hooks": "^4.6.0",
+    "husky": "^8.0.3",
     "identity-obj-proxy": "^3.0.0",
     "ignore-loader": "^0.1.2",
     "ignore-styles": "^5.0.1",
@@ -128,5 +129,10 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "prettier"
+    }
   }
 }
