@@ -39,29 +39,25 @@ const List = ({
         </>
       )}
       <div className={styles.list}>
-        <div
-          className={styles.loaderContainer}
-          style={{ display: isLoading ? 'initial' : 'none' }}
-        >
-          <Divider hidden />
-          <Placeholder fluid className={styles.placeholder}>
-            <Placeholder.Image />
-          </Placeholder>
+        <div className={styles.loaderContainer}>
+          {isLoading && (
+            <Placeholder fluid className={styles.placeholder}>
+              <Placeholder.Image />
+            </Placeholder>
+          )}
+          {!isLoading && !data.length && (
+            <div className={globalStyles.centered}>
+              <Divider hidden section />
+              <Header
+                as="h4"
+                content={noItemsMsg || t('common.info.nothingToDisplay')}
+                className={globalStyles.text}
+              />
+            </div>
+          )}
         </div>
         <div className={styles.itemsContainer} style={{ padding: data?.length ? 15 : 0 }}>
-          <>
-            {!data.length && !isLoading && (
-              <>
-                <Divider hidden />
-                <Header
-                  as="h4"
-                  content={noItemsMsg || t('common.info.nothingToDisplay')}
-                  className={globalStyles.text}
-                />
-              </>
-            )}
-            {data.map(renderItem)}
-          </>
+          {data.map(renderItem)}
         </div>
       </div>
       {displayScrollTopBtn && (
