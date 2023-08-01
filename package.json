@@ -4,6 +4,7 @@
   "private": true,
   "sideEffects": false,
   "scripts": {
+    "prepare": "husky install",
     "dev-server": "cross-env nodemon -L --exec ts-node -r tsconfig-paths/register -r ignore-styles src/server/index.ts",
     "dev-client": "cross-env NODE_ENV=development webpack serve --config webpack/webpack.client.config",
     "start-dev": "yarn dev-server & yarn dev-client",
@@ -132,7 +133,7 @@
   },
   "husky": {
     "hooks": {
-      "pre-commit": "prettier"
+      "pre-commit": "yarn prettier"
     }
   }
 }
