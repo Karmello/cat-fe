@@ -55,14 +55,18 @@ const QuestionModal = () => {
     !noAccessModal.open
 
   return (
-    <TransitionablePortal open={open} transition={{ animation: 'zoom', duration: 175 }}>
+    <TransitionablePortal
+      open={open}
+      transition={{ animation: 'zoom', duration: 175 }}
+      className={styles.transitionPortal}
+    >
       <Modal
+        className={styles.container}
         id="question-modal"
         open
         centered
         size="large"
         onClose={onClose}
-        className={styles.container}
       >
         <Modal.Content className={styles.content}>
           <Question data={data?.data[0]} isMakingRequest={isMakingRequest} />

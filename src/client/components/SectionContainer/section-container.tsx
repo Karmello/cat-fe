@@ -60,16 +60,16 @@ const SectionContainer = ({ name, noTopSpacing, contextMenuItems, children }: Pr
             onClick={expandable ? toggleExpansion : undefined}
           >
             <Header as="h4" className={globalStyles.text}>
-              {header}
+              <span>{header}</span>
+              {expandable && (
+                <span>
+                  <Icon
+                    className={styles.expandIcon}
+                    name={isExpanded ? 'angle up' : 'angle down'}
+                  />
+                </span>
+              )}
             </Header>
-            {expandable && (
-              <span>
-                <Icon
-                  className={styles.expandIcon}
-                  name={isExpanded ? 'angle up' : 'angle down'}
-                />
-              </span>
-            )}
           </span>
           <span>
             {contextMenuItems && (

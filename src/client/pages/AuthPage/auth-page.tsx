@@ -11,6 +11,7 @@ import { FormName, AuthenticationFormValues, RegisterFormValues } from 'client/u
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './auth-page.module.scss'
 
 const AuthPage = () => {
@@ -78,7 +79,7 @@ const AuthPage = () => {
         </div>
       )}
       {activeForm === 'LOGIN' && (
-        <div>
+        <div className={globalStyles.verticallyCentered}>
           <SectionContainer name={FormName.AuthenticationForm} noTopSpacing>
             <Segment basic>
               <LoginForm
