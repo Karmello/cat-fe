@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
-import { useEffect, useCallback } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { Form, Button, Divider, Grid } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
@@ -48,6 +48,8 @@ const LoginForm = ({
 }: Props) => {
   const { t } = useTranslation()
 
+  const [showPassword, setShowPassword] = useState<boolean>(false)
+
   const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
     onError: err => {
       if (err?.msg) {
@@ -86,6 +88,10 @@ const LoginForm = ({
   const onLoginClick = () => {
     setActiveForm('LOGIN')
   }
+
+  const onShowPasswordIconClick = useCallback(() => {
+    setShowPassword(!showPassword)
+  }, [showPassword])
 
   useEffect(() => {
     if (regisApiErrors) {
@@ -136,28 +142,31 @@ const LoginForm = ({
 
   const passwordInput = useCallback(() => {
     return (
-      <input
-        {...register('password', {
-          required: t('common.validation.required'),
-          minLength: {
-            value: PASSWORD_MIN_LENGTH,
-            message: t('common.validation.minLength', { min: PASSWORD_MIN_LENGTH }),
-          },
-          maxLength: {
-            value: PASSWORD_MAX_LENGTH,
-            message: t('common.validation.maxLength', { max: PASSWORD_MAX_LENGTH }),
-          },
-          validate: value =>
-            hasCredentialAllCharsValid(value, true) ||
-            t('common.validation.invalidChars'),
-        })}
-        type="password"
-        placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
-        maxLength={PASSWORD_MAX_LENGTH}
-        autoComplete="off"
-      />
+      <div className={globalStyles.passwordInput}>
+        <input
+          {...register('password', {
+            required: t('common.validation.required'),
+            minLength: {
+              value: PASSWORD_MIN_LENGTH,
+              message: t('common.validation.minLength', { min: PASSWORD_MIN_LENGTH }),
+            },
+            maxLength: {
+              value: PASSWORD_MAX_LENGTH,
+              message: t('common.validation.maxLength', { max: PASSWORD_MAX_LENGTH }),
+            },
+            validate: value =>
+              hasCredentialAllCharsValid(value, true) ||
+              t('common.validation.invalidChars'),
+          })}
+          type={!showPassword && 'password'}
+          placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
+          maxLength={PASSWORD_MAX_LENGTH}
+          autoComplete="off"
+        />
+        <i className="eye icon" onClick={onShowPasswordIconClick} />
+      </div>
     )
-  }, [register, t])
+  }, [register, t, showPassword, onShowPasswordIconClick])
 
   return (
     <>
@@ -230,8 +239,7 @@ const LoginForm = ({
                     placeholder={t('authPage.register.fields.dateOfBirth.placeholder')}
                     minDate={new Date(USER_MIN_DATE_OF_BIRTH)}
                     maxDate={new Date()}
-                    showToday={false}
-                    datePickerOnly
+                    autoComplete="off"
                   />
                 )}
                 label={t('authPage.register.fields.dateOfBirth.label')}

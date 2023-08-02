@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useState, useCallback } from 'react'
 import { useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
@@ -17,6 +17,8 @@ type Props = {
 
 const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
   const { t } = useTranslation()
+
+  const [showPassword, setShowPassword] = useState<boolean>(false)
 
   const {
     register,
@@ -39,6 +41,10 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
     setActiveForm('REGISTER')
   }
 
+  const onShowPasswordIconClick = useCallback(() => {
+    setShowPassword(!showPassword)
+  }, [showPassword])
+
   const usernameInput = useCallback(() => {
     return (
       <input
@@ -53,16 +59,19 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
 
   const passwordInput = useCallback(() => {
     return (
-      <input
-        {...register('password', {
-          required: t('common.validation.required'),
-        })}
-        type="password"
-        maxLength={PASSWORD_MAX_LENGTH}
-        autoComplete="off"
-      />
+      <div className={globalStyles.passwordInput}>
+        <input
+          {...register('password', {
+            required: t('common.validation.required'),
+          })}
+          type={!showPassword && 'password'}
+          maxLength={PASSWORD_MAX_LENGTH}
+          autoComplete="off"
+        />
+        <i className="eye icon" onClick={onShowPasswordIconClick} />
+      </div>
     )
-  }, [register, t])
+  }, [register, t, showPassword, onShowPasswordIconClick])
 
   return (
     <>

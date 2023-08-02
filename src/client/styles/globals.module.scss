@@ -75,3 +75,13 @@
 .marginTop {
   margin-top: 8px;
 }
+
+.passwordInput {
+  position: relative;
+}
+
+.passwordInput i {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+}
