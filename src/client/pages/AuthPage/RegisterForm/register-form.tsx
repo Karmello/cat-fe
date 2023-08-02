@@ -26,6 +26,7 @@ type Props = {
   isLoading: boolean
   regisApiErrors: RegisterFormValues
   setRegisApiErrors: (errors: RegisterFormValues) => void
+  setActiveForm: (name: 'LOGIN') => void
 }
 
 type FormValues = {
@@ -42,6 +43,7 @@ const LoginForm = ({
   isLoading,
   regisApiErrors,
   setRegisApiErrors,
+  setActiveForm,
 }: Props) => {
   const { t } = useTranslation()
 
@@ -78,6 +80,10 @@ const LoginForm = ({
   const onClearClick = () => {
     reset()
     setRegisApiErrors(null)
+  }
+
+  const onLoginClick = () => {
+    setActiveForm('LOGIN')
   }
 
   useEffect(() => {
@@ -344,6 +350,17 @@ const LoginForm = ({
           />
         </div>
       </Form>
+      <Divider section />
+      <div className={globalStyles.centered}>
+        <div className={globalStyles.text}>
+          {t('authPage.register.alreadyHaveAnAccount')}
+        </div>
+        <div className={globalStyles.marginTop}>
+          <Button className={globalStyles.secondaryBtn} onClick={onLoginClick}>
+            {t('authPage.register.login')}
+          </Button>
+        </div>
+      </div>
     </>
   )
 }

@@ -8,7 +8,7 @@ type Props = {
   label?: string
   items: {
     label: string
-    icon: {
+    icon?: {
       name: SemanticICONS
       color: SemanticCOLORS
     }
@@ -18,6 +18,15 @@ type Props = {
   isLoading?: boolean
   isDisabled?: boolean
   style?: CSSProperties
+  pointing?:
+    | 'top left'
+    | 'left'
+    | 'right'
+    | 'bottom'
+    | 'top'
+    | 'top right'
+    | 'bottom left'
+    | 'bottom right'
 }
 
 const ContextMenu = ({
@@ -26,6 +35,7 @@ const ContextMenu = ({
   isLoading = false,
   isDisabled = false,
   style = {},
+  pointing = 'top left',
 }: Props) => {
   return useMemo(() => {
     const disabled =
@@ -37,7 +47,7 @@ const ContextMenu = ({
         button
         icon={label ? 'dropdown' : 'ellipsis horizontal'}
         text={label}
-        pointing="top left"
+        pointing={pointing}
         loading={isLoading}
         disabled={disabled}
         style={{
@@ -53,7 +63,11 @@ const ContextMenu = ({
               <Dropdown.Item key={i} onClick={item.onClick}>
                 <Header
                   as="h5"
-                  icon={<Icon {...item.icon} className={globalStyles.icon} />}
+                  icon={
+                    item.icon ? (
+                      <Icon {...item.icon} className={globalStyles.icon} />
+                    ) : undefined
+                  }
                   content={item.label}
                   className={styles.menuItemText}
                 />

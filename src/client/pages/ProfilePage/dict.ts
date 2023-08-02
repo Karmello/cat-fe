@@ -24,5 +24,9 @@ export default {
     buttons: {
       goToQuestions: 'Browse surveys',
     },
+    contextMenu: {
+      changeAvatar: 'Change avatar',
+      updatePersonalDetails: 'Update personal details',
+    },
   },
 }

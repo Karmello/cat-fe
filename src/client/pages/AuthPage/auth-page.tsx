@@ -19,13 +19,15 @@ const AuthPage = () => {
   const { parseApiErrors, getAccountStatus } = useApiDataMapper()
   const { displaySnackBar } = useSnackBar()
   const { setLoggedIn } = useStoreData()
+
+  const [activeForm, setActiveForm] = useState<'LOGIN' | 'REGISTER'>('LOGIN')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
     authType: 'CREDENTIALS',
     onSuccess: data => {
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
-      navigateTo({ path: '/profile?_id=' + data.user._id })
+      navigateTo({ path: '/home' })
     },
     onError: err => {
       if (err?.msg) {
@@ -60,25 +62,34 @@ const AuthPage = () => {
 
   return (
     <div className={styles.authPage}>
-      <div>
-        <SectionContainer name={FormName.RegistrationForm} noTopSpacing>
-          <Segment basic>
-            <RegisterForm
-              handleRegistration={handleRegistration}
-              isLoading={isRegistering}
-              regisApiErrors={regisApiErrors}
-              setRegisApiErrors={setRegisApiErrors}
-            />
-          </Segment>
-        </SectionContainer>
-      </div>
-      <div>
-        <SectionContainer name={FormName.AuthenticationForm} noTopSpacing>
-          <Segment basic>
-            <LoginForm handleLogin={handleLogin} isLoading={isAuthenticating} />
-          </Segment>
-        </SectionContainer>
-      </div>
+      {activeForm === 'REGISTER' && (
+        <div>
+          <SectionContainer name={FormName.RegistrationForm} noTopSpacing>
+            <Segment basic>
+              <RegisterForm
+                handleRegistration={handleRegistration}
+                isLoading={isRegistering}
+                regisApiErrors={regisApiErrors}
+                setRegisApiErrors={setRegisApiErrors}
+                setActiveForm={setActiveForm}
+              />
+            </Segment>
+          </SectionContainer>
+        </div>
+      )}
+      {activeForm === 'LOGIN' && (
+        <div>
+          <SectionContainer name={FormName.AuthenticationForm} noTopSpacing>
+            <Segment basic>
+              <LoginForm
+                handleLogin={handleLogin}
+                isLoading={isAuthenticating}
+                setActiveForm={setActiveForm}
+              />
+            </Segment>
+          </SectionContainer>
+        </div>
+      )}
     </div>
   )
 }

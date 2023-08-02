@@ -37,12 +37,13 @@
   height: 50px;
 }
 
-.headerSectionContent > div {
-  flex: 1;
+.headerSectionContent > span:first-child {
+  padding-right: 7px;
 }
 
-.headerText {
-  color: var(--text);
+.headerSectionContent > span:last-child {
+  flex: 1;
+  text-align: right;
 }
 
 .expandIcon {

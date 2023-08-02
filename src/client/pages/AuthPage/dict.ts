@@ -24,7 +24,8 @@ export default {
       },
       submit: 'Submit',
       clear: 'Clear',
-      loader: 'Saving ...',
+      alreadyHaveAnAccount: 'Already have an account ?',
+      login: 'Login',
     },
     login: {
       header: 'Login',
@@ -34,7 +35,8 @@ export default {
       },
       submit: 'Submit',
       clear: 'Clear',
-      loader: 'Submitting ...',
+      dontHaveAnAccount: "Don't have an account ?",
+      register: 'Register',
     },
   },
 }

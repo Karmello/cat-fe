@@ -1,20 +1,13 @@
 .authPage {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: space-around;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  transform: translate(-50%, -50%);
 }
 
 .authPage > div {
-  flex: 1;
   margin: 0 auto;
-  max-width: 440px;
-  width: 100%;
-  margin-bottom: 50px;
-}
-
-@media only screen and (min-width: 1000px) {
-  .authPage {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
+  max-width: 100%;
+  width: 400px;
 }

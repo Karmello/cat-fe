@@ -64,7 +64,7 @@ const RootPage = () => {
     authType: 'TOKEN',
     onSuccess: data => {
       if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
-        navigateTo({ path: '/profile?_id=' + data.user._id })
+        navigateTo({ path: '/home' })
       }
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
     },

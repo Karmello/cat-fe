@@ -44,6 +44,7 @@ const SettingsPage = () => {
   const accountConfirmed = isAccountConfirmed(accountStatus)
 
   const menuItems = useMemo(() => {
+    if (!user) return []
     return [
       {
         label: t('settingsPage.tabs.appSettings'),
@@ -79,7 +80,7 @@ const SettingsPage = () => {
         onClick: onTabSwitch(6),
       },
     ]
-  }, [accountConfirmed, user.config.payment?.type, onTabSwitch, t])
+  }, [accountConfirmed, user, onTabSwitch, t])
 
   if (!user) return null
 
