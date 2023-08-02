@@ -1,11 +1,15 @@
 import { useTranslation } from 'react-i18next'
-import { Message, Button, Divider } from 'semantic-ui-react'
+import { Message, Button, Divider, Header } from 'semantic-ui-react'
+import classNames from 'classnames'
 
 import { useGetActivationLink } from 'client/api'
 import { useSnackBar } from 'client/hooks'
 import { useStoreData } from 'client/hooks'
 import { useSelector } from 'react-redux'
 import { State } from 'client/utils'
+
+import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './account-activation-msg.module.scss'
 
 const AccountActivationMsg = () => {
   const { displaySnackBar } = useSnackBar()
@@ -37,35 +41,21 @@ const AccountActivationMsg = () => {
   return (
     <>
       <Message
-        warning
+        className={classNames(styles.message, globalStyles.message)}
         compact
-        style={{ width: '100%' }}
         content={
-          <div
-            style={{
-              display: 'flex',
-              flexFlow: 'row wrap',
-              justifyContent: 'space-evenly',
-              alignItems: 'center',
-            }}
-          >
-            <div
-              style={{
-                flex: 1,
-                whiteSpace: 'nowrap',
-                textAlign: 'center',
-                lineHeight: '50px',
-                paddingRight: '15px',
-              }}
-            >
-              {t('rootPage.activationBox.description')}
+          <div className={styles.messageContent}>
+            <div>
+              <Header className={globalStyles.text} as="h4">
+                {t('rootPage.activationBox.description')}
+              </Header>
             </div>
             <div>
               <Button
+                className={globalStyles.primaryBtn}
                 loading={isFetching}
                 content={t('rootPage.activationBox.buttons.send')}
                 onClick={onClick}
-                disabled={isFetching}
               />
             </div>
           </div>

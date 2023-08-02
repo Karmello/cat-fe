@@ -34,8 +34,9 @@
 }
 
 .message {
-  background-color: transparent !important;
+  background-color: var(--container) !important;
   color: var(--text) !important;
+  border: 2px solid var(--border) !important;
 }
 
 .icon {

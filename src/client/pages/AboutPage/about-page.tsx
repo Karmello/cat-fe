@@ -40,7 +40,11 @@ const AboutPage = () => {
           return (
             <div key={i}>
               <Segment className={styles.messageContainer}>
-                <Message header={header} content={content} className={styles.message} />
+                <Message
+                  header={header}
+                  content={content}
+                  className={globalStyles.message}
+                />
               </Segment>
               <Divider hidden />
             </div>

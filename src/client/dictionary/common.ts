@@ -40,8 +40,8 @@ export default {
       invalidChars: 'contains invalid character(s)',
     },
     question: {
+      selectExactly: 'Select exactly {{ count }} answers',
       selectExactly_one: 'Select exactly {{ count }} answer',
-      selectExactly_other: 'Select exactly {{ count }} answers',
       selectBetween: 'Select between {{ min }} and {{ max }} answers',
     },
   },
@@ -81,8 +81,8 @@ export default {
       invalidChars: 'ma niedozwolone znaki',
     },
     question: {
+      selectExactly: 'Zaznacz dokładnie {{ count }} odpowiedzi',
       selectExactly_one: 'Zaznacz dokładnie {{ count }} odpowiedź',
-      selectExactly_other: 'Zaznacz dokładnie {{ count }} odpowiedzi',
       selectBetween: 'Zaznacz od {{ min }} do {{ max }} odpowiedzi',
     },
   },
