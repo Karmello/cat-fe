@@ -30,8 +30,37 @@ export default {
       terminationDateTime: '({{ dateTime }})',
       numOfVotesInfo_one: '{{ count }} user voted',
       numOfVotesInfo_other: '{{ count }} user(s) voted',
-      myAnswer: 'You selected',
-      followed: 'Followed by you',
+    },
+  },
+  [Lang.PL]: {
+    nav: {
+      info: '{{ current }} z {{ total }}',
+    },
+    contextMenu: {
+      items: {
+        refresh: 'Odśwież',
+        report: 'Zgłoś',
+        terminate: 'Zakończ',
+        delete: 'Usuń',
+        reanswer: 'Zmień odpowiedź',
+      },
+      msgs: {
+        linkCopied: 'Link skopiowany',
+        open: 'Otwórz',
+      },
+    },
+    buttons: {
+      follow: 'Obserwuj',
+      unfollow: 'Nie obserwuj',
+      close: 'Zamknij',
+    },
+    content: {
+      creationTimePassed: 'Utworzono {{ timePassed }}',
+      terminationTimePassed: 'Zakończono {{ timePassed }}',
+      creationDateTime: '({{ dateTime }})',
+      terminationDateTime: '({{ dateTime }})',
+      numOfVotesInfo_one: 'Odpowiedział {{ count }} użytkownik',
+      numOfVotesInfo_other: 'Odpowiedziało {{ count }} użytkowników',
     },
   },
 }

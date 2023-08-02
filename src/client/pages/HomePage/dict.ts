@@ -48,4 +48,50 @@ export default {
       header: 'Most popular surveys',
     },
   },
+  [Lang.PL]: {
+    steps: {
+      browse: {
+        title: 'Przeglądaj',
+        description: 'Przeglądnij listę ankiet i zobacz o co pytają inni użytkownicy.',
+      },
+      answer: {
+        title: 'Głosuj',
+        description:
+          'Contribute by taking part in existing surveys. Leave your vote to make our stats more reliable.',
+      },
+      create: {
+        title: 'Pytaj',
+        description:
+          'Think of an original survey this service is missing. Create it and watch how users responde to it.',
+      },
+      share: {
+        title: 'Udostępniaj',
+        description:
+          'You can share a direct link to any survey with anyone, even with people who have not been registered here yet.',
+      },
+    },
+    stats: {
+      user: {
+        singular: 'użytkownicy',
+        plural: 'użytkownicy',
+      },
+      question: {
+        singular: 'ankiety',
+        plural: 'ankiety',
+      },
+      answer: {
+        singular: 'odpowiedzi',
+        plural: 'odpowiedzi',
+      },
+    },
+    latestSurveys: {
+      button: 'Ostatnio dodane ankiety',
+    },
+    topUsers: {
+      header: 'Najaktywniejsi użytkownicy',
+    },
+    topQuestions: {
+      header: 'Najpopularniejsze ankiety',
+    },
+  },
 }

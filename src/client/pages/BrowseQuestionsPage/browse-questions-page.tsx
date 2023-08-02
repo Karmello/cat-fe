@@ -1,20 +1,21 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Divider } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { SectionContainer, QuestionsList, FluidMenu } from 'client/components'
 import { useSnackBar, useStoreData } from 'client/hooks'
 import { useGetQuestions } from 'client/api'
-import { PageKey, State } from 'client/utils'
+import { PageKey, State, APP_ICONS } from 'client/utils'
 import { setPageState } from 'client/store/actions'
 
 import SearchForm from './SearchForm/search-form'
 import ListNav from './ListNav/list-nav'
-import { FORM_CONFIG } from './constants'
 import { Filter } from 'atw-shared/utils'
 
 const BrowseQuestionsPage = () => {
+  const { t } = useTranslation()
   const dispatch = useDispatch()
   const { displaySnackBar } = useSnackBar()
   const { isAccountFull } = useStoreData()
@@ -84,6 +85,51 @@ const BrowseQuestionsPage = () => {
     isAccountFull(accountStatus) &&
     tab !== Filter.All &&
     (!user || user.id === apiUser._id)
+
+  const FORM_CONFIG = useMemo(() => {
+    return [
+      {
+        filter: Filter.NotAnswered,
+        label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+          Filter.NotAnswered
+        ],
+        icon: APP_ICONS.notAnswered,
+      },
+      {
+        filter: Filter.Answered,
+        label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+          Filter.Answered
+        ],
+        icon: APP_ICONS.answered,
+      },
+      {
+        filter: Filter.Created,
+        label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+          Filter.Created
+        ],
+        icon: APP_ICONS.created,
+      },
+      {
+        filter: Filter.Followed,
+        label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+          Filter.Followed
+        ],
+        icon: APP_ICONS.followed,
+      },
+      {
+        filter: Filter.Terminated,
+        label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+          Filter.Terminated
+        ],
+        icon: APP_ICONS.terminate,
+      },
+      {
+        filter: Filter.All,
+        label: '',
+        icon: null,
+      },
+    ]
+  }, [t])
 
   const visibleMenuItems = FORM_CONFIG.filter(({ label }) => label)
 

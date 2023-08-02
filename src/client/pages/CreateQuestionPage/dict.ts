@@ -19,11 +19,26 @@ export default {
     },
     buttons: {
       create: 'Create',
-      back: 'Back',
-      add: 'Add',
-      remove: 'Remove',
     },
-    loader: 'Submitting ...',
-    error: 'Could not create new question. Please try again.',
+  },
+  [Lang.PL]: {
+    header: 'Nowa ankieta',
+    fields: {
+      yourQuestion: 'Treść pytania',
+      answerNumber: 'Odpowiedź {{ n }}',
+      numOfAnswers: 'Liczba odpowiedzi',
+      exactNumOfVotes: 'Exact number of selectable answers',
+      numOfVotes: 'Selectable answers',
+      minNumOfVotes: 'Selectable answers (min)',
+      maxNumOfVotes: 'Selectable answers (max)',
+      categories: {
+        label: 'Kategorie',
+        placeholder: 'Wybierz (max 3) ...',
+        noResultsMessage: 'Lista pusta',
+      },
+    },
+    buttons: {
+      create: 'Utwórz',
+    },
   },
 }

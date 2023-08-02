@@ -62,7 +62,6 @@ export default {
       },
     },
     payment: {
-      freeAccountInfo: 'This account is free of charge.',
       buttons: {
         makePayment: 'Make payment',
         seeTransactionDetails: 'Transaction details',
@@ -77,6 +76,83 @@ export default {
       open: 'Open ...',
       clear: 'Clear',
       reset: 'Reset',
+    },
+  },
+  [Lang.PL]: {
+    header: 'Ustawienia',
+    tabs: {
+      appSettings: 'Aplikacja',
+      personalDetails: 'Dane personalne',
+      profilePicture: 'Zdjęcie profilowe',
+      password: 'Hasło',
+      payment: 'Płatność',
+      deactivation: 'Usunięcie konta',
+    },
+    appSettings: {
+      fields: {
+        theme: {
+          label: 'Motyw',
+          options: {
+            light: 'Light',
+            dark: 'Dark',
+          },
+        },
+        lang: {
+          label: 'Język',
+          options: {
+            en: 'English',
+            pl: 'Polish',
+          },
+        },
+      },
+    },
+    userDetails: {
+      fields: {
+        username: 'Nazwa użytkownika',
+        dateOfBirth: {
+          label: 'Data urodzenia',
+          placeholder: 'Wybierz ...',
+          format: 'DD-MM-YYYY',
+        },
+        country: {
+          label: 'Miejsce zamieszkania',
+          placeholder: 'Wybierz ...',
+        },
+        sex: 'Płeć',
+      },
+    },
+    avatar: {
+      sliders: {
+        zoom: 'Powiększenie',
+        rotation: 'Rotacja',
+      },
+      messages: {
+        success: 'Zaaktualizowano !',
+        warning: 'Dostępny format zdjęć: png, jpg, jpeg.',
+        error: 'Coś poszło nie tak. Spróbuj ponownie później.',
+      },
+    },
+    password: {
+      fields: {
+        currentPassword: 'Aktualne hasło',
+        newPassword: 'Nowe hasło',
+      },
+    },
+    payment: {
+      buttons: {
+        makePayment: 'Zapłać',
+        seeTransactionDetails: 'Informacje o transakcji',
+      },
+    },
+    deactivation: {
+      info: 'You can use this form to completely deactivate your account. Deactivation means your profile, all your surveys and survey answers will be removed. After you submit, you will receive an email with deactivation link which you need to open in order to confirm your decision and finalize deactivation. You will be able to use the same email to register with us again, but your content will never be restored.',
+      label: 'Tak, chcę usunąc moje konto.',
+    },
+    buttons: {
+      upload: 'Prześlij',
+      open: 'Otwórz z dysku ...',
+      clear: 'Wyczyść',
+      reset: 'Resetuj',
     },
   },
 }

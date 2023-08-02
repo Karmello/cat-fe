@@ -55,7 +55,7 @@ export default {
       cancel: 'Anuluj',
       clear: 'Wyczyść',
       reset: 'Resetuj',
-      deactivate: 'Deaktywuj',
+      deactivate: 'Usuń',
       save: 'Zapisz',
       terminate: 'Zakończ',
       share: 'Udostępnij',

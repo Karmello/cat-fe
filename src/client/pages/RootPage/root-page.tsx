@@ -145,7 +145,7 @@ const RootPage = () => {
       </>
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, isLoading])
+  }, [pathname, isLoading, t])
 }
 
 export default RootPage

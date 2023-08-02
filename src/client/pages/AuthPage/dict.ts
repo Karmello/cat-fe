@@ -52,7 +52,7 @@ export default {
         dateOfBirth: {
           label: 'Data urodzenia',
           placeholder: 'Wybierz ...',
-          format: 'DD-MM-RRRR',
+          format: 'DD-MM-YYYY',
         },
         country: {
           label: 'Miejsce zamieszkania',

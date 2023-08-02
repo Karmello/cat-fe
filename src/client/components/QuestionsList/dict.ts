@@ -12,4 +12,15 @@ export default {
       otherUser: "{{ username }} hasn't created any surveys yet",
     },
   },
+  [Lang.PL]: {
+    noItemsMsgs: {
+      [Filter.All]: 'Żadna ankieta nie została jeszcze utworzona. Bądż pierwszy !',
+      [Filter.Created]: 'Nie utworzyłeś jeszcze żadnych ankiet',
+      [Filter.Answered]: 'Nie uczestniczyłeś jeszcze w żadnej ankiecie',
+      [Filter.NotAnswered]: 'Nie ma ankiet bez twojego głosu',
+      [Filter.Followed]: 'Nie obserwujesz żadnych ankiet',
+      [Filter.Terminated]: 'Nie masz zakończonych ankiet',
+      otherUser: '{{ username }} nie utworzył jeszcze żadnych ankiet',
+    },
+  },
 }

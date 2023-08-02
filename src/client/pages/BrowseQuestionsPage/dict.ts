@@ -34,6 +34,39 @@ export default {
       clear: 'Clear',
       createdBy: 'Created by {{ username }}',
     },
-    loader: 'Searching ...',
+  },
+  [Lang.PL]: {
+    header: 'Przeglądaj ankiety',
+    fields: {
+      filter: {
+        [Filter.All]: 'Wszystkie',
+        [Filter.Created]: 'Moje',
+        [Filter.Answered]: 'Zagłosowałem',
+        [Filter.NotAnswered]: 'Oczekujące',
+        [Filter.Followed]: 'Obserwowane',
+        [Filter.Terminated]: 'Zakończone',
+      },
+      categories: {
+        label: 'Kategorie',
+        placeholder: '...',
+        noResultsMessage: 'Lista pusta',
+      },
+      search: {
+        label: 'Search for words or exact phrase ("")',
+        placeholder: '...',
+      },
+    },
+    list: {
+      total: 'Znaleziono',
+      pagination: {
+        placeholder: 'Wybierz ...',
+        pageNo: 'Strona #{{ pageNo }}',
+      },
+    },
+    buttons: {
+      search: 'Szukaj',
+      clear: 'Wyczyść',
+      createdBy: 'Utworzone przez {{ username }}',
+    },
   },
 }
