@@ -25,14 +25,45 @@ export default {
       {
         icon: 'payment',
         header: 'Payment',
-        content: [
-          'The service is free at the moment, although after some time it will become half available and new users will have to make payment in order to obtain a full account.',
-        ],
+        content: ['The service is totally free at the moment.'],
       },
       {
         icon: 'protect',
         header: 'Security',
         content: ['Authorization token expires after 24h.'],
+      },
+    ],
+  },
+  [Lang.PL]: {
+    sections: [
+      {
+        icon: 'idea',
+        header: 'Aplikacja',
+        content: [
+          'Ask The World ma ułatwiać pozyskiwanie opinii, gromadzić i udostępniać wiarygodne i niezmanipulowane statystyki. Będąc stałym użytkownikiem możesz przyczynić się do zbudowania autentycznego źródła informacji.',
+          'Dorzuć swoje trzy grosze.',
+        ],
+      },
+      {
+        icon: 'cube',
+        header: 'Zasady',
+        content: [
+          '- dodawaj ankiety tylko w języku angielskim',
+          '- nie używaj wulgarnych słów',
+          '- nie duplikuj danych, poszukaj podobnej ankiety zanim ją dodasz',
+          '- zgłaszaj ankiety, które według ciebie łamią te zasady',
+          '- lista najbardziej aktywnych użytkowników jest wyświetlana w oparciu o liczbę dodanych ankiet + liczbę ankiet z odpowiedzią',
+        ],
+      },
+      {
+        icon: 'payment',
+        header: 'Płatność',
+        content: ['W tej chwili serwis jest całkowicie darmowy.'],
+      },
+      {
+        icon: 'protect',
+        header: 'Bezpieczeństwo',
+        content: ['Token autoryzacyjny wygasa po 24h.'],
       },
     ],
   },

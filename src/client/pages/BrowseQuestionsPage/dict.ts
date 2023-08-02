@@ -18,7 +18,7 @@ export default {
         noResultsMessage: 'Nothing to display',
       },
       search: {
-        label: 'Search for words or exact phrase ("")',
+        label: 'Standalone words or exact phrase ("")',
         placeholder: '...',
       },
     },
@@ -49,10 +49,10 @@ export default {
       categories: {
         label: 'Kategorie',
         placeholder: '...',
-        noResultsMessage: 'Lista pusta',
+        noResultsMessage: 'Pusto',
       },
       search: {
-        label: 'Search for words or exact phrase ("")',
+        label: 'Pojedyncze słowa lub dokładna fraza ("")',
         placeholder: '...',
       },
     },

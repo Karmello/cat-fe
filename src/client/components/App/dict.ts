@@ -43,23 +43,22 @@ export default {
     modals: {
       deleteQuestion: {
         header: 'Uwaga',
-        description:
-          'You are about to delete your question. Are you sure you want to do this ?',
+        description: 'Twoja ankieta zostanie usunięta. Czy na pewno chcesz kontynuować ?',
       },
       terminateQuestion: {
-        header: 'Terminating',
+        header: 'Uwaga',
         description:
-          'You are about to terminate your question. The question will stay visible, although no one will ever be able to answer it anymore. The action is irreversible. Are you sure you want to proceed ?',
+          'Twoja ankieta zostanie zamknięta. Pozostanie widoczna dla użytkowników, ale nie będzie już można udzielić na nią odpowiedzi. Ta zmiana jest nieodwracalna. Czy na pewno chcesz kontynuować ?',
       },
       reportQuestion: {
-        header: 'Reporting the question',
-        description: 'What is the reason you are reporting the question ?',
+        header: 'Zgłaszanie problemu',
+        description: 'Co jest nie tak z tą ankietą ?',
         reasons: {
-          [ReportReason.BadContent]: 'It has got an inappropriate content',
-          [ReportReason.Duplicate]: 'It is a duplicate',
-          [ReportReason.WrongLanguage]: 'It is written in a wrong language',
-          [ReportReason.WrongCategory]: 'It has got a wrong category',
-          [ReportReason.Other]: 'Other',
+          [ReportReason.BadContent]: 'Zawiera niestosowną treść',
+          [ReportReason.Duplicate]: 'To duplikat',
+          [ReportReason.WrongLanguage]: 'Nie jest w języku angielskim',
+          [ReportReason.WrongCategory]: 'Nie pasuje do wybranej kategorii',
+          [ReportReason.Other]: 'Coś innego',
         },
       },
       noAccess: {
@@ -68,12 +67,12 @@ export default {
           actionNotAllowedReasonOne: 'Musisz być zalogowany.',
           actionNotAllowedReasonTwo: 'Musisz potwierdzić swój email.',
           actionNotAllowedReasonThree:
-            'To activate all the features for good, please go to settings and make one time payment.',
+            'W celu aktywacji pełnego konta, dokonaj jednorazowej płatności - link do formularza znajdziesz w ustawieniach w zakładce "Płatność"',
         },
       },
       deleteAccount: {
         header: 'Deaktywacja konta',
-        content: 'Are you sure you want to proceed with this action ?',
+        content: 'Czy na pewno chcesz kontynuować ?',
       },
     },
   },

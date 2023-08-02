@@ -93,15 +93,15 @@ export default {
         theme: {
           label: 'Motyw',
           options: {
-            light: 'Light',
-            dark: 'Dark',
+            light: 'Jasny',
+            dark: 'Ciemny',
           },
         },
         lang: {
           label: 'Język',
           options: {
-            en: 'English',
-            pl: 'Polish',
+            en: 'Angielski',
+            pl: 'Polski',
           },
         },
       },
@@ -145,7 +145,7 @@ export default {
       },
     },
     deactivation: {
-      info: 'You can use this form to completely deactivate your account. Deactivation means your profile, all your surveys and survey answers will be removed. After you submit, you will receive an email with deactivation link which you need to open in order to confirm your decision and finalize deactivation. You will be able to use the same email to register with us again, but your content will never be restored.',
+      info: 'Ten formularz służy do całkowitej deaktywacji konta. Oznacza to, że twój profil, twoje ankiety i wszystkie oddane głosy zostaną usunięte. Po zaakceptowaniu formularza, dostaniesz email z linkiem deaktywacyjnym, który musisz otworzyć w celu ostatecznego potwierdzenia swojej decyzji. Po tej czynności wciąż będzie możliwe ponowne zarejestrowanie się przy użyciu tego samego adresu e-mail, ale twoje dane przepadną bezpowrotnie.',
       label: 'Tak, chcę usunąc moje konto.',
     },
     buttons: {

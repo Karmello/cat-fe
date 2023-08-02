@@ -48,7 +48,7 @@ export default {
   [Lang.PL]: {
     buttons: {
       delete: 'Usuń',
-      close: 'Zamknij',
+      close: 'Wyjdź',
       report: 'Zgłoś',
       proceed: 'Kontynuuj',
       vote: 'Głosuj',
@@ -57,9 +57,9 @@ export default {
       reset: 'Resetuj',
       deactivate: 'Usuń',
       save: 'Zapisz',
-      terminate: 'Zakończ',
+      terminate: 'Zamknij',
       share: 'Udostępnij',
-      create: 'Utwórz',
+      create: 'Dodaj',
       more: 'Więcej',
     },
     errors: {
@@ -71,7 +71,7 @@ export default {
       male: 'Mężczyzna',
     },
     info: {
-      nothingToDisplay: 'Lista pusta',
+      nothingToDisplay: 'Pusto',
     },
     validation: {
       required: 'jest polem wymaganym',

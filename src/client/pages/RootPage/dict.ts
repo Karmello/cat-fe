@@ -21,8 +21,6 @@ export default {
         items: {
           profile: 'Profile',
           settings: 'Settings',
-          donation: 'Donation',
-          about: 'About',
           logout: 'Logout',
           login: 'Login',
         },
@@ -64,14 +62,12 @@ export default {
           random: 'Losowo',
         },
       },
-      create: 'Utwórz',
+      create: 'Dodaj',
       menu: {
         label: 'Użytkownik',
         items: {
           profile: 'Profil',
           settings: 'Ustawienia',
-          donation: 'Donation',
-          about: 'About',
           logout: 'Wyloguj',
           login: 'Zaloguj',
         },
@@ -79,13 +75,14 @@ export default {
     },
     footer: {
       section1: {
-        header: 'About',
+        header: 'Aplikacja',
         content:
-          'This app was created to collect opinions and show reliable statistics without manipulating them. It can be considered a tool for building an authentic source of truth for all of us.',
+          'Ask The World ma ułatwiać pozyskiwanie opinii, gromadzić i udostępniać wiarygodne i niezmanipulowane statystyki. Będąc stałym użytkownikiem możesz przyczynić się do zbudowania autentycznego źródła informacji.',
       },
       section2: {
-        header: 'Donation',
-        content: 'If you wish, you can donate some money to us using STRIPE PAYMENTS.',
+        header: 'Darowizna',
+        content:
+          'Jeśli masz ochotę, możesz nas wspomóc przesyłając darowiznę przy użyciu serwisu STRIPE PAYMENTS.',
       },
       section3: {
         header: 'Kontakt',
@@ -93,7 +90,7 @@ export default {
       },
     },
     activationBox: {
-      description: 'Please confirm your email address in order to activate your account.',
+      description: 'Aby aktywować konto, musisz potwierdzić swój email.',
       buttons: {
         send: 'Wyślij link aktywacyjny',
         sent: 'Link aktywacyjny wysłany',

@@ -59,7 +59,7 @@ const QuestionModal = () => {
       <Modal
         className={styles.container}
         id="question-modal"
-        open
+        open={open}
         centered
         size="large"
         onClose={onClose}

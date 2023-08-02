@@ -21,7 +21,6 @@ export default {
     buttons: {
       follow: 'Follow',
       unfollow: 'Unfollow',
-      close: 'Close',
     },
     content: {
       creationTimePassed: 'Created {{ timePassed }}',
@@ -40,7 +39,7 @@ export default {
       items: {
         refresh: 'Odśwież',
         report: 'Zgłoś',
-        terminate: 'Zakończ',
+        terminate: 'Zamknij',
         delete: 'Usuń',
         reanswer: 'Zmień odpowiedź',
       },
@@ -52,7 +51,6 @@ export default {
     buttons: {
       follow: 'Obserwuj',
       unfollow: 'Nie obserwuj',
-      close: 'Zamknij',
     },
     content: {
       creationTimePassed: 'Utworzono {{ timePassed }}',
