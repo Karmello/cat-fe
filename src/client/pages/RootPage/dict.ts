@@ -3,9 +3,6 @@ import { APP_NAME } from 'client/utils'
 
 export default {
   [Lang.EN]: {
-    loader: {
-      content: 'Loading ...',
-    },
     topBar: {
       appName: APP_NAME,
       browse: {
@@ -50,9 +47,6 @@ export default {
     },
   },
   [Lang.PL]: {
-    loader: {
-      content: 'Ładowanie ...',
-    },
     topBar: {
       appName: APP_NAME,
       browse: {

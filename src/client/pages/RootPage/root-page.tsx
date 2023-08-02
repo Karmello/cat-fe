@@ -116,7 +116,7 @@ const RootPage = () => {
 
   return useMemo(() => {
     if (isLoading) {
-      return <Loader active content={t('rootPage.loader.content')} />
+      return <Loader active />
     }
 
     const isUserLoggedIn = isLoggedIn(user)
