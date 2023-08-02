@@ -163,7 +163,10 @@ const LoginForm = ({
           maxLength={PASSWORD_MAX_LENGTH}
           autoComplete="off"
         />
-        <i className="eye icon" onClick={onShowPasswordIconClick} />
+        <i
+          className={showPassword ? 'eye slash icon' : 'eye icon'}
+          onClick={onShowPasswordIconClick}
+        />
       </div>
     )
   }, [register, t, showPassword, onShowPasswordIconClick])
