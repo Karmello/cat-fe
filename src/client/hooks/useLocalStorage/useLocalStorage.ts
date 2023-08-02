@@ -1,25 +1,66 @@
+import get from 'lodash/get'
+import set from 'lodash/set'
+import unset from 'lodash/unset'
+
+import { Lang } from 'atw-shared/utils'
+import { Theme } from 'react-toastify'
+
+const ROOT_KEY = 'ask-the-world-app'
+
 export default () => {
-  const getItem = (key: string): string | null => {
-    let value: string
-    try {
-      value = window.localStorage.getItem(key)
-    } catch (ex) {
-      value = null
+  const getLocalValue = (path: string) => {
+    const currentValue = JSON.parse(window.localStorage.getItem(ROOT_KEY)) || {}
+    return get(currentValue, path, null)
+  }
+
+  const setLocalValue = (path: string, value: string): void => {
+    const currentValue = JSON.parse(window.localStorage.getItem(ROOT_KEY)) || {}
+    window.localStorage.setItem(ROOT_KEY, JSON.stringify(set(currentValue, path, value)))
+  }
+
+  const removeLocalItem = (path: string) => {
+    const currentValue = JSON.parse(window.localStorage.getItem(ROOT_KEY)) || {}
+    unset(currentValue, path)
+    window.localStorage.setItem(ROOT_KEY, JSON.stringify(currentValue))
+  }
+
+  const setLocalAuthUser = ({ id, token }: { id: string; token: string }): void => {
+    setLocalValue('authUser.id', id)
+    setLocalValue('authUser.token', token)
+  }
+
+  const setLocalUserConfig = (id: string, lang?: Lang, theme?: Theme): void => {
+    if (lang) {
+      setLocalValue(`users.${id}.lang`, lang)
     }
-    return value
+    if (theme) {
+      setLocalValue(`users.${id}.theme`, theme)
+    }
   }
 
-  const setItem = (key: string, value: string): void => {
-    window.localStorage.setItem(key, value)
+  const removeLocalAuthUser = () => {
+    removeLocalItem('authUser.token')
   }
 
-  const removeItem = (key: string) => {
-    window.localStorage.removeItem(key)
+  const getLocalAuthUser = (): { id: string; token: string } => {
+    return getLocalValue('authUser')
+  }
+
+  const getLocalUserConfig = (id: string): { lang: Lang; theme: Theme } => {
+    return getLocalValue(`users.${id}`)
+  }
+
+  const getLastUserConfig = () => {
+    const id = getLocalAuthUser()?.id
+    return id ? getLocalUserConfig(id) : null
   }
 
   return {
-    getItem,
-    setItem,
-    removeItem,
+    setLocalAuthUser,
+    setLocalUserConfig,
+    removeLocalAuthUser,
+    getLocalAuthUser,
+    getLocalUserConfig,
+    getLastUserConfig,
   }
 }

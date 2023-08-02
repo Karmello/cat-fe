@@ -23,14 +23,14 @@ type Args = {
 export default (args: Args) => {
   const { displayRequestTimeoutError, displaySnackBar } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
-  const { getItem } = useLocalStorage()
+  const { getLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
   const dispatch = useDispatch()
 
   const url = API_PATH + ApiUrlPath.Question
 
   const getQuestion = async () => {
-    const token = getItem(X_AUTH_TOKEN)
+    const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
 

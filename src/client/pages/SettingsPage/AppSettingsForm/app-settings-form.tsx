@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
 import { useMemo } from 'react'
+import { useSelector } from 'react-redux'
 import { useForm, Controller } from 'react-hook-form'
 import { Form, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
-import { DEFAULT_LANG, DEFAULT_THEME } from 'client/utils'
+import { DEFAULT_LANG, DEFAULT_THEME, State } from 'client/utils'
 import { useLocalStorage } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -16,10 +17,10 @@ type FormValues = { theme: Theme; lang: Lang }
 
 const AppSettingsForm = () => {
   const { t, i18n } = useTranslation()
-  const { getItem, setItem } = useLocalStorage()
+  const { setLocalUserConfig, getLocalUserConfig } = useLocalStorage()
+  const apiUser = useSelector((state: State) => state.api.user)
 
-  const defaultLang = (getItem('LANG') || DEFAULT_LANG) as Lang
-  const defaultTheme = (getItem('THEME') || DEFAULT_THEME) as Theme
+  const localUserConfig = getLocalUserConfig(apiUser._id.toString())
 
   const {
     control,
@@ -29,8 +30,8 @@ const AppSettingsForm = () => {
   } = useForm<FormValues>({
     mode: 'onChange',
     defaultValues: {
-      theme: defaultTheme,
-      lang: defaultLang,
+      theme: (localUserConfig?.theme || DEFAULT_THEME) as Theme,
+      lang: localUserConfig?.lang || DEFAULT_LANG,
     },
   })
 
@@ -72,9 +73,9 @@ const AppSettingsForm = () => {
             theme,
             lang,
           })
-          setItem('LANG', lang)
+          setLocalUserConfig(apiUser._id.toString(), lang)
           i18n.changeLanguage(lang)
-          setItem('THEME', theme)
+          setLocalUserConfig(apiUser._id.toString(), undefined, theme)
           const html = document.querySelector('html')
           html.dataset.theme = theme
         })}

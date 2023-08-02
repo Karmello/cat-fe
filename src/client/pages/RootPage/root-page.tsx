@@ -3,8 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-import { X_AUTH_TOKEN } from 'atw-shared/utils'
-import { State } from 'client/utils'
+import { DEFAULT_LANG, DEFAULT_THEME, State } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
 
 import {
@@ -48,11 +47,11 @@ const paths = [
 ]
 
 const RootPage = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { user } = useSelector((state: State) => state.api)
   const dispatch = useDispatch()
   const { pathname } = useLocation()
-  const { getItem } = useLocalStorage()
+  const { getLocalAuthUser, getLastUserConfig } = useLocalStorage()
   const { displaySnackBar } = useSnackBar()
   const { navigateTo } = usePage()
   const { setLoggedIn, isLoggedIn } = useStoreData()
@@ -63,10 +62,14 @@ const RootPage = () => {
   const { mutateAsync: authenticate } = useAuthenticateUser({
     authType: 'TOKEN',
     onSuccess: data => {
+      const lastUserConfig = getLastUserConfig()
+      const html = document.querySelector('html')
+      html.setAttribute('data-theme', lastUserConfig?.theme || DEFAULT_THEME)
+      i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
+      setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
       if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
         navigateTo({ path: '/home' })
       }
-      setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
     },
     onError: err => {
       navigateTo({ path: '/auth' })
@@ -77,9 +80,12 @@ const RootPage = () => {
   })
 
   useEffect(() => {
-    const token = getItem(X_AUTH_TOKEN)
+    const token = getLocalAuthUser()?.token
 
     if (!token) {
+      const lastUserConfig = getLastUserConfig()
+      i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
+
       if (
         ['/', '/profile', '/settings'].includes(pathname) ||
         !paths.includes(pathname)

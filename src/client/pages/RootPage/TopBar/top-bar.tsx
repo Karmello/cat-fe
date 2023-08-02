@@ -13,7 +13,7 @@ const TopBar = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
   const { setLoggedOut } = useStoreData()
-  const { removeItem } = useLocalStorage()
+  const { removeLocalAuthUser } = useLocalStorage()
 
   const user = useSelector((state: State) => state.api.user)
   const accountStatus = useSelector((state: State) => state.app.accountStatus)
@@ -27,7 +27,7 @@ const TopBar = () => {
             blockIfReqOn: true,
           })
       : () => {
-          removeItem(X_AUTH_TOKEN)
+          removeLocalAuthUser()
           setLoggedOut(dispatch)
           navigateTo({ path: '/auth', blockIfReqOn: true })
         }

@@ -24,7 +24,7 @@ type Args = {
 export default ({ onSuccess, onError }: Args) => {
   const { displayRequestTimeoutError } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
-  const { setItem } = useLocalStorage()
+  const { setLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 
   const url = API_PATH + ApiUrlPath.User
@@ -43,8 +43,8 @@ export default ({ onSuccess, onError }: Args) => {
 
     if (res.ok) {
       const token = res.headers.get(X_AUTH_TOKEN)
-      setItem(X_AUTH_TOKEN, token)
       const body = (await res.json()) as TData
+      setLocalAuthUser({ id: body.user._id.toString(), token })
       return Promise.resolve(body)
     } else {
       const err = (await res.json()) as TError

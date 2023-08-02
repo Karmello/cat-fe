@@ -21,13 +21,13 @@ type Args = {
 export default ({ onSuccess, onError }: Args) => {
   const { displayRequestTimeoutError } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
-  const { getItem } = useLocalStorage()
+  const { getLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 
   const url = API_PATH + ApiUrlPath.UserDeactivationLink
 
   const getDeactivationLink = async () => {
-    const token = getItem(X_AUTH_TOKEN)
+    const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
 

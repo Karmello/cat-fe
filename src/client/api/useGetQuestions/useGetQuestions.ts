@@ -42,7 +42,7 @@ export default (args: Args) => {
   const { displayRequestTimeoutError } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { pathname } = useLocation()
-  const { getItem } = useLocalStorage()
+  const { getLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 
   const isQuestionModalOpen = useSelector(
@@ -63,7 +63,7 @@ export default (args: Args) => {
   }
 
   const getQuestions = async () => {
-    const token = getItem(X_AUTH_TOKEN)
+    const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
 

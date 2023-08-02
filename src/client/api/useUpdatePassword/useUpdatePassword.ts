@@ -23,13 +23,13 @@ type TVariables = UpdatePasswordFormValues
 export default () => {
   const { displayRequestTimeoutError } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
-  const { getItem } = useLocalStorage()
+  const { getLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 
   const url = API_PATH + ApiUrlPath.UserPassword
 
   const updatePassword = async (formValues: TVariables) => {
-    const token = getItem(X_AUTH_TOKEN)
+    const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
 

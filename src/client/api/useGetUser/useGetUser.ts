@@ -29,14 +29,14 @@ export default ({ onError }: Args) => {
   const { displayRequestTimeoutError } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { search } = useLocation()
-  const { getItem } = useLocalStorage()
+  const { getLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 
   const url = API_PATH + ApiUrlPath.User
   const { _id } = qs.parse(search.substring(1))
 
   const getUser = async () => {
-    const token = getItem(X_AUTH_TOKEN)
+    const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
 
