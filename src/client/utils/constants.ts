@@ -16,6 +16,7 @@ export const DARK_COLOR = '#002e63'
 export const LIGHT_COLOR = '#fffff0'
 
 export const DEFAULT_THEME = 'light'
+export const DEFAULT_LANG = Lang.EN
 
 export const CURRENCIES = {
   [Lang.PL]: Currency.PLN,

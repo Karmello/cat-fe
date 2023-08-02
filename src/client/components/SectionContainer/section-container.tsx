@@ -1,4 +1,6 @@
-import { ReactNode, useState } from 'react'
+import { ReactNode, useState, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import {
   Segment,
   Divider,
@@ -10,7 +12,6 @@ import {
 
 import { PageKey, FormName } from 'client/utils'
 import { ContextMenu } from 'client/components'
-import { PAGE_SECTIONS_CONFIG } from './constants'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './section-container.module.scss'
@@ -31,6 +32,42 @@ type Props = {
 }
 
 const SectionContainer = ({ name, noTopSpacing, contextMenuItems, children }: Props) => {
+  const { t } = useTranslation()
+
+  const PAGE_SECTIONS_CONFIG = useMemo(() => {
+    return {
+      [PageKey.HomePage]: {
+        iconName: 'handshake outline',
+        header: t('homePage.header'),
+      },
+      [PageKey.BrowseQuestionsPage]: {
+        iconName: 'search',
+        header: t('browseQuestionsPage.header'),
+        expanded: true,
+      },
+      [PageKey.CreateQuestionPage]: {
+        iconName: 'write',
+        header: t('createQuestionPage.header'),
+      },
+      [PageKey.ProfilePage]: {
+        iconName: 'user',
+        header: t('profilePage.header'),
+      },
+      [PageKey.SettingsPage]: {
+        iconName: 'settings',
+        header: t('settingsPage.header'),
+      },
+      [FormName.AuthenticationForm]: {
+        iconName: 'user circle',
+        header: t('authPage.login.header'),
+      },
+      [FormName.RegistrationForm]: {
+        iconName: 'user plus',
+        header: t('authPage.register.header'),
+      },
+    }
+  }, [t])
+
   const [isExpanded, setIsExpanded] = useState<boolean>(
     PAGE_SECTIONS_CONFIG[name].expanded
   )

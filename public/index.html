@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html>
 
 <head>
   <base href="/">
@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="vendor.css">
   <link rel="stylesheet" href="main.css">
   <script async>
-    document
-      .querySelector('html')
-      .setAttribute('data-theme', window.localStorage.getItem('THEME') || 'light')
+    const html = document.querySelector('html')
+    html.setAttribute('lang', window.localStorage.getItem('LANG') || 'EN')
+    html.setAttribute('data-theme', window.localStorage.getItem('THEME') || 'light')
   </script>
 </head>
 

@@ -24,7 +24,6 @@ export default {
     errors: {
       somethingWentWrong: 'Something went wrong !',
       requestTimeout: 'Request timeout !',
-      noSuchUser: 'No such user',
     },
     sex: {
       female: 'Female',
@@ -44,6 +43,47 @@ export default {
       selectExactly_one: 'Select exactly {{ count }} answer',
       selectExactly_other: 'Select exactly {{ count }} answers',
       selectBetween: 'Select between {{ min }} and {{ max }} answers',
+    },
+  },
+  [Lang.PL]: {
+    buttons: {
+      delete: 'Usuń',
+      close: 'Zamknij',
+      report: 'Zgłoś',
+      proceed: 'Kontynuuj',
+      vote: 'Głosuj',
+      cancel: 'Anuluj',
+      clear: 'Wyczyść',
+      reset: 'Resetuj',
+      deactivate: 'Deaktywuj',
+      save: 'Zapisz',
+      terminate: 'Zakończ',
+      share: 'Udostępnij',
+      create: 'Utwórz',
+      more: 'Więcej',
+    },
+    errors: {
+      somethingWentWrong: 'Coś poszło nie tak !',
+      requestTimeout: 'Nie udało się uzyskać odpowiedzi !',
+    },
+    sex: {
+      female: 'Kobieta',
+      male: 'Mężczyzna',
+    },
+    info: {
+      nothingToDisplay: 'Lista pusta',
+    },
+    validation: {
+      required: 'jest polem wymaganym',
+      minLength: 'musi mieć przynajmniej {{ min }} znaków',
+      maxLength: 'może mieć maksymalnie {{ max }} znaków',
+      invalid: 'ma niepoprawną wartość',
+      invalidChars: 'ma niedozwolone znaki',
+    },
+    question: {
+      selectExactly_one: 'Zaznacz dokładnie {{ count }} odpowiedź',
+      selectExactly_other: 'Zaznacz dokładnie {{ count }} odpowiedzi',
+      selectBetween: 'Zaznacz od {{ min }} do {{ max }} odpowiedzi',
     },
   },
 }

@@ -1,12 +1,13 @@
 import { useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Theme, ToastContainer } from 'react-toastify'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
-import { X_AUTH_TOKEN, AppMsgCode } from 'atw-shared/utils'
-import { DEFAULT_THEME, State } from 'client/utils'
+import { X_AUTH_TOKEN, AppMsgCode, Lang } from 'atw-shared/utils'
+import { DEFAULT_LANG, DEFAULT_THEME, State } from 'client/utils'
 import { setupSocket } from 'client/setup/socket'
 import { RootPage } from 'client/pages'
 import { useSnackBar, useLocalStorage, useStoreData } from 'client/hooks'
@@ -19,6 +20,7 @@ import QuestionModal from './QuestionModal/question-modal'
 import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
 
 const App = () => {
+  const { i18n } = useTranslation()
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const { displaySnackBar } = useSnackBar()
@@ -31,6 +33,7 @@ const App = () => {
   ).open
 
   useEffect(() => {
+    i18n.changeLanguage((getItem('LANG') || DEFAULT_LANG) as Lang)
     setupSocket(dispatch, navigate, removeItem, setLoggedOut, apiPath)
 
     window.addEventListener('popstate', () => {

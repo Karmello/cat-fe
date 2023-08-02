@@ -21,18 +21,34 @@ import commonDict from 'client/dictionary/common'
 const resources = {
   [Lang.EN]: {
     translation: {
-      aboutPage: aboutPageDict[Lang.EN],
+      common: commonDict[Lang.EN],
       authPage: authPageDict[Lang.EN],
+      homePage: homePageDict[Lang.EN],
+      aboutPage: aboutPageDict[Lang.EN],
       browseQuestionsPage: browseQuestionsPageDict[Lang.EN],
       createQuestionPage: createQuestionPageDict[Lang.EN],
-      homePage: homePageDict[Lang.EN],
       profilePage: profilePageDict[Lang.EN],
       rootPage: rootPageDict[Lang.EN],
       settingsPage: settingsPageDict[Lang.EN],
       app: appDict[Lang.EN],
       question: questionDict[Lang.EN],
-      common: commonDict[Lang.EN],
       questionsList: questionsList[Lang.EN],
+    },
+  },
+  [Lang.PL]: {
+    translation: {
+      common: commonDict[Lang.PL],
+      authPage: authPageDict[Lang.PL],
+      homePage: homePageDict[Lang.PL],
+      aboutPage: aboutPageDict[Lang.PL],
+      browseQuestionsPage: browseQuestionsPageDict[Lang.PL],
+      createQuestionPage: createQuestionPageDict[Lang.PL],
+      profilePage: profilePageDict[Lang.PL],
+      rootPage: rootPageDict[Lang.PL],
+      settingsPage: settingsPageDict[Lang.PL],
+      app: appDict[Lang.PL],
+      question: questionDict[Lang.PL],
+      questionsList: questionsList[Lang.PL],
     },
   },
 }

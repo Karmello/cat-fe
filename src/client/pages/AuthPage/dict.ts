@@ -7,7 +7,7 @@ export default {
       fields: {
         email: {
           label: 'Email',
-          placeholder: 'email@example.com',
+          placeholder: 'username@domain.com',
         },
         username: 'Username',
         password: 'Password',
@@ -37,6 +37,44 @@ export default {
       clear: 'Clear',
       dontHaveAnAccount: "Don't have an account ?",
       register: 'Register',
+    },
+  },
+  [Lang.PL]: {
+    register: {
+      header: 'Nowe konto',
+      fields: {
+        email: {
+          label: 'Email',
+          placeholder: 'nazwa@domena.pl',
+        },
+        username: 'Nazwa użytkownika',
+        password: 'Hasło',
+        dateOfBirth: {
+          label: 'Data urodzenia',
+          placeholder: 'Wybierz ...',
+          format: 'DD-MM-RRRR',
+        },
+        country: {
+          label: 'Miejsce zamieszkania',
+          placeholder: 'Wybierz ...',
+        },
+        sex: 'Płeć',
+      },
+      submit: 'Zarejetruj',
+      clear: 'Wyczyść',
+      alreadyHaveAnAccount: 'Masz już konto ?',
+      login: 'Zaloguj się',
+    },
+    login: {
+      header: 'Logowanie',
+      fields: {
+        username: 'Nazwa użytkownika',
+        password: 'Hasło',
+      },
+      submit: 'Zaloguj',
+      clear: 'Wyczyść',
+      dontHaveAnAccount: 'Nie masz jeszcze konta ?',
+      register: 'Zarejestruj się',
     },
   },
 }

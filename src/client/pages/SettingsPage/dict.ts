@@ -20,6 +20,13 @@ export default {
             dark: 'Dark',
           },
         },
+        lang: {
+          label: 'Language',
+          options: {
+            en: 'English',
+            pl: 'Polish',
+          },
+        },
       },
     },
     userDetails: {

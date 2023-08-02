@@ -4,19 +4,21 @@ import { useForm, Controller } from 'react-hook-form'
 import { Form, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
-import { DEFAULT_THEME } from 'client/utils'
+import { DEFAULT_LANG, DEFAULT_THEME } from 'client/utils'
 import { useLocalStorage } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './app-settings-form.module.scss'
+import { Lang } from 'atw-shared/utils'
 
 type Theme = 'light' | 'dark'
-type FormValues = { theme: Theme }
+type FormValues = { theme: Theme; lang: Lang }
 
 const AppSettingsForm = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { getItem, setItem } = useLocalStorage()
 
+  const defaultLang = (getItem('LANG') || DEFAULT_LANG) as Lang
   const defaultTheme = (getItem('THEME') || DEFAULT_THEME) as Theme
 
   const {
@@ -28,6 +30,7 @@ const AppSettingsForm = () => {
     mode: 'onChange',
     defaultValues: {
       theme: defaultTheme,
+      lang: defaultLang,
     },
   })
 
@@ -35,7 +38,7 @@ const AppSettingsForm = () => {
     reset()
   }
 
-  const options = useMemo(() => {
+  const themeOptions = useMemo(() => {
     return [
       {
         text: t('settingsPage.appSettings.fields.theme.options.light'),
@@ -48,13 +51,29 @@ const AppSettingsForm = () => {
     ]
   }, [t])
 
+  const langOptions = useMemo(() => {
+    return [
+      {
+        text: t('settingsPage.appSettings.fields.lang.options.en'),
+        value: Lang.EN,
+      },
+      {
+        text: t('settingsPage.appSettings.fields.lang.options.pl'),
+        value: Lang.PL,
+      },
+    ]
+  }, [t])
+
   return (
     <div className={styles.container}>
       <Form
-        onSubmit={handleSubmit(({ theme }: FormValues) => {
+        onSubmit={handleSubmit(({ theme, lang }: FormValues) => {
           reset({
             theme,
+            lang,
           })
+          setItem('LANG', lang)
+          i18n.changeLanguage(lang)
           setItem('THEME', theme)
           const html = document.querySelector('html')
           html.dataset.theme = theme
@@ -62,16 +81,34 @@ const AppSettingsForm = () => {
       >
         <Controller
           control={control}
-          name="theme"
-          rules={{
-            required: t('common.validation.required'),
+          name="lang"
+          render={({ field: { value, onChange } }) => {
+            return (
+              <Form.Dropdown
+                label={t('settingsPage.appSettings.fields.lang.label')}
+                value={value}
+                options={langOptions}
+                onChange={(e, data) => {
+                  if (e) {
+                    ;(e.target as HTMLInputElement).value = String(data.value)
+                    onChange(e)
+                  }
+                }}
+                selection
+              />
+            )
           }}
+        />
+        <Divider hidden />
+        <Controller
+          control={control}
+          name="theme"
           render={({ field: { value, onChange } }) => {
             return (
               <Form.Dropdown
                 label={t('settingsPage.appSettings.fields.theme.label')}
                 value={value}
-                options={options}
+                options={themeOptions}
                 onChange={(e, data) => {
                   if (e) {
                     ;(e.target as HTMLInputElement).value = String(data.value)
