@@ -20,8 +20,6 @@ $dark-container: $raisin-black;
 $dark-container-hover: $eerie-black;
 $light-border: rgba(0, 0, 0, 0.1);
 $dark-border: rgba(255, 255, 255, 0.1);
-$light-dimmer: rgba(255, 255, 255, 0.85);
-$dark-dimmer: rgba(0, 0, 0, 0.85);
 
 :root {
   --avatar-size: 300px;
@@ -56,7 +54,6 @@ html[data-theme='light'] {
   --fluid-menu-btn: #{$snow-white};
   --fluid-menu-btn-text: #{$cool-black};
   --border: #{$light-border};
-  --dimmer: #{$dark-dimmer};
   --header-footer-bg: #{$charleston-green};
 }
 
@@ -73,6 +70,5 @@ html[data-theme='dark'] {
   --fluid-menu-btn: #{$eerie-black};
   --fluid-menu-btn-text: #{$light-text};
   --border: #{$dark-border};
-  --dimmer: #{$light-dimmer};
   --header-footer-bg: #{$raisin-black};
 }
