@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import { useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
+import classNames from 'classnames'
 
 import { USERNAME_MAX_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
 import { AuthenticationFormValues } from 'client/utils'
@@ -106,13 +107,13 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
         </div>
       </Form>
       <Divider section />
-      <div className={globalStyles.centered}>
-        <div className={globalStyles.text}>{t('authPage.login.dontHaveAnAccount')}</div>
-        <div className={globalStyles.marginTop}>
-          <Button className={globalStyles.secondaryBtn} onClick={onRegisterClick}>
-            {t('authPage.login.register')}
-          </Button>
-        </div>
+      <div className={classNames(globalStyles.centered, globalStyles.text)}>
+        {t('authPage.login.dontHaveAnAccount')}
+      </div>
+      <div className={classNames(globalStyles.centered, globalStyles.marginTop)}>
+        <Button className={globalStyles.secondaryBtn} onClick={onRegisterClick}>
+          {t('authPage.login.register')}
+        </Button>
       </div>
     </>
   )

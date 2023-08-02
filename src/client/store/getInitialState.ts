@@ -51,7 +51,7 @@ export default (state: State) => {
         search: '',
       },
       [PageKey.SettingsPage]: {
-        tabNo: 1,
+        tabNo: 4,
       },
     },
     api: {

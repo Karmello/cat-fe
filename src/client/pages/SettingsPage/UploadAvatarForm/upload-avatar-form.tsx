@@ -2,11 +2,13 @@ import { useEffect, useState, ChangeEvent } from 'react'
 import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
+import classNames from 'classnames'
 
 import { AppMsgType } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { uploadToBucket } from 'client/aws'
 import { useUrlManager, useAvatarBlobs, useSnackBar } from 'client/hooks'
+import { UserAvatar } from 'client/components'
 
 import CropperSection from './CropperSection/cropper-section'
 import ToolsSection from './ToolsSection/tools-section'
@@ -162,9 +164,14 @@ const UploadAvatarForm = ({ userId }: Props) => {
           <div className={styles.toolsSectionContainer}>
             <ToolsSection cropper={cropper} setCropper={setCropper} disabled={disabled} />
           </div>
+          {!isLoading && (
+            <div className={classNames(styles.avatarContainer, globalStyles.centered)}>
+              <UserAvatar userId={userId} size="M" />
+            </div>
+          )}
         </Grid.Column>
       </Grid>
-      <Divider section />
+      <Divider section hidden />
       <div className={globalStyles.centered}>
         <Button
           className={globalStyles.primaryBtn}

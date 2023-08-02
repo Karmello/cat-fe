@@ -28,7 +28,7 @@ const ListItem = (props: Props) => {
     <Segment basic className={styles.listItemContainer}>
       <div className={styles.listItem} onClick={onItemClick}>
         <div className={styles.avatarContainer}>
-          <UserAvatar customUserId={item.creatorId.toString()} size="S" />
+          <UserAvatar userId={item.creatorId.toString()} size="S" />
         </div>
         <div className={styles.textContainer}>
           <Header

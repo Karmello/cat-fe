@@ -4,6 +4,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { Form, Button, Divider, Grid } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 import { useTranslation } from 'react-i18next'
+import classNames from 'classnames'
 
 import {
   USERNAME_MAX_LENGTH,
@@ -351,15 +352,13 @@ const LoginForm = ({
         </div>
       </Form>
       <Divider section />
-      <div className={globalStyles.centered}>
-        <div className={globalStyles.text}>
-          {t('authPage.register.alreadyHaveAnAccount')}
-        </div>
-        <div className={globalStyles.marginTop}>
-          <Button className={globalStyles.secondaryBtn} onClick={onLoginClick}>
-            {t('authPage.register.login')}
-          </Button>
-        </div>
+      <div className={classNames(globalStyles.centered, globalStyles.text)}>
+        {t('authPage.register.alreadyHaveAnAccount')}
+      </div>
+      <div className={classNames(globalStyles.centered, globalStyles.marginTop)}>
+        <Button className={globalStyles.secondaryBtn} onClick={onLoginClick}>
+          {t('authPage.register.login')}
+        </Button>
       </div>
     </>
   )

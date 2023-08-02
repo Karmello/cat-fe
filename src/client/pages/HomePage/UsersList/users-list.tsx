@@ -30,8 +30,8 @@ const UsersList = () => {
     return (
       <div key={_id} style={{ margin: 10 }}>
         <UserAvatar
+          userId={_id}
           size="M"
-          customUserId={_id}
           popupContent={user.username}
           onClick={loggedIn ? onAvatarClick : undefined}
         />

@@ -90,10 +90,7 @@ const ProfilePage = () => {
           <Grid.Column width={6} verticalAlign="middle">
             <div className={styles.avatarContainer}>
               {!isFetching && profilePageData && (
-                <UserAvatar
-                  customUserId={profilePageData.data?.user._id.toString()}
-                  size="L"
-                />
+                <UserAvatar userId={profilePageData.data?.user._id.toString()} size="L" />
               )}
             </div>
           </Grid.Column>

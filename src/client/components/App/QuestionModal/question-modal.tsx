@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useQueryClient } from '@tanstack/react-query'
-import { Modal } from 'semantic-ui-react'
+import { Modal, TransitionablePortal } from 'semantic-ui-react'
 
 import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
@@ -47,25 +47,28 @@ const QuestionModal = () => {
 
   const isMakingRequest = isLoadingQuestion || isFetchingQuestion
 
+  const open =
+    questionModal.open &&
+    !deleteQuestionModal.open &&
+    !terminateQuestionModal.open &&
+    !reportQuestionModal.open &&
+    !noAccessModal.open
+
   return (
-    <Modal
-      id="question-modal"
-      open={
-        questionModal.open &&
-        !deleteQuestionModal.open &&
-        !terminateQuestionModal.open &&
-        !reportQuestionModal.open &&
-        !noAccessModal.open
-      }
-      centered={true}
-      size="large"
-      onClose={onClose}
-      className={styles.container}
-    >
-      <Modal.Content className={styles.content}>
-        <Question data={data?.data[0]} isMakingRequest={isMakingRequest} />
-      </Modal.Content>
-    </Modal>
+    <TransitionablePortal open={open} transition={{ animation: 'zoom', duration: 175 }}>
+      <Modal
+        id="question-modal"
+        open
+        centered
+        size="large"
+        onClose={onClose}
+        className={styles.container}
+      >
+        <Modal.Content className={styles.content}>
+          <Question data={data?.data[0]} isMakingRequest={isMakingRequest} />
+        </Modal.Content>
+      </Modal>
+    </TransitionablePortal>
   )
 }
 

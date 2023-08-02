@@ -8,7 +8,7 @@ import { useAvatarBlobs, useUrlManager } from 'client/hooks'
 
 type Props = {
   src: string
-  size?: 'S' | 'M' | 'L'
+  size?: 'S' | 'M' | 'L' | 'XL'
   defaultImg?: string
   onClick?: () => void
 }
@@ -69,7 +69,6 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
   }, [src, defaultImg])
 
   const style = {
-    margin: '0 auto',
     borderRadius: '50%',
     ...AVATAR_DISPLAY_SIZE[size],
   } as Style
