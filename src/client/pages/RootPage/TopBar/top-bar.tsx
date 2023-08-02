@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
-import { AccountStatus, X_AUTH_TOKEN } from 'atw-shared/utils'
+import { AccountStatus } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { usePage, useStoreData, useLocalStorage } from 'client/hooks'
 
