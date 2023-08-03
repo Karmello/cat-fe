@@ -2,10 +2,11 @@ import { useTranslation } from 'react-i18next'
 import { useSelector } from 'react-redux'
 
 import { IUser } from 'atw-shared/utils'
+import { State } from 'client/utils'
 import { useGetTopUsers } from 'client/api'
 import { List, UserAvatar } from 'client/components'
 import { usePage, useStoreData } from 'client/hooks'
-import { State } from 'client/utils'
+import { formatUsername } from 'client/helpers'
 
 const UsersList = () => {
   const { t } = useTranslation()
@@ -32,7 +33,7 @@ const UsersList = () => {
         <UserAvatar
           userId={_id}
           size="M"
-          popupContent={user.username}
+          popupContent={formatUsername(user.username)}
           onClick={loggedIn ? onAvatarClick : undefined}
         />
       </div>
