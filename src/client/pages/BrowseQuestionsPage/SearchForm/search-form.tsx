@@ -18,7 +18,7 @@ type Props = {
 }
 
 const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const dispatch = useDispatch()
 
   const apiUser = useSelector((state: State) => state.api.user)
@@ -106,7 +106,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
               render={({ field: { value, onChange } }) => {
                 return (
                   <Dropdown
-                    options={categories || []}
+                    options={categories[i18n.language.toLowerCase()]}
                     value={value}
                     onChange={(e, data) => {
                       onChange({ target: { value: data.value } })

@@ -43,7 +43,11 @@ const Heading = ({ data }: Props) => {
               data.categories?.map(categoryId => (
                 <Label
                   key={categoryId}
-                  content={questionCategories.find(c => c.key === categoryId).text}
+                  content={
+                    questionCategories[i18n.language.toLowerCase()].find(
+                      c => c.key === categoryId
+                    ).text
+                  }
                   size="large"
                   className={globalStyles.categoryChip}
                 />

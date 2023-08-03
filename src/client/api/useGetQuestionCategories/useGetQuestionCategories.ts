@@ -7,11 +7,16 @@ import { State } from 'client/utils'
 
 type TBody = { categories: IQuestionCategory[] }
 
-type TData = {
+type TDataLang = {
   key: string
   value: string
   text: string
 }[]
+
+type TData = {
+  en: TDataLang
+  pl: TDataLang
+}
 
 type TError = {
   msg: AppMsg
@@ -21,24 +26,33 @@ type Args = {
   onError?: (err: TError) => void
 }
 
+const sort = function (a: { text: string }, b: { text: string }) {
+  if (a.text < b.text) {
+    return -1
+  }
+  if (a.text > b.text) {
+    return 1
+  }
+  return 0
+}
+
 const transformData = (body: TBody): TData => {
-  return [
-    ...body.categories
-      .map(({ _id, name }) => ({
+  return {
+    en: body.categories
+      .map(({ _id, name: { en } }) => ({
         key: _id,
         value: _id,
-        text: name,
+        text: en,
       }))
-      .sort(function (a, b) {
-        if (a.text < b.text) {
-          return -1
-        }
-        if (a.text > b.text) {
-          return 1
-        }
-        return 0
-      }),
-  ]
+      .sort(sort),
+    pl: body.categories
+      .map(({ _id, name: { pl } }) => ({
+        key: _id,
+        value: _id,
+        text: pl,
+      }))
+      .sort(sort),
+  }
 }
 
 export default ({ onError }: Args) => {
