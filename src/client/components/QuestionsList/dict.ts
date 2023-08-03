@@ -6,7 +6,7 @@ export default {
       [Filter.All]: 'No one has created any survey yet. Be the first !',
       [Filter.Created]: "You haven't created any surveys yet",
       [Filter.Answered]: "You haven't submitted any surveys yet",
-      [Filter.NotAnswered]: 'All surveys answered',
+      [Filter.NotAnswered]: 'No surveys',
       [Filter.Followed]: "You haven't followed any surveys yet",
       [Filter.Terminated]: "You haven't terminated any surveys yet",
       otherUser: "{{ username }} hasn't created any surveys yet",
@@ -14,10 +14,10 @@ export default {
   },
   [Lang.PL]: {
     noItemsMsgs: {
-      [Filter.All]: 'Żadna ankieta nie została jeszcze utworzona. Bądż pierwszy !',
-      [Filter.Created]: 'Nie utworzyłeś jeszcze żadnych ankiet',
-      [Filter.Answered]: 'Nie uczestniczyłeś jeszcze w żadnej ankiecie',
-      [Filter.NotAnswered]: 'Nie ma ankiet bez twojego głosu',
+      [Filter.All]: 'Nikt nie dodał jeszcze żadnej ankiety. Bądź pierwszy !',
+      [Filter.Created]: 'Nie utworzyłeś jeszcze żadnej ankiety',
+      [Filter.Answered]: 'Nie oddałeś jeszcze głosu w żadnej ankiecie',
+      [Filter.NotAnswered]: 'Brak ankiet',
       [Filter.Followed]: 'Nie obserwujesz żadnych ankiet',
       [Filter.Terminated]: 'Nie masz zakończonych ankiet',
       otherUser: '{{ username }} nie utworzył jeszcze żadnych ankiet',
