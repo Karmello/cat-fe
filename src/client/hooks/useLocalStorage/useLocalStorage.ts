@@ -7,19 +7,32 @@ import { Theme } from 'react-toastify'
 
 const ROOT_KEY = 'ask-the-world-app'
 
+const getRootConfig = () => {
+  let value
+  try {
+    value = window.localStorage.getItem(ROOT_KEY)
+  } catch {
+    value = null
+  }
+  return value
+}
+
 export default () => {
   const getLocalValue = (path: string) => {
-    const currentValue = JSON.parse(window.localStorage.getItem(ROOT_KEY)) || {}
+    const rootConfig = getRootConfig()
+    const currentValue = JSON.parse(rootConfig) || {}
     return get(currentValue, path, null)
   }
 
   const setLocalValue = (path: string, value: string): void => {
-    const currentValue = JSON.parse(window.localStorage.getItem(ROOT_KEY)) || {}
+    const rootConfig = getRootConfig()
+    const currentValue = JSON.parse(rootConfig) || {}
     window.localStorage.setItem(ROOT_KEY, JSON.stringify(set(currentValue, path, value)))
   }
 
   const removeLocalItem = (path: string) => {
-    const currentValue = JSON.parse(window.localStorage.getItem(ROOT_KEY)) || {}
+    const rootConfig = getRootConfig()
+    const currentValue = JSON.parse(rootConfig) || {}
     unset(currentValue, path)
     window.localStorage.setItem(ROOT_KEY, JSON.stringify(currentValue))
   }
