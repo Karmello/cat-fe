@@ -26,13 +26,12 @@ type Props = {
 }
 
 const Badge = ({ data, isLoading }: Props) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const dispatch = useDispatch()
   const { passedSince } = useDate()
   const { navigateTo } = usePage()
   const { getCountryFlagUrl } = useUrlManager()
   const { isAccountFull, isAccountConfirmed } = useStoreData()
-  const { APP_LANG } = useSelector((state: State) => state.environment)
 
   const { data: countries } = useGetCountries({})
 
@@ -103,7 +102,7 @@ const Badge = ({ data, isLoading }: Props) => {
               </div>
               <div className={globalStyles.text}>
                 {t('profilePage.badge.userSinceInfo', {
-                  timePassed: passedSince(data?.user.config.registeredAt, APP_LANG),
+                  timePassed: passedSince(data?.user.config.registeredAt, i18n.language),
                 })}
               </div>
             </div>

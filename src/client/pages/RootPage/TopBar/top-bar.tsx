@@ -5,6 +5,7 @@ import { Menu, Dropdown } from 'semantic-ui-react'
 import { AccountStatus } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { usePage, useStoreData, useLocalStorage } from 'client/hooks'
+import { shortenText } from 'client/helpers'
 
 import styles from './top-bar.module.scss'
 
@@ -15,7 +16,7 @@ const TopBar = () => {
   const { setLoggedOut } = useStoreData()
   const { removeLocalAuthUser } = useLocalStorage()
 
-  const user = useSelector((state: State) => state.api.user)
+  const apiUser = useSelector((state: State) => state.api.user)
   const accountStatus = useSelector((state: State) => state.app.accountStatus)
 
   const getOnClickHandler = (path?: string) => {
@@ -23,7 +24,7 @@ const TopBar = () => {
       ? () =>
           navigateTo({
             path,
-            query: path === '/profile' ? { _id: user._id.toString() } : null,
+            query: path === '/profile' ? { _id: apiUser._id.toString() } : null,
             blockIfReqOn: true,
           })
       : () => {
@@ -75,7 +76,11 @@ const TopBar = () => {
           <Dropdown
             simple
             item
-            text={t('rootPage.topBar.menu.label')}
+            text={
+              apiUser
+                ? shortenText(apiUser.username, 15)
+                : t('rootPage.topBar.menu.label')
+            }
             className={styles.dropdown}
           >
             <Dropdown.Menu className={styles.dropdownMenu}>

@@ -20,10 +20,9 @@ type Props = {
 
 const Heading = ({ data }: Props) => {
   const dispatch = useDispatch()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { passedSince } = useDate()
   const { navigateTo } = usePage()
-  const { APP_LANG } = useSelector((state: State) => state.environment)
   const { accountStatus } = useSelector((state: State) => state.app)
 
   const { data: questionCategories } = useGetQuestionCategories({})
@@ -56,12 +55,14 @@ const Heading = ({ data }: Props) => {
                 <div className={styles.textInfoParagraphContainer}>
                   <span>
                     {t('question.content.creationTimePassed', {
-                      timePassed: passedSince(data.createdAt, APP_LANG),
+                      timePassed: passedSince(data.createdAt, i18n.language),
                     })}
                   </span>
                   <span>
                     {t('question.content.creationDateTime', {
-                      dateTime: moment(data.createdAt).format(DATE_TIME_FORMAT),
+                      dateTime: moment(data.createdAt)
+                        .locale(i18n.language)
+                        .format(DATE_TIME_FORMAT),
                     })}
                   </span>
                 </div>
@@ -69,12 +70,14 @@ const Heading = ({ data }: Props) => {
                   <div className={styles.textInfoParagraphContainer}>
                     <span>
                       {t('question.content.terminationTimePassed', {
-                        timePassed: passedSince(data.terminatedAt, APP_LANG),
+                        timePassed: passedSince(data.terminatedAt, i18n.language),
                       })}
                     </span>
                     <span>
                       {t('question.content.terminationDateTime', {
-                        dateTime: moment(data.terminatedAt).format(DATE_TIME_FORMAT),
+                        dateTime: moment(data.terminatedAt)
+                          .locale(i18n.language)
+                          .format(DATE_TIME_FORMAT),
                       })}
                     </span>
                   </div>

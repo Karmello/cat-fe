@@ -57,4 +57,4 @@ export const APP_ICONS = {
   [key: string]: { name: SemanticICONS; color: SemanticCOLORS }
 }
 
-export const DATE_TIME_FORMAT = 'MMM Do YYYY, hh:mm:ss'
+export const DATE_TIME_FORMAT = 'D MMMM YYYY, hh:mm:ss'

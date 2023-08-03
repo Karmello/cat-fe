@@ -13,7 +13,7 @@ const Steps = () => {
       <Grid.Column>
         <Header
           className={styles.title}
-          as="h3"
+          as="h4"
           content={t('homePage.steps.browse.title')}
           icon={<Icon name="search" className={globalStyles.icon} />}
         />
@@ -26,7 +26,7 @@ const Steps = () => {
       <Grid.Column>
         <Header
           className={styles.title}
-          as="h3"
+          as="h4"
           content={t('homePage.steps.answer.title')}
           icon={<Icon name="checkmark" className={globalStyles.icon} />}
         />
@@ -39,7 +39,7 @@ const Steps = () => {
       <Grid.Column>
         <Header
           className={styles.title}
-          as="h3"
+          as="h4"
           content={t('homePage.steps.create.title')}
           icon={<Icon name="write" className={globalStyles.icon} />}
         />
@@ -52,7 +52,7 @@ const Steps = () => {
       <Grid.Column>
         <Header
           className={styles.title}
-          as="h3"
+          as="h4"
           content={t('homePage.steps.share.title')}
           icon={<Icon name="share square" className={globalStyles.icon} />}
         />
