@@ -32,42 +32,44 @@ const DeactivateAccounForm = () => {
         className={globalStyles.message}
       />
       <Divider section hidden />
-      <Form
-        onSubmit={handleSubmit(() => {
-          reset()
-          dispatch(toggleModal(ModalName.DeleteAccountModal, true))
-        })}
-      >
-        <Controller
-          control={control}
-          name="confirmed"
-          rules={{
-            required: true,
-          }}
-          render={({ field: { value, onChange } }) => {
-            return (
-              <Form.Field>
-                <Checkbox
-                  label={t('settingsPage.deactivation.label')}
-                  checked={value}
-                  onChange={(e, data) => {
-                    onChange({ target: { value: data.checked } })
-                  }}
-                />
-              </Form.Field>
-            )
-          }}
-        />
-        <Divider section />
-        <div className={globalStyles.centered}>
-          <Button
-            className={globalStyles.warningBtn}
-            type="submit"
-            content={t('common.buttons.deactivate')}
-            disabled={!isDirty || Boolean(errors?.confirmed)}
+      <div className={styles.formContainer}>
+        <Form
+          onSubmit={handleSubmit(() => {
+            reset()
+            dispatch(toggleModal(ModalName.DeleteAccountModal, true))
+          })}
+        >
+          <Controller
+            control={control}
+            name="confirmed"
+            rules={{
+              required: true,
+            }}
+            render={({ field: { value, onChange } }) => {
+              return (
+                <Form.Field>
+                  <Checkbox
+                    label={t('settingsPage.deactivation.label')}
+                    checked={value}
+                    onChange={(e, data) => {
+                      onChange({ target: { value: data.checked } })
+                    }}
+                  />
+                </Form.Field>
+              )
+            }}
           />
-        </div>
-      </Form>
+          <Divider section />
+          <div className={globalStyles.centered}>
+            <Button
+              className={globalStyles.warningBtn}
+              type="submit"
+              content={t('common.buttons.deactivate')}
+              disabled={!isDirty || Boolean(errors?.confirmed)}
+            />
+          </div>
+        </Form>
+      </div>
     </div>
   )
 }

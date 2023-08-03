@@ -88,30 +88,42 @@ const SettingsPage = () => {
     <SectionContainer name={PageKey.SettingsPage}>
       <div className={styles.sectionContainerInner}>
         <FluidMenu menuItems={menuItems} activeItemIndex={tabNo - 1}>
-          <div style={{ display: tabNo === 1 ? 'initial' : 'none' }}>
-            <Divider hidden />
-            <AppSettingsForm />
-          </div>
-          <div style={{ display: tabNo === 2 ? 'initial' : 'none' }}>
-            <Divider hidden />
-            <UpdateUserDetailsForm />
-          </div>
-          <div style={{ display: tabNo === 3 ? 'initial' : 'none' }}>
-            <Divider hidden />
-            <ChangePasswordForm />
-          </div>
-          <div style={{ display: tabNo === 4 ? 'initial' : 'none' }}>
-            <Divider hidden />
-            <UploadAvatarForm userId={user._id.toString()} />
-          </div>
-          <div style={{ display: tabNo === 5 ? 'initial' : 'none' }}>
-            <Divider hidden />
-            <Payment />
-          </div>
-          <div style={{ display: tabNo === 6 ? 'initial' : 'none' }}>
-            <Divider hidden />
-            <DeactivateAccounForm />
-          </div>
+          {tabNo === 1 && (
+            <>
+              <Divider hidden />
+              <AppSettingsForm />
+            </>
+          )}
+          {tabNo === 2 && (
+            <>
+              <Divider hidden />
+              <UpdateUserDetailsForm />
+            </>
+          )}
+          {tabNo === 3 && (
+            <>
+              <Divider hidden />
+              <ChangePasswordForm />
+            </>
+          )}
+          {tabNo === 4 && (
+            <>
+              <Divider hidden />
+              <UploadAvatarForm userId={user._id.toString()} />
+            </>
+          )}
+          {tabNo === 5 && (
+            <>
+              <Divider hidden />
+              <Payment />
+            </>
+          )}
+          {tabNo === 6 && (
+            <>
+              <Divider hidden />
+              <DeactivateAccounForm />
+            </>
+          )}
         </FluidMenu>
       </div>
     </SectionContainer>

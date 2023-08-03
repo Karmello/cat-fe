@@ -52,22 +52,25 @@ const ProfilePage = () => {
 
   if (!authUser) return null
 
-  const contextMenuItems = [
-    {
+  const contextMenuItems = []
+
+  if (authUser.config.confirmed) {
+    contextMenuItems.push({
       label: t('profilePage.contextMenu.changeAvatar'),
       onClick: () => {
         dispatch(setPageState(PageKey.SettingsPage, { tabNo: 4 }))
         navigateTo({ path: '/settings', blockIfReqOn: true })
       },
+    })
+  }
+
+  contextMenuItems.push({
+    label: t('profilePage.contextMenu.updatePersonalDetails'),
+    onClick: () => {
+      dispatch(setPageState(PageKey.SettingsPage, { tabNo: 2 }))
+      navigateTo({ path: '/settings', blockIfReqOn: true })
     },
-    {
-      label: t('profilePage.contextMenu.updatePersonalDetails'),
-      onClick: () => {
-        dispatch(setPageState(PageKey.SettingsPage, { tabNo: 2 }))
-        navigateTo({ path: '/settings', blockIfReqOn: true })
-      },
-    },
-  ]
+  })
 
   const isProfileUserAuthUser =
     authUser._id.toString() === profilePageData?.data.user._id.toString()

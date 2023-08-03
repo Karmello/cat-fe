@@ -21,11 +21,11 @@ type Args = {
 }
 
 export default (args: Args) => {
+  const dispatch = useDispatch()
   const { displayRequestTimeoutError, displaySnackBar } = useSnackBar()
   const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { getLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
-  const dispatch = useDispatch()
 
   const url = API_PATH + ApiUrlPath.Question
 
@@ -61,6 +61,7 @@ export default (args: Args) => {
     enabled: false,
     cacheTime: 0,
     keepPreviousData: true,
+    // refetchInterval: 5000,
     onError: err => {
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
       if (err?.msg) {
