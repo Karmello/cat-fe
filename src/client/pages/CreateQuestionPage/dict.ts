@@ -24,7 +24,7 @@ export default {
       yourQuestion: 'Treść pytania',
       answerNumber: 'Opcja {{ n }}',
       numOfAnswers: 'Liczba opcji',
-      exactNumOfVotes: 'Dokładna liczba wymaganych odpowiedzi',
+      exactNumOfVotes: 'Dokładna liczba odpowiedzi',
       numOfVotes: 'Wymaganych odpowiedzi',
       minNumOfVotes: 'Minimalna liczba odpowiedzi',
       maxNumOfVotes: 'Maksymalna liczba odpowiedzi',

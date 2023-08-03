@@ -132,6 +132,10 @@ label {
   font-weight: normal !important;
 }
 
+.ui.checkbox label::before {
+  border-radius: 0 !important;
+}
+
 div[role='option'] {
   color: var(--dark-text) !important;
 }
