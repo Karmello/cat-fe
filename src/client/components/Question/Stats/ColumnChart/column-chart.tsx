@@ -21,7 +21,7 @@ type Props = {
 const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
   const { getLastUserConfig } = useLocalStorage()
 
-  const color = getLastUserConfig().theme === 'dark' ? LIGHT_COLOR : DARK_COLOR
+  const color = getLastUserConfig()?.theme === 'dark' ? LIGHT_COLOR : DARK_COLOR
 
   const getColumnColor = ({ index }: { index: number }) => {
     return hexToRgba(color, Number(data[index].votes / totalVotes))
