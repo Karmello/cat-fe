@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion } from 'atw-shared/utils'
-import { APP_ICONS, ModalName, State } from 'client/utils'
+import { ModalName, State } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal } from 'client/store/actions'
 import { useGetQuestion } from 'client/api'
@@ -56,7 +56,6 @@ const ContextMenu = ({
   const menuItems = [
     {
       label: t('question.contextMenu.items.refresh'),
-      icon: APP_ICONS.refresh,
       onClick: () => {
         refetchQuestion()
       },
@@ -64,7 +63,6 @@ const ContextMenu = ({
     },
     {
       label: t('question.contextMenu.items.reanswer'),
-      icon: APP_ICONS.reanswer,
       onClick: () => {
         if (isReanswerable) {
           setIsInReanswerMode(!isInReanswerMode)
@@ -74,7 +72,6 @@ const ContextMenu = ({
     },
     {
       label: t('question.contextMenu.items.report'),
-      icon: APP_ICONS.ban,
       onClick: () => {
         if (isReportable) {
           dispatch(toggleModal(ModalName.ReportQuestionModal, true))
@@ -84,7 +81,6 @@ const ContextMenu = ({
     },
     {
       label: t('question.contextMenu.items.terminate'),
-      icon: APP_ICONS.terminate,
       onClick: () => {
         if (isTerminatable) {
           dispatch(toggleModal(ModalName.TerminateQuestionModal, true))
@@ -94,7 +90,6 @@ const ContextMenu = ({
     },
     {
       label: t('question.contextMenu.items.delete'),
-      icon: APP_ICONS.delete,
       onClick: () => {
         if (isDeletable) {
           dispatch(toggleModal(ModalName.DeleteQuestionModal, true))

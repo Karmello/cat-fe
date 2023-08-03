@@ -5,11 +5,11 @@
 }
 .menu,
 .menu::after {
-  background-color: var(--bg) !important;
+  background-color: var(--light-bg) !important;
 }
 
 .menuItemText {
-  color: var(--text) !important;
+  color: var(--dark-text) !important;
   position: relative;
   top: 1px;
 }
