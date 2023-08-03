@@ -16,8 +16,13 @@ import {
 } from 'atw-shared/utils'
 
 import { hasCredentialAllCharsValid, isEmailValid } from 'atw-shared/validation'
-import { DATE_PICKER_LOCALES, State, UpdateUserDetailsFormValues } from 'client/utils'
-import { useApiDataMapper, useSnackBar } from 'client/hooks'
+import {
+  DATE_PICKER_LOCALES,
+  DEFAULT_THEME,
+  State,
+  UpdateUserDetailsFormValues,
+} from 'client/utils'
+import { useApiDataMapper, useSnackBar, useLocalStorage } from 'client/hooks'
 import { useGetCountries, useUpdateUser } from 'client/api'
 import { setUser, setAccountStatus } from 'client/store/actions'
 
@@ -27,6 +32,7 @@ import styles from './update-user-details-form.module.scss'
 const UpdateUserDetailsForm = () => {
   const { t, i18n } = useTranslation()
   const dispatch = useDispatch()
+  const { getLastUserConfig } = useLocalStorage()
   const { getAccountStatus, parseApiErrors } = useApiDataMapper()
   const { displaySnackBar } = useSnackBar()
 
@@ -199,6 +205,7 @@ const UpdateUserDetailsForm = () => {
                     autoComplete="off"
                     locale={DATE_PICKER_LOCALES[i18n.language]}
                     showToday={false}
+                    inverted={(getLastUserConfig()?.theme || DEFAULT_THEME) === 'dark'}
                   />
                 )}
                 label={t('settingsPage.userDetails.fields.dateOfBirth.label')}
