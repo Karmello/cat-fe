@@ -2,17 +2,23 @@ import { useQuery } from '@tanstack/react-query'
 import { useSelector } from 'react-redux'
 
 import { ApiUrlPath, AppMsg, ICountry } from 'atw-shared/utils'
-import { useAppRequest, useSnackBar } from 'client/hooks'
 import { State } from 'client/utils'
+import { useAppRequest, useSnackBar } from 'client/hooks'
+import { sortAsc } from 'client/helpers'
 
 type TBody = { countries: ICountry[] }
 
-type TData = {
+type TCountryItem = {
   key: string
   value: string
   flag: string
   text: string
-}[]
+}
+
+type TData = {
+  en: TCountryItem[]
+  pl: TCountryItem[]
+}
 
 type TError = {
   msg: AppMsg
@@ -23,24 +29,24 @@ type Args = {
 }
 
 const transformData = (body: TBody): TData => {
-  return [
-    ...body.countries
-      .map(({ _id, name }) => ({
+  return {
+    en: body.countries
+      .map(({ _id, name: { en } }) => ({
         key: _id,
         value: _id,
         flag: _id.toLowerCase(),
-        text: name,
+        text: en,
       }))
-      .sort(function (a, b) {
-        if (a.text < b.text) {
-          return -1
-        }
-        if (a.text > b.text) {
-          return 1
-        }
-        return 0
-      }),
-  ]
+      .sort(sortAsc),
+    pl: body.countries
+      .map(({ _id, name: { pl } }) => ({
+        key: _id,
+        value: _id,
+        flag: _id.toLowerCase(),
+        text: pl,
+      }))
+      .sort(sortAsc),
+  }
 }
 
 export default ({ onError }: Args) => {

@@ -40,7 +40,10 @@ const Badge = ({ data, isLoading }: Props) => {
   const { accountStatus } = useSelector((state: State) => state.app)
 
   const countryLabel =
-    data && countries?.find(item => item.value === data.user.country).text
+    data &&
+    countries?.[i18n.language.toLowerCase()].find(
+      item => item.value === data.user.country
+    ).text
 
   const src = getCountryFlagUrl(data?.user)
   const showGoToQuestionsButton =

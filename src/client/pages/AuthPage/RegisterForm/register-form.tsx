@@ -46,7 +46,7 @@ const LoginForm = ({
   setRegisApiErrors,
   setActiveForm,
 }: Props) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   const [showPassword, setShowPassword] = useState<boolean>(false)
 
@@ -269,7 +269,7 @@ const LoginForm = ({
                 label={t('authPage.register.fields.country.label')}
                 placeholder={t('authPage.register.fields.country.placeholder')}
                 value={value}
-                options={countries || []}
+                options={countries ? countries[i18n.language.toLowerCase()] : []}
                 onChange={(e, data) => {
                   if (e) {
                     ;(e.target as HTMLInputElement).value = String(data.value)

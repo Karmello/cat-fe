@@ -25,7 +25,7 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './update-user-details-form.module.scss'
 
 const UpdateUserDetailsForm = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const dispatch = useDispatch()
   const { getAccountStatus, parseApiErrors } = useApiDataMapper()
   const { displaySnackBar } = useSnackBar()
@@ -224,7 +224,7 @@ const UpdateUserDetailsForm = () => {
                 label={t('settingsPage.userDetails.fields.country.label')}
                 placeholder={t('settingsPage.userDetails.fields.country.placeholder')}
                 value={value}
-                options={countries || []}
+                options={countries ? countries[i18n.language.toLowerCase()] : []}
                 onChange={(e, data) => {
                   if (e) {
                     ;(e.target as HTMLInputElement).value = String(data.value)
