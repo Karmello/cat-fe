@@ -106,7 +106,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
               render={({ field: { value, onChange } }) => {
                 return (
                   <Dropdown
-                    options={categories[i18n.language.toLowerCase()]}
+                    options={categories ? categories[i18n.language.toLowerCase()] : []}
                     value={value}
                     onChange={(e, data) => {
                       onChange({ target: { value: data.value } })
@@ -121,7 +121,6 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
                     selection
                     fluid
                     multiple
-                    clearable
                   />
                 )
               }}
