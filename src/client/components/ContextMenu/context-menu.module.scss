@@ -3,9 +3,13 @@
   background-color: transparent !important;
   color: var(--text) !important;
 }
+.menu,
+.menu::after {
+  background-color: var(--bg) !important;
+}
 
 .menuItemText {
-  color: var(--dark-text) !important;
+  color: var(--text) !important;
   position: relative;
   top: 1px;
 }

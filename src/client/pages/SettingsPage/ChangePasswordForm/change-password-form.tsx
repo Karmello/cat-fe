@@ -10,6 +10,7 @@ import { useUpdatePassword } from 'client/api'
 import { UpdatePasswordFormValues } from 'client/utils'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './change-password-form.module.scss'
 
 const ChangePasswordForm = () => {
   const { t } = useTranslation()
@@ -104,7 +105,7 @@ const ChangePasswordForm = () => {
   }, [apiErrors, setError])
 
   return (
-    <div style={{ maxWidth: 400, margin: '0 auto', position: 'relative' }}>
+    <div className={styles.container}>
       <Form onSubmit={onSubmit}>
         <Form.Input
           control={currentPasswordInput}

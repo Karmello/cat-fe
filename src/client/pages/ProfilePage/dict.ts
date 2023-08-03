@@ -32,7 +32,7 @@ export default {
   [Lang.PL]: {
     header: 'Profil użytkownika',
     badge: {
-      userSinceInfo: 'Zarejestrowany {{ timePassed }}',
+      userSinceInfo: 'Dołączył(a) {{ timePassed }}',
       emailStatus: {
         confirmed: 'Email potwierdzony',
         notConfirmed: 'Email nie potwierdzony',

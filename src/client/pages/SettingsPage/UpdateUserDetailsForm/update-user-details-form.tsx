@@ -21,6 +21,7 @@ import { useGetCountries, useUpdateUser } from 'client/api'
 import { setUser, setAccountStatus } from 'client/store/actions'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './update-user-details-form.module.scss'
 
 const UpdateUserDetailsForm = () => {
   const { t } = useTranslation()
@@ -121,7 +122,7 @@ const UpdateUserDetailsForm = () => {
   }, [register, t])
 
   return (
-    <div style={{ maxWidth: 400, margin: '0 auto', position: 'relative' }}>
+    <div className={styles.container}>
       <Form
         onSubmit={handleSubmit(data => {
           return updateUser(data)

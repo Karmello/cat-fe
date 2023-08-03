@@ -78,7 +78,7 @@ const TopBar = () => {
             item
             text={
               apiUser
-                ? shortenText(apiUser.username, 15)
+                ? shortenText(apiUser.username, 15).toUpperCase()
                 : t('rootPage.topBar.menu.label')
             }
             className={styles.dropdown}

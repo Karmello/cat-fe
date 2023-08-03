@@ -27,6 +27,11 @@
   text-align: right;
 }
 
+.dropdown div[role='listbox'] {
+  background: var(--btn) !important;
+  color: var(--text) !important;
+}
+
 .formContainer {
   max-width: 500px;
   margin: 0 auto;

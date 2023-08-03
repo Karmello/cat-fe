@@ -56,7 +56,7 @@ const ContextMenu = ({
         }}
         className={styles.dropdown}
       >
-        <Dropdown.Menu>
+        <Dropdown.Menu className={styles.menu}>
           {items
             .filter(item => !item.hide)
             .map((item, i) => (

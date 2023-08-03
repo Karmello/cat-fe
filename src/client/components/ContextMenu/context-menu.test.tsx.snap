@@ -34,7 +34,7 @@ exports[`ContextMenu snapshots has 3 items and label 1`] = `
     onClick={[Function]}
   />
   <div
-    className="menu transition"
+    className="menu transition menu"
   >
     <div
       className="item"
@@ -126,7 +126,7 @@ exports[`ContextMenu snapshots has 3 items and no label 1`] = `
     onClick={[Function]}
   />
   <div
-    className="menu transition"
+    className="menu transition menu"
   >
     <div
       className="item"
@@ -218,7 +218,7 @@ exports[`ContextMenu snapshots has items undefined 1`] = `
     onClick={[Function]}
   />
   <div
-    className="menu transition"
+    className="menu transition menu"
   />
 </div>
 `;
