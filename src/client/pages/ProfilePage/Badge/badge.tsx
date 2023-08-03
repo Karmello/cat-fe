@@ -8,6 +8,7 @@ import { useDate, useUrlManager, usePage, useStoreData } from 'client/hooks'
 import { useGetCountries } from 'client/api'
 import { setPageState } from 'client/store/actions'
 import { Loader } from 'client/components'
+import { formatUsername } from 'client/helpers'
 
 import Stats from './Stats/stats'
 
@@ -69,7 +70,9 @@ const Badge = ({ data, isLoading }: Props) => {
           <div className={styles.userInfoSection}>
             <div>
               <Header as="h3">
-                <span className={globalStyles.text}>{data?.user.username}</span>
+                <span className={globalStyles.text}>
+                  {formatUsername(data?.user.username)}
+                </span>
                 {isProfileUserAuthUser && authUser.config.payment && (
                   <span className={styles.fullAccountIconContainer}>
                     <Popup

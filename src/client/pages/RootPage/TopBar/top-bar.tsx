@@ -5,7 +5,7 @@ import { Menu, Dropdown } from 'semantic-ui-react'
 import { AccountStatus } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { usePage, useStoreData, useLocalStorage } from 'client/hooks'
-import { shortenText } from 'client/helpers'
+import { shortenText, formatUsername } from 'client/helpers'
 
 import styles from './top-bar.module.scss'
 
@@ -78,7 +78,7 @@ const TopBar = () => {
             item
             text={
               apiUser
-                ? shortenText(apiUser.username, 15).toUpperCase()
+                ? shortenText(formatUsername(apiUser.username), 15)
                 : t('rootPage.topBar.menu.label')
             }
             className={styles.dropdown}
