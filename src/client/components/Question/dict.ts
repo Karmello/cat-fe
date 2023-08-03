@@ -28,7 +28,7 @@ export default {
       creationDateTime: '({{ dateTime }})',
       terminationDateTime: '({{ dateTime }})',
       numOfVotesInfo_one: '{{ count }} user voted',
-      numOfVotesInfo_other: '{{ count }} user(s) voted',
+      numOfVotesInfo: '{{ count }} user(s) voted',
     },
   },
   [Lang.PL]: {
@@ -58,7 +58,7 @@ export default {
       creationDateTime: '({{ dateTime }})',
       terminationDateTime: '({{ dateTime }})',
       numOfVotesInfo_one: 'Odpowiedział {{ count }} użytkownik',
-      numOfVotesInfo_other: 'Odpowiedziało {{ count }} użytkowników',
+      numOfVotesInfo: 'Odpowiedziało {{ count }} użytkowników',
     },
   },
 }
