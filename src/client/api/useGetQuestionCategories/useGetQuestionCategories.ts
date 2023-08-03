@@ -4,7 +4,6 @@ import { useSelector } from 'react-redux'
 import { ApiUrlPath, AppMsg, IQuestionCategory } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { useAppRequest, useSnackBar } from 'client/hooks'
-import { sortAsc } from 'client/helpers'
 
 type TBody = { categories: IQuestionCategory[] }
 
@@ -35,14 +34,14 @@ const transformData = (body: TBody): TData => {
         value: _id,
         text: en,
       }))
-      .sort(sortAsc),
+      .sort((a, b) => a.text.localeCompare(b.text)),
     pl: body.categories
       .map(({ _id, name: { pl } }) => ({
         key: _id,
         value: _id,
         text: pl,
       }))
-      .sort(sortAsc),
+      .sort((a, b) => a.text.localeCompare(b.text)),
   }
 }
 

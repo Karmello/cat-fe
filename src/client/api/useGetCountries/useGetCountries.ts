@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux'
 import { ApiUrlPath, AppMsg, ICountry } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { useAppRequest, useSnackBar } from 'client/hooks'
-import { sortAsc } from 'client/helpers'
+import { shortenText } from 'client/helpers'
 
 type TBody = { countries: ICountry[] }
 
@@ -13,6 +13,7 @@ type TCountryItem = {
   value: string
   flag: string
   text: string
+  textFull: string
 }
 
 type TData = {
@@ -35,17 +36,19 @@ const transformData = (body: TBody): TData => {
         key: _id,
         value: _id,
         flag: _id.toLowerCase(),
-        text: en,
+        text: shortenText(en, 35),
+        textFull: en,
       }))
-      .sort(sortAsc),
+      .sort((a, b) => a.text.localeCompare(b.text)),
     pl: body.countries
       .map(({ _id, name: { pl } }) => ({
         key: _id,
         value: _id,
         flag: _id.toLowerCase(),
-        text: pl,
+        text: shortenText(pl, 35),
+        textFull: pl,
       }))
-      .sort(sortAsc),
+      .sort((a, b) => a.text.localeCompare(b.text)),
   }
 }
 

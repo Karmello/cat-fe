@@ -84,6 +84,18 @@ i.bordered.icon {
   touch-action: auto !important;
 }
 
+.ui.selection.dropdown .menu {
+  max-height: 250px !important;
+}
+
+.ui.selection.dropdown .menu > .item {
+  white-space: nowrap !important;
+}
+
+.ui.selection.dropdown .menu > .item span {
+  background-color: transparent !important;
+}
+
 i.clear.dropdown.icon {
   height: 37px !important;
   right: 10px !important;
@@ -131,9 +143,9 @@ div[role='option'] {
   text-decoration: none !important;
   font-weight: normal !important;
   padding: 6px 12px 6px 12px !important;
+  box-shadow: none !important;
 }
 
 .field div[role='combobox'] i {
   color: var(--icon) !important;
-  margin-left: 10px !important;
 }
