@@ -1,4 +1,5 @@
 /* eslint-disable indent */
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm, UseFormReset, Controller } from 'react-hook-form'
 import values from 'lodash/values'
@@ -46,6 +47,10 @@ const SubmitForm = ({
   })
 
   const votes = watch('votes')
+
+  useEffect(() => {
+    reset()
+  }, [question._id, reset])
 
   const {
     answers,

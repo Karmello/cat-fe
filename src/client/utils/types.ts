@@ -67,6 +67,7 @@ export type UpdatePasswordFormValues = {
 }
 
 export type UpdateUserDetailsFormValues = {
+  email: string
   username: string
   dateOfBirth: string
   country: string

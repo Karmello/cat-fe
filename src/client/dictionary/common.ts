@@ -25,6 +25,10 @@ export default {
       somethingWentWrong: 'Something went wrong !',
       requestTimeout: 'Request timeout !',
     },
+    email: {
+      label: 'Email',
+      placeholder: 'username@domain.com',
+    },
     sex: {
       female: 'Female',
       male: 'Male',
@@ -65,6 +69,10 @@ export default {
     errors: {
       somethingWentWrong: 'Coś poszło nie tak !',
       requestTimeout: 'Nie udało się uzyskać odpowiedzi !',
+    },
+    email: {
+      label: 'Email',
+      placeholder: 'nazwa@domena.pl',
     },
     sex: {
       female: 'Kobieta',

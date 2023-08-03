@@ -12,9 +12,10 @@ import {
   USER_MIN_DATE_OF_BIRTH,
   Sex,
   AppMsgCode,
+  EMAIL_MAX_LENGTH,
 } from 'atw-shared/utils'
 
-import { hasCredentialAllCharsValid } from 'atw-shared/validation'
+import { hasCredentialAllCharsValid, isEmailValid } from 'atw-shared/validation'
 import { State, UpdateUserDetailsFormValues } from 'client/utils'
 import { useApiDataMapper, useSnackBar } from 'client/hooks'
 import { useGetCountries, useUpdateUser } from 'client/api'
@@ -29,7 +30,7 @@ const UpdateUserDetailsForm = () => {
   const { getAccountStatus, parseApiErrors } = useApiDataMapper()
   const { displaySnackBar } = useSnackBar()
 
-  const { username, dateOfBirth, country, sex } = useSelector(
+  const { email, username, dateOfBirth, country, sex } = useSelector(
     (state: State) => state.api.user
   )
 
@@ -45,6 +46,7 @@ const UpdateUserDetailsForm = () => {
   } = useForm({
     mode: 'onChange',
     defaultValues: {
+      email,
       username,
       dateOfBirth,
       country,
@@ -72,8 +74,8 @@ const UpdateUserDetailsForm = () => {
         displaySnackBar(data.msg)
       }
 
-      const { username, dateOfBirth, country, sex } = data.user
-      reset({ username, dateOfBirth, country, sex })
+      const { email, username, dateOfBirth, country, sex } = data.user
+      reset({ email, username, dateOfBirth, country, sex })
     },
     onError: err => {
       if (err?.valErr) {
@@ -97,6 +99,20 @@ const UpdateUserDetailsForm = () => {
       })
     }
   }, [apiErrors, setError])
+
+  const emailInput = useCallback(() => {
+    return (
+      <input
+        {...register('email', {
+          required: t('common.validation.required'),
+          validate: value => isEmailValid(value) || t('common.validation.invalid'),
+        })}
+        placeholder={t('common.email.placeholder')}
+        maxLength={EMAIL_MAX_LENGTH}
+        autoComplete="off"
+      />
+    )
+  }, [register, t])
 
   const usernameInput = useCallback(() => {
     return (
@@ -128,6 +144,15 @@ const UpdateUserDetailsForm = () => {
           return updateUser(data)
         })}
       >
+        <Form.Input
+          control={emailInput}
+          label={t('common.email.label')}
+          disabled={isUpdatingUser}
+          error={
+            errors.email ? { content: errors.email.message, pointing: 'below' } : null
+          }
+        />
+        <Divider hidden />
         <Form.Input
           control={usernameInput}
           label={t('settingsPage.userDetails.fields.username')}

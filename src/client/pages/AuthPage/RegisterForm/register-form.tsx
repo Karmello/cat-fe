@@ -110,7 +110,7 @@ const LoginForm = ({
           required: t('common.validation.required'),
           validate: value => isEmailValid(value) || t('common.validation.invalid'),
         })}
-        placeholder={t('authPage.register.fields.email.placeholder')}
+        placeholder={t('common.email.placeholder')}
         maxLength={EMAIL_MAX_LENGTH}
         autoComplete="off"
       />
@@ -183,7 +183,7 @@ const LoginForm = ({
       >
         <Form.Input
           control={emailInput}
-          label={t('authPage.register.fields.email.label')}
+          label={t('common.email.label')}
           disabled={isLoading}
           error={
             errors.email ? { content: errors.email.message, pointing: 'below' } : null

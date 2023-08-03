@@ -5,10 +5,6 @@ export default {
     register: {
       header: 'Register',
       fields: {
-        email: {
-          label: 'Email',
-          placeholder: 'username@domain.com',
-        },
         username: 'Username',
         password: 'Password',
         dateOfBirth: {
@@ -43,10 +39,6 @@ export default {
     register: {
       header: 'Nowe konto',
       fields: {
-        email: {
-          label: 'Email',
-          placeholder: 'nazwa@domena.pl',
-        },
         username: 'Nazwa użytkownika',
         password: 'Hasło',
         dateOfBirth: {
