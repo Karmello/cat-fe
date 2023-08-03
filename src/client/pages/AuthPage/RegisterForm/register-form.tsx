@@ -17,7 +17,7 @@ import {
 } from 'atw-shared/utils'
 
 import { isEmailValid, hasCredentialAllCharsValid } from 'atw-shared/validation'
-import { RegisterFormValues } from 'client/utils'
+import { DATE_PICKER_LOCALES, RegisterFormValues } from 'client/utils'
 import { useGetCountries } from 'client/api'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -243,6 +243,8 @@ const LoginForm = ({
                     minDate={new Date(USER_MIN_DATE_OF_BIRTH)}
                     maxDate={new Date()}
                     autoComplete="off"
+                    locale={DATE_PICKER_LOCALES[i18n.language]}
+                    showToday={false}
                   />
                 )}
                 label={t('authPage.register.fields.dateOfBirth.label')}

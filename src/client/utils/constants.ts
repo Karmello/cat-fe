@@ -58,3 +58,8 @@ export const APP_ICONS = {
 }
 
 export const DATE_TIME_FORMAT = 'D MMMM YYYY, hh:mm:ss'
+
+export const DATE_PICKER_LOCALES = {
+  [Lang.EN]: 'en-US',
+  [Lang.PL]: 'pl-PL',
+}

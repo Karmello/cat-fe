@@ -16,7 +16,7 @@ import {
 } from 'atw-shared/utils'
 
 import { hasCredentialAllCharsValid, isEmailValid } from 'atw-shared/validation'
-import { State, UpdateUserDetailsFormValues } from 'client/utils'
+import { DATE_PICKER_LOCALES, State, UpdateUserDetailsFormValues } from 'client/utils'
 import { useApiDataMapper, useSnackBar } from 'client/hooks'
 import { useGetCountries, useUpdateUser } from 'client/api'
 import { setUser, setAccountStatus } from 'client/store/actions'
@@ -196,8 +196,9 @@ const UpdateUserDetailsForm = () => {
                     )}
                     minDate={new Date(USER_MIN_DATE_OF_BIRTH)}
                     maxDate={new Date()}
+                    autoComplete="off"
+                    locale={DATE_PICKER_LOCALES[i18n.language]}
                     showToday={false}
-                    datePickerOnly
                   />
                 )}
                 label={t('settingsPage.userDetails.fields.dateOfBirth.label')}

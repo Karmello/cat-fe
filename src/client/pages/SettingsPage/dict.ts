@@ -146,7 +146,7 @@ export default {
     },
     deactivation: {
       info: 'Ten formularz służy do całkowitej deaktywacji konta. Oznacza to, że twój profil, twoje ankiety i wszystkie oddane głosy zostaną usunięte. Po zaakceptowaniu formularza, dostaniesz email z linkiem deaktywacyjnym, który musisz otworzyć w celu ostatecznego potwierdzenia swojej decyzji. Po tej czynności wciąż będzie możliwe ponowne zarejestrowanie się przy użyciu tego samego adresu e-mail, ale twoje dane przepadną bezpowrotnie.',
-      label: 'Tak, chcę usunąc moje konto.',
+      label: 'Potwierdzam chęć usunięcia mojego konta.',
     },
     buttons: {
       upload: 'Prześlij',
