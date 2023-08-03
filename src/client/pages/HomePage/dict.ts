@@ -25,18 +25,12 @@ export default {
       },
     },
     stats: {
-      answer: {
-        singular: 'survey submission',
-        plural: 'survey submissions',
-      },
-      question: {
-        singular: 'survey created',
-        plural: 'surveys created',
-      },
-      user: {
-        singular: 'registered user',
-        plural: 'registered users',
-      },
+      user_one: 'registered user',
+      user: 'registered users',
+      question_one: 'survey created',
+      question: 'surveys created',
+      answer_one: 'survey submission',
+      answer: 'survey submissions',
     },
     latestSurveys: {
       button: 'Latest surveys',
@@ -72,18 +66,12 @@ export default {
       },
     },
     stats: {
-      user: {
-        singular: 'użytkownicy',
-        plural: 'użytkownicy',
-      },
-      question: {
-        singular: 'ankiety',
-        plural: 'ankiety',
-      },
-      answer: {
-        singular: 'odpowiedzi',
-        plural: 'odpowiedzi',
-      },
+      user_one: 'użytkownik',
+      user: 'użytkowników',
+      question_one: 'ankieta',
+      question: 'ankiet(y)',
+      answer_one: 'zagłosowanie',
+      answer: 'zagłosowan(ia)',
     },
     latestSurveys: {
       button: 'Ostatnio dodane ankiety',

@@ -20,17 +20,9 @@ const Stats = ({ stats }: Props) => {
   const { t } = useTranslation()
 
   return useMemo(() => {
-    const usersLabel = t('homePage.stats.user', { returnObjects: true })[
-      stats.count.users === 1 ? 'singular' : 'plural'
-    ]
-
-    const questionsLabel = t('homePage.stats.question', { returnObjects: true })[
-      stats.count.questions === 1 ? 'singular' : 'plural'
-    ]
-
-    const answersLabel = t('homePage.stats.answer', { returnObjects: true })[
-      stats.count.answers === 1 ? 'singular' : 'plural'
-    ]
+    const usersLabel = t('homePage.stats.user', { count: stats.count.users })
+    const questionsLabel = t('homePage.stats.question', { count: stats.count.questions })
+    const answersLabel = t('homePage.stats.answer', { count: stats.count.answers })
 
     const usersCount = formatNumber(stats.count.users)
     const questionsCount = formatNumber(stats.count.questions)

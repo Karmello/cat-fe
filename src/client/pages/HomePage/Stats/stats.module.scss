@@ -22,13 +22,13 @@
   padding: 20px;
 }
 
-@media only screen and (min-width: 475px) {
+@media only screen and (min-width: 600px) {
   .horizontalStats {
     display: none;
   }
 }
 
-@media only screen and (max-width: 475px) {
+@media only screen and (max-width: 600px) {
   .verticalStats {
     display: none;
   }
