@@ -1,3 +1,4 @@
+import { useCallback, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
@@ -27,33 +28,48 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
 
   const totalPages = Math.ceil(data.count / READ_QUESTIONS_MAX)
 
-  const onPageNoChange = (pageNo: number) => {
-    if (!isLoading) {
-      dispatch(setPageState(PageKey.BrowseQuestionsPage, { pageNo }))
-    }
-  }
-
-  const NavDropdown = (
-    <Dropdown
-      className={styles.navDropdown}
-      text={t('browseQuestionsPage.list.pagination.pageNo', { pageNo: activePage })}
-      value={activePage}
-      icon={null}
-      selection
-      compact
-      placeholder={t('browseQuestionsPage.list.pagination.placeholder')}
-      options={Array.from({ length: totalPages }).map((value, index) => ({
-        key: index + 1,
-        value: index + 1,
-        text: index + 1,
-      }))}
-      onChange={(e, data) => onPageNoChange(Number(data.value))}
-      disabled={isLoading}
-    />
+  const onPageNoChange = useCallback(
+    (pageNo: number) => {
+      if (!isLoading) {
+        dispatch(setPageState(PageKey.BrowseQuestionsPage, { pageNo }))
+      }
+    },
+    [dispatch, isLoading]
   )
+
+  const NavDropdown = useMemo(() => {
+    return (
+      <Dropdown
+        className={styles.navDropdown}
+        text={t('browseQuestionsPage.list.pagination.pageNo', { pageNo: activePage })}
+        value={activePage}
+        icon={null}
+        selection
+        compact
+        placeholder={t('browseQuestionsPage.list.pagination.placeholder')}
+        options={Array.from({ length: totalPages }).map((value, index) => ({
+          key: index + 1,
+          value: index + 1,
+          text: index + 1,
+        }))}
+        onChange={(e, data) => onPageNoChange(Number(data.value))}
+        disabled={isLoading}
+      />
+    )
+  }, [isLoading, activePage, totalPages, onPageNoChange, t])
 
   return (
     <div className={styles.nav}>
+      <div className={styles.navItem}>
+        <Statistic size="tiny">
+          <Statistic.Value className={styles.statsValue}>
+            {formatNumber(data.count)}
+          </Statistic.Value>
+          <Statistic.Label className={styles.statsLabel}>
+            {t('browseQuestionsPage.list.total')}
+          </Statistic.Label>
+        </Statistic>
+      </div>
       <div className={styles.navItem}>
         {totalPages ? (
           <Pagination
@@ -98,16 +114,6 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
             pageItem={{ content: NavDropdown }}
           />
         ) : null}
-      </div>
-      <div className={styles.navItem}>
-        <Statistic size="tiny">
-          <Statistic.Value className={styles.statsValue}>
-            {formatNumber(data.count)}
-          </Statistic.Value>
-          <Statistic.Label className={styles.statsLabel}>
-            {t('browseQuestionsPage.list.total')}
-          </Statistic.Label>
-        </Statistic>
       </div>
     </div>
   )
