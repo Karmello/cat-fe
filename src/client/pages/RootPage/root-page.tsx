@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { DEFAULT_LANG, DEFAULT_THEME, State } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
 import { Loader } from 'client/components'
-import { usePage } from 'client/hooks'
+import { useAppContext, usePage } from 'client/hooks'
 
 import {
   AuthPage,
@@ -27,6 +27,7 @@ import {
   isLoggedIn,
   getLocalAuthUser,
   getLocalLastUserConfig,
+  initSocket,
 } from 'client/services'
 
 import TopBar from './TopBar/top-bar'
@@ -52,9 +53,8 @@ const RootPage = () => {
   const { user } = useSelector((state: State) => state.api)
   const dispatch = useDispatch()
   const { pathname } = useLocation()
+  const { isAppLoading, setIsAppLoading } = useAppContext()
   const { navigateTo } = usePage()
-
-  const [isLoading, setIsLoading] = useState<boolean>(true)
 
   const { mutateAsync: authenticate } = useAuthenticateUser({
     authType: 'TOKEN',
@@ -88,23 +88,24 @@ const RootPage = () => {
         !paths.includes(pathname)
       ) {
         setTimeout(() => {
-          setIsLoading(false)
+          setIsAppLoading(false)
           navigateTo({ path: '/auth' })
         }, 1000)
       } else {
         setTimeout(() => {
-          setIsLoading(false)
+          setIsAppLoading(false)
         }, 1000)
       }
     } else {
       authenticate({
         token,
       }).then(
-        () => {
-          setIsLoading(false)
+        data => {
+          initSocket(dispatch, navigateTo, data.user._id.toString())
+          setIsAppLoading(false)
         },
         () => {
-          setIsLoading(false)
+          setIsAppLoading(false)
         }
       )
     }
@@ -112,7 +113,7 @@ const RootPage = () => {
   }, [])
 
   return useMemo(() => {
-    if (isLoading) {
+    if (isAppLoading) {
       return <Loader active />
     }
 
@@ -148,7 +149,7 @@ const RootPage = () => {
       </>
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, isLoading, t])
+  }, [pathname, isAppLoading, t])
 }
 
 export default RootPage

@@ -1,6 +1,8 @@
 import { createContext, useContext, useState, ReactNode } from 'react'
 
 type TAppContext = {
+  isAppLoading: boolean
+  setIsAppLoading: (isLoading: boolean) => void
   redirectQuestionId: string
   setRedirectQuestionId: (url: string) => void
 }
@@ -12,11 +14,14 @@ type TProps = {
 }
 
 export const AppContextProvider = ({ children }: TProps) => {
+  const [isAppLoading, setIsAppLoading] = useState<boolean>(true)
   const [redirectQuestionId, setRedirectQuestionId] = useState<string | null>(null)
 
   return (
     <AppContext.Provider
       value={{
+        isAppLoading,
+        setIsAppLoading,
         redirectQuestionId,
         setRedirectQuestionId,
       }}

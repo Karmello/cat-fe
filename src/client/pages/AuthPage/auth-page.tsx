@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Segment } from 'semantic-ui-react'
 
@@ -12,18 +12,17 @@ import {
   initSocket,
 } from 'client/services'
 
-import { SectionContainer } from 'client/components'
-import { useAuthenticateUser, useRegisterUser } from 'client/api'
-import { useAppContext, usePage } from 'client/hooks'
-
 import {
   FormName,
   AuthenticationFormValues,
   RegisterFormValues,
   DEFAULT_LANG,
   DEFAULT_THEME,
-  State,
 } from 'client/utils'
+
+import { SectionContainer } from 'client/components'
+import { useAuthenticateUser, useRegisterUser } from 'client/api'
+import { useAppContext, usePage } from 'client/hooks'
 
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
@@ -40,8 +39,6 @@ const AuthPage = () => {
   const [activeForm, setActiveForm] = useState<'LOGIN' | 'REGISTER'>('LOGIN')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
-  const API_PATH = useSelector((state: State) => state.environment.API_PATH)
-
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
     authType: 'CREDENTIALS',
     onSuccess: data => {
@@ -51,7 +48,7 @@ const AuthPage = () => {
       i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
 
-      initSocket(dispatch, navigateTo, API_PATH, data.user._id.toString())
+      initSocket(dispatch, navigateTo, data.user._id.toString())
 
       if (redirectQuestionId) {
         navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
@@ -71,7 +68,7 @@ const AuthPage = () => {
     onSuccess: data => {
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
 
-      initSocket(dispatch, navigateTo, API_PATH, data.user._id.toString())
+      initSocket(dispatch, navigateTo, data.user._id.toString())
 
       if (redirectQuestionId) {
         navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
