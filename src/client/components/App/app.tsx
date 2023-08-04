@@ -48,7 +48,7 @@ const App = () => {
   }, [])
 
   const onSettled = (data, err) => {
-    const token = getLocalAuthUser().token
+    const token = getLocalAuthUser?.().token
 
     if (
       (token && err?.msg?.code === AppMsgCode.AuthenticationFailed) ||
@@ -84,7 +84,7 @@ const App = () => {
         <ToastContainer
           position="bottom-right"
           autoClose={5000}
-          theme={getLocalLastUserConfig()?.theme || DEFAULT_THEME}
+          theme={getLocalLastUserConfig().theme || DEFAULT_THEME}
           closeOnClick
           hideProgressBar
           closeButton={false}

@@ -77,7 +77,7 @@ const RootPage = () => {
   })
 
   useEffect(() => {
-    const token = getLocalAuthUser()?.token
+    const token = getLocalAuthUser().token
 
     if (!token) {
       const lastUserConfig = getLocalLastUserConfig()

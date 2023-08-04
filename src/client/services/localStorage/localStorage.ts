@@ -7,7 +7,7 @@ import { Theme } from 'react-toastify'
 
 const ROOT_KEY = 'ask-the-world-app'
 
-const getRootConfig = () => {
+const getRootConfig = (): string | null => {
   let value
   try {
     value = window.localStorage.getItem(ROOT_KEY)
@@ -17,7 +17,7 @@ const getRootConfig = () => {
   return value
 }
 
-const getLocalValue = (path: string) => {
+const getLocalValue = (path: string): object | null => {
   const rootConfig = getRootConfig()
   const currentValue = JSON.parse(rootConfig) || {}
   return get(currentValue, path, null)
@@ -29,7 +29,7 @@ const setLocalValue = (path: string, value: string): void => {
   window.localStorage.setItem(ROOT_KEY, JSON.stringify(set(currentValue, path, value)))
 }
 
-const removeLocalItem = (path: string) => {
+const removeLocalItem = (path: string): void => {
   const rootConfig = getRootConfig()
   const currentValue = JSON.parse(rootConfig) || {}
   unset(currentValue, path)
@@ -50,19 +50,19 @@ export const setLocalUserConfig = (id: string, lang?: Lang, theme?: Theme): void
   }
 }
 
-export const removeLocalAuthUser = () => {
+export const removeLocalAuthUser = (): void => {
   removeLocalItem('authUser.token')
 }
 
-export const getLocalAuthUser = (): { id: string; token: string } => {
-  return getLocalValue('authUser')
+export const getLocalAuthUser = (): { id?: string; token?: string } => {
+  return getLocalValue('authUser') || {}
 }
 
-export const getLocalUserConfig = (id: string): { lang: Lang; theme: Theme } => {
-  return getLocalValue(`users.${id}`)
+export const getLocalUserConfig = (id: string): { lang?: Lang; theme?: Theme } => {
+  return getLocalValue(`users.${id}`) || {}
 }
 
-export const getLocalLastUserConfig = () => {
-  const id = getLocalAuthUser()?.id
-  return id ? getLocalUserConfig(id) : null
+export const getLocalLastUserConfig = (): { lang?: Lang; theme?: Theme } => {
+  const user = getLocalAuthUser()
+  return user?.id ? getLocalUserConfig(user.id) : {}
 }

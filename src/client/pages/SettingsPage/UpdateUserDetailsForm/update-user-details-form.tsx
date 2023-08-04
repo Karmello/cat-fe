@@ -211,7 +211,7 @@ const UpdateUserDetailsForm = () => {
                     locale={DATE_PICKER_LOCALES[i18n.language]}
                     showToday={false}
                     inverted={
-                      (getLocalLastUserConfig()?.theme || DEFAULT_THEME) === 'dark'
+                      (getLocalLastUserConfig().theme || DEFAULT_THEME) === 'dark'
                     }
                     clearIcon={null}
                   />
