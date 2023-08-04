@@ -4,7 +4,7 @@ import { Error } from 'mongoose'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
 import { RegisterFormValues, State } from 'client/utils'
-import { fetch, getAbortController, useLocalStorage } from 'client/services'
+import { fetch, getAbortController, setLocalAuthUser } from 'client/services'
 
 type TData = {
   user: IUser
@@ -22,7 +22,6 @@ type Args = {
 }
 
 export default ({ onSuccess, onError }: Args) => {
-  const { setLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 
   const url = API_PATH + ApiUrlPath.User

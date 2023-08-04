@@ -23,7 +23,8 @@ import {
   getAccountStatus,
   setLoggedIn,
   isLoggedIn,
-  useLocalStorage,
+  getLocalAuthUser,
+  getLocalLastUserConfig,
   usePage,
 } from 'client/services'
 
@@ -52,7 +53,6 @@ const RootPage = () => {
   const { user } = useSelector((state: State) => state.api)
   const dispatch = useDispatch()
   const { pathname } = useLocation()
-  const { getLocalAuthUser, getLastUserConfig } = useLocalStorage()
   const { navigateTo } = usePage()
 
   const [isLoading, setIsLoading] = useState<boolean>(true)
@@ -60,7 +60,7 @@ const RootPage = () => {
   const { mutateAsync: authenticate } = useAuthenticateUser({
     authType: 'TOKEN',
     onSuccess: data => {
-      const lastUserConfig = getLastUserConfig()
+      const lastUserConfig = getLocalLastUserConfig()
       const html = document.querySelector('html')
       html.setAttribute('data-theme', lastUserConfig?.theme || DEFAULT_THEME)
       i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
@@ -81,7 +81,7 @@ const RootPage = () => {
     const token = getLocalAuthUser()?.token
 
     if (!token) {
-      const lastUserConfig = getLastUserConfig()
+      const lastUserConfig = getLocalLastUserConfig()
       i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
 
       if (

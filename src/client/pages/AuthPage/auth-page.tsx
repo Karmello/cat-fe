@@ -8,8 +8,8 @@ import {
   parseApiErrors,
   getAccountStatus,
   setLoggedIn,
+  getLocalLastUserConfig,
   usePage,
-  useLocalStorage,
 } from 'client/services'
 
 import { SectionContainer } from 'client/components'
@@ -33,7 +33,6 @@ const AuthPage = () => {
   const { i18n } = useTranslation()
   const dispatch = useDispatch()
   const { navigateTo } = usePage()
-  const { getLastUserConfig } = useLocalStorage()
 
   const [activeForm, setActiveForm] = useState<'LOGIN' | 'REGISTER'>('LOGIN')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
@@ -41,7 +40,7 @@ const AuthPage = () => {
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
     authType: 'CREDENTIALS',
     onSuccess: data => {
-      const lastUserConfig = getLastUserConfig()
+      const lastUserConfig = getLocalLastUserConfig()
       const html = document.querySelector('html')
       html.setAttribute('data-theme', lastUserConfig?.theme || DEFAULT_THEME)
       i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)

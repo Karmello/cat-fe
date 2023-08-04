@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'atw-shared/utils'
-import { fetch, getAbortController, useLocalStorage } from 'client/services'
+import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 import { State } from 'client/utils'
 
 type TData = {
@@ -22,7 +22,6 @@ type Args = {
 const TEN_MINUTES = 1000 * 60 * 10
 
 export default (args?: Args) => {
-  const { getLocalAuthUser } = useLocalStorage()
   const { pathname } = useLocation()
   const { API_PATH } = useSelector((state: State) => state.environment)
   const isQuestionModalOpen = useSelector(

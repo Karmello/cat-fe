@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux'
 
 import { ApiUrlPath, X_AUTH_TOKEN, AppMsg } from 'atw-shared/utils'
 import { State } from 'client/utils'
-import { fetch, getAbortController, useLocalStorage } from 'client/services'
+import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
 type TData = {
   data: string[]
@@ -19,7 +19,6 @@ type Args = {
 }
 
 export default (args: Args) => {
-  const { getLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 
   const url = API_PATH + ApiUrlPath.QuestionsRandom

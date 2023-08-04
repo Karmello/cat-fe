@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux'
 import { Error } from 'mongoose'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
-import { fetch, getAbortController, useLocalStorage } from 'client/services'
+import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 import { State, UpdatePasswordFormValues } from 'client/utils'
 
 type TData = {
@@ -21,7 +21,6 @@ type TError = {
 type TVariables = UpdatePasswordFormValues
 
 export default () => {
-  const { getLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 
   const url = API_PATH + ApiUrlPath.UserPassword

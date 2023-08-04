@@ -28,7 +28,7 @@ import {
   displaySnackBar,
   getAccountStatus,
   parseApiErrors,
-  useLocalStorage,
+  getLocalLastUserConfig,
 } from 'client/services'
 
 import { useGetCountries, useUpdateUser } from 'client/api'
@@ -40,7 +40,6 @@ import styles from './update-user-details-form.module.scss'
 const UpdateUserDetailsForm = () => {
   const { t, i18n } = useTranslation()
   const dispatch = useDispatch()
-  const { getLastUserConfig } = useLocalStorage()
 
   const { email, username, dateOfBirth, country, sex } = useSelector(
     (state: State) => state.api.user
@@ -211,7 +210,9 @@ const UpdateUserDetailsForm = () => {
                     autoComplete="off"
                     locale={DATE_PICKER_LOCALES[i18n.language]}
                     showToday={false}
-                    inverted={(getLastUserConfig()?.theme || DEFAULT_THEME) === 'dark'}
+                    inverted={
+                      (getLocalLastUserConfig()?.theme || DEFAULT_THEME) === 'dark'
+                    }
                   />
                 )}
                 label={t('settingsPage.userDetails.fields.dateOfBirth.label')}

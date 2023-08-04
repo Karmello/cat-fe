@@ -18,7 +18,7 @@ import {
 
 import { isEmailValid, hasCredentialAllCharsValid } from 'atw-shared/validation'
 import { DATE_PICKER_LOCALES, DEFAULT_THEME, RegisterFormValues } from 'client/utils'
-import { useLocalStorage } from 'client/services'
+import { getLocalLastUserConfig } from 'client/services'
 import { useGetCountries } from 'client/api'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -48,7 +48,6 @@ const LoginForm = ({
   setActiveForm,
 }: Props) => {
   const { t, i18n } = useTranslation()
-  const { getLastUserConfig } = useLocalStorage()
 
   const [showPassword, setShowPassword] = useState<boolean>(false)
 
@@ -247,7 +246,9 @@ const LoginForm = ({
                     autoComplete="off"
                     locale={DATE_PICKER_LOCALES[i18n.language]}
                     showToday={false}
-                    inverted={(getLastUserConfig()?.theme || DEFAULT_THEME) === 'dark'}
+                    inverted={
+                      (getLocalLastUserConfig()?.theme || DEFAULT_THEME) === 'dark'
+                    }
                   />
                 )}
                 label={t('authPage.register.fields.dateOfBirth.label')}

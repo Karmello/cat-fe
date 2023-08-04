@@ -3,7 +3,13 @@ import { useSelector } from 'react-redux'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { AuthenticationFormValues, State } from 'client/utils'
-import { fetch, getAbortController, useLocalStorage } from 'client/services'
+
+import {
+  fetch,
+  getAbortController,
+  setLocalAuthUser,
+  removeLocalAuthUser,
+} from 'client/services'
 
 type TData = {
   user: IUser
@@ -25,7 +31,6 @@ type Args = {
 }
 
 export default ({ authType, onSuccess, onError }: Args) => {
-  const { setLocalAuthUser, removeLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 
   const url = API_PATH + ApiUrlPath.UserAuthenticate

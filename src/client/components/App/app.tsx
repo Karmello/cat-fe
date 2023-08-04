@@ -9,11 +9,14 @@ import { AppMsgCode } from 'atw-shared/utils'
 import { DEFAULT_THEME, State } from 'client/utils'
 import { setupSocket } from 'client/setup/socket'
 import { RootPage } from 'client/pages'
+
 import {
   displaySnackBar,
   setLoggedOut,
   closeAllModals,
-  useLocalStorage,
+  getLocalLastUserConfig,
+  getLocalAuthUser,
+  removeLocalAuthUser,
 } from 'client/services'
 
 import NoAccessModal from './NoAccessModal/no-access-modal'
@@ -26,7 +29,6 @@ import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
 const App = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const { getLastUserConfig, getLocalAuthUser, removeLocalAuthUser } = useLocalStorage()
 
   const apiPath = useSelector((state: State) => state.environment.API_PATH)
   const isQuestionModalOpen = useSelector(
@@ -82,7 +84,7 @@ const App = () => {
         <ToastContainer
           position="bottom-right"
           autoClose={5000}
-          theme={getLastUserConfig()?.theme || DEFAULT_THEME}
+          theme={getLocalLastUserConfig()?.theme || DEFAULT_THEME}
           closeOnClick
           hideProgressBar
         />

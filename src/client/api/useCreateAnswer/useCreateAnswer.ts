@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux'
 import values from 'lodash/values'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg, IAnswer } from 'atw-shared/utils'
-import { fetch, getAbortController, useLocalStorage } from 'client/services'
+import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 import { QuestionSubmitFormValues, State } from 'client/utils'
 
 type TData = {
@@ -24,7 +24,6 @@ type Args = {
 }
 
 export default ({ onError }: Args) => {
-  const { getLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 
   const url = API_PATH + ApiUrlPath.Answer

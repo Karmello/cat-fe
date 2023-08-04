@@ -8,7 +8,7 @@ import {
   VictoryAxis,
 } from 'victory'
 
-import { useLocalStorage } from 'client/services'
+import { getLocalLastUserConfig } from 'client/services'
 import { DARK_COLOR, LIGHT_COLOR, QuestionStatsData } from 'client/utils'
 import { getColumnsLabels } from '../helpers'
 import { SIZE_CONFIG } from '../constants'
@@ -19,9 +19,7 @@ type Props = {
 }
 
 const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
-  const { getLastUserConfig } = useLocalStorage()
-
-  const color = getLastUserConfig()?.theme === 'dark' ? LIGHT_COLOR : DARK_COLOR
+  const color = getLocalLastUserConfig()?.theme === 'dark' ? LIGHT_COLOR : DARK_COLOR
 
   const getColumnColor = ({ index }: { index: number }) => {
     return hexToRgba(color, Number(data[index].votes / totalVotes))

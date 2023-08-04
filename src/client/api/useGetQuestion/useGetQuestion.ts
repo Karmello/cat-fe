@@ -9,7 +9,7 @@ import {
   fetch,
   getAbortController,
   displaySnackBar,
-  useLocalStorage,
+  getLocalAuthUser,
 } from 'client/services'
 
 type TData = {
@@ -28,7 +28,6 @@ type Args = {
 
 export default (args: Args) => {
   const dispatch = useDispatch()
-  const { getLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 
   const url = API_PATH + ApiUrlPath.Question
