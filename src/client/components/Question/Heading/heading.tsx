@@ -1,16 +1,14 @@
 import { Header, Segment, Label } from 'semantic-ui-react'
-import { useSelector, useDispatch } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
 import moment from 'moment'
 
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
-import { ModalName, State, DATE_TIME_FORMAT } from 'client/utils'
+import { State, DATE_TIME_FORMAT } from 'client/utils'
 import { UserAvatar } from 'client/components'
 import { passedSince } from 'client/services'
-import { usePage } from 'client/hooks'
 import { useGetQuestionCategories } from 'client/api'
-import { toggleModal } from 'client/store/actions'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './heading.module.scss'
@@ -20,9 +18,7 @@ type Props = {
 }
 
 const Heading = ({ data }: Props) => {
-  const dispatch = useDispatch()
   const { t, i18n } = useTranslation()
-  const { navigateTo } = usePage()
   const { accountStatus } = useSelector((state: State) => state.app)
 
   const { data: questionCategories } = useGetQuestionCategories({})
@@ -30,8 +26,7 @@ const Heading = ({ data }: Props) => {
   const hideAnswersCountInfo = !data?.meta?.voting || isEmpty(data.meta?.voting)
 
   const onAvatarClick = () => {
-    dispatch(toggleModal(ModalName.QuestionModal, false, null))
-    navigateTo({ path: '/profile?_id=' + data.creatorId })
+    window.open('/profile?_id=' + data.creatorId, '_blank')
   }
 
   return (

@@ -1,5 +1,4 @@
 import { useEffect, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { ToastContainer } from 'react-toastify'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -7,10 +6,11 @@ import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
 import { AppMsgCode } from 'atw-shared/utils'
 import { DEFAULT_THEME, State } from 'client/utils'
-import { setupSocket } from 'client/setup/socket'
 import { RootPage } from 'client/pages'
+import { usePage } from 'client/hooks'
 
 import {
+  initSocket,
   displaySnackBar,
   setLoggedOut,
   closeAllModals,
@@ -28,15 +28,14 @@ import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
 
 const App = () => {
   const dispatch = useDispatch()
-  const navigate = useNavigate()
+  const { navigateTo } = usePage()
 
-  const apiPath = useSelector((state: State) => state.environment.API_PATH)
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL
   ).open
 
   useEffect(() => {
-    setupSocket(dispatch, navigate, removeLocalAuthUser, setLoggedOut, apiPath)
+    initSocket(dispatch, navigateTo)
 
     window.addEventListener('popstate', () => {
       closeAllModals(dispatch)
@@ -56,7 +55,7 @@ const App = () => {
     ) {
       removeLocalAuthUser()
       setLoggedOut(dispatch)
-      navigate('/auth')
+      navigateTo({ path: '/auth' })
       displaySnackBar(err.msg)
     }
   }

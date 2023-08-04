@@ -46,6 +46,9 @@ const AuthPage = () => {
       html.setAttribute('data-theme', lastUserConfig?.theme || DEFAULT_THEME)
       i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
+
+      // initSocket(dispatch, navigate, removeLocalAuthUser, setLoggedOut, apiPath)
+
       if (redirectQuestionId) {
         navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
         setRedirectQuestionId(null)
