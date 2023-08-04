@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useQueryClient } from '@tanstack/react-query'
 import { Modal, TransitionablePortal } from 'semantic-ui-react'
@@ -21,12 +21,6 @@ const QuestionModal = () => {
   const reportQuestionModal = modal[ModalName.ReportQuestionModal]
   const noAccessModal = modal[ModalName.NoAccessModal]
 
-  const onClose = () => {
-    if (!queryClient.isFetching() && !queryClient.isMutating()) {
-      dispatch(toggleModal(ModalName.QuestionModal, false, null))
-    }
-  }
-
   const {
     data,
     refetch,
@@ -41,35 +35,55 @@ const QuestionModal = () => {
     }
   }, [questionModal.questionId, refetch])
 
-  if (!questionModal.questionId) {
-    return null
-  }
+  return useMemo(() => {
+    if (!questionModal.questionId) {
+      return null
+    }
 
-  const isMakingRequest = isLoadingQuestion || isFetchingQuestion
+    const onClose = () => {
+      if (!queryClient.isFetching() && !queryClient.isMutating()) {
+        dispatch(toggleModal(ModalName.QuestionModal, false, null))
+      }
+    }
 
-  const open =
-    questionModal.open &&
-    !deleteQuestionModal.open &&
-    !terminateQuestionModal.open &&
-    !reportQuestionModal.open &&
-    !noAccessModal.open
+    const isMakingRequest = isLoadingQuestion || isFetchingQuestion
 
-  return (
-    <TransitionablePortal open={open} transition={{ animation: 'zoom', duration: 175 }}>
-      <Modal
-        className={styles.container}
-        id="question-modal"
-        open={open}
-        centered
-        size="large"
-        onClose={onClose}
-      >
-        <Modal.Content className={styles.content}>
-          <Question data={data?.data[0]} isMakingRequest={isMakingRequest} />
-        </Modal.Content>
-      </Modal>
-    </TransitionablePortal>
-  )
+    const open =
+      questionModal.open &&
+      !deleteQuestionModal.open &&
+      !terminateQuestionModal.open &&
+      !reportQuestionModal.open &&
+      !noAccessModal.open
+
+    return (
+      <TransitionablePortal open={open} transition={{ animation: 'zoom', duration: 175 }}>
+        <Modal
+          className={styles.container}
+          id="question-modal"
+          open={open}
+          centered
+          size="large"
+          onClose={onClose}
+        >
+          <Modal.Content className={styles.content}>
+            <Question data={data?.data[0]} isMakingRequest={isMakingRequest} />
+          </Modal.Content>
+        </Modal>
+      </TransitionablePortal>
+    )
+  }, [
+    data?.data,
+    isFetchingQuestion,
+    isLoadingQuestion,
+    questionModal.questionId,
+    questionModal.open,
+    reportQuestionModal.open,
+    terminateQuestionModal.open,
+    deleteQuestionModal.open,
+    noAccessModal.open,
+    dispatch,
+    queryClient,
+  ])
 }
 
 export default QuestionModal
