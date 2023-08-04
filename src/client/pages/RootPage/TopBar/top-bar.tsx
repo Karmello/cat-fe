@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux'
+import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
@@ -6,31 +7,37 @@ import { AccountStatus } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { setLoggedOut, removeLocalAuthUser } from 'client/services'
 import { shortenText, formatUsername } from 'client/helpers'
-import { usePage } from 'client/hooks'
+import { useAppContext, usePage } from 'client/hooks'
 
 import styles from './top-bar.module.scss'
 
 const TopBar = () => {
+  const { pathname, search } = useLocation()
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { navigateTo } = usePage()
+  const { setRedirectQuestionId } = useAppContext()
 
   const apiUser = useSelector((state: State) => state.api.user)
   const accountStatus = useSelector((state: State) => state.app.accountStatus)
 
-  const getOnClickHandler = (path?: string) => {
-    return path
-      ? () =>
-          navigateTo({
-            path,
-            query: path === '/profile' ? { _id: apiUser._id.toString() } : null,
-            blockIfReqOn: true,
-          })
-      : () => {
-          removeLocalAuthUser()
-          setLoggedOut(dispatch)
-          navigateTo({ path: '/auth', blockIfReqOn: true })
-        }
+  const getOnClickHandler = (path: string) => {
+    if (path === '/auth' && pathname === '/question') {
+      setRedirectQuestionId(search.split('=')[1])
+    }
+    return () => {
+      navigateTo({
+        path,
+        query: path === '/profile' ? { _id: apiUser._id.toString() } : null,
+        blockIfReqOn: true,
+      })
+    }
+  }
+
+  const onLogoutClick = () => {
+    removeLocalAuthUser()
+    setLoggedOut(dispatch)
+    navigateTo({ path: '/auth', blockIfReqOn: true })
   }
 
   return (
@@ -100,10 +107,7 @@ const TopBar = () => {
                 </>
               )}
               {accountStatus !== AccountStatus.UNKNOWN ? (
-                <Dropdown.Item
-                  className={styles.dropdownItem}
-                  onClick={getOnClickHandler()}
-                >
+                <Dropdown.Item className={styles.dropdownItem} onClick={onLogoutClick}>
                   <span>{t('rootPage.topBar.menu.items.logout')}</span>
                 </Dropdown.Item>
               ) : (

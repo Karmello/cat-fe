@@ -13,7 +13,7 @@ import {
 
 import { SectionContainer } from 'client/components'
 import { useAuthenticateUser, useRegisterUser } from 'client/api'
-import { usePage } from 'client/hooks'
+import { useAppContext, usePage } from 'client/hooks'
 
 import {
   FormName,
@@ -32,6 +32,7 @@ import styles from './auth-page.module.scss'
 const AuthPage = () => {
   const { i18n } = useTranslation()
   const dispatch = useDispatch()
+  const { redirectQuestionId, setRedirectQuestionId } = useAppContext()
   const { navigateTo } = usePage()
 
   const [activeForm, setActiveForm] = useState<'LOGIN' | 'REGISTER'>('LOGIN')
@@ -45,7 +46,12 @@ const AuthPage = () => {
       html.setAttribute('data-theme', lastUserConfig?.theme || DEFAULT_THEME)
       i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
-      navigateTo({ path: '/home' })
+      if (redirectQuestionId) {
+        navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
+        setRedirectQuestionId(null)
+      } else {
+        navigateTo({ path: '/home' })
+      }
     },
     onError: err => {
       if (err?.msg) {
@@ -57,7 +63,12 @@ const AuthPage = () => {
   const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
     onSuccess: data => {
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
-      navigateTo({ path: '/profile?_id=' + data.user._id })
+      if (redirectQuestionId) {
+        navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
+        setRedirectQuestionId(null)
+      } else {
+        navigateTo({ path: '/profile?_id=' + data.user._id })
+      }
     },
     onError: err => {
       if (err?.valErr) setRegisApiErrors(parseApiErrors(err.valErr))

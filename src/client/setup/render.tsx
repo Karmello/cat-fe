@@ -6,6 +6,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { State } from 'client/utils'
 import createStore from 'client/store'
 import { App } from 'client/components'
+import { AppContextProvider } from 'client/hooks'
 
 const parseDomInitState = (): State | null => {
   const initialStateElement = document.getElementById('initialState')
@@ -37,7 +38,9 @@ export default () => {
   ReactDOM.render(
     <Provider store={store}>
       <BrowserRouter>
-        <App />
+        <AppContextProvider>
+          <App />
+        </AppContextProvider>
       </BrowserRouter>
     </Provider>,
     rootElement

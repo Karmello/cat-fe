@@ -10,6 +10,7 @@ import { State } from 'client/utils'
 import createStore from 'client/store'
 import { App } from 'client/components'
 import { getEnv } from 'client/helpers'
+import { AppContextProvider } from 'client/hooks'
 
 export default (req: Request, res: Response) => {
   const { location } = createMemoryHistory()
@@ -34,7 +35,9 @@ export default (req: Request, res: Response) => {
     <StaticRouter location={location}>
       <Provider store={store}>
         <QueryClientProvider client={queryClient}>
-          <App />
+          <AppContextProvider>
+            <App />
+          </AppContextProvider>
         </QueryClientProvider>
       </Provider>
     </StaticRouter>
