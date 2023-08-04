@@ -7,7 +7,7 @@ import classNames from 'classnames'
 import { AppMsgType } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { uploadToBucket } from 'client/aws'
-import { useUrlManager, useAvatarBlobs, useSnackBar } from 'client/hooks'
+import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { UserAvatar } from 'client/components'
 
 import CropperSection from './CropperSection/cropper-section'
@@ -33,9 +33,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const [isLoading, setLoading] = useState<boolean>(false)
 
   const { t } = useTranslation()
-  const { getUserAvatarUrl } = useUrlManager()
-  const { remove } = useAvatarBlobs()
-  const { displaySnackBar } = useSnackBar()
 
   const { AWS_BUCKET_URL, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = useSelector(
     (state: State) => state.environment
@@ -97,7 +94,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
           const data = base64ToFile(croppedBase64, 'avatar.png')
           uploadToBucket(url, data, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)
             .then(() => {
-              remove(url)
+              removeBlob(url)
               setCropper(cropperDefaults)
               setLoading(false)
               displaySnackBar({

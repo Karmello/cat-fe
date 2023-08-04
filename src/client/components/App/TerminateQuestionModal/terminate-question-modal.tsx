@@ -5,7 +5,7 @@ import { Button, Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { ModalName, State } from 'client/utils'
-import { useSnackBar } from 'client/hooks'
+import { displaySnackBar } from 'client/services'
 import { useTerminateQuestion, useGetQuestion } from 'client/api'
 import { toggleModal } from 'client/store/actions'
 import { ModalDialog } from 'client/components'
@@ -16,7 +16,6 @@ const TerminateQuestionModal = () => {
   const queryClient = useQueryClient()
   const dispatch = useDispatch()
   const { t } = useTranslation()
-  const { displaySnackBar } = useSnackBar()
 
   const isTerminateQuestionModalOpen = useSelector(
     (state: State) => state.modal.TERMINATE_QUESTION_MODAL

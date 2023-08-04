@@ -4,7 +4,7 @@ import { Error } from 'mongoose'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'atw-shared/utils'
 import { RegisterFormValues, State } from 'client/utils'
-import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
+import { fetch, getAbortController, useLocalStorage } from 'client/services'
 
 type TData = {
   user: IUser
@@ -22,8 +22,6 @@ type Args = {
 }
 
 export default ({ onSuccess, onError }: Args) => {
-  const { displayRequestTimeoutError } = useSnackBar()
-  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { setLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 

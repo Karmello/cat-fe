@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, AppMsg } from 'atw-shared/utils'
 import { State } from 'client/utils'
-import { useAppRequest, useSnackBar } from 'client/hooks'
+import { fetch, getAbortController } from 'client/services'
 
 type TData = {
   count: {
@@ -21,8 +21,6 @@ type TError = {
 const TEN_MINUTES = 1000 * 60 * 10
 
 export default () => {
-  const { displayRequestTimeoutError } = useSnackBar()
-  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { pathname } = useLocation()
   const { API_PATH } = useSelector((state: State) => state.environment)
   const isQuestionModalOpen = useSelector(

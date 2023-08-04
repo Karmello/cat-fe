@@ -4,7 +4,7 @@ import { Header, Segment } from 'semantic-ui-react'
 import { IQuestion } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { UserAvatar } from 'client/components'
-import { useStoreData } from 'client/hooks'
+import { isLoggedIn } from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './list-item.module.scss'
@@ -20,7 +20,6 @@ const ListItem = (props: Props) => {
   const { item, onItemClick } = props
 
   const { user } = useSelector((state: State) => state.api)
-  const { isLoggedIn } = useStoreData()
 
   const isTerminated = isLoggedIn(user) && item.terminatedAt
 

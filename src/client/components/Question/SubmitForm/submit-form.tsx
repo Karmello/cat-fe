@@ -7,7 +7,7 @@ import { Divider, Form, Segment, Button, Header, Icon } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
-import { useAppForm } from 'client/hooks'
+import { getSubmitQuestionInitialValues } from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './submit-form.module.scss'
@@ -31,7 +31,6 @@ const SubmitForm = ({
   isLoading,
 }: Props) => {
   const { t } = useTranslation()
-  const { getSubmitQuestionInitialValues } = useAppForm()
 
   const defaultValues = getSubmitQuestionInitialValues(isInReanswerMode ? question : null)
 

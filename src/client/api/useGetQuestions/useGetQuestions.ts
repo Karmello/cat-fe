@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'atw-shared/utils'
 import { State } from 'client/utils'
-import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
+import { fetch, getAbortController, useLocalStorage } from 'client/services'
 
 type TData = {
   count: number
@@ -39,8 +39,6 @@ type ReqParams = {
 }
 
 export default (args: Args) => {
-  const { displayRequestTimeoutError } = useSnackBar()
-  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { pathname } = useLocation()
   const { getLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)

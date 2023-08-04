@@ -11,9 +11,14 @@ import values from 'lodash/values'
 import { IQuestion, AppMsgType } from 'atw-shared/utils'
 import { ModalName, QuestionSubmitFormValues, State, APP_ICONS } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { useSnackBar, useStoreData } from 'client/hooks'
 import { copyToClipboard } from 'client/helpers'
 import { Loader } from 'client/components'
+
+import {
+  displaySnackBar,
+  displaySnackBarWithLink,
+  isAccountConfirmed,
+} from 'client/services'
 
 import {
   useGetTopQuestions,
@@ -44,8 +49,6 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
   const { pathname } = useLocation()
   const dispatch = useDispatch()
-  const { displaySnackBar, displaySnackBarWithLink } = useSnackBar()
-  const { isAccountConfirmed } = useStoreData()
 
   const { tab, user, categories, search, pageNo } = useSelector(
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE

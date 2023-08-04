@@ -3,8 +3,8 @@ import { Message, Button, Divider, Header } from 'semantic-ui-react'
 import classNames from 'classnames'
 
 import { useGetActivationLink } from 'client/api'
-import { useSnackBar } from 'client/hooks'
-import { useStoreData } from 'client/hooks'
+import { displaySnackBar } from 'client/services'
+import { isAccountConfirmed } from 'client/services'
 import { useSelector } from 'react-redux'
 import { State } from 'client/utils'
 
@@ -12,9 +12,7 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './account-activation-msg.module.scss'
 
 const AccountActivationMsg = () => {
-  const { displaySnackBar } = useSnackBar()
   const { t } = useTranslation()
-  const { isAccountConfirmed } = useStoreData()
 
   const { refetch: getActivationLink, isFetching } = useGetActivationLink({
     onSuccess: data => {

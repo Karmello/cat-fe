@@ -8,7 +8,7 @@ import qs from 'qs'
 import { PageKey, State } from 'client/utils'
 import { UserAvatar, SectionContainer } from 'client/components'
 import { useGetUser } from 'client/api'
-import { useUrlManager, useAvatarBlobs, usePage } from 'client/hooks'
+import { removeBlob, getUserAvatarUrl, usePage } from 'client/services'
 import { setPageState } from 'client/store/actions'
 
 import Badge from './Badge/badge'
@@ -18,8 +18,6 @@ import styles from './profile-page.module.scss'
 const ProfilePage = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
-  const { getUserAvatarUrl } = useUrlManager()
-  const { remove } = useAvatarBlobs()
   const { navigateTo } = usePage()
 
   const authUser = useSelector((state: State) => state.api.user)
@@ -43,7 +41,7 @@ const ProfilePage = () => {
     if (pathname === '/profile') {
       const { _id } = qs.parse(search.substring(1))
       if (_id) {
-        remove(getUserAvatarUrl(_id.toString(), AWS_BUCKET_URL))
+        removeBlob(getUserAvatarUrl(_id.toString(), AWS_BUCKET_URL))
       }
       refetch()
     }

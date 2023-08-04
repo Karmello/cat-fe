@@ -2,7 +2,7 @@ import { Button, Image, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { State, STRIPE_HOME_PAGE } from 'client/utils'
-import { useUrlManager } from 'client/hooks'
+import { getAssetUrl } from 'client/services'
 import { useSelector } from 'react-redux'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -10,7 +10,6 @@ import styles from './payment.module.scss'
 
 const Payment = () => {
   const { t } = useTranslation()
-  const { getAssetUrl } = useUrlManager()
 
   const user = useSelector((state: State) => state.api.user)
   const { FULL_ACCOUNT_PAYMENT_LINK } = useSelector((state: State) => state.environment)

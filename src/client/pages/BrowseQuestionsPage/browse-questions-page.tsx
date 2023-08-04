@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { SectionContainer, QuestionsList, FluidMenu } from 'client/components'
-import { useSnackBar, useStoreData } from 'client/hooks'
+import { displaySnackBar, isAccountFull } from 'client/services'
 import { useGetQuestions } from 'client/api'
 import { PageKey, State, APP_ICONS } from 'client/utils'
 import { setPageState } from 'client/store/actions'
@@ -17,8 +17,6 @@ import { Filter } from 'atw-shared/utils'
 const BrowseQuestionsPage = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
-  const { displaySnackBar } = useSnackBar()
-  const { isAccountFull } = useStoreData()
 
   const apiUser = useSelector((state: State) => state.api.user)
 

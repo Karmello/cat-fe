@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { AuthenticationFormValues, State } from 'client/utils'
-import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
+import { fetch, getAbortController, useLocalStorage } from 'client/services'
 
 type TData = {
   user: IUser
@@ -25,8 +25,6 @@ type Args = {
 }
 
 export default ({ authType, onSuccess, onError }: Args) => {
-  const { displayRequestTimeoutError } = useSnackBar()
-  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError, 1000)
   const { setLocalAuthUser, removeLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 
@@ -35,12 +33,16 @@ export default ({ authType, onSuccess, onError }: Args) => {
   const authenticateUser = async ({ credentials, token = '' }: TVariables) => {
     const abortController = getAbortController(25)
 
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token },
-      body: credentials ? JSON.stringify(credentials) : null,
-      signal: abortController.signal,
-    })
+    const res = await fetch(
+      url,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token },
+        body: credentials ? JSON.stringify(credentials) : null,
+        signal: abortController.signal,
+      },
+      1000
+    )
 
     abortController.clear()
 

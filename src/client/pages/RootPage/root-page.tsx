@@ -19,12 +19,13 @@ import {
 } from 'client/pages'
 
 import {
+  displaySnackBar,
+  getAccountStatus,
+  setLoggedIn,
+  isLoggedIn,
   useLocalStorage,
-  useSnackBar,
   usePage,
-  useStoreData,
-  useApiDataMapper,
-} from 'client/hooks'
+} from 'client/services'
 
 import { Loader } from 'client/components'
 
@@ -52,10 +53,7 @@ const RootPage = () => {
   const dispatch = useDispatch()
   const { pathname } = useLocation()
   const { getLocalAuthUser, getLastUserConfig } = useLocalStorage()
-  const { displaySnackBar } = useSnackBar()
   const { navigateTo } = usePage()
-  const { setLoggedIn, isLoggedIn } = useStoreData()
-  const { getAccountStatus } = useApiDataMapper()
 
   const [isLoading, setIsLoading] = useState<boolean>(true)
 

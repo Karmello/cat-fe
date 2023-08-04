@@ -18,7 +18,7 @@ import {
 
 import { isEmailValid, hasCredentialAllCharsValid } from 'atw-shared/validation'
 import { DATE_PICKER_LOCALES, DEFAULT_THEME, RegisterFormValues } from 'client/utils'
-import { useLocalStorage } from 'client/hooks'
+import { useLocalStorage } from 'client/services'
 import { useGetCountries } from 'client/api'
 
 import globalStyles from 'src/client/styles/globals.module.scss'

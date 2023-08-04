@@ -4,7 +4,7 @@ import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { State } from 'client/utils'
-import { usePage, useStoreData, useLocalStorage } from 'client/hooks'
+import { setLoggedOut, usePage, useLocalStorage } from 'client/services'
 import { shortenText, formatUsername } from 'client/helpers'
 
 import styles from './top-bar.module.scss'
@@ -13,7 +13,6 @@ const TopBar = () => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { navigateTo } = usePage()
-  const { setLoggedOut } = useStoreData()
   const { removeLocalAuthUser } = useLocalStorage()
 
   const apiUser = useSelector((state: State) => state.api.user)

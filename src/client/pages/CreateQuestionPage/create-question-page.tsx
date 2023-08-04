@@ -8,16 +8,18 @@ import { PageKey, ModalName, State } from 'client/utils'
 import { SectionContainer } from 'client/components'
 import { toggleModal, setNewQuestion } from 'client/store/actions'
 import { useGetQuestionCategories, useCreateQuestion } from 'client/api'
-import { useSnackBar, useAppForm, useStoreData } from 'client/hooks'
+
+import {
+  displaySnackBar,
+  getCreateQuestionInitialValues,
+  isAccountFull,
+} from 'client/services'
 
 import NewQuestionForm from './NewQuestionForm/new-question-form'
 
 const CreateQuestionPage = () => {
   const { i18n } = useTranslation()
-  const { displaySnackBar } = useSnackBar()
   const dispatch = useDispatch()
-  const { getCreateQuestionInitialValues } = useAppForm()
-  const { isAccountFull } = useStoreData()
   const { accountStatus } = useSelector((state: State) => state.app)
 
   const { mutateAsync: createQuestion, isLoading: isCreatingQuestion } =

@@ -8,7 +8,7 @@ import { Divider, Button } from 'semantic-ui-react'
 import { Filter, ApiUrlPath } from 'atw-shared/utils'
 import { PageKey, State } from 'client/utils'
 import { QuestionsList } from 'client/components'
-import { usePage, useSnackBar } from 'client/hooks'
+import { displaySnackBar, usePage } from 'client/services'
 import { useGetStats, useGetTopQuestions } from 'client/api'
 import { setPageState } from 'client/store/actions'
 
@@ -22,7 +22,6 @@ const HomePage = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const { navigateTo } = usePage()
-  const { displaySnackBar } = useSnackBar()
   const queryClient = useQueryClient()
 
   const stats = useGetStats()

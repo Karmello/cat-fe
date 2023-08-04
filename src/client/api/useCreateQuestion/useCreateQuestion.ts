@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux'
 import values from 'lodash/values'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
-import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
+import { fetch, getAbortController, useLocalStorage } from 'client/services'
 import { CreateQuestionFormValues, State } from 'client/utils'
 
 type TData = {
@@ -23,8 +23,6 @@ type Args = {
 }
 
 export default ({ onSuccess, onError }: Args) => {
-  const { displayRequestTimeoutError } = useSnackBar()
-  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { getLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 

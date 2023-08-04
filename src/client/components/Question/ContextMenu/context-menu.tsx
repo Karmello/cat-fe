@@ -8,7 +8,7 @@ import { ModalName, State } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal } from 'client/store/actions'
 import { useGetQuestion } from 'client/api'
-import { useStoreData } from 'client/hooks'
+import { isAccountFull } from 'client/services'
 
 type Props = {
   question: IQuestion
@@ -26,7 +26,6 @@ const ContextMenu = ({
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { pathname } = useLocation()
-  const { isAccountFull } = useStoreData()
 
   const { user } = useSelector((state: State) => state.api)
   const { accountStatus } = useSelector((state: State) => state.app)

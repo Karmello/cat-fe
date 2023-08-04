@@ -5,7 +5,7 @@ import { Form, Button, Divider } from 'semantic-ui-react'
 
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
 import { hasCredentialAllCharsValid } from 'atw-shared/validation'
-import { useApiDataMapper, useSnackBar } from 'client/hooks'
+import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useUpdatePassword } from 'client/api'
 import { UpdatePasswordFormValues } from 'client/utils'
 
@@ -15,10 +15,9 @@ import styles from './change-password-form.module.scss'
 const ChangePasswordForm = () => {
   const { t } = useTranslation()
   const [apiErrors, setApiErrors] = useState(null)
+
   const { mutateAsync: updatePassword, isLoading: isUpdatingPassword } =
     useUpdatePassword()
-  const { parseApiErrors } = useApiDataMapper()
-  const { displaySnackBar } = useSnackBar()
 
   const {
     register,

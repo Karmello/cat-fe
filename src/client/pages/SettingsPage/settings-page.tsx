@@ -7,7 +7,7 @@ import { Divider } from 'semantic-ui-react'
 import { AccountStatus } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, State } from 'client/utils'
 import { SectionContainer, FluidMenu } from 'client/components'
-import { useStoreData } from 'client/hooks'
+import { isAccountConfirmed } from 'client/services'
 import { setPageState } from 'client/store/actions'
 
 import AppSettingsForm from './AppSettingsForm/app-settings-form'
@@ -22,7 +22,6 @@ import styles from './settings-page.module.scss'
 const SettingsPage = () => {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
-  const { isAccountConfirmed } = useStoreData()
 
   const user = useSelector((state: State) => state.api.user)
   const { accountStatus } = useSelector((state: State) => state.app)

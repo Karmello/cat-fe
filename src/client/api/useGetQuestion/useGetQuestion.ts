@@ -2,9 +2,15 @@ import { useQuery } from '@tanstack/react-query'
 import { useSelector, useDispatch } from 'react-redux'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
-import { useLocalStorage, useAppRequest, useSnackBar } from 'client/hooks'
 import { toggleModal } from 'client/store/actions'
 import { State, ModalName } from 'client/utils'
+
+import {
+  fetch,
+  getAbortController,
+  displaySnackBar,
+  useLocalStorage,
+} from 'client/services'
 
 type TData = {
   count: number
@@ -22,8 +28,6 @@ type Args = {
 
 export default (args: Args) => {
   const dispatch = useDispatch()
-  const { displayRequestTimeoutError, displaySnackBar } = useSnackBar()
-  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { getLocalAuthUser } = useLocalStorage()
   const { API_PATH } = useSelector((state: State) => state.environment)
 

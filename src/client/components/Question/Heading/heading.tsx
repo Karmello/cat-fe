@@ -7,7 +7,7 @@ import moment from 'moment'
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { ModalName, State, DATE_TIME_FORMAT } from 'client/utils'
 import { UserAvatar } from 'client/components'
-import { useDate, usePage } from 'client/hooks'
+import { passedSince, usePage } from 'client/services'
 import { useGetQuestionCategories } from 'client/api'
 import { toggleModal } from 'client/store/actions'
 
@@ -21,7 +21,6 @@ type Props = {
 const Heading = ({ data }: Props) => {
   const dispatch = useDispatch()
   const { t, i18n } = useTranslation()
-  const { passedSince } = useDate()
   const { navigateTo } = usePage()
   const { accountStatus } = useSelector((state: State) => state.app)
 

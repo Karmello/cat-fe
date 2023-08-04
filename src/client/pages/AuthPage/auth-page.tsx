@@ -4,12 +4,13 @@ import { useTranslation } from 'react-i18next'
 import { Segment } from 'semantic-ui-react'
 
 import {
+  displaySnackBar,
+  parseApiErrors,
+  getAccountStatus,
+  setLoggedIn,
   usePage,
-  useApiDataMapper,
-  useSnackBar,
-  useStoreData,
   useLocalStorage,
-} from 'client/hooks'
+} from 'client/services'
 
 import { SectionContainer } from 'client/components'
 import { useAuthenticateUser, useRegisterUser } from 'client/api'
@@ -32,9 +33,6 @@ const AuthPage = () => {
   const { i18n } = useTranslation()
   const dispatch = useDispatch()
   const { navigateTo } = usePage()
-  const { parseApiErrors, getAccountStatus } = useApiDataMapper()
-  const { displaySnackBar } = useSnackBar()
-  const { setLoggedIn } = useStoreData()
   const { getLastUserConfig } = useLocalStorage()
 
   const [activeForm, setActiveForm] = useState<'LOGIN' | 'REGISTER'>('LOGIN')

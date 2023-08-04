@@ -8,7 +8,7 @@ import {
   VictoryAxis,
 } from 'victory'
 
-import { useLocalStorage } from 'client/hooks'
+import { useLocalStorage } from 'client/services'
 import { DARK_COLOR, LIGHT_COLOR, QuestionStatsData } from 'client/utils'
 import { getColumnsLabels } from '../helpers'
 import { SIZE_CONFIG } from '../constants'

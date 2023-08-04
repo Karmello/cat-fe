@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux'
 
 import { ApiUrlPath, AppMsg, ICountry } from 'atw-shared/utils'
 import { State } from 'client/utils'
-import { useAppRequest, useSnackBar } from 'client/hooks'
+import { fetch, getAbortController } from 'client/services'
 import { shortenText } from 'client/helpers'
 
 type TBody = { countries: ICountry[] }
@@ -53,8 +53,6 @@ const transformData = (body: TBody): TData => {
 }
 
 export default ({ onError }: Args) => {
-  const { displayRequestTimeoutError } = useSnackBar()
-  const { getAbortController, fetch } = useAppRequest(displayRequestTimeoutError)
   const { API_PATH } = useSelector((state: State) => state.environment)
 
   const url = API_PATH + ApiUrlPath.Countries

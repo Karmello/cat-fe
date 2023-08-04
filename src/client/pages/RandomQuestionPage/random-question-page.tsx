@@ -5,14 +5,13 @@ import { Segment, Button, Header } from 'semantic-ui-react'
 import { Filter } from 'atw-shared/utils'
 import { useGetRandomQuestionsIds, useGetQuestion } from 'client/api'
 import { Question } from 'client/components'
-import { useSnackBar } from 'client/hooks'
+import { displaySnackBar } from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './random-question-page.module.scss'
 
 const RandomQuestionPage = () => {
   const { t } = useTranslation()
-  const { displaySnackBar } = useSnackBar()
   const [activeIndex, setActiveIndex] = useState<number>(null)
   const [isMakingRequest, setIsMakingRequest] = useState<boolean>(true)
   const [isInitialRequest, setIsInitialRequest] = useState<boolean>(true)

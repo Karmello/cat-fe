@@ -4,11 +4,18 @@ import { useTranslation } from 'react-i18next'
 
 import { Filter, IUser } from 'atw-shared/utils'
 import { COUNTRY_FLAG_SIZE, PageKey, State } from 'client/utils'
-import { useDate, useUrlManager, usePage, useStoreData } from 'client/hooks'
 import { useGetCountries } from 'client/api'
 import { setPageState } from 'client/store/actions'
 import { Loader } from 'client/components'
 import { formatUsername } from 'client/helpers'
+
+import {
+  passedSince,
+  isAccountFull,
+  isAccountConfirmed,
+  getCountryFlagUrl,
+  usePage,
+} from 'client/services'
 
 import Stats from './Stats/stats'
 
@@ -29,10 +36,7 @@ type Props = {
 const Badge = ({ data, isLoading }: Props) => {
   const { t, i18n } = useTranslation()
   const dispatch = useDispatch()
-  const { passedSince } = useDate()
   const { navigateTo } = usePage()
-  const { getCountryFlagUrl } = useUrlManager()
-  const { isAccountFull, isAccountConfirmed } = useStoreData()
 
   const { data: countries } = useGetCountries({})
 

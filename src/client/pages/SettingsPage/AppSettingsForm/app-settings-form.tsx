@@ -6,7 +6,7 @@ import { Form, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { DEFAULT_LANG, DEFAULT_THEME, State } from 'client/utils'
-import { useLocalStorage } from 'client/hooks'
+import { useLocalStorage } from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './app-settings-form.module.scss'

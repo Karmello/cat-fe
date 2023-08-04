@@ -5,13 +5,12 @@ import { IUser } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { useGetTopUsers } from 'client/api'
 import { List, UserAvatar } from 'client/components'
-import { usePage, useStoreData } from 'client/hooks'
+import { isLoggedIn, usePage } from 'client/services'
 import { formatUsername } from 'client/helpers'
 
 const UsersList = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
-  const { isLoggedIn } = useStoreData()
   const { user } = useSelector((state: State) => state.api)
   const { data, isLoading, isFetching } = useGetTopUsers()
 

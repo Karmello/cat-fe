@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { ModalName, SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { usePage } from 'client/hooks'
+import { usePage } from 'client/services'
 import { List } from 'client/components'
 
 import ListItem from './list-item'

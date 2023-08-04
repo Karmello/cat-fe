@@ -5,7 +5,7 @@ import qs from 'qs'
 
 import { Question } from 'client/components'
 import { useGetQuestion } from 'client/api'
-import { usePage } from 'client/hooks'
+import { usePage } from 'client/services'
 
 import styles from './question-page.module.scss'
 

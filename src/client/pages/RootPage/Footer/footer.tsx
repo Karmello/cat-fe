@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Segment, Grid, Header, Divider, Button } from 'semantic-ui-react'
 
 import { APP_EMAIL, State } from 'client/utils'
-import { usePage } from 'client/hooks'
+import { usePage } from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './footer.module.scss'

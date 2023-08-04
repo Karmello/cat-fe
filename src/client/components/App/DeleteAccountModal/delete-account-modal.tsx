@@ -5,7 +5,7 @@ import { Header, Button } from 'semantic-ui-react'
 
 import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { useSnackBar } from 'client/hooks'
+import { displaySnackBar } from 'client/services'
 import { useGetDeactivationLink } from 'client/api'
 import { ModalDialog } from 'client/components'
 
@@ -15,7 +15,6 @@ const DeleteAccountModal = () => {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
   const dispatch = useDispatch()
-  const { displaySnackBar } = useSnackBar()
 
   const isDeleteAccountModalOpen = useSelector(
     (state: State) => state.modal.DELETE_ACCOUNT_MODAL

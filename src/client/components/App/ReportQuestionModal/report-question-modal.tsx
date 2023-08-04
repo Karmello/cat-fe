@@ -8,7 +8,7 @@ import values from 'lodash/values'
 
 import { ReportReason } from 'atw-shared/utils'
 import { ModalName, State } from 'client/utils'
-import { useSnackBar } from 'client/hooks'
+import { displaySnackBar } from 'client/services'
 import { useCreateReport } from 'client/api'
 import { toggleModal } from 'client/store/actions'
 import { ModalDialog } from 'client/components'
@@ -23,7 +23,6 @@ type FormValues = {
 const ReportQuestionModal = () => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
-  const { displaySnackBar } = useSnackBar()
   const queryClient = useQueryClient()
 
   const isReportQuestionModalOpen = useSelector(

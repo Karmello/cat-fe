@@ -9,7 +9,12 @@ import { AppMsgCode } from 'atw-shared/utils'
 import { DEFAULT_THEME, State } from 'client/utils'
 import { setupSocket } from 'client/setup/socket'
 import { RootPage } from 'client/pages'
-import { useSnackBar, useLocalStorage, useStoreData } from 'client/hooks'
+import {
+  displaySnackBar,
+  setLoggedOut,
+  closeAllModals,
+  useLocalStorage,
+} from 'client/services'
 
 import NoAccessModal from './NoAccessModal/no-access-modal'
 import DeleteQuestionModal from './DeleteQuestionModal/delete-question-modal'
@@ -21,9 +26,7 @@ import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
 const App = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const { displaySnackBar } = useSnackBar()
   const { getLastUserConfig, getLocalAuthUser, removeLocalAuthUser } = useLocalStorage()
-  const { setLoggedOut, closeAllModals } = useStoreData()
 
   const apiPath = useSelector((state: State) => state.environment.API_PATH)
   const isQuestionModalOpen = useSelector(

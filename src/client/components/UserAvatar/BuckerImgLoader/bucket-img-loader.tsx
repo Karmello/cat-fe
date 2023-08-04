@@ -4,7 +4,7 @@ import { Image as SemanticImage } from 'semantic-ui-react'
 
 import { AVATAR_DISPLAY_SIZE, State } from 'client/utils'
 import { readFromBucket } from 'client/aws'
-import { useAvatarBlobs, useUrlManager } from 'client/hooks'
+import { getBlob, setBlob, imgResToBlobUrl } from 'client/services'
 
 type Props = {
   src: string
@@ -23,8 +23,6 @@ type Style = {
 }
 
 const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
-  const { get, set } = useAvatarBlobs()
-  const { imgResToBlobUrl } = useUrlManager()
   const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = useSelector(
     (state: State) => state.environment
   )
@@ -46,19 +44,19 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
 
   useEffect(() => {
     if (src) {
-      const blobToSet = get(src)
+      const blobToSet = getBlob(src)
       if (blobToSet === undefined) {
         setBlobUrl(null)
         readFromBucket(src, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY).then(
           res => {
             if (isMounted) {
               const url = imgResToBlobUrl(res)
-              set(src, url)
+              setBlob(src, url)
               loadImg(url)
             }
           },
           () => {
-            isMounted && set(src, null)
+            isMounted && setBlob(src, null)
           }
         )
       } else {

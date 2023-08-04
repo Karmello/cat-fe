@@ -16,13 +16,21 @@ import {
 } from 'atw-shared/utils'
 
 import { hasCredentialAllCharsValid, isEmailValid } from 'atw-shared/validation'
+
 import {
   DATE_PICKER_LOCALES,
   DEFAULT_THEME,
   State,
   UpdateUserDetailsFormValues,
 } from 'client/utils'
-import { useApiDataMapper, useSnackBar, useLocalStorage } from 'client/hooks'
+
+import {
+  displaySnackBar,
+  getAccountStatus,
+  parseApiErrors,
+  useLocalStorage,
+} from 'client/services'
+
 import { useGetCountries, useUpdateUser } from 'client/api'
 import { setUser, setAccountStatus } from 'client/store/actions'
 
@@ -33,8 +41,6 @@ const UpdateUserDetailsForm = () => {
   const { t, i18n } = useTranslation()
   const dispatch = useDispatch()
   const { getLastUserConfig } = useLocalStorage()
-  const { getAccountStatus, parseApiErrors } = useApiDataMapper()
-  const { displaySnackBar } = useSnackBar()
 
   const { email, username, dateOfBirth, country, sex } = useSelector(
     (state: State) => state.api.user
