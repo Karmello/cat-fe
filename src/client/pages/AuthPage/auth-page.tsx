@@ -40,7 +40,7 @@ const AuthPage = () => {
   const [activeForm, setActiveForm] = useState<'LOGIN' | 'REGISTER'>('LOGIN')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
-  // const { API_PATH } = useSelector((state: State) => state.environment)
+  const API_PATH = useSelector((state: State) => state.environment.API_PATH)
 
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
     authType: 'CREDENTIALS',
@@ -51,7 +51,7 @@ const AuthPage = () => {
       i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
 
-      // initSocket(dispatch, navigateTo, API_PATH, data.user._id.toString())
+      initSocket(dispatch, navigateTo, API_PATH, data.user._id.toString())
 
       if (redirectQuestionId) {
         navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
@@ -71,7 +71,7 @@ const AuthPage = () => {
     onSuccess: data => {
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
 
-      // initSocket(dispatch, navigateTo, API_PATH, data.user._id.toString())
+      initSocket(dispatch, navigateTo, API_PATH, data.user._id.toString())
 
       if (redirectQuestionId) {
         navigateTo({ path: '/question', query: { _id: redirectQuestionId } })

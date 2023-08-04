@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { useNavigate } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
@@ -7,7 +8,6 @@ import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 import { AppMsgCode } from 'atw-shared/utils'
 import { DEFAULT_THEME, State } from 'client/utils'
 import { RootPage } from 'client/pages'
-import { usePage } from 'client/hooks'
 
 import {
   displaySnackBar,
@@ -27,7 +27,7 @@ import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
 
 const App = () => {
   const dispatch = useDispatch()
-  const { navigateTo } = usePage()
+  const navigate = useNavigate()
 
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL
@@ -52,7 +52,7 @@ const App = () => {
     ) {
       removeLocalAuthUser()
       setLoggedOut(dispatch)
-      navigateTo({ path: '/auth' })
+      navigate('/auth')
       displaySnackBar(err.msg)
     }
   }
