@@ -213,6 +213,7 @@ const UpdateUserDetailsForm = () => {
                     inverted={
                       (getLocalLastUserConfig()?.theme || DEFAULT_THEME) === 'dark'
                     }
+                    clearIcon={null}
                   />
                 )}
                 label={t('settingsPage.userDetails.fields.dateOfBirth.label')}
@@ -248,7 +249,6 @@ const UpdateUserDetailsForm = () => {
                 }}
                 search
                 selection
-                clearable
                 loading={isLoadingCountries}
                 disabled={isUpdatingUser}
                 error={

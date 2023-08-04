@@ -249,6 +249,7 @@ const LoginForm = ({
                     inverted={
                       (getLocalLastUserConfig()?.theme || DEFAULT_THEME) === 'dark'
                     }
+                    clearIcon={null}
                   />
                 )}
                 label={t('authPage.register.fields.dateOfBirth.label')}
@@ -284,7 +285,6 @@ const LoginForm = ({
                 }}
                 search
                 selection
-                clearable
                 loading={isLoadingCountries}
                 disabled={isLoading}
                 error={

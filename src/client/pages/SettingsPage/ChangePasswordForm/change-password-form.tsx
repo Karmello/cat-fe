@@ -14,6 +14,9 @@ import styles from './change-password-form.module.scss'
 
 const ChangePasswordForm = () => {
   const { t } = useTranslation()
+
+  const [showCurrentPassword, setShowCurrentPassword] = useState<boolean>(false)
+  const [showNewPassword, setShowNewPassword] = useState<boolean>(false)
   const [apiErrors, setApiErrors] = useState(null)
 
   const { mutateAsync: updatePassword, isLoading: isUpdatingPassword } =
@@ -33,42 +36,62 @@ const ChangePasswordForm = () => {
     },
   })
 
+  const onShowCurrentPasswordIconClick = useCallback(() => {
+    setShowCurrentPassword(!showCurrentPassword)
+  }, [showCurrentPassword])
+
+  const onShowNewPasswordIconClick = useCallback(() => {
+    setShowNewPassword(!showNewPassword)
+  }, [showNewPassword])
+
   const currentPasswordInput = useCallback(() => {
     return (
-      <input
-        {...register('currentPassword', {
-          required: t('common.validation.required'),
-        })}
-        type="password"
-        maxLength={PASSWORD_MAX_LENGTH}
-        autoComplete="off"
-      />
+      <div className={globalStyles.passwordInput}>
+        <input
+          {...register('currentPassword', {
+            required: t('common.validation.required'),
+          })}
+          type={!showCurrentPassword && 'password'}
+          maxLength={PASSWORD_MAX_LENGTH}
+          autoComplete="off"
+        />
+        <i
+          className={showCurrentPassword ? 'eye slash icon' : 'eye icon'}
+          onClick={onShowCurrentPasswordIconClick}
+        />
+      </div>
     )
-  }, [register, t])
+  }, [register, t, showCurrentPassword, onShowCurrentPasswordIconClick])
 
   const newPasswordInput = useCallback(() => {
     return (
-      <input
-        {...register('newPassword', {
-          required: t('common.validation.required'),
-          minLength: {
-            value: PASSWORD_MIN_LENGTH,
-            message: t('common.validation.minLength', { min: PASSWORD_MIN_LENGTH }),
-          },
-          maxLength: {
-            value: PASSWORD_MAX_LENGTH,
-            message: t('common.validation.maxLength', { max: PASSWORD_MAX_LENGTH }),
-          },
-          validate: value =>
-            hasCredentialAllCharsValid(value) || t('common.validation.invalidChars'),
-        })}
-        type="password"
-        placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
-        maxLength={PASSWORD_MAX_LENGTH}
-        autoComplete="off"
-      />
+      <div className={globalStyles.passwordInput}>
+        <input
+          {...register('newPassword', {
+            required: t('common.validation.required'),
+            minLength: {
+              value: PASSWORD_MIN_LENGTH,
+              message: t('common.validation.minLength', { min: PASSWORD_MIN_LENGTH }),
+            },
+            maxLength: {
+              value: PASSWORD_MAX_LENGTH,
+              message: t('common.validation.maxLength', { max: PASSWORD_MAX_LENGTH }),
+            },
+            validate: value =>
+              hasCredentialAllCharsValid(value) || t('common.validation.invalidChars'),
+          })}
+          type={!showNewPassword && 'password'}
+          placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
+          maxLength={PASSWORD_MAX_LENGTH}
+          autoComplete="off"
+        />
+        <i
+          className={showNewPassword ? 'eye slash icon' : 'eye icon'}
+          onClick={onShowNewPasswordIconClick}
+        />
+      </div>
     )
-  }, [register, t])
+  }, [register, t, showNewPassword, onShowNewPasswordIconClick])
 
   const onSubmit = handleSubmit(data => {
     return updatePassword(data).then(

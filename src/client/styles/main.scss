@@ -103,7 +103,7 @@ i.clear.dropdown.icon {
 
 i.clear.dropdown.icon::before {
   font-size: 14px;
-  color: rgba(0, 0, 0, 0.57);
+  color: var(--icon) !important;
 }
 
 .ui.modal > .actions {
@@ -132,12 +132,13 @@ label {
   font-weight: normal !important;
 }
 
-.ui.checkbox label::before {
-  border-radius: 2px !important;
-}
-
 div[role='option'] {
   color: var(--dark-text) !important;
+}
+
+i[data-testid='datepicker-icon'] {
+  opacity: 1 !important;
+  color: var(--icon) !important;
 }
 
 .field div[role='combobox'] a {

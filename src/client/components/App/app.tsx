@@ -87,6 +87,7 @@ const App = () => {
           theme={getLocalLastUserConfig()?.theme || DEFAULT_THEME}
           closeOnClick
           hideProgressBar
+          closeButton={false}
         />
         <NoAccessModal />
         <DeleteQuestionModal />

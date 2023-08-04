@@ -18,7 +18,7 @@ export default {
       },
     },
     message:
-      'Please be careful when filling in this form as you will not be able to edit this data later on.',
+      'Please use English language and be careful when filling in this form as you will not be able to edit this data later.',
   },
   [Lang.PL]: {
     header: 'Nowa ankieta',
@@ -37,6 +37,6 @@ export default {
       },
     },
     message:
-      'Upewnij się, że formularz jest wypełniony poprawnie, ponieważ tych danych nie będziesz już mógł później edytować.',
+      'Użyj języka angielskiego. Upewnij się, że formularz jest wypełniony poprawnie, ponieważ tych danych nie będziesz już mógł później edytować.',
   },
 }
