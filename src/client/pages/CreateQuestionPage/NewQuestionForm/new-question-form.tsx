@@ -1,5 +1,5 @@
 import { useEffect, useCallback, useMemo } from 'react'
-import { Divider, Form, Button, Segment, Dropdown } from 'semantic-ui-react'
+import { Divider, Form, Button, Segment, Dropdown, Message } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import { UseFormReturn, Controller } from 'react-hook-form'
 import times from 'lodash/times'
@@ -243,7 +243,6 @@ const NewQuestionForm = ({
                             onChange={(e, { value }) => {
                               onChange({ target: { value: Number(value) } })
                             }}
-                            disabled={exactNumOfVotesOptions.length < 2}
                             className={styles.dropdown}
                           />
                         </div>
@@ -276,7 +275,6 @@ const NewQuestionForm = ({
                             onChange={(e, { value }) => {
                               onChange({ target: { value: Number(value) } })
                             }}
-                            disabled={minNumOfVotesOptions.length < 2}
                             className={styles.dropdown}
                           />
                         </div>
@@ -309,7 +307,6 @@ const NewQuestionForm = ({
                             onChange={(e, { value }) => {
                               onChange({ target: { value: Number(value) } })
                             }}
-                            disabled={maxNumOfVotesOptions.length < 2}
                             className={styles.dropdown}
                           />
                         </div>
@@ -323,105 +320,105 @@ const NewQuestionForm = ({
           },
         ]}
       >
-        <>
-          <div className={styles.formContainer}>
-            <Controller
-              control={control}
-              name="categories"
-              rules={{
-                required: t('common.validation.required'),
-              }}
-              render={({ field: { value, onChange } }) => {
-                return (
-                  <Form.Dropdown
-                    label={t('createQuestionPage.fields.categories.label')}
-                    disabled={isFetchingCategories}
-                    control={() => (
-                      <Dropdown
-                        options={categories || []}
-                        value={value}
-                        onChange={(e, data) => {
-                          if (
-                            (data.value as string[]).length >
-                            QUESTION_MAX_NUM_OF_CATEGORIES
-                          )
-                            return
-                          onChange({ target: { value: data.value } })
-                        }}
-                        loading={isFetchingCategories}
-                        placeholder={t(
-                          'createQuestionPage.fields.categories.placeholder'
-                        )}
-                        noResultsMessage={t(
-                          'createQuestionPage.fields.categories.noResultsMessage'
-                        )}
-                        search
-                        selection
-                        fluid
-                        multiple
-                        disabled={isCreatingQuestion}
-                      />
-                    )}
-                    error={
-                      errors.categories
-                        ? {
-                            content: errors.categories.message,
-                            pointing: 'below',
-                          }
-                        : null
-                    }
-                  />
-                )
-              }}
-            />
-            <Divider hidden />
-            <Form.Input
-              control={textInput}
-              label={t('createQuestionPage.fields.yourQuestion')}
-              disabled={isCreatingQuestion}
-              error={
-                errors.text ? { content: errors.text.message, pointing: 'below' } : null
-              }
-            />
-            <Divider hidden />
-            {answersInputs.map((control, i) => {
-              if (i + 1 > numOfAnswers) return null
+        <div className={styles.formContainer}>
+          <Message
+            content={t('createQuestionPage.message')}
+            className={globalStyles.message}
+          />
+          <Divider hidden section />
+          <Controller
+            control={control}
+            name="categories"
+            rules={{
+              required: t('common.validation.required'),
+            }}
+            render={({ field: { value, onChange } }) => {
               return (
-                <div key={i}>
-                  <Form.Input
-                    control={control}
-                    label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}
-                    disabled={isCreatingQuestion || i + 1 > numOfAnswers}
-                    error={
-                      errors.answers?.[i + 1]
-                        ? {
-                            content: errors.answers[i + 1].message,
-                            pointing: 'below',
-                          }
-                        : null
-                    }
-                  />
-                  {i < numOfAnswers - 1 && <Divider hidden />}
-                </div>
+                <Form.Dropdown
+                  label={t('createQuestionPage.fields.categories.label')}
+                  disabled={isFetchingCategories}
+                  control={() => (
+                    <Dropdown
+                      options={categories || []}
+                      value={value}
+                      onChange={(e, data) => {
+                        if (
+                          (data.value as string[]).length > QUESTION_MAX_NUM_OF_CATEGORIES
+                        )
+                          return
+                        onChange({ target: { value: data.value } })
+                      }}
+                      loading={isFetchingCategories}
+                      placeholder={t('createQuestionPage.fields.categories.placeholder')}
+                      noResultsMessage={t(
+                        'createQuestionPage.fields.categories.noResultsMessage'
+                      )}
+                      search
+                      selection
+                      fluid
+                      multiple
+                      disabled={isCreatingQuestion}
+                    />
+                  )}
+                  error={
+                    errors.categories
+                      ? {
+                          content: errors.categories.message,
+                          pointing: 'below',
+                        }
+                      : null
+                  }
+                />
               )
-            })}
-            <Divider section hidden />
-            <div className={globalStyles.centered}>
-              <Button
-                type="submit"
-                loading={isCreatingQuestion}
-                content={t('common.buttons.create')}
-                className={globalStyles.primaryBtn}
-              />
-              <Button
-                content={t('common.buttons.reset')}
-                disabled={isCreatingQuestion || (!isDirty && isEmpty(errors))}
-                onClick={onResetBtnClick}
-                className={globalStyles.secondaryBtn}
-              />
-            </div>
+            }}
+          />
+          <Divider hidden />
+          <Form.Input
+            control={textInput}
+            label={t('createQuestionPage.fields.yourQuestion')}
+            disabled={isCreatingQuestion}
+            error={
+              errors.text ? { content: errors.text.message, pointing: 'below' } : null
+            }
+          />
+          <Divider hidden />
+          {answersInputs.map((control, i) => {
+            if (i + 1 > numOfAnswers) return null
+            return (
+              <div key={i}>
+                <Form.Input
+                  control={control}
+                  label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}
+                  disabled={isCreatingQuestion || i + 1 > numOfAnswers}
+                  error={
+                    errors.answers?.[i + 1]
+                      ? {
+                          content: errors.answers[i + 1].message,
+                          pointing: 'below',
+                        }
+                      : null
+                  }
+                />
+                {i < numOfAnswers - 1 && <Divider hidden />}
+              </div>
+            )
+          })}
+          <Divider section hidden />
+          <div className={globalStyles.centered}>
+            <Button
+              type="submit"
+              loading={isCreatingQuestion}
+              content={t('common.buttons.create')}
+              className={globalStyles.primaryBtn}
+            />
+            <Button
+              content={t('common.buttons.reset')}
+              disabled={isCreatingQuestion || (!isDirty && isEmpty(errors))}
+              onClick={onResetBtnClick}
+              className={globalStyles.secondaryBtn}
+            />
           </div>
-        </>
+        </div>
       </FluidMenu>
     </Form>
   )

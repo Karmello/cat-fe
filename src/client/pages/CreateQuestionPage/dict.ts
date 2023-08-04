@@ -17,6 +17,8 @@ export default {
         noResultsMessage: 'Nothing to display',
       },
     },
+    message:
+      'Please be careful when filling in this form as you will not be able to edit this data later on.',
   },
   [Lang.PL]: {
     header: 'Nowa ankieta',
@@ -34,5 +36,7 @@ export default {
         noResultsMessage: 'Pusto',
       },
     },
+    message:
+      'Upewnij się, że formularz jest wypełniony poprawnie, ponieważ tych danych nie będziesz już mógł później edytować.',
   },
 }
