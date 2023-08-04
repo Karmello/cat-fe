@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Segment } from 'semantic-ui-react'
 
@@ -9,6 +9,7 @@ import {
   getAccountStatus,
   setLoggedIn,
   getLocalLastUserConfig,
+  initSocket,
 } from 'client/services'
 
 import { SectionContainer } from 'client/components'
@@ -21,6 +22,7 @@ import {
   RegisterFormValues,
   DEFAULT_LANG,
   DEFAULT_THEME,
+  State,
 } from 'client/utils'
 
 import LoginForm from './LoginForm/login-form'
@@ -38,6 +40,8 @@ const AuthPage = () => {
   const [activeForm, setActiveForm] = useState<'LOGIN' | 'REGISTER'>('LOGIN')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
+  // const { API_PATH } = useSelector((state: State) => state.environment)
+
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
     authType: 'CREDENTIALS',
     onSuccess: data => {
@@ -47,7 +51,7 @@ const AuthPage = () => {
       i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
 
-      // initSocket(dispatch, navigate, removeLocalAuthUser, setLoggedOut, apiPath)
+      // initSocket(dispatch, navigateTo, API_PATH, data.user._id.toString())
 
       if (redirectQuestionId) {
         navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
@@ -66,6 +70,9 @@ const AuthPage = () => {
   const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
     onSuccess: data => {
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
+
+      // initSocket(dispatch, navigateTo, API_PATH, data.user._id.toString())
+
       if (redirectQuestionId) {
         navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
         setRedirectQuestionId(null)

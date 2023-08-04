@@ -10,7 +10,6 @@ import { RootPage } from 'client/pages'
 import { usePage } from 'client/hooks'
 
 import {
-  initSocket,
   displaySnackBar,
   setLoggedOut,
   closeAllModals,
@@ -35,8 +34,6 @@ const App = () => {
   ).open
 
   useEffect(() => {
-    initSocket(dispatch, navigateTo)
-
     window.addEventListener('popstate', () => {
       closeAllModals(dispatch)
     })
