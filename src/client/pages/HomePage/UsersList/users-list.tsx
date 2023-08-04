@@ -5,8 +5,9 @@ import { IUser } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { useGetTopUsers } from 'client/api'
 import { List, UserAvatar } from 'client/components'
-import { isLoggedIn, usePage } from 'client/services'
+import { isLoggedIn } from 'client/services'
 import { formatUsername } from 'client/helpers'
+import { usePage } from 'client/hooks'
 
 const UsersList = () => {
   const { t } = useTranslation()

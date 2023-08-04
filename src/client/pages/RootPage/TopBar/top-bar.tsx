@@ -4,8 +4,9 @@ import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { State } from 'client/utils'
-import { setLoggedOut, usePage, removeLocalAuthUser } from 'client/services'
+import { setLoggedOut, removeLocalAuthUser } from 'client/services'
 import { shortenText, formatUsername } from 'client/helpers'
+import { usePage } from 'client/hooks'
 
 import styles from './top-bar.module.scss'
 

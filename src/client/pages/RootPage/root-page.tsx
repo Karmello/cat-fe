@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next'
 
 import { DEFAULT_LANG, DEFAULT_THEME, State } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
+import { Loader } from 'client/components'
+import { usePage } from 'client/hooks'
 
 import {
   AuthPage,
@@ -25,10 +27,7 @@ import {
   isLoggedIn,
   getLocalAuthUser,
   getLocalLastUserConfig,
-  usePage,
 } from 'client/services'
-
-import { Loader } from 'client/components'
 
 import TopBar from './TopBar/top-bar'
 import Footer from './Footer/footer'

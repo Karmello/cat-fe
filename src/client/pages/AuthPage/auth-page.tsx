@@ -9,11 +9,11 @@ import {
   getAccountStatus,
   setLoggedIn,
   getLocalLastUserConfig,
-  usePage,
 } from 'client/services'
 
 import { SectionContainer } from 'client/components'
 import { useAuthenticateUser, useRegisterUser } from 'client/api'
+import { usePage } from 'client/hooks'
 
 import {
   FormName,

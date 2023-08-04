@@ -8,13 +8,13 @@ import { useGetCountries } from 'client/api'
 import { setPageState } from 'client/store/actions'
 import { Loader } from 'client/components'
 import { formatUsername } from 'client/helpers'
+import { usePage } from 'client/hooks'
 
 import {
   passedSince,
   isAccountFull,
   isAccountConfirmed,
   getCountryFlagUrl,
-  usePage,
 } from 'client/services'
 
 import Stats from './Stats/stats'

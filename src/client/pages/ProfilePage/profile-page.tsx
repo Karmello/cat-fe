@@ -8,8 +8,9 @@ import qs from 'qs'
 import { PageKey, State } from 'client/utils'
 import { UserAvatar, SectionContainer } from 'client/components'
 import { useGetUser } from 'client/api'
-import { removeBlob, getUserAvatarUrl, usePage } from 'client/services'
+import { removeBlob, getUserAvatarUrl } from 'client/services'
 import { setPageState } from 'client/store/actions'
+import { usePage } from 'client/hooks'
 
 import Badge from './Badge/badge'
 
