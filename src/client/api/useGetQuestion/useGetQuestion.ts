@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
-import { useSelector, useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
 import { toggleModal } from 'client/store/actions'
-import { State, ModalName } from 'client/utils'
+import { ModalName } from 'client/utils'
 
 import {
   fetch,
@@ -28,17 +28,13 @@ type Args = {
 
 export default (args: Args) => {
   const dispatch = useDispatch()
-  const { API_PATH } = useSelector((state: State) => state.environment)
-
-  const url = API_PATH + ApiUrlPath.Question
-
   const getQuestion = async () => {
     const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      url +
+      ApiUrlPath.Question +
         '?' +
         new URLSearchParams({
           _id: String(args.questionId),
@@ -60,7 +56,7 @@ export default (args: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([url, args.questionId], getQuestion, {
+  return useQuery<TData, TError>([ApiUrlPath.Question, args.questionId], getQuestion, {
     enabled: false,
     cacheTime: 0,
     keepPreviousData: true,

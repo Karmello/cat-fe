@@ -1,8 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
-import { useSelector } from 'react-redux'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
-import { AuthenticationFormValues, State } from 'client/utils'
+import { AuthenticationFormValues } from 'client/utils'
 
 import {
   fetch,
@@ -31,15 +30,11 @@ type Args = {
 }
 
 export default ({ authType, onSuccess, onError }: Args) => {
-  const { API_PATH } = useSelector((state: State) => state.environment)
-
-  const url = API_PATH + ApiUrlPath.UserAuthenticate
-
   const authenticateUser = async ({ credentials, token = '' }: TVariables) => {
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      url,
+      ApiUrlPath.UserAuthenticate,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token },
@@ -63,8 +58,12 @@ export default ({ authType, onSuccess, onError }: Args) => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>([url, authType], authenticateUser, {
-    onSuccess,
-    onError,
-  })
+  return useMutation<TData, TError, TVariables>(
+    [ApiUrlPath.UserAuthenticate, authType],
+    authenticateUser,
+    {
+      onSuccess,
+      onError,
+    }
+  )
 }

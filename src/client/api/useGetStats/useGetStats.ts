@@ -22,16 +22,14 @@ const TEN_MINUTES = 1000 * 60 * 10
 
 export default () => {
   const { pathname } = useLocation()
-  const { API_PATH } = useSelector((state: State) => state.environment)
+
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL.open
   )
 
-  const url = API_PATH + ApiUrlPath.Stats
-
   const getStats = async () => {
     const abortController = getAbortController(25)
-    const res = await fetch(url, { signal: abortController.signal })
+    const res = await fetch(ApiUrlPath.Stats, { signal: abortController.signal })
     abortController.clear()
 
     if (res.ok) {
@@ -43,7 +41,7 @@ export default () => {
     }
   }
 
-  return useQuery<TData, TError>([url], getStats, {
+  return useQuery<TData, TError>([ApiUrlPath.Stats], getStats, {
     enabled: pathname === '/home' && !isQuestionModalOpen,
     refetchInterval: TEN_MINUTES,
     refetchIntervalInBackground: true,

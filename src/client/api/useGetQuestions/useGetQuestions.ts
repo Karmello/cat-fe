@@ -40,13 +40,10 @@ type ReqParams = {
 
 export default (args: Args) => {
   const { pathname } = useLocation()
-  const { API_PATH } = useSelector((state: State) => state.environment)
 
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL.open
   )
-
-  const url = API_PATH + ApiUrlPath.Questions
 
   const getParams = (): ReqParams => {
     const { filter, userFilter, categories, search, pageNo } = args.params
@@ -64,10 +61,13 @@ export default (args: Args) => {
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(url + '?' + new URLSearchParams(getParams()), {
-      headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-      signal: abortController.signal,
-    })
+    const res = await fetch(
+      ApiUrlPath.Questions + '?' + new URLSearchParams(getParams()),
+      {
+        headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+        signal: abortController.signal,
+      }
+    )
 
     abortController.clear()
 
@@ -80,7 +80,7 @@ export default (args: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([url, args.params], getQuestions, {
+  return useQuery<TData, TError>([ApiUrlPath.Questions, args.params], getQuestions, {
     enabled: pathname === '/browse' && !isQuestionModalOpen,
     keepPreviousData: true,
     cacheTime: 0,

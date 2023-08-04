@@ -23,12 +23,10 @@ const TEN_MINUTES = 1000 * 60 * 10
 
 export default (args?: Args) => {
   const { pathname } = useLocation()
-  const { API_PATH } = useSelector((state: State) => state.environment)
+
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL.open
   )
-
-  const url = API_PATH + ApiUrlPath.Questions
 
   const getTopQuestions = async () => {
     const token = getLocalAuthUser().token
@@ -36,7 +34,7 @@ export default (args?: Args) => {
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      url +
+      ApiUrlPath.Questions +
         '?' +
         new URLSearchParams({
           filter: Filter.Top,
@@ -58,7 +56,7 @@ export default (args?: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([url, Filter.Top], getTopQuestions, {
+  return useQuery<TData, TError>([ApiUrlPath.Questions, Filter.Top], getTopQuestions, {
     enabled: pathname === '/home' && !isQuestionModalOpen,
     refetchInterval: TEN_MINUTES,
     refetchIntervalInBackground: true,

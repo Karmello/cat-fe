@@ -1,11 +1,9 @@
 import { useLocation } from 'react-router-dom'
-import { useSelector } from 'react-redux'
 import { useQuery } from '@tanstack/react-query'
 import qs from 'qs'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
-import { State } from 'client/utils'
 
 type TData = {
   data: {
@@ -27,9 +25,7 @@ type Args = {
 
 export default ({ onError }: Args) => {
   const { search } = useLocation()
-  const { API_PATH } = useSelector((state: State) => state.environment)
 
-  const url = API_PATH + ApiUrlPath.User
   const { _id } = qs.parse(search.substring(1))
 
   const getUser = async () => {
@@ -37,10 +33,13 @@ export default ({ onError }: Args) => {
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(url + '?' + new URLSearchParams({ _id: String(_id) }), {
-      headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-      signal: abortController.signal,
-    })
+    const res = await fetch(
+      ApiUrlPath.User + '?' + new URLSearchParams({ _id: String(_id) }),
+      {
+        headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+        signal: abortController.signal,
+      }
+    )
 
     abortController.clear()
 
@@ -53,7 +52,7 @@ export default ({ onError }: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([url, _id], getUser, {
+  return useQuery<TData, TError>([ApiUrlPath.User, _id], getUser, {
     enabled: false,
     cacheTime: 0,
     onError,

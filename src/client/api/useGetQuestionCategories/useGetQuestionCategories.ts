@@ -1,8 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { useSelector } from 'react-redux'
 
 import { ApiUrlPath, AppMsg, IQuestionCategory } from 'atw-shared/utils'
-import { State } from 'client/utils'
 import { fetch, getAbortController } from 'client/services'
 
 type TBody = { categories: IQuestionCategory[] }
@@ -46,13 +44,11 @@ const transformData = (body: TBody): TData => {
 }
 
 export default ({ onError }: Args) => {
-  const { API_PATH } = useSelector((state: State) => state.environment)
-
-  const url = API_PATH + ApiUrlPath.QuestionCategories
-
   const getQuestionCategories = async () => {
     const abortController = getAbortController(25)
-    const res = await fetch(url, { signal: abortController.signal })
+    const res = await fetch(ApiUrlPath.QuestionCategories, {
+      signal: abortController.signal,
+    })
     abortController.clear()
 
     if (res.ok) {
@@ -64,7 +60,7 @@ export default ({ onError }: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([url], getQuestionCategories, {
+  return useQuery<TData, TError>([ApiUrlPath.QuestionCategories], getQuestionCategories, {
     staleTime: 1000 * 60 * 60 * 24 * 30,
     onError,
   })

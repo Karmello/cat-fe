@@ -1,9 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
-import { useSelector } from 'react-redux'
 
 import { ApiUrlPath, AppMsg, X_AUTH_TOKEN } from 'atw-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
-import { State } from 'client/utils'
 
 type TData = {
   msg: AppMsg
@@ -23,17 +21,13 @@ type Args = {
 }
 
 export default ({ onSuccess, onError }: Args) => {
-  const { API_PATH } = useSelector((state: State) => state.environment)
-
-  const url = API_PATH + ApiUrlPath.Question
-
   const terminateQuestion = async ({ questionId }: TVariables) => {
     const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      url +
+      ApiUrlPath.Question +
         '?' +
         new URLSearchParams({
           _id: String(questionId),

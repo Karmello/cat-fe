@@ -34,7 +34,7 @@ export const fetch = async (
 ): Promise<Response> => {
   const timestamp = Date.now()
 
-  const res = await global.fetch(input, init)
+  const res = await global.fetch(process.env.API_PATH + input, init)
 
   if (Date.now() - timestamp < minReqTimeMs) {
     await new Promise(resolve =>

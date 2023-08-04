@@ -1,8 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { useSelector } from 'react-redux'
 
 import { ApiUrlPath, X_AUTH_TOKEN, AppMsg } from 'atw-shared/utils'
-import { State } from 'client/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
 type TData = {
@@ -19,16 +17,12 @@ type Args = {
 }
 
 export default (args: Args) => {
-  const { API_PATH } = useSelector((state: State) => state.environment)
-
-  const url = API_PATH + ApiUrlPath.QuestionsRandom
-
   const getRandomQuestionsIds = async () => {
     const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(url, {
+    const res = await fetch(ApiUrlPath.QuestionsRandom, {
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
       signal: abortController.signal,
     })
@@ -44,7 +38,7 @@ export default (args: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([url], getRandomQuestionsIds, {
+  return useQuery<TData, TError>([ApiUrlPath.QuestionsRandom], getRandomQuestionsIds, {
     enabled: false,
     cacheTime: 0,
     onSuccess: args.onSuccess,

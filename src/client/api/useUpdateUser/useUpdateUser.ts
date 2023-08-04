@@ -1,10 +1,9 @@
 import { useMutation } from '@tanstack/react-query'
-import { useSelector } from 'react-redux'
 import { Error } from 'mongoose'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
-import { State, UpdateUserDetailsFormValues } from 'client/utils'
+import { UpdateUserDetailsFormValues } from 'client/utils'
 
 type TData = {
   user: IUser
@@ -24,16 +23,12 @@ type Args = {
 }
 
 export default ({ onSuccess, onError }: Args) => {
-  const { API_PATH } = useSelector((state: State) => state.environment)
-
-  const url = API_PATH + ApiUrlPath.User
-
   const updateUser = async (formValues: TVariables): Promise<TData> => {
     const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(url, {
+    const res = await fetch(ApiUrlPath.User, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
       body: JSON.stringify(formValues),
