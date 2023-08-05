@@ -1,9 +1,8 @@
-import { useLocation } from 'react-router-dom'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
-import { ModalName, SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS, State } from 'client/utils'
+import { ModalName, SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { usePage } from 'client/hooks'
 import { List } from 'client/components'
@@ -25,16 +24,8 @@ const QuestionsList = ({
   title,
 }: Props) => {
   const { t } = useTranslation()
-  const { pathname } = useLocation()
   const dispatch = useDispatch()
   const { navigateTo } = usePage()
-
-  const authUser = useSelector((state: State) => state.api.user)
-  const filterUser = useSelector((state: State) => state.page.BROWSE_QUESTIONS_PAGE.user)
-
-  const activeQuestionsFilter = useSelector(
-    (state: State) => state.page.BROWSE_QUESTIONS_PAGE.tab
-  )
 
   const renderItem = (item: IQuestion, i: number) => {
     const onItemClick = () =>
@@ -70,13 +61,6 @@ const QuestionsList = ({
     )
   }
 
-  const noItemMsg =
-    pathname === '/browse'
-      ? filterUser && authUser && filterUser.id.toString() !== authUser._id.toString()
-        ? t('questionsList.noItemsMsgs.otherUser', { username: filterUser.username })
-        : t('questionsList.noItemsMsgs', { returnObjects: true })[activeQuestionsFilter]
-      : undefined
-
   return (
     <List
       data={data}
@@ -84,7 +68,7 @@ const QuestionsList = ({
       title={title}
       displayScrollTopBtn={data?.length >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS}
       isLoading={isLoading}
-      noItemsMsg={noItemMsg}
+      noItemsMsg={t('common.info.nothingToDisplay')}
     />
   )
 }

@@ -34,7 +34,7 @@ export default {
       male: 'Male',
     },
     info: {
-      nothingToDisplay: 'Nothing to display',
+      nothingToDisplay: 'Empty',
     },
     validation: {
       required: 'is required',

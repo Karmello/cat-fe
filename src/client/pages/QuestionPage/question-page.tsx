@@ -5,31 +5,31 @@ import qs from 'qs'
 
 import { Question } from 'client/components'
 import { useGetQuestion } from 'client/api'
-import { usePage } from 'client/hooks'
+import { displaySnackBar } from 'client/services'
 
 import styles from './question-page.module.scss'
 
 const QuestionPage = () => {
   const { pathname, search } = useLocation()
-  const { navigateTo } = usePage()
 
   const { _id } = qs.parse(search.substring(1))
 
   const {
     data,
-    refetch,
+    refetch: fetchQuestion,
     isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
   } = useGetQuestion({
     questionId: String(_id),
-    // onError: () => {
-    //   navigateTo({ path: '/browse', replaceInHistory: true })
-    // },
   })
 
   useEffect(() => {
-    refetch()
-  }, [pathname, search, refetch])
+    fetchQuestion().then(res => {
+      if (res.isError && res.error?.msg) {
+        displaySnackBar(res.error.msg)
+      }
+    })
+  }, [pathname, search, fetchQuestion])
 
   return (
     <Segment raised loading={isLoadingQuestion} className={styles.container}>

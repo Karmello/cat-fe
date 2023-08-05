@@ -1,8 +1,7 @@
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Segment, Button, Header } from 'semantic-ui-react'
 
-import { Filter } from 'atw-shared/utils'
 import { useGetRandomQuestionsIds, useGetQuestion } from 'client/api'
 import { Question } from 'client/components'
 import { displaySnackBar } from 'client/services'
@@ -58,10 +57,6 @@ const RandomQuestionPage = () => {
     setActiveIndex(activeIndex + 1)
   }
 
-  const noItemsMsg = useMemo(() => {
-    return t('questionsList.noItemsMsgs', { returnObjects: true })[Filter.NotAnswered]
-  }, [t])
-
   return (
     <Segment
       raised
@@ -70,7 +65,11 @@ const RandomQuestionPage = () => {
     >
       {!isMakingRequest && !randomIdsData?.data.length ? (
         <div className={styles.nothingToDisplayInfoContainer}>
-          <Header as="h4" content={noItemsMsg} className={globalStyles.text} />
+          <Header
+            as="h4"
+            content={t('common.info.nothingToDisplay')}
+            className={globalStyles.text}
+          />
         </div>
       ) : (
         <>
