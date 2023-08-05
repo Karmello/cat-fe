@@ -1,14 +1,16 @@
 .uploadAvatarForm {
-  max-width: 500px;
+  max-width: 600px;
   margin: 0 auto;
   position: relative;
 }
 
 .uploadImgContainerOuter,
 .uploadImgContainerInner {
-  max-width: var(--avatar-size) !important;
+  width: var(--avatar-size) !important;
   height: var(--avatar-size) !important;
   margin: 0 auto !important;
+  padding: 0 !important;
+  border: 1px solid var(--border);
 }
 
 .uploadImgContainerOuter {

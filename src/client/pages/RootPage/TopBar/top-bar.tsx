@@ -5,7 +5,12 @@ import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { State } from 'client/utils'
-import { setLoggedOut, removeLocalAuthUser, killUserSocket } from 'client/services'
+import {
+  setLoggedOut,
+  removeLocalAuthUser,
+  killUserSocket,
+  killQuestionSocket,
+} from 'client/services'
 import { useAppContext, usePage } from 'client/hooks'
 
 import styles from './top-bar.module.scss'
@@ -35,6 +40,7 @@ const TopBar = () => {
 
   const onLogoutClick = () => {
     killUserSocket()
+    killQuestionSocket()
     removeLocalAuthUser()
     setLoggedOut(dispatch)
     navigateTo({ path: '/auth', blockIfReqOn: true })

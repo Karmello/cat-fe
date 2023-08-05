@@ -7,7 +7,6 @@ export default {
     },
     contextMenu: {
       items: {
-        refresh: 'Refresh',
         report: 'Report',
         terminate: 'Terminate',
         delete: 'Delete',
@@ -37,7 +36,6 @@ export default {
     },
     contextMenu: {
       items: {
-        refresh: 'Odśwież',
         report: 'Zgłoś',
         terminate: 'Zamknij',
         delete: 'Usuń',

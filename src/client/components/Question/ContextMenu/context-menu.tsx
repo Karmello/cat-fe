@@ -7,7 +7,6 @@ import { IQuestion } from 'atw-shared/utils'
 import { ModalName, State } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal } from 'client/store/actions'
-import { useGetQuestion } from 'client/api'
 import { isAccountFull } from 'client/services'
 
 type Props = {
@@ -30,10 +29,6 @@ const ContextMenu = ({
   const { user } = useSelector((state: State) => state.api)
   const { accountStatus } = useSelector((state: State) => state.app)
 
-  const { refetch: refetchQuestion } = useGetQuestion({
-    questionId: question._id.toString(),
-  })
-
   let isDeletable = false
   let isTerminatable = false
   let isReportable = false
@@ -53,13 +48,6 @@ const ContextMenu = ({
   }
 
   const menuItems = [
-    {
-      label: t('question.contextMenu.items.refresh'),
-      onClick: () => {
-        refetchQuestion()
-      },
-      hide: isInReanswerMode,
-    },
     {
       label: t('question.contextMenu.items.reanswer'),
       onClick: () => {

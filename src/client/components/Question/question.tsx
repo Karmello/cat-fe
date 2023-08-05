@@ -19,8 +19,8 @@ import {
   displaySnackBar,
   displaySnackBarWithLink,
   isAccountConfirmed,
-  initQuestionSocket,
-  killQuestionSocket,
+  startQuestionSocket,
+  stopQuestionSocket,
 } from 'client/services'
 
 import {
@@ -65,12 +65,12 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const { user: authUser } = useSelector((state: State) => state.api)
 
   useEffect(() => {
-    if (data?.meta?.voting && !isEmpty(data.meta.voting)) {
-      initQuestionSocket(data._id.toString(), queryClient)
+    if (!isInReanswerMode && data?.meta?.voting && !isEmpty(data.meta.voting)) {
+      startQuestionSocket(queryClient, data._id.toString())
     } else {
-      killQuestionSocket()
+      stopQuestionSocket()
     }
-  }, [data?._id, data?.meta?.voting, queryClient])
+  }, [queryClient, data?._id, data?.meta?.voting, isInReanswerMode])
 
   const { data: questionsData } = useGetQuestions({
     params: {
