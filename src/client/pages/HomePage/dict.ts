@@ -25,10 +25,13 @@ export default {
       },
     },
     stats: {
+      user_zero: 'registered users',
       user_one: 'registered user',
       user: 'registered users',
+      question_zero: 'surveys created',
       question_one: 'survey created',
       question: 'surveys created',
+      answer_zero: 'survey submissions',
       answer_one: 'survey submission',
       answer: 'survey submissions',
     },

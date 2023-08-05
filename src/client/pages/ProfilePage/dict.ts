@@ -12,14 +12,10 @@ export default {
       fullAccount: 'Full account',
     },
     stats: {
-      question: {
-        singular: 'Survey',
-        plural: 'Surveys',
-      },
-      answer: {
-        singular: 'survey submission',
-        plural: 'survey submissions',
-      },
+      question_one: 'survey created',
+      question: 'surveys created',
+      answer_one: 'survey submission',
+      answer: 'survey submissions',
     },
     buttons: {
       goToQuestions: 'Browse surveys',
@@ -40,14 +36,12 @@ export default {
       fullAccount: 'Pełne konto',
     },
     stats: {
-      question: {
-        singular: 'Ankiety',
-        plural: 'Ankiety',
-      },
-      answer: {
-        singular: 'Odpowiedzi',
-        plural: 'Odpowiedzi',
-      },
+      question_zero: 'ankiet',
+      question_one: 'ankieta',
+      question: 'ankiet(y)',
+      answer_zero: 'zagłosowań',
+      answer_one: 'zagłosowanie',
+      answer: 'zagłosowan(ia)',
     },
     buttons: {
       goToQuestions: 'Przeglądaj ankiety',

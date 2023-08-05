@@ -22,11 +22,7 @@ const Stats = ({ count }: Props) => {
           {formatNumber(count?.questions)}
         </Statistic.Value>
         <Statistic.Label className={styles.statsLabel}>
-          {
-            t('profilePage.stats.question', { returnObjects: true })[
-              count?.questions === 1 ? 'singular' : 'plural'
-            ]
-          }
+          {t('profilePage.stats.question', { count: count.questions })}
         </Statistic.Label>
       </Statistic>
       <Statistic>
@@ -34,11 +30,7 @@ const Stats = ({ count }: Props) => {
           {formatNumber(count?.answers)}
         </Statistic.Value>
         <Statistic.Label className={styles.statsLabel}>
-          {
-            t('profilePage.stats.answer', { returnObjects: true })[
-              count?.answers === 1 ? 'singular' : 'plural'
-            ]
-          }
+          {t('profilePage.stats.answer', { count: count.answers })}
         </Statistic.Label>
       </Statistic>
     </Statistic.Group>

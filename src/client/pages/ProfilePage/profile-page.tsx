@@ -8,7 +8,7 @@ import qs from 'qs'
 import { PageKey, State } from 'client/utils'
 import { UserAvatar, SectionContainer } from 'client/components'
 import { useGetUser } from 'client/api'
-import { removeBlob, getUserAvatarUrl } from 'client/services'
+import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
 import { setPageState } from 'client/store/actions'
 import { usePage } from 'client/hooks'
 
@@ -19,24 +19,13 @@ import styles from './profile-page.module.scss'
 const ProfilePage = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
+  const { pathname, search } = useLocation()
   const { navigateTo } = usePage()
 
   const authUser = useSelector((state: State) => state.api.user)
   const { AWS_BUCKET_URL } = useSelector((state: State) => state.environment)
 
-  const { pathname, search } = useLocation()
-
-  const {
-    data: profilePageData,
-    refetch,
-    isFetching,
-    isSuccess,
-    isError,
-  } = useGetUser({
-    onError: () => {
-      navigateTo({ path: '/profile?_id=' + authUser._id.toString() })
-    },
-  })
+  const { data: profilePageData, refetch, isFetching, isSuccess, isError } = useGetUser()
 
   useEffect(() => {
     if (pathname === '/profile') {
@@ -44,7 +33,11 @@ const ProfilePage = () => {
       if (_id) {
         removeBlob(getUserAvatarUrl(_id.toString(), AWS_BUCKET_URL))
       }
-      refetch()
+      refetch().then(res => {
+        if (res.isError && res.error?.msg) {
+          displaySnackBar(res.error.msg)
+        }
+      })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, search])

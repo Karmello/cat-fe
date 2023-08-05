@@ -19,11 +19,7 @@ type TError = {
   msg: AppMsg
 }
 
-type Args = {
-  onError: (err: TError) => void
-}
-
-export default ({ onError }: Args) => {
+export default () => {
   const { search } = useLocation()
 
   const { _id } = qs.parse(search.substring(1))
@@ -55,6 +51,5 @@ export default ({ onError }: Args) => {
   return useQuery<TData, TError>([ApiUrlPath.User, _id], getUser, {
     enabled: false,
     cacheTime: 0,
-    onError,
   })
 }
