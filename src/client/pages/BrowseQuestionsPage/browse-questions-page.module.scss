@@ -1,0 +1,12 @@
+.container {
+  display: flex;
+}
+
+.container > div:first-child {
+  min-width: 500px;
+  // flex: 1;
+}
+
+.container > div:last-child {
+  // flex: 3;
+}
