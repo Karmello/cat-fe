@@ -71,6 +71,7 @@ const QuestionModal = () => {
         </Modal>
       </TransitionablePortal>
     )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     data?.data,
     isFetchingQuestion,

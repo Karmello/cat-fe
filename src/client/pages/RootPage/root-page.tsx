@@ -27,7 +27,7 @@ import {
   isLoggedIn,
   getLocalAuthUser,
   getLocalLastUserConfig,
-  initSocket,
+  initUserSocket,
 } from 'client/services'
 
 import TopBar from './TopBar/top-bar'
@@ -101,7 +101,7 @@ const RootPage = () => {
         token,
       }).then(
         data => {
-          initSocket(dispatch, navigateTo, data.user._id.toString())
+          initUserSocket(data.user._id.toString())
           setIsAppLoading(false)
         },
         () => {

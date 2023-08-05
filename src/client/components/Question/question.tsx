@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Divider, Button } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
 import { UseFormReset } from 'react-hook-form'
+import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
@@ -18,6 +19,8 @@ import {
   displaySnackBar,
   displaySnackBarWithLink,
   isAccountConfirmed,
+  initQuestionSocket,
+  killQuestionSocket,
 } from 'client/services'
 
 import {
@@ -46,9 +49,11 @@ type Props = {
 
 const Question = ({ data, isMakingRequest }: Props) => {
   const { t } = useTranslation()
-  const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
   const { pathname } = useLocation()
   const dispatch = useDispatch()
+  const queryClient = useQueryClient()
+
+  const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
 
   const { tab, user, categories, search, pageNo } = useSelector(
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE
@@ -58,6 +63,14 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
   const { newQuestion } = useSelector((state: State) => state.api)
   const { user: authUser } = useSelector((state: State) => state.api)
+
+  useEffect(() => {
+    if (data?.meta?.voting && !isEmpty(data.meta.voting)) {
+      initQuestionSocket(data._id.toString(), queryClient)
+    } else {
+      killQuestionSocket()
+    }
+  }, [data?._id, data?.meta?.voting, queryClient])
 
   const { data: questionsData } = useGetQuestions({
     params: {

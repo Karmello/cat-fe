@@ -9,7 +9,7 @@ import {
   getAccountStatus,
   setLoggedIn,
   getLocalLastUserConfig,
-  initSocket,
+  initUserSocket,
 } from 'client/services'
 
 import {
@@ -48,7 +48,7 @@ const AuthPage = () => {
       i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
 
-      initSocket(dispatch, navigateTo, data.user._id.toString())
+      initUserSocket(data.user._id.toString())
 
       if (redirectQuestionId) {
         navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
@@ -68,7 +68,7 @@ const AuthPage = () => {
     onSuccess: data => {
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
 
-      initSocket(dispatch, navigateTo, data.user._id.toString())
+      initUserSocket(data.user._id.toString())
 
       if (redirectQuestionId) {
         navigateTo({ path: '/question', query: { _id: redirectQuestionId } })

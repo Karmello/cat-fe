@@ -79,8 +79,6 @@ const CreateQuestionPage = () => {
     }
   }
 
-  console.log(i18n.language)
-
   return (
     <SectionContainer name={PageKey.CreateQuestionPage}>
       <NewQuestionForm

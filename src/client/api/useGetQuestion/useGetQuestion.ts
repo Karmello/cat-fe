@@ -60,7 +60,6 @@ export default (args: Args) => {
     enabled: false,
     cacheTime: 0,
     keepPreviousData: true,
-    // refetchInterval: 5000,
     onError: err => {
       dispatch(toggleModal(ModalName.QuestionModal, false, null))
       if (err?.msg) {
