@@ -85,7 +85,7 @@ export default {
       },
     },
     activationBox: {
-      description: 'Aby aktywować konto, musisz potwierdzić swój email.',
+      description: 'Proszę potwierdź swój adres email w celu aktywacji konta.',
       buttons: {
         send: 'Wyślij link aktywacyjny',
         sent: 'Link aktywacyjny wysłany',

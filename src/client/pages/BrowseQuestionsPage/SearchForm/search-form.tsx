@@ -77,13 +77,15 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
   return (
     <>
       {user && user.id !== apiUser._id && (
-        <div className={globalStyles.centered}>
-          <Label size="large" className={globalStyles.categoryChip}>
-            {t('browseQuestionsPage.buttons.createdBy', { username: user.username })}
-            <Icon name="delete" onClick={onUserFilterClear} />
-          </Label>
+        <>
+          <div className={globalStyles.centered}>
+            <Label size="large" className={globalStyles.categoryChip}>
+              {t('browseQuestionsPage.buttons.createdBy', { username: user.username })}
+              <Icon name="delete" onClick={onUserFilterClear} />
+            </Label>
+          </div>
           <Divider hidden section />
-        </div>
+        </>
       )}
       <Form
         onSubmit={handleSubmit(data => {
