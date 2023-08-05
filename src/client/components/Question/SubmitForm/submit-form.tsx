@@ -121,7 +121,10 @@ const SubmitForm = ({
                         (exact && selectedCount === exact) ||
                         (!exact && selectedCount === range.max)
                       ) {
-                        return
+                        const lastSelectedIndex = values(votes).lastIndexOf(true)
+                        if (lastSelectedIndex !== -1) {
+                          votes[lastSelectedIndex] = false
+                        }
                       }
                       votes[i] = true
 
