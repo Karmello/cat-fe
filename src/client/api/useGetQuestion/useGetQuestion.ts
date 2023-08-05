@@ -1,16 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
-import { useDispatch } from 'react-redux'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
-import { toggleModal } from 'client/store/actions'
-import { ModalName } from 'client/utils'
-
-import {
-  fetch,
-  getAbortController,
-  displaySnackBar,
-  getLocalAuthUser,
-} from 'client/services'
+import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
 type TData = {
   count: number
@@ -23,11 +14,9 @@ type TError = {
 
 type Args = {
   questionId: string
-  onError?: (err: TError) => void
 }
 
 export default (args: Args) => {
-  const dispatch = useDispatch()
   const getQuestion = async () => {
     const token = getLocalAuthUser().token
 
@@ -60,13 +49,5 @@ export default (args: Args) => {
     enabled: false,
     cacheTime: 0,
     keepPreviousData: true,
-    onError: err => {
-      dispatch(toggleModal(ModalName.QuestionModal, false, null))
-      if (err?.msg) {
-        displaySnackBar(err.msg)
-      }
-
-      args.onError?.(err)
-    },
   })
 }

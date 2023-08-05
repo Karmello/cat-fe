@@ -22,9 +22,9 @@ const QuestionPage = () => {
     isFetching: isFetchingQuestion,
   } = useGetQuestion({
     questionId: String(_id),
-    onError: () => {
-      navigateTo({ path: '/browse', replaceInHistory: true })
-    },
+    // onError: () => {
+    //   navigateTo({ path: '/browse', replaceInHistory: true })
+    // },
   })
 
   useEffect(() => {

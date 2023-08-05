@@ -70,7 +70,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
     } else {
       stopQuestionSocket()
     }
-  }, [queryClient, data?._id, data?.meta?.voting, isInReanswerMode])
+  }, [queryClient, dispatch, data?._id, data?.meta?.voting, isInReanswerMode])
 
   const { data: questionsData } = useGetQuestions({
     params: {

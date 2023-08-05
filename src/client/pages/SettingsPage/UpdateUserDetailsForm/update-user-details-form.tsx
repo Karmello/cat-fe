@@ -154,10 +154,6 @@ const UpdateUserDetailsForm = () => {
     <div className={styles.container}>
       <Form
         onSubmit={handleSubmit(async (data: UpdateUserDetailsFormValues) => {
-          console.log(data, {
-            ...data,
-            dateOfBirth: moment(data.dateOfBirth).format(DATE_FORMAT),
-          })
           return updateUser({
             ...data,
             dateOfBirth: moment(data.dateOfBirth).format(DATE_FORMAT),
@@ -202,7 +198,6 @@ const UpdateUserDetailsForm = () => {
                         const date = data.value as Date
                         if (date) {
                           date.setHours(-new Date(date).getTimezoneOffset() / 60)
-                          console.log(date.toString())
                           ;(e.target as HTMLInputElement).value = date.toString()
                         } else {
                           ;(e.target as HTMLInputElement).value = null

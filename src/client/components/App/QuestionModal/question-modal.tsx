@@ -7,6 +7,7 @@ import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { Question } from 'client/components'
 import { useGetQuestion } from 'client/api'
+import { displaySnackBar } from 'client/services'
 
 import styles from './question-modal.module.scss'
 
@@ -31,9 +32,14 @@ const QuestionModal = () => {
   useEffect(() => {
     if (questionModal.questionId) {
       document.getElementById('question-modal').scrollTo(0, 0)
-      refetch()
+      refetch().then(res => {
+        if (res.isError && res.error?.msg) {
+          dispatch(toggleModal(ModalName.QuestionModal, false, null))
+          displaySnackBar(res.error.msg)
+        }
+      })
     }
-  }, [questionModal.questionId, refetch])
+  }, [questionModal.questionId, refetch, dispatch])
 
   return useMemo(() => {
     if (!questionModal.questionId) {
