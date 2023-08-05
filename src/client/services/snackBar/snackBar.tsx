@@ -5,8 +5,12 @@ import i18n from 'client/dictionary/i18n'
 
 const { t } = i18n
 
-export const displaySnackBar = ({ type, text }: AppMsg) => {
-  toast[type](text)
+export const displaySnackBar = ({ code, type, text }: AppMsg) => {
+  if (code) {
+    toast[type](t(`apiMsgs.${code}`))
+  } else {
+    toast[type](text)
+  }
 }
 
 export const displaySnackBarWithLink = (

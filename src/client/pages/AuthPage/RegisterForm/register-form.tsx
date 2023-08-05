@@ -56,7 +56,7 @@ const LoginForm = ({
       if (err?.msg) {
         setRegisApiErrors({
           ...regisApiErrors,
-          country: err.msg.text,
+          country: t(`apiMsgs.${err.msg.code}`),
         })
       }
     },

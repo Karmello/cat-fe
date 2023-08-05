@@ -29,7 +29,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
       onError: err => {
         if (err?.msg) {
           form.setError('categories', {
-            message: err.msg.text,
+            message: t(`apiMsgs.${err.msg.code}`),
           })
         }
       },

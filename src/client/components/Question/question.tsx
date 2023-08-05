@@ -152,18 +152,29 @@ const Question = ({ data, isMakingRequest }: Props) => {
       if (!values(formValues.votes).some(selected => selected)) return
 
       if (!isInReanswerMode) {
-        return createAnswer({ question, formValues }).then(() => {
-          refetchQuestion().then(() => {
-            reset()
+        return createAnswer({ question, formValues })
+          .then(() => {
+            refetchQuestion().then(
+              () => reset(),
+              () => reset()
+            )
           })
-        })
+          .catch(() => null)
       } else {
-        return updateAnswer({ question, formValues }).then(() => {
-          refetchQuestion().then(() => {
-            reset()
-            setIsInReanswerMode(false)
+        return updateAnswer({ question, formValues })
+          .then(() => {
+            refetchQuestion().then(
+              () => {
+                reset()
+                setIsInReanswerMode(false)
+              },
+              () => {
+                reset()
+                setIsInReanswerMode(false)
+              }
+            )
           })
-        })
+          .catch(() => null)
       }
     } else {
       dispatch(toggleModal(ModalName.NoAccessModal, true))

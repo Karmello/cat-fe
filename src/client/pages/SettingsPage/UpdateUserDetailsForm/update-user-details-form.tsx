@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Form, Button, Divider, Grid } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 import { useTranslation } from 'react-i18next'
+import moment from 'moment'
 
 import {
   USERNAME_MAX_LENGTH,
@@ -13,6 +14,7 @@ import {
   Sex,
   AppMsgCode,
   EMAIL_MAX_LENGTH,
+  DATE_FORMAT,
 } from 'atw-shared/utils'
 
 import { hasCredentialAllCharsValid, isEmailValid } from 'atw-shared/validation'
@@ -54,7 +56,7 @@ const UpdateUserDetailsForm = () => {
     formState: { errors, isDirty },
     reset,
     setError,
-  } = useForm({
+  } = useForm<UpdateUserDetailsFormValues>({
     mode: 'onChange',
     defaultValues: {
       email,
@@ -70,7 +72,7 @@ const UpdateUserDetailsForm = () => {
       if (err?.msg) {
         setApiErrors({
           ...apiErrors,
-          country: err.msg.text,
+          country: t(`apiMsgs.${err.msg.code}`),
         })
       }
     },
@@ -151,8 +153,15 @@ const UpdateUserDetailsForm = () => {
   return (
     <div className={styles.container}>
       <Form
-        onSubmit={handleSubmit(data => {
-          return updateUser(data)
+        onSubmit={handleSubmit(async (data: UpdateUserDetailsFormValues) => {
+          console.log(data, {
+            ...data,
+            dateOfBirth: moment(data.dateOfBirth).format(DATE_FORMAT),
+          })
+          return updateUser({
+            ...data,
+            dateOfBirth: moment(data.dateOfBirth).format(DATE_FORMAT),
+          }).catch(() => null)
         })}
       >
         <Form.Input
@@ -193,6 +202,7 @@ const UpdateUserDetailsForm = () => {
                         const date = data.value as Date
                         if (date) {
                           date.setHours(-new Date(date).getTimezoneOffset() / 60)
+                          console.log(date.toString())
                           ;(e.target as HTMLInputElement).value = date.toString()
                         } else {
                           ;(e.target as HTMLInputElement).value = null

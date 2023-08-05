@@ -2,7 +2,7 @@ import { Lang } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'Create new survey',
+    header: 'New survey',
     fields: {
       yourQuestion: 'Question',
       answerNumber: 'Option {{ n }}',

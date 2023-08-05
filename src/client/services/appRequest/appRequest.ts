@@ -1,4 +1,5 @@
-import { displayRequestTimeoutError } from 'client/services'
+import { displayRequestTimeoutError, getLocalLastUserConfig } from 'client/services'
+import { DEFAULT_LANG } from 'client/utils'
 
 const API_PATH = process.env.API_PATH
 const MIN_REQ_TIME_MS = 300
@@ -35,7 +36,13 @@ export const fetch = async (
 ): Promise<Response> => {
   const timestamp = Date.now()
 
-  const res = await global.fetch(API_PATH + input, init)
+  const res = await global.fetch(API_PATH + input, {
+    ...init,
+    headers: {
+      ...init.headers,
+      language: getLocalLastUserConfig()?.lang || DEFAULT_LANG,
+    },
+  })
 
   if (Date.now() - timestamp < minReqTimeMs) {
     await new Promise(resolve =>

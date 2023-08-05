@@ -6,14 +6,13 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
 import { AppMsgCode } from 'atw-shared/utils'
-import { DEFAULT_THEME, State } from 'client/utils'
+import { State } from 'client/utils'
 import { RootPage } from 'client/pages'
 
 import {
   displaySnackBar,
   setLoggedOut,
   closeAllModals,
-  getLocalLastUserConfig,
   getLocalAuthUser,
   removeLocalAuthUser,
 } from 'client/services'
@@ -80,7 +79,7 @@ const App = () => {
         <ToastContainer
           position="bottom-right"
           autoClose={5000}
-          theme={getLocalLastUserConfig().theme || DEFAULT_THEME}
+          theme="colored"
           closeOnClick
           hideProgressBar
           closeButton={false}

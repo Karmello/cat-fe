@@ -16,7 +16,7 @@ type Props = {
 
 const Stats = ({ currentQuestion }: Props) => {
   useEffect(() => {
-    document.getElementById('columnChartContainer').scrollTo(0, 0)
+    document.getElementById('columnChartContainer')?.scrollTo(0, 0)
   }, [currentQuestion._id])
 
   const votesData = getVotesData(currentQuestion)
