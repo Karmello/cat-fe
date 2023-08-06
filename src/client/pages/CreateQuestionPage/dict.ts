@@ -32,7 +32,7 @@ export default {
       maxNumOfVotes: 'Maksymalna liczba odpowiedzi',
       categories: {
         label: 'Kategorie',
-        placeholder: 'Wybierz (max 3) ...',
+        placeholder: 'wybierz (max 3) ...',
         noResultsMessage: 'Pusto',
       },
     },

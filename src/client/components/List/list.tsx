@@ -1,5 +1,5 @@
 import { ReactNode } from 'react'
-import { Placeholder, Header, Button, Divider } from 'semantic-ui-react'
+import { Header, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
@@ -31,36 +31,25 @@ const List = ({
 
   return (
     <>
-      {title && (
+      {title && !isLoading ? (
         <>
           <Header as="h4" className={globalStyles.text}>
             {title}
           </Header>
           <Divider />
         </>
-      )}
-      <div className={styles.list}>
-        <div className={styles.loaderContainer}>
-          {isLoading && (
-            <Placeholder fluid className={styles.placeholder}>
-              <Placeholder.Image />
-            </Placeholder>
-          )}
-          {!isLoading && !data.length && (
-            <div
-              className={classNames(globalStyles.centered, styles.noItemsInfoContainer)}
-            >
-              <Header
-                as="h4"
-                content={noItemsMsg || t('common.info.nothingToDisplay')}
-                className={globalStyles.text}
-              />
-            </div>
-          )}
-        </div>
-        <div className={styles.itemsContainer} style={{ padding: data?.length ? 15 : 0 }}>
-          {data.map(renderItem)}
-        </div>
+      ) : null}
+      <div className={styles.itemsContainer}>
+        {!isLoading && !data.length && (
+          <div className={classNames(globalStyles.centered, styles.noItemsInfoContainer)}>
+            <Header
+              as="h4"
+              content={noItemsMsg || t('common.info.nothingToDisplay')}
+              className={globalStyles.text}
+            />
+          </div>
+        )}
+        {data.map(renderItem)}
       </div>
       {displayScrollTopBtn && (
         <>

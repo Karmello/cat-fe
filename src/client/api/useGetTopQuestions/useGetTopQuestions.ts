@@ -58,6 +58,7 @@ export default (args?: Args) => {
 
   return useQuery<TData, TError>([ApiUrlPath.Questions, Filter.Top], getTopQuestions, {
     enabled: pathname === '/home' && !isQuestionModalOpen,
+    keepPreviousData: true,
     refetchInterval: TEN_MINUTES,
     refetchIntervalInBackground: true,
     staleTime: TEN_MINUTES,

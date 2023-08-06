@@ -1,130 +1,55 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`list snapshots has no items 1`] = `
-[
-  "",
+<div
+  className="itemsContainer"
+>
   <div
-    className="list"
+    className="centered noItemsInfoContainer"
   >
-    <div
-      className="loaderContainer"
-    >
-      <div
-        className="centered noItemsInfoContainer"
-      >
-        <h4
-          className="ui header text"
-        />
-      </div>
-    </div>
-    <div
-      className="itemsContainer"
-      style={
-        {
-          "padding": 0,
-        }
-      }
+    <h4
+      className="ui header text"
     />
-  </div>,
-]
+  </div>
+</div>
 `;
 
 exports[`list snapshots has two items 1`] = `
-[
-  "",
-  <div
-    className="list"
-  >
-    <div
-      className="loaderContainer"
-    />
-    <div
-      className="itemsContainer"
-      style={
-        {
-          "padding": 15,
-        }
-      }
-    >
-      <div>
-        Item 1
-      </div>
-      <div>
-        Item 2
-      </div>
-    </div>
-  </div>,
-]
+<div
+  className="itemsContainer"
+>
+  <div>
+    Item 1
+  </div>
+  <div>
+    Item 2
+  </div>
+</div>
 `;
 
 exports[`list snapshots has two items, title and is loading 1`] = `
-[
-  <h4
-    className="ui header text"
-  >
-    my-list
-  </h4>,
-  <div
-    className="ui divider"
-  />,
-  <div
-    className="list"
-  >
-    <div
-      className="loaderContainer"
-    >
-      <div
-        className="ui fluid placeholder placeholder"
-      >
-        <div
-          className="image"
-        />
-      </div>
-    </div>
-    <div
-      className="itemsContainer"
-      style={
-        {
-          "padding": 15,
-        }
-      }
-    >
-      <div>
-        Item 1
-      </div>
-      <div>
-        Item 2
-      </div>
-    </div>
-  </div>,
-]
+<div
+  className="itemsContainer"
+>
+  <div>
+    Item 1
+  </div>
+  <div>
+    Item 2
+  </div>
+</div>
 `;
 
 exports[`list snapshots has undefined data prop 1`] = `
-[
-  "",
+<div
+  className="itemsContainer"
+>
   <div
-    className="list"
+    className="centered noItemsInfoContainer"
   >
-    <div
-      className="loaderContainer"
-    >
-      <div
-        className="centered noItemsInfoContainer"
-      >
-        <h4
-          className="ui header text"
-        />
-      </div>
-    </div>
-    <div
-      className="itemsContainer"
-      style={
-        {
-          "padding": 0,
-        }
-      }
+    <h4
+      className="ui header text"
     />
-  </div>,
-]
+  </div>
+</div>
 `;
