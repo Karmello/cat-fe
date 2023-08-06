@@ -66,7 +66,14 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
           />
         )}
         icon={
-          search ? <Icon name="close" link onClick={onSearchClearClick} /> : undefined
+          search ? (
+            <Icon
+              className={globalStyles.icon}
+              name="close"
+              link
+              onClick={onSearchClearClick}
+            />
+          ) : undefined
         }
         fluid
       />
@@ -79,9 +86,13 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
       {user && user.id !== apiUser._id && (
         <>
           <div className={globalStyles.centered}>
-            <Label size="large" className={globalStyles.categoryChip}>
+            <Label size="large" className={globalStyles.chip}>
               {t('browseQuestionsPage.buttons.createdBy', { username: user.username })}
-              <Icon name="delete" onClick={onUserFilterClear} />
+              <Icon
+                name="delete"
+                onClick={onUserFilterClear}
+                className={globalStyles.icon}
+              />
             </Label>
           </div>
           <Divider hidden section />

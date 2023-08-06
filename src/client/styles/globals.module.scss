@@ -53,6 +53,18 @@
   background-color: var(--bg-inverted) !important;
 }
 
+.chip {
+  padding: 10px 15px 11px 15px !important;
+  background-color: var(--category-chip-bg) !important;
+  color: var(--category-chip) !important;
+  font-weight: normal !important;
+}
+
+.chip i {
+  position: relative;
+  top: 1px;
+}
+
 .categoryChip {
   margin: 0 6px 6px 0 !important;
   background-color: var(--category-chip-bg) !important;

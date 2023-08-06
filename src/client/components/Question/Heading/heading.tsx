@@ -7,7 +7,7 @@ import moment from 'moment'
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { State, DATE_TIME_FORMAT } from 'client/utils'
 import { UserAvatar } from 'client/components'
-import { passedSince } from 'client/services'
+import { isLoggedIn, passedSince } from 'client/services'
 import { useGetQuestionCategories } from 'client/api'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -19,11 +19,14 @@ type Props = {
 
 const Heading = ({ data }: Props) => {
   const { t, i18n } = useTranslation()
+
   const { accountStatus } = useSelector((state: State) => state.app)
+  const { user } = useSelector((state: State) => state.api)
 
   const { data: questionCategories } = useGetQuestionCategories({})
 
   const hideAnswersCountInfo = !data?.meta?.voting || isEmpty(data.meta?.voting)
+  const isTerminated = isLoggedIn(user) && data.terminatedAt
 
   const onAvatarClick = () => {
     window.open('/profile?_id=' + data.creatorId, '_blank')
@@ -102,7 +105,11 @@ const Heading = ({ data }: Props) => {
           />
         </div>
       </div>
-      <Header as="h3" className={styles.questionTextHeader}>
+      <Header
+        as="h3"
+        className={styles.questionTextHeader}
+        style={{ textDecoration: isTerminated ? 'line-through' : 'initial' }}
+      >
         {data.text}
       </Header>
     </Segment>
