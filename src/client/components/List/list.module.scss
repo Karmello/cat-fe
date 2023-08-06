@@ -1,9 +1,14 @@
+.container {
+  position: relative;
+}
+
 .itemsContainer {
   display: flex;
   flex-flow: row wrap;
   justify-content: center;
+  min-height: 100px;
 }
 
 .noItemsInfoContainer {
-  margin-top: 15px;
+  margin-top: 43px;
 }

@@ -30,8 +30,8 @@ const List = ({
   const { t } = useTranslation()
 
   return (
-    <>
-      {title && !isLoading ? (
+    <div className={styles.container}>
+      {title ? (
         <>
           <Header as="h4" className={globalStyles.text}>
             {title}
@@ -39,7 +39,7 @@ const List = ({
           <Divider />
         </>
       ) : null}
-      <div className={styles.itemsContainer}>
+      <div className={styles.itemsContainer} style={{ opacity: isLoading ? 0.5 : 1 }}>
         {!isLoading && !data.length && (
           <div className={classNames(globalStyles.centered, styles.noItemsInfoContainer)}>
             <Header
@@ -65,7 +65,7 @@ const List = ({
           </div>
         </>
       )}
-    </>
+    </div>
   )
 }
 
