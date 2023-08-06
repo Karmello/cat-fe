@@ -79,6 +79,7 @@ const HomePage = () => {
           />
         </div>
         <Divider hidden section />
+        <Divider hidden section />
         <UsersList />
         <Divider hidden />
         <QuestionsList
