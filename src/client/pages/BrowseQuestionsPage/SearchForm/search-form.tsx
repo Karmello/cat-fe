@@ -8,6 +8,7 @@ import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
 import { PageKey, State, BrowseQuestionsFormValues } from 'client/utils'
 import { setPageState } from 'client/store/actions'
 import { useGetQuestionCategories } from 'client/api'
+import { formatUsername } from 'client/helpers'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
@@ -87,7 +88,9 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
         <>
           <div className={globalStyles.centered}>
             <Label size="large" className={globalStyles.chip}>
-              {t('browseQuestionsPage.buttons.createdBy', { username: user.username })}
+              {t('browseQuestionsPage.buttons.createdBy', {
+                username: formatUsername(user.username),
+              })}
               <Icon
                 name="delete"
                 onClick={onUserFilterClear}
