@@ -41,19 +41,7 @@ const ReportQuestionModal = () => {
     },
   })
 
-  const { mutateAsync: createReport, isLoading: isCreatingReport } = useCreateReport({
-    onSuccess: data => {
-      dispatch(toggleModal(ModalName.ReportQuestionModal, false))
-      if (data?.msg) {
-        displaySnackBar(data.msg)
-      }
-    },
-    onError: err => {
-      if (err?.msg) {
-        displaySnackBar(err.msg)
-      }
-    },
-  })
+  const { mutateAsync: createReport, isLoading: isCreatingReport } = useCreateReport()
 
   useEffect(() => {
     if (!isReportQuestionModalOpen) {
@@ -131,6 +119,19 @@ const ReportQuestionModal = () => {
             content={t('common.buttons.report')}
             onClick={handleSubmit(({ reasons }) => {
               return createReport({ questionId, reasons })
+                .then(data => {
+                  dispatch(toggleModal(ModalName.ReportQuestionModal, false))
+                  if (data?.msg) {
+                    displaySnackBar(data.msg)
+                  }
+                })
+                .catch(err => {
+                  dispatch(toggleModal(ModalName.ReportQuestionModal, false))
+                  dispatch(toggleModal(ModalName.QuestionModal, false, null))
+                  if (err?.msg) {
+                    displaySnackBar(err.msg)
+                  }
+                })
             })}
             className={globalStyles.warningBtn}
           />

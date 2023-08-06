@@ -17,12 +17,7 @@ type TVariables = {
   reasons: ReportReason[]
 }
 
-type Args = {
-  onSuccess: (data: TData) => void
-  onError: (err: TError) => void
-}
-
-export default ({ onSuccess, onError }: Args) => {
+export default () => {
   const createReport = async ({ questionId, reasons }: TVariables) => {
     const token = getLocalAuthUser().token
 
@@ -53,8 +48,5 @@ export default ({ onSuccess, onError }: Args) => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(createReport, {
-    onSuccess,
-    onError,
-  })
+  return useMutation<TData, TError, TVariables>(createReport)
 }
