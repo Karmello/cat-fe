@@ -103,31 +103,11 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
   const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
 
-  const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
-    useFollowQuestion({
-      onSuccess: () => {
-        refetchQuestion()
-      },
-      onError: err => {
-        if (err?.msg) {
-          displaySnackBar(err.msg)
-          refetchQuestion()
-        }
-      },
-    })
+  const { mutateAsync: followQuestion, isLoading: isLoadingFollowQuestion } =
+    useFollowQuestion()
 
-  const { mutate: unfollowQuestion, isLoading: isLoadingUnfollowQuestion } =
-    useUnfollowQuestion({
-      onSuccess: () => {
-        refetchQuestion()
-      },
-      onError: err => {
-        if (err?.msg) {
-          displaySnackBar(err.msg)
-          refetchQuestion()
-        }
-      },
-    })
+  const { mutateAsync: unfollowQuestion, isLoading: isLoadingUnfollowQuestion } =
+    useUnfollowQuestion()
 
   const onSubmit = async (
     formValues: QuestionSubmitFormValues,
@@ -199,8 +179,27 @@ const Question = ({ data, isMakingRequest }: Props) => {
     if (isFollowable) {
       if (!question.meta?.isFollowedByRequestor) {
         followQuestion({ questionId: String(question?._id) })
+          .then(() => {
+            refetchQuestion()
+          })
+          .catch(err => {
+            if (err?.msg) {
+              displaySnackBar(err.msg)
+              dispatch(toggleModal(ModalName.QuestionModal, false, null))
+            }
+          })
       } else {
         unfollowQuestion({ questionId: String(question?._id) })
+          .then(() => {
+            refetchQuestion()
+          })
+          .catch(err => {
+            console.log(err)
+            if (err?.msg) {
+              displaySnackBar(err.msg)
+              dispatch(toggleModal(ModalName.QuestionModal, false, null))
+            }
+          })
       }
     }
   }

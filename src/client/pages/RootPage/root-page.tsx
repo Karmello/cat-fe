@@ -28,6 +28,7 @@ import {
   getLocalAuthUser,
   getLocalLastUserConfig,
   startUserSocket,
+  killQuestionSocket,
 } from 'client/services'
 
 import TopBar from './TopBar/top-bar'
@@ -50,11 +51,13 @@ const paths = [
 
 const RootPage = () => {
   const { t, i18n } = useTranslation()
-  const { user } = useSelector((state: State) => state.api)
   const dispatch = useDispatch()
   const { pathname } = useLocation()
   const { isAppLoading, setIsAppLoading } = useAppContext()
   const { navigateTo } = usePage()
+
+  const { user } = useSelector((state: State) => state.api)
+  const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
 
   const { mutateAsync: authenticate } = useAuthenticateUser({
     authType: 'TOKEN',
@@ -111,6 +114,12 @@ const RootPage = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  useEffect(() => {
+    if (!['/home', '/browse', '/question'].includes(pathname) || !questionId) {
+      killQuestionSocket()
+    }
+  }, [pathname, questionId])
 
   return useMemo(() => {
     if (isAppLoading) {

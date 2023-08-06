@@ -15,12 +15,7 @@ type TVariables = {
   questionId: string
 }
 
-type Args = {
-  onSuccess: (data: TData) => void
-  onError: (err: TError) => void
-}
-
-export default ({ onSuccess, onError }: Args) => {
+export default () => {
   const unfollowQuestion = async ({ questionId }: TVariables) => {
     const token = getLocalAuthUser().token
 
@@ -50,8 +45,5 @@ export default ({ onSuccess, onError }: Args) => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(unfollowQuestion, {
-    onSuccess,
-    onError,
-  })
+  return useMutation<TData, TError, TVariables>(unfollowQuestion)
 }
