@@ -92,12 +92,6 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
           onSubmitClick(data)
         })}
       >
-        <Form.Input
-          label={t('browseQuestionsPage.fields.search.label')}
-          input={searchInput}
-          disabled={isLoading}
-        />
-        <Divider hidden />
         <Form.Dropdown
           label={t('browseQuestionsPage.fields.categories.label')}
           disabled={isLoading}
@@ -130,11 +124,17 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
           )}
         />
         <Divider hidden />
+        <Form.Input
+          label={t('browseQuestionsPage.fields.search.label')}
+          input={searchInput}
+          disabled={isLoading}
+        />
+        <Divider hidden />
         <div className={globalStyles.centered}>
           <Button
             className={globalStyles.primaryBtn}
             loading={isLoading}
-            content={t('browseQuestionsPage.buttons.search')}
+            content={t('common.buttons.search')}
           />
           <Button
             className={globalStyles.secondaryBtn}
@@ -142,7 +142,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
             onClick={onClearClick}
             disabled={isLoading}
           >
-            {t('browseQuestionsPage.buttons.clear')}
+            {t('common.buttons.clear')}
           </Button>
         </div>
       </Form>

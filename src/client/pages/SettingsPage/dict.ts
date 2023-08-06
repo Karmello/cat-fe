@@ -34,12 +34,12 @@ export default {
         username: 'Username',
         dateOfBirth: {
           label: 'Date of birth',
-          placeholder: 'Select ...',
+          placeholder: 'select ...',
           format: 'DD-MM-YYYY',
         },
         country: {
           label: 'Country of residence',
-          placeholder: 'Select ...',
+          placeholder: 'select ...',
         },
         sex: 'Sex',
       },
@@ -111,12 +111,12 @@ export default {
         username: 'Nazwa użytkownika',
         dateOfBirth: {
           label: 'Data urodzenia',
-          placeholder: 'Wybierz ...',
+          placeholder: 'wybierz ...',
           format: 'DD-MM-YYYY',
         },
         country: {
           label: 'Miejsce zamieszkania',
-          placeholder: 'Wybierz ...',
+          placeholder: 'wybierz ...',
         },
         sex: 'Płeć',
       },

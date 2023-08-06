@@ -14,24 +14,22 @@ export default {
       },
       categories: {
         label: 'Categories',
-        placeholder: '...',
+        placeholder: 'select ...',
         noResultsMessage: 'Nothing to display',
       },
       search: {
-        label: 'Standalone words or exact phrase ("")',
-        placeholder: '...',
+        label: 'Text',
+        placeholder: 'word_a word_b   or   "exact phrase"',
       },
     },
     list: {
       total: 'Total',
       pagination: {
-        placeholder: 'Select ...',
+        placeholder: 'select ...',
         pageNo: 'Page #{{ pageNo }}',
       },
     },
     buttons: {
-      search: 'Search',
-      clear: 'Clear',
       createdBy: 'Created by {{ username }}',
     },
   },
@@ -48,24 +46,22 @@ export default {
       },
       categories: {
         label: 'Kategorie',
-        placeholder: '...',
+        placeholder: 'wybierz ...',
         noResultsMessage: 'Pusto',
       },
       search: {
-        label: 'Pojedyncze słowa lub dokładna fraza ("")',
-        placeholder: '...',
+        label: 'Tekst',
+        placeholder: 'słowo_a słowo_b   lub   "dokładna fraza"',
       },
     },
     list: {
       total: 'Znaleziono',
       pagination: {
-        placeholder: 'Wybierz ...',
+        placeholder: 'wybierz ...',
         pageNo: 'Strona #{{ pageNo }}',
       },
     },
     buttons: {
-      search: 'Szukaj',
-      clear: 'Wyczyść',
       createdBy: 'Utworzone przez {{ username }}',
     },
   },

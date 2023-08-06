@@ -20,6 +20,7 @@ export default {
       share: 'Share',
       create: 'Create',
       more: 'More',
+      search: 'Search',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',
@@ -65,6 +66,7 @@ export default {
       share: 'Udostępnij',
       create: 'Dodaj',
       more: 'Więcej',
+      search: 'Wyszukaj',
     },
     errors: {
       somethingWentWrong: 'Coś poszło nie tak !',
