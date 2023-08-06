@@ -100,23 +100,8 @@ const Question = ({ data, isMakingRequest }: Props) => {
     questionId: question?._id.toString(),
   })
 
-  const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer({
-    onError: err => {
-      refetchQuestion()
-      if (err?.msg) {
-        displaySnackBar(err.msg)
-      }
-    },
-  })
-
-  const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer({
-    onError: err => {
-      refetchQuestion()
-      if (err?.msg) {
-        displaySnackBar(err.msg)
-      }
-    },
-  })
+  const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
+  const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
 
   const { mutate: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion({
@@ -159,7 +144,12 @@ const Question = ({ data, isMakingRequest }: Props) => {
               () => reset()
             )
           })
-          .catch(() => null)
+          .catch(err => {
+            if (err?.msg) {
+              displaySnackBar(err.msg)
+              dispatch(toggleModal(ModalName.QuestionModal, false, null))
+            }
+          })
       } else {
         return updateAnswer({ question, formValues })
           .then(() => {
@@ -174,7 +164,12 @@ const Question = ({ data, isMakingRequest }: Props) => {
               }
             )
           })
-          .catch(() => null)
+          .catch(err => {
+            if (err?.msg) {
+              displaySnackBar(err.msg)
+              dispatch(toggleModal(ModalName.QuestionModal, false, null))
+            }
+          })
       }
     } else {
       dispatch(toggleModal(ModalName.NoAccessModal, true))

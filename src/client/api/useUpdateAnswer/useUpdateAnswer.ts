@@ -18,11 +18,7 @@ type TVariables = {
   formValues: QuestionSubmitFormValues
 }
 
-type Args = {
-  onError: (err: TError) => void
-}
-
-export default ({ onError }: Args) => {
+export default () => {
   const updateAnswer = async ({ question, formValues }: TVariables) => {
     const token = getLocalAuthUser().token
 
@@ -52,7 +48,5 @@ export default ({ onError }: Args) => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(updateAnswer, {
-    onError,
-  })
+  return useMutation<TData, TError, TVariables>(updateAnswer)
 }
