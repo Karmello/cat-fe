@@ -66,10 +66,15 @@ const TopBar = () => {
             simple
             item
             text={t('rootPage.topBar.browse.label')}
-            onClick={getOnClickHandler('/browse')}
             className={styles.dropdown}
           >
             <Dropdown.Menu className={styles.dropdownMenu}>
+              <Dropdown.Item
+                className={styles.dropdownItem}
+                onClick={getOnClickHandler('/browse')}
+              >
+                <span>{t('rootPage.topBar.browse.items.all')}</span>
+              </Dropdown.Item>
               <Dropdown.Item
                 className={styles.dropdownItem}
                 onClick={getOnClickHandler('/random')}

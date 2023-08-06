@@ -1,6 +1,7 @@
 import { ReactNode } from 'react'
 import { Placeholder, Header, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
+import classNames from 'classnames'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './list.module.scss'
@@ -46,8 +47,9 @@ const List = ({
             </Placeholder>
           )}
           {!isLoading && !data.length && (
-            <div className={globalStyles.centered}>
-              <Divider hidden section />
+            <div
+              className={classNames(globalStyles.centered, styles.noItemsInfoContainer)}
+            >
               <Header
                 as="h4"
                 content={noItemsMsg || t('common.info.nothingToDisplay')}

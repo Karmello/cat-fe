@@ -8,6 +8,7 @@ export default {
       browse: {
         label: 'Browse',
         items: {
+          all: 'All',
           random: 'Random',
         },
       },
@@ -52,6 +53,7 @@ export default {
       browse: {
         label: 'Przeglądaj',
         items: {
+          all: 'Wszystko',
           random: 'Losowo',
         },
       },

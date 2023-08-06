@@ -10,11 +10,8 @@ exports[`list snapshots has no items 1`] = `
       className="loaderContainer"
     >
       <div
-        className="centered"
+        className="centered noItemsInfoContainer"
       >
-        <div
-          className="ui hidden section divider"
-        />
         <h4
           className="ui header text"
         />
@@ -113,11 +110,8 @@ exports[`list snapshots has undefined data prop 1`] = `
       className="loaderContainer"
     >
       <div
-        className="centered"
+        className="centered noItemsInfoContainer"
       >
-        <div
-          className="ui hidden section divider"
-        />
         <h4
           className="ui header text"
         />

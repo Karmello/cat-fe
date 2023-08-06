@@ -28,7 +28,7 @@ import {
   getLocalAuthUser,
   getLocalLastUserConfig,
   startUserSocket,
-  killQuestionSocket,
+  stopQuestionSocket,
 } from 'client/services'
 
 import TopBar from './TopBar/top-bar'
@@ -117,7 +117,7 @@ const RootPage = () => {
 
   useEffect(() => {
     if (!['/home', '/browse', '/question'].includes(pathname) || !questionId) {
-      killQuestionSocket()
+      stopQuestionSocket()
     }
   }, [pathname, questionId])
 
