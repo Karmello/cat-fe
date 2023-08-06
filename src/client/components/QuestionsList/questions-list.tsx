@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { ModalName, SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { usePage } from 'client/hooks'
 import { List } from 'client/components'
 
 import ListItem from './list-item'
@@ -25,7 +24,6 @@ const QuestionsList = ({
 }: Props) => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
-  const { navigateTo } = usePage()
 
   const renderItem = (item: IQuestion, i: number) => {
     const onItemClick = () =>
@@ -39,22 +37,14 @@ const QuestionsList = ({
         )
       )
 
-    const onAvatarClick = () =>
-      !isLoading &&
-      navigateTo({
-        path: '/profile',
-        query: { _id: item.creatorId.toString() },
-        blockIfReqOn: true,
-      })
-
     return (
       <div key={i} className={styles.questionList}>
         <div className={styles.listItemContainer}>
           <ListItem
             activePage={activePage}
             item={item}
+            isLoading={isLoading}
             onItemClick={onItemClick}
-            onAvatarClick={onAvatarClick}
           />
         </div>
       </div>

@@ -1,10 +1,12 @@
 import { useSelector } from 'react-redux'
+import { useTranslation } from 'react-i18next'
 import { Header, Segment } from 'semantic-ui-react'
+import classNames from 'classnames'
 
 import { IQuestion } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { UserAvatar } from 'client/components'
-import { isLoggedIn } from 'client/services'
+import { isLoggedIn, passedSince } from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './list-item.module.scss'
@@ -12,15 +14,16 @@ import styles from './list-item.module.scss'
 type Props = {
   activePage: number
   item: IQuestion
+  isLoading: boolean
   onItemClick: () => void
-  onAvatarClick: () => void
 }
 
 const ListItem = (props: Props) => {
-  const { item, onItemClick } = props
+  const { t, i18n } = useTranslation()
 
   const { user } = useSelector((state: State) => state.api)
 
+  const { item, onItemClick } = props
   const isTerminated = isLoggedIn(user) && item.terminatedAt
 
   return (
@@ -39,6 +42,11 @@ const ListItem = (props: Props) => {
             as="h4"
             content={item.text}
           />
+          <div className={classNames(styles.infoContainer, globalStyles.text)}>
+            {t('question.content.creationTimePassed', {
+              timePassed: passedSince(item.createdAt, i18n.language),
+            })}
+          </div>
         </div>
       </div>
     </Segment>
