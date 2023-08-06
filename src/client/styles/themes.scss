@@ -9,6 +9,7 @@ $rose-red: #ab4e52;
 $crayola-red: #8c1127;
 $twinbed-blue: #bedbed;
 $chartreuse-yellow: #dfff00;
+$gray: #808080;
 
 $light-bg: $snow-white;
 $dark-bg: $charleston-green;
@@ -28,6 +29,7 @@ $dark-border: rgba(255, 255, 255, 0.1);
   --light-text: #{$light-text};
   --dark-text: #{$dark-text};
   --highlighted-text: #{$chartreuse-yellow};
+  --gray-text: #{$gray};
   --icon: #{$rose-red};
   --category-chip: #{$dark-text};
   --category-chip-bg: #{$twinbed-blue};

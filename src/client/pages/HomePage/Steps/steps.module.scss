@@ -1,5 +1,4 @@
-.title,
-.content {
+.title {
   color: var(--text) !important;
 }
 
@@ -8,6 +7,7 @@
 }
 
 .content {
+  color: var(--gray-text) !important;
   padding-left: 3px !important;
   padding-right: 25px !important;
   padding-bottom: 25px !important;

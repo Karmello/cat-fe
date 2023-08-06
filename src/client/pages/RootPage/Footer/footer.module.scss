@@ -22,18 +22,15 @@
   padding: 25px 15px 50px 15px;
 }
 
-.header,
-.content {
-  color: var(--light-text) !important;
-}
-
 .header {
+  color: var(--light-text) !important;
   text-decoration: underline !important;
 }
 
 .content {
+  color: var(--gray-text) !important;
   font-weight: normal !important;
-  text-align: left;
+  text-align: left !important;
 }
 
 .link {

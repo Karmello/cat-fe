@@ -29,9 +29,6 @@ const ListItem = (props: Props) => {
   return (
     <Segment basic className={styles.listItemContainer}>
       <div className={styles.listItem} onClick={onItemClick}>
-        <div className={styles.avatarContainer}>
-          <UserAvatar userId={item.creatorId.toString()} size="S" />
-        </div>
         <div className={styles.textContainer}>
           <Header
             className={globalStyles.text}
@@ -42,11 +39,14 @@ const ListItem = (props: Props) => {
             as="h4"
             content={item.text}
           />
-          <div className={classNames(styles.infoContainer, globalStyles.text)}>
+          <div className={classNames(styles.infoContainer, globalStyles.grayText)}>
             {t('question.content.creationTimePassed', {
               timePassed: passedSince(item.createdAt, i18n.language),
             })}
           </div>
+        </div>
+        <div className={styles.avatarContainer}>
+          <UserAvatar userId={item.creatorId.toString()} size="S" />
         </div>
       </div>
     </Segment>
