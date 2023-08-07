@@ -65,12 +65,12 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const { user: authUser } = useSelector((state: State) => state.api)
 
   useEffect(() => {
-    if (!isInReanswerMode && data?.meta?.voting && !isEmpty(data.meta.voting)) {
+    if (!isInReanswerMode && data?.answeredStats && !isEmpty(data?.answeredStats)) {
       startQuestionSocket(queryClient, data._id.toString())
     } else {
       stopQuestionSocket()
     }
-  }, [queryClient, dispatch, data?._id, data?.meta?.voting, isInReanswerMode])
+  }, [queryClient, dispatch, data?._id, data?.answeredStats, isInReanswerMode])
 
   const { data: questionsData } = useGetQuestions({
     params: {
@@ -177,7 +177,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   const onFollowBtnClick = () => {
     if (isFollowable) {
-      if (!question.meta?.isFollowedByRequestor) {
+      if (!question.isRequestorFollowing) {
         followQuestion({ questionId: String(question?._id) })
           .then(() => {
             refetchQuestion()
@@ -205,7 +205,8 @@ const Question = ({ data, isMakingRequest }: Props) => {
   }
 
   const useSwipeHandlers = pathname !== '/question'
-  const displaySubmitForm = isEmpty(question?.meta?.voting) || isInReanswerMode
+  const displaySubmitForm =
+    !question.answeredStats || isEmpty(question.answeredStats) || isInReanswerMode
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => {
@@ -267,12 +268,12 @@ const Question = ({ data, isMakingRequest }: Props) => {
                 <Button
                   className={globalStyles.secondaryBtn}
                   icon={
-                    question.meta?.isFollowedByRequestor
+                    question.isRequestorFollowing
                       ? APP_ICONS.unfollow
                       : APP_ICONS.followed
                   }
                   content={
-                    question.meta?.isFollowedByRequestor
+                    question.isRequestorFollowing
                       ? t('question.buttons.unfollow')
                       : t('question.buttons.follow')
                   }

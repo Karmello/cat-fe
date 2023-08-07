@@ -44,7 +44,7 @@ const ContextMenu = ({
       isReportable = user._id !== question.creatorId
     }
     isReanswerable =
-      !question.terminatedAt && question.meta?.voting && !isEmpty(question.meta?.voting)
+      !question.terminatedAt && question.answeredStats && !isEmpty(question.answeredStats)
   }
 
   const menuItems = [

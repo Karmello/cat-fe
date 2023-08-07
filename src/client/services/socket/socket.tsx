@@ -10,22 +10,19 @@ let questionSocket: Socket
 const getUpdatedQuestion = (
   currentData: { count: number; data: IQuestion[] },
   all,
-  answersCount: number
+  submittedTimes: number
 ) => {
   return {
     ...currentData,
     data: [
       {
         ...currentData.data[0],
-        meta: {
-          ...currentData.data[0].meta,
-          voting: {
-            ...currentData.data[0].meta.voting,
-            all,
-            answersCount,
-          },
+        submittedTimes,
+        answeredStats: {
+          ...currentData.data[0].answeredStats,
+          all,
         },
-      },
+      } as IQuestion,
     ],
   }
 }
@@ -42,8 +39,8 @@ const resetQuestionEventListeners = (queryClient: QueryClient, questionId: strin
       [ApiUrlPath.Question, questionId],
       (currentData: { count: number; data: IQuestion[] }) => {
         const question = currentData.data[0]
-        const answersCount = (question.meta.voting.answersCount += selectedIndexes.length)
-        const all = { ...question.meta.voting.all }
+        const answersCount = (question.submittedTimes += selectedIndexes.length)
+        const all = { ...question.answeredStats.all }
         selectedIndexes.forEach((i: number) => {
           all[i] += 1
         })
@@ -65,9 +62,9 @@ const resetQuestionEventListeners = (queryClient: QueryClient, questionId: strin
         [ApiUrlPath.Question, questionId],
         (currentData: { count: number; data: IQuestion[] }) => {
           const question = currentData.data[0]
-          let answersCount = question.meta.voting.answersCount
-          const all = { ...question.meta.voting.all }
-          question.answers.forEach((answer: string, i: number) => {
+          let answersCount = question.submittedTimes
+          const all = { ...question.answeredStats.all }
+          question.options.forEach((answer: string, i: number) => {
             if (oldSelectedIndexes.includes(i) && !newSelectedIndexes.includes(i)) {
               all[i] -= 1
               answersCount -= 1

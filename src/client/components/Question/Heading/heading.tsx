@@ -25,7 +25,7 @@ const Heading = ({ data }: Props) => {
 
   const { data: questionCategories } = useGetQuestionCategories({})
 
-  const hideAnswersCountInfo = !data?.meta?.voting || isEmpty(data.meta?.voting)
+  const hideAnswersCountInfo = !data.answeredStats || isEmpty(data.answeredStats)
   const isTerminated = isLoggedIn(user) && data.terminatedAt
 
   const onAvatarClick = () => {
@@ -88,7 +88,7 @@ const Heading = ({ data }: Props) => {
                   <div className={styles.textInfoParagraphContainer}>
                     <span>
                       {t('question.content.numOfVotesInfo', {
-                        count: data.meta?.voting?.answersCount,
+                        count: data.submittedTimes,
                       })}
                     </span>
                   </div>

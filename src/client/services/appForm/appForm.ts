@@ -39,8 +39,8 @@ export const getSubmitQuestionInitialValues = (
 
   // when reanswering
   if (question) {
-    times(question.meta?.voting.requestor.length, i => {
-      values.votes[question.meta?.voting.requestor[i]] = true
+    times(question.answeredStats.byRequestor.length, i => {
+      values.votes[question.answeredStats.byRequestor[i]] = true
     })
   }
 

@@ -52,8 +52,8 @@ const SubmitForm = ({
   }, [question._id, reset])
 
   const {
-    answers,
-    numOfVotes: { exact, range },
+    options,
+    selectableOptions: { exact, range },
   } = question
 
   const selectedAnswersCount = values(votes).filter(selected => selected).length
@@ -110,7 +110,7 @@ const SubmitForm = ({
           render={({ field: { value: votes, onChange } }) => {
             return (
               <>
-                {answers.map((answer, i) => {
+                {options.map((answer, i) => {
                   const onClick = () => {
                     // selecting not selected
                     if (!votes[i]) {
@@ -139,7 +139,7 @@ const SubmitForm = ({
                     <div
                       key={question._id.toString() + '_' + i}
                       style={{
-                        marginBottom: i < answers.length - 1 ? '10px' : '0',
+                        marginBottom: i < options.length - 1 ? '10px' : '0',
                       }}
                     >
                       <div className={styles.answerParagraphContainer}>

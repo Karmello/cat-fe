@@ -28,7 +28,7 @@ const Stats = ({ currentQuestion }: Props) => {
     <div className={styles.stats}>
       <div className={styles.tableContainer}>
         <Segment id="question-stats-list" basic>
-          {[...currentQuestion.answers, ''].map((text, i) => {
+          {[...currentQuestion.options, ''].map((text, i) => {
             const votesCount = statsData[i]
               ? statsData[i].votes > 0
                 ? `${statsData[i].votes}x`
@@ -40,7 +40,7 @@ const Stats = ({ currentQuestion }: Props) => {
                 <div className={styles.row}>
                   <div>
                     <div className={styles.noCell}>
-                      {i < currentQuestion.answers.length && (
+                      {i < currentQuestion.options.length && (
                         <Header size="small" className={globalStyles.text}>
                           {i + 1}.
                         </Header>
@@ -50,7 +50,7 @@ const Stats = ({ currentQuestion }: Props) => {
                       <Header
                         size="small"
                         className={
-                          i < currentQuestion.answers.length &&
+                          i < currentQuestion.options.length &&
                           votesData[i] &&
                           votesData[i].didAuthUserVote
                             ? styles.textMarked
@@ -66,7 +66,7 @@ const Stats = ({ currentQuestion }: Props) => {
                       className={styles.votesCountCell}
                       style={{
                         borderLeft:
-                          votesCount && i < currentQuestion.answers.length
+                          votesCount && i < currentQuestion.options.length
                             ? '1px solid var(--border)'
                             : 'none',
                       }}
@@ -78,7 +78,7 @@ const Stats = ({ currentQuestion }: Props) => {
                   </div>
                 </div>
                 <Divider hidden className={styles.divider} />
-                {i === currentQuestion.answers.length - 1 && (
+                {i === currentQuestion.options.length - 1 && (
                   <Divider section className={styles.lastDivider} />
                 )}
               </div>
