@@ -24,6 +24,7 @@ export default {
     content: {
       creationTimePassed: 'Created {{ timePassed }}',
       terminationTimePassed: 'Terminated {{ timePassed }}',
+      submissionTimePassed: 'Answered {{ timePassed }}',
       creationDateTime: '({{ dateTime }})',
       terminationDateTime: '({{ dateTime }})',
       submittedTimes_one: '{{ count }} user voted',
@@ -53,6 +54,7 @@ export default {
     content: {
       creationTimePassed: 'Utworzono {{ timePassed }}',
       terminationTimePassed: 'Zakończono {{ timePassed }}',
+      submissionTimePassed: 'Odpowiedziano {{ timePassed }}',
       creationDateTime: '({{ dateTime }})',
       terminationDateTime: '({{ dateTime }})',
       submittedTimes_one: 'Odpowiedział {{ count }} użytkownik',
