@@ -44,6 +44,13 @@ const ListItem = (props: Props) => {
               timePassed: passedSince(item.createdAt, i18n.language),
             })}
           </div>
+          {item.terminatedAt ? (
+            <div className={globalStyles.grayText}>
+              {t('question.content.terminationTimePassed', {
+                timePassed: passedSince(item.terminatedAt, i18n.language),
+              })}
+            </div>
+          ) : null}
         </div>
         <div className={styles.avatarContainer}>
           <UserAvatar userId={item.creatorId.toString()} size="S" />
