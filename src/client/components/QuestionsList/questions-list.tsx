@@ -6,8 +6,7 @@ import { ModalName, SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { List } from 'client/components'
 
-import ListItem from './list-item'
-import styles from './question-list.modules.scss'
+import QuestionListItem from './question-list-item'
 
 type Props = {
   activePage?: number
@@ -38,16 +37,13 @@ const QuestionsList = ({
       )
 
     return (
-      <div key={i} className={styles.questionList}>
-        <div className={styles.listItemContainer}>
-          <ListItem
-            activePage={activePage}
-            item={item}
-            isLoading={isLoading}
-            onItemClick={onItemClick}
-          />
-        </div>
-      </div>
+      <QuestionListItem
+        key={i}
+        activePage={activePage}
+        item={item}
+        isLoading={isLoading}
+        onItemClick={onItemClick}
+      />
     )
   }
 

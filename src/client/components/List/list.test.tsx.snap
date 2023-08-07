@@ -2,7 +2,7 @@
 
 exports[`list snapshots has no items 1`] = `
 <div
-  className="container"
+  className="list"
 >
   <div
     className="itemsContainer"
@@ -25,7 +25,7 @@ exports[`list snapshots has no items 1`] = `
 
 exports[`list snapshots has two items 1`] = `
 <div
-  className="container"
+  className="list"
 >
   <div
     className="itemsContainer"
@@ -47,7 +47,7 @@ exports[`list snapshots has two items 1`] = `
 
 exports[`list snapshots has two items, title and is loading 1`] = `
 <div
-  className="container"
+  className="list"
 >
   <h4
     className="ui header text"
@@ -77,7 +77,7 @@ exports[`list snapshots has two items, title and is loading 1`] = `
 
 exports[`list snapshots has undefined data prop 1`] = `
 <div
-  className="container"
+  className="list"
 >
   <div
     className="itemsContainer"

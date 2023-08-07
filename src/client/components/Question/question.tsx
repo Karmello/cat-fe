@@ -206,7 +206,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   const useSwipeHandlers = pathname !== '/question'
   const displaySubmitForm =
-    !question.answeredStats || isEmpty(question.answeredStats) || isInReanswerMode
+    !question?.answeredStats || isEmpty(question?.answeredStats) || isInReanswerMode
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => {

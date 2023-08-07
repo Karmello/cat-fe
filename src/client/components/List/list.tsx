@@ -30,7 +30,7 @@ const List = ({
   const { t } = useTranslation()
 
   return (
-    <div className={styles.container}>
+    <div className={styles.list}>
       {title ? (
         <>
           <Header as="h4" className={globalStyles.text}>
