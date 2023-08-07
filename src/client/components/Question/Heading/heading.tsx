@@ -87,7 +87,7 @@ const Heading = ({ data }: Props) => {
                 {!hideAnswersCountInfo && (
                   <div className={styles.textInfoParagraphContainer}>
                     <span>
-                      {t('question.content.numOfVotesInfo', {
+                      {t('question.content.submittedTimes', {
                         count: data.submittedTimes,
                       })}
                     </span>

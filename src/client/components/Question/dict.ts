@@ -26,8 +26,8 @@ export default {
       terminationTimePassed: 'Terminated {{ timePassed }}',
       creationDateTime: '({{ dateTime }})',
       terminationDateTime: '({{ dateTime }})',
-      numOfVotesInfo_one: '{{ count }} user voted',
-      numOfVotesInfo: '{{ count }} user(s) voted',
+      submittedTimes_one: '{{ count }} user voted',
+      submittedTimes: '{{ count }} user(s) voted',
     },
   },
   [Lang.PL]: {
@@ -55,8 +55,8 @@ export default {
       terminationTimePassed: 'Zakończono {{ timePassed }}',
       creationDateTime: '({{ dateTime }})',
       terminationDateTime: '({{ dateTime }})',
-      numOfVotesInfo_one: 'Odpowiedział {{ count }} użytkownik',
-      numOfVotesInfo: 'Odpowiedziało {{ count }} użytkowników',
+      submittedTimes_one: 'Odpowiedział {{ count }} użytkownik',
+      submittedTimes: 'Odpowiedziało {{ count }} użytkowników',
     },
   },
 }

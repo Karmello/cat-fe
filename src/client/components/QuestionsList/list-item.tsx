@@ -51,6 +51,13 @@ const ListItem = (props: Props) => {
               })}
             </div>
           ) : null}
+          {item.submittedTimes ? (
+            <div className={globalStyles.grayText}>
+              {t('question.content.submittedTimes', {
+                count: item.submittedTimes,
+              })}
+            </div>
+          ) : null}
         </div>
         <div className={styles.avatarContainer}>
           <UserAvatar userId={item.creatorId.toString()} size="S" />
