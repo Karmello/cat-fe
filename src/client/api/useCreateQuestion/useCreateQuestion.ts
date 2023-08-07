@@ -24,7 +24,13 @@ type Args = {
 export default ({ onSuccess, onError }: Args) => {
   const createQuestion = async (formValues: CreateQuestionFormValues) => {
     const token = getLocalAuthUser().token
-    const { categories, text, answers, numOfVotes, exactNumOfVotes } = formValues
+    const {
+      categories,
+      text,
+      options,
+      numOfSelectableOptions,
+      exactNumOfSelectableOptions,
+    } = formValues
 
     const abortController = getAbortController(25)
 
@@ -34,10 +40,12 @@ export default ({ onSuccess, onError }: Args) => {
       body: JSON.stringify({
         categories,
         text,
-        answers: values(answers).filter(answer => answer),
-        numOfVotes: exactNumOfVotes
-          ? { exact: numOfVotes.exact }
-          : { range: { min: numOfVotes.min, max: numOfVotes.max } },
+        options: values(options).filter(o => o),
+        selectableOptions: exactNumOfSelectableOptions
+          ? { exact: numOfSelectableOptions.exact }
+          : {
+              range: { min: numOfSelectableOptions.min, max: numOfSelectableOptions.max },
+            },
       }),
       signal: abortController.signal,
     })

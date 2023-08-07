@@ -1,26 +1,30 @@
 import times from 'lodash/times'
 
-import { IQuestion, MIN_NUM_OF_ANSWERS, MAX_NUM_OF_ANSWERS } from 'atw-shared/utils'
+import {
+  IQuestion,
+  MIN_NUM_OF_QUESTION_OPTIONS,
+  MAX_NUM_OF_QUESTION_OPTIONS,
+} from 'atw-shared/utils'
 import { CreateQuestionFormValues, QuestionSubmitFormValues } from 'client/utils'
 
 export const getCreateQuestionInitialValues = (): CreateQuestionFormValues => {
   const values = {
     categories: [],
     text: '',
-    answers: undefined,
-    numOfAnswers: MIN_NUM_OF_ANSWERS,
-    exactNumOfVotes: true,
-    numOfVotes: {
+    options: undefined,
+    selectableOptions: MIN_NUM_OF_QUESTION_OPTIONS,
+    exactNumOfSelectableOptions: true,
+    numOfSelectableOptions: {
       exact: 1,
       min: 1,
       max: 2,
     },
   }
 
-  values.answers = {}
+  values.options = {}
 
-  times(MAX_NUM_OF_ANSWERS, i => {
-    values.answers[i + 1] = ''
+  times(MAX_NUM_OF_QUESTION_OPTIONS, i => {
+    values.options[i + 1] = ''
   })
 
   return values
@@ -33,7 +37,7 @@ export const getSubmitQuestionInitialValues = (
     votes: {},
   }
 
-  times(MAX_NUM_OF_ANSWERS, i => {
+  times(MAX_NUM_OF_QUESTION_OPTIONS, i => {
     values.votes[i] = false
   })
 

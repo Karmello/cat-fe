@@ -22,7 +22,7 @@ export type AuthenticationFormValues = {
 export type CreateQuestionFormValues = {
   categories: string[]
   text: string
-  answers: {
+  options: {
     '1': string
     '2': string
     '3': string
@@ -34,9 +34,9 @@ export type CreateQuestionFormValues = {
     '9': string
     '10': string
   }
-  numOfAnswers: number
-  exactNumOfVotes: boolean
-  numOfVotes: {
+  selectableOptions: number
+  exactNumOfSelectableOptions: boolean
+  numOfSelectableOptions: {
     exact: number
     min: number
     max: number

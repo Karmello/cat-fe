@@ -6,8 +6,8 @@ import times from 'lodash/times'
 import isEmpty from 'lodash/isEmpty'
 
 import {
-  MAX_NUM_OF_ANSWERS,
-  MIN_NUM_OF_ANSWERS,
+  MIN_NUM_OF_QUESTION_OPTIONS,
+  MAX_NUM_OF_QUESTION_OPTIONS,
   QUESTION_INPUT_MIN_LENGTH,
   QUESTION_INPUT_MAX_LENGTH,
   QUESTION_MAX_NUM_OF_CATEGORIES,
@@ -49,25 +49,25 @@ const NewQuestionForm = ({
     watch,
   } = form
 
-  const numOfAnswers = watch('numOfAnswers')
-  const exactNumOfVotes = watch('exactNumOfVotes')
-  const minNumOfVotes = watch('numOfVotes.min')
-  const maxNumOfVotes = watch('numOfVotes.max')
+  const selectableOptions = watch('selectableOptions')
+  const exactNumOfSelectableOptions = watch('exactNumOfSelectableOptions')
+  const minNumOfSelectableOptions = watch('numOfSelectableOptions.min')
+  const maxNumOfSelectableOptions = watch('numOfSelectableOptions.max')
 
   useEffect(() => {
     const subscription = watch(
-      ({ numOfAnswers, numOfVotes: { exact, min, max } }, { name }) => {
-        if (name === 'numOfAnswers') {
-          for (let n = numOfAnswers + 1; n <= MAX_NUM_OF_ANSWERS; n++) {
-            resetField(`answers.${n}` as never)
+      ({ selectableOptions, numOfSelectableOptions: { exact, min, max } }, { name }) => {
+        if (name === 'selectableOptions') {
+          for (let n = selectableOptions + 1; n <= MAX_NUM_OF_QUESTION_OPTIONS; n++) {
+            resetField(`options.${n}` as never)
           }
-          if (exact >= numOfAnswers) {
-            setValue('numOfVotes.exact', numOfAnswers - 1)
+          if (exact >= selectableOptions) {
+            setValue('numOfSelectableOptions.exact', selectableOptions - 1)
           }
-          if (max > numOfAnswers) {
-            setValue('numOfVotes.max', numOfAnswers)
-            if (min >= numOfAnswers) {
-              setValue('numOfVotes.min', numOfAnswers - 1)
+          if (max > selectableOptions) {
+            setValue('numOfSelectableOptions.max', selectableOptions)
+            if (min >= selectableOptions) {
+              setValue('numOfSelectableOptions.min', selectableOptions - 1)
             }
           }
         }
@@ -103,12 +103,12 @@ const NewQuestionForm = ({
 
   const answersInputs = useMemo(() => {
     const inputs = []
-    times(MAX_NUM_OF_ANSWERS, i => {
-      const validate = i + 1 <= numOfAnswers
+    times(MAX_NUM_OF_QUESTION_OPTIONS, i => {
+      const validate = i + 1 <= selectableOptions
       inputs.push(() => {
         return (
           <input
-            {...register(`answers.${i + 1}` as never, {
+            {...register(`options.${i + 1}` as never, {
               required: validate ? t('common.validation.required') : false,
               maxLength: {
                 value: ANSWER_INPUT_MAX_LENGTH,
@@ -123,30 +123,34 @@ const NewQuestionForm = ({
       })
     })
     return inputs
-  }, [t, register, numOfAnswers])
+  }, [t, register, selectableOptions])
 
-  const exactNumOfVotesOptions = Array.from({ length: numOfAnswers - 1 }).map((v, i) => {
-    return {
-      value: i + 1,
-      text: i + 1,
-    }
-  })
-
-  const minNumOfVotesOptions = Array.from({ length: maxNumOfVotes - 1 }).map((v, i) => {
-    return {
-      value: i + 1,
-      text: i + 1,
-    }
-  })
-
-  const maxNumOfVotesOptions = Array.from({
-    length: numOfAnswers - minNumOfVotes,
-  }).map((v, i) => {
-    return {
-      value: minNumOfVotes + 1 + i,
-      text: minNumOfVotes + 1 + i,
-    }
-  })
+  const selectOptions = {
+    exactNumOfSelectableOptions: Array.from({ length: selectableOptions - 1 }).map(
+      (v, i) => {
+        return {
+          value: i + 1,
+          text: i + 1,
+        }
+      }
+    ),
+    minNumOfVotesOptions: Array.from({ length: maxNumOfSelectableOptions - 1 }).map(
+      (v, i) => {
+        return {
+          value: i + 1,
+          text: i + 1,
+        }
+      }
+    ),
+    maxNumOfVotesOptions: Array.from({
+      length: selectableOptions - minNumOfSelectableOptions,
+    }).map((v, i) => {
+      return {
+        value: minNumOfSelectableOptions + 1 + i,
+        text: minNumOfSelectableOptions + 1 + i,
+      }
+    }),
+  }
 
   return (
     <Form
@@ -161,7 +165,7 @@ const NewQuestionForm = ({
               <Segment key={0} className={styles.segment}>
                 <Controller
                   control={control}
-                  name="numOfAnswers"
+                  name="selectableOptions"
                   render={({ field: { value: numOfAnswers, onChange } }) => {
                     return (
                       <div className={styles.ctrlContStyle}>
@@ -172,11 +176,14 @@ const NewQuestionForm = ({
                           button
                           compact
                           options={Array.from({
-                            length: MAX_NUM_OF_ANSWERS - MIN_NUM_OF_ANSWERS + 1,
+                            length:
+                              MAX_NUM_OF_QUESTION_OPTIONS -
+                              MIN_NUM_OF_QUESTION_OPTIONS +
+                              1,
                           }).map((v, i) => {
                             return {
-                              value: i + MIN_NUM_OF_ANSWERS,
-                              text: i + MIN_NUM_OF_ANSWERS,
+                              value: i + MIN_NUM_OF_QUESTION_OPTIONS,
+                              text: i + MIN_NUM_OF_QUESTION_OPTIONS,
                             }
                           })}
                           value={numOfAnswers}
@@ -197,7 +204,7 @@ const NewQuestionForm = ({
               <Segment key={1} className={styles.segment}>
                 <Controller
                   control={control}
-                  name="exactNumOfVotes"
+                  name="exactNumOfSelectableOptions"
                   render={({ field: { value, onChange } }) => {
                     return (
                       <div className={styles.ctrlContStyle}>
@@ -228,7 +235,7 @@ const NewQuestionForm = ({
                 <Segment className={styles.segment}>
                   <Controller
                     control={control}
-                    name="numOfVotes.exact"
+                    name="numOfSelectableOptions.exact"
                     render={({ field: { value, onChange } }) => {
                       return (
                         <div className={styles.ctrlContStyle}>
@@ -238,7 +245,7 @@ const NewQuestionForm = ({
                           <Form.Dropdown
                             button
                             compact
-                            options={exactNumOfVotesOptions}
+                            options={selectOptions.exactNumOfSelectableOptions}
                             value={value}
                             onChange={(e, { value }) => {
                               onChange({ target: { value: Number(value) } })
@@ -252,7 +259,7 @@ const NewQuestionForm = ({
                 </Segment>
               </div>
             ),
-            hide: !exactNumOfVotes,
+            hide: !exactNumOfSelectableOptions,
           },
           {
             node: (
@@ -260,7 +267,7 @@ const NewQuestionForm = ({
                 <Segment className={styles.segment}>
                   <Controller
                     control={control}
-                    name="numOfVotes.min"
+                    name="numOfSelectableOptions.min"
                     render={({ field: { value: min, onChange } }) => {
                       return (
                         <div className={styles.ctrlContStyle}>
@@ -270,7 +277,7 @@ const NewQuestionForm = ({
                           <Form.Dropdown
                             button
                             compact
-                            options={minNumOfVotesOptions}
+                            options={selectOptions.minNumOfVotesOptions}
                             value={min}
                             onChange={(e, { value }) => {
                               onChange({ target: { value: Number(value) } })
@@ -284,7 +291,7 @@ const NewQuestionForm = ({
                 </Segment>
               </div>
             ),
-            hide: exactNumOfVotes,
+            hide: exactNumOfSelectableOptions,
           },
           {
             node: (
@@ -292,7 +299,7 @@ const NewQuestionForm = ({
                 <Segment className={styles.segment}>
                   <Controller
                     control={control}
-                    name="numOfVotes.max"
+                    name="numOfSelectableOptions.max"
                     render={({ field: { value: max, onChange } }) => {
                       return (
                         <div className={styles.ctrlContStyle}>
@@ -302,7 +309,7 @@ const NewQuestionForm = ({
                           <Form.Dropdown
                             button
                             compact
-                            options={maxNumOfVotesOptions}
+                            options={selectOptions.maxNumOfVotesOptions}
                             value={max}
                             onChange={(e, { value }) => {
                               onChange({ target: { value: Number(value) } })
@@ -316,7 +323,7 @@ const NewQuestionForm = ({
                 </Segment>
               </div>
             ),
-            hide: exactNumOfVotes,
+            hide: exactNumOfSelectableOptions,
           },
         ]}
       >
@@ -383,23 +390,23 @@ const NewQuestionForm = ({
           />
           <Divider hidden />
           {answersInputs.map((control, i) => {
-            if (i + 1 > numOfAnswers) return null
+            if (i + 1 > selectableOptions) return null
             return (
               <div key={i}>
                 <Form.Input
                   control={control}
                   label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}
-                  disabled={isCreatingQuestion || i + 1 > numOfAnswers}
+                  disabled={isCreatingQuestion || i + 1 > selectableOptions}
                   error={
-                    errors.answers?.[i + 1]
+                    errors.options?.[i + 1]
                       ? {
-                          content: errors.answers[i + 1].message,
+                          content: errors.options[i + 1].message,
                           pointing: 'below',
                         }
                       : null
                   }
                 />
-                {i < numOfAnswers - 1 && <Divider hidden />}
+                {i < selectableOptions - 1 && <Divider hidden />}
               </div>
             )
           })}
