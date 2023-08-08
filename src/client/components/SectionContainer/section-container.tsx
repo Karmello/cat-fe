@@ -19,6 +19,7 @@ import styles from './section-container.module.scss'
 type Props = {
   name: PageKey | FormName
   noTopSpacing?: boolean
+  noBottomSpacing?: boolean
   contextMenuItems?: {
     label: string
     icon?: {
@@ -31,7 +32,13 @@ type Props = {
   children: ReactNode
 }
 
-const SectionContainer = ({ name, noTopSpacing, contextMenuItems, children }: Props) => {
+const SectionContainer = ({
+  name,
+  noTopSpacing,
+  noBottomSpacing,
+  contextMenuItems,
+  children,
+}: Props) => {
   const { t } = useTranslation()
 
   const PAGE_SECTIONS_CONFIG = useMemo(() => {
@@ -125,7 +132,7 @@ const SectionContainer = ({ name, noTopSpacing, contextMenuItems, children }: Pr
         <Segment className={styles.contentSection} attached="bottom">
           {!noTopSpacing && <Divider hidden />}
           {children}
-          <Divider hidden />
+          {!noBottomSpacing && <Divider hidden />}
         </Segment>
       </div>
     </Segment>

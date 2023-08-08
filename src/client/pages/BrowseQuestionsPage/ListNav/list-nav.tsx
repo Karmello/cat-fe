@@ -70,8 +70,8 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
           </Statistic.Label>
         </Statistic>
       </div>
-      <div className={styles.navItem}>
-        {totalPages > 1 ? (
+      {totalPages > 1 ? (
+        <div className={styles.navItem}>
           <Pagination
             className={styles.navPagination}
             disabled={isLoading}
@@ -113,8 +113,8 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
             }}
             pageItem={{ content: NavDropdown }}
           />
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </div>
   )
 }

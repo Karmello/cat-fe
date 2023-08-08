@@ -5,6 +5,10 @@
   align-items: center;
 }
 
+.nav > div {
+  padding-bottom: 22px;
+}
+
 .navItem:first-child {
   display: flex;
   flex-grow: 1;
@@ -19,12 +23,6 @@
   .navItem {
     margin-left: 25px;
     margin-right: 25px;
-  }
-}
-
-@media screen and (max-width: 700px) {
-  .navItem:first-child {
-    padding-bottom: 25px;
   }
 }
 

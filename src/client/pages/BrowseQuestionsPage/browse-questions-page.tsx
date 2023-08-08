@@ -133,7 +133,7 @@ const BrowseQuestionsPage = () => {
 
   return (
     <>
-      <SectionContainer name={PageKey.BrowseQuestionsPage}>
+      <SectionContainer name={PageKey.BrowseQuestionsPage} noBottomSpacing>
         <FluidMenu
           menuItems={visibleMenuItems.map(({ label, icon }) => ({
             label,
