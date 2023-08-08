@@ -11,24 +11,27 @@
 }
 
 .Toastify__toast-body {
-  padding-left: 10px;
+  padding: 5px 10px 5px 15px !important;
+  font-size: 15px !important;
+  color: var(--text) !important;
+  font-weight: bold !important;
+  line-height: 19px !important;
 }
 
 .Toastify__toast-body > * {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important ;
 }
 
-.Toastify__toast-body > * > span {
-  font-size: 15px;
-  padding-left: 3px;
-  color: var(--text);
-  font-weight: bold;
+.Toastify__toast-body > * > * {
+  position: relative;
+  left: -4px;
+  color: var(--text-inverted);
 }
 
 .Toastify button {
-  pointer-events: initial;
+  pointer-events: initial !important;
 }
 
 .Toastify__toast {

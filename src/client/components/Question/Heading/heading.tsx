@@ -1,4 +1,4 @@
-import { Header, Segment, Label, Divider } from 'semantic-ui-react'
+import { Header, Segment, Label } from 'semantic-ui-react'
 import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
@@ -105,7 +105,6 @@ const Heading = ({ data }: Props) => {
           </Header>
         </div>
       </div>
-      <Divider hidden />
       <Header
         as="h3"
         className={styles.questionTextHeader}

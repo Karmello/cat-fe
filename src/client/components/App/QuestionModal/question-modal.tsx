@@ -69,7 +69,10 @@ const QuestionModal = () => {
       !noAccessModal.open
 
     return (
-      <TransitionablePortal open={open} transition={{ animation: 'zoom', duration: 175 }}>
+      <TransitionablePortal
+        open={open}
+        transition={{ animation: 'slide right', duration: 200 }}
+      >
         <Modal
           className={styles.container}
           id="question-modal"

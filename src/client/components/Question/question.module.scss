@@ -1,13 +1,8 @@
-.container {
-  padding: 0 !important;
-  margin: 0 !important;
-  border: 1px solid;
-}
-
 .topSection {
   display: flex;
   align-items: flex-start;
   min-height: 35px;
+  margin-bottom: 10px;
 }
 
 .topSection > div:first-child {

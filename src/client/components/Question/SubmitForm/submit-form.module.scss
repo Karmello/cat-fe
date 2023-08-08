@@ -2,6 +2,7 @@
   display: flex;
   align-items: flex-end;
   height: 20px;
+  margin-left: 9px;
 }
 
 .numOfAnswersInfoSection h5 {
@@ -20,6 +21,7 @@
 .answerParagraphContainer {
   display: flex;
   align-items: center;
+  margin: 0 8px 15px 8px !important;
 }
 
 .answerParagraphText {
@@ -27,5 +29,4 @@
   line-height: 20px !important;
   margin-left: 15px !important;
   color: var(--text) !important;
-  margin-bottom: 8px !important;
 }

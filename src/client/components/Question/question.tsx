@@ -226,80 +226,81 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   return (
     <>
-      <div className={styles.topSection}>
-        <div>
-          <ContextMenu
-            question={question}
-            isInReanswerMode={isInReanswerMode}
-            setIsInReanswerMode={setIsInReanswerMode}
-            isDisabled={
-              isMakingRequest || isCreatingAnswer || isUpdatingAnswer || isInReanswerMode
-            }
-          />
-        </div>
-        <div>
-          {displayNav && (
-            <Nav
-              currentQuestions={currentQuestions}
-              isBlocked={isInReanswerMode || isMakingRequest}
-            />
-          )}
-        </div>
-      </div>
-      <Divider hidden />
-      <div {...(useSwipeHandlers ? swipeHandlers : {})}>
-        <Heading data={question} />
-        <div
-          className={styles.mainSection}
-          style={{ visibility: isMakingRequest ? 'hidden' : 'visible' }}
-        >
-          {displaySubmitForm ? (
-            <SubmitForm
+      <div style={{ visibility: isMakingRequest ? 'hidden' : 'visible' }}>
+        <div className={styles.topSection}>
+          <div>
+            <ContextMenu
               question={question}
               isInReanswerMode={isInReanswerMode}
               setIsInReanswerMode={setIsInReanswerMode}
-              onSubmit={onSubmit}
-              isLoading={isCreatingAnswer || isUpdatingAnswer}
+              isDisabled={
+                isMakingRequest ||
+                isCreatingAnswer ||
+                isUpdatingAnswer ||
+                isInReanswerMode
+              }
             />
-          ) : (
-            <Stats currentQuestion={question} />
-          )}
-          <Divider section />
-          {!isInReanswerMode && (
-            <div className={styles.actionBtnsContainer}>
-              {isFollowable && (
-                <Button
-                  className={globalStyles.secondaryBtn}
-                  icon={
-                    question.isRequestorFollowing
-                      ? APP_ICONS.unfollow
-                      : APP_ICONS.followed
-                  }
-                  content={
-                    question.isRequestorFollowing
-                      ? t('question.buttons.unfollow')
-                      : t('question.buttons.follow')
-                  }
-                  onClick={onFollowBtnClick}
-                  loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
-                />
-              )}
-              <Button
-                className={globalStyles.secondaryBtn}
-                icon={APP_ICONS.share}
-                content={t('common.buttons.share')}
-                onClick={onShareBtnClick}
+          </div>
+          <div>
+            {displayNav && (
+              <Nav
+                currentQuestions={currentQuestions}
+                isBlocked={isInReanswerMode || isMakingRequest}
               />
-              {displayCloseBtn && (
+            )}
+          </div>
+        </div>
+        <div {...(useSwipeHandlers ? swipeHandlers : {})}>
+          <Heading data={question} />
+          <div className={styles.mainSection}>
+            {displaySubmitForm ? (
+              <SubmitForm
+                question={question}
+                isInReanswerMode={isInReanswerMode}
+                setIsInReanswerMode={setIsInReanswerMode}
+                onSubmit={onSubmit}
+                isLoading={isCreatingAnswer || isUpdatingAnswer}
+              />
+            ) : (
+              <Stats currentQuestion={question} />
+            )}
+            <Divider section />
+            {!isInReanswerMode && (
+              <div className={styles.actionBtnsContainer}>
+                {isFollowable && (
+                  <Button
+                    className={globalStyles.secondaryBtn}
+                    icon={
+                      question.isRequestorFollowing
+                        ? APP_ICONS.unfollow
+                        : APP_ICONS.followed
+                    }
+                    content={
+                      question.isRequestorFollowing
+                        ? t('question.buttons.unfollow')
+                        : t('question.buttons.follow')
+                    }
+                    onClick={onFollowBtnClick}
+                    loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
+                  />
+                )}
                 <Button
                   className={globalStyles.secondaryBtn}
-                  icon={APP_ICONS.close}
-                  content={t('common.buttons.close')}
-                  onClick={onCloseBtnClick}
+                  icon={APP_ICONS.share}
+                  content={t('common.buttons.share')}
+                  onClick={onShareBtnClick}
                 />
-              )}
-            </div>
-          )}
+                {displayCloseBtn && (
+                  <Button
+                    className={globalStyles.secondaryBtn}
+                    icon={APP_ICONS.close}
+                    content={t('common.buttons.close')}
+                    onClick={onCloseBtnClick}
+                  />
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
       <Loader active={isMakingRequest} />

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Segment, Button, Header } from 'semantic-ui-react'
 
 import { useGetRandomQuestionsIds, useGetQuestion } from 'client/api'
-import { Question } from 'client/components'
+import { Question, Loader } from 'client/components'
 import { displaySnackBar } from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -58,11 +58,7 @@ const RandomQuestionPage = () => {
   }
 
   return (
-    <Segment
-      raised
-      loading={isMakingRequest && isInitialRequest}
-      className={styles.container}
-    >
+    <Segment raised className={styles.container}>
       {!isMakingRequest && !randomIdsData?.data.length ? (
         <div className={styles.nothingToDisplayInfoContainer}>
           <Header
@@ -86,6 +82,7 @@ const RandomQuestionPage = () => {
           />
         </>
       )}
+      <Loader active={isMakingRequest && isInitialRequest} />
     </Segment>
   )
 }

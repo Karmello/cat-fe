@@ -21,11 +21,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  min-height: 60px;
 }
 
 .textInfoContainerInner {
-  margin-left: 5px;
+  margin-left: 2px;
   padding-right: 15px;
   padding-bottom: 5px;
 }
@@ -35,10 +34,12 @@
   flex-flow: row wrap;
   color: var(--text);
   font-weight: normal;
+  margin-bottom: 5px;
 }
 
 .textInfoParagraphContainer span {
   white-space: nowrap;
+  line-height: 18px;
 }
 
 .textInfoParagraphContainer span:first-child {
@@ -46,7 +47,6 @@
 }
 
 .questionTextHeader {
-  margin-top: 0px !important;
   background-color: var(--container-hover) !important;
   color: var(--text) !important;
   border-radius: 5px !important;
