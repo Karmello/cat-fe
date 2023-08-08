@@ -27,8 +27,8 @@ export default {
       submissionTimePassed: 'Answered {{ timePassed }}',
       creationDateTime: '({{ dateTime }})',
       terminationDateTime: '({{ dateTime }})',
-      submittedTimes_one: '{{ count }} user voted',
-      submittedTimes: '{{ count }} user(s) voted',
+      submittedTimes_one: 'Answered by {{ count }} user',
+      submittedTimes: 'Answered by {{ count }} user(s)',
     },
   },
   [Lang.PL]: {

@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Segment, Grid, Header, Divider, Button, Image } from 'semantic-ui-react'
 
-import { APP_EMAIL, STRIPE_HOME_PAGE, State } from 'client/utils'
+import { APP_EMAIL, State } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePage } from 'client/hooks'
 
@@ -95,16 +95,11 @@ const Footer = () => {
               className={styles.content}
             />
             <Divider hidden />
-            <Button
-              content={t('common.buttons.more')}
-              className={globalStyles.btn}
+            <Image
+              src={getAssetUrl('stripe-logo.png')}
               onClick={onDonationMoreClick}
+              style={{ cursor: 'pointer' }}
             />
-            <Divider hidden section />
-            <Divider hidden section />
-            <a rel="noreferrer" href={STRIPE_HOME_PAGE} target="_blank">
-              <Image src={getAssetUrl('stripe-logo.png')} />
-            </a>
           </div>
         </Grid.Column>
       </Grid>
