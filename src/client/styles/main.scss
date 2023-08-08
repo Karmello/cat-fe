@@ -4,6 +4,35 @@
   box-shadow: none !important;
 }
 
+.VictoryContainer {
+  user-select: auto !important;
+  pointer-events: auto !important;
+  touch-action: auto !important;
+}
+
+.Toastify {
+  pointer-events: none;
+}
+
+.Toastify__toast-body {
+  font-size: 15px;
+  padding-left: 10px;
+}
+
+.Toastify__toast-body > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.Toastify button {
+  pointer-events: initial;
+}
+
+.Toastify__toast {
+  cursor: default !important;
+}
+
 .field {
   display: block !important;
 }
@@ -76,25 +105,6 @@ i.bordered.icon {
     width: 100% !important;
     height: 100% !important;
   }
-}
-
-.VictoryContainer {
-  user-select: auto !important;
-  pointer-events: auto !important;
-  touch-action: auto !important;
-}
-
-.Toastify {
-  pointer-events: none !important;
-}
-
-.Toastify button {
-  pointer-events: initial !important;
-  margin-left: 25px !important;
-}
-
-.Toastify__toast {
-  cursor: default !important;
 }
 
 .ui.selection.dropdown .menu {
