@@ -78,7 +78,6 @@ const App = () => {
     <QueryClientProvider client={queryClient}>
       <div id="App">
         <div
-          style={{ border: '1px solid' }}
           onClick={() => {
             dispatch(toggleModal(ModalName.QuestionModal, false, null))
           }}
