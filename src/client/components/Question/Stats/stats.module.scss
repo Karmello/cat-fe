@@ -44,13 +44,13 @@
 }
 
 .textCell > div {
-  padding: 5px 10px 5px 10px !important;
+  padding: 5px 12px 5px 12px !important;
   border-radius: 5px;
 }
 
 .textMarked {
-  color: var(--text-inverted) !important;
-  background-color: var(--bg-inverted) !important;
+  background-color: var(--highlighted-text-bg) !important;
+  color: var(--text) !important;
 }
 
 .percentageCell {
