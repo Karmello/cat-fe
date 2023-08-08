@@ -1,4 +1,4 @@
-import { Header, Segment, Label } from 'semantic-ui-react'
+import { Header, Segment, Label, Divider } from 'semantic-ui-react'
 import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
@@ -51,51 +51,6 @@ const Heading = ({ data }: Props) => {
                 />
               ))}
           </div>
-          <div className={styles.textInfoContainerOuter}>
-            <div className={styles.textInfoContainerInner}>
-              <Header as="h5">
-                <div className={styles.textInfoParagraphContainer}>
-                  <span>
-                    {t('question.content.creationTimePassed', {
-                      timePassed: passedSince(data.createdAt, i18n.language),
-                    })}
-                  </span>
-                  <span>
-                    {t('question.content.creationDateTime', {
-                      dateTime: moment(data.createdAt)
-                        .locale(i18n.language)
-                        .format(DATE_TIME_FORMAT),
-                    })}
-                  </span>
-                </div>
-                {data.terminatedAt && (
-                  <div className={styles.textInfoParagraphContainer}>
-                    <span>
-                      {t('question.content.terminationTimePassed', {
-                        timePassed: passedSince(data.terminatedAt, i18n.language),
-                      })}
-                    </span>
-                    <span>
-                      {t('question.content.terminationDateTime', {
-                        dateTime: moment(data.terminatedAt)
-                          .locale(i18n.language)
-                          .format(DATE_TIME_FORMAT),
-                      })}
-                    </span>
-                  </div>
-                )}
-                {!hideAnswersCountInfo && (
-                  <div className={styles.textInfoParagraphContainer}>
-                    <span>
-                      {t('question.content.submittedTimes', {
-                        count: data.submittedTimes,
-                      })}
-                    </span>
-                  </div>
-                )}
-              </Header>
-            </div>
-          </div>
         </div>
         <div>
           <UserAvatar
@@ -105,6 +60,52 @@ const Heading = ({ data }: Props) => {
           />
         </div>
       </div>
+      <div className={styles.textInfoContainerOuter}>
+        <div className={styles.textInfoContainerInner}>
+          <Header as="h5">
+            <div className={styles.textInfoParagraphContainer}>
+              <span>
+                {t('question.content.creationTimePassed', {
+                  timePassed: passedSince(data.createdAt, i18n.language),
+                })}
+              </span>
+              <span>
+                {t('question.content.creationDateTime', {
+                  dateTime: moment(data.createdAt)
+                    .locale(i18n.language)
+                    .format(DATE_TIME_FORMAT),
+                })}
+              </span>
+            </div>
+            {data.terminatedAt && (
+              <div className={styles.textInfoParagraphContainer}>
+                <span>
+                  {t('question.content.terminationTimePassed', {
+                    timePassed: passedSince(data.terminatedAt, i18n.language),
+                  })}
+                </span>
+                <span>
+                  {t('question.content.terminationDateTime', {
+                    dateTime: moment(data.terminatedAt)
+                      .locale(i18n.language)
+                      .format(DATE_TIME_FORMAT),
+                  })}
+                </span>
+              </div>
+            )}
+            {!hideAnswersCountInfo && (
+              <div className={styles.textInfoParagraphContainer}>
+                <span>
+                  {t('question.content.submittedTimes', {
+                    count: data.submittedTimes,
+                  })}
+                </span>
+              </div>
+            )}
+          </Header>
+        </div>
+      </div>
+      <Divider hidden />
       <Header
         as="h3"
         className={styles.questionTextHeader}

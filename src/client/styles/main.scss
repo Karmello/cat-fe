@@ -10,12 +10,7 @@
   touch-action: auto !important;
 }
 
-.Toastify {
-  pointer-events: none;
-}
-
 .Toastify__toast-body {
-  font-size: 15px;
   padding-left: 10px;
 }
 
@@ -23,6 +18,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.Toastify__toast-body > * > span {
+  font-size: 15px;
+  padding-left: 3px;
+  color: var(--text);
+  font-weight: bold;
 }
 
 .Toastify button {

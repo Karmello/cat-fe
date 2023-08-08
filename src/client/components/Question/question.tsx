@@ -249,7 +249,10 @@ const Question = ({ data, isMakingRequest }: Props) => {
       <Divider hidden />
       <div {...(useSwipeHandlers ? swipeHandlers : {})}>
         <Heading data={question} />
-        <div style={{ visibility: isMakingRequest ? 'hidden' : 'visible' }}>
+        <div
+          className={styles.mainSection}
+          style={{ visibility: isMakingRequest ? 'hidden' : 'visible' }}
+        >
           {displaySubmitForm ? (
             <SubmitForm
               question={question}

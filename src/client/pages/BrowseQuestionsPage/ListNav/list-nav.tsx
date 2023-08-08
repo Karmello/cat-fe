@@ -71,7 +71,7 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
         </Statistic>
       </div>
       <div className={styles.navItem}>
-        {totalPages ? (
+        {totalPages > 1 ? (
           <Pagination
             className={styles.navPagination}
             disabled={isLoading}

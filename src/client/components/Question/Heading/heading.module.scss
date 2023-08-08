@@ -2,6 +2,7 @@
   position: relative;
   display: flex;
   align-items: flex-start;
+  margin-bottom: 35px;
 }
 
 .infoSection > div:first-child {
@@ -14,7 +15,6 @@
 
 .categoriesContainer {
   min-height: 35px;
-  margin-bottom: 15px;
 }
 
 .textInfoContainerOuter {
@@ -46,7 +46,7 @@
 }
 
 .questionTextHeader {
-  margin-top: 25px !important;
+  margin-top: 0px !important;
   background-color: var(--container-hover) !important;
   color: var(--text) !important;
   border-radius: 5px !important;

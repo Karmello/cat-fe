@@ -6,7 +6,6 @@ import {
   VictoryLabel,
   VictoryTheme,
   VictoryAxis,
-  AnimationEasing,
 } from 'victory'
 
 import { getLocalLastUserConfig } from 'client/services'
@@ -14,12 +13,12 @@ import { DARK_COLOR, LIGHT_COLOR, QuestionStatsData } from 'client/utils'
 import { getColumnsLabels } from '../helpers'
 import { SIZE_CONFIG } from '../constants'
 
+const ANIMATION_DURATION = 300
+
 type Props = {
   data: QuestionStatsData
   totalVotes: number
 }
-
-const easing = ['linear', 'back', 'elastic', 'bounce'] as AnimationEasing[]
 
 const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
   const color = getLocalLastUserConfig().theme === 'dark' ? LIGHT_COLOR : DARK_COLOR
@@ -49,9 +48,11 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
       width={SIZE_CONFIG[data.length - 1]}
       height={300}
       animate={{
-        duration: 200,
-        easing: easing[Math.floor(Math.random() * easing.length)],
-        onLoad: { duration: 200 },
+        duration: ANIMATION_DURATION,
+        easing: 'linear',
+        onLoad: { duration: ANIMATION_DURATION },
+        onEnter: { duration: ANIMATION_DURATION },
+        onExit: { duration: ANIMATION_DURATION },
       }}
     >
       <VictoryBar

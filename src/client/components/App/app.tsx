@@ -6,8 +6,9 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
 import { AppMsgCode } from 'atw-shared/utils'
-import { State } from 'client/utils'
+import { ModalName, State } from 'client/utils'
 import { RootPage } from 'client/pages'
+import { toggleModal } from 'client/store/actions'
 
 import {
   displaySnackBar,
@@ -76,14 +77,21 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <div id="App">
-        <ToastContainer
-          position="bottom-right"
-          autoClose={5000}
-          theme="colored"
-          closeOnClick={false}
-          hideProgressBar
-          closeButton={false}
-        />
+        <div
+          style={{ border: '1px solid' }}
+          onClick={() => {
+            dispatch(toggleModal(ModalName.QuestionModal, false, null))
+          }}
+        >
+          <ToastContainer
+            theme="colored"
+            position="bottom-right"
+            autoClose={5000}
+            hideProgressBar
+            closeButton={false}
+            closeOnClick={false}
+          />
+        </div>
         <NoAccessModal />
         <DeleteQuestionModal />
         <TerminateQuestionModal />
