@@ -34,7 +34,6 @@ export const getStatsData = (
       chart: {
         x: String(i + 1),
         y: item.numOfVotes + 'x',
-        label: percentage + '%',
       },
     }
   })

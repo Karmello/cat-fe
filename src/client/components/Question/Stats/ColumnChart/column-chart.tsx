@@ -6,6 +6,7 @@ import {
   VictoryLabel,
   VictoryTheme,
   VictoryAxis,
+  AnimationEasing,
 } from 'victory'
 
 import { getLocalLastUserConfig } from 'client/services'
@@ -18,17 +19,20 @@ type Props = {
   totalVotes: number
 }
 
+const easing = ['linear', 'back', 'elastic', 'bounce'] as AnimationEasing[]
+
 const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
   const color = getLocalLastUserConfig().theme === 'dark' ? LIGHT_COLOR : DARK_COLOR
 
   const getColumnColor = ({ index }: { index: number }) => {
+    if (!data[index]) return
     return hexToRgba(color, Number(data[index].votes / totalVotes))
   }
 
   const style = {
     fontFamily: "Lato,'Helvetica Neue',Arial,Helvetica,sans-serif",
     fontWeight: 'bold',
-    fontSize: SIZE_CONFIG[data.length].fontSize + 'px',
+    fontSize: '15px',
   }
 
   VictoryTheme.material.axis.style.tickLabels = {
@@ -42,13 +46,24 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
     <VictoryChart
       theme={VictoryTheme.material}
       domainPadding={{ x: 25 }}
-      width={SIZE_CONFIG[data.length].chartWidth}
+      width={SIZE_CONFIG[data.length - 1]}
       height={300}
+      animate={{
+        duration: 200,
+        easing: easing[Math.floor(Math.random() * easing.length)],
+        onLoad: { duration: 200 },
+      }}
     >
       <VictoryBar
+        labelComponent={<VictoryLabel />}
         barWidth={50}
         categories={columnLabels}
-        labelComponent={<VictoryLabel />}
+        data={data.map(item => item.chart)}
+        labels={({ datum }) => {
+          const numOfVotes = datum.y.split('x')[0]
+          const percentage = Number(((numOfVotes / totalVotes) * 100).toFixed(1))
+          return percentage + '%'
+        }}
         style={{
           data: {
             fill: getColumnColor,
@@ -58,7 +73,6 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
             ...style,
           },
         }}
-        data={data.map(item => item.chart)}
       />
       <VictoryAxis style={{ grid: { stroke: 'none' }, tickLabels: { fill: color } }} />
     </VictoryChart>

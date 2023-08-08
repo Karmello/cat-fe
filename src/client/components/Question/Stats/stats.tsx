@@ -90,7 +90,7 @@ const Stats = ({ currentQuestion }: Props) => {
         <div id="columnChartContainer" className={styles.columnChartContainer}>
           <div
             style={{
-              width: SIZE_CONFIG[columnChartData.length].chartContainerWidth + 'px',
+              width: SIZE_CONFIG[columnChartData.length - 1] + 'px',
             }}
           >
             <NoSwipeable>

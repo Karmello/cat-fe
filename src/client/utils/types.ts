@@ -8,7 +8,6 @@ export type QuestionStatsData = {
   chart: {
     x: string
     y: string
-    label: string
   }
 }[]
 
