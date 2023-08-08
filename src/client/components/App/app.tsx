@@ -80,7 +80,7 @@ const App = () => {
           position="bottom-right"
           autoClose={5000}
           theme="colored"
-          closeOnClick
+          closeOnClick={false}
           hideProgressBar
           closeButton={false}
         />

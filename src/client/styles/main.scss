@@ -84,6 +84,19 @@ i.bordered.icon {
   touch-action: auto !important;
 }
 
+.Toastify {
+  pointer-events: none !important;
+}
+
+.Toastify button {
+  pointer-events: initial !important;
+  margin-left: 25px !important;
+}
+
+.Toastify__toast {
+  cursor: default !important;
+}
+
 .ui.selection.dropdown .menu {
   max-height: 250px !important;
 }
