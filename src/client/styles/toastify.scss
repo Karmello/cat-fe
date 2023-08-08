@@ -1,0 +1,51 @@
+.Toastify__toast {
+  cursor: default !important;
+}
+
+.Toastify__toast--info,
+.Toastify__toast--warning {
+  color: var(--dark-text) !important;
+}
+
+.Toastify__toast--success,
+.Toastify__toast--error {
+  color: var(--light-text) !important;
+}
+
+.Toastify__toast--success {
+  background-color: var(--success) !important;
+}
+
+.Toastify__toast--info {
+  background-color: var(--info) !important;
+}
+
+.Toastify__toast--warning {
+  background-color: var(--warning) !important;
+}
+
+.Toastify__toast--error {
+  background-color: var(--error) !important;
+}
+
+.Toastify__toast-body {
+  padding: 5px 10px 5px 15px !important;
+  font-weight: bold !important;
+  line-height: 18px !important;
+}
+
+.Toastify__toast-body > * {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important ;
+}
+
+.Toastify__toast-body > * > * {
+  position: relative;
+  left: -4px;
+}
+
+.Toastify button {
+  pointer-events: initial !important;
+  white-space: nowrap !important;
+}

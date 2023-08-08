@@ -10,6 +10,9 @@ $crayola-red: #8c1127;
 $twinbed-blue: #bedbed;
 $chartreuse-yellow: #dfff00;
 $gray: #808080;
+$pigment-green: #00a550;
+$mellow-yellow: #f8de7e;
+$fire-brick-red: #b22222;
 
 $light-bg: $snow-white;
 $dark-bg: $charleston-green;
@@ -40,7 +43,10 @@ $dark-border: rgba(255, 255, 255, 0.1);
   --fluid-menu-active-btn: #{$twinbed-blue};
   --fluid-menu-active-btn-text: #{$cool-black};
   --dark-border: #{$dark-border};
-  --error: #{$crayola-red};
+  --success: #{$pigment-green};
+  --info: #{$twinbed-blue};
+  --warning: #{$mellow-yellow};
+  --error: #{$fire-brick-red};
 }
 
 html[data-theme='light'] {

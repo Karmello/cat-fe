@@ -1,6 +1,7 @@
 .primaryBtn,
 .secondaryBtn,
-.warningBtn {
+.warningBtn,
+.whiteBtn {
   margin: 0 4px 0 4px !important;
 }
 
@@ -22,6 +23,11 @@
 .warningBtn {
   background-color: var(--warning-btn) !important;
   color: var(--warning-btn-text) !important;
+}
+
+.whiteBtn {
+  background-color: var(--light-bg) !important;
+  color: var(--dark-text) !important;
 }
 
 .text {

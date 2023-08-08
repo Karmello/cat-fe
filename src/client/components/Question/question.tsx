@@ -165,7 +165,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
     copyToClipboard(href)
     displaySnackBarWithLink(
       {
-        type: AppMsgType.Success,
+        type: AppMsgType.Info,
         text: t('question.contextMenu.msgs.linkCopied'),
       },
       {

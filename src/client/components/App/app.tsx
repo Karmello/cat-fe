@@ -85,7 +85,7 @@ const App = () => {
           <ToastContainer
             theme="colored"
             position="bottom-right"
-            autoClose={5000}
+            autoClose={3000}
             hideProgressBar
             closeButton={false}
             closeOnClick={false}

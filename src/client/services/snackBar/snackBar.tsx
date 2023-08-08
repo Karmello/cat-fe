@@ -26,7 +26,7 @@ export const displaySnackBarWithLink = (
       <Button
         content={linkText}
         onClick={() => window.open(href, '_blank')}
-        className={globalStyles.btn}
+        className={globalStyles.whiteBtn}
       />
     </>
   ))
