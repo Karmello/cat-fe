@@ -22,22 +22,22 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Dependencies
+      - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      - name: Prettier
+      - name: Run prettier
         run: yarn prettier
 
-      - name: Linter
+      - name: Run linter
         run: yarn lint
 
-      - name: Typecheck
+      - name: Run typecheck
         run: yarn typecheck
 
-      - name: Tests
+      - name: Run tests
         run: yarn test-ci
 
-      - name: Heroku deployment
+      - name: Trigger Heroku deployment
         uses: akhileshns/heroku-deploy@v3.12.14
         with:
           heroku_api_key: ${{secrets.HEROKU_API_KEY}}
