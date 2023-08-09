@@ -42,3 +42,10 @@ jobs:
 
       - name: Build client
         run: yarn build-client
+
+      - name: Heroku deployment
+        uses: akhileshns/heroku-deploy@v3.12.14
+        with:
+          heroku_api_key: ${{secrets.HEROKU_API_KEY}}
+          heroku_app_name: 'atw-fe-br-main'
+          heroku_email: 'nogakamil@gmail.com'
