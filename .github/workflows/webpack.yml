@@ -1,4 +1,4 @@
-name: NodeJS with Webpack
+name: atw-fe-br-main
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: ['main']
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
 
     strategy:
@@ -36,12 +36,6 @@ jobs:
 
       - name: Tests
         run: yarn test-ci
-
-      - name: Build server
-        run: yarn build-server
-
-      - name: Build client
-        run: yarn build-client
 
       - name: Heroku deployment
         uses: akhileshns/heroku-deploy@v3.12.14
