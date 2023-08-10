@@ -226,7 +226,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   return (
     <>
-      <div style={{ visibility: isMakingRequest ? 'hidden' : 'visible' }}>
+      <div>
         <div className={styles.topSection}>
           <div>
             <ContextMenu
@@ -251,8 +251,13 @@ const Question = ({ data, isMakingRequest }: Props) => {
           </div>
         </div>
         <div {...(useSwipeHandlers ? swipeHandlers : {})}>
-          <Heading data={question} />
-          <div className={styles.mainSection}>
+          <Heading data={question} isLoading={isMakingRequest} />
+          <div
+            className={styles.mainSection}
+            style={{
+              visibility: isMakingRequest ? 'hidden' : 'visible',
+            }}
+          >
             {displaySubmitForm ? (
               <SubmitForm
                 question={question}

@@ -15,9 +15,10 @@ import styles from './heading.module.scss'
 
 type Props = {
   data: IQuestion
+  isLoading: boolean
 }
 
-const Heading = ({ data }: Props) => {
+const Heading = ({ data, isLoading }: Props) => {
   const { t, i18n } = useTranslation()
 
   const { accountStatus } = useSelector((state: State) => state.app)
@@ -93,15 +94,18 @@ const Heading = ({ data }: Props) => {
                 </span>
               </div>
             )}
-            {!hideAnswersCountInfo && (
-              <div className={styles.textInfoParagraphContainer}>
-                <span>
-                  {t('question.content.submittedTimes', {
-                    count: data.submittedTimes,
-                  })}
-                </span>
-              </div>
-            )}
+            <div
+              className={styles.textInfoParagraphContainer}
+              style={{
+                visibility: isLoading || hideAnswersCountInfo ? 'hidden' : 'visible',
+              }}
+            >
+              <span>
+                {t('question.content.submittedTimes', {
+                  count: data.submittedTimes,
+                })}
+              </span>
+            </div>
           </Header>
         </div>
       </div>
