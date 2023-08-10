@@ -54,11 +54,11 @@ module.exports = {
         static: path.resolve(__dirname, '../public'),
         compress: false,
         host: '0.0.0.0',
-        port: 3000,
+        port: 3100,
         historyApiFallback: true,
         proxy: {
           '/api': {
-            target: 'http://fe:8000',
+            target: 'http://fe:8100',
             secure: false,
           },
         },
