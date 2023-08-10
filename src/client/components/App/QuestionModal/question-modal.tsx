@@ -35,7 +35,6 @@ const QuestionModal = () => {
 
   useEffect(() => {
     if (questionModal.questionId) {
-      document.getElementById('question-modal').scrollTo(0, 0)
       fetchQuestion().then(res => {
         if (res.isError && res.error?.msg) {
           dispatch(toggleModal(ModalName.QuestionModal, false, null))
@@ -43,6 +42,8 @@ const QuestionModal = () => {
           if (pathname === '/home') {
             fetchTopQuestions()
           }
+        } else {
+          document.getElementById('question-modal')?.scrollTo(0, 0)
         }
       })
     }

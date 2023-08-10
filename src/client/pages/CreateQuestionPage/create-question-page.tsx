@@ -71,6 +71,7 @@ const CreateQuestionPage = () => {
       return createQuestion(values).then(
         () => {
           form.reset()
+          window.scrollTo(0, 0)
         },
         () => null
       )
@@ -84,7 +85,6 @@ const CreateQuestionPage = () => {
       <NewQuestionForm
         form={form}
         onSubmit={() => {
-          window.scrollTo(0, 0)
           handleCreateQuestion()
         }}
         isCreatingQuestion={isCreatingQuestion}
