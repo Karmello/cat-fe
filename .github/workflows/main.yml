@@ -1,4 +1,4 @@
-name: atw-fe-br-main
+name: master
 
 on:
   push:
