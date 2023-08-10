@@ -32,6 +32,8 @@ export default {
     buttons: {
       createdBy: 'Created by {{ username }}',
     },
+    message:
+      'When filtering by categories, a survey will need to be of at least one of selected categories to show up in the list. When searching by text, content of both question and its options will be checked.',
   },
   [Lang.PL]: {
     header: 'Przeglądaj ankiety',
@@ -64,5 +66,7 @@ export default {
     buttons: {
       createdBy: 'Utworzone przez {{ username }}',
     },
+    message:
+      'Filtrując przez kategorie, wyświetlone zostaną ankiety, które należą do przynajmniej jednej z wybranych przez ciebie kategorii. Tekst wyszukiwany jest zarówno w treści pytania jak i w odpowiedziach.',
   },
 }

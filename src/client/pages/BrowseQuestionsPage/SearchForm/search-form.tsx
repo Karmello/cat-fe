@@ -2,7 +2,16 @@ import { useCallback } from 'react'
 import { UseFormReturn, Controller } from 'react-hook-form'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
-import { Button, Divider, Label, Icon, Form, Dropdown, Input } from 'semantic-ui-react'
+import {
+  Button,
+  Divider,
+  Label,
+  Icon,
+  Form,
+  Dropdown,
+  Input,
+  Message,
+} from 'semantic-ui-react'
 
 import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
 import { PageKey, State, BrowseQuestionsFormValues } from 'client/utils'
@@ -84,6 +93,11 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
 
   return (
     <>
+      <Message
+        content={t('browseQuestionsPage.message')}
+        className={globalStyles.message}
+      />
+      <Divider hidden section />
       {user && user.id !== apiUser._id && (
         <>
           <div className={globalStyles.centered}>
