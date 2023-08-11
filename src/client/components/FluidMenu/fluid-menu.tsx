@@ -1,10 +1,8 @@
 import { ReactNode } from 'react'
-import { Button, Icon, SemanticCOLORS, SemanticICONS, Divider } from 'semantic-ui-react'
+import { Button, Icon, SemanticCOLORS, SemanticICONS } from 'semantic-ui-react'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './fluid-menu.module.scss'
-
-import surveyEditImg from 'src/client/assets/survey-edit.png'
 
 type MenuItem = {
   label: string
