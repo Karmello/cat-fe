@@ -18,3 +18,20 @@
 .actionBtnsContainer {
   text-align: center;
 }
+
+.surveyImgContainer {
+  text-align: center;
+}
+
+.surveySubmitImg,
+.surveyAnsweredImg {
+  width: 75px;
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+.surveyAnsweredImg {
+  position: relative;
+  top: -8px;
+  left: -8px;
+}

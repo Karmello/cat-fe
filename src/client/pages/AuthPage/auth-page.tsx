@@ -27,8 +27,8 @@ import { useAppContext, usePage } from 'client/hooks'
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './auth-page.module.scss'
+import logoImg from 'src/client/assets/logo.png'
 
 const AuthPage = () => {
   const { i18n } = useTranslation()
@@ -100,7 +100,7 @@ const AuthPage = () => {
     <div className={styles.authPage}>
       {activeForm === 'REGISTER' && (
         <div>
-          <SectionContainer name={FormName.RegistrationForm} noTopSpacing>
+          <SectionContainer name={FormName.RegistrationForm}>
             <Segment basic>
               <RegisterForm
                 handleRegistration={handleRegistration}
@@ -114,9 +114,12 @@ const AuthPage = () => {
         </div>
       )}
       {activeForm === 'LOGIN' && (
-        <div className={globalStyles.verticallyCentered}>
-          <SectionContainer name={FormName.AuthenticationForm} noTopSpacing>
+        <div>
+          <SectionContainer name={FormName.AuthenticationForm}>
             <Segment basic>
+              <div className={styles.imageContainer}>
+                <img src={logoImg} />
+              </div>
               <LoginForm
                 handleLogin={handleLogin}
                 isLoading={isAuthenticating}

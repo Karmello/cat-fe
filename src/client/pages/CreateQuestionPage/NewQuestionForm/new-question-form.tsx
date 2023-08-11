@@ -21,12 +21,12 @@ import { getLocalLastUserConfig } from 'client/services'
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './new-question-form.module.scss'
 
-import surveyEditImgLight from 'src/client/assets/survey-edit-light.png'
-import surveyEditImgDark from 'src/client/assets/survey-edit-dark.png'
+import surveyCreateImgLight from 'src/client/assets/survey-create-light.png'
+import surveyCreateImgDark from 'src/client/assets/survey-create-dark.png'
 
-const surveyEditImg = {
-  light: surveyEditImgLight,
-  dark: surveyEditImgDark,
+const surveyCreateImg = {
+  light: surveyCreateImgLight,
+  dark: surveyCreateImgDark,
 }
 
 type Props = {
@@ -170,7 +170,7 @@ const NewQuestionForm = ({
       })}
     >
       <FluidMenu
-        imageSrc={surveyEditImg[currentTheme]}
+        imageSrc={surveyCreateImg[currentTheme]}
         customMenuItems={[
           {
             node: (

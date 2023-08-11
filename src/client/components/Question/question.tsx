@@ -10,7 +10,13 @@ import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
 import { IQuestion, AppMsgType } from 'atw-shared/utils'
-import { ModalName, QuestionSubmitFormValues, State, APP_ICONS } from 'client/utils'
+import {
+  ModalName,
+  QuestionSubmitFormValues,
+  State,
+  APP_ICONS,
+  DEFAULT_THEME,
+} from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { copyToClipboard } from 'client/helpers'
 import { Loader } from 'client/components'
@@ -18,6 +24,7 @@ import { Loader } from 'client/components'
 import {
   displaySnackBar,
   displaySnackBarWithLink,
+  getLocalLastUserConfig,
   isAccountConfirmed,
   startQuestionSocket,
   stopQuestionSocket,
@@ -42,9 +49,24 @@ import Stats from './Stats/stats'
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './question.module.scss'
 
+import surveySubmitImgLight from 'src/client/assets/survey-submit-light.png'
+import surveySubmitImgDark from 'src/client/assets/survey-submit-dark.png'
+import surveyAnsweredImgLight from 'src/client/assets/survey-answered-light.png'
+import surveyAnsweredImgDark from 'src/client/assets/survey-answered-dark.png'
+
 type Props = {
   data: IQuestion
   isMakingRequest: boolean
+}
+
+const surveySubmitImg = {
+  light: surveySubmitImgLight,
+  dark: surveySubmitImgDark,
+}
+
+const surveyAnsweredImg = {
+  light: surveyAnsweredImgLight,
+  dark: surveyAnsweredImgDark,
 }
 
 const Question = ({ data, isMakingRequest }: Props) => {
@@ -96,7 +118,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
     }
   }
 
-  const { refetch: refetchQuestion } = useGetQuestion({
+  const { refetch: refetchQuestion, isFetching: isFetchingQuestion } = useGetQuestion({
     questionId: question?._id.toString(),
   })
 
@@ -224,6 +246,8 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const displayNav = displayCloseBtn && currentQuestions?.data.length > 1
   const isFollowable = authUser && authUser._id !== question.creatorId
 
+  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
+
   return (
     <>
       <div>
@@ -252,6 +276,22 @@ const Question = ({ data, isMakingRequest }: Props) => {
         </div>
         <div {...(useSwipeHandlers ? swipeHandlers : {})}>
           <Heading data={question} isLoading={isMakingRequest} />
+          <div className={styles.surveyImgContainer}>
+            <img
+              src={surveySubmitImg[currentTheme]}
+              className={styles.surveySubmitImg}
+              style={{
+                display: !isFetchingQuestion && displaySubmitForm ? 'initial' : 'none',
+              }}
+            />
+            <img
+              src={surveyAnsweredImg[currentTheme]}
+              className={styles.surveyAnsweredImg}
+              style={{
+                display: !isFetchingQuestion && !displaySubmitForm ? 'initial' : 'none',
+              }}
+            />
+          </div>
           <div
             className={styles.mainSection}
             style={{
