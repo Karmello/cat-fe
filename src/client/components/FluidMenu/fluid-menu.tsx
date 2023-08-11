@@ -74,7 +74,6 @@ const FluidMenu = ({
               )
             })}
           </div>
-          {/* <div className={styles.divider} /> */}
           {imageSrc && (
             <div className={styles.imageContainer}>
               <img src={imageSrc} />

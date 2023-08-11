@@ -262,6 +262,7 @@ const NewQuestionForm = ({
                             onChange={(e, { value }) => {
                               onChange({ target: { value: Number(value) } })
                             }}
+                            disabled={!exactNumOfSelectableOptions}
                             className={styles.dropdown}
                           />
                         </div>
@@ -271,7 +272,6 @@ const NewQuestionForm = ({
                 </Segment>
               </div>
             ),
-            hide: !exactNumOfSelectableOptions,
           },
           {
             node: (
@@ -294,6 +294,7 @@ const NewQuestionForm = ({
                             onChange={(e, { value }) => {
                               onChange({ target: { value: Number(value) } })
                             }}
+                            disabled={exactNumOfSelectableOptions}
                             className={styles.dropdown}
                           />
                         </div>
@@ -303,7 +304,6 @@ const NewQuestionForm = ({
                 </Segment>
               </div>
             ),
-            hide: exactNumOfSelectableOptions,
           },
           {
             node: (
@@ -326,6 +326,7 @@ const NewQuestionForm = ({
                             onChange={(e, { value }) => {
                               onChange({ target: { value: Number(value) } })
                             }}
+                            disabled={exactNumOfSelectableOptions}
                             className={styles.dropdown}
                           />
                         </div>
@@ -335,7 +336,6 @@ const NewQuestionForm = ({
                 </Segment>
               </div>
             ),
-            hide: exactNumOfSelectableOptions,
           },
         ]}
       >
