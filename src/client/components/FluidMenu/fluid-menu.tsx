@@ -60,7 +60,11 @@ const FluidMenu = ({
                     content={label}
                     icon={<Icon {...icon} className={globalStyles.icon} />}
                     onClick={onItemClick}
-                    className={isActive ? styles.activeMenuItemBtn : styles.menuItemBtn}
+                    className={
+                      disabled || !isActive
+                        ? styles.menuItemBtn
+                        : styles.activeMenuItemBtn
+                    }
                   />
                 </div>
               )

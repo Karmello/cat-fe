@@ -149,6 +149,7 @@ const BrowseQuestionsPage = () => {
           menuItems={visibleMenuItems.map(({ label, icon }) => ({
             label,
             icon,
+            disabled: !showMenu,
             onClick: i => {
               if (!isFetching) {
                 dispatch(
@@ -161,7 +162,6 @@ const BrowseQuestionsPage = () => {
             },
           }))}
           activeItemIndex={visibleMenuItems.findIndex(item => item.filter === tab)}
-          hideMenu={!showMenu}
         >
           <div style={{ maxWidth: 450, margin: '0 auto' }}>
             <SearchForm
