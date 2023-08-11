@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Divider, Button } from 'semantic-ui-react'
-import { useTranslation } from 'react-i18next'
+import { Segment, Divider } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
 import { UseFormReset } from 'react-hook-form'
@@ -9,15 +8,14 @@ import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
-import { IQuestion, AppMsgType } from 'atw-shared/utils'
-import { ModalName, QuestionSubmitFormValues, State, APP_ICONS } from 'client/utils'
+import { IQuestion, AccountStatus } from 'atw-shared/utils'
+import { ModalName, QuestionSubmitFormValues, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { copyToClipboard } from 'client/helpers'
-import { Loader } from 'client/components'
+import { UserAvatar, Loader } from 'client/components'
+import { useQuestionContext } from 'client/hooks'
 
 import {
   displaySnackBar,
-  displaySnackBarWithLink,
   isAccountConfirmed,
   startQuestionSocket,
   stopQuestionSocket,
@@ -29,17 +27,16 @@ import {
   useGetQuestion,
   useCreateAnswer,
   useUpdateAnswer,
-  useFollowQuestion,
-  useUnfollowQuestion,
 } from 'client/api'
 
-import ContextMenu from './ContextMenu/context-menu'
-import Heading from './Heading/heading'
-import Nav from './Nav/nav'
+import TopBar from './TopBar/top-bar'
+import Categories from './Categories/categories'
+import QuestionInfo from './QuestionInfo/question-info'
+import QuestionText from './QuestionText/question-text'
 import SubmitForm from './SubmitForm/submit-form'
 import Stats from './Stats/stats'
+import ActionBtns from './ActionBtns/action-btns'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './question.module.scss'
 
 type Props = {
@@ -48,12 +45,18 @@ type Props = {
 }
 
 const Question = ({ data, isMakingRequest }: Props) => {
-  const { t } = useTranslation()
   const { pathname } = useLocation()
   const dispatch = useDispatch()
   const queryClient = useQueryClient()
 
-  const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
+  const {
+    currentQuestion,
+    setCurrentQuestion,
+    setCurrentQuestions,
+    isInReanswerMode,
+    setIsInReanswerMode,
+    setIsMakingRequest,
+  } = useQuestionContext()
 
   const { tab, user, categories, search, pageNo } = useSelector(
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE
@@ -62,7 +65,6 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const { accountStatus } = useSelector((state: State) => state.app)
   const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
   const { newQuestion } = useSelector((state: State) => state.api)
-  const { user: authUser } = useSelector((state: State) => state.api)
 
   useEffect(() => {
     if (!isInReanswerMode && data?.answeredStats && !isEmpty(data?.answeredStats)) {
@@ -71,6 +73,26 @@ const Question = ({ data, isMakingRequest }: Props) => {
       stopQuestionSocket()
     }
   }, [queryClient, dispatch, data?._id, data?.answeredStats, isInReanswerMode])
+
+  useEffect(() => {
+    let question = data
+    if (!question) {
+      if (pathname === '/home') {
+        question = topQuestionsData?.data.find(q => q._id === questionId)
+      } else if (pathname === '/browse') {
+        question = questionsData?.data.find(q => q._id === questionId)
+      } else if (pathname === '/create') {
+        question = newQuestion
+      }
+      setCurrentQuestion(question)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data])
+
+  useEffect(() => {
+    setIsMakingRequest(isMakingRequest)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isMakingRequest])
 
   const { data: questionsData } = useGetQuestions({
     params: {
@@ -82,32 +104,19 @@ const Question = ({ data, isMakingRequest }: Props) => {
     },
   })
 
+  useEffect(() => {
+    setCurrentQuestions(questionsData)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [questionsData])
+
   const { data: topQuestionsData } = useGetTopQuestions()
 
-  let question = data
-
-  if (!question) {
-    if (pathname === '/home') {
-      question = topQuestionsData?.data.find(q => q._id === questionId)
-    } else if (pathname === '/browse') {
-      question = questionsData?.data.find(q => q._id === questionId)
-    } else if (pathname === '/create') {
-      question = newQuestion
-    }
-  }
-
-  const { refetch: refetchQuestion, isFetching: isFetchingQuestion } = useGetQuestion({
-    questionId: question?._id.toString(),
+  const { refetch: refetchQuestion } = useGetQuestion({
+    questionId: currentQuestion?._id.toString(),
   })
 
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
   const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
-
-  const { mutateAsync: followQuestion, isLoading: isLoadingFollowQuestion } =
-    useFollowQuestion()
-
-  const { mutateAsync: unfollowQuestion, isLoading: isLoadingUnfollowQuestion } =
-    useUnfollowQuestion()
 
   const onSubmit = async (
     formValues: QuestionSubmitFormValues,
@@ -117,7 +126,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
       if (!values(formValues.votes).some(selected => selected)) return
 
       if (!isInReanswerMode) {
-        return createAnswer({ question, formValues })
+        return createAnswer({ question: currentQuestion, formValues })
           .then(() => {
             refetchQuestion().then(
               () => reset(),
@@ -131,7 +140,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
             }
           })
       } else {
-        return updateAnswer({ question, formValues })
+        return updateAnswer({ question: currentQuestion, formValues })
           .then(() => {
             refetchQuestion().then(
               () => {
@@ -156,57 +165,11 @@ const Question = ({ data, isMakingRequest }: Props) => {
     }
   }
 
-  const onCloseBtnClick = () => {
-    dispatch(toggleModal(ModalName.QuestionModal, false, null))
-  }
-
-  const onShareBtnClick = () => {
-    const href = window.location.origin + '/question?_id=' + question._id
-    copyToClipboard(href)
-    displaySnackBarWithLink(
-      {
-        type: AppMsgType.Info,
-        text: t('question.contextMenu.msgs.linkCopied'),
-      },
-      {
-        linkText: t('question.contextMenu.msgs.open'),
-        href,
-      }
-    )
-  }
-
-  const onFollowBtnClick = () => {
-    if (isFollowable) {
-      if (!question.isRequestorFollowing) {
-        followQuestion({ questionId: String(question?._id) })
-          .then(() => {
-            refetchQuestion()
-          })
-          .catch(err => {
-            if (err?.msg) {
-              displaySnackBar(err.msg)
-              dispatch(toggleModal(ModalName.QuestionModal, false, null))
-            }
-          })
-      } else {
-        unfollowQuestion({ questionId: String(question?._id) })
-          .then(() => {
-            refetchQuestion()
-          })
-          .catch(err => {
-            console.log(err)
-            if (err?.msg) {
-              displaySnackBar(err.msg)
-              dispatch(toggleModal(ModalName.QuestionModal, false, null))
-            }
-          })
-      }
-    }
-  }
-
   const useSwipeHandlers = pathname !== '/question'
   const displaySubmitForm =
-    !question?.answeredStats || isEmpty(question?.answeredStats) || isInReanswerMode
+    !currentQuestion?.answeredStats ||
+    isEmpty(currentQuestion?.answeredStats) ||
+    isInReanswerMode
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => {
@@ -217,46 +180,33 @@ const Question = ({ data, isMakingRequest }: Props) => {
     },
   })
 
-  if (!question) return null
+  const onAvatarClick = () => {
+    window.open('/profile?_id=' + currentQuestion.creatorId, '_blank')
+  }
 
-  const currentQuestions = pathname === '/home' ? topQuestionsData : questionsData
-  const displayCloseBtn = pathname !== '/question' && pathname !== '/random'
-  const displayNav = displayCloseBtn && currentQuestions?.data.length > 1
-  const isFollowable = authUser && authUser._id !== question.creatorId
+  if (!currentQuestion) return null
 
   return (
     <>
       <div>
-        <div className={styles.topSection}>
-          <div>
-            <ContextMenu
-              question={question}
-              isInReanswerMode={isInReanswerMode}
-              setIsInReanswerMode={setIsInReanswerMode}
-              isDisabled={
-                isMakingRequest ||
-                isCreatingAnswer ||
-                isUpdatingAnswer ||
-                isInReanswerMode
-              }
-            />
-          </div>
-          <div>
-            {displayNav && (
-              <Nav
-                currentQuestions={currentQuestions}
-                isBlocked={isInReanswerMode || isMakingRequest}
-              />
-            )}
-          </div>
-        </div>
+        <TopBar />
         <div {...(useSwipeHandlers ? swipeHandlers : {})}>
-          <Heading
-            data={question}
-            isFetching={isFetchingQuestion}
-            isLoading={isMakingRequest}
-            isInReanswerMode={isInReanswerMode}
-          />
+          <Segment basic>
+            <div className={styles.infoSection}>
+              <div>
+                <Categories />
+              </div>
+              <div>
+                <UserAvatar
+                  userId={String(currentQuestion.creatorId)}
+                  size="M"
+                  onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
+                />
+              </div>
+            </div>
+            <QuestionInfo />
+            <QuestionText />
+          </Segment>
           <div
             className={styles.mainSection}
             style={{
@@ -265,51 +215,17 @@ const Question = ({ data, isMakingRequest }: Props) => {
           >
             {displaySubmitForm ? (
               <SubmitForm
-                question={question}
+                question={currentQuestion}
                 isInReanswerMode={isInReanswerMode}
                 setIsInReanswerMode={setIsInReanswerMode}
                 onSubmit={onSubmit}
                 isLoading={isCreatingAnswer || isUpdatingAnswer}
               />
             ) : (
-              <Stats currentQuestion={question} />
+              <Stats currentQuestion={currentQuestion} />
             )}
             <Divider section />
-            {!isInReanswerMode && (
-              <div className={styles.actionBtnsContainer}>
-                {isFollowable && (
-                  <Button
-                    className={globalStyles.secondaryBtn}
-                    icon={
-                      question.isRequestorFollowing
-                        ? APP_ICONS.unfollow
-                        : APP_ICONS.followed
-                    }
-                    content={
-                      question.isRequestorFollowing
-                        ? t('question.buttons.unfollow')
-                        : t('question.buttons.follow')
-                    }
-                    onClick={onFollowBtnClick}
-                    loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
-                  />
-                )}
-                <Button
-                  className={globalStyles.secondaryBtn}
-                  icon={APP_ICONS.share}
-                  content={t('common.buttons.share')}
-                  onClick={onShareBtnClick}
-                />
-                {displayCloseBtn && (
-                  <Button
-                    className={globalStyles.secondaryBtn}
-                    icon={APP_ICONS.close}
-                    content={t('common.buttons.close')}
-                    onClick={onCloseBtnClick}
-                  />
-                )}
-              </div>
-            )}
+            <ActionBtns />
           </div>
         </div>
       </div>

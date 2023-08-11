@@ -1,20 +1,19 @@
-.topSection {
+.infoSection {
+  position: relative;
   display: flex;
   align-items: flex-start;
-  min-height: 35px;
-  margin-bottom: 10px;
+  margin-bottom: 35px;
 }
 
-.topSection > div:first-child {
+.infoSection > div:first-child {
   flex: 1;
-  padding-left: 3px;
+}
+
+.infoSection > div:last-child {
+  padding-left: 25px;
 }
 
 .mainSection {
   margin-left: 8px;
   margin-right: 8px;
-}
-
-.actionBtnsContainer {
-  text-align: center;
 }

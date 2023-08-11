@@ -3,31 +3,25 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
-import { IQuestion } from 'atw-shared/utils'
 import { ModalName, State } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal } from 'client/store/actions'
 import { isAccountFull } from 'client/services'
+import { useQuestionContext } from 'client/hooks'
 
 type Props = {
-  question: IQuestion
-  isInReanswerMode: boolean
-  setIsInReanswerMode: (isInReanswerMode: boolean) => void
   isDisabled: boolean
 }
 
-const ContextMenu = ({
-  question,
-  isInReanswerMode,
-  setIsInReanswerMode,
-  isDisabled,
-}: Props) => {
+const ContextMenu = ({ isDisabled }: Props) => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
   const { user } = useSelector((state: State) => state.api)
   const { accountStatus } = useSelector((state: State) => state.app)
+
+  const { currentQuestion, isInReanswerMode, setIsInReanswerMode } = useQuestionContext()
 
   let isDeletable = false
   let isTerminatable = false
@@ -36,15 +30,17 @@ const ContextMenu = ({
 
   if (user) {
     if (isAccountFull(accountStatus)) {
-      isDeletable = user._id === question.creatorId && pathname !== '/question'
+      isDeletable = user._id === currentQuestion.creatorId && pathname !== '/question'
       isTerminatable =
-        user._id === question.creatorId &&
-        !question.terminatedAt &&
+        user._id === currentQuestion.creatorId &&
+        !currentQuestion.terminatedAt &&
         pathname !== '/question'
-      isReportable = user._id !== question.creatorId
+      isReportable = user._id !== currentQuestion.creatorId
     }
     isReanswerable =
-      !question.terminatedAt && question.answeredStats && !isEmpty(question.answeredStats)
+      !currentQuestion.terminatedAt &&
+      currentQuestion.answeredStats &&
+      !isEmpty(currentQuestion.answeredStats)
   }
 
   const menuItems = [

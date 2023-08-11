@@ -5,6 +5,7 @@ import { Segment, Button, Header } from 'semantic-ui-react'
 import { useGetRandomQuestionsIds, useGetQuestion } from 'client/api'
 import { Question, Loader } from 'client/components'
 import { displaySnackBar } from 'client/services'
+import { QuestionContextProvider } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './random-question-page.module.scss'
@@ -76,10 +77,12 @@ const RandomQuestionPage = () => {
             onClick={onNextClick}
             className={globalStyles.secondaryBtn}
           />
-          <Question
-            isMakingRequest={isMakingRequest || isFetchingQuestion}
-            data={questionData?.data[0]}
-          />
+          <QuestionContextProvider>
+            <Question
+              isMakingRequest={isMakingRequest || isFetchingQuestion}
+              data={questionData?.data[0]}
+            />
+          </QuestionContextProvider>
         </>
       )}
       <Loader active={isMakingRequest && isInitialRequest} />

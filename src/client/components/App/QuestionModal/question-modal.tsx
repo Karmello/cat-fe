@@ -9,6 +9,7 @@ import { toggleModal } from 'client/store/actions'
 import { Question } from 'client/components'
 import { useGetQuestion, useGetTopQuestions } from 'client/api'
 import { displaySnackBar } from 'client/services'
+import { QuestionContextProvider } from 'client/hooks'
 
 import styles from './question-modal.module.scss'
 
@@ -83,7 +84,9 @@ const QuestionModal = () => {
           onClose={onClose}
         >
           <Modal.Content className={styles.content}>
-            <Question data={data?.data[0]} isMakingRequest={isMakingRequest} />
+            <QuestionContextProvider>
+              <Question data={data?.data[0]} isMakingRequest={isMakingRequest} />
+            </QuestionContextProvider>
           </Modal.Content>
         </Modal>
       </TransitionablePortal>

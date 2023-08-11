@@ -6,6 +6,7 @@ import qs from 'qs'
 import { Question } from 'client/components'
 import { useGetQuestion } from 'client/api'
 import { displaySnackBar } from 'client/services'
+import { QuestionContextProvider } from 'client/hooks'
 
 import styles from './question-page.module.scss'
 
@@ -33,10 +34,12 @@ const QuestionPage = () => {
 
   return (
     <Segment raised loading={isLoadingQuestion} className={styles.container}>
-      <Question
-        data={data?.data[0]}
-        isMakingRequest={isFetchingQuestion || !data?.data?.length}
-      />
+      <QuestionContextProvider>
+        <Question
+          data={data?.data[0]}
+          isMakingRequest={isFetchingQuestion || !data?.data?.length}
+        />
+      </QuestionContextProvider>
     </Segment>
   )
 }
