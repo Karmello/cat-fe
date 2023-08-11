@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
-import { Modal, TransitionablePortal, Divider } from 'semantic-ui-react'
+import { Modal, TransitionablePortal } from 'semantic-ui-react'
 
 import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
