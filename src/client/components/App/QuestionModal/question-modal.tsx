@@ -84,7 +84,6 @@ const QuestionModal = () => {
         >
           <Modal.Content className={styles.content}>
             <Question data={data?.data[0]} isMakingRequest={isMakingRequest} />
-            <Divider section hidden />
           </Modal.Content>
         </Modal>
       </TransitionablePortal>

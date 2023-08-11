@@ -348,6 +348,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
           </div>
         </div>
       </div>
+      <Divider hidden />
       <Loader active={isMakingRequest} />
     </>
   )

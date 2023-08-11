@@ -244,7 +244,10 @@ const NewQuestionForm = ({
           {
             node: (
               <div key={2}>
-                <Segment className={styles.segment}>
+                <Segment
+                  className={styles.segment}
+                  disabled={!exactNumOfSelectableOptions}
+                >
                   <Controller
                     control={control}
                     name="numOfSelectableOptions.exact"
@@ -276,7 +279,10 @@ const NewQuestionForm = ({
           {
             node: (
               <div key={3}>
-                <Segment className={styles.segment}>
+                <Segment
+                  className={styles.segment}
+                  disabled={exactNumOfSelectableOptions}
+                >
                   <Controller
                     control={control}
                     name="numOfSelectableOptions.min"
@@ -308,7 +314,10 @@ const NewQuestionForm = ({
           {
             node: (
               <div key={4}>
-                <Segment className={styles.segment}>
+                <Segment
+                  className={styles.segment}
+                  disabled={exactNumOfSelectableOptions}
+                >
                   <Controller
                     control={control}
                     name="numOfSelectableOptions.max"
