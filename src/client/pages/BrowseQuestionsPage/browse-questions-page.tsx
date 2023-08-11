@@ -4,15 +4,23 @@ import { Divider } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { Filter } from 'atw-shared/utils'
 import { SectionContainer, QuestionsList, FluidMenu } from 'client/components'
-import { displaySnackBar, isAccountFull } from 'client/services'
+import { displaySnackBar, getLocalLastUserConfig, isAccountFull } from 'client/services'
 import { useGetQuestions } from 'client/api'
-import { PageKey, State, APP_ICONS } from 'client/utils'
+import { PageKey, State, APP_ICONS, DEFAULT_THEME } from 'client/utils'
 import { setPageState } from 'client/store/actions'
 
 import SearchForm from './SearchForm/search-form'
 import ListNav from './ListNav/list-nav'
-import { Filter } from 'atw-shared/utils'
+
+import surveyBrowseImgLight from 'src/client/assets/survey-browse-light.png'
+import surveyBrowseImgDark from 'src/client/assets/survey-browse-dark.png'
+
+const surveyBrowseImg = {
+  light: surveyBrowseImgLight,
+  dark: surveyBrowseImgDark,
+}
 
 const BrowseQuestionsPage = () => {
   const { t } = useTranslation()
@@ -131,10 +139,13 @@ const BrowseQuestionsPage = () => {
 
   const visibleMenuItems = FORM_CONFIG.filter(({ label }) => label)
 
+  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
+
   return (
     <>
       <SectionContainer name={PageKey.BrowseQuestionsPage} noBottomSpacing>
         <FluidMenu
+          imageSrc={surveyBrowseImg[currentTheme]}
           menuItems={visibleMenuItems.map(({ label, icon }) => ({
             label,
             icon,

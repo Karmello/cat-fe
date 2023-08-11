@@ -4,20 +4,19 @@ exports[`FluidMenu snapshots has a single custom menu item hidden 1`] = `
 <div
   className="fluidMenu"
 >
-  <div
-    className="menuItems"
-  >
+  <div>
     <div
-      className="menuItem"
+      className="menuItems"
     >
-      <div>
-        Node 1
+      <div
+        className="menuItem"
+      >
+        <div>
+          Node 1
+        </div>
       </div>
     </div>
   </div>
-  <div
-    className="divider"
-  />
   <div
     className="content"
   >
@@ -30,47 +29,46 @@ exports[`FluidMenu snapshots has a single menu item disabled 1`] = `
 <div
   className="fluidMenu"
 >
-  <div
-    className="menuItems"
-  >
+  <div>
     <div
-      className="menuItem"
+      className="menuItems"
     >
-      <button
-        className="ui fluid button menuItemBtn"
-        data-testid="fluid-menu-btn"
-        onClick={[Function]}
+      <div
+        className="menuItem"
       >
-        <i
-          aria-hidden="true"
-          className="blue user icon icon"
+        <button
+          className="ui fluid button menuItemBtn"
+          data-testid="fluid-menu-btn"
           onClick={[Function]}
-        />
-        Option 1
-      </button>
-    </div>
-    <div
-      className="menuItem"
-    >
-      <button
-        className="ui fluid disabled button menuItemBtn"
-        data-testid="fluid-menu-btn"
-        disabled={true}
-        onClick={[Function]}
-        tabIndex={-1}
+        >
+          <i
+            aria-hidden="true"
+            className="blue user icon icon"
+            onClick={[Function]}
+          />
+          Option 1
+        </button>
+      </div>
+      <div
+        className="menuItem"
       >
-        <i
-          aria-hidden="true"
-          className="yellow star icon icon"
+        <button
+          className="ui fluid disabled button menuItemBtn"
+          data-testid="fluid-menu-btn"
+          disabled={true}
           onClick={[Function]}
-        />
-        Option 2
-      </button>
+          tabIndex={-1}
+        >
+          <i
+            aria-hidden="true"
+            className="yellow star icon icon"
+            onClick={[Function]}
+          />
+          Option 2
+        </button>
+      </div>
     </div>
   </div>
-  <div
-    className="divider"
-  />
   <div
     className="content"
   >
@@ -83,29 +81,28 @@ exports[`FluidMenu snapshots has a single menu item hidden 1`] = `
 <div
   className="fluidMenu"
 >
-  <div
-    className="menuItems"
-  >
+  <div>
     <div
-      className="menuItem"
+      className="menuItems"
     >
-      <button
-        className="ui fluid button menuItemBtn"
-        data-testid="fluid-menu-btn"
-        onClick={[Function]}
+      <div
+        className="menuItem"
       >
-        <i
-          aria-hidden="true"
-          className="blue user icon icon"
+        <button
+          className="ui fluid button menuItemBtn"
+          data-testid="fluid-menu-btn"
           onClick={[Function]}
-        />
-        Option 1
-      </button>
+        >
+          <i
+            aria-hidden="true"
+            className="blue user icon icon"
+            onClick={[Function]}
+          />
+          Option 1
+        </button>
+      </div>
     </div>
   </div>
-  <div
-    className="divider"
-  />
   <div
     className="content"
   >
@@ -118,12 +115,11 @@ exports[`FluidMenu snapshots has all props default 1`] = `
 <div
   className="fluidMenu"
 >
-  <div
-    className="menuItems"
-  />
-  <div
-    className="divider"
-  />
+  <div>
+    <div
+      className="menuItems"
+    />
+  </div>
   <div
     className="content"
   >
@@ -136,45 +132,44 @@ exports[`FluidMenu snapshots has an active item index set 1`] = `
 <div
   className="fluidMenu"
 >
-  <div
-    className="menuItems"
-  >
+  <div>
     <div
-      className="menuItem"
+      className="menuItems"
     >
-      <button
-        className="ui fluid button activeMenuItemBtn"
-        data-testid="fluid-menu-btn"
-        onClick={[Function]}
+      <div
+        className="menuItem"
       >
-        <i
-          aria-hidden="true"
-          className="blue user icon icon"
+        <button
+          className="ui fluid button activeMenuItemBtn"
+          data-testid="fluid-menu-btn"
           onClick={[Function]}
-        />
-        Option 1
-      </button>
-    </div>
-    <div
-      className="menuItem"
-    >
-      <button
-        className="ui fluid button menuItemBtn"
-        data-testid="fluid-menu-btn"
-        onClick={[Function]}
+        >
+          <i
+            aria-hidden="true"
+            className="blue user icon icon"
+            onClick={[Function]}
+          />
+          Option 1
+        </button>
+      </div>
+      <div
+        className="menuItem"
       >
-        <i
-          aria-hidden="true"
-          className="yellow star icon icon"
+        <button
+          className="ui fluid button menuItemBtn"
+          data-testid="fluid-menu-btn"
           onClick={[Function]}
-        />
-        Option 2
-      </button>
+        >
+          <i
+            aria-hidden="true"
+            className="yellow star icon icon"
+            onClick={[Function]}
+          />
+          Option 2
+        </button>
+      </div>
     </div>
   </div>
-  <div
-    className="divider"
-  />
   <div
     className="content"
   >
@@ -187,27 +182,26 @@ exports[`FluidMenu snapshots has custom menu items 1`] = `
 <div
   className="fluidMenu"
 >
-  <div
-    className="menuItems"
-  >
+  <div>
     <div
-      className="menuItem"
+      className="menuItems"
     >
-      <div>
-        Node 1
+      <div
+        className="menuItem"
+      >
+        <div>
+          Node 1
+        </div>
       </div>
-    </div>
-    <div
-      className="menuItem"
-    >
-      <div>
-        Node 2
+      <div
+        className="menuItem"
+      >
+        <div>
+          Node 2
+        </div>
       </div>
     </div>
   </div>
-  <div
-    className="divider"
-  />
   <div
     className="content"
   >
@@ -220,45 +214,44 @@ exports[`FluidMenu snapshots has menu items 1`] = `
 <div
   className="fluidMenu"
 >
-  <div
-    className="menuItems"
-  >
+  <div>
     <div
-      className="menuItem"
+      className="menuItems"
     >
-      <button
-        className="ui fluid button menuItemBtn"
-        data-testid="fluid-menu-btn"
-        onClick={[Function]}
+      <div
+        className="menuItem"
       >
-        <i
-          aria-hidden="true"
-          className="blue user icon icon"
+        <button
+          className="ui fluid button menuItemBtn"
+          data-testid="fluid-menu-btn"
           onClick={[Function]}
-        />
-        Option 1
-      </button>
-    </div>
-    <div
-      className="menuItem"
-    >
-      <button
-        className="ui fluid button menuItemBtn"
-        data-testid="fluid-menu-btn"
-        onClick={[Function]}
+        >
+          <i
+            aria-hidden="true"
+            className="blue user icon icon"
+            onClick={[Function]}
+          />
+          Option 1
+        </button>
+      </div>
+      <div
+        className="menuItem"
       >
-        <i
-          aria-hidden="true"
-          className="yellow star icon icon"
+        <button
+          className="ui fluid button menuItemBtn"
+          data-testid="fluid-menu-btn"
           onClick={[Function]}
-        />
-        Option 2
-      </button>
+        >
+          <i
+            aria-hidden="true"
+            className="yellow star icon icon"
+            onClick={[Function]}
+          />
+          Option 2
+        </button>
+      </div>
     </div>
   </div>
-  <div
-    className="divider"
-  />
   <div
     className="content"
   >

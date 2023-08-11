@@ -15,10 +15,19 @@ import {
 } from 'atw-shared/utils'
 
 import { FluidMenu } from 'client/components'
-import { CreateQuestionFormValues } from 'client/utils'
+import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
+import { getLocalLastUserConfig } from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './new-question-form.module.scss'
+
+import surveyEditImgLight from 'src/client/assets/survey-edit-light.png'
+import surveyEditImgDark from 'src/client/assets/survey-edit-dark.png'
+
+const surveyEditImg = {
+  light: surveyEditImgLight,
+  dark: surveyEditImgDark,
+}
 
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
@@ -53,6 +62,8 @@ const NewQuestionForm = ({
   const exactNumOfSelectableOptions = watch('exactNumOfSelectableOptions')
   const minNumOfSelectableOptions = watch('numOfSelectableOptions.min')
   const maxNumOfSelectableOptions = watch('numOfSelectableOptions.max')
+
+  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   useEffect(() => {
     const subscription = watch(
@@ -159,6 +170,7 @@ const NewQuestionForm = ({
       })}
     >
       <FluidMenu
+        imageSrc={surveyEditImg[currentTheme]}
         customMenuItems={[
           {
             node: (

@@ -1,8 +1,10 @@
 import { ReactNode } from 'react'
-import { Button, Icon, SemanticCOLORS, SemanticICONS } from 'semantic-ui-react'
+import { Button, Icon, SemanticCOLORS, SemanticICONS, Divider } from 'semantic-ui-react'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './fluid-menu.module.scss'
+
+import surveyEditImg from 'src/client/assets/survey-edit.png'
 
 type MenuItem = {
   label: string
@@ -26,6 +28,7 @@ type Props = {
   customMenuItems?: CustomMenuItem[]
   activeItemIndex?: number
   hideMenu?: boolean
+  imageSrc?: string
 }
 
 const FluidMenu = ({
@@ -34,11 +37,12 @@ const FluidMenu = ({
   customMenuItems = [],
   activeItemIndex = -1,
   hideMenu = false,
+  imageSrc,
 }: Props) => {
   return (
     <div className={styles.fluidMenu}>
       {!hideMenu && (
-        <>
+        <div>
           <div className={styles.menuItems}>
             {menuItems.map(({ label, icon, disabled, hide, onClick }, i) => {
               if (hide) return null
@@ -72,8 +76,13 @@ const FluidMenu = ({
               )
             })}
           </div>
-          <div className={styles.divider} />
-        </>
+          {/* <div className={styles.divider} /> */}
+          {imageSrc && (
+            <div className={styles.imageContainer}>
+              <img src={imageSrc} />
+            </div>
+          )}
+        </div>
       )}
       <div className={styles.content}>{children}</div>
     </div>
