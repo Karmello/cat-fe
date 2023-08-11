@@ -281,14 +281,27 @@ const Question = ({ data, isMakingRequest }: Props) => {
               src={surveySubmitImg[currentTheme]}
               className={styles.surveySubmitImg}
               style={{
-                display: !isFetchingQuestion && displaySubmitForm ? 'initial' : 'none',
+                display:
+                  !isFetchingQuestion &&
+                  (!question?.answeredStats ||
+                    isEmpty(question?.answeredStats) ||
+                    isInReanswerMode)
+                    ? 'initial'
+                    : 'none',
               }}
             />
             <img
               src={surveyAnsweredImg[currentTheme]}
               className={styles.surveyAnsweredImg}
               style={{
-                display: !isFetchingQuestion && !displaySubmitForm ? 'initial' : 'none',
+                display:
+                  !isFetchingQuestion &&
+                  question?.answeredStats &&
+                  !isEmpty(question?.answeredStats) &&
+                  question?.answeredStats.byRequestor.length > 0 &&
+                  !isInReanswerMode
+                    ? 'initial'
+                    : 'none',
               }}
             />
           </div>
