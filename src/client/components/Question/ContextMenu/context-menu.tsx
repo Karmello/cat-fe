@@ -8,12 +8,9 @@ import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal } from 'client/store/actions'
 import { isAccountFull } from 'client/services'
 import { useQuestionContext } from 'client/hooks'
+import { useCreateAnswer, useUpdateAnswer } from 'client/api'
 
-type Props = {
-  isDisabled: boolean
-}
-
-const ContextMenu = ({ isDisabled }: Props) => {
+const ContextMenu = () => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { pathname } = useLocation()
@@ -21,7 +18,11 @@ const ContextMenu = ({ isDisabled }: Props) => {
   const { user } = useSelector((state: State) => state.api)
   const { accountStatus } = useSelector((state: State) => state.app)
 
-  const { currentQuestion, isInReanswerMode, setIsInReanswerMode } = useQuestionContext()
+  const { currentQuestion, isInReanswerMode, setIsInReanswerMode, isMakingRequest } =
+    useQuestionContext()
+
+  const { isLoading: isCreatingAnswer } = useCreateAnswer()
+  const { isLoading: isUpdatingAnswer } = useUpdateAnswer()
 
   let isDeletable = false
   let isTerminatable = false
@@ -81,6 +82,9 @@ const ContextMenu = ({ isDisabled }: Props) => {
       hide: !isDeletable,
     },
   ]
+
+  const isDisabled =
+    isMakingRequest || isCreatingAnswer || isUpdatingAnswer || isInReanswerMode
 
   return <ReusableContextMenu isDisabled={isDisabled} items={menuItems} />
 }

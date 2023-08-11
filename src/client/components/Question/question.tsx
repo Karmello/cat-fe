@@ -29,7 +29,8 @@ import {
   useUpdateAnswer,
 } from 'client/api'
 
-import TopBar from './TopBar/top-bar'
+import ContextMenu from './ContextMenu/context-menu'
+import Nav from './Nav/nav'
 import Categories from './Categories/categories'
 import QuestionInfo from './QuestionInfo/question-info'
 import QuestionText from './QuestionText/question-text'
@@ -51,6 +52,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   const {
     currentQuestion,
+    currentQuestions,
     setCurrentQuestion,
     setCurrentQuestions,
     isInReanswerMode,
@@ -84,15 +86,14 @@ const Question = ({ data, isMakingRequest }: Props) => {
       } else if (pathname === '/create') {
         question = newQuestion
       }
-      setCurrentQuestion(question)
     }
+    setCurrentQuestion(question)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data])
+  }, [data, newQuestion, questionId])
 
   useEffect(() => {
     setIsMakingRequest(isMakingRequest)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isMakingRequest])
+  }, [isMakingRequest, setIsMakingRequest])
 
   const { data: questionsData } = useGetQuestions({
     params: {
@@ -106,8 +107,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   useEffect(() => {
     setCurrentQuestions(questionsData)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [questionsData])
+  }, [questionsData, setCurrentQuestions])
 
   const { data: topQuestionsData } = useGetTopQuestions()
 
@@ -166,6 +166,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
   }
 
   const useSwipeHandlers = pathname !== '/question'
+
   const displaySubmitForm =
     !currentQuestion?.answeredStats ||
     isEmpty(currentQuestion?.answeredStats) ||
@@ -184,12 +185,20 @@ const Question = ({ data, isMakingRequest }: Props) => {
     window.open('/profile?_id=' + currentQuestion.creatorId, '_blank')
   }
 
+  const displayNav =
+    ['/home', '/browse'].includes(pathname) && currentQuestions?.data.length > 1
+
   if (!currentQuestion) return null
 
   return (
     <>
       <div>
-        <TopBar />
+        <div className={styles.topBar}>
+          <div>
+            <ContextMenu />
+          </div>
+          <div>{displayNav && <Nav />}</div>
+        </div>
         <div {...(useSwipeHandlers ? swipeHandlers : {})}>
           <Segment basic>
             <div className={styles.infoSection}>

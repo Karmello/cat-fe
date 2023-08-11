@@ -2,21 +2,13 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Grid } from 'semantic-ui-react'
 
-import { IQuestion } from 'atw-shared/utils'
 import { Direction, ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
+import { useQuestionContext } from 'client/hooks'
 
 import styles from './nav.module.scss'
 
-type Props = {
-  currentQuestions: {
-    count: number
-    data: IQuestion[]
-  }
-  isBlocked: boolean
-}
-
-const Nav = ({ currentQuestions, isBlocked }: Props) => {
+const Nav = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
 
@@ -24,10 +16,12 @@ const Nav = ({ currentQuestions, isBlocked }: Props) => {
     (state: State) => state.modal.QUESTION_MODAL
   )
 
+  const { currentQuestions, isInReanswerMode, isMakingRequest } = useQuestionContext()
+
   if (!currentQuestions || currentQuestions.count <= 1) return null
 
   const onNavigate = (direction: Direction) => {
-    if (isBlocked) return
+    if (isInReanswerMode || isMakingRequest) return
 
     document.getElementById('submit-form-reset-btn')?.click()
 
