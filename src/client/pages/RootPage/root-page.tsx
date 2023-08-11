@@ -128,10 +128,10 @@ const RootPage = () => {
 
     const isUserLoggedIn = isLoggedIn(user)
 
-    if (pathname === '/auth' && isUserLoggedIn) {
+    if (['/', '/auth'].includes(pathname) && isUserLoggedIn) {
       navigateTo({ path: '/home', replaceInHistory: true })
       return null
-    } else if (['/profile', '/settings'].includes(pathname) && !isUserLoggedIn) {
+    } else if (['/', '/profile', '/settings'].includes(pathname) && !isUserLoggedIn) {
       navigateTo({ path: '/auth', replaceInHistory: true })
       return null
     }
