@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router-dom'
 import { Button, Grid } from 'semantic-ui-react'
 
 import { Direction, ModalName, State } from 'client/utils'
@@ -7,14 +8,18 @@ import { toggleModal } from 'client/store/actions'
 import { useQuestionContext } from 'client/hooks'
 
 import styles from './navigation.module.scss'
+import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
 
 const Navigation = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
+  const { pathname } = useLocation()
 
   const { questionId, questionNo } = useSelector(
     (state: State) => state.modal.QUESTION_MODAL
   )
+
+  const { pageNo } = useSelector((state: State) => state.page.BROWSE_QUESTIONS_PAGE)
 
   const { currentQuestions, isInReanswerMode, isMakingRequest } = useQuestionContext()
 
@@ -64,8 +69,20 @@ const Navigation = () => {
     onNavigate(Direction.Next)
   }
 
-  const current = currentQuestions.data.findIndex(q => q._id === questionId) + 1
-  const total = currentQuestions.data.length
+  let current
+  let total
+
+  if (pathname === '/home') {
+    current = currentQuestions.data.findIndex(q => q._id === questionId) + 1
+    total = currentQuestions.data.length
+  } else if (pathname === '/browse') {
+    current =
+      currentQuestions.data.findIndex(q => q._id === questionId) +
+      1 +
+      (pageNo - 1) * READ_QUESTIONS_MAX
+
+    total = currentQuestions.count
+  }
 
   return (
     <Grid.Column verticalAlign="middle">

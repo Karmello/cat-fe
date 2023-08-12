@@ -72,16 +72,15 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   useEffect(() => {
     let question = data
-    if (!question) {
-      if (pathname === '/home') {
-        question = topQuestionsData?.data.find(q => q._id === questionId)
-        setCurrentQuestions(topQuestionsData)
-      } else if (pathname === '/browse') {
-        question = questionsData?.data.find(q => q._id === questionId)
-        setCurrentQuestions(questionsData)
-      } else if (pathname === '/create') {
-        question = newQuestion
-      }
+    if (pathname === '/home') {
+      if (!question) question = topQuestionsData?.data.find(q => q._id === questionId)
+      setCurrentQuestions(topQuestionsData)
+    } else if (pathname === '/browse') {
+      if (!question) question = questionsData?.data.find(q => q._id === questionId)
+      setCurrentQuestions(questionsData)
+    } else if (pathname === '/create') {
+      question = newQuestion
+      setCurrentQuestions(null)
     }
     setCurrentQuestion(question)
   }, [
