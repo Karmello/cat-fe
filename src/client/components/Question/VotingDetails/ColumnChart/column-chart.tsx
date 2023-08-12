@@ -13,7 +13,7 @@ import { DARK_COLOR, LIGHT_COLOR, QuestionStatsData } from 'client/utils'
 import { getColumnsLabels } from '../helpers'
 import { SIZE_CONFIG } from '../constants'
 
-const ANIMATION_DURATION = 300
+const ANIMATION_DURATION = 125
 
 type Props = {
   data: QuestionStatsData
@@ -51,8 +51,6 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
         duration: ANIMATION_DURATION,
         easing: 'linear',
         onLoad: { duration: ANIMATION_DURATION },
-        onEnter: { duration: ANIMATION_DURATION },
-        onExit: { duration: ANIMATION_DURATION },
       }}
     >
       <VictoryBar

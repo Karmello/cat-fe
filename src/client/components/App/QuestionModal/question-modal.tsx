@@ -73,7 +73,7 @@ const QuestionModal = () => {
     return (
       <TransitionablePortal
         open={questionModal.open}
-        transition={{ animation: 'fade right', duration: 300 }}
+        transition={{ animation: 'fade right', duration: 250 }}
       >
         <Modal
           className={styles.container}

@@ -1,21 +1,17 @@
 .titleBox {
   background-color: var(--container-hover);
   border-radius: 10px;
-  padding: 20px 20px 0 20px;
   box-shadow: black 2px 2px 10px -7px;
   display: flex;
   flex-flow: row nowrap;
 }
 
-@media only screen and (max-width: 600px) {
-  .titleBox {
-    flex-flow: column nowrap;
-  }
+.titleBox > div {
+  padding: 20px 20px 17px 20px;
 }
 
 .titleBox > div:first-child {
   flex: 1;
-  padding: 0 20px 17px 0;
 }
 
 .titleBox > div:last-child {
@@ -24,11 +20,10 @@
 
 .titleBox img {
   height: 60px;
-  margin-bottom: 17px;
 }
 
 .surveyAnsweredImg {
   position: relative;
-  top: -3px;
+  top: -8px;
   left: -8px;
 }

@@ -11,7 +11,7 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './voting-details.module.scss'
 
 const VotingDetails = () => {
-  const { currentQuestion } = useQuestionContext()
+  const { currentQuestion, isMakingRequest } = useQuestionContext()
 
   useEffect(() => {
     document.getElementById('columnChartContainer')?.scrollTo(0, 0)
@@ -92,7 +92,9 @@ const VotingDetails = () => {
             }}
           >
             <NoSwipeable>
-              <ColumnChart data={columnChartData} totalVotes={totalVotesNum} />
+              {!isMakingRequest && (
+                <ColumnChart data={columnChartData} totalVotes={totalVotesNum} />
+              )}
             </NoSwipeable>
           </div>
         </div>
