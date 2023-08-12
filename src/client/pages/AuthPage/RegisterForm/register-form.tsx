@@ -88,6 +88,7 @@ const LoginForm = ({
 
   const onLoginClick = () => {
     setActiveForm('LOGIN')
+    window.scrollTo(0, 0)
   }
 
   const onShowPasswordIconClick = useCallback(() => {

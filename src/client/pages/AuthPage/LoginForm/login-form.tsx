@@ -39,6 +39,7 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
 
   const onRegisterClick = () => {
     setActiveForm('REGISTER')
+    window.scrollTo(0, 0)
   }
 
   const onShowPasswordIconClick = useCallback(() => {
