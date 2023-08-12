@@ -41,32 +41,38 @@ const TitleBox = () => {
   return (
     <div className={styles.titleBox}>
       <div>
-        <Header
-          as="h3"
-          className={globalStyles.text}
-          style={{ textDecoration: isTerminated ? 'line-through' : 'initial' }}
-        >
-          {currentQuestion.text}
-        </Header>
+        <div>
+          <Header
+            as="h3"
+            className={globalStyles.text}
+            style={{ textDecoration: isTerminated ? 'line-through' : 'initial' }}
+          >
+            {currentQuestion.text}
+          </Header>
+        </div>
+        <div>
+          <img
+            className={styles.surveySubmitImg}
+            src={surveySubmitImg[currentTheme]}
+            style={{
+              display:
+                !isLoadingQuestion && !currentQuestion.terminatedAt && !isSubmitted
+                  ? 'initial'
+                  : 'none',
+            }}
+          />
+          <img
+            className={styles.surveyAnsweredImg}
+            src={surveyAnsweredImg[currentTheme]}
+            style={{
+              display: !isLoadingQuestion && isSubmitted ? 'initial' : 'none',
+            }}
+          />
+        </div>
+      </div>
+      <div>
         <Details />
       </div>
-      <img
-        className={styles.surveySubmitImg}
-        src={surveySubmitImg[currentTheme]}
-        style={{
-          display:
-            !isLoadingQuestion && !currentQuestion.terminatedAt && !isSubmitted
-              ? 'initial'
-              : 'none',
-        }}
-      />
-      <img
-        className={styles.surveyAnsweredImg}
-        src={surveyAnsweredImg[currentTheme]}
-        style={{
-          display: !isLoadingQuestion && isSubmitted ? 'initial' : 'none',
-        }}
-      />
     </div>
   )
 }
