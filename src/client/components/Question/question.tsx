@@ -14,12 +14,11 @@ import { startQuestionSocket, stopQuestionSocket } from 'client/services'
 import { useGetTopQuestions, useGetQuestions } from 'client/api'
 
 import ContextMenu from './ContextMenu/context-menu'
-import Nav from './Nav/nav'
+import Navigation from './Navigation/navigation'
 import Categories from './Categories/categories'
-import QuestionInfo from './QuestionInfo/question-info'
-import QuestionText from './QuestionText/question-text'
+import TitleBox from './TitleBox/title-box'
 import SubmitForm from './SubmitForm/submit-form'
-import Stats from './Stats/stats'
+import VotingDetails from './VotingDetails/voting-details'
 import ActionBtns from './ActionBtns/action-btns'
 
 import styles from './question.module.scss'
@@ -50,18 +49,6 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
   const { newQuestion } = useSelector((state: State) => state.api)
 
-  useEffect(() => {
-    if (!isInReanswerMode && data?.answeredStats && !isEmpty(data?.answeredStats)) {
-      startQuestionSocket(queryClient, data._id.toString())
-    } else {
-      stopQuestionSocket()
-    }
-  }, [queryClient, dispatch, data?._id, data?.answeredStats, isInReanswerMode])
-
-  useEffect(() => {
-    setIsMakingRequest(isMakingRequest)
-  }, [isMakingRequest, setIsMakingRequest])
-
   const { data: questionsData } = useGetQuestions({
     params: {
       filter: tab,
@@ -72,11 +59,16 @@ const Question = ({ data, isMakingRequest }: Props) => {
     },
   })
 
-  useEffect(() => {
-    setCurrentQuestions(questionsData)
-  }, [questionsData, setCurrentQuestions])
-
   const { data: topQuestionsData } = useGetTopQuestions()
+
+  const swipeHandlers = useSwipeable({
+    onSwipedLeft: () => {
+      document.getElementById('question-nav-next')?.click()
+    },
+    onSwipedRight: () => {
+      document.getElementById('question-nav-prev')?.click()
+    },
+  })
 
   useEffect(() => {
     let question = data
@@ -103,65 +95,67 @@ const Question = ({ data, isMakingRequest }: Props) => {
     setCurrentQuestions,
   ])
 
-  const useSwipeHandlers = pathname !== '/question'
+  useEffect(() => {
+    setIsMakingRequest(isMakingRequest)
+  }, [isMakingRequest, setIsMakingRequest])
 
-  const swipeHandlers = useSwipeable({
-    onSwipedLeft: () => {
-      document.getElementById('question-nav-next')?.click()
-    },
-    onSwipedRight: () => {
-      document.getElementById('question-nav-prev')?.click()
-    },
-  })
+  useEffect(() => {
+    if (!isInReanswerMode && data?.answeredStats && !isEmpty(data?.answeredStats)) {
+      startQuestionSocket(queryClient, data._id.toString())
+    } else {
+      stopQuestionSocket()
+    }
+  }, [queryClient, dispatch, data?._id, data?.answeredStats, isInReanswerMode])
+
+  if (!currentQuestion) return null
 
   const onAvatarClick = () => {
     window.open('/profile?_id=' + currentQuestion.creatorId, '_blank')
   }
 
-  if (!currentQuestion) return null
+  const useSwipeHandlers = ['/home', '/browse', '/random'].includes(pathname)
 
   return (
     <>
-      <div>
+      <div {...(useSwipeHandlers ? swipeHandlers : {})}>
         <div className={styles.topBar}>
           <div>
             <ContextMenu />
           </div>
           <div>
-            <Nav />
+            <Navigation />
           </div>
         </div>
-        <div {...(useSwipeHandlers ? swipeHandlers : {})}>
-          <Segment basic>
-            <div className={styles.infoSection}>
-              <div>
-                <Categories />
-              </div>
-              <div>
-                <UserAvatar
-                  userId={String(currentQuestion.creatorId)}
-                  size="M"
-                  onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
-                />
-              </div>
-            </div>
-            <QuestionInfo />
-            <QuestionText />
-          </Segment>
-          <div
-            className={styles.mainSection}
-            style={{
-              visibility: isMakingRequest ? 'hidden' : 'visible',
-            }}
-          >
-            <SubmitForm />
-            <Stats />
-            <Divider section />
-            <ActionBtns />
+        <Divider />
+        <Divider hidden />
+        <div className={styles.categoriesAndAvatarSection}>
+          <div>
+            <Categories />
+          </div>
+          <div>
+            <UserAvatar
+              userId={String(currentQuestion.creatorId)}
+              size="M"
+              onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
+            />
           </div>
         </div>
+        <Divider hidden />
+        <TitleBox />
+        <Divider hidden />
+        <div
+          className={styles.mainSection}
+          style={{
+            visibility: isMakingRequest ? 'hidden' : 'visible',
+          }}
+        >
+          <SubmitForm />
+          <VotingDetails />
+          <Divider section />
+          <ActionBtns />
+        </div>
+        <Divider hidden />
       </div>
-      <Divider hidden />
       <Loader active={isMakingRequest} />
     </>
   )

@@ -6,9 +6,9 @@ import { Direction, ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { useQuestionContext } from 'client/hooks'
 
-import styles from './nav.module.scss'
+import styles from './navigation.module.scss'
 
-const Nav = () => {
+const Navigation = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
 
@@ -90,4 +90,4 @@ const Nav = () => {
   )
 }
 
-export default Nav
+export default Navigation

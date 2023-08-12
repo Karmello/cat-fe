@@ -9,9 +9,9 @@ import { getStatsData, getVotesData, NoSwipeable } from './helpers'
 import { SIZE_CONFIG } from './constants'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './stats.module.scss'
+import styles from './voting-details.module.scss'
 
-const Stats = () => {
+const VotingDetails = () => {
   const { currentQuestion, isInReanswerMode } = useQuestionContext()
 
   useEffect(() => {
@@ -110,4 +110,4 @@ const Stats = () => {
   )
 }
 
-export default Stats
+export default VotingDetails

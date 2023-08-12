@@ -2,30 +2,30 @@
   display: flex;
   align-items: flex-start;
   min-height: 35px;
-  margin-bottom: 10px;
+  // margin-bottom: 10px;
 }
 
 .topBar > div:first-child {
   flex: 1;
-  padding-left: 3px;
+  // padding-left: 3px;
 }
 
-.infoSection {
+.categoriesAndAvatarSection {
   position: relative;
   display: flex;
   align-items: flex-start;
-  margin-bottom: 35px;
+  // margin-bottom: 35px;
 }
 
-.infoSection > div:first-child {
+.categoriesAndAvatarSection > div:first-child {
   flex: 1;
 }
 
-.infoSection > div:last-child {
+.categoriesAndAvatarSection > div:last-child {
   padding-left: 25px;
 }
 
-.mainSection {
+.categoriesAndAvatarSection {
   margin-left: 8px;
   margin-right: 8px;
 }
