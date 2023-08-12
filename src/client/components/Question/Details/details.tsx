@@ -12,7 +12,7 @@ import styles from './details.module.scss'
 const Details = () => {
   const { t, i18n } = useTranslation()
 
-  const { currentQuestion, isMakingRequest } = useQuestionContext()
+  const { currentQuestion } = useQuestionContext()
 
   const displaySubmissionCount =
     currentQuestion.answeredStats && !isEmpty(currentQuestion.answeredStats)

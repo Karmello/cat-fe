@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { Header, Divider, Segment } from 'semantic-ui-react'
-import { isEmpty } from 'lodash'
 
 import { useQuestionContext } from 'client/hooks'
 
@@ -12,7 +11,7 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './voting-details.module.scss'
 
 const VotingDetails = () => {
-  const { currentQuestion, isInReanswerMode } = useQuestionContext()
+  const { currentQuestion } = useQuestionContext()
 
   useEffect(() => {
     document.getElementById('columnChartContainer')?.scrollTo(0, 0)
@@ -22,14 +21,6 @@ const VotingDetails = () => {
   const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
   const statsData = getStatsData(votesData, totalVotesNum)
   const columnChartData = statsData.filter(item => item.votes > 0)
-
-  if (
-    !currentQuestion?.answeredStats ||
-    isEmpty(currentQuestion?.answeredStats) ||
-    isInReanswerMode
-  ) {
-    return null
-  }
 
   return (
     <div className={styles.stats}>

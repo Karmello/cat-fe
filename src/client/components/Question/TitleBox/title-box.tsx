@@ -1,6 +1,5 @@
 import { useSelector } from 'react-redux'
 import { Header } from 'semantic-ui-react'
-import { isEmpty } from 'lodash'
 
 import { DEFAULT_THEME, State } from 'client/utils'
 import { getLocalLastUserConfig, isLoggedIn } from 'client/services'
@@ -29,17 +28,15 @@ const surveyAnsweredImg = {
 
 const TitleBox = () => {
   const { user } = useSelector((state: State) => state.api)
-  const { currentQuestion, isInReanswerMode } = useQuestionContext()
+  const { currentQuestion } = useQuestionContext()
 
-  const { isFetching: isFetchingQuestion } = useGetQuestion({
+  const { isLoading: isLoadingQuestion } = useGetQuestion({
     questionId: currentQuestion?._id.toString(),
   })
 
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
   const isTerminated = isLoggedIn(user) && currentQuestion.terminatedAt
   const isSubmitted = currentQuestion?.answeredStats?.byRequestor?.length > 0
-
-  console.log(isSubmitted)
 
   return (
     <div className={styles.titleBox}>
@@ -56,12 +53,16 @@ const TitleBox = () => {
       <img
         className={styles.surveySubmitImg}
         src={surveySubmitImg[currentTheme]}
-        style={{ display: isSubmitted ? 'none' : 'initial' }}
+        style={{
+          display: !isLoadingQuestion && !isSubmitted ? 'initial' : 'none',
+        }}
       />
       <img
         className={styles.surveyAnsweredImg}
         src={surveyAnsweredImg[currentTheme]}
-        style={{ display: isSubmitted ? 'initial' : 'none' }}
+        style={{
+          display: !isLoadingQuestion && isSubmitted ? 'initial' : 'none',
+        }}
       />
     </div>
   )

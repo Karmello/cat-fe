@@ -20,7 +20,6 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './submit-form.module.scss'
 import { toggleModal } from 'client/store/actions'
 import { useSelector } from 'react-redux'
-import { isEmpty } from 'lodash'
 
 const SubmitForm = () => {
   const { t } = useTranslation()
@@ -124,14 +123,6 @@ const SubmitForm = () => {
     } else {
       dispatch(toggleModal(ModalName.NoAccessModal, true))
     }
-  }
-
-  if (
-    currentQuestion?.answeredStats &&
-    !isEmpty(currentQuestion.answeredStats) &&
-    !isInReanswerMode
-  ) {
-    return null
   }
 
   return (

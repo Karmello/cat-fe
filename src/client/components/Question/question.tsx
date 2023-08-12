@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Segment, Divider } from 'semantic-ui-react'
+import { Divider } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
 import { useQueryClient } from '@tanstack/react-query'
@@ -115,6 +115,9 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   const useSwipeHandlers = ['/home', '/browse', '/random'].includes(pathname)
 
+  const displaySubmitForm =
+    !currentQuestion?.answeredStats?.byRequestor?.length || isInReanswerMode
+
   return (
     <>
       <div {...(useSwipeHandlers ? swipeHandlers : {})}>
@@ -140,7 +143,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
             />
           </div>
         </div>
-        <Divider hidden />
+        <Divider hidden section />
         <TitleBox />
         <Divider hidden />
         <div
@@ -149,8 +152,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
             visibility: isMakingRequest ? 'hidden' : 'visible',
           }}
         >
-          <SubmitForm />
-          <VotingDetails />
+          {displaySubmitForm ? <SubmitForm /> : <VotingDetails />}
           <Divider section />
           <ActionBtns />
         </div>
