@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import { Header, Divider, Segment } from 'semantic-ui-react'
+import { isEmpty } from 'lodash'
 
-import { IQuestion } from 'atw-shared/utils'
+import { useQuestionContext } from 'client/hooks'
 
 import ColumnChart from './ColumnChart/column-chart'
 import { getStatsData, getVotesData, NoSwipeable } from './helpers'
@@ -10,11 +11,9 @@ import { SIZE_CONFIG } from './constants'
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './stats.module.scss'
 
-type Props = {
-  currentQuestion: IQuestion
-}
+const Stats = () => {
+  const { currentQuestion, isInReanswerMode } = useQuestionContext()
 
-const Stats = ({ currentQuestion }: Props) => {
   useEffect(() => {
     document.getElementById('columnChartContainer')?.scrollTo(0, 0)
   }, [currentQuestion._id])
@@ -23,6 +22,14 @@ const Stats = ({ currentQuestion }: Props) => {
   const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
   const statsData = getStatsData(votesData, totalVotesNum)
   const columnChartData = statsData.filter(item => item.votes > 0)
+
+  if (
+    !currentQuestion?.answeredStats ||
+    isEmpty(currentQuestion?.answeredStats) ||
+    isInReanswerMode
+  ) {
+    return null
+  }
 
   return (
     <div className={styles.stats}>

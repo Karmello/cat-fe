@@ -1,38 +1,47 @@
 /* eslint-disable indent */
 import { useEffect } from 'react'
+import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { useForm, UseFormReset, Controller } from 'react-hook-form'
-import values from 'lodash/values'
 import { Divider, Form, Segment, Button, Header, Icon } from 'semantic-ui-react'
+import values from 'lodash/values'
 
-import { IQuestion } from 'atw-shared/utils'
-import { QuestionSubmitFormValues } from 'client/utils'
-import { getSubmitQuestionInitialValues } from 'client/services'
+import { ModalName, QuestionSubmitFormValues, State } from 'client/utils'
+import { useCreateAnswer, useGetQuestion, useUpdateAnswer } from 'client/api'
+import { useQuestionContext } from 'client/hooks'
+
+import {
+  displaySnackBar,
+  getSubmitQuestionInitialValues,
+  isAccountConfirmed,
+} from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './submit-form.module.scss'
+import { toggleModal } from 'client/store/actions'
+import { useSelector } from 'react-redux'
+import { isEmpty } from 'lodash'
 
-type Props = {
-  question: IQuestion
-  isInReanswerMode: boolean
-  setIsInReanswerMode: (isInReanswerMode: boolean) => void
-  onSubmit: (
-    values: QuestionSubmitFormValues,
-    reset: UseFormReset<QuestionSubmitFormValues>
-  ) => void
-  isLoading: boolean
-}
-
-const SubmitForm = ({
-  question,
-  isInReanswerMode,
-  setIsInReanswerMode,
-  onSubmit,
-  isLoading,
-}: Props) => {
+const SubmitForm = () => {
   const { t } = useTranslation()
+  const dispatch = useDispatch()
 
-  const defaultValues = getSubmitQuestionInitialValues(isInReanswerMode ? question : null)
+  const { accountStatus } = useSelector((state: State) => state.app)
+
+  const { currentQuestion, isInReanswerMode, setIsInReanswerMode } = useQuestionContext()
+
+  const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
+  const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
+
+  const { refetch: refetchQuestion } = useGetQuestion({
+    questionId: currentQuestion?._id.toString(),
+  })
+
+  const isLoading = isCreatingAnswer || isUpdatingAnswer
+
+  const defaultValues = getSubmitQuestionInitialValues(
+    isInReanswerMode ? currentQuestion : null
+  )
 
   const {
     control,
@@ -49,12 +58,12 @@ const SubmitForm = ({
 
   useEffect(() => {
     reset()
-  }, [question._id, reset])
+  }, [currentQuestion._id, reset])
 
   const {
     options,
     selectableOptions: { exact, range },
-  } = question
+  } = currentQuestion
 
   const selectedAnswersCount = values(votes).filter(selected => selected).length
 
@@ -68,6 +77,61 @@ const SubmitForm = ({
 
   const onResetClick = () => {
     if (!isLoading) reset()
+  }
+
+  const onSubmit = async (
+    formValues: QuestionSubmitFormValues,
+    reset: UseFormReset<QuestionSubmitFormValues>
+  ): Promise<unknown> => {
+    if (isAccountConfirmed(accountStatus)) {
+      if (!values(formValues.votes).some(selected => selected)) return
+
+      if (!isInReanswerMode) {
+        return createAnswer({ question: currentQuestion, formValues })
+          .then(() => {
+            refetchQuestion().then(
+              () => reset(),
+              () => reset()
+            )
+          })
+          .catch(err => {
+            if (err?.msg) {
+              displaySnackBar(err.msg)
+              dispatch(toggleModal(ModalName.QuestionModal, false, null))
+            }
+          })
+      } else {
+        return updateAnswer({ question: currentQuestion, formValues })
+          .then(() => {
+            refetchQuestion().then(
+              () => {
+                reset()
+                setIsInReanswerMode(false)
+              },
+              () => {
+                reset()
+                setIsInReanswerMode(false)
+              }
+            )
+          })
+          .catch(err => {
+            if (err?.msg) {
+              displaySnackBar(err.msg)
+              dispatch(toggleModal(ModalName.QuestionModal, false, null))
+            }
+          })
+      }
+    } else {
+      dispatch(toggleModal(ModalName.NoAccessModal, true))
+    }
+  }
+
+  if (
+    currentQuestion?.answeredStats &&
+    !isEmpty(currentQuestion.answeredStats) &&
+    !isInReanswerMode
+  ) {
+    return null
   }
 
   return (
@@ -137,7 +201,7 @@ const SubmitForm = ({
 
                   return (
                     <div
-                      key={question._id.toString() + '_' + i}
+                      key={currentQuestion._id.toString() + '_' + i}
                       style={{
                         marginBottom: i < options.length - 1 ? '10px' : '0',
                       }}

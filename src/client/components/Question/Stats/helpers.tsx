@@ -15,8 +15,8 @@ export const getColumnsLabels = (filteredData: QuestionStatsData) => {
 export const getVotesData = (question: IQuestion) => {
   return question.options.map((value: string, index: number) => {
     return {
-      numOfVotes: question.answeredStats.all[index],
-      didAuthUserVote: question.answeredStats.byRequestor.includes(index),
+      numOfVotes: question.answeredStats?.all[index],
+      didAuthUserVote: question.answeredStats?.byRequestor.includes(index),
     }
   })
 }
