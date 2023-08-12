@@ -14,8 +14,7 @@ const Details = () => {
 
   const { currentQuestion } = useQuestionContext()
 
-  const displaySubmissionCount =
-    currentQuestion.answeredStats && !isEmpty(currentQuestion.answeredStats)
+  const displaySubmissionCount = !!currentQuestion.submittedTimes
 
   return (
     <Header as="h5">

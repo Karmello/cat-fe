@@ -54,7 +54,6 @@ const ActionBtns = () => {
             refetchQuestion()
           })
           .catch(err => {
-            console.log(err)
             if (err?.msg) {
               displaySnackBar(err.msg)
               dispatch(toggleModal(ModalName.QuestionModal, false, null))

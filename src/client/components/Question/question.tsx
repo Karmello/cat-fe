@@ -114,11 +114,6 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   const useSwipeHandlers = ['/home', '/browse', '/random'].includes(pathname)
 
-  console.log({
-    isInReanswerMode,
-    currentQuestion,
-  })
-
   const displayVotingDetails =
     !isInReanswerMode &&
     (currentQuestion?.terminatedAt || currentQuestion?.answeredStats?.byRequestor?.length)
