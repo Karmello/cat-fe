@@ -146,6 +146,7 @@ const BrowseQuestionsPage = () => {
       <SectionContainer name={PageKey.BrowseQuestionsPage} noBottomSpacing>
         <FluidMenu
           imageSrc={surveyBrowseImg[currentTheme]}
+          imageHeight="90px"
           menuItems={visibleMenuItems.map(({ label, icon }) => ({
             label,
             icon,

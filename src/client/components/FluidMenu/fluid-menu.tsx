@@ -27,6 +27,7 @@ type Props = {
   activeItemIndex?: number
   hideMenu?: boolean
   imageSrc?: string
+  imageHeight?: string
 }
 
 const FluidMenu = ({
@@ -36,6 +37,7 @@ const FluidMenu = ({
   activeItemIndex = -1,
   hideMenu = false,
   imageSrc,
+  imageHeight,
 }: Props) => {
   return (
     <div className={styles.fluidMenu}>
@@ -80,7 +82,10 @@ const FluidMenu = ({
           </div>
           {imageSrc && (
             <div className={styles.imageContainer}>
-              <img src={imageSrc} />
+              <img
+                src={imageSrc}
+                style={{ height: imageHeight, minHeight: imageHeight }}
+              />
             </div>
           )}
         </div>

@@ -171,6 +171,7 @@ const NewQuestionForm = ({
     >
       <FluidMenu
         imageSrc={surveyCreateImg[currentTheme]}
+        imageHeight="100px"
         customMenuItems={[
           {
             node: (
