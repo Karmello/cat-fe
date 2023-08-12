@@ -54,7 +54,10 @@ const TitleBox = () => {
         className={styles.surveySubmitImg}
         src={surveySubmitImg[currentTheme]}
         style={{
-          display: !isLoadingQuestion && !isSubmitted ? 'initial' : 'none',
+          display:
+            !isLoadingQuestion && !currentQuestion.terminatedAt && !isSubmitted
+              ? 'initial'
+              : 'none',
         }}
       />
       <img

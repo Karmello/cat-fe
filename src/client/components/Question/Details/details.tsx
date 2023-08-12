@@ -49,15 +49,17 @@ const Details = () => {
           </span>
         </div>
       )}
-      {displaySubmissionCount ? (
-        <div className={styles.paragraph}>
-          <span>
-            {t('question.content.submittedTimes', {
+      <div className={styles.paragraph}>
+        <span>
+          {displaySubmissionCount ? (
+            t('question.content.submittedTimes', {
               count: currentQuestion.submittedTimes,
-            })}
-          </span>
-        </div>
-      ) : null}
+            })
+          ) : (
+            <></>
+          )}
+        </span>
+      </div>
     </Header>
   )
 }

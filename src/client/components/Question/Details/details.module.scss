@@ -3,7 +3,10 @@
   flex-flow: row wrap;
   color: var(--text);
   font-weight: normal;
-  margin-top: 3px;
+}
+
+.paragraph > span {
+  height: 20px;
 }
 
 .paragraph > span:first-child {

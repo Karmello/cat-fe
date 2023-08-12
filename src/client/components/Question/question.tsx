@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Divider } from 'semantic-ui-react'
+import { Segment, Divider } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
 import { useQueryClient } from '@tanstack/react-query'
@@ -79,7 +79,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
       if (!question) question = questionsData?.data.find(q => q._id === questionId)
       setCurrentQuestions(questionsData)
     } else if (pathname === '/create') {
-      question = newQuestion
+      question = data || newQuestion
       setCurrentQuestions(null)
     }
     setCurrentQuestion(question)
@@ -114,8 +114,14 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   const useSwipeHandlers = ['/home', '/browse', '/random'].includes(pathname)
 
-  const displaySubmitForm =
-    !currentQuestion?.answeredStats?.byRequestor?.length || isInReanswerMode
+  console.log({
+    isInReanswerMode,
+    currentQuestion,
+  })
+
+  const displayVotingDetails =
+    !isInReanswerMode &&
+    (currentQuestion?.terminatedAt || currentQuestion?.answeredStats?.byRequestor?.length)
 
   return (
     <>
@@ -128,30 +134,30 @@ const Question = ({ data, isMakingRequest }: Props) => {
             <Navigation />
           </div>
         </div>
-        <Divider />
         <Divider hidden />
-        <div className={styles.categoriesAndAvatarSection}>
-          <div>
-            <Categories />
-          </div>
-          <div>
-            <UserAvatar
-              userId={String(currentQuestion.creatorId)}
-              size="M"
-              onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
-            />
-          </div>
-        </div>
-        <Divider hidden section />
         <TitleBox />
-        <Divider hidden />
+        <Segment basic padded>
+          <div className={styles.categoriesAndAvatarSection}>
+            <div>
+              <Categories />
+            </div>
+            <div>
+              <UserAvatar
+                userId={String(currentQuestion.creatorId)}
+                size="M"
+                onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
+              />
+            </div>
+          </div>
+        </Segment>
+        <Divider hidden section />
         <div
           className={styles.mainSection}
           style={{
             visibility: isMakingRequest ? 'hidden' : 'visible',
           }}
         >
-          {displaySubmitForm ? <SubmitForm /> : <VotingDetails />}
+          {displayVotingDetails ? <VotingDetails /> : <SubmitForm />}
           <Divider section />
           <ActionBtns />
         </div>
