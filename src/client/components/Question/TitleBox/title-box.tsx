@@ -48,7 +48,7 @@ const TitleBox = () => {
         >
           {currentQuestion.text}
         </Header>
-        <Details />
+        {user ? <Details /> : null}
       </div>
       <div>
         <img
@@ -56,7 +56,9 @@ const TitleBox = () => {
           src={surveySubmitImg[currentTheme]}
           style={{
             display:
-              !isLoadingQuestion && !currentQuestion.terminatedAt && !isSubmitted
+              (!isLoadingQuestion || !user) &&
+              !currentQuestion.terminatedAt &&
+              !isSubmitted
                 ? 'initial'
                 : 'none',
           }}

@@ -59,36 +59,38 @@ const QuestionListItem = (props: Props) => {
             <UserAvatar userId={item.creatorId.toString()} size="S" />
           </div>
         </div>
-        <div>
-          {item.submittedTimes ? (
-            <div className={globalStyles.grayText}>
-              {t('question.content.submittedTimes', {
-                count: item.submittedTimes,
-              })}
-            </div>
-          ) : null}
-          {displayCreatedAtInfo && (
-            <div className={globalStyles.grayText}>
-              {t('question.content.creationTimePassed', {
-                timePassed: passedSince(item.createdAt, i18n.language),
-              })}
-            </div>
-          )}
-          {item.requestorAnsweredAt ? (
-            <div className={globalStyles.grayText}>
-              {t('question.content.submissionTimePassed', {
-                timePassed: passedSince(item.requestorAnsweredAt, i18n.language),
-              })}
-            </div>
-          ) : null}
-          {displayTerminatedAtInfo ? (
-            <div className={globalStyles.grayText}>
-              {t('question.content.terminationTimePassed', {
-                timePassed: passedSince(item.terminatedAt, i18n.language),
-              })}
-            </div>
-          ) : null}
-        </div>
+        {user ? (
+          <div>
+            {item.submittedTimes ? (
+              <div className={globalStyles.grayText}>
+                {t('question.content.submittedTimes', {
+                  count: item.submittedTimes,
+                })}
+              </div>
+            ) : null}
+            {displayCreatedAtInfo && (
+              <div className={globalStyles.grayText}>
+                {t('question.content.creationTimePassed', {
+                  timePassed: passedSince(item.createdAt, i18n.language),
+                })}
+              </div>
+            )}
+            {item.requestorAnsweredAt ? (
+              <div className={globalStyles.grayText}>
+                {t('question.content.submissionTimePassed', {
+                  timePassed: passedSince(item.requestorAnsweredAt, i18n.language),
+                })}
+              </div>
+            ) : null}
+            {displayTerminatedAtInfo ? (
+              <div className={globalStyles.grayText}>
+                {t('question.content.terminationTimePassed', {
+                  timePassed: passedSince(item.terminatedAt, i18n.language),
+                })}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </div>
   )
