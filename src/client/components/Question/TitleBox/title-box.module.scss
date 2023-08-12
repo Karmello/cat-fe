@@ -18,12 +18,15 @@
   text-align: right;
 }
 
-.titleBox img {
-  height: 60px;
+.titleBox img.surveyAnsweredImg {
+  height: 45px;
+}
+
+.surveySubmitImg {
+  height: 55px;
 }
 
 .surveyAnsweredImg {
   position: relative;
-  top: -8px;
-  left: -8px;
+  left: -6px;
 }
