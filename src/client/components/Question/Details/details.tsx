@@ -1,7 +1,6 @@
 import { Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import moment from 'moment'
-import { isEmpty } from 'lodash'
 
 import { DATE_TIME_FORMAT } from 'client/utils'
 import { passedSince } from 'client/services'

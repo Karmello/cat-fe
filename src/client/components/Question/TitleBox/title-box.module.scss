@@ -1,18 +1,19 @@
 .titleBox {
   background-color: var(--container-hover);
   border-radius: 10px;
-  padding: 20px 23px 18px 23px;
   box-shadow: black 2px 2px 10px -7px;
+  display: flex;
+  justify-content: center;
+  flex-flow: row wrap;
+}
+
+.titleBox > div {
+  padding: 20px 23px 17px 23px;
 }
 
 .titleBox > div:first-child {
-  display: flex;
-  // align-items: center;
-  margin-bottom: 20px;
-}
-
-.titleBox > div:first-child > div:first-child {
   flex: 1;
+  flex-basis: 75%;
 }
 
 .titleBox img {
