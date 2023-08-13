@@ -148,7 +148,7 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
         </div>
         <Divider hidden />
         <TitleBox />
-        <Segment basic padded>
+        <Segment basic>
           <div className={styles.categoriesAndAvatarSection}>
             <div>
               <Categories />

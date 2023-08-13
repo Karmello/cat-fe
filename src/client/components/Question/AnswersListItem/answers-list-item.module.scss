@@ -4,16 +4,18 @@
 }
 
 .table > div {
-  padding: 0 10px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .leftCell {
-  width: 40px;
+  width: 27px;
+  text-align: center;
 }
 
 .middleCell {
   flex: 15;
+  padding-left: 7px;
+  padding-right: 20px;
 }
 
 .middleCell h4 {
@@ -23,12 +25,13 @@
 .rightCell {
   flex: 1;
   text-align: center;
+  padding-left: 10px;
   border-left: 1px solid var(--border);
 }
 
 .middleCellHeader,
 .middleCellHeaderMarked {
-  padding: 8px 15px !important;
+  padding: 7px 12px !important;
   border-radius: 5px !important;
   line-height: 23px !important;
 }
