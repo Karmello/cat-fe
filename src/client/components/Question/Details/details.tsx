@@ -19,6 +19,14 @@ const Details = () => {
     <Header as="h5">
       <div className={styles.paragraph}>
         <span>
+          {displaySubmissionCount &&
+            t('question.content.submittedTimes', {
+              count: currentQuestion.submittedTimes,
+            })}
+        </span>
+      </div>
+      <div className={styles.paragraph}>
+        <span>
           {t('question.content.creationTimePassed', {
             timePassed: passedSince(currentQuestion.createdAt, i18n.language),
           })}
@@ -31,31 +39,22 @@ const Details = () => {
           })}
         </span>
       </div>
-      {currentQuestion.terminatedAt && (
-        <div className={styles.paragraph}>
-          <span>
-            {t('question.content.terminationTimePassed', {
+      <div className={styles.paragraph}>
+        <span>
+          {currentQuestion.terminatedAt &&
+            t('question.content.terminationTimePassed', {
               timePassed: passedSince(currentQuestion.terminatedAt, i18n.language),
             })}
-          </span>
-          <span>
-            {t('question.content.terminationDateTime', {
+        </span>
+        <span>
+          {currentQuestion.terminatedAt &&
+            t('question.content.terminationDateTime', {
               dateTime: moment(currentQuestion.terminatedAt)
                 .locale(i18n.language)
                 .format(DATE_TIME_FORMAT),
             })}
-          </span>
-        </div>
-      )}
-      {displaySubmissionCount && (
-        <div className={styles.paragraph}>
-          <span>
-            {t('question.content.submittedTimes', {
-              count: currentQuestion.submittedTimes,
-            })}
-          </span>
-        </div>
-      )}
+        </span>
+      </div>
     </Header>
   )
 }

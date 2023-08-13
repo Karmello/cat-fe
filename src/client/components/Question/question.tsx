@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Segment, Divider } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
@@ -26,9 +26,10 @@ import styles from './question.module.scss'
 type Props = {
   data: IQuestion
   isMakingRequest: boolean
+  isLoadingQuestion?: boolean
 }
 
-const Question = ({ data, isMakingRequest = true }: Props) => {
+const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
   const { pathname } = useLocation()
   const dispatch = useDispatch()
   const queryClient = useQueryClient()
@@ -104,7 +105,7 @@ const Question = ({ data, isMakingRequest = true }: Props) => {
     setCurrentQuestions,
   ])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isMakingRequest) {
       if (
         authUser &&
@@ -137,16 +138,19 @@ const Question = ({ data, isMakingRequest = true }: Props) => {
   return (
     <>
       <div {...(useSwipeHandlers ? swipeHandlers : {})}>
-        <div className={styles.topBar}>
-          <div>
-            <ContextMenu />
+        <div className={styles.topSection}>
+          <div className={styles.topBar}>
+            <div>
+              <ContextMenu />
+            </div>
+            <div>
+              <Navigation />
+            </div>
           </div>
-          <div>
-            <Navigation />
-          </div>
+          <Divider hidden />
+          <TitleBox />
         </div>
         <Divider hidden />
-        <TitleBox />
         <Segment basic padded>
           <div className={styles.categoriesAndAvatarSection}>
             <div>
@@ -160,12 +164,16 @@ const Question = ({ data, isMakingRequest = true }: Props) => {
               />
             </div>
           </div>
+          <Divider hidden section />
+          {!isLoadingQuestion && (
+            <>
+              {displayVotingDetails ? <VotingDetails /> : <SubmitForm />}
+              <Divider />
+              <ActionBtns />
+            </>
+          )}
+          <Divider hidden />
         </Segment>
-        <Divider hidden section />
-        {!displayVotingDetails ? <SubmitForm /> : <VotingDetails />}
-        <Divider section />
-        <ActionBtns />
-        <Divider hidden />
       </div>
       <Loader active={isMakingRequest} />
     </>

@@ -85,7 +85,11 @@ const QuestionModal = () => {
         >
           <Modal.Content className={styles.content}>
             <QuestionContextProvider>
-              <Question data={data?.data[0]} isMakingRequest={isMakingRequest} />
+              <Question
+                data={data?.data[0]}
+                isMakingRequest={isMakingRequest}
+                isLoadingQuestion={isLoadingQuestion}
+              />
             </QuestionContextProvider>
           </Modal.Content>
         </Modal>

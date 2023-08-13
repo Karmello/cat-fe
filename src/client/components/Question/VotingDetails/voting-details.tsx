@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Segment } from 'semantic-ui-react'
+import { Divider } from 'semantic-ui-react'
 
 import { useQuestionContext } from 'client/hooks'
 
@@ -26,7 +26,7 @@ const VotingDetails = () => {
   return (
     <div className={styles.container}>
       <div className={styles.tableContainer}>
-        <Segment id="question-stats-list" basic>
+        <div id="question-stats-list">
           {currentQuestion.options.map((text, i) => {
             const votesCount = statsData[i]
               ? statsData[i].votes > 0
@@ -55,8 +55,9 @@ const VotingDetails = () => {
               />
             )
           })}
-        </Segment>
+        </div>
       </div>
+      <Divider hidden />
       {columnChartData.length > 0 && (
         <div id="columnChartContainer" className={styles.columnChartContainer}>
           <div

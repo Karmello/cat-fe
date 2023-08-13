@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { useForm, UseFormReset, Controller } from 'react-hook-form'
-import { Divider, Form, Segment, Button } from 'semantic-ui-react'
+import { Divider, Form, Button } from 'semantic-ui-react'
 import values from 'lodash/values'
 
 import { ModalName, QuestionSubmitFormValues, State } from 'client/utils'
@@ -129,7 +129,7 @@ const SubmitForm = () => {
   }
 
   return (
-    <Segment basic>
+    <>
       <NumOfAnswersInfo missingAnswersNo={missingAnswersNo} />
       <Divider hidden />
       <Form
@@ -195,7 +195,7 @@ const SubmitForm = () => {
             )
           }}
         />
-        <Divider hidden section />
+        <Divider hidden />
         <div className={globalStyles.centered}>
           <Button
             type="submit"
@@ -221,7 +221,8 @@ const SubmitForm = () => {
           )}
         </div>
       </Form>
-    </Segment>
+      <Divider section hidden />
+    </>
   )
 }
 
