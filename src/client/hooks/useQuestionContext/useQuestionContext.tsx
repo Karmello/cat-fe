@@ -20,11 +20,11 @@ type TQuestionContext = {
 
 const QuestionContext = createContext<TQuestionContext>({} as TQuestionContext)
 
-type TProps = {
+type Props = {
   children: ReactNode
 }
 
-export const QuestionContextProvider = ({ children }: TProps) => {
+export const QuestionContextProvider = ({ children }: Props) => {
   const [currentQuestion, setCurrentQuestion] = useState<IQuestion>(null)
   const [currentQuestions, setCurrentQuestions] = useState<TQuestionsData>(null)
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)

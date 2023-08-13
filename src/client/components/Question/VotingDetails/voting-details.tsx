@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Header, Divider, Segment } from 'semantic-ui-react'
+import { Segment } from 'semantic-ui-react'
 
 import { useQuestionContext } from 'client/hooks'
 
@@ -7,7 +7,8 @@ import ColumnChart from './ColumnChart/column-chart'
 import { getStatsData, getVotesData, NoSwipeable } from './helpers'
 import { SIZE_CONFIG } from './constants'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
+import AnswersListItem from '../AnswersListItem/answers-list-item'
+
 import styles from './voting-details.module.scss'
 
 const VotingDetails = () => {
@@ -23,10 +24,10 @@ const VotingDetails = () => {
   const columnChartData = statsData.filter(item => item.votes > 0)
 
   return (
-    <div className={styles.stats}>
+    <div className={styles.container}>
       <div className={styles.tableContainer}>
         <Segment id="question-stats-list" basic>
-          {[...currentQuestion.options, ''].map((text, i) => {
+          {currentQuestion.options.map((text, i) => {
             const votesCount = statsData[i]
               ? statsData[i].votes > 0
                 ? `${statsData[i].votes}x`
@@ -34,52 +35,24 @@ const VotingDetails = () => {
               : `${totalVotesNum}x`
 
             return (
-              <div key={i}>
-                <div className={styles.row}>
-                  <div>
-                    <div className={styles.noCell}>
-                      {i < currentQuestion.options.length && (
-                        <Header size="small" className={globalStyles.text}>
-                          {i + 1}.
-                        </Header>
-                      )}
-                    </div>
-                    <div className={styles.textCell}>
-                      <Header
-                        size="small"
-                        className={
-                          i < currentQuestion.options.length &&
-                          votesData[i] &&
-                          votesData[i].didAuthUserVote
-                            ? styles.textMarked
-                            : globalStyles.text
-                        }
-                      >
-                        {text}
-                      </Header>
-                    </div>
-                  </div>
-                  <div>
-                    <div
-                      className={styles.votesCountCell}
-                      style={{
-                        borderLeft:
-                          votesCount && i < currentQuestion.options.length
-                            ? '1px solid var(--border)'
-                            : 'none',
-                      }}
-                    >
-                      <Header size="small" className={globalStyles.text}>
-                        {votesCount}
-                      </Header>
-                    </div>
-                  </div>
-                </div>
-                <Divider hidden className={styles.divider} />
-                {i === currentQuestion.options.length - 1 && (
-                  <Divider section className={styles.lastDivider} />
-                )}
-              </div>
+              <AnswersListItem
+                key={i}
+                index={i}
+                middleCell={{
+                  header: {
+                    marked:
+                      i < currentQuestion.options.length &&
+                      votesData[i] &&
+                      votesData[i].didAuthUserVote,
+                  },
+                }}
+                rightCell={{
+                  header: {
+                    content: votesCount,
+                    summaryContent: (totalVotesNum || 0) + 'x',
+                  },
+                }}
+              />
             )
           })}
         </Segment>

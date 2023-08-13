@@ -1,13 +1,14 @@
 /* eslint-disable indent */
 import { useEffect } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { useForm, UseFormReset, Controller } from 'react-hook-form'
-import { Divider, Form, Segment, Button, Header, Icon } from 'semantic-ui-react'
+import { Divider, Form, Segment, Button } from 'semantic-ui-react'
 import values from 'lodash/values'
 
 import { ModalName, QuestionSubmitFormValues, State } from 'client/utils'
 import { useCreateAnswer, useGetQuestion, useUpdateAnswer } from 'client/api'
+import { toggleModal } from 'client/store/actions'
 import { useQuestionContext } from 'client/hooks'
 
 import {
@@ -16,10 +17,10 @@ import {
   isAccountConfirmed,
 } from 'client/services'
 
+import NumOfAnswersInfo from '../NumOfAnswersInfo/num-of-answers-info'
+import AnswersListItem from '../AnswersListItem/answers-list-item'
+
 import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './submit-form.module.scss'
-import { toggleModal } from 'client/store/actions'
-import { useSelector } from 'react-redux'
 
 const SubmitForm = () => {
   const { t } = useTranslation()
@@ -27,7 +28,8 @@ const SubmitForm = () => {
 
   const { accountStatus } = useSelector((state: State) => state.app)
 
-  const { currentQuestion, isInReanswerMode, setIsInReanswerMode } = useQuestionContext()
+  const { currentQuestion, isInReanswerMode, setIsInReanswerMode, isMakingRequest } =
+    useQuestionContext()
 
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
   const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
@@ -37,6 +39,7 @@ const SubmitForm = () => {
   })
 
   const isLoading = isCreatingAnswer || isUpdatingAnswer
+  const isDisabled = isMakingRequest || isCreatingAnswer || isUpdatingAnswer
 
   const defaultValues = getSubmitQuestionInitialValues(
     isInReanswerMode ? currentQuestion : null
@@ -127,30 +130,8 @@ const SubmitForm = () => {
 
   return (
     <Segment basic>
-      <>
-        <div className={styles.numOfAnswersInfoSection}>
-          <div>
-            <Header
-              as="h5"
-              content={
-                exact
-                  ? t('common.question.selectExactly', { count: exact })
-                  : t('common.question.selectBetween', {
-                      min: range.min,
-                      max: range.max,
-                    })
-              }
-              className={globalStyles.text}
-            />
-          </div>
-          <div>
-            {missingAnswersNo <= 0 && (
-              <Icon name="check" color="green" className={styles.numOfAnswersIcon} />
-            )}
-          </div>
-        </div>
-        <Divider hidden />
-      </>
+      <NumOfAnswersInfo missingAnswersNo={missingAnswersNo} />
+      <Divider hidden />
       <Form
         onSubmit={handleSubmit(data => {
           return onSubmit(data, reset)
@@ -191,30 +172,23 @@ const SubmitForm = () => {
                   }
 
                   return (
-                    <div
+                    <AnswersListItem
                       key={currentQuestion._id.toString() + '_' + i}
-                      style={{
-                        marginBottom: i < options.length - 1 ? '10px' : '0',
+                      index={i}
+                      disabled={isDisabled}
+                      leftCell={{
+                        checkBox: {
+                          value: i,
+                          checked: Boolean(votes[i]),
+                          onClick,
+                        },
                       }}
-                    >
-                      <div className={styles.answerParagraphContainer}>
-                        <Form.Checkbox
-                          value={i}
-                          checked={Boolean(votes[i])}
-                          disabled={isLoading}
-                          onClick={onClick}
-                        />
-                        <span>
-                          <Header
-                            as="h4"
-                            className={styles.answerParagraphText}
-                            onClick={onClick}
-                          >
-                            {answer}
-                          </Header>
-                        </span>
-                      </div>
-                    </div>
+                      middleCell={{
+                        header: {
+                          onClick,
+                        },
+                      }}
+                    />
                   )
                 })}
               </>

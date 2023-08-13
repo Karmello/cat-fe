@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Segment, Divider } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
@@ -28,10 +28,12 @@ type Props = {
   isMakingRequest: boolean
 }
 
-const Question = ({ data, isMakingRequest }: Props) => {
+const Question = ({ data, isMakingRequest = true }: Props) => {
   const { pathname } = useLocation()
   const dispatch = useDispatch()
   const queryClient = useQueryClient()
+
+  const [displayVotingDetails, setDisplayVotingDetails] = useState<boolean>(false)
 
   const {
     currentQuestion,
@@ -71,6 +73,10 @@ const Question = ({ data, isMakingRequest }: Props) => {
   })
 
   useEffect(() => {
+    setIsMakingRequest(isMakingRequest)
+  }, [isMakingRequest, setIsMakingRequest])
+
+  useEffect(() => {
     if (pathname === '/home') {
       setCurrentQuestions(topQuestionsData)
       setCurrentQuestion(data || topQuestionsData?.data.find(q => q._id === questionId))
@@ -80,7 +86,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
     } else if (pathname === '/create') {
       setCurrentQuestions(null)
       setCurrentQuestion(data || newQuestion)
-    } else if (pathname === '/random') {
+    } else if (['/random', '/question'].includes(pathname)) {
       setCurrentQuestions(null)
       setCurrentQuestion(data || null)
     } else {
@@ -99,8 +105,18 @@ const Question = ({ data, isMakingRequest }: Props) => {
   ])
 
   useEffect(() => {
-    setIsMakingRequest(isMakingRequest)
-  }, [isMakingRequest, setIsMakingRequest])
+    if (!isMakingRequest) {
+      if (
+        authUser &&
+        (currentQuestion?.terminatedAt ||
+          (!isInReanswerMode && currentQuestion?.answeredStats?.byRequestor.length > 0))
+      ) {
+        setDisplayVotingDetails(true)
+      } else {
+        setDisplayVotingDetails(false)
+      }
+    }
+  }, [authUser, isInReanswerMode, currentQuestion, isMakingRequest])
 
   useEffect(() => {
     if (!isInReanswerMode && data?.answeredStats && !isEmpty(data?.answeredStats)) {
@@ -117,11 +133,6 @@ const Question = ({ data, isMakingRequest }: Props) => {
   }
 
   const useSwipeHandlers = ['/home', '/browse', '/random'].includes(pathname)
-
-  const displayVotingDetails =
-    authUser &&
-    !isInReanswerMode &&
-    (currentQuestion?.terminatedAt || currentQuestion?.answeredStats?.byRequestor?.length)
 
   return (
     <>
@@ -151,13 +162,9 @@ const Question = ({ data, isMakingRequest }: Props) => {
           </div>
         </Segment>
         <Divider hidden section />
-        {!isMakingRequest ? (
-          <div>
-            {displayVotingDetails ? <VotingDetails /> : <SubmitForm />}
-            <Divider section />
-            <ActionBtns />
-          </div>
-        ) : null}
+        {!displayVotingDetails ? <SubmitForm /> : <VotingDetails />}
+        <Divider section />
+        <ActionBtns />
         <Divider hidden />
       </div>
       <Loader active={isMakingRequest} />

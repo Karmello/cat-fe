@@ -1,0 +1,42 @@
+.table {
+  display: flex;
+  align-items: center;
+}
+
+.table > div {
+  padding: 0 10px;
+  margin-bottom: 8px;
+}
+
+.leftCell {
+  width: 40px;
+}
+
+.middleCell {
+  flex: 15;
+}
+
+.middleCell h4 {
+  display: inline-block;
+}
+
+.rightCell {
+  flex: 1;
+  text-align: center;
+  border-left: 1px solid var(--border);
+}
+
+.middleCellHeader,
+.middleCellHeaderMarked {
+  padding: 8px 15px !important;
+  border-radius: 5px !important;
+  line-height: 23px !important;
+}
+
+.middleCellHeaderMarked {
+  background-color: var(--highlighted-text-bg) !important;
+}
+
+.pointer {
+  cursor: pointer !important;
+}

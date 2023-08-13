@@ -9,11 +9,11 @@ type TAppContext = {
 
 const AppContext = createContext<TAppContext>({} as TAppContext)
 
-type TProps = {
+type Props = {
   children: ReactNode
 }
 
-export const AppContextProvider = ({ children }: TProps) => {
+export const AppContextProvider = ({ children }: Props) => {
   const [isAppLoading, setIsAppLoading] = useState<boolean>(true)
   const [redirectQuestionId, setRedirectQuestionId] = useState<string | null>(null)
 
