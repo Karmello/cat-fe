@@ -47,7 +47,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
 
   const { accountStatus } = useSelector((state: State) => state.app)
   const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
-  const { newQuestion } = useSelector((state: State) => state.api)
+  const { user: authUser, newQuestion } = useSelector((state: State) => state.api)
 
   const { data: questionsData } = useGetQuestions({
     params: {
@@ -71,18 +71,22 @@ const Question = ({ data, isMakingRequest }: Props) => {
   })
 
   useEffect(() => {
-    let question = data
     if (pathname === '/home') {
-      if (!question) question = topQuestionsData?.data.find(q => q._id === questionId)
       setCurrentQuestions(topQuestionsData)
+      setCurrentQuestion(data || topQuestionsData?.data.find(q => q._id === questionId))
     } else if (pathname === '/browse') {
-      if (!question) question = questionsData?.data.find(q => q._id === questionId)
       setCurrentQuestions(questionsData)
+      setCurrentQuestion(data || questionsData?.data.find(q => q._id === questionId))
     } else if (pathname === '/create') {
-      question = data || newQuestion
       setCurrentQuestions(null)
+      setCurrentQuestion(data || newQuestion)
+    } else if (pathname === '/random') {
+      setCurrentQuestions(null)
+      setCurrentQuestion(data || null)
+    } else {
+      setCurrentQuestions(null)
+      setCurrentQuestion(null)
     }
-    setCurrentQuestion(question)
   }, [
     data,
     newQuestion,
@@ -115,6 +119,7 @@ const Question = ({ data, isMakingRequest }: Props) => {
   const useSwipeHandlers = ['/home', '/browse', '/random'].includes(pathname)
 
   const displayVotingDetails =
+    authUser &&
     !isInReanswerMode &&
     (currentQuestion?.terminatedAt || currentQuestion?.answeredStats?.byRequestor?.length)
 
@@ -146,16 +151,13 @@ const Question = ({ data, isMakingRequest }: Props) => {
           </div>
         </Segment>
         <Divider hidden section />
-        <div
-          className={styles.mainSection}
-          style={{
-            visibility: isMakingRequest ? 'hidden' : 'visible',
-          }}
-        >
-          {displayVotingDetails ? <VotingDetails /> : <SubmitForm />}
-          <Divider section />
-          <ActionBtns />
-        </div>
+        {!isMakingRequest ? (
+          <div>
+            {displayVotingDetails ? <VotingDetails /> : <SubmitForm />}
+            <Divider section />
+            <ActionBtns />
+          </div>
+        ) : null}
         <Divider hidden />
       </div>
       <Loader active={isMakingRequest} />

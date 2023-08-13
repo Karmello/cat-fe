@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { Header } from 'semantic-ui-react'
 
@@ -27,6 +28,7 @@ const surveyAnsweredImg = {
 }
 
 const TitleBox = () => {
+  const [displaySurveyImg, setDisplaySurveyImg] = useState<boolean>(false)
   const { user } = useSelector((state: State) => state.api)
   const { currentQuestion } = useQuestionContext()
 
@@ -34,9 +36,19 @@ const TitleBox = () => {
     questionId: currentQuestion?._id.toString(),
   })
 
+  useEffect(() => {
+    if (!user) {
+      setDisplaySurveyImg(true)
+    } else if (isLoadingQuestion) {
+      setDisplaySurveyImg(false)
+    } else {
+      setDisplaySurveyImg(true)
+    }
+  }, [user, isLoadingQuestion, currentQuestion?._id])
+
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
-  const isTerminated = isLoggedIn(user) && currentQuestion.terminatedAt
-  const isSubmitted = currentQuestion?.answeredStats?.byRequestor?.length > 0
+  const displayAsTerminated = isLoggedIn(user) && currentQuestion.terminatedAt
+  const isSubmitted = !!currentQuestion?.answeredStats?.byRequestor?.length
 
   return (
     <div className={styles.titleBox}>
@@ -44,32 +56,32 @@ const TitleBox = () => {
         <Header
           as="h3"
           className={globalStyles.text}
-          style={{ textDecoration: isTerminated ? 'line-through' : 'initial' }}
+          style={{ textDecoration: displayAsTerminated ? 'line-through' : 'initial' }}
         >
           {currentQuestion.text}
         </Header>
         {user ? <Details /> : null}
       </div>
       <div>
-        <img
-          className={styles.surveySubmitImg}
-          src={surveySubmitImg[currentTheme]}
-          style={{
-            display:
-              (!isLoadingQuestion || !user) &&
-              !currentQuestion.terminatedAt &&
-              !isSubmitted
-                ? 'initial'
-                : 'none',
-          }}
-        />
-        <img
-          className={styles.surveyAnsweredImg}
-          src={surveyAnsweredImg[currentTheme]}
-          style={{
-            display: !isLoadingQuestion && isSubmitted ? 'initial' : 'none',
-          }}
-        />
+        {displaySurveyImg ? (
+          <>
+            {!isSubmitted ? (
+              <>
+                {!displayAsTerminated ? (
+                  <img
+                    className={styles.surveySubmitImg}
+                    src={surveySubmitImg[currentTheme]}
+                  />
+                ) : null}
+              </>
+            ) : (
+              <img
+                className={styles.surveyAnsweredImg}
+                src={surveyAnsweredImg[currentTheme]}
+              />
+            )}
+          </>
+        ) : null}
       </div>
     </div>
   )
