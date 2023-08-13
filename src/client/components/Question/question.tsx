@@ -138,19 +138,16 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
   return (
     <>
       <div {...(useSwipeHandlers ? swipeHandlers : {})}>
-        <div className={styles.topSection}>
-          <div className={styles.topBar}>
-            <div>
-              <ContextMenu />
-            </div>
-            <div>
-              <Navigation />
-            </div>
+        <div className={styles.topBar}>
+          <div>
+            <ContextMenu />
           </div>
-          <Divider hidden />
-          <TitleBox />
+          <div>
+            <Navigation />
+          </div>
         </div>
         <Divider hidden />
+        <TitleBox />
         <Segment basic padded>
           <div className={styles.categoriesAndAvatarSection}>
             <div>
