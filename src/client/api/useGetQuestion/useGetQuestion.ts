@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
-type TData = {
+export type TData = {
   count: number
   data: IQuestion[]
 }

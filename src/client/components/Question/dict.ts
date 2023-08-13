@@ -4,6 +4,7 @@ export default {
   [Lang.EN]: {
     nav: {
       info: '{{ current }} of {{ total }}',
+      info_page: '{{ current }} of {{ total }} (#{{pageNo}})',
     },
     contextMenu: {
       items: {
@@ -34,6 +35,7 @@ export default {
   [Lang.PL]: {
     nav: {
       info: '{{ current }} z {{ total }}',
+      info_page: '{{ current }} z {{ total }} (#{{pageNo}})',
     },
     contextMenu: {
       items: {

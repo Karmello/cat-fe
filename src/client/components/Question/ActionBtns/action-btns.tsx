@@ -2,14 +2,16 @@ import { Button } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
 
-import { AppMsgType } from 'atw-shared/utils'
+import { ApiUrlPath, AppMsgType } from 'atw-shared/utils'
 import { APP_ICONS, ModalName, State } from 'client/utils'
 import { useQuestionContext } from 'client/hooks'
 import { displaySnackBar, displaySnackBarWithLink } from 'client/services'
 import { toggleModal } from 'client/store/actions'
 import { copyToClipboard } from 'client/helpers'
-import { useFollowQuestion, useGetQuestion, useUnfollowQuestion } from 'client/api'
+import { useFollowQuestion, useUnfollowQuestion } from 'client/api'
+import { TData as TGetQuestionData } from 'client/api/useGetQuestion/useGetQuestion'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './action-btns.module.scss'
@@ -18,14 +20,11 @@ const ActionBtns = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const { pathname } = useLocation()
+  const queryClient = useQueryClient()
 
   const { currentQuestion, isInReanswerMode } = useQuestionContext()
 
   const { user: authUser } = useSelector((state: State) => state.api)
-
-  const { refetch: refetchQuestion } = useGetQuestion({
-    questionId: currentQuestion?._id.toString(),
-  })
 
   const { mutateAsync: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion()
@@ -40,7 +39,15 @@ const ActionBtns = () => {
       if (!currentQuestion.isRequestorFollowing) {
         followQuestion({ questionId: String(currentQuestion?._id) })
           .then(() => {
-            refetchQuestion()
+            queryClient.setQueryData(
+              [ApiUrlPath.Question, currentQuestion?._id.toString()],
+              (data: TGetQuestionData) => {
+                return {
+                  ...data,
+                  data: [{ ...data.data[0], isRequestorFollowing: true }],
+                }
+              }
+            )
           })
           .catch(err => {
             if (err?.msg) {
@@ -51,7 +58,15 @@ const ActionBtns = () => {
       } else {
         unfollowQuestion({ questionId: String(currentQuestion?._id) })
           .then(() => {
-            refetchQuestion()
+            queryClient.setQueryData(
+              [ApiUrlPath.Question, currentQuestion?._id.toString()],
+              (data: TGetQuestionData) => {
+                return {
+                  ...data,
+                  data: [{ ...data.data[0], isRequestorFollowing: false }],
+                }
+              }
+            )
           })
           .catch(err => {
             if (err?.msg) {

@@ -94,7 +94,9 @@ const Navigation = () => {
           onClick={onNavPrevClick}
         />
         <Button className={styles.navBtn}>
-          {t('question.nav.info', { current, total })}
+          {pathname === '/home'
+            ? t('question.nav.info', { current, total })
+            : t('question.nav.info_page', { pageNo, current, total })}
         </Button>
         <Button
           className={styles.navBtn}

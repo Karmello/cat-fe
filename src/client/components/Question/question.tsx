@@ -163,14 +163,16 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
           </div>
           <Divider hidden section />
           {!isLoadingQuestion && (
-            <>
-              {displayVotingDetails ? <VotingDetails /> : <SubmitForm />}
-              <Divider />
-              <ActionBtns />
-            </>
+            <>{displayVotingDetails ? <VotingDetails /> : <SubmitForm />}</>
           )}
-          <Divider hidden />
         </Segment>
+        {!isLoadingQuestion && (
+          <>
+            <Divider />
+            <ActionBtns />
+          </>
+        )}
+        <Divider hidden />
       </div>
       <Loader active={isMakingRequest} />
     </>
