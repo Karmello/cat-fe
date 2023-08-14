@@ -18,6 +18,10 @@ export type AuthenticationFormValues = {
   password: string
 }
 
+export type RecoverPasswordFormValues = {
+  email: string
+}
+
 export type CreateQuestionFormValues = {
   categories: string[]
   text: string

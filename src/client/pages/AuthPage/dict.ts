@@ -33,6 +33,12 @@ export default {
       clear: 'Clear',
       dontHaveAnAccount: "Don't have an account ?",
       register: 'Register',
+      forgotPassword: 'Forgot my password',
+    },
+    recover: {
+      header: 'Recover password',
+      submit: 'Recover',
+      clear: 'Clear',
     },
   },
   [Lang.PL]: {
@@ -67,6 +73,12 @@ export default {
       clear: 'Wyczyść',
       dontHaveAnAccount: 'Nie masz jeszcze konta ?',
       register: 'Zarejestruj się',
+      forgotPassword: 'Zapomniałem hasła',
+    },
+    recover: {
+      header: 'Odzyskiwanie hasła',
+      submit: 'Odzyskaj',
+      clear: 'Wyczyść',
     },
   },
 }

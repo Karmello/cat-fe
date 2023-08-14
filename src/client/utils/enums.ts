@@ -21,6 +21,7 @@ export enum FormName {
   CreateQuestionForm = 'CREATE_QUESTION_FORM',
   QuestionSubmitForm = 'QUESTION_SUBMIT_FORM',
   RegistrationForm = 'REGISTRATION_FORM',
+  RecoverPasswordForm = 'RECOVER_PASSWORD_FORM',
 }
 
 export enum ModalName {

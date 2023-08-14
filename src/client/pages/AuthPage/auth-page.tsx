@@ -18,6 +18,7 @@ import {
   RegisterFormValues,
   DEFAULT_LANG,
   DEFAULT_THEME,
+  RecoverPasswordFormValues,
 } from 'client/utils'
 
 import { SectionContainer } from 'client/components'
@@ -26,6 +27,7 @@ import { useAppContext, usePage } from 'client/hooks'
 
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
+import RecoverPasswordForm from './RecoverPasswordForm/recover-password-form'
 
 import styles from './auth-page.module.scss'
 import logoImg from 'src/client/assets/logo.png'
@@ -36,7 +38,7 @@ const AuthPage = () => {
   const { redirectQuestionId, setRedirectQuestionId } = useAppContext()
   const { navigateTo } = usePage()
 
-  const [activeForm, setActiveForm] = useState<'LOGIN' | 'REGISTER'>('LOGIN')
+  const [activeForm, setActiveForm] = useState<'LOGIN' | 'REGISTER' | 'RECOVER'>('LOGIN')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
@@ -96,6 +98,12 @@ const AuthPage = () => {
     }).catch(() => null)
   }
 
+  const handleRecoverPassword = (values: RecoverPasswordFormValues) => {
+    return Promise.resolve()
+  }
+
+  const isLoading = isAuthenticating || isRegistering
+
   return (
     <div className={styles.authPage}>
       {activeForm === 'REGISTER' && (
@@ -104,7 +112,7 @@ const AuthPage = () => {
             <Segment basic>
               <RegisterForm
                 handleRegistration={handleRegistration}
-                isLoading={isRegistering}
+                isLoading={isLoading}
                 regisApiErrors={regisApiErrors}
                 setRegisApiErrors={setRegisApiErrors}
                 setActiveForm={setActiveForm}
@@ -122,7 +130,20 @@ const AuthPage = () => {
               </div>
               <LoginForm
                 handleLogin={handleLogin}
-                isLoading={isAuthenticating}
+                isLoading={isLoading}
+                setActiveForm={setActiveForm}
+              />
+            </Segment>
+          </SectionContainer>
+        </div>
+      )}
+      {activeForm === 'RECOVER' && (
+        <div>
+          <SectionContainer name={FormName.RecoverPasswordForm}>
+            <Segment basic>
+              <RecoverPasswordForm
+                handleRecoverPassword={handleRecoverPassword}
+                isLoading={isLoading}
                 setActiveForm={setActiveForm}
               />
             </Segment>

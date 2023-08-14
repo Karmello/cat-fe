@@ -12,7 +12,7 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 type Props = {
   handleLogin: (values: AuthenticationFormValues) => void
   isLoading: boolean
-  setActiveForm: (name: 'REGISTER') => void
+  setActiveForm: (name: 'REGISTER' | 'RECOVER') => void
 }
 
 const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
@@ -35,6 +35,11 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
 
   const onClearClick = () => {
     reset()
+  }
+
+  const onForgotPasswordClick = () => {
+    setActiveForm('RECOVER')
+    window.scrollTo(0, 0)
   }
 
   const onRegisterClick = () => {
@@ -105,7 +110,7 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
               : null
           }
         />
-        <Divider hidden section />
+        <Divider hidden />
         <div className={globalStyles.centered}>
           <Button className={globalStyles.primaryBtn} type="submit" loading={isLoading}>
             {t('authPage.login.submit')}
@@ -119,12 +124,28 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
           />
         </div>
       </Form>
-      <Divider section />
+      <Divider hidden />
+      <Divider />
+      <div className={classNames(globalStyles.centered, globalStyles.marginTop)}>
+        <Button
+          className={globalStyles.secondaryBtn}
+          onClick={onForgotPasswordClick}
+          disabled={isLoading}
+        >
+          {t('authPage.login.forgotPassword')}
+        </Button>
+      </div>
+      <Divider />
+      <Divider hidden />
       <div className={classNames(globalStyles.centered, globalStyles.text)}>
         {t('authPage.login.dontHaveAnAccount')}
       </div>
       <div className={classNames(globalStyles.centered, globalStyles.marginTop)}>
-        <Button className={globalStyles.secondaryBtn} onClick={onRegisterClick}>
+        <Button
+          className={globalStyles.secondaryBtn}
+          onClick={onRegisterClick}
+          disabled={isLoading}
+        >
           {t('authPage.login.register')}
         </Button>
       </div>

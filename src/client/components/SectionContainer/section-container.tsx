@@ -72,6 +72,10 @@ const SectionContainer = ({
         iconName: 'user plus',
         header: t('authPage.register.header'),
       },
+      [FormName.RecoverPasswordForm]: {
+        iconName: 'unlock',
+        header: t('authPage.recover.header'),
+      },
     }
   }, [t])
 

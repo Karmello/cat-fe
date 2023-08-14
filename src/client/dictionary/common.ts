@@ -4,7 +4,6 @@ export default {
   [Lang.EN]: {
     buttons: {
       answer: 'Answer',
-      back: 'Back',
       delete: 'Delete',
       close: 'Close',
       report: 'Report',
