@@ -24,6 +24,7 @@ import {
 import { SectionContainer } from 'client/components'
 import { useAuthenticateUser, useRegisterUser, useGetRecoveryLink } from 'client/api'
 import { useAppContext, usePage } from 'client/hooks'
+import { startRecoverEmailSocket, killRecoverEmailSocket } from 'client/services'
 
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
@@ -35,7 +36,8 @@ import logoImg from 'src/client/assets/logo.png'
 const AuthPage = () => {
   const { i18n } = useTranslation()
   const dispatch = useDispatch()
-  const { redirectQuestionId, setRedirectQuestionId } = useAppContext()
+  const { redirectQuestionId, setRedirectQuestionId, setIsRecoverPassFieldEnabled } =
+    useAppContext()
   const { navigateTo } = usePage()
 
   const [activeForm, setActiveForm] = useState<'LOGIN' | 'REGISTER' | 'RECOVER'>('LOGIN')
@@ -101,10 +103,11 @@ const AuthPage = () => {
     }).catch(() => null)
   }
 
-  const handleRecoverPassword = (values: RecoverPasswordFormValues) => {
+  const handleGetRecoveryLink = (values: RecoverPasswordFormValues) => {
     if (isLoading) return Promise.reject()
     return getRecoveryLink(values).then(
       data => {
+        startRecoverEmailSocket(values.email, setIsRecoverPassFieldEnabled)
         if (data?.msg) {
           displaySnackBar(data.msg)
         }
@@ -116,6 +119,8 @@ const AuthPage = () => {
       }
     )
   }
+
+  const handleUpdatePassword = (values: RecoverPasswordFormValues) => {}
 
   const isLoading = isAuthenticating || isRegistering || isGettingRecoveryLink
 
@@ -160,7 +165,8 @@ const AuthPage = () => {
                 <img src={logoImg} />
               </div>
               <RecoverPasswordForm
-                handleRecoverPassword={handleRecoverPassword}
+                handleGetRecoveryLink={handleGetRecoveryLink}
+                handleUpdatePassword={handleUpdatePassword}
                 isLoading={isLoading}
                 regisApiErrors={regisApiErrors}
                 setRegisApiErrors={setRegisApiErrors}

@@ -11,11 +11,13 @@ import {
 
 import { hasCredentialAllCharsValid, isEmailValid } from 'atw-shared/validation'
 import { RecoverPasswordFormValues } from 'client/utils'
+import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
-  handleRecoverPassword: (data: RecoverPasswordFormValues) => Promise<unknown>
+  handleGetRecoveryLink: (data: RecoverPasswordFormValues) => Promise<unknown>
+  handleUpdatePassword: (data: RecoverPasswordFormValues) => Promise<unknown>
   isLoading: boolean
   regisApiErrors: RecoverPasswordFormValues
   setRegisApiErrors: (errors: RecoverPasswordFormValues) => void
@@ -23,15 +25,16 @@ type Props = {
 }
 
 const RecoverPasswordForm = ({
-  handleRecoverPassword,
+  handleGetRecoveryLink,
+  handleUpdatePassword,
   isLoading,
   regisApiErrors,
   setRegisApiErrors,
   setActiveForm,
 }: Props) => {
   const { t } = useTranslation()
+  const { isRecoverPassFieldEnabled, setIsRecoverPassFieldEnabled } = useAppContext()
 
-  const [activeField, setActiveField] = useState<'EMAIL' | 'PASSWORD'>('EMAIL')
   const [showNewPassword, setShowNewPassword] = useState<boolean>(false)
 
   const {
@@ -54,6 +57,7 @@ const RecoverPasswordForm = ({
   }
 
   const onCloseClick = () => {
+    setIsRecoverPassFieldEnabled(false)
     setActiveForm('LOGIN')
     window.scrollTo(0, 0)
   }
@@ -76,7 +80,7 @@ const RecoverPasswordForm = ({
     return (
       <input
         {...register('email', {
-          disabled: activeField === 'PASSWORD',
+          disabled: isRecoverPassFieldEnabled,
           required: t('common.validation.required'),
           validate: value => isEmailValid(value) || t('common.validation.invalid'),
         })}
@@ -86,14 +90,14 @@ const RecoverPasswordForm = ({
         type="email"
       />
     )
-  }, [register, t, activeField])
+  }, [register, t, isRecoverPassFieldEnabled])
 
   const newPasswordInput = useCallback(() => {
     return (
       <div className={globalStyles.passwordInput}>
         <input
           {...register('newPassword', {
-            disabled: activeField === 'EMAIL',
+            disabled: !isRecoverPassFieldEnabled,
             required: t('common.validation.required'),
             minLength: {
               value: PASSWORD_MIN_LENGTH,
@@ -117,25 +121,33 @@ const RecoverPasswordForm = ({
         />
       </div>
     )
-  }, [register, t, showNewPassword, onShowNewPasswordIconClick, activeField])
+  }, [
+    register,
+    t,
+    showNewPassword,
+    onShowNewPasswordIconClick,
+    isRecoverPassFieldEnabled,
+  ])
 
   return (
     <Form
       onSubmit={handleSubmit(data => {
-        return handleRecoverPassword(data)
+        return !isRecoverPassFieldEnabled
+          ? handleGetRecoveryLink(data)
+          : handleUpdatePassword(data)
       })}
     >
       <Form.Input
         control={emailInput}
         label={t('common.email.label')}
-        disabled={isLoading || activeField === 'PASSWORD'}
+        disabled={isLoading || isRecoverPassFieldEnabled}
         error={errors.email ? { content: errors.email.message, pointing: 'below' } : null}
       />
       <Divider hidden />
       <Form.Input
         control={newPasswordInput}
         label={t('common.password.newPassword')}
-        disabled={isLoading || activeField === 'EMAIL'}
+        disabled={isLoading || !isRecoverPassFieldEnabled}
         error={
           errors.newPassword
             ? { content: errors.newPassword.message, pointing: 'below' }
@@ -145,7 +157,9 @@ const RecoverPasswordForm = ({
       <Divider hidden />
       <div className={globalStyles.centered}>
         <Button type="submit" loading={isLoading} className={globalStyles.primaryBtn}>
-          {t('authPage.recover.submit')}
+          {isRecoverPassFieldEnabled
+            ? t('common.buttons.save')
+            : t('authPage.recover.submit')}
         </Button>
         <Button
           type="reset"

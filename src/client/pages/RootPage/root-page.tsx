@@ -29,6 +29,7 @@ import {
   getLocalLastUserConfig,
   startUserSocket,
   stopQuestionSocket,
+  killRecoverEmailSocket,
 } from 'client/services'
 
 import TopBar from './TopBar/top-bar'
@@ -53,7 +54,7 @@ const RootPage = () => {
   const { t, i18n } = useTranslation()
   const dispatch = useDispatch()
   const { pathname } = useLocation()
-  const { isAppLoading, setIsAppLoading } = useAppContext()
+  const { isAppLoading, setIsAppLoading, isRecoverPassFieldEnabled } = useAppContext()
   const { navigateTo } = usePage()
 
   const { user } = useSelector((state: State) => state.api)
@@ -114,6 +115,12 @@ const RootPage = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  useEffect(() => {
+    if (!isRecoverPassFieldEnabled) {
+      killRecoverEmailSocket()
+    }
+  }, [isRecoverPassFieldEnabled])
 
   useEffect(() => {
     if (!['/home', '/browse', '/question'].includes(pathname) || !questionId) {
