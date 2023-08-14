@@ -22,7 +22,7 @@ import {
 } from 'client/utils'
 
 import { SectionContainer } from 'client/components'
-import { useAuthenticateUser, useRegisterUser, useRecoverPassword } from 'client/api'
+import { useAuthenticateUser, useRegisterUser, useGetRecoveryLink } from 'client/api'
 import { useAppContext, usePage } from 'client/hooks'
 
 import LoginForm from './LoginForm/login-form'
@@ -84,8 +84,8 @@ const AuthPage = () => {
     },
   })
 
-  const { mutateAsync: recoverPassword, isLoading: isRecoveringPassword } =
-    useRecoverPassword()
+  const { mutateAsync: getRecoveryLink, isLoading: isGettingRecoveryLink } =
+    useGetRecoveryLink()
 
   const handleRegistration = (values: RegisterFormValues) => {
     if (isLoading) return Promise.reject()
@@ -103,7 +103,7 @@ const AuthPage = () => {
 
   const handleRecoverPassword = (values: RecoverPasswordFormValues) => {
     if (isLoading) return Promise.reject()
-    return recoverPassword(values).then(
+    return getRecoveryLink(values).then(
       data => {
         if (data?.msg) {
           displaySnackBar(data.msg)
@@ -117,7 +117,7 @@ const AuthPage = () => {
     )
   }
 
-  const isLoading = isAuthenticating || isRegistering || isRecoveringPassword
+  const isLoading = isAuthenticating || isRegistering || isGettingRecoveryLink
 
   return (
     <div className={styles.authPage}>

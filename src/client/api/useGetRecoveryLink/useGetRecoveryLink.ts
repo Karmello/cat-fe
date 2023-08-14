@@ -15,13 +15,13 @@ type TError = {
 }
 
 export default () => {
-  const recoverPassword = async (formValues: RecoverPasswordFormValues) => {
+  const getRecoveryLink = async (formValues: RecoverPasswordFormValues) => {
     const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(ApiUrlPath.UserRecover, {
-      method: 'PUT',
+    const res = await fetch(ApiUrlPath.UserRecoveryLink, {
+      method: 'POST',
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
       body: JSON.stringify(formValues),
       signal: abortController.signal,
@@ -38,5 +38,5 @@ export default () => {
     }
   }
 
-  return useMutation<TData, TError, RecoverPasswordFormValues>(recoverPassword)
+  return useMutation<TData, TError, RecoverPasswordFormValues>(getRecoveryLink)
 }
