@@ -6,6 +6,7 @@ enum ApiUrlPath {
   UserActivate = '/user/activate',
   UserDeactivate = '/user/deactivate',
   UserAuthenticate = '/user/authenticate',
+  UserRecover = '/user/recover',
   UserPassword = '/user/password',
   UserPayment = '/user/payment',
   // users

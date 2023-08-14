@@ -22,7 +22,7 @@ import {
 } from 'client/utils'
 
 import { SectionContainer } from 'client/components'
-import { useAuthenticateUser, useRegisterUser } from 'client/api'
+import { useAuthenticateUser, useRegisterUser, useRecoverPassword } from 'client/api'
 import { useAppContext, usePage } from 'client/hooks'
 
 import LoginForm from './LoginForm/login-form'
@@ -84,13 +84,16 @@ const AuthPage = () => {
     },
   })
 
+  const { mutateAsync: recoverPassword, isLoading: isRecoveringPassword } =
+    useRecoverPassword()
+
   const handleRegistration = (values: RegisterFormValues) => {
-    if (isAuthenticating) return Promise.reject()
+    if (isLoading) return Promise.reject()
     return register(values).catch(() => null)
   }
 
   const handleLogin = (values: AuthenticationFormValues) => {
-    if (isRegistering) {
+    if (isLoading) {
       return Promise.reject()
     }
     return authenticate({
@@ -99,10 +102,22 @@ const AuthPage = () => {
   }
 
   const handleRecoverPassword = (values: RecoverPasswordFormValues) => {
-    return Promise.resolve()
+    if (isLoading) return Promise.reject()
+    return recoverPassword(values).then(
+      data => {
+        if (data?.msg) {
+          displaySnackBar(data.msg)
+        }
+      },
+      err => {
+        if (err?.valErr) {
+          setRegisApiErrors(parseApiErrors(err?.valErr))
+        }
+      }
+    )
   }
 
-  const isLoading = isAuthenticating || isRegistering
+  const isLoading = isAuthenticating || isRegistering || isRecoveringPassword
 
   return (
     <div className={styles.authPage}>
@@ -144,6 +159,8 @@ const AuthPage = () => {
               <RecoverPasswordForm
                 handleRecoverPassword={handleRecoverPassword}
                 isLoading={isLoading}
+                regisApiErrors={regisApiErrors}
+                setRegisApiErrors={setRegisApiErrors}
                 setActiveForm={setActiveForm}
               />
             </Segment>

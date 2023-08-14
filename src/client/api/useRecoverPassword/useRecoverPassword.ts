@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { Error } from 'mongoose'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, AppMsg } from 'atw-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 import { RecoverPasswordFormValues } from 'client/utils'
 
@@ -20,7 +20,7 @@ export default () => {
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(ApiUrlPath.UserPassword, {
+    const res = await fetch(ApiUrlPath.UserRecover, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
       body: JSON.stringify(formValues),

@@ -1,20 +1,19 @@
-/* eslint-disable @typescript-eslint/no-extra-semi */
 import { useEffect, useCallback } from 'react'
 import { useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
-import classNames from 'classnames'
 
 import { EMAIL_MAX_LENGTH } from 'atw-shared/utils'
 import { isEmailValid } from 'atw-shared/validation'
+import { RecoverPasswordFormValues } from 'client/utils'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   handleRecoverPassword: (data: FormValues) => Promise<unknown>
   isLoading: boolean
-  // regisApiErrors: RegisterFormValues
-  // setRegisApiErrors: (errors: RegisterFormValues) => void
+  regisApiErrors: RecoverPasswordFormValues
+  setRegisApiErrors: (errors: RecoverPasswordFormValues) => void
   setActiveForm: (name: 'LOGIN') => void
 }
 
@@ -22,14 +21,14 @@ type FormValues = {
   email: string
 }
 
-const LoginForm = ({
+const RecoverPasswordForm = ({
   handleRecoverPassword,
   isLoading,
-  // regisApiErrors,
-  // setRegisApiErrors,
+  regisApiErrors,
+  setRegisApiErrors,
   setActiveForm,
 }: Props) => {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
 
   const {
     register,
@@ -46,12 +45,7 @@ const LoginForm = ({
 
   const onClearClick = () => {
     reset()
-    // setRegisApiErrors(null)
-  }
-
-  const onLoginClick = () => {
-    setActiveForm('LOGIN')
-    window.scrollTo(0, 0)
+    setRegisApiErrors(null)
   }
 
   const onCloseClick = () => {
@@ -59,15 +53,15 @@ const LoginForm = ({
     window.scrollTo(0, 0)
   }
 
-  // useEffect(() => {
-  //   if (regisApiErrors) {
-  //     Object.keys(regisApiErrors).forEach((key: keyof RegisterFormValues) => {
-  //       setError(key, {
-  //         message: regisApiErrors[key],
-  //       })
-  //     })
-  //   }
-  // }, [regisApiErrors, setError])
+  useEffect(() => {
+    if (regisApiErrors) {
+      Object.keys(regisApiErrors).forEach((key: keyof RecoverPasswordFormValues) => {
+        setError(key, {
+          message: regisApiErrors[key],
+        })
+      })
+    }
+  }, [regisApiErrors, setError])
 
   const emailInput = useCallback(() => {
     return (
@@ -112,7 +106,7 @@ const LoginForm = ({
       <Divider />
       <div className={globalStyles.centered}>
         <Button
-          loading={isLoading}
+          disabled={isLoading}
           className={globalStyles.secondaryBtn}
           onClick={onCloseClick}
         >
@@ -123,4 +117,4 @@ const LoginForm = ({
   )
 }
 
-export default LoginForm
+export default RecoverPasswordForm
