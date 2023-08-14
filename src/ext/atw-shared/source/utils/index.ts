@@ -11,6 +11,7 @@ export { default as ReportReason } from './enums/ReportReason'
 export { default as Sex } from './enums/Sex'
 export { default as SocketEvent } from './enums/SocketEvent'
 export { default as Sort } from './enums/Sort'
+export { default as ValidationErrorCode } from './enums/ValidationErrorCode'
 
 export { default as IUser } from './interfaces/IUser'
 export { default as IQuestion } from './interfaces/IQuestion'

@@ -5,6 +5,7 @@ import { Lang } from 'atw-shared/utils'
 
 import commonDict from 'client/dictionary/common'
 import apiMsgsDict from 'client/dictionary/apiMsgs'
+import apiValidationErrors from 'client/dictionary/apiValidationErrors'
 import appDict from 'client/components/App/dict'
 import rootPageDict from 'client/pages/RootPage/dict'
 import authPageDict from 'client/pages/AuthPage/dict'
@@ -21,6 +22,7 @@ const resources = {
     translation: {
       common: commonDict[Lang.EN],
       apiMsgs: apiMsgsDict[Lang.EN],
+      apiValidationErrors: apiValidationErrors[Lang.EN],
       app: appDict[Lang.EN],
       rootPage: rootPageDict[Lang.EN],
       authPage: authPageDict[Lang.EN],
@@ -37,6 +39,7 @@ const resources = {
     translation: {
       common: commonDict[Lang.PL],
       apiMsgs: apiMsgsDict[Lang.PL],
+      apiValidationErrors: apiValidationErrors[Lang.PL],
       app: appDict[Lang.PL],
       rootPage: rootPageDict[Lang.PL],
       authPage: authPageDict[Lang.PL],

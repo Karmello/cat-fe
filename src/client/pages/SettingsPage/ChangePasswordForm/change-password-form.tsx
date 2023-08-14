@@ -120,11 +120,11 @@ const ChangePasswordForm = () => {
     if (apiErrors) {
       Object.keys(apiErrors).forEach((key: keyof UpdatePasswordFormValues) => {
         setError(key, {
-          message: apiErrors[key],
+          message: t(`apiValidationErrors.${apiErrors[key]}`),
         })
       })
     }
-  }, [apiErrors, setError])
+  }, [t, apiErrors, setError])
 
   return (
     <div className={styles.container}>

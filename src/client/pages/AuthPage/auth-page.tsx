@@ -156,6 +156,9 @@ const AuthPage = () => {
         <div>
           <SectionContainer name={FormName.RecoverPasswordForm}>
             <Segment basic>
+              <div className={styles.imageContainer}>
+                <img src={logoImg} />
+              </div>
               <RecoverPasswordForm
                 handleRecoverPassword={handleRecoverPassword}
                 isLoading={isLoading}

@@ -57,11 +57,11 @@ const RecoverPasswordForm = ({
     if (regisApiErrors) {
       Object.keys(regisApiErrors).forEach((key: keyof RecoverPasswordFormValues) => {
         setError(key, {
-          message: regisApiErrors[key],
+          message: t(`apiValidationErrors.${regisApiErrors[key]}`),
         })
       })
     }
-  }, [regisApiErrors, setError])
+  }, [t, regisApiErrors, setError])
 
   const emailInput = useCallback(() => {
     return (
