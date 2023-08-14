@@ -20,6 +20,7 @@ export type AuthenticationFormValues = {
 
 export type RecoverPasswordFormValues = {
   email: string
+  newPassword: string
 }
 
 export type CreateQuestionFormValues = {

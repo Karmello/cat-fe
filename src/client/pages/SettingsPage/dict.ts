@@ -58,7 +58,6 @@ export default {
     password: {
       fields: {
         currentPassword: 'Current password',
-        newPassword: 'New password',
       },
     },
     payment: {
@@ -135,7 +134,6 @@ export default {
     password: {
       fields: {
         currentPassword: 'Aktualne hasło',
-        newPassword: 'Nowe hasło',
       },
     },
     payment: {

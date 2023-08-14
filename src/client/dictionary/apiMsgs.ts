@@ -15,6 +15,8 @@ export default {
       'Your activation link has been sent to you. Please check your mailbox.',
     [AppMsgCode.DeactivationLinkSent]:
       'Your deactivation link has been sent to you. Please check your mailbox.',
+    [AppMsgCode.RecoveryLinkSent]:
+      'Your password recovery link has been sent to you. Please check your mailbox.',
     [AppMsgCode.PasswordUpdated]: 'Password updated',
     [AppMsgCode.PasswordRecovered]:
       'Your password has been reset and sent to your mailbox. Please login and update it as soon as possible.',
@@ -51,6 +53,8 @@ export default {
     [AppMsgCode.ActivationLinkSent]: 'Link aktywacyjny został wysłany. Sprawdź pocztę.',
     [AppMsgCode.DeactivationLinkSent]:
       'Link deaktywacyjny został wysłany. Sprawdź pocztę.',
+    [AppMsgCode.RecoveryLinkSent]:
+      'Link do zresetowania hasła został wysłany. Sprawdź pocztę.',
     [AppMsgCode.PasswordUpdated]: 'Zaaktualizowano hasło',
     [AppMsgCode.PasswordRecovered]:
       'Twoje hasło zostało zresetowane i przesłane do ciebie w mailu. Zaloguj się i zmień je na własne.',

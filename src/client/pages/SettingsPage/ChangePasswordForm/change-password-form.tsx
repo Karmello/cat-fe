@@ -142,7 +142,7 @@ const ChangePasswordForm = () => {
         <Divider hidden />
         <Form.Input
           control={newPasswordInput}
-          label={t('settingsPage.password.fields.newPassword')}
+          label={t('common.password.newPassword')}
           disabled={isUpdatingPassword}
           error={
             errors.newPassword

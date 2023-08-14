@@ -15,7 +15,7 @@ type TError = {
 }
 
 export default () => {
-  const getRecoveryLink = async (formValues: RecoverPasswordFormValues) => {
+  const getRecoveryLink = async ({ email }: RecoverPasswordFormValues) => {
     const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
@@ -23,7 +23,7 @@ export default () => {
     const res = await fetch(ApiUrlPath.UserRecoveryLink, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-      body: JSON.stringify(formValues),
+      body: JSON.stringify({ email }),
       signal: abortController.signal,
     })
 

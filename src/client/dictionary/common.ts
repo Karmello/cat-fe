@@ -29,6 +29,9 @@ export default {
       label: 'Email',
       placeholder: 'username@domain.com',
     },
+    password: {
+      newPassword: 'New password',
+    },
     sex: {
       female: 'Female',
       male: 'Male',
@@ -74,6 +77,9 @@ export default {
     email: {
       label: 'Email',
       placeholder: 'nazwa@domena.pl',
+    },
+    password: {
+      newPassword: 'Nowe hasło',
     },
     sex: {
       female: 'Kobieta',
