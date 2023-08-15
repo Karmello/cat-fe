@@ -71,7 +71,7 @@ export default {
       clear: 'Wyczyść',
       dontHaveAnAccount: 'Nie masz jeszcze konta ?',
       register: 'Zarejestruj się',
-      forgotPassword: 'Zapomniałem hasła',
+      forgotPassword: 'Nie pamiętam hasła',
     },
     recover: {
       header: 'Odzyskiwanie hasła',
