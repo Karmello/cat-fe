@@ -22,7 +22,7 @@ export default (args: Args) => {
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(ApiUrlPath.QuestionsRandom, {
+    const res = await fetch(ApiUrlPath.GetRandomQuestions, {
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
       signal: abortController.signal,
     })
@@ -38,7 +38,7 @@ export default (args: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.QuestionsRandom], getRandomQuestionsIds, {
+  return useQuery<TData, TError>([ApiUrlPath.GetRandomQuestions], getRandomQuestionsIds, {
     enabled: false,
     cacheTime: 0,
     onSuccess: args.onSuccess,

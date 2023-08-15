@@ -34,7 +34,7 @@ export default (args?: Args) => {
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      ApiUrlPath.Questions +
+      ApiUrlPath.GetTo +
         '?' +
         new URLSearchParams({
           filter: Filter.Top,

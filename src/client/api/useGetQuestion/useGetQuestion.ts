@@ -23,7 +23,7 @@ export default (args: Args) => {
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      ApiUrlPath.Question +
+      ApiUrlPath.GetQuestion +
         '?' +
         new URLSearchParams({
           _id: String(args.questionId),
@@ -45,7 +45,7 @@ export default (args: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.Question, args.questionId], getQuestion, {
+  return useQuery<TData, TError>([ApiUrlPath.GetQuestion, args.questionId], getQuestion, {
     enabled: false,
     cacheTime: 0,
     keepPreviousData: true,

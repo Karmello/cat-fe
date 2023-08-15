@@ -34,7 +34,7 @@ export default ({ authType, onSuccess, onError }: Args) => {
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      ApiUrlPath.UserAuthenticate,
+      ApiUrlPath.AuthenticateUser,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token },
@@ -59,7 +59,7 @@ export default ({ authType, onSuccess, onError }: Args) => {
   }
 
   return useMutation<TData, TError, TVariables>(
-    [ApiUrlPath.UserAuthenticate, authType],
+    [ApiUrlPath.AuthenticateUser, authType],
     authenticateUser,
     {
       onSuccess,

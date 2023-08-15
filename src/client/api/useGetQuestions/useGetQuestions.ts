@@ -62,7 +62,7 @@ export default (args: Args) => {
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      ApiUrlPath.Questions + '?' + new URLSearchParams(getParams()),
+      ApiUrlPath.GetQuestions + '?' + new URLSearchParams(getParams()),
       {
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
         signal: abortController.signal,
@@ -80,7 +80,7 @@ export default (args: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.Questions, args.params], getQuestions, {
+  return useQuery<TData, TError>([ApiUrlPath.GetQuestions, args.params], getQuestions, {
     enabled: pathname === '/browse' && !isQuestionModalOpen,
     keepPreviousData: true,
     cacheTime: 0,

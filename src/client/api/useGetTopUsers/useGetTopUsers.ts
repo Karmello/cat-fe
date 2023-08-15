@@ -33,7 +33,7 @@ export default (args?: Args) => {
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(ApiUrlPath.UsersTop, {
+    const res = await fetch(ApiUrlPath.GetTopUsers, {
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
       signal: abortController.signal,
     })
@@ -49,7 +49,7 @@ export default (args?: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.UsersTop, Filter.Top], getTopUsers, {
+  return useQuery<TData, TError>([ApiUrlPath.GetTopUsers, Filter.Top], getTopUsers, {
     enabled: pathname === '/home' && !isQuestionModalOpen,
     keepPreviousData: true,
     refetchInterval: TEN_MINUTES,

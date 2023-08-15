@@ -53,7 +53,7 @@ const transformData = (body: TBody): TData => {
 export default ({ onError }: Args) => {
   const getCountries = async () => {
     const abortController = getAbortController(25)
-    const res = await fetch(ApiUrlPath.Countries, { signal: abortController.signal })
+    const res = await fetch(ApiUrlPath.GetCountries, { signal: abortController.signal })
     abortController.clear()
 
     if (res.ok) {
@@ -65,7 +65,7 @@ export default ({ onError }: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.Countries], getCountries, {
+  return useQuery<TData, TError>([ApiUrlPath.GetCountries], getCountries, {
     staleTime: 1000 * 60 * 60 * 24 * 30,
     onError,
   })

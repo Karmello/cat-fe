@@ -30,7 +30,7 @@ export default () => {
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      ApiUrlPath.User + '?' + new URLSearchParams({ _id: String(_id) }),
+      ApiUrlPath.GetUser + '?' + new URLSearchParams({ _id: String(_id) }),
       {
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
         signal: abortController.signal,
@@ -48,7 +48,7 @@ export default () => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.User, _id], getUser, {
+  return useQuery<TData, TError>([ApiUrlPath.GetUser, _id], getUser, {
     enabled: false,
     cacheTime: 0,
   })

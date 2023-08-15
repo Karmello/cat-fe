@@ -28,7 +28,7 @@ export default ({ onSuccess, onError }: Args) => {
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(ApiUrlPath.User, {
+    const res = await fetch(ApiUrlPath.UpdateUser, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
       body: JSON.stringify(formValues),

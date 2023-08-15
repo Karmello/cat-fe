@@ -22,7 +22,7 @@ export default ({ onSuccess, onError }: Args) => {
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(ApiUrlPath.UserActivationLink, {
+    const res = await fetch(ApiUrlPath.GetActivationLink, {
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
       signal: abortController.signal,
     })
@@ -38,7 +38,7 @@ export default ({ onSuccess, onError }: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.UserActivationLink], getActivationLink, {
+  return useQuery<TData, TError>([ApiUrlPath.GetActivationLink], getActivationLink, {
     enabled: false,
     cacheTime: 0,
     onSuccess,

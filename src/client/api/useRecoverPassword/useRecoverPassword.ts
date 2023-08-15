@@ -23,7 +23,7 @@ export default () => {
   const recoverPassword = async (args: TArgs) => {
     const abortController = getAbortController(25)
 
-    const res = await fetch(ApiUrlPath.UserRecoverPassword, {
+    const res = await fetch(ApiUrlPath.RecoverPassword, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: args.token || '' },
       body: JSON.stringify({ newPassword: args.formValues.newPassword }),

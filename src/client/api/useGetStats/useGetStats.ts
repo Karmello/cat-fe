@@ -29,7 +29,7 @@ export default () => {
 
   const getStats = async () => {
     const abortController = getAbortController(25)
-    const res = await fetch(ApiUrlPath.Stats, { signal: abortController.signal })
+    const res = await fetch(ApiUrlPath.GetStats, { signal: abortController.signal })
     abortController.clear()
 
     if (res.ok) {
@@ -41,7 +41,7 @@ export default () => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.Stats], getStats, {
+  return useQuery<TData, TError>([ApiUrlPath.GetStats], getStats, {
     enabled: pathname === '/home' && !isQuestionModalOpen,
     refetchInterval: TEN_MINUTES,
     refetchIntervalInBackground: true,

@@ -28,7 +28,9 @@ export default () => {
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      ApiUrlPath.Answer + '?' + new URLSearchParams({ questionId: String(question._id) }),
+      ApiUrlPath.CreateAnswer +
+        '?' +
+        new URLSearchParams({ questionId: String(question._id) }),
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },

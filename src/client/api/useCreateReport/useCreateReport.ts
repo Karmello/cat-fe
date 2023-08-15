@@ -24,7 +24,7 @@ export default () => {
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      ApiUrlPath.Report +
+      ApiUrlPath.CreateReport +
         '?' +
         new URLSearchParams({
           questionId: String(questionId),

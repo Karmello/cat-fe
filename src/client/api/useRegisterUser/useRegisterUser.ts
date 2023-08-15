@@ -24,7 +24,7 @@ export default ({ onSuccess, onError }: Args) => {
   const registerUser = async (formValues: TVariables) => {
     const abortController = getAbortController(25)
 
-    const res = await fetch(ApiUrlPath.User, {
+    const res = await fetch(ApiUrlPath.RegisterUser, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(formValues),
