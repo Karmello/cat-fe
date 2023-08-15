@@ -10,6 +10,8 @@ const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 const { ProvidePlugin } = webpack
 
 const {
+  CLIENT_PORT,
+  SERVER_PORT,
   NODE_ENV,
   AWS_BUCKET_URL,
   AWS_ACCESS_KEY_ID,
@@ -56,11 +58,11 @@ module.exports = {
         static: path.resolve(__dirname, '../public'),
         compress: false,
         host: '0.0.0.0',
-        port: 3100,
+        port: CLIENT_PORT,
         historyApiFallback: true,
         proxy: {
           '/api': {
-            target: 'http://fe:8100',
+            target: 'http://fe:' + SERVER_PORT,
             secure: false,
           },
         },
