@@ -126,7 +126,6 @@ const ActionBtns = () => {
       {displayCloseBtn && (
         <Button
           className={globalStyles.secondaryBtn}
-          icon={APP_ICONS.close}
           content={t('common.buttons.close')}
           onClick={onCloseBtnClick}
         />
