@@ -5,14 +5,14 @@ import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
 import { USERNAME_MAX_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
-import { AuthenticationFormValues } from 'client/utils'
+import { AuthenticationFormValues, FormName } from 'client/utils'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   handleLogin: (values: AuthenticationFormValues) => void
   isLoading: boolean
-  setActiveForm: (name: 'REGISTER' | 'RECOVER') => void
+  setActiveForm: (name: FormName) => void
 }
 
 const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
@@ -38,12 +38,12 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
   }
 
   const onForgotPasswordClick = () => {
-    setActiveForm('RECOVER')
+    setActiveForm(FormName.RecoverPasswordForm)
     window.scrollTo(0, 0)
   }
 
   const onRegisterClick = () => {
-    setActiveForm('REGISTER')
+    setActiveForm(FormName.RegistrationForm)
     window.scrollTo(0, 0)
   }
 

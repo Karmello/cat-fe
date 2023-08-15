@@ -1,19 +1,18 @@
-.authPage > div {
+.container {
+  max-width: 400px;
   margin: 0 auto;
-  max-width: 100%;
-  width: 400px;
-}
-
-.authPage img {
-  height: 275px;
-  min-height: 275px;
-}
-
-.sectionInner {
-  display: flex;
 }
 
 .imageContainer {
   text-align: center;
   margin-bottom: 50px;
+}
+
+.imageContainer img {
+  height: 250px;
+}
+
+.formContainer {
+  margin: 0 auto;
+  max-width: 350px;
 }

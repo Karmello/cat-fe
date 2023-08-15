@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
-import { Segment } from 'semantic-ui-react'
 
 import {
   displaySnackBar,
@@ -51,7 +50,8 @@ const AuthPage = () => {
     setRecoverPassToken,
   } = useAppContext()
 
-  const [activeForm, setActiveForm] = useState<'LOGIN' | 'REGISTER' | 'RECOVER'>('LOGIN')
+  const [activeForm, setActiveForm] = useState<FormName>(FormName.AuthenticationForm)
+
   const [regisApiErrors, setRegisApiErrors] = useState(null)
 
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
@@ -137,7 +137,7 @@ const AuthPage = () => {
     return recoverPassword({ formValues, token: recoverPassToken }).then(
       data => {
         setRecoverPassToken('')
-        setActiveForm('LOGIN')
+        setActiveForm(FormName.AuthenticationForm)
         if (data?.msg) {
           displaySnackBar(data.msg)
         }
@@ -154,57 +154,42 @@ const AuthPage = () => {
     isAuthenticating || isRegistering || isGettingRecoveryLink || isRecoveringPassword
 
   return (
-    <div className={styles.authPage}>
-      {activeForm === 'REGISTER' && (
-        <div>
-          <SectionContainer name={FormName.RegistrationForm}>
-            <Segment basic>
-              <RegisterForm
-                handleRegistration={handleRegistration}
-                isLoading={isLoading}
-                regisApiErrors={regisApiErrors}
-                setRegisApiErrors={setRegisApiErrors}
-                setActiveForm={setActiveForm}
-              />
-            </Segment>
-          </SectionContainer>
+    <div className={styles.container}>
+      <SectionContainer name={activeForm}>
+        {activeForm !== FormName.RegistrationForm && (
+          <div className={styles.imageContainer}>
+            <img src={logoImg} />
+          </div>
+        )}
+        <div className={styles.formContainer}>
+          {activeForm == FormName.AuthenticationForm && (
+            <LoginForm
+              handleLogin={handleLogin}
+              isLoading={isLoading}
+              setActiveForm={setActiveForm}
+            />
+          )}
+          {activeForm === FormName.RegistrationForm && (
+            <RegisterForm
+              handleRegistration={handleRegistration}
+              isLoading={isLoading}
+              regisApiErrors={regisApiErrors}
+              setRegisApiErrors={setRegisApiErrors}
+              setActiveForm={setActiveForm}
+            />
+          )}
+          {activeForm === FormName.RecoverPasswordForm && (
+            <RecoverPasswordForm
+              handleGetRecoveryLink={handleGetRecoveryLink}
+              handleRecoverPassword={handleRecoverPassword}
+              isLoading={isLoading}
+              regisApiErrors={regisApiErrors}
+              setRegisApiErrors={setRegisApiErrors}
+              setActiveForm={setActiveForm}
+            />
+          )}
         </div>
-      )}
-      {activeForm === 'LOGIN' && (
-        <div>
-          <SectionContainer name={FormName.AuthenticationForm}>
-            <Segment basic>
-              <div className={styles.imageContainer}>
-                <img src={logoImg} />
-              </div>
-              <LoginForm
-                handleLogin={handleLogin}
-                isLoading={isLoading}
-                setActiveForm={setActiveForm}
-              />
-            </Segment>
-          </SectionContainer>
-        </div>
-      )}
-      {activeForm === 'RECOVER' && (
-        <div>
-          <SectionContainer name={FormName.RecoverPasswordForm}>
-            <Segment basic>
-              <div className={styles.imageContainer}>
-                <img src={logoImg} />
-              </div>
-              <RecoverPasswordForm
-                handleGetRecoveryLink={handleGetRecoveryLink}
-                handleRecoverPassword={handleRecoverPassword}
-                isLoading={isLoading}
-                regisApiErrors={regisApiErrors}
-                setRegisApiErrors={setRegisApiErrors}
-                setActiveForm={setActiveForm}
-              />
-            </Segment>
-          </SectionContainer>
-        </div>
-      )}
+      </SectionContainer>
     </div>
   )
 }

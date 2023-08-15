@@ -10,7 +10,7 @@ import {
 } from 'atw-shared/utils'
 
 import { hasCredentialAllCharsValid, isEmailValid } from 'atw-shared/validation'
-import { RecoverPasswordFormValues } from 'client/utils'
+import { FormName, RecoverPasswordFormValues } from 'client/utils'
 import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -21,7 +21,7 @@ type Props = {
   isLoading: boolean
   regisApiErrors: RecoverPasswordFormValues
   setRegisApiErrors: (errors: RecoverPasswordFormValues) => void
-  setActiveForm: (name: 'LOGIN') => void
+  setActiveForm: (name: FormName) => void
 }
 
 const RecoverPasswordForm = ({
@@ -40,7 +40,7 @@ const RecoverPasswordForm = ({
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isDirty },
     reset,
     setError,
   } = useForm<RecoverPasswordFormValues, undefined, RecoverPasswordFormValues>({
@@ -58,7 +58,7 @@ const RecoverPasswordForm = ({
 
   const onCloseClick = () => {
     setRecoverPassToken('')
-    setActiveForm('LOGIN')
+    setActiveForm(FormName.AuthenticationForm)
     window.scrollTo(0, 0)
   }
 
@@ -159,7 +159,7 @@ const RecoverPasswordForm = ({
           content={t('common.buttons.clear')}
           onClick={onClearClick}
           className={globalStyles.secondaryBtn}
-          disabled={isLoading}
+          disabled={isLoading || !isDirty}
         />
       </div>
       <Divider hidden />

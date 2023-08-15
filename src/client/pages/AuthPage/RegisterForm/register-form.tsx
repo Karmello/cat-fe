@@ -18,7 +18,12 @@ import {
 } from 'atw-shared/utils'
 
 import { isEmailValid, hasCredentialAllCharsValid } from 'atw-shared/validation'
-import { DATE_PICKER_LOCALES, DEFAULT_THEME, RegisterFormValues } from 'client/utils'
+import {
+  DATE_PICKER_LOCALES,
+  DEFAULT_THEME,
+  FormName,
+  RegisterFormValues,
+} from 'client/utils'
 import { getLocalLastUserConfig } from 'client/services'
 import { useGetCountries } from 'client/api'
 
@@ -30,7 +35,7 @@ type Props = {
   isLoading: boolean
   regisApiErrors: RegisterFormValues
   setRegisApiErrors: (errors: RegisterFormValues) => void
-  setActiveForm: (name: 'LOGIN') => void
+  setActiveForm: (name: FormName) => void
 }
 
 type FormValues = {
@@ -90,7 +95,7 @@ const LoginForm = ({
   }
 
   const onLoginClick = () => {
-    setActiveForm('LOGIN')
+    setActiveForm(FormName.AuthenticationForm)
     window.scrollTo(0, 0)
   }
 
