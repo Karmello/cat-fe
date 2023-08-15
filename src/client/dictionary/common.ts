@@ -3,7 +3,6 @@ import { Lang } from 'atw-shared/utils'
 export default {
   [Lang.EN]: {
     buttons: {
-      answer: 'Answer',
       delete: 'Delete',
       close: 'Close',
       report: 'Report',
@@ -14,12 +13,12 @@ export default {
       reset: 'Reset',
       deactivate: 'Deactivate',
       save: 'Save',
-      preview: 'Preview',
       terminate: 'Terminate',
       share: 'Share',
       create: 'Create',
       more: 'More',
       search: 'Search',
+      submit: 'Submit',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',
@@ -57,7 +56,7 @@ export default {
       delete: 'Usuń',
       close: 'Wyjdź',
       report: 'Zgłoś',
-      proceed: 'Kontynuuj',
+      proceed: 'Dalej',
       vote: 'Głosuj',
       cancel: 'Anuluj',
       clear: 'Wyczyść',
@@ -69,6 +68,7 @@ export default {
       create: 'Dodaj',
       more: 'Więcej',
       search: 'Wyszukaj',
+      submit: 'Potwierdź',
     },
     errors: {
       somethingWentWrong: 'Coś poszło nie tak !',

@@ -36,7 +36,7 @@ export default {
       forgotPassword: 'Forgot my password',
     },
     recover: {
-      header: 'Recover password',
+      header: 'Password recovery',
     },
   },
   [Lang.PL]: {
