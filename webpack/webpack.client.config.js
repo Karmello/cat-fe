@@ -16,6 +16,7 @@ const {
   AWS_ACCESS_KEY_ID,
   AWS_SECRET_ACCESS_KEY,
   API_PATH,
+  RECAPTCHA_SITE_KEY,
 } = process.env
 
 const isDevMode = NODE_ENV === 'development'
@@ -91,6 +92,7 @@ module.exports = {
       'process.env.AWS_ACCESS_KEY_ID': JSON.stringify(AWS_ACCESS_KEY_ID),
       'process.env.AWS_SECRET_ACCESS_KEY': JSON.stringify(AWS_SECRET_ACCESS_KEY),
       'process.env.API_PATH': JSON.stringify(API_PATH),
+      'process.env.RECAPTCHA_SITE_KEY': JSON.stringify(RECAPTCHA_SITE_KEY),
     }),
   ],
   module: {

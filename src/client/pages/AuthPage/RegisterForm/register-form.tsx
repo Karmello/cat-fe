@@ -365,7 +365,7 @@ const LoginForm = ({
         <Divider hidden />
         <div className={globalStyles.centered}>
           <ReCAPTCHA
-            sitekey="6LcchqonAAAAAPnxU2gzVzsuko-56IXQxjfJO0HK"
+            sitekey={process.env.RECAPTCHA_SITE_KEY}
             theme={currentTheme}
             hl={i18n.language}
             onChange={onRecaptchaChange}
