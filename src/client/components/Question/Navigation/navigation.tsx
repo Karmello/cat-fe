@@ -84,6 +84,8 @@ const Navigation = () => {
     total = currentQuestions.count
   }
 
+  const totalPages = Math.ceil(total / READ_QUESTIONS_MAX)
+
   return (
     <Grid.Column verticalAlign="middle">
       <Button.Group size="small">
@@ -94,9 +96,9 @@ const Navigation = () => {
           onClick={onNavPrevClick}
         />
         <Button className={styles.navBtn}>
-          {pathname === '/home'
-            ? t('question.nav.info', { current, total })
-            : t('question.nav.info_page', { pageNo, current, total })}
+          {totalPages > 1
+            ? t('question.nav.info_page', { pageNo, current, total })
+            : t('question.nav.info', { current, total })}
         </Button>
         <Button
           className={styles.navBtn}

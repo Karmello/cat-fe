@@ -11,17 +11,20 @@ import styles from './details.module.scss'
 const Details = () => {
   const { t, i18n } = useTranslation()
 
-  const { currentQuestion } = useQuestionContext()
+  const { currentQuestion, currentQuestions } = useQuestionContext()
 
-  const displaySubmissionCount = !!currentQuestion.submittedTimes
+  const submittedTimes =
+    currentQuestion.submittedTimes ||
+    currentQuestions?.data.find(q => q._id.toString() === currentQuestion._id.toString())
+      ?.submittedTimes
 
   return (
     <Header as="h5">
       <div className={styles.paragraph}>
         <span>
-          {displaySubmissionCount &&
+          {submittedTimes !== undefined &&
             t('question.content.submittedTimes', {
-              count: currentQuestion.submittedTimes,
+              count: submittedTimes,
             })}
         </span>
       </div>
