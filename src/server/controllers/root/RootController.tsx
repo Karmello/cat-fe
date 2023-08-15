@@ -15,7 +15,12 @@ export default (req: Request, res: Response) => {
   const { location } = createMemoryHistory()
 
   const store = createStore({
-    environment: {},
+    environment: {
+      AWS_BUCKET_URL: process.env.AWS_BUCKET_URL,
+      RECAPTCHA_SITE_KEY: process.env.RECAPTCHA_SITE_KEY,
+      DONATION_PAYMENT_LINK: process.env.DONATION_PAYMENT_LINK,
+      FULL_ACCOUNT_PAYMENT_LINK: process.env.FULL_ACCOUNT_PAYMENT_LINK,
+    },
     configuration: {
       serverSideRendered: true,
     },

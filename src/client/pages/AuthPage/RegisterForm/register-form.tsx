@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
 import { useEffect, useState, useCallback } from 'react'
+import { useSelector } from 'react-redux'
 import { useForm, Controller } from 'react-hook-form'
 import { Form, Button, Divider, Grid } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
@@ -24,6 +25,7 @@ import {
   DEFAULT_THEME,
   FormName,
   RegisterFormValues,
+  State,
 } from 'client/utils'
 
 import { getLocalLastUserConfig } from 'client/services'
@@ -60,6 +62,8 @@ const LoginForm = ({
 
   const [recaptchaSelected, setRecaptchaSelected] = useState<boolean>(false)
   const [showPassword, setShowPassword] = useState<boolean>(false)
+
+  const { RECAPTCHA_SITE_KEY } = useSelector((state: State) => state.environment)
 
   const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
     onError: err => {
@@ -373,7 +377,7 @@ const LoginForm = ({
         <Divider hidden />
         <div className={classNames(globalStyles.centered, styles.recaptchaContainer)}>
           <ReCAPTCHA
-            sitekey={process.env.RECAPTCHA_SITE_KEY}
+            sitekey={RECAPTCHA_SITE_KEY}
             theme={currentTheme}
             hl={i18n.language}
             onChange={onRecaptchaChange}

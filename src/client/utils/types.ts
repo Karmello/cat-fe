@@ -102,7 +102,7 @@ export type Action = {
 }
 
 export type State = {
-  environment: unknown
+  environment: EnvState
   configuration?: {
     serverSideRendered: boolean
   }
@@ -144,4 +144,11 @@ export type ApiState = {
 
 export type AppState = {
   accountStatus: AccountStatus
+}
+
+export type EnvState = {
+  AWS_BUCKET_URL: string
+  RECAPTCHA_SITE_KEY: string
+  DONATION_PAYMENT_LINK: string
+  FULL_ACCOUNT_PAYMENT_LINK: string
 }
