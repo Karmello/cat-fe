@@ -37,7 +37,7 @@ const resetQuestionEventListeners = (queryClient: QueryClient, questionId: strin
 
   questionSocket.on('answer', ({ selectedIndexes }: { selectedIndexes: number[] }) => {
     queryClient.setQueryData(
-      [ApiUrlPath.Question, questionId],
+      [ApiUrlPath.GetQuestion, questionId],
       (currentData: { count: number; data: IQuestion[] }) => {
         const question = currentData.data[0]
         const answersCount = (question.submittedTimes += selectedIndexes.length)
@@ -60,7 +60,7 @@ const resetQuestionEventListeners = (queryClient: QueryClient, questionId: strin
       newSelectedIndexes: number[]
     }) => {
       queryClient.setQueryData(
-        [ApiUrlPath.Question, questionId],
+        [ApiUrlPath.GetQuestion, questionId],
         (currentData: { count: number; data: IQuestion[] }) => {
           const question = currentData.data[0]
           let answersCount = question.submittedTimes

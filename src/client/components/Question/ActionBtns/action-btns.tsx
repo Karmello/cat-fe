@@ -40,7 +40,7 @@ const ActionBtns = () => {
         followQuestion({ questionId: String(currentQuestion?._id) })
           .then(() => {
             queryClient.setQueryData(
-              [ApiUrlPath.Question, currentQuestion?._id.toString()],
+              [ApiUrlPath.GetQuestion, currentQuestion?._id.toString()],
               (data: TGetQuestionData) => {
                 return {
                   ...data,
@@ -59,7 +59,7 @@ const ActionBtns = () => {
         unfollowQuestion({ questionId: String(currentQuestion?._id) })
           .then(() => {
             queryClient.setQueryData(
-              [ApiUrlPath.Question, currentQuestion?._id.toString()],
+              [ApiUrlPath.GetQuestion, currentQuestion?._id.toString()],
               (data: TGetQuestionData) => {
                 return {
                   ...data,

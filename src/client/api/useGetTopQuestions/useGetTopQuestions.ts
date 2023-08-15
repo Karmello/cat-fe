@@ -34,7 +34,7 @@ export default (args?: Args) => {
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      ApiUrlPath.GetTo +
+      ApiUrlPath.GetQuestions +
         '?' +
         new URLSearchParams({
           filter: Filter.Top,
@@ -56,7 +56,7 @@ export default (args?: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.Questions, Filter.Top], getTopQuestions, {
+  return useQuery<TData, TError>([ApiUrlPath.GetQuestions, Filter.Top], getTopQuestions, {
     enabled: pathname === '/home' && !isQuestionModalOpen,
     keepPreviousData: true,
     refetchInterval: TEN_MINUTES,

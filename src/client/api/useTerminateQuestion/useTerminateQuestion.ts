@@ -27,7 +27,7 @@ export default ({ onSuccess, onError }: Args) => {
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      ApiUrlPath.Question +
+      ApiUrlPath.TerminateQuestion +
         '?' +
         new URLSearchParams({
           _id: String(questionId),

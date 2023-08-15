@@ -44,7 +44,7 @@ const HomePage = () => {
 
   useEffect(() => {
     if (isQuestionModalOpen) {
-      queryClient.cancelQueries([API_PATH + ApiUrlPath.Questions, Filter.Top])
+      queryClient.cancelQueries([API_PATH + ApiUrlPath.GetQuestions, Filter.Top])
     }
   }, [isQuestionModalOpen, API_PATH, queryClient])
 
