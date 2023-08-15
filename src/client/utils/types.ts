@@ -140,7 +140,6 @@ export type PageState = {
 export type EnvState = {
   NODE_ENV: string
   APP_ENV: string
-  API_URL: string
   API_PATH: string
   AWS_BUCKET_URL: string
   AWS_REGION: string

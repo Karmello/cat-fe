@@ -3,7 +3,6 @@ import { EnvState } from 'client/utils'
 export default (): EnvState => ({
   NODE_ENV: process.env.NODE_ENV,
   APP_ENV: process.env.APP_ENV,
-  API_URL: process.env.API_URL,
   API_PATH: process.env.API_PATH,
   AWS_REGION: process.env.AWS_REGION,
   AWS_BUCKET_NAME: process.env.AWS_BUCKET_NAME,
