@@ -22,14 +22,6 @@ const Details = () => {
     <Header as="h5">
       <div className={styles.paragraph}>
         <span>
-          {submittedTimes !== undefined &&
-            t('question.content.submittedTimes', {
-              count: submittedTimes,
-            })}
-        </span>
-      </div>
-      <div className={styles.paragraph}>
-        <span>
           {t('question.content.creationTimePassed', {
             timePassed: passedSince(currentQuestion.createdAt, i18n.language),
           })}
@@ -42,22 +34,32 @@ const Details = () => {
           })}
         </span>
       </div>
-      <div className={styles.paragraph}>
-        <span>
-          {currentQuestion.terminatedAt &&
-            t('question.content.terminationTimePassed', {
+      {currentQuestion.terminatedAt ? (
+        <div className={styles.paragraph}>
+          <span>
+            {t('question.content.terminationTimePassed', {
               timePassed: passedSince(currentQuestion.terminatedAt, i18n.language),
             })}
-        </span>
-        <span>
-          {currentQuestion.terminatedAt &&
-            t('question.content.terminationDateTime', {
-              dateTime: moment(currentQuestion.terminatedAt)
-                .locale(i18n.language)
-                .format(DATE_TIME_FORMAT),
+          </span>
+          <span>
+            {currentQuestion.terminatedAt &&
+              t('question.content.terminationDateTime', {
+                dateTime: moment(currentQuestion.terminatedAt)
+                  .locale(i18n.language)
+                  .format(DATE_TIME_FORMAT),
+              })}
+          </span>
+        </div>
+      ) : null}
+      {submittedTimes !== undefined ? (
+        <div className={styles.paragraph}>
+          <span>
+            {t('question.content.submittedTimes', {
+              count: submittedTimes,
             })}
-        </span>
-      </div>
+          </span>
+        </div>
+      ) : null}
     </Header>
   )
 }

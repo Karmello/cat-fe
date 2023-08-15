@@ -97,7 +97,7 @@ const ActionBtns = () => {
     )
   }
 
-  const displayCloseBtn = ['/home', '/browse'].includes(pathname)
+  const displayCloseBtn = ['/home', '/browse', '/create'].includes(pathname)
   const isFollowable = authUser && authUser._id !== currentQuestion.creatorId
 
   return (

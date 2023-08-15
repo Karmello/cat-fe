@@ -64,7 +64,7 @@ const AnswersListItem = ({ index, disabled, leftCell, middleCell, rightCell }: P
             as="h4"
             content={options[index]}
             disabled={disabled}
-            {...middleCell.header}
+            onClick={middleCell.header.onClick}
           />
         </div>
         {rightCell ? (
@@ -73,7 +73,7 @@ const AnswersListItem = ({ index, disabled, leftCell, middleCell, rightCell }: P
               className={globalStyles.text}
               as="h4"
               disabled={disabled}
-              {...rightCell.header}
+              content={rightCell.header.content}
             />
           </div>
         ) : null}

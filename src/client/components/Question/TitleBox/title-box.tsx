@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
-import { Header } from 'semantic-ui-react'
+import { Header, Divider } from 'semantic-ui-react'
 
 import { DEFAULT_THEME, State } from 'client/utils'
 import { getLocalLastUserConfig, isLoggedIn } from 'client/services'
@@ -52,37 +52,41 @@ const TitleBox = () => {
 
   return (
     <div className={styles.titleBox}>
-      <div>
-        <Header
-          as="h3"
-          className={globalStyles.text}
-          style={{ textDecoration: displayAsTerminated ? 'line-through' : 'initial' }}
-        >
-          {currentQuestion.text}
-        </Header>
-        {user ? <Details /> : null}
-      </div>
-      <div>
-        {displaySurveyImg ? (
-          <>
-            {!isSubmitted ? (
-              <>
-                {!displayAsTerminated ? (
-                  <img
-                    className={styles.surveySubmitImg}
-                    src={surveySubmitImg[currentTheme]}
-                  />
-                ) : null}
-              </>
-            ) : (
+      <div className={styles.top}>
+        <div>
+          <Header
+            as="h3"
+            className={globalStyles.text}
+            style={{ textDecoration: displayAsTerminated ? 'line-through' : 'initial' }}
+          >
+            {currentQuestion.text}
+          </Header>
+        </div>
+        <div className={styles.imgContainer}>
+          {displaySurveyImg ? (
+            <>
               <img
+                style={{
+                  display: !isSubmitted && !displayAsTerminated ? 'block' : 'none',
+                }}
+                className={styles.surveySubmitImg}
+                src={surveySubmitImg[currentTheme]}
+              />
+              <img
+                style={{ display: isSubmitted ? 'block' : 'none' }}
                 className={styles.surveyAnsweredImg}
                 src={surveyAnsweredImg[currentTheme]}
               />
-            )}
-          </>
-        ) : null}
+            </>
+          ) : null}
+        </div>
       </div>
+      {user ? (
+        <>
+          <Divider />
+          <Details />
+        </>
+      ) : null}
     </div>
   )
 }
