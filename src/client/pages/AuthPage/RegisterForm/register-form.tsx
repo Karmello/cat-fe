@@ -23,6 +23,7 @@ import { getLocalLastUserConfig } from 'client/services'
 import { useGetCountries } from 'client/api'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './register-form.module.scss'
 
 type Props = {
   handleRegistration: (values: RegisterFormValues) => Promise<unknown>
@@ -363,7 +364,7 @@ const LoginForm = ({
           }}
         />
         <Divider hidden />
-        <div className={globalStyles.centered}>
+        <div className={classNames(globalStyles.centered, styles.recaptchaContainer)}>
           <ReCAPTCHA
             sitekey={process.env.RECAPTCHA_SITE_KEY}
             theme={currentTheme}
