@@ -37,8 +37,6 @@ export default {
     },
     recover: {
       header: 'Recover password',
-      submit: 'Recover',
-      clear: 'Clear',
     },
   },
   [Lang.PL]: {
@@ -77,8 +75,6 @@ export default {
     },
     recover: {
       header: 'Odzyskiwanie hasła',
-      submit: 'Odzyskaj',
-      clear: 'Wyczyść',
     },
   },
 }

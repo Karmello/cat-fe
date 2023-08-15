@@ -54,7 +54,7 @@ const RootPage = () => {
   const { t, i18n } = useTranslation()
   const dispatch = useDispatch()
   const { pathname } = useLocation()
-  const { isAppLoading, setIsAppLoading, isRecoverPassFieldEnabled } = useAppContext()
+  const { isAppLoading, setIsAppLoading, recoverPassToken } = useAppContext()
   const { navigateTo } = usePage()
 
   const { user } = useSelector((state: State) => state.api)
@@ -117,10 +117,10 @@ const RootPage = () => {
   }, [])
 
   useEffect(() => {
-    if (!isRecoverPassFieldEnabled) {
+    if (!recoverPassToken) {
       killRecoverEmailSocket()
     }
-  }, [isRecoverPassFieldEnabled])
+  }, [recoverPassToken])
 
   useEffect(() => {
     if (!['/home', '/browse', '/question'].includes(pathname) || !questionId) {

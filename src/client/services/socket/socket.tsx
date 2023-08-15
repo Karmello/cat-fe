@@ -86,7 +86,7 @@ const resetQuestionEventListeners = (queryClient: QueryClient, questionId: strin
 
 export const startRecoverEmailSocket = async (
   email: string,
-  setIsRecoverPassFieldEnabled: (isEnabled: boolean) => void
+  setRecoverPassToken: (token: string) => void
 ) => {
   recoverEmailSocket = io(window.location.origin, {
     path: process.env.API_PATH + '/socket.io/email',
@@ -96,8 +96,8 @@ export const startRecoverEmailSocket = async (
     recoverEmailSocket.emit('room', 'email:' + email)
   })
 
-  recoverEmailSocket.on(SocketEvent.EnablePasswordRecoveryField, () => {
-    setIsRecoverPassFieldEnabled(true)
+  recoverEmailSocket.on(SocketEvent.EnablePasswordRecoveryField, data => {
+    setRecoverPassToken(data.token)
   })
 }
 

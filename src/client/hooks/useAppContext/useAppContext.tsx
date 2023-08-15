@@ -2,10 +2,10 @@ import { createContext, useContext, useState, ReactNode } from 'react'
 
 type TAppContext = {
   isAppLoading: boolean
-  isRecoverPassFieldEnabled: boolean
+  recoverPassToken: string
   redirectQuestionId: string
   setIsAppLoading: (isLoading: boolean) => void
-  setIsRecoverPassFieldEnabled: (isEnabled: boolean) => void
+  setRecoverPassToken: (token: string) => void
   setRedirectQuestionId: (url: string) => void
 }
 
@@ -17,18 +17,17 @@ type Props = {
 
 export const AppContextProvider = ({ children }: Props) => {
   const [isAppLoading, setIsAppLoading] = useState<boolean>(true)
-  const [isRecoverPassFieldEnabled, setIsRecoverPassFieldEnabled] =
-    useState<boolean>(false)
+  const [recoverPassToken, setRecoverPassToken] = useState<string>('')
   const [redirectQuestionId, setRedirectQuestionId] = useState<string | null>(null)
 
   return (
     <AppContext.Provider
       value={{
         isAppLoading,
-        isRecoverPassFieldEnabled,
+        recoverPassToken,
         redirectQuestionId,
         setIsAppLoading,
-        setIsRecoverPassFieldEnabled,
+        setRecoverPassToken,
         setRedirectQuestionId,
       }}
     >

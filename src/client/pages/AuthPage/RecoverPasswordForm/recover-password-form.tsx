@@ -17,7 +17,7 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   handleGetRecoveryLink: (data: RecoverPasswordFormValues) => Promise<unknown>
-  handleUpdatePassword: (data: RecoverPasswordFormValues) => Promise<unknown>
+  handleRecoverPassword: (data: RecoverPasswordFormValues) => Promise<unknown>
   isLoading: boolean
   regisApiErrors: RecoverPasswordFormValues
   setRegisApiErrors: (errors: RecoverPasswordFormValues) => void
@@ -26,14 +26,14 @@ type Props = {
 
 const RecoverPasswordForm = ({
   handleGetRecoveryLink,
-  handleUpdatePassword,
+  handleRecoverPassword,
   isLoading,
   regisApiErrors,
   setRegisApiErrors,
   setActiveForm,
 }: Props) => {
   const { t } = useTranslation()
-  const { isRecoverPassFieldEnabled, setIsRecoverPassFieldEnabled } = useAppContext()
+  const { recoverPassToken, setRecoverPassToken } = useAppContext()
 
   const [showNewPassword, setShowNewPassword] = useState<boolean>(false)
 
@@ -57,7 +57,7 @@ const RecoverPasswordForm = ({
   }
 
   const onCloseClick = () => {
-    setIsRecoverPassFieldEnabled(false)
+    setRecoverPassToken('')
     setActiveForm('LOGIN')
     window.scrollTo(0, 0)
   }
@@ -80,7 +80,7 @@ const RecoverPasswordForm = ({
     return (
       <input
         {...register('email', {
-          disabled: isRecoverPassFieldEnabled,
+          disabled: !!recoverPassToken,
           required: t('common.validation.required'),
           validate: value => isEmailValid(value) || t('common.validation.invalid'),
         })}
@@ -90,14 +90,14 @@ const RecoverPasswordForm = ({
         type="email"
       />
     )
-  }, [register, t, isRecoverPassFieldEnabled])
+  }, [register, t, recoverPassToken])
 
   const newPasswordInput = useCallback(() => {
     return (
       <div className={globalStyles.passwordInput}>
         <input
           {...register('newPassword', {
-            disabled: !isRecoverPassFieldEnabled,
+            disabled: !recoverPassToken,
             required: t('common.validation.required'),
             minLength: {
               value: PASSWORD_MIN_LENGTH,
@@ -108,7 +108,8 @@ const RecoverPasswordForm = ({
               message: t('common.validation.maxLength', { max: PASSWORD_MAX_LENGTH }),
             },
             validate: value =>
-              hasCredentialAllCharsValid(value) || t('common.validation.invalidChars'),
+              hasCredentialAllCharsValid(value, true) ||
+              t('common.validation.invalidChars'),
           })}
           type={!showNewPassword && 'password'}
           placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
@@ -121,33 +122,27 @@ const RecoverPasswordForm = ({
         />
       </div>
     )
-  }, [
-    register,
-    t,
-    showNewPassword,
-    onShowNewPasswordIconClick,
-    isRecoverPassFieldEnabled,
-  ])
+  }, [register, t, showNewPassword, onShowNewPasswordIconClick, recoverPassToken])
 
   return (
     <Form
       onSubmit={handleSubmit(data => {
-        return !isRecoverPassFieldEnabled
+        return !recoverPassToken
           ? handleGetRecoveryLink(data)
-          : handleUpdatePassword(data)
+          : handleRecoverPassword(data)
       })}
     >
       <Form.Input
         control={emailInput}
         label={t('common.email.label')}
-        disabled={isLoading || isRecoverPassFieldEnabled}
+        disabled={isLoading || !!recoverPassToken}
         error={errors.email ? { content: errors.email.message, pointing: 'below' } : null}
       />
       <Divider hidden />
       <Form.Input
         control={newPasswordInput}
         label={t('common.password.newPassword')}
-        disabled={isLoading || !isRecoverPassFieldEnabled}
+        disabled={isLoading || !recoverPassToken}
         error={
           errors.newPassword
             ? { content: errors.newPassword.message, pointing: 'below' }
@@ -157,13 +152,11 @@ const RecoverPasswordForm = ({
       <Divider hidden />
       <div className={globalStyles.centered}>
         <Button type="submit" loading={isLoading} className={globalStyles.primaryBtn}>
-          {isRecoverPassFieldEnabled
-            ? t('common.buttons.save')
-            : t('authPage.recover.submit')}
+          {t('common.buttons.proceed')}
         </Button>
         <Button
           type="reset"
-          content={t('authPage.recover.clear')}
+          content={t('common.buttons.clear')}
           onClick={onClearClick}
           className={globalStyles.secondaryBtn}
           disabled={isLoading}

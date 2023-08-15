@@ -21,10 +21,16 @@ import {
   RecoverPasswordFormValues,
 } from 'client/utils'
 
+import {
+  useAuthenticateUser,
+  useRegisterUser,
+  useGetRecoveryLink,
+  useRecoverPassword,
+} from 'client/api'
+
 import { SectionContainer } from 'client/components'
-import { useAuthenticateUser, useRegisterUser, useGetRecoveryLink } from 'client/api'
 import { useAppContext, usePage } from 'client/hooks'
-import { startRecoverEmailSocket, killRecoverEmailSocket } from 'client/services'
+import { startRecoverEmailSocket } from 'client/services'
 
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
@@ -36,9 +42,14 @@ import logoImg from 'src/client/assets/logo.png'
 const AuthPage = () => {
   const { i18n } = useTranslation()
   const dispatch = useDispatch()
-  const { redirectQuestionId, setRedirectQuestionId, setIsRecoverPassFieldEnabled } =
-    useAppContext()
   const { navigateTo } = usePage()
+
+  const {
+    redirectQuestionId,
+    setRedirectQuestionId,
+    recoverPassToken,
+    setRecoverPassToken,
+  } = useAppContext()
 
   const [activeForm, setActiveForm] = useState<'LOGIN' | 'REGISTER' | 'RECOVER'>('LOGIN')
   const [regisApiErrors, setRegisApiErrors] = useState(null)
@@ -89,25 +100,26 @@ const AuthPage = () => {
   const { mutateAsync: getRecoveryLink, isLoading: isGettingRecoveryLink } =
     useGetRecoveryLink()
 
+  const { mutateAsync: recoverPassword, isLoading: isRecoveringPassword } =
+    useRecoverPassword()
+
   const handleRegistration = (values: RegisterFormValues) => {
-    if (isLoading) return Promise.reject()
+    if (isLoading) return
     return register(values).catch(() => null)
   }
 
   const handleLogin = (values: AuthenticationFormValues) => {
-    if (isLoading) {
-      return Promise.reject()
-    }
+    if (isLoading) return
     return authenticate({
       credentials: values,
     }).catch(() => null)
   }
 
   const handleGetRecoveryLink = (values: RecoverPasswordFormValues) => {
-    if (isLoading) return Promise.reject()
+    if (isLoading) return
     return getRecoveryLink(values).then(
       data => {
-        startRecoverEmailSocket(values.email, setIsRecoverPassFieldEnabled)
+        startRecoverEmailSocket(values.email, setRecoverPassToken)
         if (data?.msg) {
           displaySnackBar(data.msg)
         }
@@ -120,9 +132,26 @@ const AuthPage = () => {
     )
   }
 
-  const handleUpdatePassword = (values: RecoverPasswordFormValues) => {}
+  const handleRecoverPassword = (formValues: RecoverPasswordFormValues) => {
+    if (isLoading) return
+    return recoverPassword({ formValues, token: recoverPassToken }).then(
+      data => {
+        setRecoverPassToken('')
+        setActiveForm('LOGIN')
+        if (data?.msg) {
+          displaySnackBar(data.msg)
+        }
+      },
+      err => {
+        if (err?.valErr) {
+          setRegisApiErrors(parseApiErrors(err?.valErr))
+        }
+      }
+    )
+  }
 
-  const isLoading = isAuthenticating || isRegistering || isGettingRecoveryLink
+  const isLoading =
+    isAuthenticating || isRegistering || isGettingRecoveryLink || isRecoveringPassword
 
   return (
     <div className={styles.authPage}>
@@ -166,7 +195,7 @@ const AuthPage = () => {
               </div>
               <RecoverPasswordForm
                 handleGetRecoveryLink={handleGetRecoveryLink}
-                handleUpdatePassword={handleUpdatePassword}
+                handleRecoverPassword={handleRecoverPassword}
                 isLoading={isLoading}
                 regisApiErrors={regisApiErrors}
                 setRegisApiErrors={setRegisApiErrors}
