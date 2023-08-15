@@ -11,7 +11,7 @@ type TCountryItem = {
   value: string
   flag: string
   text: string
-  textFull: string
+  fulltext: string
 }
 
 type TData = {
@@ -35,7 +35,7 @@ const transformData = (body: TBody): TData => {
         value: _id,
         flag: _id.toLowerCase(),
         text: shortenText(en, 35),
-        textFull: en,
+        fulltext: en,
       }))
       .sort((a, b) => a.text.localeCompare(b.text)),
     pl: body.countries
@@ -44,7 +44,7 @@ const transformData = (body: TBody): TData => {
         value: _id,
         flag: _id.toLowerCase(),
         text: shortenText(pl, 35),
-        textFull: pl,
+        fulltext: pl,
       }))
       .sort((a, b) => a.text.localeCompare(b.text)),
   }

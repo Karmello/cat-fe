@@ -4,6 +4,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { Form, Button, Divider, Grid } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 import { useTranslation } from 'react-i18next'
+import ReCAPTCHA from 'react-google-recaptcha'
 import classNames from 'classnames'
 
 import {
@@ -49,6 +50,7 @@ const LoginForm = ({
 }: Props) => {
   const { t, i18n } = useTranslation()
 
+  const [recaptchaSelected, setRecaptchaSelected] = useState<boolean>(false)
   const [showPassword, setShowPassword] = useState<boolean>(false)
 
   const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
@@ -94,6 +96,10 @@ const LoginForm = ({
   const onShowPasswordIconClick = useCallback(() => {
     setShowPassword(!showPassword)
   }, [showPassword])
+
+  const onRecaptchaChange = () => {
+    setRecaptchaSelected(true)
+  }
 
   useEffect(() => {
     if (regisApiErrors) {
@@ -174,6 +180,8 @@ const LoginForm = ({
     )
   }, [register, t, showPassword, onShowPasswordIconClick])
 
+  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
+
   return (
     <>
       <Form
@@ -248,9 +256,7 @@ const LoginForm = ({
                     autoComplete="off"
                     locale={DATE_PICKER_LOCALES[i18n.language]}
                     showToday={false}
-                    inverted={
-                      (getLocalLastUserConfig().theme || DEFAULT_THEME) === 'dark'
-                    }
+                    inverted={currentTheme === 'dark'}
                     clearIcon={null}
                   />
                 )}
@@ -356,9 +362,23 @@ const LoginForm = ({
             )
           }}
         />
-        <Divider section />
+        <Divider hidden />
         <div className={globalStyles.centered}>
-          <Button type="submit" loading={isLoading} className={globalStyles.primaryBtn}>
+          <ReCAPTCHA
+            sitekey="6LcchqonAAAAAPnxU2gzVzsuko-56IXQxjfJO0HK"
+            theme={currentTheme}
+            hl={i18n.language}
+            onChange={onRecaptchaChange}
+          />
+        </div>
+        <Divider hidden />
+        <div className={globalStyles.centered}>
+          <Button
+            type="submit"
+            loading={isLoading}
+            disabled={!recaptchaSelected}
+            className={globalStyles.primaryBtn}
+          >
             {t('authPage.register.submit')}
           </Button>
           <Button

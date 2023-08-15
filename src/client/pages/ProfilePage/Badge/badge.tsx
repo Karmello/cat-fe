@@ -47,7 +47,7 @@ const Badge = ({ data, isLoading }: Props) => {
     data &&
     countries?.[i18n.language.toLowerCase()].find(
       item => item.value === data.user.country
-    ).textFull
+    ).fulltext
 
   const src = getCountryFlagUrl(data?.user)
   const showGoToQuestionsButton =
