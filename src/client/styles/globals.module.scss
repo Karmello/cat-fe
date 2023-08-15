@@ -3,7 +3,8 @@
 .secondaryBtn,
 .warningBtn,
 .whiteBtn {
-  margin: 4px !important;
+  margin: 5px !important;
+  min-width: 110px !important;
 }
 
 .btn {
@@ -19,6 +20,7 @@
 .secondaryBtn {
   background-color: transparent !important;
   color: var(--text) !important;
+  border: 1px solid var(--border) !important;
 }
 
 .warningBtn {
