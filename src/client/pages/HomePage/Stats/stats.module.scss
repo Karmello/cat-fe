@@ -15,7 +15,6 @@
 
 .horizontalStats {
   display: none;
-  padding: 7px 25px 11px 25px;
 }
 
 .horizontalStats > * > * {
@@ -30,7 +29,8 @@
 
 @media only screen and (max-width: 600px) {
   .horizontalStats {
-    display: initial;
+    display: block;
+    padding: 7px 25px 11px 25px;
   }
   .verticalStats {
     display: none;
