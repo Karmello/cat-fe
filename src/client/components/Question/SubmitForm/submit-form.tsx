@@ -199,8 +199,8 @@ const SubmitForm = () => {
           <Button
             type="submit"
             content={t('common.buttons.vote')}
-            disabled={!isValid || !isDirty || missingAnswersNo > 0}
-            loading={isLoading}
+            disabled={isMakingRequest || !isValid || !isDirty || missingAnswersNo > 0}
+            loading={isCreatingAnswer || isUpdatingAnswer}
             className={globalStyles.primaryBtn}
           />
           <Button
