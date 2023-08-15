@@ -3,8 +3,6 @@ const webpack = require('webpack')
 const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
 
-const { APP_LANG = 'EN' } = process.env
-
 module.exports = {
   name: 'server',
   mode: 'production',
@@ -47,7 +45,6 @@ module.exports = {
   plugins: [
     new webpack.DefinePlugin({
       'process.env.BUILD_TIMESTAMP': JSON.stringify(Date.now()),
-      'process.env.APP_LANG': JSON.stringify(APP_LANG),
     }),
   ],
   externals: {

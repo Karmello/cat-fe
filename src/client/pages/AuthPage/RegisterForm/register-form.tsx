@@ -18,12 +18,14 @@ import {
 } from 'atw-shared/utils'
 
 import { isEmailValid, hasCredentialAllCharsValid } from 'atw-shared/validation'
+
 import {
   DATE_PICKER_LOCALES,
   DEFAULT_THEME,
   FormName,
   RegisterFormValues,
 } from 'client/utils'
+
 import { getLocalLastUserConfig } from 'client/services'
 import { useGetCountries } from 'client/api'
 

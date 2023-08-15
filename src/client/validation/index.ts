@@ -1,7 +1,0 @@
-export { default as checkAlphaChars } from './checkAlphaChars'
-export { default as checkDate } from './checkDate'
-export { default as checkEmail } from './checkEmail'
-export { default as checkMaxLength } from './checkMaxLength'
-export { default as checkMinLength } from './checkMinLength'
-export { default as checkNumber } from './checkNumber'
-export { default as checkPresence } from './checkPresence'

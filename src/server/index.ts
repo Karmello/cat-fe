@@ -9,7 +9,7 @@ import helmet from 'helmet'
 import { AppEnv } from 'atw-shared/utils'
 import { RootController, InfoController } from './controllers'
 
-const { NODE_ENV, APP_ENV, APP_LANG, PORT, API_URL, API_PATH } = process.env
+const { NODE_ENV, APP_ENV, PORT, API_URL, API_PATH } = process.env
 
 const app = express()
 
@@ -34,11 +34,7 @@ app.get('*', RootController)
 
 if (NODE_ENV !== AppEnv.Test) {
   const onStarted = () => {
-    console.log(
-      `Server listening on port ${PORT}`,
-      { NODE_ENV, APP_ENV, APP_LANG, API_URL },
-      '\n'
-    )
+    console.log(`Server listening on port ${PORT}`, { NODE_ENV, APP_ENV, API_URL }, '\n')
   }
   createServer(app).listen(PORT, onStarted)
 }

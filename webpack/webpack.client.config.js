@@ -12,7 +12,6 @@ const { ProvidePlugin } = webpack
 
 const {
   NODE_ENV,
-  APP_LANG = 'EN',
   AWS_ACCESS_KEY_ID,
   AWS_SECRET_ACCESS_KEY,
   API_PATH,
@@ -88,7 +87,6 @@ module.exports = {
           }),
         ]),
     new webpack.DefinePlugin({
-      'process.env.APP_LANG': JSON.stringify(APP_LANG),
       'process.env.AWS_ACCESS_KEY_ID': JSON.stringify(AWS_ACCESS_KEY_ID),
       'process.env.AWS_SECRET_ACCESS_KEY': JSON.stringify(AWS_SECRET_ACCESS_KEY),
       'process.env.API_PATH': JSON.stringify(API_PATH),
