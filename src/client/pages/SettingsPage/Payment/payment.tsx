@@ -12,10 +12,9 @@ const Payment = () => {
   const { t } = useTranslation()
 
   const user = useSelector((state: State) => state.api.user)
-  const { FULL_ACCOUNT_PAYMENT_LINK } = useSelector((state: State) => state.environment)
 
   const onMakePaymentBtnClick = () => {
-    window.open(FULL_ACCOUNT_PAYMENT_LINK, '_blank')
+    window.open(process.env.FULL_ACCOUNT_PAYMENT_LINK, '_blank')
   }
 
   const onTransactionDetailsBtnClick = () => {

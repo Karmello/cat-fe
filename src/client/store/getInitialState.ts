@@ -1,15 +1,14 @@
 import { Filter, AccountStatus } from 'atw-shared/utils'
-import { State, ModalName, EnvState, PageKey } from 'client/utils'
-import { getEnv } from 'client/helpers'
+import { State, ModalName, PageKey } from 'client/utils'
 
 export default (state: State) => {
   const { configuration } = state
-  let environment: EnvState
+  let environment
 
   if (configuration && configuration.serverSideRendered) {
     environment = state.environment
   } else {
-    environment = getEnv()
+    environment = {}
   }
 
   return {

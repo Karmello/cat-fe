@@ -1,11 +1,9 @@
 import { useEffect, useState, ChangeEvent } from 'react'
-import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 import classNames from 'classnames'
 
 import { AppMsgType } from 'atw-shared/utils'
-import { State } from 'client/utils'
 import { uploadToBucket } from 'client/aws'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { UserAvatar } from 'client/components'
@@ -33,10 +31,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const [isLoading, setLoading] = useState<boolean>(false)
 
   const { t } = useTranslation()
-
-  const { AWS_BUCKET_URL, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = useSelector(
-    (state: State) => state.environment
-  )
 
   useEffect(() => {
     imageInputElem = document.getElementById(IMAGE_INPUT_ID) as HTMLInputElement
@@ -86,13 +80,13 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const onUploadClick = () => {
     setLoading(true)
     setTimeout(() => {
-      const url = getUserAvatarUrl(userId, AWS_BUCKET_URL)
+      const url = getUserAvatarUrl(userId)
       const file = base64ToFile(cropper.image, 'avatar.png')
       const fileUrl = URL.createObjectURL(file)
       getCroppedImg(fileUrl, croppedAreaPixels, cropper.rotation)
         .then(croppedBase64 => {
           const data = base64ToFile(croppedBase64, 'avatar.png')
-          uploadToBucket(url, data, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)
+          uploadToBucket(url, data)
             .then(() => {
               removeBlob(url)
               setCropper(cropperDefaults)

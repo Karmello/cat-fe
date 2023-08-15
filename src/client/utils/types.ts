@@ -102,7 +102,7 @@ export type Action = {
 }
 
 export type State = {
-  environment: EnvState
+  environment: unknown
   configuration?: {
     serverSideRendered: boolean
   }
@@ -135,19 +135,6 @@ export type PageState = {
   [PageKey.SettingsPage]: {
     tabNo: number
   }
-}
-
-export type EnvState = {
-  NODE_ENV: string
-  APP_ENV: string
-  API_PATH: string
-  AWS_BUCKET_URL: string
-  AWS_REGION: string
-  AWS_BUCKET_NAME: string
-  AWS_ACCESS_KEY_ID: string
-  AWS_SECRET_ACCESS_KEY: string
-  FULL_ACCOUNT_PAYMENT_LINK: string
-  DONATION_PAYMENT_LINK: string
 }
 
 export type ApiState = {

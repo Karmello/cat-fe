@@ -29,9 +29,7 @@ export default () => {
       configuration: {
         serverSideRendered: false,
       },
-      environment: {
-        API_PATH: process.env.API_PATH,
-      },
+      environment: {},
     } as State)
   }
 

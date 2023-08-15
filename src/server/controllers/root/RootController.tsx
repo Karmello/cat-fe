@@ -9,14 +9,13 @@ import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 import { State } from 'client/utils'
 import createStore from 'client/store'
 import { App } from 'client/components'
-import { getEnv } from 'client/helpers'
 import { AppContextProvider } from 'client/hooks'
 
 export default (req: Request, res: Response) => {
   const { location } = createMemoryHistory()
 
   const store = createStore({
-    environment: getEnv(),
+    environment: {},
     configuration: {
       serverSideRendered: true,
     },

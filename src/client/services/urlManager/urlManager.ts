@@ -8,9 +8,9 @@ export const getCountryFlagUrl = (user: IUser) => {
   return `https://flagsapi.com/${user.country}/shiny/${COUNTRY_FLAG_SIZE}.png`
 }
 
-export const getUserAvatarUrl = (userId: string, awsBucketUrl: string): string => {
+export const getUserAvatarUrl = (userId: string): string => {
   if (userId) {
-    return `${awsBucketUrl}/users/${userId}/avatar.png`
+    return process.env.AWS_BUCKET_URL + '/users/${userId}/avatar.png'
   }
   return ''
 }

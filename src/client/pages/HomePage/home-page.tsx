@@ -19,6 +19,8 @@ import UsersList from './UsersList/users-list'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
+const API_PATH = process.env.API_PATH
+
 const HomePage = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
@@ -35,7 +37,6 @@ const HomePage = () => {
     },
   })
 
-  const { API_PATH } = useSelector((state: State) => state.environment)
   const authUser = useSelector((state: State) => state.api.user)
 
   const isQuestionModalOpen = useSelector(
@@ -46,7 +47,7 @@ const HomePage = () => {
     if (isQuestionModalOpen) {
       queryClient.cancelQueries([API_PATH + ApiUrlPath.GetQuestions, Filter.Top])
     }
-  }, [isQuestionModalOpen, API_PATH, queryClient])
+  }, [isQuestionModalOpen, queryClient])
 
   const onLatestSurveysClick = useCallback(() => {
     dispatch(

@@ -1,6 +1,6 @@
-import { Action, EnvState } from 'client/utils'
+import { Action } from 'client/utils'
 
-export default (state = {} as EnvState, action: Action) => {
+export default (state = {}, action: Action) => {
   switch (action.type) {
     default:
       return state

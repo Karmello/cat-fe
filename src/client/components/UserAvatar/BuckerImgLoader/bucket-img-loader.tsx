@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
 import { Image as SemanticImage } from 'semantic-ui-react'
 
-import { AVATAR_DISPLAY_SIZE, State } from 'client/utils'
+import { AVATAR_DISPLAY_SIZE } from 'client/utils'
 import { readFromBucket } from 'client/aws'
 import { getBlob, setBlob, imgResToBlobUrl } from 'client/services'
 
@@ -23,9 +22,6 @@ type Style = {
 }
 
 const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
-  const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = useSelector(
-    (state: State) => state.environment
-  )
   const [blobUrl, setBlobUrl] = useState(null)
   const [isMounted, setIsMounted] = useState<boolean>(true)
 
@@ -47,7 +43,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
       const blobToSet = getBlob(src)
       if (blobToSet === undefined) {
         setBlobUrl(null)
-        readFromBucket(src, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY).then(
+        readFromBucket(src).then(
           res => {
             if (isMounted) {
               const url = imgResToBlobUrl(res)

@@ -23,7 +23,6 @@ const ProfilePage = () => {
   const { navigateTo } = usePage()
 
   const authUser = useSelector((state: State) => state.api.user)
-  const { AWS_BUCKET_URL } = useSelector((state: State) => state.environment)
 
   const { data: profilePageData, refetch, isFetching, isSuccess, isError } = useGetUser()
 
@@ -31,7 +30,7 @@ const ProfilePage = () => {
     if (pathname === '/profile') {
       const { _id } = qs.parse(search.substring(1))
       if (_id) {
-        removeBlob(getUserAvatarUrl(_id.toString(), AWS_BUCKET_URL))
+        removeBlob(getUserAvatarUrl(_id.toString()))
       }
       refetch().then(res => {
         if (res.isError && res.error?.msg) {

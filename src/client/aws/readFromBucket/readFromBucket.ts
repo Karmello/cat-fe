@@ -3,11 +3,7 @@ import { AxiosResponse } from 'axios'
 
 import instance from 'client/aws'
 
-export default (
-  url: string,
-  accessKeyId: string,
-  secretAccessKey: string
-): Promise<AxiosResponse> => {
+export default (url: string): Promise<AxiosResponse> => {
   const { hostname, pathname } = new URL(url)
 
   const signedRequest = aws4.sign(
@@ -19,8 +15,8 @@ export default (
       responseType: 'arraybuffer',
     },
     {
-      accessKeyId,
-      secretAccessKey,
+      accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+      secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
     }
   )
 
