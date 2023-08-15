@@ -1,10 +1,11 @@
 import { Lang } from 'atw-shared/utils'
-import { APP_NAME } from 'client/utils'
+import { APP_NAME, APP_NAME_SHORT } from 'client/utils'
 
 export default {
   [Lang.EN]: {
     topBar: {
       appName: APP_NAME,
+      appNameShort: APP_NAME_SHORT,
       browse: {
         label: 'Browse',
         items: {
@@ -50,6 +51,7 @@ export default {
   [Lang.PL]: {
     topBar: {
       appName: APP_NAME,
+      appNameShort: APP_NAME_SHORT,
       browse: {
         label: 'Przeglądaj',
         items: {

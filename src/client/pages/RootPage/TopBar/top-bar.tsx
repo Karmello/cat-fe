@@ -56,7 +56,8 @@ const TopBar = () => {
           as="h6"
           onClick={getOnClickHandler('/home')}
         >
-          {t('rootPage.topBar.appName')}
+          <span className={styles.appName}>{t('rootPage.topBar.appName')}</span>
+          <span className={styles.appNameShort}>{t('rootPage.topBar.appNameShort')}</span>
         </Menu.Item>
         <Menu.Item onClick={getOnClickHandler('/create')} className={styles.menuItem}>
           {t('rootPage.topBar.create')}

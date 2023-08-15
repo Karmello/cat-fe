@@ -4,6 +4,7 @@ import { Lang } from 'atw-shared/utils'
 import { Currency } from './enums'
 
 export const APP_NAME = 'Ask The World'
+export const APP_NAME_SHORT = 'ATW'
 export const APP_EMAIL = 'app.ask.the.world@gmail.com'
 export const STRIPE_HOME_PAGE = 'https://stripe.com'
 

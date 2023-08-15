@@ -30,3 +30,16 @@
 .dropdownItem:hover > span {
   color: var(--highlighted-text) !important;
 }
+
+.appName {
+  display: none;
+}
+
+@media only screen and (min-width: 500px) {
+  .appName {
+    display: initial;
+  }
+  .appNameShort {
+    display: none;
+  }
+}
