@@ -38,8 +38,7 @@ const SubmitForm = () => {
     questionId: currentQuestion?._id.toString(),
   })
 
-  const isLoading = isCreatingAnswer || isUpdatingAnswer
-  const isDisabled = isMakingRequest || isCreatingAnswer || isUpdatingAnswer
+  const isLoading = isMakingRequest || isCreatingAnswer || isUpdatingAnswer
 
   const defaultValues = getSubmitQuestionInitialValues(
     isInReanswerMode ? currentQuestion : null
@@ -175,7 +174,7 @@ const SubmitForm = () => {
                     <AnswersListItem
                       key={currentQuestion._id.toString() + '_' + i}
                       index={i}
-                      disabled={isDisabled}
+                      disabled={isLoading}
                       leftCell={{
                         checkBox: {
                           value: i,
