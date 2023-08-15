@@ -1,5 +1,5 @@
-import { config as dotenvConfig } from 'dotenv'
-dotenvConfig({ path: 'env/.env' })
+// import { config as dotenvConfig } from 'dotenv'
+// dotenvConfig({ path: 'env/.env' })
 
 import express from 'express'
 import { createServer } from 'http'
