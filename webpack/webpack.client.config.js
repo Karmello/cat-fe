@@ -75,7 +75,7 @@ module.exports = {
     new ProvidePlugin({ process: 'process/browser' }),
     new MiniCssExtractPlugin(),
     ...(isDevMode
-      ? [new Dotenv({ path: path.resolve(__dirname, '../env/.env') })]
+      ? []
       : [
           new CopyPlugin({
             patterns: [
