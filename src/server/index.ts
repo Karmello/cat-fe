@@ -3,7 +3,6 @@ import { createServer } from 'http'
 import { createProxyMiddleware } from 'http-proxy-middleware'
 import helmet from 'helmet'
 
-import { AppEnv } from 'atw-shared/utils'
 import { RootController, InfoController } from './controllers'
 
 const { NODE_ENV, PORT, API_URL, API_PATH } = process.env
@@ -29,7 +28,7 @@ app.get('/', RootController)
 app.use(express.static('build/client'))
 app.get('*', RootController)
 
-if (NODE_ENV !== AppEnv.Test) {
+if (NODE_ENV !== 'test') {
   const onStarted = () => {
     console.log(`Server listening on port ${PORT}`, { NODE_ENV, API_URL }, '\n')
   }

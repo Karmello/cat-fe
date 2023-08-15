@@ -10,7 +10,7 @@ export const getCountryFlagUrl = (user: IUser) => {
 
 export const getUserAvatarUrl = (userId: string): string => {
   if (userId) {
-    return process.env.AWS_BUCKET_URL + '/users/${userId}/avatar.png'
+    return process.env.AWS_BUCKET_URL + `/users/${userId}/avatar.png`
   }
   return ''
 }
