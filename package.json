@@ -19,6 +19,7 @@
     "test": "jest --watch",
     "test-coverage": "jest --watchAll --coverage -u",
     "test-ci": "jest",
+    "add-shared": "git subtree add --prefix src/ext/atw-shared https://$PAT@github.com/Karmello/ask-the-world-shared.git main --squash",
     "pull-shared": "git subtree pull --prefix src/ext/atw-shared https://$PAT@github.com/Karmello/ask-the-world-shared.git main --squash",
     "prepare": "husky install"
   },
