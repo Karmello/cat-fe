@@ -12,12 +12,12 @@ type TError = {
 }
 
 type TVariables = {
-  userId: string
-  imageData: File
+  _id: string
+  data: string
 }
 
 export default () => {
-  const updateUserAvatar = async ({ userId, imageData }: TVariables) => {
+  const updateUserAvatar = async ({ _id, data }: TVariables) => {
     const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
@@ -25,7 +25,7 @@ export default () => {
     const res = await fetch(ApiUrlPath.UpdateAvatar, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-      body: JSON.stringify({ _id: userId, data: imageData }),
+      body: JSON.stringify({ _id, data }),
       signal: abortController.signal,
     })
 

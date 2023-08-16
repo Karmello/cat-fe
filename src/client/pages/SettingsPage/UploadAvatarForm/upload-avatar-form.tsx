@@ -91,8 +91,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
       const fileUrl = URL.createObjectURL(file)
       getCroppedImg(fileUrl, croppedAreaPixels, cropper.rotation)
         .then(croppedBase64 => {
-          const imageData = base64ToFile(croppedBase64, 'avatar.png')
-          updateUserAvatar({ userId, imageData })
+          updateUserAvatar({ _id: userId, data: croppedBase64 })
             .then(res => {
               removeBlob(url)
               setCropper(cropperDefaults)
