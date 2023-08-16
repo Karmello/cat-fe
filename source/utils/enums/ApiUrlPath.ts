@@ -16,8 +16,7 @@ enum ApiUrlPath {
   RegisterUser = '/user/register',
   UpdatePassword = '/user/password/update',
   UpdateUser = '/user/update',
-  GetAvatar = 'user/avatar',
-  UpdateAvatar = 'user/avatar/update',
+  UpdateAvatar = '/user/avatar/update',
 
   // question
   CreateQuestion = '/question/create',
