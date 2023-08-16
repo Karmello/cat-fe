@@ -5,7 +5,7 @@ import helmet from 'helmet'
 
 import { RootController, InfoController } from './controllers'
 
-const { NODE_ENV, SERVER_PORT, API_URL, API_PATH } = process.env
+const { NODE_ENV, SERVER_PORT, API_URL, API_PATH, RECAPTCHA_SITE_KEY } = process.env
 
 const PORT = SERVER_PORT || process.env.PORT
 
@@ -32,7 +32,11 @@ app.get('*', RootController)
 
 if (NODE_ENV !== 'test') {
   const onStarted = () => {
-    console.log(`Server listening on port ${PORT}`, { NODE_ENV, API_URL }, '\n')
+    console.log(
+      `Server listening on port ${PORT}`,
+      { NODE_ENV, API_URL, RECAPTCHA_SITE_KEY },
+      '\n'
+    )
   }
   createServer(app).listen(PORT, onStarted)
 }
