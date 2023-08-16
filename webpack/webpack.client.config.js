@@ -75,7 +75,14 @@ module.exports = {
     new ProvidePlugin({ process: 'process/browser' }),
     new MiniCssExtractPlugin(),
     ...(isDevMode
-      ? []
+      ? [
+          new webpack.EnvironmentPlugin([
+            'AWS_BUCKET_URL',
+            'RECAPTCHA_SITE_KEY',
+            'DONATION_PAYMENT_LINK',
+            'FULL_ACCOUNT_PAYMENT_LINK',
+          ]),
+        ]
       : [
           new CopyPlugin({
             patterns: [

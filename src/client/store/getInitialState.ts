@@ -14,8 +14,6 @@ export default (state: State) => {
       DONATION_PAYMENT_LINK: process.env.DONATION_PAYMENT_LINK,
       FULL_ACCOUNT_PAYMENT_LINK: process.env.FULL_ACCOUNT_PAYMENT_LINK,
     }
-
-    console.log(environment)
   }
 
   return {

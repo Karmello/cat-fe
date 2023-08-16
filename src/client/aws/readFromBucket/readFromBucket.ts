@@ -4,7 +4,6 @@ import { AxiosResponse } from 'axios'
 import instance from 'client/aws'
 
 export default (url: string): Promise<AxiosResponse> => {
-  console.log(url)
   const { hostname, pathname } = new URL(url)
 
   const signedRequest = aws4.sign(
