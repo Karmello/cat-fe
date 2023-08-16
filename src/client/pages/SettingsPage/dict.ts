@@ -50,9 +50,7 @@ export default {
         rotation: 'Rotation',
       },
       messages: {
-        success: 'Uploaded !',
         warning: 'Allowed formats: png, jpg, jpeg.',
-        error: 'Something went wrong. Please try again.',
       },
     },
     password: {
@@ -126,9 +124,7 @@ export default {
         rotation: 'Rotacja',
       },
       messages: {
-        success: 'Zaaktualizowano !',
         warning: 'Dostępny format zdjęć: png, jpg, jpeg.',
-        error: 'Coś poszło nie tak. Spróbuj ponownie później.',
       },
     },
     password: {

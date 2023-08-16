@@ -39,6 +39,7 @@ export default {
     [AppMsgCode.QuestionUnfollowed]: 'Survey unfollowed',
     [AppMsgCode.QuestionTerminated]: 'Survey terminated',
     [AppMsgCode.QuestionGotTerminated]: 'Survey already terminated',
+    [AppMsgCode.AvatarUpdated]: 'Uploaded !',
   },
   [Lang.PL]: {
     [AppMsgCode.SomethingWentWrong]:
@@ -75,5 +76,6 @@ export default {
     [AppMsgCode.QuestionUnfollowed]: 'Ankieta nieobserwowana',
     [AppMsgCode.QuestionTerminated]: 'Ankieta zakończona',
     [AppMsgCode.QuestionGotTerminated]: 'Ankieta jest już zakończona',
+    [AppMsgCode.AvatarUpdated]: 'Zaaktualizowano !',
   },
 }
