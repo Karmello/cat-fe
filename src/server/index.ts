@@ -5,7 +5,9 @@ import helmet from 'helmet'
 
 import { RootController, InfoController } from './controllers'
 
-const { NODE_ENV, PORT, API_URL, API_PATH } = process.env
+const { NODE_ENV, SERVER_PORT, API_URL, API_PATH } = process.env
+
+const PORT = SERVER_PORT || process.env.PORT
 
 const app = express()
 
