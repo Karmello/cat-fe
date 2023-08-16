@@ -5,4 +5,3 @@ export default axios.create({
 })
 
 export { default as readFromBucket } from './readFromBucket/readFromBucket'
-export { default as uploadToBucket } from './uploadToBucket/uploadToBucket'

@@ -6,9 +6,9 @@ import classNames from 'classnames'
 
 import { AppMsgType } from 'atw-shared/utils'
 import { State } from 'client/utils'
-import { uploadToBucket } from 'client/aws'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { UserAvatar } from 'client/components'
+import { useUpdateUserAvatar } from 'client/api'
 
 import CropperSection from './CropperSection/cropper-section'
 import ToolsSection from './ToolsSection/tools-section'
@@ -35,6 +35,8 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const { t } = useTranslation()
 
   const { AWS_BUCKET_URL } = useSelector((state: State) => state.environment)
+
+  const { mutateAsync: updateUserAvatar } = useUpdateUserAvatar()
 
   useEffect(() => {
     imageInputElem = document.getElementById(IMAGE_INPUT_ID) as HTMLInputElement
@@ -89,36 +91,34 @@ const UploadAvatarForm = ({ userId }: Props) => {
       const fileUrl = URL.createObjectURL(file)
       getCroppedImg(fileUrl, croppedAreaPixels, cropper.rotation)
         .then(croppedBase64 => {
-          const data = base64ToFile(croppedBase64, 'avatar.png')
-          uploadToBucket(url, data)
-            .then(() => {
+          const imageData = base64ToFile(croppedBase64, 'avatar.png')
+          updateUserAvatar({ userId, imageData })
+            .then(res => {
               removeBlob(url)
               setCropper(cropperDefaults)
               setLoading(false)
-              displaySnackBar({
-                type: AppMsgType.Success,
-                text: t('settingsPage.avatar.messages.success'),
-              })
               imageInputElem.value = ''
+              if (res.msg) {
+                displaySnackBar(res.msg)
+              }
             })
-            .catch(() => {
-              handleError()
+            .catch(err => {
+              handleError(err)
             })
         })
-        .catch(() => {
-          handleError()
+        .catch(err => {
+          handleError(err)
         })
     }, 250)
   }
 
-  const handleError = () => {
+  const handleError = err => {
     setCropper(cropperDefaults)
     setLoading(false)
-    displaySnackBar({
-      type: AppMsgType.Error,
-      text: t('settingsPage.avatar.messages.error'),
-    })
     imageInputElem.value = ''
+    if (err.msg) {
+      displaySnackBar(err.msg)
+    }
   }
 
   const disabled = !cropper.image || isLoading
