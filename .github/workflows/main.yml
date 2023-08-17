@@ -18,7 +18,7 @@ jobs:
       - name: Checkout shared repo
         uses: actions/checkout@v3
         with:
-          repository: Karmello/ask-the-world-shared.git
+          repository: Karmello/ask-the-world-shared
           ref: main
           path: './src/ext/'
 
