@@ -1,24 +1,19 @@
-import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { Header, Button } from 'semantic-ui-react'
 
-import { ModalName, State } from 'client/utils'
-import { toggleModal } from 'client/store/actions'
 import { displaySnackBar } from 'client/services'
 import { useGetDeactivationLink } from 'client/api'
 import { ModalDialog } from 'client/components'
+import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
 const DeleteAccountModal = () => {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
-  const dispatch = useDispatch()
 
-  const isDeleteAccountModalOpen = useSelector(
-    (state: State) => state.modal.DELETE_ACCOUNT_MODAL
-  ).open
+  const { showDeleteAccountModal, toggleDeleteAccountModal } = useModalDialogContext()
 
   const { isFetching, refetch: getDeactivationLink } = useGetDeactivationLink({
     onSuccess: data => {
@@ -37,7 +32,7 @@ const DeleteAccountModal = () => {
 
   const onCancelClick = () => {
     if (!queryClient.isFetching() && !queryClient.isMutating()) {
-      dispatch(toggleModal(ModalName.DeleteAccountModal, false))
+      toggleDeleteAccountModal(false)
     }
   }
 
@@ -47,7 +42,7 @@ const DeleteAccountModal = () => {
 
   return (
     <ModalDialog
-      open={isDeleteAccountModalOpen}
+      open={showDeleteAccountModal}
       iconName="warning sign"
       title={t('app.modals.deleteAccount.header')}
       onClose={onCancelClick}

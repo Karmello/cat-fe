@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import { useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 
 import {
@@ -10,7 +9,7 @@ import {
   AppMsg,
   IUser,
 } from 'atw-shared/utils'
-import { State } from 'client/utils'
+
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
 type TData = {
@@ -23,6 +22,7 @@ type TError = {
 }
 
 type Args = {
+  showQuestionModal: boolean
   params: {
     filter: Filter
     user: IUser
@@ -44,10 +44,6 @@ type ReqParams = {
 
 export default (args: Args) => {
   const { pathname } = useLocation()
-
-  const isQuestionModalOpen = useSelector(
-    (state: State) => state.modal.QUESTION_MODAL.open
-  )
 
   const getParams = (): ReqParams => {
     const { filter, user, categories, search, pageNo } = args.params
@@ -85,7 +81,7 @@ export default (args: Args) => {
   }
 
   return useQuery<TData, TError>([ApiUrlPath.GetQuestions, args.params], getQuestions, {
-    enabled: pathname === '/browse' && !isQuestionModalOpen,
+    enabled: pathname === '/browse' && !args.showQuestionModal,
     keepPreviousData: true,
     cacheTime: 0,
     onSuccess: args.onSuccess,

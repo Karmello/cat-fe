@@ -106,16 +106,6 @@ export type State = {
   configuration?: {
     serverSideRendered: boolean
   }
-  modal: ModalState
-}
-
-export type ModalState = {
-  [ModalName.QuestionModal]: { open: boolean; questionId?: string; questionNo?: number }
-  [ModalName.DeleteAccountModal]: { open: boolean }
-  [ModalName.DeleteQuestionModal]: { open: boolean }
-  [ModalName.TerminateQuestionModal]: { open: boolean }
-  [ModalName.NoAccessModal]: { open: boolean }
-  [ModalName.ReportQuestionModal]: { open: boolean }
 }
 
 export type EnvState = {

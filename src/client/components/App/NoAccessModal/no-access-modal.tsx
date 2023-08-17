@@ -1,13 +1,11 @@
 import { useMemo } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { Button, Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { ModalName, State } from 'client/utils'
-import { toggleModal } from 'client/store/actions'
 import { ModalDialog } from 'client/components'
-import { useAppContext } from 'client/hooks'
+import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { getAccountStatus } from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -18,9 +16,7 @@ const NoAccessModal = () => {
   const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
 
-  const isNoAccessModalOpen = useSelector(
-    (state: State) => state.modal.NO_ACCESS_MODAL.open
-  )
+  const { showNoAccessModal, toggleNoAccessModal } = useModalDialogContext()
 
   const dispatch = useDispatch()
 
@@ -39,11 +35,13 @@ const NoAccessModal = () => {
   }, [t])
 
   return useMemo(() => {
-    const onClose = () => dispatch(toggleModal(ModalName.NoAccessModal, false))
+    const onClose = () => {
+      toggleNoAccessModal(false)
+    }
 
     return (
       <ModalDialog
-        open={isNoAccessModalOpen}
+        open={showNoAccessModal}
         iconName="lock"
         title={t('app.modals.noAccess.header')}
         onClose={onClose}
@@ -61,7 +59,7 @@ const NoAccessModal = () => {
         )}
       />
     )
-  }, [isNoAccessModalOpen, accountStatus, MSG_TEXT, dispatch, t])
+  }, [showNoAccessModal, accountStatus, MSG_TEXT, dispatch, t])
 }
 
 export default NoAccessModal

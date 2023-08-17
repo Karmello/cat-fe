@@ -1,44 +1,49 @@
 import { useEffect, useMemo } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { Modal, TransitionablePortal } from 'semantic-ui-react'
 
-import { ModalName, State } from 'client/utils'
-import { toggleModal } from 'client/store/actions'
 import { Question } from 'client/components'
 import { useGetQuestion, useGetTopQuestions } from 'client/api'
 import { displaySnackBar } from 'client/services'
-import { QuestionContextProvider } from 'client/hooks'
+import { QuestionContextProvider, useModalDialogContext } from 'client/hooks'
 
 import styles from './question-modal.module.scss'
 
 const QuestionModal = () => {
-  const modal = useSelector((state: State) => state.modal)
   const queryClient = useQueryClient()
   const dispatch = useDispatch()
   const { pathname } = useLocation()
 
-  const questionModal = modal[ModalName.QuestionModal]
-  const deleteQuestionModal = modal[ModalName.DeleteQuestionModal]
-  const terminateQuestionModal = modal[ModalName.TerminateQuestionModal]
-  const reportQuestionModal = modal[ModalName.ReportQuestionModal]
-  const noAccessModal = modal[ModalName.NoAccessModal]
+  const {
+    showQuestionModal,
+    showDeleteQuestionModal,
+    showNoAccessModal,
+    showReportQuestionModal,
+    showTerminateQuestionModal,
+    activeQuestionId,
+    toggleQuestionModal,
+    setActiveQuestionId,
+    setActiveQuestionNo,
+  } = useModalDialogContext()
 
   const {
     data,
     refetch: fetchQuestion,
     isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
-  } = useGetQuestion({ questionId: questionModal.questionId })
+  } = useGetQuestion({ questionId: activeQuestionId })
 
-  const { refetch: fetchTopQuestions } = useGetTopQuestions()
+  const { refetch: fetchTopQuestions } = useGetTopQuestions({ showQuestionModal })
 
   useEffect(() => {
-    if (questionModal.questionId) {
+    if (activeQuestionId) {
       fetchQuestion().then(res => {
         if (res.isError && res.error?.msg) {
-          dispatch(toggleModal(ModalName.QuestionModal, false, null))
+          toggleQuestionModal(false)
+          setActiveQuestionId(null)
+          setActiveQuestionNo(undefined)
           displaySnackBar(res.error.msg)
           if (pathname === '/home') {
             fetchTopQuestions()
@@ -48,31 +53,42 @@ const QuestionModal = () => {
         }
       })
     }
-  }, [questionModal.questionId, fetchQuestion, fetchTopQuestions, dispatch, pathname])
+  }, [
+    activeQuestionId,
+    setActiveQuestionId,
+    setActiveQuestionNo,
+    fetchQuestion,
+    fetchTopQuestions,
+    dispatch,
+    pathname,
+    toggleQuestionModal,
+  ])
 
   return useMemo(() => {
-    if (!questionModal.questionId) {
+    if (!activeQuestionId) {
       return null
     }
 
     const onClose = () => {
       if (!queryClient.isFetching() && !queryClient.isMutating()) {
-        dispatch(toggleModal(ModalName.QuestionModal, false, null))
+        toggleQuestionModal(false)
+        setActiveQuestionId(null)
+        setActiveQuestionNo(undefined)
       }
     }
 
     const isMakingRequest = isLoadingQuestion || isFetchingQuestion
 
     const open =
-      questionModal.open &&
-      !deleteQuestionModal.open &&
-      !terminateQuestionModal.open &&
-      !reportQuestionModal.open &&
-      !noAccessModal.open
+      showQuestionModal &&
+      !showDeleteQuestionModal &&
+      !showTerminateQuestionModal &&
+      !showReportQuestionModal &&
+      !showNoAccessModal
 
     return (
       <TransitionablePortal
-        open={questionModal.open}
+        open={showQuestionModal}
         transition={{ animation: 'fade right', duration: 250 }}
       >
         <Modal
@@ -100,12 +116,12 @@ const QuestionModal = () => {
     data?.data,
     isFetchingQuestion,
     isLoadingQuestion,
-    questionModal.questionId,
-    questionModal.open,
-    reportQuestionModal.open,
-    terminateQuestionModal.open,
-    deleteQuestionModal.open,
-    noAccessModal.open,
+    activeQuestionId,
+    showQuestionModal,
+    showReportQuestionModal,
+    showTerminateQuestionModal,
+    showDeleteQuestionModal,
+    showNoAccessModal,
     dispatch,
     queryClient,
   ])

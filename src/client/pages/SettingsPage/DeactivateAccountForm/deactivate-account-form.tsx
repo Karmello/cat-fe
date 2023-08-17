@@ -1,17 +1,16 @@
-import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller } from 'react-hook-form'
 import { Button, Divider, Form, Checkbox, Message } from 'semantic-ui-react'
 
-import { ModalName } from 'client/utils'
-import { toggleModal } from 'client/store/actions'
+import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './deactivate-account-form.module.scss'
 
 const DeactivateAccounForm = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch()
+
+  const { toggleDeleteAccountModal } = useModalDialogContext()
 
   const {
     control,
@@ -36,7 +35,7 @@ const DeactivateAccounForm = () => {
         <Form
           onSubmit={handleSubmit(() => {
             reset()
-            dispatch(toggleModal(ModalName.DeleteAccountModal, true))
+            toggleDeleteAccountModal(true)
           })}
         >
           <Controller

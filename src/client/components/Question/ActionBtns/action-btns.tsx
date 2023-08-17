@@ -1,14 +1,12 @@
 import { Button } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
-import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsgType } from 'atw-shared/utils'
-import { APP_ICONS, ModalName } from 'client/utils'
-import { useAppContext, useQuestionContext } from 'client/hooks'
+import { APP_ICONS } from 'client/utils'
+import { useAppContext, useQuestionContext, useModalDialogContext } from 'client/hooks'
 import { displaySnackBar, displaySnackBarWithLink } from 'client/services'
-import { toggleModal } from 'client/store/actions'
 import { copyToClipboard } from 'client/helpers'
 import { useFollowQuestion, useUnfollowQuestion } from 'client/api'
 import { TData as TGetQuestionData } from 'client/api/useGetQuestion/useGetQuestion'
@@ -18,12 +16,14 @@ import styles from './action-btns.module.scss'
 
 const ActionBtns = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch()
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
   const { authUser } = useAppContext()
   const { currentQuestion, isInReanswerMode } = useQuestionContext()
+
+  const { toggleQuestionModal, setActiveQuestionId, setActiveQuestionNo } =
+    useModalDialogContext()
 
   const { mutateAsync: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion()
@@ -51,7 +51,9 @@ const ActionBtns = () => {
           .catch(err => {
             if (err?.msg) {
               displaySnackBar(err.msg)
-              dispatch(toggleModal(ModalName.QuestionModal, false, null))
+              toggleQuestionModal(false)
+              setActiveQuestionId(null)
+              setActiveQuestionNo(undefined)
             }
           })
       } else {
@@ -70,7 +72,9 @@ const ActionBtns = () => {
           .catch(err => {
             if (err?.msg) {
               displaySnackBar(err.msg)
-              dispatch(toggleModal(ModalName.QuestionModal, false, null))
+              toggleQuestionModal(false)
+              setActiveQuestionId(null)
+              setActiveQuestionNo(undefined)
             }
           })
       }
@@ -78,7 +82,9 @@ const ActionBtns = () => {
   }
 
   const onCloseBtnClick = () => {
-    dispatch(toggleModal(ModalName.QuestionModal, false, null))
+    toggleQuestionModal(false)
+    setActiveQuestionId(null)
+    setActiveQuestionNo(undefined)
   }
 
   const onShareBtnClick = () => {

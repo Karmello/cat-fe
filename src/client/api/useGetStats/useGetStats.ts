@@ -1,9 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
-import { useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, AppMsg } from 'atw-shared/utils'
-import { State } from 'client/utils'
 import { fetch, getAbortController } from 'client/services'
 
 type TData = {
@@ -20,12 +18,8 @@ type TError = {
 
 const TEN_MINUTES = 1000 * 60 * 10
 
-export default () => {
+export default (showQuestionModal: boolean) => {
   const { pathname } = useLocation()
-
-  const isQuestionModalOpen = useSelector(
-    (state: State) => state.modal.QUESTION_MODAL.open
-  )
 
   const getStats = async () => {
     const abortController = getAbortController(25)
@@ -42,7 +36,7 @@ export default () => {
   }
 
   return useQuery<TData, TError>([ApiUrlPath.GetStats], getStats, {
-    enabled: pathname === '/home' && !isQuestionModalOpen,
+    enabled: pathname === '/home' && !showQuestionModal,
     refetchInterval: TEN_MINUTES,
     refetchIntervalInBackground: true,
     staleTime: TEN_MINUTES,

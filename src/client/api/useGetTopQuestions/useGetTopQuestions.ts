@@ -1,10 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import { useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'atw-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
-import { State } from 'client/utils'
 
 type TData = {
   count: number
@@ -16,17 +14,14 @@ type TError = {
 }
 
 type Args = {
-  onError: (err: TError) => void
+  showQuestionModal: boolean
+  onError?: (err: TError) => void
 }
 
 const TEN_MINUTES = 1000 * 60 * 10
 
-export default (args?: Args) => {
+export default (args: Args) => {
   const { pathname } = useLocation()
-
-  const isQuestionModalOpen = useSelector(
-    (state: State) => state.modal.QUESTION_MODAL.open
-  )
 
   const getTopQuestions = async () => {
     const token = getLocalAuthUser().token
@@ -57,11 +52,11 @@ export default (args?: Args) => {
   }
 
   return useQuery<TData, TError>([ApiUrlPath.GetQuestions, Filter.Top], getTopQuestions, {
-    enabled: pathname === '/home' && !isQuestionModalOpen,
+    enabled: pathname === '/home' && !args.showQuestionModal,
     keepPreviousData: true,
     refetchInterval: TEN_MINUTES,
     refetchIntervalInBackground: true,
     staleTime: TEN_MINUTES,
-    onError: args?.onError,
+    onError: args.onError,
   })
 }

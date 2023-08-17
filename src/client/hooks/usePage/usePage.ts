@@ -1,5 +1,4 @@
 import { useNavigate, useLocation } from 'react-router-dom'
-// import { useQueryClient } from '@tanstack/react-query'
 import qs from 'qs'
 
 type Args = {
@@ -12,20 +11,8 @@ type Args = {
 export default () => {
   const location = useLocation()
   const navigate = useNavigate()
-  // const queryClient = useQueryClient()
 
-  const navigateTo = ({
-    path,
-    query,
-    replaceInHistory = false, // blockIfReqOn = false,
-  }: Args) => {
-    // if (blockIfReqOn) {
-    //   if (queryClient.isFetching() || queryClient.isMutating()) {
-    //     console.info('History navigation skipped')
-    //     return
-    //   }
-    // }
-
+  const navigateTo = ({ path, query, replaceInHistory = false }: Args) => {
     let currentPath = location.pathname
     if (location.search) currentPath += location.search
 

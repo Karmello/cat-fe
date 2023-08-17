@@ -1,10 +1,9 @@
-import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
-import { ModalName, SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'client/utils'
-import { toggleModal } from 'client/store/actions'
+import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'client/utils'
 import { List } from 'client/components'
+import { useModalDialogContext } from 'client/hooks'
 
 import QuestionListItem from './question-list-item'
 
@@ -22,19 +21,18 @@ const QuestionsList = ({
   title,
 }: Props) => {
   const { t } = useTranslation()
-  const dispatch = useDispatch()
+
+  const { toggleQuestionModal, setActiveQuestionId, setActiveQuestionNo } =
+    useModalDialogContext()
 
   const renderItem = (item: IQuestion, i: number) => {
-    const onItemClick = () =>
-      !isLoading &&
-      dispatch(
-        toggleModal(
-          ModalName.QuestionModal,
-          true,
-          item._id.toString(),
-          (activePage - 1) * READ_QUESTIONS_MAX + i + 1
-        )
-      )
+    const onItemClick = () => {
+      if (!isLoading) {
+        toggleQuestionModal(true)
+        setActiveQuestionId(item._id.toString())
+        setActiveQuestionNo((activePage - 1) * READ_QUESTIONS_MAX + i + 1)
+      }
+    }
 
     return (
       <QuestionListItem

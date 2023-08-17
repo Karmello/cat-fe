@@ -1,13 +1,12 @@
 import { useEffect, useMemo } from 'react'
-import { useSelector } from 'react-redux'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { Filter } from 'atw-shared/utils'
-import { DEFAULT_LANG, DEFAULT_THEME, State } from 'client/utils'
+import { DEFAULT_LANG, DEFAULT_THEME } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
 import { Loader } from 'client/components'
-import { useAppContext, usePage } from 'client/hooks'
+import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
 import {
   AuthPage,
@@ -51,6 +50,8 @@ const paths = [
 const RootPage = () => {
   const { t, i18n } = useTranslation()
   const { pathname } = useLocation()
+  const { navigateTo } = usePage()
+
   const {
     isAppLoading,
     setIsAppLoading,
@@ -59,9 +60,8 @@ const RootPage = () => {
     setAuthUser,
     authUser,
   } = useAppContext()
-  const { navigateTo } = usePage()
 
-  const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
+  const { activeQuestionId } = useModalDialogContext()
 
   const { mutateAsync: authenticate } = useAuthenticateUser({
     authType: 'TOKEN',
@@ -132,10 +132,10 @@ const RootPage = () => {
   }, [recoverPassToken])
 
   useEffect(() => {
-    if (!['/home', '/browse', '/question'].includes(pathname) || !questionId) {
+    if (!['/home', '/browse', '/question'].includes(pathname) || !activeQuestionId) {
       stopQuestionSocket()
     }
-  }, [pathname, questionId])
+  }, [pathname, activeQuestionId])
 
   return useMemo(() => {
     if (isAppLoading) {

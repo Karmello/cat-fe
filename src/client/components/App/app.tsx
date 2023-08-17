@@ -1,22 +1,13 @@
 import { useEffect, useMemo } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
 import { AppMsgCode, Filter } from 'atw-shared/utils'
-import { ModalName, State } from 'client/utils'
 import { RootPage } from 'client/pages'
-import { toggleModal } from 'client/store/actions'
-import { useAppContext } from 'client/hooks'
-
-import {
-  displaySnackBar,
-  closeAllModals,
-  getLocalAuthUser,
-  removeLocalAuthUser,
-} from 'client/services'
+import { useAppContext, useModalDialogContext } from 'client/hooks'
+import { displaySnackBar, getLocalAuthUser, removeLocalAuthUser } from 'client/services'
 
 import NoAccessModal from './NoAccessModal/no-access-modal'
 import DeleteQuestionModal from './DeleteQuestionModal/delete-question-modal'
@@ -26,22 +17,25 @@ import QuestionModal from './QuestionModal/question-modal'
 import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
 
 const App = () => {
-  const dispatch = useDispatch()
   const navigate = useNavigate()
 
   const { setAuthUser, setSettingsPageState, setBrowseQuestionsPageState } =
     useAppContext()
 
-  const isQuestionModalOpen = useSelector(
-    (state: State) => state.modal.QUESTION_MODAL
-  ).open
+  const {
+    closeAllModals,
+    showQuestionModal,
+    toggleQuestionModal,
+    setActiveQuestionId,
+    setActiveQuestionNo,
+  } = useModalDialogContext()
 
   useEffect(() => {
     window.addEventListener('popstate', () => {
-      closeAllModals(dispatch)
+      closeAllModals()
     })
     return window.removeEventListener('popstate', () => {
-      closeAllModals(dispatch)
+      closeAllModals()
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -64,7 +58,7 @@ const App = () => {
         pageNo: 1,
       }))
       setAuthUser(null)
-      closeAllModals(dispatch)
+      closeAllModals()
       navigate('/auth')
       displaySnackBar(err.msg)
     }
@@ -92,7 +86,9 @@ const App = () => {
       <div id="App">
         <div
           onClick={() => {
-            dispatch(toggleModal(ModalName.QuestionModal, false, null))
+            toggleQuestionModal(false)
+            setActiveQuestionId(null)
+            setActiveQuestionNo(undefined)
           }}
         >
           <ToastContainer
@@ -109,7 +105,7 @@ const App = () => {
         <TerminateQuestionModal />
         <ReportQuestionModal />
         <DeleteAccountModal />
-        {isQuestionModalOpen && <QuestionModal />}
+        {showQuestionModal && <QuestionModal />}
         <RootPage />
       </div>
       <ReactQueryDevtools />

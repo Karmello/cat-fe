@@ -1,15 +1,13 @@
 /* eslint-disable indent */
 import { useEffect } from 'react'
-import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { useForm, UseFormReset, Controller } from 'react-hook-form'
 import { Divider, Form, Button } from 'semantic-ui-react'
 import values from 'lodash/values'
 
-import { ModalName, QuestionSubmitFormValues } from 'client/utils'
+import { QuestionSubmitFormValues } from 'client/utils'
 import { useCreateAnswer, useGetQuestion, useUpdateAnswer } from 'client/api'
-import { toggleModal } from 'client/store/actions'
-import { useAppContext, useQuestionContext } from 'client/hooks'
+import { useAppContext, useQuestionContext, useModalDialogContext } from 'client/hooks'
 
 import {
   displaySnackBar,
@@ -25,7 +23,13 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 
 const SubmitForm = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch()
+
+  const {
+    toggleNoAccessModal,
+    toggleQuestionModal,
+    setActiveQuestionId,
+    setActiveQuestionNo,
+  } = useModalDialogContext()
 
   const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
@@ -99,8 +103,10 @@ const SubmitForm = () => {
           })
           .catch(err => {
             if (err?.msg) {
+              toggleQuestionModal(false)
+              setActiveQuestionId(null)
+              setActiveQuestionNo(undefined)
               displaySnackBar(err.msg)
-              dispatch(toggleModal(ModalName.QuestionModal, false, null))
             }
           })
       } else {
@@ -119,13 +125,15 @@ const SubmitForm = () => {
           })
           .catch(err => {
             if (err?.msg) {
+              toggleQuestionModal(false)
+              setActiveQuestionId(null)
+              setActiveQuestionNo(undefined)
               displaySnackBar(err.msg)
-              dispatch(toggleModal(ModalName.QuestionModal, false, null))
             }
           })
       }
     } else {
-      dispatch(toggleModal(ModalName.NoAccessModal, true))
+      toggleNoAccessModal(true)
     }
   }
 

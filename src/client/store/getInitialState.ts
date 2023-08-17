@@ -1,4 +1,4 @@
-import { State, ModalName } from 'client/utils'
+import { State } from 'client/utils'
 
 export default (state: State) => {
   const { configuration } = state
@@ -19,28 +19,6 @@ export default (state: State) => {
     environment,
     configuration: {
       ...state.configuration,
-    },
-    modal: {
-      [ModalName.QuestionModal]: {
-        open: false,
-        questionId: null,
-        questionNo: undefined,
-      },
-      [ModalName.DeleteQuestionModal]: {
-        open: false,
-      },
-      [ModalName.TerminateQuestionModal]: {
-        open: false,
-      },
-      [ModalName.ReportQuestionModal]: {
-        open: false,
-      },
-      [ModalName.NoAccessModal]: {
-        open: false,
-      },
-      [ModalName.DeleteAccountModal]: {
-        open: false,
-      },
     },
   }
 }

@@ -1,13 +1,11 @@
-import { useDispatch } from 'react-redux'
 import { Divider } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { PageKey, ModalName } from 'client/utils'
+import { PageKey } from 'client/utils'
 import { SectionContainer } from 'client/components'
-import { toggleModal } from 'client/store/actions'
 import { useGetQuestionCategories, useCreateQuestion } from 'client/api'
-import { useAppContext } from 'client/hooks'
+import { useAppContext, useModalDialogContext } from 'client/hooks'
 
 import {
   displaySnackBar,
@@ -20,7 +18,9 @@ import NewQuestionForm from './NewQuestionForm/new-question-form'
 
 const CreateQuestionPage = () => {
   const { i18n } = useTranslation()
-  const dispatch = useDispatch()
+
+  const { toggleNoAccessModal, toggleQuestionModal, setActiveQuestionId } =
+    useModalDialogContext()
 
   const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
@@ -54,9 +54,8 @@ const CreateQuestionPage = () => {
         .then(data => {
           form.reset()
           window.scrollTo(0, 0)
-          dispatch(
-            toggleModal(ModalName.QuestionModal, true, data.question._id.toString())
-          )
+          toggleQuestionModal(true)
+          setActiveQuestionId(data.question._id.toString())
           if (data?.msg) {
             displaySnackBar(data.msg)
           }
@@ -67,7 +66,7 @@ const CreateQuestionPage = () => {
           }
         })
     } else {
-      dispatch(toggleModal(ModalName.NoAccessModal, true))
+      toggleNoAccessModal(true)
     }
   }
 

@@ -1,19 +1,21 @@
 import { useTranslation } from 'react-i18next'
-import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
-import { ModalName } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
-import { toggleModal } from 'client/store/actions'
 import { getAccountStatus, isAccountFull } from 'client/services'
-import { useAppContext, useQuestionContext } from 'client/hooks'
+import { useAppContext, useQuestionContext, useModalDialogContext } from 'client/hooks'
 import { useCreateAnswer, useUpdateAnswer } from 'client/api'
 
 const ContextMenu = () => {
-  const dispatch = useDispatch()
   const { t } = useTranslation()
   const { pathname } = useLocation()
+
+  const {
+    toggleReportQuestionModal,
+    toggleTerminateQuestionModal,
+    toggleDeleteQuestionModal,
+  } = useModalDialogContext()
 
   const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
@@ -58,7 +60,7 @@ const ContextMenu = () => {
       label: t('question.contextMenu.items.report'),
       onClick: () => {
         if (isReportable) {
-          dispatch(toggleModal(ModalName.ReportQuestionModal, true))
+          toggleReportQuestionModal(true)
         }
       },
       hide: !isReportable,
@@ -67,7 +69,7 @@ const ContextMenu = () => {
       label: t('question.contextMenu.items.terminate'),
       onClick: () => {
         if (isTerminatable) {
-          dispatch(toggleModal(ModalName.TerminateQuestionModal, true))
+          toggleTerminateQuestionModal(true)
         }
       },
       hide: !isTerminatable,
@@ -76,7 +78,7 @@ const ContextMenu = () => {
       label: t('question.contextMenu.items.delete'),
       onClick: () => {
         if (isDeletable) {
-          dispatch(toggleModal(ModalName.DeleteQuestionModal, true))
+          toggleDeleteQuestionModal(true)
         }
       },
       hide: !isDeletable,

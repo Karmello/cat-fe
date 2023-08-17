@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { Segment, Divider } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
@@ -7,9 +7,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion } from 'atw-shared/utils'
-import { State } from 'client/utils'
 import { Loader } from 'client/components'
-import { useAppContext, useQuestionContext } from 'client/hooks'
+import { useAppContext, useQuestionContext, useModalDialogContext } from 'client/hooks'
 import { startQuestionSocket, stopQuestionSocket } from 'client/services'
 import { useGetTopQuestions, useGetQuestions, useCreateQuestion } from 'client/api'
 
@@ -36,6 +35,7 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
   const [displayVotingDetails, setDisplayVotingDetails] = useState<boolean>(false)
 
   const { authUser, browseQuestionsPageState } = useAppContext()
+  const { showQuestionModal, activeQuestionId } = useModalDialogContext()
 
   const {
     currentQuestion,
@@ -49,9 +49,8 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
 
   const { tabKey, user, categories, search, pageNo } = browseQuestionsPageState
 
-  const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
-
   const { data: questionsData } = useGetQuestions({
+    showQuestionModal,
     params: {
       filter: tabKey,
       user,
@@ -61,7 +60,7 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
     },
   })
 
-  const { data: topQuestionsData } = useGetTopQuestions()
+  const { data: topQuestionsData } = useGetTopQuestions({ showQuestionModal })
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => {
@@ -79,10 +78,14 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
   useEffect(() => {
     if (pathname === '/home') {
       setCurrentQuestions(topQuestionsData)
-      setCurrentQuestion(data || topQuestionsData?.data.find(q => q._id === questionId))
+      setCurrentQuestion(
+        data || topQuestionsData?.data.find(q => q._id === activeQuestionId)
+      )
     } else if (pathname === '/browse') {
       setCurrentQuestions(questionsData)
-      setCurrentQuestion(data || questionsData?.data.find(q => q._id === questionId))
+      setCurrentQuestion(
+        data || questionsData?.data.find(q => q._id === activeQuestionId)
+      )
     } else if (pathname === '/create') {
       setCurrentQuestions(null)
       setCurrentQuestion(data || createQuestionData?.question)
@@ -96,7 +99,7 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
   }, [
     data,
     createQuestionData?.question,
-    questionId,
+    activeQuestionId,
     pathname,
     questionsData,
     topQuestionsData,

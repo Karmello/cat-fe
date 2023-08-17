@@ -1,15 +1,13 @@
 import { useCallback, useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
-import { useSelector } from 'react-redux'
 import { Divider, Button } from 'semantic-ui-react'
 
 import { Filter, ApiUrlPath } from 'atw-shared/utils'
-import { State } from 'client/utils'
 import { QuestionsList } from 'client/components'
 import { displaySnackBar } from 'client/services'
 import { useGetStats, useGetTopQuestions } from 'client/api'
-import { usePage, useAppContext } from 'client/hooks'
+import { usePage, useAppContext, useModalDialogContext } from 'client/hooks'
 
 import Steps from './Steps/steps'
 import Stats from './Stats/stats'
@@ -24,10 +22,12 @@ const HomePage = () => {
   const { navigateTo } = usePage()
   const queryClient = useQueryClient()
   const { setBrowseQuestionsPageState, authUser } = useAppContext()
+  const { showQuestionModal } = useModalDialogContext()
 
-  const stats = useGetStats()
+  const stats = useGetStats(showQuestionModal)
 
   const topQuestions = useGetTopQuestions({
+    showQuestionModal,
     onError: err => {
       if (err?.msg) {
         displaySnackBar(err.msg)
@@ -35,15 +35,11 @@ const HomePage = () => {
     },
   })
 
-  const isQuestionModalOpen = useSelector(
-    (state: State) => state.modal.QUESTION_MODAL.open
-  )
-
   useEffect(() => {
-    if (isQuestionModalOpen) {
+    if (showQuestionModal) {
       queryClient.cancelQueries([API_PATH + ApiUrlPath.GetQuestions, Filter.Top])
     }
-  }, [isQuestionModalOpen, queryClient])
+  }, [showQuestionModal, queryClient])
 
   const onLatestSurveysClick = useCallback(() => {
     setBrowseQuestionsPageState(state => ({

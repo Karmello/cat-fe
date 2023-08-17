@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
 import { useForm, Controller } from 'react-hook-form'
 import { useQueryClient } from '@tanstack/react-query'
 import { Form, Button, Header, Divider } from 'semantic-ui-react'
@@ -7,11 +6,10 @@ import { useTranslation } from 'react-i18next'
 import values from 'lodash/values'
 
 import { ReportReason } from 'atw-shared/utils'
-import { ModalName, State } from 'client/utils'
 import { displaySnackBar } from 'client/services'
 import { useCreateReport } from 'client/api'
-import { toggleModal } from 'client/store/actions'
 import { ModalDialog } from 'client/components'
+import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './report-question-modal.module.scss'
@@ -21,14 +19,17 @@ type FormValues = {
 }
 
 const ReportQuestionModal = () => {
-  const dispatch = useDispatch()
   const { t } = useTranslation()
   const queryClient = useQueryClient()
 
-  const isReportQuestionModalOpen = useSelector(
-    (state: State) => state.modal.REPORT_QUESTION_MODAL.open
-  )
-  const questionId = useSelector((state: State) => state.modal.QUESTION_MODAL.questionId)
+  const {
+    showReportQuestionModal,
+    toggleReportQuestionModal,
+    activeQuestionId,
+    toggleQuestionModal,
+    setActiveQuestionId,
+    setActiveQuestionNo,
+  } = useModalDialogContext()
 
   const {
     control,
@@ -44,22 +45,22 @@ const ReportQuestionModal = () => {
   const { mutateAsync: createReport, isLoading: isCreatingReport } = useCreateReport()
 
   useEffect(() => {
-    if (!isReportQuestionModalOpen) {
+    if (!showReportQuestionModal) {
       reset()
     }
-  }, [isReportQuestionModalOpen, reset])
+  }, [showReportQuestionModal, reset])
 
   const onClose = () => {
     if (!queryClient.isFetching() && !queryClient.isMutating()) {
-      dispatch(toggleModal(ModalName.ReportQuestionModal, false))
+      toggleReportQuestionModal(false)
     }
   }
 
-  if (!isReportQuestionModalOpen) return null
+  if (!showReportQuestionModal) return null
 
   return (
     <ModalDialog
-      open={isReportQuestionModalOpen}
+      open={showReportQuestionModal}
       iconName="bug"
       title={t('app.modals.reportQuestion.header')}
       Content={() => (
@@ -118,16 +119,18 @@ const ReportQuestionModal = () => {
             disabled={Boolean(errors.reasons) || !isDirty}
             content={t('common.buttons.report')}
             onClick={handleSubmit(({ reasons }) => {
-              return createReport({ questionId, reasons })
+              return createReport({ questionId: activeQuestionId, reasons })
                 .then(data => {
-                  dispatch(toggleModal(ModalName.ReportQuestionModal, false))
+                  toggleReportQuestionModal(false)
                   if (data?.msg) {
                     displaySnackBar(data.msg)
                   }
                 })
                 .catch(err => {
-                  dispatch(toggleModal(ModalName.ReportQuestionModal, false))
-                  dispatch(toggleModal(ModalName.QuestionModal, false, null))
+                  toggleReportQuestionModal(false)
+                  toggleQuestionModal(false)
+                  setActiveQuestionId(null)
+                  setActiveQuestionNo(undefined)
                   if (err?.msg) {
                     displaySnackBar(err.msg)
                   }

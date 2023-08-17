@@ -4,13 +4,15 @@ import { IUser } from 'atw-shared/utils'
 import { useGetTopUsers } from 'client/api'
 import { List, UserAvatar } from 'client/components'
 import { formatUsername } from 'client/helpers'
-import { useAppContext, usePage } from 'client/hooks'
+import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
 const UsersList = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
-  const { data, isLoading, isFetching } = useGetTopUsers()
+
   const { authUser } = useAppContext()
+  const { showQuestionModal } = useModalDialogContext()
+  const { data, isLoading, isFetching } = useGetTopUsers(showQuestionModal)
 
   const renderItem = (user: IUser) => {
     const _id = user._id.toString()

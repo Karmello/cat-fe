@@ -7,7 +7,7 @@ import { Filter } from 'atw-shared/utils'
 import { SectionContainer, QuestionsList, FluidMenu } from 'client/components'
 import { useGetQuestions } from 'client/api'
 import { PageKey, APP_ICONS, DEFAULT_THEME } from 'client/utils'
-import { useAppContext } from 'client/hooks'
+import { useAppContext, useModalDialogContext } from 'client/hooks'
 
 import {
   displaySnackBar,
@@ -37,6 +37,8 @@ const BrowseQuestionsPage = () => {
 
   const accountStatus = getAccountStatus(authUser)
 
+  const { showQuestionModal } = useModalDialogContext()
+
   const form = useForm({
     mode: 'onChange',
     defaultValues: {
@@ -54,6 +56,7 @@ const BrowseQuestionsPage = () => {
   }, [])
 
   const { data, refetch, isFetching, isLoading } = useGetQuestions({
+    showQuestionModal,
     params: {
       filter: tabKey,
       user,

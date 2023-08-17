@@ -1,41 +1,35 @@
 import { useMemo } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
 import { useQueryClient } from '@tanstack/react-query'
 import { Button, Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
-import { ModalName, State } from 'client/utils'
 import { displaySnackBar } from 'client/services'
 import { useTerminateQuestion, useGetQuestion } from 'client/api'
-import { toggleModal } from 'client/store/actions'
 import { ModalDialog } from 'client/components'
+import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
 const TerminateQuestionModal = () => {
   const queryClient = useQueryClient()
-  const dispatch = useDispatch()
   const { t } = useTranslation()
 
-  const isTerminateQuestionModalOpen = useSelector(
-    (state: State) => state.modal.TERMINATE_QUESTION_MODAL
-  ).open
+  const { showTerminateQuestionModal, toggleTerminateQuestionModal, activeQuestionId } =
+    useModalDialogContext()
 
-  const questionId = useSelector((state: State) => state.modal.QUESTION_MODAL.questionId)
-
-  const { refetch: refetchQuestion } = useGetQuestion({ questionId })
+  const { refetch: refetchQuestion } = useGetQuestion({ questionId: activeQuestionId })
 
   const { mutateAsync: terminateQuestion, isLoading: isTerminating } =
     useTerminateQuestion({
       onSuccess: data => {
         refetchQuestion()
-        dispatch(toggleModal(ModalName.TerminateQuestionModal, false))
+        toggleTerminateQuestionModal(false)
         if (data?.msg) {
           displaySnackBar(data.msg)
         }
       },
       onError: err => {
-        dispatch(toggleModal(ModalName.TerminateQuestionModal, false))
+        toggleTerminateQuestionModal(false)
         if (err?.msg) {
           displaySnackBar(err.msg)
         }
@@ -43,23 +37,23 @@ const TerminateQuestionModal = () => {
     })
 
   return useMemo(() => {
-    if (!isTerminateQuestionModalOpen) return null
+    if (!showTerminateQuestionModal) return null
 
     const onTerminate = () => {
       terminateQuestion({
-        questionId,
+        questionId: activeQuestionId,
       })
     }
 
     const onCloseClick = () => {
       if (!queryClient.isFetching() && !queryClient.isMutating()) {
-        dispatch(toggleModal(ModalName.TerminateQuestionModal, false))
+        toggleTerminateQuestionModal(false)
       }
     }
 
     return (
       <ModalDialog
-        open={isTerminateQuestionModalOpen}
+        open={showTerminateQuestionModal}
         iconName="stop circle outline"
         title={t('app.modals.terminateQuestion.header')}
         onClose={onCloseClick}
@@ -87,11 +81,11 @@ const TerminateQuestionModal = () => {
       />
     )
   }, [
-    isTerminateQuestionModalOpen,
-    questionId,
+    toggleTerminateQuestionModal,
+    showTerminateQuestionModal,
+    activeQuestionId,
     isTerminating,
     terminateQuestion,
-    dispatch,
     t,
     queryClient,
   ])
