@@ -15,15 +15,16 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
+      - name: Checkout shared repo
+        uses: actions/checkout@v3
+        with:
+          repository: Karmello/ask-the-world-shared
+          path: './src/ext/'
+
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v3
         with:
           node-version: ${{ matrix.node-version }}
-
-      - name: Clone shared repo
-        run: yarn clone-shared
-        env:
-          PAT: ${{secrets.GITHUB_TOKEN}}
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
@@ -43,6 +44,6 @@ jobs:
       - name: Trigger Heroku deployment
         uses: akhileshns/heroku-deploy@v3.12.14
         with:
-          heroku_api_key: ${{secrets.HEROKU_API_KEY}}
+          heroku_api_key: ${{ secrets.HEROKU_API_KEY }}
           heroku_app_name: 'atw-fe-br-main'
           heroku_email: 'nogakamil@gmail.com'
