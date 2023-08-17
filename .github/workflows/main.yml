@@ -12,10 +12,6 @@ jobs:
       matrix:
         node-version: [18.x]
 
-    permissions:
-      contents: read
-      packages: write
-
     steps:
       - uses: actions/checkout@v3
 
@@ -25,6 +21,7 @@ jobs:
           repository: Karmello/ask-the-world-shared
           ref: main
           path: './src/ext/'
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v3
