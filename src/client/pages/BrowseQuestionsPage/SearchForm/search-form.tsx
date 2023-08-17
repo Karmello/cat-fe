@@ -1,7 +1,8 @@
 import { useCallback } from 'react'
 import { UseFormReturn, Controller } from 'react-hook-form'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
+
 import {
   Button,
   Divider,
@@ -14,10 +15,10 @@ import {
 } from 'semantic-ui-react'
 
 import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
-import { PageKey, State, BrowseQuestionsFormValues } from 'client/utils'
-import { setPageState } from 'client/store/actions'
+import { State, BrowseQuestionsFormValues } from 'client/utils'
 import { useGetQuestionCategories } from 'client/api'
 import { formatUsername } from 'client/helpers'
+import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
@@ -29,10 +30,11 @@ type Props = {
 
 const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
   const { t, i18n } = useTranslation()
-  const dispatch = useDispatch()
+
+  const { setBrowseQuestionsPageState, browseQuestionsPageState } = useAppContext()
+  const { user } = browseQuestionsPageState
 
   const apiUser = useSelector((state: State) => state.api.user)
-  const user = useSelector((state: State) => state.page.BROWSE_QUESTIONS_PAGE.user)
 
   const { isFetching: isFetchingCategories, data: categories } = useGetQuestionCategories(
     {
@@ -61,7 +63,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
 
   const onUserFilterClear = () => {
     if (isLoading) return
-    dispatch(setPageState(PageKey.BrowseQuestionsPage, { user: null, pageNo: 1 }))
+    setBrowseQuestionsPageState(state => ({ ...state, user: null, pageNo: 1 }))
   }
 
   const searchInput = useCallback(() => {
@@ -98,7 +100,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
         className={globalStyles.message}
       />
       <Divider hidden section />
-      {user && user.id !== apiUser._id && (
+      {user && user._id.toString() !== apiUser._id.toString() && (
         <>
           <div className={globalStyles.centered}>
             <Label size="large" className={globalStyles.chip}>

@@ -9,7 +9,7 @@ import isEmpty from 'lodash/isEmpty'
 import { IQuestion } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { Loader } from 'client/components'
-import { useQuestionContext } from 'client/hooks'
+import { useAppContext, useQuestionContext } from 'client/hooks'
 import { startQuestionSocket, stopQuestionSocket } from 'client/services'
 import { useGetTopQuestions, useGetQuestions, useCreateQuestion } from 'client/api'
 
@@ -35,6 +35,8 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
 
   const [displayVotingDetails, setDisplayVotingDetails] = useState<boolean>(false)
 
+  const { browseQuestionsPageState } = useAppContext()
+
   const {
     currentQuestion,
     setCurrentQuestion,
@@ -45,17 +47,15 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
 
   const { data: createQuestionData } = useCreateQuestion()
 
-  const { tab, user, categories, search, pageNo } = useSelector(
-    (state: State) => state.page.BROWSE_QUESTIONS_PAGE
-  )
+  const { tabKey, user, categories, search, pageNo } = browseQuestionsPageState
 
   const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
   const { user: authUser } = useSelector((state: State) => state.api)
 
   const { data: questionsData } = useGetQuestions({
     params: {
-      filter: tab,
-      userFilter: user,
+      filter: tabKey,
+      user,
       search,
       categories,
       pageNo,

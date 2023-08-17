@@ -1,16 +1,22 @@
 import { createContext, useContext, useState, ReactNode } from 'react'
 
-import { AccountStatus } from 'atw-shared/utils'
+import { AccountStatus, Filter, IUser } from 'atw-shared/utils'
 
 type TAppContext = {
   isAppLoading: boolean
-  recoverPassToken: string
-  redirectQuestionId: string
-  accountStatus: AccountStatus
   setIsAppLoading: (isLoading: boolean) => void
+  recoverPassToken: string
   setRecoverPassToken: (token: string) => void
+  redirectQuestionId: string
   setRedirectQuestionId: (url: string) => void
+  accountStatus: AccountStatus
   setAccountStatus: (status: AccountStatus) => void
+  settingsPageState: SettingsPageState
+  setSettingsPageState: (state: SettingsPageState) => void
+  browseQuestionsPageState: BrowseQuestionsPageState
+  setBrowseQuestionsPageState: (
+    state: (state: BrowseQuestionsPageState) => BrowseQuestionsPageState
+  ) => void
 }
 
 const AppContext = createContext<TAppContext>({} as TAppContext)
@@ -19,23 +25,50 @@ type Props = {
   children: ReactNode
 }
 
+type SettingsPageState = {
+  tabNo: number
+}
+
+type BrowseQuestionsPageState = {
+  tabKey: Filter
+  user: IUser | null
+  pageNo: number
+  categories: []
+  search: string
+}
+
 export const AppContextProvider = ({ children }: Props) => {
   const [isAppLoading, setIsAppLoading] = useState<boolean>(true)
   const [recoverPassToken, setRecoverPassToken] = useState<string>('')
   const [redirectQuestionId, setRedirectQuestionId] = useState<string | null>(null)
   const [accountStatus, setAccountStatus] = useState<AccountStatus | null>(null)
+  const [settingsPageState, setSettingsPageState] = useState<SettingsPageState>({
+    tabNo: 1,
+  })
+  const [browseQuestionsPageState, setBrowseQuestionsPageState] =
+    useState<BrowseQuestionsPageState>({
+      tabKey: Filter.NotAnswered,
+      user: null,
+      pageNo: 1,
+      categories: [],
+      search: '',
+    })
 
   return (
     <AppContext.Provider
       value={{
         isAppLoading,
-        recoverPassToken,
-        redirectQuestionId,
-        accountStatus,
         setIsAppLoading,
+        recoverPassToken,
         setRecoverPassToken,
+        redirectQuestionId,
         setRedirectQuestionId,
+        accountStatus,
         setAccountStatus,
+        settingsPageState,
+        setSettingsPageState,
+        browseQuestionsPageState,
+        setBrowseQuestionsPageState,
       }}
     >
       {children}

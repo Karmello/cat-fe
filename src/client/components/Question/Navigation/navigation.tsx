@@ -5,7 +5,7 @@ import { Button, Grid } from 'semantic-ui-react'
 
 import { Direction, ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
-import { useQuestionContext } from 'client/hooks'
+import { useAppContext, useQuestionContext } from 'client/hooks'
 
 import styles from './navigation.module.scss'
 import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
@@ -15,11 +15,12 @@ const Navigation = () => {
   const dispatch = useDispatch()
   const { pathname } = useLocation()
 
+  const { browseQuestionsPageState } = useAppContext()
+  const { pageNo } = browseQuestionsPageState
+
   const { questionId, questionNo } = useSelector(
     (state: State) => state.modal.QUESTION_MODAL
   )
-
-  const { pageNo } = useSelector((state: State) => state.page.BROWSE_QUESTIONS_PAGE)
 
   const { currentQuestions, isInReanswerMode, isMakingRequest } = useQuestionContext()
 

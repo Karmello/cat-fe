@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
+import { Filter } from 'atw-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME, State } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
 import { Loader } from 'client/components'
@@ -54,7 +55,8 @@ const RootPage = () => {
   const { t, i18n } = useTranslation()
   const dispatch = useDispatch()
   const { pathname } = useLocation()
-  const { isAppLoading, setIsAppLoading, recoverPassToken } = useAppContext()
+  const { isAppLoading, setIsAppLoading, recoverPassToken, setBrowseQuestionsPageState } =
+    useAppContext()
   const { navigateTo } = usePage()
 
   const { user } = useSelector((state: State) => state.api)
@@ -67,7 +69,13 @@ const RootPage = () => {
       const html = document.querySelector('html')
       html.setAttribute('data-theme', lastUserConfig?.theme || DEFAULT_THEME)
       i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
+
+      if (data.user.config.confirmed) {
+        setBrowseQuestionsPageState(state => ({ ...state, tabKey: Filter.NotAnswered }))
+      }
+
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
+
       if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
         navigateTo({ path: '/home' })
       }

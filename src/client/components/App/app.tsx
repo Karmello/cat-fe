@@ -9,6 +9,7 @@ import { AppMsgCode } from 'atw-shared/utils'
 import { ModalName, State } from 'client/utils'
 import { RootPage } from 'client/pages'
 import { toggleModal } from 'client/store/actions'
+import { useAppContext } from 'client/hooks'
 
 import {
   displaySnackBar,
@@ -28,6 +29,8 @@ import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
 const App = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
+
+  const { setSettingsPageState } = useAppContext()
 
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL
@@ -51,6 +54,7 @@ const App = () => {
       (!token && err?.msg?.code === AppMsgCode.IllegalAction)
     ) {
       removeLocalAuthUser()
+      setSettingsPageState({ tabNo: 1 })
       setLoggedOut(dispatch)
       navigate('/auth')
       displaySnackBar(err.msg)

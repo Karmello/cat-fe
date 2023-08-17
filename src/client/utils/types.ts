@@ -109,7 +109,6 @@ export type State = {
   api: ApiState
   app: AppState
   modal: ModalState
-  page: PageState
 }
 
 export type ModalState = {
@@ -119,22 +118,6 @@ export type ModalState = {
   [ModalName.TerminateQuestionModal]: { open: boolean }
   [ModalName.NoAccessModal]: { open: boolean }
   [ModalName.ReportQuestionModal]: { open: boolean }
-}
-
-export type PageState = {
-  [PageKey.BrowseQuestionsPage]: {
-    tab: Filter
-    user: {
-      id: string
-      username: string
-    } | null
-    pageNo: number
-    categories: string[]
-    search: string
-  }
-  [PageKey.SettingsPage]: {
-    tabNo: number
-  }
 }
 
 export type ApiState = {

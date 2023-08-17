@@ -27,6 +27,7 @@ import {
   useRecoverPassword,
 } from 'client/api'
 
+import { Filter } from 'atw-shared/utils'
 import { SectionContainer } from 'client/components'
 import { useAppContext, usePage } from 'client/hooks'
 import { startRecoverEmailSocket } from 'client/services'
@@ -48,6 +49,7 @@ const AuthPage = () => {
     setRedirectQuestionId,
     recoverPassToken,
     setRecoverPassToken,
+    setBrowseQuestionsPageState,
   } = useAppContext()
 
   const [activeForm, setActiveForm] = useState<FormName>(FormName.AuthenticationForm)
@@ -61,6 +63,11 @@ const AuthPage = () => {
       const html = document.querySelector('html')
       html.setAttribute('data-theme', lastUserConfig?.theme || DEFAULT_THEME)
       i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
+
+      if (data.user.config.confirmed) {
+        setBrowseQuestionsPageState(state => ({ ...state, tabKey: Filter.NotAnswered }))
+      }
+
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
 
       startUserSocket(data.user._id.toString())
@@ -81,6 +88,10 @@ const AuthPage = () => {
 
   const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
     onSuccess: data => {
+      if (data.user.config.confirmed) {
+        setBrowseQuestionsPageState(state => ({ ...state, tabKey: Filter.NotAnswered }))
+      }
+
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
 
       startUserSocket(data.user._id.toString())

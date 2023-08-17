@@ -2,7 +2,14 @@ import { useQuery } from '@tanstack/react-query'
 import { useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'atw-shared/utils'
+import {
+  ApiUrlPath,
+  X_AUTH_TOKEN,
+  IQuestion,
+  Filter,
+  AppMsg,
+  IUser,
+} from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
@@ -18,10 +25,7 @@ type TError = {
 type Args = {
   params: {
     filter: Filter
-    userFilter: {
-      id: string
-      username: string
-    }
+    user: IUser
     categories: string[]
     search: string
     pageNo: number
@@ -46,13 +50,13 @@ export default (args: Args) => {
   )
 
   const getParams = (): ReqParams => {
-    const { filter, userFilter, categories, search, pageNo } = args.params
+    const { filter, user, categories, search, pageNo } = args.params
     const params = {} as ReqParams
     params.pageNo = String(pageNo)
     params.filter = filter
     if (categories) params.categories = categories.join('_')
     if (search) params.search = search
-    if (userFilter) params.userId = userFilter.id
+    if (user) params.userId = user._id.toString()
     return params
   }
 

@@ -7,6 +7,7 @@ import { Filter, IQuestion } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { UserAvatar } from 'client/components'
 import { isLoggedIn, passedSince } from 'client/services'
+import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './question-list-item.module.scss'
@@ -24,17 +25,20 @@ const QuestionListItem = (props: Props) => {
   const [displayCreatedAtInfo, setDisplayCreatedAtInfo] = useState<boolean>(true)
   const [displayTerminatedAtInfo, setDisplayTerminatedAtInfo] = useState<boolean>(false)
 
+  const { browseQuestionsPageState } = useAppContext()
+
+  const { tabKey } = browseQuestionsPageState
+
   const { user } = useSelector((state: State) => state.api)
-  const { tab } = useSelector((state: State) => state.page.BROWSE_QUESTIONS_PAGE)
 
   const { item, onItemClick } = props
   const isTerminated = isLoggedIn(user) && item.terminatedAt
 
   useEffect(() => {
     if (!props.isLoading) {
-      setDisplayCreatedAtInfo(!item.requestorAnsweredAt && tab !== Filter.Terminated)
+      setDisplayCreatedAtInfo(!item.requestorAnsweredAt && tabKey !== Filter.Terminated)
       setDisplayTerminatedAtInfo(
-        item.terminatedAt && [Filter.Created, Filter.Terminated].includes(tab)
+        item.terminatedAt && [Filter.Created, Filter.Terminated].includes(tabKey)
       )
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

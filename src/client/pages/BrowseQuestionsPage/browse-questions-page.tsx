@@ -10,6 +10,7 @@ import { displaySnackBar, getLocalLastUserConfig, isAccountFull } from 'client/s
 import { useGetQuestions } from 'client/api'
 import { PageKey, State, APP_ICONS, DEFAULT_THEME } from 'client/utils'
 import { setPageState } from 'client/store/actions'
+import { useAppContext } from 'client/hooks'
 
 import SearchForm from './SearchForm/search-form'
 import ListNav from './ListNav/list-nav'
@@ -26,11 +27,11 @@ const BrowseQuestionsPage = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
 
+  const { setBrowseQuestionsPageState, browseQuestionsPageState } = useAppContext()
+
   const apiUser = useSelector((state: State) => state.api.user)
 
-  const { tab, user, categories, search, pageNo } = useSelector(
-    (state: State) => state.page.BROWSE_QUESTIONS_PAGE
-  )
+  const { tabKey, user, categories, search, pageNo } = browseQuestionsPageState
 
   const { accountStatus } = useSelector((state: State) => state.app)
 
@@ -52,8 +53,8 @@ const BrowseQuestionsPage = () => {
 
   const { data, refetch, isFetching, isLoading } = useGetQuestions({
     params: {
-      filter: tab,
-      userFilter: user,
+      filter: tabKey,
+      user,
       categories,
       search,
       pageNo,
@@ -64,7 +65,7 @@ const BrowseQuestionsPage = () => {
         search,
       })
       if (!data?.data?.length) {
-        dispatch(setPageState(PageKey.BrowseQuestionsPage, { pageNo: 1 }))
+        setBrowseQuestionsPageState(state => ({ ...state, pageNo: 1 }))
       }
     },
     onError: err => {
@@ -89,8 +90,8 @@ const BrowseQuestionsPage = () => {
 
   const showMenu =
     isAccountFull(accountStatus) &&
-    tab !== Filter.All &&
-    (!user || user.id === apiUser._id)
+    tabKey !== Filter.All &&
+    (!user || user._id.toString() === apiUser._id.toString())
 
   const FORM_CONFIG = useMemo(() => {
     return [
@@ -162,7 +163,7 @@ const BrowseQuestionsPage = () => {
               }
             },
           }))}
-          activeItemIndex={visibleMenuItems.findIndex(item => item.filter === tab)}
+          activeItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}
         >
           <div style={{ maxWidth: 450, margin: '0 auto' }}>
             <SearchForm

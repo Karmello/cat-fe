@@ -1,5 +1,5 @@
 import { useMemo, useCallback } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Divider } from 'semantic-ui-react'
@@ -8,7 +8,7 @@ import { AccountStatus } from 'atw-shared/utils'
 import { APP_ICONS, PageKey, State } from 'client/utils'
 import { SectionContainer, FluidMenu } from 'client/components'
 import { isAccountConfirmed } from 'client/services'
-import { setPageState } from 'client/store/actions'
+import { useAppContext } from 'client/hooks'
 
 import AppSettingsForm from './AppSettingsForm/app-settings-form'
 import UpdateUserDetailsForm from './UpdateUserDetailsForm/update-user-details-form'
@@ -23,21 +23,23 @@ const SettingsPage = () => {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
 
+  const {
+    settingsPageState: { tabNo },
+    setSettingsPageState,
+  } = useAppContext()
+
   const user = useSelector((state: State) => state.api.user)
   const { accountStatus } = useSelector((state: State) => state.app)
-  const { tabNo } = useSelector((state: State) => state.page.SETTINGS_PAGE)
-
-  const dispatch = useDispatch()
 
   const onTabSwitch = useCallback(
     (tabNo: number) => {
       return () => {
         if (!queryClient.isFetching() && !queryClient.isMutating()) {
-          dispatch(setPageState(PageKey.SettingsPage, { tabNo }))
+          setSettingsPageState({ tabNo })
         }
       }
     },
-    [dispatch, queryClient]
+    [queryClient, setSettingsPageState]
   )
 
   const accountConfirmed = isAccountConfirmed(accountStatus)

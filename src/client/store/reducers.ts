@@ -5,7 +5,6 @@ import app from './reducers/app'
 import configuration from './reducers/configuration'
 import environment from './reducers/environment'
 import modal from './reducers/modal'
-import page from './reducers/page'
 
 export default combineReducers({
   environment,
@@ -13,5 +12,4 @@ export default combineReducers({
   api,
   app,
   modal,
-  page,
 })

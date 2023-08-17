@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useSelector, useDispatch } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { Grid } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
@@ -9,8 +9,7 @@ import { PageKey, State } from 'client/utils'
 import { UserAvatar, SectionContainer } from 'client/components'
 import { useGetUser } from 'client/api'
 import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
-import { setPageState } from 'client/store/actions'
-import { usePage } from 'client/hooks'
+import { usePage, useAppContext } from 'client/hooks'
 
 import Badge from './Badge/badge'
 
@@ -18,9 +17,10 @@ import styles from './profile-page.module.scss'
 
 const ProfilePage = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch()
   const { pathname, search } = useLocation()
   const { navigateTo } = usePage()
+
+  const { setSettingsPageState } = useAppContext()
 
   const authUser = useSelector((state: State) => state.api.user)
   const { AWS_BUCKET_URL } = useSelector((state: State) => state.environment)
@@ -50,7 +50,7 @@ const ProfilePage = () => {
     contextMenuItems.push({
       label: t('profilePage.contextMenu.changeAvatar'),
       onClick: () => {
-        dispatch(setPageState(PageKey.SettingsPage, { tabNo: 4 }))
+        setSettingsPageState({ tabNo: 4 })
         navigateTo({ path: '/settings', blockIfReqOn: true })
       },
     })
@@ -59,7 +59,7 @@ const ProfilePage = () => {
   contextMenuItems.push({
     label: t('profilePage.contextMenu.updatePersonalDetails'),
     onClick: () => {
-      dispatch(setPageState(PageKey.SettingsPage, { tabNo: 2 }))
+      setSettingsPageState({ tabNo: 2 })
       navigateTo({ path: '/settings', blockIfReqOn: true })
     },
   })

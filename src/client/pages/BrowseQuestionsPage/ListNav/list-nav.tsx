@@ -1,12 +1,10 @@
 import { useCallback, useMemo } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
-import { PageKey, State } from 'client/utils'
 import { formatNumber } from 'client/helpers'
-import { setPageState } from 'client/store/actions'
+import { useAppContext } from 'client/hooks'
 
 import styles from './list-nav.module.scss'
 
@@ -20,21 +18,19 @@ type Props = {
 
 const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
   const { t } = useTranslation()
-  const dispatch = useDispatch()
 
-  const { pageNo: activePage } = useSelector(
-    (state: State) => state.page.BROWSE_QUESTIONS_PAGE
-  )
+  const { setBrowseQuestionsPageState, browseQuestionsPageState } = useAppContext()
+  const { pageNo: activePage } = browseQuestionsPageState
 
   const totalPages = Math.ceil(data.count / READ_QUESTIONS_MAX)
 
   const onPageNoChange = useCallback(
     (pageNo: number) => {
       if (!isLoading) {
-        dispatch(setPageState(PageKey.BrowseQuestionsPage, { pageNo }))
+        setBrowseQuestionsPageState(state => ({ ...state, pageNo }))
       }
     },
-    [dispatch, isLoading]
+    [isLoading, setBrowseQuestionsPageState]
   )
 
   const NavDropdown = useMemo(() => {

@@ -5,13 +5,14 @@ import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { State } from 'client/utils'
+import { useAppContext, usePage } from 'client/hooks'
+
 import {
   setLoggedOut,
   removeLocalAuthUser,
   killUserSocket,
   killQuestionSocket,
 } from 'client/services'
-import { useAppContext, usePage } from 'client/hooks'
 
 import styles from './top-bar.module.scss'
 
@@ -20,7 +21,7 @@ const TopBar = () => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { navigateTo } = usePage()
-  const { setRedirectQuestionId } = useAppContext()
+  const { setRedirectQuestionId, setSettingsPageState } = useAppContext()
 
   const apiUser = useSelector((state: State) => state.api.user)
   const accountStatus = useSelector((state: State) => state.app.accountStatus)
@@ -42,6 +43,7 @@ const TopBar = () => {
     killUserSocket()
     killQuestionSocket()
     removeLocalAuthUser()
+    setSettingsPageState({ tabNo: 1 })
     setLoggedOut(dispatch)
     navigateTo({ path: '/auth', blockIfReqOn: true })
   }

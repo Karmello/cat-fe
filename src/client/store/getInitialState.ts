@@ -1,5 +1,5 @@
-import { Filter, AccountStatus } from 'atw-shared/utils'
-import { State, ModalName, PageKey } from 'client/utils'
+import { AccountStatus } from 'atw-shared/utils'
+import { State, ModalName } from 'client/utils'
 
 export default (state: State) => {
   const { configuration } = state
@@ -44,18 +44,6 @@ export default (state: State) => {
       },
       [ModalName.DeleteAccountModal]: {
         open: false,
-      },
-    },
-    page: {
-      [PageKey.BrowseQuestionsPage]: {
-        tab: Filter.All,
-        user: null,
-        pageNo: 1,
-        categories: [],
-        search: '',
-      },
-      [PageKey.SettingsPage]: {
-        tabNo: 1,
       },
     },
     api: {

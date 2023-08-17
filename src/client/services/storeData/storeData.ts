@@ -31,10 +31,6 @@ export const setLoggedIn = (
 ) => {
   dispatch(setUser(user))
   dispatch(setAccountStatus(accountStatus))
-
-  if (user.config.confirmed) {
-    dispatch(setPageState(PageKey.BrowseQuestionsPage, { tab: Filter.NotAnswered }))
-  }
 }
 
 export const setLoggedOut = (dispatch: Dispatch) => {
@@ -48,7 +44,6 @@ export const setLoggedOut = (dispatch: Dispatch) => {
       pageNo: 1,
     })
   )
-  dispatch(setPageState(PageKey.SettingsPage, { tabNo: 1 }))
   dispatch(setAccountStatus(AccountStatus.UNKNOWN))
   closeAllModals(dispatch)
 }
