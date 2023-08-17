@@ -16,9 +16,7 @@ jobs:
       - uses: actions/checkout@v3
 
       - name: Clone shared repo
-        run: git clone https://$token@github.com/Karmello/ask-the-world-shared.git src/ext/ask-the-world-shared
-        env:
-          token: ${{ secrets.GITHUB_TOKEN }}
+        run: git clone https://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@github.com/Karmello/ask-the-world-shared.git src/ext/ask-the-world-shared
 
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v3
