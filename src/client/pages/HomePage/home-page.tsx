@@ -1,17 +1,15 @@
 import { useCallback, useEffect, useMemo } from 'react'
-import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { useSelector } from 'react-redux'
 import { Divider, Button } from 'semantic-ui-react'
 
 import { Filter, ApiUrlPath } from 'atw-shared/utils'
-import { PageKey, State } from 'client/utils'
+import { State } from 'client/utils'
 import { QuestionsList } from 'client/components'
 import { displaySnackBar } from 'client/services'
 import { useGetStats, useGetTopQuestions } from 'client/api'
-import { setPageState } from 'client/store/actions'
-import { usePage } from 'client/hooks'
+import { usePage, useAppContext } from 'client/hooks'
 
 import Steps from './Steps/steps'
 import Stats from './Stats/stats'
@@ -23,9 +21,9 @@ const API_PATH = process.env.API_PATH
 
 const HomePage = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch()
   const { navigateTo } = usePage()
   const queryClient = useQueryClient()
+  const { setBrowseQuestionsPageState } = useAppContext()
 
   const stats = useGetStats()
 
@@ -50,20 +48,14 @@ const HomePage = () => {
   }, [isQuestionModalOpen, queryClient])
 
   const onLatestSurveysClick = useCallback(() => {
-    dispatch(
-      setPageState(PageKey.BrowseQuestionsPage, {
-        tab: authUser ? Filter.NotAnswered : Filter.All,
-        user: authUser
-          ? {
-              id: authUser._id.toString(),
-              username: authUser.username,
-            }
-          : null,
-        pageNo: 1,
-      })
-    )
+    setBrowseQuestionsPageState(state => ({
+      ...state,
+      tabKey: authUser ? Filter.NotAnswered : Filter.All,
+      user: authUser || null,
+      pageNo: 1,
+    }))
     navigateTo({ path: '/browse', blockIfReqOn: true })
-  }, [dispatch, navigateTo, authUser])
+  }, [navigateTo, authUser, setBrowseQuestionsPageState])
 
   return useMemo(() => {
     return (

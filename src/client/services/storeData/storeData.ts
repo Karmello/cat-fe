@@ -1,14 +1,9 @@
 import { Dispatch } from 'redux'
 
-import { AccountStatus, IUser, Filter } from 'atw-shared/utils'
-import { ModalName, PageKey } from 'client/utils'
+import { AccountStatus, IUser } from 'atw-shared/utils'
+import { ModalName } from 'client/utils'
 
-import {
-  setUser,
-  setAccountStatus,
-  setPageState,
-  toggleModal,
-} from 'client/store/actions'
+import { setUser, setAccountStatus, toggleModal } from 'client/store/actions'
 
 export const isAccountConfirmed = (accountStatus: AccountStatus) => {
   const allowed = [AccountStatus.CONFIRMED, AccountStatus.FREE, AccountStatus.PAID]
@@ -35,15 +30,6 @@ export const setLoggedIn = (
 
 export const setLoggedOut = (dispatch: Dispatch) => {
   dispatch(setUser(null))
-  dispatch(
-    setPageState(PageKey.BrowseQuestionsPage, {
-      tab: Filter.All,
-      user: null,
-      categories: [],
-      search: '',
-      pageNo: 1,
-    })
-  )
   dispatch(setAccountStatus(AccountStatus.UNKNOWN))
   closeAllModals(dispatch)
 }

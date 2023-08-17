@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { Divider } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -9,7 +9,6 @@ import { SectionContainer, QuestionsList, FluidMenu } from 'client/components'
 import { displaySnackBar, getLocalLastUserConfig, isAccountFull } from 'client/services'
 import { useGetQuestions } from 'client/api'
 import { PageKey, State, APP_ICONS, DEFAULT_THEME } from 'client/utils'
-import { setPageState } from 'client/store/actions'
 import { useAppContext } from 'client/hooks'
 
 import SearchForm from './SearchForm/search-form'
@@ -25,7 +24,6 @@ const surveyBrowseImg = {
 
 const BrowseQuestionsPage = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch()
 
   const { setBrowseQuestionsPageState, browseQuestionsPageState } = useAppContext()
 
@@ -77,12 +75,11 @@ const BrowseQuestionsPage = () => {
 
   const onSubmitClick = data => {
     if (data.search !== search || data.categories.toString() !== categories.toString()) {
-      dispatch(
-        setPageState(PageKey.BrowseQuestionsPage, {
-          categories: data.categories,
-          search: data.search,
-        })
-      )
+      setBrowseQuestionsPageState(state => ({
+        ...state,
+        categories: data.categories,
+        search: data.search,
+      }))
     } else {
       refetch()
     }
@@ -154,12 +151,11 @@ const BrowseQuestionsPage = () => {
             disabled: !showMenu,
             onClick: i => {
               if (!isFetching) {
-                dispatch(
-                  setPageState(PageKey.BrowseQuestionsPage, {
-                    tab: visibleMenuItems[i].filter,
-                    pageNo: 1,
-                  })
-                )
+                setBrowseQuestionsPageState(state => ({
+                  ...state,
+                  tabKey: visibleMenuItems[i].filter,
+                  pageNo: 1,
+                }))
               }
             },
           }))}

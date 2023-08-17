@@ -1,14 +1,13 @@
 import { Header, Icon, Divider, Segment, Button, Popup } from 'semantic-ui-react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
 import { Filter, IUser } from 'atw-shared/utils'
-import { COUNTRY_FLAG_SIZE, PageKey, State } from 'client/utils'
+import { COUNTRY_FLAG_SIZE, State } from 'client/utils'
 import { useGetCountries } from 'client/api'
-import { setPageState } from 'client/store/actions'
 import { Loader } from 'client/components'
 import { formatUsername } from 'client/helpers'
-import { usePage } from 'client/hooks'
+import { usePage, useAppContext } from 'client/hooks'
 
 import {
   passedSince,
@@ -35,11 +34,11 @@ type Props = {
 
 const Badge = ({ data, isLoading }: Props) => {
   const { t, i18n } = useTranslation()
-  const dispatch = useDispatch()
   const { navigateTo } = usePage()
 
   const { data: countries } = useGetCountries({})
 
+  const { setBrowseQuestionsPageState } = useAppContext()
   const authUser = useSelector((state: State) => state.api.user)
   const { accountStatus } = useSelector((state: State) => state.app)
 
@@ -56,16 +55,12 @@ const Badge = ({ data, isLoading }: Props) => {
   const isProfileUserAuthUser = authUser._id.toString() === data?.user._id.toString()
 
   const onUserQuestionsClick = () => {
-    dispatch(
-      setPageState(PageKey.BrowseQuestionsPage, {
-        tab: Filter.Created,
-        user: {
-          id: data.user._id.toString(),
-          username: data.user.username,
-        },
-        pageNo: 1,
-      })
-    )
+    setBrowseQuestionsPageState(state => ({
+      ...state,
+      tabKey: Filter.Created,
+      user: data.user,
+      pageNo: 1,
+    }))
     navigateTo({ path: '/browse', blockIfReqOn: true })
   }
 

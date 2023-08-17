@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
-import { AccountStatus } from 'atw-shared/utils'
+import { AccountStatus, Filter } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { useAppContext, usePage } from 'client/hooks'
 
@@ -21,7 +21,8 @@ const TopBar = () => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { navigateTo } = usePage()
-  const { setRedirectQuestionId, setSettingsPageState } = useAppContext()
+  const { setRedirectQuestionId, setSettingsPageState, setBrowseQuestionsPageState } =
+    useAppContext()
 
   const apiUser = useSelector((state: State) => state.api.user)
   const accountStatus = useSelector((state: State) => state.app.accountStatus)
@@ -44,6 +45,14 @@ const TopBar = () => {
     killQuestionSocket()
     removeLocalAuthUser()
     setSettingsPageState({ tabNo: 1 })
+    setBrowseQuestionsPageState(state => ({
+      ...state,
+      tabKey: Filter.All,
+      user: null,
+      categories: [],
+      search: '',
+      pageNo: 1,
+    }))
     setLoggedOut(dispatch)
     navigateTo({ path: '/auth', blockIfReqOn: true })
   }
