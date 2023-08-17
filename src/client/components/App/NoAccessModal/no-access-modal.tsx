@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import { useDispatch } from 'react-redux'
 import { Button, Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
@@ -17,8 +16,6 @@ const NoAccessModal = () => {
   const accountStatus = getAccountStatus(authUser)
 
   const { showNoAccessModal, toggleNoAccessModal } = useModalDialogContext()
-
-  const dispatch = useDispatch()
 
   const MSG_TEXT = useMemo(() => {
     return {
@@ -59,7 +56,7 @@ const NoAccessModal = () => {
         )}
       />
     )
-  }, [showNoAccessModal, accountStatus, MSG_TEXT, dispatch, t])
+  }, [showNoAccessModal, toggleNoAccessModal, accountStatus, MSG_TEXT, t])
 }
 
 export default NoAccessModal
