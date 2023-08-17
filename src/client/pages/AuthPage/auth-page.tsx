@@ -1,12 +1,9 @@
 import { useState } from 'react'
-import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
 import {
   displaySnackBar,
   parseApiErrors,
-  getAccountStatus,
-  setLoggedIn,
   getLocalLastUserConfig,
   startUserSocket,
 } from 'client/services'
@@ -41,7 +38,6 @@ import logoImg from 'src/client/assets/logo.png'
 
 const AuthPage = () => {
   const { i18n } = useTranslation()
-  const dispatch = useDispatch()
   const { navigateTo } = usePage()
 
   const {
@@ -70,9 +66,6 @@ const AuthPage = () => {
       }
 
       setAuthUser(data.user)
-
-      setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
-
       startUserSocket(data.user._id.toString())
 
       if (redirectQuestionId) {
@@ -96,9 +89,6 @@ const AuthPage = () => {
       }
 
       setAuthUser(data.user)
-
-      setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
-
       startUserSocket(data.user._id.toString())
 
       if (redirectQuestionId) {

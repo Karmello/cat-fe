@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
@@ -23,9 +23,6 @@ import {
 
 import {
   displaySnackBar,
-  getAccountStatus,
-  setLoggedIn,
-  isLoggedIn,
   getLocalAuthUser,
   getLocalLastUserConfig,
   startUserSocket,
@@ -53,7 +50,6 @@ const paths = [
 
 const RootPage = () => {
   const { t, i18n } = useTranslation()
-  const dispatch = useDispatch()
   const { pathname } = useLocation()
   const {
     isAppLoading,
@@ -80,8 +76,6 @@ const RootPage = () => {
       }
 
       setAuthUser(data.user)
-
-      setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
 
       if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
         navigateTo({ path: '/home' })
@@ -148,12 +142,10 @@ const RootPage = () => {
       return <Loader active />
     }
 
-    const isUserLoggedIn = isLoggedIn(authUser)
-
-    if (['/', '/auth'].includes(pathname) && isUserLoggedIn) {
+    if (['/', '/auth'].includes(pathname) && authUser) {
       navigateTo({ path: '/home', replaceInHistory: true })
       return null
-    } else if (['/', '/profile', '/settings'].includes(pathname) && !isUserLoggedIn) {
+    } else if (['/', '/profile', '/settings'].includes(pathname) && !authUser) {
       navigateTo({ path: '/auth', replaceInHistory: true })
       return null
     }

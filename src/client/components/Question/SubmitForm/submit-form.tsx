@@ -1,18 +1,19 @@
 /* eslint-disable indent */
 import { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { useForm, UseFormReset, Controller } from 'react-hook-form'
 import { Divider, Form, Button } from 'semantic-ui-react'
 import values from 'lodash/values'
 
-import { ModalName, QuestionSubmitFormValues, State } from 'client/utils'
+import { ModalName, QuestionSubmitFormValues } from 'client/utils'
 import { useCreateAnswer, useGetQuestion, useUpdateAnswer } from 'client/api'
 import { toggleModal } from 'client/store/actions'
-import { useQuestionContext } from 'client/hooks'
+import { useAppContext, useQuestionContext } from 'client/hooks'
 
 import {
   displaySnackBar,
+  getAccountStatus,
   getSubmitQuestionInitialValues,
   isAccountConfirmed,
 } from 'client/services'
@@ -26,7 +27,8 @@ const SubmitForm = () => {
   const { t } = useTranslation()
   const dispatch = useDispatch()
 
-  const { accountStatus } = useSelector((state: State) => state.app)
+  const { authUser } = useAppContext()
+  const accountStatus = getAccountStatus(authUser)
 
   const { currentQuestion, isInReanswerMode, setIsInReanswerMode, isMakingRequest } =
     useQuestionContext()

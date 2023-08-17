@@ -1,17 +1,17 @@
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'semantic-ui-react'
 
 import { AccountStatus, Filter } from 'atw-shared/utils'
-import { State } from 'client/utils'
 import { useAppContext, usePage } from 'client/hooks'
 
 import {
-  setLoggedOut,
   removeLocalAuthUser,
   killUserSocket,
   killQuestionSocket,
+  getAccountStatus,
+  closeAllModals,
 } from 'client/services'
 
 import styles from './top-bar.module.scss'
@@ -21,6 +21,7 @@ const TopBar = () => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { navigateTo } = usePage()
+
   const {
     authUser,
     setAuthUser,
@@ -29,7 +30,7 @@ const TopBar = () => {
     setBrowseQuestionsPageState,
   } = useAppContext()
 
-  const accountStatus = useSelector((state: State) => state.app.accountStatus)
+  const accountStatus = getAccountStatus(authUser)
 
   const getOnClickHandler = (path: string) => {
     if (path === '/auth' && pathname === '/question') {
@@ -58,7 +59,7 @@ const TopBar = () => {
       pageNo: 1,
     }))
     setAuthUser(null)
-    setLoggedOut(dispatch)
+    closeAllModals(dispatch)
     navigateTo({ path: '/auth', blockIfReqOn: true })
   }
 

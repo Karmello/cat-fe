@@ -4,7 +4,7 @@ import { Header } from 'semantic-ui-react'
 
 import { Filter, IQuestion } from 'atw-shared/utils'
 import { UserAvatar } from 'client/components'
-import { isLoggedIn, passedSince } from 'client/services'
+import { passedSince } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -28,7 +28,7 @@ const QuestionListItem = (props: Props) => {
   const { tabKey } = browseQuestionsPageState
 
   const { item, onItemClick } = props
-  const isTerminated = isLoggedIn(authUser) && item.terminatedAt
+  const isTerminated = authUser && item.terminatedAt
 
   useEffect(() => {
     if (!props.isLoading) {

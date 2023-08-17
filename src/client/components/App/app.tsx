@@ -13,7 +13,6 @@ import { useAppContext } from 'client/hooks'
 
 import {
   displaySnackBar,
-  setLoggedOut,
   closeAllModals,
   getLocalAuthUser,
   removeLocalAuthUser,
@@ -65,7 +64,7 @@ const App = () => {
         pageNo: 1,
       }))
       setAuthUser(null)
-      setLoggedOut(dispatch)
+      closeAllModals(dispatch)
       navigate('/auth')
       displaySnackBar(err.msg)
     }

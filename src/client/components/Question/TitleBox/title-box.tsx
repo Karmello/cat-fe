@@ -1,9 +1,7 @@
-import { useSelector } from 'react-redux'
 import { Header, Divider } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { State } from 'client/utils'
-import { isLoggedIn } from 'client/services'
+import { getAccountStatus } from 'client/services'
 import { useAppContext, useQuestionContext } from 'client/hooks'
 import { UserAvatar } from 'client/components'
 
@@ -16,9 +14,10 @@ import styles from './title-box.module.scss'
 const TitleBox = () => {
   const { authUser } = useAppContext()
   const { currentQuestion } = useQuestionContext()
-  const { accountStatus } = useSelector((state: State) => state.app)
 
-  const displayAsTerminated = isLoggedIn(authUser) && currentQuestion.terminatedAt
+  const accountStatus = getAccountStatus(authUser)
+
+  const displayAsTerminated = authUser && currentQuestion.terminatedAt
 
   const onAvatarClick = () => {
     window.open('/profile?_id=' + currentQuestion.creatorId, '_blank')

@@ -2,7 +2,6 @@ import { configureStore, Store } from '@reduxjs/toolkit'
 import thunk from 'redux-thunk'
 import { createLogger } from 'redux-logger'
 
-import { BundleMode } from 'atw-shared/utils'
 import reducer from 'client/store/reducers'
 import { APP_NAME, State } from 'client/utils'
 
@@ -13,7 +12,7 @@ let store: Store<State>
 export default (state: State): Store<State> => {
   const preloadedState = getInitialState(state)
 
-  const useDebugTools = process.env.NODE_ENV === BundleMode.Dev
+  const useDebugTools = process.env.NODE_ENV === 'development'
 
   const middleware = [thunk]
   if (useDebugTools) {

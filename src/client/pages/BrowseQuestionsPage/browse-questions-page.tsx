@@ -1,15 +1,20 @@
 import { useEffect, useMemo } from 'react'
-import { useSelector } from 'react-redux'
 import { Divider } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Filter } from 'atw-shared/utils'
 import { SectionContainer, QuestionsList, FluidMenu } from 'client/components'
-import { displaySnackBar, getLocalLastUserConfig, isAccountFull } from 'client/services'
 import { useGetQuestions } from 'client/api'
-import { PageKey, State, APP_ICONS, DEFAULT_THEME } from 'client/utils'
+import { PageKey, APP_ICONS, DEFAULT_THEME } from 'client/utils'
 import { useAppContext } from 'client/hooks'
+
+import {
+  displaySnackBar,
+  getLocalLastUserConfig,
+  isAccountFull,
+  getAccountStatus,
+} from 'client/services'
 
 import SearchForm from './SearchForm/search-form'
 import ListNav from './ListNav/list-nav'
@@ -30,7 +35,7 @@ const BrowseQuestionsPage = () => {
 
   const { tabKey, user, categories, search, pageNo } = browseQuestionsPageState
 
-  const { accountStatus } = useSelector((state: State) => state.app)
+  const accountStatus = getAccountStatus(authUser)
 
   const form = useForm({
     mode: 'onChange',

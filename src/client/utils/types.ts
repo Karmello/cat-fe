@@ -106,7 +106,6 @@ export type State = {
   configuration?: {
     serverSideRendered: boolean
   }
-  app: AppState
   modal: ModalState
 }
 
@@ -117,10 +116,6 @@ export type ModalState = {
   [ModalName.TerminateQuestionModal]: { open: boolean }
   [ModalName.NoAccessModal]: { open: boolean }
   [ModalName.ReportQuestionModal]: { open: boolean }
-}
-
-export type AppState = {
-  accountStatus: AccountStatus
 }
 
 export type EnvState = {

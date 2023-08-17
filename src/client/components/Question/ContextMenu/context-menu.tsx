@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
-import { ModalName, State } from 'client/utils'
+import { ModalName } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal } from 'client/store/actions'
-import { isAccountFull } from 'client/services'
+import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, useQuestionContext } from 'client/hooks'
 import { useCreateAnswer, useUpdateAnswer } from 'client/api'
 
@@ -16,8 +16,7 @@ const ContextMenu = () => {
   const { pathname } = useLocation()
 
   const { authUser } = useAppContext()
-
-  const { accountStatus } = useSelector((state: State) => state.app)
+  const accountStatus = getAccountStatus(authUser)
 
   const { currentQuestion, isInReanswerMode, setIsInReanswerMode, isMakingRequest } =
     useQuestionContext()

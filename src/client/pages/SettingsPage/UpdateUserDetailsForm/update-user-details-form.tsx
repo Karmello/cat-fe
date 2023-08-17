@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
 import { useEffect, useState, useCallback } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import { useDispatch } from 'react-redux'
 import { Form, Button, Divider, Grid } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 import { useTranslation } from 'react-i18next'
@@ -18,6 +17,9 @@ import {
 } from 'atw-shared/utils'
 
 import { hasCredentialAllCharsValid, isEmailValid } from 'atw-shared/validation'
+import { displaySnackBar, parseApiErrors, getLocalLastUserConfig } from 'client/services'
+import { useGetCountries, useUpdateUser } from 'client/api'
+import { useAppContext } from 'client/hooks'
 
 import {
   DATE_PICKER_LOCALES,
@@ -25,23 +27,11 @@ import {
   UpdateUserDetailsFormValues,
 } from 'client/utils'
 
-import {
-  displaySnackBar,
-  getAccountStatus,
-  parseApiErrors,
-  getLocalLastUserConfig,
-} from 'client/services'
-
-import { useGetCountries, useUpdateUser } from 'client/api'
-import { setAccountStatus } from 'client/store/actions'
-import { useAppContext } from 'client/hooks'
-
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './update-user-details-form.module.scss'
 
 const UpdateUserDetailsForm = () => {
   const { t, i18n } = useTranslation()
-  const dispatch = useDispatch()
   const { authUser, setAuthUser } = useAppContext()
 
   const { email, username, dateOfBirth, country, sex } = authUser
@@ -80,7 +70,6 @@ const UpdateUserDetailsForm = () => {
   const { mutateAsync: updateUser, isLoading: isUpdatingUser } = useUpdateUser({
     onSuccess: data => {
       setAuthUser(data.user)
-      dispatch(setAccountStatus(getAccountStatus(data.user)))
 
       if (data?.msg?.code === AppMsgCode.UserDetailsUpdated) {
         displaySnackBar(data.msg)

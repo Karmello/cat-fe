@@ -1,4 +1,3 @@
-import { AccountStatus } from 'atw-shared/utils'
 import { State, ModalName } from 'client/utils'
 
 export default (state: State) => {
@@ -20,9 +19,6 @@ export default (state: State) => {
     environment,
     configuration: {
       ...state.configuration,
-    },
-    app: {
-      accountStatus: AccountStatus.UNKNOWN,
     },
     modal: {
       [ModalName.QuestionModal]: {

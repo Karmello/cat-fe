@@ -7,13 +7,17 @@ import { AccountStatus } from 'atw-shared/utils'
 import { ModalName, State } from 'client/utils'
 import { toggleModal } from 'client/store/actions'
 import { ModalDialog } from 'client/components'
+import { useAppContext } from 'client/hooks'
+import { getAccountStatus } from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
 const NoAccessModal = () => {
   const { t } = useTranslation()
 
-  const accountStatus = useSelector((state: State) => state.app.accountStatus)
+  const { authUser } = useAppContext()
+  const accountStatus = getAccountStatus(authUser)
+
   const isNoAccessModalOpen = useSelector(
     (state: State) => state.modal.NO_ACCESS_MODAL.open
   )

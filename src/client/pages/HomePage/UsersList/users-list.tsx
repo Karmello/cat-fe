@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { IUser } from 'atw-shared/utils'
 import { useGetTopUsers } from 'client/api'
 import { List, UserAvatar } from 'client/components'
-import { isLoggedIn } from 'client/services'
 import { formatUsername } from 'client/helpers'
 import { useAppContext, usePage } from 'client/hooks'
 
@@ -12,8 +11,6 @@ const UsersList = () => {
   const { navigateTo } = usePage()
   const { data, isLoading, isFetching } = useGetTopUsers()
   const { authUser } = useAppContext()
-
-  const loggedIn = isLoggedIn(authUser)
 
   const renderItem = (user: IUser) => {
     const _id = user._id.toString()
@@ -32,7 +29,7 @@ const UsersList = () => {
           userId={_id}
           size="M"
           popupContent={formatUsername(user.username)}
-          onClick={loggedIn ? onAvatarClick : undefined}
+          onClick={authUser ? onAvatarClick : undefined}
         />
       </div>
     )

@@ -1,13 +1,12 @@
 import { useMemo, useCallback } from 'react'
-import { useSelector } from 'react-redux'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Divider } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { APP_ICONS, PageKey, State } from 'client/utils'
+import { APP_ICONS, PageKey } from 'client/utils'
 import { SectionContainer, FluidMenu } from 'client/components'
-import { isAccountConfirmed } from 'client/services'
+import { getAccountStatus, isAccountConfirmed } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
 import AppSettingsForm from './AppSettingsForm/app-settings-form'
@@ -29,7 +28,7 @@ const SettingsPage = () => {
     setSettingsPageState,
   } = useAppContext()
 
-  const { accountStatus } = useSelector((state: State) => state.app)
+  const accountStatus = getAccountStatus(authUser)
 
   const onTabSwitch = useCallback(
     (tabNo: number) => {

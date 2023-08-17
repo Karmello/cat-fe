@@ -1,9 +1,8 @@
 import { Header, Icon, Divider, Segment, Button, Popup } from 'semantic-ui-react'
-import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
 import { Filter, IUser } from 'atw-shared/utils'
-import { COUNTRY_FLAG_SIZE, State } from 'client/utils'
+import { COUNTRY_FLAG_SIZE } from 'client/utils'
 import { useGetCountries } from 'client/api'
 import { Loader } from 'client/components'
 import { formatUsername } from 'client/helpers'
@@ -14,6 +13,7 @@ import {
   isAccountFull,
   isAccountConfirmed,
   getCountryFlagUrl,
+  getAccountStatus,
 } from 'client/services'
 
 import Stats from './Stats/stats'
@@ -39,7 +39,7 @@ const Badge = ({ data, isLoading }: Props) => {
   const { data: countries } = useGetCountries({})
 
   const { setBrowseQuestionsPageState, authUser } = useAppContext()
-  const { accountStatus } = useSelector((state: State) => state.app)
+  const accountStatus = getAccountStatus(authUser)
 
   const countryLabel =
     data &&
