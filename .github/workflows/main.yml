@@ -12,11 +12,18 @@ jobs:
       matrix:
         node-version: [18.x]
 
+    permissions:
+      contents: read
+
     steps:
       - uses: actions/checkout@v3
 
-      - name: Clone shared repo
-        run: git clone https://${{ secrets.GITHUB_TOKEN }}@github.com/Karmello/ask-the-world-shared.git src/ext/ask-the-world-shared
+      - name: Checkout shared repo
+        uses: actions/checkout@v3
+        with:
+          repository: Karmello/ask-the-world-shared
+          ref: 'main'
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v3
