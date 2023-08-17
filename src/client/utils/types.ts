@@ -1,4 +1,4 @@
-import { Filter, IQuestion, IUser, AccountStatus } from 'atw-shared/utils'
+import { IQuestion, IUser, AccountStatus } from 'atw-shared/utils'
 import { YES, NO, PageKey, ModalName } from 'client/utils'
 
 export type QuestionStatsData = {
