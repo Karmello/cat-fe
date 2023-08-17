@@ -9,7 +9,16 @@ const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 
 const { ProvidePlugin } = webpack
 
-const { CLIENT_PORT, SERVER_PORT, NODE_ENV, API_PATH } = process.env
+const {
+  CLIENT_PORT,
+  SERVER_PORT,
+  NODE_ENV,
+  API_PATH,
+  AWS_BUCKET_URL,
+  RECAPTCHA_SITE_KEY,
+  DONATION_PAYMENT_LINK,
+  FULL_ACCOUNT_PAYMENT_LINK,
+} = process.env
 
 const isDevMode = NODE_ENV === 'development'
 
@@ -89,6 +98,10 @@ module.exports = {
     new webpack.DefinePlugin({
       'process.env.NODE_ENV': JSON.stringify(NODE_ENV),
       'process.env.API_PATH': JSON.stringify(API_PATH),
+      'process.env.AWS_BUCKET_URL': JSON.stringify(AWS_BUCKET_URL),
+      'process.env.RECAPTCHA_SITE_KEY': JSON.stringify(RECAPTCHA_SITE_KEY),
+      'process.env.DONATION_PAYMENT_LINK': JSON.stringify(DONATION_PAYMENT_LINK),
+      'process.env.FULL_ACCOUNT_PAYMENT_LINK': JSON.stringify(FULL_ACCOUNT_PAYMENT_LINK),
     }),
   ],
   module: {

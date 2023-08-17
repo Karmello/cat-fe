@@ -1,11 +1,10 @@
 import { useEffect } from 'react'
-import { useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { Grid } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
-import { PageKey, State } from 'client/utils'
+import { PageKey } from 'client/utils'
 import { UserAvatar, SectionContainer } from 'client/components'
 import { useGetUser } from 'client/api'
 import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
@@ -22,15 +21,13 @@ const ProfilePage = () => {
 
   const { setSettingsPageState, authUser } = useAppContext()
 
-  const { AWS_BUCKET_URL } = useSelector((state: State) => state.environment)
-
   const { data: profilePageData, refetch, isFetching, isSuccess, isError } = useGetUser()
 
   useEffect(() => {
     if (pathname === '/profile') {
       const { _id } = qs.parse(search.substring(1))
       if (_id) {
-        removeBlob(getUserAvatarUrl(_id.toString(), AWS_BUCKET_URL))
+        removeBlob(getUserAvatarUrl(_id.toString()))
       }
       refetch().then(res => {
         if (res.isError && res.error?.msg) {

@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
-import { useDispatch } from 'react-redux'
 import { Segment, Divider } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
@@ -29,7 +28,6 @@ type Props = {
 
 const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
   const { pathname } = useLocation()
-  const dispatch = useDispatch()
   const queryClient = useQueryClient()
 
   const [displayVotingDetails, setDisplayVotingDetails] = useState<boolean>(false)
@@ -127,7 +125,7 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
     } else {
       stopQuestionSocket()
     }
-  }, [queryClient, dispatch, data?._id, data?.answeredStats, isInReanswerMode])
+  }, [queryClient, data?._id, data?.answeredStats, isInReanswerMode])
 
   if (!currentQuestion) return null
 

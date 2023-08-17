@@ -1,11 +1,9 @@
 import { useEffect, useState, ChangeEvent } from 'react'
-import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Button, Segment, Grid, Divider } from 'semantic-ui-react'
 import classNames from 'classnames'
 
 import { AppMsgType } from 'atw-shared/utils'
-import { State } from 'client/utils'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { UserAvatar } from 'client/components'
 import { useUpdateUserAvatar } from 'client/api'
@@ -33,8 +31,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const [isLoading, setLoading] = useState<boolean>(false)
 
   const { t } = useTranslation()
-
-  const { AWS_BUCKET_URL } = useSelector((state: State) => state.environment)
 
   const { mutateAsync: updateUserAvatar } = useUpdateUserAvatar()
 
@@ -86,7 +82,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const onUploadClick = () => {
     setLoading(true)
     setTimeout(() => {
-      const url = getUserAvatarUrl(userId, AWS_BUCKET_URL)
+      const url = getUserAvatarUrl(userId)
       const file = base64ToFile(cropper.image, 'avatar.png')
       const fileUrl = URL.createObjectURL(file)
       getCroppedImg(fileUrl, croppedAreaPixels, cropper.rotation)

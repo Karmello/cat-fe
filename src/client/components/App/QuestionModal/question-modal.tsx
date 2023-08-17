@@ -1,5 +1,4 @@
 import { useEffect, useMemo } from 'react'
-import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { Modal, TransitionablePortal } from 'semantic-ui-react'
@@ -13,7 +12,6 @@ import styles from './question-modal.module.scss'
 
 const QuestionModal = () => {
   const queryClient = useQueryClient()
-  const dispatch = useDispatch()
   const { pathname } = useLocation()
 
   const {
@@ -59,7 +57,6 @@ const QuestionModal = () => {
     setActiveQuestionNo,
     fetchQuestion,
     fetchTopQuestions,
-    dispatch,
     pathname,
     toggleQuestionModal,
   ])
@@ -122,7 +119,6 @@ const QuestionModal = () => {
     showTerminateQuestionModal,
     showDeleteQuestionModal,
     showNoAccessModal,
-    dispatch,
     queryClient,
   ])
 }

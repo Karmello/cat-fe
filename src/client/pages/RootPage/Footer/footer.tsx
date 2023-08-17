@@ -1,9 +1,8 @@
 import { memo } from 'react'
-import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Segment, Grid, Header, Divider, Button, Image } from 'semantic-ui-react'
 
-import { APP_EMAIL, State } from 'client/utils'
+import { APP_EMAIL } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePage } from 'client/hooks'
 
@@ -14,14 +13,12 @@ const Footer = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
 
-  const { DONATION_PAYMENT_LINK } = useSelector((state: State) => state.environment)
-
   const onAboutMoreClick = () => {
     navigateTo({ path: '/about', blockIfReqOn: true })
   }
 
   const onDonationMoreClick = () => {
-    window.open(DONATION_PAYMENT_LINK, '_blank')
+    window.open(process.env.DONATION_PAYMENT_LINK, '_blank')
   }
 
   return (

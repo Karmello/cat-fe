@@ -1,5 +1,4 @@
-import { IQuestion, IUser, AccountStatus } from 'atw-shared/utils'
-import { YES, NO, PageKey, ModalName } from 'client/utils'
+import { YES, NO } from 'client/utils'
 
 export type QuestionStatsData = {
   no: number
@@ -76,41 +75,4 @@ export type UpdateUserDetailsFormValues = {
   dateOfBirth: string
   country: string
   sex: string
-}
-
-export type Action = {
-  type: string
-  payload: {
-    accountStatus: AccountStatus
-  } & {
-    question: IQuestion
-  } & {
-    user: IUser
-  } & {
-    modalConfig: {
-      name: ModalName
-      open: boolean
-      questionId?: string
-      questionNo?: number
-    }
-  } & {
-    pageConfig: {
-      pageKey: PageKey
-      config: Record<string, unknown>
-    }
-  }
-}
-
-export type State = {
-  environment: EnvState
-  configuration?: {
-    serverSideRendered: boolean
-  }
-}
-
-export type EnvState = {
-  AWS_BUCKET_URL: string
-  RECAPTCHA_SITE_KEY: string
-  DONATION_PAYMENT_LINK: string
-  FULL_ACCOUNT_PAYMENT_LINK: string
 }
