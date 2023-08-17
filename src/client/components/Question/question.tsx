@@ -11,7 +11,7 @@ import { State } from 'client/utils'
 import { Loader } from 'client/components'
 import { useQuestionContext } from 'client/hooks'
 import { startQuestionSocket, stopQuestionSocket } from 'client/services'
-import { useGetTopQuestions, useGetQuestions } from 'client/api'
+import { useGetTopQuestions, useGetQuestions, useCreateQuestion } from 'client/api'
 
 import ContextMenu from './ContextMenu/context-menu'
 import Navigation from './Navigation/navigation'
@@ -43,12 +43,14 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
     setIsMakingRequest,
   } = useQuestionContext()
 
+  const { data: createQuestionData } = useCreateQuestion()
+
   const { tab, user, categories, search, pageNo } = useSelector(
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE
   )
 
   const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
-  const { user: authUser, newQuestion } = useSelector((state: State) => state.api)
+  const { user: authUser } = useSelector((state: State) => state.api)
 
   const { data: questionsData } = useGetQuestions({
     params: {
@@ -84,7 +86,7 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
       setCurrentQuestion(data || questionsData?.data.find(q => q._id === questionId))
     } else if (pathname === '/create') {
       setCurrentQuestions(null)
-      setCurrentQuestion(data || newQuestion)
+      setCurrentQuestion(data || createQuestionData?.question)
     } else if (['/random', '/question'].includes(pathname)) {
       setCurrentQuestions(null)
       setCurrentQuestion(data || null)
@@ -94,7 +96,7 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
     }
   }, [
     data,
-    newQuestion,
+    createQuestionData?.question,
     questionId,
     pathname,
     questionsData,

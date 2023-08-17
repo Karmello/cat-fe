@@ -5,7 +5,6 @@ import { ModalName, PageKey } from 'client/utils'
 
 import {
   setUser,
-  setNewQuestion,
   setAccountStatus,
   setPageState,
   toggleModal,
@@ -40,7 +39,6 @@ export const setLoggedIn = (
 
 export const setLoggedOut = (dispatch: Dispatch) => {
   dispatch(setUser(null))
-  dispatch(setNewQuestion(null))
   dispatch(
     setPageState(PageKey.BrowseQuestionsPage, {
       tab: Filter.All,

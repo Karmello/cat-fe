@@ -16,12 +16,7 @@ type TError = {
 
 type TVariables = CreateQuestionFormValues
 
-type Args = {
-  onSuccess: (data: TData) => void
-  onError: (err: TError) => void
-}
-
-export default ({ onSuccess, onError }: Args) => {
+export default () => {
   const createQuestion = async (formValues: CreateQuestionFormValues) => {
     const token = getLocalAuthUser().token
     const {
@@ -61,8 +56,5 @@ export default ({ onSuccess, onError }: Args) => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(createQuestion, {
-    onSuccess,
-    onError,
-  })
+  return useMutation<TData, TError, TVariables>(createQuestion)
 }

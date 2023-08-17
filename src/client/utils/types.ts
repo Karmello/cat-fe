@@ -139,7 +139,6 @@ export type PageState = {
 
 export type ApiState = {
   user: IUser
-  newQuestion: IQuestion
 }
 
 export type AppState = {

@@ -35,6 +35,7 @@ const RandomQuestionPage = () => {
   const {
     data: questionData,
     refetch: fetchQuestion,
+    isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
   } = useGetQuestion({
     questionId: randomIdsData?.data[activeIndex],
@@ -55,6 +56,7 @@ const RandomQuestionPage = () => {
   }, [activeIndex])
 
   const onNextClick = () => {
+    if (isMakingRequest) return
     setActiveIndex(activeIndex + 1)
   }
 
@@ -76,6 +78,7 @@ const RandomQuestionPage = () => {
             floated="right"
             onClick={onNextClick}
             className={globalStyles.secondaryBtn}
+            disabled={isLoadingQuestion}
           />
           <QuestionContextProvider>
             <Question
