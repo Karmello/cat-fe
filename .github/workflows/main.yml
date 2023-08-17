@@ -15,13 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
-      - name: Checkout shared repo
-        uses: actions/checkout@v2
-        with:
-          repository: Karmello/ask-the-world-shared
-          ref: main
-          path: './src/ext'
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Clone shared repo
+        run: yarn clone-shared
+        env:
+          PAT: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v3
