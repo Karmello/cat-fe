@@ -1,3 +1,7 @@
+.verticalStretch {
+  min-height: calc(100vh - 180px);
+}
+
 .topBar {
   display: flex;
   align-items: flex-start;

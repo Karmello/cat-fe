@@ -132,25 +132,27 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
   return (
     <>
       <div {...(useSwipeHandlers ? swipeHandlers : {})}>
-        <div className={styles.topBar}>
-          <div>
-            <ContextMenu />
+        <div className={styles.verticalStretch}>
+          <div className={styles.topBar}>
+            <div>
+              <ContextMenu />
+            </div>
+            <div>
+              <Navigation />
+            </div>
           </div>
-          <div>
-            <Navigation />
-          </div>
-        </div>
-        <Divider hidden />
-        <TitleBox />
-        <Segment basic>
           <Divider hidden />
-          {!isLoadingQuestion && (
-            <>{displayVotingDetails ? <VotingDetails /> : <SubmitForm />}</>
-          )}
-        </Segment>
+          <TitleBox />
+          <Segment basic>
+            <Divider hidden />
+            {!isLoadingQuestion && (
+              <>{displayVotingDetails ? <VotingDetails /> : <SubmitForm />}</>
+            )}
+          </Segment>
+        </div>
         {!isLoadingQuestion && (
           <>
-            <Divider />
+            <Divider section />
             <ActionBtns />
           </>
         )}
