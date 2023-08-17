@@ -55,11 +55,16 @@ const RootPage = () => {
   const { t, i18n } = useTranslation()
   const dispatch = useDispatch()
   const { pathname } = useLocation()
-  const { isAppLoading, setIsAppLoading, recoverPassToken, setBrowseQuestionsPageState } =
-    useAppContext()
+  const {
+    isAppLoading,
+    setIsAppLoading,
+    recoverPassToken,
+    setBrowseQuestionsPageState,
+    setAuthUser,
+    authUser,
+  } = useAppContext()
   const { navigateTo } = usePage()
 
-  const { user } = useSelector((state: State) => state.api)
   const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
 
   const { mutateAsync: authenticate } = useAuthenticateUser({
@@ -73,6 +78,8 @@ const RootPage = () => {
       if (data.user.config.confirmed) {
         setBrowseQuestionsPageState(state => ({ ...state, tabKey: Filter.NotAnswered }))
       }
+
+      setAuthUser(data.user)
 
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
 
@@ -141,7 +148,7 @@ const RootPage = () => {
       return <Loader active />
     }
 
-    const isUserLoggedIn = isLoggedIn(user)
+    const isUserLoggedIn = isLoggedIn(authUser)
 
     if (['/', '/auth'].includes(pathname) && isUserLoggedIn) {
       navigateTo({ path: '/home', replaceInHistory: true })

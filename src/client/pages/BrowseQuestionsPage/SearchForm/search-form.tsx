@@ -1,6 +1,5 @@
 import { useCallback } from 'react'
 import { UseFormReturn, Controller } from 'react-hook-form'
-import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -15,7 +14,7 @@ import {
 } from 'semantic-ui-react'
 
 import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
-import { State, BrowseQuestionsFormValues } from 'client/utils'
+import { BrowseQuestionsFormValues } from 'client/utils'
 import { useGetQuestionCategories } from 'client/api'
 import { formatUsername } from 'client/helpers'
 import { useAppContext } from 'client/hooks'
@@ -31,10 +30,9 @@ type Props = {
 const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
   const { t, i18n } = useTranslation()
 
-  const { setBrowseQuestionsPageState, browseQuestionsPageState } = useAppContext()
+  const { setBrowseQuestionsPageState, browseQuestionsPageState, authUser } =
+    useAppContext()
   const { user } = browseQuestionsPageState
-
-  const apiUser = useSelector((state: State) => state.api.user)
 
   const { isFetching: isFetchingCategories, data: categories } = useGetQuestionCategories(
     {
@@ -100,7 +98,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
         className={globalStyles.message}
       />
       <Divider hidden section />
-      {user && user._id.toString() !== apiUser._id.toString() && (
+      {user && user._id.toString() !== authUser._id.toString() && (
         <>
           <div className={globalStyles.centered}>
             <Label size="large" className={globalStyles.chip}>

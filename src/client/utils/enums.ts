@@ -1,6 +1,5 @@
 export enum ActionName {
   SetAccountStatus = 'SET_ACCOUNT_STATUS',
-  SetUser = 'SET_USER',
   ToggleModal = 'TOGGLE_MODAL',
 }
 

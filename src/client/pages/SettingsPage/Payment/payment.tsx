@@ -1,17 +1,18 @@
-import { Button, Image, Divider } from 'semantic-ui-react'
+import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
+import { Button, Image, Divider } from 'semantic-ui-react'
 
 import { State, STRIPE_HOME_PAGE } from 'client/utils'
 import { getAssetUrl } from 'client/services'
-import { useSelector } from 'react-redux'
+import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './payment.module.scss'
 
 const Payment = () => {
   const { t } = useTranslation()
+  const { authUser } = useAppContext()
 
-  const user = useSelector((state: State) => state.api.user)
   const { FULL_ACCOUNT_PAYMENT_LINK } = useSelector((state: State) => state.environment)
 
   const onMakePaymentBtnClick = () => {
@@ -19,7 +20,7 @@ const Payment = () => {
   }
 
   const onTransactionDetailsBtnClick = () => {
-    window.open(user.config.payment.data.object.receipt_url, '_blank')
+    window.open(authUser.config.payment.data.object.receipt_url, '_blank')
   }
 
   return (
@@ -34,14 +35,14 @@ const Payment = () => {
       <div style={{ textAlign: 'center' }}>
         <Button
           className={globalStyles.secondaryBtn}
-          icon={user.config.payment ? 'check' : undefined}
+          icon={authUser.config.payment ? 'check' : undefined}
           content={
-            user.config.payment
+            authUser.config.payment
               ? t('settingsPage.payment.buttons.seeTransactionDetails')
               : t('settingsPage.payment.buttons.makePayment')
           }
           onClick={
-            user.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
+            authUser.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
           }
         />
       </div>

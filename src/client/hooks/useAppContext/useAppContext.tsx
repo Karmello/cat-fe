@@ -17,6 +17,8 @@ type TAppContext = {
   setBrowseQuestionsPageState: (
     state: (state: BrowseQuestionsPageState) => BrowseQuestionsPageState
   ) => void
+  authUser: IUser | null
+  setAuthUser: (user: IUser) => void
 }
 
 const AppContext = createContext<TAppContext>({} as TAppContext)
@@ -54,6 +56,8 @@ export const AppContextProvider = ({ children }: Props) => {
       search: '',
     })
 
+  const [authUser, setAuthUser] = useState<IUser | null>(null)
+
   return (
     <AppContext.Provider
       value={{
@@ -69,6 +73,8 @@ export const AppContextProvider = ({ children }: Props) => {
         setSettingsPageState,
         browseQuestionsPageState,
         setBrowseQuestionsPageState,
+        authUser,
+        setAuthUser,
       }}
     >
       {children}

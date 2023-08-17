@@ -30,7 +30,8 @@ const App = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
 
-  const { setSettingsPageState, setBrowseQuestionsPageState } = useAppContext()
+  const { setAuthUser, setSettingsPageState, setBrowseQuestionsPageState } =
+    useAppContext()
 
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL
@@ -63,6 +64,7 @@ const App = () => {
         search: '',
         pageNo: 1,
       }))
+      setAuthUser(null)
       setLoggedOut(dispatch)
       navigate('/auth')
       displaySnackBar(err.msg)

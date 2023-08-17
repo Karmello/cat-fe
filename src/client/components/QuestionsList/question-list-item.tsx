@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Header } from 'semantic-ui-react'
 
 import { Filter, IQuestion } from 'atw-shared/utils'
-import { State } from 'client/utils'
 import { UserAvatar } from 'client/components'
 import { isLoggedIn, passedSince } from 'client/services'
 import { useAppContext } from 'client/hooks'
@@ -25,14 +23,12 @@ const QuestionListItem = (props: Props) => {
   const [displayCreatedAtInfo, setDisplayCreatedAtInfo] = useState<boolean>(true)
   const [displayTerminatedAtInfo, setDisplayTerminatedAtInfo] = useState<boolean>(false)
 
-  const { browseQuestionsPageState } = useAppContext()
+  const { authUser, browseQuestionsPageState } = useAppContext()
 
   const { tabKey } = browseQuestionsPageState
 
-  const { user } = useSelector((state: State) => state.api)
-
   const { item, onItemClick } = props
-  const isTerminated = isLoggedIn(user) && item.terminatedAt
+  const isTerminated = isLoggedIn(authUser) && item.terminatedAt
 
   useEffect(() => {
     if (!props.isLoading) {
@@ -63,7 +59,7 @@ const QuestionListItem = (props: Props) => {
             <UserAvatar userId={item.creatorId.toString()} size="S" />
           </div>
         </div>
-        {user ? (
+        {authUser ? (
           <div>
             {item.submittedTimes ? (
               <div className={globalStyles.grayText}>

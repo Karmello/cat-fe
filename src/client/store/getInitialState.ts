@@ -46,8 +46,5 @@ export default (state: State) => {
         open: false,
       },
     },
-    api: {
-      user: null,
-    },
   }
 }

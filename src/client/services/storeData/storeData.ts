@@ -3,7 +3,7 @@ import { Dispatch } from 'redux'
 import { AccountStatus, IUser } from 'atw-shared/utils'
 import { ModalName } from 'client/utils'
 
-import { setUser, setAccountStatus, toggleModal } from 'client/store/actions'
+import { setAccountStatus, toggleModal } from 'client/store/actions'
 
 export const isAccountConfirmed = (accountStatus: AccountStatus) => {
   const allowed = [AccountStatus.CONFIRMED, AccountStatus.FREE, AccountStatus.PAID]
@@ -24,12 +24,10 @@ export const setLoggedIn = (
   user: IUser,
   accountStatus: AccountStatus
 ) => {
-  dispatch(setUser(user))
   dispatch(setAccountStatus(accountStatus))
 }
 
 export const setLoggedOut = (dispatch: Dispatch) => {
-  dispatch(setUser(null))
   dispatch(setAccountStatus(AccountStatus.UNKNOWN))
   closeAllModals(dispatch)
 }

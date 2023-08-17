@@ -25,9 +25,8 @@ const surveyBrowseImg = {
 const BrowseQuestionsPage = () => {
   const { t } = useTranslation()
 
-  const { setBrowseQuestionsPageState, browseQuestionsPageState } = useAppContext()
-
-  const apiUser = useSelector((state: State) => state.api.user)
+  const { setBrowseQuestionsPageState, browseQuestionsPageState, authUser } =
+    useAppContext()
 
   const { tabKey, user, categories, search, pageNo } = browseQuestionsPageState
 
@@ -88,7 +87,7 @@ const BrowseQuestionsPage = () => {
   const showMenu =
     isAccountFull(accountStatus) &&
     tabKey !== Filter.All &&
-    (!user || user._id.toString() === apiUser._id.toString())
+    (!user || user._id.toString() === authUser._id.toString())
 
   const FORM_CONFIG = useMemo(() => {
     return [

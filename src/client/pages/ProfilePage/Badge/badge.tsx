@@ -38,8 +38,7 @@ const Badge = ({ data, isLoading }: Props) => {
 
   const { data: countries } = useGetCountries({})
 
-  const { setBrowseQuestionsPageState } = useAppContext()
-  const authUser = useSelector((state: State) => state.api.user)
+  const { setBrowseQuestionsPageState, authUser } = useAppContext()
   const { accountStatus } = useSelector((state: State) => state.app)
 
   const countryLabel =

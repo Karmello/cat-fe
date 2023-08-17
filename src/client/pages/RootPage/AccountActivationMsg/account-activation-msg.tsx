@@ -1,3 +1,4 @@
+import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { Message, Button, Divider, Header } from 'semantic-ui-react'
 import classNames from 'classnames'
@@ -5,14 +6,15 @@ import classNames from 'classnames'
 import { useGetActivationLink } from 'client/api'
 import { displaySnackBar } from 'client/services'
 import { isAccountConfirmed } from 'client/services'
-import { useSelector } from 'react-redux'
 import { State } from 'client/utils'
+import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './account-activation-msg.module.scss'
 
 const AccountActivationMsg = () => {
   const { t } = useTranslation()
+  const { authUser } = useAppContext()
 
   const { refetch: getActivationLink, isFetching } = useGetActivationLink({
     onSuccess: data => {
@@ -27,14 +29,13 @@ const AccountActivationMsg = () => {
     },
   })
 
-  const user = useSelector((state: State) => state.api.user)
   const { accountStatus } = useSelector((state: State) => state.app)
 
   const onClick = () => {
     getActivationLink()
   }
 
-  if (!user || isAccountConfirmed(accountStatus)) return null
+  if (!authUser || isAccountConfirmed(accountStatus)) return null
 
   return (
     <>

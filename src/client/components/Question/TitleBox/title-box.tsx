@@ -4,7 +4,7 @@ import { Header, Divider } from 'semantic-ui-react'
 import { AccountStatus } from 'atw-shared/utils'
 import { State } from 'client/utils'
 import { isLoggedIn } from 'client/services'
-import { useQuestionContext } from 'client/hooks'
+import { useAppContext, useQuestionContext } from 'client/hooks'
 import { UserAvatar } from 'client/components'
 
 import Categories from '../Categories/categories'
@@ -14,11 +14,11 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './title-box.module.scss'
 
 const TitleBox = () => {
+  const { authUser } = useAppContext()
   const { currentQuestion } = useQuestionContext()
-  const { user } = useSelector((state: State) => state.api)
   const { accountStatus } = useSelector((state: State) => state.app)
 
-  const displayAsTerminated = isLoggedIn(user) && currentQuestion.terminatedAt
+  const displayAsTerminated = isLoggedIn(authUser) && currentQuestion.terminatedAt
 
   const onAvatarClick = () => {
     window.open('/profile?_id=' + currentQuestion.creatorId, '_blank')
@@ -45,7 +45,7 @@ const TitleBox = () => {
           />
         </div>
       </div>
-      {user ? (
+      {authUser ? (
         <>
           <Divider />
           <Details />

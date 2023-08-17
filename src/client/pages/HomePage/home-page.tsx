@@ -23,7 +23,7 @@ const HomePage = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
   const queryClient = useQueryClient()
-  const { setBrowseQuestionsPageState } = useAppContext()
+  const { setBrowseQuestionsPageState, authUser } = useAppContext()
 
   const stats = useGetStats()
 
@@ -34,8 +34,6 @@ const HomePage = () => {
       }
     },
   })
-
-  const authUser = useSelector((state: State) => state.api.user)
 
   const isQuestionModalOpen = useSelector(
     (state: State) => state.modal.QUESTION_MODAL.open

@@ -7,7 +7,7 @@ import { ModalName, State } from 'client/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { toggleModal } from 'client/store/actions'
 import { isAccountFull } from 'client/services'
-import { useQuestionContext } from 'client/hooks'
+import { useAppContext, useQuestionContext } from 'client/hooks'
 import { useCreateAnswer, useUpdateAnswer } from 'client/api'
 
 const ContextMenu = () => {
@@ -15,7 +15,8 @@ const ContextMenu = () => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
-  const { user } = useSelector((state: State) => state.api)
+  const { authUser } = useAppContext()
+
   const { accountStatus } = useSelector((state: State) => state.app)
 
   const { currentQuestion, isInReanswerMode, setIsInReanswerMode, isMakingRequest } =
@@ -29,14 +30,14 @@ const ContextMenu = () => {
   let isReportable = false
   let isReanswerable = false
 
-  if (user) {
+  if (authUser) {
     if (isAccountFull(accountStatus)) {
-      isDeletable = user._id === currentQuestion.creatorId && pathname !== '/question'
+      isDeletable = authUser._id === currentQuestion.creatorId && pathname !== '/question'
       isTerminatable =
-        user._id === currentQuestion.creatorId &&
+        authUser._id === currentQuestion.creatorId &&
         !currentQuestion.terminatedAt &&
         pathname !== '/question'
-      isReportable = user._id !== currentQuestion.creatorId
+      isReportable = authUser._id !== currentQuestion.creatorId
     }
     isReanswerable =
       !currentQuestion.terminatedAt &&

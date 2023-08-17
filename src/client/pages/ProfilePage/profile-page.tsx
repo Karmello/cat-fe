@@ -20,9 +20,8 @@ const ProfilePage = () => {
   const { pathname, search } = useLocation()
   const { navigateTo } = usePage()
 
-  const { setSettingsPageState } = useAppContext()
+  const { setSettingsPageState, authUser } = useAppContext()
 
-  const authUser = useSelector((state: State) => state.api.user)
   const { AWS_BUCKET_URL } = useSelector((state: State) => state.environment)
 
   const { data: profilePageData, refetch, isFetching, isSuccess, isError } = useGetUser()

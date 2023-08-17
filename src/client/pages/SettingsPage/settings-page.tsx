@@ -24,11 +24,11 @@ const SettingsPage = () => {
   const queryClient = useQueryClient()
 
   const {
+    authUser,
     settingsPageState: { tabNo },
     setSettingsPageState,
   } = useAppContext()
 
-  const user = useSelector((state: State) => state.api.user)
   const { accountStatus } = useSelector((state: State) => state.app)
 
   const onTabSwitch = useCallback(
@@ -45,7 +45,7 @@ const SettingsPage = () => {
   const accountConfirmed = isAccountConfirmed(accountStatus)
 
   const menuItems = useMemo(() => {
-    if (!user) return []
+    if (!authUser) return []
     return [
       {
         label: t('settingsPage.tabs.appSettings'),
@@ -73,7 +73,7 @@ const SettingsPage = () => {
         icon: APP_ICONS.payment,
         onClick: onTabSwitch(5),
         disabled: !accountConfirmed,
-        hide: user.config.payment?.type === AccountStatus.FREE,
+        hide: authUser.config.payment?.type === AccountStatus.FREE,
       },
       {
         label: t('settingsPage.tabs.deactivation'),
@@ -81,9 +81,9 @@ const SettingsPage = () => {
         onClick: onTabSwitch(6),
       },
     ]
-  }, [accountConfirmed, user, onTabSwitch, t])
+  }, [accountConfirmed, authUser, onTabSwitch, t])
 
-  if (!user) return null
+  if (!authUser) return null
 
   return (
     <SectionContainer name={PageKey.SettingsPage}>
@@ -110,7 +110,7 @@ const SettingsPage = () => {
           {tabNo === 4 && (
             <>
               <Divider hidden />
-              <UploadAvatarForm userId={user._id.toString()} />
+              <UploadAvatarForm userId={authUser._id.toString()} />
             </>
           )}
           {tabNo === 5 && (

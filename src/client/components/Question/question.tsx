@@ -35,7 +35,7 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
 
   const [displayVotingDetails, setDisplayVotingDetails] = useState<boolean>(false)
 
-  const { browseQuestionsPageState } = useAppContext()
+  const { authUser, browseQuestionsPageState } = useAppContext()
 
   const {
     currentQuestion,
@@ -50,7 +50,6 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
   const { tabKey, user, categories, search, pageNo } = browseQuestionsPageState
 
   const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
-  const { user: authUser } = useSelector((state: State) => state.api)
 
   const { data: questionsData } = useGetQuestions({
     params: {

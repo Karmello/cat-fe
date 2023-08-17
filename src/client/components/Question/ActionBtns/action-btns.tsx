@@ -1,12 +1,12 @@
 import { Button } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsgType } from 'atw-shared/utils'
-import { APP_ICONS, ModalName, State } from 'client/utils'
-import { useQuestionContext } from 'client/hooks'
+import { APP_ICONS, ModalName } from 'client/utils'
+import { useAppContext, useQuestionContext } from 'client/hooks'
 import { displaySnackBar, displaySnackBarWithLink } from 'client/services'
 import { toggleModal } from 'client/store/actions'
 import { copyToClipboard } from 'client/helpers'
@@ -22,9 +22,8 @@ const ActionBtns = () => {
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
+  const { authUser } = useAppContext()
   const { currentQuestion, isInReanswerMode } = useQuestionContext()
-
-  const { user: authUser } = useSelector((state: State) => state.api)
 
   const { mutateAsync: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion()

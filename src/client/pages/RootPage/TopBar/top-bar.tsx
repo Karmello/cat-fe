@@ -21,10 +21,14 @@ const TopBar = () => {
   const dispatch = useDispatch()
   const { t } = useTranslation()
   const { navigateTo } = usePage()
-  const { setRedirectQuestionId, setSettingsPageState, setBrowseQuestionsPageState } =
-    useAppContext()
+  const {
+    authUser,
+    setAuthUser,
+    setRedirectQuestionId,
+    setSettingsPageState,
+    setBrowseQuestionsPageState,
+  } = useAppContext()
 
-  const apiUser = useSelector((state: State) => state.api.user)
   const accountStatus = useSelector((state: State) => state.app.accountStatus)
 
   const getOnClickHandler = (path: string) => {
@@ -34,7 +38,7 @@ const TopBar = () => {
     return () => {
       navigateTo({
         path,
-        query: path === '/profile' ? { _id: apiUser._id.toString() } : null,
+        query: path === '/profile' ? { _id: authUser._id.toString() } : null,
         blockIfReqOn: true,
       })
     }
@@ -53,6 +57,7 @@ const TopBar = () => {
       search: '',
       pageNo: 1,
     }))
+    setAuthUser(null)
     setLoggedOut(dispatch)
     navigateTo({ path: '/auth', blockIfReqOn: true })
   }

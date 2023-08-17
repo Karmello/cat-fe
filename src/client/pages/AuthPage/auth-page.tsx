@@ -50,6 +50,7 @@ const AuthPage = () => {
     recoverPassToken,
     setRecoverPassToken,
     setBrowseQuestionsPageState,
+    setAuthUser,
   } = useAppContext()
 
   const [activeForm, setActiveForm] = useState<FormName>(FormName.AuthenticationForm)
@@ -67,6 +68,8 @@ const AuthPage = () => {
       if (data.user.config.confirmed) {
         setBrowseQuestionsPageState(state => ({ ...state, tabKey: Filter.NotAnswered }))
       }
+
+      setAuthUser(data.user)
 
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
 
@@ -91,6 +94,8 @@ const AuthPage = () => {
       if (data.user.config.confirmed) {
         setBrowseQuestionsPageState(state => ({ ...state, tabKey: Filter.NotAnswered }))
       }
+
+      setAuthUser(data.user)
 
       setLoggedIn(dispatch, data.user, getAccountStatus(data.user))
 

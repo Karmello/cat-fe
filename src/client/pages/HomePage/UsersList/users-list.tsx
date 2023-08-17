@@ -1,21 +1,19 @@
 import { useTranslation } from 'react-i18next'
-import { useSelector } from 'react-redux'
 
 import { IUser } from 'atw-shared/utils'
-import { State } from 'client/utils'
 import { useGetTopUsers } from 'client/api'
 import { List, UserAvatar } from 'client/components'
 import { isLoggedIn } from 'client/services'
 import { formatUsername } from 'client/helpers'
-import { usePage } from 'client/hooks'
+import { useAppContext, usePage } from 'client/hooks'
 
 const UsersList = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
-  const { user } = useSelector((state: State) => state.api)
   const { data, isLoading, isFetching } = useGetTopUsers()
+  const { authUser } = useAppContext()
 
-  const loggedIn = isLoggedIn(user)
+  const loggedIn = isLoggedIn(authUser)
 
   const renderItem = (user: IUser) => {
     const _id = user._id.toString()
