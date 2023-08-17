@@ -19,8 +19,7 @@
     "test": "cross-env NODE_ENV=test jest --watch",
     "test-coverage": "cross-env NODE_ENV=test jest --watchAll --coverage -u",
     "test-ci": "cross-env NODE_ENV=test jest",
-    "add-shared": "git subtree add --prefix src/ext/atw-shared https://$PAT@github.com/Karmello/ask-the-world-shared.git main --squash",
-    "pull-shared": "git subtree pull --prefix src/ext/atw-shared https://$PAT@github.com/Karmello/ask-the-world-shared.git main --squash",
+    "clone-shared": "git clone https://$PAT@github.com/Karmello/ask-the-world-shared.git src/ext/atw-shared",
     "prepare": "husky install"
   },
   "dependencies": {
