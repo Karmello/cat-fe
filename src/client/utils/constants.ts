@@ -1,7 +1,6 @@
 import { SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
 
 import { Lang } from 'atw-shared/utils'
-import { Currency } from './enums'
 
 export const APP_NAME = 'Ask The World'
 export const APP_NAME_SHORT = 'ATW'
@@ -17,11 +16,6 @@ export const LIGHT_COLOR = '#fffff0'
 
 export const DEFAULT_THEME = 'light'
 export const DEFAULT_LANG = Lang.EN
-
-export const CURRENCIES = {
-  [Lang.PL]: Currency.PLN,
-  [Lang.EN]: Currency.USD,
-}
 
 export const YES = 'yes'
 export const NO = 'no'
