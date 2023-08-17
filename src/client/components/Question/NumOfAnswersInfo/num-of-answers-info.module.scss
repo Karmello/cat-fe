@@ -1,12 +1,22 @@
 .numOfAnswersInfoSection {
   display: flex;
-  align-items: flex-end;
-  height: 20px;
-  margin-left: 9px;
+  align-items: center;
+  height: 60px;
+  margin-left: 10px;
+}
+
+.numOfAnswersInfoSection img {
+  height: 40px;
+  min-height: 40px;
+  margin-right: 5px;
 }
 
 .numOfAnswersInfoSection h5 {
   font-weight: normal !important;
+}
+
+.numOfAnswersInfoSection > div:first-child {
+  margin-right: 15px;
 }
 
 .numOfAnswersInfoSection > div:last-child {

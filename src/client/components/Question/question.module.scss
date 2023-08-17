@@ -7,17 +7,3 @@
 .topBar > div:first-child {
   flex: 1;
 }
-
-.categoriesAndAvatarSection {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-}
-
-.categoriesAndAvatarSection > div:first-child {
-  flex: 1;
-}
-
-.categoriesAndAvatarSection > div:last-child {
-  padding-left: 25px;
-}

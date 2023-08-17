@@ -6,16 +6,15 @@ import { useSwipeable } from 'react-swipeable'
 import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 
-import { IQuestion, AccountStatus } from 'atw-shared/utils'
+import { IQuestion } from 'atw-shared/utils'
 import { State } from 'client/utils'
-import { UserAvatar, Loader } from 'client/components'
+import { Loader } from 'client/components'
 import { useQuestionContext } from 'client/hooks'
 import { startQuestionSocket, stopQuestionSocket } from 'client/services'
 import { useGetTopQuestions, useGetQuestions } from 'client/api'
 
 import ContextMenu from './ContextMenu/context-menu'
 import Navigation from './Navigation/navigation'
-import Categories from './Categories/categories'
 import TitleBox from './TitleBox/title-box'
 import SubmitForm from './SubmitForm/submit-form'
 import VotingDetails from './VotingDetails/voting-details'
@@ -48,7 +47,6 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
     (state: State) => state.page.BROWSE_QUESTIONS_PAGE
   )
 
-  const { accountStatus } = useSelector((state: State) => state.app)
   const { questionId } = useSelector((state: State) => state.modal.QUESTION_MODAL)
   const { user: authUser, newQuestion } = useSelector((state: State) => state.api)
 
@@ -129,10 +127,6 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
 
   if (!currentQuestion) return null
 
-  const onAvatarClick = () => {
-    window.open('/profile?_id=' + currentQuestion.creatorId, '_blank')
-  }
-
   const useSwipeHandlers = ['/home', '/browse', '/random'].includes(pathname)
 
   return (
@@ -149,19 +143,7 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
         <Divider hidden />
         <TitleBox />
         <Segment basic>
-          <div className={styles.categoriesAndAvatarSection}>
-            <div>
-              <Categories />
-            </div>
-            <div>
-              <UserAvatar
-                userId={String(currentQuestion.creatorId)}
-                size="M"
-                onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
-              />
-            </div>
-          </div>
-          <Divider hidden section />
+          <Divider hidden />
           {!isLoadingQuestion && (
             <>{displayVotingDetails ? <VotingDetails /> : <SubmitForm />}</>
           )}
