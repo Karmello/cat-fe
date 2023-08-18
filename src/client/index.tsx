@@ -18,22 +18,26 @@ import 'react-toastify/dist/ReactToastify.css'
 import 'rsuite/dist/rsuite.min.css'
 import './styles/index.scss'
 
-const env = JSON.parse(decodeURIComponent(document.getElementById('env').innerHTML))
+let env = {
+  AWS_BUCKET_URL: '',
+  RECAPTCHA_SITE_KEY: '',
+  DONATION_PAYMENT_LINK: '',
+  FULL_ACCOUNT_PAYMENT_LINK: '',
+}
 
-const {
-  AWS_BUCKET_URL,
-  RECAPTCHA_SITE_KEY,
-  DONATION_PAYMENT_LINK,
-  FULL_ACCOUNT_PAYMENT_LINK,
-} = env
+const envElement = document.getElementById('env')
+
+if (envElement) {
+  env = JSON.parse(decodeURIComponent(envElement.innerHTML))
+}
 
 ReactDOM.render(
   <BrowserRouter>
     <EnvContextProvider
-      awsBucketUrl={AWS_BUCKET_URL}
-      recaptchaSiteKey={RECAPTCHA_SITE_KEY}
-      donationPaymentLink={DONATION_PAYMENT_LINK}
-      fullAccountPaymentLink={FULL_ACCOUNT_PAYMENT_LINK}
+      awsBucketUrl={env.AWS_BUCKET_URL}
+      recaptchaSiteKey={env.RECAPTCHA_SITE_KEY}
+      donationPaymentLink={env.DONATION_PAYMENT_LINK}
+      fullAccountPaymentLink={env.FULL_ACCOUNT_PAYMENT_LINK}
     >
       <AppContextProvider>
         <ModalDialogContextProvider>
