@@ -27,7 +27,6 @@ const TitleBox = () => {
     <div className={styles.titleBox}>
       <div className={styles.top}>
         <div>
-          <Categories />
           <Header
             as="h3"
             className={globalStyles.text}
@@ -35,6 +34,8 @@ const TitleBox = () => {
           >
             {currentQuestion.text}
           </Header>
+          <Divider hidden />
+          <Categories />
         </div>
         <div>
           <UserAvatar
