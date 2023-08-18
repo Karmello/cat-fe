@@ -2,4 +2,21 @@
 
 # Ask The World App
 
-- see the Wiki pages
+## Tech stack
+
+- compiler - `Webpack`
+- formatter - `Prettier`
+- linter - `ESLint`
+- typechecking - `TypeScript`
+- testing - `Jest`
+- main framework - `React.js`
+- UI framework - `React Semantic UI`
+- styles - `CSS modules`, `Sass`
+- translations - `React i18next`
+- data management - `React Context` (no Redux)
+- API calls - `React Query`
+- server - `Node.js`, `Express`
+
+## Dependencies
+- `Ask The World Shared` repository
+- 
