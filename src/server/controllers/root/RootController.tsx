@@ -3,7 +3,6 @@ import { Request, Response } from 'express'
 import ReactDOMServer from 'react-dom/server'
 import { createMemoryHistory } from 'history'
 import { StaticRouter } from 'react-router-dom/server'
-import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
 import { App } from 'client/components'
 import {
