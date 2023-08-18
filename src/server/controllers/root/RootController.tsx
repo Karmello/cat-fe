@@ -6,29 +6,14 @@ import { StaticRouter } from 'react-router-dom/server'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
 import { App } from 'client/components'
-import { AppContextProvider } from 'client/hooks'
+import {
+  EnvContextProvider,
+  AppContextProvider,
+  ModalDialogContextProvider,
+} from 'client/hooks'
 
 export default (req: Request, res: Response) => {
   const { location } = createMemoryHistory()
-
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        refetchOnWindowFocus: false,
-        retry: false,
-      },
-    },
-  })
-
-  const app = ReactDOMServer.renderToString(
-    <StaticRouter location={location}>
-      <QueryClientProvider client={queryClient}>
-        <AppContextProvider>
-          <App />
-        </AppContextProvider>
-      </QueryClientProvider>
-    </StaticRouter>
-  )
 
   const env = {
     AWS_BUCKET_URL: process.env.AWS_BUCKET_URL,
@@ -36,6 +21,23 @@ export default (req: Request, res: Response) => {
     DONATION_PAYMENT_LINK: process.env.DONATION_PAYMENT_LINK,
     FULL_ACCOUNT_PAYMENT_LINK: process.env.FULL_ACCOUNT_PAYMENT_LINK,
   }
+
+  const app = ReactDOMServer.renderToString(
+    <StaticRouter location={location}>
+      <EnvContextProvider
+        awsBucketUrl={env.AWS_BUCKET_URL}
+        recaptchaSiteKey={env.RECAPTCHA_SITE_KEY}
+        donationPaymentLink={env.DONATION_PAYMENT_LINK}
+        fullAccountPaymentLink={env.FULL_ACCOUNT_PAYMENT_LINK}
+      >
+        <AppContextProvider>
+          <ModalDialogContextProvider>
+            <App />
+          </ModalDialogContextProvider>
+        </AppContextProvider>
+      </EnvContextProvider>
+    </StaticRouter>
+  )
 
   fs.readFile('build/client/index.html', 'utf8', (err, file) => {
     if (!err && file) {
