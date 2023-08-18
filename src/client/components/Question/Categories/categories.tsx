@@ -25,7 +25,6 @@ const Categories = () => {
                 c => c.key === categoryId
               ).text
             }
-            size="large"
             className={globalStyles.categoryChip}
           />
         ))}
