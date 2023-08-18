@@ -1,4 +1,4 @@
-import { render, screen } from 'client/setup/test-utils'
+import { render, screen } from 'client/helpers'
 import renderer from 'react-test-renderer'
 
 import FluidMenu from './fluid-menu'

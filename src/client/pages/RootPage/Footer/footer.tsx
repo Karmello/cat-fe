@@ -4,7 +4,7 @@ import { Segment, Grid, Header, Divider, Button, Image } from 'semantic-ui-react
 
 import { APP_EMAIL } from 'client/utils'
 import { getAssetUrl } from 'client/services'
-import { usePage } from 'client/hooks'
+import { usePage, useEnvContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './footer.module.scss'
@@ -12,13 +12,14 @@ import styles from './footer.module.scss'
 const Footer = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
+  const { donationPaymentLink } = useEnvContext()
 
   const onAboutMoreClick = () => {
     navigateTo({ path: '/about', blockIfReqOn: true })
   }
 
   const onDonationMoreClick = () => {
-    window.open(process.env.DONATION_PAYMENT_LINK, '_blank')
+    window.open(donationPaymentLink, '_blank')
   }
 
   return (

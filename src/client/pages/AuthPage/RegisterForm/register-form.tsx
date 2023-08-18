@@ -28,6 +28,7 @@ import {
 
 import { getLocalLastUserConfig } from 'client/services'
 import { useGetCountries } from 'client/api'
+import { useEnvContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './register-form.module.scss'
@@ -60,6 +61,8 @@ const LoginForm = ({
 
   const [recaptchaSelected, setRecaptchaSelected] = useState<boolean>(false)
   const [showPassword, setShowPassword] = useState<boolean>(false)
+
+  const { recaptchaSiteKey } = useEnvContext()
 
   const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
     onError: err => {
@@ -373,7 +376,7 @@ const LoginForm = ({
         <Divider hidden />
         <div className={classNames(globalStyles.centered, styles.recaptchaContainer)}>
           <ReCAPTCHA
-            sitekey={process.env.RECAPTCHA_SITE_KEY}
+            sitekey={recaptchaSiteKey}
             theme={currentTheme}
             hl={i18n.language}
             onChange={onRecaptchaChange}

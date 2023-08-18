@@ -7,6 +7,7 @@ import { AppMsgType } from 'atw-shared/utils'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { UserAvatar } from 'client/components'
 import { useUpdateUserAvatar } from 'client/api'
+import { useEnvContext } from 'client/hooks'
 
 import CropperSection from './CropperSection/cropper-section'
 import ToolsSection from './ToolsSection/tools-section'
@@ -31,6 +32,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const [isLoading, setLoading] = useState<boolean>(false)
 
   const { t } = useTranslation()
+  const { awsBucketUrl } = useEnvContext()
 
   const { mutateAsync: updateUserAvatar } = useUpdateUserAvatar()
 
@@ -82,7 +84,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const onUploadClick = () => {
     setLoading(true)
     setTimeout(() => {
-      const url = getUserAvatarUrl(userId)
+      const url = getUserAvatarUrl(awsBucketUrl, userId)
       const file = base64ToFile(cropper.image, 'avatar.png')
       const fileUrl = URL.createObjectURL(file)
       getCroppedImg(fileUrl, croppedAreaPixels, cropper.rotation)

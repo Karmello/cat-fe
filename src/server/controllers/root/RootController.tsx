@@ -30,6 +30,13 @@ export default (req: Request, res: Response) => {
     </StaticRouter>
   )
 
+  const env = {
+    AWS_BUCKET_URL: process.env.AWS_BUCKET_URL,
+    RECAPTCHA_SITE_KEY: process.env.RECAPTCHA_SITE_KEY,
+    DONATION_PAYMENT_LINK: process.env.DONATION_PAYMENT_LINK,
+    FULL_ACCOUNT_PAYMENT_LINK: process.env.FULL_ACCOUNT_PAYMENT_LINK,
+  }
+
   fs.readFile('build/client/index.html', 'utf8', (err, file) => {
     if (!err && file) {
       res.send(
@@ -37,6 +44,9 @@ export default (req: Request, res: Response) => {
           '<div id="root"></div>',
           `
             <div id="root">${app}</div>
+            <div id="env" style="display:none">
+              ${encodeURIComponent(JSON.stringify(env))}
+            </div>
           `
         )
       )

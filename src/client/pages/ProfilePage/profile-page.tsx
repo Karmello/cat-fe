@@ -8,7 +8,7 @@ import { PageKey } from 'client/utils'
 import { UserAvatar, SectionContainer } from 'client/components'
 import { useGetUser } from 'client/api'
 import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
-import { usePage, useAppContext } from 'client/hooks'
+import { usePage, useAppContext, useEnvContext } from 'client/hooks'
 
 import Badge from './Badge/badge'
 
@@ -18,6 +18,7 @@ const ProfilePage = () => {
   const { t } = useTranslation()
   const { pathname, search } = useLocation()
   const { navigateTo } = usePage()
+  const { awsBucketUrl } = useEnvContext()
 
   const { setSettingsPageState, authUser } = useAppContext()
 
@@ -27,7 +28,7 @@ const ProfilePage = () => {
     if (pathname === '/profile') {
       const { _id } = qs.parse(search.substring(1))
       if (_id) {
-        removeBlob(getUserAvatarUrl(_id.toString()))
+        removeBlob(getUserAvatarUrl(awsBucketUrl, _id.toString()))
       }
       refetch().then(res => {
         if (res.isError && res.error?.msg) {

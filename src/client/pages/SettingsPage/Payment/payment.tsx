@@ -3,17 +3,18 @@ import { Button, Image, Divider } from 'semantic-ui-react'
 
 import { STRIPE_HOME_PAGE } from 'client/utils'
 import { getAssetUrl } from 'client/services'
-import { useAppContext } from 'client/hooks'
+import { useAppContext, useEnvContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './payment.module.scss'
 
 const Payment = () => {
   const { t } = useTranslation()
+  const { fullAccountPaymentLink } = useEnvContext()
   const { authUser } = useAppContext()
 
   const onMakePaymentBtnClick = () => {
-    window.open(process.env.FULL_ACCOUNT_PAYMENT_LINK, '_blank')
+    window.open(fullAccountPaymentLink, '_blank')
   }
 
   const onTransactionDetailsBtnClick = () => {

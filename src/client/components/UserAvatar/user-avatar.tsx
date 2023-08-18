@@ -1,6 +1,7 @@
 import { Popup } from 'semantic-ui-react'
 
 import { getUserAvatarUrl, getAssetUrl } from 'client/services'
+import { useEnvContext } from 'client/hooks'
 
 import BucketImgLoader from './BuckerImgLoader/bucket-img-loader'
 
@@ -14,10 +15,12 @@ type Props = {
 }
 
 const UserAvatar = ({ userId, size, popupContent, onClick }: Props) => {
+  const { awsBucketUrl } = useEnvContext()
+
   const Base = (
     <BucketImgLoader
       size={size}
-      src={getUserAvatarUrl(userId)}
+      src={getUserAvatarUrl(awsBucketUrl, userId)}
       defaultImg={getAssetUrl('avatar-default.png')}
       onClick={onClick}
     />

@@ -1,0 +1,46 @@
+import 'regenerator-runtime/runtime.js'
+
+import ReactDOM from 'react-dom'
+import { BrowserRouter } from 'react-router-dom'
+
+import { App } from 'client/components'
+import {
+  EnvContextProvider,
+  AppContextProvider,
+  ModalDialogContextProvider,
+} from 'client/hooks'
+
+import './dictionary/i18n'
+
+import 'semantic-ui-css/semantic.min.css'
+import 'react-semantic-ui-datepickers/dist/react-semantic-ui-datepickers.css'
+import 'react-toastify/dist/ReactToastify.css'
+import 'rsuite/dist/rsuite.min.css'
+import './styles/index.scss'
+
+const env = JSON.parse(decodeURIComponent(document.getElementById('env').innerHTML))
+
+const {
+  AWS_BUCKET_URL,
+  RECAPTCHA_SITE_KEY,
+  DONATION_PAYMENT_LINK,
+  FULL_ACCOUNT_PAYMENT_LINK,
+} = env
+
+ReactDOM.render(
+  <BrowserRouter>
+    <EnvContextProvider
+      awsBucketUrl={AWS_BUCKET_URL}
+      recaptchaSiteKey={RECAPTCHA_SITE_KEY}
+      donationPaymentLink={DONATION_PAYMENT_LINK}
+      fullAccountPaymentLink={FULL_ACCOUNT_PAYMENT_LINK}
+    >
+      <AppContextProvider>
+        <ModalDialogContextProvider>
+          <App />
+        </ModalDialogContextProvider>
+      </AppContextProvider>
+    </EnvContextProvider>
+  </BrowserRouter>,
+  document.getElementById('root')
+)
