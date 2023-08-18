@@ -19,4 +19,3 @@
 
 ## Dependencies
 - `Ask The World Shared` repository
-- 
