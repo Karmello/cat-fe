@@ -19,7 +19,7 @@ const Details = () => {
       ?.submittedTimes
 
   return (
-    <Header as="h5">
+    <Header as="h5" className={styles.container}>
       <div className={styles.paragraph}>
         <span>
           {t('question.content.creationTimePassed', {
