@@ -34,10 +34,12 @@ if (envElement) {
 ReactDOM.render(
   <BrowserRouter>
     <EnvContextProvider
-      awsBucketUrl={env.AWS_BUCKET_URL}
-      recaptchaSiteKey={env.RECAPTCHA_SITE_KEY}
-      donationPaymentLink={env.DONATION_PAYMENT_LINK}
-      fullAccountPaymentLink={env.FULL_ACCOUNT_PAYMENT_LINK}
+      awsBucketUrl={env.AWS_BUCKET_URL || process.env.AWS_BUCKET_URL}
+      recaptchaSiteKey={env.RECAPTCHA_SITE_KEY || process.env.RECAPTCHA_SITE_KEY}
+      donationPaymentLink={env.DONATION_PAYMENT_LINK || process.env.DONATION_PAYMENT_LINK}
+      fullAccountPaymentLink={
+        env.FULL_ACCOUNT_PAYMENT_LINK || process.env.FULL_ACCOUNT_PAYMENT_LINK
+      }
     >
       <AppContextProvider>
         <ModalDialogContextProvider>
