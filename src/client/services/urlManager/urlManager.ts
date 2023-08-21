@@ -25,3 +25,7 @@ export const imgResToBlobUrl = (res: AxiosResponse): string => {
   })
   return URL.createObjectURL(blob)
 }
+
+export const getQuestionUrl = (questionId: string) => {
+  return `/question?_id=${questionId}`
+}

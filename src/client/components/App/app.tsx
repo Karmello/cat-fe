@@ -6,7 +6,11 @@ import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
 import { AppMsgCode, Filter } from 'atw-shared/utils'
 import { RootPage } from 'client/pages'
-import { useAppContext, useModalDialogContext } from 'client/hooks'
+import {
+  useAppContext,
+  useModalDialogContext,
+  QuestionContextProvider,
+} from 'client/hooks'
 import { displaySnackBar, getLocalAuthUser, removeLocalAuthUser } from 'client/services'
 
 import NoAccessModal from './NoAccessModal/no-access-modal'
@@ -100,13 +104,15 @@ const App = () => {
             closeOnClick={false}
           />
         </div>
-        <NoAccessModal />
-        <DeleteQuestionModal />
-        <TerminateQuestionModal />
-        <ReportQuestionModal />
-        <DeleteAccountModal />
-        {showQuestionModal && <QuestionModal />}
-        <RootPage />
+        <QuestionContextProvider>
+          <NoAccessModal />
+          <DeleteQuestionModal />
+          <TerminateQuestionModal />
+          <ReportQuestionModal />
+          <DeleteAccountModal />
+          {showQuestionModal && <QuestionModal />}
+          <RootPage />
+        </QuestionContextProvider>
       </div>
       <ReactQueryDevtools />
     </QueryClientProvider>

@@ -6,7 +6,7 @@ import { Modal, TransitionablePortal } from 'semantic-ui-react'
 import { Question } from 'client/components'
 import { useGetQuestion, useGetTopQuestions } from 'client/api'
 import { displaySnackBar } from 'client/services'
-import { QuestionContextProvider, useModalDialogContext } from 'client/hooks'
+import { useModalDialogContext } from 'client/hooks'
 
 import styles from './question-modal.module.scss'
 
@@ -97,13 +97,11 @@ const QuestionModal = () => {
           onClose={onClose}
         >
           <Modal.Content className={styles.content}>
-            <QuestionContextProvider>
-              <Question
-                data={data?.data[0]}
-                isMakingRequest={isMakingRequest}
-                isLoadingQuestion={isLoadingQuestion}
-              />
-            </QuestionContextProvider>
+            <Question
+              data={data?.data[0]}
+              isMakingRequest={isMakingRequest}
+              isLoadingQuestion={isLoadingQuestion}
+            />
           </Modal.Content>
         </Modal>
       </TransitionablePortal>

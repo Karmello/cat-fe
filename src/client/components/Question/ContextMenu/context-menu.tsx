@@ -33,11 +33,11 @@ const ContextMenu = () => {
 
   if (authUser) {
     if (isAccountFull(accountStatus)) {
-      isDeletable = authUser._id === currentQuestion.creatorId && pathname !== '/question'
+      isDeletable = authUser._id === currentQuestion.creatorId && pathname !== '/random'
       isTerminatable =
         authUser._id === currentQuestion.creatorId &&
         !currentQuestion.terminatedAt &&
-        pathname !== '/question'
+        pathname !== '/random'
       isReportable = authUser._id !== currentQuestion.creatorId
     }
     isReanswerable =

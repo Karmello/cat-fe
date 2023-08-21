@@ -1,0 +1,35 @@
+.activityList {
+  margin-top: 75px;
+}
+
+.activityItem {
+  width: 100%;
+  display: flex;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.activityItem > div {
+  padding-right: 15px;
+}
+
+@media only screen and (max-width: 700px) {
+  .activityItem {
+    flex-direction: column;
+  }
+}
+
+.actionColumn {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: 25px;
+}
+
+.actionColumn span {
+  white-space: nowrap;
+}
+
+.linkColumn {
+  flex: 3;
+}

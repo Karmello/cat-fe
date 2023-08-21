@@ -9,7 +9,7 @@ import { ReportReason } from 'atw-shared/utils'
 import { displaySnackBar } from 'client/services'
 import { useCreateReport } from 'client/api'
 import { ModalDialog } from 'client/components'
-import { useModalDialogContext } from 'client/hooks'
+import { useModalDialogContext, useQuestionContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './report-question-modal.module.scss'
@@ -30,6 +30,8 @@ const ReportQuestionModal = () => {
     setActiveQuestionId,
     setActiveQuestionNo,
   } = useModalDialogContext()
+
+  const { currentQuestion } = useQuestionContext()
 
   const {
     control,
@@ -119,7 +121,10 @@ const ReportQuestionModal = () => {
             disabled={Boolean(errors.reasons) || !isDirty}
             content={t('common.buttons.report')}
             onClick={handleSubmit(({ reasons }) => {
-              return createReport({ questionId: activeQuestionId, reasons })
+              return createReport({
+                questionId: activeQuestionId || currentQuestion._id.toString(),
+                reasons,
+              })
                 .then(data => {
                   toggleReportQuestionModal(false)
                   if (data?.msg) {

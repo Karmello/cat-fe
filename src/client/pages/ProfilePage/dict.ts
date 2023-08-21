@@ -24,6 +24,13 @@ export default {
       changeAvatar: 'Change avatar',
       updatePersonalDetails: 'Update personal details',
     },
+    activity: {
+      title: 'You latest activity',
+      created: 'Created',
+      answered: 'Answered',
+      terminated: 'Terminated',
+      reported: 'Reported',
+    },
   },
   [Lang.PL]: {
     header: 'Profil użytkownika',
@@ -49,6 +56,13 @@ export default {
     contextMenu: {
       changeAvatar: 'Zmień zdjęcie profilowe',
       updatePersonalDetails: 'Aktualizuj dane personalne',
+    },
+    activity: {
+      title: 'Twoja ostatnia aktywność',
+      created: 'Dodano',
+      answered: 'Odpowiedziano',
+      terminated: 'Zakończono',
+      reported: 'Zgłoszono',
     },
   },
 }

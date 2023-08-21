@@ -38,8 +38,11 @@ const ContextMenu = ({
   pointing = 'top left',
 }: Props) => {
   return useMemo(() => {
-    const disabled =
-      isLoading || isDisabled || !items.length || !items.some(item => !item.hide)
+    const disabled = isLoading || isDisabled
+
+    if (!items.length || !items.some(item => !item.hide)) {
+      return null
+    }
 
     return (
       <Dropdown

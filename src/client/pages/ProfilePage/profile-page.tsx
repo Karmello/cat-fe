@@ -1,18 +1,19 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Grid } from 'semantic-ui-react'
+import { Grid, Segment } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
 import { PageKey } from 'client/utils'
 import { UserAvatar, SectionContainer } from 'client/components'
 import { useGetUser } from 'client/api'
-import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
 import { usePage, useAppContext, useEnvContext } from 'client/hooks'
+import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
 
 import Badge from './Badge/badge'
 
 import styles from './profile-page.module.scss'
+import ActivityList from './ActivityList/activity-list'
 
 const ProfilePage = () => {
   const { t } = useTranslation()
@@ -23,6 +24,9 @@ const ProfilePage = () => {
   const { setSettingsPageState, authUser } = useAppContext()
 
   const { data: profilePageData, refetch, isFetching, isSuccess, isError } = useGetUser()
+
+  const isProfileUserAuthUser =
+    authUser._id.toString() === profilePageData?.data.user._id.toString()
 
   useEffect(() => {
     if (pathname === '/profile') {
@@ -61,34 +65,43 @@ const ProfilePage = () => {
     },
   })
 
-  const isProfileUserAuthUser =
-    authUser._id.toString() === profilePageData?.data.user._id.toString()
-
   return (
-    <SectionContainer
-      name={PageKey.ProfilePage}
-      contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
-    >
-      {!isError && (
-        <Grid columns={2} stackable>
-          <Grid.Column width={10}>
-            <div className={styles.badgeContainer}>
-              <Badge
-                data={profilePageData?.data}
-                isLoading={isFetching || (!isSuccess && !isError)}
-              />
-            </div>
-          </Grid.Column>
-          <Grid.Column width={6} verticalAlign="middle">
-            <div className={styles.avatarContainer}>
-              {!isFetching && profilePageData && (
-                <UserAvatar userId={profilePageData.data?.user._id.toString()} size="L" />
-              )}
-            </div>
-          </Grid.Column>
-        </Grid>
+    <>
+      <SectionContainer
+        name={PageKey.ProfilePage}
+        contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
+      >
+        {!isError && (
+          <Grid columns={2} stackable>
+            <Grid.Column width={10}>
+              <div className={styles.badgeContainer}>
+                <Badge
+                  data={profilePageData?.data}
+                  isLoading={isFetching || (!isSuccess && !isError)}
+                />
+              </div>
+            </Grid.Column>
+            <Grid.Column width={6} verticalAlign="middle">
+              <div className={styles.avatarContainer}>
+                {!isFetching && profilePageData && (
+                  <UserAvatar
+                    userId={profilePageData.data?.user._id.toString()}
+                    size="L"
+                  />
+                )}
+              </div>
+            </Grid.Column>
+          </Grid>
+        )}
+      </SectionContainer>
+      {isProfileUserAuthUser && (
+        <>
+          <Segment basic>
+            <ActivityList />
+          </Segment>
+        </>
       )}
-    </SectionContainer>
+    </>
   )
 }
 

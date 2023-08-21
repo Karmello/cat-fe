@@ -31,7 +31,7 @@ if (envElement) {
   env = JSON.parse(decodeURIComponent(envElement.innerHTML))
 }
 
-ReactDOM.hydrate(
+ReactDOM[process.env.NODE_ENV === 'production' ? 'hydrate' : 'render'](
   <BrowserRouter>
     <EnvContextProvider
       awsBucketUrl={env.AWS_BUCKET_URL || process.env.AWS_BUCKET_URL}

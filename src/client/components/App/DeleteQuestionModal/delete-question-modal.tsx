@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { Button, Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
@@ -6,13 +7,18 @@ import { useTranslation } from 'react-i18next'
 import { displaySnackBar } from 'client/services'
 import { useDeleteQuestion } from 'client/api'
 import { ModalDialog } from 'client/components'
-import { useModalDialogContext } from 'client/hooks'
+import { useModalDialogContext, useQuestionContext, usePage } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
 const DeleteQuestionModal = () => {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
+  const { pathname } = useLocation()
+
+  const { navigateTo } = usePage()
+
+  const { currentQuestion } = useQuestionContext()
 
   const {
     showDeleteQuestionModal,
@@ -32,6 +38,9 @@ const DeleteQuestionModal = () => {
       if (data?.msg) {
         displaySnackBar(data.msg)
       }
+      if (pathname === '/question') {
+        navigateTo({ path: '/browse' })
+      }
     },
     onError: err => {
       toggleDeleteQuestionModal(false)
@@ -46,7 +55,7 @@ const DeleteQuestionModal = () => {
 
     const onDelete = () => {
       deleteQuestion({
-        questionId: activeQuestionId,
+        questionId: activeQuestionId || currentQuestion._id.toString(),
       })
     }
 
@@ -86,6 +95,7 @@ const DeleteQuestionModal = () => {
       />
     )
   }, [
+    currentQuestion?._id,
     showDeleteQuestionModal,
     activeQuestionId,
     isDeleting,
