@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Header } from 'semantic-ui-react'
 
 import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'atw-shared/utils'
 import { useGetUserActivity } from 'client/api'
@@ -13,6 +14,10 @@ const ActivityList = () => {
   const { data: activityData, isFetching: isFetchingActivities } = useGetUserActivity()
 
   const renderActivityItem = (item: IActivity) => {
+    const onQuestionLinkClick = () => {
+      window.open(getQuestionUrl(item._id.toString()), '_blank')
+    }
+
     return (
       <div className={styles.activityItem}>
         <div className={styles.actionColumn}>
@@ -29,9 +34,7 @@ const ActivityList = () => {
           </span>
         </div>
         <div className={styles.linkColumn}>
-          <a href={getQuestionUrl(item._id.toString())} target="_blank" rel="noreferrer">
-            {item.text}
-          </a>
+          <Header as="h4" content={item.text} onClick={onQuestionLinkClick} />
         </div>
       </div>
     )

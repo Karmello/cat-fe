@@ -5,8 +5,9 @@
 .activityItem {
   width: 100%;
   display: flex;
+  align-items: center;
   color: var(--text);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .activityItem > div {
@@ -15,7 +16,8 @@
 
 @media only screen and (max-width: 700px) {
   .activityItem {
-    flex-direction: column;
+    flex-direction: column-reverse;
+    align-items: flex-start;
   }
 }
 
@@ -32,4 +34,10 @@
 
 .linkColumn {
   flex: 3;
+}
+
+.linkColumn h4 {
+  color: var(--text) !important;
+  cursor: pointer !important;
+  display: inline;
 }
