@@ -23,6 +23,7 @@ export default {
           login: 'Login',
         },
       },
+      loggedInAs: 'Logged in as',
     },
     footer: {
       section1: {
@@ -69,6 +70,7 @@ export default {
           login: 'Zaloguj',
         },
       },
+      loggedInAs: 'Zalogowano jako',
     },
     footer: {
       section1: {
