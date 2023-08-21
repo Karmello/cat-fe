@@ -6,13 +6,15 @@ import { Modal, TransitionablePortal } from 'semantic-ui-react'
 import { Question } from 'client/components'
 import { useGetQuestion, useGetTopQuestions } from 'client/api'
 import { displaySnackBar } from 'client/services'
-import { useModalDialogContext } from 'client/hooks'
+import { useModalDialogContext, useQuestionContext } from 'client/hooks'
 
 import styles from './question-modal.module.scss'
 
 const QuestionModal = () => {
   const queryClient = useQueryClient()
   const { pathname } = useLocation()
+
+  const { setCurrentQuestion } = useQuestionContext()
 
   const {
     showQuestionModal,
@@ -71,6 +73,7 @@ const QuestionModal = () => {
         toggleQuestionModal(false)
         setActiveQuestionId(null)
         setActiveQuestionNo(undefined)
+        setCurrentQuestion(null)
       }
     }
 
