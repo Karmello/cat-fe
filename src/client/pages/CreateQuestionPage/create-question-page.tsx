@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { PageKey } from 'client/utils'
-import { SectionContainer } from 'client/components'
+import { SectionContainer, QuestionModal } from 'client/components'
 import { useGetQuestionCategories, useCreateQuestion } from 'client/api'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 
@@ -19,8 +19,12 @@ import NewQuestionForm from './NewQuestionForm/new-question-form'
 const CreateQuestionPage = () => {
   const { i18n } = useTranslation()
 
-  const { toggleNoAccessModal, toggleQuestionModal, setActiveQuestionId } =
-    useModalDialogContext()
+  const {
+    showQuestionModal,
+    toggleNoAccessModal,
+    toggleQuestionModal,
+    setActiveQuestionId,
+  } = useModalDialogContext()
 
   const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
@@ -71,18 +75,21 @@ const CreateQuestionPage = () => {
   }
 
   return (
-    <SectionContainer name={PageKey.CreateQuestionPage}>
-      <NewQuestionForm
-        form={form}
-        onSubmit={() => {
-          handleCreateQuestion()
-        }}
-        isCreatingQuestion={isCreatingQuestion}
-        isFetchingCategories={isFetchingCategories}
-        categories={categories ? categories[i18n.language.toLowerCase()] : []}
-      />
-      <Divider hidden section />
-    </SectionContainer>
+    <>
+      <SectionContainer name={PageKey.CreateQuestionPage}>
+        <NewQuestionForm
+          form={form}
+          onSubmit={() => {
+            handleCreateQuestion()
+          }}
+          isCreatingQuestion={isCreatingQuestion}
+          isFetchingCategories={isFetchingCategories}
+          categories={categories ? categories[i18n.language.toLowerCase()] : []}
+        />
+        <Divider hidden section />
+      </SectionContainer>
+      {showQuestionModal && <QuestionModal />}
+    </>
   )
 }
 

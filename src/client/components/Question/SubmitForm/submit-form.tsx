@@ -39,7 +39,8 @@ const SubmitForm = ({ currentQuestion }: Props) => {
   const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
 
-  const { isInReanswerMode, setIsInReanswerMode, isMakingRequest } = useQuestionContext()
+  const { isInReanswerMode, setIsInReanswerMode, isMakingRequest, setCurrentQuestion } =
+    useQuestionContext()
 
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
   const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
@@ -101,8 +102,14 @@ const SubmitForm = ({ currentQuestion }: Props) => {
         return createAnswer({ question: currentQuestion, formValues })
           .then(() => {
             refetchQuestion().then(
-              () => reset(),
-              () => reset()
+              res => {
+                setCurrentQuestion(res.data.data[0])
+                reset()
+              },
+              () => {
+                setCurrentQuestion(null)
+                reset()
+              }
             )
           })
           .catch(err => {
@@ -117,12 +124,14 @@ const SubmitForm = ({ currentQuestion }: Props) => {
         return updateAnswer({ question: currentQuestion, formValues })
           .then(() => {
             refetchQuestion().then(
-              () => {
+              res => {
                 reset()
+                setCurrentQuestion(res.data.data[0])
                 setIsInReanswerMode(false)
               },
               () => {
                 reset()
+                setCurrentQuestion(null)
                 setIsInReanswerMode(false)
               }
             )

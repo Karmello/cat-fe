@@ -7,10 +7,15 @@ import { Question } from 'client/components'
 import { useGetQuestion, useGetTopQuestions } from 'client/api'
 import { displaySnackBar } from 'client/services'
 import { useModalDialogContext, useQuestionContext } from 'client/hooks'
+import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './question-modal.module.scss'
 
-const QuestionModal = () => {
+type Props = {
+  questionsData?: TQuestionsData
+}
+
+const QuestionModal = ({ questionsData }: Props) => {
   const queryClient = useQueryClient()
   const { pathname } = useLocation()
 
@@ -48,17 +53,20 @@ const QuestionModal = () => {
     if (activeQuestionId) {
       fetchQuestion().then(res => {
         if (res.isError && res.error?.msg) {
+          setCurrentQuestion(null)
           handleClose()
           displaySnackBar(res.error.msg)
           if (pathname === '/home') {
             fetchTopQuestions()
           }
         } else {
+          setCurrentQuestion(res.data.data[0])
           document.getElementById('question-modal')?.scrollTo(0, 0)
         }
       })
     }
   }, [
+    setCurrentQuestion,
     activeQuestionId,
     setActiveQuestionId,
     setActiveQuestionNo,
@@ -98,7 +106,7 @@ const QuestionModal = () => {
         >
           <Modal.Content className={styles.content}>
             <Question
-              data={data?.data[0]}
+              questionsData={questionsData}
               isMakingRequest={isMakingRequest}
               isLoadingQuestion={isLoadingQuestion}
             />

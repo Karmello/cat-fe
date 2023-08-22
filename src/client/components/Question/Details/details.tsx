@@ -5,17 +5,22 @@ import moment from 'moment'
 import { DATE_TIME_FORMAT } from 'client/utils'
 import { passedSince } from 'client/services'
 import { useQuestionContext } from 'client/hooks'
+import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './details.module.scss'
 
-const Details = () => {
+type Props = {
+  questionsData?: TQuestionsData
+}
+
+const Details = ({ questionsData }: Props) => {
   const { t, i18n } = useTranslation()
 
-  const { currentQuestion, currentQuestions } = useQuestionContext()
+  const { currentQuestion } = useQuestionContext()
 
   const submittedTimes =
     currentQuestion.submittedTimes ||
-    currentQuestions?.data.find(q => q._id.toString() === currentQuestion._id.toString())
+    questionsData?.data.find(q => q._id.toString() === currentQuestion._id.toString())
       ?.submittedTimes
 
   return (

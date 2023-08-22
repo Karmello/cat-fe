@@ -4,6 +4,7 @@ import { AccountStatus } from 'atw-shared/utils'
 import { getAccountStatus } from 'client/services'
 import { useAppContext, useQuestionContext } from 'client/hooks'
 import { UserAvatar } from 'client/components'
+import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import Categories from '../Categories/categories'
 import Details from '../Details/details'
@@ -11,7 +12,11 @@ import Details from '../Details/details'
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './title-box.module.scss'
 
-const TitleBox = () => {
+type Props = {
+  questionsData?: TQuestionsData
+}
+
+const TitleBox = ({ questionsData }: Props) => {
   const { authUser } = useAppContext()
   const { currentQuestion } = useQuestionContext()
 
@@ -48,7 +53,7 @@ const TitleBox = () => {
       {authUser ? (
         <>
           <Divider />
-          <Details />
+          <Details questionsData={questionsData} />
         </>
       ) : null}
     </div>

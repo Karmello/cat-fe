@@ -2,18 +2,11 @@ import { createContext, useContext, useState, ReactNode } from 'react'
 
 import { IQuestion } from 'atw-shared/utils'
 
-type TQuestionsData = {
-  count: number
-  data: IQuestion[]
-}
-
 type TQuestionContext = {
   currentQuestion: IQuestion
-  currentQuestions: TQuestionsData
   isInReanswerMode: boolean
   isMakingRequest: boolean
   setCurrentQuestion: (question: IQuestion) => void
-  setCurrentQuestions: (data: TQuestionsData) => void
   setIsInReanswerMode: (isInReanswerMode: boolean) => void
   setIsMakingRequest: (isMakingRequest: boolean) => void
 }
@@ -26,7 +19,6 @@ type Props = {
 
 export const QuestionContextProvider = ({ children }: Props) => {
   const [currentQuestion, setCurrentQuestion] = useState<IQuestion>(null)
-  const [currentQuestions, setCurrentQuestions] = useState<TQuestionsData>(null)
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
   const [isMakingRequest, setIsMakingRequest] = useState<boolean>(false)
 
@@ -34,11 +26,9 @@ export const QuestionContextProvider = ({ children }: Props) => {
     <QuestionContext.Provider
       value={{
         currentQuestion,
-        currentQuestions,
         isInReanswerMode,
         isMakingRequest,
         setCurrentQuestion,
-        setCurrentQuestions,
         setIsInReanswerMode,
         setIsMakingRequest,
       }}

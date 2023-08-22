@@ -12,7 +12,7 @@ import {
 
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
-type TData = {
+export type TData = {
   count: number
   data: IQuestion[]
 }

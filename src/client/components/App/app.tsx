@@ -17,7 +17,6 @@ import NoAccessModal from './NoAccessModal/no-access-modal'
 import DeleteQuestionModal from './DeleteQuestionModal/delete-question-modal'
 import TerminateQuestionModal from './TerminateQuestionModal/terminate-question-modal'
 import ReportQuestionModal from './ReportQuestionModal/report-question-modal'
-import QuestionModal from './QuestionModal/question-modal'
 import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
 
 const App = () => {
@@ -28,7 +27,6 @@ const App = () => {
 
   const {
     closeAllModals,
-    showQuestionModal,
     toggleQuestionModal,
     setActiveQuestionId,
     setActiveQuestionNo,
@@ -110,7 +108,6 @@ const App = () => {
           <TerminateQuestionModal />
           <ReportQuestionModal />
           <DeleteAccountModal />
-          {showQuestionModal && <QuestionModal />}
           <RootPage />
         </QuestionContextProvider>
       </div>

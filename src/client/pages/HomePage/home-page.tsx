@@ -70,9 +70,9 @@ const HomePage = () => {
         <UsersList />
         <Divider hidden />
         <QuestionsList
-          isLoading={topQuestions.isFetching}
-          data={topQuestions.data?.data}
           title={t('homePage.topQuestions.header')}
+          questionsData={topQuestions.data}
+          isLoading={topQuestions.isFetching}
         />
         <Divider hidden section />
       </>

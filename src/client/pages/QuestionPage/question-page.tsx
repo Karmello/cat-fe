@@ -6,11 +6,14 @@ import qs from 'qs'
 import { Question } from 'client/components'
 import { useGetQuestion } from 'client/api'
 import { displaySnackBar } from 'client/services'
+import { useQuestionContext } from 'client/hooks'
 
 import styles from './question-page.module.scss'
 
 const QuestionPage = () => {
   const { pathname, search } = useLocation()
+
+  const { setCurrentQuestion } = useQuestionContext()
 
   const { _id } = qs.parse(search.substring(1))
 
@@ -25,18 +28,20 @@ const QuestionPage = () => {
 
   useEffect(() => {
     fetchQuestion().then(res => {
-      if (res.isError && res.error?.msg) {
-        displaySnackBar(res.error.msg)
+      if (res.isSuccess) {
+        setCurrentQuestion(res.data.data[0])
+      } else {
+        setCurrentQuestion(null)
+        if (res.error?.msg) {
+          displaySnackBar(res.error.msg)
+        }
       }
     })
-  }, [pathname, search, fetchQuestion])
+  }, [pathname, search, fetchQuestion, setCurrentQuestion])
 
   return (
     <Segment raised loading={isLoadingQuestion} className={styles.container}>
-      <Question
-        data={data?.data[0]}
-        isMakingRequest={isFetchingQuestion || !data?.data?.length}
-      />
+      <Question isMakingRequest={isFetchingQuestion || !data?.data?.length} />
     </Segment>
   )
 }

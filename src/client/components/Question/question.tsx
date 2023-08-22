@@ -5,11 +5,10 @@ import { useSwipeable } from 'react-swipeable'
 import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 
-import { IQuestion } from 'atw-shared/utils'
 import { Loader } from 'client/components'
-import { useAppContext, useQuestionContext, useModalDialogContext } from 'client/hooks'
+import { useAppContext, useQuestionContext } from 'client/hooks'
 import { startQuestionSocket, stopQuestionSocket } from 'client/services'
-import { useGetTopQuestions, useGetQuestions, useCreateQuestion } from 'client/api'
+import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import ContextMenu from './ContextMenu/context-menu'
 import Navigation from './Navigation/navigation'
@@ -21,44 +20,21 @@ import ActionBtns from './ActionBtns/action-btns'
 import styles from './question.module.scss'
 
 type Props = {
-  data: IQuestion
+  questionsData?: TQuestionsData
   isMakingRequest: boolean
   isLoadingQuestion?: boolean
 }
 
-const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
+const Question = ({ questionsData, isMakingRequest, isLoadingQuestion }: Props) => {
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
   const [displayVotingDetails, setDisplayVotingDetails] = useState<boolean>(false)
 
-  const { authUser, browseQuestionsPageState } = useAppContext()
-  const { showQuestionModal, activeQuestionId } = useModalDialogContext()
+  const { authUser } = useAppContext()
 
-  const {
-    currentQuestion,
-    setCurrentQuestion,
-    setCurrentQuestions,
-    isInReanswerMode,
-    setIsMakingRequest,
-  } = useQuestionContext()
-
-  const { data: createQuestionData } = useCreateQuestion()
-
-  const { tabKey, user, categories, search, pageNo } = browseQuestionsPageState
-
-  const { data: questionsData } = useGetQuestions({
-    showQuestionModal,
-    params: {
-      filter: tabKey,
-      user,
-      search,
-      categories,
-      pageNo,
-    },
-  })
-
-  const { data: topQuestionsData } = useGetTopQuestions({ showQuestionModal })
+  const { currentQuestion, setCurrentQuestion, isInReanswerMode, setIsMakingRequest } =
+    useQuestionContext()
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => {
@@ -72,38 +48,6 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
   useEffect(() => {
     setIsMakingRequest(isMakingRequest)
   }, [isMakingRequest, setIsMakingRequest])
-
-  useEffect(() => {
-    if (pathname === '/home') {
-      setCurrentQuestions(topQuestionsData)
-      setCurrentQuestion(
-        data || topQuestionsData?.data.find(q => q._id === activeQuestionId)
-      )
-    } else if (pathname === '/browse') {
-      setCurrentQuestions(questionsData)
-      setCurrentQuestion(
-        data || questionsData?.data.find(q => q._id === activeQuestionId)
-      )
-    } else if (pathname === '/create') {
-      setCurrentQuestions(null)
-      setCurrentQuestion(data || createQuestionData?.question)
-    } else if (['/random', '/question'].includes(pathname)) {
-      setCurrentQuestions(null)
-      setCurrentQuestion(data || null)
-    } else {
-      setCurrentQuestions(null)
-      setCurrentQuestion(null)
-    }
-  }, [
-    data,
-    createQuestionData?.question,
-    activeQuestionId,
-    pathname,
-    questionsData,
-    topQuestionsData,
-    setCurrentQuestion,
-    setCurrentQuestions,
-  ])
 
   useLayoutEffect(() => {
     if (!isMakingRequest) {
@@ -120,14 +64,26 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
   }, [authUser, isInReanswerMode, currentQuestion, isMakingRequest])
 
   useEffect(() => {
-    if (!isInReanswerMode && data?.answeredStats && !isEmpty(data?.answeredStats)) {
-      startQuestionSocket(queryClient, data._id.toString())
+    if (
+      !isInReanswerMode &&
+      currentQuestion?.answeredStats &&
+      !isEmpty(currentQuestion?.answeredStats)
+    ) {
+      startQuestionSocket(queryClient, currentQuestion._id.toString())
     } else {
       stopQuestionSocket()
     }
-  }, [queryClient, data?._id, data?.answeredStats, isInReanswerMode])
+  }, [
+    queryClient,
+    currentQuestion?._id,
+    currentQuestion?.answeredStats,
+    isInReanswerMode,
+  ])
 
-  if (!currentQuestion) return null
+  if (!currentQuestion) {
+    setCurrentQuestion(null)
+    return null
+  }
 
   const useSwipeHandlers = ['/home', '/browse', '/random'].includes(pathname)
 
@@ -140,11 +96,11 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
               <ContextMenu />
             </div>
             <div>
-              <Navigation />
+              <Navigation questionsData={questionsData} />
             </div>
           </div>
           <Divider hidden />
-          <TitleBox />
+          <TitleBox questionsData={questionsData} />
           <Segment basic>
             <Divider hidden />
             {displayVotingDetails ? (

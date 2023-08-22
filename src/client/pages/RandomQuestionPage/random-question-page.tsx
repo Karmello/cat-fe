@@ -5,6 +5,7 @@ import { Segment, Button, Header } from 'semantic-ui-react'
 import { useGetRandomQuestionsIds, useGetQuestion } from 'client/api'
 import { Question, Loader } from 'client/components'
 import { displaySnackBar } from 'client/services'
+import { useQuestionContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './random-question-page.module.scss'
@@ -14,6 +15,8 @@ const RandomQuestionPage = () => {
   const [activeIndex, setActiveIndex] = useState<number>(null)
   const [isMakingRequest, setIsMakingRequest] = useState<boolean>(true)
   const [isInitialRequest, setIsInitialRequest] = useState<boolean>(true)
+
+  const { setCurrentQuestion } = useQuestionContext()
 
   const { data: randomIdsData, refetch: fetchRandomIds } = useGetRandomQuestionsIds({
     onSuccess: data => {
@@ -32,7 +35,6 @@ const RandomQuestionPage = () => {
   })
 
   const {
-    data: questionData,
     refetch: fetchQuestion,
     isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
@@ -46,7 +48,12 @@ const RandomQuestionPage = () => {
       fetchRandomIds()
     } else if (activeIndex < randomIdsData?.data.length) {
       setIsMakingRequest(true)
-      fetchQuestion().then(() => {
+      fetchQuestion().then(res => {
+        if (res.isSuccess) {
+          setCurrentQuestion(res.data.data[0])
+        } else {
+          setCurrentQuestion(null)
+        }
         setIsMakingRequest(false)
         setIsInitialRequest(false)
       })
@@ -79,10 +86,7 @@ const RandomQuestionPage = () => {
             className={globalStyles.secondaryBtn}
             disabled={isLoadingQuestion}
           />
-          <Question
-            isMakingRequest={isMakingRequest || isFetchingQuestion}
-            data={questionData?.data[0]}
-          />
+          <Question isMakingRequest={isMakingRequest || isFetchingQuestion} />
         </>
       )}
       <Loader active={isMakingRequest && isInitialRequest} />
