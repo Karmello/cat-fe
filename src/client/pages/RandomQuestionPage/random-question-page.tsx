@@ -35,6 +35,7 @@ const RandomQuestionPage = () => {
   })
 
   const {
+    data: questionData,
     refetch: fetchQuestion,
     isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
@@ -86,7 +87,10 @@ const RandomQuestionPage = () => {
             className={globalStyles.secondaryBtn}
             disabled={isLoadingQuestion}
           />
-          <Question isMakingRequest={isMakingRequest || isFetchingQuestion} />
+          <Question
+            question={questionData?.data[0]}
+            isMakingRequest={isMakingRequest || isFetchingQuestion}
+          />
         </>
       )}
       <Loader active={isMakingRequest && isInitialRequest} />

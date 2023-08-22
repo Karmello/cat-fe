@@ -2,25 +2,24 @@ import { Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import moment from 'moment'
 
+import { IQuestion } from 'atw-shared/utils'
 import { DATE_TIME_FORMAT } from 'client/utils'
 import { passedSince } from 'client/services'
-import { useQuestionContext } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './details.module.scss'
 
 type Props = {
+  question: IQuestion
   questionsData?: TQuestionsData
 }
 
-const Details = ({ questionsData }: Props) => {
+const Details = ({ question, questionsData }: Props) => {
   const { t, i18n } = useTranslation()
 
-  const { currentQuestion } = useQuestionContext()
-
   const submittedTimes =
-    currentQuestion.submittedTimes ||
-    questionsData?.data.find(q => q._id.toString() === currentQuestion._id.toString())
+    question.submittedTimes ||
+    questionsData?.data.find(q => q._id.toString() === question._id.toString())
       ?.submittedTimes
 
   return (
@@ -28,28 +27,28 @@ const Details = ({ questionsData }: Props) => {
       <div className={styles.paragraph}>
         <span>
           {t('question.content.creationTimePassed', {
-            timePassed: passedSince(currentQuestion.createdAt, i18n.language),
+            timePassed: passedSince(question.createdAt, i18n.language),
           })}
         </span>
         <span>
           {t('question.content.creationDateTime', {
-            dateTime: moment(currentQuestion.createdAt)
+            dateTime: moment(question.createdAt)
               .locale(i18n.language)
               .format(DATE_TIME_FORMAT),
           })}
         </span>
       </div>
-      {currentQuestion.terminatedAt ? (
+      {question.terminatedAt ? (
         <div className={styles.paragraph}>
           <span>
             {t('question.content.terminationTimePassed', {
-              timePassed: passedSince(currentQuestion.terminatedAt, i18n.language),
+              timePassed: passedSince(question.terminatedAt, i18n.language),
             })}
           </span>
           <span>
-            {currentQuestion.terminatedAt &&
+            {question.terminatedAt &&
               t('question.content.terminationDateTime', {
-                dateTime: moment(currentQuestion.terminatedAt)
+                dateTime: moment(question.terminatedAt)
                   .locale(i18n.language)
                   .format(DATE_TIME_FORMAT),
               })}

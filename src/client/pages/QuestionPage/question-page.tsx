@@ -18,7 +18,7 @@ const QuestionPage = () => {
   const { _id } = qs.parse(search.substring(1))
 
   const {
-    data,
+    data: questionData,
     refetch: fetchQuestion,
     isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
@@ -41,7 +41,10 @@ const QuestionPage = () => {
 
   return (
     <Segment raised loading={isLoadingQuestion} className={styles.container}>
-      <Question isMakingRequest={isFetchingQuestion || !data?.data?.length} />
+      <Question
+        question={questionData?.data[0]}
+        isMakingRequest={isFetchingQuestion || !questionData?.data?.length}
+      />
     </Segment>
   )
 }

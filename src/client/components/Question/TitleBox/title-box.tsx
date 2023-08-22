@@ -1,8 +1,8 @@
 import { Header, Divider } from 'semantic-ui-react'
 
-import { AccountStatus } from 'atw-shared/utils'
+import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { getAccountStatus } from 'client/services'
-import { useAppContext, useQuestionContext } from 'client/hooks'
+import { useAppContext } from 'client/hooks'
 import { UserAvatar } from 'client/components'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
@@ -13,19 +13,19 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './title-box.module.scss'
 
 type Props = {
+  question: IQuestion
   questionsData?: TQuestionsData
 }
 
-const TitleBox = ({ questionsData }: Props) => {
+const TitleBox = ({ question, questionsData }: Props) => {
   const { authUser } = useAppContext()
-  const { currentQuestion } = useQuestionContext()
 
   const accountStatus = getAccountStatus(authUser)
 
-  const displayAsTerminated = authUser && currentQuestion.terminatedAt
+  const displayAsTerminated = authUser && question.terminatedAt
 
   const onAvatarClick = () => {
-    window.open('/profile?_id=' + currentQuestion.creatorId, '_blank')
+    window.open('/profile?_id=' + question.creatorId, '_blank')
   }
 
   return (
@@ -37,14 +37,14 @@ const TitleBox = ({ questionsData }: Props) => {
             className={globalStyles.text}
             style={{ textDecoration: displayAsTerminated ? 'line-through' : 'initial' }}
           >
-            {currentQuestion.text}
+            {question.text}
           </Header>
           <Divider hidden />
-          <Categories />
+          <Categories question={question} />
         </div>
         <div>
           <UserAvatar
-            userId={String(currentQuestion.creatorId)}
+            userId={String(question.creatorId)}
             size="M"
             onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
           />
@@ -53,7 +53,7 @@ const TitleBox = ({ questionsData }: Props) => {
       {authUser ? (
         <>
           <Divider />
-          <Details questionsData={questionsData} />
+          <Details question={question} questionsData={questionsData} />
         </>
       ) : null}
     </div>

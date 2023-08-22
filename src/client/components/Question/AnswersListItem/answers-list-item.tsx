@@ -1,14 +1,13 @@
 import { Form, Header, Divider } from 'semantic-ui-react'
 import classNames from 'classnames'
 
-import { useQuestionContext } from 'client/hooks'
-
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './answers-list-item.module.scss'
 
 type Props = {
   index: number
   disabled?: boolean
+  isLast?: boolean
   leftCell?: {
     checkBox: {
       value: number
@@ -18,6 +17,7 @@ type Props = {
   }
   middleCell: {
     header: {
+      content: string
       marked?: boolean
       onClick?: () => void
     }
@@ -30,13 +30,14 @@ type Props = {
   }
 }
 
-const AnswersListItem = ({ index, disabled, leftCell, middleCell, rightCell }: Props) => {
-  const { currentQuestion } = useQuestionContext()
-
-  const { options } = currentQuestion
-
-  const isLast = index === options.length - 1
-
+const AnswersListItem = ({
+  index,
+  disabled,
+  isLast,
+  leftCell,
+  middleCell,
+  rightCell,
+}: Props) => {
   return (
     <>
       <div className={styles.table}>
@@ -62,7 +63,7 @@ const AnswersListItem = ({ index, disabled, leftCell, middleCell, rightCell }: P
               middleCell.header.onClick ? styles.pointer : undefined
             )}
             as="h4"
-            content={options[index]}
+            content={middleCell.header.content}
             disabled={disabled}
             onClick={middleCell.header.onClick}
           />

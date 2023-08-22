@@ -23,10 +23,10 @@ import AnswersListItem from '../AnswersListItem/answers-list-item'
 import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
-  currentQuestion: IQuestion
+  question: IQuestion
 }
 
-const SubmitForm = ({ currentQuestion }: Props) => {
+const SubmitForm = ({ question }: Props) => {
   const { t } = useTranslation()
 
   const {
@@ -46,14 +46,12 @@ const SubmitForm = ({ currentQuestion }: Props) => {
   const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
 
   const { refetch: refetchQuestion } = useGetQuestion({
-    questionId: currentQuestion?._id.toString(),
+    questionId: question?._id.toString(),
   })
 
   const isLoading = isMakingRequest || isCreatingAnswer || isUpdatingAnswer
 
-  const defaultValues = getSubmitQuestionInitialValues(
-    isInReanswerMode ? currentQuestion : null
-  )
+  const defaultValues = getSubmitQuestionInitialValues(isInReanswerMode ? question : null)
 
   const {
     control,
@@ -70,12 +68,12 @@ const SubmitForm = ({ currentQuestion }: Props) => {
 
   useEffect(() => {
     reset()
-  }, [currentQuestion._id, reset])
+  }, [question._id, reset])
 
   const {
     options,
     selectableOptions: { exact, range },
-  } = currentQuestion
+  } = question
 
   const selectedAnswersCount = values(votes).filter(selected => selected).length
 
@@ -99,7 +97,7 @@ const SubmitForm = ({ currentQuestion }: Props) => {
       if (!values(formValues.votes).some(selected => selected)) return
 
       if (!isInReanswerMode) {
-        return createAnswer({ question: currentQuestion, formValues })
+        return createAnswer({ question, formValues })
           .then(() => {
             refetchQuestion().then(
               res => {
@@ -121,7 +119,7 @@ const SubmitForm = ({ currentQuestion }: Props) => {
             }
           })
       } else {
-        return updateAnswer({ question: currentQuestion, formValues })
+        return updateAnswer({ question, formValues })
           .then(() => {
             refetchQuestion().then(
               res => {
@@ -152,7 +150,7 @@ const SubmitForm = ({ currentQuestion }: Props) => {
 
   return (
     <>
-      <NumOfAnswersInfo missingAnswersNo={missingAnswersNo} />
+      <NumOfAnswersInfo question={question} missingAnswersNo={missingAnswersNo} />
       <Divider hidden />
       <Form
         onSubmit={handleSubmit(data => {
@@ -195,9 +193,10 @@ const SubmitForm = ({ currentQuestion }: Props) => {
 
                   return (
                     <AnswersListItem
-                      key={currentQuestion._id.toString() + '_' + i}
+                      key={question._id.toString() + '_' + i}
                       index={i}
                       disabled={isLoading}
+                      isLast={i === options.length - 1}
                       leftCell={{
                         checkBox: {
                           value: i,
@@ -207,6 +206,7 @@ const SubmitForm = ({ currentQuestion }: Props) => {
                       }}
                       middleCell={{
                         header: {
+                          content: answer,
                           onClick,
                         },
                       }}

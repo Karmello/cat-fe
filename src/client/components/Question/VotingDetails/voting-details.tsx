@@ -13,17 +13,17 @@ import AnswersListItem from '../AnswersListItem/answers-list-item'
 import styles from './voting-details.module.scss'
 
 type Props = {
-  currentQuestion: IQuestion
+  question: IQuestion
 }
 
-const VotingDetails = ({ currentQuestion }: Props) => {
+const VotingDetails = ({ question }: Props) => {
   const { isMakingRequest } = useQuestionContext()
 
   useEffect(() => {
     document.getElementById('columnChartContainer')?.scrollTo(0, 0)
-  }, [currentQuestion._id])
+  }, [question._id])
 
-  const votesData = getVotesData(currentQuestion)
+  const votesData = getVotesData(question)
   const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
   const statsData = getStatsData(votesData, totalVotesNum)
   const columnChartData = statsData.filter(item => item.votes > 0)
@@ -32,7 +32,7 @@ const VotingDetails = ({ currentQuestion }: Props) => {
     <div className={styles.container}>
       <div className={styles.tableContainer}>
         <div id="question-stats-list">
-          {currentQuestion.options.map((text, i) => {
+          {question.options.map((text, i) => {
             const votesCount = statsData[i]
               ? statsData[i].votes > 0
                 ? `${statsData[i].votes}x`
@@ -43,10 +43,12 @@ const VotingDetails = ({ currentQuestion }: Props) => {
               <AnswersListItem
                 key={i}
                 index={i}
+                isLast={i === question.options.length - 1}
                 middleCell={{
                   header: {
+                    content: text,
                     marked:
-                      i < currentQuestion.options.length &&
+                      i < question.options.length &&
                       votesData[i] &&
                       votesData[i].didAuthUserVote,
                   },

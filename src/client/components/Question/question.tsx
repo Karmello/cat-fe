@@ -5,6 +5,7 @@ import { useSwipeable } from 'react-swipeable'
 import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 
+import { IQuestion } from 'atw-shared/utils'
 import { Loader } from 'client/components'
 import { useAppContext, useQuestionContext } from 'client/hooks'
 import { startQuestionSocket, stopQuestionSocket } from 'client/services'
@@ -20,12 +21,18 @@ import ActionBtns from './ActionBtns/action-btns'
 import styles from './question.module.scss'
 
 type Props = {
+  question: IQuestion
   questionsData?: TQuestionsData
   isMakingRequest: boolean
   isLoadingQuestion?: boolean
 }
 
-const Question = ({ questionsData, isMakingRequest, isLoadingQuestion }: Props) => {
+const Question = ({
+  question,
+  questionsData,
+  isMakingRequest,
+  isLoadingQuestion,
+}: Props) => {
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
@@ -33,8 +40,7 @@ const Question = ({ questionsData, isMakingRequest, isLoadingQuestion }: Props) 
 
   const { authUser } = useAppContext()
 
-  const { currentQuestion, setCurrentQuestion, isInReanswerMode, setIsMakingRequest } =
-    useQuestionContext()
+  const { isInReanswerMode, setIsMakingRequest } = useQuestionContext()
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => {
@@ -53,35 +59,29 @@ const Question = ({ questionsData, isMakingRequest, isLoadingQuestion }: Props) 
     if (!isMakingRequest) {
       if (
         authUser &&
-        (currentQuestion?.terminatedAt ||
-          (!isInReanswerMode && currentQuestion?.answeredStats?.byRequestor.length > 0))
+        (question?.terminatedAt ||
+          (!isInReanswerMode && question?.answeredStats?.byRequestor.length > 0))
       ) {
         setDisplayVotingDetails(true)
       } else {
         setDisplayVotingDetails(false)
       }
     }
-  }, [authUser, isInReanswerMode, currentQuestion, isMakingRequest])
+  }, [authUser, isInReanswerMode, question, isMakingRequest])
 
   useEffect(() => {
     if (
       !isInReanswerMode &&
-      currentQuestion?.answeredStats &&
-      !isEmpty(currentQuestion?.answeredStats)
+      question?.answeredStats &&
+      !isEmpty(question?.answeredStats)
     ) {
-      startQuestionSocket(queryClient, currentQuestion._id.toString())
+      startQuestionSocket(queryClient, question._id.toString())
     } else {
       stopQuestionSocket()
     }
-  }, [
-    queryClient,
-    currentQuestion?._id,
-    currentQuestion?.answeredStats,
-    isInReanswerMode,
-  ])
+  }, [queryClient, question?._id, question?.answeredStats, isInReanswerMode])
 
-  if (!currentQuestion) {
-    setCurrentQuestion(null)
+  if (!question) {
     return null
   }
 
@@ -93,25 +93,25 @@ const Question = ({ questionsData, isMakingRequest, isLoadingQuestion }: Props) 
         <div className={styles.verticalStretch}>
           <div className={styles.topBar}>
             <div>
-              <ContextMenu />
+              <ContextMenu question={question} />
             </div>
             <div>
               <Navigation questionsData={questionsData} />
             </div>
           </div>
           <Divider hidden />
-          <TitleBox questionsData={questionsData} />
+          <TitleBox question={question} questionsData={questionsData} />
           <Segment basic>
             <Divider hidden />
             {displayVotingDetails ? (
-              <VotingDetails currentQuestion={currentQuestion} />
+              <VotingDetails question={question} />
             ) : !isLoadingQuestion ? (
-              <SubmitForm currentQuestion={currentQuestion} />
+              <SubmitForm question={question} />
             ) : null}
           </Segment>
         </div>
         <Divider section />
-        <ActionBtns />
+        <ActionBtns question={question} />
         <Divider hidden />
       </div>
       <Loader active={isMakingRequest} />

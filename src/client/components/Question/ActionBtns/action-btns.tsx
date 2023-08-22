@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 
-import { ApiUrlPath, AppMsgType } from 'atw-shared/utils'
+import { ApiUrlPath, AppMsgType, IQuestion } from 'atw-shared/utils'
 import { APP_ICONS } from 'client/utils'
 import { useAppContext, useQuestionContext, useModalDialogContext } from 'client/hooks'
 import { displaySnackBar, displaySnackBarWithLink } from 'client/services'
@@ -14,14 +14,17 @@ import { TData as TGetQuestionData } from 'client/api/useGetQuestion/useGetQuest
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './action-btns.module.scss'
 
-const ActionBtns = () => {
+type Props = {
+  question: IQuestion
+}
+
+const ActionBtns = ({ question }: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
   const { authUser } = useAppContext()
-  const { currentQuestion, isInReanswerMode, setCurrentQuestion, isMakingRequest } =
-    useQuestionContext()
+  const { isInReanswerMode, setCurrentQuestion, isMakingRequest } = useQuestionContext()
 
   const { toggleQuestionModal, setActiveQuestionId, setActiveQuestionNo } =
     useModalDialogContext()
@@ -34,11 +37,11 @@ const ActionBtns = () => {
 
   const onFollowBtnClick = () => {
     if (isFollowable) {
-      if (!currentQuestion.isRequestorFollowing) {
-        followQuestion({ questionId: String(currentQuestion?._id) })
+      if (!question.isRequestorFollowing) {
+        followQuestion({ questionId: String(question?._id) })
           .then(() => {
             queryClient.setQueryData(
-              [ApiUrlPath.GetQuestion, currentQuestion?._id.toString()],
+              [ApiUrlPath.GetQuestion, question?._id.toString()],
               (data: TGetQuestionData) => {
                 return {
                   ...data,
@@ -54,10 +57,10 @@ const ActionBtns = () => {
             }
           })
       } else {
-        unfollowQuestion({ questionId: String(currentQuestion?._id) })
+        unfollowQuestion({ questionId: String(question?._id) })
           .then(() => {
             queryClient.setQueryData(
-              [ApiUrlPath.GetQuestion, currentQuestion?._id.toString()],
+              [ApiUrlPath.GetQuestion, question?._id.toString()],
               (data: TGetQuestionData) => {
                 return {
                   ...data,
@@ -85,7 +88,7 @@ const ActionBtns = () => {
   }
 
   const onShareBtnClick = () => {
-    const href = window.location.origin + '/question?_id=' + currentQuestion._id
+    const href = window.location.origin + '/question?_id=' + question._id
     copyToClipboard(href)
     displaySnackBarWithLink(
       {
@@ -100,7 +103,7 @@ const ActionBtns = () => {
   }
 
   const displayCloseBtn = ['/home', '/browse', '/create'].includes(pathname)
-  const isFollowable = authUser && authUser._id !== currentQuestion.creatorId
+  const isFollowable = authUser && authUser._id !== question.creatorId
 
   if (isInReanswerMode) {
     return null
@@ -111,11 +114,9 @@ const ActionBtns = () => {
       {isFollowable && (
         <Button
           className={globalStyles.secondaryBtn}
-          icon={
-            currentQuestion.isRequestorFollowing ? APP_ICONS.unfollow : APP_ICONS.followed
-          }
+          icon={question.isRequestorFollowing ? APP_ICONS.unfollow : APP_ICONS.followed}
           content={
-            currentQuestion.isRequestorFollowing
+            question.isRequestorFollowing
               ? t('question.buttons.unfollow')
               : t('question.buttons.follow')
           }

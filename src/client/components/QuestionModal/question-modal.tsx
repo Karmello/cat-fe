@@ -34,7 +34,7 @@ const QuestionModal = ({ questionsData }: Props) => {
   } = useModalDialogContext()
 
   const {
-    data,
+    data: questionData,
     refetch: fetchQuestion,
     isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
@@ -106,6 +106,7 @@ const QuestionModal = ({ questionsData }: Props) => {
         >
           <Modal.Content className={styles.content}>
             <Question
+              question={questionData?.data[0]}
               questionsData={questionsData}
               isMakingRequest={isMakingRequest}
               isLoadingQuestion={isLoadingQuestion}
@@ -116,7 +117,7 @@ const QuestionModal = ({ questionsData }: Props) => {
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    data?.data,
+    questionData?.data,
     isFetchingQuestion,
     isLoadingQuestion,
     activeQuestionId,

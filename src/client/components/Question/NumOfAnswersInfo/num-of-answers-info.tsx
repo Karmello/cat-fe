@@ -1,7 +1,7 @@
 import { Icon, Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
-import { useQuestionContext } from 'client/hooks'
+import { IQuestion } from 'atw-shared/utils'
 import { getLocalLastUserConfig } from 'client/services'
 import { DEFAULT_THEME } from 'client/utils'
 
@@ -17,16 +17,16 @@ const iconImg = {
 }
 
 type Props = {
+  question: IQuestion
   missingAnswersNo: number
 }
 
-const NumOfAnswersInfo = ({ missingAnswersNo }: Props) => {
+const NumOfAnswersInfo = ({ question, missingAnswersNo }: Props) => {
   const { t } = useTranslation()
-  const { currentQuestion } = useQuestionContext()
 
   const {
     selectableOptions: { exact, range },
-  } = currentQuestion
+  } = question
 
   const content = exact
     ? t('common.question.selectExactly', { count: exact })
