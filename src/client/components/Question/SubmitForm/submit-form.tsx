@@ -5,6 +5,7 @@ import { useForm, UseFormReset, Controller } from 'react-hook-form'
 import { Divider, Form, Button } from 'semantic-ui-react'
 import values from 'lodash/values'
 
+import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { useCreateAnswer, useGetQuestion, useUpdateAnswer } from 'client/api'
 import { useAppContext, useQuestionContext, useModalDialogContext } from 'client/hooks'
@@ -21,7 +22,11 @@ import AnswersListItem from '../AnswersListItem/answers-list-item'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
-const SubmitForm = () => {
+type Props = {
+  currentQuestion: IQuestion
+}
+
+const SubmitForm = ({ currentQuestion }: Props) => {
   const { t } = useTranslation()
 
   const {
@@ -34,8 +39,7 @@ const SubmitForm = () => {
   const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
 
-  const { currentQuestion, isInReanswerMode, setIsInReanswerMode, isMakingRequest } =
-    useQuestionContext()
+  const { isInReanswerMode, setIsInReanswerMode, isMakingRequest } = useQuestionContext()
 
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
   const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()

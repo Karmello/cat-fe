@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Divider } from 'semantic-ui-react'
 
+import { IQuestion } from 'atw-shared/utils'
 import { useQuestionContext } from 'client/hooks'
 
 import { getStatsData, getVotesData, NoSwipeable } from './helpers'
@@ -11,8 +12,12 @@ import AnswersListItem from '../AnswersListItem/answers-list-item'
 
 import styles from './voting-details.module.scss'
 
-const VotingDetails = () => {
-  const { currentQuestion, isMakingRequest } = useQuestionContext()
+type Props = {
+  currentQuestion: IQuestion
+}
+
+const VotingDetails = ({ currentQuestion }: Props) => {
+  const { isMakingRequest } = useQuestionContext()
 
   useEffect(() => {
     document.getElementById('columnChartContainer')?.scrollTo(0, 0)

@@ -147,8 +147,11 @@ const Question = ({ data, isMakingRequest, isLoadingQuestion }: Props) => {
           <TitleBox />
           <Segment basic>
             <Divider hidden />
-            {displayVotingDetails && <VotingDetails />}
-            {!isLoadingQuestion && !displayVotingDetails && <SubmitForm />}
+            {displayVotingDetails ? (
+              <VotingDetails currentQuestion={currentQuestion} />
+            ) : !isLoadingQuestion ? (
+              <SubmitForm currentQuestion={currentQuestion} />
+            ) : null}
           </Segment>
         </div>
         <Divider section />
