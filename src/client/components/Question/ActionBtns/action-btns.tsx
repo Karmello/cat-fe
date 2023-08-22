@@ -20,7 +20,8 @@ const ActionBtns = () => {
   const queryClient = useQueryClient()
 
   const { authUser } = useAppContext()
-  const { currentQuestion, isInReanswerMode, setCurrentQuestion } = useQuestionContext()
+  const { currentQuestion, isInReanswerMode, setCurrentQuestion, isMakingRequest } =
+    useQuestionContext()
 
   const { toggleQuestionModal, setActiveQuestionId, setActiveQuestionNo } =
     useModalDialogContext()
@@ -120,6 +121,7 @@ const ActionBtns = () => {
           }
           onClick={onFollowBtnClick}
           loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
+          disabled={isMakingRequest}
         />
       )}
       <Button
@@ -127,12 +129,14 @@ const ActionBtns = () => {
         icon={APP_ICONS.share}
         content={t('common.buttons.share')}
         onClick={onShareBtnClick}
+        disabled={isMakingRequest}
       />
       {displayCloseBtn && (
         <Button
           className={globalStyles.secondaryBtn}
           content={t('common.buttons.close')}
           onClick={handleClose}
+          disabled={isMakingRequest}
         />
       )}
     </div>

@@ -3,10 +3,10 @@ import { Divider } from 'semantic-ui-react'
 
 import { useQuestionContext } from 'client/hooks'
 
-import ColumnChart from './ColumnChart/column-chart'
 import { getStatsData, getVotesData, NoSwipeable } from './helpers'
 import { SIZE_CONFIG } from './constants'
 
+import ColumnChart from './ColumnChart/column-chart'
 import AnswersListItem from '../AnswersListItem/answers-list-item'
 
 import styles from './voting-details.module.scss'

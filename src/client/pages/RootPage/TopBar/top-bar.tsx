@@ -150,7 +150,7 @@ const TopBar = () => {
       </div>
       {authUser && (
         <div className={classNames(globalStyles.centered, styles.authUserInfo)}>
-          <Header as="h5" className={globalStyles.text}>
+          <Header as="h5">
             {t('rootPage.topBar.loggedInAs') + ' ' + formatUsername(authUser.username)}
           </Header>
         </div>
