@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'atw-shared/utils'
@@ -23,14 +24,15 @@ const QuestionsList = ({
 }: Props) => {
   const { t } = useTranslation()
 
-  const { showQuestionModal, toggleQuestionModal, setActiveQuestionId } =
-    useModalDialogContext()
+  const [questionId, setQuestionId] = useState<string>(null)
+
+  const { showQuestionModal, toggleQuestionModal } = useModalDialogContext()
 
   const renderItem = (item: IQuestion, i: number) => {
     const onItemClick = () => {
       if (!isLoading) {
+        setQuestionId(item._id.toString())
         toggleQuestionModal(true)
-        setActiveQuestionId(item._id.toString())
       }
     }
 
@@ -57,7 +59,15 @@ const QuestionsList = ({
         isLoading={isLoading}
         noItemsMsg={t('common.info.nothingToDisplay')}
       />
-      {showQuestionModal && <QuestionModal questionsData={questionsData} />}
+      {showQuestionModal && (
+        <>
+          <QuestionModal
+            questionId={questionId}
+            setQuestionId={setQuestionId}
+            questionsData={questionsData}
+          />
+        </>
+      )}
     </>
   )
 }

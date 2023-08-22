@@ -24,9 +24,9 @@ const ActionBtns = ({ question }: Props) => {
   const queryClient = useQueryClient()
 
   const { authUser } = useAppContext()
-  const { isInReanswerMode, setCurrentQuestion, isMakingRequest } = useQuestionContext()
+  const { isInReanswerMode, isMakingRequest } = useQuestionContext()
 
-  const { toggleQuestionModal, setActiveQuestionId } = useModalDialogContext()
+  const { toggleQuestionModal } = useModalDialogContext()
 
   const { mutateAsync: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion()
@@ -80,9 +80,6 @@ const ActionBtns = ({ question }: Props) => {
 
   const handleClose = () => {
     toggleQuestionModal(false)
-    setActiveQuestionId(null)
-    setCurrentQuestion(null)
-    setCurrentQuestion(null)
   }
 
   const onShareBtnClick = () => {

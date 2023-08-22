@@ -19,18 +19,17 @@ import NewQuestionForm from './NewQuestionForm/new-question-form'
 const CreateQuestionPage = () => {
   const { i18n } = useTranslation()
 
-  const {
-    showQuestionModal,
-    toggleNoAccessModal,
-    toggleQuestionModal,
-    setActiveQuestionId,
-  } = useModalDialogContext()
+  const { showQuestionModal, toggleNoAccessModal, toggleQuestionModal } =
+    useModalDialogContext()
 
   const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
 
-  const { mutateAsync: createQuestion, isLoading: isCreatingQuestion } =
-    useCreateQuestion()
+  const {
+    data: questionData,
+    mutateAsync: createQuestion,
+    isLoading: isCreatingQuestion,
+  } = useCreateQuestion()
 
   const defaultValues = getCreateQuestionInitialValues()
 
@@ -59,7 +58,6 @@ const CreateQuestionPage = () => {
           form.reset()
           window.scrollTo(0, 0)
           toggleQuestionModal(true)
-          setActiveQuestionId(data.question._id.toString())
           if (data?.msg) {
             displaySnackBar(data.msg)
           }
@@ -88,7 +86,9 @@ const CreateQuestionPage = () => {
         />
         <Divider hidden section />
       </SectionContainer>
-      {showQuestionModal && <QuestionModal />}
+      {showQuestionModal && (
+        <QuestionModal questionId={questionData?.question._id.toString()} />
+      )}
     </>
   )
 }

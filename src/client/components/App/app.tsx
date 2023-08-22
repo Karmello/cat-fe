@@ -6,17 +6,15 @@ import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
 import { AppMsgCode, Filter } from 'atw-shared/utils'
 import { RootPage } from 'client/pages'
+import { displaySnackBar, getLocalAuthUser, removeLocalAuthUser } from 'client/services'
+
 import {
   useAppContext,
   useModalDialogContext,
   QuestionContextProvider,
 } from 'client/hooks'
-import { displaySnackBar, getLocalAuthUser, removeLocalAuthUser } from 'client/services'
 
 import NoAccessModal from './NoAccessModal/no-access-modal'
-import DeleteQuestionModal from './DeleteQuestionModal/delete-question-modal'
-import TerminateQuestionModal from './TerminateQuestionModal/terminate-question-modal'
-import ReportQuestionModal from './ReportQuestionModal/report-question-modal'
 import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
 
 const App = () => {
@@ -25,8 +23,7 @@ const App = () => {
   const { setAuthUser, setSettingsPageState, setBrowseQuestionsPageState } =
     useAppContext()
 
-  const { closeAllModals, toggleQuestionModal, setActiveQuestionId } =
-    useModalDialogContext()
+  const { closeAllModals, toggleQuestionModal } = useModalDialogContext()
 
   useEffect(() => {
     window.addEventListener('popstate', () => {
@@ -85,7 +82,6 @@ const App = () => {
         <div
           onClick={() => {
             toggleQuestionModal(false)
-            setActiveQuestionId(null)
           }}
         >
           <ToastContainer
@@ -99,9 +95,6 @@ const App = () => {
         </div>
         <QuestionContextProvider>
           <NoAccessModal />
-          <DeleteQuestionModal />
-          <TerminateQuestionModal />
-          <ReportQuestionModal />
           <DeleteAccountModal />
           <RootPage />
         </QuestionContextProvider>

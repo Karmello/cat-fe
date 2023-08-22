@@ -7,32 +7,28 @@ import { useTranslation } from 'react-i18next'
 import { displaySnackBar } from 'client/services'
 import { useDeleteQuestion } from 'client/api'
 import { ModalDialog } from 'client/components'
-import { useModalDialogContext, useQuestionContext, usePage } from 'client/hooks'
+import { useModalDialogContext, usePage } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
-const DeleteQuestionModal = () => {
+type Props = {
+  questionId: string
+}
+
+const DeleteQuestionModal = ({ questionId }: Props) => {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
   const { navigateTo } = usePage()
 
-  const { currentQuestion } = useQuestionContext()
-
-  const {
-    showDeleteQuestionModal,
-    toggleDeleteQuestionModal,
-    activeQuestionId,
-    toggleQuestionModal,
-    setActiveQuestionId,
-  } = useModalDialogContext()
+  const { showDeleteQuestionModal, toggleDeleteQuestionModal, toggleQuestionModal } =
+    useModalDialogContext()
 
   const { mutateAsync: deleteQuestion, isLoading: isDeleting } = useDeleteQuestion({
     onSuccess: data => {
       toggleDeleteQuestionModal(false)
       toggleQuestionModal(false)
-      setActiveQuestionId(null)
       if (data?.msg) {
         displaySnackBar(data.msg)
       }
@@ -53,7 +49,7 @@ const DeleteQuestionModal = () => {
 
     const onDelete = () => {
       deleteQuestion({
-        questionId: activeQuestionId || currentQuestion._id.toString(),
+        questionId,
       })
     }
 
@@ -93,9 +89,8 @@ const DeleteQuestionModal = () => {
       />
     )
   }, [
-    currentQuestion?._id,
+    questionId,
     showDeleteQuestionModal,
-    activeQuestionId,
     isDeleting,
     deleteQuestion,
     t,

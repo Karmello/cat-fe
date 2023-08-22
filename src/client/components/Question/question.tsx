@@ -12,7 +12,6 @@ import { startQuestionSocket, stopQuestionSocket } from 'client/services'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import ContextMenu from './ContextMenu/context-menu'
-import Navigation from './Navigation/navigation'
 import TitleBox from './TitleBox/title-box'
 import SubmitForm from './SubmitForm/submit-form'
 import VotingDetails from './VotingDetails/voting-details'
@@ -94,9 +93,6 @@ const Question = ({
           <div className={styles.topBar}>
             <div>
               <ContextMenu question={question} />
-            </div>
-            <div>
-              <Navigation question={question} questionsData={questionsData} />
             </div>
           </div>
           <Divider hidden />

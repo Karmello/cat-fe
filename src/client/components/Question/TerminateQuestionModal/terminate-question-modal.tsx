@@ -6,21 +6,23 @@ import { useTranslation } from 'react-i18next'
 import { displaySnackBar } from 'client/services'
 import { useTerminateQuestion, useGetQuestion } from 'client/api'
 import { ModalDialog } from 'client/components'
-import { useModalDialogContext, useQuestionContext } from 'client/hooks'
+import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
-const TerminateQuestionModal = () => {
+type Props = {
+  questionId: string
+}
+
+const TerminateQuestionModal = ({ questionId }: Props) => {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
 
-  const { currentQuestion } = useQuestionContext()
-
-  const { showTerminateQuestionModal, toggleTerminateQuestionModal, activeQuestionId } =
+  const { showTerminateQuestionModal, toggleTerminateQuestionModal } =
     useModalDialogContext()
 
   const { refetch: refetchQuestion } = useGetQuestion({
-    questionId: activeQuestionId || currentQuestion?._id.toString(),
+    questionId,
   })
 
   const { mutateAsync: terminateQuestion, isLoading: isTerminating } =
@@ -45,7 +47,7 @@ const TerminateQuestionModal = () => {
 
     const onTerminate = () => {
       terminateQuestion({
-        questionId: activeQuestionId || currentQuestion._id.toString(),
+        questionId,
       })
     }
 
@@ -85,10 +87,9 @@ const TerminateQuestionModal = () => {
       />
     )
   }, [
-    currentQuestion?._id,
+    questionId,
     toggleTerminateQuestionModal,
     showTerminateQuestionModal,
-    activeQuestionId,
     isTerminating,
     terminateQuestion,
     t,

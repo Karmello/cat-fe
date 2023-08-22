@@ -9,28 +9,25 @@ import { ReportReason } from 'atw-shared/utils'
 import { displaySnackBar } from 'client/services'
 import { useCreateReport } from 'client/api'
 import { ModalDialog } from 'client/components'
-import { useModalDialogContext, useQuestionContext } from 'client/hooks'
+import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './report-question-modal.module.scss'
+
+type Props = {
+  questionId: string
+}
 
 type FormValues = {
   reasons: ReportReason[]
 }
 
-const ReportQuestionModal = () => {
+const ReportQuestionModal = ({ questionId }: Props) => {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
 
-  const {
-    showReportQuestionModal,
-    toggleReportQuestionModal,
-    activeQuestionId,
-    toggleQuestionModal,
-    setActiveQuestionId,
-  } = useModalDialogContext()
-
-  const { currentQuestion } = useQuestionContext()
+  const { showReportQuestionModal, toggleReportQuestionModal, toggleQuestionModal } =
+    useModalDialogContext()
 
   const {
     control,
@@ -121,7 +118,7 @@ const ReportQuestionModal = () => {
             content={t('common.buttons.report')}
             onClick={handleSubmit(({ reasons }) => {
               return createReport({
-                questionId: activeQuestionId || currentQuestion._id.toString(),
+                questionId,
                 reasons,
               })
                 .then(data => {
@@ -133,7 +130,6 @@ const ReportQuestionModal = () => {
                 .catch(err => {
                   toggleReportQuestionModal(false)
                   toggleQuestionModal(false)
-                  setActiveQuestionId(null)
                   if (err?.msg) {
                     displaySnackBar(err.msg)
                   }

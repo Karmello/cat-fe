@@ -5,7 +5,10 @@ import { Segment, Button, Header } from 'semantic-ui-react'
 import { useGetRandomQuestionsIds, useGetQuestion } from 'client/api'
 import { Question, Loader } from 'client/components'
 import { displaySnackBar } from 'client/services'
-import { useQuestionContext } from 'client/hooks'
+
+import DeleteQuestionModal from 'client/components/Question/DeleteQuestionModal/delete-question-modal'
+import TerminateQuestionModal from 'client/components/Question/TerminateQuestionModal/terminate-question-modal'
+import ReportQuestionModal from 'client/components/Question/ReportQuestionModal/report-question-modal'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './random-question-page.module.scss'
@@ -15,8 +18,6 @@ const RandomQuestionPage = () => {
   const [activeIndex, setActiveIndex] = useState<number>(null)
   const [isMakingRequest, setIsMakingRequest] = useState<boolean>(true)
   const [isInitialRequest, setIsInitialRequest] = useState<boolean>(true)
-
-  const { setCurrentQuestion } = useQuestionContext()
 
   const { data: randomIdsData, refetch: fetchRandomIds } = useGetRandomQuestionsIds({
     onSuccess: data => {
@@ -49,12 +50,7 @@ const RandomQuestionPage = () => {
       fetchRandomIds()
     } else if (activeIndex < randomIdsData?.data.length) {
       setIsMakingRequest(true)
-      fetchQuestion().then(res => {
-        if (res.isSuccess) {
-          setCurrentQuestion(res.data.data[0])
-        } else {
-          setCurrentQuestion(null)
-        }
+      fetchQuestion().then(() => {
         setIsMakingRequest(false)
         setIsInitialRequest(false)
       })
@@ -91,6 +87,9 @@ const RandomQuestionPage = () => {
             question={questionData?.data[0]}
             isMakingRequest={isMakingRequest || isFetchingQuestion}
           />
+          <DeleteQuestionModal questionId={questionData?.data[0]._id.toString()} />
+          <TerminateQuestionModal questionId={questionData?.data[0]._id.toString()} />
+          <ReportQuestionModal questionId={questionData?.data[0]._id.toString()} />
         </>
       )}
       <Loader active={isMakingRequest && isInitialRequest} />

@@ -6,20 +6,25 @@ import { Modal, TransitionablePortal } from 'semantic-ui-react'
 import { Question } from 'client/components'
 import { useGetQuestion, useGetTopQuestions } from 'client/api'
 import { displaySnackBar } from 'client/services'
-import { useModalDialogContext, useQuestionContext } from 'client/hooks'
+import { useModalDialogContext } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
+import DeleteQuestionModal from 'client/components/Question/DeleteQuestionModal/delete-question-modal'
+import TerminateQuestionModal from 'client/components/Question/TerminateQuestionModal/terminate-question-modal'
+import ReportQuestionModal from 'client/components/Question/ReportQuestionModal/report-question-modal'
+
 import styles from './question-modal.module.scss'
+import Navigation from '../Question/Navigation/navigation'
 
 type Props = {
   questionsData?: TQuestionsData
+  questionId: string
+  setQuestionId?: (questionId: string) => void
 }
 
-const QuestionModal = ({ questionsData }: Props) => {
+const QuestionModal = ({ questionsData, questionId, setQuestionId }: Props) => {
   const queryClient = useQueryClient()
   const { pathname } = useLocation()
-
-  const { setCurrentQuestion } = useQuestionContext()
 
   const {
     showQuestionModal,
@@ -27,9 +32,7 @@ const QuestionModal = ({ questionsData }: Props) => {
     showNoAccessModal,
     showReportQuestionModal,
     showTerminateQuestionModal,
-    activeQuestionId,
     toggleQuestionModal,
-    setActiveQuestionId,
   } = useModalDialogContext()
 
   const {
@@ -37,36 +40,30 @@ const QuestionModal = ({ questionsData }: Props) => {
     refetch: fetchQuestion,
     isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
-  } = useGetQuestion({ questionId: activeQuestionId })
+  } = useGetQuestion({ questionId })
 
   const { refetch: fetchTopQuestions } = useGetTopQuestions({ showQuestionModal })
 
   const handleClose = useCallback(() => {
     toggleQuestionModal(false)
-    setActiveQuestionId(null)
-    setCurrentQuestion(null)
-  }, [toggleQuestionModal, setActiveQuestionId, setCurrentQuestion])
+  }, [toggleQuestionModal])
 
   useEffect(() => {
-    if (activeQuestionId) {
+    if (questionId) {
       fetchQuestion().then(res => {
         if (res.isError && res.error?.msg) {
-          setCurrentQuestion(null)
           handleClose()
           displaySnackBar(res.error.msg)
           if (pathname === '/home') {
             fetchTopQuestions()
           }
         } else {
-          setCurrentQuestion(res.data.data[0])
           document.getElementById('question-modal')?.scrollTo(0, 0)
         }
       })
     }
   }, [
-    setCurrentQuestion,
-    activeQuestionId,
-    setActiveQuestionId,
+    questionId,
     fetchQuestion,
     fetchTopQuestions,
     pathname,
@@ -75,7 +72,7 @@ const QuestionModal = ({ questionsData }: Props) => {
   ])
 
   return useMemo(() => {
-    if (!activeQuestionId) {
+    if (!questionId) {
       return null
     }
 
@@ -89,35 +86,44 @@ const QuestionModal = ({ questionsData }: Props) => {
       !showNoAccessModal
 
     return (
-      <TransitionablePortal
-        open={showQuestionModal}
-        transition={{ animation: 'fade right', duration: 250 }}
-      >
-        <Modal
-          className={styles.container}
-          id="question-modal"
-          open={open}
-          centered
-          size="large"
-          onClose={handleClose}
+      <>
+        <TransitionablePortal
+          open={showQuestionModal}
+          transition={{ animation: 'fade right', duration: 250 }}
         >
-          <Modal.Content className={styles.content}>
-            <Question
-              question={questionData?.data[0]}
-              questionsData={questionsData}
-              isMakingRequest={isMakingRequest}
-              isLoadingQuestion={isLoadingQuestion}
-            />
-          </Modal.Content>
-        </Modal>
-      </TransitionablePortal>
+          <Modal
+            className={styles.container}
+            id="question-modal"
+            open={open}
+            centered
+            size="large"
+            onClose={handleClose}
+          >
+            <Modal.Content className={styles.content}>
+              <Navigation
+                questionId={questionId}
+                setQuestionId={setQuestionId}
+                questionsData={questionsData}
+              />
+              <Question
+                question={questionData?.data[0]}
+                questionsData={questionsData}
+                isMakingRequest={isMakingRequest}
+                isLoadingQuestion={isLoadingQuestion}
+              />
+            </Modal.Content>
+          </Modal>
+        </TransitionablePortal>
+        <DeleteQuestionModal questionId={questionId} />
+        <TerminateQuestionModal questionId={questionId} />
+        <ReportQuestionModal questionId={questionId} />
+      </>
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     questionData?.data,
     isFetchingQuestion,
     isLoadingQuestion,
-    activeQuestionId,
     showQuestionModal,
     showReportQuestionModal,
     showTerminateQuestionModal,

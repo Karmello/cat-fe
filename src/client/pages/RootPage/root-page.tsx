@@ -61,7 +61,7 @@ const RootPage = () => {
     authUser,
   } = useAppContext()
 
-  const { activeQuestionId } = useModalDialogContext()
+  const { showQuestionModal } = useModalDialogContext()
 
   const { mutateAsync: authenticate } = useAuthenticateUser({
     authType: 'TOKEN',
@@ -132,10 +132,10 @@ const RootPage = () => {
   }, [recoverPassToken])
 
   useEffect(() => {
-    if (!['/home', '/browse', '/question'].includes(pathname) || !activeQuestionId) {
+    if (!['/home', '/browse', '/question'].includes(pathname) || !showQuestionModal) {
       stopQuestionSocket()
     }
-  }, [pathname, activeQuestionId])
+  }, [pathname, showQuestionModal])
 
   return useMemo(() => {
     if (isAppLoading) {

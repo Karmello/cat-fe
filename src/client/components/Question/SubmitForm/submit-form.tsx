@@ -29,14 +29,12 @@ type Props = {
 const SubmitForm = ({ question }: Props) => {
   const { t } = useTranslation()
 
-  const { toggleNoAccessModal, toggleQuestionModal, setActiveQuestionId } =
-    useModalDialogContext()
+  const { toggleNoAccessModal, toggleQuestionModal } = useModalDialogContext()
 
   const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
 
-  const { isInReanswerMode, setIsInReanswerMode, isMakingRequest, setCurrentQuestion } =
-    useQuestionContext()
+  const { isInReanswerMode, setIsInReanswerMode, isMakingRequest } = useQuestionContext()
 
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
   const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
@@ -96,12 +94,10 @@ const SubmitForm = ({ question }: Props) => {
         return createAnswer({ question, formValues })
           .then(() => {
             refetchQuestion().then(
-              res => {
-                setCurrentQuestion(res.data.data[0])
+              () => {
                 reset()
               },
               () => {
-                setCurrentQuestion(null)
                 reset()
               }
             )
@@ -109,7 +105,6 @@ const SubmitForm = ({ question }: Props) => {
           .catch(err => {
             if (err?.msg) {
               toggleQuestionModal(false)
-              setActiveQuestionId(null)
               displaySnackBar(err.msg)
             }
           })
@@ -117,14 +112,12 @@ const SubmitForm = ({ question }: Props) => {
         return updateAnswer({ question, formValues })
           .then(() => {
             refetchQuestion().then(
-              res => {
+              () => {
                 reset()
-                setCurrentQuestion(res.data.data[0])
                 setIsInReanswerMode(false)
               },
               () => {
                 reset()
-                setCurrentQuestion(null)
                 setIsInReanswerMode(false)
               }
             )
@@ -132,7 +125,6 @@ const SubmitForm = ({ question }: Props) => {
           .catch(err => {
             if (err?.msg) {
               toggleQuestionModal(false)
-              setActiveQuestionId(null)
               displaySnackBar(err.msg)
             }
           })

@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { Button, Grid } from 'semantic-ui-react'
 
-import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
+import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { Direction } from 'client/utils'
 import { useAppContext, useQuestionContext, useModalDialogContext } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
@@ -10,18 +10,19 @@ import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuesti
 import styles from './navigation.module.scss'
 
 type Props = {
-  question: IQuestion
+  questionId: string
+  setQuestionId: (questionId: string) => void
   questionsData?: TQuestionsData
 }
 
-const Navigation = ({ question, questionsData }: Props) => {
+const Navigation = ({ questionId, setQuestionId, questionsData }: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
   const { browseQuestionsPageState } = useAppContext()
   const { pageNo } = browseQuestionsPageState
 
-  const { toggleQuestionModal, setActiveQuestionId } = useModalDialogContext()
+  const { toggleQuestionModal } = useModalDialogContext()
 
   const { isInReanswerMode, isMakingRequest } = useQuestionContext()
 
@@ -32,7 +33,7 @@ const Navigation = ({ question, questionsData }: Props) => {
 
     document.getElementById('submit-form-reset-btn')?.click()
 
-    const currentIndex = questionsData.data.findIndex(q => q._id === question._id)
+    const currentIndex = questionsData.data.findIndex(q => q._id === questionId)
     let newIndex: number
 
     if (direction === Direction.Prev) {
@@ -50,7 +51,7 @@ const Navigation = ({ question, questionsData }: Props) => {
     }
 
     toggleQuestionModal(true)
-    setActiveQuestionId(questionsData.data[newIndex]._id.toString())
+    setQuestionId(questionsData.data[newIndex]._id.toString())
   }
 
   const onNavPrevClick = () => {
@@ -65,11 +66,11 @@ const Navigation = ({ question, questionsData }: Props) => {
   let total
 
   if (pathname === '/home') {
-    current = questionsData.data.findIndex(q => q._id === question._id) + 1
+    current = questionsData.data.findIndex(q => q._id === questionId) + 1
     total = questionsData.data.length
   } else if (pathname === '/browse') {
     current =
-      questionsData.data.findIndex(q => q._id === question._id) +
+      questionsData.data.findIndex(q => q._id === questionId) +
       1 +
       (pageNo - 1) * READ_QUESTIONS_MAX
 

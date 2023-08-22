@@ -6,14 +6,15 @@ import qs from 'qs'
 import { Question } from 'client/components'
 import { useGetQuestion } from 'client/api'
 import { displaySnackBar } from 'client/services'
-import { useQuestionContext } from 'client/hooks'
+
+import DeleteQuestionModal from 'client/components/Question/DeleteQuestionModal/delete-question-modal'
+import TerminateQuestionModal from 'client/components/Question/TerminateQuestionModal/terminate-question-modal'
+import ReportQuestionModal from 'client/components/Question/ReportQuestionModal/report-question-modal'
 
 import styles from './question-page.module.scss'
 
 const QuestionPage = () => {
   const { pathname, search } = useLocation()
-
-  const { setCurrentQuestion } = useQuestionContext()
 
   const { _id } = qs.parse(search.substring(1))
 
@@ -28,16 +29,11 @@ const QuestionPage = () => {
 
   useEffect(() => {
     fetchQuestion().then(res => {
-      if (res.isSuccess) {
-        setCurrentQuestion(res.data.data[0])
-      } else {
-        setCurrentQuestion(null)
-        if (res.error?.msg) {
-          displaySnackBar(res.error.msg)
-        }
+      if (res.isError && res.error?.msg) {
+        displaySnackBar(res.error.msg)
       }
     })
-  }, [pathname, search, fetchQuestion, setCurrentQuestion])
+  }, [pathname, search, fetchQuestion])
 
   return (
     <Segment raised loading={isLoadingQuestion} className={styles.container}>
@@ -45,6 +41,9 @@ const QuestionPage = () => {
         question={questionData?.data[0]}
         isMakingRequest={isFetchingQuestion || !questionData?.data?.length}
       />
+      <DeleteQuestionModal questionId={questionData?.data[0]._id.toString()} />
+      <TerminateQuestionModal questionId={questionData?.data[0]._id.toString()} />
+      <ReportQuestionModal questionId={questionData?.data[0]._id.toString()} />
     </Segment>
   )
 }
