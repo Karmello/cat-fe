@@ -30,7 +30,6 @@ const QuestionModal = ({ questionsData }: Props) => {
     activeQuestionId,
     toggleQuestionModal,
     setActiveQuestionId,
-    setActiveQuestionNo,
   } = useModalDialogContext()
 
   const {
@@ -45,9 +44,8 @@ const QuestionModal = ({ questionsData }: Props) => {
   const handleClose = useCallback(() => {
     toggleQuestionModal(false)
     setActiveQuestionId(null)
-    setActiveQuestionNo(undefined)
     setCurrentQuestion(null)
-  }, [toggleQuestionModal, setActiveQuestionId, setActiveQuestionNo, setCurrentQuestion])
+  }, [toggleQuestionModal, setActiveQuestionId, setCurrentQuestion])
 
   useEffect(() => {
     if (activeQuestionId) {
@@ -69,7 +67,6 @@ const QuestionModal = ({ questionsData }: Props) => {
     setCurrentQuestion,
     activeQuestionId,
     setActiveQuestionId,
-    setActiveQuestionNo,
     fetchQuestion,
     fetchTopQuestions,
     pathname,

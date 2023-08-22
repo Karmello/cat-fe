@@ -26,8 +26,7 @@ const ActionBtns = ({ question }: Props) => {
   const { authUser } = useAppContext()
   const { isInReanswerMode, setCurrentQuestion, isMakingRequest } = useQuestionContext()
 
-  const { toggleQuestionModal, setActiveQuestionId, setActiveQuestionNo } =
-    useModalDialogContext()
+  const { toggleQuestionModal, setActiveQuestionId } = useModalDialogContext()
 
   const { mutateAsync: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion()
@@ -82,7 +81,6 @@ const ActionBtns = ({ question }: Props) => {
   const handleClose = () => {
     toggleQuestionModal(false)
     setActiveQuestionId(null)
-    setActiveQuestionNo(undefined)
     setCurrentQuestion(null)
     setCurrentQuestion(null)
   }

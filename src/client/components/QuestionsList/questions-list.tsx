@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
+import { IQuestion } from 'atw-shared/utils'
 import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'client/utils'
 import { List, QuestionModal } from 'client/components'
 import { useModalDialogContext } from 'client/hooks'
@@ -23,19 +23,14 @@ const QuestionsList = ({
 }: Props) => {
   const { t } = useTranslation()
 
-  const {
-    showQuestionModal,
-    toggleQuestionModal,
-    setActiveQuestionId,
-    setActiveQuestionNo,
-  } = useModalDialogContext()
+  const { showQuestionModal, toggleQuestionModal, setActiveQuestionId } =
+    useModalDialogContext()
 
   const renderItem = (item: IQuestion, i: number) => {
     const onItemClick = () => {
       if (!isLoading) {
         toggleQuestionModal(true)
         setActiveQuestionId(item._id.toString())
-        setActiveQuestionNo((activePage - 1) * READ_QUESTIONS_MAX + i + 1)
       }
     }
 

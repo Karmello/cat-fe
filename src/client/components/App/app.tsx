@@ -25,12 +25,8 @@ const App = () => {
   const { setAuthUser, setSettingsPageState, setBrowseQuestionsPageState } =
     useAppContext()
 
-  const {
-    closeAllModals,
-    toggleQuestionModal,
-    setActiveQuestionId,
-    setActiveQuestionNo,
-  } = useModalDialogContext()
+  const { closeAllModals, toggleQuestionModal, setActiveQuestionId } =
+    useModalDialogContext()
 
   useEffect(() => {
     window.addEventListener('popstate', () => {
@@ -90,7 +86,6 @@ const App = () => {
           onClick={() => {
             toggleQuestionModal(false)
             setActiveQuestionId(null)
-            setActiveQuestionNo(undefined)
           }}
         >
           <ToastContainer

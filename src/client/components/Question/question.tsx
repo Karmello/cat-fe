@@ -96,7 +96,7 @@ const Question = ({
               <ContextMenu question={question} />
             </div>
             <div>
-              <Navigation questionsData={questionsData} />
+              <Navigation question={question} questionsData={questionsData} />
             </div>
           </div>
           <Divider hidden />

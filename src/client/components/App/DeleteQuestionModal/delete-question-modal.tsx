@@ -26,7 +26,6 @@ const DeleteQuestionModal = () => {
     activeQuestionId,
     toggleQuestionModal,
     setActiveQuestionId,
-    setActiveQuestionNo,
   } = useModalDialogContext()
 
   const { mutateAsync: deleteQuestion, isLoading: isDeleting } = useDeleteQuestion({
@@ -34,7 +33,6 @@ const DeleteQuestionModal = () => {
       toggleDeleteQuestionModal(false)
       toggleQuestionModal(false)
       setActiveQuestionId(null)
-      setActiveQuestionNo(undefined)
       if (data?.msg) {
         displaySnackBar(data.msg)
       }

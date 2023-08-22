@@ -28,7 +28,6 @@ const ReportQuestionModal = () => {
     activeQuestionId,
     toggleQuestionModal,
     setActiveQuestionId,
-    setActiveQuestionNo,
   } = useModalDialogContext()
 
   const { currentQuestion } = useQuestionContext()
@@ -135,7 +134,6 @@ const ReportQuestionModal = () => {
                   toggleReportQuestionModal(false)
                   toggleQuestionModal(false)
                   setActiveQuestionId(null)
-                  setActiveQuestionNo(undefined)
                   if (err?.msg) {
                     displaySnackBar(err.msg)
                   }

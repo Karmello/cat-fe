@@ -16,8 +16,6 @@ type TModalDialogContext = {
   closeAllModals: () => void
   activeQuestionId: string | null
   setActiveQuestionId: (id: string | null) => void
-  activeQuestionNo: number | undefined
-  setActiveQuestionNo: (id: number | undefined) => void
 }
 
 const ModalDialogContext = createContext<TModalDialogContext>({} as TModalDialogContext)
@@ -36,7 +34,6 @@ export const ModalDialogContextProvider = ({ children }: Props) => {
 
   const [showQuestionModal, toggleQuestionModal] = useState<boolean>(false)
   const [activeQuestionId, setActiveQuestionId] = useState<string | null>(null)
-  const [activeQuestionNo, setActiveQuestionNo] = useState<number | undefined>(undefined)
 
   const closeAllModals = () => {
     toggleNoAccessModal(false)
@@ -65,8 +62,6 @@ export const ModalDialogContextProvider = ({ children }: Props) => {
         closeAllModals,
         activeQuestionId,
         setActiveQuestionId,
-        activeQuestionNo,
-        setActiveQuestionNo,
       }}
     >
       {children}

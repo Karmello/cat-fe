@@ -29,12 +29,8 @@ type Props = {
 const SubmitForm = ({ question }: Props) => {
   const { t } = useTranslation()
 
-  const {
-    toggleNoAccessModal,
-    toggleQuestionModal,
-    setActiveQuestionId,
-    setActiveQuestionNo,
-  } = useModalDialogContext()
+  const { toggleNoAccessModal, toggleQuestionModal, setActiveQuestionId } =
+    useModalDialogContext()
 
   const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
@@ -114,7 +110,6 @@ const SubmitForm = ({ question }: Props) => {
             if (err?.msg) {
               toggleQuestionModal(false)
               setActiveQuestionId(null)
-              setActiveQuestionNo(undefined)
               displaySnackBar(err.msg)
             }
           })
@@ -138,7 +133,6 @@ const SubmitForm = ({ question }: Props) => {
             if (err?.msg) {
               toggleQuestionModal(false)
               setActiveQuestionId(null)
-              setActiveQuestionNo(undefined)
               displaySnackBar(err.msg)
             }
           })

@@ -2,31 +2,26 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { Button, Grid } from 'semantic-ui-react'
 
+import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { Direction } from 'client/utils'
 import { useAppContext, useQuestionContext, useModalDialogContext } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './navigation.module.scss'
-import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
 
 type Props = {
+  question: IQuestion
   questionsData?: TQuestionsData
 }
 
-const Navigation = ({ questionsData }: Props) => {
+const Navigation = ({ question, questionsData }: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
   const { browseQuestionsPageState } = useAppContext()
   const { pageNo } = browseQuestionsPageState
 
-  const {
-    activeQuestionId,
-    activeQuestionNo,
-    toggleQuestionModal,
-    setActiveQuestionId,
-    setActiveQuestionNo,
-  } = useModalDialogContext()
+  const { toggleQuestionModal, setActiveQuestionId } = useModalDialogContext()
 
   const { isInReanswerMode, isMakingRequest } = useQuestionContext()
 
@@ -37,30 +32,25 @@ const Navigation = ({ questionsData }: Props) => {
 
     document.getElementById('submit-form-reset-btn')?.click()
 
-    const currentIndex = questionsData.data.findIndex(q => q._id === activeQuestionId)
-    let newIndex: number, newNo: number
+    const currentIndex = questionsData.data.findIndex(q => q._id === question._id)
+    let newIndex: number
 
     if (direction === Direction.Prev) {
       if (currentIndex > 0) {
         newIndex = currentIndex - 1
-        newNo = activeQuestionNo - 1
       } else {
         newIndex = questionsData.data.length - 1
-        newNo = activeQuestionNo + questionsData.data.length - 1
       }
     } else {
       if (currentIndex < questionsData.data.length - 1) {
         newIndex = currentIndex + 1
-        newNo = activeQuestionNo + 1
       } else {
         newIndex = 0
-        newNo = activeQuestionNo - questionsData.data.length + 1
       }
     }
 
     toggleQuestionModal(true)
     setActiveQuestionId(questionsData.data[newIndex]._id.toString())
-    setActiveQuestionNo(newNo)
   }
 
   const onNavPrevClick = () => {
@@ -75,11 +65,11 @@ const Navigation = ({ questionsData }: Props) => {
   let total
 
   if (pathname === '/home') {
-    current = questionsData.data.findIndex(q => q._id === activeQuestionId) + 1
+    current = questionsData.data.findIndex(q => q._id === question._id) + 1
     total = questionsData.data.length
   } else if (pathname === '/browse') {
     current =
-      questionsData.data.findIndex(q => q._id === activeQuestionId) +
+      questionsData.data.findIndex(q => q._id === question._id) +
       1 +
       (pageNo - 1) * READ_QUESTIONS_MAX
 
