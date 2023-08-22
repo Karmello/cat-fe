@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown, Header } from 'semantic-ui-react'
+import classNames from 'classnames'
 
 import { AccountStatus, Filter } from 'atw-shared/utils'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
@@ -148,10 +149,10 @@ const TopBar = () => {
         </Menu>
       </div>
       {authUser && (
-        <div className={styles.authUserInfo}>
-          <Header.Subheader className={globalStyles.text}>
-            {t('rootPage.topBar.loggedInAs')} <b>{formatUsername(authUser.username)}</b>
-          </Header.Subheader>
+        <div className={classNames(globalStyles.centered, styles.authUserInfo)}>
+          <Header as="h5" className={globalStyles.text}>
+            {t('rootPage.topBar.loggedInAs') + ' ' + formatUsername(authUser.username)}
+          </Header>
         </div>
       )}
     </>

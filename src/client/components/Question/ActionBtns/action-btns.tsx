@@ -20,7 +20,7 @@ const ActionBtns = () => {
   const queryClient = useQueryClient()
 
   const { authUser } = useAppContext()
-  const { currentQuestion, isInReanswerMode } = useQuestionContext()
+  const { currentQuestion, isInReanswerMode, setCurrentQuestion } = useQuestionContext()
 
   const { toggleQuestionModal, setActiveQuestionId, setActiveQuestionNo } =
     useModalDialogContext()
@@ -30,8 +30,6 @@ const ActionBtns = () => {
 
   const { mutateAsync: unfollowQuestion, isLoading: isLoadingUnfollowQuestion } =
     useUnfollowQuestion()
-
-  if (isInReanswerMode) return null
 
   const onFollowBtnClick = () => {
     if (isFollowable) {
@@ -51,9 +49,7 @@ const ActionBtns = () => {
           .catch(err => {
             if (err?.msg) {
               displaySnackBar(err.msg)
-              toggleQuestionModal(false)
-              setActiveQuestionId(null)
-              setActiveQuestionNo(undefined)
+              handleClose()
             }
           })
       } else {
@@ -72,19 +68,19 @@ const ActionBtns = () => {
           .catch(err => {
             if (err?.msg) {
               displaySnackBar(err.msg)
-              toggleQuestionModal(false)
-              setActiveQuestionId(null)
-              setActiveQuestionNo(undefined)
+              handleClose()
             }
           })
       }
     }
   }
 
-  const onCloseBtnClick = () => {
+  const handleClose = () => {
     toggleQuestionModal(false)
     setActiveQuestionId(null)
     setActiveQuestionNo(undefined)
+    setCurrentQuestion(null)
+    setCurrentQuestion(null)
   }
 
   const onShareBtnClick = () => {
@@ -104,6 +100,10 @@ const ActionBtns = () => {
 
   const displayCloseBtn = ['/home', '/browse', '/create'].includes(pathname)
   const isFollowable = authUser && authUser._id !== currentQuestion.creatorId
+
+  if (isInReanswerMode) {
+    return null
+  }
 
   return (
     <div className={styles.actionBtns}>
@@ -132,7 +132,7 @@ const ActionBtns = () => {
         <Button
           className={globalStyles.secondaryBtn}
           content={t('common.buttons.close')}
-          onClick={onCloseBtnClick}
+          onClick={handleClose}
         />
       )}
     </div>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { Modal, TransitionablePortal } from 'semantic-ui-react'
@@ -37,13 +37,18 @@ const QuestionModal = () => {
 
   const { refetch: fetchTopQuestions } = useGetTopQuestions({ showQuestionModal })
 
+  const handleClose = useCallback(() => {
+    toggleQuestionModal(false)
+    setActiveQuestionId(null)
+    setActiveQuestionNo(undefined)
+    setCurrentQuestion(null)
+  }, [toggleQuestionModal, setActiveQuestionId, setActiveQuestionNo, setCurrentQuestion])
+
   useEffect(() => {
     if (activeQuestionId) {
       fetchQuestion().then(res => {
         if (res.isError && res.error?.msg) {
-          toggleQuestionModal(false)
-          setActiveQuestionId(null)
-          setActiveQuestionNo(undefined)
+          handleClose()
           displaySnackBar(res.error.msg)
           if (pathname === '/home') {
             fetchTopQuestions()
@@ -61,20 +66,12 @@ const QuestionModal = () => {
     fetchTopQuestions,
     pathname,
     toggleQuestionModal,
+    handleClose,
   ])
 
   return useMemo(() => {
     if (!activeQuestionId) {
       return null
-    }
-
-    const onClose = () => {
-      if (!queryClient.isFetching() && !queryClient.isMutating()) {
-        toggleQuestionModal(false)
-        setActiveQuestionId(null)
-        setActiveQuestionNo(undefined)
-        setCurrentQuestion(null)
-      }
     }
 
     const isMakingRequest = isLoadingQuestion || isFetchingQuestion
@@ -97,7 +94,7 @@ const QuestionModal = () => {
           open={open}
           centered
           size="large"
-          onClose={onClose}
+          onClose={handleClose}
         >
           <Modal.Content className={styles.content}>
             <Question

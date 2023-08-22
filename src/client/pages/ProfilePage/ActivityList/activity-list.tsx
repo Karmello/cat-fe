@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next'
-import { Header } from 'semantic-ui-react'
+import { Header, Icon } from 'semantic-ui-react'
 
 import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'atw-shared/utils'
 import { useGetUserActivity } from 'client/api'
 import { List } from 'client/components'
 import { passedSince, getQuestionUrl } from 'client/services'
 
+import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './activity-list.module.scss'
 
 const ActivityList = () => {
@@ -21,10 +22,30 @@ const ActivityList = () => {
     return (
       <div className={styles.activityItem}>
         <div className={styles.actionColumn}>
-          {item.createdAt && <span>{t('profilePage.activity.created')}</span>}
-          {item.answeredAt && <span>{t('profilePage.activity.answered')}</span>}
-          {item.terminatedAt && <span>{t('profilePage.activity.terminated')}</span>}
-          {item.reportedAt && <span>{t('profilePage.activity.reported')}</span>}
+          {item.createdAt && (
+            <>
+              <Icon name="write" className={globalStyles.icon} />
+              <span>{t('profilePage.activity.created')}</span>
+            </>
+          )}
+          {item.answeredAt && (
+            <>
+              <Icon name="check" className={globalStyles.icon} />
+              <span>{t('profilePage.activity.answered')}</span>
+            </>
+          )}
+          {item.terminatedAt && (
+            <>
+              <Icon name="stop circle outline" className={globalStyles.icon} />
+              <span>{t('profilePage.activity.terminated')}</span>
+            </>
+          )}
+          {item.reportedAt && (
+            <>
+              <Icon name="bug" className={globalStyles.icon} />
+              <span>{t('profilePage.activity.reported')}</span>
+            </>
+          )}
           &nbsp;
           <span>
             {passedSince(
