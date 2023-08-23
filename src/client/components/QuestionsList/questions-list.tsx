@@ -11,14 +11,14 @@ import QuestionListItem from './question-list-item'
 
 type Props = {
   activePage?: number
-  isLoading?: boolean
+  isFetchingList?: boolean
   questionsData: TQuestionsData
   title?: string
 }
 
 const QuestionsList = ({
   activePage = 1,
-  isLoading = false,
+  isFetchingList = false,
   questionsData = { count: 0, data: [] },
   title,
 }: Props) => {
@@ -30,7 +30,7 @@ const QuestionsList = ({
 
   const renderItem = (item: IQuestion, i: number) => {
     const onItemClick = () => {
-      if (!isLoading) {
+      if (!isFetchingList) {
         setQuestionId(item._id.toString())
         toggleQuestionModal(true)
       }
@@ -41,7 +41,7 @@ const QuestionsList = ({
         key={i}
         activePage={activePage}
         item={item}
-        isLoading={isLoading}
+        isLoading={isFetchingList}
         onItemClick={onItemClick}
       />
     )
@@ -56,7 +56,7 @@ const QuestionsList = ({
         displayScrollTopBtn={
           questionsData.data?.length >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS
         }
-        isLoading={isLoading}
+        isLoading={isFetchingList}
         noItemsMsg={t('common.info.nothingToDisplay')}
       />
       {showQuestionModal && (
@@ -65,7 +65,6 @@ const QuestionsList = ({
             questionId={questionId}
             setQuestionId={setQuestionId}
             questionsData={questionsData}
-            isFetching={isLoading}
           />
         </>
       )}

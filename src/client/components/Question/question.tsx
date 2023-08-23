@@ -8,6 +8,7 @@ import isEmpty from 'lodash/isEmpty'
 import { IQuestion } from 'atw-shared/utils'
 import { Loader } from 'client/components'
 import { useAppContext } from 'client/hooks'
+import { useCreateAnswer, useUpdateAnswer } from 'client/api'
 import { startQuestionSocket, stopQuestionSocket } from 'client/services'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
@@ -23,13 +24,23 @@ import styles from './question.module.scss'
 type Props = {
   question: IQuestion
   questionsData?: TQuestionsData
-  isFetching: boolean
+  isLoadingQuestion: boolean
+  isFetchingQuestion: boolean
   setQuestionId?: (questionId: string) => void
 }
 
-const Question = ({ question, questionsData, isFetching, setQuestionId }: Props) => {
+const Question = ({
+  question,
+  questionsData,
+  isLoadingQuestion,
+  isFetchingQuestion,
+  setQuestionId,
+}: Props) => {
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
+
+  const { isLoading: isCreatingAnswer } = useCreateAnswer()
+  const { isLoading: isUpdatingAnswer } = useUpdateAnswer()
 
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
 
@@ -63,6 +74,9 @@ const Question = ({ question, questionsData, isFetching, setQuestionId }: Props)
     (question?.terminatedAt ||
       (!isInReanswerMode && question?.answeredStats?.byRequestor.length > 0))
 
+  const isDisabled =
+    isLoadingQuestion || isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer
+
   return (
     <>
       <div {...(useSwipeHandlers ? swipeHandlers : {})}>
@@ -71,9 +85,9 @@ const Question = ({ question, questionsData, isFetching, setQuestionId }: Props)
             <div>
               <ContextMenu
                 question={question}
-                isFetching={isFetching}
                 isInReanswerMode={isInReanswerMode}
                 setIsInReanswerMode={setIsInReanswerMode}
+                isDisabled={isDisabled}
               />
             </div>
             <div>
@@ -81,8 +95,8 @@ const Question = ({ question, questionsData, isFetching, setQuestionId }: Props)
                 questionId={question?._id.toString()}
                 setQuestionId={setQuestionId}
                 questionsData={questionsData}
-                isFetching={isFetching}
                 isInReanswerMode={isInReanswerMode}
+                isDisabled={isDisabled}
               />
             </div>
           </div>
@@ -92,23 +106,23 @@ const Question = ({ question, questionsData, isFetching, setQuestionId }: Props)
             <Segment basic>
               <Divider hidden />
               {displayVotingDetails ? (
-                <VotingDetails question={question} isFetching={isFetching} />
+                <VotingDetails question={question} />
               ) : (
                 <SubmitForm
                   question={question}
-                  isFetching={isFetching}
                   isInReanswerMode={isInReanswerMode}
                   setIsInReanswerMode={setIsInReanswerMode}
+                  isDisabled={isDisabled}
                 />
               )}
             </Segment>
           )}
         </div>
         <Divider section />
-        <ActionBtns question={question} isFetching={isFetching} />
+        <ActionBtns question={question} isDisabled={isDisabled} />
         <Divider hidden />
       </div>
-      <Loader active={isFetching} />
+      <Loader active={isLoadingQuestion} />
     </>
   )
 }

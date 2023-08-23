@@ -180,7 +180,11 @@ const BrowseQuestionsPage = () => {
         <ListNav data={data} isLoading={isLoading || isFetching} />
       </SectionContainer>
       <Divider hidden section />
-      <QuestionsList activePage={pageNo} isLoading={isFetching} questionsData={data} />
+      <QuestionsList
+        activePage={pageNo}
+        isFetchingList={isFetching}
+        questionsData={data}
+      />
     </>
   )
 }

@@ -24,16 +24,16 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   question: IQuestion
-  isFetching: boolean
   isInReanswerMode: boolean
   setIsInReanswerMode: (isInReanswerMode: boolean) => void
+  isDisabled: boolean
 }
 
 const SubmitForm = ({
   question,
-  isFetching,
   isInReanswerMode,
   setIsInReanswerMode,
+  isDisabled,
 }: Props) => {
   const { t } = useTranslation()
 
@@ -45,11 +45,9 @@ const SubmitForm = ({
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
   const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
 
-  const { refetch: refetchQuestion } = useGetQuestion({
+  const { refetch: refetchQuestion, isFetching: isFetchingQuestion } = useGetQuestion({
     questionId: question?._id.toString(),
   })
-
-  const isLoading = isFetching || isCreatingAnswer || isUpdatingAnswer
 
   const defaultValues = getSubmitQuestionInitialValues(isInReanswerMode ? question : null)
 
@@ -86,7 +84,7 @@ const SubmitForm = ({
   }
 
   const onResetClick = () => {
-    if (!isLoading) reset()
+    reset()
   }
 
   const onSubmit = async (
@@ -187,7 +185,7 @@ const SubmitForm = ({
                     <AnswersListItem
                       key={question._id.toString() + '_' + i}
                       index={i}
-                      disabled={isLoading}
+                      disabled={isDisabled}
                       isLast={i === options.length - 1}
                       leftCell={{
                         checkBox: {
@@ -214,15 +212,15 @@ const SubmitForm = ({
           <Button
             type="submit"
             content={t('common.buttons.vote')}
-            disabled={isFetching || !isValid || !isDirty || missingAnswersNo > 0}
-            loading={isCreatingAnswer || isUpdatingAnswer}
+            disabled={!isValid || !isDirty || missingAnswersNo > 0}
+            loading={isCreatingAnswer || isUpdatingAnswer || isFetchingQuestion}
             className={globalStyles.primaryBtn}
           />
           <Button
             id="submit-form-reset-btn"
             type="reset"
             content={t('common.buttons.reset')}
-            disabled={isLoading || !isValid || !isDirty}
+            disabled={!isValid || !isDirty || isDisabled}
             onClick={onResetClick}
             className={globalStyles.secondaryBtn}
           />
@@ -230,6 +228,7 @@ const SubmitForm = ({
             <Button
               className={globalStyles.secondaryBtn}
               content={t('common.buttons.cancel')}
+              disabled={isDisabled}
               onClick={onCancelClick}
             />
           )}

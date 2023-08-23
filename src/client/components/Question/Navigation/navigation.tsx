@@ -13,16 +13,16 @@ type Props = {
   questionId: string
   setQuestionId: (questionId: string) => void
   questionsData?: TQuestionsData
-  isFetching: boolean
   isInReanswerMode: boolean
+  isDisabled: boolean
 }
 
 const Navigation = ({
   questionId,
   setQuestionId,
   questionsData,
-  isFetching,
   isInReanswerMode,
+  isDisabled,
 }: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
@@ -35,7 +35,7 @@ const Navigation = ({
   if (!questionsData || questionsData.count <= 1) return null
 
   const onNavigate = (direction: Direction) => {
-    if (isInReanswerMode || isFetching) return
+    if (isDisabled || isInReanswerMode) return
 
     document.getElementById('submit-form-reset-btn')?.click()
 

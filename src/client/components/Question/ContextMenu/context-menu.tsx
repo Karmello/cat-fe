@@ -6,20 +6,19 @@ import { IQuestion } from 'atw-shared/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
-import { useCreateAnswer, useUpdateAnswer } from 'client/api'
 
 type Props = {
   question: IQuestion
-  isFetching: boolean
   isInReanswerMode: boolean
   setIsInReanswerMode: (isInReanswerMode: boolean) => void
+  isDisabled: boolean
 }
 
 const ContextMenu = ({
   question,
-  isFetching,
   isInReanswerMode,
   setIsInReanswerMode,
+  isDisabled,
 }: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
@@ -32,9 +31,6 @@ const ContextMenu = ({
 
   const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
-
-  const { isLoading: isCreatingAnswer } = useCreateAnswer()
-  const { isLoading: isUpdatingAnswer } = useUpdateAnswer()
 
   let isDeletable = false
   let isTerminatable = false
@@ -93,10 +89,9 @@ const ContextMenu = ({
     },
   ]
 
-  const isDisabled =
-    isFetching || isCreatingAnswer || isUpdatingAnswer || isInReanswerMode
-
-  return <ReusableContextMenu isDisabled={isDisabled} items={menuItems} />
+  return (
+    <ReusableContextMenu isDisabled={isDisabled || isInReanswerMode} items={menuItems} />
+  )
 }
 
 export default ContextMenu

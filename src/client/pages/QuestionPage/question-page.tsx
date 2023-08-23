@@ -17,6 +17,7 @@ const QuestionPage = () => {
   const {
     data: questionData,
     refetch: fetchQuestion,
+    isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
   } = useGetQuestion({
     questionId: String(_id),
@@ -32,7 +33,11 @@ const QuestionPage = () => {
 
   return (
     <Segment raised className={styles.container}>
-      <Question question={questionData?.data[0]} isFetching={isFetchingQuestion} />
+      <Question
+        question={questionData?.data[0]}
+        isLoadingQuestion={isLoadingQuestion}
+        isFetchingQuestion={isFetchingQuestion}
+      />
       <QuestionContextModals questionId={questionData?.data[0]._id.toString()} />
     </Segment>
   )

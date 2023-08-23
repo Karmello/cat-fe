@@ -13,8 +13,6 @@ import { DARK_COLOR, LIGHT_COLOR, QuestionStatsData } from 'client/utils'
 import { getColumnsLabels } from '../helpers'
 import { SIZE_CONFIG } from '../constants'
 
-const ANIMATION_DURATION = 125
-
 type Props = {
   data: QuestionStatsData
   totalVotes: number
@@ -47,11 +45,6 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
       domainPadding={{ x: 25 }}
       width={SIZE_CONFIG[data.length - 1]}
       height={300}
-      animate={{
-        easing: 'linear',
-        duration: ANIMATION_DURATION,
-        onLoad: { duration: ANIMATION_DURATION },
-      }}
     >
       <VictoryBar
         labelComponent={<VictoryLabel />}
@@ -61,7 +54,7 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
         labels={({ datum }) => {
           const numOfVotes = datum.y.split('x')[0]
           const percentage = Number(((numOfVotes / totalVotes) * 100).toFixed(1))
-          return percentage ? percentage + '%' : ''
+          return percentage + '%'
         }}
         style={{
           data: {

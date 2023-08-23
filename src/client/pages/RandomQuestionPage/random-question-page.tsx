@@ -78,10 +78,12 @@ const RandomQuestionPage = () => {
             onClick={onNextClick}
             className={globalStyles.secondaryBtn}
             disabled={isLoadingQuestion}
+            loading={isFetchingQuestion}
           />
           <Question
             question={questionData?.data[0]}
-            isFetching={isMakingRequest || isFetchingQuestion}
+            isLoadingQuestion={isLoadingQuestion}
+            isFetchingQuestion={isMakingRequest || isFetchingQuestion}
           />
           <QuestionContextModals questionId={questionData?.data[0]._id.toString()} />
         </>

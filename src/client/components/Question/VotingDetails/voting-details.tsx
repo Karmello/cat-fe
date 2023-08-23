@@ -13,10 +13,9 @@ import styles from './voting-details.module.scss'
 
 type Props = {
   question: IQuestion
-  isFetching: boolean
 }
 
-const VotingDetails = ({ question, isFetching }: Props) => {
+const VotingDetails = ({ question }: Props) => {
   useEffect(() => {
     document.getElementById('columnChartContainer')?.scrollTo(0, 0)
   }, [question?._id])
@@ -24,7 +23,7 @@ const VotingDetails = ({ question, isFetching }: Props) => {
   const votesData = getVotesData(question)
   const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
   const statsData = getStatsData(votesData, totalVotesNum)
-  // const columnChartData = statsData.filter(item => item.votes > 0)
+  const columnChartData = statsData.filter(item => item.votes > 0)
 
   return (
     <div className={styles.container}>
@@ -63,15 +62,15 @@ const VotingDetails = ({ question, isFetching }: Props) => {
         </div>
       </div>
       <Divider hidden />
-      {statsData.length > 0 && (
+      {columnChartData.length > 0 && (
         <div id="columnChartContainer" className={styles.columnChartContainer}>
           <div
             style={{
-              width: SIZE_CONFIG[statsData.length - 1] + 'px',
+              width: SIZE_CONFIG[columnChartData.length - 1] + 'px',
             }}
           >
             <NoSwipeable>
-              {!isFetching && <ColumnChart data={statsData} totalVotes={totalVotesNum} />}
+              <ColumnChart data={columnChartData} totalVotes={totalVotesNum} />
             </NoSwipeable>
           </div>
         </div>

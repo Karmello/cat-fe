@@ -14,15 +14,9 @@ type Props = {
   questionsData?: TQuestionsData
   questionId: string
   setQuestionId?: (questionId: string) => void
-  isFetching: boolean
 }
 
-const QuestionModal = ({
-  questionsData,
-  questionId,
-  setQuestionId,
-  isFetching,
-}: Props) => {
+const QuestionModal = ({ questionsData, questionId, setQuestionId }: Props) => {
   const { pathname } = useLocation()
 
   const {
@@ -74,8 +68,6 @@ const QuestionModal = ({
     return null
   }
 
-  const isMakingRequest = isFetching || isLoadingQuestion || isFetchingQuestion
-
   const open =
     showQuestionModal &&
     !showDeleteQuestionModal &&
@@ -102,7 +94,8 @@ const QuestionModal = ({
               question={questionData?.data[0]}
               questionsData={questionsData}
               setQuestionId={setQuestionId}
-              isFetching={isMakingRequest}
+              isLoadingQuestion={isLoadingQuestion}
+              isFetchingQuestion={isFetchingQuestion}
             />
           </Modal.Content>
         </Modal>

@@ -16,10 +16,10 @@ import styles from './action-btns.module.scss'
 
 type Props = {
   question: IQuestion
-  isFetching: boolean
+  isDisabled: boolean
 }
 
-const ActionBtns = ({ question, isFetching }: Props) => {
+const ActionBtns = ({ question, isDisabled }: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
@@ -113,7 +113,7 @@ const ActionBtns = ({ question, isFetching }: Props) => {
           }
           onClick={onFollowBtnClick}
           loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
-          disabled={!question || isFetching}
+          disabled={!question || isDisabled}
         />
       )}
       <Button
@@ -121,14 +121,14 @@ const ActionBtns = ({ question, isFetching }: Props) => {
         icon={APP_ICONS.share}
         content={t('common.buttons.share')}
         onClick={onShareBtnClick}
-        disabled={!question || isFetching}
+        disabled={!question || isDisabled}
       />
       {displayCloseBtn && (
         <Button
           className={globalStyles.secondaryBtn}
           content={t('common.buttons.close')}
           onClick={handleClose}
-          disabled={!question || isFetching}
+          disabled={!question || isDisabled}
         />
       )}
     </div>
