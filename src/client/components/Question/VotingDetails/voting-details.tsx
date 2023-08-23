@@ -24,7 +24,7 @@ const VotingDetails = ({ question, isFetching }: Props) => {
   const votesData = getVotesData(question)
   const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
   const statsData = getStatsData(votesData, totalVotesNum)
-  const columnChartData = statsData.filter(item => item.votes > 0)
+  // const columnChartData = statsData.filter(item => item.votes > 0)
 
   return (
     <div className={styles.container}>
@@ -63,17 +63,15 @@ const VotingDetails = ({ question, isFetching }: Props) => {
         </div>
       </div>
       <Divider hidden />
-      {columnChartData.length > 0 && (
+      {statsData.length > 0 && (
         <div id="columnChartContainer" className={styles.columnChartContainer}>
           <div
             style={{
-              width: SIZE_CONFIG[columnChartData.length - 1] + 'px',
+              width: SIZE_CONFIG[statsData.length - 1] + 'px',
             }}
           >
             <NoSwipeable>
-              {!isFetching && (
-                <ColumnChart data={columnChartData} totalVotes={totalVotesNum} />
-              )}
+              {!isFetching && <ColumnChart data={statsData} totalVotes={totalVotesNum} />}
             </NoSwipeable>
           </div>
         </div>

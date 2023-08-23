@@ -48,8 +48,8 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
       width={SIZE_CONFIG[data.length - 1]}
       height={300}
       animate={{
-        duration: ANIMATION_DURATION,
         easing: 'linear',
+        duration: ANIMATION_DURATION,
         onLoad: { duration: ANIMATION_DURATION },
       }}
     >
@@ -61,7 +61,7 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
         labels={({ datum }) => {
           const numOfVotes = datum.y.split('x')[0]
           const percentage = Number(((numOfVotes / totalVotes) * 100).toFixed(1))
-          return percentage + '%'
+          return percentage ? percentage + '%' : ''
         }}
         style={{
           data: {
