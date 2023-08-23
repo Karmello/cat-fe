@@ -105,11 +105,7 @@ const Question = ({ question, questionsData, isFetching, setQuestionId }: Props)
           )}
         </div>
         <Divider section />
-        <ActionBtns
-          question={question}
-          isFetching={isFetching}
-          isInReanswerMode={isInReanswerMode}
-        />
+        <ActionBtns question={question} isFetching={isFetching} />
         <Divider hidden />
       </div>
       <Loader active={isFetching} />

@@ -17,10 +17,9 @@ import styles from './action-btns.module.scss'
 type Props = {
   question: IQuestion
   isFetching: boolean
-  isInReanswerMode: boolean
 }
 
-const ActionBtns = ({ question, isFetching, isInReanswerMode }: Props) => {
+const ActionBtns = ({ question, isFetching }: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
@@ -100,10 +99,6 @@ const ActionBtns = ({ question, isFetching, isInReanswerMode }: Props) => {
 
   const displayCloseBtn = ['/home', '/browse', '/create'].includes(pathname)
   const isFollowable = authUser && authUser._id !== question?.creatorId
-
-  if (isInReanswerMode) {
-    return null
-  }
 
   return (
     <div className={styles.actionBtns}>
