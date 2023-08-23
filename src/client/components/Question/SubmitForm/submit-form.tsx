@@ -26,15 +26,9 @@ type Props = {
   question: IQuestion
   isInReanswerMode: boolean
   setIsInReanswerMode: (isInReanswerMode: boolean) => void
-  isDisabled: boolean
 }
 
-const SubmitForm = ({
-  question,
-  isInReanswerMode,
-  setIsInReanswerMode,
-  isDisabled,
-}: Props) => {
+const SubmitForm = ({ question, isInReanswerMode, setIsInReanswerMode }: Props) => {
   const { t } = useTranslation()
 
   const { toggleNoAccessModal, toggleQuestionModal } = useModalDialogContext()
@@ -137,6 +131,8 @@ const SubmitForm = ({
       toggleNoAccessModal(true)
     }
   }
+
+  const isDisabled = isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer
 
   return (
     <>

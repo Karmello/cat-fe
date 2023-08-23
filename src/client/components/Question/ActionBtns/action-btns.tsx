@@ -16,10 +16,9 @@ import styles from './action-btns.module.scss'
 
 type Props = {
   question: IQuestion
-  isDisabled: boolean
 }
 
-const ActionBtns = ({ question, isDisabled }: Props) => {
+const ActionBtns = ({ question }: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
@@ -113,7 +112,7 @@ const ActionBtns = ({ question, isDisabled }: Props) => {
           }
           onClick={onFollowBtnClick}
           loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
-          disabled={!question || isDisabled}
+          disabled={!question}
         />
       )}
       <Button
@@ -121,14 +120,14 @@ const ActionBtns = ({ question, isDisabled }: Props) => {
         icon={APP_ICONS.share}
         content={t('common.buttons.share')}
         onClick={onShareBtnClick}
-        disabled={!question || isDisabled}
+        disabled={!question}
       />
       {displayCloseBtn && (
         <Button
           className={globalStyles.secondaryBtn}
           content={t('common.buttons.close')}
           onClick={handleClose}
-          disabled={!question || isDisabled}
+          disabled={!question}
         />
       )}
     </div>

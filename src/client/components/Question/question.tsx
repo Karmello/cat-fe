@@ -112,14 +112,13 @@ const Question = ({
                   question={question}
                   isInReanswerMode={isInReanswerMode}
                   setIsInReanswerMode={setIsInReanswerMode}
-                  isDisabled={isDisabled}
                 />
               )}
             </Segment>
           )}
         </div>
         <Divider section />
-        <ActionBtns question={question} isDisabled={isDisabled} />
+        <ActionBtns question={question} />
         <Divider hidden />
       </div>
       <Loader active={isLoadingQuestion} />
