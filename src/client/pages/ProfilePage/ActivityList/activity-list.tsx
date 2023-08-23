@@ -22,37 +22,27 @@ const ActivityList = () => {
     return (
       <div className={styles.activityItem}>
         <div className={styles.actionColumn}>
-          {item.createdAt && (
-            <>
-              <Icon name="write" className={globalStyles.icon} />
-              <span>{t('profilePage.activity.created')}</span>
-            </>
-          )}
-          {item.answeredAt && (
-            <>
-              <Icon name="check" className={globalStyles.icon} />
-              <span>{t('profilePage.activity.answered')}</span>
-            </>
-          )}
-          {item.terminatedAt && (
-            <>
+          <div>
+            {item.createdAt && <Icon name="write" className={globalStyles.icon} />}
+            {item.answeredAt && <Icon name="check" className={globalStyles.icon} />}
+            {item.terminatedAt && (
               <Icon name="stop circle outline" className={globalStyles.icon} />
-              <span>{t('profilePage.activity.terminated')}</span>
-            </>
-          )}
-          {item.reportedAt && (
-            <>
-              <Icon name="bug" className={globalStyles.icon} />
-              <span>{t('profilePage.activity.reported')}</span>
-            </>
-          )}
-          &nbsp;
-          <span>
-            {passedSince(
-              item.createdAt || item.answeredAt || item.terminatedAt || item.reportedAt,
-              i18n.language
             )}
-          </span>
+            {item.reportedAt && <Icon name="bug" className={globalStyles.icon} />}
+          </div>
+          <div>
+            {item.createdAt && <span>{t('profilePage.activity.created')}</span>}
+            {item.answeredAt && <span>{t('profilePage.activity.answered')}</span>}
+            {item.terminatedAt && <span>{t('profilePage.activity.terminated')}</span>}
+            {item.reportedAt && <span>{t('profilePage.activity.reported')}</span>}
+            &nbsp;
+            <span>
+              {passedSince(
+                item.createdAt || item.answeredAt || item.terminatedAt || item.reportedAt,
+                i18n.language
+              )}
+            </span>
+          </div>
         </div>
         <div className={styles.linkColumn}>
           <Header as="h4" content={item.text} onClick={onQuestionLinkClick} />

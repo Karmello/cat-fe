@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useMemo } from 'react'
+import { useCallback, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { useQueryClient } from '@tanstack/react-query'
 import { Modal, TransitionablePortal } from 'semantic-ui-react'
 
 import { Question, QuestionContextModals } from 'client/components'
@@ -24,7 +23,6 @@ const QuestionModal = ({
   setQuestionId,
   isFetching,
 }: Props) => {
-  const queryClient = useQueryClient()
   const { pathname } = useLocation()
 
   const {
@@ -72,59 +70,46 @@ const QuestionModal = ({
     handleClose,
   ])
 
-  return useMemo(() => {
-    if (!questionId) {
-      return null
-    }
+  if (!questionId) {
+    return null
+  }
 
-    const isMakingRequest = isFetching || isLoadingQuestion || isFetchingQuestion
+  const isMakingRequest = isFetching || isLoadingQuestion || isFetchingQuestion
 
-    const open =
-      showQuestionModal &&
-      !showDeleteQuestionModal &&
-      !showTerminateQuestionModal &&
-      !showReportQuestionModal &&
-      !showNoAccessModal
+  const open =
+    showQuestionModal &&
+    !showDeleteQuestionModal &&
+    !showTerminateQuestionModal &&
+    !showReportQuestionModal &&
+    !showNoAccessModal
 
-    return (
-      <>
-        <TransitionablePortal
-          open={showQuestionModal}
-          transition={{ animation: 'fade right', duration: 250 }}
+  return (
+    <>
+      <TransitionablePortal
+        open={showQuestionModal}
+        transition={{ animation: 'fade right', duration: 250 }}
+      >
+        <Modal
+          className={styles.container}
+          id="question-modal"
+          open={open}
+          centered
+          size="large"
+          onClose={handleClose}
         >
-          <Modal
-            className={styles.container}
-            id="question-modal"
-            open={open}
-            centered
-            size="large"
-            onClose={handleClose}
-          >
-            <Modal.Content className={styles.content}>
-              <Question
-                question={questionData?.data[0]}
-                questionsData={questionsData}
-                setQuestionId={setQuestionId}
-                isFetching={isMakingRequest}
-              />
-            </Modal.Content>
-          </Modal>
-        </TransitionablePortal>
-        <QuestionContextModals questionId={questionId} />
-      </>
-    )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    questionData?.data,
-    isFetchingQuestion,
-    isLoadingQuestion,
-    showQuestionModal,
-    showReportQuestionModal,
-    showTerminateQuestionModal,
-    showDeleteQuestionModal,
-    showNoAccessModal,
-    queryClient,
-  ])
+          <Modal.Content className={styles.content}>
+            <Question
+              question={questionData?.data[0]}
+              questionsData={questionsData}
+              setQuestionId={setQuestionId}
+              isFetching={isMakingRequest}
+            />
+          </Modal.Content>
+        </Modal>
+      </TransitionablePortal>
+      <QuestionContextModals questionId={questionId} />
+    </>
+  )
 }
 
 export default QuestionModal

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Segment, Divider } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
@@ -31,7 +31,6 @@ const Question = ({ question, questionsData, isFetching, setQuestionId }: Props)
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
-  const [displayVotingDetails, setDisplayVotingDetails] = useState<boolean>(false)
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
 
   const { authUser } = useAppContext()
@@ -44,20 +43,6 @@ const Question = ({ question, questionsData, isFetching, setQuestionId }: Props)
       document.getElementById('question-nav-prev')?.click()
     },
   })
-
-  useLayoutEffect(() => {
-    if (!isFetching) {
-      if (
-        authUser &&
-        (question?.terminatedAt ||
-          (!isInReanswerMode && question?.answeredStats?.byRequestor.length > 0))
-      ) {
-        setDisplayVotingDetails(true)
-      } else {
-        setDisplayVotingDetails(false)
-      }
-    }
-  }, [authUser, isInReanswerMode, question, isFetching])
 
   useEffect(() => {
     if (
@@ -72,6 +57,11 @@ const Question = ({ question, questionsData, isFetching, setQuestionId }: Props)
   }, [queryClient, question?._id, question?.answeredStats, isInReanswerMode])
 
   const useSwipeHandlers = ['/home', '/browse', '/random'].includes(pathname)
+
+  const displayVotingDetails =
+    authUser &&
+    (question?.terminatedAt ||
+      (!isInReanswerMode && question?.answeredStats?.byRequestor.length > 0))
 
   return (
     <>

@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { Button, Header } from 'semantic-ui-react'
@@ -44,59 +43,49 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
     },
   })
 
-  return useMemo(() => {
-    if (!showDeleteQuestionModal) return null
+  if (!showDeleteQuestionModal) return null
 
-    const onDelete = () => {
-      deleteQuestion({
-        questionId,
-      })
+  const onDelete = () => {
+    deleteQuestion({
+      questionId,
+    })
+  }
+
+  const onCloseClick = () => {
+    if (!queryClient.isFetching() && !queryClient.isMutating()) {
+      toggleDeleteQuestionModal(false)
     }
+  }
 
-    const onCloseClick = () => {
-      if (!queryClient.isFetching() && !queryClient.isMutating()) {
-        toggleDeleteQuestionModal(false)
-      }
-    }
-
-    return (
-      <ModalDialog
-        open={showDeleteQuestionModal}
-        iconName="remove"
-        title={t('app.modals.deleteQuestion.header')}
-        onClose={onCloseClick}
-        Content={() => (
-          <Header as="h4" className={globalStyles.normalWeightText}>
-            {t('app.modals.deleteQuestion.description')}
-          </Header>
-        )}
-        Actions={() => (
-          <>
-            <Button
-              loading={isDeleting}
-              content={t('common.buttons.delete')}
-              onClick={onDelete}
-              className={globalStyles.warningBtn}
-            />
-            <Button
-              disabled={isDeleting}
-              content={t('common.buttons.cancel')}
-              onClick={onCloseClick}
-              className={globalStyles.secondaryBtn}
-            />
-          </>
-        )}
-      />
-    )
-  }, [
-    questionId,
-    showDeleteQuestionModal,
-    isDeleting,
-    deleteQuestion,
-    t,
-    queryClient,
-    toggleDeleteQuestionModal,
-  ])
+  return (
+    <ModalDialog
+      open={showDeleteQuestionModal}
+      iconName="remove"
+      title={t('app.modals.deleteQuestion.header')}
+      onClose={onCloseClick}
+      Content={() => (
+        <Header as="h4" className={globalStyles.normalWeightText}>
+          {t('app.modals.deleteQuestion.description')}
+        </Header>
+      )}
+      Actions={() => (
+        <>
+          <Button
+            loading={isDeleting}
+            content={t('common.buttons.delete')}
+            onClick={onDelete}
+            className={globalStyles.warningBtn}
+          />
+          <Button
+            disabled={isDeleting}
+            content={t('common.buttons.cancel')}
+            onClick={onCloseClick}
+            className={globalStyles.secondaryBtn}
+          />
+        </>
+      )}
+    />
+  )
 }
 
 export default DeleteQuestionModal
