@@ -1,10 +1,11 @@
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { Button, Grid } from 'semantic-ui-react'
 
 import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { Direction } from 'client/utils'
-import { useAppContext, useModalDialogContext } from 'client/hooks'
+import { useAppContext } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './navigation.module.scss'
@@ -27,15 +28,28 @@ const Navigation = ({
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
+  const [currentIndex, setCurrentIndex] = useState<number>(-1)
+
   const { browseQuestionsPageState } = useAppContext()
   const { pageNo } = browseQuestionsPageState
 
-  const { toggleQuestionModal } = useModalDialogContext()
+  useEffect(() => {
+    if (pathname === '/home') {
+      setCurrentIndex(questionsData.data.findIndex(q => q._id === questionId))
+    } else if (pathname === '/browse') {
+      setCurrentIndex(
+        questionsData.data.findIndex(q => q._id === questionId) +
+          (pageNo - 1) * READ_QUESTIONS_MAX
+      )
+    }
+  }, [pathname, pageNo, questionId, questionsData?.data])
 
-  if (!questionsData || questionsData.count <= 1) return null
+  if (currentIndex === -1 || !questionsData || questionsData.count <= 1) return null
 
   const onNavigate = (direction: Direction) => {
-    if (isDisabled || isInReanswerMode) return
+    if (isDisabled) {
+      return
+    }
 
     document.getElementById('submit-form-reset-btn')?.click()
 
@@ -56,7 +70,7 @@ const Navigation = ({
       }
     }
 
-    toggleQuestionModal(true)
+    setCurrentIndex(newIndex)
     setQuestionId(questionsData.data[newIndex]._id.toString())
   }
 
@@ -68,22 +82,10 @@ const Navigation = ({
     onNavigate(Direction.Next)
   }
 
-  let current
-  let total
+  const totalPages = Math.ceil(questionsData.count / READ_QUESTIONS_MAX)
 
-  if (pathname === '/home') {
-    current = questionsData.data.findIndex(q => q._id === questionId) + 1
-    total = questionsData.data.length
-  } else if (pathname === '/browse') {
-    current =
-      questionsData.data.findIndex(q => q._id === questionId) +
-      1 +
-      (pageNo - 1) * READ_QUESTIONS_MAX
-
-    total = questionsData.count
-  }
-
-  const totalPages = Math.ceil(total / READ_QUESTIONS_MAX)
+  const current = currentIndex + 1
+  const total = questionsData.count
 
   return (
     <Grid.Column verticalAlign="middle">
@@ -93,8 +95,9 @@ const Navigation = ({
           id="question-nav-prev"
           icon="left chevron"
           onClick={onNavPrevClick}
+          disabled={isInReanswerMode}
         />
-        <Button className={styles.navBtn}>
+        <Button className={styles.navBtn} disabled={isInReanswerMode}>
           {totalPages > 1
             ? t('question.nav.info_page', { pageNo, current, total })
             : t('question.nav.info', { current, total })}
@@ -104,6 +107,7 @@ const Navigation = ({
           id="question-nav-next"
           icon="right chevron"
           onClick={onNavNextClick}
+          disabled={isInReanswerMode}
         />
       </Button.Group>
     </Grid.Column>
