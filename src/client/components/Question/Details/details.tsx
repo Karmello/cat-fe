@@ -18,8 +18,8 @@ const Details = ({ question, questionsData }: Props) => {
   const { t, i18n } = useTranslation()
 
   const submittedTimes =
-    question.submittedTimes ||
-    questionsData?.data.find(q => q._id.toString() === question._id.toString())
+    question?.submittedTimes ||
+    questionsData?.data.find(q => q._id.toString() === question?._id.toString())
       ?.submittedTimes
 
   return (
@@ -27,28 +27,28 @@ const Details = ({ question, questionsData }: Props) => {
       <div className={styles.paragraph}>
         <span>
           {t('question.content.creationTimePassed', {
-            timePassed: passedSince(question.createdAt, i18n.language),
+            timePassed: passedSince(question?.createdAt, i18n.language),
           })}
         </span>
         <span>
           {t('question.content.creationDateTime', {
-            dateTime: moment(question.createdAt)
+            dateTime: moment(question?.createdAt)
               .locale(i18n.language)
               .format(DATE_TIME_FORMAT),
           })}
         </span>
       </div>
-      {question.terminatedAt ? (
+      {question?.terminatedAt ? (
         <div className={styles.paragraph}>
           <span>
             {t('question.content.terminationTimePassed', {
-              timePassed: passedSince(question.terminatedAt, i18n.language),
+              timePassed: passedSince(question?.terminatedAt, i18n.language),
             })}
           </span>
           <span>
-            {question.terminatedAt &&
+            {question?.terminatedAt &&
               t('question.content.terminationDateTime', {
-                dateTime: moment(question.terminatedAt)
+                dateTime: moment(question?.terminatedAt)
                   .locale(i18n.language)
                   .format(DATE_TIME_FORMAT),
               })}

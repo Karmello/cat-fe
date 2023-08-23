@@ -4,7 +4,7 @@ import { Button, Grid } from 'semantic-ui-react'
 
 import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { Direction } from 'client/utils'
-import { useAppContext, useQuestionContext, useModalDialogContext } from 'client/hooks'
+import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './navigation.module.scss'
@@ -13,9 +13,17 @@ type Props = {
   questionId: string
   setQuestionId: (questionId: string) => void
   questionsData?: TQuestionsData
+  isFetching: boolean
+  isInReanswerMode: boolean
 }
 
-const Navigation = ({ questionId, setQuestionId, questionsData }: Props) => {
+const Navigation = ({
+  questionId,
+  setQuestionId,
+  questionsData,
+  isFetching,
+  isInReanswerMode,
+}: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
@@ -24,12 +32,10 @@ const Navigation = ({ questionId, setQuestionId, questionsData }: Props) => {
 
   const { toggleQuestionModal } = useModalDialogContext()
 
-  const { isInReanswerMode, isMakingRequest } = useQuestionContext()
-
   if (!questionsData || questionsData.count <= 1) return null
 
   const onNavigate = (direction: Direction) => {
-    if (isInReanswerMode || isMakingRequest) return
+    if (isInReanswerMode || isFetching) return
 
     document.getElementById('submit-form-reset-btn')?.click()
 

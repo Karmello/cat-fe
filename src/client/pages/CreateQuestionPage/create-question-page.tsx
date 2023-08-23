@@ -87,7 +87,10 @@ const CreateQuestionPage = () => {
         <Divider hidden section />
       </SectionContainer>
       {showQuestionModal && (
-        <QuestionModal questionId={questionData?.question._id.toString()} />
+        <QuestionModal
+          questionId={questionData?.question._id.toString()}
+          isFetching={isCreatingQuestion}
+        />
       )}
     </>
   )

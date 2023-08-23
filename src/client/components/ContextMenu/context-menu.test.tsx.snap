@@ -192,4 +192,33 @@ exports[`ContextMenu snapshots has 3 items and no label 1`] = `
 </div>
 `;
 
-exports[`ContextMenu snapshots has items undefined 1`] = `null`;
+exports[`ContextMenu snapshots has items undefined 1`] = `
+<div
+  aria-busy={false}
+  aria-disabled={true}
+  aria-expanded={false}
+  className="ui disabled button compact top left pointing dropdown dropdown"
+  onBlur={[Function]}
+  onChange={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onKeyDown={[Function]}
+  onMouseDown={[Function]}
+  role="listbox"
+  style={
+    {
+      "width": "42px",
+    }
+  }
+  tabIndex={-1}
+>
+  <i
+    aria-hidden="true"
+    className="ellipsis horizontal icon"
+    onClick={[Function]}
+  />
+  <div
+    className="menu transition menu"
+  />
+</div>
+`;

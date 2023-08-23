@@ -3,13 +3,9 @@ import { useLocation } from 'react-router-dom'
 import { Segment } from 'semantic-ui-react'
 import qs from 'qs'
 
-import { Question } from 'client/components'
+import { Question, QuestionContextModals } from 'client/components'
 import { useGetQuestion } from 'client/api'
 import { displaySnackBar } from 'client/services'
-
-import DeleteQuestionModal from 'client/components/Question/DeleteQuestionModal/delete-question-modal'
-import TerminateQuestionModal from 'client/components/Question/TerminateQuestionModal/terminate-question-modal'
-import ReportQuestionModal from 'client/components/Question/ReportQuestionModal/report-question-modal'
 
 import styles from './question-page.module.scss'
 
@@ -21,7 +17,6 @@ const QuestionPage = () => {
   const {
     data: questionData,
     refetch: fetchQuestion,
-    isLoading: isLoadingQuestion,
     isFetching: isFetchingQuestion,
   } = useGetQuestion({
     questionId: String(_id),
@@ -36,14 +31,9 @@ const QuestionPage = () => {
   }, [pathname, search, fetchQuestion])
 
   return (
-    <Segment raised loading={isLoadingQuestion} className={styles.container}>
-      <Question
-        question={questionData?.data[0]}
-        isMakingRequest={isFetchingQuestion || !questionData?.data?.length}
-      />
-      <DeleteQuestionModal questionId={questionData?.data[0]._id.toString()} />
-      <TerminateQuestionModal questionId={questionData?.data[0]._id.toString()} />
-      <ReportQuestionModal questionId={questionData?.data[0]._id.toString()} />
+    <Segment raised className={styles.container}>
+      <Question question={questionData?.data[0]} isFetching={isFetchingQuestion} />
+      <QuestionContextModals questionId={questionData?.data[0]._id.toString()} />
     </Segment>
   )
 }

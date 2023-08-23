@@ -5,7 +5,7 @@ import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsgType, IQuestion } from 'atw-shared/utils'
 import { APP_ICONS } from 'client/utils'
-import { useAppContext, useQuestionContext, useModalDialogContext } from 'client/hooks'
+import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { displaySnackBar, displaySnackBarWithLink } from 'client/services'
 import { copyToClipboard } from 'client/helpers'
 import { useFollowQuestion, useUnfollowQuestion } from 'client/api'
@@ -16,15 +16,16 @@ import styles from './action-btns.module.scss'
 
 type Props = {
   question: IQuestion
+  isFetching: boolean
+  isInReanswerMode: boolean
 }
 
-const ActionBtns = ({ question }: Props) => {
+const ActionBtns = ({ question, isFetching, isInReanswerMode }: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
   const { authUser } = useAppContext()
-  const { isInReanswerMode, isMakingRequest } = useQuestionContext()
 
   const { toggleQuestionModal } = useModalDialogContext()
 
@@ -98,7 +99,7 @@ const ActionBtns = ({ question }: Props) => {
   }
 
   const displayCloseBtn = ['/home', '/browse', '/create'].includes(pathname)
-  const isFollowable = authUser && authUser._id !== question.creatorId
+  const isFollowable = authUser && authUser._id !== question?.creatorId
 
   if (isInReanswerMode) {
     return null
@@ -109,15 +110,15 @@ const ActionBtns = ({ question }: Props) => {
       {isFollowable && (
         <Button
           className={globalStyles.secondaryBtn}
-          icon={question.isRequestorFollowing ? APP_ICONS.unfollow : APP_ICONS.followed}
+          icon={question?.isRequestorFollowing ? APP_ICONS.unfollow : APP_ICONS.followed}
           content={
-            question.isRequestorFollowing
+            question?.isRequestorFollowing
               ? t('question.buttons.unfollow')
               : t('question.buttons.follow')
           }
           onClick={onFollowBtnClick}
           loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
-          disabled={isMakingRequest}
+          disabled={!question || isFetching}
         />
       )}
       <Button
@@ -125,14 +126,14 @@ const ActionBtns = ({ question }: Props) => {
         icon={APP_ICONS.share}
         content={t('common.buttons.share')}
         onClick={onShareBtnClick}
-        disabled={isMakingRequest}
+        disabled={!question || isFetching}
       />
       {displayCloseBtn && (
         <Button
           className={globalStyles.secondaryBtn}
           content={t('common.buttons.close')}
           onClick={handleClose}
-          disabled={isMakingRequest}
+          disabled={!question || isFetching}
         />
       )}
     </div>

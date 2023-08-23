@@ -3,26 +3,27 @@ import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { Modal, TransitionablePortal } from 'semantic-ui-react'
 
-import { Question } from 'client/components'
+import { Question, QuestionContextModals } from 'client/components'
 import { useGetQuestion, useGetTopQuestions } from 'client/api'
 import { displaySnackBar } from 'client/services'
 import { useModalDialogContext } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
-import DeleteQuestionModal from 'client/components/Question/DeleteQuestionModal/delete-question-modal'
-import TerminateQuestionModal from 'client/components/Question/TerminateQuestionModal/terminate-question-modal'
-import ReportQuestionModal from 'client/components/Question/ReportQuestionModal/report-question-modal'
-
 import styles from './question-modal.module.scss'
-import Navigation from '../Question/Navigation/navigation'
 
 type Props = {
   questionsData?: TQuestionsData
   questionId: string
   setQuestionId?: (questionId: string) => void
+  isFetching: boolean
 }
 
-const QuestionModal = ({ questionsData, questionId, setQuestionId }: Props) => {
+const QuestionModal = ({
+  questionsData,
+  questionId,
+  setQuestionId,
+  isFetching,
+}: Props) => {
   const queryClient = useQueryClient()
   const { pathname } = useLocation()
 
@@ -76,7 +77,7 @@ const QuestionModal = ({ questionsData, questionId, setQuestionId }: Props) => {
       return null
     }
 
-    const isMakingRequest = isLoadingQuestion || isFetchingQuestion
+    const isMakingRequest = isFetching || isLoadingQuestion || isFetchingQuestion
 
     const open =
       showQuestionModal &&
@@ -100,23 +101,16 @@ const QuestionModal = ({ questionsData, questionId, setQuestionId }: Props) => {
             onClose={handleClose}
           >
             <Modal.Content className={styles.content}>
-              <Navigation
-                questionId={questionId}
-                setQuestionId={setQuestionId}
-                questionsData={questionsData}
-              />
               <Question
                 question={questionData?.data[0]}
                 questionsData={questionsData}
-                isMakingRequest={isMakingRequest}
-                isLoadingQuestion={isLoadingQuestion}
+                setQuestionId={setQuestionId}
+                isFetching={isMakingRequest}
               />
             </Modal.Content>
           </Modal>
         </TransitionablePortal>
-        <DeleteQuestionModal questionId={questionId} />
-        <TerminateQuestionModal questionId={questionId} />
-        <ReportQuestionModal questionId={questionId} />
+        <QuestionContextModals questionId={questionId} />
       </>
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps

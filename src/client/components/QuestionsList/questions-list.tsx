@@ -65,6 +65,7 @@ const QuestionsList = ({
             questionId={questionId}
             setQuestionId={setQuestionId}
             questionsData={questionsData}
+            isFetching={isLoading}
           />
         </>
       )}

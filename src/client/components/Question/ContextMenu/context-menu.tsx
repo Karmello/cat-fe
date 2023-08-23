@@ -5,14 +5,22 @@ import isEmpty from 'lodash/isEmpty'
 import { IQuestion } from 'atw-shared/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/components'
 import { getAccountStatus, isAccountFull } from 'client/services'
-import { useAppContext, useQuestionContext, useModalDialogContext } from 'client/hooks'
+import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { useCreateAnswer, useUpdateAnswer } from 'client/api'
 
 type Props = {
   question: IQuestion
+  isFetching: boolean
+  isInReanswerMode: boolean
+  setIsInReanswerMode: (isInReanswerMode: boolean) => void
 }
 
-const ContextMenu = ({ question }: Props) => {
+const ContextMenu = ({
+  question,
+  isFetching,
+  isInReanswerMode,
+  setIsInReanswerMode,
+}: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
@@ -25,8 +33,6 @@ const ContextMenu = ({ question }: Props) => {
   const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
 
-  const { isInReanswerMode, setIsInReanswerMode, isMakingRequest } = useQuestionContext()
-
   const { isLoading: isCreatingAnswer } = useCreateAnswer()
   const { isLoading: isUpdatingAnswer } = useUpdateAnswer()
 
@@ -35,7 +41,7 @@ const ContextMenu = ({ question }: Props) => {
   let isReportable = false
   let isReanswerable = false
 
-  if (authUser) {
+  if (authUser && question) {
     if (isAccountFull(accountStatus)) {
       isDeletable = authUser._id === question.creatorId && pathname !== '/random'
       isTerminatable =
@@ -88,7 +94,7 @@ const ContextMenu = ({ question }: Props) => {
   ]
 
   const isDisabled =
-    isMakingRequest || isCreatingAnswer || isUpdatingAnswer || isInReanswerMode
+    isFetching || isCreatingAnswer || isUpdatingAnswer || isInReanswerMode
 
   return <ReusableContextMenu isDisabled={isDisabled} items={menuItems} />
 }

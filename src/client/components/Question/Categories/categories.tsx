@@ -19,7 +19,7 @@ const Categories = ({ question }: Props) => {
   return (
     <div className={styles.categoriesContainer}>
       {questionCategories &&
-        question.categories?.map(categoryId => (
+        question?.categories?.map(categoryId => (
           <Label
             key={categoryId}
             content={

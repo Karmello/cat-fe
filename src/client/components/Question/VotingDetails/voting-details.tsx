@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { Divider } from 'semantic-ui-react'
 
 import { IQuestion } from 'atw-shared/utils'
-import { useQuestionContext } from 'client/hooks'
 
 import { getStatsData, getVotesData, NoSwipeable } from './helpers'
 import { SIZE_CONFIG } from './constants'
@@ -14,14 +13,13 @@ import styles from './voting-details.module.scss'
 
 type Props = {
   question: IQuestion
+  isFetching: boolean
 }
 
-const VotingDetails = ({ question }: Props) => {
-  const { isMakingRequest } = useQuestionContext()
-
+const VotingDetails = ({ question, isFetching }: Props) => {
   useEffect(() => {
     document.getElementById('columnChartContainer')?.scrollTo(0, 0)
-  }, [question._id])
+  }, [question?._id])
 
   const votesData = getVotesData(question)
   const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
@@ -32,7 +30,7 @@ const VotingDetails = ({ question }: Props) => {
     <div className={styles.container}>
       <div className={styles.tableContainer}>
         <div id="question-stats-list">
-          {question.options.map((text, i) => {
+          {question?.options.map((text, i) => {
             const votesCount = statsData[i]
               ? statsData[i].votes > 0
                 ? `${statsData[i].votes}x`
@@ -73,7 +71,7 @@ const VotingDetails = ({ question }: Props) => {
             }}
           >
             <NoSwipeable>
-              {!isMakingRequest && (
+              {!isFetching && (
                 <ColumnChart data={columnChartData} totalVotes={totalVotesNum} />
               )}
             </NoSwipeable>

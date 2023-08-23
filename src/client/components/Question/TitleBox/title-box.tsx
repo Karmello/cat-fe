@@ -22,7 +22,7 @@ const TitleBox = ({ question, questionsData }: Props) => {
 
   const accountStatus = getAccountStatus(authUser)
 
-  const displayAsTerminated = authUser && question.terminatedAt
+  const displayAsTerminated = authUser && question?.terminatedAt
 
   const onAvatarClick = () => {
     window.open('/profile?_id=' + question.creatorId, '_blank')
@@ -32,25 +32,31 @@ const TitleBox = ({ question, questionsData }: Props) => {
     <div className={styles.titleBox}>
       <div className={styles.top}>
         <div>
-          <Header
-            as="h3"
-            className={globalStyles.text}
-            style={{ textDecoration: displayAsTerminated ? 'line-through' : 'initial' }}
-          >
-            {question.text}
-          </Header>
-          <Divider hidden />
-          <Categories question={question} />
+          {question && (
+            <>
+              <Header
+                as="h3"
+                className={globalStyles.text}
+                style={{
+                  textDecoration: displayAsTerminated ? 'line-through' : 'initial',
+                }}
+              >
+                {question?.text}
+              </Header>
+              <Divider hidden />
+              <Categories question={question} />
+            </>
+          )}
         </div>
         <div>
           <UserAvatar
-            userId={String(question.creatorId)}
+            userId={String(question?.creatorId)}
             size="M"
             onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
           />
         </div>
       </div>
-      {authUser ? (
+      {question && authUser ? (
         <>
           <Divider />
           <Details question={question} questionsData={questionsData} />

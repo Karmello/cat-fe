@@ -8,7 +8,7 @@ import values from 'lodash/values'
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { useCreateAnswer, useGetQuestion, useUpdateAnswer } from 'client/api'
-import { useAppContext, useQuestionContext, useModalDialogContext } from 'client/hooks'
+import { useAppContext, useModalDialogContext } from 'client/hooks'
 
 import {
   displaySnackBar,
@@ -24,17 +24,23 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   question: IQuestion
+  isFetching: boolean
+  isInReanswerMode: boolean
+  setIsInReanswerMode: (isInReanswerMode: boolean) => void
 }
 
-const SubmitForm = ({ question }: Props) => {
+const SubmitForm = ({
+  question,
+  isFetching,
+  isInReanswerMode,
+  setIsInReanswerMode,
+}: Props) => {
   const { t } = useTranslation()
 
   const { toggleNoAccessModal, toggleQuestionModal } = useModalDialogContext()
 
   const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
-
-  const { isInReanswerMode, setIsInReanswerMode, isMakingRequest } = useQuestionContext()
 
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
   const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
@@ -43,7 +49,7 @@ const SubmitForm = ({ question }: Props) => {
     questionId: question?._id.toString(),
   })
 
-  const isLoading = isMakingRequest || isCreatingAnswer || isUpdatingAnswer
+  const isLoading = isFetching || isCreatingAnswer || isUpdatingAnswer
 
   const defaultValues = getSubmitQuestionInitialValues(isInReanswerMode ? question : null)
 
@@ -62,7 +68,7 @@ const SubmitForm = ({ question }: Props) => {
 
   useEffect(() => {
     reset()
-  }, [question._id, reset])
+  }, [question?._id, reset])
 
   const {
     options,
@@ -208,7 +214,7 @@ const SubmitForm = ({ question }: Props) => {
           <Button
             type="submit"
             content={t('common.buttons.vote')}
-            disabled={isMakingRequest || !isValid || !isDirty || missingAnswersNo > 0}
+            disabled={isFetching || !isValid || !isDirty || missingAnswersNo > 0}
             loading={isCreatingAnswer || isUpdatingAnswer}
             className={globalStyles.primaryBtn}
           />
