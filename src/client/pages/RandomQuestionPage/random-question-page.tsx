@@ -55,7 +55,7 @@ const RandomQuestionPage = () => {
   }
 
   return (
-    <Segment raised className={styles.container}>
+    <>
       {!isFetchingRandomIds && !randomIdsData?.data.length ? (
         <div className={styles.nothingToDisplayInfoContainer}>
           <Header
@@ -65,7 +65,7 @@ const RandomQuestionPage = () => {
           />
         </div>
       ) : (
-        <>
+        <Segment raised className={styles.container}>
           <Button
             id="question-nav-next"
             icon="arrow right"
@@ -81,9 +81,9 @@ const RandomQuestionPage = () => {
             isFetchingQuestion={isFetchingRandomIds || isFetchingQuestion}
           />
           <QuestionContextModals questionId={questionData?.data[0]._id.toString()} />
-        </>
+        </Segment>
       )}
-    </Segment>
+    </>
   )
 }
 

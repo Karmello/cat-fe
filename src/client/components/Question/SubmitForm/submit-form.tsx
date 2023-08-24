@@ -26,9 +26,15 @@ type Props = {
   question: IQuestion
   isInReanswerMode: boolean
   setIsInReanswerMode: (isInReanswerMode: boolean) => void
+  isDisabled: boolean
 }
 
-const SubmitForm = ({ question, isInReanswerMode, setIsInReanswerMode }: Props) => {
+const SubmitForm = ({
+  question,
+  isInReanswerMode,
+  setIsInReanswerMode,
+  isDisabled,
+}: Props) => {
   const { t } = useTranslation()
 
   const { toggleNoAccessModal, toggleQuestionModal } = useModalDialogContext()
@@ -132,7 +138,8 @@ const SubmitForm = ({ question, isInReanswerMode, setIsInReanswerMode }: Props) 
     }
   }
 
-  const isDisabled = isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer
+  const disabled =
+    isDisabled || isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer
 
   return (
     <>
@@ -181,7 +188,7 @@ const SubmitForm = ({ question, isInReanswerMode, setIsInReanswerMode }: Props) 
                     <AnswersListItem
                       key={question._id.toString() + '_' + i}
                       index={i}
-                      disabled={isDisabled}
+                      disabled={disabled}
                       isLast={i === options.length - 1}
                       leftCell={{
                         checkBox: {
@@ -208,7 +215,7 @@ const SubmitForm = ({ question, isInReanswerMode, setIsInReanswerMode }: Props) 
           <Button
             type="submit"
             content={t('common.buttons.vote')}
-            disabled={!isValid || !isDirty || missingAnswersNo > 0}
+            disabled={isDisabled || !isValid || !isDirty || missingAnswersNo > 0}
             loading={isCreatingAnswer || isUpdatingAnswer || isFetchingQuestion}
             className={globalStyles.primaryBtn}
           />
@@ -216,7 +223,7 @@ const SubmitForm = ({ question, isInReanswerMode, setIsInReanswerMode }: Props) 
             id="submit-form-reset-btn"
             type="reset"
             content={t('common.buttons.reset')}
-            disabled={!isValid || !isDirty || isDisabled}
+            disabled={!isValid || !isDirty || disabled}
             onClick={onResetClick}
             className={globalStyles.secondaryBtn}
           />
@@ -224,7 +231,7 @@ const SubmitForm = ({ question, isInReanswerMode, setIsInReanswerMode }: Props) 
             <Button
               className={globalStyles.secondaryBtn}
               content={t('common.buttons.cancel')}
-              disabled={isDisabled}
+              disabled={disabled}
               onClick={onCancelClick}
             />
           )}

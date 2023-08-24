@@ -112,6 +112,7 @@ const Question = ({
                   question={question}
                   isInReanswerMode={isInReanswerMode}
                   setIsInReanswerMode={setIsInReanswerMode}
+                  isDisabled={isFetchingQuestion}
                 />
               )}
             </Segment>

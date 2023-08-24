@@ -37,11 +37,14 @@ const ProfilePage = () => {
       refetch().then(res => {
         if (res.isError && res.error?.msg) {
           displaySnackBar(res.error.msg)
+          setTimeout(() => {
+            navigateTo({ path: '/home' })
+          })
         }
       })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, search])
+  }, [search])
 
   if (!authUser) return null
 

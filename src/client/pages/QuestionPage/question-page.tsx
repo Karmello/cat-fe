@@ -5,12 +5,15 @@ import qs from 'qs'
 
 import { Question, QuestionContextModals } from 'client/components'
 import { useGetQuestion } from 'client/api'
+import { usePage } from 'client/hooks'
 import { displaySnackBar } from 'client/services'
 
 import styles from './question-page.module.scss'
 
 const QuestionPage = () => {
-  const { pathname, search } = useLocation()
+  const { search } = useLocation()
+
+  const { navigateTo } = usePage()
 
   const { _id } = qs.parse(search.substring(1))
 
@@ -27,9 +30,13 @@ const QuestionPage = () => {
     fetchQuestion().then(res => {
       if (res.isError && res.error?.msg) {
         displaySnackBar(res.error.msg)
+        setTimeout(() => {
+          navigateTo({ path: '/home' })
+        })
       }
     })
-  }, [pathname, search, fetchQuestion])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search])
 
   return (
     <Segment raised className={styles.container}>
