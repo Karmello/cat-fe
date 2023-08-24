@@ -5,6 +5,8 @@ import { AccountStatus, Filter, IUser } from 'atw-shared/utils'
 type TAppContext = {
   isAppLoading: boolean
   setIsAppLoading: (isLoading: boolean) => void
+  isInReanswerMode: boolean
+  setIsInReanswerMode: (isInReanswerMode: boolean) => void
   recoverPassToken: string
   setRecoverPassToken: (token: string) => void
   redirectQuestionId: string
@@ -41,12 +43,14 @@ type BrowseQuestionsPageState = {
 
 export const AppContextProvider = ({ children }: Props) => {
   const [isAppLoading, setIsAppLoading] = useState<boolean>(true)
+  const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
   const [recoverPassToken, setRecoverPassToken] = useState<string>('')
   const [redirectQuestionId, setRedirectQuestionId] = useState<string | null>(null)
   const [accountStatus, setAccountStatus] = useState<AccountStatus | null>(null)
   const [settingsPageState, setSettingsPageState] = useState<SettingsPageState>({
     tabNo: 1,
   })
+
   const [browseQuestionsPageState, setBrowseQuestionsPageState] =
     useState<BrowseQuestionsPageState>({
       tabKey: Filter.NotAnswered,
@@ -63,6 +67,8 @@ export const AppContextProvider = ({ children }: Props) => {
       value={{
         isAppLoading,
         setIsAppLoading,
+        isInReanswerMode,
+        setIsInReanswerMode,
         recoverPassToken,
         setRecoverPassToken,
         redirectQuestionId,

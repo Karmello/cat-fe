@@ -42,20 +42,27 @@ const QuestionModal = ({ questionsData, questionId, setQuestionId }: Props) => {
   }, [toggleQuestionModal])
 
   useEffect(() => {
-    if (questionId) {
-      fetchQuestion().then(res => {
-        if (res.isError && res.error?.msg) {
-          handleClose()
-          displaySnackBar(res.error.msg)
-          if (pathname === '/home') {
-            fetchTopQuestions()
-          }
-        } else {
-          document.getElementById('question-modal')?.scrollTo(0, 0)
+    const fetchAsync = async () => {
+      if (questionId) {
+        if (isLoadingQuestion) {
+          await new Promise(resolve => setTimeout(resolve, 250))
         }
-      })
+        fetchQuestion().then(res => {
+          if (res.isError && res.error?.msg) {
+            handleClose()
+            displaySnackBar(res.error.msg)
+            if (pathname === '/home') {
+              fetchTopQuestions()
+            }
+          } else {
+            document.getElementById('question-modal')?.scrollTo(0, 0)
+          }
+        })
+      }
     }
+    fetchAsync()
   }, [
+    isLoadingQuestion,
     questionId,
     fetchQuestion,
     fetchTopQuestions,

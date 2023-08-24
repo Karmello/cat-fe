@@ -65,8 +65,13 @@ const SubmitForm = ({
   const votes = watch('votes')
 
   useEffect(() => {
-    reset()
-  }, [question?._id, reset])
+    if (isDisabled) {
+      reset({ votes: {} })
+    } else {
+      reset()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [question?._id, isDisabled])
 
   const {
     options,
@@ -215,7 +220,9 @@ const SubmitForm = ({
           <Button
             type="submit"
             content={t('common.buttons.vote')}
-            disabled={isDisabled || !isValid || !isDirty || missingAnswersNo > 0}
+            disabled={
+              !isFetchingQuestion && (!isValid || !isDirty || missingAnswersNo > 0)
+            }
             loading={isCreatingAnswer || isUpdatingAnswer || isFetchingQuestion}
             className={globalStyles.primaryBtn}
           />

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Segment, Button, Header } from 'semantic-ui-react'
 
+import { useAppContext } from 'client/hooks'
 import { useGetRandomQuestionsIds, useGetQuestion } from 'client/api'
 import { Question, QuestionContextModals } from 'client/components'
 import { displaySnackBar } from 'client/services'
@@ -13,9 +14,12 @@ const RandomQuestionPage = () => {
   const { t } = useTranslation()
   const [activeIndex, setActiveIndex] = useState<number>(null)
 
+  const { isInReanswerMode } = useAppContext()
+
   const {
     data: randomIdsData,
     refetch: fetchRandomIds,
+    isLoading: isLoadingRandomIds,
     isFetching: isFetchingRandomIds,
   } = useGetRandomQuestionsIds({
     onSuccess: data => {
@@ -56,7 +60,7 @@ const RandomQuestionPage = () => {
 
   return (
     <>
-      {!isFetchingRandomIds && !randomIdsData?.data.length ? (
+      {!isLoadingRandomIds && !isFetchingRandomIds && !randomIdsData?.data.length ? (
         <div className={styles.nothingToDisplayInfoContainer}>
           <Header
             as="h4"
@@ -72,7 +76,7 @@ const RandomQuestionPage = () => {
             floated="right"
             onClick={onNextClick}
             className={globalStyles.secondaryBtn}
-            disabled={isFetchingRandomIds || isLoadingQuestion}
+            disabled={isInReanswerMode || isFetchingRandomIds || isLoadingQuestion}
             loading={isFetchingQuestion && !isLoadingQuestion}
           />
           <Question

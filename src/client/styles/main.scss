@@ -3,6 +3,10 @@ body {
   overflow-y: scroll;
 }
 
+body.scrolling.dimmable.dimmed {
+  width: calc(100vw - 12px) !important;
+}
+
 button {
   cursor: pointer !important;
 }

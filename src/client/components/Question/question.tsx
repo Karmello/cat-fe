@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Segment, Divider } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { useSwipeable } from 'react-swipeable'
@@ -42,9 +42,7 @@ const Question = ({
   const { isLoading: isCreatingAnswer } = useCreateAnswer()
   const { isLoading: isUpdatingAnswer } = useUpdateAnswer()
 
-  const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
-
-  const { authUser } = useAppContext()
+  const { authUser, isInReanswerMode, setIsInReanswerMode } = useAppContext()
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => {
@@ -118,9 +116,13 @@ const Question = ({
             </Segment>
           )}
         </div>
-        <Divider section />
-        <ActionBtns question={question} />
-        <Divider hidden />
+        {question && (
+          <>
+            <Divider section />
+            <ActionBtns question={question} />
+            <Divider hidden />
+          </>
+        )}
       </div>
       <Loader active={isLoadingQuestion} />
     </>
