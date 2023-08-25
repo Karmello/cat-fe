@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Segment, Button, Header } from 'semantic-ui-react'
+import { Segment, Header } from 'semantic-ui-react'
 
-import { useAppContext } from 'client/hooks'
 import { Question, QuestionContextModals } from 'client/components'
 import { displaySnackBar } from 'client/services'
 import { useGetRandomQuestionsIds } from 'client/api'
+import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './random-question-page.module.scss'
@@ -13,10 +13,7 @@ import styles from './random-question-page.module.scss'
 const RandomQuestionPage = () => {
   const { t } = useTranslation()
 
-  const [activeIndex, setActiveIndex] = useState<number>(null)
-  const [isMakingRequest, setIsMakingRequest] = useState<boolean>(true)
-
-  const { isInReanswerMode } = useAppContext()
+  const { randomQuestionIndex, setRandomQuestionIndex } = useAppContext()
 
   const {
     data: randomIdsData,
@@ -26,32 +23,33 @@ const RandomQuestionPage = () => {
   } = useGetRandomQuestionsIds({
     onSuccess: data => {
       if (data.data.length) {
-        setActiveIndex(0)
+        setRandomQuestionIndex(0)
       }
     },
     onError: err => {
       if (err?.msg) {
         displaySnackBar(err.msg)
-        setIsMakingRequest(false)
       }
     },
   })
 
   useEffect(() => {
-    if (activeIndex === null || activeIndex > randomIdsData.data.length - 1) {
+    setRandomQuestionIndex(null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
+    if (
+      randomQuestionIndex === null ||
+      randomQuestionIndex > randomIdsData?.data.length - 1
+    ) {
       fetchRandomIds()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeIndex])
+  }, [randomQuestionIndex])
 
-  const onNextClick = () => {
-    if (!isMakingRequest) {
-      setIsMakingRequest(true)
-      setActiveIndex(activeIndex + 1)
-    }
-  }
-
-  const questionId = activeIndex !== null ? randomIdsData?.data[activeIndex] : null
+  const questionId =
+    randomQuestionIndex !== null ? randomIdsData?.data[randomQuestionIndex] : null
 
   return (
     <>
@@ -65,15 +63,6 @@ const RandomQuestionPage = () => {
         </div>
       ) : (
         <Segment raised className={styles.container}>
-          <Button
-            id="question-nav-next"
-            icon="arrow right"
-            floated="right"
-            onClick={onNextClick}
-            className={globalStyles.secondaryBtn}
-            loading={isMakingRequest}
-            disabled={isInReanswerMode}
-          />
           <Question questionId={questionId} />
           <QuestionContextModals questionId={questionId} />
         </Segment>

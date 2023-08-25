@@ -21,6 +21,8 @@ type Props = {
   isUpdatingAnswer: boolean
   isInReanswerMode: boolean
   setIsInReanswerMode: (isInReanswerMode: boolean) => void
+  isSubmitting: boolean
+  setIsSubmitting: (isSubmitting: boolean) => void
   onSubmit: (
     formValues: QuestionSubmitFormValues,
     reset: UseFormReset<QuestionSubmitFormValues>
@@ -34,6 +36,8 @@ const SubmitForm = ({
   isUpdatingAnswer,
   isInReanswerMode,
   setIsInReanswerMode,
+  isSubmitting,
+  setIsSubmitting,
   onSubmit,
 }: Props) => {
   const { t } = useTranslation()
@@ -78,15 +82,12 @@ const SubmitForm = ({
     : range.min - selectedAnswersCount
 
   const isAnswerListItemDisabled =
-    isCreatingAnswer || isUpdatingAnswer || isFetchingQuestion
-
-  const isSubmitBtnLoading = isCreatingAnswer || isUpdatingAnswer
+    isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer
 
   const isSubmitBtnDisabled =
-    !isSubmitBtnLoading &&
-    (isFetchingQuestion || !isValid || !isDirty || missingAnswersNo > 0)
+    !isSubmitting && (!isValid || !isDirty || missingAnswersNo > 0)
 
-  const isResetBtnDisabled = !isValid || !isDirty || isAnswerListItemDisabled
+  const isResetBtnDisabled = isAnswerListItemDisabled || !isValid || !isDirty
 
   return (
     <>
@@ -94,6 +95,7 @@ const SubmitForm = ({
       <Divider hidden />
       <Form
         onSubmit={handleSubmit(data => {
+          setIsSubmitting(true)
           return onSubmit(data, reset)
         })}
       >
@@ -163,7 +165,7 @@ const SubmitForm = ({
             type="submit"
             content={t('common.buttons.vote')}
             disabled={isSubmitBtnDisabled}
-            loading={isSubmitBtnLoading}
+            loading={isSubmitting}
             className={globalStyles.primaryBtn}
           />
           <Button

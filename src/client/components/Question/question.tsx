@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Segment, Divider } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { UseFormReset } from 'react-hook-form'
@@ -29,6 +29,7 @@ import {
 
 import ContextMenu from './ContextMenu/context-menu'
 import Navigation from './Navigation/navigation'
+import RandomNavigation from './RandomNavigation/random-navigation'
 import TitleBox from './TitleBox/title-box'
 import SubmitForm from './SubmitForm/submit-form'
 import VotingDetails from './VotingDetails/voting-details'
@@ -46,9 +47,12 @@ const Question = ({ questionId, questionsData, setQuestionId }: Props) => {
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
+
   const { navigateTo } = usePage()
   const { toggleNoAccessModal, toggleQuestionModal, showQuestionModal } =
     useModalDialogContext()
+
   const { authUser, isInReanswerMode, setIsInReanswerMode } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
 
@@ -64,7 +68,21 @@ const Question = ({ questionId, questionsData, setQuestionId }: Props) => {
       if (showQuestionModal && isLoadingQuestion) {
         await new Promise(resolve => setTimeout(resolve, 250))
       }
-      fetchQuestion()
+      fetchQuestion().then(res => {
+        if (res.isError && res.error?.msg) {
+          toggleQuestionModal(false)
+          displaySnackBar(res.error.msg)
+          if (pathname === '/question') {
+            setTimeout(() => {
+              navigateTo({ path: '/home' })
+            })
+          } else if (pathname === '/home') {
+            fetchTopQuestions()
+          }
+        } else {
+          document.getElementById('question-modal')?.scrollTo(0, 0)
+        }
+      })
     }
     if (questionId) {
       runAsync()
@@ -98,16 +116,10 @@ const Question = ({ questionId, questionsData, setQuestionId }: Props) => {
         fetchQuestion().then(res => {
           reset()
           setIsInReanswerMode(false)
+          setIsSubmitting(false)
           if (res.isError && res.error?.msg) {
             toggleQuestionModal(false)
             displaySnackBar(res.error.msg)
-            if (pathname === '/question') {
-              setTimeout(() => {
-                navigateTo({ path: '/home' })
-              })
-            } else if (pathname === '/home') {
-              fetchTopQuestions()
-            }
           } else {
             document.getElementById('question-modal')?.scrollTo(0, 0)
           }
@@ -116,6 +128,7 @@ const Question = ({ questionId, questionsData, setQuestionId }: Props) => {
 
       const onError = err => {
         if (err?.msg) {
+          setIsSubmitting(false)
           toggleQuestionModal(false)
           displaySnackBar(err.msg)
         }
@@ -170,13 +183,21 @@ const Question = ({ questionId, questionsData, setQuestionId }: Props) => {
               />
             </div>
             <div>
-              <Navigation
-                questionId={question?._id.toString()}
-                setQuestionId={setQuestionId}
-                questionsData={questionsData}
-                isInReanswerMode={isInReanswerMode}
-                isDisabled={isDisabled}
-              />
+              {pathname === '/random' ? (
+                <RandomNavigation
+                  isSubmitting={isSubmitting}
+                  isFetchingQuestion={isFetchingQuestion}
+                  isLoadingQuestion={isLoadingQuestion}
+                />
+              ) : (
+                <Navigation
+                  questionId={question?._id.toString()}
+                  setQuestionId={setQuestionId}
+                  questionsData={questionsData}
+                  isInReanswerMode={isInReanswerMode}
+                  isDisabled={isDisabled}
+                />
+              )}
             </div>
           </div>
           <Divider hidden />
@@ -195,6 +216,8 @@ const Question = ({ questionId, questionsData, setQuestionId }: Props) => {
                   isInReanswerMode={isInReanswerMode}
                   setIsInReanswerMode={setIsInReanswerMode}
                   onSubmit={onSubmit}
+                  isSubmitting={isSubmitting}
+                  setIsSubmitting={setIsSubmitting}
                 />
               )}
             </Segment>
