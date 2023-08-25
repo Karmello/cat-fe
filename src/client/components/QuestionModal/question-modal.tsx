@@ -1,7 +1,7 @@
 import { Modal, TransitionablePortal } from 'semantic-ui-react'
 
 import { Question, QuestionContextModals } from 'client/components'
-import { useModalDialogContext } from 'client/hooks'
+import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './question-modal.module.scss'
@@ -9,10 +9,11 @@ import styles from './question-modal.module.scss'
 type Props = {
   questionsData?: TQuestionsData
   questionId: string
-  setQuestionId?: (questionId: string) => void
 }
 
-const QuestionModal = ({ questionsData, questionId, setQuestionId }: Props) => {
+const QuestionModal = ({ questionsData, questionId }: Props) => {
+  const { setListActiveQuestionId } = useAppContext()
+
   const {
     showQuestionModal,
     showDeleteQuestionModal,
@@ -23,6 +24,7 @@ const QuestionModal = ({ questionsData, questionId, setQuestionId }: Props) => {
   } = useModalDialogContext()
 
   const handleClose = () => {
+    setListActiveQuestionId(null)
     toggleQuestionModal(false)
   }
 
@@ -52,11 +54,7 @@ const QuestionModal = ({ questionsData, questionId, setQuestionId }: Props) => {
           onClose={handleClose}
         >
           <Modal.Content className={styles.content}>
-            <Question
-              questionId={questionId}
-              questionsData={questionsData}
-              setQuestionId={setQuestionId}
-            />
+            <Question questionId={questionId} questionsData={questionsData} />
           </Modal.Content>
         </Modal>
       </TransitionablePortal>

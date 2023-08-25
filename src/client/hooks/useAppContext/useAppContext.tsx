@@ -7,6 +7,8 @@ type TAppContext = {
   setIsAppLoading: (isLoading: boolean) => void
   isInReanswerMode: boolean
   setIsInReanswerMode: (isInReanswerMode: boolean) => void
+  listActiveQuestionId: string | null
+  setListActiveQuestionId: (id: string | null) => void
   randomQuestionIndex: number | null
   setRandomQuestionIndex: (index: number | null) => void
   recoverPassToken: string
@@ -46,6 +48,7 @@ type BrowseQuestionsPageState = {
 export const AppContextProvider = ({ children }: Props) => {
   const [isAppLoading, setIsAppLoading] = useState<boolean>(true)
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
+  const [listActiveQuestionId, setListActiveQuestionId] = useState<string | null>(null)
   const [randomQuestionIndex, setRandomQuestionIndex] = useState<number>(null)
   const [recoverPassToken, setRecoverPassToken] = useState<string>('')
   const [redirectQuestionId, setRedirectQuestionId] = useState<string | null>(null)
@@ -72,6 +75,8 @@ export const AppContextProvider = ({ children }: Props) => {
         setIsAppLoading,
         isInReanswerMode,
         setIsInReanswerMode,
+        listActiveQuestionId,
+        setListActiveQuestionId,
         randomQuestionIndex,
         setRandomQuestionIndex,
         recoverPassToken,

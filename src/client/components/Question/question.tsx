@@ -40,10 +40,9 @@ import styles from './question.module.scss'
 type Props = {
   questionId: string
   questionsData?: TQuestionsData
-  setQuestionId?: (questionId: string) => void
 }
 
-const Question = ({ questionId, questionsData, setQuestionId }: Props) => {
+const Question = ({ questionId, questionsData }: Props) => {
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
@@ -192,7 +191,6 @@ const Question = ({ questionId, questionsData, setQuestionId }: Props) => {
               ) : (
                 <Navigation
                   questionId={question?._id.toString()}
-                  setQuestionId={setQuestionId}
                   questionsData={questionsData}
                   isInReanswerMode={isInReanswerMode}
                   isDisabled={isDisabled}

@@ -12,7 +12,6 @@ import styles from './navigation.module.scss'
 
 type Props = {
   questionId: string
-  setQuestionId: (questionId: string) => void
   questionsData?: TQuestionsData
   isInReanswerMode: boolean
   isDisabled: boolean
@@ -20,7 +19,6 @@ type Props = {
 
 const Navigation = ({
   questionId,
-  setQuestionId,
   questionsData,
   isInReanswerMode,
   isDisabled,
@@ -30,7 +28,7 @@ const Navigation = ({
 
   const [currentIndex, setCurrentIndex] = useState<number>(-1)
 
-  const { browseQuestionsPageState } = useAppContext()
+  const { browseQuestionsPageState, setListActiveQuestionId } = useAppContext()
   const { pageNo } = browseQuestionsPageState
 
   useEffect(() => {
@@ -71,7 +69,7 @@ const Navigation = ({
     }
 
     setCurrentIndex(newIndex)
-    setQuestionId(questionsData.data[newIndex]._id.toString())
+    setListActiveQuestionId(questionsData.data[newIndex]._id.toString())
   }
 
   const onNavPrevClick = () => {

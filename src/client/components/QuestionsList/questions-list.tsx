@@ -1,10 +1,9 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'atw-shared/utils'
 import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'client/utils'
 import { List, QuestionModal } from 'client/components'
-import { useModalDialogContext } from 'client/hooks'
+import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import QuestionListItem from './question-list-item'
@@ -24,14 +23,14 @@ const QuestionsList = ({
 }: Props) => {
   const { t } = useTranslation()
 
-  const [questionId, setQuestionId] = useState<string>(null)
+  const { listActiveQuestionId, setListActiveQuestionId } = useAppContext()
 
   const { showQuestionModal, toggleQuestionModal } = useModalDialogContext()
 
   const renderItem = (item: IQuestion, i: number) => {
     const onItemClick = () => {
       if (!isFetchingList) {
-        setQuestionId(item._id.toString())
+        setListActiveQuestionId(item._id.toString())
         toggleQuestionModal(true)
       }
     }
@@ -62,8 +61,7 @@ const QuestionsList = ({
       {showQuestionModal && (
         <>
           <QuestionModal
-            questionId={questionId}
-            setQuestionId={setQuestionId}
+            questionId={listActiveQuestionId}
             questionsData={questionsData}
           />
         </>
