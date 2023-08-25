@@ -1,21 +1,13 @@
 /* eslint-disable indent */
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useForm, UseFormReset, Controller } from 'react-hook-form'
+import { useForm, Controller, UseFormReset } from 'react-hook-form'
 import { Divider, Form, Button } from 'semantic-ui-react'
 import values from 'lodash/values'
 
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
-import { useCreateAnswer, useGetQuestion, useUpdateAnswer } from 'client/api'
-import { useAppContext, useModalDialogContext } from 'client/hooks'
-
-import {
-  displaySnackBar,
-  getAccountStatus,
-  getSubmitQuestionInitialValues,
-  isAccountConfirmed,
-} from 'client/services'
+import { getSubmitQuestionInitialValues } from 'client/services'
 
 import NumOfAnswersInfo from '../NumOfAnswersInfo/num-of-answers-info'
 import AnswersListItem from '../AnswersListItem/answers-list-item'
@@ -24,32 +16,27 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   question: IQuestion
+  isFetchingQuestion: boolean
+  isCreatingAnswer: boolean
+  isUpdatingAnswer: boolean
   isInReanswerMode: boolean
   setIsInReanswerMode: (isInReanswerMode: boolean) => void
-  isDisabled: boolean
+  onSubmit: (
+    formValues: QuestionSubmitFormValues,
+    reset: UseFormReset<QuestionSubmitFormValues>
+  ) => Promise<unknown>
 }
 
 const SubmitForm = ({
   question,
+  isFetchingQuestion,
+  isCreatingAnswer,
+  isUpdatingAnswer,
   isInReanswerMode,
   setIsInReanswerMode,
-  isDisabled,
+  onSubmit,
 }: Props) => {
   const { t } = useTranslation()
-
-  const { toggleNoAccessModal, toggleQuestionModal } = useModalDialogContext()
-
-  const { authUser } = useAppContext()
-  const accountStatus = getAccountStatus(authUser)
-
-  const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
-  const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
-
-  const { refetch: refetchQuestion, isFetching: isFetchingQuestion } = useGetQuestion({
-    questionId: question?._id.toString(),
-  })
-
-  const defaultValues = getSubmitQuestionInitialValues(isInReanswerMode ? question : null)
 
   const {
     control,
@@ -59,30 +46,16 @@ const SubmitForm = ({
     watch,
   } = useForm({
     mode: 'onChange',
-    defaultValues,
+    defaultValues: {
+      votes: {},
+    },
   })
 
-  const votes = watch('votes')
-
   useEffect(() => {
-    if (isDisabled) {
-      reset({ votes: {} })
-    } else {
-      reset()
-    }
+    const values = getSubmitQuestionInitialValues(question)
+    reset(values)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [question?._id, isDisabled])
-
-  const {
-    options,
-    selectableOptions: { exact, range },
-  } = question
-
-  const selectedAnswersCount = values(votes).filter(selected => selected).length
-
-  const missingAnswersNo = exact
-    ? exact - selectedAnswersCount
-    : range.min - selectedAnswersCount
+  }, [question._id])
 
   const onCancelClick = () => {
     setIsInReanswerMode(false)
@@ -92,59 +65,28 @@ const SubmitForm = ({
     reset()
   }
 
-  const onSubmit = async (
-    formValues: QuestionSubmitFormValues,
-    reset: UseFormReset<QuestionSubmitFormValues>
-  ): Promise<unknown> => {
-    if (isAccountConfirmed(accountStatus)) {
-      if (!values(formValues.votes).some(selected => selected)) return
+  const {
+    options,
+    selectableOptions: { exact, range },
+  } = question
 
-      if (!isInReanswerMode) {
-        return createAnswer({ question, formValues })
-          .then(() => {
-            refetchQuestion().then(
-              () => {
-                reset()
-              },
-              () => {
-                reset()
-              }
-            )
-          })
-          .catch(err => {
-            if (err?.msg) {
-              toggleQuestionModal(false)
-              displaySnackBar(err.msg)
-            }
-          })
-      } else {
-        return updateAnswer({ question, formValues })
-          .then(() => {
-            refetchQuestion().then(
-              () => {
-                reset()
-                setIsInReanswerMode(false)
-              },
-              () => {
-                reset()
-                setIsInReanswerMode(false)
-              }
-            )
-          })
-          .catch(err => {
-            if (err?.msg) {
-              toggleQuestionModal(false)
-              displaySnackBar(err.msg)
-            }
-          })
-      }
-    } else {
-      toggleNoAccessModal(true)
-    }
-  }
+  const votes = watch('votes')
+  const selectedAnswersCount = values(votes).filter(selected => selected).length
 
-  const disabled =
-    isDisabled || isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer
+  const missingAnswersNo = exact
+    ? exact - selectedAnswersCount
+    : range.min - selectedAnswersCount
+
+  const isAnswerListItemDisabled =
+    isCreatingAnswer || isUpdatingAnswer || isFetchingQuestion
+
+  const isSubmitBtnLoading = isCreatingAnswer || isUpdatingAnswer
+
+  const isSubmitBtnDisabled =
+    !isSubmitBtnLoading &&
+    (isFetchingQuestion || !isValid || !isDirty || missingAnswersNo > 0)
+
+  const isResetBtnDisabled = !isValid || !isDirty || isAnswerListItemDisabled
 
   return (
     <>
@@ -193,7 +135,7 @@ const SubmitForm = ({
                     <AnswersListItem
                       key={question._id.toString() + '_' + i}
                       index={i}
-                      disabled={disabled}
+                      disabled={isAnswerListItemDisabled}
                       isLast={i === options.length - 1}
                       leftCell={{
                         checkBox: {
@@ -220,17 +162,15 @@ const SubmitForm = ({
           <Button
             type="submit"
             content={t('common.buttons.vote')}
-            disabled={
-              !isFetchingQuestion && (!isValid || !isDirty || missingAnswersNo > 0)
-            }
-            loading={isCreatingAnswer || isUpdatingAnswer || isFetchingQuestion}
+            disabled={isSubmitBtnDisabled}
+            loading={isSubmitBtnLoading}
             className={globalStyles.primaryBtn}
           />
           <Button
             id="submit-form-reset-btn"
             type="reset"
             content={t('common.buttons.reset')}
-            disabled={!isValid || !isDirty || disabled}
+            disabled={isResetBtnDisabled}
             onClick={onResetClick}
             className={globalStyles.secondaryBtn}
           />
@@ -238,7 +178,6 @@ const SubmitForm = ({
             <Button
               className={globalStyles.secondaryBtn}
               content={t('common.buttons.cancel')}
-              disabled={disabled}
               onClick={onCancelClick}
             />
           )}

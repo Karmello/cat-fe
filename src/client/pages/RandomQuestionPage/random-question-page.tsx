@@ -3,16 +3,18 @@ import { useTranslation } from 'react-i18next'
 import { Segment, Button, Header } from 'semantic-ui-react'
 
 import { useAppContext } from 'client/hooks'
-import { useGetRandomQuestionsIds, useGetQuestion } from 'client/api'
 import { Question, QuestionContextModals } from 'client/components'
 import { displaySnackBar } from 'client/services'
+import { useGetRandomQuestionsIds } from 'client/api'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './random-question-page.module.scss'
 
 const RandomQuestionPage = () => {
   const { t } = useTranslation()
+
   const [activeIndex, setActiveIndex] = useState<number>(null)
+  const [isMakingRequest, setIsMakingRequest] = useState<boolean>(true)
 
   const { isInReanswerMode } = useAppContext()
 
@@ -30,33 +32,26 @@ const RandomQuestionPage = () => {
     onError: err => {
       if (err?.msg) {
         displaySnackBar(err.msg)
+        setIsMakingRequest(false)
       }
     },
-  })
-
-  const {
-    data: questionData,
-    refetch: fetchQuestion,
-    isLoading: isLoadingQuestion,
-    isFetching: isFetchingQuestion,
-  } = useGetQuestion({
-    questionId: randomIdsData?.data[activeIndex],
   })
 
   useEffect(() => {
     if (activeIndex === null || activeIndex > randomIdsData.data.length - 1) {
       fetchRandomIds()
-    } else if (activeIndex < randomIdsData?.data.length) {
-      fetchQuestion()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeIndex])
 
   const onNextClick = () => {
-    if (!isFetchingQuestion) {
+    if (!isMakingRequest) {
+      setIsMakingRequest(true)
       setActiveIndex(activeIndex + 1)
     }
   }
+
+  const questionId = activeIndex !== null ? randomIdsData?.data[activeIndex] : null
 
   return (
     <>
@@ -76,15 +71,11 @@ const RandomQuestionPage = () => {
             floated="right"
             onClick={onNextClick}
             className={globalStyles.secondaryBtn}
-            disabled={isInReanswerMode || isFetchingRandomIds || isLoadingQuestion}
-            loading={isFetchingQuestion && !isLoadingQuestion}
+            loading={isMakingRequest}
+            disabled={isInReanswerMode}
           />
-          <Question
-            question={questionData?.data[0]}
-            isLoadingQuestion={isFetchingRandomIds || isLoadingQuestion}
-            isFetchingQuestion={isFetchingRandomIds || isFetchingQuestion}
-          />
-          <QuestionContextModals questionId={questionData?.data[0]._id.toString()} />
+          <Question questionId={questionId} />
+          <QuestionContextModals questionId={questionId} />
         </Segment>
       )}
     </>

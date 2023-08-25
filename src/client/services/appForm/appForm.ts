@@ -37,12 +37,12 @@ export const getSubmitQuestionInitialValues = (
     votes: {},
   }
 
-  times(MAX_NUM_OF_QUESTION_OPTIONS, i => {
+  times(question.options.length, i => {
     values.votes[i] = false
   })
 
   // when reanswering
-  if (question) {
+  if (question?.answeredStats) {
     times(question.answeredStats.byRequestor.length, i => {
       values.votes[question.answeredStats.byRequestor[i]] = true
     })

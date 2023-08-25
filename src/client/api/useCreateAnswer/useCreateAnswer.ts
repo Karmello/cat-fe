@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import values from 'lodash/values'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg, IAnswer } from 'atw-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, AppMsg, IAnswer } from 'atw-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 import { QuestionSubmitFormValues } from 'client/utils'
 
@@ -14,12 +14,12 @@ type TError = {
 }
 
 type TVariables = {
-  question: IQuestion
+  questionId: string
   formValues: QuestionSubmitFormValues
 }
 
 export default () => {
-  const createAnswer = async ({ question, formValues }: TVariables) => {
+  const createAnswer = async ({ questionId, formValues }: TVariables) => {
     const token = getLocalAuthUser().token
 
     const selectedIndexes = []
@@ -28,9 +28,7 @@ export default () => {
     const abortController = getAbortController(25)
 
     const res = await fetch(
-      ApiUrlPath.CreateAnswer +
-        '?' +
-        new URLSearchParams({ questionId: String(question._id) }),
+      ApiUrlPath.CreateAnswer + '?' + new URLSearchParams({ questionId }),
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
