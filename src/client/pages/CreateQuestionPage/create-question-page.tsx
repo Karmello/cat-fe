@@ -1,4 +1,3 @@
-import { Divider } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -84,7 +83,6 @@ const CreateQuestionPage = () => {
           isFetchingCategories={isFetchingCategories}
           categories={categories ? categories[i18n.language.toLowerCase()] : []}
         />
-        <Divider hidden section />
       </SectionContainer>
       {showQuestionModal && (
         <QuestionModal questionId={questionData?.question._id.toString()} />

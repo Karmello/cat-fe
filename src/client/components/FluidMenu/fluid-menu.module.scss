@@ -1,6 +1,8 @@
 .menuItems {
   padding-bottom: 35px;
   justify-content: center;
+  max-width: 500px;
+  margin: 0 auto;
 }
 
 .imageContainer {
@@ -15,6 +17,8 @@
 
 .content {
   flex: 1;
+  max-width: 500px;
+  margin: 0 auto;
 }
 
 .menuItem:not(:last-child) {
@@ -40,16 +44,6 @@
   margin-right: 10px !important;
 }
 
-@media only screen and (min-width: 640px) {
-  .menuItems {
-    display: flex;
-    flex-wrap: wrap;
-  }
-  .menuItem:not(:last-child) {
-    padding-right: 5px;
-  }
-}
-
 @media only screen and (min-width: 1000px) {
   .fluidMenu {
     display: flex;
@@ -62,11 +56,16 @@
     border-right: 1px solid var(--border);
   }
   .menuItem {
-    width: 300px;
     flex: initial;
   }
   .menuItem:not(:last-child) {
     padding-bottom: 7px !important;
     padding-right: 0;
+  }
+}
+
+@media only screen and (min-width: 1280px) {
+  .menuItem {
+    width: 300px;
   }
 }

@@ -136,7 +136,7 @@ const SectionContainer = ({
         <Segment className={styles.contentSection} attached="bottom">
           {!noTopSpacing && <Divider hidden />}
           {children}
-          {!noBottomSpacing && <Divider hidden />}
+          {!noBottomSpacing && <Divider hidden section />}
         </Segment>
       </div>
     </Segment>

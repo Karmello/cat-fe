@@ -14,6 +14,7 @@ import Stats from './Stats/stats'
 import UsersList from './UsersList/users-list'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
+import styles from './home-page.module.scss'
 
 const API_PATH = process.env.API_PATH
 
@@ -53,7 +54,7 @@ const HomePage = () => {
 
   return useMemo(() => {
     return (
-      <>
+      <div className={styles.homePage}>
         <Steps />
         <Divider hidden section />
         <Stats stats={stats.data} />
@@ -75,7 +76,7 @@ const HomePage = () => {
           isFetchingList={topQuestions.isFetching}
         />
         <Divider hidden section />
-      </>
+      </div>
     )
   }, [stats.data, topQuestions.data, topQuestions.isFetching, t, onLatestSurveysClick])
 }

@@ -1,6 +1,8 @@
 .container {
   background-color: var(--container) !important;
   border: none !important;
+  max-width: 1145px !important;
+  margin: 0 auto !important;
 }
 
 .nothingToDisplayInfoContainer {

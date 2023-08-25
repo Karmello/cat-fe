@@ -1,12 +1,15 @@
 .pageContainer {
-  padding-top: 6em;
-  padding-bottom: 10em;
   margin: 0 auto;
-  max-width: 1185px;
 }
 
-@media only screen and (max-width: 767px) {
+@media only screen and (min-width: 640px) {
   .pageContainer {
-    padding-top: 4em;
+    padding: 3em 1em 10em 1em;
+  }
+}
+
+@media only screen and (min-width: 1280px) {
+  .pageContainer {
+    padding: 5em 3em 20em 3em;
   }
 }

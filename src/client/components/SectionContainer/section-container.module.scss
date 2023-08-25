@@ -1,6 +1,12 @@
 .container {
   padding: 0 !important;
-  margin: 0 !important;
+  margin: 0 auto !important;
+}
+
+@media only screen and (min-width: 1280px) {
+  .container {
+    max-width: 1145px;
+  }
 }
 
 .container,

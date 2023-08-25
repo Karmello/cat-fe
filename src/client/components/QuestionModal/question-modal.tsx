@@ -43,7 +43,7 @@ const QuestionModal = ({ questionsData, questionId }: Props) => {
     <>
       <TransitionablePortal
         open={showQuestionModal}
-        transition={{ animation: 'fade right', duration: 250 }}
+        transition={{ animation: 'slide right', duration: 100 }}
       >
         <Modal
           className={styles.container}
