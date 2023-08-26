@@ -1,4 +1,8 @@
 .container {
+  min-height: 100vh;
+}
+
+.questionContainer {
   background-color: var(--container) !important;
   border: none !important;
   max-width: 1145px !important;

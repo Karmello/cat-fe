@@ -69,7 +69,7 @@ const ProfilePage = () => {
   })
 
   return (
-    <>
+    <div className={styles.container}>
       <SectionContainer
         name={PageKey.ProfilePage}
         contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
@@ -104,7 +104,7 @@ const ProfilePage = () => {
           </Segment>
         </>
       )}
-    </>
+    </div>
   )
 }
 

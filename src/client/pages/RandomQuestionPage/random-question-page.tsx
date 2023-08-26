@@ -52,7 +52,7 @@ const RandomQuestionPage = () => {
     randomQuestionIndex !== null ? randomIdsData?.data[randomQuestionIndex] : null
 
   return (
-    <>
+    <div className={styles.container}>
       {!isLoadingRandomIds && !isFetchingRandomIds && !randomIdsData?.data.length ? (
         <div className={styles.nothingToDisplayInfoContainer}>
           <Header
@@ -62,12 +62,12 @@ const RandomQuestionPage = () => {
           />
         </div>
       ) : (
-        <Segment raised className={styles.container}>
+        <Segment raised className={styles.questionContainer}>
           <Question questionId={questionId} />
           <QuestionContextModals questionId={questionId} />
         </Segment>
       )}
-    </>
+    </div>
   )
 }
 

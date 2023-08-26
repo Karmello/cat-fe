@@ -85,7 +85,7 @@ const App = () => {
             autoClose={3000}
             hideProgressBar
             closeButton={false}
-            closeOnClick={false}
+            closeOnClick
           />
         </div>
         <NoAccessModal />
