@@ -21,6 +21,10 @@
   margin: 0 auto;
 }
 
+.menuItem {
+  min-width: 250px !important;
+}
+
 .menuItem:not(:last-child) {
   padding-bottom: 7px;
 }
@@ -43,6 +47,16 @@
 .menuItem i {
   margin-right: 10px !important;
 }
+
+// @media only screen and (min-width: 640px) {
+//   .menuItems {
+//     display: flex;
+//     flex-wrap: wrap;
+//   }
+//   .menuItem:not(:last-child) {
+//     padding-right: 5px;
+//   }
+// }
 
 @media only screen and (min-width: 1000px) {
   .fluidMenu {

@@ -5,6 +5,7 @@ import classNames from 'classnames'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './list.module.scss'
+import Loader from '../Loader/loader'
 
 type Props = {
   data: unknown[]
@@ -37,6 +38,7 @@ const List = ({
             {title}
           </Header>
           <Divider />
+          <Loader active={isLoading} />
         </>
       ) : null}
       <div className={styles.itemsContainer} style={{ opacity: isLoading ? 0.5 : 1 }}>

@@ -133,7 +133,7 @@ const SectionContainer = ({
             : { visibility: 'visible', height: 'initial' }
         }
       >
-        <Segment className={styles.contentSection} attached="bottom">
+        <Segment className={styles.contentSection} attached="bottom" padded>
           {!noTopSpacing && <Divider hidden />}
           {children}
           {!noBottomSpacing && <Divider hidden section />}

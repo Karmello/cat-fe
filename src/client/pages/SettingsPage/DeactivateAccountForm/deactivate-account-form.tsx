@@ -5,7 +5,6 @@ import { Button, Divider, Form, Checkbox, Message } from 'semantic-ui-react'
 import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './deactivate-account-form.module.scss'
 
 const DeactivateAccounForm = () => {
   const { t } = useTranslation()
@@ -25,51 +24,49 @@ const DeactivateAccounForm = () => {
   })
 
   return (
-    <div className={styles.deactivateAccountForm}>
+    <>
       <Message
         content={t('settingsPage.deactivation.info')}
         className={globalStyles.message}
       />
       <Divider section hidden />
-      <div className={styles.formContainer}>
-        <Form
-          onSubmit={handleSubmit(() => {
-            reset()
-            toggleDeleteAccountModal(true)
-          })}
-        >
-          <Controller
-            control={control}
-            name="confirmed"
-            rules={{
-              required: true,
-            }}
-            render={({ field: { value, onChange } }) => {
-              return (
-                <Form.Field>
-                  <Checkbox
-                    label={t('settingsPage.deactivation.label')}
-                    checked={value}
-                    onChange={(e, data) => {
-                      onChange({ target: { value: data.checked } })
-                    }}
-                  />
-                </Form.Field>
-              )
-            }}
+      <Form
+        onSubmit={handleSubmit(() => {
+          reset()
+          toggleDeleteAccountModal(true)
+        })}
+      >
+        <Controller
+          control={control}
+          name="confirmed"
+          rules={{
+            required: true,
+          }}
+          render={({ field: { value, onChange } }) => {
+            return (
+              <Form.Field>
+                <Checkbox
+                  label={t('settingsPage.deactivation.label')}
+                  checked={value}
+                  onChange={(e, data) => {
+                    onChange({ target: { value: data.checked } })
+                  }}
+                />
+              </Form.Field>
+            )
+          }}
+        />
+        <Divider section />
+        <div className={globalStyles.centered}>
+          <Button
+            className={globalStyles.warningBtn}
+            type="submit"
+            content={t('common.buttons.deactivate')}
+            disabled={!isDirty || Boolean(errors?.confirmed)}
           />
-          <Divider section />
-          <div className={globalStyles.centered}>
-            <Button
-              className={globalStyles.warningBtn}
-              type="submit"
-              content={t('common.buttons.deactivate')}
-              disabled={!isDirty || Boolean(errors?.confirmed)}
-            />
-          </div>
-        </Form>
-      </div>
-    </div>
+        </div>
+      </Form>
+    </>
   )
 }
 

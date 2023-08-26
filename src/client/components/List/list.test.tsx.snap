@@ -58,6 +58,9 @@ exports[`list snapshots has two items, title and is loading 1`] = `
     className="ui divider"
   />
   <div
+    className="ui small active loader loader"
+  />
+  <div
     className="itemsContainer"
     style={
       {

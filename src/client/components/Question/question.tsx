@@ -65,7 +65,7 @@ const Question = ({ questionId, questionsData }: Props) => {
   useEffect(() => {
     const runAsync = async () => {
       if (showQuestionModal && isLoadingQuestion) {
-        await new Promise(resolve => setTimeout(resolve, 250))
+        await new Promise(resolve => setTimeout(resolve, 100))
       }
       fetchQuestion().then(res => {
         if (res.isError && res.error?.msg) {
