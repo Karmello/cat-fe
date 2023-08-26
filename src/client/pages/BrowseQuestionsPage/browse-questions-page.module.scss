@@ -1,7 +1,21 @@
 .container {
   display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+}
+
+.container > div {
+  padding: 15px;
 }
 
 .container > div:first-child {
-  min-width: 500px;
+  flex: 1;
+  flex-basis: 30%;
+}
+
+.container > div:last-child {
+  flex: 2;
+  flex-basis: 70%;
+  max-height: calc(100vh - 175px);
+  overflow-y: scroll;
 }

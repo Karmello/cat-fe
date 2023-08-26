@@ -21,31 +21,36 @@ const ActivityList = () => {
 
     return (
       <div className={styles.activityItem}>
-        <div className={styles.actionColumn}>
-          <div>
-            {item.createdAt && <Icon name="write" className={globalStyles.icon} />}
-            {item.answeredAt && <Icon name="check" className={globalStyles.icon} />}
-            {item.terminatedAt && (
-              <Icon name="stop circle outline" className={globalStyles.icon} />
-            )}
-            {item.reportedAt && <Icon name="bug" className={globalStyles.icon} />}
-          </div>
-          <div>
-            {item.createdAt && <span>{t('profilePage.activity.created')}</span>}
-            {item.answeredAt && <span>{t('profilePage.activity.answered')}</span>}
-            {item.terminatedAt && <span>{t('profilePage.activity.terminated')}</span>}
-            {item.reportedAt && <span>{t('profilePage.activity.reported')}</span>}
-            &nbsp;
-            <span>
-              {passedSince(
-                item.createdAt || item.answeredAt || item.terminatedAt || item.reportedAt,
-                i18n.language
-              )}
-            </span>
-          </div>
+        <div>
+          {item.createdAt && <Icon name="write" className={globalStyles.icon} />}
+          {item.answeredAt && <Icon name="check" className={globalStyles.icon} />}
+          {item.terminatedAt && (
+            <Icon name="stop circle outline" className={globalStyles.icon} />
+          )}
+          {item.reportedAt && <Icon name="bug" className={globalStyles.icon} />}
         </div>
-        <div className={styles.linkColumn}>
-          <Header as="h4" content={item.text} onClick={onQuestionLinkClick} />
+        <div className={styles.textContent}>
+          <div className={styles.actionColumn}>
+            <div>
+              {item.createdAt && <span>{t('profilePage.activity.created')}</span>}
+              {item.answeredAt && <span>{t('profilePage.activity.answered')}</span>}
+              {item.terminatedAt && <span>{t('profilePage.activity.terminated')}</span>}
+              {item.reportedAt && <span>{t('profilePage.activity.reported')}</span>}
+              &nbsp;
+              <span>
+                {passedSince(
+                  item.createdAt ||
+                    item.answeredAt ||
+                    item.terminatedAt ||
+                    item.reportedAt,
+                  i18n.language
+                )}
+              </span>
+            </div>
+          </div>
+          <div className={styles.linkColumn}>
+            <Header as="h4" content={item.text} onClick={onQuestionLinkClick} />
+          </div>
         </div>
       </div>
     )
@@ -55,10 +60,11 @@ const ActivityList = () => {
     <div className={styles.activityList}>
       <List
         title={t('profilePage.activity.title')}
-        data={activityData?.data}
+        data={{ count: activityData?.data.length, data: activityData?.data }}
         isLoading={isFetchingActivities}
         renderItem={renderActivityItem}
         displayScrollTopBtn={activityData?.data.length >= ACTIVITY_LIST_MAX_ITEMS / 2}
+        readItemsMaxCount={ACTIVITY_LIST_MAX_ITEMS}
       />
     </div>
   )

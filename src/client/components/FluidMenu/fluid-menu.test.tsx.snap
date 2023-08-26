@@ -4,7 +4,9 @@ exports[`FluidMenu snapshots has a single custom menu item hidden 1`] = `
 <div
   className="fluidMenu"
 >
-  <div>
+  <div
+    className="menu"
+  >
     <div
       className="menuItems"
     >
@@ -20,7 +22,11 @@ exports[`FluidMenu snapshots has a single custom menu item hidden 1`] = `
   <div
     className="content"
   >
-    child
+    <div
+      className="childrenContainer"
+    >
+      child
+    </div>
   </div>
 </div>
 `;
@@ -29,7 +35,9 @@ exports[`FluidMenu snapshots has a single menu item disabled 1`] = `
 <div
   className="fluidMenu"
 >
-  <div>
+  <div
+    className="menu"
+  >
     <div
       className="menuItems"
     >
@@ -72,7 +80,11 @@ exports[`FluidMenu snapshots has a single menu item disabled 1`] = `
   <div
     className="content"
   >
-    child
+    <div
+      className="childrenContainer"
+    >
+      child
+    </div>
   </div>
 </div>
 `;
@@ -81,7 +93,9 @@ exports[`FluidMenu snapshots has a single menu item hidden 1`] = `
 <div
   className="fluidMenu"
 >
-  <div>
+  <div
+    className="menu"
+  >
     <div
       className="menuItems"
     >
@@ -106,7 +120,11 @@ exports[`FluidMenu snapshots has a single menu item hidden 1`] = `
   <div
     className="content"
   >
-    child
+    <div
+      className="childrenContainer"
+    >
+      child
+    </div>
   </div>
 </div>
 `;
@@ -115,7 +133,9 @@ exports[`FluidMenu snapshots has all props default 1`] = `
 <div
   className="fluidMenu"
 >
-  <div>
+  <div
+    className="menu"
+  >
     <div
       className="menuItems"
     />
@@ -123,7 +143,11 @@ exports[`FluidMenu snapshots has all props default 1`] = `
   <div
     className="content"
   >
-    child
+    <div
+      className="childrenContainer"
+    >
+      child
+    </div>
   </div>
 </div>
 `;
@@ -132,7 +156,9 @@ exports[`FluidMenu snapshots has an active item index set 1`] = `
 <div
   className="fluidMenu"
 >
-  <div>
+  <div
+    className="menu"
+  >
     <div
       className="menuItems"
     >
@@ -173,7 +199,11 @@ exports[`FluidMenu snapshots has an active item index set 1`] = `
   <div
     className="content"
   >
-    child
+    <div
+      className="childrenContainer"
+    >
+      child
+    </div>
   </div>
 </div>
 `;
@@ -182,7 +212,9 @@ exports[`FluidMenu snapshots has custom menu items 1`] = `
 <div
   className="fluidMenu"
 >
-  <div>
+  <div
+    className="menu"
+  >
     <div
       className="menuItems"
     >
@@ -205,7 +237,11 @@ exports[`FluidMenu snapshots has custom menu items 1`] = `
   <div
     className="content"
   >
-    child
+    <div
+      className="childrenContainer"
+    >
+      child
+    </div>
   </div>
 </div>
 `;
@@ -214,7 +250,9 @@ exports[`FluidMenu snapshots has menu items 1`] = `
 <div
   className="fluidMenu"
 >
-  <div>
+  <div
+    className="menu"
+  >
     <div
       className="menuItems"
     >
@@ -255,7 +293,11 @@ exports[`FluidMenu snapshots has menu items 1`] = `
   <div
     className="content"
   >
-    child
+    <div
+      className="childrenContainer"
+    >
+      child
+    </div>
   </div>
 </div>
 `;
@@ -267,7 +309,11 @@ exports[`FluidMenu snapshots is hidden 1`] = `
   <div
     className="content"
   >
-    child
+    <div
+      className="childrenContainer"
+    >
+      child
+    </div>
   </div>
 </div>
 `;

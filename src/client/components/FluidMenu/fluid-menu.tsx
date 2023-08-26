@@ -42,7 +42,7 @@ const FluidMenu = ({
   return (
     <div className={styles.fluidMenu}>
       {!hideMenu && (
-        <div>
+        <div className={styles.menu}>
           <div className={styles.menuItems}>
             {menuItems.map(({ label, icon, disabled, hide, onClick }, i) => {
               if (hide) return null
@@ -90,7 +90,9 @@ const FluidMenu = ({
           )}
         </div>
       )}
-      <div className={styles.content}>{children}</div>
+      <div className={styles.content}>
+        <div className={styles.childrenContainer}>{children}</div>
+      </div>
     </div>
   )
 }

@@ -148,13 +148,13 @@ const TopBar = () => {
           </Menu.Menu>
         </Menu>
       </div>
-      {authUser && (
-        <div className={classNames(globalStyles.centered, styles.authUserInfo)}>
-          <Header as="h5">
-            {t('rootPage.topBar.loggedInAs') + ' ' + formatUsername(authUser.username)}
-          </Header>
-        </div>
-      )}
+      <div className={classNames(globalStyles.centered, styles.authUserInfo)}>
+        <Header as="h5">
+          {authUser
+            ? t('rootPage.topBar.loggedInAs') + ' ' + formatUsername(authUser.username)
+            : t('rootPage.topBar.loggedOut')}
+        </Header>
+      </div>
     </>
   )
 }

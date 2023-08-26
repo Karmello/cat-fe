@@ -16,8 +16,6 @@ import ChangePasswordForm from './ChangePasswordForm/change-password-form'
 import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
 import Payment from './Payment/payment'
 
-import styles from './settings-page.module.scss'
-
 const SettingsPage = () => {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
@@ -86,46 +84,44 @@ const SettingsPage = () => {
 
   return (
     <SectionContainer name={PageKey.SettingsPage}>
-      <div className={styles.sectionContainerInner}>
-        <FluidMenu menuItems={menuItems} activeItemIndex={tabNo - 1}>
-          {tabNo === 1 && (
-            <>
-              <Divider hidden />
-              <AppSettingsForm />
-            </>
-          )}
-          {tabNo === 2 && (
-            <>
-              <Divider hidden />
-              <UpdateUserDetailsForm />
-            </>
-          )}
-          {tabNo === 3 && (
-            <>
-              <Divider hidden />
-              <ChangePasswordForm />
-            </>
-          )}
-          {tabNo === 4 && (
-            <>
-              <Divider hidden />
-              <UploadAvatarForm userId={authUser._id.toString()} />
-            </>
-          )}
-          {tabNo === 5 && (
-            <>
-              <Divider hidden />
-              <Payment />
-            </>
-          )}
-          {tabNo === 6 && (
-            <>
-              <Divider hidden />
-              <DeactivateAccounForm />
-            </>
-          )}
-        </FluidMenu>
-      </div>
+      <FluidMenu menuItems={menuItems} activeItemIndex={tabNo - 1}>
+        {tabNo === 1 && (
+          <>
+            <Divider hidden />
+            <AppSettingsForm />
+          </>
+        )}
+        {tabNo === 2 && (
+          <>
+            <Divider hidden />
+            <UpdateUserDetailsForm />
+          </>
+        )}
+        {tabNo === 3 && (
+          <>
+            <Divider hidden />
+            <ChangePasswordForm />
+          </>
+        )}
+        {tabNo === 4 && (
+          <>
+            <Divider hidden />
+            <UploadAvatarForm userId={authUser._id.toString()} />
+          </>
+        )}
+        {tabNo === 5 && (
+          <>
+            <Divider hidden />
+            <Payment />
+          </>
+        )}
+        {tabNo === 6 && (
+          <>
+            <Divider hidden />
+            <DeactivateAccounForm />
+          </>
+        )}
+      </FluidMenu>
     </SectionContainer>
   )
 }

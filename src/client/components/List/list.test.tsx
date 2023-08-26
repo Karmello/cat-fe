@@ -20,7 +20,9 @@ describe('list', () => {
     })
 
     it('has no items', () => {
-      const tree = renderer.create(<List data={[]} renderItem={renderItem} />).toJSON()
+      const tree = renderer
+        .create(<List data={{ count: 0, data: [] }} renderItem={renderItem} />)
+        .toJSON()
       expect(tree).toMatchSnapshot()
     })
 
@@ -28,10 +30,13 @@ describe('list', () => {
       const tree = renderer
         .create(
           <List
-            data={[
-              { label: 'Item 1', key: '1' },
-              { label: 'Item 2', key: '2' },
-            ]}
+            data={{
+              count: 2,
+              data: [
+                { label: 'Item 1', key: '1' },
+                { label: 'Item 2', key: '2' },
+              ],
+            }}
             renderItem={renderItem}
           />
         )
@@ -43,10 +48,13 @@ describe('list', () => {
       const tree = renderer
         .create(
           <List
-            data={[
-              { label: 'Item 1', key: '1' },
-              { label: 'Item 2', key: '2' },
-            ]}
+            data={{
+              count: 2,
+              data: [
+                { label: 'Item 1', key: '1' },
+                { label: 'Item 2', key: '2' },
+              ],
+            }}
             renderItem={renderItem}
             title="my-list"
             isLoading
@@ -62,10 +70,13 @@ describe('list', () => {
       window.scrollTo = jest.fn()
       render(
         <List
-          data={[
-            { label: 'Item 1', key: '1' },
-            { label: 'Item 2', key: '2' },
-          ]}
+          data={{
+            count: 2,
+            data: [
+              { label: 'Item 1', key: '1' },
+              { label: 'Item 2', key: '2' },
+            ],
+          }}
           renderItem={renderItem}
           displayScrollTopBtn
         />

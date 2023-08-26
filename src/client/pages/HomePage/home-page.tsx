@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
-import { Divider, Button } from 'semantic-ui-react'
+import { Segment, Divider, Button } from 'semantic-ui-react'
 
-import { Filter, ApiUrlPath } from 'atw-shared/utils'
+import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'atw-shared/utils'
 import { QuestionsList } from 'client/components'
 import { displaySnackBar } from 'client/services'
 import { useGetStats, useGetTopQuestions } from 'client/api'
@@ -55,27 +55,30 @@ const HomePage = () => {
   return useMemo(() => {
     return (
       <div className={styles.homePage}>
-        <Steps />
-        <Divider hidden section />
-        <Stats stats={stats.data} />
-        <Divider hidden section />
-        <div className={globalStyles.centered}>
-          <Button
-            className={globalStyles.primaryBtn}
-            content={t('homePage.latestSurveys.button')}
-            onClick={onLatestSurveysClick}
+        <Segment basic>
+          <Steps />
+          <Divider hidden section />
+          <Stats stats={stats.data} />
+          <Divider hidden section />
+          <div className={globalStyles.centered}>
+            <Button
+              className={globalStyles.primaryBtn}
+              content={t('homePage.latestSurveys.button')}
+              onClick={onLatestSurveysClick}
+            />
+          </div>
+          <Divider hidden section />
+          <Divider hidden section />
+          <UsersList />
+          <Divider hidden />
+          <QuestionsList
+            title={t('homePage.topQuestions.header')}
+            questionsData={topQuestions.data}
+            isFetchingList={topQuestions.isFetching}
+            readItemsMaxCount={READ_TOP_QUESTIONS_MAX}
           />
-        </div>
-        <Divider hidden section />
-        <Divider hidden section />
-        <UsersList />
-        <Divider hidden />
-        <QuestionsList
-          title={t('homePage.topQuestions.header')}
-          questionsData={topQuestions.data}
-          isFetchingList={topQuestions.isFetching}
-        />
-        <Divider hidden section />
+          <Divider hidden section />
+        </Segment>
       </div>
     )
   }, [stats.data, topQuestions.data, topQuestions.isFetching, t, onLatestSurveysClick])

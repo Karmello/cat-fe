@@ -1,16 +1,17 @@
 .pageContainer {
   margin: 0 auto;
-  padding: 0 0 10em 0;
+  margin-bottom: 10em;
+  padding: 2em 0.75em;
+  position: relative;
+  min-height: calc(100vh - 56px - 35px);
+  display: table;
+  width: 100%;
 }
 
-@media only screen and (min-width: 640px) {
-  .pageContainer {
-    padding: 3em 1em 10em 1em;
-  }
-}
-
-@media only screen and (min-width: 1280px) {
-  .pageContainer {
-    padding: 5em 3em 20em 3em;
+.verticallyCentered {
+  @media only screen and (min-width: 1280px) {
+    width: 100%;
+    display: table-cell;
+    vertical-align: middle;
   }
 }

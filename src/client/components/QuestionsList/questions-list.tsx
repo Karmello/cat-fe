@@ -13,19 +13,28 @@ type Props = {
   isFetchingList?: boolean
   questionsData: TQuestionsData
   title?: string
+  readItemsMaxCount: number
 }
 
 const QuestionsList = ({
-  activePage = 1,
+  activePage,
   isFetchingList = false,
   questionsData = { count: 0, data: [] },
   title,
+  readItemsMaxCount,
 }: Props) => {
   const { t } = useTranslation()
 
-  const { listActiveQuestionId, setListActiveQuestionId } = useAppContext()
+  const { listActiveQuestionId, setListActiveQuestionId, setBrowseQuestionsPageState } =
+    useAppContext()
 
   const { showQuestionModal, toggleQuestionModal } = useModalDialogContext()
+
+  const onPageNoChange = (pageNo: number) => {
+    if (!isFetchingList) {
+      setBrowseQuestionsPageState(state => ({ ...state, pageNo }))
+    }
+  }
 
   const renderItem = (item: IQuestion, i: number) => {
     const onItemClick = () => {
@@ -49,7 +58,7 @@ const QuestionsList = ({
   return (
     <>
       <List
-        data={questionsData.data}
+        data={questionsData}
         renderItem={renderItem}
         title={title}
         displayScrollTopBtn={
@@ -57,6 +66,9 @@ const QuestionsList = ({
         }
         isLoading={isFetchingList}
         noItemsMsg={t('common.info.nothingToDisplay')}
+        activePage={activePage}
+        onPageNoChange={onPageNoChange}
+        readItemsMaxCount={readItemsMaxCount}
       />
       {showQuestionModal && (
         <>

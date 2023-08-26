@@ -19,7 +19,9 @@ const RandomNavigation = ({
     useAppContext()
 
   const onNextClick = () => {
-    setRandomQuestionIndex(randomQuestionIndex + 1)
+    if (!isFetchingQuestion) {
+      setRandomQuestionIndex(randomQuestionIndex + 1)
+    }
   }
 
   return (
@@ -28,7 +30,6 @@ const RandomNavigation = ({
       icon="arrow right"
       onClick={onNextClick}
       className={globalStyles.secondaryBtn}
-      loading={!isLoadingQuestion && isFetchingQuestion && !isSubmitting}
       disabled={isLoadingQuestion || isSubmitting || isInReanswerMode}
     />
   )

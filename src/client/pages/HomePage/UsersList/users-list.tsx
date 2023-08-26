@@ -39,10 +39,11 @@ const UsersList = () => {
 
   return (
     <List
-      data={data?.data}
+      data={data}
       renderItem={renderItem}
       title={t('homePage.topUsers.header')}
       isLoading={isLoading || isFetching}
+      readItemsMaxCount={10}
     />
   )
 }

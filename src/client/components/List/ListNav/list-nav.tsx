@@ -1,37 +1,32 @@
-import { useCallback, useMemo } from 'react'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon, Pagination, Statistic, Dropdown } from 'semantic-ui-react'
 
-import { IQuestion, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { formatNumber } from 'client/helpers'
-import { useAppContext } from 'client/hooks'
 
 import styles from './list-nav.module.scss'
 
 type Props = {
   data: {
     count: number
-    data: IQuestion[]
+    data: unknown[]
   }
   isLoading: boolean
+  activePage: number
+  onPageNoChange: (pageNo: number) => void
+  readItemsMaxCount: number
 }
 
-const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
+const ListNav = ({
+  data = { count: 0, data: [] },
+  isLoading,
+  activePage,
+  onPageNoChange,
+  readItemsMaxCount,
+}: Props) => {
   const { t } = useTranslation()
 
-  const { setBrowseQuestionsPageState, browseQuestionsPageState } = useAppContext()
-  const { pageNo: activePage } = browseQuestionsPageState
-
-  const totalPages = Math.ceil(data.count / READ_QUESTIONS_MAX)
-
-  const onPageNoChange = useCallback(
-    (pageNo: number) => {
-      if (!isLoading) {
-        setBrowseQuestionsPageState(state => ({ ...state, pageNo }))
-      }
-    },
-    [isLoading, setBrowseQuestionsPageState]
-  )
+  const totalPages = Math.ceil(data.count / readItemsMaxCount)
 
   const NavDropdown = useMemo(() => {
     return (
@@ -54,18 +49,12 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
     )
   }, [isLoading, activePage, totalPages, onPageNoChange, t])
 
+  if (activePage === undefined || !onPageNoChange) {
+    return null
+  }
+
   return (
     <div className={styles.nav}>
-      <div className={styles.navItem}>
-        <Statistic size="tiny">
-          <Statistic.Value className={styles.statsValue}>
-            {formatNumber(data.count)}
-          </Statistic.Value>
-          <Statistic.Label className={styles.statsLabel}>
-            {t('browseQuestionsPage.list.total')}
-          </Statistic.Label>
-        </Statistic>
-      </div>
       {totalPages > 1 ? (
         <div className={styles.navItem}>
           <Pagination
@@ -111,6 +100,16 @@ const ListNav = ({ data = { count: 0, data: [] }, isLoading }: Props) => {
           />
         </div>
       ) : null}
+      <div className={styles.navItem}>
+        <Statistic size="tiny">
+          <Statistic.Value className={styles.statsValue}>
+            {formatNumber(data.count)}
+          </Statistic.Value>
+          <Statistic.Label className={styles.statsLabel}>
+            {t('browseQuestionsPage.list.total')}
+          </Statistic.Label>
+        </Statistic>
+      </div>
     </div>
   )
 }

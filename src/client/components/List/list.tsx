@@ -3,17 +3,22 @@ import { Header, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
+import { Loader } from 'client/components'
+import ListNav from './ListNav/list-nav'
+
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './list.module.scss'
-import Loader from '../Loader/loader'
 
 type Props = {
-  data: unknown[]
+  data: { count: number; data: unknown[] }
   renderItem: (item: unknown, i: number) => ReactNode
   title?: string
   displayScrollTopBtn?: boolean
   isLoading?: boolean
   noItemsMsg?: string
+  activePage?: number
+  onPageNoChange?: (pageNo: number) => void
+  readItemsMaxCount?: number
 }
 
 const scrollToTop = () => {
@@ -21,12 +26,15 @@ const scrollToTop = () => {
 }
 
 const List = ({
-  data = [],
+  data = { count: 0, data: [] },
   renderItem,
   title = '',
   displayScrollTopBtn = false,
   isLoading = false,
   noItemsMsg,
+  activePage,
+  onPageNoChange,
+  readItemsMaxCount,
 }: Props) => {
   const { t } = useTranslation()
 
@@ -41,8 +49,15 @@ const List = ({
           <Loader active={isLoading} />
         </>
       ) : null}
+      {/* <ListNav
+        data={data}
+        isLoading={isLoading}
+        activePage={activePage}
+        onPageNoChange={onPageNoChange}
+        readItemsMaxCount={readItemsMaxCount}
+      /> */}
       <div className={styles.itemsContainer} style={{ opacity: isLoading ? 0.5 : 1 }}>
-        {!isLoading && !data.length && (
+        {!isLoading && !data.data.length && (
           <div className={classNames(globalStyles.centered, styles.noItemsInfoContainer)}>
             <Header
               as="h4"
@@ -51,7 +66,7 @@ const List = ({
             />
           </div>
         )}
-        {data.map(renderItem)}
+        {data.data?.map(renderItem)}
       </div>
       {displayScrollTopBtn && (
         <>

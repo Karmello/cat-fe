@@ -45,8 +45,10 @@
 }
 
 .authUserInfo {
-  margin-top: 10px;
-  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  height: 35px;
+  padding-top: 2px;
 }
 
 .authUserInfo h5 {

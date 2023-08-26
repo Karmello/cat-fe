@@ -28,7 +28,6 @@ import {
 } from 'client/utils'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './update-user-details-form.module.scss'
 
 const UpdateUserDetailsForm = () => {
   const { t, i18n } = useTranslation()
@@ -140,197 +139,189 @@ const UpdateUserDetailsForm = () => {
   }, [register, t])
 
   return (
-    <div className={styles.container}>
-      <Form
-        onSubmit={handleSubmit(async (data: UpdateUserDetailsFormValues) => {
-          return updateUser({
-            ...data,
-            dateOfBirth: moment(data.dateOfBirth).format(DATE_FORMAT),
-          }).catch(() => null)
-        })}
-      >
-        <Form.Input
-          control={emailInput}
-          label={t('common.email.label')}
-          disabled={isUpdatingUser}
-          error={
-            errors.email ? { content: errors.email.message, pointing: 'below' } : null
-          }
-        />
-        <Divider hidden />
-        <Form.Input
-          control={usernameInput}
-          label={t('settingsPage.userDetails.fields.username')}
-          disabled={isUpdatingUser}
-          error={
-            errors.username
-              ? { content: errors.username.message, pointing: 'below' }
-              : null
-          }
-        />
-        <Divider hidden />
-        <Controller
-          control={control}
-          name="dateOfBirth"
-          rules={{
-            required: t('common.validation.required'),
-          }}
-          render={({ field: { name, value, ref, onChange } }) => {
-            return (
-              <Form.Field
-                control={() => (
-                  <SemanticDatepicker
-                    name={name}
-                    ref={ref}
-                    onChange={(e, data) => {
-                      if (e) {
-                        const date = data.value as Date
-                        if (date) {
-                          date.setHours(-new Date(date).getTimezoneOffset() / 60)
-                          ;(e.target as HTMLInputElement).value = date.toString()
-                        } else {
-                          ;(e.target as HTMLInputElement).value = null
-                        }
-                        onChange(e)
+    <Form
+      onSubmit={handleSubmit(async (data: UpdateUserDetailsFormValues) => {
+        return updateUser({
+          ...data,
+          dateOfBirth: moment(data.dateOfBirth).format(DATE_FORMAT),
+        }).catch(() => null)
+      })}
+    >
+      <Form.Input
+        control={emailInput}
+        label={t('common.email.label')}
+        disabled={isUpdatingUser}
+        error={errors.email ? { content: errors.email.message, pointing: 'below' } : null}
+      />
+      <Divider hidden />
+      <Form.Input
+        control={usernameInput}
+        label={t('settingsPage.userDetails.fields.username')}
+        disabled={isUpdatingUser}
+        error={
+          errors.username ? { content: errors.username.message, pointing: 'below' } : null
+        }
+      />
+      <Divider hidden />
+      <Controller
+        control={control}
+        name="dateOfBirth"
+        rules={{
+          required: t('common.validation.required'),
+        }}
+        render={({ field: { name, value, ref, onChange } }) => {
+          return (
+            <Form.Field
+              control={() => (
+                <SemanticDatepicker
+                  name={name}
+                  ref={ref}
+                  onChange={(e, data) => {
+                    if (e) {
+                      const date = data.value as Date
+                      if (date) {
+                        date.setHours(-new Date(date).getTimezoneOffset() / 60)
+                        ;(e.target as HTMLInputElement).value = date.toString()
+                      } else {
+                        ;(e.target as HTMLInputElement).value = null
                       }
-                    }}
-                    value={value ? new Date(value) : null}
-                    format={t('settingsPage.userDetails.fields.dateOfBirth.format')}
-                    placeholder={t(
-                      'settingsPage.userDetails.fields.dateOfBirth.placeholder'
-                    )}
-                    minDate={new Date(USER_MIN_DATE_OF_BIRTH)}
-                    maxDate={new Date()}
-                    autoComplete="off"
-                    locale={DATE_PICKER_LOCALES[i18n.language]}
-                    showToday={false}
-                    inverted={
-                      (getLocalLastUserConfig().theme || DEFAULT_THEME) === 'dark'
+                      onChange(e)
                     }
-                    clearIcon={null}
-                  />
-                )}
-                label={t('settingsPage.userDetails.fields.dateOfBirth.label')}
-                disabled={isUpdatingUser}
-                error={
-                  errors.dateOfBirth
-                    ? { content: errors.dateOfBirth.message, pointing: 'below' }
-                    : null
-                }
-              />
-            )
-          }}
-        />
-        <Divider hidden />
-        <Controller
-          control={control}
-          name="country"
-          rules={{
-            required: t('common.validation.required'),
-          }}
-          render={({ field: { value, onChange } }) => {
-            return (
-              <Form.Dropdown
-                label={t('settingsPage.userDetails.fields.country.label')}
-                placeholder={t('settingsPage.userDetails.fields.country.placeholder')}
-                value={value}
-                options={countries ? countries[i18n.language.toLowerCase()] : []}
-                onChange={(e, data) => {
-                  if (e) {
-                    ;(e.target as HTMLInputElement).value = String(data.value)
-                    onChange(e)
-                  }
-                }}
-                search
-                selection
-                loading={isLoadingCountries}
-                disabled={isUpdatingUser}
-                error={
-                  errors.country
-                    ? { content: errors.country.message, pointing: 'below' }
-                    : null
-                }
-              />
-            )
-          }}
-        />
-        <Divider hidden />
-        <Controller
-          control={control}
-          name="sex"
-          rules={{
-            required: t('common.validation.required'),
-          }}
-          render={({ field: { value, onChange } }) => {
-            return (
-              <>
-                <Form.Field
-                  label={t('settingsPage.userDetails.fields.sex')}
-                  style={{ margin: 0 }}
-                  disabled={isUpdatingUser}
-                  error={
-                    errors.sex ? { content: errors.sex.message, pointing: 'below' } : null
-                  }
+                  }}
+                  value={value ? new Date(value) : null}
+                  format={t('settingsPage.userDetails.fields.dateOfBirth.format')}
+                  placeholder={t(
+                    'settingsPage.userDetails.fields.dateOfBirth.placeholder'
+                  )}
+                  minDate={new Date(USER_MIN_DATE_OF_BIRTH)}
+                  maxDate={new Date()}
+                  autoComplete="off"
+                  locale={DATE_PICKER_LOCALES[i18n.language]}
+                  showToday={false}
+                  inverted={(getLocalLastUserConfig().theme || DEFAULT_THEME) === 'dark'}
+                  clearIcon={null}
                 />
-                <Grid>
-                  <Grid.Row columns={2}>
-                    <Grid.Column width="5">
-                      <Form.Checkbox
-                        name="sex"
-                        label={t('common.sex.female')}
-                        value={Sex.Female}
-                        checked={value === Sex.Female}
-                        onChange={(e, data) => {
-                          if (e) {
-                            ;(e.target as HTMLInputElement).value = data.value as Sex
-                            onChange(e)
-                          }
-                        }}
-                        radio
-                        disabled={isUpdatingUser}
-                      />
-                    </Grid.Column>
-                    <Grid.Column width="5">
-                      <Form.Checkbox
-                        name="sex"
-                        label={t('common.sex.male')}
-                        value={Sex.Male}
-                        checked={value === Sex.Male}
-                        onChange={(e, data) => {
-                          if (e) {
-                            ;(e.target as HTMLInputElement).value = data.value as Sex
-                            onChange(e)
-                          }
-                        }}
-                        radio
-                        disabled={isUpdatingUser}
-                      />
-                    </Grid.Column>
-                  </Grid.Row>
-                </Grid>
-              </>
-            )
-          }}
+              )}
+              label={t('settingsPage.userDetails.fields.dateOfBirth.label')}
+              disabled={isUpdatingUser}
+              error={
+                errors.dateOfBirth
+                  ? { content: errors.dateOfBirth.message, pointing: 'below' }
+                  : null
+              }
+            />
+          )
+        }}
+      />
+      <Divider hidden />
+      <Controller
+        control={control}
+        name="country"
+        rules={{
+          required: t('common.validation.required'),
+        }}
+        render={({ field: { value, onChange } }) => {
+          return (
+            <Form.Dropdown
+              label={t('settingsPage.userDetails.fields.country.label')}
+              placeholder={t('settingsPage.userDetails.fields.country.placeholder')}
+              value={value}
+              options={countries ? countries[i18n.language.toLowerCase()] : []}
+              onChange={(e, data) => {
+                if (e) {
+                  ;(e.target as HTMLInputElement).value = String(data.value)
+                  onChange(e)
+                }
+              }}
+              search
+              selection
+              loading={isLoadingCountries}
+              disabled={isUpdatingUser}
+              error={
+                errors.country
+                  ? { content: errors.country.message, pointing: 'below' }
+                  : null
+              }
+            />
+          )
+        }}
+      />
+      <Divider hidden />
+      <Controller
+        control={control}
+        name="sex"
+        rules={{
+          required: t('common.validation.required'),
+        }}
+        render={({ field: { value, onChange } }) => {
+          return (
+            <>
+              <Form.Field
+                label={t('settingsPage.userDetails.fields.sex')}
+                style={{ margin: 0 }}
+                disabled={isUpdatingUser}
+                error={
+                  errors.sex ? { content: errors.sex.message, pointing: 'below' } : null
+                }
+              />
+              <Grid>
+                <Grid.Row columns={2}>
+                  <Grid.Column width="5">
+                    <Form.Checkbox
+                      name="sex"
+                      label={t('common.sex.female')}
+                      value={Sex.Female}
+                      checked={value === Sex.Female}
+                      onChange={(e, data) => {
+                        if (e) {
+                          ;(e.target as HTMLInputElement).value = data.value as Sex
+                          onChange(e)
+                        }
+                      }}
+                      radio
+                      disabled={isUpdatingUser}
+                    />
+                  </Grid.Column>
+                  <Grid.Column width="5">
+                    <Form.Checkbox
+                      name="sex"
+                      label={t('common.sex.male')}
+                      value={Sex.Male}
+                      checked={value === Sex.Male}
+                      onChange={(e, data) => {
+                        if (e) {
+                          ;(e.target as HTMLInputElement).value = data.value as Sex
+                          onChange(e)
+                        }
+                      }}
+                      radio
+                      disabled={isUpdatingUser}
+                    />
+                  </Grid.Column>
+                </Grid.Row>
+              </Grid>
+            </>
+          )
+        }}
+      />
+      <Divider section />
+      <div className={globalStyles.centered}>
+        <Button
+          className={globalStyles.primaryBtn}
+          type="submit"
+          loading={isUpdatingUser}
+          disabled={!isDirty}
+        >
+          {t('common.buttons.save')}
+        </Button>
+        <Button
+          className={globalStyles.secondaryBtn}
+          content={t('common.buttons.reset')}
+          onClick={onResetClick}
+          disabled={isUpdatingUser || !isDirty}
         />
-        <Divider section />
-        <div className={globalStyles.centered}>
-          <Button
-            className={globalStyles.primaryBtn}
-            type="submit"
-            loading={isUpdatingUser}
-            disabled={!isDirty}
-          >
-            {t('common.buttons.save')}
-          </Button>
-          <Button
-            className={globalStyles.secondaryBtn}
-            content={t('common.buttons.reset')}
-            onClick={onResetClick}
-            disabled={isUpdatingUser || !isDirty}
-          />
-        </div>
-      </Form>
-    </div>
+      </div>
+    </Form>
   )
 }
 

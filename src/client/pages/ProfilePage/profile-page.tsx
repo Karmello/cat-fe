@@ -96,14 +96,14 @@ const ProfilePage = () => {
             </Grid.Column>
           </Grid>
         )}
+        {isProfileUserAuthUser && (
+          <>
+            <Segment basic>
+              <ActivityList />
+            </Segment>
+          </>
+        )}
       </SectionContainer>
-      {isProfileUserAuthUser && (
-        <>
-          <Segment basic>
-            <ActivityList />
-          </Segment>
-        </>
-      )}
     </div>
   )
 }

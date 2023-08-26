@@ -3,7 +3,7 @@ import { Divider } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { Filter } from 'atw-shared/utils'
+import { Filter, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { SectionContainer, QuestionsList, FluidMenu } from 'client/components'
 import { useGetQuestions } from 'client/api'
 import { PageKey, APP_ICONS, DEFAULT_THEME } from 'client/utils'
@@ -17,10 +17,11 @@ import {
 } from 'client/services'
 
 import SearchForm from './SearchForm/search-form'
-import ListNav from './ListNav/list-nav'
 
 import surveyBrowseImgLight from 'src/client/assets/survey-browse-light.png'
 import surveyBrowseImgDark from 'src/client/assets/survey-browse-dark.png'
+
+import styles from './browse-questions-page.module.scss'
 
 const surveyBrowseImg = {
   light: surveyBrowseImgLight,
@@ -55,7 +56,7 @@ const BrowseQuestionsPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const { data, refetch, isFetching, isLoading } = useGetQuestions({
+  const { data, refetch, isFetching } = useGetQuestions({
     showQuestionModal,
     params: {
       filter: tabKey,
@@ -147,45 +148,45 @@ const BrowseQuestionsPage = () => {
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
-    <>
-      <SectionContainer name={PageKey.BrowseQuestionsPage} noBottomSpacing>
-        <FluidMenu
-          imageSrc={surveyBrowseImg[currentTheme]}
-          imageHeight="90px"
-          menuItems={visibleMenuItems.map(({ label, icon }) => ({
-            label,
-            icon,
-            disabled: !showMenu,
-            onClick: i => {
-              if (!isFetching) {
-                setBrowseQuestionsPageState(state => ({
-                  ...state,
-                  tabKey: visibleMenuItems[i].filter,
-                  pageNo: 1,
-                }))
-              }
-            },
-          }))}
-          activeItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}
-        >
-          <div style={{ maxWidth: 450, margin: '0 auto' }}>
+    <div className={styles.container}>
+      <div>
+        <SectionContainer name={PageKey.BrowseQuestionsPage} noBottomSpacing>
+          <FluidMenu
+            imageSrc={surveyBrowseImg[currentTheme]}
+            imageHeight="90px"
+            menuItems={visibleMenuItems.map(({ label, icon }) => ({
+              label,
+              icon,
+              disabled: !showMenu,
+              onClick: i => {
+                if (!isFetching) {
+                  setBrowseQuestionsPageState(state => ({
+                    ...state,
+                    tabKey: visibleMenuItems[i].filter,
+                    pageNo: 1,
+                  }))
+                }
+              },
+            }))}
+            activeItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}
+          >
             <SearchForm
               form={form}
               isLoading={isFetching}
               onSubmitClick={onSubmitClick}
             />
-          </div>
-        </FluidMenu>
-        <Divider section />
-        <ListNav data={data} isLoading={isLoading || isFetching} />
-      </SectionContainer>
-      <Divider hidden section />
-      <QuestionsList
-        activePage={pageNo}
-        isFetchingList={isFetching}
-        questionsData={data}
-      />
-    </>
+          </FluidMenu>
+        </SectionContainer>
+      </div>
+      <div>
+        <QuestionsList
+          activePage={pageNo}
+          isFetchingList={isFetching}
+          questionsData={data}
+          readItemsMaxCount={READ_QUESTIONS_MAX}
+        />
+      </div>
+    </div>
   )
 }
 

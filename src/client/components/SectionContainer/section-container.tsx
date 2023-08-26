@@ -50,7 +50,8 @@ const SectionContainer = ({
       [PageKey.BrowseQuestionsPage]: {
         iconName: 'search',
         header: t('browseQuestionsPage.header'),
-        expanded: true,
+        // expanded: true,
+        minHeight: 'auto',
       },
       [PageKey.CreateQuestionPage]: {
         iconName: 'write',
@@ -59,6 +60,7 @@ const SectionContainer = ({
       [PageKey.ProfilePage]: {
         iconName: 'user',
         header: t('profilePage.header'),
+        minHeight: 'auto',
       },
       [PageKey.SettingsPage]: {
         iconName: 'settings',
@@ -83,7 +85,7 @@ const SectionContainer = ({
     PAGE_SECTIONS_CONFIG[name].expanded
   )
 
-  const { iconName, header } = PAGE_SECTIONS_CONFIG[name]
+  const { iconName, header, minHeight } = PAGE_SECTIONS_CONFIG[name]
   const expandable = PAGE_SECTIONS_CONFIG[name].expanded !== undefined
 
   const toggleExpansion = () => {
@@ -92,7 +94,11 @@ const SectionContainer = ({
   }
 
   return (
-    <Segment raised className={styles.container}>
+    <Segment
+      raised
+      className={styles.container}
+      style={{ minHeight: minHeight || 'initial !important' }}
+    >
       <Segment
         className={
           !expandable || isExpanded ? styles.headerSectionExpanded : styles.headerSection
