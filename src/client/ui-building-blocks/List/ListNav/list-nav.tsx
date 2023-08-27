@@ -43,10 +43,9 @@ const ListNav = ({
           text: index + 1,
         }))}
         onChange={(e, data) => onPageNoChange(Number(data.value))}
-        disabled={isDisabled || totalPages <= 1}
       />
     )
-  }, [isDisabled, activePage, totalPages, onPageNoChange, t])
+  }, [activePage, totalPages, onPageNoChange, t])
 
   if (activePage === undefined || !onPageNoChange) {
     return null

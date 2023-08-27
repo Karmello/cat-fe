@@ -1,5 +1,5 @@
 import { ReactNode } from 'react'
-import { Header, Button, Divider, Segment } from 'semantic-ui-react'
+import { Header, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
@@ -42,53 +42,50 @@ const List = ({
 
   return (
     <div className={styles.list}>
-      <Segment basic>
-        <ListNav
-          data={data}
-          isDisabled={isLoading || isFetching}
-          activePage={activePage}
-          onPageNoChange={onPageNoChange}
-          readItemsMaxCount={readItemsMaxCount}
-        />
-        {title ? (
-          <>
-            <Header as="h4" className={globalStyles.text}>
-              {title}
-            </Header>
-            <Divider />
-          </>
-        ) : null}
-        <Loader active={isLoading || (isFetching && !data?.data.length)} />
-        <div
-          className={styles.itemsContainer}
-          style={{ opacity: isLoading || isFetching ? 0.5 : 1 }}
-        >
-          {!isLoading && !isFetching && !data.data.length && (
-            <div
-              className={classNames(globalStyles.centered, styles.noItemsInfoContainer)}
-            >
-              <Header
-                as="h4"
-                content={noItemsMsg || t('common.info.nothingToDisplay')}
-                className={globalStyles.text}
-              />
-            </div>
-          )}
-          {data.data?.map(renderItem)}
-        </div>
-        {displayScrollTopBtn && (
-          <div className={globalStyles.centered}>
-            <Button
-              data-testid="scroll-top-btn"
-              size="large"
-              icon="angle double up"
-              onClick={scrollToTop}
-              className={globalStyles.secondaryBtn}
+      <ListNav
+        data={data}
+        isDisabled={isLoading || isFetching}
+        activePage={activePage}
+        onPageNoChange={onPageNoChange}
+        readItemsMaxCount={readItemsMaxCount}
+      />
+      {title ? (
+        <>
+          <Header as="h4" className={globalStyles.text}>
+            {title}
+          </Header>
+          <Divider />
+          <Divider hidden />
+        </>
+      ) : null}
+      <div
+        className={styles.itemsContainer}
+        style={{ opacity: isLoading || isFetching ? 0.5 : 1 }}
+      >
+        {!isLoading && !isFetching && !data.data.length && (
+          <div className={classNames(globalStyles.centered, styles.noItemsInfoContainer)}>
+            <Header
+              as="h4"
+              content={noItemsMsg || t('common.info.nothingToDisplay')}
+              className={globalStyles.text}
             />
           </div>
         )}
-        <Divider hidden section />
-      </Segment>
+        {data.data?.map(renderItem)}
+      </div>
+      <Loader active={isLoading || (isFetching && !data?.data.length)} />
+      {displayScrollTopBtn && (
+        <div className={globalStyles.centered}>
+          <Button
+            data-testid="scroll-top-btn"
+            size="large"
+            icon="angle double up"
+            onClick={scrollToTop}
+            className={globalStyles.secondaryBtn}
+          />
+        </div>
+      )}
+      <Divider hidden />
     </div>
   )
 }

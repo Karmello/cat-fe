@@ -1,17 +1,6 @@
-.container {
-  min-height: 100vh;
-}
-
 .questionContainer {
   background-color: var(--container) !important;
   border: none !important;
   max-width: 1145px !important;
   margin: 0 auto !important;
-}
-
-.nothingToDisplayInfoContainer {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
 }

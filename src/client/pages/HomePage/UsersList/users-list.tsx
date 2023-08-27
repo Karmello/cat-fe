@@ -27,7 +27,7 @@ const UsersList = () => {
     }
 
     return (
-      <div key={_id} style={{ margin: 10 }}>
+      <div key={_id}>
         <UserAvatar
           userId={_id}
           size="M"
