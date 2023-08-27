@@ -31,12 +31,12 @@ const ListNav = ({
     return (
       <Dropdown
         className={styles.navDropdown}
-        text={t('browseQuestionsPage.list.pagination.pageNo', { pageNo: activePage })}
+        text={t('common.list.pagination.pageNo', { pageNo: activePage })}
         value={activePage}
         icon={null}
         selection
         compact
-        placeholder={t('browseQuestionsPage.list.pagination.placeholder')}
+        placeholder={t('common.list.pagination.placeholder')}
         options={Array.from({ length: totalPages }).map((value, index) => ({
           key: index + 1,
           value: index + 1,

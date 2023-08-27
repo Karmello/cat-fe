@@ -2,8 +2,7 @@ import { Popup } from 'semantic-ui-react'
 
 import { getUserAvatarUrl, getAssetUrl } from 'client/services'
 import { useEnvContext } from 'client/hooks'
-
-import BucketImgLoader from './BuckerImgLoader/bucket-img-loader'
+import { BucketImgLoader } from 'client/ui-building-blocks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 

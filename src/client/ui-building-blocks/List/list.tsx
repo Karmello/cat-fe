@@ -3,7 +3,7 @@ import { Header, Button, Divider, Segment } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
-import { Loader } from 'client/components'
+import { Loader } from 'client/ui-building-blocks'
 import ListNav from './ListNav/list-nav'
 
 import globalStyles from 'src/client/styles/globals.module.scss'

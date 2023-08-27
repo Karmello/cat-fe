@@ -25,7 +25,7 @@ import {
 } from 'client/api'
 
 import { Filter } from 'atw-shared/utils'
-import { SectionContainer } from 'client/components'
+import { SectionContainer } from 'client/ui-building-blocks'
 import { useAppContext, usePage } from 'client/hooks'
 import { startRecoverEmailSocket } from 'client/services'
 

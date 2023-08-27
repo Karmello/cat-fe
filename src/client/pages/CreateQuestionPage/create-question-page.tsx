@@ -2,7 +2,8 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { PageKey } from 'client/utils'
-import { SectionContainer, QuestionModal } from 'client/components'
+import { QuestionModal } from 'client/components'
+import { SectionContainer } from 'client/ui-building-blocks'
 import { useGetQuestionCategories, useCreateQuestion } from 'client/api'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 

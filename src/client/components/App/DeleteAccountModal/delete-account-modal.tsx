@@ -4,7 +4,7 @@ import { Header, Button } from 'semantic-ui-react'
 
 import { displaySnackBar } from 'client/services'
 import { useGetDeactivationLink } from 'client/api'
-import { ModalDialog } from 'client/components'
+import { ModalDialog } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'

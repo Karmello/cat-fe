@@ -14,7 +14,7 @@ import {
   ANSWER_INPUT_MAX_LENGTH,
 } from 'atw-shared/utils'
 
-import { FluidMenu } from 'client/components'
+import { FluidMenu } from 'client/ui-building-blocks'
 import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
 import { getLocalLastUserConfig } from 'client/services'
 

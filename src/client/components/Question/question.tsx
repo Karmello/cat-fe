@@ -8,7 +8,7 @@ import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
 import { QuestionSubmitFormValues } from 'client/utils'
-import { Loader } from 'client/components'
+import { Loader } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 

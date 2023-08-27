@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion } from 'atw-shared/utils'
-import { ContextMenu as ReusableContextMenu } from 'client/components'
+import { ContextMenu as ReusableContextMenu } from 'client/ui-building-blocks'
 import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 

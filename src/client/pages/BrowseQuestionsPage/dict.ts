@@ -24,10 +24,6 @@ export default {
     },
     list: {
       total: '{{ count }} in total',
-      pagination: {
-        placeholder: 'select ...',
-        pageNo: 'Page #{{ pageNo }}',
-      },
     },
     buttons: {
       createdBy: 'Created by {{ username }}',
@@ -58,10 +54,6 @@ export default {
     },
     list: {
       total: 'Znaleziono {{ count }}',
-      pagination: {
-        placeholder: 'wybierz ...',
-        pageNo: 'Strona #{{ pageNo }}',
-      },
     },
     buttons: {
       createdBy: 'Utworzone przez {{ username }}',

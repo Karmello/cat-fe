@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Filter } from 'atw-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
-import { Loader } from 'client/components'
+import { Loader } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
 import {

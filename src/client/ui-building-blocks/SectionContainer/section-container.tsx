@@ -11,7 +11,7 @@ import {
 } from 'semantic-ui-react'
 
 import { PageKey, FormName } from 'client/utils'
-import { ContextMenu } from 'client/components'
+import { ContextMenu } from 'client/ui-building-blocks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './section-container.module.scss'

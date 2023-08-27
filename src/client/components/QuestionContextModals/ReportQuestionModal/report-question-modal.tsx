@@ -8,7 +8,7 @@ import values from 'lodash/values'
 import { ReportReason } from 'atw-shared/utils'
 import { displaySnackBar } from 'client/services'
 import { useCreateReport } from 'client/api'
-import { ModalDialog } from 'client/components'
+import { ModalDialog } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'

@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next'
 
 import { IUser } from 'atw-shared/utils'
 import { useGetTopUsers } from 'client/api'
-import { List, UserAvatar } from 'client/components'
+import { UserAvatar } from 'client/components'
+import { List } from 'client/ui-building-blocks'
 import { formatUsername } from 'client/helpers'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 

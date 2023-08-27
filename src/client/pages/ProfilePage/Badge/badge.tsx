@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Filter, IUser } from 'atw-shared/utils'
 import { COUNTRY_FLAG_SIZE } from 'client/utils'
 import { useGetCountries } from 'client/api'
-import { Loader } from 'client/components'
+import { Loader } from 'client/ui-building-blocks'
 import { formatUsername } from 'client/helpers'
 import { usePage, useAppContext } from 'client/hooks'
 

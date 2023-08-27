@@ -5,7 +5,7 @@ import { Divider } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { APP_ICONS, PageKey } from 'client/utils'
-import { SectionContainer, FluidMenu } from 'client/components'
+import { SectionContainer, FluidMenu } from 'client/ui-building-blocks'
 import { getAccountStatus, isAccountConfirmed } from 'client/services'
 import { useAppContext } from 'client/hooks'
 

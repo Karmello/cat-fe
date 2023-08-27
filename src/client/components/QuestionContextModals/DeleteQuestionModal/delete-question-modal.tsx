@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'
 import { useDeleteQuestion } from 'client/api'
-import { ModalDialog } from 'client/components'
+import { ModalDialog } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'

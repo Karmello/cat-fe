@@ -50,6 +50,12 @@ export default {
       selectExactly_one: 'Select exactly {{ count }} answer',
       selectBetween: 'Select between {{ min }} and {{ max }} answers',
     },
+    list: {
+      pagination: {
+        placeholder: 'select ...',
+        pageNo: 'Page #{{ pageNo }}',
+      },
+    },
   },
   [Lang.PL]: {
     buttons: {
@@ -99,6 +105,12 @@ export default {
       selectExactly: 'Zaznacz dokładnie {{ count }} odpowiedzi',
       selectExactly_one: 'Zaznacz dokładnie {{ count }} odpowiedź',
       selectBetween: 'Zaznacz od {{ min }} do {{ max }} odpowiedzi',
+    },
+    list: {
+      pagination: {
+        placeholder: 'wybierz ...',
+        pageNo: 'Strona #{{ pageNo }}',
+      },
     },
   },
 }
