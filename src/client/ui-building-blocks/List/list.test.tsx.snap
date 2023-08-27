@@ -5,6 +5,9 @@ exports[`list snapshots has no items 1`] = `
   className="list"
 >
   <div
+    className="ui hidden divider"
+  />
+  <div
     className="itemsContainer"
     style={
       {
@@ -31,6 +34,9 @@ exports[`list snapshots has two items 1`] = `
   className="list"
 >
   <div
+    className="ui hidden divider"
+  />
+  <div
     className="itemsContainer"
     style={
       {
@@ -55,6 +61,9 @@ exports[`list snapshots has two items, title and is loading 1`] = `
 <div
   className="list"
 >
+  <div
+    className="ui hidden divider"
+  />
   <h4
     className="ui header text"
   >
@@ -94,6 +103,9 @@ exports[`list snapshots has undefined data prop 1`] = `
 <div
   className="list"
 >
+  <div
+    className="ui hidden divider"
+  />
   <div
     className="itemsContainer"
     style={

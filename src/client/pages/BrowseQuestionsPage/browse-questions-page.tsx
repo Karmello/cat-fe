@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { Divider } from 'semantic-ui-react'
+import { Divider, Segment } from 'semantic-ui-react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -172,14 +172,16 @@ const BrowseQuestionsPage = () => {
         </FluidMenu>
       </SectionContainer>
       <Divider hidden section />
-      <QuestionsList
-        title={t('browseQuestionsPage.list.total', { count: data?.count })}
-        activePage={pageNo}
-        isLoading={isLoading}
-        isFetching={isFetching}
-        questionsData={data}
-        readItemsMaxCount={READ_QUESTIONS_MAX}
-      />
+      <Segment basic>
+        <QuestionsList
+          title={t('browseQuestionsPage.list.total', { count: data?.count })}
+          activePage={pageNo}
+          isLoading={isLoading}
+          isFetching={isFetching}
+          questionsData={data}
+          readItemsMaxCount={READ_QUESTIONS_MAX}
+        />
+      </Segment>
     </>
   )
 }

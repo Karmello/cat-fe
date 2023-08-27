@@ -49,6 +49,7 @@ const List = ({
         onPageNoChange={onPageNoChange}
         readItemsMaxCount={readItemsMaxCount}
       />
+      <Divider hidden />
       {title ? (
         <>
           <Header as="h4" className={globalStyles.text}>
