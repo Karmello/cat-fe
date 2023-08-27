@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Header } from 'semantic-ui-react'
 
@@ -13,7 +13,7 @@ import styles from './question-list-item.module.scss'
 type Props = {
   activePage: number
   item: IQuestion
-  isLoading: boolean
+  isFetching: boolean
   onItemClick: () => void
 }
 
@@ -30,15 +30,15 @@ const QuestionListItem = (props: Props) => {
   const { item, onItemClick } = props
   const isTerminated = authUser && item.terminatedAt
 
-  useEffect(() => {
-    if (!props.isLoading) {
+  useLayoutEffect(() => {
+    if (!props.isFetching) {
       setDisplayCreatedAtInfo(!item.requestorAnsweredAt && tabKey !== Filter.Terminated)
       setDisplayTerminatedAtInfo(
         item.terminatedAt && [Filter.Created, Filter.Terminated].includes(tabKey)
       )
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [props.isLoading])
+  }, [props.isFetching])
 
   return (
     <div className={styles.container} onClick={onItemClick}>

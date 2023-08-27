@@ -43,6 +43,7 @@ const UsersList = () => {
       renderItem={renderItem}
       title={t('homePage.topUsers.header')}
       isLoading={isLoading || isFetching}
+      isFetching={isFetching}
       readItemsMaxCount={10}
     />
   )

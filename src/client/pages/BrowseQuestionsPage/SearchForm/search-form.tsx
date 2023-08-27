@@ -117,7 +117,9 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
       )}
       <Form
         onSubmit={handleSubmit(data => {
-          onSubmitClick(data)
+          if (!isLoading) {
+            onSubmitClick(data)
+          }
         })}
       >
         <Form.Dropdown
@@ -161,7 +163,6 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
         <div className={globalStyles.centered}>
           <Button
             className={globalStyles.primaryBtn}
-            loading={isLoading}
             content={t('common.buttons.search')}
           />
           <Button

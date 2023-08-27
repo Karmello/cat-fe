@@ -50,7 +50,7 @@ const SectionContainer = ({
       [PageKey.BrowseQuestionsPage]: {
         iconName: 'search',
         header: t('browseQuestionsPage.header'),
-        // expanded: true,
+        expanded: true,
         minHeight: 'auto',
       },
       [PageKey.CreateQuestionPage]: {

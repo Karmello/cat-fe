@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Grid, Segment } from 'semantic-ui-react'
+import { Segment } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
@@ -69,42 +69,35 @@ const ProfilePage = () => {
   })
 
   return (
-    <div className={styles.container}>
-      <SectionContainer
-        name={PageKey.ProfilePage}
-        contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
-      >
-        {!isError && (
-          <Grid columns={2} stackable>
-            <Grid.Column width={10}>
-              <div className={styles.badgeContainer}>
-                <Badge
-                  data={profilePageData?.data}
-                  isLoading={isFetching || (!isSuccess && !isError)}
-                />
-              </div>
-            </Grid.Column>
-            <Grid.Column width={6} verticalAlign="middle">
-              <div className={styles.avatarContainer}>
-                {!isFetching && profilePageData && (
-                  <UserAvatar
-                    userId={profilePageData.data?.user._id.toString()}
-                    size="L"
-                  />
-                )}
-              </div>
-            </Grid.Column>
-          </Grid>
-        )}
-        {isProfileUserAuthUser && (
-          <>
-            <Segment basic>
-              <ActivityList />
-            </Segment>
-          </>
-        )}
-      </SectionContainer>
-    </div>
+    <SectionContainer
+      name={PageKey.ProfilePage}
+      contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
+    >
+      {!isError && (
+        <Segment className={styles.container}>
+          <div className={styles.grid}>
+            <div className={styles.badgeContainer}>
+              <Badge
+                data={profilePageData?.data}
+                isLoading={isFetching || (!isSuccess && !isError)}
+              />
+            </div>
+            <div className={styles.avatarContainer}>
+              {!isFetching && profilePageData && (
+                <UserAvatar userId={profilePageData.data?.user._id.toString()} size="L" />
+              )}
+            </div>
+          </div>
+        </Segment>
+      )}
+      {isProfileUserAuthUser && (
+        <>
+          <Segment basic>
+            <ActivityList />
+          </Segment>
+        </>
+      )}
+    </SectionContainer>
   )
 }
 

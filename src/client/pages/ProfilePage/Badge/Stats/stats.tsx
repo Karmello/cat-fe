@@ -17,7 +17,7 @@ const Stats = ({ count }: Props) => {
 
   return (
     <Statistic.Group size="tiny" widths="2" color="yellow">
-      <Statistic>
+      <Statistic className={styles.statistic}>
         <Statistic.Value className={styles.statsValue}>
           {formatNumber(count?.questions)}
         </Statistic.Value>
@@ -25,7 +25,7 @@ const Stats = ({ count }: Props) => {
           {t('profilePage.stats.question', { count: count.questions })}
         </Statistic.Label>
       </Statistic>
-      <Statistic>
+      <Statistic className={styles.statistic}>
         <Statistic.Value className={styles.statsValue}>
           {formatNumber(count?.answers)}
         </Statistic.Value>

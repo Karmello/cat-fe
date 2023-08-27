@@ -74,14 +74,22 @@ const HomePage = () => {
           <QuestionsList
             title={t('homePage.topQuestions.header')}
             questionsData={topQuestions.data}
-            isFetchingList={topQuestions.isFetching}
+            isLoading={topQuestions.isLoading}
+            isFetching={topQuestions.isFetching}
             readItemsMaxCount={READ_TOP_QUESTIONS_MAX}
           />
           <Divider hidden section />
         </Segment>
       </div>
     )
-  }, [stats.data, topQuestions.data, topQuestions.isFetching, t, onLatestSurveysClick])
+  }, [
+    stats.data,
+    topQuestions.data,
+    topQuestions.isLoading,
+    topQuestions.isFetching,
+    t,
+    onLatestSurveysClick,
+  ])
 }
 
 export default HomePage

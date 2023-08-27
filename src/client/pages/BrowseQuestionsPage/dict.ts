@@ -23,7 +23,7 @@ export default {
       },
     },
     list: {
-      total: 'Total',
+      total: '{{ count }} in total',
       pagination: {
         placeholder: 'select ...',
         pageNo: 'Page #{{ pageNo }}',
@@ -57,7 +57,7 @@ export default {
       },
     },
     list: {
-      total: 'Znaleziono',
+      total: 'Znaleziono {{ count }}',
       pagination: {
         placeholder: 'wybierz ...',
         pageNo: 'Strona #{{ pageNo }}',

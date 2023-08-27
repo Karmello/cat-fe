@@ -1,5 +1,5 @@
 import { ReactNode } from 'react'
-import { Header, Button, Divider } from 'semantic-ui-react'
+import { Header, Button, Divider, Segment } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
@@ -15,6 +15,7 @@ type Props = {
   title?: string
   displayScrollTopBtn?: boolean
   isLoading?: boolean
+  isFetching?: boolean
   noItemsMsg?: string
   activePage?: number
   onPageNoChange?: (pageNo: number) => void
@@ -28,9 +29,10 @@ const scrollToTop = () => {
 const List = ({
   data = { count: 0, data: [] },
   renderItem,
-  title = '',
-  displayScrollTopBtn = false,
-  isLoading = false,
+  title,
+  displayScrollTopBtn,
+  isLoading,
+  isFetching,
   noItemsMsg,
   activePage,
   onPageNoChange,
@@ -40,37 +42,41 @@ const List = ({
 
   return (
     <div className={styles.list}>
-      {title ? (
-        <>
-          <Header as="h4" className={globalStyles.text}>
-            {title}
-          </Header>
-          <Divider />
-          <Loader active={isLoading} />
-        </>
-      ) : null}
-      {/* <ListNav
-        data={data}
-        isLoading={isLoading}
-        activePage={activePage}
-        onPageNoChange={onPageNoChange}
-        readItemsMaxCount={readItemsMaxCount}
-      /> */}
-      <div className={styles.itemsContainer} style={{ opacity: isLoading ? 0.5 : 1 }}>
-        {!isLoading && !data.data.length && (
-          <div className={classNames(globalStyles.centered, styles.noItemsInfoContainer)}>
-            <Header
-              as="h4"
-              content={noItemsMsg || t('common.info.nothingToDisplay')}
-              className={globalStyles.text}
-            />
-          </div>
-        )}
-        {data.data?.map(renderItem)}
-      </div>
-      {displayScrollTopBtn && (
-        <>
-          <Divider hidden section />
+      <Segment basic>
+        <ListNav
+          data={data}
+          isDisabled={isLoading || isFetching}
+          activePage={activePage}
+          onPageNoChange={onPageNoChange}
+          readItemsMaxCount={readItemsMaxCount}
+        />
+        {title ? (
+          <>
+            <Header as="h4" className={globalStyles.text}>
+              {title}
+            </Header>
+            <Divider />
+          </>
+        ) : null}
+        <Loader active={isLoading || (isFetching && !data?.data.length)} />
+        <div
+          className={styles.itemsContainer}
+          style={{ opacity: isLoading || isFetching ? 0.5 : 1 }}
+        >
+          {!isLoading && !isFetching && !data.data.length && (
+            <div
+              className={classNames(globalStyles.centered, styles.noItemsInfoContainer)}
+            >
+              <Header
+                as="h4"
+                content={noItemsMsg || t('common.info.nothingToDisplay')}
+                className={globalStyles.text}
+              />
+            </div>
+          )}
+          {data.data?.map(renderItem)}
+        </div>
+        {displayScrollTopBtn && (
           <div className={globalStyles.centered}>
             <Button
               data-testid="scroll-top-btn"
@@ -80,8 +86,9 @@ const List = ({
               className={globalStyles.secondaryBtn}
             />
           </div>
-        </>
-      )}
+        )}
+        <Divider hidden section />
+      </Segment>
     </div>
   )
 }

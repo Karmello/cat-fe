@@ -1,4 +1,4 @@
-import { Header, Icon, Divider, Segment, Button, Popup } from 'semantic-ui-react'
+import { Header, Icon, Divider, Button, Popup } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { Filter, IUser } from 'atw-shared/utils'
@@ -64,7 +64,7 @@ const Badge = ({ data, isLoading }: Props) => {
   }
 
   return (
-    <Segment padded className={styles.container}>
+    <>
       <Loader active={isLoading} />
       {!isLoading && (
         <>
@@ -85,6 +85,19 @@ const Badge = ({ data, isLoading }: Props) => {
                   </span>
                 )}
               </Header>
+              <Popup
+                inverted
+                content={countryLabel}
+                trigger={
+                  <img
+                    src={src}
+                    width={COUNTRY_FLAG_SIZE}
+                    height={COUNTRY_FLAG_SIZE / 1.2}
+                    className={styles.flagImg}
+                  />
+                }
+                className={globalStyles.popup}
+              />
               <div className={styles.emailInfoContainer}>
                 <div>
                   <a href={'mailto:' + data?.user.email}>{data?.user.email}</a>
@@ -110,21 +123,6 @@ const Badge = ({ data, isLoading }: Props) => {
                 })}
               </div>
             </div>
-            <div>
-              <Popup
-                inverted
-                content={countryLabel}
-                trigger={
-                  <img
-                    src={src}
-                    width={COUNTRY_FLAG_SIZE}
-                    height={COUNTRY_FLAG_SIZE / 1.2}
-                    className={styles.flagImg}
-                  />
-                }
-                className={globalStyles.popup}
-              />
-            </div>
           </div>
           <Divider section />
           <Stats count={data?.count} />
@@ -142,7 +140,7 @@ const Badge = ({ data, isLoading }: Props) => {
           )}
         </>
       )}
-    </Segment>
+    </>
   )
 }
 

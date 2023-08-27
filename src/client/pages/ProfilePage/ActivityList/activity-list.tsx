@@ -12,7 +12,7 @@ import styles from './activity-list.module.scss'
 const ActivityList = () => {
   const { t, i18n } = useTranslation()
 
-  const { data: activityData, isFetching: isFetchingActivities } = useGetUserActivity()
+  const { data: activityData, isLoading, isFetching } = useGetUserActivity()
 
   const renderActivityItem = (item: IActivity) => {
     const onQuestionLinkClick = () => {
@@ -61,7 +61,8 @@ const ActivityList = () => {
       <List
         title={t('profilePage.activity.title')}
         data={{ count: activityData?.data.length, data: activityData?.data }}
-        isLoading={isFetchingActivities}
+        isLoading={isLoading}
+        isFetching={isFetching}
         renderItem={renderActivityItem}
         displayScrollTopBtn={activityData?.data.length >= ACTIVITY_LIST_MAX_ITEMS / 2}
         readItemsMaxCount={ACTIVITY_LIST_MAX_ITEMS}

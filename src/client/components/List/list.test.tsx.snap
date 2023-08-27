@@ -5,20 +5,27 @@ exports[`list snapshots has no items 1`] = `
   className="list"
 >
   <div
-    className="itemsContainer"
-    style={
-      {
-        "opacity": 1,
-      }
-    }
+    className="ui basic segment"
   >
     <div
-      className="centered noItemsInfoContainer"
+      className="itemsContainer"
+      style={
+        {
+          "opacity": 1,
+        }
+      }
     >
-      <h4
-        className="ui header text"
-      />
+      <div
+        className="centered noItemsInfoContainer"
+      >
+        <h4
+          className="ui header text"
+        />
+      </div>
     </div>
+    <div
+      className="ui hidden section divider"
+    />
   </div>
 </div>
 `;
@@ -28,19 +35,26 @@ exports[`list snapshots has two items 1`] = `
   className="list"
 >
   <div
-    className="itemsContainer"
-    style={
-      {
-        "opacity": 1,
-      }
-    }
+    className="ui basic segment"
   >
-    <div>
-      Item 1
+    <div
+      className="itemsContainer"
+      style={
+        {
+          "opacity": 1,
+        }
+      }
+    >
+      <div>
+        Item 1
+      </div>
+      <div>
+        Item 2
+      </div>
     </div>
-    <div>
-      Item 2
-    </div>
+    <div
+      className="ui hidden section divider"
+    />
   </div>
 </div>
 `;
@@ -49,31 +63,38 @@ exports[`list snapshots has two items, title and is loading 1`] = `
 <div
   className="list"
 >
-  <h4
-    className="ui header text"
+  <div
+    className="ui basic segment"
   >
-    my-list
-  </h4>
-  <div
-    className="ui divider"
-  />
-  <div
-    className="ui small active loader loader"
-  />
-  <div
-    className="itemsContainer"
-    style={
-      {
-        "opacity": 0.5,
+    <h4
+      className="ui header text"
+    >
+      my-list
+    </h4>
+    <div
+      className="ui divider"
+    />
+    <div
+      className="ui small active loader loader"
+    />
+    <div
+      className="itemsContainer"
+      style={
+        {
+          "opacity": 0.5,
+        }
       }
-    }
-  >
-    <div>
-      Item 1
+    >
+      <div>
+        Item 1
+      </div>
+      <div>
+        Item 2
+      </div>
     </div>
-    <div>
-      Item 2
-    </div>
+    <div
+      className="ui hidden section divider"
+    />
   </div>
 </div>
 `;
@@ -83,20 +104,27 @@ exports[`list snapshots has undefined data prop 1`] = `
   className="list"
 >
   <div
-    className="itemsContainer"
-    style={
-      {
-        "opacity": 1,
-      }
-    }
+    className="ui basic segment"
   >
     <div
-      className="centered noItemsInfoContainer"
+      className="itemsContainer"
+      style={
+        {
+          "opacity": 1,
+        }
+      }
     >
-      <h4
-        className="ui header text"
-      />
+      <div
+        className="centered noItemsInfoContainer"
+      >
+        <h4
+          className="ui header text"
+        />
+      </div>
     </div>
+    <div
+      className="ui hidden section divider"
+    />
   </div>
 </div>
 `;

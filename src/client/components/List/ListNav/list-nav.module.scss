@@ -1,31 +1,3 @@
-.nav {
-  display: flex;
-  flex-direction: column;
-  align-content: center;
-  align-items: center;
-}
-
-.nav > div {
-  padding-bottom: 22px;
-}
-
-.navItem:first-child {
-  display: flex;
-  flex-grow: 1;
-}
-
-@media screen and (min-width: 701px) {
-  .nav {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-  .navItem {
-    margin-left: 25px;
-    margin-right: 25px;
-  }
-}
-
 .navDropdown {
   border: none !important;
   border-radius: 0 !important;
@@ -50,20 +22,4 @@
 .navDropdown,
 .navPagination {
   background-color: var(--container-element) !important;
-}
-
-.statsValue {
-  font-weight: bold !important;
-}
-
-.statsLabel {
-  margin-top: 5px !important;
-  text-transform: lowercase !important;
-  color: var(--text) !important;
-  font-size: 16px !important;
-}
-
-.statsValue,
-.statsLabel {
-  color: var(--text) !important;
 }

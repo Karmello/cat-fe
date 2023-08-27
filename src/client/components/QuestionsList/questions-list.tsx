@@ -9,19 +9,21 @@ import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuesti
 import QuestionListItem from './question-list-item'
 
 type Props = {
-  activePage?: number
-  isFetchingList?: boolean
   questionsData: TQuestionsData
-  title?: string
+  isLoading: boolean
+  isFetching: boolean
   readItemsMaxCount: number
+  title?: string
+  activePage?: number
 }
 
 const QuestionsList = ({
-  activePage,
-  isFetchingList = false,
   questionsData = { count: 0, data: [] },
-  title,
+  isLoading,
+  isFetching,
   readItemsMaxCount,
+  title,
+  activePage,
 }: Props) => {
   const { t } = useTranslation()
 
@@ -31,14 +33,14 @@ const QuestionsList = ({
   const { showQuestionModal, toggleQuestionModal } = useModalDialogContext()
 
   const onPageNoChange = (pageNo: number) => {
-    if (!isFetchingList) {
+    if (!isLoading && !isFetching) {
       setBrowseQuestionsPageState(state => ({ ...state, pageNo }))
     }
   }
 
   const renderItem = (item: IQuestion, i: number) => {
     const onItemClick = () => {
-      if (!isFetchingList) {
+      if (!isLoading && !isFetching) {
         setListActiveQuestionId(item._id.toString())
         toggleQuestionModal(true)
       }
@@ -49,7 +51,7 @@ const QuestionsList = ({
         key={i}
         activePage={activePage}
         item={item}
-        isLoading={isFetchingList}
+        isFetching={isLoading || isFetching}
         onItemClick={onItemClick}
       />
     )
@@ -64,7 +66,8 @@ const QuestionsList = ({
         displayScrollTopBtn={
           questionsData.data?.length >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS
         }
-        isLoading={isFetchingList}
+        isLoading={isLoading}
+        isFetching={isFetching}
         noItemsMsg={t('common.info.nothingToDisplay')}
         activePage={activePage}
         onPageNoChange={onPageNoChange}
