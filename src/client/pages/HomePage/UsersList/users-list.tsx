@@ -7,6 +7,8 @@ import { List } from 'client/ui-building-blocks'
 import { formatUsername } from 'client/helpers'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
+import styles from './users-list.module.scss'
+
 const UsersList = () => {
   const { t } = useTranslation()
   const { navigateTo } = usePage()
@@ -27,7 +29,7 @@ const UsersList = () => {
     }
 
     return (
-      <div key={_id}>
+      <div key={_id} className={styles.item}>
         <UserAvatar
           userId={_id}
           size="M"
