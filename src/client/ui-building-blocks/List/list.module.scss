@@ -1,6 +1,6 @@
 .list {
   position: relative;
-  max-width: 1145px;
+  max-width: var(--page-container-max-width);
   margin: 0 auto;
 }
 

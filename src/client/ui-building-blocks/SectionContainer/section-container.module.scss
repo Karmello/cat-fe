@@ -1,12 +1,14 @@
+@import 'src/client/styles/variables.scss';
+
 .container {
   padding: 0 !important;
   margin: 0 auto !important;
   min-height: 750px;
 }
 
-@media only screen and (min-width: 1145px) {
+@media only screen and (min-width: $page-container-max-width) {
   .container {
-    max-width: 1145px;
+    max-width: var(--page-container-max-width);
   }
 }
 
