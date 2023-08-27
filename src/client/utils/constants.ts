@@ -9,7 +9,6 @@ export const STRIPE_HOME_PAGE = 'https://stripe.com'
 
 export const AVATAR_SIZE = 300
 export const COUNTRY_FLAG_SIZE = 48
-export const SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS = 15
 
 export const DARK_COLOR = '#002e63'
 export const LIGHT_COLOR = '#fffff0'

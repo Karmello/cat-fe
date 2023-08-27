@@ -78,7 +78,7 @@ describe('list', () => {
             ],
           }}
           renderItem={renderItem}
-          displayScrollTopBtn
+          pageSize={3}
         />
       )
 

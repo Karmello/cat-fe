@@ -13,13 +13,12 @@ type Props = {
   data: { count: number; data: unknown[] }
   renderItem: (item: unknown, i: number) => ReactNode
   title?: string
-  displayScrollTopBtn?: boolean
   isLoading?: boolean
   isFetching?: boolean
   noItemsMsg?: string
+  pageSize?: number
   activePage?: number
-  onPageNoChange?: (pageNo: number) => void
-  readItemsMaxCount?: number
+  onPageChange?: (pageNo: number) => void
 }
 
 const scrollToTop = () => {
@@ -30,13 +29,12 @@ const List = ({
   data = { count: 0, data: [] },
   renderItem,
   title,
-  displayScrollTopBtn,
   isLoading,
   isFetching,
   noItemsMsg,
+  pageSize,
   activePage,
-  onPageNoChange,
-  readItemsMaxCount,
+  onPageChange,
 }: Props) => {
   const { t } = useTranslation()
 
@@ -45,9 +43,9 @@ const List = ({
       <ListNav
         data={data}
         isDisabled={isLoading || isFetching}
+        pageSize={pageSize}
         activePage={activePage}
-        onPageNoChange={onPageNoChange}
-        readItemsMaxCount={readItemsMaxCount}
+        onPageChange={onPageChange}
       />
       <Divider hidden />
       {title ? (
@@ -75,7 +73,7 @@ const List = ({
         {data.data?.map(renderItem)}
       </div>
       <Loader active={isLoading || (isFetching && !data?.data.length)} />
-      {displayScrollTopBtn && (
+      {pageSize !== undefined && data?.data?.length >= pageSize / 2 && (
         <div className={globalStyles.centered}>
           <Button
             data-testid="scroll-top-btn"

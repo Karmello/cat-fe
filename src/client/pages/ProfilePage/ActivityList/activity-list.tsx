@@ -59,13 +59,12 @@ const ActivityList = () => {
   return (
     <div className={styles.activityList}>
       <List
-        title={t('profilePage.activity.title')}
         data={{ count: activityData?.data.length, data: activityData?.data }}
+        renderItem={renderActivityItem}
+        title={t('profilePage.activity.title')}
         isLoading={isLoading}
         isFetching={isFetching}
-        renderItem={renderActivityItem}
-        displayScrollTopBtn={activityData?.data.length >= ACTIVITY_LIST_MAX_ITEMS / 2}
-        readItemsMaxCount={ACTIVITY_LIST_MAX_ITEMS}
+        pageSize={ACTIVITY_LIST_MAX_ITEMS}
       />
     </div>
   )

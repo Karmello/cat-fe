@@ -72,11 +72,11 @@ const HomePage = () => {
           <UsersList />
           <Divider hidden />
           <QuestionsList
-            title={t('homePage.topQuestions.header')}
             questionsData={topQuestions.data}
+            title={t('homePage.topQuestions.header')}
             isLoading={topQuestions.isLoading}
             isFetching={topQuestions.isFetching}
-            readItemsMaxCount={READ_TOP_QUESTIONS_MAX}
+            pageSize={READ_TOP_QUESTIONS_MAX}
           />
           <Divider hidden section />
         </Segment>

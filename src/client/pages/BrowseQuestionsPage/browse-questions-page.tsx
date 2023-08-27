@@ -174,12 +174,12 @@ const BrowseQuestionsPage = () => {
       <Divider hidden section />
       <Segment basic>
         <QuestionsList
+          questionsData={data}
           title={t('browseQuestionsPage.list.total', { count: data?.count })}
-          activePage={pageNo}
           isLoading={isLoading}
           isFetching={isFetching}
-          questionsData={data}
-          readItemsMaxCount={READ_QUESTIONS_MAX}
+          pageSize={READ_QUESTIONS_MAX}
+          activePage={pageNo}
         />
       </Segment>
     </>

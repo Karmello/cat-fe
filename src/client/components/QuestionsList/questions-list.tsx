@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'atw-shared/utils'
-import { SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS } from 'client/utils'
 import { QuestionModal } from 'client/components'
 import { List } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
@@ -13,8 +12,8 @@ type Props = {
   questionsData: TQuestionsData
   isLoading: boolean
   isFetching: boolean
-  readItemsMaxCount: number
   title?: string
+  pageSize: number
   activePage?: number
 }
 
@@ -22,7 +21,7 @@ const QuestionsList = ({
   questionsData = { count: 0, data: [] },
   isLoading,
   isFetching,
-  readItemsMaxCount,
+  pageSize,
   title,
   activePage,
 }: Props) => {
@@ -33,7 +32,7 @@ const QuestionsList = ({
 
   const { showQuestionModal, toggleQuestionModal } = useModalDialogContext()
 
-  const onPageNoChange = (pageNo: number) => {
+  const onPageChange = (pageNo: number) => {
     if (!isLoading && !isFetching) {
       setBrowseQuestionsPageState(state => ({ ...state, pageNo }))
     }
@@ -64,15 +63,12 @@ const QuestionsList = ({
         data={questionsData}
         renderItem={renderItem}
         title={title}
-        displayScrollTopBtn={
-          questionsData.data?.length >= SCROLL_UP_BTN_LIST_MIN_NUM_OF_ITEMS
-        }
         isLoading={isLoading}
         isFetching={isFetching}
         noItemsMsg={t('common.info.nothingToDisplay')}
+        pageSize={pageSize}
         activePage={activePage}
-        onPageNoChange={onPageNoChange}
-        readItemsMaxCount={readItemsMaxCount}
+        onPageChange={onPageChange}
       />
       {showQuestionModal && (
         <>

@@ -11,21 +11,21 @@ type Props = {
     data: unknown[]
   }
   isDisabled: boolean
+  pageSize: number
   activePage: number
-  onPageNoChange: (pageNo: number) => void
-  readItemsMaxCount: number
+  onPageChange: (pageNo: number) => void
 }
 
 const ListNav = ({
   data = { count: 0, data: [] },
   isDisabled,
+  pageSize,
   activePage,
-  onPageNoChange,
-  readItemsMaxCount,
+  onPageChange,
 }: Props) => {
   const { t } = useTranslation()
 
-  const totalPages = Math.ceil(data.count / readItemsMaxCount) || 1
+  const totalPages = Math.ceil(data.count / pageSize) || 1
 
   const NavDropdown = useMemo(() => {
     return (
@@ -42,12 +42,12 @@ const ListNav = ({
           value: index + 1,
           text: index + 1,
         }))}
-        onChange={(e, data) => onPageNoChange(Number(data.value))}
+        onChange={(e, data) => onPageChange(Number(data.value))}
       />
     )
-  }, [activePage, totalPages, onPageNoChange, t])
+  }, [activePage, totalPages, onPageChange, t])
 
-  if (activePage === undefined || !onPageNoChange) {
+  if (activePage === undefined || !onPageChange) {
     return null
   }
 
@@ -61,7 +61,7 @@ const ListNav = ({
         ellipsisItem={null}
         activePage={activePage}
         totalPages={totalPages}
-        onPageChange={(e, data) => onPageNoChange(Number(data.activePage))}
+        onPageChange={(e, data) => onPageChange(Number(data.activePage))}
         firstItem={{
           content: (
             <Icon name="angle double left" disabled={isDisabled || activePage === 1} />
