@@ -4,7 +4,6 @@ import { useForm, Controller } from 'react-hook-form'
 import { Form, Button, Divider, Grid } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 import { useTranslation } from 'react-i18next'
-import moment from 'moment'
 
 import {
   USERNAME_MAX_LENGTH,
@@ -13,7 +12,6 @@ import {
   Sex,
   AppMsgCode,
   EMAIL_MAX_LENGTH,
-  DATE_FORMAT,
 } from 'atw-shared/utils'
 
 import { hasCredentialAllCharsValid, isEmailValid } from 'atw-shared/validation'
@@ -143,7 +141,7 @@ const UpdateUserDetailsForm = () => {
       onSubmit={handleSubmit(async (data: UpdateUserDetailsFormValues) => {
         return updateUser({
           ...data,
-          dateOfBirth: moment(data.dateOfBirth).format(DATE_FORMAT),
+          dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
         }).catch(() => null)
       })}
     >

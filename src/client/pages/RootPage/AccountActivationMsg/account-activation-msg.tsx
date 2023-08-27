@@ -36,7 +36,7 @@ const AccountActivationMsg = () => {
   if (!authUser || isAccountConfirmed(accountStatus)) return null
 
   return (
-    <>
+    <div className={styles.container}>
       <Message
         className={classNames(styles.message, globalStyles.message)}
         compact
@@ -59,7 +59,7 @@ const AccountActivationMsg = () => {
         }
       />
       <Divider section hidden />
-    </>
+    </div>
   )
 }
 
