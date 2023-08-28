@@ -46,7 +46,12 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
     }
   )
 
-  const { watch, register, handleSubmit } = form
+  const {
+    watch,
+    register,
+    handleSubmit,
+    formState: { isDirty },
+  } = form
 
   const search = watch('search')
 
@@ -164,12 +169,13 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
           <Button
             className={globalStyles.primaryBtn}
             content={t('common.buttons.search')}
+            loading={isLoading}
           />
           <Button
             className={globalStyles.secondaryBtn}
             type="reset"
             onClick={onClearClick}
-            disabled={isLoading}
+            disabled={!isDirty || isLoading}
           >
             {t('common.buttons.clear')}
           </Button>
