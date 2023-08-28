@@ -1,34 +1,21 @@
-.uploadAvatarForm {
-  margin: 0 auto;
-  position: relative;
-  max-width: 600px;
+.grid {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 50px;
 }
 
-.uploadImgContainerOuter,
-.uploadImgContainerInner {
-  width: var(--avatar-size) !important;
-  height: var(--avatar-size) !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
-  border: 1px solid var(--border);
+.grid > div:first-child {
+  flex: 1;
 }
 
-.uploadImgContainerOuter {
-  margin-bottom: 20px !important;
+.grid > div:last-child {
+  flex: 1;
 }
 
-.uploadImgContainerInner {
+.avatar {
   display: flex;
   justify-content: center;
-  align-items: center;
-  background-color: var(--container-element);
-}
-
-.avatarContainer {
-  padding: 20px;
-}
-
-.toolsSectionContainer {
-  max-width: var(--avatar-size);
-  margin: 0 auto;
+  margin-top: 50px;
 }

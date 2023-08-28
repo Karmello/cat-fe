@@ -1,7 +1,6 @@
 import { useMemo, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { Divider } from 'semantic-ui-react'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { APP_ICONS, PageKey } from 'client/utils'
@@ -85,42 +84,12 @@ const SettingsPage = () => {
   return (
     <SectionContainer name={PageKey.SettingsPage}>
       <FluidMenu menuItems={menuItems} activeItemIndex={tabNo - 1}>
-        {tabNo === 1 && (
-          <>
-            <Divider hidden />
-            <AppSettingsForm />
-          </>
-        )}
-        {tabNo === 2 && (
-          <>
-            <Divider hidden />
-            <UpdateUserDetailsForm />
-          </>
-        )}
-        {tabNo === 3 && (
-          <>
-            <Divider hidden />
-            <ChangePasswordForm />
-          </>
-        )}
-        {tabNo === 4 && (
-          <>
-            <Divider hidden />
-            <UploadAvatarForm userId={authUser._id.toString()} />
-          </>
-        )}
-        {tabNo === 5 && (
-          <>
-            <Divider hidden />
-            <Payment />
-          </>
-        )}
-        {tabNo === 6 && (
-          <>
-            <Divider hidden />
-            <DeactivateAccounForm />
-          </>
-        )}
+        {tabNo === 1 && <AppSettingsForm />}
+        {tabNo === 2 && <UpdateUserDetailsForm />}
+        {tabNo === 3 && <ChangePasswordForm />}
+        {tabNo === 4 && <UploadAvatarForm userId={authUser._id.toString()} />}
+        {tabNo === 5 && <Payment />}
+        {tabNo === 6 && <DeactivateAccounForm />}
       </FluidMenu>
     </SectionContainer>
   )

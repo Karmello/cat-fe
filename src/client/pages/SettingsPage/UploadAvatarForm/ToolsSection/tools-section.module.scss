@@ -1,13 +1,21 @@
-.zoomContainer,
-.rotationContainer {
+.grid {
+  display: flex;
+  flex-flow: column nowrap;
+  margin: 0 auto;
+  max-width: var(--avatar-size);
+  row-gap: 15px;
+}
+
+.grid > div {
+  flex: 1;
+}
+
+.zoom,
+.rotation {
   background-color: var(--container-element) !important;
+  border: none !important;
 }
 
-.zoomContainer {
-  margin-bottom: 15px !important;
-}
-
-.sliderContainer {
-  margin-left: 5px;
-  margin-right: 5px;
+.slider {
+  min-width: 125px;
 }

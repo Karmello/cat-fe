@@ -10,17 +10,24 @@
 }
 
 .menu {
-  flex-basis: 30%;
+  flex-basis: 28%;
 }
 
 .content {
-  flex-basis: 70%;
+  flex-basis: 72%;
 }
 
 .menuItems,
 .childrenContainer {
   margin: 0 auto;
-  max-width: 500px;
+}
+
+.menuItems {
+  max-width: 600px;
+}
+
+.childrenContainer {
+  max-width: 600px;
 }
 
 .menuItems {

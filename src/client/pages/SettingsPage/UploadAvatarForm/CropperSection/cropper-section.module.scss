@@ -1,0 +1,15 @@
+.containerOuter,
+.containerInner {
+  width: var(--avatar-size) !important;
+  height: var(--avatar-size) !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  border: 1px solid var(--border);
+}
+
+.containerInner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--container-element);
+}
