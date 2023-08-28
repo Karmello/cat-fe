@@ -166,7 +166,7 @@ const BrowseQuestionsPage = () => {
               }
             },
           }))}
-          activeItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}
+          defaultItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}
         >
           <SearchForm form={form} isLoading={isFetching} onSubmitClick={onSubmitClick} />
         </FluidMenu>

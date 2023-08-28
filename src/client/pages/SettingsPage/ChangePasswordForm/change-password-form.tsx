@@ -10,7 +10,6 @@ import { useUpdatePassword } from 'client/api'
 import { UpdatePasswordFormValues } from 'client/utils'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './change-password-form.module.scss'
 
 const ChangePasswordForm = () => {
   const { t } = useTranslation()
@@ -128,51 +127,49 @@ const ChangePasswordForm = () => {
   }, [t, apiErrors, setError])
 
   return (
-    <div className={styles.container}>
-      <Form onSubmit={onSubmit}>
-        <Form.Input
-          control={currentPasswordInput}
-          label={t('settingsPage.password.fields.currentPassword')}
-          disabled={isUpdatingPassword}
-          error={
-            errors.currentPassword
-              ? { content: errors.currentPassword.message, pointing: 'below' }
-              : null
-          }
+    <Form onSubmit={onSubmit}>
+      <Form.Input
+        control={currentPasswordInput}
+        label={t('settingsPage.password.fields.currentPassword')}
+        disabled={isUpdatingPassword}
+        error={
+          errors.currentPassword
+            ? { content: errors.currentPassword.message, pointing: 'below' }
+            : null
+        }
+      />
+      <Divider hidden />
+      <Form.Input
+        control={newPasswordInput}
+        label={t('common.password.newPassword')}
+        disabled={isUpdatingPassword}
+        error={
+          errors.newPassword
+            ? { content: errors.newPassword.message, pointing: 'below' }
+            : null
+        }
+      />
+      <Divider section hidden />
+      <div className={globalStyles.centered}>
+        <Button
+          className={globalStyles.primaryBtn}
+          type="submit"
+          disabled={!isDirty}
+          loading={isUpdatingPassword}
+        >
+          {t('common.buttons.save')}
+        </Button>
+        <Button
+          className={globalStyles.secondaryBtn}
+          content={t('common.buttons.clear')}
+          disabled={!isDirty || isUpdatingPassword}
+          onClick={e => {
+            e.preventDefault()
+            onClearBtnClick()
+          }}
         />
-        <Divider hidden />
-        <Form.Input
-          control={newPasswordInput}
-          label={t('common.password.newPassword')}
-          disabled={isUpdatingPassword}
-          error={
-            errors.newPassword
-              ? { content: errors.newPassword.message, pointing: 'below' }
-              : null
-          }
-        />
-        <Divider section hidden />
-        <div className={globalStyles.centered}>
-          <Button
-            className={globalStyles.primaryBtn}
-            type="submit"
-            disabled={!isDirty}
-            loading={isUpdatingPassword}
-          >
-            {t('common.buttons.save')}
-          </Button>
-          <Button
-            className={globalStyles.secondaryBtn}
-            content={t('common.buttons.clear')}
-            disabled={!isDirty || isUpdatingPassword}
-            onClick={e => {
-              e.preventDefault()
-              onClearBtnClick()
-            }}
-          />
-        </div>
-      </Form>
-    </div>
+      </div>
+    </Form>
   )
 }
 

@@ -83,13 +83,13 @@ const SettingsPage = () => {
 
   return (
     <SectionContainer name={PageKey.SettingsPage}>
-      <FluidMenu menuItems={menuItems} activeItemIndex={tabNo - 1}>
-        {tabNo === 1 && <AppSettingsForm />}
-        {tabNo === 2 && <UpdateUserDetailsForm />}
-        {tabNo === 3 && <ChangePasswordForm />}
-        {tabNo === 4 && <UploadAvatarForm userId={authUser._id.toString()} />}
-        {tabNo === 5 && <Payment />}
-        {tabNo === 6 && <DeactivateAccounForm />}
+      <FluidMenu menuItems={menuItems} defaultItemIndex={tabNo - 1}>
+        <AppSettingsForm />
+        <UpdateUserDetailsForm />
+        <ChangePasswordForm />
+        <UploadAvatarForm userId={authUser._id.toString()} />
+        <Payment />
+        <DeactivateAccounForm />
       </FluidMenu>
     </SectionContainer>
   )

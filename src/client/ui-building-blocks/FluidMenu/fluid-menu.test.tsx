@@ -141,7 +141,7 @@ describe('FluidMenu', () => {
                 onClick: () => null,
               },
             ]}
-            activeItemIndex={0}
+            defaultItemIndex={0}
           >
             child
           </FluidMenu>
@@ -193,7 +193,7 @@ describe('FluidMenu', () => {
               onClick: onClickMock,
             },
           ]}
-          activeItemIndex={0}
+          defaultItemIndex={0}
         >
           child
         </FluidMenu>

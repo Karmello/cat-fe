@@ -1,5 +1,6 @@
-import { ReactNode } from 'react'
+import { ReactNode, useState } from 'react'
 import { Button, Icon, SemanticCOLORS, SemanticICONS } from 'semantic-ui-react'
+import isArray from 'lodash/isArray'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './fluid-menu.module.scss'
@@ -21,10 +22,10 @@ type CustomMenuItem = {
 }
 
 type Props = {
-  children: ReactNode
+  children: ReactNode[] | ReactNode
   menuItems?: MenuItem[]
   customMenuItems?: CustomMenuItem[]
-  activeItemIndex?: number
+  defaultItemIndex?: number
   hideMenu?: boolean
   imageSrc?: string
   imageHeight?: string
@@ -34,11 +35,13 @@ const FluidMenu = ({
   children,
   menuItems = [],
   customMenuItems = [],
-  activeItemIndex = -1,
+  defaultItemIndex = -1,
   hideMenu = false,
   imageSrc,
   imageHeight,
 }: Props) => {
+  const [activeItemIndex, setActiveItemIndex] = useState<number>(defaultItemIndex)
+
   return (
     <div className={styles.fluidMenu}>
       {!hideMenu && (
@@ -48,13 +51,14 @@ const FluidMenu = ({
               if (hide) return null
 
               const onItemClick = () => {
+                setActiveItemIndex(i)
                 onClick(i)
               }
 
               const isActive = activeItemIndex !== -1 && i === activeItemIndex
 
               return (
-                <div className={styles.menuItem} key={i}>
+                <div key={i} className={styles.menuItem}>
                   <Button
                     data-testid="fluid-menu-btn"
                     fluid
@@ -91,7 +95,18 @@ const FluidMenu = ({
         </div>
       )}
       <div className={styles.content}>
-        <div className={styles.childrenContainer}>{children}</div>
+        {isArray(children) ? (
+          children.map(
+            (child, i) =>
+              i === activeItemIndex && (
+                <div key={i} className={styles.childrenContainer}>
+                  {child}
+                </div>
+              )
+          )
+        ) : (
+          <div className={styles.childrenContainer}>{children}</div>
+        )}
       </div>
     </div>
   )
