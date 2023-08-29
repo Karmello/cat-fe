@@ -101,6 +101,8 @@ const HomePage = () => {
     topQuestions.isFetching,
     t,
     onLatestSurveysClick,
+    onGoToAuthPageClick,
+    authUser,
   ])
 }
 
