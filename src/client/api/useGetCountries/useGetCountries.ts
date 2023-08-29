@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsg, ICountry } from 'atw-shared/utils'
 import { fetch, getAbortController } from 'client/services'
-import { shortenText } from 'client/helpers'
 
 type TBody = { countries: ICountry[] }
 
@@ -11,7 +10,6 @@ type TCountryItem = {
   value: string
   flag: string
   text: string
-  fulltext: string
 }
 
 type TData = {
@@ -34,8 +32,7 @@ const transformData = (body: TBody): TData => {
         key: _id,
         value: _id,
         flag: _id.toLowerCase(),
-        text: shortenText(en, 35),
-        fulltext: en,
+        text: en,
       }))
       .sort((a, b) => a.text.localeCompare(b.text)),
     pl: body.countries
@@ -43,8 +40,7 @@ const transformData = (body: TBody): TData => {
         key: _id,
         value: _id,
         flag: _id.toLowerCase(),
-        text: shortenText(pl, 35),
-        fulltext: pl,
+        text: pl,
       }))
       .sort((a, b) => a.text.localeCompare(b.text)),
   }
