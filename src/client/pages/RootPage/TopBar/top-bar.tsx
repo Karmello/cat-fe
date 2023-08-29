@@ -42,7 +42,6 @@ const TopBar = () => {
       navigateTo({
         path,
         query: path === '/profile' ? { _id: authUser._id.toString() } : null,
-        blockIfReqOn: true,
       })
     }
   }
@@ -62,7 +61,7 @@ const TopBar = () => {
     }))
     setAuthUser(null)
     closeAllModals()
-    navigateTo({ path: '/auth', blockIfReqOn: true })
+    navigateTo({ path: '/auth' })
   }
 
   return (

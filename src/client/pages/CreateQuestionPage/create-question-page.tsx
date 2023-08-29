@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -27,9 +28,21 @@ const CreateQuestionPage = () => {
 
   const {
     data: questionData,
+    reset: resetQuestionData,
     mutateAsync: createQuestion,
     isLoading: isCreatingQuestion,
   } = useCreateQuestion()
+
+  useEffect(() => {
+    const callback = () => {
+      resetQuestionData()
+    }
+    window.addEventListener('popstate', callback)
+    return () => {
+      window.removeEventListener('popstate', callback)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const defaultValues = getCreateQuestionInitialValues()
 

@@ -60,7 +60,7 @@ const Badge = ({ data, isLoading }: Props) => {
       user: data.user,
       pageNo: 1,
     }))
-    navigateTo({ path: '/browse', blockIfReqOn: true })
+    navigateTo({ path: '/browse' })
   }
 
   return (

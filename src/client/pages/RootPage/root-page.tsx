@@ -143,10 +143,10 @@ const RootPage = () => {
     }
 
     if (['/', '/auth'].includes(pathname) && authUser) {
-      navigateTo({ path: '/home', replaceInHistory: true })
+      navigateTo({ path: '/home', replace: true })
       return null
     } else if (['/', '/profile', '/settings'].includes(pathname) && !authUser) {
-      navigateTo({ path: '/auth', replaceInHistory: true })
+      navigateTo({ path: '/auth', replace: true })
       return null
     }
 

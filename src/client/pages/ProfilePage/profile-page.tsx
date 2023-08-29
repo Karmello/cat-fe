@@ -56,7 +56,7 @@ const ProfilePage = () => {
       label: t('profilePage.contextMenu.changeAvatar'),
       onClick: () => {
         setSettingsPageState({ tabNo: 4 })
-        navigateTo({ path: '/settings', blockIfReqOn: true })
+        navigateTo({ path: '/settings' })
       },
     })
   }
@@ -65,7 +65,7 @@ const ProfilePage = () => {
     label: t('profilePage.contextMenu.updatePersonalDetails'),
     onClick: () => {
       setSettingsPageState({ tabNo: 2 })
-      navigateTo({ path: '/settings', blockIfReqOn: true })
+      navigateTo({ path: '/settings' })
     },
   })
 

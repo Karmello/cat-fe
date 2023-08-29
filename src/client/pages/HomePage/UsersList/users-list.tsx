@@ -24,7 +24,6 @@ const UsersList = () => {
       navigateTo({
         path: '/profile',
         query: { _id },
-        blockIfReqOn: true,
       })
     }
 

@@ -49,7 +49,7 @@ const HomePage = () => {
       user: authUser || null,
       pageNo: 1,
     }))
-    navigateTo({ path: '/browse', blockIfReqOn: true })
+    navigateTo({ path: '/browse' })
   }, [navigateTo, authUser, setBrowseQuestionsPageState])
 
   return useMemo(() => {

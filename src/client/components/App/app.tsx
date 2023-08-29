@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -19,16 +19,6 @@ const App = () => {
     useAppContext()
 
   const { closeAllModals, toggleQuestionModal } = useModalDialogContext()
-
-  useEffect(() => {
-    window.addEventListener('popstate', () => {
-      closeAllModals()
-    })
-    return window.removeEventListener('popstate', () => {
-      closeAllModals()
-    })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
 
   const onSettled = (data, err) => {
     const token = getLocalAuthUser?.().token

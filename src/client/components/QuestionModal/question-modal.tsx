@@ -1,7 +1,9 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Modal, TransitionablePortal } from 'semantic-ui-react'
 
 import { Question, QuestionContextModals } from 'client/components'
-import { useAppContext, useModalDialogContext } from 'client/hooks'
+import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './question-modal.module.scss'
@@ -12,6 +14,8 @@ type Props = {
 }
 
 const QuestionModal = ({ questionsData, questionId }: Props) => {
+  const { pathname } = useLocation()
+  const { navigateTo } = usePage()
   const { setListActiveQuestionId } = useAppContext()
 
   const {
@@ -20,13 +24,30 @@ const QuestionModal = ({ questionsData, questionId }: Props) => {
     showNoAccessModal,
     showReportQuestionModal,
     showTerminateQuestionModal,
-    toggleQuestionModal,
+    closeAllModals,
   } = useModalDialogContext()
 
   const handleClose = () => {
+    history.back()
     setListActiveQuestionId(null)
-    toggleQuestionModal(false)
   }
+
+  useEffect(() => {
+    const callback = () => {
+      setListActiveQuestionId(null)
+    }
+    if (questionId) {
+      navigateTo({ path: pathname, query: { questionId } })
+      window.addEventListener('popstate', callback)
+    } else {
+      closeAllModals()
+      window.removeEventListener('popstate', callback)
+    }
+    return () => {
+      window.removeEventListener('popstate', callback)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [questionId])
 
   if (!questionId) {
     return null

@@ -15,7 +15,7 @@ const Footer = () => {
   const { donationPaymentLink } = useEnvContext()
 
   const onAboutMoreClick = () => {
-    navigateTo({ path: '/about', blockIfReqOn: true })
+    navigateTo({ path: '/about' })
   }
 
   const onDonationMoreClick = () => {
