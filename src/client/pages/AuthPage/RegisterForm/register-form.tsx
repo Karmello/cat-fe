@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
 import { useEffect, useState, useCallback } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import { Form, Button, Divider, Grid } from 'semantic-ui-react'
+import { Form, Button, Divider } from 'semantic-ui-react'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 import { useTranslation } from 'react-i18next'
 import ReCAPTCHA from 'react-google-recaptcha'
@@ -333,42 +333,34 @@ const LoginForm = ({
                     errors.sex ? { content: errors.sex.message, pointing: 'below' } : null
                   }
                 />
-                <Grid>
-                  <Grid.Row columns={2}>
-                    <Grid.Column width="5">
-                      <Form.Checkbox
-                        name="sex"
-                        label={t('common.sex.female')}
-                        value={Sex.Female}
-                        checked={value === Sex.Female}
-                        onChange={(e, data) => {
-                          if (e) {
-                            ;(e.target as HTMLInputElement).value = data.value as Sex
-                            onChange(e)
-                          }
-                        }}
-                        radio
-                        disabled={isLoading}
-                      />
-                    </Grid.Column>
-                    <Grid.Column width="5">
-                      <Form.Checkbox
-                        name="sex"
-                        label={t('common.sex.male')}
-                        value={Sex.Male}
-                        checked={value === Sex.Male}
-                        onChange={(e, data) => {
-                          if (e) {
-                            ;(e.target as HTMLInputElement).value = data.value as Sex
-                            onChange(e)
-                          }
-                        }}
-                        radio
-                        disabled={isLoading}
-                      />
-                    </Grid.Column>
-                  </Grid.Row>
-                </Grid>
+                <Form.Checkbox
+                  name="sex"
+                  label={t('common.sex.female')}
+                  value={Sex.Female}
+                  checked={value === Sex.Female}
+                  onChange={(e, data) => {
+                    if (e) {
+                      ;(e.target as HTMLInputElement).value = data.value as Sex
+                      onChange(e)
+                    }
+                  }}
+                  radio
+                  disabled={isLoading}
+                />
+                <Form.Checkbox
+                  name="sex"
+                  label={t('common.sex.male')}
+                  value={Sex.Male}
+                  checked={value === Sex.Male}
+                  onChange={(e, data) => {
+                    if (e) {
+                      ;(e.target as HTMLInputElement).value = data.value as Sex
+                      onChange(e)
+                    }
+                  }}
+                  radio
+                  disabled={isLoading}
+                />
               </>
             )
           }}
