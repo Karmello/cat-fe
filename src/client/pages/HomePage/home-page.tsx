@@ -52,6 +52,10 @@ const HomePage = () => {
     navigateTo({ path: '/browse' })
   }, [navigateTo, authUser, setBrowseQuestionsPageState])
 
+  const onGoToAuthPageClick = useCallback(() => {
+    navigateTo({ path: '/auth' })
+  }, [navigateTo])
+
   return useMemo(() => {
     return (
       <div className={styles.homePage}>
@@ -61,11 +65,19 @@ const HomePage = () => {
           <Stats stats={stats.data} />
           <Divider hidden section />
           <div className={globalStyles.centered}>
-            <Button
-              className={globalStyles.primaryBtn}
-              content={t('homePage.latestSurveys.button')}
-              onClick={onLatestSurveysClick}
-            />
+            {authUser ? (
+              <Button
+                className={globalStyles.secondaryBtn}
+                content={t('homePage.latestSurveys.button')}
+                onClick={onLatestSurveysClick}
+              />
+            ) : (
+              <Button
+                className={globalStyles.primaryBtn}
+                content={t('homePage.goToAuthPage.button')}
+                onClick={onGoToAuthPageClick}
+              />
+            )}
           </div>
           <Divider hidden section />
           <Divider hidden section />

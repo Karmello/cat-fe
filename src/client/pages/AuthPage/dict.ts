@@ -21,10 +21,10 @@ export default {
       submit: 'Submit',
       clear: 'Clear',
       alreadyHaveAnAccount: 'Already have an account ?',
-      login: 'Login',
+      login: 'Log in',
     },
     login: {
-      header: 'Login',
+      header: 'Log in',
       fields: {
         username: 'Username',
         password: 'Password',

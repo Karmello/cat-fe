@@ -102,7 +102,7 @@ const RootPage = () => {
       ) {
         setTimeout(() => {
           setIsAppLoading(false)
-          navigateTo({ path: '/auth' })
+          navigateTo({ path: '/home' })
         }, 1000)
       } else {
         setTimeout(() => {

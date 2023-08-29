@@ -19,8 +19,8 @@ export default {
         items: {
           profile: 'Profile',
           settings: 'Settings',
-          logout: 'Logout',
-          login: 'Login',
+          logout: 'Log out',
+          login: 'Log in',
         },
       },
       loggedInAs: 'Logged in as',

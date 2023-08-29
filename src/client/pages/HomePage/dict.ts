@@ -36,7 +36,10 @@ export default {
       answer: 'survey submissions',
     },
     latestSurveys: {
-      button: 'Latest surveys',
+      button: 'See latest surveys',
+    },
+    goToAuthPage: {
+      button: 'Log in / Register',
     },
     topUsers: {
       header: 'Most active users',
@@ -78,6 +81,9 @@ export default {
     },
     latestSurveys: {
       button: 'Ostatnio dodane ankiety',
+    },
+    goToAuthPage: {
+      button: 'Zaloguj / Zarejestruj',
     },
     topUsers: {
       header: 'Najaktywniejsi użytkownicy',
