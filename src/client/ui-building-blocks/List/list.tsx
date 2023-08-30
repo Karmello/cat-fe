@@ -52,6 +52,7 @@ const List = ({
         activePage={activePage}
         onPageChange={onPageChange}
       />
+      <Divider hidden />
       {title ? (
         <>
           <Header as="h4" className={globalStyles.text}>
