@@ -7,7 +7,14 @@ const Loader = (props: LoaderProps) => {
   return useMemo(() => {
     if (!props.active) return null
 
-    return <SemanticLoader className={styles.loader} size="small" {...props} />
+    return (
+      <SemanticLoader
+        data-testid="ui-loader"
+        className={styles.loader}
+        size="small"
+        {...props}
+      />
+    )
   }, [props])
 }
 

@@ -31,6 +31,7 @@ const ModalDialog = ({ open, iconName, title, onClose, Content, Actions }: Props
 
   return (
     <Modal
+      data-testid="modal-dialog"
       size="tiny"
       centered={true}
       open={open}
