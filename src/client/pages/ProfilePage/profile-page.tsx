@@ -73,7 +73,7 @@ const ProfilePage = () => {
     <SectionContainer
       name={PageKey.ProfilePage}
       contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
-      noBottomSpacing
+      noBottomSpacing={isProfileUserAuthUser}
     >
       {!isError && (
         <Segment className={styles.container}>

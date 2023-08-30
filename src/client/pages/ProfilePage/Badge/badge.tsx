@@ -20,6 +20,7 @@ import Stats from './Stats/stats'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './badge.module.scss'
+import classNames from 'classnames'
 
 type Props = {
   data: {
@@ -37,21 +38,7 @@ const Badge = ({ data, isLoading }: Props) => {
   const { navigateTo } = usePage()
 
   const { data: countries } = useGetCountries({})
-
   const { setBrowseQuestionsPageState, authUser } = useAppContext()
-  const accountStatus = getAccountStatus(authUser)
-
-  const countryLabel =
-    data &&
-    countries?.[i18n.language.toLowerCase()].find(
-      item => item.value === data.user.country
-    ).text
-
-  const src = getCountryFlagUrl(data?.user)
-  const showGoToQuestionsButton =
-    isAccountFull(accountStatus) && data?.count.questions > 0
-
-  const isProfileUserAuthUser = authUser._id.toString() === data?.user._id.toString()
 
   const onUserQuestionsClick = () => {
     setBrowseQuestionsPageState(state => ({
@@ -63,82 +50,121 @@ const Badge = ({ data, isLoading }: Props) => {
     navigateTo({ path: '/browse' })
   }
 
+  const accountStatus = getAccountStatus(authUser)
+
+  const countryLabel =
+    data &&
+    countries?.[i18n.language.toLowerCase()].find(
+      item => item.value === data.user.country
+    ).text
+
+  const src = getCountryFlagUrl(data?.user)
+
+  const isProfileUserAuthUser = authUser._id.toString() === data?.user._id.toString()
+
+  const displayFullAccountIcon = isProfileUserAuthUser && isAccountFull(accountStatus)
+
+  const displayEmailConfirmedIcon =
+    isProfileUserAuthUser && isAccountConfirmed(accountStatus)
+
+  const enableGoToQuestionsButton =
+    isAccountFull(accountStatus) && data?.count.questions > 0
+
   return (
     <>
       <Loader active={isLoading} />
       {!isLoading && (
-        <>
-          <div className={styles.userInfoSection}>
+        <div className={styles.infoRows}>
+          <div className={styles.flex}>
             <div>
-              <Header as="h3">
-                <span className={globalStyles.text}>
-                  {formatUsername(data?.user.username)}
-                </span>
-                {isProfileUserAuthUser && authUser.config.payment && (
-                  <span className={styles.fullAccountIconContainer}>
-                    <Popup
-                      inverted
-                      content={t('profilePage.badge.fullAccount')}
-                      trigger={<Icon name="star" color="yellow" />}
-                      className={globalStyles.popup}
-                    />
-                  </span>
-                )}
-              </Header>
-              <Popup
-                inverted
-                content={countryLabel}
-                trigger={
-                  <img
-                    src={src}
-                    width={COUNTRY_FLAG_SIZE}
-                    height={COUNTRY_FLAG_SIZE / 1.2}
-                    className={styles.flagImg}
-                  />
-                }
-                className={globalStyles.popup}
+              <Header
+                className={classNames(globalStyles.text, styles.username)}
+                as="h3"
+                content={formatUsername(data?.user.username)}
               />
-              <div className={styles.emailInfoContainer}>
-                <div>
-                  <a href={'mailto:' + data?.user.email}>{data?.user.email}</a>
-                </div>
-                <div>
-                  {isProfileUserAuthUser && (
-                    <span className={styles.emailConfirmedIconContainer}>
-                      {isAccountConfirmed(accountStatus) && (
-                        <Popup
-                          inverted
-                          content={t('profilePage.badge.emailStatus.confirmed')}
-                          trigger={<Icon name="check" color="green" />}
-                          className={globalStyles.popup}
-                        />
-                      )}
-                    </span>
-                  )}
-                </div>
-              </div>
-              <div className={globalStyles.text}>
-                {t('profilePage.badge.userSinceInfo', {
-                  timePassed: passedSince(data?.user.config.registeredAt, i18n.language),
-                })}
-              </div>
             </div>
-          </div>
-          <Divider section />
-          <Stats count={data?.count} />
-          {showGoToQuestionsButton && (
-            <>
-              <Divider section />
-              <div className={styles.btnContainer}>
-                <Button
-                  content={t('profilePage.buttons.goToQuestions')}
-                  onClick={onUserQuestionsClick}
-                  className={globalStyles.secondaryBtn}
+            {displayFullAccountIcon && (
+              <div>
+                <Popup
+                  inverted
+                  content={t('profilePage.badge.fullAccount')}
+                  trigger={
+                    <Icon
+                      name="star"
+                      color="yellow"
+                      size="large"
+                      className={styles.fullAccountIcon}
+                    />
+                  }
+                  className={globalStyles.popup}
                 />
               </div>
-            </>
-          )}
-        </>
+            )}
+          </div>
+          <div>
+            <Popup
+              inverted
+              content={countryLabel}
+              trigger={
+                <img
+                  src={src}
+                  width={COUNTRY_FLAG_SIZE}
+                  height={COUNTRY_FLAG_SIZE / 1.2}
+                />
+              }
+              className={globalStyles.popup}
+            />
+          </div>
+          <div className={styles.flex}>
+            <div>
+              <Header as="h4">
+                <a
+                  className={globalStyles.normalWeightText}
+                  href={'mailto:' + data?.user.email}
+                >
+                  {data?.user.email}
+                </a>
+              </Header>
+            </div>
+            {displayEmailConfirmedIcon && (
+              <div>
+                <Popup
+                  inverted
+                  content={t('profilePage.badge.emailStatus.confirmed')}
+                  trigger={
+                    <Icon
+                      name="check"
+                      color="green"
+                      className={styles.emailConfirmedIcon}
+                    />
+                  }
+                  className={globalStyles.popup}
+                />
+              </div>
+            )}
+          </div>
+          <div>
+            <Header
+              className={globalStyles.normalWeightText}
+              as="h4"
+              content={t('profilePage.badge.userSinceInfo', {
+                timePassed: passedSince(data?.user.config.registeredAt, i18n.language),
+              })}
+            />
+          </div>
+          <Divider hidden />
+          <Divider />
+          <Stats count={data?.count} />
+          <Divider section />
+          <div className={globalStyles.centered}>
+            <Button
+              content={t('profilePage.buttons.goToQuestions')}
+              disabled={!enableGoToQuestionsButton}
+              onClick={onUserQuestionsClick}
+              className={globalStyles.secondaryBtn}
+            />
+          </div>
+        </div>
       )}
     </>
   )
