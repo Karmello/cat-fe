@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { MouseEvent, ReactNode } from 'react'
 import { Header, Button, Divider } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
@@ -25,6 +25,10 @@ const scrollToTop = () => {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
+const onListHeaderClick = (e: MouseEvent<HTMLSpanElement>) => {
+  e.currentTarget.parentNode.parentNode.children[0].scrollIntoView({ behavior: 'smooth' })
+}
+
 const List = ({
   data = { count: 0, data: [] },
   renderItem,
@@ -40,6 +44,7 @@ const List = ({
 
   return (
     <div className={styles.list}>
+      <Divider hidden />
       <ListNav
         data={data}
         isDisabled={isLoading || isFetching}
@@ -47,11 +52,12 @@ const List = ({
         activePage={activePage}
         onPageChange={onPageChange}
       />
-      <Divider hidden />
       {title ? (
         <>
           <Header as="h4" className={globalStyles.text}>
-            {title}
+            <span className={styles.listHeader} onClick={onListHeaderClick}>
+              {title}
+            </span>
           </Header>
           <Divider />
           <Divider hidden />

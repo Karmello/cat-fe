@@ -4,6 +4,10 @@
   margin: 0 auto;
 }
 
+.listHeader {
+  cursor: pointer;
+}
+
 .itemsContainer {
   display: flex;
   flex-flow: row wrap;

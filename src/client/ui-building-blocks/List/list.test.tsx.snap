@@ -67,7 +67,12 @@ exports[`list snapshots has two items, title and is loading 1`] = `
   <h4
     className="ui header text"
   >
-    my-list
+    <span
+      className="listHeader"
+      onClick={[Function]}
+    >
+      my-list
+    </span>
   </h4>
   <div
     className="ui divider"
