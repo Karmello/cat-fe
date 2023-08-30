@@ -37,7 +37,7 @@ const QuestionModal = ({ questionsData, questionId }: Props) => {
       setListActiveQuestionId(null)
     }
     if (questionId) {
-      navigateTo({ path: pathname, query: { questionId } })
+      navigateTo({ path: pathname, query: { questionId }, preventScroll: true })
       window.addEventListener('popstate', callback)
     } else {
       closeAllModals()

@@ -5,16 +5,21 @@ type Args = {
   path: string
   query?: Record<string, string>
   replace?: boolean
+  preventScroll?: boolean
 }
 
 export default () => {
   const navigate = useNavigate()
 
-  const navigateTo = ({ path, query, replace = false }: Args) => {
+  const navigateTo = ({ path, query, replace = false, preventScroll = false }: Args) => {
     let finalPath = path
     if (query) finalPath += `?${qs.stringify(query)}`
 
-    navigate(finalPath, { preventScrollReset: true, replace })
+    navigate(finalPath, { replace })
+
+    if (!preventScroll) {
+      window.scroll(0, 0)
+    }
   }
 
   return {
