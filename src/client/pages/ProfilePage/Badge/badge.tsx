@@ -1,5 +1,6 @@
 import { Header, Icon, Divider, Button, Popup } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
+import classNames from 'classnames'
 
 import { Filter, IUser } from 'atw-shared/utils'
 import { COUNTRY_FLAG_SIZE } from 'client/utils'
@@ -20,7 +21,6 @@ import Stats from './Stats/stats'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './badge.module.scss'
-import classNames from 'classnames'
 
 type Props = {
   data: {
