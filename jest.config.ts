@@ -11,5 +11,5 @@ module.exports = {
   setupFiles: ['<rootDir>/src/client/setup/test-setup.ts'],
   snapshotResolver: '<rootDir>/src/client/setup/snapshotResolver.js',
   collectCoverageFrom: ['src/client/**/*.{js,jsx,ts,tsx}', '!src/**/*.d.ts'],
-  coverageReporters: ['text'],
+  coverageReporters: ['lcov'],
 }
