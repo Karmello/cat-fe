@@ -1,5 +1,4 @@
-import { ReactNode, useState, useMemo } from 'react'
-import { useTranslation } from 'react-i18next'
+import { ReactNode, useState } from 'react'
 
 import {
   Segment,
@@ -10,14 +9,16 @@ import {
   SemanticCOLORS,
 } from 'semantic-ui-react'
 
-import { PageKey, FormName } from 'client/utils'
 import { ContextMenu } from 'client/ui-building-blocks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './section-container.module.scss'
 
 type Props = {
-  name: PageKey | FormName
+  iconName: SemanticICONS
+  title: string
+  defaultExpanded?: boolean
+  minHeight?: string
   noTopSpacing?: boolean
   noBottomSpacing?: boolean
   contextMenuItems?: {
@@ -33,68 +34,26 @@ type Props = {
 }
 
 const SectionContainer = ({
-  name,
+  iconName,
+  title,
+  defaultExpanded,
+  minHeight,
   noTopSpacing,
   noBottomSpacing,
   contextMenuItems,
   children,
 }: Props) => {
-  const { t } = useTranslation()
+  const [isExpanded, setIsExpanded] = useState<boolean>(defaultExpanded)
 
-  const PAGE_SECTIONS_CONFIG = useMemo(() => {
-    return {
-      [PageKey.HomePage]: {
-        iconName: 'handshake outline',
-        header: t('homePage.header'),
-      },
-      [PageKey.BrowseQuestionsPage]: {
-        iconName: 'search',
-        header: t('browseQuestionsPage.header'),
-        expanded: true,
-        minHeight: 'auto',
-      },
-      [PageKey.CreateQuestionPage]: {
-        iconName: 'write',
-        header: t('createQuestionPage.header'),
-      },
-      [PageKey.ProfilePage]: {
-        iconName: 'user',
-        header: t('profilePage.header'),
-        minHeight: 'auto',
-      },
-      [PageKey.SettingsPage]: {
-        iconName: 'settings',
-        header: t('settingsPage.header'),
-      },
-      [FormName.AuthenticationForm]: {
-        iconName: 'user circle',
-        header: t('authPage.login.header'),
-      },
-      [FormName.RegistrationForm]: {
-        iconName: 'user plus',
-        header: t('authPage.register.header'),
-      },
-      [FormName.RecoverPasswordForm]: {
-        iconName: 'unlock',
-        header: t('authPage.recover.header'),
-      },
-    }
-  }, [t])
-
-  const [isExpanded, setIsExpanded] = useState<boolean>(
-    PAGE_SECTIONS_CONFIG[name].expanded
-  )
-
-  const { iconName, header, minHeight } = PAGE_SECTIONS_CONFIG[name]
-  const expandable = PAGE_SECTIONS_CONFIG[name].expanded !== undefined
+  const expandable = defaultExpanded !== undefined
 
   const toggleExpansion = () => {
-    PAGE_SECTIONS_CONFIG[name].expanded = !isExpanded
     setIsExpanded(!isExpanded)
   }
 
   return (
     <Segment
+      data-testid="section-container"
       raised
       className={styles.container}
       style={{ minHeight: minHeight || 'initial !important' }}
@@ -110,11 +69,12 @@ const SectionContainer = ({
             <Icon name={iconName} className={globalStyles.icon} />
           </span>
           <span
+            data-testid="expand-toggle"
             style={{ cursor: expandable ? 'pointer' : undefined }}
             onClick={expandable ? toggleExpansion : undefined}
           >
             <Header as="h4" className={globalStyles.text}>
-              <span>{header}</span>
+              <span>{title}</span>
               {expandable && (
                 <span>
                   <Icon
@@ -133,6 +93,7 @@ const SectionContainer = ({
         </div>
       </Segment>
       <div
+        data-testid="section-container-content"
         style={
           expandable && !isExpanded
             ? { visibility: 'hidden', height: '0px' }

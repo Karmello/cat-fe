@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { APP_ICONS, PageKey } from 'client/utils'
+import { APP_ICONS } from 'client/utils'
 import { SectionContainer, FluidMenu } from 'client/ui-building-blocks'
 import { getAccountStatus, isAccountConfirmed } from 'client/services'
 import { useAppContext } from 'client/hooks'
@@ -82,7 +82,7 @@ const SettingsPage = () => {
   if (!authUser) return null
 
   return (
-    <SectionContainer name={PageKey.SettingsPage}>
+    <SectionContainer iconName="settings" title={t('settingsPage.header')}>
       <FluidMenu menuItems={menuItems} defaultItemIndex={tabNo - 1}>
         <AppSettingsForm />
         <UpdateUserDetailsForm />

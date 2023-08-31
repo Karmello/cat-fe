@@ -7,7 +7,7 @@ import { Filter, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { QuestionsList } from 'client/components'
 import { SectionContainer, FluidMenu } from 'client/ui-building-blocks'
 import { useGetQuestions } from 'client/api'
-import { PageKey, APP_ICONS, DEFAULT_THEME } from 'client/utils'
+import { APP_ICONS, DEFAULT_THEME } from 'client/utils'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 
 import {
@@ -148,7 +148,13 @@ const BrowseQuestionsPage = () => {
 
   return (
     <>
-      <SectionContainer name={PageKey.BrowseQuestionsPage} noBottomSpacing>
+      <SectionContainer
+        iconName="search"
+        title={t('browseQuestionsPage.header')}
+        defaultExpanded
+        minHeight="auto"
+        noBottomSpacing
+      >
         <FluidMenu
           imageSrc={surveyBrowseImg[currentTheme]}
           imageHeight="90px"

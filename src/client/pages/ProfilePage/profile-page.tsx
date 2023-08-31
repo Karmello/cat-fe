@@ -4,7 +4,6 @@ import { Segment } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
-import { PageKey } from 'client/utils'
 import { UserAvatar } from 'client/components'
 import { SectionContainer } from 'client/ui-building-blocks'
 import { useGetUser } from 'client/api'
@@ -71,7 +70,9 @@ const ProfilePage = () => {
 
   return (
     <SectionContainer
-      name={PageKey.ProfilePage}
+      iconName="user"
+      title={t('profilePage.header')}
+      minHeight="auto"
       contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
       noBottomSpacing={isProfileUserAuthUser}
     >

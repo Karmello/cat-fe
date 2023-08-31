@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { PageKey } from 'client/utils'
 import { QuestionModal } from 'client/components'
 import { SectionContainer } from 'client/ui-building-blocks'
 import { useGetQuestionCategories, useCreateQuestion } from 'client/api'
@@ -18,7 +17,7 @@ import {
 import NewQuestionForm from './NewQuestionForm/new-question-form'
 
 const CreateQuestionPage = () => {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   const { showQuestionModal, toggleNoAccessModal, toggleQuestionModal } =
     useModalDialogContext()
@@ -87,7 +86,7 @@ const CreateQuestionPage = () => {
 
   return (
     <>
-      <SectionContainer name={PageKey.CreateQuestionPage}>
+      <SectionContainer iconName="write" title={t('createQuestionPage.header')}>
         <NewQuestionForm
           form={form}
           onSubmit={() => {

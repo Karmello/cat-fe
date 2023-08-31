@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -37,7 +37,7 @@ import styles from './auth-page.module.scss'
 import logoImg from 'src/client/assets/logo.png'
 
 const AuthPage = () => {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { navigateTo } = usePage()
 
   const {
@@ -156,12 +156,29 @@ const AuthPage = () => {
     )
   }
 
+  const sectionContainerConfig = useMemo(() => {
+    return {
+      [FormName.AuthenticationForm]: {
+        iconName: 'user circle',
+        title: t('authPage.login.header'),
+      },
+      [FormName.RegistrationForm]: {
+        iconName: 'user plus',
+        title: t('authPage.register.header'),
+      },
+      [FormName.RecoverPasswordForm]: {
+        iconName: 'unlock',
+        title: t('authPage.recover.header'),
+      },
+    }
+  }, [t])
+
   const isLoading =
     isAuthenticating || isRegistering || isGettingRecoveryLink || isRecoveringPassword
 
   return (
     <div className={styles.container}>
-      <SectionContainer name={activeForm}>
+      <SectionContainer {...sectionContainerConfig[activeForm]}>
         {activeForm !== FormName.RegistrationForm && (
           <div className={styles.imageContainer}>
             <img src={logoImg} />
