@@ -31,7 +31,7 @@ type Props = {
 
 const ContextMenu = ({
   label,
-  items = [],
+  items,
   isLoading = false,
   isDisabled = false,
   style = {},
@@ -43,6 +43,7 @@ const ContextMenu = ({
 
     return (
       <Dropdown
+        data-testid="context-menu"
         compact
         button
         icon={label ? 'dropdown' : 'ellipsis horizontal'}
@@ -60,12 +61,20 @@ const ContextMenu = ({
           {items
             .filter(item => !item.hide)
             .map((item, i) => (
-              <Dropdown.Item key={i} onClick={item.onClick}>
+              <Dropdown.Item
+                data-testid="context-menu-item"
+                key={i}
+                onClick={item.onClick}
+              >
                 <Header
                   as="h5"
                   icon={
                     item.icon ? (
-                      <Icon {...item.icon} className={globalStyles.icon} />
+                      <Icon
+                        data-testid="context-menu-item-icon"
+                        {...item.icon}
+                        className={globalStyles.icon}
+                      />
                     ) : undefined
                   }
                   content={item.label}

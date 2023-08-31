@@ -9,7 +9,7 @@ const Loader = (props: LoaderProps) => {
 
     return (
       <SemanticLoader
-        data-testid="ui-loader"
+        data-testid="loader"
         className={styles.loader}
         size="small"
         {...props}
