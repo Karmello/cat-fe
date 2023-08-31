@@ -6,3 +6,10 @@ require('jest-fetch-mock').enableMocks()
 
 global.React = React
 global.scrollTo = jest.fn()
+
+jest.mock('react-i18next', () => ({
+  ...jest.requireActual('react-i18next'),
+  useTranslation: () => ({
+    t: () => '',
+  }),
+}))

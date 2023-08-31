@@ -6,7 +6,7 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './list-nav.module.scss'
 
 type Props = {
-  data: {
+  data?: {
     count: number
     data: unknown[]
   }
@@ -30,6 +30,7 @@ const ListNav = ({
   const NavDropdown = useMemo(() => {
     return (
       <Dropdown
+        data-testid="list-nav-dropdown"
         className={styles.navDropdown}
         text={t('common.list.pagination.pageNo', { pageNo: activePage })}
         value={activePage}
@@ -52,7 +53,7 @@ const ListNav = ({
   }
 
   return (
-    <div className={globalStyles.centered}>
+    <div data-testid="list-nav" className={globalStyles.centered}>
       <Pagination
         className={styles.navPagination}
         disabled={isDisabled}
@@ -83,7 +84,11 @@ const ListNav = ({
         }}
         nextItem={{
           content: (
-            <Icon name="angle right" disabled={isDisabled || activePage === totalPages} />
+            <Icon
+              data-testid="next-item-icon"
+              name="angle right"
+              disabled={isDisabled || activePage === totalPages}
+            />
           ),
           icon: true,
         }}
