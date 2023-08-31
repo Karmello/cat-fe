@@ -39,25 +39,23 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
   }, [])
 
   useEffect(() => {
-    if (src) {
-      const blobToSet = getBlob(src)
-      if (blobToSet === undefined) {
-        setBlobUrl(null)
-        readFromBucket(src).then(
-          res => {
-            if (isMounted) {
-              const url = imgResToBlobUrl(res)
-              setBlob(src, url)
-              loadImg(url)
-            }
-          },
-          () => {
-            isMounted && setBlob(src, null)
+    const blobToSet = getBlob(src)
+    if (blobToSet === undefined) {
+      setBlobUrl(null)
+      readFromBucket(src).then(
+        res => {
+          if (isMounted) {
+            const url = imgResToBlobUrl(res)
+            setBlob(src, url)
+            loadImg(url)
           }
-        )
-      } else {
-        setBlobUrl(blobToSet)
-      }
+        },
+        () => {
+          isMounted && setBlob(src, null)
+        }
+      )
+    } else {
+      setBlobUrl(blobToSet)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src, defaultImg])
@@ -74,7 +72,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
   }
 
   return src && blobUrl ? (
-    <div style={style}>
+    <div data-testid="loaded-image" style={style}>
       <SemanticImage
         circular
         src={blobUrl}
@@ -87,7 +85,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
       />
     </div>
   ) : (
-    <div style={style}>
+    <div data-testid="default-image" style={style}>
       <SemanticImage
         circular
         src={defaultImg}

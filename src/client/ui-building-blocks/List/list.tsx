@@ -10,7 +10,7 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './list.module.scss'
 
 type Props = {
-  data: { count: number; data: unknown[] }
+  data?: { count: number; data: unknown[] }
   renderItem: (item: unknown, i: number) => ReactNode
   title?: string
   isLoading?: boolean
@@ -43,7 +43,7 @@ const List = ({
   const { t } = useTranslation()
 
   return (
-    <div className={styles.list}>
+    <div data-testid="list" className={styles.list}>
       <Divider hidden />
       <ListNav
         data={data}
@@ -56,7 +56,11 @@ const List = ({
       {title ? (
         <>
           <Header as="h4" className={globalStyles.text}>
-            <span className={styles.listHeader} onClick={onListHeaderClick}>
+            <span
+              data-testid="title"
+              className={styles.listHeader}
+              onClick={onListHeaderClick}
+            >
               {title}
             </span>
           </Header>
