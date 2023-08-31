@@ -43,7 +43,7 @@ const FluidMenu = ({
   const [activeItemIndex, setActiveItemIndex] = useState<number>(defaultItemIndex)
 
   return (
-    <div className={styles.fluidMenu}>
+    <div data-testid="fluid-menu" className={styles.fluidMenu}>
       {!hideMenu && (
         <div className={styles.menu}>
           <div className={styles.menuItems}>
@@ -58,7 +58,7 @@ const FluidMenu = ({
               const isActive = activeItemIndex !== -1 && i === activeItemIndex
 
               return (
-                <div key={i} className={styles.menuItem}>
+                <div data-testid="menu-item" key={i} className={styles.menuItem}>
                   <Button
                     data-testid="fluid-menu-btn"
                     fluid
@@ -78,14 +78,14 @@ const FluidMenu = ({
             {customMenuItems.map(({ node, hide }, i) => {
               if (hide) return null
               return (
-                <div className={styles.menuItem} key={i}>
+                <div data-testid="custom-menu-item" className={styles.menuItem} key={i}>
                   {node}
                 </div>
               )
             })}
           </div>
           {imageSrc && (
-            <div className={styles.imageContainer}>
+            <div data-testid="image-container" className={styles.imageContainer}>
               <img
                 src={imageSrc}
                 style={{ height: imageHeight, minHeight: imageHeight }}
