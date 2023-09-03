@@ -6,6 +6,7 @@ export default {
       'Something went wrong. Please refresh or try again later.',
     [AppMsgCode.AuthenticationFailed]: 'Authentication failed',
     [AppMsgCode.NoCredentialsProvided]: 'No credentials provided',
+    [AppMsgCode.TokenExpired]: 'Your session expired. You need to log in again.',
     [AppMsgCode.NoSuchUser]: 'No such user',
     [AppMsgCode.NoSuchQuestion]: 'No such question',
     [AppMsgCode.EmailNotConfirmed]: 'Email not confirmed',
@@ -19,7 +20,7 @@ export default {
       'Your password recovery link has been sent to you. Please check your mailbox.',
     [AppMsgCode.PasswordUpdated]: 'Password updated',
     [AppMsgCode.PasswordRecovered]:
-      'Your password has been reset and sent to your mailbox. Please login and update it as soon as possible.',
+      'Your password has been reset and sent to your mailbox. Please log in and update it as soon as possible.',
     [AppMsgCode.UserDetailsUpdated]: 'User details updated',
     [AppMsgCode.EmailAlreadyConfirmed]: 'Email already confirmed',
     [AppMsgCode.EmailConfirmed]:
@@ -46,6 +47,7 @@ export default {
       'Nie udało się wykonać żądania. Odśwież stronę lub spróbuj ponownie później.',
     [AppMsgCode.AuthenticationFailed]: 'Nie udało się zalogować',
     [AppMsgCode.NoCredentialsProvided]: 'Nie podano danych do logowania',
+    [AppMsgCode.TokenExpired]: 'Twoja sesja wygasła. Musisz zalogować się ponownie.',
     [AppMsgCode.NoSuchUser]: 'Nie ma takiego użytkownika',
     [AppMsgCode.NoSuchQuestion]: 'Nie ma takiej ankiety',
     [AppMsgCode.EmailNotConfirmed]: 'Twój email nie został potwierdzony',
