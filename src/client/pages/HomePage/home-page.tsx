@@ -79,10 +79,8 @@ const HomePage = () => {
               />
             )}
           </div>
-          <Divider hidden section />
-          <Divider hidden section />
-          <UsersList />
           <Divider hidden />
+          <UsersList />
           <QuestionsList
             questionsData={topQuestions.data}
             title={t('homePage.topQuestions.header')}

@@ -187,6 +187,7 @@ const BrowseQuestionsPage = () => {
           pageSize={READ_QUESTIONS_MAX}
           activePage={pageNo}
         />
+        <Divider hidden section />
       </Segment>
     </>
   )

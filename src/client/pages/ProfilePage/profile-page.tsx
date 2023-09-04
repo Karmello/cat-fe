@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Segment } from 'semantic-ui-react'
+import { Divider, Segment } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
@@ -96,6 +96,7 @@ const ProfilePage = () => {
       {isProfileUserAuthUser && (
         <Segment basic>
           <ActivityList />
+          <Divider hidden />
         </Segment>
       )}
     </SectionContainer>

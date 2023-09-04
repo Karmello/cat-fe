@@ -9,11 +9,11 @@
 }
 
 .itemsContainer {
+  position: relative;
   display: flex;
   flex-flow: row wrap;
   justify-content: center;
-  min-height: 100px;
-  margin-bottom: 50px;
+  min-height: 80px;
   gap: 17px;
 }
 

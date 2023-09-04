@@ -68,10 +68,7 @@ const List = ({
           <Divider hidden />
         </>
       ) : null}
-      <div
-        className={styles.itemsContainer}
-        style={{ opacity: isLoading || isFetching ? 0.5 : 1 }}
-      >
+      <div className={styles.itemsContainer}>
         {!isLoading && !isFetching && !data.data.length && (
           <div className={classNames(globalStyles.centered, styles.noItemsInfoContainer)}>
             <Header
@@ -82,20 +79,24 @@ const List = ({
           </div>
         )}
         {data.data?.map(renderItem)}
+        <Loader
+          active={isLoading || (isFetching && !data?.data.length)}
+          style={{ opacity: 1 }}
+        />
       </div>
-      <Loader active={isLoading || (isFetching && !data?.data.length)} />
       {pageSize !== undefined && data?.data?.length >= pageSize / 2 && (
-        <div className={globalStyles.centered}>
-          <Button
-            data-testid="scroll-top-btn"
-            size="large"
-            icon="angle double up"
-            onClick={scrollToTop}
-            className={globalStyles.secondaryBtn}
-          />
-        </div>
+        <>
+          <Divider hidden section />
+          <div className={globalStyles.centered}>
+            <Button
+              data-testid="scroll-top-btn"
+              icon="angle double up"
+              onClick={scrollToTop}
+              className={globalStyles.secondaryBtn}
+            />
+          </div>
+        </>
       )}
-      <Divider hidden />
     </div>
   )
 }
