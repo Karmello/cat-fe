@@ -171,7 +171,7 @@ const BrowseQuestionsPage = () => {
           <SearchForm form={form} isLoading={isFetching} onSubmitClick={onSubmitClick} />
         </FluidMenu>
       </SectionContainer>
-      <Divider hidden section />
+      <Divider hidden />
       <Segment basic>
         <QuestionsList
           questionsData={data}

@@ -53,7 +53,7 @@ const ListNav = ({
   }
 
   return (
-    <div data-testid="list-nav" className={globalStyles.centered}>
+    <div data-testid="list-nav" className={globalStyles.rightAligned}>
       <Pagination
         className={styles.navPagination}
         disabled={isDisabled}

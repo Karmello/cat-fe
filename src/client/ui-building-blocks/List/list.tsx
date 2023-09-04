@@ -44,13 +44,7 @@ const List = ({
 
   return (
     <div data-testid="list" className={styles.list}>
-      <ListNav
-        data={data}
-        isDisabled={isLoading || isFetching}
-        pageSize={pageSize}
-        activePage={activePage}
-        onPageChange={onPageChange}
-      />
+      <Divider hidden />
       {title ? (
         <>
           <Header as="h4" className={globalStyles.text}>
@@ -63,9 +57,16 @@ const List = ({
             </span>
           </Header>
           <Divider />
-          <Divider hidden />
         </>
       ) : null}
+      <ListNav
+        data={data}
+        isDisabled={isLoading || isFetching}
+        pageSize={pageSize}
+        activePage={activePage}
+        onPageChange={onPageChange}
+      />
+      <Divider hidden />
       <div className={styles.results}>
         <div
           className={styles.items}
@@ -85,17 +86,14 @@ const List = ({
         <Loader active={isLoading || (isFetching && !data?.data.length)} size="tiny" />
       </div>
       {pageSize !== undefined && data?.data?.length >= pageSize / 2 && (
-        <>
-          <Divider hidden section />
-          <div className={globalStyles.centered}>
-            <Button
-              data-testid="scroll-top-btn"
-              icon="angle double up"
-              onClick={scrollToTop}
-              className={globalStyles.secondaryBtn}
-            />
-          </div>
-        </>
+        <div className={globalStyles.centered}>
+          <Button
+            data-testid="scroll-top-btn"
+            icon="angle double up"
+            onClick={scrollToTop}
+            className={globalStyles.secondaryBtn}
+          />
+        </div>
       )}
     </div>
   )
