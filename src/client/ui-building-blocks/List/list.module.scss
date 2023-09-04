@@ -8,15 +8,20 @@
   cursor: pointer;
 }
 
-.itemsContainer {
+.results {
   position: relative;
+  margin-bottom: 50px;
+}
+
+.items {
   display: flex;
   flex-flow: row wrap;
   justify-content: center;
-  min-height: 80px;
+  min-height: 40px;
   gap: 17px;
 }
 
-.noItemsInfoContainer {
-  margin-top: 43px;
+.noItemsInfo {
+  position: absolute;
+  top: 11px;
 }

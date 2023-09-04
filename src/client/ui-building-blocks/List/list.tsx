@@ -44,7 +44,6 @@ const List = ({
 
   return (
     <div data-testid="list" className={styles.list}>
-      <Divider hidden />
       <ListNav
         data={data}
         isDisabled={isLoading || isFetching}
@@ -52,7 +51,6 @@ const List = ({
         activePage={activePage}
         onPageChange={onPageChange}
       />
-      <Divider hidden />
       {title ? (
         <>
           <Header as="h4" className={globalStyles.text}>
@@ -68,9 +66,15 @@ const List = ({
           <Divider hidden />
         </>
       ) : null}
-      <div className={styles.itemsContainer}>
+      <div className={styles.results}>
+        <div
+          className={styles.items}
+          style={{ opacity: isLoading || isFetching ? 0.5 : 1 }}
+        >
+          {data.data?.map(renderItem)}
+        </div>
         {!isLoading && !isFetching && !data.data.length && (
-          <div className={classNames(globalStyles.centered, styles.noItemsInfoContainer)}>
+          <div className={classNames(globalStyles.centered, styles.noItemsInfo)}>
             <Header
               as="h4"
               content={noItemsMsg || t('common.info.nothingToDisplay')}
@@ -78,11 +82,7 @@ const List = ({
             />
           </div>
         )}
-        {data.data?.map(renderItem)}
-        <Loader
-          active={isLoading || (isFetching && !data?.data.length)}
-          style={{ opacity: 1 }}
-        />
+        <Loader active={isLoading || (isFetching && !data?.data.length)} size="tiny" />
       </div>
       {pageSize !== undefined && data?.data?.length >= pageSize / 2 && (
         <>

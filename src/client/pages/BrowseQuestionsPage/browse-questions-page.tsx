@@ -48,10 +48,7 @@ const BrowseQuestionsPage = () => {
   })
 
   useEffect(() => {
-    form.reset({
-      categories,
-      search,
-    })
+    form.reset({ categories, search }, { keepDefaultValues: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -65,10 +62,7 @@ const BrowseQuestionsPage = () => {
       pageNo,
     },
     onSuccess: data => {
-      form.reset({
-        categories,
-        search,
-      })
+      form.reset({ categories, search }, { keepDefaultValues: true })
       if (!data?.data?.length) {
         setBrowseQuestionsPageState(state => ({ ...state, pageNo: 1 }))
       }

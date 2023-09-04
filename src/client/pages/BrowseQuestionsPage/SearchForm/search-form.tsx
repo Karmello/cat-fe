@@ -32,6 +32,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
 
   const { setBrowseQuestionsPageState, browseQuestionsPageState, authUser } =
     useAppContext()
+
   const { user } = browseQuestionsPageState
 
   const { isFetching: isFetchingCategories, data: categories } = useGetQuestionCategories(
