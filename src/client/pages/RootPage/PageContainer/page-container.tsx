@@ -11,7 +11,7 @@ type Props = {
 const PageContainer = ({ children }: Props) => {
   const { pathname } = useLocation()
 
-  const noVerticalCentering = ['/auth', '/browse', '/profile'].includes(pathname)
+  const noVerticalCentering = ['/home', '/auth', '/browse', '/profile'].includes(pathname)
 
   return (
     <Container fluid>
