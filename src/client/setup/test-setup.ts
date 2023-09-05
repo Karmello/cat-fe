@@ -13,3 +13,5 @@ jest.mock('react-i18next', () => ({
     t: () => '',
   }),
 }))
+
+window.open = jest.fn()
