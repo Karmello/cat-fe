@@ -14,6 +14,7 @@ type Props = {
     }
     onClick: () => void
     hide?: boolean
+    disabled?: boolean
   }[]
   isLoading?: boolean
   isDisabled?: boolean
@@ -64,6 +65,7 @@ const ContextMenu = ({
               <Dropdown.Item
                 data-testid="context-menu-item"
                 key={i}
+                disabled={item.disabled}
                 onClick={item.onClick}
               >
                 <Header

@@ -46,7 +46,7 @@ const TerminateQuestionModal = ({ questionId }: Props) => {
   const onTerminate = () => {
     terminateQuestion({
       questionId,
-    })
+    }).catch(() => null)
   }
 
   const onCloseClick = () => {

@@ -50,6 +50,8 @@ const ContextMenu = ({
       !question.terminatedAt && question.answeredStats && !isEmpty(question.answeredStats)
   }
 
+  console.log(isReanswerable)
+
   const menuItems = [
     {
       label: t('question.contextMenu.items.reanswer'),
@@ -77,6 +79,7 @@ const ContextMenu = ({
         }
       },
       hide: !isTerminatable,
+      disabled: !isReanswerable,
     },
     {
       label: t('question.contextMenu.items.delete'),
