@@ -37,7 +37,7 @@ export const getSubmitQuestionInitialValues = (
     votes: {},
   }
 
-  times(question.options.length, i => {
+  times(question?.options.length, i => {
     values.votes[i] = false
   })
 

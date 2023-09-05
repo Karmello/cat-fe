@@ -1,0 +1,72 @@
+import { IQuestion, MIN_NUM_OF_QUESTION_OPTIONS } from 'atw-shared/utils'
+
+import { getCreateQuestionInitialValues, getSubmitQuestionInitialValues } from './appForm'
+
+describe('services / appForm', () => {
+  describe('getCreateQuestionInitialValues', () => {
+    it('should return initial values', () => {
+      expect(getCreateQuestionInitialValues()).toStrictEqual({
+        categories: [],
+        text: '',
+        options: {
+          1: '',
+          2: '',
+          3: '',
+          4: '',
+          5: '',
+          6: '',
+          7: '',
+          8: '',
+          9: '',
+          10: '',
+        },
+        selectableOptions: MIN_NUM_OF_QUESTION_OPTIONS,
+        exactNumOfSelectableOptions: true,
+        numOfSelectableOptions: {
+          exact: 1,
+          min: 1,
+          max: 2,
+        },
+      })
+    })
+  })
+
+  describe('getSubmitQuestionInitialValues', () => {
+    it('should return proper initial values when question not provided', () => {
+      expect(getSubmitQuestionInitialValues()).toStrictEqual({
+        votes: {},
+      })
+    })
+
+    it('should return proper initial values when question provided', () => {
+      expect(
+        getSubmitQuestionInitialValues({
+          options: ['options 1', 'option 2', 'option 3'],
+        } as IQuestion)
+      ).toStrictEqual({
+        votes: {
+          0: false,
+          1: false,
+          2: false,
+        },
+      })
+    })
+
+    it('should return proper initial values when question and answered stats provided', () => {
+      expect(
+        getSubmitQuestionInitialValues({
+          options: ['options 1', 'option 2', 'option 3'],
+          answeredStats: {
+            byRequestor: [1],
+          },
+        } as IQuestion)
+      ).toStrictEqual({
+        votes: {
+          0: false,
+          1: true,
+          2: false,
+        },
+      })
+    })
+  })
+})
