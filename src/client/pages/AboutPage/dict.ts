@@ -30,7 +30,7 @@ export default {
       {
         icon: 'protect',
         header: 'Security',
-        content: ['Authorization token expires after 24h.'],
+        content: ['Authorization token expires after 4 weeks.'],
       },
     ],
   },
@@ -63,7 +63,7 @@ export default {
       {
         icon: 'protect',
         header: 'Bezpieczeństwo',
-        content: ['Token autoryzacyjny wygasa po 24h.'],
+        content: ['Token autoryzacyjny wygasa po 4 tygodniach.'],
       },
     ],
   },
