@@ -31,7 +31,7 @@ app.use(
     target: API_URL,
     pathRewrite: { '^/api': '' },
     changeOrigin: true,
-    secure: false,
+    secure: NODE_ENV === 'production',
   })
 )
 
