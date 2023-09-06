@@ -11,6 +11,16 @@ const PORT = SERVER_PORT || process.env.PORT
 
 const app = express()
 
+app.enable('trust proxy')
+
+app.use((req, res, next) => {
+  if (req.secure) {
+    next()
+  } else {
+    res.redirect('https://' + req.hostname + req.url)
+  }
+})
+
 app.use(helmet.frameguard())
 app.use(helmet.hidePoweredBy())
 
