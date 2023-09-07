@@ -25,7 +25,9 @@ export default {
       {
         icon: 'payment',
         header: 'Payment',
-        content: ['The service is totally free at the moment.'],
+        content: [
+          'The service is totally free at the moment. It may change in the future.',
+        ],
       },
       {
         icon: 'protect',
@@ -58,7 +60,9 @@ export default {
       {
         icon: 'payment',
         header: 'Płatność',
-        content: ['W tej chwili serwis jest całkowicie darmowy.'],
+        content: [
+          'W tej chwili serwis jest całkowicie darmowy, ale w przyszłości może się to zmienić.',
+        ],
       },
       {
         icon: 'protect',
