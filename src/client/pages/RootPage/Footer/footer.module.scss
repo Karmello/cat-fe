@@ -12,8 +12,10 @@
   margin: 0 !important;
 }
 
-.sectionContainerOuter:not(:last-child) {
-  border-right: 1px solid var(--dark-border) !important;
+@media only screen and (min-width: 768px) {
+  .sectionContainerOuter:not(:last-child) {
+    border-right: 1px solid var(--dark-border) !important;
+  }
 }
 
 .sectionContainer {

@@ -150,6 +150,8 @@ const RootPage = () => {
       return null
     }
 
+    const displayFooter = ['/home', '/auth'].includes(pathname)
+
     return (
       <>
         <TopBar />
@@ -168,7 +170,7 @@ const RootPage = () => {
             <Route path="/" element={null} />
           </Routes>
         </PageContainer>
-        {pathname === '/home' && <Footer />}
+        {displayFooter && <Footer />}
       </>
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
