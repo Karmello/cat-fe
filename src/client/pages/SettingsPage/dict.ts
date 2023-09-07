@@ -34,7 +34,7 @@ export default {
         username: 'Username',
         dateOfBirth: {
           label: 'Date of birth',
-          placeholder: 'select ...',
+          placeholder: 'DD-MM-YYYY',
           format: 'DD-MM-YYYY',
         },
         country: {
@@ -108,7 +108,7 @@ export default {
         username: 'Nazwa użytkownika',
         dateOfBirth: {
           label: 'Data urodzenia',
-          placeholder: 'wybierz ...',
+          placeholder: 'DD-MM-RRRR',
           format: 'DD-MM-YYYY',
         },
         country: {

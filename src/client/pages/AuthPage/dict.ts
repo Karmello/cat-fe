@@ -9,7 +9,7 @@ export default {
         password: 'Password',
         dateOfBirth: {
           label: 'Date of birth',
-          placeholder: 'select ...',
+          placeholder: 'DD-MM-YYYY',
           format: 'DD-MM-YYYY',
         },
         country: {
@@ -47,7 +47,7 @@ export default {
         password: 'Hasło',
         dateOfBirth: {
           label: 'Data urodzenia',
-          placeholder: 'wybierz ...',
+          placeholder: 'DD-MM-RRRR',
           format: 'DD-MM-YYYY',
         },
         country: {
