@@ -20,12 +20,13 @@ export default () => {
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(ApiUrlPath.GetRecoveryLink, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-      body: JSON.stringify({ email }),
-      signal: abortController.signal,
-    })
+    const res = await fetch(
+      ApiUrlPath.GetRecoveryLink + '?' + new URLSearchParams({ email }),
+      {
+        headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+        signal: abortController.signal,
+      }
+    )
 
     abortController.clear()
 
