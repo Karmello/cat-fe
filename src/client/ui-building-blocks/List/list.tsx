@@ -59,14 +59,20 @@ const List = ({
           <Divider />
         </>
       ) : null}
-      <ListNav
-        data={data}
-        isDisabled={isLoading || isFetching}
-        pageSize={pageSize}
-        activePage={activePage}
-        onPageChange={onPageChange}
-      />
-      <Divider hidden />
+      {activePage !== undefined && onPageChange ? (
+        <>
+          <ListNav
+            data={data}
+            isDisabled={isLoading || isFetching}
+            pageSize={pageSize}
+            activePage={activePage}
+            onPageChange={onPageChange}
+          />
+          <Divider hidden section />
+        </>
+      ) : (
+        <Divider hidden />
+      )}
       <div className={styles.results}>
         <div
           className={styles.items}
