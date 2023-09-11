@@ -7398,10 +7398,10 @@ ripemd160@^2.0.0, ripemd160@^2.0.1:
     hash-base "^3.0.0"
     inherits "^2.0.1"
 
-rsuite-table@^5.11.0:
-  version "5.11.0"
-  resolved "https://registry.npmjs.org/rsuite-table/-/rsuite-table-5.11.0.tgz"
-  integrity sha512-KDNcVdz7ROrAkDob/q5aUXcinhNIRCso+QeYFwzP8vvFFo8LebQ4S5JCPfCjI+Aw45ztUfWsd0tOEdusiIuxUg==
+rsuite-table@^5.12.0:
+  version "5.12.0"
+  resolved "https://registry.yarnpkg.com/rsuite-table/-/rsuite-table-5.12.0.tgz#1979234eedc3a755d91e14a7f10042782d6afadb"
+  integrity sha512-Di7PPjVgoAYs+FANJ37xKfcInw/MK7+wvxDEVDvfsM0zCiXGTnfQMv+ahXEcBAEU776fMlLAQWbCpXIUzXCHFg==
   dependencies:
     "@babel/runtime" "^7.12.5"
     "@juggle/resize-observer" "^3.3.1"
@@ -7411,10 +7411,10 @@ rsuite-table@^5.11.0:
     lodash "^4.17.21"
     react-is "^17.0.2"
 
-rsuite@^5.39.0:
-  version "5.39.0"
-  resolved "https://registry.yarnpkg.com/rsuite/-/rsuite-5.39.0.tgz#bd766dd22e9c3f9629f0418091ad6c7d30fbf9dd"
-  integrity sha512-mgwivnFLe03uCrWOcHHmoIfMJkFv+rG1DggpIvGzFKNtwhmN6/+EHcetW4vgann8NnEJrtwfUtu4OWrD+2LZ0A==
+rsuite@^5.40.0:
+  version "5.40.0"
+  resolved "https://registry.yarnpkg.com/rsuite/-/rsuite-5.40.0.tgz#a05a2726a1f7515be6965cfda04d9eb35519b7f9"
+  integrity sha512-zhfbbhuWKXjTrvWnFw6Cu+FOHGZlPRwUkP8lnhTmfCI5r4Mp10J4ShgfdeGeqWEMwq9Hz58I540WoDV20PZseQ==
   dependencies:
     "@babel/runtime" "^7.20.1"
     "@juggle/resize-observer" "^3.4.0"
@@ -7430,7 +7430,7 @@ rsuite@^5.39.0:
     prop-types "^15.8.1"
     react-use-set "^1.0.0"
     react-window "^1.8.8"
-    rsuite-table "^5.11.0"
+    rsuite-table "^5.12.0"
     schema-typed "^2.1.3"
 
 run-parallel@^1.1.9:
