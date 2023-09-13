@@ -147,9 +147,10 @@ const SubmitForm = ({
                         },
                       }}
                       middleCell={{
+                        marked: Boolean(votes[i]),
+                        onClick,
                         header: {
                           content: answer,
-                          onClick,
                         },
                       }}
                     />

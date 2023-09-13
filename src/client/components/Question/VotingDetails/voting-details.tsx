@@ -42,12 +42,12 @@ const VotingDetails = ({ question }: Props) => {
                 index={i}
                 isLast={i === question.options.length - 1}
                 middleCell={{
+                  marked:
+                    i < question.options.length &&
+                    votesData[i] &&
+                    votesData[i].didAuthUserVote,
                   header: {
                     content: text,
-                    marked:
-                      i < question.options.length &&
-                      votesData[i] &&
-                      votesData[i].didAuthUserVote,
                   },
                 }}
                 rightCell={{

@@ -16,10 +16,10 @@ type Props = {
     }
   }
   middleCell: {
+    marked?: boolean
+    onClick?: () => void
     header: {
       content: string
-      marked?: boolean
-      onClick?: () => void
     }
   }
   rightCell?: {
@@ -53,19 +53,19 @@ const AnswersListItem = ({
             />
           )}
         </div>
-        <div className={styles.middleCell}>
+        <div
+          className={classNames(
+            styles.middleCell,
+            middleCell.marked && styles.middleCellMarked,
+            middleCell.onClick ? styles.pointer : undefined
+          )}
+          onClick={middleCell.onClick}
+        >
           <Header
-            className={classNames(
-              globalStyles.text,
-              middleCell.header.marked
-                ? styles.middleCellHeaderMarked
-                : styles.middleCellHeader,
-              middleCell.header.onClick ? styles.pointer : undefined
-            )}
+            className={globalStyles.text}
             as="h4"
             content={middleCell.header.content}
             disabled={disabled}
-            onClick={middleCell.header.onClick}
           />
         </div>
         {rightCell ? (
