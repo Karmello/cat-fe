@@ -1,4 +1,4 @@
-import { Form, Header, Divider } from 'semantic-ui-react'
+import { Form, Header } from 'semantic-ui-react'
 import classNames from 'classnames'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -6,95 +6,85 @@ import styles from './answers-list-item.module.scss'
 
 type Props = {
   index: number
+  last?: boolean
   disabled?: boolean
-  isLast?: boolean
-  leftCell?: {
-    checkBox: {
-      value: number
-      checked: boolean
-      onClick: () => void
-    }
+  marked?: boolean
+  content: string
+  checkBox?: {
+    value: number
+    checked: boolean
   }
-  middleCell: {
-    marked?: boolean
-    onClick?: () => void
-    header: {
-      content: string
-    }
+  count?: {
+    item: string
+    total: string
   }
-  rightCell?: {
-    header: {
-      content: string
-      summaryContent: string
-    }
-  }
+  onClick?: () => void
 }
 
 const AnswersListItem = ({
   index,
+  last,
   disabled,
-  isLast,
-  leftCell,
-  middleCell,
-  rightCell,
+  marked,
+  content,
+  checkBox,
+  count,
+  onClick,
 }: Props) => {
   return (
     <>
-      <div className={styles.table}>
-        <div className={styles.leftCell}>
-          {leftCell?.checkBox ? (
-            <Form.Checkbox disabled={disabled} {...leftCell?.checkBox} />
-          ) : (
-            <Header
-              className={globalStyles.text}
-              as="h4"
-              content={index + 1 + '.'}
-              disabled={disabled}
-            />
-          )}
-        </div>
-        <div
-          className={classNames(
-            styles.middleCell,
-            middleCell.marked && styles.middleCellMarked,
-            middleCell.onClick ? styles.pointer : undefined
-          )}
-          onClick={middleCell.onClick}
-        >
+      <div
+        className={classNames(
+          styles.table,
+          styles.border,
+          marked && styles.marked,
+          onClick ? styles.pointer : undefined
+        )}
+        onClick={onClick}
+      >
+        <div className={styles.rowNoCell}>
           <Header
             className={globalStyles.text}
             as="h4"
-            content={middleCell.header.content}
+            content={index + 1 + '.'}
             disabled={disabled}
           />
         </div>
-        {rightCell ? (
+        <div className={styles.contentCell}>
+          <Header
+            className={globalStyles.text}
+            as="h4"
+            content={content}
+            disabled={disabled}
+          />
+        </div>
+        <div className={styles.rightCell}>
+          {count && (
+            <Header
+              className={globalStyles.text}
+              as="h4"
+              disabled={disabled}
+              content={count.item}
+            />
+          )}
+          {checkBox && (
+            <Form.Checkbox disabled={disabled} {...checkBox} onChange={onClick} />
+          )}
+        </div>
+      </div>
+      {count && last ? (
+        <div className={styles.table}>
+          <div className={styles.rowNoCell} />
+          <div className={styles.contentCell} />
           <div className={styles.rightCell}>
             <Header
               className={globalStyles.text}
               as="h4"
               disabled={disabled}
-              content={rightCell.header.content}
+              content={count.total}
             />
           </div>
-        ) : null}
-      </div>
-      {rightCell && isLast ? (
-        <>
-          <Divider />
-          <div className={styles.table}>
-            <div className={styles.leftCell} />
-            <div className={styles.middleCell} />
-            <div className={styles.rightCell}>
-              <Header
-                className={globalStyles.text}
-                as="h4"
-                disabled={disabled}
-                content={rightCell.header.summaryContent}
-              />
-            </div>
-          </div>
-        </>
+        </div>
       ) : null}
     </>
   )

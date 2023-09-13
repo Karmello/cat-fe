@@ -1,32 +1,27 @@
 .table {
   display: flex;
   align-items: center;
+  margin-bottom: 12px;
+  padding: 12px 12px 11px 12px;
+  border-radius: 5px;
 }
 
-.table > div {
-  margin-bottom: 10px;
+.border {
+  border: 1px solid var(--border);
 }
 
-.leftCell {
+.marked {
+  background-color: var(--highlighted-text-bg) !important;
+}
+
+.rowNoCell {
   width: 27px;
   text-align: center;
 }
 
-.middleCell {
+.contentCell {
   flex: 15;
   padding-left: 7px;
-}
-
-.middleCellMarked h4 {
-  background-color: var(--highlighted-text-bg) !important;
-  width: 100% !important;
-}
-
-.middleCell h4 {
-  display: inline-block;
-  line-height: 23px !important;
-  padding: 7px 12px !important;
-  border-radius: 5px !important;
 }
 
 .rightCell {

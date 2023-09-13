@@ -84,6 +84,7 @@ const Question = ({ questionId, questionsData }: Props) => {
       })
     }
     if (questionId) {
+      setIsInReanswerMode(false)
       runAsync()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -40,21 +40,16 @@ const VotingDetails = ({ question }: Props) => {
               <AnswersListItem
                 key={i}
                 index={i}
-                isLast={i === question.options.length - 1}
-                middleCell={{
-                  marked:
-                    i < question.options.length &&
-                    votesData[i] &&
-                    votesData[i].didAuthUserVote,
-                  header: {
-                    content: text,
-                  },
-                }}
-                rightCell={{
-                  header: {
-                    content: votesCount,
-                    summaryContent: (totalVotesNum || 0) + 'x',
-                  },
+                last={i === question.options.length - 1}
+                marked={
+                  i < question.options.length &&
+                  votesData[i] &&
+                  votesData[i].didAuthUserVote
+                }
+                content={text}
+                count={{
+                  item: votesCount,
+                  total: (totalVotesNum || 0) + 'x',
                 }}
               />
             )

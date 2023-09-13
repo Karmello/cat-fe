@@ -137,22 +137,15 @@ const SubmitForm = ({
                     <AnswersListItem
                       key={question._id.toString() + '_' + i}
                       index={i}
+                      last={i === options.length - 1}
                       disabled={isAnswerListItemDisabled}
-                      isLast={i === options.length - 1}
-                      leftCell={{
-                        checkBox: {
-                          value: i,
-                          checked: Boolean(votes[i]),
-                          onClick,
-                        },
+                      marked={Boolean(votes[i])}
+                      content={answer}
+                      checkBox={{
+                        value: i,
+                        checked: Boolean(votes[i]),
                       }}
-                      middleCell={{
-                        marked: Boolean(votes[i]),
-                        onClick,
-                        header: {
-                          content: answer,
-                        },
-                      }}
+                      onClick={onClick}
                     />
                   )
                 })}
