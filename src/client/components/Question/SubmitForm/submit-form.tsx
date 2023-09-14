@@ -154,7 +154,7 @@ const SubmitForm = ({
             )
           }}
         />
-        <Divider hidden />
+        <Divider hidden section />
         <div className={globalStyles.centered}>
           <Button
             type="submit"
