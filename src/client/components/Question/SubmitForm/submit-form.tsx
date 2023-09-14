@@ -140,6 +140,7 @@ const SubmitForm = ({
                       last={i === options.length - 1}
                       disabled={isAnswerListItemDisabled}
                       marked={Boolean(votes[i])}
+                      highlightOnHover
                       content={answer}
                       checkBox={{
                         value: i,

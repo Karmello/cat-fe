@@ -9,6 +9,7 @@ type Props = {
   last?: boolean
   disabled?: boolean
   marked?: boolean
+  highlightOnHover?: boolean
   content: string
   checkBox?: {
     value: number
@@ -26,6 +27,7 @@ const AnswersListItem = ({
   last,
   disabled,
   marked,
+  highlightOnHover,
   content,
   checkBox,
   count,
@@ -36,6 +38,7 @@ const AnswersListItem = ({
       <div
         className={classNames(
           styles.table,
+          highlightOnHover && styles.tableHovered,
           styles.border,
           marked && styles.marked,
           onClick ? styles.pointer : undefined

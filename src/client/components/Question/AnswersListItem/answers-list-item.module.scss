@@ -10,6 +10,7 @@
   border: 1px solid var(--border);
 }
 
+.tableHovered:hover,
 .marked {
   background-color: var(--highlighted-text-bg) !important;
 }
