@@ -8,6 +8,8 @@ import values from 'lodash/values'
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { getSubmitQuestionInitialValues } from 'client/services'
+import { useModalDialogContext } from 'client/hooks'
+import { fixScrollPosition } from 'client/helpers'
 
 import NumOfAnswersInfo from '../NumOfAnswersInfo/num-of-answers-info'
 import AnswersListItem from '../AnswersListItem/answers-list-item'
@@ -42,6 +44,8 @@ const SubmitForm = ({
 }: Props) => {
   const { t } = useTranslation()
 
+  const { showQuestionModal } = useModalDialogContext()
+
   const {
     control,
     handleSubmit,
@@ -63,6 +67,7 @@ const SubmitForm = ({
 
   const onCancelClick = () => {
     setIsInReanswerMode(false)
+    fixScrollPosition(showQuestionModal)
   }
 
   const onResetClick = () => {

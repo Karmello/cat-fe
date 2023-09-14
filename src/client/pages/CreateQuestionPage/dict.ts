@@ -36,7 +36,7 @@ export default {
         placeholder: 'wybierz (max 3) ...',
         noResultsMessage: 'Pusto',
       },
-      canBeReanswered: 'Pozwalaj na zmianę odpowiedzi',
+      canBeReanswered: 'Pozwól na zmianę odpowiedzi',
     },
     message:
       'Użyj języka angielskiego. Upewnij się, że formularz jest wypełniony poprawnie, ponieważ tych danych nie będziesz już mógł później edytować.',

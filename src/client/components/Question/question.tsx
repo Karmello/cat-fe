@@ -10,6 +10,7 @@ import values from 'lodash/values'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { Loader } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
+import { fixScrollPosition } from 'client/helpers'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import {
@@ -79,7 +80,7 @@ const Question = ({ questionId, questionsData }: Props) => {
             fetchTopQuestions()
           }
         } else {
-          document.getElementById('question-modal')?.scrollTo(0, 0)
+          fixScrollPosition(showQuestionModal)
         }
       })
     }
@@ -121,7 +122,7 @@ const Question = ({ questionId, questionsData }: Props) => {
             toggleQuestionModal(false)
             displaySnackBar(res.error.msg)
           } else {
-            document.getElementById('question-modal')?.scrollTo(0, 0)
+            fixScrollPosition(showQuestionModal)
           }
         })
       }
