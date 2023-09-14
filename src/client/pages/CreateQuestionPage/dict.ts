@@ -16,6 +16,7 @@ export default {
         placeholder: 'Choose (max 3) ...',
         noResultsMessage: 'Nothing to display',
       },
+      canBeReanswered: 'Allow to be reanswered',
     },
     message:
       'Please use English language and be careful when filling in this form as you will not be able to edit this data later.',
@@ -35,6 +36,7 @@ export default {
         placeholder: 'wybierz (max 3) ...',
         noResultsMessage: 'Pusto',
       },
+      canBeReanswered: 'Pozwalaj na zmianę odpowiedzi',
     },
     message:
       'Użyj języka angielskiego. Upewnij się, że formularz jest wypełniony poprawnie, ponieważ tych danych nie będziesz już mógł później edytować.',

@@ -19,6 +19,7 @@ export const getCreateQuestionInitialValues = (): CreateQuestionFormValues => {
       min: 1,
       max: 2,
     },
+    canBeReanswered: true,
   }
 
   values.options = {}

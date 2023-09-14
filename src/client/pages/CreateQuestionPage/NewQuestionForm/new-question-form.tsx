@@ -347,6 +347,36 @@ const NewQuestionForm = ({
               </div>
             ),
           },
+          {
+            node: (
+              <Segment key={5} className={styles.segment}>
+                <Controller
+                  control={control}
+                  name="canBeReanswered"
+                  render={({ field: { value, onChange } }) => {
+                    return (
+                      <div className={styles.ctrlContStyle}>
+                        <Form.Checkbox
+                          label={
+                            <label
+                              className={styles.labelStyle}
+                              style={{ lineHeight: '18px' }}
+                            >
+                              {t('createQuestionPage.fields.canBeReanswered')}
+                            </label>
+                          }
+                          checked={value}
+                          onChange={(e, { checked }) => {
+                            onChange({ target: { value: checked } })
+                          }}
+                        />
+                      </div>
+                    )
+                  }}
+                />
+              </Segment>
+            ),
+          },
         ]}
       >
         <div className={styles.formContainer}>

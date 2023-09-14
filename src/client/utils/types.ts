@@ -44,6 +44,7 @@ export type CreateQuestionFormValues = {
     min: number
     max: number
   }
+  canBeReanswered: boolean
 }
 
 export type QuestionSubmitFormValues = {

@@ -25,6 +25,7 @@ export default () => {
       options,
       numOfSelectableOptions,
       exactNumOfSelectableOptions,
+      canBeReanswered,
     } = formValues
 
     const abortController = getAbortController(25)
@@ -41,6 +42,7 @@ export default () => {
           : {
               range: { min: numOfSelectableOptions.min, max: numOfSelectableOptions.max },
             },
+        canBeReanswered,
       }),
       signal: abortController.signal,
     })

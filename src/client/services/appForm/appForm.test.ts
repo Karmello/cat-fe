@@ -27,6 +27,7 @@ describe('services / appForm', () => {
           min: 1,
           max: 2,
         },
+        canBeReanswered: true,
       })
     })
   })

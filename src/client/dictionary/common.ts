@@ -50,6 +50,8 @@ export default {
       selectExactly: 'Select exactly {{ count }} answers',
       selectExactly_one: 'Select exactly {{ count }} answer',
       selectBetween: 'Select between {{ min }} and {{ max }} answers',
+      canBeReanswered: 'you may reanswer it later',
+      cannotBeReanswered: 'not allowed to reanswer',
     },
     list: {
       pagination: {
@@ -107,6 +109,8 @@ export default {
       selectExactly: 'Zaznacz dokładnie {{ count }} odpowiedzi',
       selectExactly_one: 'Zaznacz dokładnie {{ count }} odpowiedź',
       selectBetween: 'Zaznacz od {{ min }} do {{ max }} odpowiedzi',
+      canBeReanswered: 'możesz później zmienić swój głos',
+      cannotBeReanswered: 'nie będziesz już mógł zmienić swojego głosu',
     },
     list: {
       pagination: {

@@ -2,8 +2,9 @@ import { Icon, Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'atw-shared/utils'
-import { getLocalLastUserConfig } from 'client/services'
 import { DEFAULT_THEME } from 'client/utils'
+import { getLocalLastUserConfig } from 'client/services'
+import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './num-of-answers-info.module.scss'
@@ -24,13 +25,24 @@ type Props = {
 const NumOfAnswersInfo = ({ question, missingAnswersNo }: Props) => {
   const { t } = useTranslation()
 
+  const { isInReanswerMode } = useAppContext()
+
   const {
     selectableOptions: { exact, range },
+    canBeReanswered,
   } = question
 
-  const content = exact
+  let content = exact
     ? t('common.question.selectExactly', { count: exact })
     : t('common.question.selectBetween', { min: range.min, max: range.max })
+
+  if (!isInReanswerMode) {
+    content +=
+      ', ' +
+      (canBeReanswered
+        ? t('common.question.canBeReanswered')
+        : t('common.question.cannotBeReanswered'))
+  }
 
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 

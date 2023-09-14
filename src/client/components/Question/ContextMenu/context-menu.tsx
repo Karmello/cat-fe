@@ -34,6 +34,7 @@ const ContextMenu = ({
 
   let isDeletable = false
   let isTerminatable = false
+  let enableTerminateBtn = false
   let isReportable = false
   let isReanswerable = false
 
@@ -46,11 +47,16 @@ const ContextMenu = ({
         pathname !== '/random'
       isReportable = authUser._id !== question.creatorId
     }
+
     isReanswerable =
+      question.canBeReanswered &&
+      !question.terminatedAt &&
+      question.answeredStats &&
+      !isEmpty(question.answeredStats)
+
+    enableTerminateBtn =
       !question.terminatedAt && question.answeredStats && !isEmpty(question.answeredStats)
   }
-
-  console.log(isReanswerable)
 
   const menuItems = [
     {
@@ -79,7 +85,7 @@ const ContextMenu = ({
         }
       },
       hide: !isTerminatable,
-      disabled: !isReanswerable,
+      disabled: !enableTerminateBtn,
     },
     {
       label: t('question.contextMenu.items.delete'),
