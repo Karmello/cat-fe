@@ -161,7 +161,7 @@ const Badge = ({ data, isLoading }: Props) => {
               content={t('profilePage.buttons.goToQuestions')}
               disabled={!enableGoToQuestionsButton}
               onClick={onUserQuestionsClick}
-              className={globalStyles.secondaryBtn}
+              className={globalStyles.tertiaryBtn}
             />
           </div>
         </div>

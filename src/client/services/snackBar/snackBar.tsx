@@ -18,7 +18,7 @@ export const Link = ({ text, linkText, href }: LinkProps) => (
     <Button
       content={linkText}
       onClick={() => window.open(href, '_blank')}
-      className={globalStyles.whiteBtn}
+      className={globalStyles.lightBtn}
     />
   </>
 )

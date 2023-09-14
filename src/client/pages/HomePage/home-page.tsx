@@ -67,7 +67,7 @@ const HomePage = () => {
           <div className={globalStyles.centered}>
             {authUser ? (
               <Button
-                className={globalStyles.secondaryBtn}
+                className={globalStyles.primaryBtn}
                 content={t('homePage.latestSurveys.button')}
                 onClick={onLatestSurveysClick}
               />

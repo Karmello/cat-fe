@@ -19,6 +19,7 @@ export default {
       more: 'More',
       search: 'Search',
       submit: 'Submit',
+      back: 'Back',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',
@@ -75,6 +76,7 @@ export default {
       more: 'Więcej',
       search: 'Wyszukaj',
       submit: 'Potwierdź',
+      back: 'Wstecz',
     },
     errors: {
       somethingWentWrong: 'Coś poszło nie tak !',

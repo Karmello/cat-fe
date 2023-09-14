@@ -170,7 +170,7 @@ const RecoverPasswordForm = ({
           className={globalStyles.secondaryBtn}
           onClick={onCloseClick}
         >
-          {t('common.buttons.close')}
+          {t('common.buttons.back')}
         </Button>
       </div>
     </Form>

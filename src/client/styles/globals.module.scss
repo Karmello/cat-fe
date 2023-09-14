@@ -1,15 +1,12 @@
-.btn,
 .primaryBtn,
 .secondaryBtn,
+.tertiaryBtn,
 .warningBtn,
-.whiteBtn {
+.lightBtn {
   margin: 5px !important;
   min-width: 110px !important;
-}
-
-.btn {
-  background-color: var(--btn) !important;
-  color: var(--btn-text) !important;
+  transition-duration: 0.25s !important;
+  border: none !important;
 }
 
 .primaryBtn {
@@ -20,7 +17,16 @@
 .secondaryBtn {
   background-color: transparent !important;
   color: var(--text) !important;
+}
+
+.tertiaryBtn {
+  background-color: transparent !important;
+  color: var(--text) !important;
   border: 1px solid var(--border) !important;
+}
+
+.tertiaryBtn:hover {
+  background-color: var(--bg) !important;
 }
 
 .warningBtn {
@@ -28,7 +34,7 @@
   color: var(--warning-btn-text) !important;
 }
 
-.whiteBtn {
+.lightBtn {
   background-color: var(--light-bg) !important;
   color: var(--dark-text) !important;
 }

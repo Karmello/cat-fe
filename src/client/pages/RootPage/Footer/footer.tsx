@@ -46,7 +46,7 @@ const Footer = () => {
             <Divider hidden />
             <Button
               content={t('common.buttons.more')}
-              className={globalStyles.btn}
+              className={globalStyles.primaryBtn}
               onClick={onAboutMoreClick}
             />
           </div>
@@ -71,7 +71,7 @@ const Footer = () => {
             />
             <Divider hidden />
             <a href={'mailto:' + APP_EMAIL} className={styles.link}>
-              <Button className={globalStyles.btn}>{APP_EMAIL}</Button>
+              <Button className={globalStyles.primaryBtn}>{APP_EMAIL}</Button>
             </a>
           </div>
         </Grid.Column>

@@ -128,7 +128,7 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
       <Divider />
       <div className={classNames(globalStyles.centered, globalStyles.marginTop)}>
         <Button
-          className={globalStyles.secondaryBtn}
+          className={globalStyles.tertiaryBtn}
           onClick={onForgotPasswordClick}
           disabled={isLoading}
         >
@@ -142,7 +142,7 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
       </div>
       <div className={classNames(globalStyles.centered, globalStyles.marginTop)}>
         <Button
-          className={globalStyles.secondaryBtn}
+          className={globalStyles.tertiaryBtn}
           onClick={onRegisterClick}
           disabled={isLoading}
         >

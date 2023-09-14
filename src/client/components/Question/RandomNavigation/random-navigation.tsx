@@ -29,7 +29,7 @@ const RandomNavigation = ({
       id="question-nav-next"
       icon="arrow right"
       onClick={onNextClick}
-      className={globalStyles.secondaryBtn}
+      className={globalStyles.tertiaryBtn}
       disabled={isLoadingQuestion || isSubmitting || isInReanswerMode}
     />
   )

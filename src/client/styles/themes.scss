@@ -36,8 +36,8 @@ $dark-border: rgba(255, 255, 255, 0.1);
   --icon: #{$rose-red};
   --category-chip: #{$dark-text};
   --category-chip-bg: #{$twinbed-blue};
-  --btn: #{$twinbed-blue};
-  --btn-text: #{$cool-black};
+  --primary-btn: #{$twinbed-blue};
+  --primary-btn-text: #{$cool-black};
   --warning-btn: #{$rose-red};
   --warning-btn-text: #{$snow-white};
   --fluid-menu-active-btn: #{$twinbed-blue};
@@ -57,8 +57,6 @@ html[data-theme='light'] {
   --container: #{$light-container};
   --container-hover: #{$light-container-hover};
   --container-element: #{$snow-white};
-  --primary-btn: #{$cool-black};
-  --primary-btn-text: #{$snow-white};
   --fluid-menu-btn: #{$snow-white};
   --fluid-menu-btn-text: #{$cool-black};
   --border: #{$light-border};
@@ -74,8 +72,6 @@ html[data-theme='dark'] {
   --container: #{$dark-container};
   --container-hover: #{$dark-container-hover};
   --container-element: #{$eerie-black};
-  --primary-btn: #{$twinbed-blue};
-  --primary-btn-text: #{$cool-black};
   --fluid-menu-btn: #{$eerie-black};
   --fluid-menu-btn-text: #{$light-text};
   --border: #{$dark-border};

@@ -64,14 +64,12 @@ const Stats = ({ stats }: Props) => {
     )
 
     return (
-      <Segment className={styles.container}>
-        <div className={styles.stats}>
-          <div className={styles.horizontalStats}>
-            <StatisticGroup horizontal />
-          </div>
-          <div className={styles.verticalStats}>
-            <StatisticGroup />
-          </div>
+      <Segment basic className={styles.container}>
+        <div className={styles.horizontalStats}>
+          <StatisticGroup horizontal />
+        </div>
+        <div className={styles.verticalStats}>
+          <StatisticGroup />
         </div>
       </Segment>
     )

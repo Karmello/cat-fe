@@ -102,7 +102,7 @@ const ActionBtns = ({ question }: Props) => {
     <div className={styles.actionBtns}>
       {isFollowable && (
         <Button
-          className={globalStyles.secondaryBtn}
+          className={globalStyles.tertiaryBtn}
           icon={question?.isRequestorFollowing ? APP_ICONS.unfollow : APP_ICONS.followed}
           content={
             question?.isRequestorFollowing
@@ -115,7 +115,7 @@ const ActionBtns = ({ question }: Props) => {
         />
       )}
       <Button
-        className={globalStyles.secondaryBtn}
+        className={globalStyles.tertiaryBtn}
         icon={APP_ICONS.share}
         content={t('common.buttons.share')}
         onClick={onShareBtnClick}
@@ -123,7 +123,7 @@ const ActionBtns = ({ question }: Props) => {
       />
       {displayCloseBtn && (
         <Button
-          className={globalStyles.secondaryBtn}
+          className={globalStyles.tertiaryBtn}
           content={t('common.buttons.close')}
           onClick={handleClose}
           disabled={!question}

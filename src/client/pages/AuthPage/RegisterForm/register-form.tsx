@@ -398,7 +398,7 @@ const LoginForm = ({
         {t('authPage.register.alreadyHaveAnAccount')}
       </div>
       <div className={classNames(globalStyles.centered, globalStyles.marginTop)}>
-        <Button className={globalStyles.secondaryBtn} onClick={onLoginClick}>
+        <Button className={globalStyles.tertiaryBtn} onClick={onLoginClick}>
           {t('authPage.register.login')}
         </Button>
       </div>
