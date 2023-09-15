@@ -29,5 +29,5 @@ A --> B1[AuthPage]
 A --> B2[HomePage]
 A --> B3[ProfilePage]
 A --> B4[AboutPage]
-A --> B5[CreateQuestionPage]
+A --> B5[...]
 ```
