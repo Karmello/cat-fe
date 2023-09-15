@@ -10,9 +10,14 @@
   border: 1px solid var(--border);
 }
 
-.tableHovered:hover,
 .marked {
   background-color: var(--highlighted-text-bg) !important;
+}
+
+@media (hover: hover) {
+  .tableHovered:hover {
+    background-color: var(--highlighted-text-bg) !important;
+  }
 }
 
 .rowNoCell {
