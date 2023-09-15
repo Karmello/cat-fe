@@ -377,6 +377,13 @@ const LoginForm = ({
         <Divider hidden />
         <div className={globalStyles.centered}>
           <Button
+            type="reset"
+            content={t('authPage.register.clear')}
+            onClick={onClearClick}
+            className={globalStyles.secondaryBtn}
+            disabled={isLoading}
+          />
+          <Button
             type="submit"
             loading={isLoading}
             disabled={!recaptchaSelected}
@@ -384,13 +391,6 @@ const LoginForm = ({
           >
             {t('authPage.register.submit')}
           </Button>
-          <Button
-            type="reset"
-            content={t('authPage.register.clear')}
-            onClick={onClearClick}
-            className={globalStyles.secondaryBtn}
-            disabled={isLoading}
-          />
         </div>
       </Form>
       <Divider section />

@@ -151,9 +151,6 @@ const RecoverPasswordForm = ({
       />
       <Divider hidden />
       <div className={globalStyles.centered}>
-        <Button type="submit" loading={isLoading} className={globalStyles.primaryBtn}>
-          {recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')}
-        </Button>
         <Button
           type="reset"
           content={t('common.buttons.clear')}
@@ -161,6 +158,9 @@ const RecoverPasswordForm = ({
           className={globalStyles.secondaryBtn}
           disabled={isLoading || !isDirty}
         />
+        <Button type="submit" loading={isLoading} className={globalStyles.primaryBtn}>
+          {recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')}
+        </Button>
       </div>
       <Divider hidden />
       <Divider />

@@ -76,16 +76,16 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
       Actions={() => (
         <>
           <Button
-            loading={isDeleting}
-            content={t('common.buttons.delete')}
-            onClick={onDelete}
-            className={globalStyles.warningBtn}
-          />
-          <Button
             disabled={isDeleting}
             content={t('common.buttons.cancel')}
             onClick={onCloseClick}
             className={globalStyles.secondaryBtn}
+          />
+          <Button
+            loading={isDeleting}
+            content={t('common.buttons.delete')}
+            onClick={onDelete}
+            className={globalStyles.warningBtn}
           />
         </>
       )}

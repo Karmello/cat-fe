@@ -161,13 +161,13 @@ const SubmitForm = ({
         />
         <Divider hidden section />
         <div className={globalStyles.centered}>
-          <Button
-            type="submit"
-            content={t('common.buttons.vote')}
-            disabled={isSubmitBtnDisabled}
-            loading={isSubmitting}
-            className={globalStyles.primaryBtn}
-          />
+          {isInReanswerMode && (
+            <Button
+              className={globalStyles.secondaryBtn}
+              content={t('common.buttons.cancel')}
+              onClick={onCancelClick}
+            />
+          )}
           <Button
             id="submit-form-reset-btn"
             type="reset"
@@ -176,13 +176,13 @@ const SubmitForm = ({
             onClick={onResetClick}
             className={globalStyles.secondaryBtn}
           />
-          {isInReanswerMode && (
-            <Button
-              className={globalStyles.secondaryBtn}
-              content={t('common.buttons.cancel')}
-              onClick={onCancelClick}
-            />
-          )}
+          <Button
+            type="submit"
+            content={t('common.buttons.vote')}
+            disabled={isSubmitBtnDisabled}
+            loading={isSubmitting}
+            className={globalStyles.primaryBtn}
+          />
         </div>
       </Form>
       <Divider section hidden />

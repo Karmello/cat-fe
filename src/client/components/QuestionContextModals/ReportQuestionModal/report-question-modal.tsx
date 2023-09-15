@@ -54,6 +54,26 @@ const ReportQuestionModal = ({ questionId }: Props) => {
     }
   }
 
+  const onReportClick = handleSubmit(async ({ reasons }) => {
+    return createReport({
+      questionId,
+      reasons,
+    })
+      .then(data => {
+        toggleReportQuestionModal(false)
+        if (data?.msg) {
+          displaySnackBar(data.msg)
+        }
+      })
+      .catch(err => {
+        toggleReportQuestionModal(false)
+        toggleQuestionModal(false)
+        if (err?.msg) {
+          displaySnackBar(err.msg)
+        }
+      })
+  })
+
   if (!showReportQuestionModal) return null
 
   return (
@@ -112,36 +132,18 @@ const ReportQuestionModal = ({ questionId }: Props) => {
       Actions={() => (
         <>
           <Button
-            type="submit"
-            loading={isCreatingReport}
-            disabled={Boolean(errors.reasons) || !isDirty}
-            content={t('common.buttons.report')}
-            onClick={handleSubmit(({ reasons }) => {
-              return createReport({
-                questionId,
-                reasons,
-              })
-                .then(data => {
-                  toggleReportQuestionModal(false)
-                  if (data?.msg) {
-                    displaySnackBar(data.msg)
-                  }
-                })
-                .catch(err => {
-                  toggleReportQuestionModal(false)
-                  toggleQuestionModal(false)
-                  if (err?.msg) {
-                    displaySnackBar(err.msg)
-                  }
-                })
-            })}
-            className={globalStyles.warningBtn}
-          />
-          <Button
             disabled={isCreatingReport}
             content={t('common.buttons.cancel')}
             onClick={onClose}
             className={globalStyles.secondaryBtn}
+          />
+          <Button
+            type="submit"
+            loading={isCreatingReport}
+            disabled={Boolean(errors.reasons) || !isDirty}
+            content={t('common.buttons.report')}
+            onClick={onReportClick}
+            className={globalStyles.warningBtn}
           />
         </>
       )}

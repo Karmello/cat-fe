@@ -145,11 +145,11 @@ const UploadAvatarForm = ({ userId }: Props) => {
       <Divider hidden section />
       <div className={globalStyles.centered}>
         <Button
-          className={globalStyles.primaryBtn}
-          onClick={onUploadClick}
+          className={globalStyles.secondaryBtn}
+          onClick={onClearClick}
           disabled={disabled}
         >
-          {t('settingsPage.buttons.upload')}
+          {t('settingsPage.buttons.clear')}
         </Button>
         <Button
           className={globalStyles.secondaryBtn}
@@ -159,11 +159,11 @@ const UploadAvatarForm = ({ userId }: Props) => {
           {t('settingsPage.buttons.reset')}
         </Button>
         <Button
-          className={globalStyles.secondaryBtn}
-          onClick={onClearClick}
+          className={globalStyles.primaryBtn}
+          onClick={onUploadClick}
           disabled={disabled}
         >
-          {t('settingsPage.buttons.clear')}
+          {t('settingsPage.buttons.upload')}
         </Button>
       </div>
     </>

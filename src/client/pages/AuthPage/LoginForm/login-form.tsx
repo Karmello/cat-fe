@@ -112,9 +112,6 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
         />
         <Divider hidden />
         <div className={globalStyles.centered}>
-          <Button className={globalStyles.primaryBtn} type="submit" loading={isLoading}>
-            {t('authPage.login.submit')}
-          </Button>
           <Button
             className={globalStyles.secondaryBtn}
             type="reset"
@@ -122,6 +119,9 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
             onClick={onClearClick}
             disabled={isLoading}
           />
+          <Button className={globalStyles.primaryBtn} type="submit" loading={isLoading}>
+            {t('authPage.login.submit')}
+          </Button>
         </div>
       </Form>
       <Divider hidden />
