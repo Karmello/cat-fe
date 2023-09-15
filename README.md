@@ -19,3 +19,15 @@
 
 ## Dependencies
 - `Ask The World Shared` repository
+
+## React components hierarchy
+
+```mermaid
+flowchart
+ROOT[App] --> A[RootPage]
+A --> B1[AuthPage]
+A --> B2[HomePage]
+A --> B3[ProfilePage]
+A --> B4[AboutPage]
+A --> B5[CreateQuestionPage]
+```
