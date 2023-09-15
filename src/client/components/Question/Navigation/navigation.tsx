@@ -5,7 +5,7 @@ import { Button, Grid } from 'semantic-ui-react'
 
 import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { Direction } from 'client/utils'
-import { useAppContext } from 'client/hooks'
+import { useAppContext, usePage } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './navigation.module.scss'
@@ -28,7 +28,8 @@ const Navigation = ({
 
   const [currentIndex, setCurrentIndex] = useState<number>(-1)
 
-  const { browseQuestionsPageState, setListActiveQuestionId } = useAppContext()
+  const { navigateTo } = usePage()
+  const { browseQuestionsPageState } = useAppContext()
   const { pageNo } = browseQuestionsPageState
 
   useEffect(() => {
@@ -69,7 +70,12 @@ const Navigation = ({
     }
 
     setCurrentIndex(newIndex)
-    setListActiveQuestionId(questionsData.data[newIndex]._id.toString())
+
+    navigateTo({
+      path: pathname,
+      query: { questionId: questionsData.data[newIndex]._id.toString() },
+      preventScroll: true,
+    })
   }
 
   const onNavPrevClick = () => {

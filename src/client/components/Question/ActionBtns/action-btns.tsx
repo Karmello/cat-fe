@@ -5,7 +5,7 @@ import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsgType, IQuestion } from 'atw-shared/utils'
 import { APP_ICONS } from 'client/utils'
-import { useAppContext } from 'client/hooks'
+import { useAppContext, usePage } from 'client/hooks'
 import { displaySnackBar, displaySnackBarWithLink } from 'client/services'
 import { copyToClipboard } from 'client/helpers'
 import { useFollowQuestion, useUnfollowQuestion } from 'client/api'
@@ -23,7 +23,8 @@ const ActionBtns = ({ question }: Props) => {
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
-  const { authUser, setListActiveQuestionId } = useAppContext()
+  const { navigateTo } = usePage()
+  const { authUser } = useAppContext()
 
   const { mutateAsync: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion()
@@ -76,8 +77,7 @@ const ActionBtns = ({ question }: Props) => {
   }
 
   const handleClose = () => {
-    history.back()
-    setListActiveQuestionId(null)
+    navigateTo({ path: pathname, preventScroll: true })
   }
 
   const onShareBtnClick = () => {

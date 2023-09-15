@@ -1,17 +1,41 @@
 import { useNavigate } from 'react-router-dom'
+import keys from 'lodash/keys'
 import qs from 'qs'
 
-type Args = {
+type NavigateToArgs = {
   path: string
   query?: Record<string, string>
   replace?: boolean
   preventScroll?: boolean
 }
 
+const PATHS = [
+  '/',
+  '/auth',
+  '/home',
+  '/browse',
+  '/random',
+  '/create',
+  '/question',
+  '/profile',
+  '/settings',
+  '/about',
+]
+
+const ALLOWED_SEARCH_PARAMS = {
+  _id: ['/profile'],
+  questionId: ['/home', '/browse'],
+}
+
 export default () => {
   const navigate = useNavigate()
 
-  const navigateTo = ({ path, query, replace = false, preventScroll = false }: Args) => {
+  const navigateTo = ({
+    path,
+    query,
+    replace = false,
+    preventScroll = false,
+  }: NavigateToArgs) => {
     let finalPath = path
     if (query) finalPath += `?${qs.stringify(query)}`
 
@@ -22,7 +46,33 @@ export default () => {
     }
   }
 
+  const checkQueryParams = (path: string, search: string) => {
+    const params = qs.parse(search.substring(1))
+    const paramsKeys = keys(params)
+    const allowedParamsKeys = keys(ALLOWED_SEARCH_PARAMS)
+
+    const query = {}
+    let replaceUrl = false
+
+    paramsKeys.forEach(k => {
+      const allowed =
+        allowedParamsKeys.includes(k) && ALLOWED_SEARCH_PARAMS[k].includes(path)
+
+      if (allowed) {
+        query[k] = params[k]
+      } else {
+        replaceUrl = true
+      }
+    })
+
+    if (replaceUrl) {
+      navigateTo({ path, query, replace: true, preventScroll: true })
+    }
+  }
+
   return {
     navigateTo,
+    checkQueryParams,
+    PATHS,
   }
 }

@@ -141,6 +141,7 @@ const Question = ({ questionId, questionsData }: Props) => {
         return updateAnswer({ questionId, formValues }).then(onSuccess).catch(onError)
       }
     } else {
+      setIsSubmitting(false)
       toggleNoAccessModal(true)
     }
   }

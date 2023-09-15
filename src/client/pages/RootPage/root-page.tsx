@@ -34,23 +34,10 @@ import Footer from './Footer/footer'
 import AccountActivationMsg from './AccountActivationMsg/account-activation-msg'
 import PageContainer from './PageContainer/page-container'
 
-const paths = [
-  '/',
-  '/auth',
-  '/home',
-  '/browse',
-  '/random',
-  '/create',
-  '/question',
-  '/profile',
-  '/settings',
-  '/about',
-]
-
 const RootPage = () => {
   const { t, i18n } = useTranslation()
-  const { pathname } = useLocation()
-  const { navigateTo } = usePage()
+  const { pathname, search } = useLocation()
+  const { navigateTo, checkQueryParams, PATHS } = usePage()
 
   const {
     isAppLoading,
@@ -77,7 +64,7 @@ const RootPage = () => {
 
       setAuthUser(data.user)
 
-      if (['/', '/auth'].includes(pathname) || !paths.includes(pathname)) {
+      if (['/', '/auth'].includes(pathname) || !PATHS.includes(pathname)) {
         navigateTo({ path: '/home' })
       }
     },
@@ -98,7 +85,7 @@ const RootPage = () => {
 
       if (
         ['/', '/profile', '/settings'].includes(pathname) ||
-        !paths.includes(pathname)
+        !PATHS.includes(pathname)
       ) {
         setTimeout(() => {
           setIsAppLoading(false)
@@ -130,6 +117,11 @@ const RootPage = () => {
       killRecoverEmailSocket()
     }
   }, [recoverPassToken])
+
+  useEffect(() => {
+    checkQueryParams(pathname, search)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search])
 
   useEffect(() => {
     if (!['/home', '/browse', '/question'].includes(pathname) || !showQuestionModal) {
