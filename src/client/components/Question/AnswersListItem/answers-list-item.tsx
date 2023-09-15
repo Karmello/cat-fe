@@ -38,7 +38,7 @@ const AnswersListItem = ({
       <div
         className={classNames(
           styles.table,
-          highlightOnHover && styles.tableHovered,
+          highlightOnHover && !disabled && styles.tableHovered,
           styles.border,
           marked && styles.marked,
           onClick ? styles.pointer : undefined

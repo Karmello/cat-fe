@@ -69,8 +69,6 @@ const Navigation = ({
       }
     }
 
-    setCurrentIndex(newIndex)
-
     navigateTo({
       path: pathname,
       query: { questionId: questionsData.data[newIndex]._id.toString() },
@@ -91,15 +89,19 @@ const Navigation = ({
   const current = currentIndex + 1
   const total = questionsData.count
 
+  if (!questionsData?.data?.find(q => q._id.toString() === questionId)) {
+    return null
+  }
+
   return (
     <Grid.Column verticalAlign="middle">
       <Button.Group size="small">
         <Button
-          className={styles.navBtn}
           id="question-nav-prev"
+          className={styles.navBtn}
           icon="left chevron"
-          onClick={onNavPrevClick}
           disabled={isInReanswerMode}
+          onClick={onNavPrevClick}
         />
         <Button className={styles.navBtn} disabled={isInReanswerMode}>
           {totalPages > 1
@@ -107,11 +109,11 @@ const Navigation = ({
             : t('question.nav.info', { current, total })}
         </Button>
         <Button
-          className={styles.navBtn}
           id="question-nav-next"
+          className={styles.navBtn}
           icon="right chevron"
-          onClick={onNavNextClick}
           disabled={isInReanswerMode}
+          onClick={onNavNextClick}
         />
       </Button.Group>
     </Grid.Column>
