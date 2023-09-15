@@ -19,23 +19,24 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
-  const { navigateTo } = usePage()
+  const { navigateTo, goToCleanRoute } = usePage()
 
   const { setListActiveQuestionId } = useAppContext()
 
-  const { showDeleteQuestionModal, toggleDeleteQuestionModal, toggleQuestionModal } =
-    useModalDialogContext()
+  const { showDeleteQuestionModal, toggleDeleteQuestionModal } = useModalDialogContext()
 
   const { mutateAsync: deleteQuestion, isLoading: isDeleting } = useDeleteQuestion({
     onSuccess: data => {
       setListActiveQuestionId(null)
       toggleDeleteQuestionModal(false)
-      toggleQuestionModal(false)
+      // toggleQuestionModal(false)
       if (data?.msg) {
         displaySnackBar(data.msg)
       }
       if (pathname === '/question') {
         navigateTo({ path: '/browse' })
+      } else {
+        goToCleanRoute()
       }
     },
     onError: err => {

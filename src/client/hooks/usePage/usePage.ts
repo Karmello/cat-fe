@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import keys from 'lodash/keys'
 import qs from 'qs'
 
@@ -23,12 +23,13 @@ const PATHS = [
 ]
 
 const ALLOWED_SEARCH_PARAMS = {
-  _id: ['/profile'],
+  _id: ['/profile', '/question', '/create'],
   questionId: ['/home', '/browse'],
 }
 
 export default () => {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
 
   const navigateTo = ({
     path,
@@ -46,7 +47,11 @@ export default () => {
     }
   }
 
-  const checkQueryParams = (path: string, search: string) => {
+  const goToCleanRoute = () => {
+    navigateTo({ path: pathname })
+  }
+
+  const checkQueryParams = (path: string, search: string): boolean => {
     const params = qs.parse(search.substring(1))
     const paramsKeys = keys(params)
     const allowedParamsKeys = keys(ALLOWED_SEARCH_PARAMS)
@@ -68,10 +73,13 @@ export default () => {
     if (replaceUrl) {
       navigateTo({ path, query, replace: true, preventScroll: true })
     }
+
+    return !replaceUrl
   }
 
   return {
     navigateTo,
+    goToCleanRoute,
     checkQueryParams,
     PATHS,
   }

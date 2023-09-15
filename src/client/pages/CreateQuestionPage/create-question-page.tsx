@@ -1,10 +1,11 @@
+import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { QuestionModal } from 'client/components'
 import { SectionContainer } from 'client/ui-building-blocks'
 import { useGetQuestionCategories, useCreateQuestion } from 'client/api'
-import { useAppContext, useModalDialogContext } from 'client/hooks'
+import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
 import {
   displaySnackBar,
@@ -18,10 +19,10 @@ import NewQuestionForm from './NewQuestionForm/new-question-form'
 const CreateQuestionPage = () => {
   const { t, i18n } = useTranslation()
 
-  const { showQuestionModal, toggleNoAccessModal, toggleQuestionModal } =
-    useModalDialogContext()
-
+  const { navigateTo, goToCleanRoute } = usePage()
+  const { showQuestionModal, toggleNoAccessModal } = useModalDialogContext()
   const { authUser } = useAppContext()
+
   const accountStatus = getAccountStatus(authUser)
 
   const {
@@ -29,6 +30,13 @@ const CreateQuestionPage = () => {
     mutateAsync: createQuestion,
     isLoading: isCreatingQuestion,
   } = useCreateQuestion()
+
+  useEffect(() => {
+    if (!questionData) {
+      goToCleanRoute()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [questionData])
 
   const defaultValues = getCreateQuestionInitialValues()
 
@@ -56,7 +64,7 @@ const CreateQuestionPage = () => {
         .then(data => {
           form.reset()
           window.scrollTo(0, 0)
-          toggleQuestionModal(true)
+          navigateTo({ path: '/create', query: { _id: data.question._id.toString() } })
           if (data?.msg) {
             displaySnackBar(data.msg)
           }

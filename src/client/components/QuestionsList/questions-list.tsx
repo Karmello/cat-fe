@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
-import qs from 'qs'
 
 import { IQuestion } from 'atw-shared/utils'
 import { QuestionModal } from 'client/components'
@@ -29,25 +28,14 @@ const QuestionsList = ({
   activePage,
 }: Props) => {
   const { t } = useTranslation()
-  const { pathname, search } = useLocation()
+  const { pathname } = useLocation()
 
   const { navigateTo } = usePage()
 
-  const { listActiveQuestionId, setListActiveQuestionId, setBrowseQuestionsPageState } =
-    useAppContext()
+  const { listActiveQuestionId, setBrowseQuestionsPageState } = useAppContext()
 
   const { showQuestionModal, toggleQuestionModal, closeAllModals } =
     useModalDialogContext()
-
-  useEffect(() => {
-    const { questionId } = qs.parse(search.substring(1))
-    if (questionId) {
-      setListActiveQuestionId(questionId as string)
-    } else {
-      setListActiveQuestionId(null)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search])
 
   useEffect(() => {
     if (listActiveQuestionId) {

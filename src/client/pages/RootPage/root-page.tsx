@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import qs from 'qs'
 
 import { Filter } from 'atw-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME } from 'client/utils'
@@ -46,9 +47,10 @@ const RootPage = () => {
     setBrowseQuestionsPageState,
     setAuthUser,
     authUser,
+    setListActiveQuestionId,
   } = useAppContext()
 
-  const { showQuestionModal } = useModalDialogContext()
+  const { showQuestionModal, toggleQuestionModal } = useModalDialogContext()
 
   const { mutateAsync: authenticate } = useAuthenticateUser({
     authType: 'TOKEN',
@@ -119,15 +121,27 @@ const RootPage = () => {
   }, [recoverPassToken])
 
   useEffect(() => {
-    checkQueryParams(pathname, search)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search])
-
-  useEffect(() => {
     if (!['/home', '/browse', '/question'].includes(pathname) || !showQuestionModal) {
       stopQuestionSocket()
     }
   }, [pathname, showQuestionModal])
+
+  useEffect(() => {
+    const valid = checkQueryParams(pathname, search)
+    if (valid) {
+      const { _id, questionId } = qs.parse(search.substring(1))
+      if (['/home', '/browse'].includes(pathname)) {
+        if (questionId) {
+          setListActiveQuestionId(questionId as string)
+        } else {
+          setListActiveQuestionId(null)
+        }
+      } else if (pathname === '/create') {
+        toggleQuestionModal(Boolean(_id))
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search])
 
   return useMemo(() => {
     if (isAppLoading) {
