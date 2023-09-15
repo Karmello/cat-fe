@@ -10,7 +10,7 @@ import { formatUsername } from 'client/helpers'
 import { usePage, useAppContext } from 'client/hooks'
 
 import {
-  passedSince,
+  humanizeFromToNow,
   isAccountFull,
   isAccountConfirmed,
   getCountryFlagUrl,
@@ -148,7 +148,10 @@ const Badge = ({ data, isLoading }: Props) => {
               className={globalStyles.normalWeightText}
               as="h4"
               content={t('profilePage.badge.userSinceInfo', {
-                timePassed: passedSince(data?.user.config.registeredAt, i18n.language),
+                timePassed: humanizeFromToNow(
+                  data?.user.config.registeredAt,
+                  i18n.language
+                ),
               })}
             />
           </div>

@@ -1,16 +1,32 @@
-import { formatDistance, format } from 'date-fns'
+import { formatDistanceToNow, formatDuration, intervalToDuration } from 'date-fns'
 
-import { DATE_TIME_FORMAT } from 'atw-shared/utils'
+export const humanizeFromToNow = (timestamp: number, appLang: string): string => {
+  if (!timestamp) {
+    return null
+  }
 
-export const passedSince = (timestamp: number, appLang: string): string => {
-  if (!timestamp) return null
-
-  return formatDistance(timestamp, Date.now(), {
+  return formatDistanceToNow(timestamp, {
     addSuffix: true,
     locale: require('date-fns/locale')[appLang.toLowerCase()],
   })
 }
 
-export const timestampToDateTime = (timestamp: number) => {
-  return format(timestamp, DATE_TIME_FORMAT)
+export const humanizeDuration = (
+  date: number,
+  baseDate: number,
+  appLang: string
+): string => {
+  if (!date || !baseDate) {
+    return null
+  }
+
+  return formatDuration(
+    intervalToDuration({
+      start: baseDate,
+      end: date,
+    }),
+    {
+      locale: require('date-fns/locale')[appLang.toLowerCase()],
+    }
+  )
 }

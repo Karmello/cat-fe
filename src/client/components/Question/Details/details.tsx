@@ -4,7 +4,7 @@ import moment from 'moment'
 
 import { IQuestion } from 'atw-shared/utils'
 import { DATE_TIME_FORMAT } from 'client/utils'
-import { passedSince } from 'client/services'
+import { humanizeFromToNow, humanizeDuration } from 'client/services'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './details.module.scss'
@@ -27,7 +27,7 @@ const Details = ({ question, questionsData }: Props) => {
       <div className={styles.paragraph}>
         <span>
           {t('question.content.creationTimePassed', {
-            timePassed: passedSince(question?.createdAt, i18n.language),
+            timePassed: humanizeFromToNow(question?.createdAt, i18n.language),
           })}
         </span>
         <span>
@@ -39,21 +39,34 @@ const Details = ({ question, questionsData }: Props) => {
         </span>
       </div>
       {question?.terminatedAt ? (
-        <div className={styles.paragraph}>
-          <span>
-            {t('question.content.terminationTimePassed', {
-              timePassed: passedSince(question?.terminatedAt, i18n.language),
-            })}
-          </span>
-          <span>
-            {question?.terminatedAt &&
-              t('question.content.terminationDateTime', {
-                dateTime: moment(question?.terminatedAt)
-                  .locale(i18n.language)
-                  .format(DATE_TIME_FORMAT),
+        <>
+          <div className={styles.paragraph}>
+            <span>
+              {t('question.content.terminationTimePassed', {
+                timePassed: humanizeFromToNow(question?.terminatedAt, i18n.language),
               })}
-          </span>
-        </div>
+            </span>
+            <span>
+              {question?.terminatedAt &&
+                t('question.content.terminationDateTime', {
+                  dateTime: moment(question?.terminatedAt)
+                    .locale(i18n.language)
+                    .format(DATE_TIME_FORMAT),
+                })}
+            </span>
+          </div>
+          <div className={styles.paragraph}>
+            <span>
+              {t('question.content.liveFor', {
+                time: humanizeDuration(
+                  question?.terminatedAt,
+                  question?.createdAt,
+                  i18n.language
+                ),
+              })}
+            </span>
+          </div>
+        </>
       ) : null}
       {submittedTimes !== undefined ? (
         <div className={styles.paragraph}>

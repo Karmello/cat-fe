@@ -30,6 +30,7 @@ export default {
       terminationDateTime: '({{ dateTime }})',
       submittedTimes_one: 'Answered by {{ count }} user',
       submittedTimes: 'Answered by {{ count }} users',
+      liveFor: 'Live for {{ time }}',
     },
   },
   [Lang.PL]: {
@@ -61,6 +62,7 @@ export default {
       terminationDateTime: '({{ dateTime }})',
       submittedTimes_one: 'Odpowiedział {{ count }} użytkownik',
       submittedTimes: 'Odpowiedziało {{ count }} użytkowników',
+      liveFor: 'Dostępna przez {{ time }}',
     },
   },
 }

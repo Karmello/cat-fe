@@ -4,7 +4,7 @@ import { Header } from 'semantic-ui-react'
 
 import { Filter, IQuestion } from 'atw-shared/utils'
 import { UserAvatar } from 'client/components'
-import { passedSince } from 'client/services'
+import { humanizeFromToNow } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -71,21 +71,21 @@ const QuestionListItem = (props: Props) => {
             {displayCreatedAtInfo && (
               <div className={globalStyles.grayText}>
                 {t('question.content.creationTimePassed', {
-                  timePassed: passedSince(item.createdAt, i18n.language),
+                  timePassed: humanizeFromToNow(item.createdAt, i18n.language),
                 })}
               </div>
             )}
             {item.requestorAnsweredAt ? (
               <div className={globalStyles.grayText}>
                 {t('question.content.submissionTimePassed', {
-                  timePassed: passedSince(item.requestorAnsweredAt, i18n.language),
+                  timePassed: humanizeFromToNow(item.requestorAnsweredAt, i18n.language),
                 })}
               </div>
             ) : null}
             {displayTerminatedAtInfo ? (
               <div className={globalStyles.grayText}>
                 {t('question.content.terminationTimePassed', {
-                  timePassed: passedSince(item.terminatedAt, i18n.language),
+                  timePassed: humanizeFromToNow(item.terminatedAt, i18n.language),
                 })}
               </div>
             ) : null}

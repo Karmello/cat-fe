@@ -4,7 +4,7 @@ import { Header, Icon } from 'semantic-ui-react'
 import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'atw-shared/utils'
 import { useGetUserActivity } from 'client/api'
 import { List } from 'client/ui-building-blocks'
-import { passedSince, getQuestionUrl } from 'client/services'
+import { humanizeFromToNow, getQuestionUrl } from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './activity-list.module.scss'
@@ -38,7 +38,7 @@ const ActivityList = () => {
               {item.reportedAt && <span>{t('profilePage.activity.reported')}</span>}
               &nbsp;
               <span>
-                {passedSince(
+                {humanizeFromToNow(
                   item.createdAt ||
                     item.answeredAt ||
                     item.terminatedAt ||
