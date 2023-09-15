@@ -54,11 +54,11 @@ const NumOfAnswersInfo = ({ question, missingAnswersNo }: Props) => {
       <div>
         <Header as="h5" content={content} className={globalStyles.text} />
       </div>
-      <div>
-        {missingAnswersNo <= 0 && (
-          <Icon name="check" color="green" className={styles.numOfAnswersIcon} />
-        )}
-      </div>
+      {missingAnswersNo <= 0 && (
+        <div>
+          {<Icon name="check" color="green" className={styles.numOfAnswersIcon} />}
+        </div>
+      )}
     </div>
   )
 }

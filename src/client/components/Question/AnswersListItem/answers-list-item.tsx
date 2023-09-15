@@ -71,7 +71,14 @@ const AnswersListItem = ({
             />
           )}
           {checkBox && (
-            <Form.Checkbox disabled={disabled} {...checkBox} onChange={onClick} />
+            <Form.Checkbox
+              disabled={disabled}
+              {...checkBox}
+              onClick={e => {
+                e.stopPropagation()
+                onClick?.()
+              }}
+            />
           )}
         </div>
       </div>
