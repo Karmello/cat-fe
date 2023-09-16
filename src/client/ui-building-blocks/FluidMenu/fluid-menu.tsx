@@ -13,7 +13,7 @@ type MenuItem = {
   } | null
   disabled?: boolean
   hide?: boolean
-  onClick: (itemIndex: number) => void
+  onClick: (itemIndex: number) => boolean
 }
 
 type CustomMenuItem = {
@@ -51,8 +51,9 @@ const FluidMenu = ({
               if (hide) return null
 
               const onItemClick = () => {
-                setActiveItemIndex(i)
-                onClick(i)
+                if (onClick(i)) {
+                  setActiveItemIndex(i)
+                }
               }
 
               const isActive = activeItemIndex !== -1 && i === activeItemIndex
@@ -66,11 +67,7 @@ const FluidMenu = ({
                     content={label}
                     icon={<Icon {...icon} className={globalStyles.icon} />}
                     onClick={onItemClick}
-                    className={
-                      disabled || !isActive
-                        ? styles.menuItemBtn
-                        : styles.activeMenuItemBtn
-                    }
+                    className={isActive ? styles.activeMenuItemBtn : styles.menuItemBtn}
                   />
                 </div>
               )

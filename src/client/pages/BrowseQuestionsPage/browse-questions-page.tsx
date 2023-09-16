@@ -53,7 +53,6 @@ const BrowseQuestionsPage = () => {
   }, [])
 
   const { data, refetch, isLoading, isFetching } = useGetQuestions({
-    showQuestionModal,
     params: {
       filter: tabKey,
       user,
@@ -73,6 +72,13 @@ const BrowseQuestionsPage = () => {
       }
     },
   })
+
+  useEffect(() => {
+    if (!showQuestionModal) {
+      refetch()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showQuestionModal])
 
   const onSubmitClick = data => {
     if (data.search !== search || data.categories.toString() !== categories.toString()) {
@@ -122,6 +128,9 @@ const BrowseQuestionsPage = () => {
                   tabKey: visibleMenuItems[i].filter,
                   pageNo: 1,
                 }))
+                return true
+              } else {
+                return false
               }
             },
           }))}

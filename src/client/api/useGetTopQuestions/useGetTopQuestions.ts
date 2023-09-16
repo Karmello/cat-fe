@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'atw-shared/utils'
+import { TEN_MINUTES_IN_MS } from 'client/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
 type TData = {
@@ -17,8 +18,6 @@ type Args = {
   showQuestionModal: boolean
   onError?: (err: TError) => void
 }
-
-const TEN_MINUTES = 1000 * 60 * 10
 
 export default (args: Args) => {
   const { pathname } = useLocation()
@@ -54,9 +53,9 @@ export default (args: Args) => {
   return useQuery<TData, TError>([ApiUrlPath.GetQuestions, Filter.Top], getTopQuestions, {
     enabled: pathname === '/home' && !args.showQuestionModal,
     keepPreviousData: true,
-    refetchInterval: TEN_MINUTES,
+    refetchInterval: TEN_MINUTES_IN_MS,
     refetchIntervalInBackground: true,
-    staleTime: TEN_MINUTES,
+    staleTime: TEN_MINUTES_IN_MS,
     onError: args.onError,
   })
 }

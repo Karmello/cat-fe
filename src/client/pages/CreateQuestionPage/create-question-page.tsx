@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -19,7 +18,7 @@ import NewQuestionForm from './NewQuestionForm/new-question-form'
 const CreateQuestionPage = () => {
   const { t, i18n } = useTranslation()
 
-  const { navigateTo, goToCleanRoute } = usePage()
+  const { navigateTo } = usePage()
   const { showQuestionModal, toggleNoAccessModal } = useModalDialogContext()
   const { authUser } = useAppContext()
 
@@ -30,13 +29,6 @@ const CreateQuestionPage = () => {
     mutateAsync: createQuestion,
     isLoading: isCreatingQuestion,
   } = useCreateQuestion()
-
-  useEffect(() => {
-    if (!questionData) {
-      goToCleanRoute()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [questionData])
 
   const defaultValues = getCreateQuestionInitialValues()
 

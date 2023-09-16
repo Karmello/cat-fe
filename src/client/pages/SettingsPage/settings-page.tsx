@@ -32,7 +32,9 @@ const SettingsPage = () => {
       return () => {
         if (!queryClient.isFetching() && !queryClient.isMutating()) {
           setSettingsPageState({ tabNo })
+          return true
         }
+        return false
       }
     },
     [queryClient, setSettingsPageState]

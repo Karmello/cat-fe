@@ -176,6 +176,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
             {t('common.buttons.clear')}
           </Button>
           <Button
+            id="search-form-submit-btn"
             className={globalStyles.primaryBtn}
             content={t('common.buttons.search')}
             loading={isLoading}

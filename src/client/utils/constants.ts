@@ -100,3 +100,5 @@ export const getBrowseQuestionsFormConfig = (t: TFunction) => [
     icon: null,
   },
 ]
+
+export const TEN_MINUTES_IN_MS = 1000 * 60 * 10

@@ -10,6 +10,7 @@ import {
   IUser,
 } from 'atw-shared/utils'
 
+import { TEN_MINUTES_IN_MS } from 'client/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
 export type TData = {
@@ -22,7 +23,6 @@ type TError = {
 }
 
 type Args = {
-  showQuestionModal: boolean
   params: {
     filter: Filter
     user: IUser
@@ -50,9 +50,15 @@ export default (args: Args) => {
     const params = {} as ReqParams
     params.pageNo = String(pageNo)
     params.filter = filter
-    if (categories) params.categories = categories.join('_')
-    if (search) params.search = search
-    if (user) params.userId = user._id.toString()
+    if (categories.length > 0) {
+      params.categories = categories.join('_')
+    }
+    if (search) {
+      params.search = search
+    }
+    if (user) {
+      params.userId = user._id.toString()
+    }
     return params
   }
 
@@ -81,9 +87,11 @@ export default (args: Args) => {
   }
 
   return useQuery<TData, TError>([ApiUrlPath.GetQuestions, args.params], getQuestions, {
-    enabled: pathname === '/browse' && !args.showQuestionModal,
+    enabled: pathname === '/browse',
     keepPreviousData: true,
     cacheTime: 0,
+    refetchInterval: TEN_MINUTES_IN_MS,
+    refetchIntervalInBackground: true,
     onSuccess: args.onSuccess,
     onError: args.onError,
   })
