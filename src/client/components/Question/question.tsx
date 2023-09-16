@@ -7,18 +7,12 @@ import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
-import { QuestionSubmitFormValues } from 'client/utils'
+import { QUESTION_MODAL_ENTER_MS, QuestionSubmitFormValues } from 'client/utils'
 import { Loader } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
+import { useGetQuestion, useCreateAnswer, useUpdateAnswer } from 'client/api'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
-
-import {
-  useGetQuestion,
-  useCreateAnswer,
-  useUpdateAnswer,
-  useGetTopQuestions,
-} from 'client/api'
 
 import {
   getAccountStatus,
@@ -64,9 +58,10 @@ const Question = ({ questionId, questionsData }: Props) => {
   } = useGetQuestion({ questionId })
 
   useEffect(() => {
-    if (questionId) {
-      setIsInReanswerMode(false)
-      console.log('!!')
+    const runAsync = async () => {
+      if (showQuestionModal && isLoadingQuestion) {
+        await new Promise(resolve => setTimeout(resolve, QUESTION_MODAL_ENTER_MS))
+      }
       fetchQuestion().then(res => {
         if (res.isError && res.error?.msg) {
           toggleQuestionModal(false)
@@ -75,20 +70,21 @@ const Question = ({ questionId, questionsData }: Props) => {
             setTimeout(() => {
               navigateTo({ path: '/home' })
             })
-          } else if (pathname === '/home') {
-            fetchTopQuestions()
           }
         } else {
           fixScrollPosition(showQuestionModal)
         }
       })
     }
+    if (questionId) {
+      setIsInReanswerMode(false)
+      runAsync()
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionId])
 
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
   const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
-  const { refetch: fetchTopQuestions } = useGetTopQuestions({ showQuestionModal })
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => {

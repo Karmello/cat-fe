@@ -3,6 +3,7 @@ import { Modal, TransitionablePortal } from 'semantic-ui-react'
 
 import { Question, QuestionContextModals } from 'client/components'
 import { useModalDialogContext, usePage } from 'client/hooks'
+import { QUESTION_MODAL_ENTER_MS } from 'client/utils'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './question-modal.module.scss'
@@ -43,7 +44,7 @@ const QuestionModal = ({ questionsData, questionId }: Props) => {
     <>
       <TransitionablePortal
         open={showQuestionModal}
-        transition={{ animation: 'slide right', duration: 150 }}
+        transition={{ animation: 'slide right', duration: QUESTION_MODAL_ENTER_MS }}
       >
         <Modal
           className={styles.container}
