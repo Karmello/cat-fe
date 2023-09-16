@@ -7,7 +7,7 @@ import { Filter, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { QuestionsList } from 'client/components'
 import { SectionContainer, FluidMenu } from 'client/ui-building-blocks'
 import { useGetQuestions } from 'client/api'
-import { APP_ICONS, DEFAULT_THEME } from 'client/utils'
+import { DEFAULT_THEME, getBrowseQuestionsFormConfig } from 'client/utils'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 
 import {
@@ -86,57 +86,16 @@ const BrowseQuestionsPage = () => {
     }
   }
 
+  const formConfig = useMemo(() => {
+    return getBrowseQuestionsFormConfig(t)
+  }, [t])
+
   const showMenu =
     isAccountFull(accountStatus) &&
     tabKey !== Filter.All &&
     (!user || user._id.toString() === authUser._id.toString())
 
-  const FORM_CONFIG = useMemo(() => {
-    return [
-      {
-        filter: Filter.NotAnswered,
-        label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
-          Filter.NotAnswered
-        ],
-        icon: APP_ICONS.notAnswered,
-      },
-      {
-        filter: Filter.Answered,
-        label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
-          Filter.Answered
-        ],
-        icon: APP_ICONS.answered,
-      },
-      {
-        filter: Filter.Created,
-        label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
-          Filter.Created
-        ],
-        icon: APP_ICONS.created,
-      },
-      {
-        filter: Filter.Followed,
-        label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
-          Filter.Followed
-        ],
-        icon: APP_ICONS.followed,
-      },
-      {
-        filter: Filter.Terminated,
-        label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
-          Filter.Terminated
-        ],
-        icon: APP_ICONS.terminate,
-      },
-      {
-        filter: Filter.All,
-        label: '',
-        icon: null,
-      },
-    ]
-  }, [t])
-
-  const visibleMenuItems = FORM_CONFIG.filter(({ label }) => label)
+  const visibleMenuItems = formConfig.filter(({ label }) => label)
 
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
