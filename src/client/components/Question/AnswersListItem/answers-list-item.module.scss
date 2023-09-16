@@ -6,7 +6,11 @@
   border-radius: 5px;
 }
 
-.border {
+.table:not(:last-child) {
+  border: 1px solid var(--highlighted-text-bg);
+}
+
+.table:not(.marked):not(:last-child) {
   border: 1px solid var(--border);
 }
 
@@ -17,6 +21,7 @@
 @media (hover: hover) {
   .tableHovered:hover {
     background-color: var(--highlighted-text-bg) !important;
+    border: 1px solid var(--highlighted-text-bg) !important;
   }
 }
 

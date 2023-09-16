@@ -39,7 +39,6 @@ const AnswersListItem = ({
         className={classNames(
           styles.table,
           highlightOnHover && !disabled && styles.tableHovered,
-          styles.border,
           marked && styles.marked,
           onClick ? styles.pointer : undefined
         )}
