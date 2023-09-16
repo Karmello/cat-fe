@@ -51,7 +51,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
     watch,
     register,
     handleSubmit,
-    formState: { isDirty },
+    formState: { isDirty, isSubmitting },
   } = form
 
   const search = watch('search')
@@ -123,14 +123,17 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
       )}
       <Form
         onSubmit={handleSubmit(data => {
-          if (!isLoading) {
-            onSubmitClick(data)
-          }
+          return new Promise(resolve => {
+            if (!isLoading) {
+              onSubmitClick(data)
+            } else {
+              resolve(true)
+            }
+          })
         })}
       >
         <Form.Dropdown
           label={t('browseQuestionsPage.fields.categories.label')}
-          disabled={isLoading}
           control={() => (
             <Controller
               control={form.control}
@@ -148,7 +151,6 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
                     noResultsMessage={t(
                       'browseQuestionsPage.fields.categories.noResultsMessage'
                     )}
-                    disabled={isLoading}
                     search
                     selection
                     fluid
@@ -163,7 +165,6 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
         <Form.Input
           label={t('browseQuestionsPage.fields.search.label')}
           input={searchInput}
-          disabled={isLoading}
         />
         <Divider hidden />
         <div className={globalStyles.centered}>
@@ -179,7 +180,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
             id="search-form-submit-btn"
             className={globalStyles.primaryBtn}
             content={t('common.buttons.search')}
-            loading={isLoading}
+            loading={isSubmitting}
           />
         </div>
       </Form>

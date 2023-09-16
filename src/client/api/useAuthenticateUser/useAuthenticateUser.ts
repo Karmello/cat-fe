@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
-import { AuthenticationFormValues } from 'client/utils'
+import { AuthenticationFormValues, MIN_INIT_REQ_TIME_MS } from 'client/utils'
 
 import {
   fetch,
@@ -41,7 +41,7 @@ export default ({ authType, onSuccess, onError }: Args) => {
         body: credentials ? JSON.stringify(credentials) : null,
         signal: abortController.signal,
       },
-      1000
+      MIN_INIT_REQ_TIME_MS
     )
 
     abortController.clear()

@@ -64,10 +64,8 @@ const Question = ({ questionId, questionsData }: Props) => {
   } = useGetQuestion({ questionId })
 
   useEffect(() => {
-    const runAsync = async () => {
-      if (showQuestionModal && isLoadingQuestion) {
-        await new Promise(resolve => setTimeout(resolve, 200))
-      }
+    if (questionId) {
+      setIsInReanswerMode(false)
       fetchQuestion().then(res => {
         if (res.isError && res.error?.msg) {
           toggleQuestionModal(false)
@@ -83,10 +81,6 @@ const Question = ({ questionId, questionsData }: Props) => {
           fixScrollPosition(showQuestionModal)
         }
       })
-    }
-    if (questionId) {
-      setIsInReanswerMode(false)
-      runAsync()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionId])

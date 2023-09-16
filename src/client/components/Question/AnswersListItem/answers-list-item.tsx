@@ -33,6 +33,12 @@ const AnswersListItem = ({
   count,
   onClick,
 }: Props) => {
+  const onItemClick = () => {
+    if (disabled) {
+      return
+    }
+    onClick?.()
+  }
   return (
     <>
       <div
@@ -40,42 +46,25 @@ const AnswersListItem = ({
           styles.table,
           highlightOnHover && !disabled && styles.tableHovered,
           marked && styles.marked,
-          onClick ? styles.pointer : undefined
+          !disabled && onClick ? styles.pointer : undefined
         )}
-        onClick={onClick}
+        onClick={onItemClick}
       >
         <div className={styles.rowNoCell}>
-          <Header
-            className={globalStyles.text}
-            as="h4"
-            content={index + 1 + '.'}
-            disabled={disabled}
-          />
+          <Header className={globalStyles.text} as="h4" content={index + 1 + '.'} />
         </div>
         <div className={styles.contentCell}>
-          <Header
-            className={globalStyles.text}
-            as="h4"
-            content={content}
-            disabled={disabled}
-          />
+          <Header className={globalStyles.text} as="h4" content={content} />
         </div>
         <div className={styles.rightCell}>
-          {count && (
-            <Header
-              className={globalStyles.text}
-              as="h4"
-              disabled={disabled}
-              content={count.item}
-            />
-          )}
+          {count && <Header className={globalStyles.text} as="h4" content={count.item} />}
           {checkBox && (
             <Form.Checkbox
               disabled={disabled}
               {...checkBox}
               onClick={e => {
                 e.stopPropagation()
-                onClick?.()
+                onItemClick?.()
               }}
             />
           )}
@@ -86,12 +75,7 @@ const AnswersListItem = ({
           <div className={styles.rowNoCell} />
           <div className={styles.contentCell} />
           <div className={styles.rightCell}>
-            <Header
-              className={globalStyles.text}
-              as="h4"
-              disabled={disabled}
-              content={count.total}
-            />
+            <Header className={globalStyles.text} as="h4" content={count.total} />
           </div>
         </div>
       ) : null}

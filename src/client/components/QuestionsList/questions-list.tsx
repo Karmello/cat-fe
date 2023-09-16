@@ -9,6 +9,7 @@ import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import QuestionListItem from './question-list-item'
+import styles from './question-list.module.scss'
 
 type Props = {
   questionsData: TQuestionsData
@@ -52,7 +53,7 @@ const QuestionsList = ({
     }
   }
 
-  const renderItem = (item: IQuestion, i: number) => {
+  const renderItem = (item: IQuestion) => {
     const onItemClick = () => {
       if (!isLoading && !isFetching) {
         navigateTo({
@@ -65,7 +66,7 @@ const QuestionsList = ({
 
     return (
       <QuestionListItem
-        key={i}
+        key={item._id.toString()}
         activePage={activePage}
         item={item}
         isFetching={isLoading || isFetching}
@@ -75,7 +76,7 @@ const QuestionsList = ({
   }
 
   return (
-    <>
+    <div className={styles.container}>
       <List
         data={questionsData}
         renderItem={renderItem}
@@ -95,7 +96,7 @@ const QuestionsList = ({
           />
         </>
       )}
-    </>
+    </div>
   )
 }
 

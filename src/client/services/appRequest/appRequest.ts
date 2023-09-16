@@ -1,8 +1,7 @@
 import { displayRequestTimeoutError, getLocalLastUserConfig } from 'client/services'
-import { DEFAULT_LANG } from 'client/utils'
+import { DEFAULT_LANG, MIN_REQ_TIME_MS } from 'client/utils'
 
 const API_PATH = process.env.API_PATH
-const MIN_REQ_TIME_MS = 250
 
 export const getAbortController = (
   timeout: number // in seconds
