@@ -30,11 +30,13 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
       if (data?.msg) {
         displaySnackBar(data.msg)
       }
-      if (pathname === '/question') {
-        navigateTo({ path: '/browse', preventScroll: true })
-      } else {
-        goToCleanRoute()
-      }
+      setTimeout(() => {
+        if (pathname === '/question') {
+          navigateTo({ path: '/browse' })
+        } else {
+          goToCleanRoute(true)
+        }
+      })
     },
     onError: err => {
       setListActiveQuestionId(null)

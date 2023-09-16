@@ -47,8 +47,8 @@ export default () => {
     }
   }
 
-  const goToCleanRoute = () => {
-    navigateTo({ path: pathname })
+  const goToCleanRoute = (preventScroll?: boolean) => {
+    navigateTo({ path: pathname, preventScroll })
   }
 
   const checkQueryParams = (path: string, search: string): boolean => {

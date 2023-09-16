@@ -2,7 +2,7 @@ import { Header, Divider } from 'semantic-ui-react'
 
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { getAccountStatus } from 'client/services'
-import { useAppContext, usePage } from 'client/hooks'
+import { useAppContext } from 'client/hooks'
 import { UserAvatar } from 'client/components'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
@@ -19,14 +19,13 @@ type Props = {
 
 const TitleBox = ({ question, questionsData }: Props) => {
   const { authUser } = useAppContext()
-  const { navigateTo } = usePage()
 
   const accountStatus = getAccountStatus(authUser)
 
   const displayAsTerminated = authUser && question?.terminatedAt
 
   const onAvatarClick = () => {
-    navigateTo({ path: '/profile', query: { _id: question.creatorId.toString() } })
+    window.open('/profile?_id=' + question.creatorId, '_blank')
   }
 
   return (

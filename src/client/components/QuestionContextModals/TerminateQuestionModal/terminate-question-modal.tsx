@@ -3,7 +3,7 @@ import { Button, Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'
-import { useTerminateQuestion, useGetQuestion } from 'client/api'
+import { useTerminateQuestion } from 'client/api'
 import { ModalDialog } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
@@ -20,14 +20,9 @@ const TerminateQuestionModal = ({ questionId }: Props) => {
   const { showTerminateQuestionModal, toggleTerminateQuestionModal } =
     useModalDialogContext()
 
-  const { refetch: refetchQuestion } = useGetQuestion({
-    questionId,
-  })
-
   const { mutateAsync: terminateQuestion, isLoading: isTerminating } =
     useTerminateQuestion({
       onSuccess: data => {
-        refetchQuestion()
         toggleTerminateQuestionModal(false)
         if (data?.msg) {
           displaySnackBar(data.msg)

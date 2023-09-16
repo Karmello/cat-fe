@@ -5,7 +5,7 @@ import { useGetTopUsers } from 'client/api'
 import { UserAvatar } from 'client/components'
 import { List } from 'client/ui-building-blocks'
 import { formatUsername } from 'client/helpers'
-import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
+import { useAppContext, usePage } from 'client/hooks'
 
 import styles from './users-list.module.scss'
 
@@ -14,8 +14,7 @@ const UsersList = () => {
   const { navigateTo } = usePage()
 
   const { authUser } = useAppContext()
-  const { showQuestionModal } = useModalDialogContext()
-  const { data, isLoading, isFetching } = useGetTopUsers(showQuestionModal)
+  const { data, isLoading, isFetching } = useGetTopUsers()
 
   const renderItem = (user: IUser) => {
     const _id = user._id.toString()

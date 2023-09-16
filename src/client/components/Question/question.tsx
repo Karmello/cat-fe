@@ -66,6 +66,7 @@ const Question = ({ questionId, questionsData }: Props) => {
   useEffect(() => {
     if (questionId) {
       setIsInReanswerMode(false)
+      console.log('!!')
       fetchQuestion().then(res => {
         if (res.isError && res.error?.msg) {
           toggleQuestionModal(false)

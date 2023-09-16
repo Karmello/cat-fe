@@ -23,6 +23,7 @@ type TError = {
 }
 
 type Args = {
+  showQuestionModal: boolean
   params: {
     filter: Filter
     user: IUser
@@ -87,7 +88,7 @@ export default (args: Args) => {
   }
 
   return useQuery<TData, TError>([ApiUrlPath.GetQuestions, args.params], getQuestions, {
-    enabled: pathname === '/browse',
+    enabled: pathname === '/browse' && !args.showQuestionModal,
     keepPreviousData: true,
     cacheTime: 0,
     refetchInterval: TEN_MINUTES_IN_MS,

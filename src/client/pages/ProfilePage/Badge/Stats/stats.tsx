@@ -37,4 +37,11 @@ const Stats = ({ count }: Props) => {
   )
 }
 
+Stats.defaultProps = {
+  count: {
+    questions: 0,
+    answers: 0,
+  },
+}
+
 export default Stats

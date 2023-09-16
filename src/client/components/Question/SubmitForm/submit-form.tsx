@@ -165,6 +165,7 @@ const SubmitForm = ({
             <Button
               className={globalStyles.secondaryBtn}
               content={t('common.buttons.cancel')}
+              disabled={isAnswerListItemDisabled}
               onClick={onCancelClick}
             />
           )}

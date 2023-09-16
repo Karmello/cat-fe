@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
-import { IQuestion } from 'atw-shared/utils'
+import { Filter, IQuestion } from 'atw-shared/utils'
 import { ContextMenu as ReusableContextMenu } from 'client/ui-building-blocks'
 import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
@@ -29,7 +29,7 @@ const ContextMenu = ({
     toggleDeleteQuestionModal,
   } = useModalDialogContext()
 
-  const { authUser } = useAppContext()
+  const { authUser, browseQuestionsPageState } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
 
   let isDeletable = false
@@ -40,11 +40,15 @@ const ContextMenu = ({
 
   if (authUser && question) {
     if (isAccountFull(accountStatus)) {
-      isDeletable = authUser._id === question.creatorId && pathname !== '/random'
+      isDeletable =
+        authUser._id === question.creatorId &&
+        pathname === '/browse' &&
+        browseQuestionsPageState.tabKey === Filter.Created
       isTerminatable =
         authUser._id === question.creatorId &&
         !question.terminatedAt &&
-        pathname !== '/random'
+        pathname === '/browse' &&
+        browseQuestionsPageState.tabKey === Filter.Created
       isReportable = authUser._id !== question.creatorId
     }
 

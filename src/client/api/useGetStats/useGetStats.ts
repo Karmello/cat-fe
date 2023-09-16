@@ -17,7 +17,7 @@ type TError = {
   msg: AppMsg
 }
 
-export default (showQuestionModal: boolean) => {
+export default () => {
   const { pathname } = useLocation()
 
   const getStats = async () => {
@@ -35,9 +35,8 @@ export default (showQuestionModal: boolean) => {
   }
 
   return useQuery<TData, TError>([ApiUrlPath.GetStats], getStats, {
-    enabled: pathname === '/home' && !showQuestionModal,
+    enabled: pathname === '/home',
     refetchInterval: TEN_MINUTES_IN_MS,
     refetchIntervalInBackground: true,
-    staleTime: TEN_MINUTES_IN_MS,
   })
 }

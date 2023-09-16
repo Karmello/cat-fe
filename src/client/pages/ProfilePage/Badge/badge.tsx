@@ -5,7 +5,6 @@ import classNames from 'classnames'
 import { Filter, IUser } from 'atw-shared/utils'
 import { COUNTRY_FLAG_SIZE } from 'client/utils'
 import { useGetCountries } from 'client/api'
-import { Loader } from 'client/ui-building-blocks'
 import { formatUsername } from 'client/helpers'
 import { usePage, useAppContext } from 'client/hooks'
 
@@ -71,105 +70,85 @@ const Badge = ({ data, isLoading }: Props) => {
     isAccountFull(accountStatus) && data?.count.questions > 0
 
   return (
-    <>
-      <Loader active={isLoading} />
-      {!isLoading && (
-        <div className={styles.infoRows}>
-          <div className={styles.flex}>
-            <div>
-              <Header
-                className={classNames(globalStyles.text, styles.username)}
-                as="h3"
-                content={formatUsername(data?.user.username)}
-              />
-            </div>
-            {displayFullAccountIcon && (
-              <div>
-                <Popup
-                  inverted
-                  content={t('profilePage.badge.fullAccount')}
-                  trigger={
-                    <Icon
-                      name="star"
-                      color="yellow"
-                      size="large"
-                      className={styles.fullAccountIcon}
-                    />
-                  }
-                  className={globalStyles.popup}
-                />
-              </div>
-            )}
-          </div>
-          <div>
-            <Popup
-              inverted
-              content={countryLabel}
-              trigger={
-                <img
-                  src={src}
-                  width={COUNTRY_FLAG_SIZE}
-                  height={COUNTRY_FLAG_SIZE / 1.2}
-                />
-              }
-              className={globalStyles.popup}
-            />
-          </div>
-          <div className={styles.flex}>
-            <div>
-              <Header as="h4">
-                <a
-                  className={globalStyles.normalWeightText}
-                  href={'mailto:' + data?.user.email}
-                >
-                  {data?.user.email}
-                </a>
-              </Header>
-            </div>
-            {displayEmailConfirmedIcon && (
-              <div>
-                <Popup
-                  inverted
-                  content={t('profilePage.badge.emailStatus.confirmed')}
-                  trigger={
-                    <Icon
-                      name="check"
-                      color="green"
-                      className={styles.emailConfirmedIcon}
-                    />
-                  }
-                  className={globalStyles.popup}
-                />
-              </div>
-            )}
-          </div>
-          <div>
-            <Header
-              className={globalStyles.normalWeightText}
-              as="h4"
-              content={t('profilePage.badge.userSinceInfo', {
-                timePassed: humanizeFromToNow(
-                  data?.user.config.registeredAt,
-                  i18n.language
-                ),
-              })}
-            />
-          </div>
-          <Divider hidden />
-          <Divider />
-          <Stats count={data?.count} />
-          <Divider section />
-          <div className={globalStyles.centered}>
-            <Button
-              content={t('profilePage.buttons.goToQuestions')}
-              disabled={!enableGoToQuestionsButton}
-              onClick={onUserQuestionsClick}
-              className={globalStyles.tertiaryBtn}
-            />
-          </div>
+    <div className={styles.infoRows}>
+      <div className={styles.flex}>
+        <div>
+          <Header
+            className={classNames(globalStyles.text, styles.username)}
+            as="h3"
+            content={formatUsername(data?.user.username)}
+          />
         </div>
-      )}
-    </>
+        <div style={{ visibility: displayFullAccountIcon ? 'visible' : 'hidden' }}>
+          <Popup
+            inverted
+            content={t('profilePage.badge.fullAccount')}
+            trigger={
+              <Icon
+                name="star"
+                color="yellow"
+                size="large"
+                className={styles.fullAccountIcon}
+              />
+            }
+            className={globalStyles.popup}
+          />
+        </div>
+      </div>
+      <div className={styles.flex}>
+        <div>
+          <Header as="h4">
+            <a
+              className={globalStyles.normalWeightText}
+              href={'mailto:' + data?.user.email}
+            >
+              {data?.user.email}
+            </a>
+          </Header>
+        </div>
+        <div style={{ visibility: displayEmailConfirmedIcon ? 'visible' : 'hidden' }}>
+          <Popup
+            inverted
+            content={t('profilePage.badge.emailStatus.confirmed')}
+            trigger={
+              <Icon name="check" color="green" className={styles.emailConfirmedIcon} />
+            }
+            className={globalStyles.popup}
+          />
+        </div>
+      </div>
+      <div style={{ visibility: !isLoading ? 'visible' : 'hidden' }}>
+        <Header
+          className={globalStyles.normalWeightText}
+          as="h4"
+          content={t('profilePage.badge.userSinceInfo', {
+            timePassed: humanizeFromToNow(data?.user.config.registeredAt, i18n.language),
+          })}
+        />
+      </div>
+      <div style={{ visibility: !isLoading ? 'visible' : 'hidden' }}>
+        <Popup
+          inverted
+          content={countryLabel}
+          trigger={
+            <img src={src} width={COUNTRY_FLAG_SIZE} height={COUNTRY_FLAG_SIZE / 1.2} />
+          }
+          className={globalStyles.popup}
+        />
+      </div>
+      <Divider hidden />
+      <Divider />
+      <Stats count={data?.count} />
+      <Divider section />
+      <div className={globalStyles.centered}>
+        <Button
+          content={t('profilePage.buttons.goToQuestions')}
+          disabled={!enableGoToQuestionsButton}
+          onClick={onUserQuestionsClick}
+          className={globalStyles.tertiaryBtn}
+        />
+      </div>
+    </div>
   )
 }
 

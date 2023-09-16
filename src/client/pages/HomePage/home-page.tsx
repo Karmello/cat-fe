@@ -25,7 +25,7 @@ const HomePage = () => {
   const { setBrowseQuestionsPageState, authUser } = useAppContext()
   const { showQuestionModal } = useModalDialogContext()
 
-  const stats = useGetStats(showQuestionModal)
+  const stats = useGetStats()
 
   const topQuestions = useGetTopQuestions({
     showQuestionModal,

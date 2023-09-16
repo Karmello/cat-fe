@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Divider, Segment } from 'semantic-ui-react'
+import { Segment } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
@@ -69,37 +69,40 @@ const ProfilePage = () => {
   })
 
   return (
-    <SectionContainer
-      iconName="user"
-      title={t('profilePage.header')}
-      minHeight="auto"
-      contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
-      noBottomSpacing={isProfileUserAuthUser}
-    >
-      {!isError && (
-        <Segment className={styles.container}>
-          <div className={styles.grid}>
-            <div className={styles.badgeContainer}>
-              <Badge
-                data={profilePageData?.data}
-                isLoading={isFetching || (!isSuccess && !isError)}
-              />
+    <>
+      <SectionContainer
+        iconName="user"
+        title={t('profilePage.header')}
+        minHeight="auto"
+        contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
+      >
+        {!isError && (
+          <Segment className={styles.container}>
+            <div className={styles.grid}>
+              <div className={styles.badgeContainer}>
+                <Badge
+                  data={profilePageData?.data}
+                  isLoading={isFetching || (!isSuccess && !isError)}
+                />
+              </div>
+              <div className={styles.avatarContainer}>
+                {!isFetching && profilePageData && (
+                  <UserAvatar
+                    userId={profilePageData.data?.user._id.toString()}
+                    size="L"
+                  />
+                )}
+              </div>
             </div>
-            <div className={styles.avatarContainer}>
-              {!isFetching && profilePageData && (
-                <UserAvatar userId={profilePageData.data?.user._id.toString()} size="L" />
-              )}
-            </div>
-          </div>
-        </Segment>
-      )}
-      {isProfileUserAuthUser && (
+          </Segment>
+        )}
+      </SectionContainer>
+      {isSuccess && isProfileUserAuthUser && (
         <Segment basic>
           <ActivityList />
-          <Divider hidden />
         </Segment>
       )}
-    </SectionContainer>
+    </>
   )
 }
 

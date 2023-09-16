@@ -55,7 +55,6 @@ export default (args: Args) => {
     keepPreviousData: true,
     refetchInterval: TEN_MINUTES_IN_MS,
     refetchIntervalInBackground: true,
-    staleTime: TEN_MINUTES_IN_MS,
     onError: args.onError,
   })
 }
