@@ -27,6 +27,7 @@ module.exports = {
     filename: 'js/[name].js',
   },
   optimization: {
+    usedExports: isDevMode,
     minimizer: [new TerserPlugin({ extractComments: false }), new CssMinimizerPlugin()],
     runtimeChunk: {
       name: 'runtime',
