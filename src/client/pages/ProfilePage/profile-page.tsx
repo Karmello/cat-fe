@@ -86,12 +86,10 @@ const ProfilePage = () => {
                 />
               </div>
               <div className={styles.avatarContainer}>
-                {!isFetching && profilePageData && (
-                  <UserAvatar
-                    userId={profilePageData.data?.user._id.toString()}
-                    size="L"
-                  />
-                )}
+                <UserAvatar
+                  userId={profilePageData?.data?.user._id.toString()}
+                  size="L"
+                />
               </div>
             </div>
           </Segment>
