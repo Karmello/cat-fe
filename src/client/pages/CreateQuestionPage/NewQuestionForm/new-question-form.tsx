@@ -16,18 +16,10 @@ import {
 
 import { FluidMenu } from 'client/ui-building-blocks'
 import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
-import { getLocalLastUserConfig } from 'client/services'
+import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './new-question-form.module.scss'
-
-import surveyCreateImgLight from 'src/client/assets/survey-create-light.png'
-import surveyCreateImgDark from 'src/client/assets/survey-create-dark.png'
-
-const surveyCreateImg = {
-  light: surveyCreateImgLight,
-  dark: surveyCreateImgDark,
-}
 
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
@@ -170,7 +162,7 @@ const NewQuestionForm = ({
       })}
     >
       <FluidMenu
-        imageSrc={surveyCreateImg[currentTheme]}
+        imageSrc={getAssetUrl(`survey-create-${currentTheme}.png`)}
         imageHeight="100px"
         customMenuItems={[
           {

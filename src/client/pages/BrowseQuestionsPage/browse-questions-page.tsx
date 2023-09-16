@@ -15,17 +15,10 @@ import {
   getLocalLastUserConfig,
   isAccountFull,
   getAccountStatus,
+  getAssetUrl,
 } from 'client/services'
 
 import SearchForm from './SearchForm/search-form'
-
-import surveyBrowseImgLight from 'src/client/assets/survey-browse-light.png'
-import surveyBrowseImgDark from 'src/client/assets/survey-browse-dark.png'
-
-const surveyBrowseImg = {
-  light: surveyBrowseImgLight,
-  dark: surveyBrowseImgDark,
-}
 
 const BrowseQuestionsPage = () => {
   const { t } = useTranslation()
@@ -109,7 +102,7 @@ const BrowseQuestionsPage = () => {
         noBottomSpacing
       >
         <FluidMenu
-          imageSrc={surveyBrowseImg[currentTheme]}
+          imageSrc={getAssetUrl(`survey-browse-${currentTheme}.png`)}
           imageHeight="90px"
           menuItems={visibleMenuItems.map(({ label, icon }) => ({
             label,

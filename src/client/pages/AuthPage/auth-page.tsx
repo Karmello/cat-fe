@@ -6,6 +6,7 @@ import {
   parseApiErrors,
   getLocalLastUserConfig,
   startUserSocket,
+  getAssetUrl,
 } from 'client/services'
 
 import {
@@ -34,7 +35,6 @@ import RegisterForm from './RegisterForm/register-form'
 import RecoverPasswordForm from './RecoverPasswordForm/recover-password-form'
 
 import styles from './auth-page.module.scss'
-import logoImg from 'src/client/assets/logo.png'
 
 const AuthPage = () => {
   const { t, i18n } = useTranslation()
@@ -181,7 +181,7 @@ const AuthPage = () => {
       <SectionContainer {...sectionContainerConfig[activeForm]}>
         {activeForm !== FormName.RegistrationForm && (
           <div className={styles.imageContainer}>
-            <img src={logoImg} />
+            <img src={getAssetUrl('logo.png')} />
           </div>
         )}
         <div className={styles.formContainer}>

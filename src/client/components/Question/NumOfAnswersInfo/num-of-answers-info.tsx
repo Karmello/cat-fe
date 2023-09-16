@@ -3,19 +3,11 @@ import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'atw-shared/utils'
 import { DEFAULT_THEME } from 'client/utils'
-import { getLocalLastUserConfig } from 'client/services'
+import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './num-of-answers-info.module.scss'
-
-import iconImgLight from 'src/client/assets/survey-submit-light.png'
-import iconImgDark from 'src/client/assets/survey-submit-dark.png'
-
-const iconImg = {
-  light: iconImgLight,
-  dark: iconImgDark,
-}
 
 type Props = {
   question: IQuestion
@@ -49,7 +41,7 @@ const NumOfAnswersInfo = ({ question, missingAnswersNo }: Props) => {
   return (
     <div className={styles.numOfAnswersInfoSection}>
       <div>
-        <img src={iconImg[currentTheme]} />
+        <img src={getAssetUrl(`survey-submit-${currentTheme}.png`)} />
       </div>
       <div>
         <Header as="h5" content={content} className={globalStyles.text} />
