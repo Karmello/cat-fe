@@ -37,8 +37,7 @@ const Footer = () => {
               content={t('rootPage.footer.section1.header')}
               className={styles.header}
             />
-            <Header
-              as="h4"
+            <Header.Content
               inverted
               content={t('rootPage.footer.section1.content')}
               className={styles.content}
@@ -63,8 +62,7 @@ const Footer = () => {
               content={t('rootPage.footer.section3.header')}
               className={styles.header}
             />
-            <Header
-              as="h4"
+            <Header.Content
               inverted
               content={t('rootPage.footer.section3.content')}
               className={styles.content}
@@ -87,8 +85,7 @@ const Footer = () => {
               content={t('rootPage.footer.section2.header')}
               className={styles.header}
             />
-            <Header
-              as="h4"
+            <Header.Content
               inverted
               content={t('rootPage.footer.section2.content')}
               className={styles.content}

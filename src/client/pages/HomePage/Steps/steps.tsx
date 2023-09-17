@@ -17,8 +17,7 @@ const Steps = () => {
           content={t('homePage.steps.browse.title')}
           icon={<Icon name="search" className={globalStyles.icon} />}
         />
-        <Header
-          as="h4"
+        <Header.Content
           className={styles.content}
           content={t('homePage.steps.browse.description')}
         />
@@ -30,8 +29,7 @@ const Steps = () => {
           content={t('homePage.steps.answer.title')}
           icon={<Icon name="checkmark" className={globalStyles.icon} />}
         />
-        <Header
-          as="h4"
+        <Header.Content
           className={styles.content}
           content={t('homePage.steps.answer.description')}
         />
@@ -43,8 +41,7 @@ const Steps = () => {
           content={t('homePage.steps.create.title')}
           icon={<Icon name="write" className={globalStyles.icon} />}
         />
-        <Header
-          as="h4"
+        <Header.Content
           className={styles.content}
           content={t('homePage.steps.create.description')}
         />
@@ -56,8 +53,7 @@ const Steps = () => {
           content={t('homePage.steps.share.title')}
           icon={<Icon name="share square" className={globalStyles.icon} />}
         />
-        <Header
-          as="h4"
+        <Header.Content
           className={styles.content}
           content={t('homePage.steps.share.description')}
         />

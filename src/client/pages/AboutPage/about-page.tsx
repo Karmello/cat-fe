@@ -30,9 +30,9 @@ const AboutPage = () => {
           const content = section.content ? (
             <div className={styles.content}>
               {section.content.map((paragraph: string, i: number) => (
-                <Header key={i} as="h4" className={styles.paragraph}>
+                <Header.Content key={i} className={styles.paragraph}>
                   {paragraph}
-                </Header>
+                </Header.Content>
               ))}
             </div>
           ) : null
