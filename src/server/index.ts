@@ -36,7 +36,13 @@ app.use(
         'flagsapi.com',
         'atw-fe-assets.s3.eu-central-1.amazonaws.com',
       ],
-      'connect-src': ["'self'", 'ask-the-world-*.s3.eu-central-1.amazonaws.com'],
+      'connect-src': [
+        "'self'",
+        'ask-the-world-local.s3.eu-central-1.amazonaws.com',
+        'ask-the-world-development.s3.eu-central-1.amazonaws.com',
+        'ask-the-world-staging.s3.eu-central-1.amazonaws.com',
+        'ask-the-world-production.s3.eu-central-1.amazonaws.com',
+      ],
     },
   })
 )
