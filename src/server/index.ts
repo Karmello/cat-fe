@@ -33,6 +33,7 @@ app.use(
       ...helmet.contentSecurityPolicy.getDefaultDirectives(),
       'img-src': [
         "'self'",
+        'blob: data',
         'flagsapi.com',
         'atw-fe-assets.s3.eu-central-1.amazonaws.com',
       ],
