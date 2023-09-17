@@ -31,8 +31,8 @@ app.use(
   helmet.contentSecurityPolicy({
     directives: {
       ...helmet.contentSecurityPolicy.getDefaultDirectives(),
-      'img-src': ['flagsapi.com', 'atw-fe-assets.s3.eu-central-1.amazonaws.com'],
-      'connect-src': ['ask-the-world-production.s3.eu-central-1.amazonaws.com'],
+      'img-src': ['flagsapi.com', 's3.eu-central-1.amazonaws.com'],
+      'connect-src': ['s3.eu-central-1.amazonaws.com'],
     },
   })
 )
