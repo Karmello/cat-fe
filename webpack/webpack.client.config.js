@@ -107,7 +107,17 @@ module.exports = {
         test: /\.css$/,
         include:
           /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite|react-toastify)[/\\]/,
-        use: [MiniCssExtractPlugin.loader, 'css-loader'],
+        use: [
+          // MiniCssExtractPlugin.loader,
+          {
+            loader: 'style-loader',
+            options: {
+              insert: 'head',
+              injectType: 'singletonStyleTag',
+            },
+          },
+          'css-loader',
+        ],
       },
       {
         test: /\.(ttf|eot|woff|woff2)$/,

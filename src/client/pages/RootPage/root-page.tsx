@@ -1,4 +1,4 @@
-import { useEffect, useMemo, lazy, Suspense } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
@@ -8,6 +8,18 @@ import { DEFAULT_LANG, DEFAULT_THEME, MIN_INIT_REQ_TIME_MS } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
 import { Loader } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
+
+import {
+  AuthPage,
+  ProfilePage,
+  SettingsPage,
+  QuestionPage,
+  HomePage,
+  BrowseQuestionsPage,
+  RandomQuestionPage,
+  CreateQuestionPage,
+  AboutPage,
+} from 'client/pages'
 
 import {
   displaySnackBar,
@@ -22,22 +34,6 @@ import TopBar from './TopBar/top-bar'
 import Footer from './Footer/footer'
 import AccountActivationMsg from './AccountActivationMsg/account-activation-msg'
 import PageContainer from './PageContainer/page-container'
-
-const AuthPage = lazy(() => import('../AuthPage/auth-page'))
-const ProfilePage = lazy(() => import('../ProfilePage/profile-page'))
-const SettingsPage = lazy(() => import('../SettingsPage/settings-page'))
-const QuestionPage = lazy(() => import('../QuestionPage/question-page'))
-const HomePage = lazy(() => import('../HomePage/home-page'))
-const BrowseQuestionsPage = lazy(
-  () => import('../BrowseQuestionsPage/browse-questions-page')
-)
-const RandomQuestionPage = lazy(
-  () => import('../RandomQuestionPage/random-question-page')
-)
-const CreateQuestionPage = lazy(
-  () => import('../CreateQuestionPage/create-question-page')
-)
-const AboutPage = lazy(() => import('../AboutPage/about-page'))
 
 const RootPage = () => {
   const { t, i18n } = useTranslation()
@@ -167,20 +163,18 @@ const RootPage = () => {
         <TopBar />
         <PageContainer>
           <AccountActivationMsg />
-          <Suspense fallback={null}>
-            <Routes>
-              <Route path="/auth" element={<AuthPage />} />
-              <Route path="/profile" element={<ProfilePage />} />
-              <Route path="/settings" element={<SettingsPage />} />
-              <Route path="/question" element={<QuestionPage />} />
-              <Route path="/home" element={<HomePage />} />
-              <Route path="/browse" element={<BrowseQuestionsPage />} />
-              <Route path="/random" element={<RandomQuestionPage />} />
-              <Route path="/create" element={<CreateQuestionPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/" element={null} />
-            </Routes>
-          </Suspense>
+          <Routes>
+            <Route path="/auth" element={<AuthPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/question" element={<QuestionPage />} />
+            <Route path="/home" element={<HomePage />} />
+            <Route path="/browse" element={<BrowseQuestionsPage />} />
+            <Route path="/random" element={<RandomQuestionPage />} />
+            <Route path="/create" element={<CreateQuestionPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/" element={null} />
+          </Routes>
         </PageContainer>
         {displayFooter && <Footer />}
       </>
