@@ -2,6 +2,7 @@ import express from 'express'
 import { createServer } from 'http'
 import { createProxyMiddleware } from 'http-proxy-middleware'
 import helmet from 'helmet'
+import compression from 'compression'
 
 import { RootController, InfoController } from './controllers'
 
@@ -22,6 +23,7 @@ if (NODE_ENV === 'production') {
   })
 }
 
+app.use(compression())
 app.use(helmet.frameguard())
 app.use(helmet.hidePoweredBy())
 

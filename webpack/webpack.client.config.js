@@ -17,7 +17,7 @@ module.exports = {
   name: 'client',
   mode: NODE_ENV,
   target: 'web',
-  devtool: isDevMode ? 'eval-source-map' : false,
+  devtool: isDevMode ? 'eval-source-map' : 'source-map',
   cache: true,
   entry: {
     main: 'src/client/index.tsx',

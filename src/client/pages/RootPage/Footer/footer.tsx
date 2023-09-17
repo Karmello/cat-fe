@@ -97,6 +97,7 @@ const Footer = () => {
             <Image
               width="225px"
               height="58px"
+              alt="stripe-logo"
               src={getAssetUrl('stripe-logo.png')}
               onClick={onDonationMoreClick}
               style={{ cursor: 'pointer' }}

@@ -181,7 +181,7 @@ const AuthPage = () => {
       <SectionContainer {...sectionContainerConfig[activeForm]}>
         {activeForm !== FormName.RegistrationForm && (
           <div className={styles.imageContainer}>
-            <img src={getAssetUrl('logo.png')} />
+            <img src={getAssetUrl('logo.png')} alt="logo" width="231px" height="250px" />
           </div>
         )}
         <div className={styles.formContainer}>
