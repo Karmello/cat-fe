@@ -1,10 +1,8 @@
 import { Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
-import moment from 'moment'
 
 import { IQuestion } from 'atw-shared/utils'
-import { DATE_TIME_FORMAT } from 'client/utils'
-import { humanizeFromToNow, humanizeDuration } from 'client/services'
+import { humanizeFromToNow, humanizeDuration, formatTimestamp } from 'client/services'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './details.module.scss'
@@ -32,9 +30,7 @@ const Details = ({ question, questionsData }: Props) => {
         </span>
         <span>
           {t('question.content.creationDateTime', {
-            dateTime: moment(question?.createdAt)
-              .locale(i18n.language)
-              .format(DATE_TIME_FORMAT),
+            dateTime: formatTimestamp(question?.createdAt, i18n.language),
           })}
         </span>
       </div>
@@ -49,9 +45,7 @@ const Details = ({ question, questionsData }: Props) => {
             <span>
               {question?.terminatedAt &&
                 t('question.content.terminationDateTime', {
-                  dateTime: moment(question?.terminatedAt)
-                    .locale(i18n.language)
-                    .format(DATE_TIME_FORMAT),
+                  dateTime: formatTimestamp(question?.terminatedAt, i18n.language),
                 })}
             </span>
           </div>

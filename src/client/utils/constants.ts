@@ -51,7 +51,7 @@ export const APP_ICONS = {
   [key: string]: { name: SemanticICONS; color: SemanticCOLORS }
 }
 
-export const DATE_TIME_FORMAT = 'D MMMM YYYY, hh:mm:ss'
+export const DATE_TIME_FORMAT = 'd MMMM yyyy, hh:mm:ss'
 
 export const DATE_PICKER_LOCALES = {
   [Lang.EN]: 'en-US',
