@@ -1,12 +1,15 @@
+import { lazy } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Modal, TransitionablePortal } from 'semantic-ui-react'
 
-import { Question, QuestionContextModals } from 'client/components'
+import { QuestionContextModals } from 'client/components'
 import { useModalDialogContext, usePage } from 'client/hooks'
 import { QUESTION_MODAL_ENTER_MS } from 'client/utils'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './question-modal.module.scss'
+
+const Question = lazy(() => import('../Question/question'))
 
 type Props = {
   questionsData?: TQuestionsData

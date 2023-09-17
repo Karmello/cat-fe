@@ -1,8 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, lazy } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Segment, Header } from 'semantic-ui-react'
 
-import { Question, QuestionContextModals } from 'client/components'
+import { QuestionContextModals } from 'client/components'
 import { displaySnackBar } from 'client/services'
 import { Loader } from 'client/ui-building-blocks'
 import { useGetRandomQuestionsIds } from 'client/api'
@@ -10,6 +10,8 @@ import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './random-question-page.module.scss'
+
+const Question = lazy(() => import('../../components/Question/question'))
 
 const RandomQuestionPage = () => {
   const { t } = useTranslation()

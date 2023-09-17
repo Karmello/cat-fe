@@ -1,10 +1,13 @@
+import { lazy } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Segment } from 'semantic-ui-react'
 import qs from 'qs'
 
-import { Question, QuestionContextModals } from 'client/components'
+import { QuestionContextModals } from 'client/components'
 
 import styles from './question-page.module.scss'
+
+const Question = lazy(() => import('../../components/Question/question'))
 
 const QuestionPage = () => {
   const { search } = useLocation()
