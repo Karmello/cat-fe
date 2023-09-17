@@ -26,6 +26,7 @@ if (NODE_ENV === 'production') {
 app.use(compression())
 app.use(helmet.frameguard())
 app.use(helmet.hidePoweredBy())
+app.use(helmet.contentSecurityPolicy())
 
 app.use(
   API_PATH,
