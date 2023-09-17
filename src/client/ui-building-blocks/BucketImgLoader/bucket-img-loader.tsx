@@ -82,6 +82,8 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
             onClick()
           }
         }}
+        {...AVATAR_DISPLAY_SIZE[size]}
+        alt="user-avatar"
       />
     </div>
   ) : (
@@ -95,6 +97,8 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
             onClick()
           }
         }}
+        {...AVATAR_DISPLAY_SIZE[size]}
+        alt="avatar-default"
       />
     </div>
   )

@@ -24,7 +24,12 @@ const Payment = () => {
   return (
     <div style={{ margin: '0 auto', width: '350px' }}>
       <a rel="noreferrer" href={STRIPE_HOME_PAGE} target="_blank">
-        <Image src={getAssetUrl('stripe-logo.png')} className={styles.img} />
+        <Image
+          src={getAssetUrl('stripe-logo.png')}
+          width="350px"
+          height="85px"
+          className={styles.img}
+        />
       </a>
       <Divider hidden />
       <Divider hidden />

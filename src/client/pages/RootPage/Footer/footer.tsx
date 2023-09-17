@@ -95,6 +95,8 @@ const Footer = () => {
             />
             <Divider hidden />
             <Image
+              width="225px"
+              height="58px"
               src={getAssetUrl('stripe-logo.png')}
               onClick={onDonationMoreClick}
               style={{ cursor: 'pointer' }}
