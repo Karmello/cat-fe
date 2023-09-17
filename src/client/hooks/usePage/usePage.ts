@@ -29,7 +29,7 @@ const ALLOWED_SEARCH_PARAMS = {
 
 export default () => {
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
 
   const navigateTo = ({
     path,
@@ -40,10 +40,12 @@ export default () => {
     let finalPath = path
     if (query) finalPath += `?${qs.stringify(query)}`
 
-    navigate(finalPath, { replace })
+    if (finalPath !== pathname + search) {
+      navigate(finalPath, { replace })
 
-    if (!preventScroll) {
-      window.scroll(0, 0)
+      if (!preventScroll) {
+        window.scroll(0, 0)
+      }
     }
   }
 
