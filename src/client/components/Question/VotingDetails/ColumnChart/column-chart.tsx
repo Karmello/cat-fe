@@ -30,6 +30,7 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
     fontFamily: "Lato,'Helvetica Neue',Arial,Helvetica,sans-serif",
     fontWeight: 'bold',
     fontSize: '15px',
+    fontDisplay: 'swap',
   }
 
   VictoryTheme.material.axis.style.tickLabels = {

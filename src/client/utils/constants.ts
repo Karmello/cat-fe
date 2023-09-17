@@ -102,6 +102,6 @@ export const getBrowseQuestionsFormConfig = (t: TFunction) => [
 ]
 
 export const TEN_MINUTES_IN_MS = 1000 * 60 * 10
-export const MIN_INIT_REQ_TIME_MS = 300
+export const MIN_INIT_REQ_TIME_MS = 150
 export const MIN_REQ_TIME_MS = 75
 export const QUESTION_MODAL_ENTER_MS = 150

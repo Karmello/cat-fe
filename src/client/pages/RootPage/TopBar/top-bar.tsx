@@ -89,6 +89,7 @@ const TopBar = () => {
               item
               text={t('rootPage.topBar.browse.label')}
               className={styles.dropdown}
+              aria-label="browse"
             >
               <Dropdown.Menu className={styles.dropdownMenu}>
                 <Dropdown.Item
@@ -112,6 +113,7 @@ const TopBar = () => {
               item
               text={t('rootPage.topBar.menu.label')}
               className={styles.dropdown}
+              aria-label="account"
             >
               <Dropdown.Menu className={styles.dropdownMenu}>
                 {accountStatus !== AccountStatus.UNKNOWN && (
