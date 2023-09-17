@@ -26,7 +26,15 @@ if (NODE_ENV === 'production') {
 app.use(compression())
 app.use(helmet.frameguard())
 app.use(helmet.hidePoweredBy())
-app.use(helmet.contentSecurityPolicy())
+
+app.use(
+  helmet.contentSecurityPolicy({
+    directives: {
+      ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+      'img-src': ["'self'", "'unsafe-inline'", 'amazonaws.com', 'flagsapi.com'],
+    },
+  })
+)
 
 app.use(
   API_PATH,
