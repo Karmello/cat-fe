@@ -163,25 +163,27 @@ const RootPage = () => {
     const displayFooter = ['/home', '/auth'].includes(pathname)
 
     return (
-      <Suspense fallback={<div>Loading...</div>}>
+      <>
         <TopBar />
         <PageContainer>
           <AccountActivationMsg />
-          <Routes>
-            <Route path="/auth" element={<AuthPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            <Route path="/question" element={<QuestionPage />} />
-            <Route path="/home" element={<HomePage />} />
-            <Route path="/browse" element={<BrowseQuestionsPage />} />
-            <Route path="/random" element={<RandomQuestionPage />} />
-            <Route path="/create" element={<CreateQuestionPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/" element={null} />
-          </Routes>
+          <Suspense fallback={null}>
+            <Routes>
+              <Route path="/auth" element={<AuthPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/question" element={<QuestionPage />} />
+              <Route path="/home" element={<HomePage />} />
+              <Route path="/browse" element={<BrowseQuestionsPage />} />
+              <Route path="/random" element={<RandomQuestionPage />} />
+              <Route path="/create" element={<CreateQuestionPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/" element={null} />
+            </Routes>
+          </Suspense>
         </PageContainer>
         {displayFooter && <Footer />}
-      </Suspense>
+      </>
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, isAppLoading, t])
