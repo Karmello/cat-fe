@@ -6,6 +6,7 @@ const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
 const CopyPlugin = require('copy-webpack-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
+const LoadablePlugin = require('@loadable/webpack-plugin')
 
 const { ProvidePlugin } = webpack
 
@@ -81,6 +82,7 @@ module.exports = {
           ]),
         ]
       : [
+          new LoadablePlugin(),
           new CopyPlugin({
             patterns: [
               {

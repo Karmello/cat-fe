@@ -1,15 +1,17 @@
-import fs from 'fs'
 import { Request, Response } from 'express'
 import ReactDOMServer from 'react-dom/server'
-import { createMemoryHistory } from 'history'
 import { StaticRouter } from 'react-router-dom/server'
+import { createMemoryHistory } from 'history'
+import { ChunkExtractor } from '@loadable/server'
+import fs from 'fs'
 
-import { App } from 'client/components'
 import {
   EnvContextProvider,
   AppContextProvider,
   ModalDialogContextProvider,
 } from 'client/hooks'
+
+import { App } from 'client/components'
 
 export default (req: Request, res: Response) => {
   const { location } = createMemoryHistory()
@@ -21,7 +23,9 @@ export default (req: Request, res: Response) => {
     FULL_ACCOUNT_PAYMENT_LINK: process.env.FULL_ACCOUNT_PAYMENT_LINK,
   }
 
-  const app = ReactDOMServer.renderToString(
+  const extractor = new ChunkExtractor({ statsFile: 'build/client/loadable-stats.json' })
+
+  const jsx = extractor.collectChunks(
     <StaticRouter location={location}>
       <EnvContextProvider
         awsBucketUrl={env.AWS_BUCKET_URL}
@@ -37,6 +41,8 @@ export default (req: Request, res: Response) => {
       </EnvContextProvider>
     </StaticRouter>
   )
+
+  const app = ReactDOMServer.renderToString(jsx)
 
   fs.readFile('build/client/index.html', 'utf8', (err, file) => {
     if (!err && file) {
