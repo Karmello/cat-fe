@@ -39,7 +39,7 @@ export default {
       section3: {
         header: 'Contact',
         content:
-          'Do not hesitate to get in touch in case you have some questions or comments.',
+          'Do not hesitate to get in touch in case you have some questions, comments or suggestions.',
       },
     },
     activationBox: {
@@ -87,7 +87,7 @@ export default {
       },
       section3: {
         header: 'Kontakt',
-        content: 'Napisz do nas, jeśli masz jakieś pytania lub uwagi.',
+        content: 'Napisz do nas, jeśli masz jakieś pytania, uwagi lub sugestie.',
       },
     },
     activationBox: {

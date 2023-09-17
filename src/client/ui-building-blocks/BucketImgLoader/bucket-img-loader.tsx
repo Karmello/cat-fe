@@ -51,6 +51,7 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
           }
         },
         () => {
+          console.clear()
           isMounted && setBlob(src, null)
         }
       )

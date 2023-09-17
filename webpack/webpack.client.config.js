@@ -108,7 +108,6 @@ module.exports = {
         include:
           /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite|react-toastify)[/\\]/,
         use: [
-          // MiniCssExtractPlugin.loader,
           {
             loader: 'style-loader',
             options: {

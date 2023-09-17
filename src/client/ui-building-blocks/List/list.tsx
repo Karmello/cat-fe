@@ -95,6 +95,7 @@ const List = ({
         <div className={globalStyles.centered}>
           <Button
             data-testid="scroll-top-btn"
+            aria-label="Scroll top button"
             icon="angle double up"
             onClick={scrollToTop}
             className={globalStyles.secondaryBtn}
