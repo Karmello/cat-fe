@@ -17,18 +17,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="vendor.css">
   <link rel="stylesheet" href="main.css">
-  <script async>
-    const html = document.querySelector('html')
-    const localConfig = JSON.parse(window.localStorage['ask-the-world-app'] || null)
-    if (localConfig?.authUser && localConfig.users && localConfig.users[localConfig.authUser.id]) {
-      const userConfig = localConfig.users[localConfig.authUser.id]
-      html.setAttribute('lang', userConfig.lang)
-      html.setAttribute('data-theme', userConfig.theme)
-    } else {
-      html.setAttribute('lang', 'EN')
-      html.setAttribute('data-theme', 'light')
-    }
-  </script>
+  <script async src="setHtmlAttributes.js"></script>
 </head>
 
 <body>
