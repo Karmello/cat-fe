@@ -38,7 +38,6 @@ const Footer = () => {
               className={styles.header}
             />
             <Header.Content
-              inverted
               content={t('rootPage.footer.section1.content')}
               className={styles.content}
             />
@@ -63,7 +62,6 @@ const Footer = () => {
               className={styles.header}
             />
             <Header.Content
-              inverted
               content={t('rootPage.footer.section3.content')}
               className={styles.content}
             />
@@ -86,7 +84,6 @@ const Footer = () => {
               className={styles.header}
             />
             <Header.Content
-              inverted
               content={t('rootPage.footer.section2.content')}
               className={styles.content}
             />
