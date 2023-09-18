@@ -1,7 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import loadable from '@loadable/component'
 import qs from 'qs'
 
 import { Filter } from 'atw-shared/utils'
@@ -9,6 +8,18 @@ import { DEFAULT_LANG, DEFAULT_THEME, MIN_INIT_REQ_TIME_MS } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
 import { Loader } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
+
+import {
+  AuthPage,
+  ProfilePage,
+  SettingsPage,
+  QuestionPage,
+  HomePage,
+  BrowseQuestionsPage,
+  RandomQuestionPage,
+  CreateQuestionPage,
+  AboutPage,
+} from 'client/pages'
 
 import {
   displaySnackBar,
@@ -23,22 +34,6 @@ import TopBar from './TopBar/top-bar'
 import Footer from './Footer/footer'
 import AccountActivationMsg from './AccountActivationMsg/account-activation-msg'
 import PageContainer from './PageContainer/page-container'
-
-const AuthPage = loadable(() => import('../AuthPage/auth-page'))
-const ProfilePage = loadable(() => import('../ProfilePage/profile-page'))
-const SettingsPage = loadable(() => import('../SettingsPage/settings-page'))
-const QuestionPage = loadable(() => import('../QuestionPage/question-page'))
-const HomePage = loadable(() => import('../HomePage/home-page'))
-const BrowseQuestionsPage = loadable(
-  () => import('../BrowseQuestionsPage/browse-questions-page')
-)
-const RandomQuestionPage = loadable(
-  () => import('../RandomQuestionPage/random-question-page')
-)
-const CreateQuestionPage = loadable(
-  () => import('../CreateQuestionPage/create-question-page')
-)
-const AboutPage = loadable(() => import('../AboutPage/about-page'))
 
 const RootPage = () => {
   const { t, i18n } = useTranslation()
