@@ -2,6 +2,7 @@ const path = require('path')
 const webpack = require('webpack')
 const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
+const CompressionPlugin = require('compression-webpack-plugin')
 
 module.exports = {
   name: 'server',
@@ -45,6 +46,11 @@ module.exports = {
   plugins: [
     new webpack.DefinePlugin({
       'process.env.BUILD_TIMESTAMP': JSON.stringify(Date.now()),
+    }),
+    new CompressionPlugin({
+      algorithm: 'brotliCompress',
+      filename: pathdata => pathdata.filename,
+      deleteOriginalAssets: true,
     }),
   ],
   externals: {
