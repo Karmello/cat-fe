@@ -1,11 +1,11 @@
 const path = require('path')
 const webpack = require('webpack')
 const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin')
-const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
 const CopyPlugin = require('copy-webpack-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
+const CompressionPlugin = require('compression-webpack-plugin')
 
 const { ProvidePlugin } = webpack
 
@@ -66,7 +66,6 @@ module.exports = {
   plugins: [
     new NodePolyfillPlugin(),
     new ProvidePlugin({ process: 'process/browser' }),
-    // new MiniCssExtractPlugin(),
     ...(isDevMode
       ? [
           new webpack.EnvironmentPlugin([
@@ -77,6 +76,7 @@ module.exports = {
           ]),
         ]
       : [
+          new CompressionPlugin(),
           new CopyPlugin({
             patterns: [
               {

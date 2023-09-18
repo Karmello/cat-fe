@@ -1,6 +1,13 @@
-import { formatDistanceToNow, formatDuration, intervalToDuration, format } from 'date-fns'
+import formatDistanceToNow from 'date-fns/formatDistanceToNow'
+import formatDuration from 'date-fns/formatDuration'
+import intervalToDuration from 'date-fns/intervalToDuration'
+import format from 'date-fns/format'
+import pl from 'date-fns/locale/pl'
+import en from 'date-fns/locale/en-US'
 
 import { DATE_TIME_FORMAT } from 'client/utils'
+
+const locales = { pl, en }
 
 export const humanizeFromToNow = (timestamp: number, appLang: string): string => {
   if (!timestamp) {
@@ -9,7 +16,7 @@ export const humanizeFromToNow = (timestamp: number, appLang: string): string =>
 
   return formatDistanceToNow(timestamp, {
     addSuffix: true,
-    locale: require('date-fns/locale')[appLang.toLowerCase()],
+    locale: locales[appLang.toLowerCase()],
   })
 }
 
@@ -28,7 +35,7 @@ export const humanizeDuration = (
       end: date,
     }),
     {
-      locale: require('date-fns/locale')[appLang.toLowerCase()],
+      locale: locales[appLang.toLowerCase()],
     }
   )
 }
