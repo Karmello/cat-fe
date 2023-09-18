@@ -6,7 +6,6 @@ const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
 const CopyPlugin = require('copy-webpack-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
-const HtmlWebpackPlugin = require('html-webpack-plugin')
 
 const { ProvidePlugin } = webpack
 
@@ -67,7 +66,7 @@ module.exports = {
   plugins: [
     new NodePolyfillPlugin(),
     new ProvidePlugin({ process: 'process/browser' }),
-    new MiniCssExtractPlugin(),
+    // new MiniCssExtractPlugin(),
     ...(isDevMode
       ? [
           new webpack.EnvironmentPlugin([
@@ -91,32 +90,9 @@ module.exports = {
       'process.env.NODE_ENV': JSON.stringify(NODE_ENV),
       'process.env.API_PATH': JSON.stringify(API_PATH),
     }),
-    // new HtmlWebpackPlugin({
-    //   template: path.resolve(__dirname, '../public/index.html'),
-    // }),
   ],
   module: {
     rules: [
-      {
-        test: /\.(ts|tsx)$/,
-        include: path.resolve(__dirname, '../src'),
-        loader: 'ts-loader',
-      },
-      {
-        test: /\.scss$/,
-        include: path.resolve(__dirname, '../src'),
-        use: [
-          {
-            loader: 'style-loader',
-            options: {
-              insert: 'head',
-              injectType: 'singletonStyleTag',
-            },
-          },
-          'css-loader',
-          'sass-loader',
-        ],
-      },
       {
         test: /\.css$/,
         include:
@@ -146,6 +122,26 @@ module.exports = {
           'css-loader',
           'less-loader',
         ],
+      },
+      {
+        test: /\.scss$/,
+        include: path.resolve(__dirname, '../src'),
+        use: [
+          {
+            loader: 'style-loader',
+            options: {
+              insert: 'head',
+              injectType: 'singletonStyleTag',
+            },
+          },
+          'css-loader',
+          'sass-loader',
+        ],
+      },
+      {
+        test: /\.(ts|tsx)$/,
+        include: path.resolve(__dirname, '../src'),
+        loader: 'ts-loader',
       },
       {
         test: /\.(ttf|eot|woff|woff2)$/,
