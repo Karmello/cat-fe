@@ -2,7 +2,6 @@ import express from 'express'
 import { createServer } from 'http'
 import { createProxyMiddleware } from 'http-proxy-middleware'
 import helmet from 'helmet'
-import compression from 'compression'
 
 import { RootController, InfoController } from './controllers'
 
@@ -23,7 +22,6 @@ if (NODE_ENV === 'production') {
   })
 }
 
-app.use(compression())
 app.use(helmet.frameguard())
 app.use(helmet.hidePoweredBy())
 
@@ -67,6 +65,17 @@ app.use(
     secure: NODE_ENV === 'production',
   })
 )
+
+if (NODE_ENV === 'production') {
+  app.get('*.js', (req, res, next) => {
+    if (req.header('Accept-Encoding').includes('br')) {
+      req.url = req.url + '.br'
+      res.set('Content-Encoding', 'br')
+      res.set('Content-Type', 'application/javascript; charset=UTF-8')
+    }
+    next()
+  })
+}
 
 app.get('/info', InfoController)
 
