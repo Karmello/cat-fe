@@ -44,6 +44,8 @@ app.use(
         'ask-the-world-staging.s3.eu-central-1.amazonaws.com',
         'ask-the-world-production.s3.eu-central-1.amazonaws.com',
       ],
+      'frame-src': ["'self'", '*.google.com'],
+      'script-src': ["'self'", '*.google.com', '*.gstatic.com'],
     },
   })
 )
