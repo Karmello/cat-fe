@@ -6,6 +6,7 @@ const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
 const CopyPlugin = require('copy-webpack-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
+const HtmlWebpackPlugin = require('html-webpack-plugin')
 
 const { ProvidePlugin } = webpack
 
@@ -24,7 +25,7 @@ module.exports = {
   },
   output: {
     path: path.resolve(__dirname, '../build/client'),
-    filename: 'js/[name].js',
+    filename: 'js/[name].[contenthash].js',
   },
   optimization: {
     usedExports: isDevMode,
@@ -35,7 +36,7 @@ module.exports = {
     splitChunks: {
       cacheGroups: {
         vendor: {
-          test: /[/\\]node_modules[/\\]/,
+          test: /[\\/]node_modules[\\/](!semantic-ui-css)[\\/]/,
           name: 'vendor',
           chunks: 'all',
         },
@@ -90,6 +91,9 @@ module.exports = {
     new webpack.DefinePlugin({
       'process.env.NODE_ENV': JSON.stringify(NODE_ENV),
       'process.env.API_PATH': JSON.stringify(API_PATH),
+    }),
+    new HtmlWebpackPlugin({
+      template: path.resolve(__dirname, '../public/index.html'),
     }),
   ],
   module: {
