@@ -35,7 +35,7 @@ module.exports = {
     splitChunks: {
       cacheGroups: {
         vendor: {
-          test: /[\\/]node_modules[\\/]/,
+          test: /[/\\]node_modules[/\\](!semantic-ui-css)[/\\]/,
           name: 'vendor',
           chunks: 'all',
           usedExports: true,
@@ -104,6 +104,7 @@ module.exports = {
       },
       {
         test: /\.scss$/,
+        include: path.resolve(__dirname, '../src'),
         use: [
           {
             loader: 'style-loader',
