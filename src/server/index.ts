@@ -44,8 +44,16 @@ app.use(
         'ask-the-world-staging.s3.eu-central-1.amazonaws.com',
         'ask-the-world-production.s3.eu-central-1.amazonaws.com',
       ],
-      'frame-src': ["'self'", '*.google.com'],
-      'script-src': ["'self'", '*.google.com', '*.gstatic.com'],
+      'script-src': [
+        "'self'",
+        'https://www.google.com/recaptcha/',
+        'https://www.gstatic.com/recaptcha/',
+      ],
+      'frame-src': [
+        "'self'",
+        'https://www.google.com/recaptcha/',
+        'https://recaptcha.google.com/recaptcha/',
+      ],
     },
   })
 )
