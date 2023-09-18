@@ -1,5 +1,12 @@
 import { useEffect, useCallback, useMemo } from 'react'
-import { Divider, Form, Button, Segment, Dropdown, Message } from 'semantic-ui-react'
+import {
+  Divider,
+  Form,
+  Button,
+  Segment,
+  Dropdown,
+  Message,
+} from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import { UseFormReturn, Controller } from 'react-hook-form'
 import times from 'lodash/times'

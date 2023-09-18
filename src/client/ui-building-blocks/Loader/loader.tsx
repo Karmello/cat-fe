@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Loader as SemanticLoader, LoaderProps } from 'semantic-ui-react'
+import { Loader as SemanticLoader, LoaderProps } from 'client/semantic-imports'
 
 import styles from './loader.module.scss'
 

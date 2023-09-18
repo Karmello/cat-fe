@@ -1,5 +1,5 @@
 import { MouseEvent, ReactNode } from 'react'
-import { Header, Button, Divider } from 'semantic-ui-react'
+import { Header, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 

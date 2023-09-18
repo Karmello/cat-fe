@@ -1,6 +1,6 @@
 import Cropper from 'react-easy-crop'
 import { Area } from 'react-easy-crop/types'
-import { Button, Segment } from 'semantic-ui-react'
+import { Button, Segment } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { AVATAR_SIZE } from 'client/utils'

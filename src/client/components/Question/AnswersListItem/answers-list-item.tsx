@@ -1,5 +1,6 @@
-import { Form, Header } from 'semantic-ui-react'
 import classNames from 'classnames'
+
+import { Form, Header } from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './answers-list-item.module.scss'

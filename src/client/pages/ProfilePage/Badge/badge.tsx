@@ -1,4 +1,4 @@
-import { Header, Icon, Divider, Button, Popup } from 'semantic-ui-react'
+import { Header, Icon, Divider, Button, Popup } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 

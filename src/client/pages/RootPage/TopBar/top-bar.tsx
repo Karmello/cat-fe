@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Menu, Dropdown, Header } from 'semantic-ui-react'
+import { Menu, Dropdown, Header } from 'client/semantic-imports'
 import classNames from 'classnames'
 
 import { AccountStatus, Filter } from 'atw-shared/utils'

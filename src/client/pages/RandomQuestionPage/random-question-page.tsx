@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Segment, Header } from 'semantic-ui-react'
+import { Segment, Header } from 'client/semantic-imports'
 
 import { Question, QuestionContextModals } from 'client/components'
 import { displaySnackBar } from 'client/services'

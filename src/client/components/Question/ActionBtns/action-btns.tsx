@@ -1,4 +1,3 @@
-import { Button } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
@@ -9,6 +8,7 @@ import { useAppContext, usePage } from 'client/hooks'
 import { displaySnackBar, displaySnackBarWithLink } from 'client/services'
 import { copyToClipboard } from 'client/helpers'
 import { useFollowQuestion, useUnfollowQuestion } from 'client/api'
+import { Button } from 'client/semantic-imports'
 import { TData as TGetQuestionData } from 'client/api/useGetQuestion/useGetQuestion'
 
 import globalStyles from 'src/client/styles/globals.module.scss'

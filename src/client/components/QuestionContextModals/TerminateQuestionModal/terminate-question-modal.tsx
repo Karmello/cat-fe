@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { Button, Header } from 'semantic-ui-react'
+import { Button, Header } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'

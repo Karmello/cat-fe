@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
 import { useMemo } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import { Form, Button, Divider } from 'semantic-ui-react'
+import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { DEFAULT_LANG, DEFAULT_THEME } from 'client/utils'

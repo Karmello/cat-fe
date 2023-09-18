@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Segment, Grid, Header, Divider, Button, Image } from 'semantic-ui-react'
+import { Segment, Grid, Header, Divider, Button, Image } from 'client/semantic-imports'
 
 import { APP_EMAIL } from 'client/utils'
 import { getAssetUrl } from 'client/services'

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Statistic, Segment, Header } from 'semantic-ui-react'
+import { Statistic, Segment, Header } from 'client/semantic-imports'
 
 import { formatNumber } from 'client/helpers'
 

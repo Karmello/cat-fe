@@ -1,5 +1,5 @@
 import { FunctionComponent } from 'react'
-import { Icon, Modal, Header, Segment, SemanticICONS } from 'semantic-ui-react'
+import { Icon, Modal, Header, Segment, SemanticICONS } from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './modal-dialog.module.scss'

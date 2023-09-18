@@ -1,4 +1,4 @@
-import { Popup } from 'semantic-ui-react'
+import { Popup } from 'client/semantic-imports'
 
 import { getUserAvatarUrl, getAssetUrl } from 'client/services'
 import { useEnvContext } from 'client/hooks'

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Icon, Pagination, Dropdown } from 'semantic-ui-react'
+import { Icon, Pagination, Dropdown } from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './list-nav.module.scss'

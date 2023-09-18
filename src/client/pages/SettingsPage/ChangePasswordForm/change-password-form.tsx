@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
-import { Form, Button, Divider } from 'semantic-ui-react'
+import { Form, Button, Divider } from 'client/semantic-imports'
 
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
 import { hasCredentialAllCharsValid } from 'atw-shared/validation'

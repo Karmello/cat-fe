@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { Divider, Segment } from 'semantic-ui-react'
+import { Divider, Segment } from 'client/semantic-imports'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 

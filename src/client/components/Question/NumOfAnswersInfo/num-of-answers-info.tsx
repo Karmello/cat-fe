@@ -1,4 +1,4 @@
-import { Icon, Header } from 'semantic-ui-react'
+import { Icon, Header } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'atw-shared/utils'

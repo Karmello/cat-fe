@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 import { useLocation } from 'react-router'
-import { Container } from 'semantic-ui-react'
+import { Container } from 'client/semantic-imports'
 
 import styles from './page-container.module.scss'
 

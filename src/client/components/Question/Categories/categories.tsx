@@ -1,8 +1,8 @@
-import { Label } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'atw-shared/utils'
 import { useGetQuestionCategories } from 'client/api'
+import { Label } from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './categories.module.scss'

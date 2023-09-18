@@ -11,7 +11,7 @@ import {
   Dropdown,
   Input,
   Message,
-} from 'semantic-ui-react'
+} from 'client/semantic-imports'
 
 import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
 import { BrowseQuestionsFormValues } from 'client/utils'

@@ -1,4 +1,4 @@
-import { Header, Divider } from 'semantic-ui-react'
+import { Header, Divider } from 'client/semantic-imports'
 
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { getAccountStatus } from 'client/services'

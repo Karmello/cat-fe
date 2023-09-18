@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Divider } from 'semantic-ui-react'
+import { Divider } from 'client/semantic-imports'
 
 import { IQuestion } from 'atw-shared/utils'
 

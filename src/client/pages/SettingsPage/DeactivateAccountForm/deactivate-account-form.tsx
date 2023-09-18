@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller } from 'react-hook-form'
-import { Button, Divider, Form, Checkbox, Message } from 'semantic-ui-react'
+import { Button, Divider, Form, Checkbox, Message } from 'client/semantic-imports'
 
 import { useModalDialogContext } from 'client/hooks'
 

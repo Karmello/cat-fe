@@ -1,6 +1,6 @@
 import { useEffect, useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button, Divider } from 'semantic-ui-react'
+import { Button, Divider } from 'client/semantic-imports'
 
 import { AppMsgType } from 'atw-shared/utils'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'

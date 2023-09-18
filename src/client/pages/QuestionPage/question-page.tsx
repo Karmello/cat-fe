@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom'
-import { Segment } from 'semantic-ui-react'
+import { Segment } from 'client/semantic-imports'
 import qs from 'qs'
 
 import { Question, QuestionContextModals } from 'client/components'

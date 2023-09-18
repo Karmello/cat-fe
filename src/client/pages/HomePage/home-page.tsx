@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
-import { Segment, Divider, Button } from 'semantic-ui-react'
+import { Segment, Divider, Button } from 'client/semantic-imports'
 
 import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'atw-shared/utils'
 import { QuestionsList } from 'client/components'

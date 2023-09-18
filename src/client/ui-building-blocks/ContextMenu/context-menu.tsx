@@ -1,5 +1,11 @@
 import { useMemo, CSSProperties } from 'react'
-import { Dropdown, Icon, Header, SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
+import {
+  Dropdown,
+  Icon,
+  Header,
+  SemanticICONS,
+  SemanticCOLORS,
+} from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './context-menu.module.scss'

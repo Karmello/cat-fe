@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom'
-import { Modal, TransitionablePortal } from 'semantic-ui-react'
+import { Modal, TransitionablePortal } from 'client/semantic-imports'
 
 import { Question, QuestionContextModals } from 'client/components'
 import { useModalDialogContext, usePage } from 'client/hooks'

@@ -7,7 +7,7 @@ import {
   Icon,
   SemanticICONS,
   SemanticCOLORS,
-} from 'semantic-ui-react'
+} from 'client/semantic-imports'
 
 import { ContextMenu } from 'client/ui-building-blocks'
 

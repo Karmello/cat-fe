@@ -1,5 +1,5 @@
 import { toast } from 'react-toastify'
-import { Button } from 'semantic-ui-react'
+import { Button } from 'client/semantic-imports'
 
 import { AppMsg } from 'atw-shared/utils'
 import i18n from 'client/dictionary/i18n'

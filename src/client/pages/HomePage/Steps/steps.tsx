@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Header, Icon, Grid } from 'semantic-ui-react'
+import { Header, Icon, Grid } from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './steps.module.scss'

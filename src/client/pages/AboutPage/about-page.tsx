@@ -1,6 +1,13 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Segment, Message, Header, Divider, Icon, SemanticICONS } from 'semantic-ui-react'
+import {
+  Segment,
+  Message,
+  Header,
+  Divider,
+  Icon,
+  SemanticICONS,
+} from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './about-page.module.scss'

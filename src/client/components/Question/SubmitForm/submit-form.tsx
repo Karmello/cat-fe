@@ -2,7 +2,7 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller, UseFormReset } from 'react-hook-form'
-import { Divider, Form, Button } from 'semantic-ui-react'
+import { Divider, Form, Button } from 'client/semantic-imports'
 import values from 'lodash/values'
 
 import { IQuestion } from 'atw-shared/utils'

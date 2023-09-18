@@ -1,4 +1,4 @@
-import { Statistic } from 'semantic-ui-react'
+import { Statistic } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { formatNumber } from 'client/helpers'

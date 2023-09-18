@@ -1,4 +1,4 @@
-import { SemanticICONS, SemanticCOLORS } from 'semantic-ui-react'
+import { SemanticICONS, SemanticCOLORS } from 'client/semantic-imports'
 import { TFunction } from 'i18next'
 
 import { Lang, Filter } from 'atw-shared/utils'

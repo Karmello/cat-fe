@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Header, Icon } from 'semantic-ui-react'
+import { Header, Icon } from 'client/semantic-imports'
 
 import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'atw-shared/utils'
 import { useGetUserActivity } from 'client/api'

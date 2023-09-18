@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Button, Image, Divider } from 'semantic-ui-react'
+import { Button, Image, Divider } from 'client/semantic-imports'
 
 import { STRIPE_HOME_PAGE } from 'client/utils'
 import { getAssetUrl } from 'client/services'

@@ -1,5 +1,5 @@
 import { ReactNode, useState } from 'react'
-import { Button, Icon, SemanticCOLORS, SemanticICONS } from 'semantic-ui-react'
+import { Button, Icon, SemanticCOLORS, SemanticICONS } from 'client/semantic-imports'
 import isArray from 'lodash/isArray'
 
 import globalStyles from 'src/client/styles/globals.module.scss'

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Segment, Divider } from 'semantic-ui-react'
 import { useLocation } from 'react-router-dom'
 import { UseFormReset } from 'react-hook-form'
 import { useSwipeable } from 'react-swipeable'
@@ -8,6 +7,7 @@ import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
 import { QUESTION_MODAL_ENTER_MS, QuestionSubmitFormValues } from 'client/utils'
+import { Segment, Divider } from 'client/semantic-imports'
 import { Loader } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'

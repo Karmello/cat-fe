@@ -1,11 +1,11 @@
 import { useMemo } from 'react'
-import { Button, Header } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
 import { ModalDialog } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { getAccountStatus } from 'client/services'
+import { Button, Header } from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 

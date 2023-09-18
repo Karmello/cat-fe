@@ -1,4 +1,4 @@
-import { Button } from 'semantic-ui-react'
+import { Button } from 'client/semantic-imports'
 
 import { useAppContext } from 'client/hooks'
 

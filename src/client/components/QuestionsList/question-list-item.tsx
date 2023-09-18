@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Header } from 'semantic-ui-react'
+import { Header } from 'client/semantic-imports'
 
 import { Filter, IQuestion } from 'atw-shared/utils'
 import { UserAvatar } from 'client/components'

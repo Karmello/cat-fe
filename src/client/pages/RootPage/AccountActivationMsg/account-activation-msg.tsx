@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Message, Button, Divider, Header } from 'semantic-ui-react'
+import { Message, Button, Divider, Header } from 'client/semantic-imports'
 import classNames from 'classnames'
 
 import { useGetActivationLink } from 'client/api'
