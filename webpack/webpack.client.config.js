@@ -76,7 +76,7 @@ module.exports = {
           ]),
         ]
       : [
-          new CompressionPlugin(),
+          new CompressionPlugin({ algorithm: 'brotliCompress' }),
           new CopyPlugin({
             patterns: [
               {

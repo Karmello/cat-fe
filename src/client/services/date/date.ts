@@ -46,6 +46,6 @@ export const formatTimestamp = (timestamp: number, appLang: string) => {
   }
 
   return format(timestamp, DATE_TIME_FORMAT, {
-    locale: require('date-fns/locale')[appLang.toLowerCase()],
+    locale: locales[appLang.toLowerCase()],
   })
 }
