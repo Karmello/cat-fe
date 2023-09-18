@@ -25,10 +25,9 @@ module.exports = {
   },
   output: {
     path: path.resolve(__dirname, '../build/client'),
-    filename: 'js/[name].[contenthash].js',
+    filename: 'js/[name].js',
   },
   optimization: {
-    usedExports: isDevMode,
     minimizer: [new TerserPlugin({ extractComments: false }), new CssMinimizerPlugin()],
     runtimeChunk: {
       name: 'runtime',
@@ -36,7 +35,7 @@ module.exports = {
     splitChunks: {
       cacheGroups: {
         vendor: {
-          test: /[\\/]node_modules[\\/](!semantic-ui-css)[\\/]/,
+          test: /[\\/]node_modules[\\/]/,
           name: 'vendor',
           chunks: 'all',
         },
@@ -92,9 +91,9 @@ module.exports = {
       'process.env.NODE_ENV': JSON.stringify(NODE_ENV),
       'process.env.API_PATH': JSON.stringify(API_PATH),
     }),
-    new HtmlWebpackPlugin({
-      template: path.resolve(__dirname, '../public/index.html'),
-    }),
+    // new HtmlWebpackPlugin({
+    //   template: path.resolve(__dirname, '../public/index.html'),
+    // }),
   ],
   module: {
     rules: [
