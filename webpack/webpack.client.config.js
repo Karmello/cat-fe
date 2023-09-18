@@ -35,12 +35,9 @@ module.exports = {
     splitChunks: {
       cacheGroups: {
         vendor: {
-          test: /[/\\]node_modules[/\\](!semantic-ui-css)[/\\]/,
+          test: /[/\\]node_modules[/\\]/,
           name: 'vendor',
           chunks: 'all',
-          usedExports: true,
-          reuseExistingChunk: true,
-          enforce: true,
         },
       },
     },
