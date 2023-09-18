@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Header, Segment } from 'semantic-ui-react'
-import { Slider } from 'rsuite'
+import Slider from 'rsuite/cjs/Slider/Slider'
 
 import cropperDefaults from '../defaults'
 import { TCropper } from '../types'

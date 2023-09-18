@@ -119,7 +119,7 @@ module.exports = {
       {
         test: /\.css$/,
         include:
-          /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|rsuite|react-toastify)[/\\]/,
+          /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|react-toastify)[/\\]/,
         use: [
           {
             loader: 'style-loader',
@@ -129,6 +129,21 @@ module.exports = {
             },
           },
           'css-loader',
+        ],
+      },
+      {
+        test: /\.less$/,
+        include: /[/\\]node_modules[/\\](rsuite)[/\\]/,
+        use: [
+          {
+            loader: 'style-loader',
+            options: {
+              insert: 'head',
+              injectType: 'singletonStyleTag',
+            },
+          },
+          'css-loader',
+          'less-loader',
         ],
       },
       {

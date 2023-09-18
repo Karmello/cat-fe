@@ -41,18 +41,15 @@ export default (req: Request, res: Response) => {
   fs.readFile('build/client/index.html', 'utf8', (err, file) => {
     if (!err && file) {
       res.send(
-        file
-          .replace(
-            '<div id="root"></div>',
-            `
+        file.replace(
+          '<div id="root"></div>',
+          `
             <div id="root">${app}</div>
             <div id="env" style="display:none">
               ${encodeURIComponent(JSON.stringify(env))}
             </div>
           `
-          )
-          .replace('<link rel="stylesheet" href="vendor.css">', '')
-          .replace('<link rel="stylesheet" href="main.css">', '')
+        )
       )
     } else {
       return res.status(404).end(JSON.stringify(err))
