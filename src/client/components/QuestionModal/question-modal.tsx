@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Modal, TransitionablePortal } from 'client/semantic-imports'
 
@@ -14,42 +15,37 @@ type Props = {
 }
 
 const QuestionModal = ({ questionsData, questionId }: Props) => {
+  const [duration, setDuration] = useState<number>(QUESTION_MODAL_ENTER_MS)
+
   const { pathname } = useLocation()
   const { navigateTo } = usePage()
-
-  const {
-    showQuestionModal,
-    showDeleteQuestionModal,
-    showNoAccessModal,
-    showReportQuestionModal,
-    showTerminateQuestionModal,
-  } = useModalDialogContext()
+  const { showQuestionModal } = useModalDialogContext()
 
   const handleClose = () => {
     navigateTo({ path: pathname, preventScroll: true })
+  }
+
+  const onAnimationStart = () => {
+    setTimeout(() => {
+      setDuration(0)
+    }, QUESTION_MODAL_ENTER_MS)
   }
 
   if (!questionId) {
     return null
   }
 
-  const open =
-    showQuestionModal &&
-    !showDeleteQuestionModal &&
-    !showTerminateQuestionModal &&
-    !showReportQuestionModal &&
-    !showNoAccessModal
-
   return (
     <>
       <TransitionablePortal
-        open={showQuestionModal}
-        transition={{ animation: 'slide right', duration: QUESTION_MODAL_ENTER_MS }}
+        open
+        transition={{ animation: 'slide right', duration }}
+        onStart={onAnimationStart}
       >
         <Modal
-          className={styles.container}
           id="question-modal"
-          open={open}
+          className={styles.container}
+          open={showQuestionModal}
           centered
           size="large"
           onClose={handleClose}
