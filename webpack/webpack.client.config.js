@@ -21,6 +21,15 @@ module.exports = {
   cache: true,
   entry: {
     main: 'src/client/index.tsx',
+    aboutPage: 'src/client/pages/AboutPage/about-page',
+    authPage: 'src/client/pages/AuthPage/auth-page',
+    browseQuestionsPage: 'src/client/pages/BrowseQuestionsPage/browse-questions-page',
+    createQuestionPage: 'src/client/pages/CreateQuestionPage/create-question-page',
+    homePage: 'src/client/pages/HomePage/home-page',
+    profilePage: 'src/client/pages/ProfilePage/profile-page',
+    questionPage: 'src/client/pages/QuestionPage/question-page',
+    randomQuestionPage: 'src/client/pages/RandomQuestionPage/random-question-page',
+    settingsPage: 'src/client/pages/SettingsPage/settings-page',
   },
   output: {
     path: path.resolve(__dirname, '../build/client'),
