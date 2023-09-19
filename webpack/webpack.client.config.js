@@ -33,14 +33,9 @@ module.exports = {
     },
     splitChunks: {
       cacheGroups: {
-        semantic: {
-          test: /[\\/]node_modules[\\/](semantic-ui-css|semantic-ui-react|react-semantic-ui-datepicker)[\\/]/,
-          name: 'semantic',
-          chunks: 'all',
-        },
-        react: {
-          test: /[\\/]node_modules[\\/](react|react-dom|react-router-dom|@testing-library)[\\/]/,
-          name: 'react',
+        vendor: {
+          test: /[\\/]node_modules[\\/]/,
+          name: 'vendor',
           chunks: 'all',
         },
       },
