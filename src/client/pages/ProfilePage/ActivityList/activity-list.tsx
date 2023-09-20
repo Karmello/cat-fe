@@ -30,6 +30,9 @@ const ActivityList = () => {
           {item.reportedAt && <Icon name="bug" className={globalStyles.icon} />}
         </div>
         <div className={styles.textContent}>
+          <div className={styles.linkColumn}>
+            <Header as="h4" content={item.text} onClick={onQuestionLinkClick} />
+          </div>
           <div className={styles.actionColumn}>
             <div>
               {item.createdAt && <span>{t('profilePage.activity.created')}</span>}
@@ -47,9 +50,6 @@ const ActivityList = () => {
                 )}
               </span>
             </div>
-          </div>
-          <div className={styles.linkColumn}>
-            <Header as="h4" content={item.text} onClick={onQuestionLinkClick} />
           </div>
         </div>
       </div>
