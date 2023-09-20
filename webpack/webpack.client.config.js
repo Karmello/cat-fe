@@ -22,22 +22,48 @@ module.exports = {
   entry: {
     app: {
       import: 'src/client/index.tsx',
-      dependOn: ['dictionary', 'pages'],
+      dependOn: ['pages', 'styles'],
     },
-    dictionary: 'src/client/dictionary/i18n.ts',
+    dictionary: {
+      import: 'src/client/dictionary/i18n.ts',
+      dependOn: ['externals', 'utils'],
+    },
+    utils: {
+      import: 'src/client/utils/index.ts',
+      dependOn: ['externals'],
+    },
+    services: {
+      import: 'src/client/services/index.ts',
+      dependOn: ['externals', 'dictionary', 'semantic', 'globalStyles'],
+    },
+    api: {
+      import: 'src/client/api/index.ts',
+      dependOn: ['services'],
+    },
+    externals: 'src/ext/ask-the-world-shared/source/index.ts',
     pages: {
       import: 'src/client/pages/index.ts',
-      dependOn: ['components', 'uiBuildingBlocks'],
+      dependOn: ['externals', 'dictionary', 'uiBuildingBlocks', 'components'],
+    },
+    uiBuildingBlocks: {
+      import: 'src/client/ui-building-blocks/index.ts',
+      dependOn: ['dictionary', 'services'],
     },
     components: {
       import: 'src/client/components/index.ts',
-      dependOn: ['uiBuildingBlocks'],
+      dependOn: ['dictionary', 'services', 'uiBuildingBlocks', 'api'],
     },
-    uiBuildingBlocks: 'src/client/ui-building-blocks/index.ts',
+    semantic: 'src/client/semantic-imports.tsx',
+    styles: 'src/client/styles/index.scss',
+    globalStyles: {
+      import: 'src/client/styles/globals.module.scss',
+      filename: 'js/styles/[name].js',
+    },
   },
   output: {
     path: path.resolve(__dirname, '../build/client'),
-    filename: 'js/[name].js',
+    filename: 'js/[name]/[name].js',
+    assetModuleFilename: 'assets/[name].[ext]',
   },
   optimization: {
     minimizer: [new TerserPlugin({ extractComments: false }), new CssMinimizerPlugin()],
