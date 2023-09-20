@@ -68,24 +68,9 @@ module.exports = {
     splitChunks: {
       cacheGroups: {
         vendor: {
+          test: /[\\/]node_modules[\\/]/,
           name: 'vendor',
           chunks: 'all',
-          test: module => {
-            return (
-              module.context?.includes('node_modules') &&
-              !module.context?.includes('semantic-ui-css')
-            )
-          },
-        },
-        vendorSemantic: {
-          name: 'vendorSemantic',
-          chunks: 'all',
-          test: module => {
-            return (
-              module.context?.includes('node_modules') &&
-              module.context?.includes('semantic-ui-css')
-            )
-          },
         },
       },
     },

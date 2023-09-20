@@ -66,11 +66,9 @@ const Question = ({ questionId, questionsData }: Props) => {
         if (res.isError && res.error?.msg) {
           toggleQuestionModal(false)
           displaySnackBar(res.error.msg)
-          if (pathname === '/question') {
-            setTimeout(() => {
-              navigateTo({ path: '/home' })
-            })
-          }
+          setTimeout(() => {
+            navigateTo({ path: '/home' })
+          })
         } else {
           fixScrollPosition(showQuestionModal)
         }
