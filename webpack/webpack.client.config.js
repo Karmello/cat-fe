@@ -22,13 +22,17 @@ module.exports = {
   entry: {
     app: {
       import: 'src/client/index.tsx',
-      dependOn: ['pages'],
+      dependOn: ['dictionary', 'pages'],
     },
+    dictionary: 'src/client/dictionary/i18n.ts',
     pages: {
       import: 'src/client/pages/index.ts',
       dependOn: ['components', 'uiBuildingBlocks'],
     },
-    components: 'src/client/components/index.ts',
+    components: {
+      import: 'src/client/components/index.ts',
+      dependOn: ['uiBuildingBlocks'],
+    },
     uiBuildingBlocks: 'src/client/ui-building-blocks/index.ts',
   },
   output: {
