@@ -22,7 +22,6 @@ module.exports = {
   entry: {
     app: {
       import: 'src/client/index.tsx',
-      // dependOn: ['pages', 'styles'],
       dependOn: ['pages'],
     },
     dictionary: {
@@ -36,7 +35,6 @@ module.exports = {
     services: {
       import: 'src/client/services/index.ts',
       dependOn: ['externals', 'dictionary', 'semantic'],
-      // dependOn: ['externals', 'dictionary', 'semantic', 'globalStyles'],
     },
     api: {
       import: 'src/client/api/index.ts',
@@ -56,11 +54,6 @@ module.exports = {
       dependOn: ['dictionary', 'services', 'uiBuildingBlocks', 'api'],
     },
     semantic: 'src/client/semantic-imports.tsx',
-    // styles: 'src/client/styles/index.scss',
-    // globalStyles: {
-    //   import: 'src/client/styles/globals.module.scss',
-    //   filename: 'js/styles/[name].js',
-    // },
   },
   output: {
     path: path.resolve(__dirname, '../build/client'),
@@ -75,9 +68,24 @@ module.exports = {
     splitChunks: {
       cacheGroups: {
         vendor: {
-          test: /[\\/]node_modules[\\/]/,
           name: 'vendor',
           chunks: 'all',
+          test: module => {
+            return (
+              module.context?.includes('node_modules') &&
+              !module.context?.includes('semantic-ui-css')
+            )
+          },
+        },
+        vendorSemantic: {
+          name: 'vendorSemantic',
+          chunks: 'all',
+          test: module => {
+            return (
+              module.context?.includes('node_modules') &&
+              module.context?.includes('semantic-ui-css')
+            )
+          },
         },
       },
     },
