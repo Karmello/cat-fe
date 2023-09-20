@@ -20,7 +20,16 @@ module.exports = {
   devtool: isDevMode ? 'eval-source-map' : 'source-map',
   cache: true,
   entry: {
-    main: 'src/client/index.tsx',
+    app: {
+      import: 'src/client/index.tsx',
+      dependOn: ['pages'],
+    },
+    pages: {
+      import: 'src/client/pages/index.ts',
+      dependOn: ['components', 'uiBuildingBlocks'],
+    },
+    components: 'src/client/components/index.ts',
+    uiBuildingBlocks: 'src/client/ui-building-blocks/index.ts',
   },
   output: {
     path: path.resolve(__dirname, '../build/client'),

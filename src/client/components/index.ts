@@ -1,4 +1,5 @@
-export { default as App } from './App/app'
+export { default as DeleteAccountModal } from './DeleteAccountModal/delete-account-modal'
+export { default as NoAccessModal } from './NoAccessModal/no-access-modal'
 export { default as Question } from './Question/question'
 export { default as QuestionContextModals } from './QuestionContextModals/question-context-modals'
 export { default as QuestionModal } from './QuestionModal/question-modal'

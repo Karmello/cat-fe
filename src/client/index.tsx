@@ -3,7 +3,8 @@ import 'regenerator-runtime/runtime.js'
 import ReactDOM from 'react-dom'
 import { BrowserRouter } from 'react-router-dom'
 
-import { App } from 'client/components'
+import App from 'client/app/App/app'
+
 import {
   EnvContextProvider,
   AppContextProvider,

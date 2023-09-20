@@ -7,6 +7,7 @@ import { Filter } from 'atw-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME, MIN_INIT_REQ_TIME_MS } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
 import { Loader } from 'client/ui-building-blocks'
+import { DeleteAccountModal, NoAccessModal } from 'client/components'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
 import {
@@ -160,6 +161,8 @@ const RootPage = () => {
 
     return (
       <>
+        <NoAccessModal />
+        <DeleteAccountModal />
         <TopBar />
         <PageContainer>
           <AccountActivationMsg />

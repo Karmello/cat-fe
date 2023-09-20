@@ -9,9 +9,6 @@ import { RootPage } from 'client/pages'
 import { displaySnackBar, getLocalAuthUser, removeLocalAuthUser } from 'client/services'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 
-import NoAccessModal from './NoAccessModal/no-access-modal'
-import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
-
 const App = () => {
   const navigate = useNavigate()
 
@@ -78,8 +75,6 @@ const App = () => {
             closeOnClick
           />
         </div>
-        <NoAccessModal />
-        <DeleteAccountModal />
         <RootPage />
       </div>
       <ReactQueryDevtools />
