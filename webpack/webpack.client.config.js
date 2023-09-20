@@ -22,7 +22,8 @@ module.exports = {
   entry: {
     app: {
       import: 'src/client/index.tsx',
-      dependOn: ['pages', 'styles'],
+      // dependOn: ['pages', 'styles'],
+      dependOn: ['pages'],
     },
     dictionary: {
       import: 'src/client/dictionary/i18n.ts',
@@ -34,7 +35,8 @@ module.exports = {
     },
     services: {
       import: 'src/client/services/index.ts',
-      dependOn: ['externals', 'dictionary', 'semantic', 'globalStyles'],
+      dependOn: ['externals', 'dictionary', 'semantic'],
+      // dependOn: ['externals', 'dictionary', 'semantic', 'globalStyles'],
     },
     api: {
       import: 'src/client/api/index.ts',
@@ -54,11 +56,11 @@ module.exports = {
       dependOn: ['dictionary', 'services', 'uiBuildingBlocks', 'api'],
     },
     semantic: 'src/client/semantic-imports.tsx',
-    styles: 'src/client/styles/index.scss',
-    globalStyles: {
-      import: 'src/client/styles/globals.module.scss',
-      filename: 'js/styles/[name].js',
-    },
+    // styles: 'src/client/styles/index.scss',
+    // globalStyles: {
+    //   import: 'src/client/styles/globals.module.scss',
+    //   filename: 'js/styles/[name].js',
+    // },
   },
   output: {
     path: path.resolve(__dirname, '../build/client'),
