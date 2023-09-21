@@ -1,4 +1,5 @@
 import { Lang } from 'atw-shared/utils'
+import { QuestionType } from 'client/utils'
 
 export default {
   [Lang.EN]: {
@@ -6,6 +7,13 @@ export default {
     fields: {
       yourQuestion: 'Question',
       answerNumber: 'Option {{ n }}',
+      type: {
+        label: 'Type',
+        options: {
+          [QuestionType.Ranking]: 'Ranking',
+          [QuestionType.Rating]: 'Rating',
+        },
+      },
       numOfAnswers: 'Options',
       exactNumOfVotes: 'Exact number of required answers',
       numOfVotes: 'Required answers',
@@ -26,6 +34,13 @@ export default {
     fields: {
       yourQuestion: 'Treść pytania',
       answerNumber: 'Opcja {{ n }}',
+      type: {
+        label: 'Typ',
+        options: {
+          [QuestionType.Ranking]: 'Ranking',
+          [QuestionType.Rating]: 'Ocena',
+        },
+      },
       numOfAnswers: 'Liczba opcji',
       exactNumOfVotes: 'Dokładna liczba odpowiedzi',
       numOfVotes: 'Wymaganych odpowiedzi',

@@ -109,8 +109,8 @@ export default {
       selectExactly: 'Zaznacz dokładnie {{ count }} odpowiedzi',
       selectExactly_one: 'Zaznacz dokładnie {{ count }} odpowiedź',
       selectBetween: 'Zaznacz od {{ min }} do {{ max }} odpowiedzi',
-      canBeReanswered: 'możesz później zmienić swój głos',
-      cannotBeReanswered: 'nie będziesz już mógł zmienić swojego głosu',
+      canBeReanswered: 'możesz później zmienić swój wybór',
+      cannotBeReanswered: 'nie będziesz już mógł zmienić swojego wyboru',
     },
     list: {
       pagination: {

@@ -1,29 +1,29 @@
-import { useEffect, useCallback, useMemo } from 'react'
-import {
-  Divider,
-  Form,
-  Button,
-  Segment,
-  Dropdown,
-  Message,
-} from 'client/semantic-imports'
+import { useEffect, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { UseFormReturn, Controller } from 'react-hook-form'
-import times from 'lodash/times'
+import { UseFormReturn } from 'react-hook-form'
 import isEmpty from 'lodash/isEmpty'
 
 import {
-  MIN_NUM_OF_QUESTION_OPTIONS,
   MAX_NUM_OF_QUESTION_OPTIONS,
   QUESTION_INPUT_MIN_LENGTH,
   QUESTION_INPUT_MAX_LENGTH,
-  QUESTION_MAX_NUM_OF_CATEGORIES,
-  ANSWER_INPUT_MAX_LENGTH,
 } from 'atw-shared/utils'
 
+import { Divider, Form, Button, Message } from 'client/semantic-imports'
 import { FluidMenu } from 'client/ui-building-blocks'
 import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
 import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
+
+import TypeSelect from './CustomMenuItems/type-select'
+import SelectableOptionsSelect from './CustomMenuItems/selectable-options-select'
+import ExactNumOfOptionsCheckbox from './CustomMenuItems/exact-num-of-options-checkbox'
+import ExactNumOfOptionsSelect from './CustomMenuItems/exact-num-of-options-select'
+import MinNumOfOptionsSelect from './CustomMenuItems/min-num-of-options-select'
+import MaxNumOfOptionsSelect from './CustomMenuItems/max-num-of-options-select'
+import CanBeReansweredCheckbox from './CustomMenuItems/can-be-reanswered-checkbox'
+
+import CategoriesAutocomplete from './Form/categories-autocomplete'
+import OptionInputs from './Form/option-inputs'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './new-question-form.module.scss'
@@ -32,21 +32,12 @@ type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
   onSubmit: () => void
   isCreatingQuestion: boolean
-  isFetchingCategories: boolean
-  categories: { key: string; value: string; text: string }[]
 }
 
-const NewQuestionForm = ({
-  form,
-  onSubmit,
-  isCreatingQuestion,
-  isFetchingCategories,
-  categories,
-}: Props) => {
+const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
   const { t } = useTranslation()
 
   const {
-    control,
     register,
     handleSubmit,
     formState: { errors, isDirty },
@@ -57,10 +48,7 @@ const NewQuestionForm = ({
     watch,
   } = form
 
-  const selectableOptions = watch('selectableOptions')
   const exactNumOfSelectableOptions = watch('exactNumOfSelectableOptions')
-  const minNumOfSelectableOptions = watch('numOfSelectableOptions.min')
-  const maxNumOfSelectableOptions = watch('numOfSelectableOptions.max')
 
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
@@ -111,57 +99,6 @@ const NewQuestionForm = ({
     )
   }, [register, t])
 
-  const answersInputs = useMemo(() => {
-    const inputs = []
-    times(MAX_NUM_OF_QUESTION_OPTIONS, i => {
-      const validate = i + 1 <= selectableOptions
-      inputs.push(() => {
-        return (
-          <input
-            {...register(`options.${i + 1}` as never, {
-              required: validate ? t('common.validation.required') : false,
-              maxLength: {
-                value: ANSWER_INPUT_MAX_LENGTH,
-                message: t('common.validation.maxLength', {
-                  max: ANSWER_INPUT_MAX_LENGTH,
-                }),
-              },
-            })}
-            autoComplete="off"
-          />
-        )
-      })
-    })
-    return inputs
-  }, [t, register, selectableOptions])
-
-  const selectOptions = {
-    exactNumOfSelectableOptions: Array.from({ length: selectableOptions - 1 }).map(
-      (v, i) => {
-        return {
-          value: i + 1,
-          text: i + 1,
-        }
-      }
-    ),
-    minNumOfVotesOptions: Array.from({ length: maxNumOfSelectableOptions - 1 }).map(
-      (v, i) => {
-        return {
-          value: i + 1,
-          text: i + 1,
-        }
-      }
-    ),
-    maxNumOfVotesOptions: Array.from({
-      length: selectableOptions - minNumOfSelectableOptions,
-    }).map((v, i) => {
-      return {
-        value: minNumOfSelectableOptions + 1 + i,
-        text: minNumOfSelectableOptions + 1 + i,
-      }
-    }),
-  }
-
   return (
     <Form
       onSubmit={handleSubmit(() => {
@@ -173,208 +110,28 @@ const NewQuestionForm = ({
         imageHeight="100px"
         customMenuItems={[
           {
-            node: (
-              <Segment key={0} className={styles.segment}>
-                <Controller
-                  control={control}
-                  name="selectableOptions"
-                  render={({ field: { value: numOfAnswers, onChange } }) => {
-                    return (
-                      <div className={styles.ctrlContStyle}>
-                        <label className={styles.labelStyle}>
-                          {t('createQuestionPage.fields.numOfAnswers')}
-                        </label>
-                        <Form.Dropdown
-                          button
-                          compact
-                          options={Array.from({
-                            length:
-                              MAX_NUM_OF_QUESTION_OPTIONS -
-                              MIN_NUM_OF_QUESTION_OPTIONS +
-                              1,
-                          }).map((v, i) => {
-                            return {
-                              value: i + MIN_NUM_OF_QUESTION_OPTIONS,
-                              text: i + MIN_NUM_OF_QUESTION_OPTIONS,
-                            }
-                          })}
-                          value={numOfAnswers}
-                          onChange={(e, { value }) => {
-                            onChange({ target: { value: Number(value) } })
-                          }}
-                          className={styles.dropdown}
-                        />
-                      </div>
-                    )
-                  }}
-                />
-              </Segment>
-            ),
+            node: <TypeSelect form={form} />,
           },
           {
-            node: (
-              <Segment key={1} className={styles.segment}>
-                <Controller
-                  control={control}
-                  name="exactNumOfSelectableOptions"
-                  render={({ field: { value, onChange } }) => {
-                    return (
-                      <div className={styles.ctrlContStyle}>
-                        <Form.Checkbox
-                          label={
-                            <label
-                              className={styles.labelStyle}
-                              style={{ lineHeight: '18px' }}
-                            >
-                              {t('createQuestionPage.fields.exactNumOfVotes')}
-                            </label>
-                          }
-                          checked={value}
-                          onChange={(e, { checked }) => {
-                            onChange({ target: { value: checked } })
-                          }}
-                        />
-                      </div>
-                    )
-                  }}
-                />
-              </Segment>
-            ),
+            node: <SelectableOptionsSelect form={form} />,
           },
           {
-            node: (
-              <div key={2}>
-                <Segment
-                  className={styles.segment}
-                  disabled={!exactNumOfSelectableOptions}
-                >
-                  <Controller
-                    control={control}
-                    name="numOfSelectableOptions.exact"
-                    render={({ field: { value, onChange } }) => {
-                      return (
-                        <div className={styles.ctrlContStyle}>
-                          <label className={styles.labelStyle}>
-                            {t('createQuestionPage.fields.numOfVotes')}
-                          </label>
-                          <Form.Dropdown
-                            button
-                            compact
-                            options={selectOptions.exactNumOfSelectableOptions}
-                            value={value}
-                            onChange={(e, { value }) => {
-                              onChange({ target: { value: Number(value) } })
-                            }}
-                            disabled={!exactNumOfSelectableOptions}
-                            className={styles.dropdown}
-                          />
-                        </div>
-                      )
-                    }}
-                  />
-                </Segment>
-              </div>
-            ),
+            node: <ExactNumOfOptionsCheckbox form={form} />,
           },
           {
-            node: (
-              <div key={3}>
-                <Segment
-                  className={styles.segment}
-                  disabled={exactNumOfSelectableOptions}
-                >
-                  <Controller
-                    control={control}
-                    name="numOfSelectableOptions.min"
-                    render={({ field: { value: min, onChange } }) => {
-                      return (
-                        <div className={styles.ctrlContStyle}>
-                          <label className={styles.labelStyle}>
-                            {t('createQuestionPage.fields.minNumOfVotes')}
-                          </label>
-                          <Form.Dropdown
-                            button
-                            compact
-                            options={selectOptions.minNumOfVotesOptions}
-                            value={min}
-                            onChange={(e, { value }) => {
-                              onChange({ target: { value: Number(value) } })
-                            }}
-                            disabled={exactNumOfSelectableOptions}
-                            className={styles.dropdown}
-                          />
-                        </div>
-                      )
-                    }}
-                  />
-                </Segment>
-              </div>
-            ),
+            node: <ExactNumOfOptionsSelect form={form} />,
+            hide: !exactNumOfSelectableOptions,
           },
           {
-            node: (
-              <div key={4}>
-                <Segment
-                  className={styles.segment}
-                  disabled={exactNumOfSelectableOptions}
-                >
-                  <Controller
-                    control={control}
-                    name="numOfSelectableOptions.max"
-                    render={({ field: { value: max, onChange } }) => {
-                      return (
-                        <div className={styles.ctrlContStyle}>
-                          <label className={styles.labelStyle}>
-                            {t('createQuestionPage.fields.maxNumOfVotes')}
-                          </label>
-                          <Form.Dropdown
-                            button
-                            compact
-                            options={selectOptions.maxNumOfVotesOptions}
-                            value={max}
-                            onChange={(e, { value }) => {
-                              onChange({ target: { value: Number(value) } })
-                            }}
-                            disabled={exactNumOfSelectableOptions}
-                            className={styles.dropdown}
-                          />
-                        </div>
-                      )
-                    }}
-                  />
-                </Segment>
-              </div>
-            ),
+            node: <MinNumOfOptionsSelect form={form} />,
+            hide: exactNumOfSelectableOptions,
           },
           {
-            node: (
-              <Segment key={5} className={styles.segment}>
-                <Controller
-                  control={control}
-                  name="canBeReanswered"
-                  render={({ field: { value, onChange } }) => {
-                    return (
-                      <div className={styles.ctrlContStyle}>
-                        <Form.Checkbox
-                          label={
-                            <label
-                              className={styles.labelStyle}
-                              style={{ lineHeight: '18px' }}
-                            >
-                              {t('createQuestionPage.fields.canBeReanswered')}
-                            </label>
-                          }
-                          checked={value}
-                          onChange={(e, { checked }) => {
-                            onChange({ target: { value: checked } })
-                          }}
-                        />
-                      </div>
-                    )
-                  }}
-                />
-              </Segment>
-            ),
+            node: <MaxNumOfOptionsSelect form={form} />,
+            hide: exactNumOfSelectableOptions,
+          },
+          {
+            node: <CanBeReansweredCheckbox form={form} />,
           },
         ]}
       >
@@ -384,52 +141,7 @@ const NewQuestionForm = ({
             className={globalStyles.message}
           />
           <Divider hidden section />
-          <Controller
-            control={control}
-            name="categories"
-            rules={{
-              required: t('common.validation.required'),
-            }}
-            render={({ field: { value, onChange } }) => {
-              return (
-                <Form.Dropdown
-                  label={t('createQuestionPage.fields.categories.label')}
-                  disabled={isFetchingCategories}
-                  control={() => (
-                    <Dropdown
-                      options={categories || []}
-                      value={value}
-                      onChange={(e, data) => {
-                        if (
-                          (data.value as string[]).length > QUESTION_MAX_NUM_OF_CATEGORIES
-                        )
-                          return
-                        onChange({ target: { value: data.value } })
-                      }}
-                      loading={isFetchingCategories}
-                      placeholder={t('createQuestionPage.fields.categories.placeholder')}
-                      noResultsMessage={t(
-                        'createQuestionPage.fields.categories.noResultsMessage'
-                      )}
-                      search
-                      selection
-                      fluid
-                      multiple
-                      disabled={isCreatingQuestion}
-                    />
-                  )}
-                  error={
-                    errors.categories
-                      ? {
-                          content: errors.categories.message,
-                          pointing: 'below',
-                        }
-                      : null
-                  }
-                />
-              )
-            }}
-          />
+          <CategoriesAutocomplete form={form} isCreatingQuestion={isCreatingQuestion} />
           <Divider hidden />
           <Form.Input
             control={textInput}
@@ -440,27 +152,7 @@ const NewQuestionForm = ({
             }
           />
           <Divider hidden />
-          {answersInputs.map((control, i) => {
-            if (i + 1 > selectableOptions) return null
-            return (
-              <div key={i}>
-                <Form.Input
-                  control={control}
-                  label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}
-                  disabled={isCreatingQuestion || i + 1 > selectableOptions}
-                  error={
-                    errors.options?.[i + 1]
-                      ? {
-                          content: errors.options[i + 1].message,
-                          pointing: 'below',
-                        }
-                      : null
-                  }
-                />
-                {i < selectableOptions - 1 && <Divider hidden />}
-              </div>
-            )
-          })}
+          <OptionInputs form={form} isCreatingQuestion={isCreatingQuestion} />
           <Divider section hidden />
           <div className={globalStyles.centered}>
             <Button

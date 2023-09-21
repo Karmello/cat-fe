@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { QuestionModal } from 'client/components'
 import { SectionContainer } from 'client/ui-building-blocks'
-import { useGetQuestionCategories, useCreateQuestion } from 'client/api'
+import { useCreateQuestion } from 'client/api'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
 import {
@@ -16,7 +16,7 @@ import {
 import NewQuestionForm from './NewQuestionForm/new-question-form'
 
 const CreateQuestionPage = () => {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
 
   const { navigateTo } = usePage()
   const { showQuestionModal, toggleNoAccessModal } = useModalDialogContext()
@@ -36,18 +36,6 @@ const CreateQuestionPage = () => {
     mode: 'onChange',
     defaultValues,
   })
-
-  const { isFetching: isFetchingCategories, data: categories } = useGetQuestionCategories(
-    {
-      onError: err => {
-        if (err?.msg) {
-          form.setError('categories', {
-            message: err.msg.text,
-          })
-        }
-      },
-    }
-  )
 
   const handleCreateQuestion = async () => {
     if (isAccountFull(accountStatus)) {
@@ -80,8 +68,6 @@ const CreateQuestionPage = () => {
             handleCreateQuestion()
           }}
           isCreatingQuestion={isCreatingQuestion}
-          isFetchingCategories={isFetchingCategories}
-          categories={categories ? categories[i18n.language.toLowerCase()] : []}
         />
       </SectionContainer>
       {showQuestionModal && (
