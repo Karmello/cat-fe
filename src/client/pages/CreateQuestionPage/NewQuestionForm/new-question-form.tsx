@@ -142,7 +142,7 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
           />
           <Divider hidden section />
           <CategoriesAutocomplete form={form} isCreatingQuestion={isCreatingQuestion} />
-          <Divider hidden />
+          <Divider section />
           <Form.Input
             control={textInput}
             label={t('createQuestionPage.fields.yourQuestion')}
@@ -151,7 +151,7 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
               errors.text ? { content: errors.text.message, pointing: 'below' } : null
             }
           />
-          <Divider hidden />
+          <Divider section />
           <OptionInputs form={form} isCreatingQuestion={isCreatingQuestion} />
           <Divider section hidden />
           <div className={globalStyles.centered}>

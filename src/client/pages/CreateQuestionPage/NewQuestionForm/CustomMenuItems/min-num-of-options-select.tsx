@@ -15,7 +15,6 @@ const MinNumOfOptionsSelect = ({ form }: Props) => {
 
   const { control, watch } = form
 
-  const exactNumOfSelectableOptions = watch('exactNumOfSelectableOptions')
   const maxNumOfSelectableOptions = watch('numOfSelectableOptions.max')
 
   const options = Array.from({ length: maxNumOfSelectableOptions - 1 }).map((v, i) => {
@@ -26,12 +25,7 @@ const MinNumOfOptionsSelect = ({ form }: Props) => {
   })
 
   return (
-    <Segment
-      key={4}
-      basic
-      className={styles.segment}
-      disabled={exactNumOfSelectableOptions}
-    >
+    <Segment key={4} basic className={styles.segment}>
       <Controller
         control={control}
         name="numOfSelectableOptions.min"
@@ -49,7 +43,7 @@ const MinNumOfOptionsSelect = ({ form }: Props) => {
                 onChange={(e, { value }) => {
                   onChange({ target: { value: Number(value) } })
                 }}
-                disabled={exactNumOfSelectableOptions}
+                disabled={options.length === 1}
                 className={styles.dropdown}
               />
             </div>

@@ -16,7 +16,6 @@ const ExactNumOfOptionsSelect = ({ form }: Props) => {
   const { control, watch } = form
 
   const selectableOptions = watch('selectableOptions')
-  const exactNumOfSelectableOptions = watch('exactNumOfSelectableOptions')
 
   const options = Array.from({ length: selectableOptions - 1 }).map((v, i) => {
     return {
@@ -26,12 +25,7 @@ const ExactNumOfOptionsSelect = ({ form }: Props) => {
   })
 
   return (
-    <Segment
-      key={3}
-      basic
-      className={styles.segment}
-      disabled={!exactNumOfSelectableOptions}
-    >
+    <Segment key={3} basic className={styles.segment}>
       <Controller
         control={control}
         name="numOfSelectableOptions.exact"
@@ -49,7 +43,7 @@ const ExactNumOfOptionsSelect = ({ form }: Props) => {
                 onChange={(e, { value }) => {
                   onChange({ target: { value: Number(value) } })
                 }}
-                disabled={!exactNumOfSelectableOptions}
+                disabled={options.length === 1}
                 className={styles.dropdown}
               />
             </div>
