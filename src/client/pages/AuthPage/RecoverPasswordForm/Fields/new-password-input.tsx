@@ -12,9 +12,11 @@ import globalStyles from 'client/styles/globals.module.scss'
 
 type Props = {
   form: UseFormReturn<RecoverPasswordFormValues>
+  isLoading: boolean
+  getRecoveryLinkSuccess: boolean
 }
 
-const NewPasswordInput = ({ form }: Props) => {
+const NewPasswordInput = ({ form, isLoading, getRecoveryLinkSuccess }: Props) => {
   const { t } = useTranslation()
 
   const [showNewPassword, setShowNewPassword] = useState<boolean>(false)
@@ -30,12 +32,14 @@ const NewPasswordInput = ({ form }: Props) => {
     setShowNewPassword(!showNewPassword)
   }, [showNewPassword])
 
+  const isDisabled = isLoading || !recoverPassToken || !getRecoveryLinkSuccess
+
   const newPasswordInput = useCallback(() => {
     return (
       <div className={globalStyles.passwordInput}>
         <input
           {...register('newPassword', {
-            disabled: !recoverPassToken,
+            disabled: isDisabled,
             required: t('common.validation.required'),
             minLength: {
               value: PASSWORD_MIN_LENGTH,
@@ -60,13 +64,13 @@ const NewPasswordInput = ({ form }: Props) => {
         />
       </div>
     )
-  }, [register, t, showNewPassword, onShowNewPasswordIconClick, recoverPassToken])
+  }, [register, t, showNewPassword, onShowNewPasswordIconClick, isDisabled])
 
   return (
     <Form.Input
       control={newPasswordInput}
       label={t('common.password.newPassword')}
-      // disabled={isLoading || !recoverPassToken}
+      disabled={isDisabled}
       error={
         errors.newPassword
           ? { content: errors.newPassword.message, pointing: 'below' }

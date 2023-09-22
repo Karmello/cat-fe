@@ -3,16 +3,18 @@ import { UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Form } from 'client/semantic-imports'
-import { RecoverPasswordFormValues } from 'client/utils'
+import { ApiErrors, RecoverPasswordFormValues } from 'client/utils'
 import { EMAIL_MAX_LENGTH } from 'atw-shared/utils'
 import { isEmailValid } from 'atw-shared/validation'
 
 type Props = {
   form: UseFormReturn<RecoverPasswordFormValues>
   getRecoveryLinkSuccess: boolean
+  apiErrors: ApiErrors
+  isLoading: boolean
 }
 
-const EmailInput = ({ form, getRecoveryLinkSuccess }: Props) => {
+const EmailInput = ({ form, getRecoveryLinkSuccess, apiErrors, isLoading }: Props) => {
   const { t } = useTranslation()
 
   const {
@@ -30,19 +32,24 @@ const EmailInput = ({ form, getRecoveryLinkSuccess }: Props) => {
         })}
         placeholder={t('common.email.placeholder')}
         maxLength={EMAIL_MAX_LENGTH}
-        type="email"
         autoComplete="off"
         spellCheck="false"
       />
     )
   }, [register, t, getRecoveryLinkSuccess])
 
+  const error =
+    errors?.email?.message ||
+    (apiErrors?.email ? t(`apiValidationErrors.${apiErrors.email}`) : '')
+
+  const isDisabled = isLoading || getRecoveryLinkSuccess
+
   return (
     <Form.Input
       control={emailInput}
       label={t('common.email.label')}
-      // disabled={isLoading || getRecoveryLinkSuccess}
-      error={errors.email ? { content: errors.email.message, pointing: 'below' } : null}
+      disabled={isDisabled}
+      error={error ? { content: error, pointing: 'below' } : null}
     />
   )
 }

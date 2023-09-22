@@ -31,7 +31,6 @@ const EmailInput = ({ form, isLoading, apiErrors }: Props) => {
         placeholder={t('common.email.placeholder')}
         maxLength={EMAIL_MAX_LENGTH}
         autoComplete="off"
-        type="email"
       />
     )
   }, [register, t])

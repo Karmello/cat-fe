@@ -1,11 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { FormName, RecoverPasswordFormValues } from 'client/utils'
-import { parseApiErrors, startRecoverEmailSocket, displaySnackBar } from 'client/services'
 import { useAppContext } from 'client/hooks'
+
+import {
+  parseApiErrors,
+  startRecoverEmailSocket,
+  killRecoverEmailSocket,
+  displaySnackBar,
+} from 'client/services'
 
 import EmailInput from './Fields/email-input'
 import NewPasswordInput from './Fields/new-password-input'
@@ -60,7 +66,11 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
     },
   })
 
-  const { handleSubmit, reset, setError } = form
+  const {
+    handleSubmit,
+    reset,
+    formState: { isDirty },
+  } = form
 
   const onClearClick = () => {
     reset()
@@ -68,26 +78,19 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
   }
 
   const onCloseClick = () => {
+    killRecoverEmailSocket()
     setRecoverPassToken('')
     setActiveForm(FormName.AuthenticationForm)
     window.scrollTo(0, 0)
   }
-
-  useEffect(() => {
-    if (apiErrors) {
-      Object.keys(apiErrors).forEach((key: keyof RecoverPasswordFormValues) => {
-        setError(key, {
-          message: t(`apiValidationErrors.${apiErrors[key]}`),
-        })
-      })
-    }
-  }, [t, apiErrors, setError])
 
   const handleApiError = err => {
     if (err?.valErr) {
       setApiErrors(parseApiErrors(err?.valErr))
     }
   }
+
+  const isLoading = isGettingRecoveryLink || isRecoveringPassword
 
   return (
     <Form
@@ -97,9 +100,18 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
           : handleRecoverPassword(data).catch(handleApiError)
       })}
     >
-      <EmailInput form={form} getRecoveryLinkSuccess={getRecoveryLinkSuccess} />
+      <EmailInput
+        form={form}
+        getRecoveryLinkSuccess={getRecoveryLinkSuccess}
+        apiErrors={apiErrors}
+        isLoading={isLoading}
+      />
       <Divider hidden />
-      <NewPasswordInput form={form} />
+      <NewPasswordInput
+        form={form}
+        isLoading={isLoading}
+        getRecoveryLinkSuccess={getRecoveryLinkSuccess}
+      />
       <Divider hidden />
       <div className={globalStyles.centered}>
         <Button
@@ -107,11 +119,14 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
           content={t('common.buttons.clear')}
           onClick={onClearClick}
           className={globalStyles.secondaryBtn}
-          // disabled={isLoading || !isDirty}
+          disabled={
+            isLoading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
+          }
         />
         <Button
           type="submit"
-          loading={isGettingRecoveryLink || isRecoveringPassword}
+          loading={isLoading}
+          disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
           className={globalStyles.primaryBtn}
         >
           {recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')}
@@ -121,7 +136,7 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
       <Divider />
       <div className={globalStyles.centered}>
         <Button
-          // disabled={isLoading}
+          disabled={isLoading}
           className={globalStyles.secondaryBtn}
           onClick={onCloseClick}
         >
