@@ -3,31 +3,31 @@ import { Controller, UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Form } from 'client/semantic-imports'
+import { UpdateUserDetailsFormValues } from 'client/utils'
 import { useGetCountries } from 'client/api'
-import { RegisterFormValues } from 'client/utils'
+import { displaySnackBar } from 'client/services'
 
 type Props = {
-  form: UseFormReturn<RegisterFormValues>
+  form: UseFormReturn<UpdateUserDetailsFormValues>
   isLoading: boolean
-  apiErrors: RegisterFormValues
-  setApiErrors: (errors: RegisterFormValues) => void
 }
 
-const CountrySelect = ({ form, isLoading, apiErrors, setApiErrors }: Props) => {
+const CountryAutocomplete = ({ form, isLoading }: Props) => {
   const { t, i18n } = useTranslation()
 
   const {
     control,
     formState: { errors },
+    setError,
   } = form
 
   const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
     onError: err => {
       if (err?.msg) {
-        setApiErrors({
-          ...apiErrors,
-          country: t(`apiMsgs.${err.msg.code}`),
+        setError('country', {
+          message: t(`apiMsgs.${err.msg.code}`),
         })
+        displaySnackBar(err.msg)
       }
     },
   })
@@ -42,8 +42,8 @@ const CountrySelect = ({ form, isLoading, apiErrors, setApiErrors }: Props) => {
       render={({ field: { value, onChange } }) => {
         return (
           <Form.Dropdown
-            label={t('authPage.register.fields.country.label')}
-            placeholder={t('authPage.register.fields.country.placeholder')}
+            label={t('settingsPage.userDetails.fields.country.label')}
+            placeholder={t('settingsPage.userDetails.fields.country.placeholder')}
             value={value}
             options={countries ? countries[i18n.language.toLowerCase()] : []}
             onChange={(e, data) => {
@@ -68,4 +68,4 @@ const CountrySelect = ({ form, isLoading, apiErrors, setApiErrors }: Props) => {
   )
 }
 
-export default CountrySelect
+export default CountryAutocomplete

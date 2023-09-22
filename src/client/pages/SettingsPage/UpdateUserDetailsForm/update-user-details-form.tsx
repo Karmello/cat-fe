@@ -1,49 +1,34 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
-import { useEffect, useState, useCallback } from 'react'
-import { useForm, Controller } from 'react-hook-form'
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'client/semantic-imports'
-import SemanticDatepicker from 'react-semantic-ui-datepickers'
 import { useTranslation } from 'react-i18next'
 
-import {
-  USERNAME_MAX_LENGTH,
-  USERNAME_MIN_LENGTH,
-  USER_MIN_DATE_OF_BIRTH,
-  Sex,
-  AppMsgCode,
-  EMAIL_MAX_LENGTH,
-} from 'atw-shared/utils'
-
-import { hasCredentialAllCharsValid, isEmailValid } from 'atw-shared/validation'
-import { displaySnackBar, parseApiErrors, getLocalLastUserConfig } from 'client/services'
-import { useGetCountries, useUpdateUser } from 'client/api'
+import { AppMsgCode } from 'atw-shared/utils'
+import { displaySnackBar, parseApiErrors } from 'client/services'
+import { useUpdateUser } from 'client/api'
 import { useAppContext } from 'client/hooks'
+import { UpdateUserDetailsFormValues } from 'client/utils'
 
-import {
-  DATE_PICKER_LOCALES,
-  DEFAULT_THEME,
-  UpdateUserDetailsFormValues,
-} from 'client/utils'
+import EmailInput from './Fields/email-input'
+import UsernameInput from './Fields/username-input'
+import DateOfBirthPicker from './Fields/date-of-birth-picker'
+import CountryAutocomplete from './Fields/country-autocomplete'
+import SexCheckbox from './Fields/sex-checkbox'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
 const UpdateUserDetailsForm = () => {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { authUser, setAuthUser } = useAppContext()
 
   const { email, username, dateOfBirth, country, sex } = authUser
 
   const [apiErrors, setApiErrors] = useState(null)
 
-  const {
-    register,
-    control,
-    handleSubmit,
-    formState: { errors, isDirty },
-    reset,
-    setError,
-  } = useForm<UpdateUserDetailsFormValues>({
-    mode: 'onChange',
+  const form = useForm<UpdateUserDetailsFormValues>({
+    mode: 'onSubmit',
+    reValidateMode: 'onSubmit',
     defaultValues: {
       email,
       username,
@@ -53,16 +38,11 @@ const UpdateUserDetailsForm = () => {
     },
   })
 
-  const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
-    onError: err => {
-      if (err?.msg) {
-        setApiErrors({
-          ...apiErrors,
-          country: t(`apiMsgs.${err.msg.code}`),
-        })
-      }
-    },
-  })
+  const {
+    handleSubmit,
+    formState: { isDirty },
+    reset,
+  } = form
 
   const { mutateAsync: updateUser, isLoading: isUpdatingUser } = useUpdateUser({
     onSuccess: data => {
@@ -88,211 +68,24 @@ const UpdateUserDetailsForm = () => {
     setApiErrors(null)
   }
 
-  useEffect(() => {
-    if (apiErrors) {
-      Object.keys(apiErrors).forEach((key: keyof UpdateUserDetailsFormValues) => {
-        setError(key, {
-          message: apiErrors[key],
-        })
-      })
-    }
-  }, [apiErrors, setError])
-
-  const emailInput = useCallback(() => {
-    return (
-      <input
-        {...register('email', {
-          required: t('common.validation.required'),
-          validate: value => isEmailValid(value) || t('common.validation.invalid'),
-        })}
-        placeholder={t('common.email.placeholder')}
-        maxLength={EMAIL_MAX_LENGTH}
-        autoComplete="off"
-      />
-    )
-  }, [register, t])
-
-  const usernameInput = useCallback(() => {
-    return (
-      <input
-        {...register('username', {
-          required: t('common.validation.required'),
-          minLength: {
-            value: USERNAME_MIN_LENGTH,
-            message: t('common.validation.minLength', { min: USERNAME_MIN_LENGTH }),
-          },
-          maxLength: {
-            value: USERNAME_MAX_LENGTH,
-            message: t('common.validation.maxLength', { max: USERNAME_MAX_LENGTH }),
-          },
-          validate: value =>
-            hasCredentialAllCharsValid(value) || t('common.validation.invalidChars'),
-        })}
-        placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
-        maxLength={USERNAME_MAX_LENGTH}
-        autoComplete="off"
-      />
-    )
-  }, [register, t])
+  const onSubmit = handleSubmit(async (data: UpdateUserDetailsFormValues) => {
+    return updateUser({
+      ...data,
+      dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
+    }).catch(() => null)
+  })
 
   return (
-    <Form
-      onSubmit={handleSubmit(async (data: UpdateUserDetailsFormValues) => {
-        return updateUser({
-          ...data,
-          dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
-        }).catch(() => null)
-      })}
-    >
-      <Form.Input
-        control={emailInput}
-        label={t('common.email.label')}
-        disabled={isUpdatingUser}
-        error={errors.email ? { content: errors.email.message, pointing: 'below' } : null}
-      />
+    <Form onSubmit={onSubmit}>
+      <EmailInput form={form} isLoading={isUpdatingUser} apiErrors={apiErrors} />
       <Divider hidden />
-      <Form.Input
-        control={usernameInput}
-        label={t('settingsPage.userDetails.fields.username')}
-        disabled={isUpdatingUser}
-        error={
-          errors.username ? { content: errors.username.message, pointing: 'below' } : null
-        }
-      />
+      <UsernameInput form={form} isLoading={isUpdatingUser} apiErrors={apiErrors} />
       <Divider hidden />
-      <Controller
-        control={control}
-        name="dateOfBirth"
-        rules={{
-          required: t('common.validation.required'),
-        }}
-        render={({ field: { name, value, ref, onChange } }) => {
-          return (
-            <Form.Field
-              control={() => (
-                <SemanticDatepicker
-                  name={name}
-                  ref={ref}
-                  onChange={(e, data) => {
-                    if (e) {
-                      const date = data.value as Date
-                      if (date) {
-                        date.setHours(-new Date(date).getTimezoneOffset() / 60)
-                        ;(e.target as HTMLInputElement).value = date.toString()
-                      } else {
-                        ;(e.target as HTMLInputElement).value = null
-                      }
-                      onChange(e)
-                    }
-                  }}
-                  value={value ? new Date(value) : null}
-                  format={t('settingsPage.userDetails.fields.dateOfBirth.format')}
-                  placeholder={t(
-                    'settingsPage.userDetails.fields.dateOfBirth.placeholder'
-                  )}
-                  minDate={new Date(USER_MIN_DATE_OF_BIRTH)}
-                  maxDate={new Date()}
-                  autoComplete="off"
-                  locale={DATE_PICKER_LOCALES[i18n.language]}
-                  showToday={false}
-                  inverted={(getLocalLastUserConfig().theme || DEFAULT_THEME) === 'dark'}
-                  clearIcon={null}
-                />
-              )}
-              label={t('settingsPage.userDetails.fields.dateOfBirth.label')}
-              disabled={isUpdatingUser}
-              error={
-                errors.dateOfBirth
-                  ? { content: errors.dateOfBirth.message, pointing: 'below' }
-                  : null
-              }
-            />
-          )
-        }}
-      />
+      <DateOfBirthPicker form={form} isLoading={isUpdatingUser} />
       <Divider hidden />
-      <Controller
-        control={control}
-        name="country"
-        rules={{
-          required: t('common.validation.required'),
-        }}
-        render={({ field: { value, onChange } }) => {
-          return (
-            <Form.Dropdown
-              label={t('settingsPage.userDetails.fields.country.label')}
-              placeholder={t('settingsPage.userDetails.fields.country.placeholder')}
-              value={value}
-              options={countries ? countries[i18n.language.toLowerCase()] : []}
-              onChange={(e, data) => {
-                if (e) {
-                  ;(e.target as HTMLInputElement).value = String(data.value)
-                  onChange(e)
-                }
-              }}
-              search
-              selection
-              loading={isLoadingCountries}
-              disabled={isUpdatingUser}
-              error={
-                errors.country
-                  ? { content: errors.country.message, pointing: 'below' }
-                  : null
-              }
-            />
-          )
-        }}
-      />
+      <CountryAutocomplete form={form} isLoading={isUpdatingUser} />
       <Divider hidden />
-      <Controller
-        control={control}
-        name="sex"
-        rules={{
-          required: t('common.validation.required'),
-        }}
-        render={({ field: { value, onChange } }) => {
-          return (
-            <>
-              <Form.Field
-                label={t('settingsPage.userDetails.fields.sex')}
-                style={{ margin: 0 }}
-                disabled={isUpdatingUser}
-                error={
-                  errors.sex ? { content: errors.sex.message, pointing: 'below' } : null
-                }
-              />
-              <Form.Checkbox
-                name="sex"
-                label={t('common.sex.female')}
-                value={Sex.Female}
-                checked={value === Sex.Female}
-                onChange={(e, data) => {
-                  if (e) {
-                    ;(e.target as HTMLInputElement).value = data.value as Sex
-                    onChange(e)
-                  }
-                }}
-                radio
-                disabled={isUpdatingUser}
-              />
-              <Form.Checkbox
-                name="sex"
-                label={t('common.sex.male')}
-                value={Sex.Male}
-                checked={value === Sex.Male}
-                onChange={(e, data) => {
-                  if (e) {
-                    ;(e.target as HTMLInputElement).value = data.value as Sex
-                    onChange(e)
-                  }
-                }}
-                radio
-                disabled={isUpdatingUser}
-              />
-            </>
-          )
-        }}
-      />
+      <SexCheckbox form={form} isLoading={isUpdatingUser} />
       <Divider section />
       <div className={globalStyles.centered}>
         <Button

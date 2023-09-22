@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Form } from 'client/semantic-imports'
 import { isEmailValid } from 'atw-shared/validation'
 import { EMAIL_MAX_LENGTH } from 'atw-shared/utils'
-import { RegisterFormValues, ApiErrors } from 'client/utils'
+import { ApiErrors, RegisterFormValues } from 'client/utils'
 
 type Props = {
   form: UseFormReturn<RegisterFormValues>

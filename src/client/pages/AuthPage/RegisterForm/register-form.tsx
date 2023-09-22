@@ -15,7 +15,7 @@ import EmailInput from './Fields/email-input'
 import UsernameInput from './Fields/username-input'
 import PasswordInput from './Fields/password-input'
 import DateOfBirthPicker from './Fields/date-of-birth-picker'
-import CountrySelect from './Fields/country-select'
+import CountryAutocomplete from './Fields/country-autocomplete'
 import SexCheckbox from './Fields/sex-checkbox'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -116,12 +116,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
         <Divider hidden />
         <DateOfBirthPicker form={form} isLoading={isRegistering} />
         <Divider hidden />
-        <CountrySelect
-          form={form}
-          isLoading={isRegistering}
-          apiErrors={apiErrors}
-          setApiErrors={setApiErrors}
-        />
+        <CountryAutocomplete form={form} isLoading={isRegistering} />
         <Divider hidden />
         <SexCheckbox form={form} isLoading={isRegistering} />
         <Divider section />

@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsg, ICountry } from 'atw-shared/utils'
 import { fetch, getAbortController } from 'client/services'
+import { MIN_REQ_TIME_MS } from 'client/utils'
 
 type TBody = { countries: ICountry[] }
 
@@ -49,7 +50,11 @@ const transformData = (body: TBody): TData => {
 export default ({ onError }: Args) => {
   const getCountries = async () => {
     const abortController = getAbortController(25)
-    const res = await fetch(ApiUrlPath.GetCountries, { signal: abortController.signal })
+    const res = await fetch(
+      ApiUrlPath.GetCountries,
+      { signal: abortController.signal },
+      MIN_REQ_TIME_MS * 4
+    )
     abortController.clear()
 
     if (res.ok) {
