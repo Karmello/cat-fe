@@ -1,15 +1,23 @@
-import { useState, useCallback } from 'react'
 import { useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 import { isEmpty } from 'lodash'
 
-import { USERNAME_MAX_LENGTH, PASSWORD_MAX_LENGTH, Filter } from 'atw-shared/utils'
-import { DEFAULT_LANG, DEFAULT_THEME, FormName } from 'client/utils'
+import { Filter } from 'atw-shared/utils'
 import { useAuthenticateUser } from 'client/api'
 import { getLocalLastUserConfig, startUserSocket, displaySnackBar } from 'client/services'
 import { useAppContext, usePage } from 'client/hooks'
+
+import {
+  DEFAULT_LANG,
+  DEFAULT_THEME,
+  FormName,
+  AuthenticationFormValues,
+} from 'client/utils'
+
+import UsernameInput from './Fields/username-input'
+import PasswordInput from './Fields/password-input'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
@@ -19,8 +27,6 @@ type Props = {
 
 const LoginForm = ({ setActiveForm }: Props) => {
   const { t, i18n } = useTranslation()
-
-  const [showPassword, setShowPassword] = useState<boolean>(false)
 
   const {
     setBrowseQuestionsPageState,
@@ -60,18 +66,19 @@ const LoginForm = ({ setActiveForm }: Props) => {
     },
   })
 
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState: { errors, isDirty },
-  } = useForm({
+  const form = useForm<AuthenticationFormValues>({
     mode: 'onChange',
     defaultValues: {
       username: '',
       password: '',
     },
   })
+
+  const {
+    handleSubmit,
+    setValue,
+    formState: { errors, isDirty },
+  } = form
 
   const onClearClick = () => {
     setValue('username', '', { shouldDirty: true, shouldValidate: true })
@@ -88,68 +95,18 @@ const LoginForm = ({ setActiveForm }: Props) => {
     window.scrollTo(0, 0)
   }
 
-  const onShowPasswordIconClick = useCallback(() => {
-    setShowPassword(!showPassword)
-  }, [showPassword])
-
   const onSubmit = handleSubmit(async data => {
     return authenticate({
       credentials: data,
     }).catch(() => null)
   })
 
-  const usernameInput = useCallback(() => {
-    return (
-      <input
-        {...register('username', {
-          required: t('common.validation.required'),
-        })}
-        placeholder={errors.username?.message}
-        maxLength={USERNAME_MAX_LENGTH}
-        autoComplete="off"
-        spellCheck="false"
-      />
-    )
-  }, [register, t, errors])
-
-  const passwordInput = useCallback(() => {
-    return (
-      <div className={globalStyles.passwordInput}>
-        <input
-          id="login-form-username-input"
-          {...register('password', {
-            required: t('common.validation.required'),
-          })}
-          type={showPassword ? 'text' : 'password'}
-          placeholder={errors.password?.message}
-          maxLength={PASSWORD_MAX_LENGTH}
-          autoComplete="current-password"
-          spellCheck="false"
-        />
-        <i
-          className={showPassword ? 'eye slash icon' : 'eye icon'}
-          onClick={onShowPasswordIconClick}
-        />
-      </div>
-    )
-  }, [register, t, showPassword, onShowPasswordIconClick, errors])
-
   return (
     <>
       <Form onSubmit={onSubmit}>
-        <Form.Input
-          control={usernameInput}
-          label={t('authPage.login.fields.username')}
-          disabled={isAuthenticating}
-          error={Boolean(errors.username?.message)}
-        />
+        <UsernameInput form={form} isLoading={isAuthenticating} />
         <Divider hidden />
-        <Form.Input
-          control={passwordInput}
-          label={t('authPage.login.fields.password')}
-          disabled={isAuthenticating}
-          error={Boolean(errors.password?.message)}
-        />
+        <PasswordInput form={form} isLoading={isAuthenticating} />
         <Divider hidden />
         <div className={globalStyles.centered}>
           <Button
