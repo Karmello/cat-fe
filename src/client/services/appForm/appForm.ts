@@ -1,10 +1,6 @@
 import times from 'lodash/times'
 
-import {
-  IQuestion,
-  MIN_NUM_OF_QUESTION_OPTIONS,
-  MAX_NUM_OF_QUESTION_OPTIONS,
-} from 'atw-shared/utils'
+import { IQuestion, MAX_NUM_OF_QUESTION_OPTIONS } from 'atw-shared/utils'
 
 import {
   CreateQuestionFormValues,
@@ -18,7 +14,7 @@ export const getCreateQuestionInitialValues = (): CreateQuestionFormValues => {
     categories: [],
     text: '',
     options: undefined,
-    selectableOptions: MIN_NUM_OF_QUESTION_OPTIONS,
+    selectableOptions: 2,
     exactNumOfSelectableOptions: true,
     numOfSelectableOptions: {
       exact: 1,

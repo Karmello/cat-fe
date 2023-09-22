@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Controller, UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -13,9 +14,22 @@ type Props = {
 const MinNumOfOptionsSelect = ({ form }: Props) => {
   const { t } = useTranslation()
 
-  const { control, watch } = form
+  const { control, watch, setValue } = form
 
   const maxNumOfSelectableOptions = watch('numOfSelectableOptions.max')
+
+  useEffect(() => {
+    const subscription = watch(
+      ({ selectableOptions, numOfSelectableOptions: { min } }, { name }) => {
+        if (name === 'selectableOptions') {
+          if (min >= selectableOptions) {
+            setValue('numOfSelectableOptions.min', selectableOptions - 1)
+          }
+        }
+      }
+    )
+    return () => subscription.unsubscribe()
+  }, [watch, setValue])
 
   const options = Array.from({ length: maxNumOfSelectableOptions - 1 }).map((v, i) => {
     return {

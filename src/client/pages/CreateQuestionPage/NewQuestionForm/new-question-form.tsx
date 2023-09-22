@@ -1,17 +1,12 @@
-import { useEffect, useCallback } from 'react'
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { UseFormReturn } from 'react-hook-form'
 import isEmpty from 'lodash/isEmpty'
 
-import {
-  MAX_NUM_OF_QUESTION_OPTIONS,
-  QUESTION_INPUT_MIN_LENGTH,
-  QUESTION_INPUT_MAX_LENGTH,
-} from 'atw-shared/utils'
-
+import { QUESTION_INPUT_MIN_LENGTH, QUESTION_INPUT_MAX_LENGTH } from 'atw-shared/utils'
 import { Divider, Form, Button, Message } from 'client/semantic-imports'
 import { FluidMenu } from 'client/ui-building-blocks'
-import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
+import { CreateQuestionFormValues, DEFAULT_THEME, QuestionType } from 'client/utils'
 import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
 
 import TypeSelect from './CustomMenuItems/type-select'
@@ -42,37 +37,13 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
     handleSubmit,
     formState: { errors, isDirty },
     reset,
-    resetField,
-    setValue,
-    clearErrors,
     watch,
   } = form
 
+  const type = watch('type')
   const exactNumOfSelectableOptions = watch('exactNumOfSelectableOptions')
 
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
-
-  useEffect(() => {
-    const subscription = watch(
-      ({ selectableOptions, numOfSelectableOptions: { exact, min, max } }, { name }) => {
-        if (name === 'selectableOptions') {
-          for (let n = selectableOptions + 1; n <= MAX_NUM_OF_QUESTION_OPTIONS; n++) {
-            resetField(`options.${n}` as never)
-          }
-          if (exact >= selectableOptions) {
-            setValue('numOfSelectableOptions.exact', selectableOptions - 1)
-          }
-          if (max > selectableOptions) {
-            setValue('numOfSelectableOptions.max', selectableOptions)
-            if (min >= selectableOptions) {
-              setValue('numOfSelectableOptions.min', selectableOptions - 1)
-            }
-          }
-        }
-      }
-    )
-    return () => subscription.unsubscribe()
-  }, [watch, setValue, errors, clearErrors, resetField])
 
   const onResetBtnClick = e => {
     e.preventDefault()
@@ -117,18 +88,19 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
           },
           {
             node: <ExactNumOfOptionsCheckbox form={form} />,
+            // hide: type !== QuestionType.Ranking,
           },
           {
             node: <ExactNumOfOptionsSelect form={form} />,
-            hide: !exactNumOfSelectableOptions,
+            // hide: !exactNumOfSelectableOptions,
           },
           {
             node: <MinNumOfOptionsSelect form={form} />,
-            hide: exactNumOfSelectableOptions,
+            // hide: exactNumOfSelectableOptions,
           },
           {
             node: <MaxNumOfOptionsSelect form={form} />,
-            hide: exactNumOfSelectableOptions,
+            // hide: exactNumOfSelectableOptions,
           },
           {
             node: <CanBeReansweredCheckbox form={form} />,

@@ -1,0 +1,75 @@
+/* eslint-disable @typescript-eslint/no-extra-semi */
+import { Controller, UseFormReturn } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+
+import { Form } from 'client/semantic-imports'
+import { Sex } from 'atw-shared/utils'
+import { RegisterFormValues } from 'client/utils'
+
+type Props = {
+  form: UseFormReturn<RegisterFormValues>
+  isLoading: boolean
+}
+
+const SexCheckbox = ({ form, isLoading }: Props) => {
+  const { t } = useTranslation()
+
+  const {
+    control,
+    formState: { errors },
+  } = form
+
+  return (
+    <Controller
+      control={control}
+      name="sex"
+      rules={{
+        required: t('common.validation.required'),
+      }}
+      render={({ field: { value, onChange } }) => {
+        return (
+          <>
+            <Form.Field
+              label={t('authPage.register.fields.sex')}
+              style={{ margin: 0 }}
+              disabled={isLoading}
+              error={
+                errors.sex ? { content: errors.sex.message, pointing: 'below' } : null
+              }
+            />
+            <Form.Checkbox
+              name="sex"
+              label={t('common.sex.female')}
+              value={Sex.Female}
+              checked={value === Sex.Female}
+              onChange={(e, data) => {
+                if (e) {
+                  ;(e.target as HTMLInputElement).value = data.value as Sex
+                  onChange(e)
+                }
+              }}
+              radio
+              disabled={isLoading}
+            />
+            <Form.Checkbox
+              name="sex"
+              label={t('common.sex.male')}
+              value={Sex.Male}
+              checked={value === Sex.Male}
+              onChange={(e, data) => {
+                if (e) {
+                  ;(e.target as HTMLInputElement).value = data.value as Sex
+                  onChange(e)
+                }
+              }}
+              radio
+              disabled={isLoading}
+            />
+          </>
+        )
+      }}
+    />
+  )
+}
+
+export default SexCheckbox

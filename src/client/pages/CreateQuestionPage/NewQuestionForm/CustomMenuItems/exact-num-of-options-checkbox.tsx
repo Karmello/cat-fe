@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Controller, UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -13,7 +14,16 @@ type Props = {
 const ExactNumOfOptionsCheckbox = ({ form }: Props) => {
   const { t } = useTranslation()
 
-  const { control } = form
+  const { control, watch, resetField } = form
+
+  useEffect(() => {
+    const subscription = watch(({ type }, { name }) => {
+      if (name === 'type') {
+        resetField('numOfSelectableOptions.exact')
+      }
+    })
+    return () => subscription.unsubscribe()
+  }, [watch, resetField])
 
   return (
     <Segment basic key={2} className={styles.segment}>

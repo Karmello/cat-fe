@@ -1,4 +1,4 @@
-import { IQuestion, MIN_NUM_OF_QUESTION_OPTIONS } from 'atw-shared/utils'
+import { IQuestion } from 'atw-shared/utils'
 import { QuestionType } from 'client/utils'
 
 import { getCreateQuestionInitialValues, getSubmitQuestionInitialValues } from './appForm'
@@ -22,7 +22,7 @@ describe('services / appForm', () => {
           9: '',
           10: '',
         },
-        selectableOptions: MIN_NUM_OF_QUESTION_OPTIONS,
+        selectableOptions: 2,
         exactNumOfSelectableOptions: true,
         numOfSelectableOptions: {
           exact: 1,

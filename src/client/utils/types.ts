@@ -61,7 +61,7 @@ export type RegisterFormValues = {
   email: string
   username: string
   password: string
-  dateOfBirth: string
+  dateOfBirth: string | Date | null
   country: string
   sex: string
 }

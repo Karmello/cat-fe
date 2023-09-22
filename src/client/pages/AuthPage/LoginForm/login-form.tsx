@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
+import { isEmpty } from 'lodash'
 
 import { USERNAME_MAX_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
 import { AuthenticationFormValues, FormName } from 'client/utils'
@@ -23,8 +24,8 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
-    reset,
+    setValue,
+    formState: { errors, isDirty },
   } = useForm({
     mode: 'onChange',
     defaultValues: {
@@ -34,7 +35,8 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
   })
 
   const onClearClick = () => {
-    reset()
+    setValue('username', '', { shouldDirty: true, shouldValidate: true })
+    setValue('password', '', { shouldDirty: true, shouldValidate: true })
   }
 
   const onForgotPasswordClick = () => {
@@ -57,22 +59,27 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
         {...register('username', {
           required: t('common.validation.required'),
         })}
+        placeholder={errors.username?.message}
         maxLength={USERNAME_MAX_LENGTH}
         autoComplete="off"
+        spellCheck="false"
       />
     )
-  }, [register, t])
+  }, [register, t, errors])
 
   const passwordInput = useCallback(() => {
     return (
       <div className={globalStyles.passwordInput}>
         <input
+          id="login-form-username-input"
           {...register('password', {
             required: t('common.validation.required'),
           })}
-          type={!showPassword && 'password'}
+          type={showPassword ? 'text' : 'password'}
+          placeholder={errors.password?.message}
           maxLength={PASSWORD_MAX_LENGTH}
-          autoComplete="off"
+          autoComplete="current-password"
+          spellCheck="false"
         />
         <i
           className={showPassword ? 'eye slash icon' : 'eye icon'}
@@ -80,7 +87,7 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
         />
       </div>
     )
-  }, [register, t, showPassword, onShowPasswordIconClick])
+  }, [register, t, showPassword, onShowPasswordIconClick, errors])
 
   return (
     <>
@@ -93,35 +100,30 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
           control={usernameInput}
           label={t('authPage.login.fields.username')}
           disabled={isLoading}
-          error={
-            errors.username
-              ? { content: errors.username.message, pointing: 'below' }
-              : null
-          }
+          error={Boolean(errors.username?.message)}
         />
         <Divider hidden />
         <Form.Input
           control={passwordInput}
           label={t('authPage.login.fields.password')}
           disabled={isLoading}
-          error={
-            errors.password
-              ? { content: errors.password.message, pointing: 'below' }
-              : null
-          }
+          error={Boolean(errors.password?.message)}
         />
         <Divider hidden />
         <div className={globalStyles.centered}>
           <Button
             className={globalStyles.secondaryBtn}
-            type="reset"
-            content={t('authPage.login.clear')}
+            content={t('common.buttons.clear')}
+            disabled={isLoading || !isDirty}
             onClick={onClearClick}
-            disabled={isLoading}
           />
-          <Button className={globalStyles.primaryBtn} type="submit" loading={isLoading}>
-            {t('authPage.login.submit')}
-          </Button>
+          <Button
+            className={globalStyles.primaryBtn}
+            type="submit"
+            loading={isLoading}
+            disabled={!isDirty || !isEmpty(errors)}
+            content={t('common.buttons.submit')}
+          />
         </div>
       </Form>
       <Divider hidden />

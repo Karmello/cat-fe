@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { UseFormReturn } from 'react-hook-form'
 import times from 'lodash/times'
 
@@ -18,10 +18,22 @@ const OptionInputs = ({ form, isCreatingQuestion }: Props) => {
   const {
     register,
     watch,
+    resetField,
     formState: { errors },
   } = form
 
   const selectableOptions = watch('selectableOptions')
+
+  useEffect(() => {
+    const subscription = watch(({ selectableOptions }, { name }) => {
+      if (name === 'selectableOptions') {
+        for (let n = selectableOptions + 1; n <= MAX_NUM_OF_QUESTION_OPTIONS; n++) {
+          resetField(`options.${n}` as never)
+        }
+      }
+    })
+    return () => subscription.unsubscribe()
+  }, [watch, resetField])
 
   const answersInputs = useMemo(() => {
     const inputs = []

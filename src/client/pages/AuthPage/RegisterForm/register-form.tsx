@@ -1,34 +1,21 @@
-/* eslint-disable @typescript-eslint/no-extra-semi */
-import { useEffect, useState, useCallback } from 'react'
-import { useForm, Controller } from 'react-hook-form'
+import { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'client/semantic-imports'
-import SemanticDatepicker from 'react-semantic-ui-datepickers'
 import { useTranslation } from 'react-i18next'
 import ReCAPTCHA from 'react-google-recaptcha'
 import classNames from 'classnames'
+import { isEmpty } from 'lodash'
 
-import {
-  USERNAME_MAX_LENGTH,
-  PASSWORD_MAX_LENGTH,
-  EMAIL_MAX_LENGTH,
-  USERNAME_MIN_LENGTH,
-  PASSWORD_MIN_LENGTH,
-  Sex,
-  USER_MIN_DATE_OF_BIRTH,
-} from 'atw-shared/utils'
-
-import { isEmailValid, hasCredentialAllCharsValid } from 'atw-shared/validation'
-
-import {
-  DATE_PICKER_LOCALES,
-  DEFAULT_THEME,
-  FormName,
-  RegisterFormValues,
-} from 'client/utils'
-
+import { DEFAULT_THEME, FormName, RegisterFormValues } from 'client/utils'
 import { getLocalLastUserConfig } from 'client/services'
-import { useGetCountries } from 'client/api'
 import { useEnvContext } from 'client/hooks'
+
+import EmailInput from './Fields/email-input'
+import UsernameInput from './Fields/username-input'
+import PasswordInput from './Fields/password-input'
+import DateOfBirthPicker from './Fields/date-of-birth-picker'
+import CountrySelect from './Fields/country-select'
+import SexCheckbox from './Fields/sex-checkbox'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './register-form.module.scss'
@@ -41,16 +28,7 @@ type Props = {
   setActiveForm: (name: FormName) => void
 }
 
-type FormValues = {
-  email: string
-  username: string
-  password: string
-  dateOfBirth: string | Date | null
-  country: string
-  sex: string
-}
-
-const LoginForm = ({
+const RegisterForm = ({
   handleRegistration,
   isLoading,
   regisApiErrors,
@@ -60,30 +38,12 @@ const LoginForm = ({
   const { t, i18n } = useTranslation()
 
   const [recaptchaSelected, setRecaptchaSelected] = useState<boolean>(false)
-  const [showPassword, setShowPassword] = useState<boolean>(false)
 
   const { recaptchaSiteKey } = useEnvContext()
 
-  const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
-    onError: err => {
-      if (err?.msg) {
-        setRegisApiErrors({
-          ...regisApiErrors,
-          country: t(`apiMsgs.${err.msg.code}`),
-        })
-      }
-    },
-  })
-
-  const {
-    register,
-    control,
-    handleSubmit,
-    formState: { errors },
-    reset,
-    setError,
-  } = useForm<FormValues, undefined, FormValues>({
-    mode: 'onChange',
+  const form = useForm<RegisterFormValues, undefined, RegisterFormValues>({
+    mode: 'onSubmit',
+    reValidateMode: 'onSubmit',
     defaultValues: {
       email: '',
       username: '',
@@ -94,6 +54,13 @@ const LoginForm = ({
     },
   })
 
+  const {
+    handleSubmit,
+    formState: { errors, isDirty },
+    reset,
+    setError,
+  } = form
+
   const onClearClick = () => {
     reset()
     setRegisApiErrors(null)
@@ -103,10 +70,6 @@ const LoginForm = ({
     setActiveForm(FormName.AuthenticationForm)
     window.scrollTo(0, 0)
   }
-
-  const onShowPasswordIconClick = useCallback(() => {
-    setShowPassword(!showPassword)
-  }, [showPassword])
 
   const onRecaptchaChange = () => {
     setRecaptchaSelected(true)
@@ -122,250 +85,42 @@ const LoginForm = ({
     }
   }, [t, regisApiErrors, setError])
 
-  const emailInput = useCallback(() => {
-    return (
-      <input
-        {...register('email', {
-          required: t('common.validation.required'),
-          validate: value => isEmailValid(value) || t('common.validation.invalid'),
-        })}
-        placeholder={t('common.email.placeholder')}
-        maxLength={EMAIL_MAX_LENGTH}
-        autoComplete="off"
-        type="email"
-      />
-    )
-  }, [register, t])
-
-  const usernameInput = useCallback(() => {
-    return (
-      <input
-        {...register('username', {
-          required: t('common.validation.required'),
-          minLength: {
-            value: USERNAME_MIN_LENGTH,
-            message: t('common.validation.minLength', { min: USERNAME_MIN_LENGTH }),
-          },
-          maxLength: {
-            value: USERNAME_MAX_LENGTH,
-            message: t('common.validation.maxLength', { max: USERNAME_MAX_LENGTH }),
-          },
-          validate: value =>
-            hasCredentialAllCharsValid(value) || t('common.validation.invalidChars'),
-        })}
-        placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
-        maxLength={USERNAME_MAX_LENGTH}
-        autoComplete="off"
-      />
-    )
-  }, [register, t])
-
-  const passwordInput = useCallback(() => {
-    return (
-      <div className={globalStyles.passwordInput}>
-        <input
-          {...register('password', {
-            required: t('common.validation.required'),
-            minLength: {
-              value: PASSWORD_MIN_LENGTH,
-              message: t('common.validation.minLength', { min: PASSWORD_MIN_LENGTH }),
-            },
-            maxLength: {
-              value: PASSWORD_MAX_LENGTH,
-              message: t('common.validation.maxLength', { max: PASSWORD_MAX_LENGTH }),
-            },
-            validate: value =>
-              hasCredentialAllCharsValid(value, true) ||
-              t('common.validation.invalidChars'),
-          })}
-          type={!showPassword && 'password'}
-          placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
-          maxLength={PASSWORD_MAX_LENGTH}
-          autoComplete="off"
-        />
-        <i
-          className={showPassword ? 'eye slash icon' : 'eye icon'}
-          onClick={onShowPasswordIconClick}
-        />
-      </div>
-    )
-  }, [register, t, showPassword, onShowPasswordIconClick])
-
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
     <>
       <Form
         onSubmit={handleSubmit(data => {
+          // if (regisApiErrors) {
+          //   Object.keys(regisApiErrors).forEach((key: keyof RegisterFormValues) => {
+          //     setError(key, {
+          //       message: t(`apiValidationErrors.${regisApiErrors[key]}`),
+          //     })
+          //   })
+          // }
           return handleRegistration({
             ...data,
             dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
           })
         })}
       >
-        <Form.Input
-          control={emailInput}
-          label={t('common.email.label')}
-          disabled={isLoading}
-          error={
-            errors.email ? { content: errors.email.message, pointing: 'below' } : null
-          }
+        <EmailInput form={form} isLoading={isLoading} />
+        <Divider hidden />
+        <UsernameInput form={form} isLoading={isLoading} />
+        <Divider hidden />
+        <PasswordInput form={form} isLoading={isLoading} />
+        <Divider hidden />
+        <DateOfBirthPicker form={form} isLoading={isLoading} />
+        <Divider hidden />
+        <CountrySelect
+          form={form}
+          isLoading={isLoading}
+          regisApiErrors={regisApiErrors}
+          setRegisApiErrors={setRegisApiErrors}
         />
         <Divider hidden />
-        <Form.Input
-          control={usernameInput}
-          label={t('authPage.register.fields.username')}
-          disabled={isLoading}
-          error={
-            errors.username
-              ? { content: errors.username.message, pointing: 'below' }
-              : null
-          }
-        />
-        <Divider hidden />
-        <Form.Input
-          control={passwordInput}
-          label={t('authPage.register.fields.password')}
-          disabled={isLoading}
-          error={
-            errors.password
-              ? { content: errors.password.message, pointing: 'below' }
-              : null
-          }
-        />
-        <Divider hidden />
-        <Controller
-          control={control}
-          name="dateOfBirth"
-          rules={{
-            required: t('common.validation.required'),
-          }}
-          render={({ field: { name, value, ref, onChange } }) => {
-            return (
-              <Form.Field
-                control={() => (
-                  <SemanticDatepicker
-                    name={name}
-                    ref={ref}
-                    onChange={(e, data) => {
-                      if (e) {
-                        const date = data.value as Date
-                        if (date) {
-                          date.setHours(-new Date(date).getTimezoneOffset() / 60)
-                          ;(e.target as HTMLInputElement).value = date.toString()
-                        } else {
-                          ;(e.target as HTMLInputElement).value = null
-                        }
-                        onChange(e)
-                      }
-                    }}
-                    value={value ? new Date(value) : null}
-                    format={t('authPage.register.fields.dateOfBirth.format')}
-                    placeholder={t('authPage.register.fields.dateOfBirth.placeholder')}
-                    minDate={new Date(USER_MIN_DATE_OF_BIRTH)}
-                    maxDate={new Date()}
-                    autoComplete="off"
-                    locale={DATE_PICKER_LOCALES[i18n.language]}
-                    showToday={false}
-                    inverted={currentTheme === 'dark'}
-                    clearIcon={null}
-                  />
-                )}
-                label={t('authPage.register.fields.dateOfBirth.label')}
-                disabled={isLoading}
-                error={
-                  errors.dateOfBirth
-                    ? { content: errors.dateOfBirth.message, pointing: 'below' }
-                    : null
-                }
-              />
-            )
-          }}
-        />
-        <Divider hidden />
-        <Controller
-          control={control}
-          name="country"
-          rules={{
-            required: t('common.validation.required'),
-          }}
-          render={({ field: { value, onChange } }) => {
-            return (
-              <Form.Dropdown
-                label={t('authPage.register.fields.country.label')}
-                placeholder={t('authPage.register.fields.country.placeholder')}
-                value={value}
-                options={countries ? countries[i18n.language.toLowerCase()] : []}
-                onChange={(e, data) => {
-                  if (e) {
-                    ;(e.target as HTMLInputElement).value = String(data.value)
-                    onChange(e)
-                  }
-                }}
-                search
-                selection
-                loading={isLoadingCountries}
-                disabled={isLoading}
-                error={
-                  errors.country
-                    ? { content: errors.country.message, pointing: 'below' }
-                    : null
-                }
-              />
-            )
-          }}
-        />
-        <Divider hidden />
-        <Controller
-          control={control}
-          name="sex"
-          rules={{
-            required: t('common.validation.required'),
-          }}
-          render={({ field: { value, onChange } }) => {
-            return (
-              <>
-                <Form.Field
-                  label={t('authPage.register.fields.sex')}
-                  style={{ margin: 0 }}
-                  disabled={isLoading}
-                  error={
-                    errors.sex ? { content: errors.sex.message, pointing: 'below' } : null
-                  }
-                />
-                <Form.Checkbox
-                  name="sex"
-                  label={t('common.sex.female')}
-                  value={Sex.Female}
-                  checked={value === Sex.Female}
-                  onChange={(e, data) => {
-                    if (e) {
-                      ;(e.target as HTMLInputElement).value = data.value as Sex
-                      onChange(e)
-                    }
-                  }}
-                  radio
-                  disabled={isLoading}
-                />
-                <Form.Checkbox
-                  name="sex"
-                  label={t('common.sex.male')}
-                  value={Sex.Male}
-                  checked={value === Sex.Male}
-                  onChange={(e, data) => {
-                    if (e) {
-                      ;(e.target as HTMLInputElement).value = data.value as Sex
-                      onChange(e)
-                    }
-                  }}
-                  radio
-                  disabled={isLoading}
-                />
-              </>
-            )
-          }}
-        />
-        <Divider hidden />
+        <SexCheckbox form={form} isLoading={isLoading} />
+        <Divider section />
         <div className={classNames(globalStyles.centered, styles.recaptchaContainer)}>
           <ReCAPTCHA
             sitekey={recaptchaSiteKey}
@@ -374,14 +129,15 @@ const LoginForm = ({
             onChange={onRecaptchaChange}
           />
         </div>
-        <Divider hidden />
+        <Divider section />
         <div className={globalStyles.centered}>
           <Button
             type="reset"
             content={t('authPage.register.clear')}
             onClick={onClearClick}
             className={globalStyles.secondaryBtn}
-            disabled={isLoading}
+            loading={isLoading}
+            disabled={!isDirty || !isEmpty(errors)}
           />
           <Button
             type="submit"
@@ -406,4 +162,4 @@ const LoginForm = ({
   )
 }
 
-export default LoginForm
+export default RegisterForm

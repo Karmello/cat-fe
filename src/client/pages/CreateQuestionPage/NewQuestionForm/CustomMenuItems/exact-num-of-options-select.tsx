@@ -5,6 +5,7 @@ import { CreateQuestionFormValues } from 'client/utils'
 import { Segment, Form } from 'client/semantic-imports'
 
 import styles from '../new-question-form.module.scss'
+import { useEffect } from 'react'
 
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
@@ -13,9 +14,22 @@ type Props = {
 const ExactNumOfOptionsSelect = ({ form }: Props) => {
   const { t } = useTranslation()
 
-  const { control, watch } = form
+  const { control, watch, setValue } = form
 
   const selectableOptions = watch('selectableOptions')
+
+  useEffect(() => {
+    const subscription = watch(
+      ({ selectableOptions, numOfSelectableOptions: { exact } }, { name }) => {
+        if (name === 'selectableOptions') {
+          if (exact >= selectableOptions) {
+            setValue('numOfSelectableOptions.exact', selectableOptions - 1)
+          }
+        }
+      }
+    )
+    return () => subscription.unsubscribe()
+  }, [watch, setValue])
 
   const options = Array.from({ length: selectableOptions - 1 }).map((v, i) => {
     return {
