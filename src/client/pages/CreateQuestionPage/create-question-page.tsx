@@ -33,7 +33,8 @@ const CreateQuestionPage = () => {
   const defaultValues = getCreateQuestionInitialValues()
 
   const form = useForm({
-    mode: 'onChange',
+    mode: 'onSubmit',
+    reValidateMode: 'onSubmit',
     defaultValues,
   })
 
