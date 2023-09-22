@@ -1,6 +1,6 @@
 import { Error } from 'mongoose'
 
-import { YES, NO, QuestionType } from 'client/utils'
+import { YES, NO } from 'client/utils'
 
 export type QuestionStatsData = {
   no: number
@@ -25,7 +25,6 @@ export type RecoverPasswordFormValues = {
 }
 
 export type CreateQuestionFormValues = {
-  type: QuestionType
   categories: string[]
   text: string
   options: {

@@ -2,15 +2,10 @@ import times from 'lodash/times'
 
 import { IQuestion, MAX_NUM_OF_QUESTION_OPTIONS } from 'atw-shared/utils'
 
-import {
-  CreateQuestionFormValues,
-  QuestionSubmitFormValues,
-  QuestionType,
-} from 'client/utils'
+import { CreateQuestionFormValues, QuestionSubmitFormValues } from 'client/utils'
 
 export const getCreateQuestionInitialValues = (): CreateQuestionFormValues => {
   const values = {
-    type: QuestionType.Ranking,
     categories: [],
     text: '',
     options: undefined,

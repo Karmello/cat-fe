@@ -10,8 +10,3 @@ export enum FormName {
   RegistrationForm = 'REGISTRATION_FORM',
   RecoverPasswordForm = 'RECOVER_PASSWORD_FORM',
 }
-
-export enum QuestionType {
-  Ranking = 'ranking',
-  Rating = 'rating',
-}

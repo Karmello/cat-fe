@@ -6,10 +6,9 @@ import isEmpty from 'lodash/isEmpty'
 import { QUESTION_INPUT_MIN_LENGTH, QUESTION_INPUT_MAX_LENGTH } from 'atw-shared/utils'
 import { Divider, Form, Button, Message } from 'client/semantic-imports'
 import { FluidMenu } from 'client/ui-building-blocks'
-import { CreateQuestionFormValues, DEFAULT_THEME, QuestionType } from 'client/utils'
+import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
 import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
 
-import TypeSelect from './CustomMenuItems/type-select'
 import SelectableOptionsSelect from './CustomMenuItems/selectable-options-select'
 import ExactNumOfOptionsCheckbox from './CustomMenuItems/exact-num-of-options-checkbox'
 import ExactNumOfOptionsSelect from './CustomMenuItems/exact-num-of-options-select'
@@ -37,11 +36,10 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
     handleSubmit,
     formState: { errors, isDirty },
     reset,
-    watch,
+    // watch,
   } = form
 
-  const type = watch('type')
-  const exactNumOfSelectableOptions = watch('exactNumOfSelectableOptions')
+  // const exactNumOfSelectableOptions = watch('exactNumOfSelectableOptions')
 
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
@@ -81,14 +79,10 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
         imageHeight="100px"
         customMenuItems={[
           {
-            node: <TypeSelect form={form} />,
-          },
-          {
             node: <SelectableOptionsSelect form={form} />,
           },
           {
             node: <ExactNumOfOptionsCheckbox form={form} />,
-            // hide: type !== QuestionType.Ranking,
           },
           {
             node: <ExactNumOfOptionsSelect form={form} />,
