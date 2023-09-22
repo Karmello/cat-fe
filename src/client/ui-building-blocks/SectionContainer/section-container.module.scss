@@ -43,7 +43,12 @@
 .headerSectionContent {
   display: flex;
   align-items: center;
-  height: 50px;
+  height: 48px;
+}
+
+.headerSectionContent > span > h4 {
+  position: relative;
+  top: 2.5px;
 }
 
 .headerSectionContent > span:first-child {
