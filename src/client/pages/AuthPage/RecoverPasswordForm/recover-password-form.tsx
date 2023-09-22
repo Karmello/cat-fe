@@ -11,6 +11,7 @@ import {
 
 import { hasCredentialAllCharsValid, isEmailValid } from 'atw-shared/validation'
 import { FormName, RecoverPasswordFormValues } from 'client/utils'
+import { parseApiErrors } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -19,8 +20,6 @@ type Props = {
   handleGetRecoveryLink: (data: RecoverPasswordFormValues) => Promise<unknown>
   handleRecoverPassword: (data: RecoverPasswordFormValues) => Promise<unknown>
   isLoading: boolean
-  regisApiErrors: RecoverPasswordFormValues
-  setRegisApiErrors: (errors: RecoverPasswordFormValues) => void
   setActiveForm: (name: FormName) => void
 }
 
@@ -28,14 +27,13 @@ const RecoverPasswordForm = ({
   handleGetRecoveryLink,
   handleRecoverPassword,
   isLoading,
-  regisApiErrors,
-  setRegisApiErrors,
   setActiveForm,
 }: Props) => {
+  const [apiErrors, setApiErrors] = useState(null)
+  const [showNewPassword, setShowNewPassword] = useState<boolean>(false)
+
   const { t } = useTranslation()
   const { recoverPassToken, setRecoverPassToken } = useAppContext()
-
-  const [showNewPassword, setShowNewPassword] = useState<boolean>(false)
 
   const {
     register,
@@ -53,7 +51,7 @@ const RecoverPasswordForm = ({
 
   const onClearClick = () => {
     reset()
-    setRegisApiErrors(null)
+    setApiErrors(null)
   }
 
   const onCloseClick = () => {
@@ -67,14 +65,14 @@ const RecoverPasswordForm = ({
   }, [showNewPassword])
 
   useEffect(() => {
-    if (regisApiErrors) {
-      Object.keys(regisApiErrors).forEach((key: keyof RecoverPasswordFormValues) => {
+    if (apiErrors) {
+      Object.keys(apiErrors).forEach((key: keyof RecoverPasswordFormValues) => {
         setError(key, {
-          message: t(`apiValidationErrors.${regisApiErrors[key]}`),
+          message: t(`apiValidationErrors.${apiErrors[key]}`),
         })
       })
     }
-  }, [t, regisApiErrors, setError])
+  }, [t, apiErrors, setError])
 
   const emailInput = useCallback(() => {
     return (
@@ -124,12 +122,18 @@ const RecoverPasswordForm = ({
     )
   }, [register, t, showNewPassword, onShowNewPasswordIconClick, recoverPassToken])
 
+  const handleApiError = err => {
+    if (err?.valErr) {
+      setApiErrors(parseApiErrors(err?.valErr))
+    }
+  }
+
   return (
     <Form
       onSubmit={handleSubmit(data => {
         return !recoverPassToken
-          ? handleGetRecoveryLink(data)
-          : handleRecoverPassword(data)
+          ? handleGetRecoveryLink(data).catch(handleApiError)
+          : handleRecoverPassword(data).catch(handleApiError)
       })}
     >
       <Form.Input

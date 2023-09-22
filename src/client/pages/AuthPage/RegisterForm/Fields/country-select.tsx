@@ -9,11 +9,11 @@ import { RegisterFormValues } from 'client/utils'
 type Props = {
   form: UseFormReturn<RegisterFormValues>
   isLoading: boolean
-  regisApiErrors: RegisterFormValues
-  setRegisApiErrors: (errors: RegisterFormValues) => void
+  apiErrors: RegisterFormValues
+  setApiErrors: (errors: RegisterFormValues) => void
 }
 
-const CountrySelect = ({ form, isLoading, regisApiErrors, setRegisApiErrors }: Props) => {
+const CountrySelect = ({ form, isLoading, apiErrors, setApiErrors }: Props) => {
   const { t, i18n } = useTranslation()
 
   const {
@@ -24,8 +24,8 @@ const CountrySelect = ({ form, isLoading, regisApiErrors, setRegisApiErrors }: P
   const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
     onError: err => {
       if (err?.msg) {
-        setRegisApiErrors({
-          ...regisApiErrors,
+        setApiErrors({
+          ...apiErrors,
           country: t(`apiMsgs.${err.msg.code}`),
         })
       }

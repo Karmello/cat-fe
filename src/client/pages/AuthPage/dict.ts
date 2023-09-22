@@ -18,8 +18,6 @@ export default {
         },
         sex: 'Sex',
       },
-      submit: 'Submit',
-      clear: 'Clear',
       alreadyHaveAnAccount: 'Already have an account ?',
       login: 'Log in',
     },

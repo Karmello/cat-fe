@@ -7,7 +7,7 @@ import classNames from 'classnames'
 import { isEmpty } from 'lodash'
 
 import { DEFAULT_THEME, FormName, RegisterFormValues } from 'client/utils'
-import { getLocalLastUserConfig } from 'client/services'
+import { getLocalLastUserConfig, parseApiErrors } from 'client/services'
 import { useEnvContext } from 'client/hooks'
 
 import EmailInput from './Fields/email-input'
@@ -23,20 +23,13 @@ import styles from './register-form.module.scss'
 type Props = {
   handleRegistration: (values: RegisterFormValues) => Promise<unknown>
   isLoading: boolean
-  regisApiErrors: RegisterFormValues
-  setRegisApiErrors: (errors: RegisterFormValues) => void
   setActiveForm: (name: FormName) => void
 }
 
-const RegisterForm = ({
-  handleRegistration,
-  isLoading,
-  regisApiErrors,
-  setRegisApiErrors,
-  setActiveForm,
-}: Props) => {
+const RegisterForm = ({ handleRegistration, isLoading, setActiveForm }: Props) => {
   const { t, i18n } = useTranslation()
 
+  const [apiErrors, setApiErrors] = useState(null)
   const [recaptchaSelected, setRecaptchaSelected] = useState<boolean>(false)
 
   const { recaptchaSiteKey } = useEnvContext()
@@ -59,11 +52,12 @@ const RegisterForm = ({
     formState: { errors, isDirty },
     reset,
     setError,
+    clearErrors,
   } = form
 
   const onClearClick = () => {
     reset()
-    setRegisApiErrors(null)
+    setApiErrors(null)
   }
 
   const onLoginClick = () => {
@@ -75,38 +69,25 @@ const RegisterForm = ({
     setRecaptchaSelected(true)
   }
 
-  useEffect(() => {
-    if (regisApiErrors) {
-      Object.keys(regisApiErrors).forEach((key: keyof RegisterFormValues) => {
-        setError(key, {
-          message: t(`apiValidationErrors.${regisApiErrors[key]}`),
-        })
-      })
-    }
-  }, [t, regisApiErrors, setError])
-
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
     <>
       <Form
         onSubmit={handleSubmit(data => {
-          // if (regisApiErrors) {
-          //   Object.keys(regisApiErrors).forEach((key: keyof RegisterFormValues) => {
-          //     setError(key, {
-          //       message: t(`apiValidationErrors.${regisApiErrors[key]}`),
-          //     })
-          //   })
-          // }
           return handleRegistration({
             ...data,
             dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
+          }).catch(err => {
+            if (err?.valErr) {
+              setApiErrors(parseApiErrors(err.valErr))
+            }
           })
         })}
       >
-        <EmailInput form={form} isLoading={isLoading} />
+        <EmailInput form={form} isLoading={isLoading} apiErrors={apiErrors} />
         <Divider hidden />
-        <UsernameInput form={form} isLoading={isLoading} />
+        <UsernameInput form={form} isLoading={isLoading} apiErrors={apiErrors} />
         <Divider hidden />
         <PasswordInput form={form} isLoading={isLoading} />
         <Divider hidden />
@@ -115,13 +96,13 @@ const RegisterForm = ({
         <CountrySelect
           form={form}
           isLoading={isLoading}
-          regisApiErrors={regisApiErrors}
-          setRegisApiErrors={setRegisApiErrors}
+          apiErrors={apiErrors}
+          setApiErrors={setApiErrors}
         />
         <Divider hidden />
         <SexCheckbox form={form} isLoading={isLoading} />
         <Divider section />
-        <div className={classNames(globalStyles.centered, styles.recaptchaContainer)}>
+        {/* <div className={classNames(globalStyles.centered, styles.recaptchaContainer)}>
           <ReCAPTCHA
             sitekey={recaptchaSiteKey}
             theme={currentTheme}
@@ -129,23 +110,23 @@ const RegisterForm = ({
             onChange={onRecaptchaChange}
           />
         </div>
-        <Divider section />
+        <Divider section /> */}
         <div className={globalStyles.centered}>
           <Button
             type="reset"
-            content={t('authPage.register.clear')}
+            content={t('common.buttons.clear')}
             onClick={onClearClick}
             className={globalStyles.secondaryBtn}
-            loading={isLoading}
-            disabled={!isDirty || !isEmpty(errors)}
+            disabled={isLoading || !isDirty}
           />
           <Button
             type="submit"
             loading={isLoading}
-            disabled={!recaptchaSelected}
+            // disabled={!recaptchaSelected || !isDirty}
+            disabled={!isDirty}
             className={globalStyles.primaryBtn}
           >
-            {t('authPage.register.submit')}
+            {t('common.buttons.submit')}
           </Button>
         </div>
       </Form>

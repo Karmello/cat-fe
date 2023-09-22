@@ -49,7 +49,8 @@ const PasswordInput = ({ form, isLoading }: Props) => {
           type={!showPassword && 'password'}
           placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
           maxLength={PASSWORD_MAX_LENGTH}
-          autoComplete="off"
+          autoComplete="new-password"
+          spellCheck="false"
         />
         <i
           className={showPassword ? 'eye slash icon' : 'eye icon'}

@@ -1,3 +1,5 @@
+import { Error } from 'mongoose'
+
 import { YES, NO, QuestionType } from 'client/utils'
 
 export type QuestionStatsData = {
@@ -77,4 +79,8 @@ export type UpdateUserDetailsFormValues = {
   dateOfBirth: string
   country: string
   sex: string
+}
+
+export type ApiErrors = {
+  [field: string]: Error.ValidatorError
 }

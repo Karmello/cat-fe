@@ -5,14 +5,15 @@ import { useTranslation } from 'react-i18next'
 import { Form } from 'client/semantic-imports'
 import { USERNAME_MAX_LENGTH, USERNAME_MIN_LENGTH } from 'atw-shared/utils'
 import { hasCredentialAllCharsValid } from 'atw-shared/validation'
-import { RegisterFormValues } from 'client/utils'
+import { ApiErrors, RegisterFormValues } from 'client/utils'
 
 type Props = {
   form: UseFormReturn<RegisterFormValues>
   isLoading: boolean
+  apiErrors: ApiErrors
 }
 
-const UsernameInput = ({ form, isLoading }: Props) => {
+const UsernameInput = ({ form, isLoading, apiErrors }: Props) => {
   const { t } = useTranslation()
 
   const {
@@ -39,18 +40,21 @@ const UsernameInput = ({ form, isLoading }: Props) => {
         placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
         maxLength={USERNAME_MAX_LENGTH}
         autoComplete="off"
+        spellCheck="false"
       />
     )
   }, [register, t])
+
+  const error =
+    errors?.username?.message ||
+    (apiErrors?.username ? t(`apiValidationErrors.${apiErrors.username}`) : '')
 
   return (
     <Form.Input
       control={usernameInput}
       label={t('authPage.register.fields.username')}
       disabled={isLoading}
-      error={
-        errors.username ? { content: errors.username.message, pointing: 'below' } : null
-      }
+      error={error ? { content: error, pointing: 'below' } : null}
     />
   )
 }

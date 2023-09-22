@@ -5,14 +5,15 @@ import { useTranslation } from 'react-i18next'
 import { Form } from 'client/semantic-imports'
 import { isEmailValid } from 'atw-shared/validation'
 import { EMAIL_MAX_LENGTH } from 'atw-shared/utils'
-import { RegisterFormValues } from 'client/utils'
+import { RegisterFormValues, ApiErrors } from 'client/utils'
 
 type Props = {
   form: UseFormReturn<RegisterFormValues>
   isLoading: boolean
+  apiErrors: ApiErrors
 }
 
-const EmailInput = ({ form, isLoading }: Props) => {
+const EmailInput = ({ form, isLoading, apiErrors }: Props) => {
   const { t } = useTranslation()
 
   const {
@@ -35,12 +36,16 @@ const EmailInput = ({ form, isLoading }: Props) => {
     )
   }, [register, t])
 
+  const error =
+    errors?.email?.message ||
+    (apiErrors?.email ? t(`apiValidationErrors.${apiErrors.email}`) : '')
+
   return (
     <Form.Input
       control={emailInput}
       label={t('common.email.label')}
       disabled={isLoading}
-      error={errors.email ? { content: errors.email.message, pointing: 'below' } : null}
+      error={error ? { content: error, pointing: 'below' } : null}
     />
   )
 }

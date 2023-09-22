@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 
 import {
   displaySnackBar,
-  parseApiErrors,
   getLocalLastUserConfig,
   startUserSocket,
   getAssetUrl,
@@ -51,8 +50,6 @@ const AuthPage = () => {
 
   const [activeForm, setActiveForm] = useState<FormName>(FormName.AuthenticationForm)
 
-  const [regisApiErrors, setRegisApiErrors] = useState(null)
-
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
     authType: 'CREDENTIALS',
     onSuccess: data => {
@@ -98,9 +95,6 @@ const AuthPage = () => {
         navigateTo({ path: '/profile?_id=' + data.user._id })
       }
     },
-    onError: err => {
-      if (err?.valErr) setRegisApiErrors(parseApiErrors(err.valErr))
-    },
   })
 
   const { mutateAsync: getRecoveryLink, isLoading: isGettingRecoveryLink } =
@@ -111,7 +105,7 @@ const AuthPage = () => {
 
   const handleRegistration = (values: RegisterFormValues) => {
     if (isLoading) return
-    return register(values).catch(() => null)
+    return register(values)
   }
 
   const handleLogin = (values: AuthenticationFormValues) => {
@@ -123,37 +117,23 @@ const AuthPage = () => {
 
   const handleGetRecoveryLink = (values: RecoverPasswordFormValues) => {
     if (isLoading) return
-    return getRecoveryLink(values).then(
-      data => {
-        startRecoverEmailSocket(values.email, setRecoverPassToken)
-        if (data?.msg) {
-          displaySnackBar(data.msg)
-        }
-      },
-      err => {
-        if (err?.valErr) {
-          setRegisApiErrors(parseApiErrors(err?.valErr))
-        }
+    return getRecoveryLink(values).then(data => {
+      startRecoverEmailSocket(values.email, setRecoverPassToken)
+      if (data?.msg) {
+        displaySnackBar(data.msg)
       }
-    )
+    })
   }
 
   const handleRecoverPassword = (formValues: RecoverPasswordFormValues) => {
     if (isLoading) return
-    return recoverPassword({ formValues, token: recoverPassToken }).then(
-      data => {
-        setRecoverPassToken('')
-        setActiveForm(FormName.AuthenticationForm)
-        if (data?.msg) {
-          displaySnackBar(data.msg)
-        }
-      },
-      err => {
-        if (err?.valErr) {
-          setRegisApiErrors(parseApiErrors(err?.valErr))
-        }
+    return recoverPassword({ formValues, token: recoverPassToken }).then(data => {
+      setRecoverPassToken('')
+      setActiveForm(FormName.AuthenticationForm)
+      if (data?.msg) {
+        displaySnackBar(data.msg)
       }
-    )
+    })
   }
 
   const sectionContainerConfig = useMemo(() => {
@@ -196,8 +176,6 @@ const AuthPage = () => {
             <RegisterForm
               handleRegistration={handleRegistration}
               isLoading={isLoading}
-              regisApiErrors={regisApiErrors}
-              setRegisApiErrors={setRegisApiErrors}
               setActiveForm={setActiveForm}
             />
           )}
@@ -206,8 +184,6 @@ const AuthPage = () => {
               handleGetRecoveryLink={handleGetRecoveryLink}
               handleRecoverPassword={handleRecoverPassword}
               isLoading={isLoading}
-              regisApiErrors={regisApiErrors}
-              setRegisApiErrors={setRegisApiErrors}
               setActiveForm={setActiveForm}
             />
           )}
