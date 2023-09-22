@@ -5,21 +5,60 @@ import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 import { isEmpty } from 'lodash'
 
-import { USERNAME_MAX_LENGTH, PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
-import { AuthenticationFormValues, FormName } from 'client/utils'
+import { USERNAME_MAX_LENGTH, PASSWORD_MAX_LENGTH, Filter } from 'atw-shared/utils'
+import { DEFAULT_LANG, DEFAULT_THEME, FormName } from 'client/utils'
+import { useAuthenticateUser } from 'client/api'
+import { getLocalLastUserConfig, startUserSocket, displaySnackBar } from 'client/services'
+import { useAppContext, usePage } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
-  handleLogin: (values: AuthenticationFormValues) => void
-  isLoading: boolean
   setActiveForm: (name: FormName) => void
 }
 
-const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
-  const { t } = useTranslation()
+const LoginForm = ({ setActiveForm }: Props) => {
+  const { t, i18n } = useTranslation()
 
   const [showPassword, setShowPassword] = useState<boolean>(false)
+
+  const {
+    setBrowseQuestionsPageState,
+    setAuthUser,
+    redirectQuestionId,
+    setRedirectQuestionId,
+  } = useAppContext()
+
+  const { navigateTo } = usePage()
+
+  const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
+    authType: 'CREDENTIALS',
+    onSuccess: data => {
+      const lastUserConfig = getLocalLastUserConfig()
+      const html = document.querySelector('html')
+      html.setAttribute('data-theme', lastUserConfig?.theme || DEFAULT_THEME)
+      i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
+
+      if (data.user.config.confirmed) {
+        setBrowseQuestionsPageState(state => ({ ...state, tabKey: Filter.NotAnswered }))
+      }
+
+      setAuthUser(data.user)
+      startUserSocket(data.user._id.toString())
+
+      if (redirectQuestionId) {
+        navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
+        setRedirectQuestionId(null)
+      } else {
+        navigateTo({ path: '/home' })
+      }
+    },
+    onError: err => {
+      if (err?.msg) {
+        displaySnackBar(err.msg)
+      }
+    },
+  })
 
   const {
     register,
@@ -52,6 +91,12 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
   const onShowPasswordIconClick = useCallback(() => {
     setShowPassword(!showPassword)
   }, [showPassword])
+
+  const onSubmit = handleSubmit(async data => {
+    return authenticate({
+      credentials: data,
+    }).catch(() => null)
+  })
 
   const usernameInput = useCallback(() => {
     return (
@@ -91,22 +136,18 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
 
   return (
     <>
-      <Form
-        onSubmit={handleSubmit(data => {
-          return handleLogin(data)
-        })}
-      >
+      <Form onSubmit={onSubmit}>
         <Form.Input
           control={usernameInput}
           label={t('authPage.login.fields.username')}
-          disabled={isLoading}
+          disabled={isAuthenticating}
           error={Boolean(errors.username?.message)}
         />
         <Divider hidden />
         <Form.Input
           control={passwordInput}
           label={t('authPage.login.fields.password')}
-          disabled={isLoading}
+          disabled={isAuthenticating}
           error={Boolean(errors.password?.message)}
         />
         <Divider hidden />
@@ -114,13 +155,13 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
           <Button
             className={globalStyles.secondaryBtn}
             content={t('common.buttons.clear')}
-            disabled={isLoading || !isDirty}
+            disabled={isAuthenticating || !isDirty}
             onClick={onClearClick}
           />
           <Button
             className={globalStyles.primaryBtn}
             type="submit"
-            loading={isLoading}
+            loading={isAuthenticating}
             disabled={!isDirty || !isEmpty(errors)}
             content={t('common.buttons.submit')}
           />
@@ -132,7 +173,7 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
         <Button
           className={globalStyles.tertiaryBtn}
           onClick={onForgotPasswordClick}
-          disabled={isLoading}
+          disabled={isAuthenticating}
         >
           {t('authPage.login.forgotPassword')}
         </Button>
@@ -146,7 +187,7 @@ const LoginForm = ({ handleLogin, isLoading, setActiveForm }: Props) => {
         <Button
           className={globalStyles.tertiaryBtn}
           onClick={onRegisterClick}
-          disabled={isLoading}
+          disabled={isAuthenticating}
         >
           {t('authPage.login.register')}
         </Button>

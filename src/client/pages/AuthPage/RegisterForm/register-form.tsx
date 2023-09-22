@@ -1,14 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import ReCAPTCHA from 'react-google-recaptcha'
 import classNames from 'classnames'
-import { isEmpty } from 'lodash'
 
+import { Filter } from 'atw-shared/utils'
 import { DEFAULT_THEME, FormName, RegisterFormValues } from 'client/utils'
-import { getLocalLastUserConfig, parseApiErrors } from 'client/services'
-import { useEnvContext } from 'client/hooks'
+import { getLocalLastUserConfig, parseApiErrors, startUserSocket } from 'client/services'
+import { useEnvContext, useAppContext, usePage } from 'client/hooks'
+import { useRegisterUser } from 'client/api'
 
 import EmailInput from './Fields/email-input'
 import UsernameInput from './Fields/username-input'
@@ -21,18 +22,24 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './register-form.module.scss'
 
 type Props = {
-  handleRegistration: (values: RegisterFormValues) => Promise<unknown>
-  isLoading: boolean
   setActiveForm: (name: FormName) => void
 }
 
-const RegisterForm = ({ handleRegistration, isLoading, setActiveForm }: Props) => {
+const RegisterForm = ({ setActiveForm }: Props) => {
   const { t, i18n } = useTranslation()
 
   const [apiErrors, setApiErrors] = useState(null)
   const [recaptchaSelected, setRecaptchaSelected] = useState<boolean>(false)
 
+  const {
+    setBrowseQuestionsPageState,
+    setAuthUser,
+    setRedirectQuestionId,
+    redirectQuestionId,
+  } = useAppContext()
+
   const { recaptchaSiteKey } = useEnvContext()
+  const { navigateTo } = usePage()
 
   const form = useForm<RegisterFormValues, undefined, RegisterFormValues>({
     mode: 'onSubmit',
@@ -49,11 +56,27 @@ const RegisterForm = ({ handleRegistration, isLoading, setActiveForm }: Props) =
 
   const {
     handleSubmit,
-    formState: { errors, isDirty },
+    formState: { isDirty },
     reset,
-    setError,
-    clearErrors,
   } = form
+
+  const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
+    onSuccess: data => {
+      if (data.user.config.confirmed) {
+        setBrowseQuestionsPageState(state => ({ ...state, tabKey: Filter.NotAnswered }))
+      }
+
+      setAuthUser(data.user)
+      startUserSocket(data.user._id.toString())
+
+      if (redirectQuestionId) {
+        navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
+        setRedirectQuestionId(null)
+      } else {
+        navigateTo({ path: '/profile?_id=' + data.user._id })
+      }
+    },
+  })
 
   const onClearClick = () => {
     reset()
@@ -69,40 +92,40 @@ const RegisterForm = ({ handleRegistration, isLoading, setActiveForm }: Props) =
     setRecaptchaSelected(true)
   }
 
+  const onSubmit = handleSubmit(data => {
+    return register({
+      ...data,
+      dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
+    }).catch(err => {
+      if (err?.valErr) {
+        setApiErrors(parseApiErrors(err.valErr))
+      }
+    })
+  })
+
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
     <>
-      <Form
-        onSubmit={handleSubmit(data => {
-          return handleRegistration({
-            ...data,
-            dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
-          }).catch(err => {
-            if (err?.valErr) {
-              setApiErrors(parseApiErrors(err.valErr))
-            }
-          })
-        })}
-      >
-        <EmailInput form={form} isLoading={isLoading} apiErrors={apiErrors} />
+      <Form onSubmit={onSubmit}>
+        <EmailInput form={form} isLoading={isRegistering} apiErrors={apiErrors} />
         <Divider hidden />
-        <UsernameInput form={form} isLoading={isLoading} apiErrors={apiErrors} />
+        <UsernameInput form={form} isLoading={isRegistering} apiErrors={apiErrors} />
         <Divider hidden />
-        <PasswordInput form={form} isLoading={isLoading} />
+        <PasswordInput form={form} isLoading={isRegistering} />
         <Divider hidden />
-        <DateOfBirthPicker form={form} isLoading={isLoading} />
+        <DateOfBirthPicker form={form} isLoading={isRegistering} />
         <Divider hidden />
         <CountrySelect
           form={form}
-          isLoading={isLoading}
+          isLoading={isRegistering}
           apiErrors={apiErrors}
           setApiErrors={setApiErrors}
         />
         <Divider hidden />
-        <SexCheckbox form={form} isLoading={isLoading} />
+        <SexCheckbox form={form} isLoading={isRegistering} />
         <Divider section />
-        {/* <div className={classNames(globalStyles.centered, styles.recaptchaContainer)}>
+        <div className={classNames(globalStyles.centered, styles.recaptchaContainer)}>
           <ReCAPTCHA
             sitekey={recaptchaSiteKey}
             theme={currentTheme}
@@ -110,20 +133,19 @@ const RegisterForm = ({ handleRegistration, isLoading, setActiveForm }: Props) =
             onChange={onRecaptchaChange}
           />
         </div>
-        <Divider section /> */}
+        <Divider section />
         <div className={globalStyles.centered}>
           <Button
             type="reset"
             content={t('common.buttons.clear')}
             onClick={onClearClick}
             className={globalStyles.secondaryBtn}
-            disabled={isLoading || !isDirty}
+            disabled={isRegistering || !isDirty}
           />
           <Button
             type="submit"
-            loading={isLoading}
-            // disabled={!recaptchaSelected || !isDirty}
-            disabled={!isDirty}
+            loading={isRegistering}
+            disabled={!recaptchaSelected || !isDirty}
             className={globalStyles.primaryBtn}
           >
             {t('common.buttons.submit')}
