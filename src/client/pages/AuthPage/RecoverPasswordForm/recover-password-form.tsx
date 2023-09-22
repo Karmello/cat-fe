@@ -13,8 +13,8 @@ import {
   displaySnackBar,
 } from 'client/services'
 
-import EmailInput from './Fields/email-input'
-import NewPasswordInput from './Fields/new-password-input'
+import EmailInput from './fields/email-input'
+import NewPasswordInput from './fields/new-password-input'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import { useGetRecoveryLink, useRecoverPassword } from 'client/api'

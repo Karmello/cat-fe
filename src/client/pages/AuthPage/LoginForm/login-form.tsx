@@ -16,8 +16,8 @@ import {
   AuthenticationFormValues,
 } from 'client/utils'
 
-import UsernameInput from './Fields/username-input'
-import PasswordInput from './Fields/password-input'
+import UsernameInput from './fields/username-input'
+import PasswordInput from './fields/password-input'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 

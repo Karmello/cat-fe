@@ -11,7 +11,7 @@ import { useAppContext } from 'client/hooks'
 import AppSettingsForm from './AppSettingsForm/app-settings-form'
 import UpdateUserDetailsForm from './UpdateUserDetailsForm/update-user-details-form'
 import DeactivateAccounForm from './DeactivateAccountForm/deactivate-account-form'
-import ChangePasswordForm from './ChangePasswordForm/change-password-form'
+import UpdatePasswordForm from './UpdatePasswordForm/update-password-form'
 import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
 import Payment from './Payment/payment'
 
@@ -88,7 +88,7 @@ const SettingsPage = () => {
       <FluidMenu menuItems={menuItems} defaultItemIndex={tabNo - 1}>
         <AppSettingsForm />
         <UpdateUserDetailsForm />
-        <ChangePasswordForm />
+        <UpdatePasswordForm />
         <UploadAvatarForm userId={authUser._id.toString()} />
         <Payment />
         <DeactivateAccounForm />

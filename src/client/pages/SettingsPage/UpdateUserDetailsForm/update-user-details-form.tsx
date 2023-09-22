@@ -10,11 +10,11 @@ import { useUpdateUser } from 'client/api'
 import { useAppContext } from 'client/hooks'
 import { UpdateUserDetailsFormValues } from 'client/utils'
 
-import EmailInput from './Fields/email-input'
-import UsernameInput from './Fields/username-input'
-import DateOfBirthPicker from './Fields/date-of-birth-picker'
-import CountryAutocomplete from './Fields/country-autocomplete'
-import SexCheckbox from './Fields/sex-checkbox'
+import EmailInput from './fields/email-input'
+import UsernameInput from './fields/username-input'
+import DateOfBirthPicker from './fields/date-of-birth-picker'
+import CountryAutocomplete from './fields/country-autocomplete'
+import SexCheckbox from './fields/sex-checkbox'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
