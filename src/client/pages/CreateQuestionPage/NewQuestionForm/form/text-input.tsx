@@ -34,16 +34,17 @@ const TextInput = ({ form, isLoading }: Props) => {
           },
         })}
         autoComplete="off"
+        placeholder={errors.text?.message}
       />
     )
-  }, [register, t])
+  }, [register, t, errors])
 
   return (
     <Form.Input
       control={textInput}
       label={t('createQuestionPage.fields.yourQuestion')}
       disabled={isLoading}
-      error={errors.text ? { content: errors.text.message, pointing: 'below' } : null}
+      error={Boolean(errors.text)}
     />
   )
 }

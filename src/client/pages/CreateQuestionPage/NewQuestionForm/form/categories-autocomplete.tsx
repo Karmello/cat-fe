@@ -64,14 +64,7 @@ const CategoriesAutocomplete = ({ form, isLoading }: Props) => {
                 disabled={isLoading}
               />
             )}
-            error={
-              errors.categories
-                ? {
-                    content: errors.categories.message,
-                    pointing: 'below',
-                  }
-                : null
-            }
+            error={Boolean(errors.categories)}
           />
         )
       }}

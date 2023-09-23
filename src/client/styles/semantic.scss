@@ -126,3 +126,7 @@ i.clear.dropdown.icon::before {
 .field div[role='combobox'] i {
   color: var(--icon) !important;
 }
+
+.error .divider.default.text {
+  opacity: 0.25;
+}

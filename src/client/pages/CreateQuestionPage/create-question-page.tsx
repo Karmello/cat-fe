@@ -2,13 +2,11 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { Button, Segment, Divider } from 'client/semantic-imports'
-import { DEFAULT_THEME } from 'client/utils'
+import { Button, Divider } from 'client/semantic-imports'
 import { QuestionModal } from 'client/components'
 import { SectionContainer } from 'client/ui-building-blocks'
 import { useCreateQuestion } from 'client/api'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
-import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
 import { fixScrollPosition } from 'client/helpers'
 
 import {
@@ -18,10 +16,12 @@ import {
   getAccountStatus,
 } from 'client/services'
 
+import TopSection from './TopSection/top-section'
 import NewQuestionForm from './NewQuestionForm/new-question-form'
 import QuestionPreview from './QuestionPreview/question-preview'
 
 import globalStyles from 'client/styles/globals.module.scss'
+import styles from './create-question-page.module.scss'
 
 const CreateQuestionPage = () => {
   const { t } = useTranslation()
@@ -48,12 +48,14 @@ const CreateQuestionPage = () => {
     defaultValues,
   })
 
+  const { handleSubmit, reset, getValues } = form
+
   const handleCreateQuestion = async () => {
     if (isAccountFull(accountStatus)) {
-      const values = form.getValues()
+      const values = getValues()
       return createQuestion(values)
         .then(data => {
-          form.reset()
+          reset()
           window.scrollTo(0, 0)
           navigateTo({ path: '/create', query: { _id: data.question._id.toString() } })
           if (data?.msg) {
@@ -76,13 +78,11 @@ const CreateQuestionPage = () => {
       fixScrollPosition(false)
     }
     if (!displayPreview) {
-      form.handleSubmit(callback)()
+      handleSubmit(callback)()
     } else {
       callback()
     }
   }
-
-  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
     <>
@@ -92,13 +92,9 @@ const CreateQuestionPage = () => {
         minHeight="100vh"
         noTopSpacing
       >
-        <Segment basic padded>
-          <img
-            src={getAssetUrl(`survey-create-${currentTheme}.png`)}
-            alt="Create new poll"
-            width="87px"
-            height="95px"
-          />
+        <TopSection />
+        <Divider hidden />
+        <div className={styles.previewBtnContainer}>
           <Button
             floated="right"
             className={globalStyles.tertiaryBtn}
@@ -107,17 +103,14 @@ const CreateQuestionPage = () => {
             }
             onClick={onTogglePreview}
           />
-        </Segment>
-        <Divider section />
-        <Divider section hidden />
+        </div>
+        <Divider section hidden clearing />
         {displayPreview ? (
-          <QuestionPreview formValues={form.getValues()} />
+          <QuestionPreview formValues={getValues()} />
         ) : (
           <NewQuestionForm
             form={form}
-            onSubmit={() => {
-              handleCreateQuestion()
-            }}
+            onSubmit={handleCreateQuestion}
             isCreatingQuestion={isCreatingQuestion}
           />
         )}

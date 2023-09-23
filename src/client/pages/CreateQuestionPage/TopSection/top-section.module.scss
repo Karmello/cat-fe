@@ -1,0 +1,14 @@
+.topSection {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-around;
+  flex-basis: 80%;
+}
+
+.topSection > div {
+  padding: 15px;
+}
+
+.topSection > div:last-child {
+  flex-basis: 82.5%;
+}

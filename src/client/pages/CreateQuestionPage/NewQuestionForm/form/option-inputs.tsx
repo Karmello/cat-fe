@@ -52,12 +52,13 @@ const OptionInputs = ({ form, isLoading }: Props) => {
               },
             })}
             autoComplete="off"
+            placeholder={errors.options?.[i + 1].message}
           />
         )
       })
     })
     return inputs
-  }, [t, register, numOfOptions])
+  }, [t, register, numOfOptions, errors])
 
   return (
     <>
@@ -69,14 +70,7 @@ const OptionInputs = ({ form, isLoading }: Props) => {
               control={control}
               label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}
               disabled={isLoading || i + 1 > numOfOptions}
-              error={
-                errors.options?.[i + 1]
-                  ? {
-                      content: errors.options[i + 1].message,
-                      pointing: 'below',
-                    }
-                  : null
-              }
+              error={Boolean(errors.options)}
             />
             {i < numOfOptions - 1 && <Divider hidden />}
           </div>

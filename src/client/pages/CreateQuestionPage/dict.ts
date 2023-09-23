@@ -13,7 +13,7 @@ export default {
       maxNumOfVotes: 'Maximum answers',
       categories: {
         label: 'Categories',
-        placeholder: 'Choose (max 3) ...',
+        placeholder: 'choose (max 3) ...',
         noResultsMessage: 'Nothing to display',
       },
       canBeReanswered: 'Allow to reanswer',
