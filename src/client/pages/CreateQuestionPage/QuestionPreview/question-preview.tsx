@@ -12,14 +12,17 @@ type Props = {
 }
 
 const QuestionPreview = ({ formValues }: Props) => {
-  const { categories, text, options, selectableOptions, canBeReanswered } = formValues
+  const { categories, text, options, numOfSelectableOptions, canBeReanswered } =
+    formValues
+
+  const [min, max] = numOfSelectableOptions
 
   const question = {
     _id: '1',
     categories,
     text,
     options: values(options).filter(o => o),
-    selectableOptions,
+    selectableOptions: min === max ? { exact: min } : { range: { min, max } },
     canBeReanswered,
   } as IQuestion
 

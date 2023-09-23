@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { Button, Segment } from 'client/semantic-imports'
+import { Button, Segment, Divider } from 'client/semantic-imports'
+import { DEFAULT_THEME } from 'client/utils'
 import { QuestionModal } from 'client/components'
 import { SectionContainer } from 'client/ui-building-blocks'
 import { useCreateQuestion } from 'client/api'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
+import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
 import { fixScrollPosition } from 'client/helpers'
 
 import {
@@ -80,6 +82,8 @@ const CreateQuestionPage = () => {
     }
   }
 
+  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
+
   return (
     <>
       <SectionContainer
@@ -89,16 +93,23 @@ const CreateQuestionPage = () => {
         noTopSpacing
       >
         <Segment basic padded>
-          <div className={globalStyles.rightAligned}>
-            <Button
-              className={globalStyles.tertiaryBtn}
-              content={
-                displayPreview ? t('common.buttons.edit') : t('common.buttons.preview')
-              }
-              onClick={onTogglePreview}
-            />
-          </div>
+          <img
+            src={getAssetUrl(`survey-create-${currentTheme}.png`)}
+            alt="Create new poll"
+            width="87px"
+            height="95px"
+          />
+          <Button
+            floated="right"
+            className={globalStyles.tertiaryBtn}
+            content={
+              displayPreview ? t('common.buttons.edit') : t('common.buttons.preview')
+            }
+            onClick={onTogglePreview}
+          />
         </Segment>
+        <Divider section />
+        <Divider section hidden />
         {displayPreview ? (
           <QuestionPreview formValues={form.getValues()} />
         ) : (

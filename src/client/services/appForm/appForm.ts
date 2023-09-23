@@ -10,14 +10,7 @@ export const getCreateQuestionInitialValues = (): CreateQuestionFormValues => {
     text: '',
     options: undefined,
     numOfOptions: 2,
-    exactSelectableOptions: true,
-    selectableOptions: {
-      exact: 1,
-      range: {
-        min: 1,
-        max: 2,
-      },
-    },
+    numOfSelectableOptions: [1, 1],
     canBeReanswered: true,
   }
 

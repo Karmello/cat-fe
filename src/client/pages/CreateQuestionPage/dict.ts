@@ -6,9 +6,9 @@ export default {
     fields: {
       yourQuestion: 'Question',
       answerNumber: 'Option {{ n }}',
-      numOfAnswers: 'Number of answers to choose from',
+      numOfAnswers: 'Number of all answers to choose from',
       exactNumOfVotes: 'Exact number of required answers',
-      numOfVotes: 'Number of answers to be selected',
+      numOfVotes: 'Number of required answers to be selected',
       minNumOfVotes: 'Minimum answers',
       maxNumOfVotes: 'Maximum answers',
       categories: {
@@ -16,7 +16,7 @@ export default {
         placeholder: 'Choose (max 3) ...',
         noResultsMessage: 'Nothing to display',
       },
-      canBeReanswered: 'Allow to be reanswered',
+      canBeReanswered: 'Allow to reanswer',
     },
     message:
       'Please use English language and be careful when filling in this form as you will not be able to edit this data later.',

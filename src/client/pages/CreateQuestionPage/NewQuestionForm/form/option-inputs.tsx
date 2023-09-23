@@ -26,7 +26,7 @@ const OptionInputs = ({ form, isLoading }: Props) => {
 
   useEffect(() => {
     const subscription = watch(({ numOfOptions }, { name }) => {
-      if (name === 'selectableOptions') {
+      if (name === 'numOfOptions') {
         for (let n = numOfOptions + 1; n <= MAX_NUM_OF_QUESTION_OPTIONS; n++) {
           resetField(`options.${n}` as never)
         }

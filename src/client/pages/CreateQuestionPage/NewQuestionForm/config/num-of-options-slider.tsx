@@ -10,11 +10,10 @@ import globalStyles from 'client/styles/globals.module.scss'
 
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
+  min: number
 }
 
-const MIN_NUM_OF_QUESTION_OPTIONS = 2
-
-const NumOfOptionsSlider = ({ form }: Props) => {
+const NumOfOptionsSlider = ({ form, min }: Props) => {
   const { t } = useTranslation()
 
   const { control } = form
@@ -27,14 +26,13 @@ const NumOfOptionsSlider = ({ form }: Props) => {
         return (
           <>
             <div className={globalStyles.text}>
-              {t('createQuestionPage.fields.numOfAnswers')}
+              {`${t('createQuestionPage.fields.numOfAnswers')} (${value})`}
             </div>
             <Segment basic>
               <Slider
                 graduated
-                progress
                 tooltip={false}
-                min={MIN_NUM_OF_QUESTION_OPTIONS}
+                min={min}
                 max={MAX_NUM_OF_QUESTION_OPTIONS}
                 step={1}
                 renderMark={n => n}

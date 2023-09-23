@@ -3,12 +3,10 @@ import { UseFormReturn } from 'react-hook-form'
 import isEmpty from 'lodash/isEmpty'
 
 import { Divider, Form, Button, Message } from 'client/semantic-imports'
-import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
-import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
+import { CreateQuestionFormValues } from 'client/utils'
 
 import NumOfOptionsSlider from './config/num-of-options-slider'
-import ExactSelectableOptionsCheckbox from './config/exact-selectable-options-checkbox'
-import SelectableOptionsSlider from './config/selectable-options-slider'
+import NumOfSelectableOptionsSlider from './config/num-of-selectable-options-slider'
 import CanBeReansweredCheckbox from './config/can-be-reanswered-checkbox'
 
 import CategoriesAutocomplete from './form/categories-autocomplete'
@@ -24,6 +22,8 @@ type Props = {
   isCreatingQuestion: boolean
 }
 
+const MIN_NUM_OF_QUESTION_OPTIONS = 1
+
 const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
   const { t } = useTranslation()
 
@@ -33,8 +33,6 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
     reset,
   } = form
 
-  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
-
   const onResetBtnClick = e => {
     e.preventDefault()
     window.scrollTo(0, 0)
@@ -42,66 +40,53 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
   }
 
   return (
-    <>
-      <div>
-        <img
-          src={getAssetUrl(`survey-create-${currentTheme}.png`)}
-          alt="Create new poll"
-          width="87px"
-          height="95px"
-        />
-      </div>
-      <Form
-        onSubmit={handleSubmit(() => {
-          return onSubmit()
-        })}
-      >
-        <div className={styles.container}>
-          <div className={styles.settings}>
-            <div>
-              <NumOfOptionsSlider form={form} />
-            </div>
-            <div>
-              <ExactSelectableOptionsCheckbox form={form} />
-            </div>
-            <div>
-              <SelectableOptionsSlider form={form} />
-            </div>
-            <div>
-              <CanBeReansweredCheckbox form={form} />
-            </div>
+    <Form
+      onSubmit={handleSubmit(() => {
+        return onSubmit()
+      })}
+    >
+      <div className={styles.container}>
+        <div className={styles.settings}>
+          <div>
+            <NumOfOptionsSlider form={form} min={MIN_NUM_OF_QUESTION_OPTIONS} />
           </div>
-          <Divider section hidden />
-          <div className={styles.form}>
-            <Message
-              content={t('createQuestionPage.message')}
-              className={globalStyles.message}
-            />
-            <Divider hidden section />
-            <CategoriesAutocomplete form={form} isLoading={isCreatingQuestion} />
-            <Divider section />
-            <TextInput form={form} isLoading={isCreatingQuestion} />
-            <Divider section />
-            <OptionInputs form={form} isLoading={isCreatingQuestion} />
-            <Divider section hidden />
-            <div className={globalStyles.centered}>
-              <Button
-                content={t('common.buttons.reset')}
-                disabled={isCreatingQuestion || (!isDirty && isEmpty(errors))}
-                onClick={onResetBtnClick}
-                className={globalStyles.secondaryBtn}
-              />
-              <Button
-                type="submit"
-                loading={isCreatingQuestion}
-                content={t('common.buttons.create')}
-                className={globalStyles.primaryBtn}
-              />
-            </div>
+          <div>
+            <NumOfSelectableOptionsSlider form={form} min={MIN_NUM_OF_QUESTION_OPTIONS} />
+          </div>
+          <div>
+            <CanBeReansweredCheckbox form={form} />
           </div>
         </div>
-      </Form>
-    </>
+        <Divider section />
+        <div className={styles.form}>
+          <CategoriesAutocomplete form={form} isLoading={isCreatingQuestion} />
+          <Divider hidden />
+          <Message
+            content={t('createQuestionPage.message')}
+            className={globalStyles.message}
+          />
+          <Divider hidden />
+          <TextInput form={form} isLoading={isCreatingQuestion} />
+          <Divider section />
+          <OptionInputs form={form} isLoading={isCreatingQuestion} />
+          <Divider section hidden />
+          <div className={globalStyles.centered}>
+            <Button
+              content={t('common.buttons.reset')}
+              disabled={isCreatingQuestion || (!isDirty && isEmpty(errors))}
+              onClick={onResetBtnClick}
+              className={globalStyles.secondaryBtn}
+            />
+            <Button
+              type="submit"
+              loading={isCreatingQuestion}
+              content={t('common.buttons.create')}
+              className={globalStyles.primaryBtn}
+            />
+          </div>
+        </div>
+      </div>
+    </Form>
   )
 }
 
