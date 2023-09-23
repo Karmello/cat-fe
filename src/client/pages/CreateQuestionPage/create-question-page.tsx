@@ -93,6 +93,7 @@ const CreateQuestionPage = () => {
         noTopSpacing
       >
         <TopSection />
+        <Divider section />
         <Divider hidden />
         <div className={styles.previewBtnContainer}>
           <Button
