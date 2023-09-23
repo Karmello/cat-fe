@@ -50,13 +50,13 @@ const TitleBox = ({ question, questionsData }: Props) => {
         </div>
         <div>
           <UserAvatar
-            userId={String(question?.creatorId)}
+            userId={question?.creatorId?.toString()}
             size="M"
             onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
           />
         </div>
       </div>
-      {question && authUser ? (
+      {question && question._id && authUser ? (
         <>
           <Divider />
           <Details question={question} questionsData={questionsData} />

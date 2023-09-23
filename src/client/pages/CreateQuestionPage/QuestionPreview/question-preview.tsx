@@ -20,7 +20,8 @@ const QuestionPreview = ({ formValues }: Props) => {
   const [min, max] = numOfSelectableOptions
 
   const question = {
-    _id: '1',
+    // _id: '1',
+    createdAt: Date.now(),
     categories,
     text,
     options: values(options).filter(o => o),
@@ -43,6 +44,7 @@ const QuestionPreview = ({ formValues }: Props) => {
           onSubmit={null}
           isSubmitting={false}
           setIsSubmitting={null}
+          previewMode
         />
       </Segment>
     </div>

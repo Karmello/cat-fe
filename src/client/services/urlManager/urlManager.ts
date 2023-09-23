@@ -9,10 +9,10 @@ export const getCountryFlagUrl = (user: IUser) => {
 }
 
 export const getUserAvatarUrl = (bucketUrl: string, userId: string): string => {
-  if (userId) {
-    return `${bucketUrl}/users/${userId}/avatar.png`
+  if (!userId) {
+    return ''
   }
-  return ''
+  return `${bucketUrl}/users/${userId}/avatar.png`
 }
 
 export const getAssetUrl = (filename: string): string => {

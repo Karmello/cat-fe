@@ -39,23 +39,26 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
   }, [])
 
   useEffect(() => {
-    const blobToSet = getBlob(src)
-    if (blobToSet === undefined) {
-      setBlobUrl(null)
-      readFromBucket(src).then(
-        res => {
-          if (isMounted) {
-            const url = imgResToBlobUrl(res)
-            setBlob(src, url)
-            loadImg(url)
+    if (src) {
+      const blobToSet = getBlob(src)
+
+      if (blobToSet === undefined) {
+        setBlobUrl(null)
+        readFromBucket(src).then(
+          res => {
+            if (isMounted) {
+              const url = imgResToBlobUrl(res)
+              setBlob(src, url)
+              loadImg(url)
+            }
+          },
+          () => {
+            isMounted && setBlob(src, null)
           }
-        },
-        () => {
-          isMounted && setBlob(src, null)
-        }
-      )
-    } else {
-      setBlobUrl(blobToSet)
+        )
+      } else {
+        setBlobUrl(blobToSet)
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src, defaultImg])

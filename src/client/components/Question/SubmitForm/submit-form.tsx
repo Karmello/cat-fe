@@ -29,6 +29,7 @@ type Props = {
     formValues: QuestionSubmitFormValues,
     reset: UseFormReset<QuestionSubmitFormValues>
   ) => Promise<unknown>
+  previewMode?: boolean
 }
 
 const SubmitForm = ({
@@ -41,6 +42,7 @@ const SubmitForm = ({
   isSubmitting,
   setIsSubmitting,
   onSubmit,
+  previewMode,
 }: Props) => {
   const { t } = useTranslation()
 
@@ -140,7 +142,7 @@ const SubmitForm = ({
 
                   return (
                     <AnswersListItem
-                      key={question._id.toString() + '_' + i}
+                      key={question._id?.toString() + '_' + i}
                       index={i}
                       last={i === options.length - 1}
                       disabled={isAnswerListItemDisabled}
@@ -160,31 +162,33 @@ const SubmitForm = ({
           }}
         />
         <Divider hidden section />
-        <div className={globalStyles.centered}>
-          {isInReanswerMode && (
+        {!previewMode && (
+          <div className={globalStyles.centered}>
+            {isInReanswerMode && (
+              <Button
+                className={globalStyles.secondaryBtn}
+                content={t('common.buttons.cancel')}
+                disabled={isAnswerListItemDisabled}
+                onClick={onCancelClick}
+              />
+            )}
             <Button
+              id="submit-form-reset-btn"
+              type="reset"
+              content={t('common.buttons.reset')}
+              disabled={isResetBtnDisabled}
+              onClick={onResetClick}
               className={globalStyles.secondaryBtn}
-              content={t('common.buttons.cancel')}
-              disabled={isAnswerListItemDisabled}
-              onClick={onCancelClick}
             />
-          )}
-          <Button
-            id="submit-form-reset-btn"
-            type="reset"
-            content={t('common.buttons.reset')}
-            disabled={isResetBtnDisabled}
-            onClick={onResetClick}
-            className={globalStyles.secondaryBtn}
-          />
-          <Button
-            type="submit"
-            content={t('common.buttons.vote')}
-            disabled={isSubmitBtnDisabled}
-            loading={isSubmitting}
-            className={globalStyles.primaryBtn}
-          />
-        </div>
+            <Button
+              type="submit"
+              content={t('common.buttons.vote')}
+              disabled={isSubmitBtnDisabled}
+              loading={isSubmitting}
+              className={globalStyles.primaryBtn}
+            />
+          </div>
+        )}
       </Form>
       <Divider section hidden />
     </>

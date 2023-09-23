@@ -5,7 +5,7 @@ export const oneOfTwo = {
   text: 'Ronaldo or Messi ?',
   options: {
     1: 'CR9',
-    2: 'Messi',
+    2: 'Leo',
   },
   numOfOptions: 2,
   numOfSelectableOptions: [1, 1],
