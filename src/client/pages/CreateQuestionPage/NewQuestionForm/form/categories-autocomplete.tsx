@@ -8,10 +8,10 @@ import { QUESTION_MAX_NUM_OF_CATEGORIES } from 'atw-shared/utils'
 
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
-  isCreatingQuestion: boolean
+  isLoading: boolean
 }
 
-const CategoriesAutocomplete = ({ form, isCreatingQuestion }: Props) => {
+const CategoriesAutocomplete = ({ form, isLoading }: Props) => {
   const { t, i18n } = useTranslation()
 
   const {
@@ -61,7 +61,7 @@ const CategoriesAutocomplete = ({ form, isCreatingQuestion }: Props) => {
                 selection
                 fluid
                 multiple
-                disabled={isCreatingQuestion}
+                disabled={isLoading}
               />
             )}
             error={

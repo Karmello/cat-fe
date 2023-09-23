@@ -2,9 +2,7 @@ import { Controller, UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { CreateQuestionFormValues } from 'client/utils'
-import { Segment, Form } from 'client/semantic-imports'
-
-import styles from '../new-question-form.module.scss'
+import { Form } from 'client/semantic-imports'
 
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>

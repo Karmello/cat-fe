@@ -9,10 +9,10 @@ import { useTranslation } from 'react-i18next'
 
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
-  isCreatingQuestion: boolean
+  isLoading: boolean
 }
 
-const OptionInputs = ({ form, isCreatingQuestion }: Props) => {
+const OptionInputs = ({ form, isLoading }: Props) => {
   const { t } = useTranslation()
 
   const {
@@ -68,7 +68,7 @@ const OptionInputs = ({ form, isCreatingQuestion }: Props) => {
             <Form.Input
               control={control}
               label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}
-              disabled={isCreatingQuestion || i + 1 > numOfOptions}
+              disabled={isLoading || i + 1 > numOfOptions}
               error={
                 errors.options?.[i + 1]
                   ? {

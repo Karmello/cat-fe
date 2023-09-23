@@ -4,10 +4,9 @@ import Slider from 'rsuite/cjs/Slider/Slider'
 
 import { MAX_NUM_OF_QUESTION_OPTIONS } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
-import { Segment, Divider } from 'client/semantic-imports'
+import { Segment } from 'client/semantic-imports'
 
 import globalStyles from 'client/styles/globals.module.scss'
-import styles from '../new-question-form.module.scss'
 
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
