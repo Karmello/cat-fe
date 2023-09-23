@@ -2,12 +2,11 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { Button, Divider } from 'client/semantic-imports'
+import { Button, Divider, Header } from 'client/semantic-imports'
 import { QuestionModal } from 'client/components'
 import { SectionContainer } from 'client/ui-building-blocks'
 import { useCreateQuestion } from 'client/api'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
-import { fixScrollPosition } from 'client/helpers'
 
 import {
   displaySnackBar,
@@ -17,6 +16,7 @@ import {
 } from 'client/services'
 
 import TopSection from './TopSection/top-section'
+import ExampleQuestionPopulator from './ExampleQuestionPopulator/example-question-populator'
 import NewQuestionForm from './NewQuestionForm/new-question-form'
 import QuestionPreview from './QuestionPreview/question-preview'
 
@@ -75,7 +75,6 @@ const CreateQuestionPage = () => {
   const onTogglePreview = () => {
     const callback = () => {
       setDisplayPreview(!displayPreview)
-      fixScrollPosition(false)
     }
     if (!displayPreview) {
       handleSubmit(callback)()
@@ -93,8 +92,14 @@ const CreateQuestionPage = () => {
         noTopSpacing
       >
         <TopSection />
-        <Divider section />
         <Divider hidden />
+        {!displayPreview && (
+          <>
+            <Header as="h4" content="Examples" dividing className={globalStyles.text} />
+            <ExampleQuestionPopulator form={form} />
+          </>
+        )}
+        <Divider section />
         <div className={styles.previewBtnContainer}>
           <Button
             floated="right"
@@ -106,6 +111,7 @@ const CreateQuestionPage = () => {
           />
         </div>
         <Divider section hidden clearing />
+        <Divider hidden section />
         {displayPreview ? (
           <QuestionPreview formValues={getValues()} />
         ) : (

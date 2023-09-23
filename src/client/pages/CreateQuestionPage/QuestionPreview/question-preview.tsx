@@ -7,6 +7,8 @@ import { Divider, Segment } from 'client/semantic-imports'
 import TitleBox from 'client/components/Question/TitleBox/title-box'
 import SubmitForm from 'client/components/Question/SubmitForm/submit-form'
 
+import styles from './question-preview.module.scss'
+
 type Props = {
   formValues: CreateQuestionFormValues
 }
@@ -27,7 +29,7 @@ const QuestionPreview = ({ formValues }: Props) => {
   } as IQuestion
 
   return (
-    <>
+    <div className={styles.container}>
       <TitleBox question={question} questionsData={{ count: 1, data: [question] }} />
       <Divider hidden section />
       <Segment basic>
@@ -43,7 +45,7 @@ const QuestionPreview = ({ formValues }: Props) => {
           setIsSubmitting={null}
         />
       </Segment>
-    </>
+    </div>
   )
 }
 

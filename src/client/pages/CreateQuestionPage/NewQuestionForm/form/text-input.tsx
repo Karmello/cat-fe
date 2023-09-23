@@ -35,6 +35,7 @@ const TextInput = ({ form, isLoading }: Props) => {
         })}
         autoComplete="off"
         placeholder={errors.text?.message}
+        spellCheck={false}
       />
     )
   }, [register, t, errors])

@@ -53,6 +53,7 @@ const OptionInputs = ({ form, isLoading }: Props) => {
             })}
             autoComplete="off"
             placeholder={errors.options?.[i + 1].message}
+            spellCheck={false}
           />
         )
       })

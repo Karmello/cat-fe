@@ -7,7 +7,7 @@ import { Filter, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { QuestionsList } from 'client/components'
 import { SectionContainer, FluidMenu } from 'client/ui-building-blocks'
 import { useGetQuestions } from 'client/api'
-import { DEFAULT_THEME, getBrowseQuestionsFormConfig } from 'client/utils'
+import { DEFAULT_THEME } from 'client/utils'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 
 import {
@@ -16,6 +16,7 @@ import {
   isAccountFull,
   getAccountStatus,
   getAssetUrl,
+  getBrowseQuestionsFormConfig,
 } from 'client/services'
 
 import SearchForm from './SearchForm/search-form'
