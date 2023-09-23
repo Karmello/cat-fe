@@ -1,37 +1,8 @@
-.ctrlContStyle {
-  display: flex;
-  flex-flow: row wrap;
-  align-items: center;
-  min-height: 55px;
-  padding-left: 20px;
-  padding-right: 20px;
-}
-
-.ctrlContStyle > label {
-  flex: 1;
-}
-
-.labelStyle {
-  font-size: 13px !important;
-  line-height: 15px;
-  padding-right: 10px;
-}
-
-.segment {
-  padding: 0 !important;
-  background-color: var(--container-element) !important;
-  border-radius: 5px !important;
-}
-
-.dropdown {
-  text-align: right;
-}
-
-.dropdown div[role='listbox'] {
-  background: var(--primary-btn) !important;
-  color: var(--dark-text) !important;
-}
-
-.formContainer {
+.container {
   margin: 0 auto;
+  max-width: 500px;
+}
+
+.settings > div {
+  margin-bottom: 35px;
 }

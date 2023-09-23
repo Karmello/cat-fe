@@ -38,7 +38,7 @@ const ToolsSection = ({ cropper, setCropper, disabled }: Props) => {
               max={maxZoom}
               step={0.001}
               tooltip={false}
-              disabled={disabled}
+              readOnly={disabled}
               onChange={onZoomChange}
             />
           </div>
@@ -58,7 +58,7 @@ const ToolsSection = ({ cropper, setCropper, disabled }: Props) => {
               max={360}
               step={0.001}
               tooltip={false}
-              disabled={disabled}
+              readOnly={disabled}
               onChange={onRotationChange}
             />
           </div>

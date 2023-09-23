@@ -20,12 +20,14 @@ describe('services / appForm', () => {
           9: '',
           10: '',
         },
-        selectableOptions: 2,
-        exactNumOfSelectableOptions: true,
-        numOfSelectableOptions: {
+        numOfOptions: 2,
+        exactSelectableOptions: true,
+        selectableOptions: {
           exact: 1,
-          min: 1,
-          max: 2,
+          range: {
+            min: 1,
+            max: 2,
+          },
         },
         canBeReanswered: true,
       })

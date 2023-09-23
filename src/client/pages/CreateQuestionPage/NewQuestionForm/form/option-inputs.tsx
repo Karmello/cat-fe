@@ -22,12 +22,12 @@ const OptionInputs = ({ form, isCreatingQuestion }: Props) => {
     formState: { errors },
   } = form
 
-  const selectableOptions = watch('selectableOptions')
+  const numOfOptions = watch('numOfOptions')
 
   useEffect(() => {
-    const subscription = watch(({ selectableOptions }, { name }) => {
+    const subscription = watch(({ numOfOptions }, { name }) => {
       if (name === 'selectableOptions') {
-        for (let n = selectableOptions + 1; n <= MAX_NUM_OF_QUESTION_OPTIONS; n++) {
+        for (let n = numOfOptions + 1; n <= MAX_NUM_OF_QUESTION_OPTIONS; n++) {
           resetField(`options.${n}` as never)
         }
       }
@@ -38,7 +38,7 @@ const OptionInputs = ({ form, isCreatingQuestion }: Props) => {
   const answersInputs = useMemo(() => {
     const inputs = []
     times(MAX_NUM_OF_QUESTION_OPTIONS, i => {
-      const validate = i + 1 <= selectableOptions
+      const validate = i + 1 <= numOfOptions
       inputs.push(() => {
         return (
           <input
@@ -57,18 +57,18 @@ const OptionInputs = ({ form, isCreatingQuestion }: Props) => {
       })
     })
     return inputs
-  }, [t, register, selectableOptions])
+  }, [t, register, numOfOptions])
 
   return (
     <>
       {answersInputs.map((control, i) => {
-        if (i + 1 > selectableOptions) return null
+        if (i + 1 > numOfOptions) return null
         return (
           <div key={i}>
             <Form.Input
               control={control}
               label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}
-              disabled={isCreatingQuestion || i + 1 > selectableOptions}
+              disabled={isCreatingQuestion || i + 1 > numOfOptions}
               error={
                 errors.options?.[i + 1]
                   ? {
@@ -78,7 +78,7 @@ const OptionInputs = ({ form, isCreatingQuestion }: Props) => {
                   : null
               }
             />
-            {i < selectableOptions - 1 && <Divider hidden />}
+            {i < numOfOptions - 1 && <Divider hidden />}
           </div>
         )
       })}

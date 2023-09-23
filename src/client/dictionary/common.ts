@@ -20,6 +20,8 @@ export default {
       search: 'Search',
       submit: 'Submit',
       back: 'Back',
+      preview: 'Preview',
+      edit: 'Edit',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',
@@ -79,6 +81,8 @@ export default {
       search: 'Wyszukaj',
       submit: 'Potwierdź',
       back: 'Wstecz',
+      preview: 'Podgląd',
+      edit: 'Edytuj',
     },
     errors: {
       somethingWentWrong: 'Coś poszło nie tak !',

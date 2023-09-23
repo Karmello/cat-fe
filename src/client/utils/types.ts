@@ -39,12 +39,14 @@ export type CreateQuestionFormValues = {
     '9': string
     '10': string
   }
-  selectableOptions: number
-  exactNumOfSelectableOptions: boolean
-  numOfSelectableOptions: {
+  numOfOptions: number
+  exactSelectableOptions: boolean
+  selectableOptions: {
     exact: number
-    min: number
-    max: number
+    range: {
+      min: number
+      max: number
+    }
   }
   canBeReanswered: boolean
 }

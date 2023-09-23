@@ -23,8 +23,8 @@ export default () => {
       categories,
       text,
       options,
-      numOfSelectableOptions,
-      exactNumOfSelectableOptions,
+      selectableOptions,
+      exactSelectableOptions,
       canBeReanswered,
     } = formValues
 
@@ -37,10 +37,13 @@ export default () => {
         categories,
         text,
         options: values(options).filter(o => o),
-        selectableOptions: exactNumOfSelectableOptions
-          ? { exact: numOfSelectableOptions.exact }
+        selectableOptions: exactSelectableOptions
+          ? { exact: selectableOptions.exact }
           : {
-              range: { min: numOfSelectableOptions.min, max: numOfSelectableOptions.max },
+              range: {
+                min: selectableOptions.range.min,
+                max: selectableOptions.range.max,
+              },
             },
         canBeReanswered,
       }),

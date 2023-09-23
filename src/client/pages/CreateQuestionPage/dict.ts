@@ -2,13 +2,13 @@ import { Lang } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'New survey',
+    header: 'New poll',
     fields: {
       yourQuestion: 'Question',
       answerNumber: 'Option {{ n }}',
-      numOfAnswers: 'Options',
+      numOfAnswers: 'Number of answers to choose from',
       exactNumOfVotes: 'Exact number of required answers',
-      numOfVotes: 'Required answers',
+      numOfVotes: 'Number of answers to be selected',
       minNumOfVotes: 'Minimum answers',
       maxNumOfVotes: 'Maximum answers',
       categories: {
@@ -22,7 +22,7 @@ export default {
       'Please use English language and be careful when filling in this form as you will not be able to edit this data later.',
   },
   [Lang.PL]: {
-    header: 'Nowa ankieta',
+    header: 'Nowe głosowanie',
     fields: {
       yourQuestion: 'Treść pytania',
       answerNumber: 'Opcja {{ n }}',
