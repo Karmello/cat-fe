@@ -11,12 +11,14 @@ import {
 
 export const getCreateQuestionInitialValues = (): CreateQuestionFormValues => {
   const values = {
-    categories: [],
     text: '',
-    options: undefined,
+    categories: [],
     numOfOptions: 2,
-    numOfSelectableOptions: [1, 1],
+    multiChoice: false,
+    numOfSelectableOptions: 1,
+    rangeOfSelectableOptions: [1, 2],
     canBeReanswered: true,
+    options: undefined,
   }
 
   values.options = {}

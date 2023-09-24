@@ -25,8 +25,13 @@ export type RecoverPasswordFormValues = {
 }
 
 export type CreateQuestionFormValues = {
-  categories: string[]
   text: string
+  categories: string[]
+  numOfOptions: number
+  multiChoice: boolean
+  numOfSelectableOptions: number
+  rangeOfSelectableOptions: Array<number>
+  canBeReanswered: boolean
   options: {
     '1': string
     '2': string
@@ -39,9 +44,6 @@ export type CreateQuestionFormValues = {
     '9': string
     '10': string
   }
-  numOfOptions: number
-  numOfSelectableOptions: Array<number>
-  canBeReanswered: boolean
 }
 
 export type QuestionSubmitFormValues = {

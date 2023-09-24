@@ -8,6 +8,8 @@ export const oneOfTwo = {
     2: 'Leo',
   },
   numOfOptions: 2,
-  numOfSelectableOptions: [1, 1],
+  multiChoice: false,
+  numOfSelectableOptions: 1,
+  rangeOfSelectableOptions: [1, 1],
   canBeReanswered: false,
 } as CreateQuestionFormValues

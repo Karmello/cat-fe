@@ -6,6 +6,7 @@ import RangeSlider from 'rsuite/cjs/RangeSlider/RangeSlider'
 import { CreateQuestionFormValues } from 'client/utils'
 import { Segment } from 'client/semantic-imports'
 
+import RenderMark from '../render-mark'
 import globalStyles from 'client/styles/globals.module.scss'
 
 type Props = {
@@ -13,22 +14,20 @@ type Props = {
   min: number
 }
 
-const NumOfSelectableOptionsSlider = ({ form, min }: Props) => {
+const RangeOfSelectableOptionsSlider = ({ form, min }: Props) => {
   const { t } = useTranslation()
 
   const { control, getValues, setValue } = form
 
-  const { numOfOptions, numOfSelectableOptions } = getValues()
+  const { numOfOptions, rangeOfSelectableOptions } = getValues()
 
   const max = numOfOptions - 1
   const disabled = max <= 1
 
   useEffect(() => {
-    const [currentMin, currentMax] = numOfSelectableOptions
-    if (disabled) {
-      setValue('numOfSelectableOptions', [1, 1])
-    } else if (currentMax > max) {
-      setValue('numOfSelectableOptions', [currentMin > max ? max : currentMin, max])
+    const [currentMin, currentMax] = rangeOfSelectableOptions
+    if (currentMax > max) {
+      // setValue('rangeOfSelectableOptions', [currentMin > max ? max : currentMin, max])
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [numOfOptions])
@@ -36,15 +35,14 @@ const NumOfSelectableOptionsSlider = ({ form, min }: Props) => {
   return (
     <Controller
       control={control}
-      name="numOfSelectableOptions"
+      name="rangeOfSelectableOptions"
       render={({ field: { value, onChange } }) => {
-        const displayedValue =
-          value[0] === value[1] ? value[0] : `${value[0]} - ${value[1]}`
-
         return (
           <>
             <div className={globalStyles.text}>
-              {`${t('createQuestionPage.fields.numOfVotes')} (${displayedValue})`}
+              {`${t('createQuestionPage.fields.rangeOfVotes')} (${value[0]} - ${
+                value[1]
+              })`}
             </div>
             <Segment basic>
               <RangeSlider
@@ -52,10 +50,10 @@ const NumOfSelectableOptionsSlider = ({ form, min }: Props) => {
                 progress
                 tooltip={false}
                 min={min}
-                max={max <= 2 ? 2 : max}
+                max={max}
                 step={1}
                 disabled={disabled}
-                renderMark={n => n}
+                renderMark={n => <RenderMark n={n} values={value} />}
                 value={[value[0], value[1]]}
                 onChange={onChange}
               />
@@ -67,4 +65,4 @@ const NumOfSelectableOptionsSlider = ({ form, min }: Props) => {
   )
 }
 
-export default NumOfSelectableOptionsSlider
+export default RangeOfSelectableOptionsSlider

@@ -4,13 +4,15 @@ export default {
   [Lang.EN]: {
     header: 'New poll',
     fields: {
+      multiChoice: {
+        off: 'Single choice',
+        on: 'Multichoice',
+      },
       yourQuestion: 'Question',
       answerNumber: 'Option {{ n }}',
-      numOfAnswers: 'Number of all answers to choose from',
-      exactNumOfVotes: 'Exact number of required answers',
-      numOfVotes: 'Number of required answers to be selected',
-      minNumOfVotes: 'Minimum answers',
-      maxNumOfVotes: 'Maximum answers',
+      numOfAnswers: 'Number of answers to choose from',
+      numOfVotes: 'Exact number of required answers to be selected',
+      rangeOfVotes: 'Min and max number of required answers to be selected',
       categories: {
         label: 'Categories',
         placeholder: 'choose (max 3) ...',
@@ -24,13 +26,15 @@ export default {
   [Lang.PL]: {
     header: 'Nowe głosowanie',
     fields: {
+      multiChoice: {
+        off: 'Single choice',
+        on: 'Multichoice',
+      },
       yourQuestion: 'Treść pytania',
       answerNumber: 'Opcja {{ n }}',
       numOfAnswers: 'Liczba opcji',
-      exactNumOfVotes: 'Dokładna liczba odpowiedzi',
       numOfVotes: 'Wymaganych odpowiedzi',
-      minNumOfVotes: 'Minimalna liczba odpowiedzi',
-      maxNumOfVotes: 'Maksymalna liczba odpowiedzi',
+      rangeOfVotes: 'Min and max number of required answers to be selected',
       categories: {
         label: 'Kategorie',
         placeholder: 'wybierz (max 3) ...',

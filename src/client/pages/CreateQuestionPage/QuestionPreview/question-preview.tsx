@@ -14,13 +14,12 @@ type Props = {
 }
 
 const QuestionPreview = ({ formValues }: Props) => {
-  const { categories, text, options, numOfSelectableOptions, canBeReanswered } =
+  const { categories, text, options, rangeOfSelectableOptions, canBeReanswered } =
     formValues
 
-  const [min, max] = numOfSelectableOptions
+  const [min, max] = rangeOfSelectableOptions
 
   const question = {
-    // _id: '1',
     createdAt: Date.now(),
     categories,
     text,

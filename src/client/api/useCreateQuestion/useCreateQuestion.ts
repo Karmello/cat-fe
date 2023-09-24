@@ -19,10 +19,17 @@ type TVariables = CreateQuestionFormValues
 export default () => {
   const createQuestion = async (formValues: CreateQuestionFormValues) => {
     const token = getLocalAuthUser().token
-    const { categories, text, options, numOfSelectableOptions, canBeReanswered } =
-      formValues
+    const {
+      categories,
+      text,
+      options,
+      multiChoice,
+      numOfSelectableOptions,
+      rangeOfSelectableOptions,
+      canBeReanswered,
+    } = formValues
 
-    const [min, max] = numOfSelectableOptions
+    const [min, max] = rangeOfSelectableOptions
 
     const abortController = getAbortController(25)
 
@@ -33,7 +40,9 @@ export default () => {
         categories,
         text,
         options: values(options).filter(o => o),
-        selectableOptions: min === max ? { exact: min } : { range: { min, max } },
+        selectableOptions: !multiChoice
+          ? { exact: numOfSelectableOptions }
+          : { range: { min, max } },
         canBeReanswered,
       }),
       signal: abortController.signal,
