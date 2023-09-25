@@ -1,16 +1,15 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { UseFormReturn } from 'react-hook-form'
 import isEmpty from 'lodash/isEmpty'
 
-import { Divider, Form, Button } from 'client/semantic-imports'
+import { Form, Button, Divider } from 'client/semantic-imports'
 import { CreateQuestionFormValues } from 'client/utils'
 
 import TextInput from './fields/text-input'
 import CategoriesAutocomplete from './fields/categories-autocomplete'
 import NumOfOptionsSlider from './fields/num-of-options-slider'
 import MultiChoiceRadio from './fields/multi-choice-radio'
-import ExactNumOfSelectableOptionsCheckbox from './fields/exact-num-of-selectable-options-checkbox'
 import NumOfSelectableOptionsSlider from './fields/num-of-selectable-options-slider'
 import RangeOfSelectableOptionsSlider from './fields/range-of-selectable-options-slider'
 import CanBeReansweredCheckbox from './fields/can-be-reanswered-checkbox'
@@ -34,30 +33,49 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
     handleSubmit,
     formState: { errors, isDirty },
     reset,
-    setValue,
     watch,
+    setValue,
   } = form
+
+  const onResetBtnClick = e => {
+    e.preventDefault()
+    reset()
+  }
 
   const numOfOptions = watch('numOfOptions')
   const multiChoice = watch('multiChoice')
   const exactNumOfSelectableOptions = watch('exactNumOfSelectableOptions')
   const numOfSelectableOptions = watch('numOfSelectableOptions')
+  const rangeOfSelectableOptions = watch('rangeOfSelectableOptions')
 
-  useEffect(() => {
-    if (!multiChoice) {
+  useLayoutEffect(() => {
+    if (multiChoice) {
+      if (exactNumOfSelectableOptions) {
+        if (numOfOptions === 3) {
+          setValue('numOfSelectableOptions', 2)
+        } else if (numOfOptions <= 2) {
+          setValue('exactNumOfSelectableOptions', false)
+        } else if (numOfOptions <= numOfSelectableOptions) {
+          setValue('numOfSelectableOptions', numOfOptions - 1)
+        } else if (numOfSelectableOptions < 2) {
+          setValue('numOfSelectableOptions', 2)
+        }
+      } else {
+        if (rangeOfSelectableOptions[1] > numOfOptions) {
+          setValue('rangeOfSelectableOptions', [
+            rangeOfSelectableOptions[0] === numOfOptions
+              ? numOfOptions - 1
+              : rangeOfSelectableOptions[0],
+            numOfOptions,
+          ])
+        }
+      }
+    } else {
       setValue('exactNumOfSelectableOptions', true)
       setValue('numOfSelectableOptions', 1)
-    } else if (numOfOptions <= 2) {
-      setValue('exactNumOfSelectableOptions', false)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [numOfOptions, multiChoice])
-
-  const onResetBtnClick = e => {
-    e.preventDefault()
-    window.scrollTo(0, 0)
-    reset()
-  }
+  }, [numOfOptions, multiChoice, exactNumOfSelectableOptions])
 
   return (
     <Form
@@ -76,15 +94,24 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
         <Divider hidden />
         <Divider section />
         <MultiChoiceRadio form={form} />
-        <ExactNumOfSelectableOptionsCheckbox form={form} />
-        <NumOfSelectableOptionsSlider form={form} />
-        <RangeOfSelectableOptionsSlider form={form} />
+        {multiChoice ? (
+          <>
+            <Divider hidden />
+            {exactNumOfSelectableOptions ? (
+              <NumOfSelectableOptionsSlider form={form} />
+            ) : (
+              <RangeOfSelectableOptionsSlider form={form} />
+            )}
+            <Divider hidden />
+          </>
+        ) : null}
         <Divider section />
         <CanBeReansweredCheckbox form={form} />
         <Divider section />
         <Divider hidden />
         <OptionInputs form={form} isLoading={isCreatingQuestion} />
-        <Divider section hidden />
+        <Divider hidden />
+        <Divider hidden />
         <div className={globalStyles.centered}>
           <Button
             content={t('common.buttons.reset')}

@@ -17,19 +17,21 @@ type Props = {
 const NumOfOptionsSlider = ({ form, min }: Props) => {
   const { t } = useTranslation()
 
-  const { control } = form
+  const { control, watch } = form
+
+  const numOfOptions = watch('numOfOptions')
 
   return (
-    <Controller
-      control={control}
-      name="numOfOptions"
-      render={({ field: { value, onChange } }) => {
-        return (
-          <>
-            <div className={globalStyles.text}>
-              {t('createQuestionPage.fields.numOfAnswers')}
-            </div>
-            <Segment basic>
+    <>
+      <div className={globalStyles.text}>
+        {`${t('createQuestionPage.fields.numOfOptions')} (${numOfOptions})`}
+      </div>
+      <Segment basic>
+        <Controller
+          control={control}
+          name="numOfOptions"
+          render={({ field: { value, onChange } }) => {
+            return (
               <Slider
                 graduated
                 tooltip={false}
@@ -40,11 +42,11 @@ const NumOfOptionsSlider = ({ form, min }: Props) => {
                 value={value}
                 onChange={onChange}
               />
-            </Segment>
-          </>
-        )
-      }}
-    />
+            )
+          }}
+        />
+      </Segment>
+    </>
   )
 }
 

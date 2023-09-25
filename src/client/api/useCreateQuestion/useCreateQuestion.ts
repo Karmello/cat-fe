@@ -23,7 +23,7 @@ export default () => {
       categories,
       text,
       options,
-      multiChoice,
+      exactNumOfSelectableOptions,
       numOfSelectableOptions,
       rangeOfSelectableOptions,
       canBeReanswered,
@@ -40,7 +40,7 @@ export default () => {
         categories,
         text,
         options: values(options).filter(o => o),
-        selectableOptions: !multiChoice
+        selectableOptions: exactNumOfSelectableOptions
           ? { exact: numOfSelectableOptions }
           : { range: { min, max } },
         canBeReanswered,
