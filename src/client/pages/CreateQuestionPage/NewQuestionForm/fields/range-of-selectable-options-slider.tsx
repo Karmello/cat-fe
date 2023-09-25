@@ -1,67 +1,77 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect } from 'react'
 import { Controller, UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import RangeSlider from 'rsuite/cjs/RangeSlider/RangeSlider'
 
 import { CreateQuestionFormValues } from 'client/utils'
-import { Segment } from 'client/semantic-imports'
+import { Segment, Divider } from 'client/semantic-imports'
 
 import RenderMark from '../render-mark'
 import globalStyles from 'client/styles/globals.module.scss'
 
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
-  min: number
 }
 
-const RangeOfSelectableOptionsSlider = ({ form, min }: Props) => {
+const RangeOfSelectableOptionsSlider = ({ form }: Props) => {
   const { t } = useTranslation()
 
-  const { control, getValues, setValue } = form
+  const { control, watch, setValue } = form
 
-  const { numOfOptions, rangeOfSelectableOptions } = getValues()
+  const numOfOptions = watch('numOfOptions')
+  const multiChoice = watch('multiChoice')
+  const exactNumOfSelectableOptions = watch('exactNumOfSelectableOptions')
+  const rangeOfSelectableOptions = watch('rangeOfSelectableOptions')
 
-  const max = numOfOptions - 1
-  const disabled = max <= 1
+  const max = numOfOptions
 
   useEffect(() => {
-    const [currentMin, currentMax] = rangeOfSelectableOptions
-    if (currentMax > max) {
-      // setValue('rangeOfSelectableOptions', [currentMin > max ? max : currentMin, max])
+    if (multiChoice && !exactNumOfSelectableOptions) {
+      if (rangeOfSelectableOptions[1] > max) {
+        setValue('rangeOfSelectableOptions', [rangeOfSelectableOptions[0], max])
+      }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [numOfOptions])
 
+  if (!multiChoice || exactNumOfSelectableOptions) {
+    return null
+  }
+
   return (
-    <Controller
-      control={control}
-      name="rangeOfSelectableOptions"
-      render={({ field: { value, onChange } }) => {
-        return (
-          <>
-            <div className={globalStyles.text}>
-              {`${t('createQuestionPage.fields.rangeOfVotes')} (${value[0]} - ${
-                value[1]
-              })`}
-            </div>
-            <Segment basic>
-              <RangeSlider
-                graduated
-                progress
-                tooltip={false}
-                min={min}
-                max={max}
-                step={1}
-                disabled={disabled}
-                renderMark={n => <RenderMark n={n} values={value} />}
-                value={[value[0], value[1]]}
-                onChange={onChange}
-              />
-            </Segment>
-          </>
-        )
-      }}
-    />
+    <>
+      <Divider hidden />
+      <Controller
+        control={control}
+        name="rangeOfSelectableOptions"
+        render={({ field: { value, onChange } }) => {
+          return (
+            <>
+              <div className={globalStyles.text}>
+                {`${t('createQuestionPage.fields.rangeOfVotes')} (${value[0]} - ${
+                  value[1]
+                })`}
+              </div>
+              <Segment basic>
+                <RangeSlider
+                  graduated
+                  tooltip={false}
+                  renderMark={n => <RenderMark n={n} values={value} />}
+                  progress
+                  step={1}
+                  constraint={([start, end]) => start < end && end > start}
+                  min={1}
+                  max={max}
+                  value={[value[0], value[1]]}
+                  onChange={onChange}
+                />
+              </Segment>
+            </>
+          )
+        }}
+      />
+      <Divider hidden />
+    </>
   )
 }
 

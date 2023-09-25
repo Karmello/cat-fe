@@ -44,13 +44,8 @@ const OptionInputs = ({ form, isLoading }: Props) => {
           <input
             {...register(`options.${i + 1}` as never, {
               required: validate ? t('common.validation.required') : false,
-              maxLength: {
-                value: ANSWER_INPUT_MAX_LENGTH,
-                message: t('common.validation.maxLength', {
-                  max: ANSWER_INPUT_MAX_LENGTH,
-                }),
-              },
             })}
+            maxLength={ANSWER_INPUT_MAX_LENGTH}
             autoComplete="off"
             placeholder={errors.options?.[i + 1].message}
             spellCheck={false}
@@ -59,7 +54,7 @@ const OptionInputs = ({ form, isLoading }: Props) => {
       })
     })
     return inputs
-  }, [t, register, numOfOptions, errors])
+  }, [t, register, numOfOptions, errors.options])
 
   return (
     <>

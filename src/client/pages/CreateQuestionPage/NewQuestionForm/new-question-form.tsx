@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { UseFormReturn } from 'react-hook-form'
 import isEmpty from 'lodash/isEmpty'
@@ -9,6 +10,7 @@ import TextInput from './fields/text-input'
 import CategoriesAutocomplete from './fields/categories-autocomplete'
 import NumOfOptionsSlider from './fields/num-of-options-slider'
 import MultiChoiceRadio from './fields/multi-choice-radio'
+import ExactNumOfSelectableOptionsCheckbox from './fields/exact-num-of-selectable-options-checkbox'
 import NumOfSelectableOptionsSlider from './fields/num-of-selectable-options-slider'
 import RangeOfSelectableOptionsSlider from './fields/range-of-selectable-options-slider'
 import CanBeReansweredCheckbox from './fields/can-be-reanswered-checkbox'
@@ -32,17 +34,30 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
     handleSubmit,
     formState: { errors, isDirty },
     reset,
+    setValue,
     watch,
   } = form
+
+  const numOfOptions = watch('numOfOptions')
+  const multiChoice = watch('multiChoice')
+  const exactNumOfSelectableOptions = watch('exactNumOfSelectableOptions')
+  const numOfSelectableOptions = watch('numOfSelectableOptions')
+
+  useEffect(() => {
+    if (!multiChoice) {
+      setValue('exactNumOfSelectableOptions', true)
+      setValue('numOfSelectableOptions', 1)
+    } else if (numOfOptions <= 2) {
+      setValue('exactNumOfSelectableOptions', false)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [numOfOptions, multiChoice])
 
   const onResetBtnClick = e => {
     e.preventDefault()
     window.scrollTo(0, 0)
     reset()
   }
-
-  const numOfOptions = watch('numOfOptions')
-  const multiChoice = watch('multiChoice')
 
   return (
     <Form
@@ -57,31 +72,14 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
         <CategoriesAutocomplete form={form} isLoading={isCreatingQuestion} />
         <Divider hidden />
         <Divider hidden />
-        <MultiChoiceRadio form={form} />
-        <Divider section />
         <NumOfOptionsSlider form={form} min={MIN_NUM_OF_QUESTION_OPTIONS} />
         <Divider hidden />
         <Divider section />
-        {multiChoice ? (
-          <>
-            <RangeOfSelectableOptionsSlider
-              form={form}
-              min={MIN_NUM_OF_QUESTION_OPTIONS}
-            />
-            <Divider hidden />
-            <Divider section />
-          </>
-        ) : (
-          <>
-            {numOfOptions > 2 ? (
-              <>
-                <NumOfSelectableOptionsSlider form={form} />
-                <Divider hidden />
-                <Divider section />
-              </>
-            ) : null}
-          </>
-        )}
+        <MultiChoiceRadio form={form} />
+        <ExactNumOfSelectableOptionsCheckbox form={form} />
+        <NumOfSelectableOptionsSlider form={form} />
+        <RangeOfSelectableOptionsSlider form={form} />
+        <Divider section />
         <CanBeReansweredCheckbox form={form} />
         <Divider section />
         <Divider hidden />

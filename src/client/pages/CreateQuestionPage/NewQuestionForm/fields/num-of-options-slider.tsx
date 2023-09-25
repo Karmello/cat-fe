@@ -27,16 +27,16 @@ const NumOfOptionsSlider = ({ form, min }: Props) => {
         return (
           <>
             <div className={globalStyles.text}>
-              {`${t('createQuestionPage.fields.numOfAnswers')} (${value})`}
+              {t('createQuestionPage.fields.numOfAnswers')}
             </div>
             <Segment basic>
               <Slider
                 graduated
                 tooltip={false}
+                renderMark={n => <RenderMark n={n} value={value} />}
+                step={1}
                 min={min}
                 max={MAX_NUM_OF_QUESTION_OPTIONS}
-                step={1}
-                renderMark={n => <RenderMark n={n} value={value} />}
                 value={value}
                 onChange={onChange}
               />

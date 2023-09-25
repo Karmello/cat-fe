@@ -33,7 +33,7 @@ const MultiChoiceRadio = ({ form }: Props) => {
             <Form.Radio
               label={t('createQuestionPage.fields.multiChoice.on')}
               value={1}
-              checked={value}
+              checked={!!value}
               onChange={handleChange}
             />
           </Form.Group>

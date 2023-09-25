@@ -24,21 +24,14 @@ const TextInput = ({ form, isLoading }: Props) => {
       <input
         {...register('text', {
           required: t('common.validation.required'),
-          minLength: {
-            value: QUESTION_INPUT_MIN_LENGTH,
-            message: t('common.validation.minLength', { min: QUESTION_INPUT_MIN_LENGTH }),
-          },
-          maxLength: {
-            value: QUESTION_INPUT_MAX_LENGTH,
-            message: t('common.validation.maxLength', { max: QUESTION_INPUT_MAX_LENGTH }),
-          },
         })}
+        maxLength={QUESTION_INPUT_MAX_LENGTH}
         autoComplete="off"
         placeholder={errors.text?.message}
         spellCheck={false}
       />
     )
-  }, [register, t, errors])
+  }, [t, register, errors.text])
 
   return (
     <Form.Input

@@ -7,10 +7,13 @@ type Props = {
 }
 
 const RenderMark = ({ n, value, values }: Props) => {
-  const fontWeight = values?.includes(n) || value === n ? 'bold' : 'normal'
+  const isSelected = values?.includes(n) || value === n
 
   return (
-    <div className={globalStyles.text} style={{ fontWeight }}>
+    <div
+      className={isSelected ? globalStyles.text : globalStyles.grayText}
+      style={{ fontWeight: isSelected ? 'bold' : 'normal' }}
+    >
       {n}
     </div>
   )
