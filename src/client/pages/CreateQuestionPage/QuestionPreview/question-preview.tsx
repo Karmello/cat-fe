@@ -18,6 +18,7 @@ const QuestionPreview = ({ formValues }: Props) => {
     categories,
     text,
     options,
+    multiChoice,
     exactNumOfSelectableOptions,
     numOfSelectableOptions,
     rangeOfSelectableOptions,
@@ -31,9 +32,10 @@ const QuestionPreview = ({ formValues }: Props) => {
     categories,
     text,
     options: values(options).filter(o => o),
-    selectableOptions: exactNumOfSelectableOptions
-      ? { exact: numOfSelectableOptions }
-      : { range: { min, max } },
+    selectableOptions:
+      !multiChoice || exactNumOfSelectableOptions
+        ? { exact: !multiChoice ? 1 : numOfSelectableOptions }
+        : { range: { min, max } },
     canBeReanswered,
   } as IQuestion
 

@@ -23,6 +23,7 @@ export default () => {
       categories,
       text,
       options,
+      multiChoice,
       exactNumOfSelectableOptions,
       numOfSelectableOptions,
       rangeOfSelectableOptions,
@@ -40,9 +41,10 @@ export default () => {
         categories,
         text,
         options: values(options).filter(o => o),
-        selectableOptions: exactNumOfSelectableOptions
-          ? { exact: numOfSelectableOptions }
-          : { range: { min, max } },
+        selectableOptions:
+          !multiChoice || exactNumOfSelectableOptions
+            ? { exact: !multiChoice ? 1 : numOfSelectableOptions }
+            : { range: { min, max } },
         canBeReanswered,
       }),
       signal: abortController.signal,

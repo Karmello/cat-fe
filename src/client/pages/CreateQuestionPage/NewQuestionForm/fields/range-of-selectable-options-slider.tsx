@@ -19,10 +19,14 @@ const RangeOfSelectableOptionsSlider = ({ form }: Props) => {
   const { control, watch } = form
 
   const numOfOptions = watch('numOfOptions')
+  const multiChoice = watch('multiChoice')
+  const exactNumOfSelectableOptions = watch('exactNumOfSelectableOptions')
   const rangeOfSelectableOptions = watch('rangeOfSelectableOptions')
 
   const min = 1
   const max = numOfOptions
+
+  const hideSlider = numOfOptions <= 2 && multiChoice && !exactNumOfSelectableOptions
 
   return (
     <>
@@ -32,29 +36,31 @@ const RangeOfSelectableOptionsSlider = ({ form }: Props) => {
         } - ${rangeOfSelectableOptions[1]})`}
       </div>
       <Divider hidden />
-      <NumOfSelectableOptionsRadio form={form} />
-      <Segment basic>
-        <Controller
-          control={control}
-          name="rangeOfSelectableOptions"
-          render={({ field: { value, onChange } }) => {
-            return (
-              <RangeSlider
-                graduated
-                tooltip={false}
-                renderMark={n => <RenderMark n={n} values={value} />}
-                progress
-                step={1}
-                constraint={([start, end]) => start < end && end > start}
-                min={min}
-                max={max}
-                value={[value[0], value[1]]}
-                onChange={onChange}
-              />
-            )
-          }}
-        />
-      </Segment>
+      <NumOfSelectableOptionsRadio form={form} disableExact={hideSlider} />
+      {!hideSlider ? (
+        <Segment basic>
+          <Controller
+            control={control}
+            name="rangeOfSelectableOptions"
+            render={({ field: { value, onChange } }) => {
+              return (
+                <RangeSlider
+                  graduated
+                  tooltip={false}
+                  renderMark={n => <RenderMark n={n} values={value} />}
+                  progress
+                  step={1}
+                  constraint={([start, end]) => start < end && end > start}
+                  min={min}
+                  max={max}
+                  value={[value[0], value[1]]}
+                  onChange={onChange}
+                />
+              )
+            }}
+          />
+        </Segment>
+      ) : null}
     </>
   )
 }

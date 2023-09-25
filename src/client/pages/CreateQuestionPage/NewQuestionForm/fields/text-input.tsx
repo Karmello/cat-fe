@@ -3,7 +3,7 @@ import { UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Form } from 'client/semantic-imports'
-import { QUESTION_INPUT_MAX_LENGTH, QUESTION_INPUT_MIN_LENGTH } from 'atw-shared/utils'
+import { QUESTION_INPUT_MAX_LENGTH } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
 
 type Props = {

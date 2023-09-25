@@ -6,9 +6,10 @@ import { Form } from 'client/semantic-imports'
 
 type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
+  disableExact?: boolean
 }
 
-const NumOfSelectableOptionsRadio = ({ form }: Props) => {
+const NumOfSelectableOptionsRadio = ({ form, disableExact }: Props) => {
   const { t } = useTranslation()
 
   const { control } = form
@@ -27,6 +28,7 @@ const NumOfSelectableOptionsRadio = ({ form }: Props) => {
               label={t('createQuestionPage.fields.exactNumOfSelectableOptions.on')}
               value={1}
               checked={!!value}
+              disabled={disableExact}
               onChange={handleChange}
             />
             <Form.Radio

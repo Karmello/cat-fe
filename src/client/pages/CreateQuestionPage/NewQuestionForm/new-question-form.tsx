@@ -51,28 +51,24 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
   useLayoutEffect(() => {
     if (multiChoice) {
       if (exactNumOfSelectableOptions) {
+        if (numOfOptions <= 2) {
+          setValue('exactNumOfSelectableOptions', false)
+        }
         if (numOfOptions === 3) {
           setValue('numOfSelectableOptions', 2)
-        } else if (numOfOptions <= 2) {
-          setValue('exactNumOfSelectableOptions', false)
         } else if (numOfOptions <= numOfSelectableOptions) {
           setValue('numOfSelectableOptions', numOfOptions - 1)
-        } else if (numOfSelectableOptions < 2) {
-          setValue('numOfSelectableOptions', 2)
         }
       } else {
         if (rangeOfSelectableOptions[1] > numOfOptions) {
           setValue('rangeOfSelectableOptions', [
-            rangeOfSelectableOptions[0] === numOfOptions
+            rangeOfSelectableOptions[0] >= numOfOptions
               ? numOfOptions - 1
               : rangeOfSelectableOptions[0],
             numOfOptions,
           ])
         }
       }
-    } else {
-      setValue('exactNumOfSelectableOptions', true)
-      setValue('numOfSelectableOptions', 1)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [numOfOptions, multiChoice, exactNumOfSelectableOptions])
