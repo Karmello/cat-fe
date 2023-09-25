@@ -47,7 +47,7 @@ const RangeOfSelectableOptionsSlider = ({ form }: Props) => {
                 <RangeSlider
                   graduated
                   tooltip={false}
-                  renderMark={n => <RenderMark n={n} values={value} />}
+                  renderMark={n => <RenderMark n={n} values={rangeOfSelectableOptions} />}
                   progress
                   step={1}
                   constraint={([start, end]) => start < end && end > start}

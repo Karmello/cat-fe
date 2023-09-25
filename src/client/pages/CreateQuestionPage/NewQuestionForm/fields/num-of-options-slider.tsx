@@ -35,7 +35,7 @@ const NumOfOptionsSlider = ({ form, min }: Props) => {
               <Slider
                 graduated
                 tooltip={false}
-                renderMark={n => <RenderMark n={n} value={value} />}
+                renderMark={n => <RenderMark n={n} value={numOfOptions} />}
                 step={1}
                 min={min}
                 max={MAX_NUM_OF_QUESTION_OPTIONS}

@@ -16,7 +16,7 @@ export const getCreateQuestionInitialValues = (): CreateQuestionFormValues => {
     numOfOptions: 2,
     multiChoice: false,
     exactNumOfSelectableOptions: true,
-    numOfSelectableOptions: 1,
+    numOfSelectableOptions: 2,
     rangeOfSelectableOptions: [1, 2],
     canBeReanswered: true,
     options: undefined,
