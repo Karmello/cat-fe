@@ -56,7 +56,6 @@ const CreateQuestionPage = () => {
       return createQuestion(values)
         .then(data => {
           reset()
-          window.scrollTo(0, 0)
           navigateTo({ path: '/create', query: { _id: data.question._id.toString() } })
           if (data?.msg) {
             displaySnackBar(data.msg)

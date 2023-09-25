@@ -47,7 +47,7 @@ const OptionInputs = ({ form, isLoading }: Props) => {
             })}
             maxLength={ANSWER_INPUT_MAX_LENGTH}
             autoComplete="off"
-            placeholder={errors.options?.[i + 1].message}
+            placeholder={errors.options?.[i + 1]?.message}
             spellCheck={false}
           />
         )

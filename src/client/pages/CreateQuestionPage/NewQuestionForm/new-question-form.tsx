@@ -91,7 +91,8 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
         <MultiChoiceRadio form={form} />
         {multiChoice ? (
           <>
-            <Divider hidden />
+            {/* <Divider hidden /> */}
+            <Divider section />
             {exactNumOfSelectableOptions ? (
               <NumOfSelectableOptionsSlider form={form} />
             ) : (
