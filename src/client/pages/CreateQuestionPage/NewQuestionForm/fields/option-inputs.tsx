@@ -66,7 +66,7 @@ const OptionInputs = ({ form, isLoading }: Props) => {
               control={control}
               label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}
               disabled={isLoading || i + 1 > numOfOptions}
-              error={Boolean(errors.options)}
+              error={Boolean(errors.options?.[i + 1])}
             />
             {i < numOfOptions - 1 && <Divider hidden />}
           </div>
