@@ -88,38 +88,41 @@ const CreateQuestionPage = () => {
         iconName="write"
         title={t('createQuestionPage.header')}
         minHeight="100vh"
-        noTopSpacing
       >
-        <TopSection />
-        <Divider hidden />
-        {!displayPreview && (
-          <>
-            <Header as="h4" content="Examples" dividing className={globalStyles.text} />
-            <ExampleQuestionPopulator form={form} />
-          </>
-        )}
-        <Divider section />
-        <div className={styles.previewBtnContainer}>
-          <Button
-            floated="right"
-            className={globalStyles.tertiaryBtn}
-            content={
-              displayPreview ? t('common.buttons.edit') : t('common.buttons.preview')
-            }
-            onClick={onTogglePreview}
-          />
+        <div className={styles.containerInner}>
+          {!displayPreview && (
+            <>
+              <TopSection />
+              <Divider hidden section />
+              <Divider hidden section />
+              <Header as="h4" content="Examples" dividing className={globalStyles.text} />
+              <ExampleQuestionPopulator form={form} />
+              <Divider section hidden />
+              <Divider />
+            </>
+          )}
+          <div className={styles.previewBtnContainer}>
+            <Button
+              floated="right"
+              className={globalStyles.tertiaryBtn}
+              content={
+                displayPreview ? t('common.buttons.edit') : t('common.buttons.preview')
+              }
+              onClick={onTogglePreview}
+            />
+          </div>
+          <Divider section hidden clearing />
+          <Divider hidden section />
+          {displayPreview ? (
+            <QuestionPreview formValues={getValues()} />
+          ) : (
+            <NewQuestionForm
+              form={form}
+              onSubmit={handleCreateQuestion}
+              isCreatingQuestion={isCreatingQuestion}
+            />
+          )}
         </div>
-        <Divider section hidden clearing />
-        <Divider hidden section />
-        {displayPreview ? (
-          <QuestionPreview formValues={getValues()} />
-        ) : (
-          <NewQuestionForm
-            form={form}
-            onSubmit={handleCreateQuestion}
-            isCreatingQuestion={isCreatingQuestion}
-          />
-        )}
       </SectionContainer>
       {showQuestionModal && (
         <QuestionModal questionId={questionData?.question._id.toString()} />

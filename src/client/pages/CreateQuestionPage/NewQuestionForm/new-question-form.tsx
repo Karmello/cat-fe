@@ -84,7 +84,7 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
         <Divider hidden />
         <CategoriesAutocomplete form={form} isLoading={isCreatingQuestion} />
         <Divider hidden />
-        <Divider hidden />
+        <Divider section />
         <NumOfOptionsSlider form={form} min={MIN_NUM_OF_QUESTION_OPTIONS} />
         <Divider hidden />
         <Divider section />
@@ -107,7 +107,7 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
         <Divider hidden />
         <OptionInputs form={form} isLoading={isCreatingQuestion} />
         <Divider hidden />
-        <Divider hidden />
+        <Divider hidden section />
         <div className={globalStyles.centered}>
           <Button
             content={t('common.buttons.reset')}

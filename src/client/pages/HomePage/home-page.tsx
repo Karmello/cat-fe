@@ -56,6 +56,10 @@ const HomePage = () => {
     navigateTo({ path: '/auth' })
   }, [navigateTo])
 
+  const onCreateNewQuestionClick = useCallback(() => {
+    navigateTo({ path: '/create' })
+  }, [navigateTo])
+
   return useMemo(() => {
     return (
       <div className={styles.homePage}>
@@ -81,6 +85,18 @@ const HomePage = () => {
           </div>
           <Divider hidden />
           <UsersList />
+          {authUser ? (
+            <>
+              <div className={globalStyles.centered}>
+                <Button
+                  className={globalStyles.primaryBtn}
+                  content={t('homePage.createNewQuestion.button')}
+                  onClick={onCreateNewQuestionClick}
+                />
+              </div>
+              <Divider hidden />
+            </>
+          ) : null}
           <QuestionsList
             questionsData={topQuestions.data}
             title={t('homePage.topQuestions.header')}
@@ -100,6 +116,7 @@ const HomePage = () => {
     t,
     onLatestSurveysClick,
     onGoToAuthPageClick,
+    onCreateNewQuestionClick,
     authUser,
   ])
 }

@@ -24,7 +24,7 @@ export default {
       canBeReanswered: 'Allow to reanswer',
     },
     message:
-      'Please use English language and be careful when filling in this form as you will not be able to edit this data later.',
+      'Please use English language and be careful when filling in this form as you will not be able to edit this data later. You can preview your question before clicking create.',
   },
   [Lang.PL]: {
     header: 'Nowe głosowanie',

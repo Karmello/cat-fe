@@ -1,12 +1,12 @@
 .topSection {
   display: flex;
-  flex-flow: row wrap;
-  justify-content: space-around;
+  flex-flow: row nowrap;
+  justify-content: space-between;
   flex-basis: 80%;
 }
 
-.topSection > div {
-  padding: 15px;
+.topSection > div:first-child {
+  margin-right: 25px;
 }
 
 .topSection > div:last-child {

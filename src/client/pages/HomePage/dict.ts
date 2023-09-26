@@ -38,6 +38,9 @@ export default {
     latestSurveys: {
       button: 'See latest surveys',
     },
+    createNewQuestion: {
+      button: 'Create poll',
+    },
     goToAuthPage: {
       button: 'Log in / Register',
     },
@@ -81,6 +84,9 @@ export default {
     },
     latestSurveys: {
       button: 'Ostatnio dodane ankiety',
+    },
+    createNewQuestion: {
+      button: 'Utwórz głosowanie',
     },
     goToAuthPage: {
       button: 'Zaloguj / Zarejestruj',
