@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Message, Button, Divider, Header } from 'client/semantic-imports'
+import { Message, Button, Divider } from 'client/semantic-imports'
 import classNames from 'classnames'
 
 import { useGetActivationLink } from 'client/api'
@@ -43,9 +43,9 @@ const AccountActivationMsg = () => {
         content={
           <div className={styles.messageContent}>
             <div>
-              <Header className={globalStyles.text} as="h4">
+              <p className={globalStyles.text}>
                 {t('rootPage.activationBox.description')}
-              </Header>
+              </p>
             </div>
             <div>
               <Button

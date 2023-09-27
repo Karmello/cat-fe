@@ -5,7 +5,7 @@ import { useGetDeactivationLink } from 'client/api'
 import { ModalDialog } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
-import { Button, Header } from 'client/semantic-imports'
+import { Button } from 'client/semantic-imports'
 import globalStyles from 'src/client/styles/globals.module.scss'
 
 const DeleteAccountModal = () => {
@@ -46,9 +46,9 @@ const DeleteAccountModal = () => {
       title={t('app.modals.deleteAccount.header')}
       onClose={onCancelClick}
       Content={() => (
-        <Header as="h4" className={globalStyles.normalWeightText}>
+        <p className={globalStyles.normalWeightText}>
           {t('app.modals.deleteAccount.content')}
-        </Header>
+        </p>
       )}
       Actions={() => {
         return (

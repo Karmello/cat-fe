@@ -5,7 +5,7 @@ import { AccountStatus } from 'atw-shared/utils'
 import { ModalDialog } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { getAccountStatus } from 'client/services'
-import { Button, Header } from 'client/semantic-imports'
+import { Button } from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
@@ -43,9 +43,7 @@ const NoAccessModal = () => {
         title={t('app.modals.noAccess.header')}
         onClose={onClose}
         Content={() => (
-          <Header as="h4" className={globalStyles.normalWeightText}>
-            {MSG_TEXT[accountStatus]}
-          </Header>
+          <p className={globalStyles.normalWeightText}>{MSG_TEXT[accountStatus]}</p>
         )}
         Actions={() => (
           <Button

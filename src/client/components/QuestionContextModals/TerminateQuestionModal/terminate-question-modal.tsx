@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { Button, Header } from 'client/semantic-imports'
+import { Button } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'
@@ -57,9 +57,9 @@ const TerminateQuestionModal = ({ questionId }: Props) => {
       title={t('app.modals.terminateQuestion.header')}
       onClose={onCloseClick}
       Content={() => (
-        <Header as="h4" className={globalStyles.normalWeightText}>
+        <p className={globalStyles.normalWeightText}>
           {t('app.modals.terminateQuestion.description')}
-        </Header>
+        </p>
       )}
       Actions={() => (
         <>

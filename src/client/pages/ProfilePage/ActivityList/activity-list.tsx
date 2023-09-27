@@ -14,13 +14,13 @@ const ActivityList = () => {
 
   const { data: activityData, isLoading, isFetching } = useGetUserActivity()
 
-  const renderActivityItem = (item: IActivity) => {
+  const renderActivityItem = (item: IActivity, i: number) => {
     const onQuestionLinkClick = () => {
       window.open(getQuestionUrl(item._id.toString()), '_blank')
     }
 
     return (
-      <div className={styles.activityItem}>
+      <div key={i} className={styles.activityItem}>
         <div>
           {item.createdAt && <Icon name="write" className={globalStyles.icon} />}
           {item.answeredAt && <Icon name="check" className={globalStyles.icon} />}
@@ -31,10 +31,10 @@ const ActivityList = () => {
         </div>
         <div className={styles.textContent}>
           <div className={styles.linkColumn}>
-            <div onClick={onQuestionLinkClick}>{item.text}</div>
+            <p onClick={onQuestionLinkClick}>{item.text}</p>
           </div>
           <div className={styles.actionColumn}>
-            <div>
+            <p>
               {item.createdAt && <span>{t('profilePage.activity.created')}</span>}
               {item.answeredAt && <span>{t('profilePage.activity.answered')}</span>}
               {item.terminatedAt && <span>{t('profilePage.activity.terminated')}</span>}
@@ -49,7 +49,7 @@ const ActivityList = () => {
                   i18n.language
                 )}
               </span>
-            </div>
+            </p>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { useQueryClient } from '@tanstack/react-query'
-import { Form, Button, Header, Divider } from 'client/semantic-imports'
+import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import values from 'lodash/values'
 
@@ -83,9 +83,9 @@ const ReportQuestionModal = ({ questionId }: Props) => {
       title={t('app.modals.reportQuestion.header')}
       Content={() => (
         <>
-          <Header as="h4" className={globalStyles.normalWeightText}>
+          <p className={globalStyles.normalWeightText}>
             {t('app.modals.reportQuestion.description')}
-          </Header>
+          </p>
           <Divider hidden />
           <Form>
             <Controller

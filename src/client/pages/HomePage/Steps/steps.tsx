@@ -17,10 +17,7 @@ const Steps = () => {
           content={t('homePage.steps.browse.title')}
           icon={<Icon name="search" className={globalStyles.icon} />}
         />
-        <Header.Content
-          className={styles.content}
-          content={t('homePage.steps.browse.description')}
-        />
+        <p className={styles.content}>{t('homePage.steps.browse.description')}</p>
       </Grid.Column>
       <Grid.Column>
         <Header
@@ -29,10 +26,7 @@ const Steps = () => {
           content={t('homePage.steps.answer.title')}
           icon={<Icon name="checkmark" className={globalStyles.icon} />}
         />
-        <Header.Content
-          className={styles.content}
-          content={t('homePage.steps.answer.description')}
-        />
+        <p className={styles.content}>{t('homePage.steps.answer.description')}</p>
       </Grid.Column>
       <Grid.Column>
         <Header
@@ -41,10 +35,7 @@ const Steps = () => {
           content={t('homePage.steps.create.title')}
           icon={<Icon name="write" className={globalStyles.icon} />}
         />
-        <Header.Content
-          className={styles.content}
-          content={t('homePage.steps.create.description')}
-        />
+        <p className={styles.content}>{t('homePage.steps.create.description')}</p>
       </Grid.Column>
       <Grid.Column>
         <Header
@@ -53,10 +44,7 @@ const Steps = () => {
           content={t('homePage.steps.share.title')}
           icon={<Icon name="share square" className={globalStyles.icon} />}
         />
-        <Header.Content
-          className={styles.content}
-          content={t('homePage.steps.share.description')}
-        />
+        <p className={styles.content}>{t('homePage.steps.share.description')}</p>
       </Grid.Column>
     </Grid>
   )

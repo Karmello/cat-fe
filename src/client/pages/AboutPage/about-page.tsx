@@ -35,13 +35,13 @@ const AboutPage = () => {
           )
 
           const content = section.content ? (
-            <div className={styles.content}>
+            <p className={styles.content}>
               {section.content.map((paragraph: string, i: number) => (
                 <Header.Content key={i} className={styles.paragraph}>
                   {paragraph}
                 </Header.Content>
               ))}
-            </div>
+            </p>
           ) : null
 
           return (

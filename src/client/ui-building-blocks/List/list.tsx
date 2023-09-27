@@ -74,12 +74,7 @@ const List = ({
         <Divider hidden />
       )}
       <div className={styles.results}>
-        <div
-          className={styles.items}
-          // style={{ opacity: isLoading || isFetching ? 0.5 : 1 }}
-        >
-          {data.data?.map(renderItem)}
-        </div>
+        <div className={styles.items}>{data.data?.map(renderItem)}</div>
         {!isLoading && !isFetching && !data.data.length && (
           <div className={classNames(globalStyles.centered, styles.noItemsInfo)}>
             <Header

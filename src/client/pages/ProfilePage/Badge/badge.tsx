@@ -138,11 +138,11 @@ const Badge = ({ data, isLoading }: Props) => {
         </div>
       </div>
       <div style={{ visibility: !isLoading ? 'visible' : 'hidden' }}>
-        <div className={globalStyles.normalWeightText}>
+        <p className={globalStyles.grayText}>
           {t('profilePage.badge.userSinceInfo', {
             timePassed: humanizeFromToNow(data?.user.config.registeredAt, i18n.language),
           })}
-        </div>
+        </p>
       </div>
     </div>
   )

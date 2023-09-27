@@ -45,7 +45,7 @@ const QuestionListItem = (props: Props) => {
       <div>
         <div>
           <div>
-            <div
+            <p
               className={classNames(globalStyles.text, styles.text)}
               style={{
                 textDecoration: isTerminated ? 'line-through' : 'initial',
@@ -53,7 +53,7 @@ const QuestionListItem = (props: Props) => {
               }}
             >
               {item.text}
-            </div>
+            </p>
           </div>
           <div>
             <UserAvatar userId={item.creatorId.toString()} size="S" />
@@ -62,32 +62,32 @@ const QuestionListItem = (props: Props) => {
         {authUser ? (
           <div>
             {item.submittedTimes ? (
-              <div className={globalStyles.grayText}>
+              <p className={globalStyles.grayText}>
                 {t('question.content.submittedTimes', {
                   count: item.submittedTimes,
                 })}
-              </div>
+              </p>
             ) : null}
             {displayCreatedAtInfo && (
-              <div className={globalStyles.grayText}>
+              <p className={globalStyles.grayText}>
                 {t('question.content.creationTimePassed', {
                   timePassed: humanizeFromToNow(item.createdAt, i18n.language),
                 })}
-              </div>
+              </p>
             )}
             {item.requestorAnsweredAt ? (
-              <div className={globalStyles.grayText}>
+              <p className={globalStyles.grayText}>
                 {t('question.content.submissionTimePassed', {
                   timePassed: humanizeFromToNow(item.requestorAnsweredAt, i18n.language),
                 })}
-              </div>
+              </p>
             ) : null}
             {displayTerminatedAtInfo ? (
-              <div className={globalStyles.grayText}>
+              <p className={globalStyles.grayText}>
                 {t('question.content.terminationTimePassed', {
                   timePassed: humanizeFromToNow(item.terminatedAt, i18n.language),
                 })}
-              </div>
+              </p>
             ) : null}
           </div>
         ) : null}

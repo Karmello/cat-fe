@@ -1,4 +1,3 @@
-import { Header } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'atw-shared/utils'
@@ -21,8 +20,8 @@ const Details = ({ question, questionsData }: Props) => {
       ?.submittedTimes
 
   return (
-    <Header as="h5" className={styles.container}>
-      <div className={styles.paragraph}>
+    <div className={styles.container}>
+      <p className={styles.paragraph}>
         <span>
           {t('question.content.creationTimePassed', {
             timePassed: humanizeFromToNow(question?.createdAt, i18n.language),
@@ -33,10 +32,10 @@ const Details = ({ question, questionsData }: Props) => {
             dateTime: formatTimestamp(question?.createdAt, i18n.language),
           })}
         </span>
-      </div>
+      </p>
       {question?.terminatedAt ? (
         <>
-          <div className={styles.paragraph}>
+          <p className={styles.paragraph}>
             <span>
               {t('question.content.terminationTimePassed', {
                 timePassed: humanizeFromToNow(question?.terminatedAt, i18n.language),
@@ -48,8 +47,8 @@ const Details = ({ question, questionsData }: Props) => {
                   dateTime: formatTimestamp(question?.terminatedAt, i18n.language),
                 })}
             </span>
-          </div>
-          <div className={styles.paragraph}>
+          </p>
+          <p className={styles.paragraph}>
             <span>
               {t('question.content.liveFor', {
                 time: humanizeDuration(
@@ -59,19 +58,19 @@ const Details = ({ question, questionsData }: Props) => {
                 ),
               })}
             </span>
-          </div>
+          </p>
         </>
       ) : null}
       {submittedTimes !== undefined ? (
-        <div className={styles.paragraph}>
+        <p className={styles.paragraph}>
           <span>
             {t('question.content.submittedTimes', {
               count: submittedTimes,
             })}
           </span>
-        </div>
+        </p>
       ) : null}
-    </Header>
+    </div>
   )
 }
 

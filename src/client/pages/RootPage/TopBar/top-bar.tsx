@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Menu, Dropdown, Header } from 'client/semantic-imports'
+import { Menu, Dropdown } from 'client/semantic-imports'
 import classNames from 'classnames'
 
 import { AccountStatus, Filter } from 'atw-shared/utils'
@@ -150,11 +150,11 @@ const TopBar = () => {
         </Menu>
       </div>
       <div className={classNames(globalStyles.centered, styles.authUserInfo)}>
-        <Header.Content>
+        <p>
           {authUser
             ? t('rootPage.topBar.loggedInAs') + ' ' + formatUsername(authUser.username)
             : t('rootPage.topBar.loggedOut')}
-        </Header.Content>
+        </p>
       </div>
     </>
   )

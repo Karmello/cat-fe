@@ -52,13 +52,13 @@ const AnswersListItem = ({
         onClick={onItemClick}
       >
         <div className={styles.rowNoCell}>
-          <div className={globalStyles.text}>{index + 1 + '.'}</div>
+          <p className={globalStyles.text}>{index + 1 + '.'}</p>
         </div>
         <div className={styles.contentCell}>
-          <div className={globalStyles.text}>{content}</div>
+          <p className={globalStyles.text}>{content}</p>
         </div>
         <div className={styles.rightCell}>
-          {count && <div className={globalStyles.text}>{count.item}</div>}
+          {count && <p className={globalStyles.text}>{count.item}</p>}
           {checkBox && (
             <Form.Checkbox
               disabled={disabled}
@@ -76,7 +76,7 @@ const AnswersListItem = ({
           <div className={styles.rowNoCell} />
           <div className={styles.contentCell} />
           <div className={styles.rightCell}>
-            <div className={globalStyles.text}>{count.total}</div>
+            <p className={globalStyles.text}>{count.total}</p>
           </div>
         </div>
       ) : null}
