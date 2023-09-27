@@ -37,34 +37,36 @@ const SexCheckbox = ({ form, isLoading }: Props) => {
                 errors.sex ? { content: errors.sex.message, pointing: 'below' } : null
               }
             />
-            <Form.Checkbox
-              name="sex"
-              label={t('common.sex.female')}
-              value={Sex.Female}
-              checked={value === Sex.Female}
-              onChange={(e, data) => {
-                if (e) {
-                  ;(e.target as HTMLInputElement).value = data.value as Sex
-                  onChange(e)
-                }
-              }}
-              radio
-              disabled={isLoading}
-            />
-            <Form.Checkbox
-              name="sex"
-              label={t('common.sex.male')}
-              value={Sex.Male}
-              checked={value === Sex.Male}
-              onChange={(e, data) => {
-                if (e) {
-                  ;(e.target as HTMLInputElement).value = data.value as Sex
-                  onChange(e)
-                }
-              }}
-              radio
-              disabled={isLoading}
-            />
+            <Form.Group inline>
+              <Form.Checkbox
+                name="sex"
+                label={t('common.sex.female')}
+                value={Sex.Female}
+                checked={value === Sex.Female}
+                onChange={(e, data) => {
+                  if (e) {
+                    ;(e.target as HTMLInputElement).value = data.value as Sex
+                    onChange(e)
+                  }
+                }}
+                radio
+                disabled={isLoading}
+              />
+              <Form.Checkbox
+                name="sex"
+                label={t('common.sex.male')}
+                value={Sex.Male}
+                checked={value === Sex.Male}
+                onChange={(e, data) => {
+                  if (e) {
+                    ;(e.target as HTMLInputElement).value = data.value as Sex
+                    onChange(e)
+                  }
+                }}
+                radio
+                disabled={isLoading}
+              />
+            </Form.Group>
           </>
         )
       }}

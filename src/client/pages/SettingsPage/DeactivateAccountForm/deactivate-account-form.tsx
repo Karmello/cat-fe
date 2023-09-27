@@ -1,6 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller } from 'react-hook-form'
-import { Button, Divider, Form, Checkbox, Message } from 'client/semantic-imports'
+
+import {
+  Button,
+  Divider,
+  Form,
+  Checkbox,
+  Message,
+  Segment,
+} from 'client/semantic-imports'
 
 import { useModalDialogContext } from 'client/hooks'
 
@@ -30,7 +38,7 @@ const DeactivateAccounForm = () => {
         className={globalStyles.message}
       />
       <Divider section hidden />
-      <div className={globalStyles.centered}>
+      <Segment basic>
         <Form
           onSubmit={handleSubmit(() => {
             reset()
@@ -58,14 +66,16 @@ const DeactivateAccounForm = () => {
             }}
           />
           <Divider section />
-          <Button
-            className={globalStyles.warningBtn}
-            type="submit"
-            content={t('common.buttons.deactivate')}
-            disabled={!isDirty || Boolean(errors?.confirmed)}
-          />
+          <div className={globalStyles.centered}>
+            <Button
+              className={globalStyles.warningBtn}
+              type="submit"
+              content={t('common.buttons.deactivate')}
+              disabled={!isDirty || Boolean(errors?.confirmed)}
+            />
+          </div>
         </Form>
-      </div>
+      </Segment>
     </>
   )
 }

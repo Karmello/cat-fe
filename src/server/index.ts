@@ -32,6 +32,7 @@ app.use(
       'img-src': [
         "'self'",
         'blob: data',
+        'data:',
         'flagsapi.com',
         'atw-fe-assets.s3.eu-central-1.amazonaws.com',
       ],
