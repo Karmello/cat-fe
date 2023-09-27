@@ -82,6 +82,17 @@ const Badge = ({ data, isLoading }: Props) => {
         />
       </div>
       <Divider section />
+      <div style={{ visibility: !isLoading ? 'visible' : 'hidden' }}>
+        <Popup
+          inverted
+          content={countryLabel}
+          trigger={
+            <img src={src} width={COUNTRY_FLAG_SIZE} height={COUNTRY_FLAG_SIZE / 1.2} />
+          }
+          className={globalStyles.popup}
+        />
+      </div>
+      <Divider hidden />
       <div className={styles.flex}>
         <div>
           <Header
@@ -108,14 +119,12 @@ const Badge = ({ data, isLoading }: Props) => {
       </div>
       <div className={styles.flex}>
         <div>
-          <Header as="h4">
-            <a
-              className={globalStyles.normalWeightText}
-              href={'mailto:' + data?.user.email}
-            >
-              {data?.user.email}
-            </a>
-          </Header>
+          <a
+            className={globalStyles.normalWeightText}
+            href={'mailto:' + data?.user.email}
+          >
+            {data?.user.email}
+          </a>
         </div>
         <div style={{ visibility: displayEmailConfirmedIcon ? 'visible' : 'hidden' }}>
           <Popup
@@ -129,23 +138,11 @@ const Badge = ({ data, isLoading }: Props) => {
         </div>
       </div>
       <div style={{ visibility: !isLoading ? 'visible' : 'hidden' }}>
-        <Header
-          className={globalStyles.normalWeightText}
-          as="h4"
-          content={t('profilePage.badge.userSinceInfo', {
+        <div className={globalStyles.normalWeightText}>
+          {t('profilePage.badge.userSinceInfo', {
             timePassed: humanizeFromToNow(data?.user.config.registeredAt, i18n.language),
           })}
-        />
-      </div>
-      <div style={{ visibility: !isLoading ? 'visible' : 'hidden' }}>
-        <Popup
-          inverted
-          content={countryLabel}
-          trigger={
-            <img src={src} width={COUNTRY_FLAG_SIZE} height={COUNTRY_FLAG_SIZE / 1.2} />
-          }
-          className={globalStyles.popup}
-        />
+        </div>
       </div>
     </div>
   )
