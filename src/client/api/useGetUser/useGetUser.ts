@@ -36,7 +36,7 @@ export default () => {
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
         signal: abortController.signal,
       },
-      MIN_REQ_TIME_MS * 2
+      MIN_REQ_TIME_MS * 3
     )
 
     abortController.clear()

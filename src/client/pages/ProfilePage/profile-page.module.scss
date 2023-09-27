@@ -1,7 +1,6 @@
 .container {
-  background-color: var(--container-element) !important;
-  border: none !important;
   min-height: 388px;
+  padding: 0 !important;
 }
 
 .grid {
@@ -15,12 +14,12 @@
 
 .badgeContainer {
   flex: 2;
-  flex-basis: 60%;
+  flex-basis: 50%;
 }
 
 .avatarContainer {
   flex: 1;
-  flex-basis: 40%;
+  flex-basis: 50%;
   display: flex;
   justify-content: center;
   padding: 30px !important;

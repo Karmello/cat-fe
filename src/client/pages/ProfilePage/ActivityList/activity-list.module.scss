@@ -18,11 +18,7 @@
   color: var(--text);
 }
 
-.textContent > div {
-  padding-right: 15px;
-}
-
-@media only screen and (max-width: 700px) {
+@media only screen and (max-width: 1000px) {
   .textContent {
     flex-direction: column;
     align-items: flex-start;
@@ -30,10 +26,8 @@
 }
 
 .actionColumn {
-  flex: 1;
   display: flex;
   align-items: center;
-  margin-right: 25px;
 }
 
 .activityItem i {
@@ -41,7 +35,8 @@
 }
 
 .linkColumn {
-  flex: 2;
+  flex: 4;
+  padding-right: 50px;
 }
 
 .linkColumn h4 {

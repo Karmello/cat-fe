@@ -71,6 +71,17 @@ const Badge = ({ data, isLoading }: Props) => {
 
   return (
     <div className={styles.infoRows}>
+      <Stats count={data?.count} />
+      <Divider section />
+      <div className={globalStyles.centered}>
+        <Button
+          content={t('profilePage.buttons.goToQuestions')}
+          disabled={!enableGoToQuestionsButton}
+          onClick={onUserQuestionsClick}
+          className={globalStyles.tertiaryBtn}
+        />
+      </div>
+      <Divider section />
       <div className={styles.flex}>
         <div>
           <Header
@@ -134,18 +145,6 @@ const Badge = ({ data, isLoading }: Props) => {
             <img src={src} width={COUNTRY_FLAG_SIZE} height={COUNTRY_FLAG_SIZE / 1.2} />
           }
           className={globalStyles.popup}
-        />
-      </div>
-      <Divider hidden />
-      <Divider />
-      <Stats count={data?.count} />
-      <Divider section />
-      <div className={globalStyles.centered}>
-        <Button
-          content={t('profilePage.buttons.goToQuestions')}
-          disabled={!enableGoToQuestionsButton}
-          onClick={onUserQuestionsClick}
-          className={globalStyles.tertiaryBtn}
         />
       </div>
     </div>

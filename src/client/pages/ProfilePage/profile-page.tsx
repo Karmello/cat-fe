@@ -76,8 +76,8 @@ const ProfilePage = () => {
         minHeight="auto"
         contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
       >
-        {!isError && (
-          <Segment className={styles.container}>
+        <Segment basic className={styles.container}>
+          {!isError && (
             <div className={styles.grid}>
               <div className={styles.badgeContainer}>
                 <Badge
@@ -88,18 +88,18 @@ const ProfilePage = () => {
               <div className={styles.avatarContainer}>
                 <UserAvatar
                   userId={profilePageData?.data?.user._id.toString()}
-                  size="L"
+                  size="XL"
                 />
               </div>
             </div>
-          </Segment>
-        )}
-      </SectionContainer>
-      {isSuccess && isProfileUserAuthUser && (
-        <Segment basic>
-          <ActivityList />
+          )}
+          {isSuccess && isProfileUserAuthUser && (
+            <Segment basic>
+              <ActivityList />
+            </Segment>
+          )}
         </Segment>
-      )}
+      </SectionContainer>
     </>
   )
 }

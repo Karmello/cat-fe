@@ -138,7 +138,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
         <div>
           <ToolsSection cropper={cropper} setCropper={setCropper} disabled={disabled} />
           <div className={styles.avatar}>
-            {!isLoading && <UserAvatar userId={userId} size="M" />}
+            {!isLoading && <UserAvatar userId={userId} size="L" />}
           </div>
         </div>
       </div>

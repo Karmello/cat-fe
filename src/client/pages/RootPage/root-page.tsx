@@ -157,7 +157,7 @@ const RootPage = () => {
       return null
     }
 
-    const displayFooter = ['/home', '/auth'].includes(pathname)
+    const displayFooter = ['/home', '/auth', '/about'].includes(pathname)
 
     return (
       <>
