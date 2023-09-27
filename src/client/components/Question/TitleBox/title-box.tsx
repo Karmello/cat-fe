@@ -1,5 +1,6 @@
-import { Header, Divider } from 'client/semantic-imports'
+import classNames from 'classnames'
 
+import { Divider } from 'client/semantic-imports'
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { getAccountStatus } from 'client/services'
 import { useAppContext } from 'client/hooks'
@@ -34,17 +35,15 @@ const TitleBox = ({ question, questionsData }: Props) => {
         <div>
           {question && (
             <>
-              <Header
-                as="h3"
-                className={globalStyles.text}
+              <Categories question={question} />
+              <div
+                className={classNames(globalStyles.text, styles.text)}
                 style={{
                   textDecoration: displayAsTerminated ? 'line-through' : 'initial',
                 }}
               >
                 {question?.text}
-              </Header>
-              <Divider hidden />
-              <Categories question={question} />
+              </div>
             </>
           )}
         </div>

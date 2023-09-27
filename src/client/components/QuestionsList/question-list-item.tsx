@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Header } from 'client/semantic-imports'
+import classNames from 'classnames'
 
 import { Filter, IQuestion } from 'atw-shared/utils'
 import { UserAvatar } from 'client/components'
@@ -45,15 +45,15 @@ const QuestionListItem = (props: Props) => {
       <div>
         <div>
           <div>
-            <Header
-              className={globalStyles.text}
+            <div
+              className={classNames(globalStyles.text, styles.text)}
               style={{
                 textDecoration: isTerminated ? 'line-through' : 'initial',
                 margin: 0,
               }}
-              as="h4"
-              content={item.text}
-            />
+            >
+              {item.text}
+            </div>
           </div>
           <div>
             <UserAvatar userId={item.creatorId.toString()} size="S" />

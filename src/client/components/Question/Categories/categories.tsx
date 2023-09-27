@@ -27,6 +27,7 @@ const Categories = ({ question }: Props) => {
                 c => c.key === categoryId
               ).text
             }
+            size="large"
             className={globalStyles.categoryChip}
           />
         ))}

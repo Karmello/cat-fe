@@ -28,12 +28,13 @@
 .actionColumn {
   display: flex;
   align-items: center;
+  color: var(--gray-text);
 }
 
 .activityItem i {
   margin-right: 15px !important;
   position: relative;
-  top: -0.5px;
+  top: 0.5px;
 }
 
 .linkColumn {
@@ -41,7 +42,7 @@
   padding-right: 50px;
 }
 
-.linkColumn h4 {
+.linkColumn > div {
   color: var(--text) !important;
   cursor: pointer !important;
   display: inline;

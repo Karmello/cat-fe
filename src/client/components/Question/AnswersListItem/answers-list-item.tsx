@@ -1,6 +1,6 @@
 import classNames from 'classnames'
 
-import { Form, Header } from 'client/semantic-imports'
+import { Form } from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './answers-list-item.module.scss'
@@ -52,13 +52,13 @@ const AnswersListItem = ({
         onClick={onItemClick}
       >
         <div className={styles.rowNoCell}>
-          <Header className={globalStyles.text} as="h4" content={index + 1 + '.'} />
+          <div className={globalStyles.text}>{index + 1 + '.'}</div>
         </div>
         <div className={styles.contentCell}>
-          <Header className={globalStyles.text} as="h4" content={content} />
+          <div className={globalStyles.text}>{content}</div>
         </div>
         <div className={styles.rightCell}>
-          {count && <Header className={globalStyles.text} as="h4" content={count.item} />}
+          {count && <div className={globalStyles.text}>{count.item}</div>}
           {checkBox && (
             <Form.Checkbox
               disabled={disabled}
@@ -76,7 +76,7 @@ const AnswersListItem = ({
           <div className={styles.rowNoCell} />
           <div className={styles.contentCell} />
           <div className={styles.rightCell}>
-            <Header className={globalStyles.text} as="h4" content={count.total} />
+            <div className={globalStyles.text}>{count.total}</div>
           </div>
         </div>
       ) : null}

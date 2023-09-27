@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Header, Icon } from 'client/semantic-imports'
+import { Icon } from 'client/semantic-imports'
 
 import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'atw-shared/utils'
 import { useGetUserActivity } from 'client/api'
@@ -31,7 +31,7 @@ const ActivityList = () => {
         </div>
         <div className={styles.textContent}>
           <div className={styles.linkColumn}>
-            <Header as="h4" content={item.text} onClick={onQuestionLinkClick} />
+            <div onClick={onQuestionLinkClick}>{item.text}</div>
           </div>
           <div className={styles.actionColumn}>
             <div>
