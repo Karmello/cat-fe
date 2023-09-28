@@ -1,5 +1,6 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import {
   Segment,
   Message,
@@ -35,13 +36,13 @@ const AboutPage = () => {
           )
 
           const content = section.content ? (
-            <p className={styles.content}>
+            <div className={styles.content}>
               {section.content.map((paragraph: string, i: number) => (
-                <Header.Content key={i} className={styles.paragraph}>
+                <p key={i} className={styles.paragraph}>
                   {paragraph}
-                </Header.Content>
+                </p>
               ))}
-            </p>
+            </div>
           ) : null
 
           return (
