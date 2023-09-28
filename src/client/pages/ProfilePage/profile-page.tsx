@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Segment } from 'client/semantic-imports'
+import { Segment, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
@@ -11,9 +11,10 @@ import { usePage, useAppContext, useEnvContext } from 'client/hooks'
 import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
 
 import Badge from './Badge/badge'
+import Stats from './Stats/stats'
+import ActivityList from './ActivityList/activity-list'
 
 import styles from './profile-page.module.scss'
-import ActivityList from './ActivityList/activity-list'
 
 const ProfilePage = () => {
   const { t } = useTranslation()
@@ -84,6 +85,8 @@ const ProfilePage = () => {
                   data={profilePageData?.data}
                   isLoading={isFetching || (!isSuccess && !isError)}
                 />
+                <Divider section />
+                <Stats data={profilePageData?.data} />
               </div>
               <div className={styles.avatarContainer}>
                 <UserAvatar
@@ -93,7 +96,7 @@ const ProfilePage = () => {
               </div>
             </div>
           )}
-          {isSuccess && isProfileUserAuthUser && (
+          {isSuccess && (
             <Segment basic>
               <ActivityList />
             </Segment>

@@ -1,12 +1,12 @@
-import { Header, Icon, Divider, Button, Popup } from 'client/semantic-imports'
+import { Header, Icon, Divider, Popup } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
-import { Filter, IUser } from 'atw-shared/utils'
+import { IUser } from 'atw-shared/utils'
 import { COUNTRY_FLAG_SIZE } from 'client/utils'
 import { useGetCountries } from 'client/api'
 import { formatUsername } from 'client/helpers'
-import { usePage, useAppContext } from 'client/hooks'
+import { useAppContext } from 'client/hooks'
 
 import {
   humanizeFromToNow,
@@ -16,10 +16,9 @@ import {
   getAccountStatus,
 } from 'client/services'
 
-import Stats from './Stats/stats'
-
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './badge.module.scss'
+import { Loader } from 'client/ui-building-blocks'
 
 type Props = {
   data: {
@@ -34,20 +33,9 @@ type Props = {
 
 const Badge = ({ data, isLoading }: Props) => {
   const { t, i18n } = useTranslation()
-  const { navigateTo } = usePage()
 
   const { data: countries } = useGetCountries({})
-  const { setBrowseQuestionsPageState, authUser } = useAppContext()
-
-  const onUserQuestionsClick = () => {
-    setBrowseQuestionsPageState(state => ({
-      ...state,
-      tabKey: Filter.Created,
-      user: data.user,
-      pageNo: 1,
-    }))
-    navigateTo({ path: '/browse' })
-  }
+  const { authUser } = useAppContext()
 
   const accountStatus = getAccountStatus(authUser)
 
@@ -66,22 +54,9 @@ const Badge = ({ data, isLoading }: Props) => {
   const displayEmailConfirmedIcon =
     isProfileUserAuthUser && isAccountConfirmed(accountStatus)
 
-  const enableGoToQuestionsButton =
-    isAccountFull(accountStatus) && data?.count.questions > 0
-
   return (
     <div className={styles.infoRows}>
-      <Stats count={data?.count} />
-      <Divider section />
-      <div className={globalStyles.centered}>
-        <Button
-          content={t('profilePage.buttons.goToQuestions')}
-          disabled={!enableGoToQuestionsButton}
-          onClick={onUserQuestionsClick}
-          className={globalStyles.tertiaryBtn}
-        />
-      </div>
-      <Divider section />
+      <Loader active={isLoading} size="tiny" />
       <div style={{ visibility: !isLoading ? 'visible' : 'hidden' }}>
         <Popup
           inverted

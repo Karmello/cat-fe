@@ -6,21 +6,16 @@
 .grid {
   display: flex;
   flex-flow: row wrap;
+  gap: 50px;
+  justify-content: space-around;
 }
 
 .grid > div {
-  padding: 10px;
-}
-
-.badgeContainer {
-  flex: 2;
-  flex-basis: 50%;
+  flex: 1;
+  padding: 15px;
 }
 
 .avatarContainer {
-  flex: 1;
-  flex-basis: 50%;
   display: flex;
   justify-content: center;
-  padding: 30px !important;
 }

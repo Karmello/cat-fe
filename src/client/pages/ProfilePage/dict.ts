@@ -25,7 +25,7 @@ export default {
       updatePersonalDetails: 'Update personal details',
     },
     activity: {
-      title: 'You latest activity',
+      title: 'Latest activity',
       created: 'Created',
       answered: 'Answered',
       terminated: 'Terminated',
@@ -58,7 +58,7 @@ export default {
       updatePersonalDetails: 'Aktualizuj dane personalne',
     },
     activity: {
-      title: 'Twoja ostatnia aktywność',
+      title: 'Ostatnia aktywność',
       created: 'Dodano',
       answered: 'Odpowiedziano',
       terminated: 'Zakończono',
