@@ -9,12 +9,18 @@ type Props = {
 const RenderMark = ({ n, value, values }: Props) => {
   const isSelected = values?.includes(n) || value === n
 
+  const singleDigit = n < 10
+
   return (
     <div
       className={isSelected ? globalStyles.text : globalStyles.grayText}
-      style={{ fontWeight: isSelected ? 'bold' : 'normal' }}
+      style={{
+        fontWeight: isSelected ? 'bold' : 'normal',
+        position: 'relative',
+        left: singleDigit ? '-1.5px' : '-5.5px',
+      }}
     >
-      {n}
+      {singleDigit ? ' ' + n : n}
     </div>
   )
 }

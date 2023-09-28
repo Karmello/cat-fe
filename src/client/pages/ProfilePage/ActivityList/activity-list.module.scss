@@ -45,5 +45,9 @@
 .linkColumn > p {
   color: var(--text) !important;
   cursor: pointer !important;
-  display: inline;
+  line-height: 19px !important;
+}
+
+.textContent > div {
+  margin: 2px 0;
 }

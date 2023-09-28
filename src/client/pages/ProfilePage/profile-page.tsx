@@ -80,6 +80,12 @@ const ProfilePage = () => {
         <Segment basic className={styles.container}>
           {!isError && (
             <div className={styles.grid}>
+              <div className={styles.avatarContainer}>
+                <UserAvatar
+                  userId={profilePageData?.data?.user._id.toString()}
+                  size="XL"
+                />
+              </div>
               <div className={styles.badgeContainer}>
                 <Badge
                   data={profilePageData?.data}
@@ -87,12 +93,6 @@ const ProfilePage = () => {
                 />
                 <Divider section />
                 <Stats data={profilePageData?.data} />
-              </div>
-              <div className={styles.avatarContainer}>
-                <UserAvatar
-                  userId={profilePageData?.data?.user._id.toString()}
-                  size="XL"
-                />
               </div>
             </div>
           )}

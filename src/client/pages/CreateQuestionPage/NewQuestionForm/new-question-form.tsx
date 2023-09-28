@@ -86,19 +86,16 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
         <Divider hidden />
         <Divider section />
         <NumOfOptionsSlider form={form} min={MIN_NUM_OF_QUESTION_OPTIONS} />
-        <Divider hidden />
         <Divider section />
         <MultiChoiceRadio form={form} />
         {multiChoice ? (
           <>
-            {/* <Divider hidden /> */}
             <Divider section />
             {exactNumOfSelectableOptions ? (
               <NumOfSelectableOptionsSlider form={form} />
             ) : (
               <RangeOfSelectableOptionsSlider form={form} />
             )}
-            <Divider hidden />
           </>
         ) : null}
         <Divider section />
