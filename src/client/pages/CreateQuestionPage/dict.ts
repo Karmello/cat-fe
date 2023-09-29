@@ -1,9 +1,16 @@
-import { Lang } from 'atw-shared/utils'
+import { Lang, QuestionType } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
     header: 'New poll',
     fields: {
+      type: {
+        label: 'Type',
+        options: {
+          [QuestionType.Ranking]: 'Ranking',
+          [QuestionType.Rating]: 'Rating',
+        },
+      },
       multiChoice: {
         off: 'Single choice',
         on: 'Multichoice',
@@ -14,8 +21,8 @@ export default {
       },
       yourQuestion: 'Question',
       answerNumber: 'Option {{ n }}',
-      numOfOptions: 'Number of answers to choose from',
-      numOfSelectableOptions: 'Number of required answers to be selected',
+      numOfOptions: 'Number of options to choose from',
+      numOfSelectableOptions: 'Number of required options to be selected',
       categories: {
         label: 'Categories',
         placeholder: 'choose (max 3) ...',
@@ -34,6 +41,13 @@ export default {
   [Lang.PL]: {
     header: 'Nowe głosowanie',
     fields: {
+      type: {
+        label: 'Type',
+        options: {
+          [QuestionType.Ranking]: 'Ranking',
+          [QuestionType.Rating]: 'Rating',
+        },
+      },
       multiChoice: {
         off: 'Single choice',
         on: 'Multichoice',

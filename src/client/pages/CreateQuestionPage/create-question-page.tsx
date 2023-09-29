@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Button, Divider, Header } from 'client/semantic-imports'
@@ -83,7 +83,7 @@ const CreateQuestionPage = () => {
   }
 
   return (
-    <>
+    <FormProvider {...form}>
       <SectionContainer
         iconName="write"
         title={t('createQuestionPage.header')}
@@ -117,7 +117,6 @@ const CreateQuestionPage = () => {
             <QuestionPreview formValues={getValues()} />
           ) : (
             <NewQuestionForm
-              form={form}
               onSubmit={handleCreateQuestion}
               isCreatingQuestion={isCreatingQuestion}
             />
@@ -127,7 +126,7 @@ const CreateQuestionPage = () => {
       {showQuestionModal && (
         <QuestionModal questionId={questionData?.question._id.toString()} />
       )}
-    </>
+    </FormProvider>
   )
 }
 

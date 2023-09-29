@@ -1,17 +1,12 @@
-import { Controller, UseFormReturn } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Form } from 'client/semantic-imports'
-import { CreateQuestionFormValues } from 'client/utils'
 
-type Props = {
-  form: UseFormReturn<CreateQuestionFormValues>
-}
-
-const MultiChoiceRadio = ({ form }: Props) => {
+const MultiChoiceRadio = () => {
   const { t } = useTranslation()
 
-  const { control } = form
+  const { control } = useFormContext()
 
   return (
     <Controller

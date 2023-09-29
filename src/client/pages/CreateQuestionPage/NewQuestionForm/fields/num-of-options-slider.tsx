@@ -1,25 +1,34 @@
-import { Controller, UseFormReturn } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import Slider from 'rsuite/cjs/Slider/Slider'
 
-import { MAX_NUM_OF_QUESTION_OPTIONS } from 'atw-shared/utils'
-import { CreateQuestionFormValues } from 'client/utils'
+import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
 import { Segment } from 'client/semantic-imports'
 
 import RenderMark from '../render-mark'
 import globalStyles from 'client/styles/globals.module.scss'
 
-type Props = {
-  form: UseFormReturn<CreateQuestionFormValues>
-  min: number
-}
-
-const NumOfOptionsSlider = ({ form, min }: Props) => {
+const NumOfOptionsSlider = () => {
   const { t } = useTranslation()
 
-  const { control, watch } = form
+  const { control, watch } = useFormContext()
 
+  const type = watch('type')
   const numOfOptions = watch('numOfOptions')
+
+  let step
+  let min
+  let max
+
+  if (type === QuestionType.Rating) {
+    step = 5
+    min = 5
+    max = 10
+  } else {
+    step = 1
+    min = 2
+    max = MAX_NUM_OF_QUESTION_OPTIONS
+  }
 
   return (
     <>
@@ -36,9 +45,9 @@ const NumOfOptionsSlider = ({ form, min }: Props) => {
                 graduated
                 tooltip={false}
                 renderMark={n => <RenderMark n={n} value={numOfOptions} />}
-                step={1}
+                step={step}
                 min={min}
-                max={MAX_NUM_OF_QUESTION_OPTIONS}
+                max={max}
                 value={value}
                 onChange={onChange}
               />

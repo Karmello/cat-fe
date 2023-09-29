@@ -1,4 +1,4 @@
-import { IQuestion } from 'atw-shared/utils'
+import { IQuestion, QuestionType } from 'atw-shared/utils'
 
 import { getCreateQuestionInitialValues, getSubmitQuestionInitialValues } from './appForm'
 
@@ -6,6 +6,7 @@ describe('services / appForm', () => {
   describe('getCreateQuestionInitialValues', () => {
     it('should return initial values', () => {
       expect(getCreateQuestionInitialValues()).toStrictEqual({
+        type: QuestionType.Ranking,
         categories: [],
         text: '',
         options: {

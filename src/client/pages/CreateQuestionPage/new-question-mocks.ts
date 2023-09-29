@@ -1,4 +1,7 @@
+import { QuestionType } from 'atw-shared/utils'
+
 export const oneOfTwo = {
+  type: QuestionType.Ranking,
   text: 'Ronaldo or Messi ?',
   categories: ['sport'],
   numOfOptions: 2,
@@ -14,6 +17,7 @@ export const oneOfTwo = {
 }
 
 export const multiChoice = {
+  type: QuestionType.Ranking,
   text: 'Which countries have you visited ?',
   categories: ['geography', 'traveling'],
   numOfOptions: 10,
@@ -37,6 +41,7 @@ export const multiChoice = {
 }
 
 export const rating = {
+  type: QuestionType.Rating,
   text: 'Rate your computer skills on a scale of 1 to 5',
   categories: ['technology'],
   numOfOptions: 5,

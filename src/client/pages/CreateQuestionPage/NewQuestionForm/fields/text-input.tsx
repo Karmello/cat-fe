@@ -1,23 +1,21 @@
 import { useCallback } from 'react'
-import { UseFormReturn } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { Form } from 'client/semantic-imports'
 import { QUESTION_INPUT_MAX_LENGTH } from 'atw-shared/utils'
-import { CreateQuestionFormValues } from 'client/utils'
+import { Form } from 'client/semantic-imports'
 
 type Props = {
-  form: UseFormReturn<CreateQuestionFormValues>
   isLoading: boolean
 }
 
-const TextInput = ({ form, isLoading }: Props) => {
+const TextInput = ({ isLoading }: Props) => {
   const { t } = useTranslation()
 
   const {
     register,
     formState: { errors },
-  } = form
+  } = useFormContext()
 
   const textInput = useCallback(() => {
     return (
@@ -27,7 +25,7 @@ const TextInput = ({ form, isLoading }: Props) => {
         })}
         maxLength={QUESTION_INPUT_MAX_LENGTH}
         autoComplete="off"
-        placeholder={errors.text?.message}
+        placeholder={errors.text?.message as string}
         spellCheck={false}
       />
     )

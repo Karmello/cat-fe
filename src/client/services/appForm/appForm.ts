@@ -1,7 +1,12 @@
 import { TFunction } from 'i18next'
 import times from 'lodash/times'
 
-import { Filter, IQuestion, MAX_NUM_OF_QUESTION_OPTIONS } from 'atw-shared/utils'
+import {
+  Filter,
+  IQuestion,
+  MAX_NUM_OF_QUESTION_OPTIONS,
+  QuestionType,
+} from 'atw-shared/utils'
 
 import {
   APP_ICONS,
@@ -11,6 +16,7 @@ import {
 
 export const getCreateQuestionInitialValues = (): CreateQuestionFormValues => {
   const values = {
+    type: QuestionType.Ranking,
     text: '',
     categories: [],
     numOfOptions: 2,

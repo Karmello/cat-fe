@@ -1,18 +1,16 @@
 import { useEffect, useMemo } from 'react'
-import { UseFormReturn } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 import times from 'lodash/times'
 
 import { ANSWER_INPUT_MAX_LENGTH, MAX_NUM_OF_QUESTION_OPTIONS } from 'atw-shared/utils'
-import { CreateQuestionFormValues } from 'client/utils'
 import { Form, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 type Props = {
-  form: UseFormReturn<CreateQuestionFormValues>
   isLoading: boolean
 }
 
-const OptionInputs = ({ form, isLoading }: Props) => {
+const OptionInputs = ({ isLoading }: Props) => {
   const { t } = useTranslation()
 
   const {
@@ -20,7 +18,7 @@ const OptionInputs = ({ form, isLoading }: Props) => {
     watch,
     resetField,
     formState: { errors },
-  } = form
+  } = useFormContext()
 
   const numOfOptions = watch('numOfOptions')
 

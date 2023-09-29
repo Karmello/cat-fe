@@ -1,22 +1,17 @@
-import { Controller, UseFormReturn } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import RangeSlider from 'rsuite/cjs/RangeSlider/RangeSlider'
 
-import { CreateQuestionFormValues } from 'client/utils'
 import { Segment, Divider } from 'client/semantic-imports'
 
 import RenderMark from '../render-mark'
 import globalStyles from 'client/styles/globals.module.scss'
 import NumOfSelectableOptionsRadio from './num-of-selectable-options-radio'
 
-type Props = {
-  form: UseFormReturn<CreateQuestionFormValues>
-}
-
-const RangeOfSelectableOptionsSlider = ({ form }: Props) => {
+const RangeOfSelectableOptionsSlider = () => {
   const { t } = useTranslation()
 
-  const { control, watch } = form
+  const { control, watch } = useFormContext()
 
   const numOfOptions = watch('numOfOptions')
   const multiChoice = watch('multiChoice')
@@ -36,7 +31,7 @@ const RangeOfSelectableOptionsSlider = ({ form }: Props) => {
         } - ${rangeOfSelectableOptions[1]})`}
       </div>
       <Divider hidden />
-      <NumOfSelectableOptionsRadio form={form} disableExact={hideSlider} />
+      <NumOfSelectableOptionsRadio disableExact={hideSlider} />
       {!hideSlider ? (
         <Segment basic>
           <Controller

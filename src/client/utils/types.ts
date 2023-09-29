@@ -1,5 +1,6 @@
 import { Error } from 'mongoose'
 
+import { QuestionType } from 'atw-shared/utils'
 import { YES, NO } from 'client/utils'
 
 export type QuestionStatsData = {
@@ -25,6 +26,7 @@ export type RecoverPasswordFormValues = {
 }
 
 export type CreateQuestionFormValues = {
+  type: QuestionType
   text: string
   categories: string[]
   numOfOptions: number

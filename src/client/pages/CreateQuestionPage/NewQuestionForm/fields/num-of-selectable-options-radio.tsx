@@ -1,18 +1,16 @@
-import { Controller, UseFormReturn } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { CreateQuestionFormValues } from 'client/utils'
 import { Form } from 'client/semantic-imports'
 
 type Props = {
-  form: UseFormReturn<CreateQuestionFormValues>
   disableExact?: boolean
 }
 
-const NumOfSelectableOptionsRadio = ({ form, disableExact }: Props) => {
+const NumOfSelectableOptionsRadio = ({ disableExact }: Props) => {
   const { t } = useTranslation()
 
-  const { control } = form
+  const { control } = useFormContext()
 
   return (
     <Controller

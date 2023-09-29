@@ -1,29 +1,28 @@
-import { Controller, UseFormReturn } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { Form, Dropdown } from 'client/semantic-imports'
-import { CreateQuestionFormValues } from 'client/utils'
-import { useGetQuestionCategories } from 'client/api'
 import { QUESTION_MAX_NUM_OF_CATEGORIES } from 'atw-shared/utils'
+import { Form, Dropdown } from 'client/semantic-imports'
+import { useGetQuestionCategories } from 'client/api'
 
 type Props = {
-  form: UseFormReturn<CreateQuestionFormValues>
   isLoading: boolean
 }
 
-const CategoriesAutocomplete = ({ form, isLoading }: Props) => {
+const CategoriesAutocomplete = ({ isLoading }: Props) => {
   const { t, i18n } = useTranslation()
 
   const {
     control,
     formState: { errors },
-  } = form
+    setError,
+  } = useFormContext()
 
   const { isFetching: isFetchingCategories, data: categories } = useGetQuestionCategories(
     {
       onError: err => {
         if (err?.msg) {
-          form.setError('categories', {
+          setError('categories', {
             message: err.msg.text,
           })
         }
