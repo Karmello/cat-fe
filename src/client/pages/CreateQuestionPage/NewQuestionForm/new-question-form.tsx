@@ -55,7 +55,11 @@ const NewQuestionForm = ({ form, onSubmit, isCreatingQuestion }: Props) => {
           setValue('exactNumOfSelectableOptions', false)
         } else if (numOfOptions === 3) {
           setValue('numOfSelectableOptions', 2)
-        } else if (numOfOptions <= numOfSelectableOptions) {
+        }
+
+        if (numOfSelectableOptions < 2) {
+          setValue('numOfSelectableOptions', 2)
+        } else if (numOfSelectableOptions >= numOfOptions) {
           setValue('numOfSelectableOptions', numOfOptions - 1)
         }
       } else {

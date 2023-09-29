@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   margin-bottom: 12px;
-  padding: 12px 12px 12px 12px;
+  padding: 10px 12px;
   border-radius: 5px;
   font-size: 15px;
 }
@@ -33,18 +33,18 @@
 
 .contentCell {
   flex: 15;
-  padding-left: 7px;
+  padding-left: 11px;
 }
 
 .contentCell p {
-  line-height: 19px;
+  line-height: 19.5px;
   word-break: break-all;
 }
 
 .rightCell {
   flex: 1;
   text-align: center;
-  padding-left: 15px;
+  padding-left: 20px;
 }
 
 .pointer {

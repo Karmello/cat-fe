@@ -4,7 +4,7 @@ export const oneOfTwo = {
   numOfOptions: 2,
   multiChoice: false,
   exactNumOfSelectableOptions: true,
-  numOfSelectableOptions: 2,
+  numOfSelectableOptions: 1,
   rangeOfSelectableOptions: [1, 2],
   canBeReanswered: false,
   options: {
@@ -19,7 +19,7 @@ export const multiChoice = {
   numOfOptions: 10,
   multiChoice: true,
   exactNumOfSelectableOptions: false,
-  numOfSelectableOptions: 2,
+  numOfSelectableOptions: 1,
   rangeOfSelectableOptions: [1, 10],
   canBeReanswered: true,
   options: {
@@ -33,5 +33,23 @@ export const multiChoice = {
     8: 'Portugal',
     9: 'Brazil',
     10: 'Argentina',
+  },
+}
+
+export const rating = {
+  text: 'Rate your computer skills on a scale of 1 to 5',
+  categories: ['technology'],
+  numOfOptions: 5,
+  multiChoice: false,
+  exactNumOfSelectableOptions: true,
+  numOfSelectableOptions: 1,
+  rangeOfSelectableOptions: [1, 2],
+  canBeReanswered: true,
+  options: {
+    1: '1',
+    2: '2',
+    3: '3',
+    4: '4',
+    5: '5',
   },
 }

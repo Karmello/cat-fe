@@ -1,9 +1,11 @@
 import { UseFormReturn } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import keys from 'lodash/keys'
 
 import { Button } from 'client/semantic-imports'
 import { CreateQuestionFormValues } from 'client/utils'
 
-import { oneOfTwo, multiChoice } from '../new-question-mocks'
+import { oneOfTwo, multiChoice, rating } from '../new-question-mocks'
 
 import globalStyles from 'client/styles/globals.module.scss'
 
@@ -11,41 +13,32 @@ type Props = {
   form: UseFormReturn<CreateQuestionFormValues>
 }
 
-const ids = {
-  oneOfTwo: 'one-of-two',
-  multiChoice: 'multi-choice',
+const examples = {
+  oneOfTwo,
+  multiChoice,
+  rating,
 }
 
 const ExampleQuestionPopulator = ({ form }: Props) => {
+  const { t } = useTranslation()
+
   const onClick = (e, data) => {
-    switch (data.id) {
-      case ids.oneOfTwo:
-        form.reset(oneOfTwo, {
-          keepDefaultValues: true,
-        })
-        break
-      case ids.multiChoice:
-        form.reset(multiChoice, {
-          keepDefaultValues: true,
-        })
-        break
-    }
+    form.reset(examples[data.id], {
+      keepDefaultValues: true,
+    })
   }
 
   return (
     <>
-      <Button
-        id={ids.oneOfTwo}
-        className={globalStyles.primaryBtn}
-        content="One of two"
-        onClick={onClick}
-      />
-      <Button
-        id={ids.multiChoice}
-        className={globalStyles.primaryBtn}
-        content="Multichoice"
-        onClick={onClick}
-      />
+      {keys(examples).map(key => (
+        <Button
+          key={key}
+          id={key}
+          content={t(`createQuestionPage.exampleQuestionPopulator.${key}`)}
+          onClick={onClick}
+          className={globalStyles.primaryBtn}
+        />
+      ))}
     </>
   )
 }
