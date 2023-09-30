@@ -53,11 +53,15 @@ const CreateQuestionPage = () => {
   const { handleSubmit, reset, getValues, watch } = form
 
   useEffect(() => {
-    const subscription = watch(({ type }, { name }) => {
-      if (name === 'type') {
-        reset(getCreateQuestionInitialValues(type), { keepDefaultValues: true })
+    const subscription = watch(
+      ({ type, categories, text, canBeReanswered }, { name }) => {
+        if (name === 'type') {
+          reset(getCreateQuestionInitialValues(type, categories, text, canBeReanswered), {
+            keepDefaultValues: true,
+          })
+        }
       }
-    })
+    )
     return () => subscription.unsubscribe()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

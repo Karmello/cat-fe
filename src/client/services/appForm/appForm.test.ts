@@ -28,7 +28,7 @@ describe('services / appForm', () => {
         },
         numOfOptions: 2,
         numOfSelectableOptions: 1,
-        rangeOfSelectableOptions: [1, 2],
+        rangeOfSelectableOptions: [-1, -1],
         canBeReanswered: true,
       })
     })

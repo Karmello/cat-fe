@@ -13,10 +13,6 @@ export default {
           rating: 'Rating',
         },
       },
-      exactNumOfSelectableOptions: {
-        on: 'Exact',
-        off: 'Range',
-      },
       yourQuestion: 'Question',
       answerNumber: 'Option {{ n }}',
       numOfOptions: 'Number of options to choose from',
@@ -42,10 +38,6 @@ export default {
           multiChoiceRange: 'Multiple choice - range',
           rating: 'Rating',
         },
-      },
-      exactNumOfSelectableOptions: {
-        on: 'Exact',
-        off: 'Range',
       },
       yourQuestion: 'Treść pytania',
       answerNumber: 'Opcja {{ n }}',
