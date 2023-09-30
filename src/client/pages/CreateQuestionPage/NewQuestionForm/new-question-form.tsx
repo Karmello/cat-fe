@@ -1,4 +1,3 @@
-import { useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useFormContext } from 'react-hook-form'
 import isEmpty from 'lodash/isEmpty'
@@ -26,22 +25,11 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
     handleSubmit,
     formState: { errors, isDirty },
     reset,
-    watch,
-    setValue,
-    resetField,
   } = useFormContext()
-
-  const type = watch('type')
-
-  useLayoutEffect(() => {
-    resetField('text')
-    resetField('categories')
-  }, [type, resetField])
 
   const onResetBtnClick = e => {
     e.preventDefault()
-    reset(null, { keepDefaultValues: false })
-    setValue('type', type)
+    reset()
   }
 
   return (

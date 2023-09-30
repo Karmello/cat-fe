@@ -1,6 +1,7 @@
+import { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import { QuestionType } from 'atw-shared/utils'
+import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
 import { Divider } from 'client/semantic-imports'
 
 import NumOfOptionsSlider from '../fields/num-of-options-slider'
@@ -9,51 +10,64 @@ import NumOfSelectableOptionsSlider from '../fields/num-of-selectable-options-sl
 import RangeOfSelectableOptionsSlider from '../fields/range-of-selectable-options-slider'
 import CanBeReansweredCheckbox from '../fields/can-be-reanswered-checkbox'
 import OptionInputs from '../fields/option-inputs'
-import { useLayoutEffect } from 'react'
 
 type Props = {
   isCreatingQuestion: boolean
 }
 
 const RankingForm = ({ isCreatingQuestion }: Props) => {
-  const { watch, setValue } = useFormContext()
+  const { watch, setValue, getValues } = useFormContext()
 
-  const type = watch('type')
-  const multiChoice = watch('multiChoice')
-  const exactNumOfSelectableOptions = watch('exactNumOfSelectableOptions')
-  const numOfOptions = watch('numOfOptions')
-  const numOfSelectableOptions = watch('numOfSelectableOptions')
-  const rangeOfSelectableOptions = watch('rangeOfSelectableOptions')
+  useEffect(() => {
+    const subscription = watch(
+      (
+        {
+          type,
+          numOfOptions,
+          multiChoice,
+          exactNumOfSelectableOptions,
+          numOfSelectableOptions,
+          rangeOfSelectableOptions,
+        },
+        { name }
+      ) => {
+        if (
+          ['numOfOptions', 'multiChoice', 'exactNumOfSelectableOptions'].includes(name)
+        ) {
+          if (type === QuestionType.Ranking) {
+            if (multiChoice) {
+              if (exactNumOfSelectableOptions) {
+                if (numOfOptions <= 2) {
+                  setValue('exactNumOfSelectableOptions', false)
+                } else if (numOfOptions === 3) {
+                  setValue('numOfSelectableOptions', 2)
+                }
 
-  useLayoutEffect(() => {
-    if (type === QuestionType.Ranking) {
-      if (multiChoice) {
-        if (exactNumOfSelectableOptions) {
-          if (numOfOptions <= 2) {
-            setValue('exactNumOfSelectableOptions', false)
-          } else if (numOfOptions === 3) {
-            setValue('numOfSelectableOptions', 2)
-          }
-
-          if (numOfSelectableOptions < 2) {
-            setValue('numOfSelectableOptions', 2)
-          } else if (numOfSelectableOptions >= numOfOptions) {
-            setValue('numOfSelectableOptions', numOfOptions - 1)
-          }
-        } else {
-          if (rangeOfSelectableOptions[1] > numOfOptions) {
-            setValue('rangeOfSelectableOptions', [
-              rangeOfSelectableOptions[0] >= numOfOptions
-                ? numOfOptions - 1
-                : rangeOfSelectableOptions[0],
-              numOfOptions,
-            ])
+                if (numOfSelectableOptions < 2) {
+                  setValue('numOfSelectableOptions', 2)
+                } else if (numOfSelectableOptions >= numOfOptions) {
+                  setValue('numOfSelectableOptions', numOfOptions - 1)
+                }
+              } else {
+                if (rangeOfSelectableOptions[1] > numOfOptions) {
+                  setValue('rangeOfSelectableOptions', [
+                    rangeOfSelectableOptions[0] >= numOfOptions
+                      ? numOfOptions - 1
+                      : rangeOfSelectableOptions[0],
+                    numOfOptions,
+                  ])
+                }
+              }
+            }
           }
         }
       }
-    }
+    )
+    return () => subscription.unsubscribe()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [numOfOptions, multiChoice, exactNumOfSelectableOptions])
+  }, [])
+
+  const { type, multiChoice, exactNumOfSelectableOptions } = getValues()
 
   if (type !== QuestionType.Ranking) {
     return null
@@ -61,7 +75,12 @@ const RankingForm = ({ isCreatingQuestion }: Props) => {
 
   return (
     <>
-      <NumOfOptionsSlider />
+      <NumOfOptionsSlider
+        step={1}
+        min={2}
+        max={MAX_NUM_OF_QUESTION_OPTIONS}
+        defaultValue={2}
+      />
       <Divider section />
       <MultiChoiceRadio />
       {multiChoice ? (
@@ -78,7 +97,7 @@ const RankingForm = ({ isCreatingQuestion }: Props) => {
       <CanBeReansweredCheckbox />
       <Divider section />
       <Divider hidden />
-      <OptionInputs isLoading={isCreatingQuestion} />
+      <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
     </>
   )
 }

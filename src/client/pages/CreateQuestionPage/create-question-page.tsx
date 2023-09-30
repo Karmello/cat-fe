@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { CreateQuestionFormValues } from 'client/utils'
 import { Button, Divider, Header } from 'client/semantic-imports'
 import { QuestionModal } from 'client/components'
 import { SectionContainer } from 'client/ui-building-blocks'
@@ -22,6 +23,7 @@ import QuestionPreview from './QuestionPreview/question-preview'
 
 import globalStyles from 'client/styles/globals.module.scss'
 import styles from './create-question-page.module.scss'
+import { QuestionType } from 'atw-shared/utils'
 
 const CreateQuestionPage = () => {
   const { t } = useTranslation()
@@ -40,15 +42,25 @@ const CreateQuestionPage = () => {
     isLoading: isCreatingQuestion,
   } = useCreateQuestion()
 
-  const defaultValues = getCreateQuestionInitialValues()
+  const defaultValues = getCreateQuestionInitialValues(QuestionType.Ranking)
 
-  const form = useForm({
+  const form = useForm<CreateQuestionFormValues>({
     mode: 'onSubmit',
     reValidateMode: 'onSubmit',
     defaultValues,
   })
 
-  const { handleSubmit, reset, getValues } = form
+  const { handleSubmit, reset, getValues, watch } = form
+
+  useEffect(() => {
+    const subscription = watch(({ type }, { name }) => {
+      if (name === 'type') {
+        reset(getCreateQuestionInitialValues(type))
+      }
+    })
+    return () => subscription.unsubscribe()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const handleCreateQuestion = async () => {
     if (isAccountFull(accountStatus)) {

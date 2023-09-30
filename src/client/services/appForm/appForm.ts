@@ -14,15 +14,17 @@ import {
   QuestionSubmitFormValues,
 } from 'client/utils'
 
-export const getCreateQuestionInitialValues = (): CreateQuestionFormValues => {
+export const getCreateQuestionInitialValues = (
+  type: QuestionType
+): CreateQuestionFormValues => {
   const values = {
-    type: QuestionType.Ranking,
+    type,
     text: '',
     categories: [],
     numOfOptions: 2,
     multiChoice: false,
     exactNumOfSelectableOptions: true,
-    numOfSelectableOptions: 2,
+    numOfSelectableOptions: 1,
     rangeOfSelectableOptions: [1, 2],
     canBeReanswered: true,
     options: undefined,
@@ -30,9 +32,17 @@ export const getCreateQuestionInitialValues = (): CreateQuestionFormValues => {
 
   values.options = {}
 
-  times(MAX_NUM_OF_QUESTION_OPTIONS, i => {
-    values.options[i + 1] = ''
-  })
+  if (type === QuestionType.Rating) {
+    values.numOfOptions = 5
+
+    times(MAX_NUM_OF_QUESTION_OPTIONS, i => {
+      values.options[i + 1] = i < values.numOfOptions ? String(i + 1) : ''
+    })
+  } else {
+    times(MAX_NUM_OF_QUESTION_OPTIONS, i => {
+      values.options[i + 1] = ''
+    })
+  }
 
   return values
 }

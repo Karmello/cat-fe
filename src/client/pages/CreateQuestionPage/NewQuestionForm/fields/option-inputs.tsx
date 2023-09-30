@@ -1,13 +1,14 @@
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import times from 'lodash/times'
 
 import { ANSWER_INPUT_MAX_LENGTH, MAX_NUM_OF_QUESTION_OPTIONS } from 'atw-shared/utils'
 import { Form, Divider } from 'client/semantic-imports'
-import { useTranslation } from 'react-i18next'
 
 type Props = {
   isLoading: boolean
+  defaultValue: number
 }
 
 const OptionInputs = ({ isLoading }: Props) => {
@@ -16,22 +17,10 @@ const OptionInputs = ({ isLoading }: Props) => {
   const {
     register,
     watch,
-    resetField,
     formState: { errors },
   } = useFormContext()
 
   const numOfOptions = watch('numOfOptions')
-
-  useEffect(() => {
-    const subscription = watch(({ numOfOptions }, { name }) => {
-      if (name === 'numOfOptions') {
-        for (let n = numOfOptions + 1; n <= MAX_NUM_OF_QUESTION_OPTIONS; n++) {
-          resetField(`options.${n}` as never)
-        }
-      }
-    })
-    return () => subscription.unsubscribe()
-  }, [watch, resetField])
 
   const answersInputs = useMemo(() => {
     const inputs = []

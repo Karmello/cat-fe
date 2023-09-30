@@ -1,61 +1,75 @@
+import { useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import Slider from 'rsuite/cjs/Slider/Slider'
+import times from 'lodash/times'
 
 import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
 import { Segment } from 'client/semantic-imports'
 
 import RenderMark from '../render-mark'
+
 import globalStyles from 'client/styles/globals.module.scss'
 
-const NumOfOptionsSlider = () => {
+type Props = {
+  step: number
+  min: number
+  max: number
+  defaultValue: number
+}
+
+const NumOfOptionsSlider = ({ step, min, max }: Props) => {
   const { t } = useTranslation()
 
-  const { control, watch } = useFormContext()
+  const { control, watch, resetField, setValue } = useFormContext()
 
-  const type = watch('type')
-  const numOfOptions = watch('numOfOptions')
-
-  let step
-  let min
-  let max
-
-  if (type === QuestionType.Rating) {
-    step = 5
-    min = 5
-    max = 10
-  } else {
-    step = 1
-    min = 2
-    max = MAX_NUM_OF_QUESTION_OPTIONS
-  }
+  useEffect(() => {
+    const subscription = watch(({ type, numOfOptions }, { name }) => {
+      if (name === 'numOfOptions') {
+        if (type === QuestionType.Ranking) {
+          for (let n = numOfOptions + 1; n <= MAX_NUM_OF_QUESTION_OPTIONS; n++) {
+            resetField(`options.${n}` as never)
+          }
+        } else if (type === QuestionType.Rating) {
+          times(MAX_NUM_OF_QUESTION_OPTIONS, (i: number) => {
+            setValue(
+              `options.${i + 1}` as never,
+              (i + 1 <= numOfOptions ? i + 1 : '') as never
+            )
+          })
+        }
+      }
+    })
+    return () => subscription.unsubscribe()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
-    <>
-      <div className={globalStyles.text}>
-        {`${t('createQuestionPage.fields.numOfOptions')} (${numOfOptions})`}
-      </div>
-      <Segment basic>
-        <Controller
-          control={control}
-          name="numOfOptions"
-          render={({ field: { value, onChange } }) => {
-            return (
+    <Controller
+      control={control}
+      name="numOfOptions"
+      render={({ field: { value, onChange } }) => {
+        return (
+          <>
+            <div className={globalStyles.text}>
+              {`${t('createQuestionPage.fields.numOfOptions')} (${value})`}
+            </div>
+            <Segment basic>
               <Slider
                 graduated
                 tooltip={false}
-                renderMark={n => <RenderMark n={n} value={numOfOptions} />}
+                renderMark={n => <RenderMark n={n} value={value} />}
                 step={step}
                 min={min}
                 max={max}
                 value={value}
                 onChange={onChange}
               />
-            )
-          }}
-        />
-      </Segment>
-    </>
+            </Segment>
+          </>
+        )
+      }}
+    />
   )
 }
 
