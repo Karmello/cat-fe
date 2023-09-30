@@ -5,8 +5,8 @@ import { getCreateQuestionInitialValues, getSubmitQuestionInitialValues } from '
 describe('services / appForm', () => {
   describe('getCreateQuestionInitialValues', () => {
     it('should return initial values', () => {
-      expect(getCreateQuestionInitialValues(QuestionType.Ranking)).toStrictEqual({
-        type: QuestionType.Ranking,
+      expect(getCreateQuestionInitialValues(QuestionType.SingleChoice)).toStrictEqual({
+        type: QuestionType.SingleChoice,
         categories: [],
         text: '',
         options: {
@@ -27,8 +27,6 @@ describe('services / appForm', () => {
           15: '',
         },
         numOfOptions: 2,
-        multiChoice: false,
-        exactNumOfSelectableOptions: true,
         numOfSelectableOptions: 1,
         rangeOfSelectableOptions: [1, 2],
         canBeReanswered: true,

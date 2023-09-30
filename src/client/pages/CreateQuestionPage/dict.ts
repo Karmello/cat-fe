@@ -1,4 +1,4 @@
-import { Lang, QuestionType } from 'atw-shared/utils'
+import { Lang } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
@@ -7,13 +7,11 @@ export default {
       type: {
         label: 'Type',
         options: {
-          [QuestionType.Ranking]: 'Ranking',
-          [QuestionType.Rating]: 'Rating',
+          singleChoice: 'Single choice',
+          multiChoiceExact: 'Multiple choice - exact',
+          multiChoiceRange: 'Multiple choice - range',
+          rating: 'Rating',
         },
-      },
-      multiChoice: {
-        off: 'Single choice',
-        on: 'Multichoice',
       },
       exactNumOfSelectableOptions: {
         on: 'Exact',
@@ -28,15 +26,10 @@ export default {
         placeholder: 'choose (max 3) ...',
         noResultsMessage: 'Nothing to display',
       },
-      canBeReanswered: 'Allow to reanswer',
+      canBeReanswered: 'Allow to resubmit',
     },
     message:
       'Please use English language and be careful when filling in this form as you will not be able to edit this data later. You can preview your question before clicking create.',
-    exampleQuestionPopulator: {
-      oneOfTwo: 'One of two',
-      multiChoice: 'Multichoice',
-      rating: 'Rating',
-    },
   },
   [Lang.PL]: {
     header: 'Nowe głosowanie',
@@ -44,13 +37,11 @@ export default {
       type: {
         label: 'Type',
         options: {
-          [QuestionType.Ranking]: 'Ranking',
-          [QuestionType.Rating]: 'Rating',
+          singleChoice: 'Single choice',
+          multiChoiceExact: 'Multiple choice - exact',
+          multiChoiceRange: 'Multiple choice - range',
+          rating: 'Rating',
         },
-      },
-      multiChoice: {
-        off: 'Single choice',
-        on: 'Multichoice',
       },
       exactNumOfSelectableOptions: {
         on: 'Exact',
@@ -69,10 +60,5 @@ export default {
     },
     message:
       'Użyj języka angielskiego. Upewnij się, że formularz jest wypełniony poprawnie, ponieważ tych danych nie będziesz już mógł później edytować.',
-    exampleQuestionPopulator: {
-      oneOfTwo: 'One of two',
-      multiChoice: 'Multichoice',
-      rating: 'Rating',
-    },
   },
 }

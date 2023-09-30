@@ -1,6 +1,6 @@
 import values from 'lodash/values'
 
-import { IQuestion } from 'atw-shared/utils'
+import { IQuestion, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
 import { Divider, Segment } from 'client/semantic-imports'
 
@@ -15,11 +15,10 @@ type Props = {
 
 const QuestionPreview = ({ formValues }: Props) => {
   const {
+    type,
     categories,
     text,
     options,
-    multiChoice,
-    exactNumOfSelectableOptions,
     numOfSelectableOptions,
     rangeOfSelectableOptions,
     canBeReanswered,
@@ -33,9 +32,9 @@ const QuestionPreview = ({ formValues }: Props) => {
     text,
     options: values(options).filter(o => o),
     selectableOptions:
-      !multiChoice || exactNumOfSelectableOptions
-        ? { exact: !multiChoice ? 1 : numOfSelectableOptions }
-        : { range: { min, max } },
+      type === QuestionType.MultiChoiceRange
+        ? { range: { min, max } }
+        : { exact: numOfSelectableOptions },
     canBeReanswered,
   } as IQuestion
 

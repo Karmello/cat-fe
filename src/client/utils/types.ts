@@ -30,8 +30,6 @@ export type CreateQuestionFormValues = {
   text: string
   categories: string[]
   numOfOptions: number
-  multiChoice: boolean
-  exactNumOfSelectableOptions: boolean
   numOfSelectableOptions: number
   rangeOfSelectableOptions: Array<number>
   canBeReanswered: boolean

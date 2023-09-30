@@ -1,7 +1,14 @@
 import { useMutation } from '@tanstack/react-query'
 import values from 'lodash/values'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
+import {
+  ApiUrlPath,
+  X_AUTH_TOKEN,
+  IQuestion,
+  AppMsg,
+  QuestionType,
+} from 'atw-shared/utils'
+
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 import { CreateQuestionFormValues } from 'client/utils'
 
@@ -20,11 +27,10 @@ export default () => {
   const createQuestion = async (formValues: CreateQuestionFormValues) => {
     const token = getLocalAuthUser().token
     const {
+      type,
       categories,
       text,
       options,
-      multiChoice,
-      exactNumOfSelectableOptions,
       numOfSelectableOptions,
       rangeOfSelectableOptions,
       canBeReanswered,
@@ -42,9 +48,9 @@ export default () => {
         text,
         options: values(options).filter(o => o),
         selectableOptions:
-          !multiChoice || exactNumOfSelectableOptions
-            ? { exact: !multiChoice ? 1 : numOfSelectableOptions }
-            : { range: { min, max } },
+          type === QuestionType.MultiChoiceRange
+            ? { range: { min, max } }
+            : { exact: numOfSelectableOptions },
         canBeReanswered,
       }),
       signal: abortController.signal,

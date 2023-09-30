@@ -15,7 +15,6 @@ type Props = {
   step: number
   min: number
   max: number
-  defaultValue: number
 }
 
 const NumOfOptionsSlider = ({ step, min, max }: Props) => {
@@ -26,7 +25,13 @@ const NumOfOptionsSlider = ({ step, min, max }: Props) => {
   useEffect(() => {
     const subscription = watch(({ type, numOfOptions }, { name }) => {
       if (name === 'numOfOptions') {
-        if (type === QuestionType.Ranking) {
+        if (
+          [
+            QuestionType.SingleChoice,
+            QuestionType.MultiChoiceExact,
+            QuestionType.MultiChoiceRange,
+          ].includes(type)
+        ) {
           for (let n = numOfOptions + 1; n <= MAX_NUM_OF_QUESTION_OPTIONS; n++) {
             resetField(`options.${n}` as never)
           }

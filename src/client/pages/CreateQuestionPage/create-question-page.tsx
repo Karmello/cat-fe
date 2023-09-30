@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
-import { Button, Divider, Header } from 'client/semantic-imports'
+import { Button, Divider } from 'client/semantic-imports'
 import { QuestionModal } from 'client/components'
 import { SectionContainer } from 'client/ui-building-blocks'
 import { useCreateQuestion } from 'client/api'
@@ -17,13 +18,12 @@ import {
 } from 'client/services'
 
 import TopSection from './TopSection/top-section'
-import ExampleQuestionPopulator from './ExampleQuestionPopulator/example-question-populator'
 import NewQuestionForm from './NewQuestionForm/new-question-form'
 import QuestionPreview from './QuestionPreview/question-preview'
+import NEW_QUESTION_EXAMPLES from './new-question-examples'
 
 import globalStyles from 'client/styles/globals.module.scss'
 import styles from './create-question-page.module.scss'
-import { QuestionType } from 'atw-shared/utils'
 
 const CreateQuestionPage = () => {
   const { t } = useTranslation()
@@ -42,7 +42,7 @@ const CreateQuestionPage = () => {
     isLoading: isCreatingQuestion,
   } = useCreateQuestion()
 
-  const defaultValues = getCreateQuestionInitialValues(QuestionType.Ranking)
+  const defaultValues = getCreateQuestionInitialValues(QuestionType.SingleChoice)
 
   const form = useForm<CreateQuestionFormValues>({
     mode: 'onSubmit',
@@ -55,7 +55,7 @@ const CreateQuestionPage = () => {
   useEffect(() => {
     const subscription = watch(({ type }, { name }) => {
       if (name === 'type') {
-        reset(getCreateQuestionInitialValues(type))
+        reset(getCreateQuestionInitialValues(type), { keepDefaultValues: true })
       }
     })
     return () => subscription.unsubscribe()
@@ -94,6 +94,12 @@ const CreateQuestionPage = () => {
     }
   }
 
+  const onExampleClick = () => {
+    form.reset(NEW_QUESTION_EXAMPLES[form.getValues().type], {
+      keepDefaultValues: true,
+    })
+  }
+
   return (
     <FormProvider {...form}>
       <SectionContainer
@@ -105,24 +111,26 @@ const CreateQuestionPage = () => {
           {!displayPreview && (
             <>
               <TopSection />
-              <Divider hidden section />
-              <Divider hidden section />
-              <Header as="h4" content="Examples" dividing className={globalStyles.text} />
-              <ExampleQuestionPopulator form={form} />
               <Divider section hidden />
               <Divider />
             </>
           )}
-          <div className={styles.previewBtnContainer}>
+          <Button
+            floated="right"
+            className={globalStyles.tertiaryBtn}
+            content={
+              displayPreview ? t('common.buttons.edit') : t('common.buttons.preview')
+            }
+            onClick={onTogglePreview}
+          />
+          {!displayPreview && (
             <Button
               floated="right"
+              content={t('common.buttons.example')}
+              onClick={onExampleClick}
               className={globalStyles.tertiaryBtn}
-              content={
-                displayPreview ? t('common.buttons.edit') : t('common.buttons.preview')
-              }
-              onClick={onTogglePreview}
             />
-          </div>
+          )}
           <Divider section hidden clearing />
           <Divider hidden section />
           {displayPreview ? (

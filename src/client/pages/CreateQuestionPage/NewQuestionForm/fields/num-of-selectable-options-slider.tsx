@@ -6,7 +6,6 @@ import { Segment, Divider } from 'client/semantic-imports'
 
 import RenderMark from '../render-mark'
 import globalStyles from 'client/styles/globals.module.scss'
-import NumOfSelectableOptionsRadio from './num-of-selectable-options-radio'
 
 const NumOfSelectableOptionsSlider = () => {
   const { t } = useTranslation()
@@ -31,7 +30,6 @@ const NumOfSelectableOptionsSlider = () => {
         )} (${numOfSelectableOptions})`}
       </div>
       <Divider hidden />
-      <NumOfSelectableOptionsRadio />
       {!hideSlider ? (
         <Segment basic>
           <Controller

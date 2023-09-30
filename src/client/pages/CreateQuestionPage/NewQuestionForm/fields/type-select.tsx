@@ -14,12 +14,20 @@ const TypeSelect = () => {
   const options = useMemo(() => {
     return [
       {
-        value: QuestionType.Ranking,
-        text: t(`createQuestionPage.fields.type.options.${QuestionType.Ranking}`),
+        value: QuestionType.SingleChoice,
+        text: t('createQuestionPage.fields.type.options.singleChoice'),
+      },
+      {
+        value: QuestionType.MultiChoiceExact,
+        text: t('createQuestionPage.fields.type.options.multiChoiceExact'),
+      },
+      {
+        value: QuestionType.MultiChoiceRange,
+        text: t('createQuestionPage.fields.type.options.multiChoiceRange'),
       },
       {
         value: QuestionType.Rating,
-        text: t(`createQuestionPage.fields.type.options.${QuestionType.Rating}`),
+        text: t('createQuestionPage.fields.type.options.rating'),
       },
     ]
   }, [t])
