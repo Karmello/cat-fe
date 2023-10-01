@@ -128,7 +128,7 @@ const Question = ({ questionId, questionsData }: Props) => {
     }
   }
 
-  const question = questionData?.data[0]
+  const question = !isLoadingQuestion ? questionData?.data[0] : null
 
   useEffect(() => {
     if (
