@@ -53,15 +53,13 @@ const CreateQuestionPage = () => {
   const { handleSubmit, reset, getValues, watch } = form
 
   useEffect(() => {
-    const subscription = watch(
-      ({ type, categories, text, canBeReanswered }, { name }) => {
-        if (name === 'type') {
-          reset(getCreateQuestionInitialValues(type, categories, text, canBeReanswered), {
-            keepDefaultValues: true,
-          })
-        }
+    const subscription = watch(({ type }, { name }) => {
+      if (name === 'type') {
+        reset(getCreateQuestionInitialValues(type), {
+          keepDefaultValues: true,
+        })
       }
-    )
+    })
     return () => subscription.unsubscribe()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -98,6 +96,11 @@ const CreateQuestionPage = () => {
     }
   }
 
+  const onResetBtnClick = e => {
+    e.preventDefault()
+    reset()
+  }
+
   const onExampleClick = () => {
     form.reset(NEW_QUESTION_EXAMPLES[form.getValues().type], {
       keepDefaultValues: true,
@@ -119,31 +122,45 @@ const CreateQuestionPage = () => {
               <Divider />
             </>
           )}
-          <Button
-            floated="right"
-            className={globalStyles.tertiaryBtn}
-            content={
-              displayPreview ? t('common.buttons.edit') : t('common.buttons.preview')
-            }
-            onClick={onTogglePreview}
-          />
           {!displayPreview && (
-            <Button
-              floated="right"
-              content={t('common.buttons.example')}
-              onClick={onExampleClick}
-              className={globalStyles.tertiaryBtn}
-            />
+            <div className={globalStyles.centered}>
+              <Button
+                content={t('common.buttons.example')}
+                onClick={onExampleClick}
+                className={globalStyles.tertiaryBtn}
+              />
+              <Button
+                content={t('common.buttons.reset')}
+                onClick={onResetBtnClick}
+                className={globalStyles.tertiaryBtn}
+              />
+              <Button
+                className={globalStyles.primaryBtn}
+                content={t('common.buttons.preview')}
+                onClick={onTogglePreview}
+              />
+            </div>
           )}
-          <Divider section hidden clearing />
-          <Divider hidden section />
           {displayPreview ? (
-            <QuestionPreview formValues={getValues()} />
+            <>
+              <QuestionPreview formValues={getValues()} />
+              <div className={globalStyles.centered}>
+                <Button
+                  className={globalStyles.primaryBtn}
+                  content={t('common.buttons.edit')}
+                  onClick={onTogglePreview}
+                />
+              </div>
+            </>
           ) : (
-            <NewQuestionForm
-              onSubmit={handleCreateQuestion}
-              isCreatingQuestion={isCreatingQuestion}
-            />
+            <>
+              <Divider hidden section />
+              <Divider hidden section />
+              <NewQuestionForm
+                onSubmit={handleCreateQuestion}
+                isCreatingQuestion={isCreatingQuestion}
+              />
+            </>
           )}
         </div>
       </SectionContainer>

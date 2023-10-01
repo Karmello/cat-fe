@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { useFormContext } from 'react-hook-form'
-import isEmpty from 'lodash/isEmpty'
 
 import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
@@ -26,17 +25,7 @@ type Props = {
 const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
   const { t } = useTranslation()
 
-  const {
-    handleSubmit,
-    formState: { errors, isDirty },
-    reset,
-    getValues,
-  } = useFormContext<CreateQuestionFormValues>()
-
-  const onResetBtnClick = e => {
-    e.preventDefault()
-    reset()
-  }
+  const { handleSubmit, getValues } = useFormContext<CreateQuestionFormValues>()
 
   const { type, numOfOptions } = getValues()
 
@@ -50,10 +39,10 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
         <TypeSelect />
         <Divider hidden />
         <Divider hidden />
-        <CategoriesAutocomplete isLoading={isCreatingQuestion} />
-        <Divider hidden />
-        <Divider hidden />
         <TextInput isLoading={isCreatingQuestion} />
+        <Divider hidden />
+        <Divider hidden />
+        <CategoriesAutocomplete isLoading={isCreatingQuestion} />
         <Divider hidden />
         <Divider hidden />
         <CanBeReansweredCheckbox />
@@ -98,12 +87,6 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
         )}
         <Divider hidden section />
         <div className={globalStyles.centered}>
-          <Button
-            content={t('common.buttons.reset')}
-            disabled={isCreatingQuestion || (!isDirty && isEmpty(errors))}
-            onClick={onResetBtnClick}
-            className={globalStyles.secondaryBtn}
-          />
           <Button
             type="submit"
             loading={isCreatingQuestion}
