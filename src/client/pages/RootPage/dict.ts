@@ -9,8 +9,8 @@ export default {
       browse: {
         label: 'Browse',
         items: {
-          all: 'All',
-          random: 'Random',
+          all: 'All queries',
+          random: 'Randomly',
         },
       },
       create: 'Create',
