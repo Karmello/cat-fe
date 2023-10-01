@@ -7,7 +7,7 @@ export default {
         icon: 'idea',
         header: 'About',
         content: [
-          'This app was created to collect opinions and show reliable statistics without manipulating them. It can be considered a tool for building an authentic source of truth for all of us.',
+          "The Numbers Don't Lie app was created to collect opinions and show reliable statistics without manipulating them. It can be considered a tool for building an authentic source of truth for all of us.",
           'Please contribute.',
         ],
       },
@@ -42,7 +42,7 @@ export default {
         icon: 'idea',
         header: 'Aplikacja',
         content: [
-          'Ask The World ma ułatwiać pozyskiwanie opinii, gromadzić i udostępniać wiarygodne i niezmanipulowane statystyki. Będąc stałym użytkownikiem możesz przyczynić się do zbudowania autentycznego źródła informacji.',
+          "Numbers Don't Lie ma ułatwiać pozyskiwanie opinii, gromadzić i udostępniać wiarygodne i niezmanipulowane statystyki. Będąc stałym użytkownikiem możesz przyczynić się do zbudowania autentycznego źródła informacji.",
           'Dorzuć swoje trzy grosze.',
         ],
       },

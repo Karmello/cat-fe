@@ -5,7 +5,7 @@ import unset from 'lodash/unset'
 import { Lang } from 'atw-shared/utils'
 import { Theme } from 'react-toastify'
 
-const ROOT_KEY = 'ask-the-world-app'
+const ROOT_KEY = 'nums-dont-lie-app'
 
 const getRootConfig = (): string | null => {
   let value

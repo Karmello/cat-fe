@@ -1,9 +1,9 @@
 import { SemanticICONS, SemanticCOLORS } from 'client/semantic-imports'
 import { Lang } from 'atw-shared/utils'
 
-export const APP_NAME = 'Ask The World'
-export const APP_NAME_SHORT = 'ATW'
-export const APP_EMAIL = 'app.ask.the.world@gmail.com'
+export const APP_NAME = "Nums Don't Lie"
+export const APP_NAME_SHORT = 'NDL'
+export const APP_EMAIL = 'numsdontlie@gmail.com'
 export const STRIPE_HOME_PAGE = 'https://stripe.com'
 
 export const AVATAR_SIZE = 300

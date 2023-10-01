@@ -1,6 +1,6 @@
 const html = document.querySelector('html')
 
-const localConfig = JSON.parse(window.localStorage['ask-the-world-app'] || null)
+const localConfig = JSON.parse(window.localStorage['nums-dont-lie-app'] || null)
 
 if (
   localConfig?.authUser &&
