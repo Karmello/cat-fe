@@ -14,8 +14,8 @@ export default {
           'You are about to terminate your question. The question will stay visible, although no one will ever be able to answer it anymore. The action is irreversible. Are you sure you want to proceed ?',
       },
       reportQuestion: {
-        header: 'Reporting the question',
-        description: 'What is the reason you are reporting the question ?',
+        header: 'Reporting a query',
+        description: 'What is the reason you are reporting this query ?',
         reasons: {
           [ReportReason.BadContent]: 'It has got an inappropriate content',
           [ReportReason.Duplicate]: 'It is a duplicate',

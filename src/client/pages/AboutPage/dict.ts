@@ -15,11 +15,11 @@ export default {
         icon: 'cube',
         header: 'Rules',
         content: [
-          '- use only English language',
+          '- use only English language when creating queries',
           '- do not use offensive words',
-          '- do not duplicate data, check for similar query before creating one',
+          '- do not duplicate data, check for similar queries before creating new one',
           '- report any query that in your opinion does not follow the rules',
-          '- the most active users list is based on a number of queries created + queries submissions',
+          '- most active users are determined by a [queries created + queries submissions] count',
         ],
       },
       {

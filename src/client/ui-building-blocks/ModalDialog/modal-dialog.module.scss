@@ -19,11 +19,13 @@
   display: flex !important;
   align-items: center !important;
   height: 45px !important;
-  margin-top: 5px !important;
+  margin-top: 8px !important;
+  border-bottom: 1px solid var(--border) !important;
 }
 
-.header {
-  border-bottom: 1px solid var(--border) !important;
+.header i {
+  position: relative;
+  top: -0.75px;
 }
 
 .actions {

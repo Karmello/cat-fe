@@ -50,9 +50,9 @@ export default {
       invalidChars: 'contains invalid character(s)',
     },
     question: {
-      selectExactly: 'Select exactly {{ count }} answers',
-      selectExactly_one: 'Select exactly {{ count }} answer',
-      selectBetween: 'Select between {{ min }} and {{ max }} answers',
+      selectExactly: 'Select exactly {{ count }} options',
+      selectExactly_one: 'Select exactly {{ count }} option',
+      selectBetween: 'Select between {{ min }} and {{ max }} options',
       canBeReanswered: 'you may reanswer it later',
       cannotBeReanswered: 'not allowed to reanswer',
     },

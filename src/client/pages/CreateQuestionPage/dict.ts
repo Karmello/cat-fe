@@ -26,7 +26,7 @@ export default {
       canBeReanswered: 'Allow to resubmit',
     },
     message:
-      'Please use English language and be careful when filling in this form, as you will not be able to edit this data later. You can preview your question before clicking create.',
+      'Please use English language and be careful when filling in this form, as you will not be able to edit this data later. You can preview your new query before clicking create.',
   },
   [Lang.PL]: {
     header: 'Nowa ankieta',
