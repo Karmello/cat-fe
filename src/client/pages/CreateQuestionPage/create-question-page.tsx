@@ -161,6 +161,7 @@ const CreateQuestionPage = () => {
                 onSubmit={handleCreateQuestion}
                 isCreatingQuestion={isCreatingQuestion}
               />
+              <Divider hidden section />
             </>
           )}
         </div>
