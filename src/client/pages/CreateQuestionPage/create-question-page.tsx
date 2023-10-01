@@ -143,7 +143,6 @@ const CreateQuestionPage = () => {
           )}
           {displayPreview ? (
             <>
-              <QuestionPreview formValues={getValues()} />
               <div className={globalStyles.centered}>
                 <Button
                   className={globalStyles.primaryBtn}
@@ -151,6 +150,8 @@ const CreateQuestionPage = () => {
                   onClick={onTogglePreview}
                 />
               </div>
+              <Divider hidden section />
+              <QuestionPreview formValues={getValues()} />
             </>
           ) : (
             <>

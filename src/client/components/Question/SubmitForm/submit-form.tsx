@@ -190,7 +190,6 @@ const SubmitForm = ({
           </div>
         )}
       </Form>
-      <Divider section hidden />
     </>
   )
 }
