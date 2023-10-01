@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useLocation } from 'react-router-dom'
 
 import { ApiUrlPath, AppMsg } from 'atw-shared/utils'
-import { MIN_REQ_TIME_MS, TEN_MINUTES_IN_MS } from 'client/utils'
+import { TEN_MINUTES_IN_MS } from 'client/utils'
 import { fetch, getAbortController } from 'client/services'
 
 type TData = {
@@ -22,11 +22,7 @@ export default () => {
 
   const getStats = async () => {
     const abortController = getAbortController(25)
-    const res = await fetch(
-      ApiUrlPath.GetStats,
-      { signal: abortController.signal },
-      MIN_REQ_TIME_MS * 4
-    )
+    const res = await fetch(ApiUrlPath.GetStats, { signal: abortController.signal })
     abortController.clear()
 
     if (res.ok) {

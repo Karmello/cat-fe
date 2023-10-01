@@ -2,7 +2,7 @@ import { Lang } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'New poll',
+    header: 'New query',
     fields: {
       type: {
         label: 'Type',
@@ -14,7 +14,7 @@ export default {
           rating: 'Rating',
         },
       },
-      yourQuestion: 'Question',
+      yourQuestion: 'Description',
       answerNumber: 'Option {{ n }}',
       numOfOptions: 'Number of options to choose from',
       numOfSelectableOptions: 'Number of required options to be selected',

@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
-import { AuthenticationFormValues, MIN_INIT_REQ_TIME_MS } from 'client/utils'
+import { AuthenticationFormValues } from 'client/utils'
 
 import {
   fetch,
@@ -33,16 +33,12 @@ export default ({ authType, onSuccess, onError }: Args) => {
   const authenticateUser = async ({ credentials, token = '' }: TVariables) => {
     const abortController = getAbortController(25)
 
-    const res = await fetch(
-      ApiUrlPath.AuthenticateUser,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token },
-        body: credentials ? JSON.stringify(credentials) : null,
-        signal: abortController.signal,
-      },
-      MIN_INIT_REQ_TIME_MS
-    )
+    const res = await fetch(ApiUrlPath.AuthenticateUser, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token },
+      body: credentials ? JSON.stringify(credentials) : null,
+      signal: abortController.signal,
+    })
 
     abortController.clear()
 

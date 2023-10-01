@@ -34,8 +34,7 @@ export default () => {
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
         body: JSON.stringify(selectedIndexes),
         signal: abortController.signal,
-      },
-      150
+      }
     )
 
     abortController.clear()

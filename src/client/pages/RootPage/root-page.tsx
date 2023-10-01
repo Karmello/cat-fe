@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
 import { Filter } from 'atw-shared/utils'
-import { DEFAULT_LANG, DEFAULT_THEME, MIN_INIT_REQ_TIME_MS } from 'client/utils'
+import { DEFAULT_LANG, DEFAULT_THEME, MIN_REQ_TIME_MS } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
 import { Loader } from 'client/ui-building-blocks'
 import { DeleteAccountModal, NoAccessModal } from 'client/components'
@@ -93,11 +93,11 @@ const RootPage = () => {
         setTimeout(() => {
           setIsAppLoading(false)
           navigateTo({ path: '/home' })
-        }, MIN_INIT_REQ_TIME_MS)
+        }, MIN_REQ_TIME_MS)
       } else {
         setTimeout(() => {
           setIsAppLoading(false)
-        }, MIN_INIT_REQ_TIME_MS)
+        }, MIN_REQ_TIME_MS)
       }
     } else {
       authenticate({

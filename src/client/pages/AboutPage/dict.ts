@@ -17,9 +17,9 @@ export default {
         content: [
           '- use only English language',
           '- do not use offensive words',
-          '- do not duplicate data, check for similar question before creating one',
-          '- report any question that in your opinion does not follow the rules',
-          '- the most active users list is based on a number of surveys created + survey submissions',
+          '- do not duplicate data, check for similar query before creating one',
+          '- report any query that in your opinion does not follow the rules',
+          '- the most active users list is based on a number of queries created + queries submissions',
         ],
       },
       {

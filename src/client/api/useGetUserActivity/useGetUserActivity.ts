@@ -4,7 +4,6 @@ import qs from 'qs'
 
 import { ApiUrlPath, X_AUTH_TOKEN, AppMsg, IActivity } from 'atw-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
-import { MIN_REQ_TIME_MS } from 'client/utils'
 
 type TData = {
   data: IActivity[]
@@ -29,8 +28,7 @@ export default () => {
       {
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
         signal: abortController.signal,
-      },
-      MIN_REQ_TIME_MS * 2
+      }
     )
 
     abortController.clear()

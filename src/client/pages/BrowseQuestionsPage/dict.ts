@@ -2,11 +2,11 @@ import { Lang, Filter } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'Browse surveys',
+    header: 'Browse queries',
     fields: {
       filter: {
-        [Filter.All]: 'All surveys',
-        [Filter.Created]: 'My surveys',
+        [Filter.All]: 'All queries',
+        [Filter.Created]: 'My queries',
         [Filter.Answered]: 'Submitted',
         [Filter.NotAnswered]: 'Waiting',
         [Filter.Followed]: 'My follows',
@@ -29,7 +29,7 @@ export default {
       createdBy: 'Created by {{ username }}',
     },
     message:
-      'When filtering by categories, a survey will need to be of at least one of selected categories to show up in the list. When searching by text, content of both question and its options will be checked.',
+      'When filtering by categories, a query will need to be of at least one of selected categories to show up in the list. When searching by text, content of both - query description as well as its options - will be checked.',
   },
   [Lang.PL]: {
     header: 'Przeglądaj ankiety',

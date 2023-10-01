@@ -10,7 +10,7 @@ import {
 } from 'atw-shared/utils'
 
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
-import { CreateQuestionFormValues, MIN_REQ_TIME_MS } from 'client/utils'
+import { CreateQuestionFormValues } from 'client/utils'
 
 type TData = {
   question: IQuestion
@@ -40,26 +40,22 @@ export default () => {
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(
-      ApiUrlPath.CreateQuestion,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-        body: JSON.stringify({
-          type,
-          categories,
-          text,
-          options: values(options).filter(o => o),
-          selectableOptions:
-            type === QuestionType.MultiChoiceRange
-              ? { range: { min, max } }
-              : { exact: numOfSelectableOptions },
-          canBeReanswered,
-        }),
-        signal: abortController.signal,
-      },
-      MIN_REQ_TIME_MS * 2
-    )
+    const res = await fetch(ApiUrlPath.CreateQuestion, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+      body: JSON.stringify({
+        type,
+        categories,
+        text,
+        options: values(options).filter(o => o),
+        selectableOptions:
+          type === QuestionType.MultiChoiceRange
+            ? { range: { min, max } }
+            : { exact: numOfSelectableOptions },
+        canBeReanswered,
+      }),
+      signal: abortController.signal,
+    })
 
     abortController.clear()
 

@@ -73,7 +73,8 @@ export default (args: Args) => {
       {
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
         signal: abortController.signal,
-      }
+      },
+      0
     )
 
     abortController.clear()

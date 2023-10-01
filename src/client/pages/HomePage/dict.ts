@@ -6,40 +6,40 @@ export default {
       browse: {
         title: 'Browse',
         description:
-          'Browse through current list of surveys to see what other users have been getting information about so far.',
+          'Browse through current list of queries to see what other users have been getting information about so far.',
       },
       answer: {
         title: 'Vote',
         description:
-          'Contribute by taking part in existing surveys. Leave your vote to make our stats more reliable.',
+          'Contribute by taking part in existing queries. Leave your vote to make our stats more reliable.',
       },
       create: {
-        title: 'Ask',
+        title: 'Create',
         description:
-          'Think of an original survey this service is missing. Create it and watch how users responde to it.',
+          'Think of an original query this service is missing. Create it and watch how users responde to it.',
       },
       share: {
         title: 'Share',
         description:
-          'You can share a direct link to any survey with anyone, even with people who have not been registered here yet.',
+          'You can share a direct link to any query with anyone, even with people who have not been registered here yet.',
       },
     },
     stats: {
       user_zero: 'registered users',
       user_one: 'registered user',
       user: 'registered users',
-      question_zero: 'surveys created',
-      question_one: 'survey created',
-      question: 'surveys created',
-      answer_zero: 'survey submissions',
-      answer_one: 'survey submission',
-      answer: 'survey submissions',
+      question_zero: 'queries created',
+      question_one: 'query created',
+      question: 'queries created',
+      answer_zero: 'query submissions',
+      answer_one: 'query submission',
+      answer: 'query submissions',
     },
     latestSurveys: {
-      button: 'See latest surveys',
+      button: 'See latest queries',
     },
     createNewQuestion: {
-      button: 'Create poll',
+      button: 'Create query',
     },
     goToAuthPage: {
       button: 'Log in / Register',
@@ -48,7 +48,7 @@ export default {
       header: 'Most active users',
     },
     topQuestions: {
-      header: 'Most popular surveys',
+      header: 'Most popular queries',
     },
   },
   [Lang.PL]: {

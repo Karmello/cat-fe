@@ -43,7 +43,7 @@ export const fetch = async (
     },
   })
 
-  if (Date.now() - timestamp < minReqTimeMs) {
+  if (minReqTimeMs > 0 && Date.now() - timestamp < minReqTimeMs) {
     await new Promise(resolve =>
       setTimeout(resolve, minReqTimeMs - (Date.now() - timestamp))
     )

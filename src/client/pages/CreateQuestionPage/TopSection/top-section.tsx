@@ -17,7 +17,7 @@ const TopSection = () => {
       <div>
         <img
           src={getAssetUrl(`survey-create-${currentTheme}.png`)}
-          alt="Create new poll"
+          alt="Create new query"
           width="87px"
           height="95px"
         />

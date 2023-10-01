@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, AppMsg } from 'atw-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
-import { MIN_REQ_TIME_MS } from 'client/utils'
 
 type TData = {
   data: string[]
@@ -23,14 +22,10 @@ export default (args: Args) => {
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(
-      ApiUrlPath.GetRandomQuestions,
-      {
-        headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-        signal: abortController.signal,
-      },
-      MIN_REQ_TIME_MS * 2
-    )
+    const res = await fetch(ApiUrlPath.GetRandomQuestions, {
+      headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+      signal: abortController.signal,
+    })
 
     abortController.clear()
 
