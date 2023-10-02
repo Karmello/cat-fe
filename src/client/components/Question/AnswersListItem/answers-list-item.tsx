@@ -1,12 +1,14 @@
+import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
-import { Form } from 'client/semantic-imports'
+import { Form, Divider } from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './answers-list-item.module.scss'
 
 type Props = {
   index: number
+  ranking?: boolean
   last?: boolean
   disabled?: boolean
   marked?: boolean
@@ -19,12 +21,14 @@ type Props = {
   count?: {
     item: string
     total: string
+    average?: string
   }
   onClick?: () => void
 }
 
 const AnswersListItem = ({
   index,
+  ranking,
   last,
   disabled,
   marked,
@@ -34,6 +38,8 @@ const AnswersListItem = ({
   count,
   onClick,
 }: Props) => {
+  const { t } = useTranslation()
+
   const onItemClick = () => {
     if (disabled) {
       return
@@ -52,7 +58,7 @@ const AnswersListItem = ({
         onClick={onItemClick}
       >
         <div className={styles.rowNoCell}>
-          <p className={globalStyles.text}>{index + 1 + '.'}</p>
+          {!ranking && <p className={globalStyles.text}>{index + 1 + '.'}</p>}
         </div>
         <div className={styles.contentCell}>
           <p className={globalStyles.text}>{content}</p>
@@ -72,13 +78,29 @@ const AnswersListItem = ({
         </div>
       </div>
       {count && last ? (
-        <div className={styles.table}>
-          <div className={styles.rowNoCell} />
-          <div className={styles.contentCell} />
-          <div className={styles.rightCell}>
-            <p className={globalStyles.text}>{count.total}</p>
+        <>
+          <Divider hidden />
+          <div className={classNames(styles.table, styles.summary)}>
+            <div className={styles.rowNoCell} />
+            <div className={styles.contentCell}>
+              <p className={globalStyles.text}>{t('question.content.total')}</p>
+            </div>
+            <div className={styles.rightCell}>
+              <p className={globalStyles.text}>{count.total}</p>
+            </div>
           </div>
-        </div>
+          {ranking && (
+            <div className={classNames(styles.table, styles.summary)}>
+              <div className={styles.rowNoCell} />
+              <div className={styles.contentCell}>
+                <p className={globalStyles.text}>{t('question.content.average')}</p>
+              </div>
+              <div className={styles.rightCell}>
+                <p className={globalStyles.text}>{count.average}</p>
+              </div>
+            </div>
+          )}
+        </>
       ) : null}
     </>
   )

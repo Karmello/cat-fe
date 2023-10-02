@@ -5,7 +5,7 @@ import { useForm, Controller, UseFormReset } from 'react-hook-form'
 import { Divider, Form, Button } from 'client/semantic-imports'
 import values from 'lodash/values'
 
-import { IQuestion } from 'atw-shared/utils'
+import { IQuestion, QuestionType } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { getSubmitQuestionInitialValues } from 'client/services'
 import { useModalDialogContext } from 'client/hooks'
@@ -143,6 +143,7 @@ const SubmitForm = ({
                   return (
                     <AnswersListItem
                       key={question._id?.toString() + '_' + i}
+                      ranking={question.type === QuestionType.Rating}
                       index={i}
                       last={i === options.length - 1}
                       disabled={isAnswerListItemDisabled}

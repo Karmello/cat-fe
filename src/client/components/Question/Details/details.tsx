@@ -23,12 +23,12 @@ const Details = ({ question, questionsData }: Props) => {
     <div className={styles.container}>
       <p className={styles.paragraph}>
         <span>
-          {t('question.content.creationTimePassed', {
+          {t('question.info.creationTimePassed', {
             timePassed: humanizeFromToNow(question?.createdAt, i18n.language),
           })}
         </span>
         <span>
-          {t('question.content.creationDateTime', {
+          {t('question.info.creationDateTime', {
             dateTime: formatTimestamp(question?.createdAt, i18n.language),
           })}
         </span>
@@ -37,20 +37,20 @@ const Details = ({ question, questionsData }: Props) => {
         <>
           <p className={styles.paragraph}>
             <span>
-              {t('question.content.terminationTimePassed', {
+              {t('question.info.terminationTimePassed', {
                 timePassed: humanizeFromToNow(question?.terminatedAt, i18n.language),
               })}
             </span>
             <span>
               {question?.terminatedAt &&
-                t('question.content.terminationDateTime', {
+                t('question.info.terminationDateTime', {
                   dateTime: formatTimestamp(question?.terminatedAt, i18n.language),
                 })}
             </span>
           </p>
           <p className={styles.paragraph}>
             <span>
-              {t('question.content.liveFor', {
+              {t('question.info.liveFor', {
                 time: humanizeDuration(
                   question?.terminatedAt,
                   question?.createdAt,
@@ -64,7 +64,7 @@ const Details = ({ question, questionsData }: Props) => {
       {submittedTimes !== undefined ? (
         <p className={styles.paragraph}>
           <span>
-            {t('question.content.submittedTimes', {
+            {t('question.info.submittedTimes', {
               count: submittedTimes,
             })}
           </span>

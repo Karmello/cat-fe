@@ -1,17 +1,17 @@
 .table {
   display: flex;
   align-items: center;
-  margin-bottom: 12px;
   padding: 10px 12px;
   border-radius: 5px;
   font-size: 15px;
 }
 
-.table:not(:last-child) {
+.table:not(.summary) {
   border: 1px solid var(--highlighted-text-bg);
+  margin-bottom: 12px;
 }
 
-.table:not(.marked):not(:last-child) {
+.table:not(.marked):not(.summary) {
   border: 1px solid var(--border);
 }
 

@@ -63,28 +63,28 @@ const QuestionListItem = (props: Props) => {
           <div>
             {item.submittedTimes ? (
               <p className={globalStyles.grayText}>
-                {t('question.content.submittedTimes', {
+                {t('question.info.submittedTimes', {
                   count: item.submittedTimes,
                 })}
               </p>
             ) : null}
             {displayCreatedAtInfo && (
               <p className={globalStyles.grayText}>
-                {t('question.content.creationTimePassed', {
+                {t('question.info.creationTimePassed', {
                   timePassed: humanizeFromToNow(item.createdAt, i18n.language),
                 })}
               </p>
             )}
             {item.requestorAnsweredAt ? (
               <p className={globalStyles.grayText}>
-                {t('question.content.submissionTimePassed', {
+                {t('question.info.submissionTimePassed', {
                   timePassed: humanizeFromToNow(item.requestorAnsweredAt, i18n.language),
                 })}
               </p>
             ) : null}
             {displayTerminatedAtInfo ? (
               <p className={globalStyles.grayText}>
-                {t('question.content.terminationTimePassed', {
+                {t('question.info.terminationTimePassed', {
                   timePassed: humanizeFromToNow(item.terminatedAt, i18n.language),
                 })}
               </p>

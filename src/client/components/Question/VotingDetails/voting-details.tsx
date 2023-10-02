@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Divider } from 'client/semantic-imports'
 
-import { IQuestion } from 'atw-shared/utils'
+import { IQuestion, QuestionType } from 'atw-shared/utils'
 
 import { getStatsData, getVotesData, NoSwipeable } from './helpers'
 import { SIZE_CONFIG } from './constants'
@@ -25,6 +25,18 @@ const VotingDetails = ({ question }: Props) => {
   const statsData = getStatsData(votesData, totalVotesNum)
   const columnChartData = statsData.filter(item => item.votes > 0)
 
+  const average =
+    question.type === QuestionType.Rating
+      ? (
+          columnChartData.reduce(
+            (acc, current) => (acc += current.no * current.votes),
+            0
+          ) / totalVotesNum
+        )
+          .toFixed(1)
+          .toString()
+      : ''
+
   return (
     <div className={styles.container}>
       <div className={styles.tableContainer}>
@@ -40,6 +52,7 @@ const VotingDetails = ({ question }: Props) => {
               <AnswersListItem
                 key={i}
                 index={i}
+                ranking={question.type === QuestionType.Rating}
                 last={i === question.options.length - 1}
                 marked={
                   i < question.options.length &&
@@ -50,6 +63,7 @@ const VotingDetails = ({ question }: Props) => {
                 count={{
                   item: votesCount,
                   total: (totalVotesNum || 0) + 'x',
+                  average,
                 }}
               />
             )

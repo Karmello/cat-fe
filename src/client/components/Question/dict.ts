@@ -22,7 +22,7 @@ export default {
       follow: 'Follow',
       unfollow: 'Unfollow',
     },
-    content: {
+    info: {
       creationTimePassed: 'Created {{ timePassed }}',
       terminationTimePassed: 'Terminated {{ timePassed }}',
       submissionTimePassed: 'Answered {{ timePassed }}',
@@ -31,6 +31,10 @@ export default {
       submittedTimes_one: 'Answered by {{ count }} user',
       submittedTimes: 'Answered by {{ count }} users',
       liveFor: 'Live for {{ time }}',
+    },
+    content: {
+      total: 'Total',
+      average: 'Average',
     },
   },
   [Lang.PL]: {
@@ -54,7 +58,7 @@ export default {
       follow: 'Obserwuj',
       unfollow: 'Nie obserwuj',
     },
-    content: {
+    info: {
       creationTimePassed: 'Utworzono {{ timePassed }}',
       terminationTimePassed: 'Zakończono {{ timePassed }}',
       submissionTimePassed: 'Odpowiedziano {{ timePassed }}',
@@ -63,6 +67,10 @@ export default {
       submittedTimes_one: 'Odpowiedział {{ count }} użytkownik',
       submittedTimes: 'Odpowiedziało {{ count }} użytkowników',
       liveFor: 'Dostępna przez {{ time }}',
+    },
+    content: {
+      total: 'Razem',
+      average: 'Średnia',
     },
   },
 }

@@ -141,19 +141,19 @@ const CreateQuestionPage = () => {
               />
             </div>
           )}
-          {displayPreview ? (
+          {displayPreview && (
             <>
+              <QuestionPreview formValues={getValues()} />
               <div className={globalStyles.centered}>
                 <Button
-                  className={globalStyles.primaryBtn}
-                  content={t('common.buttons.edit')}
+                  className={globalStyles.tertiaryBtn}
+                  content={t('common.buttons.back')}
                   onClick={onTogglePreview}
                 />
               </div>
-              <Divider hidden section />
-              <QuestionPreview formValues={getValues()} />
             </>
-          ) : (
+          )}
+          {!displayPreview && (
             <>
               <Divider hidden section />
               <Divider hidden section />

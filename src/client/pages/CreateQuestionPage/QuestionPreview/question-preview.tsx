@@ -27,6 +27,7 @@ const QuestionPreview = ({ formValues }: Props) => {
   const [min, max] = rangeOfSelectableOptions
 
   const question = {
+    type,
     createdAt: Date.now(),
     categories,
     text,
