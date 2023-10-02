@@ -50,11 +50,11 @@ export default {
         icon: 'cube',
         header: 'Zasady',
         content: [
-          '- dodawaj ankiety tylko w języku angielskim',
+          '- dodawaj sondy tylko w języku angielskim',
           '- nie używaj wulgarnych słów',
-          '- nie duplikuj danych, poszukaj podobnej ankiety zanim ją dodasz',
-          '- zgłaszaj ankiety, które według ciebie łamią te zasady',
-          '- lista najbardziej aktywnych użytkowników jest wyświetlana w oparciu o liczbę dodanych ankiet + liczbę ankiet z odpowiedzią',
+          '- nie duplikuj danych, poszukaj podobnych sond zanim dodasz własną',
+          '- zgłaszaj sondy, które według ciebie łamią te zasady',
+          '- najaktywniejsi użytkownicy są ustalani na podstawie liczby [dodanych sond + zagłosowań]',
         ],
       },
       {

@@ -56,37 +56,37 @@ export default {
       browse: {
         title: 'Przeglądaj',
         description:
-          'Przeglądnij listę ankiet i zobacz jakie tematy do tej pory interesowały innych użytkowników.',
+          'Przeglądnij listę sond i zobacz jakie tematy do tej pory interesowały innych użytkowników.',
       },
       answer: {
         title: 'Głosuj',
         description:
-          'Odpowiedz na któreś z utworzonych pytań. Oddaj swój głos, aby statystyki były bardziej wiarygodne.',
+          'Odpowiedz na którąś z utworzonych sond. Oddaj swój głos, aby statystyki były bardziej wiarygodne.',
       },
       create: {
-        title: 'Dodawaj ankiety',
+        title: 'Dodawaj',
         description:
-          'Jeśli masz pomysł na ciekawą ankietę dodaj ją, żeby poznać opinię innych użytkowników.',
+          'Jeśli masz pomysł na ciekawą sondę dodaj ją, żeby poznać opinię innych użytkowników.',
       },
       share: {
         title: 'Udostępniaj',
         description:
-          'Link do ankiety możesz udostepnić każdemu, nawet ludziom, którzy nie utworzyli jeszcze konta.',
+          'Link do sondy możesz udostepnić każdemu, nawet ludziom, którzy nie utworzyli jeszcze konta.',
       },
     },
     stats: {
       user_one: 'użytkownik',
       user: 'użytkowników',
-      question_one: 'ankieta',
-      question: 'ankiet(y)',
+      question_one: 'sonda',
+      question: 'sond(y)',
       answer_one: 'zagłosowanie',
       answer: 'zagłosowan(ia)',
     },
     latestSurveys: {
-      button: 'Ostatnio dodane ankiety',
+      button: 'Najnowsze sondy',
     },
     createNewQuestion: {
-      button: 'Utwórz głosowanie',
+      button: 'Utwórz sondę',
     },
     goToAuthPage: {
       button: 'Zaloguj / Zarejestruj',
@@ -95,7 +95,7 @@ export default {
       header: 'Najaktywniejsi użytkownicy',
     },
     topQuestions: {
-      header: 'Najpopularniejsze ankiety',
+      header: 'Najpopularniejsze sondy',
     },
   },
 }

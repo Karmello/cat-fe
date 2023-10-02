@@ -32,7 +32,7 @@ export default {
       'When filtering by categories, a query will need to be of at least one of selected categories to show up in the list. When searching by text, content of both - query description as well as its options - will be checked.',
   },
   [Lang.PL]: {
-    header: 'Przeglądaj ankiety',
+    header: 'Przeglądaj sondy',
     fields: {
       filter: {
         [Filter.All]: 'Wszystkie',
@@ -59,6 +59,6 @@ export default {
       createdBy: 'Utworzone przez {{ username }}',
     },
     message:
-      'Filtrując przez kategorie, wyświetlone zostaną ankiety, które należą do przynajmniej jednej z wybranych przez ciebie kategorii. Tekst wyszukiwany jest zarówno w treści pytania jak i w odpowiedziach.',
+      'Filtrując przez kategorie, wyświetlone zostaną sondy, które należą do przynajmniej jednej z wybranych przez ciebie kategorii. Tekst wyszukiwany jest w opisie sondy i w jej opcjach.',
   },
 }

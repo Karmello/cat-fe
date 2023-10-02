@@ -43,15 +43,15 @@ export default {
       fullAccount: 'Pełne konto',
     },
     stats: {
-      question_zero: 'ankiet',
-      question_one: 'ankieta',
-      question: 'ankiet(y)',
+      question_zero: 'sond',
+      question_one: 'sonda',
+      question: 'sond(y)',
       answer_zero: 'zagłosowań',
       answer_one: 'zagłosowanie',
       answer: 'zagłosowan(ia)',
     },
     buttons: {
-      goToQuestions: 'Przeglądaj ankiety',
+      goToQuestions: 'Przeglądaj sondy',
     },
     contextMenu: {
       changeAvatar: 'Zmień zdjęcie profilowe',

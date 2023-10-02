@@ -43,16 +43,16 @@ export default {
     modals: {
       deleteQuestion: {
         header: 'Uwaga',
-        description: 'Twoja ankieta zostanie usunięta. Czy na pewno chcesz kontynuować ?',
+        description: 'Twoja sonda zostanie usunięta. Czy na pewno chcesz kontynuować ?',
       },
       terminateQuestion: {
         header: 'Uwaga',
         description:
-          'Twoja ankieta zostanie zamknięta. Pozostanie widoczna dla użytkowników, ale nie będzie już można udzielić na nią odpowiedzi. Ta zmiana jest nieodwracalna. Czy na pewno chcesz kontynuować ?',
+          'Twoja sonda zostanie zamknięta. Pozostanie widoczna dla użytkowników, ale nie będzie już można udzielić na nią odpowiedzi. Ta zmiana jest nieodwracalna. Czy na pewno chcesz kontynuować ?',
       },
       reportQuestion: {
         header: 'Zgłaszanie problemu',
-        description: 'Co jest nie tak z tą ankietą ?',
+        description: 'Co jest nie tak z tą sondą ?',
         reasons: {
           [ReportReason.BadContent]: 'Zawiera niestosowną treść',
           [ReportReason.Duplicate]: 'To duplikat',

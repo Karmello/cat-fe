@@ -11,7 +11,7 @@ export default {
           multiChoiceExact:
             'Multiple choice (exact number of required options to be selected)',
           multiChoiceRange: 'Multiple choice (range of required options to be selected)',
-          rating: 'Rating',
+          rating: 'Rating (1-5, 1-10)',
         },
       },
       yourQuestion: 'Description',
@@ -29,29 +29,29 @@ export default {
       'Please use English language and be careful when filling in this form, as you will not be able to edit this data later. You can preview your new query before clicking create.',
   },
   [Lang.PL]: {
-    header: 'Nowa ankieta',
+    header: 'Nowa sonda',
     fields: {
       type: {
         label: 'Rodzaj',
         options: {
           singleChoice: 'Pojedynczy wybór',
-          multiChoiceExact: 'Wielokrotny wybór (dokładna liczba wymaganych odpowiedzi)',
-          multiChoiceRange: 'Wielokrotny wybór (przedział wymaganych odpowiedzi)',
-          rating: 'Rating',
+          multiChoiceExact: 'Wielokrotny wybór (dokładna liczba odpowiedzi)',
+          multiChoiceRange: 'Wielokrotny wybór (liczba odpowiedzi z przedziału)',
+          rating: 'Ocena (1-5, 1-10)',
         },
       },
-      yourQuestion: 'Treść pytania',
+      yourQuestion: 'Opis',
       answerNumber: 'Opcja {{ n }}',
-      numOfOptions: 'Liczba opcji',
-      numOfSelectableOptions: 'Number of required answers to be selected',
+      numOfOptions: 'Ilość opcji',
+      numOfSelectableOptions: 'Ilość wymaganych odpowiedzi',
       categories: {
         label: 'Kategorie',
         placeholder: 'wybierz (max 3) ...',
         noResultsMessage: 'Pusto',
       },
-      canBeReanswered: 'Pozwól na zmianę odpowiedzi',
+      canBeReanswered: 'Możliwa zmiana odpowiedzi',
     },
     message:
-      'Używaj wyłącznie języka angielskiego. Upewnij się, że formularz jest wypełniony poprawnie, ponieważ tych danych nie będziesz już mógł później edytować. Możesz wyświetlić podgląd ankiety zanim ją dodasz.',
+      'Używaj wyłącznie języka angielskiego. Upewnij się, że formularz jest wypełniony poprawnie, ponieważ tych danych nie będziesz już mógł później edytować. Możesz wyświetlić podgląd swojej sondy zanim ją dodasz.',
   },
 }
