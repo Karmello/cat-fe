@@ -40,6 +40,7 @@ const UsernameInput = ({ form, isLoading, apiErrors }: Props) => {
         placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
         maxLength={USERNAME_MAX_LENGTH}
         autoComplete="off"
+        spellCheck={false}
       />
     )
   }, [register, t])

@@ -37,6 +37,7 @@ const CurrentPasswordInput = ({ form, isLoading }: Props) => {
           type={!showPassword && 'password'}
           maxLength={PASSWORD_MAX_LENGTH}
           autoComplete="current-password"
+          spellCheck={false}
         />
         <i
           className={showPassword ? 'eye slash icon' : 'eye icon'}

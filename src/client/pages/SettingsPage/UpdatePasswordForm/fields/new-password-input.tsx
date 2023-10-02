@@ -50,6 +50,7 @@ const NewPasswordInput = ({ form, isLoading }: Props) => {
           placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
           maxLength={PASSWORD_MAX_LENGTH}
           autoComplete="new-password"
+          spellCheck={false}
         />
         <i
           className={showPassword ? 'eye slash icon' : 'eye icon'}

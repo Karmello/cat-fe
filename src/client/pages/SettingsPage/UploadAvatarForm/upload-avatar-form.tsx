@@ -142,7 +142,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
           </div>
         </div>
       </div>
-      <Divider hidden />
       <Divider section />
       <div className={globalStyles.centered}>
         <Button
