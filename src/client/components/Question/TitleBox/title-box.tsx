@@ -31,11 +31,11 @@ const TitleBox = ({ question, questionsData }: Props) => {
 
   return (
     <div className={styles.titleBox}>
-      <div className={styles.top}>
+      <Categories question={question} />
+      <div className={styles.flex}>
         <div>
           {question && (
             <>
-              <Categories question={question} />
               <div
                 className={classNames(globalStyles.text, styles.text)}
                 style={{
@@ -57,6 +57,7 @@ const TitleBox = ({ question, questionsData }: Props) => {
       </div>
       {question && question._id && authUser ? (
         <>
+          <Divider hidden />
           <Divider />
           <Details question={question} questionsData={questionsData} />
         </>
