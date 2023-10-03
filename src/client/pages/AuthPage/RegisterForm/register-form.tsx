@@ -11,12 +11,15 @@ import { getLocalLastUserConfig, parseApiErrors, startUserSocket } from 'client/
 import { useEnvContext, useAppContext, usePage } from 'client/hooks'
 import { useRegisterUser } from 'client/api'
 
-import EmailInput from './fields/email-input'
-import UsernameInput from './fields/username-input'
+import {
+  NewEmailInput,
+  NewUsernameInput,
+  DateOfBirthPicker,
+  CountryAutocomplete,
+  SexCheckbox,
+} from 'client/ui-building-blocks'
+
 import PasswordInput from './fields/password-input'
-import DateOfBirthPicker from './fields/date-of-birth-picker'
-import CountryAutocomplete from './fields/country-autocomplete'
-import SexCheckbox from './fields/sex-checkbox'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './register-form.module.scss'
@@ -108,9 +111,9 @@ const RegisterForm = ({ setActiveForm }: Props) => {
   return (
     <FormProvider {...form}>
       <Form onSubmit={onSubmit}>
-        <EmailInput isLoading={isRegistering} apiErrors={apiErrors} />
+        <NewEmailInput isLoading={isRegistering} apiErrors={apiErrors} />
         <Divider hidden />
-        <UsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
+        <NewUsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
         <Divider hidden />
         <PasswordInput isLoading={isRegistering} />
         <Divider hidden />

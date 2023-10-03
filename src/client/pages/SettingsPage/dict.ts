@@ -29,21 +29,6 @@ export default {
         },
       },
     },
-    userDetails: {
-      fields: {
-        username: 'Username',
-        dateOfBirth: {
-          label: 'Date of birth',
-          placeholder: 'DD-MM-YYYY',
-          format: 'DD-MM-YYYY',
-        },
-        country: {
-          label: 'Country of residence',
-          placeholder: 'select ...',
-        },
-        sex: 'Sex',
-      },
-    },
     avatar: {
       sliders: {
         zoom: 'Zoom',
@@ -51,11 +36,6 @@ export default {
       },
       messages: {
         warning: 'Allowed formats: png, jpg, jpeg.',
-      },
-    },
-    password: {
-      fields: {
-        currentPassword: 'Current password',
       },
     },
     payment: {
@@ -105,16 +85,6 @@ export default {
     },
     userDetails: {
       fields: {
-        username: 'Nazwa użytkownika',
-        dateOfBirth: {
-          label: 'Data urodzenia',
-          placeholder: 'DD-MM-RRRR',
-          format: 'DD-MM-YYYY',
-        },
-        country: {
-          label: 'Miejsce zamieszkania',
-          placeholder: 'wybierz ...',
-        },
         sex: 'Płeć',
       },
     },
@@ -125,11 +95,6 @@ export default {
       },
       messages: {
         warning: 'Dostępny format zdjęć: png, jpg, jpeg.',
-      },
-    },
-    password: {
-      fields: {
-        currentPassword: 'Aktualne hasło',
       },
     },
     payment: {

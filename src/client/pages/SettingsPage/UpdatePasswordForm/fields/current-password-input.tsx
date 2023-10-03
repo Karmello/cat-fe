@@ -48,7 +48,7 @@ const CurrentPasswordInput = ({ isLoading }: Props) => {
   return (
     <Form.Input
       control={currentPasswordInput}
-      label={t('settingsPage.password.fields.currentPassword')}
+      label={t('common.password.currentPassword')}
       disabled={isLoading}
       error={
         errors.currentPassword

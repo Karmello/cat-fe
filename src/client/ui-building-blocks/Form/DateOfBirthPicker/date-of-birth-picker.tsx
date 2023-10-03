@@ -3,10 +3,10 @@ import { Controller, useFormContext } from 'react-hook-form'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 import { useTranslation } from 'react-i18next'
 
-import { Form } from 'client/semantic-imports'
 import { USER_MIN_DATE_OF_BIRTH } from 'atw-shared/utils'
 import { DATE_PICKER_LOCALES, DEFAULT_THEME } from 'client/utils'
 import { getLocalLastUserConfig } from 'client/services'
+import { Form } from 'client/semantic-imports'
 
 type Props = {
   isLoading: boolean
@@ -48,8 +48,8 @@ const DateOfBirthPicker = ({ isLoading }: Props) => {
                   }
                 }}
                 value={value ? new Date(value) : null}
-                format={t('authPage.register.fields.dateOfBirth.format')}
-                placeholder={t('authPage.register.fields.dateOfBirth.placeholder')}
+                format={t('common.dateOfBirth.format')}
+                placeholder={t('common.dateOfBirth.placeholder')}
                 minDate={new Date(USER_MIN_DATE_OF_BIRTH)}
                 maxDate={new Date()}
                 autoComplete="off"
@@ -59,7 +59,7 @@ const DateOfBirthPicker = ({ isLoading }: Props) => {
                 clearIcon={null}
               />
             )}
-            label={t('authPage.register.fields.dateOfBirth.label')}
+            label={t('common.dateOfBirth.label')}
             disabled={isLoading}
             error={
               errors.dateOfBirth

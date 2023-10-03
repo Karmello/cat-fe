@@ -4,29 +4,11 @@ export default {
   [Lang.EN]: {
     register: {
       header: 'Register',
-      fields: {
-        username: 'Username',
-        password: 'Password',
-        dateOfBirth: {
-          label: 'Date of birth',
-          placeholder: 'DD-MM-YYYY',
-          format: 'DD-MM-YYYY',
-        },
-        country: {
-          label: 'Country of residence',
-          placeholder: 'select ...',
-        },
-        sex: 'Sex',
-      },
       alreadyHaveAnAccount: 'Already have an account ?',
       login: 'Log in',
     },
     login: {
       header: 'Log in',
-      fields: {
-        username: 'Username',
-        password: 'Password',
-      },
       dontHaveAnAccount: "Don't have an account ?",
       register: 'Register',
       forgotPassword: 'Forgot my password',
@@ -38,31 +20,11 @@ export default {
   [Lang.PL]: {
     register: {
       header: 'Nowe konto',
-      fields: {
-        username: 'Nazwa użytkownika',
-        password: 'Hasło',
-        dateOfBirth: {
-          label: 'Data urodzenia',
-          placeholder: 'DD-MM-RRRR',
-          format: 'DD-MM-YYYY',
-        },
-        country: {
-          label: 'Miejsce zamieszkania',
-          placeholder: 'wybierz ...',
-        },
-        sex: 'Płeć',
-      },
       alreadyHaveAnAccount: 'Masz już konto ?',
       login: 'Zaloguj się',
     },
     login: {
       header: 'Logowanie',
-      fields: {
-        username: 'Nazwa użytkownika',
-        password: 'Hasło',
-      },
-      submit: 'Zaloguj',
-      clear: 'Wyczyść',
       dontHaveAnAccount: 'Nie masz jeszcze konta ?',
       register: 'Zarejestruj się',
       forgotPassword: 'Nie pamiętam hasła',

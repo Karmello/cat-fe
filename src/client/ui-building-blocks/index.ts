@@ -5,3 +5,5 @@ export { default as List } from './List/list'
 export { default as Loader } from './Loader/loader'
 export { default as ModalDialog } from './ModalDialog/modal-dialog'
 export { default as SectionContainer } from './SectionContainer/section-container'
+
+export * from './Form'

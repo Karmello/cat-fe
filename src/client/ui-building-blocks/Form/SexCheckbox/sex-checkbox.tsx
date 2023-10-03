@@ -28,7 +28,7 @@ const SexCheckbox = ({ isLoading }: Props) => {
         return (
           <>
             <Form.Field
-              label={t('settingsPage.userDetails.fields.sex')}
+              label={t('common.sex.label')}
               style={{ margin: 0 }}
               disabled={isLoading}
               error={

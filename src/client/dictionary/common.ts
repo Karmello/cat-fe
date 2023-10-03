@@ -32,10 +32,25 @@ export default {
       label: 'Email',
       placeholder: 'username@domain.com',
     },
+    username: {
+      label: 'Username',
+    },
     password: {
+      password: 'Password',
+      currentPassword: 'Current password',
       newPassword: 'New password',
     },
+    dateOfBirth: {
+      label: 'Date of birth',
+      placeholder: 'DD-MM-YYYY',
+      format: 'DD-MM-YYYY',
+    },
+    country: {
+      label: 'Country of residence',
+      placeholder: 'select ...',
+    },
     sex: {
+      label: 'Sex',
       female: 'Female',
       male: 'Male',
     },
@@ -94,10 +109,25 @@ export default {
       label: 'Email',
       placeholder: 'nazwa@domena.pl',
     },
+    username: {
+      label: 'Nazwa użytkownika',
+    },
     password: {
+      password: 'Hasło',
+      currentPassword: 'Aktualne hasło',
       newPassword: 'Nowe hasło',
     },
+    dateOfBirth: {
+      label: 'Data urodzenia',
+      placeholder: 'DD-MM-RRRR',
+      format: 'DD-MM-YYYY',
+    },
+    country: {
+      label: 'Miejsce zamieszkania',
+      placeholder: 'wybierz ...',
+    },
     sex: {
+      label: 'Płeć',
       female: 'Kobieta',
       male: 'Mężczyzna',
     },

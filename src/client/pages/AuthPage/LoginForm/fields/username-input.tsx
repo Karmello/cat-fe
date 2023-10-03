@@ -34,7 +34,7 @@ const UsernameInput = ({ isLoading }: Props) => {
   return (
     <Form.Input
       control={usernameInput}
-      label={t('authPage.login.fields.username')}
+      label={t('common.username.label')}
       disabled={isLoading}
       error={Boolean(errors.username?.message)}
     />

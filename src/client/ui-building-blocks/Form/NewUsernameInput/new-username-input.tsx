@@ -12,7 +12,7 @@ type Props = {
   apiErrors: ApiErrors
 }
 
-const UsernameInput = ({ isLoading, apiErrors }: Props) => {
+const NewUsernameInput = ({ isLoading, apiErrors }: Props) => {
   const { t } = useTranslation()
 
   const {
@@ -51,11 +51,11 @@ const UsernameInput = ({ isLoading, apiErrors }: Props) => {
   return (
     <Form.Input
       control={usernameInput}
-      label={t('settingsPage.userDetails.fields.username')}
+      label={t('common.username.label')}
       disabled={isLoading}
       error={error ? { content: error, pointing: 'below' } : null}
     />
   )
 }
 
-export default UsernameInput
+export default NewUsernameInput

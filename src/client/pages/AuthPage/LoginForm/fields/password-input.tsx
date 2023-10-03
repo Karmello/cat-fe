@@ -50,7 +50,7 @@ const PasswordInput = ({ isLoading }: Props) => {
   return (
     <Form.Input
       control={passwordInput}
-      label={t('authPage.login.fields.password')}
+      label={t('common.password.password')}
       disabled={isLoading}
       error={Boolean(errors.password?.message)}
     />

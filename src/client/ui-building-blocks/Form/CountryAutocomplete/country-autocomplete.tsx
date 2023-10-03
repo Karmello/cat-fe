@@ -40,8 +40,8 @@ const CountryAutocomplete = ({ isLoading }: Props) => {
       render={({ field: { value, onChange } }) => {
         return (
           <Form.Dropdown
-            label={t('settingsPage.userDetails.fields.country.label')}
-            placeholder={t('settingsPage.userDetails.fields.country.placeholder')}
+            label={t('common.country.label')}
+            placeholder={t('common.country.placeholder')}
             value={value}
             options={countries ? countries[i18n.language.toLowerCase()] : []}
             onChange={(e, data) => {

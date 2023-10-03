@@ -5,16 +5,18 @@ import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { AppMsgCode } from 'atw-shared/utils'
+import { UpdateUserDetailsFormValues } from 'client/utils'
 import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useUpdateUser } from 'client/api'
 import { useAppContext } from 'client/hooks'
-import { UpdateUserDetailsFormValues } from 'client/utils'
 
-import EmailInput from './fields/email-input'
-import UsernameInput from './fields/username-input'
-import DateOfBirthPicker from './fields/date-of-birth-picker'
-import CountryAutocomplete from './fields/country-autocomplete'
-import SexCheckbox from './fields/sex-checkbox'
+import {
+  NewEmailInput,
+  NewUsernameInput,
+  DateOfBirthPicker,
+  CountryAutocomplete,
+  SexCheckbox,
+} from 'client/ui-building-blocks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
@@ -78,9 +80,9 @@ const UpdateUserDetailsForm = () => {
   return (
     <FormProvider {...form}>
       <Form onSubmit={onSubmit}>
-        <EmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
+        <NewEmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
         <Divider hidden />
-        <UsernameInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
+        <NewUsernameInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
         <Divider hidden />
         <DateOfBirthPicker isLoading={isUpdatingUser} />
         <Divider hidden />

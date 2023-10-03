@@ -12,7 +12,7 @@ type Props = {
   apiErrors: ApiErrors
 }
 
-const EmailInput = ({ isLoading, apiErrors }: Props) => {
+const NewEmailInput = ({ isLoading, apiErrors }: Props) => {
   const { t } = useTranslation()
 
   const {
@@ -49,4 +49,4 @@ const EmailInput = ({ isLoading, apiErrors }: Props) => {
   )
 }
 
-export default EmailInput
+export default NewEmailInput
