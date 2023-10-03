@@ -1,25 +1,24 @@
 import { useCallback } from 'react'
-import { UseFormReturn } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Form } from 'client/semantic-imports'
-import { isEmailValid } from 'atw-shared/validation'
+import { ApiErrors } from 'client/utils'
 import { EMAIL_MAX_LENGTH } from 'atw-shared/utils'
-import { ApiErrors, RegisterFormValues } from 'client/utils'
+import { isEmailValid } from 'atw-shared/validation'
 
 type Props = {
-  form: UseFormReturn<RegisterFormValues>
   isLoading: boolean
   apiErrors: ApiErrors
 }
 
-const EmailInput = ({ form, isLoading, apiErrors }: Props) => {
+const EmailInput = ({ isLoading, apiErrors }: Props) => {
   const { t } = useTranslation()
 
   const {
     register,
     formState: { errors },
-  } = form
+  } = useFormContext()
 
   const emailInput = useCallback(() => {
     return (
@@ -31,6 +30,7 @@ const EmailInput = ({ form, isLoading, apiErrors }: Props) => {
         placeholder={t('common.email.placeholder')}
         maxLength={EMAIL_MAX_LENGTH}
         autoComplete="off"
+        spellCheck={false}
       />
     )
   }, [register, t])

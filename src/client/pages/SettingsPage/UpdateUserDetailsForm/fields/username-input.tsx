@@ -1,25 +1,24 @@
 import { useCallback } from 'react'
-import { UseFormReturn } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Form } from 'client/semantic-imports'
 import { USERNAME_MAX_LENGTH, USERNAME_MIN_LENGTH } from 'atw-shared/utils'
 import { hasCredentialAllCharsValid } from 'atw-shared/validation'
-import { ApiErrors, UpdateUserDetailsFormValues } from 'client/utils'
+import { ApiErrors } from 'client/utils'
 
 type Props = {
-  form: UseFormReturn<UpdateUserDetailsFormValues>
   isLoading: boolean
   apiErrors: ApiErrors
 }
 
-const UsernameInput = ({ form, isLoading, apiErrors }: Props) => {
+const UsernameInput = ({ isLoading, apiErrors }: Props) => {
   const { t } = useTranslation()
 
   const {
     register,
     formState: { errors },
-  } = form
+  } = useFormContext()
 
   const usernameInput = useCallback(() => {
     return (

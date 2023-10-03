@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { UseFormReturn, Controller } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -22,12 +22,11 @@ import { useAppContext } from 'client/hooks'
 import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
-  form: UseFormReturn<BrowseQuestionsFormValues>
   isLoading: boolean
   onSubmitClick: (data: BrowseQuestionsFormValues) => void
 }
 
-const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
+const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
   const { t, i18n } = useTranslation()
 
   const { setBrowseQuestionsPageState, browseQuestionsPageState, authUser } =
@@ -35,11 +34,21 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
 
   const { user } = browseQuestionsPageState
 
+  const {
+    control,
+    register,
+    watch,
+    handleSubmit,
+    formState: { isDirty, isSubmitting },
+    setValue,
+    setError,
+  } = useFormContext()
+
   const { isFetching: isFetchingCategories, data: categories } = useGetQuestionCategories(
     {
       onError: err => {
         if (err?.msg) {
-          form.setError('categories', {
+          setError('categories', {
             message: t(`apiMsgs.${err.msg.code}`),
           })
         }
@@ -47,22 +56,15 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
     }
   )
 
-  const {
-    watch,
-    register,
-    handleSubmit,
-    formState: { isDirty, isSubmitting },
-  } = form
-
   const search = watch('search')
 
   const onSearchClearClick = () => {
-    form.setValue('search', '', { shouldDirty: true })
+    setValue('search', '', { shouldDirty: true })
   }
 
   const onClearClick = () => {
-    form.setValue('categories', [], { shouldDirty: true })
-    form.setValue('search', '', { shouldDirty: true })
+    setValue('categories', [], { shouldDirty: true })
+    setValue('search', '', { shouldDirty: true })
   }
 
   const onUserFilterClear = () => {
@@ -136,7 +138,7 @@ const SearchForm = ({ isLoading = false, form, onSubmitClick }: Props) => {
           label={t('browseQuestionsPage.fields.categories.label')}
           control={() => (
             <Controller
-              control={form.control}
+              control={control}
               name="categories"
               render={({ field: { value, onChange } }) => {
                 return (

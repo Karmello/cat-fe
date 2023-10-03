@@ -1,25 +1,23 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
-import { Controller, UseFormReturn } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Form } from 'client/semantic-imports'
-import { UpdateUserDetailsFormValues } from 'client/utils'
 import { useGetCountries } from 'client/api'
 import { displaySnackBar } from 'client/services'
 
 type Props = {
-  form: UseFormReturn<UpdateUserDetailsFormValues>
   isLoading: boolean
 }
 
-const CountryAutocomplete = ({ form, isLoading }: Props) => {
+const CountryAutocomplete = ({ isLoading }: Props) => {
   const { t, i18n } = useTranslation()
 
   const {
     control,
     formState: { errors },
     setError,
-  } = form
+  } = useFormContext()
 
   const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
     onError: err => {

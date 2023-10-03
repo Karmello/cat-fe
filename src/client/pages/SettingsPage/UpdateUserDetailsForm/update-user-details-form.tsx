@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
 import { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
@@ -76,34 +76,36 @@ const UpdateUserDetailsForm = () => {
   })
 
   return (
-    <Form onSubmit={onSubmit}>
-      <EmailInput form={form} isLoading={isUpdatingUser} apiErrors={apiErrors} />
-      <Divider hidden />
-      <UsernameInput form={form} isLoading={isUpdatingUser} apiErrors={apiErrors} />
-      <Divider hidden />
-      <DateOfBirthPicker form={form} isLoading={isUpdatingUser} />
-      <Divider hidden />
-      <CountryAutocomplete form={form} isLoading={isUpdatingUser} />
-      <Divider hidden />
-      <SexCheckbox form={form} isLoading={isUpdatingUser} />
-      <Divider section />
-      <div className={globalStyles.centered}>
-        <Button
-          className={globalStyles.secondaryBtn}
-          content={t('common.buttons.reset')}
-          onClick={onResetClick}
-          disabled={isUpdatingUser || !isDirty}
-        />
-        <Button
-          className={globalStyles.primaryBtn}
-          type="submit"
-          loading={isUpdatingUser}
-          disabled={!isDirty}
-        >
-          {t('common.buttons.save')}
-        </Button>
-      </div>
-    </Form>
+    <FormProvider {...form}>
+      <Form onSubmit={onSubmit}>
+        <EmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
+        <Divider hidden />
+        <UsernameInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
+        <Divider hidden />
+        <DateOfBirthPicker isLoading={isUpdatingUser} />
+        <Divider hidden />
+        <CountryAutocomplete isLoading={isUpdatingUser} />
+        <Divider hidden />
+        <SexCheckbox isLoading={isUpdatingUser} />
+        <Divider section />
+        <div className={globalStyles.centered}>
+          <Button
+            className={globalStyles.secondaryBtn}
+            content={t('common.buttons.reset')}
+            onClick={onResetClick}
+            disabled={isUpdatingUser || !isDirty}
+          />
+          <Button
+            className={globalStyles.primaryBtn}
+            type="submit"
+            loading={isUpdatingUser}
+            disabled={!isDirty}
+          >
+            {t('common.buttons.save')}
+          </Button>
+        </div>
+      </Form>
+    </FormProvider>
   )
 }
 

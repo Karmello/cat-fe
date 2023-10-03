@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
@@ -102,11 +102,11 @@ const LoginForm = ({ setActiveForm }: Props) => {
   })
 
   return (
-    <>
+    <FormProvider {...form}>
       <Form onSubmit={onSubmit}>
-        <UsernameInput form={form} isLoading={isAuthenticating} />
+        <UsernameInput isLoading={isAuthenticating} />
         <Divider hidden />
-        <PasswordInput form={form} isLoading={isAuthenticating} />
+        <PasswordInput isLoading={isAuthenticating} />
         <Divider hidden />
         <div className={globalStyles.centered}>
           <Button
@@ -149,7 +149,7 @@ const LoginForm = ({ setActiveForm }: Props) => {
           {t('authPage.login.register')}
         </Button>
       </div>
-    </>
+    </FormProvider>
   )
 }
 

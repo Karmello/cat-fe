@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { Divider, Segment } from 'client/semantic-imports'
-import { useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Filter, READ_QUESTIONS_MAX } from 'atw-shared/utils'
@@ -94,7 +94,7 @@ const BrowseQuestionsPage = () => {
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
-    <>
+    <FormProvider {...form}>
       <SectionContainer
         iconName="search"
         title={t('browseQuestionsPage.header')}
@@ -124,7 +124,7 @@ const BrowseQuestionsPage = () => {
           }))}
           defaultItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}
         >
-          <SearchForm form={form} isLoading={isFetching} onSubmitClick={onSubmitClick} />
+          <SearchForm isLoading={isFetching} onSubmitClick={onSubmitClick} />
         </FluidMenu>
       </SectionContainer>
       <Divider hidden />
@@ -139,7 +139,7 @@ const BrowseQuestionsPage = () => {
         />
         <Divider hidden section />
       </Segment>
-    </>
+    </FormProvider>
   )
 }
 

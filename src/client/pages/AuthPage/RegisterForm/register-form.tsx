@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import ReCAPTCHA from 'react-google-recaptcha'
@@ -106,19 +106,19 @@ const RegisterForm = ({ setActiveForm }: Props) => {
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
-    <>
+    <FormProvider {...form}>
       <Form onSubmit={onSubmit}>
-        <EmailInput form={form} isLoading={isRegistering} apiErrors={apiErrors} />
+        <EmailInput isLoading={isRegistering} apiErrors={apiErrors} />
         <Divider hidden />
-        <UsernameInput form={form} isLoading={isRegistering} apiErrors={apiErrors} />
+        <UsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
         <Divider hidden />
-        <PasswordInput form={form} isLoading={isRegistering} />
+        <PasswordInput isLoading={isRegistering} />
         <Divider hidden />
-        <DateOfBirthPicker form={form} isLoading={isRegistering} />
+        <DateOfBirthPicker isLoading={isRegistering} />
         <Divider hidden />
-        <CountryAutocomplete form={form} isLoading={isRegistering} />
+        <CountryAutocomplete isLoading={isRegistering} />
         <Divider hidden />
-        <SexCheckbox form={form} isLoading={isRegistering} />
+        <SexCheckbox isLoading={isRegistering} />
         <Divider section />
         <div className={classNames(globalStyles.centered, styles.recaptchaContainer)}>
           <ReCAPTCHA
@@ -156,7 +156,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
           {t('authPage.register.login')}
         </Button>
       </div>
-    </>
+    </FormProvider>
   )
 }
 

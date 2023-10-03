@@ -1,30 +1,24 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
-import { Controller, UseFormReturn } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import SemanticDatepicker from 'react-semantic-ui-datepickers'
 
 import { Form } from 'client/semantic-imports'
 import { USER_MIN_DATE_OF_BIRTH } from 'atw-shared/utils'
 import { getLocalLastUserConfig } from 'client/services'
-
-import {
-  DATE_PICKER_LOCALES,
-  DEFAULT_THEME,
-  UpdateUserDetailsFormValues,
-} from 'client/utils'
+import { DATE_PICKER_LOCALES, DEFAULT_THEME } from 'client/utils'
 
 type Props = {
-  form: UseFormReturn<UpdateUserDetailsFormValues>
   isLoading: boolean
 }
 
-const DateOfBirthPicker = ({ form, isLoading }: Props) => {
+const DateOfBirthPicker = ({ isLoading }: Props) => {
   const { t, i18n } = useTranslation()
 
   const {
     control,
     formState: { errors },
-  } = form
+  } = useFormContext()
 
   return (
     <Controller

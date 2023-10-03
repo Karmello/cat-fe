@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'client/semantic-imports'
 
 import { displaySnackBar, parseApiErrors } from 'client/services'
@@ -70,31 +70,33 @@ const UpdatePasswordForm = () => {
   }, [t, apiErrors, setError])
 
   return (
-    <Form onSubmit={onSubmit}>
-      <CurrentPasswordInput form={form} isLoading={isUpdatingPassword} />
-      <Divider hidden />
-      <NewPasswordInput form={form} isLoading={isUpdatingPassword} />
-      <Divider section hidden />
-      <div className={globalStyles.centered}>
-        <Button
-          className={globalStyles.secondaryBtn}
-          content={t('common.buttons.clear')}
-          disabled={!isDirty || isUpdatingPassword}
-          onClick={e => {
-            e.preventDefault()
-            onClearBtnClick()
-          }}
-        />
-        <Button
-          className={globalStyles.primaryBtn}
-          type="submit"
-          disabled={!isDirty}
-          loading={isUpdatingPassword}
-        >
-          {t('common.buttons.save')}
-        </Button>
-      </div>
-    </Form>
+    <FormProvider {...form}>
+      <Form onSubmit={onSubmit}>
+        <CurrentPasswordInput isLoading={isUpdatingPassword} />
+        <Divider hidden />
+        <NewPasswordInput isLoading={isUpdatingPassword} />
+        <Divider section hidden />
+        <div className={globalStyles.centered}>
+          <Button
+            className={globalStyles.secondaryBtn}
+            content={t('common.buttons.clear')}
+            disabled={!isDirty || isUpdatingPassword}
+            onClick={e => {
+              e.preventDefault()
+              onClearBtnClick()
+            }}
+          />
+          <Button
+            className={globalStyles.primaryBtn}
+            type="submit"
+            disabled={!isDirty}
+            loading={isUpdatingPassword}
+          >
+            {t('common.buttons.save')}
+          </Button>
+        </div>
+      </Form>
+    </FormProvider>
   )
 }
 

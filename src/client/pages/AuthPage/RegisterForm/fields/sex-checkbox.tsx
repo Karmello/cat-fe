@@ -1,23 +1,21 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
-import { Controller, UseFormReturn } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Form } from 'client/semantic-imports'
 import { Sex } from 'atw-shared/utils'
-import { RegisterFormValues } from 'client/utils'
 
 type Props = {
-  form: UseFormReturn<RegisterFormValues>
   isLoading: boolean
 }
 
-const SexCheckbox = ({ form, isLoading }: Props) => {
+const SexCheckbox = ({ isLoading }: Props) => {
   const { t } = useTranslation()
 
   const {
     control,
     formState: { errors },
-  } = form
+  } = useFormContext()
 
   return (
     <Controller

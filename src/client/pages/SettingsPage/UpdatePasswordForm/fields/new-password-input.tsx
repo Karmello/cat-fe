@@ -1,20 +1,18 @@
 import { useCallback, useState } from 'react'
-import { UseFormReturn } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Form } from 'client/semantic-imports'
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from 'atw-shared/utils'
-import { UpdatePasswordFormValues } from 'client/utils'
 
 import globalStyles from 'client/styles/globals.module.scss'
 import { hasCredentialAllCharsValid } from 'atw-shared/validation'
 
 type Props = {
-  form: UseFormReturn<UpdatePasswordFormValues>
   isLoading: boolean
 }
 
-const NewPasswordInput = ({ form, isLoading }: Props) => {
+const NewPasswordInput = ({ isLoading }: Props) => {
   const { t } = useTranslation()
 
   const [showPassword, setShowPassword] = useState<boolean>(false)
@@ -22,7 +20,7 @@ const NewPasswordInput = ({ form, isLoading }: Props) => {
   const {
     register,
     formState: { errors },
-  } = form
+  } = useFormContext()
 
   const onShowPasswordIconClick = useCallback(() => {
     setShowPassword(!showPassword)

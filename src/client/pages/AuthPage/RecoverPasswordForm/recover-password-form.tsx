@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
@@ -93,57 +93,57 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
   const isLoading = isGettingRecoveryLink || isRecoveringPassword
 
   return (
-    <Form
-      onSubmit={handleSubmit(data => {
-        return !recoverPassToken
-          ? handleGetRecoveryLink(data).catch(handleApiError)
-          : handleRecoverPassword(data).catch(handleApiError)
-      })}
-    >
-      <EmailInput
-        form={form}
-        getRecoveryLinkSuccess={getRecoveryLinkSuccess}
-        apiErrors={apiErrors}
-        isLoading={isLoading}
-      />
-      <Divider hidden />
-      <NewPasswordInput
-        form={form}
-        isLoading={isLoading}
-        getRecoveryLinkSuccess={getRecoveryLinkSuccess}
-      />
-      <Divider hidden />
-      <div className={globalStyles.centered}>
-        <Button
-          type="reset"
-          content={t('common.buttons.clear')}
-          onClick={onClearClick}
-          className={globalStyles.secondaryBtn}
-          disabled={
-            isLoading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
-          }
+    <FormProvider {...form}>
+      <Form
+        onSubmit={handleSubmit(data => {
+          return !recoverPassToken
+            ? handleGetRecoveryLink(data).catch(handleApiError)
+            : handleRecoverPassword(data).catch(handleApiError)
+        })}
+      >
+        <EmailInput
+          getRecoveryLinkSuccess={getRecoveryLinkSuccess}
+          apiErrors={apiErrors}
+          isLoading={isLoading}
         />
-        <Button
-          type="submit"
-          loading={isLoading}
-          disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
-          className={globalStyles.primaryBtn}
-        >
-          {recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')}
-        </Button>
-      </div>
-      <Divider hidden />
-      <Divider />
-      <div className={globalStyles.centered}>
-        <Button
-          disabled={isLoading}
-          className={globalStyles.secondaryBtn}
-          onClick={onCloseClick}
-        >
-          {t('common.buttons.back')}
-        </Button>
-      </div>
-    </Form>
+        <Divider hidden />
+        <NewPasswordInput
+          isLoading={isLoading}
+          getRecoveryLinkSuccess={getRecoveryLinkSuccess}
+        />
+        <Divider hidden />
+        <div className={globalStyles.centered}>
+          <Button
+            type="reset"
+            content={t('common.buttons.clear')}
+            onClick={onClearClick}
+            className={globalStyles.secondaryBtn}
+            disabled={
+              isLoading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
+            }
+          />
+          <Button
+            type="submit"
+            loading={isLoading}
+            disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
+            className={globalStyles.primaryBtn}
+          >
+            {recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')}
+          </Button>
+        </div>
+        <Divider hidden />
+        <Divider />
+        <div className={globalStyles.centered}>
+          <Button
+            disabled={isLoading}
+            className={globalStyles.secondaryBtn}
+            onClick={onCloseClick}
+          >
+            {t('common.buttons.back')}
+          </Button>
+        </div>
+      </Form>
+    </FormProvider>
   )
 }
 
