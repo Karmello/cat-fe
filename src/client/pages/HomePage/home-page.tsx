@@ -64,17 +64,25 @@ const HomePage = () => {
     return (
       <div className={styles.homePage}>
         <Segment basic>
-          <Steps />
-          <Divider hidden section />
           <Stats stats={stats.data} />
           <Divider hidden section />
+          <Divider hidden />
+          <Steps />
+          <Divider hidden />
           <div className={globalStyles.centered}>
             {authUser ? (
-              <Button
-                className={globalStyles.primaryBtn}
-                content={t('homePage.latestSurveys.button')}
-                onClick={onLatestSurveysClick}
-              />
+              <>
+                <Button
+                  className={globalStyles.primaryBtn}
+                  content={t('homePage.latestSurveys.button')}
+                  onClick={onLatestSurveysClick}
+                />
+                <Button
+                  className={globalStyles.primaryBtn}
+                  content={t('homePage.createNewQuestion.button')}
+                  onClick={onCreateNewQuestionClick}
+                />
+              </>
             ) : (
               <Button
                 className={globalStyles.primaryBtn}
@@ -83,20 +91,8 @@ const HomePage = () => {
               />
             )}
           </div>
-          <Divider hidden />
+          <Divider hidden section />
           <UsersList />
-          {authUser ? (
-            <>
-              <div className={globalStyles.centered}>
-                <Button
-                  className={globalStyles.primaryBtn}
-                  content={t('homePage.createNewQuestion.button')}
-                  onClick={onCreateNewQuestionClick}
-                />
-              </div>
-              <Divider hidden />
-            </>
-          ) : null}
           <QuestionsList
             questionsData={topQuestions.data}
             title={t('homePage.topQuestions.header')}
