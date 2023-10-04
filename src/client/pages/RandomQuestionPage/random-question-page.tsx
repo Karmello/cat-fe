@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Segment, Header } from 'client/semantic-imports'
 
-import { Question, QuestionContextModals } from 'client/components'
+import { Question } from 'client/components'
 import { displaySnackBar } from 'client/services'
 import { Loader } from 'client/ui-building-blocks'
 import { useGetRandomQuestionsIds } from 'client/api'
@@ -63,7 +63,6 @@ const RandomQuestionPage = () => {
       <div className={styles.container}>
         <div style={{ visibility: displayQuestion ? 'visible' : 'hidden' }}>
           <Question questionId={questionId} />
-          <QuestionContextModals questionId={questionId} />
         </div>
         <div className={styles.nothingToDisplay}>
           {nothingToDisplay && (

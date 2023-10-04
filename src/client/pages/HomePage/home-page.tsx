@@ -1,28 +1,25 @@
-import { useCallback, useEffect, useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
-import { Segment, Divider, Button } from 'client/semantic-imports'
 
 import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'atw-shared/utils'
+import { Segment, Divider } from 'client/semantic-imports'
 import { QuestionsList } from 'client/components'
 import { displaySnackBar } from 'client/services'
 import { useGetStats, useGetTopQuestions } from 'client/api'
-import { usePage, useAppContext, useModalDialogContext } from 'client/hooks'
+import { useModalDialogContext } from 'client/hooks'
 
 import Steps from './Steps/steps'
 import Stats from './Stats/stats'
 import UsersList from './UsersList/users-list'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './home-page.module.scss'
 
 const API_PATH = process.env.API_PATH
 
 const HomePage = () => {
   const { t } = useTranslation()
-  const { navigateTo } = usePage()
   const queryClient = useQueryClient()
-  const { setBrowseQuestionsPageState, authUser } = useAppContext()
   const { showQuestionModal } = useModalDialogContext()
 
   const stats = useGetStats()
@@ -42,24 +39,6 @@ const HomePage = () => {
     }
   }, [showQuestionModal, queryClient])
 
-  const onLatestSurveysClick = useCallback(() => {
-    setBrowseQuestionsPageState(state => ({
-      ...state,
-      tabKey: authUser ? Filter.NotAnswered : Filter.All,
-      user: authUser || null,
-      pageNo: 1,
-    }))
-    navigateTo({ path: '/browse' })
-  }, [navigateTo, authUser, setBrowseQuestionsPageState])
-
-  const onGoToAuthPageClick = useCallback(() => {
-    navigateTo({ path: '/auth' })
-  }, [navigateTo])
-
-  const onCreateNewQuestionClick = useCallback(() => {
-    navigateTo({ path: '/create' })
-  }, [navigateTo])
-
   return useMemo(() => {
     return (
       <div className={styles.homePage}>
@@ -69,28 +48,6 @@ const HomePage = () => {
           <Divider hidden />
           <Steps />
           <Divider hidden />
-          <div className={globalStyles.centered}>
-            {authUser ? (
-              <>
-                <Button
-                  className={globalStyles.primaryBtn}
-                  content={t('homePage.latestSurveys.button')}
-                  onClick={onLatestSurveysClick}
-                />
-                <Button
-                  className={globalStyles.primaryBtn}
-                  content={t('homePage.createNewQuestion.button')}
-                  onClick={onCreateNewQuestionClick}
-                />
-              </>
-            ) : (
-              <Button
-                className={globalStyles.primaryBtn}
-                content={t('homePage.goToAuthPage.button')}
-                onClick={onGoToAuthPageClick}
-              />
-            )}
-          </div>
           <Divider hidden section />
           <UsersList />
           <QuestionsList
@@ -104,17 +61,7 @@ const HomePage = () => {
         </Segment>
       </div>
     )
-  }, [
-    stats.data,
-    topQuestions.data,
-    topQuestions.isLoading,
-    topQuestions.isFetching,
-    t,
-    onLatestSurveysClick,
-    onGoToAuthPageClick,
-    onCreateNewQuestionClick,
-    authUser,
-  ])
+  }, [stats.data, topQuestions.data, topQuestions.isLoading, topQuestions.isFetching, t])
 }
 
 export default HomePage

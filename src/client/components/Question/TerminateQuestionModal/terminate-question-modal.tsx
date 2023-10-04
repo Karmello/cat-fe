@@ -11,9 +11,10 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   questionId: string
+  refetchQuestion: () => void
 }
 
-const TerminateQuestionModal = ({ questionId }: Props) => {
+const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
 
@@ -27,6 +28,7 @@ const TerminateQuestionModal = ({ questionId }: Props) => {
         if (data?.msg) {
           displaySnackBar(data.msg)
         }
+        refetchQuestion()
       },
       onError: err => {
         toggleTerminateQuestionModal(false)

@@ -55,7 +55,7 @@ const TitleBox = ({ question, questionsData }: Props) => {
           />
         </div>
       </div>
-      {question && question._id && authUser ? (
+      {question && question._id ? (
         <>
           <Divider hidden />
           <Divider />

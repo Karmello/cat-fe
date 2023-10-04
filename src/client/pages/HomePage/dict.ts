@@ -36,7 +36,7 @@ export default {
       answer: 'query submissions',
     },
     latestSurveys: {
-      button: 'See latest queries',
+      button: 'Latest queries',
     },
     createNewQuestion: {
       button: 'Create query',
@@ -83,7 +83,7 @@ export default {
       answer: 'zagłosowan(ia)',
     },
     latestSurveys: {
-      button: 'Najnowsze sondy',
+      button: 'Nowe sondy',
     },
     createNewQuestion: {
       button: 'Utwórz sondę',

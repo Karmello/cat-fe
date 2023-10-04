@@ -21,6 +21,10 @@ import {
   displaySnackBar,
 } from 'client/services'
 
+import ReportQuestionModal from './ReportQuestionModal/report-question-modal'
+import DeleteQuestionModal from './DeleteQuestionModal/delete-question-modal'
+import TerminateQuestionModal from './TerminateQuestionModal/terminate-question-modal'
+
 import ContextMenu from './ContextMenu/context-menu'
 import Navigation from './Navigation/navigation'
 import RandomNavigation from './RandomNavigation/random-navigation'
@@ -56,20 +60,26 @@ const Question = ({ questionId, questionsData }: Props) => {
     isFetching: isFetchingQuestion,
   } = useGetQuestion({ questionId })
 
+  const refetchQuestion = () => {
+    fetchQuestion().then(res => {
+      setIsInReanswerMode(false)
+      setIsSubmitting(false)
+      if (res.isError && res.error?.msg) {
+        toggleQuestionModal(false)
+        displaySnackBar(res.error.msg)
+        setTimeout(() => {
+          navigateTo({ path: '/home' })
+        })
+      } else {
+        fixScrollPosition(showQuestionModal)
+      }
+    })
+  }
+
+  // main question fetch
   useEffect(() => {
     if (questionId) {
-      setIsInReanswerMode(false)
-      fetchQuestion().then(res => {
-        if (res.isError && res.error?.msg) {
-          toggleQuestionModal(false)
-          displaySnackBar(res.error.msg)
-          setTimeout(() => {
-            navigateTo({ path: '/home' })
-          })
-        } else {
-          fixScrollPosition(showQuestionModal)
-        }
-      })
+      refetchQuestion()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionId])
@@ -77,6 +87,7 @@ const Question = ({ questionId, questionsData }: Props) => {
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
   const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
 
+  // mobile swipe handlers
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => {
       document.getElementById('question-nav-next')?.click()
@@ -86,6 +97,7 @@ const Question = ({ questionId, questionsData }: Props) => {
     },
   })
 
+  // onSubmit handler
   const onSubmit = async (
     formValues: QuestionSubmitFormValues,
     reset: UseFormReset<QuestionSubmitFormValues>
@@ -96,21 +108,13 @@ const Question = ({ questionId, questionsData }: Props) => {
       if (!values(formValues.votes).some(selected => selected)) return
 
       const onSuccess = () => {
-        fetchQuestion().then(res => {
-          reset()
-          setIsInReanswerMode(false)
-          setIsSubmitting(false)
-          if (res.isError && res.error?.msg) {
-            toggleQuestionModal(false)
-            displaySnackBar(res.error.msg)
-          } else {
-            fixScrollPosition(showQuestionModal)
-          }
-        })
+        reset()
+        refetchQuestion()
       }
 
       const onError = err => {
         if (err?.msg) {
+          setIsInReanswerMode(false)
           setIsSubmitting(false)
           toggleQuestionModal(false)
           displaySnackBar(err.msg)
@@ -130,6 +134,7 @@ const Question = ({ questionId, questionsData }: Props) => {
 
   const question = questionData?.data[0]
 
+  // managing sockets
   useEffect(() => {
     if (
       !isInReanswerMode &&
@@ -154,66 +159,71 @@ const Question = ({ questionId, questionsData }: Props) => {
     isLoadingQuestion || isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer
 
   return (
-    <div {...(useSwipeHandlers ? swipeHandlers : {})}>
-      <div className={styles.verticalStretch}>
-        <div className={styles.topBar}>
-          <div>
-            <ContextMenu
-              question={question}
-              isInReanswerMode={isInReanswerMode}
-              setIsInReanswerMode={setIsInReanswerMode}
-              isDisabled={isDisabled}
-            />
-          </div>
-          <div>
-            {pathname === '/random' ? (
-              <RandomNavigation
-                isSubmitting={isSubmitting}
-                isFetchingQuestion={isFetchingQuestion}
-                isLoadingQuestion={isLoadingQuestion}
-              />
-            ) : (
-              <Navigation
-                questionId={question?._id.toString()}
-                questionsData={questionsData}
-                isInReanswerMode={isInReanswerMode}
-                isDisabled={isDisabled}
-              />
-            )}
-          </div>
-        </div>
-        <Divider hidden />
-        <TitleBox question={question} questionsData={questionsData} />
-        {question && (
-          <Segment basic>
-            <Divider hidden />
-            {displayVotingDetails ? (
-              <VotingDetails question={question} />
-            ) : (
-              <SubmitForm
+    <>
+      <ReportQuestionModal questionId={questionId} />
+      <DeleteQuestionModal questionId={questionId} />
+      <TerminateQuestionModal questionId={questionId} refetchQuestion={refetchQuestion} />
+      <div {...(useSwipeHandlers ? swipeHandlers : {})}>
+        <div className={styles.verticalStretch}>
+          <div className={styles.topBar}>
+            <div>
+              <ContextMenu
                 question={question}
-                isFetchingQuestion={isFetchingQuestion}
-                isCreatingAnswer={isCreatingAnswer}
-                isUpdatingAnswer={isUpdatingAnswer}
                 isInReanswerMode={isInReanswerMode}
                 setIsInReanswerMode={setIsInReanswerMode}
-                onSubmit={onSubmit}
-                isSubmitting={isSubmitting}
-                setIsSubmitting={setIsSubmitting}
+                isDisabled={isDisabled}
               />
-            )}
-          </Segment>
+            </div>
+            <div>
+              {pathname === '/random' ? (
+                <RandomNavigation
+                  isSubmitting={isSubmitting}
+                  isFetchingQuestion={isFetchingQuestion}
+                  isLoadingQuestion={isLoadingQuestion}
+                />
+              ) : (
+                <Navigation
+                  questionId={question?._id.toString()}
+                  questionsData={questionsData}
+                  isInReanswerMode={isInReanswerMode}
+                  isDisabled={isDisabled}
+                />
+              )}
+            </div>
+          </div>
+          <Divider hidden />
+          <TitleBox question={question} questionsData={questionsData} />
+          {question && (
+            <Segment basic>
+              <Divider hidden />
+              {displayVotingDetails ? (
+                <VotingDetails question={question} />
+              ) : (
+                <SubmitForm
+                  question={question}
+                  isFetchingQuestion={isFetchingQuestion}
+                  isCreatingAnswer={isCreatingAnswer}
+                  isUpdatingAnswer={isUpdatingAnswer}
+                  isInReanswerMode={isInReanswerMode}
+                  setIsInReanswerMode={setIsInReanswerMode}
+                  onSubmit={onSubmit}
+                  isSubmitting={isSubmitting}
+                  setIsSubmitting={setIsSubmitting}
+                />
+              )}
+            </Segment>
+          )}
+        </div>
+        {question && (
+          <>
+            <Divider section hidden />
+            <Divider section />
+            <ActionBtns question={question} />
+            <Divider hidden />
+          </>
         )}
       </div>
-      {question && (
-        <>
-          <Divider section hidden />
-          <Divider section />
-          <ActionBtns question={question} />
-          <Divider hidden />
-        </>
-      )}
-    </div>
+    </>
   )
 }
 

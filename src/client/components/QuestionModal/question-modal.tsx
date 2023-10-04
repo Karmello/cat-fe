@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Modal, TransitionablePortal } from 'client/semantic-imports'
 
-import { Question, QuestionContextModals } from 'client/components'
+import { Question } from 'client/components'
 import { useModalDialogContext, usePage } from 'client/hooks'
 import { QUESTION_MODAL_ENTER_MS } from 'client/utils'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
@@ -36,27 +36,24 @@ const QuestionModal = ({ questionsData, questionId }: Props) => {
   }
 
   return (
-    <>
-      <TransitionablePortal
-        open
-        transition={{ animation: 'scale', duration }}
-        onStart={onAnimationStart}
+    <TransitionablePortal
+      open
+      transition={{ animation: 'scale', duration }}
+      onStart={onAnimationStart}
+    >
+      <Modal
+        id="question-modal"
+        className={styles.container}
+        open={showQuestionModal}
+        centered
+        size="large"
+        onClose={handleClose}
       >
-        <Modal
-          id="question-modal"
-          className={styles.container}
-          open={showQuestionModal}
-          centered
-          size="large"
-          onClose={handleClose}
-        >
-          <Modal.Content className={styles.content}>
-            <Question questionId={questionId} questionsData={questionsData} />
-          </Modal.Content>
-        </Modal>
-      </TransitionablePortal>
-      <QuestionContextModals questionId={questionId} />
-    </>
+        <Modal.Content className={styles.content}>
+          <Question questionId={questionId} questionsData={questionsData} />
+        </Modal.Content>
+      </Modal>
+    </TransitionablePortal>
   )
 }
 
