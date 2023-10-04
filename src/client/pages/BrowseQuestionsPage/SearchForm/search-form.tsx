@@ -171,6 +171,12 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
         <Divider hidden />
         <div className={globalStyles.centered}>
           <Button
+            id="search-form-submit-btn"
+            className={globalStyles.primaryBtn}
+            content={t('common.buttons.search')}
+            loading={isSubmitting}
+          />
+          <Button
             className={globalStyles.secondaryBtn}
             type="reset"
             onClick={onClearClick}
@@ -178,12 +184,6 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
           >
             {t('common.buttons.clear')}
           </Button>
-          <Button
-            id="search-form-submit-btn"
-            className={globalStyles.primaryBtn}
-            content={t('common.buttons.search')}
-            loading={isSubmitting}
-          />
         </div>
       </Form>
     </>

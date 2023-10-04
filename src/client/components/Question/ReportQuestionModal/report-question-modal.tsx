@@ -132,18 +132,18 @@ const ReportQuestionModal = ({ questionId }: Props) => {
       Actions={() => (
         <>
           <Button
-            disabled={isCreatingReport}
-            content={t('common.buttons.cancel')}
-            onClick={onClose}
-            className={globalStyles.secondaryBtn}
-          />
-          <Button
             type="submit"
             loading={isCreatingReport}
             disabled={Boolean(errors.reasons) || !isDirty}
             content={t('common.buttons.report')}
             onClick={onReportClick}
             className={globalStyles.warningBtn}
+          />
+          <Button
+            disabled={isCreatingReport}
+            content={t('common.buttons.cancel')}
+            onClick={onClose}
+            className={globalStyles.secondaryBtn}
           />
         </>
       )}

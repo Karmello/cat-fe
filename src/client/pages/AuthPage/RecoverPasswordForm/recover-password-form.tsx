@@ -114,6 +114,14 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
         <Divider hidden />
         <div className={globalStyles.centered}>
           <Button
+            type="submit"
+            loading={isLoading}
+            disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
+            className={globalStyles.primaryBtn}
+          >
+            {recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')}
+          </Button>
+          <Button
             type="reset"
             content={t('common.buttons.clear')}
             onClick={onClearClick}
@@ -122,14 +130,6 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
               isLoading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
             }
           />
-          <Button
-            type="submit"
-            loading={isLoading}
-            disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
-            className={globalStyles.primaryBtn}
-          >
-            {recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')}
-          </Button>
         </div>
         <Divider hidden />
         <Divider />

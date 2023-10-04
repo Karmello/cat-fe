@@ -66,16 +66,16 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
       Actions={() => (
         <>
           <Button
-            disabled={isTerminating}
-            content={t('common.buttons.cancel')}
-            onClick={onCloseClick}
-            className={globalStyles.secondaryBtn}
-          />
-          <Button
             loading={isTerminating}
             content={t('common.buttons.terminate')}
             onClick={onTerminate}
             className={globalStyles.warningBtn}
+          />
+          <Button
+            disabled={isTerminating}
+            content={t('common.buttons.cancel')}
+            onClick={onCloseClick}
+            className={globalStyles.secondaryBtn}
           />
         </>
       )}

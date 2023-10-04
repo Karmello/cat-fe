@@ -110,17 +110,17 @@ const LoginForm = ({ setActiveForm }: Props) => {
         <Divider hidden />
         <div className={globalStyles.centered}>
           <Button
-            className={globalStyles.secondaryBtn}
-            content={t('common.buttons.clear')}
-            disabled={isAuthenticating || !isDirty}
-            onClick={onClearClick}
-          />
-          <Button
             className={globalStyles.primaryBtn}
             type="submit"
             loading={isAuthenticating}
             disabled={!isDirty || !isEmpty(errors)}
             content={t('common.buttons.submit')}
+          />
+          <Button
+            className={globalStyles.secondaryBtn}
+            content={t('common.buttons.clear')}
+            disabled={isAuthenticating || !isDirty}
+            onClick={onClearClick}
           />
         </div>
       </Form>

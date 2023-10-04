@@ -92,12 +92,6 @@ const UpdateUserDetailsForm = () => {
         <Divider section />
         <div className={globalStyles.centered}>
           <Button
-            className={globalStyles.secondaryBtn}
-            content={t('common.buttons.reset')}
-            onClick={onResetClick}
-            disabled={isUpdatingUser || !isDirty}
-          />
-          <Button
             className={globalStyles.primaryBtn}
             type="submit"
             loading={isUpdatingUser}
@@ -105,6 +99,12 @@ const UpdateUserDetailsForm = () => {
           >
             {t('common.buttons.save')}
           </Button>
+          <Button
+            className={globalStyles.secondaryBtn}
+            content={t('common.buttons.reset')}
+            onClick={onResetClick}
+            disabled={isUpdatingUser || !isDirty}
+          />
         </div>
       </Form>
     </FormProvider>

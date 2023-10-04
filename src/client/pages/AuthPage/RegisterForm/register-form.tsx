@@ -134,13 +134,6 @@ const RegisterForm = ({ setActiveForm }: Props) => {
         <Divider section />
         <div className={globalStyles.centered}>
           <Button
-            type="reset"
-            content={t('common.buttons.clear')}
-            onClick={onClearClick}
-            className={globalStyles.secondaryBtn}
-            disabled={isRegistering || !isDirty}
-          />
-          <Button
             type="submit"
             loading={isRegistering}
             disabled={!recaptchaSelected || !isDirty}
@@ -148,6 +141,13 @@ const RegisterForm = ({ setActiveForm }: Props) => {
           >
             {t('common.buttons.submit')}
           </Button>
+          <Button
+            type="reset"
+            content={t('common.buttons.clear')}
+            onClick={onClearClick}
+            className={globalStyles.secondaryBtn}
+            disabled={isRegistering || !isDirty}
+          />
         </div>
       </Form>
       <Divider section />

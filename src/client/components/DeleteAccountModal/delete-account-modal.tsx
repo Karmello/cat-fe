@@ -54,16 +54,16 @@ const DeleteAccountModal = () => {
         return (
           <>
             <Button
-              content={t('common.buttons.cancel')}
-              onClick={onCancelClick}
-              disabled={isFetching}
-              className={globalStyles.secondaryBtn}
-            />
-            <Button
               content={t('common.buttons.proceed')}
               onClick={onProceedClick}
               loading={isFetching}
               className={globalStyles.warningBtn}
+            />
+            <Button
+              content={t('common.buttons.cancel')}
+              onClick={onCancelClick}
+              disabled={isFetching}
+              className={globalStyles.secondaryBtn}
             />
           </>
         )
