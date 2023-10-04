@@ -1,16 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
-import values from 'lodash/values'
 
-import {
-  ApiUrlPath,
-  X_AUTH_TOKEN,
-  IQuestion,
-  AppMsg,
-  QuestionType,
-} from 'atw-shared/utils'
-
+import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'atw-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
-import { CreateQuestionFormValues } from 'client/utils'
 
 type TData = {
   question: IQuestion
@@ -21,39 +12,16 @@ type TError = {
   msg: AppMsg
 }
 
-type TVariables = CreateQuestionFormValues
-
 export default () => {
-  const createQuestion = async (formValues: CreateQuestionFormValues) => {
+  const createQuestion = async (payload: IQuestion) => {
     const token = getLocalAuthUser().token
-    const {
-      type,
-      categories,
-      text,
-      options,
-      numOfSelectableOptions,
-      rangeOfSelectableOptions,
-      canBeReanswered,
-    } = formValues
-
-    const [min, max] = rangeOfSelectableOptions
 
     const abortController = getAbortController(25)
 
     const res = await fetch(ApiUrlPath.CreateQuestion, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-      body: JSON.stringify({
-        type,
-        categories,
-        text,
-        options: values(options).filter(o => o),
-        selectableOptions:
-          type === QuestionType.MultiChoiceRange
-            ? { range: { min, max } }
-            : { exact: numOfSelectableOptions },
-        canBeReanswered,
-      }),
+      body: JSON.stringify(payload),
       signal: abortController.signal,
     })
 
@@ -68,5 +36,5 @@ export default () => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(createQuestion)
+  return useMutation<TData, TError, IQuestion>(createQuestion)
 }

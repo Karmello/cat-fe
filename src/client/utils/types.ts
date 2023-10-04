@@ -46,6 +46,11 @@ export type CreateQuestionFormValues = {
     '8': string
     '9': string
     '10': string
+    '11': string
+    '12': string
+    '13': string
+    '14': string
+    '15': string
   }
 }
 

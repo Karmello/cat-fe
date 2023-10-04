@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { QuestionType } from 'atw-shared/utils'
+import { IQuestion, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
 import { SectionContainer } from 'client/ui-building-blocks'
 import { Button, Divider } from 'client/semantic-imports'
@@ -16,6 +16,7 @@ import {
   getCreateQuestionInitialValues,
   isAccountFull,
   getAccountStatus,
+  createQuestionFormValuesToBody,
 } from 'client/services'
 
 import TopSection from './TopSection/top-section'
@@ -68,7 +69,8 @@ const CreateQuestionPage = () => {
   const handleCreateQuestion = async () => {
     if (isAccountFull(accountStatus)) {
       const values = getValues()
-      return createQuestion(values)
+      const payload = createQuestionFormValuesToBody(values)
+      return createQuestion(payload as IQuestion)
         .then(data => {
           reset()
           navigateTo({ path: '/create', query: { _id: data.question._id.toString() } })
