@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
-import { AuthenticationFormValues } from 'client/utils'
+import { AuthType, AuthenticationFormValues } from 'client/utils'
 
 import {
   fetch,
@@ -24,7 +24,7 @@ type TVariables = {
 }
 
 type Args = {
-  authType: 'TOKEN' | 'CREDENTIALS'
+  authType: AuthType
   onSuccess: (data: TData) => void
   onError: (err: TError) => void
 }

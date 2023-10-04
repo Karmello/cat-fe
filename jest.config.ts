@@ -12,4 +12,5 @@ module.exports = {
   snapshotResolver: '<rootDir>/src/client/setup/snapshotResolver.js',
   collectCoverageFrom: ['src/client/**/*.{js,jsx,ts,tsx}', '!src/**/*.d.ts'],
   coverageReporters: ['lcov'],
+  automock: false,
 }
