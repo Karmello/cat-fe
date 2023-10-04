@@ -18,7 +18,7 @@
     "lint": "eslint src/**/*.{ts,tsx}",
     "typecheck": "tsc --noEmit",
     "test": "cross-env NODE_ENV=test jest --watch",
-    "test-ci": "cross-env NODE_ENV=test jest",
+    "test-ci": "cross-env NODE_ENV=test API_PATH=/api jest --silent",
     "cov": "cross-env NODE_ENV=test jest --watchAll --coverage -u",
     "clone-shared": "git clone https://$PAT@github.com/Karmello/ask-the-world-shared.git src/ext/ask-the-world-shared",
     "prepare": "husky install"
