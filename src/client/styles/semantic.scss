@@ -134,3 +134,20 @@ i.clear.dropdown.icon::before {
 .error .divider.default.text {
   opacity: 0.25;
 }
+
+@media only screen and (max-width: 767px) {
+  .ui.stackable.celled.grid > .column:not(.row),
+  .ui.stackable.celled.grid > .row > .column,
+  .ui.stackable.divided:not(.vertically).grid > .column:not(.row),
+  .ui.stackable.divided:not(.vertically).grid > .row > .column {
+    border-top: 1px solid var(--border);
+    box-shadow: none !important;
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+}
+
+.ui.divided.grid:not([class*='vertically divided']) > .column:not(.row):not(:first-child),
+.ui.divided.grid:not([class*='vertically divided']) > .row > .column {
+  box-shadow: -1px 0 0 0 var(--border);
+}
