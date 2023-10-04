@@ -4,11 +4,12 @@ import { useTranslation } from 'react-i18next'
 
 import { QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
+import { SectionContainer } from 'client/ui-building-blocks'
 import { Button, Divider } from 'client/semantic-imports'
 import { QuestionModal } from 'client/components'
-import { SectionContainer } from 'client/ui-building-blocks'
 import { useCreateQuestion } from 'client/api'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
+import { fixScrollPosition } from 'client/helpers'
 
 import {
   displaySnackBar,
@@ -88,6 +89,7 @@ const CreateQuestionPage = () => {
   const onTogglePreview = () => {
     const callback = () => {
       setDisplayPreview(!displayPreview)
+      fixScrollPosition(false)
     }
     if (!displayPreview) {
       handleSubmit(callback)()
