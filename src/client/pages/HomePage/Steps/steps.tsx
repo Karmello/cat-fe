@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Filter } from 'atw-shared/utils'
-import { Header, Icon, Grid, Button } from 'client/semantic-imports'
+import { Header, Icon, Button } from 'client/semantic-imports'
 import { useAppContext, usePage } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -29,15 +29,14 @@ const Steps = () => {
   }
 
   return (
-    <Grid columns="4" stackable className={styles.container} divided>
-      <Grid.Column>
+    <div className={styles.container}>
+      <div className={styles.cellContent}>
         <Header
-          className={styles.title}
           as="h4"
           content={t('homePage.steps.browse.title')}
           icon={<Icon name="search" className={globalStyles.icon} />}
         />
-        <p className={styles.content}>{t('homePage.steps.browse.description')}</p>
+        <p>{t('homePage.steps.browse.description')}</p>
         <div className={globalStyles.centered}>
           <Button
             className={globalStyles.primaryBtn}
@@ -45,24 +44,22 @@ const Steps = () => {
             onClick={onLatestSurveysClick}
           />
         </div>
-      </Grid.Column>
-      <Grid.Column>
+      </div>
+      <div className={styles.cellContent}>
         <Header
-          className={styles.title}
           as="h4"
           content={t('homePage.steps.answer.title')}
           icon={<Icon name="checkmark" className={globalStyles.icon} />}
         />
-        <p className={styles.content}>{t('homePage.steps.answer.description')}</p>
-      </Grid.Column>
-      <Grid.Column>
+        <p>{t('homePage.steps.answer.description')}</p>
+      </div>
+      <div className={styles.cellContent}>
         <Header
-          className={styles.title}
           as="h4"
           content={t('homePage.steps.create.title')}
           icon={<Icon name="write" className={globalStyles.icon} />}
         />
-        <p className={styles.content}>{t('homePage.steps.create.description')}</p>
+        <p>{t('homePage.steps.create.description')}</p>
         <div className={globalStyles.centered}>
           <Button
             className={globalStyles.primaryBtn}
@@ -70,17 +67,16 @@ const Steps = () => {
             onClick={onCreateNewQuestionClick}
           />
         </div>
-      </Grid.Column>
-      <Grid.Column>
+      </div>
+      <div className={styles.cellContent}>
         <Header
-          className={styles.title}
           as="h4"
           content={t('homePage.steps.share.title')}
           icon={<Icon name="share square" className={globalStyles.icon} />}
         />
-        <p className={styles.content}>{t('homePage.steps.share.description')}</p>
-      </Grid.Column>
-    </Grid>
+        <p>{t('homePage.steps.share.description')}</p>
+      </div>
+    </div>
   )
 }
 

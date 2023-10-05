@@ -45,7 +45,6 @@ const HomePage = () => {
         <Segment basic>
           <Stats stats={stats.data} />
           <Divider hidden section />
-          <Divider hidden />
           <Steps />
           <Divider hidden />
           <Divider hidden section />
