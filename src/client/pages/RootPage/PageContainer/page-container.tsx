@@ -14,7 +14,7 @@ const PageContainer = ({ children }: Props) => {
   const noVerticalCentering = ['/home', '/auth', '/browse', '/profile'].includes(pathname)
 
   return (
-    <Container fluid>
+    <Container fluid data-testid="page-container">
       <div className={styles.pageContainer}>
         <div className={!noVerticalCentering ? styles.verticallyCentered : undefined}>
           {children}

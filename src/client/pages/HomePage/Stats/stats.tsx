@@ -64,7 +64,7 @@ const Stats = ({ stats }: Props) => {
     )
 
     return (
-      <Segment basic className={styles.container}>
+      <Segment basic className={styles.container} data-testid="home-stats">
         <div className={styles.horizontalStats}>
           <StatisticGroup horizontal />
         </div>

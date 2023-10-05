@@ -31,30 +31,33 @@ const NoAccessModal = () => {
     }
   }, [t])
 
-  return useMemo(() => {
-    const onClose = () => {
-      toggleNoAccessModal(false)
-    }
+  const onClose = () => {
+    toggleNoAccessModal(false)
+  }
 
-    return (
-      <ModalDialog
-        open={showNoAccessModal}
-        iconName="lock"
-        title={t('app.modals.noAccess.header')}
-        onClose={onClose}
-        Content={() => (
-          <p className={globalStyles.normalWeightText}>{MSG_TEXT[accountStatus]}</p>
-        )}
-        Actions={() => (
-          <Button
-            className={globalStyles.secondaryBtn}
-            content={t('common.buttons.close')}
-            onClick={onClose}
-          />
-        )}
-      />
-    )
-  }, [showNoAccessModal, toggleNoAccessModal, accountStatus, MSG_TEXT, t])
+  return (
+    <ModalDialog
+      open={showNoAccessModal}
+      iconName="lock"
+      title={t('app.modals.noAccess.header')}
+      onClose={onClose}
+      Content={() => (
+        <p
+          data-testid="no-access-modal-content"
+          className={globalStyles.normalWeightText}
+        >
+          {MSG_TEXT[accountStatus]}
+        </p>
+      )}
+      Actions={() => (
+        <Button
+          className={globalStyles.secondaryBtn}
+          content={t('common.buttons.close')}
+          onClick={onClose}
+        />
+      )}
+    />
+  )
 }
 
 export default NoAccessModal

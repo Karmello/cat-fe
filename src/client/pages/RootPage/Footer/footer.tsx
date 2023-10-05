@@ -23,7 +23,7 @@ const Footer = () => {
   }
 
   return (
-    <Segment inverted vertical className={styles.footer}>
+    <Segment inverted vertical className={styles.footer} data-testid="footer">
       <Grid stackable inverted divided="vertically" columns={3} textAlign="center">
         <Grid.Column
           width={5}

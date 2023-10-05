@@ -29,7 +29,7 @@ const Steps = () => {
   }
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} data-testid="home-steps">
       <div className={styles.cellContent}>
         <Header
           as="h4"

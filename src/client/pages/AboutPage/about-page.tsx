@@ -19,7 +19,7 @@ const AboutPage = () => {
   const { t } = useTranslation()
 
   return (
-    <div className={styles.aboutPage}>
+    <div className={styles.aboutPage} data-testid="about-page">
       {(t('aboutPage.sections', { returnObjects: true }) as Section[]).map(
         (section: Section, i: number) => {
           const icon = section.icon && (

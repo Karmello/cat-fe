@@ -20,10 +20,15 @@ const ModalDialogContext = createContext<TModalDialogContext>({} as TModalDialog
 
 type Props = {
   children: ReactNode
+  value?: {
+    showNoAccessModal: boolean
+  }
 }
 
-export const ModalDialogContextProvider = ({ children }: Props) => {
-  const [showNoAccessModal, toggleNoAccessModal] = useState<boolean>(false)
+export const ModalDialogContextProvider = ({ children, value }: Props) => {
+  const [showNoAccessModal, toggleNoAccessModal] = useState<boolean>(
+    value?.showNoAccessModal || false
+  )
   const [showDeleteQuestionModal, toggleDeleteQuestionModal] = useState<boolean>(false)
   const [showTerminateQuestionModal, toggleTerminateQuestionModal] =
     useState<boolean>(false)
