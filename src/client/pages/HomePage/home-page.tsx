@@ -43,11 +43,13 @@ const HomePage = () => {
     return (
       <div className={styles.homePage}>
         <Segment basic>
+          <Divider />
           <Stats stats={stats.data} />
-          <Divider hidden section />
+          <Divider />
+          <Divider hidden />
           <Steps />
           <Divider hidden />
-          <Divider hidden section />
+          <Divider hidden />
           <UsersList />
           <QuestionsList
             questionsData={topQuestions.data}
