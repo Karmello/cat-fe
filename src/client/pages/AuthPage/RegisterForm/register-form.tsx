@@ -122,7 +122,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
         <CountryAutocomplete isLoading={isRegistering} />
         <Divider hidden />
         <SexCheckbox isLoading={isRegistering} />
-        <Divider section />
+        <Divider section hidden />
         <div className={classNames(globalStyles.centered, styles.recaptchaContainer)}>
           <ReCAPTCHA
             sitekey={recaptchaSiteKey}
@@ -131,7 +131,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
             onChange={onRecaptchaChange}
           />
         </div>
-        <Divider section />
+        <Divider section hidden />
         <div className={globalStyles.centered}>
           <Button
             type="submit"
@@ -151,6 +151,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
         </div>
       </Form>
       <Divider section />
+      <Divider hidden />
       <p className={classNames(globalStyles.centered, globalStyles.text)}>
         {t('authPage.register.alreadyHaveAnAccount')}
       </p>

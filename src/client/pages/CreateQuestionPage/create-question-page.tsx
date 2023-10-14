@@ -124,7 +124,6 @@ const CreateQuestionPage = () => {
               <>
                 <TopSection />
                 <Divider section hidden />
-                <Divider />
               </>
             )}
             {!displayPreview && (

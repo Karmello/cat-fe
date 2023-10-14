@@ -124,8 +124,8 @@ const LoginForm = ({ setActiveForm }: Props) => {
           />
         </div>
       </Form>
+      <Divider section />
       <Divider hidden />
-      <Divider />
       <div className={classNames(globalStyles.centered, globalStyles.marginTop)}>
         <Button
           className={globalStyles.tertiaryBtn}
@@ -135,7 +135,6 @@ const LoginForm = ({ setActiveForm }: Props) => {
           {t('authPage.login.forgotPassword')}
         </Button>
       </div>
-      <Divider />
       <Divider hidden />
       <p className={classNames(globalStyles.centered, globalStyles.text)}>
         {t('authPage.login.dontHaveAnAccount')}

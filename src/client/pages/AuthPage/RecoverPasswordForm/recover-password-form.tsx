@@ -131,8 +131,8 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
             }
           />
         </div>
+        <Divider section />
         <Divider hidden />
-        <Divider />
         <div className={globalStyles.centered}>
           <Button
             disabled={isLoading}
