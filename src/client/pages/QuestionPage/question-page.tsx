@@ -1,5 +1,4 @@
 import { useLocation } from 'react-router-dom'
-import { Segment } from 'client/semantic-imports'
 import qs from 'qs'
 
 import { Question } from 'client/components'
@@ -12,9 +11,9 @@ const QuestionPage = () => {
   const { _id } = qs.parse(search.substring(1))
 
   return (
-    <Segment raised className={styles.container}>
+    <div className={styles.container}>
       <Question questionId={_id.toString()} />
-    </Segment>
+    </div>
   )
 }
 

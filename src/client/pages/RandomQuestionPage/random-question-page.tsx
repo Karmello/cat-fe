@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Segment, Header } from 'client/semantic-imports'
+import { Header } from 'client/semantic-imports'
 
 import { Question } from 'client/components'
 import { displaySnackBar } from 'client/services'
@@ -59,23 +59,21 @@ const RandomQuestionPage = () => {
     !isLoadingRandomIds && !isFetchingRandomIds && randomIdsData?.data?.length === 0
 
   return (
-    <Segment raised className={styles.segment}>
-      <div className={styles.container}>
-        <div style={{ visibility: displayQuestion ? 'visible' : 'hidden' }}>
-          <Question questionId={questionId} />
-        </div>
-        <div className={styles.nothingToDisplay}>
-          {nothingToDisplay && (
-            <Header
-              as="h4"
-              content={t('common.info.nothingToDisplay')}
-              className={globalStyles.text}
-            />
-          )}
-        </div>
-        <Loader active={isLoadingRandomIds || isFetchingRandomIds} />
+    <div className={styles.container}>
+      <div style={{ visibility: displayQuestion ? 'visible' : 'hidden' }}>
+        <Question questionId={questionId} />
       </div>
-    </Segment>
+      <div className={styles.nothingToDisplay}>
+        {nothingToDisplay && (
+          <Header
+            as="h4"
+            content={t('common.info.nothingToDisplay')}
+            className={globalStyles.text}
+          />
+        )}
+      </div>
+      <Loader active={isLoadingRandomIds || isFetchingRandomIds} />
+    </div>
   )
 }
 

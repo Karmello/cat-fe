@@ -7,6 +7,7 @@ import { COUNTRY_FLAG_SIZE } from 'client/utils'
 import { useGetCountries } from 'client/api'
 import { formatUsername } from 'client/helpers'
 import { useAppContext } from 'client/hooks'
+import { Loader } from 'client/ui-building-blocks'
 
 import {
   humanizeFromToNow,
@@ -18,7 +19,6 @@ import {
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './badge.module.scss'
-import { Loader } from 'client/ui-building-blocks'
 
 type Props = {
   data: {

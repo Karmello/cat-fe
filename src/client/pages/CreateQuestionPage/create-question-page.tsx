@@ -113,63 +113,65 @@ const CreateQuestionPage = () => {
 
   return (
     <FormProvider {...form}>
-      <SectionContainer
-        iconName="write"
-        title={t('createQuestionPage.header')}
-        minHeight="100vh"
-      >
-        <div className={styles.containerInner}>
-          {!displayPreview && (
-            <>
-              <TopSection />
-              <Divider section hidden />
-              <Divider />
-            </>
-          )}
-          {!displayPreview && (
-            <div className={globalStyles.centered}>
-              <Button
-                content={t('common.buttons.example')}
-                onClick={onExampleClick}
-                className={globalStyles.tertiaryBtn}
-              />
-              <Button
-                content={t('common.buttons.reset')}
-                onClick={onResetBtnClick}
-                className={globalStyles.tertiaryBtn}
-              />
-              <Button
-                className={globalStyles.primaryBtn}
-                content={t('common.buttons.preview')}
-                onClick={onTogglePreview}
-              />
-            </div>
-          )}
-          {displayPreview && (
-            <>
-              <QuestionPreview formValues={getValues()} />
+      <div className={styles.containerInner}>
+        <SectionContainer
+          iconName="write"
+          title={t('createQuestionPage.header')}
+          minHeight="100vh"
+        >
+          <div>
+            {!displayPreview && (
+              <>
+                <TopSection />
+                <Divider section hidden />
+                <Divider />
+              </>
+            )}
+            {!displayPreview && (
               <div className={globalStyles.centered}>
                 <Button
+                  content={t('common.buttons.example')}
+                  onClick={onExampleClick}
                   className={globalStyles.tertiaryBtn}
-                  content={t('common.buttons.back')}
+                />
+                <Button
+                  content={t('common.buttons.reset')}
+                  onClick={onResetBtnClick}
+                  className={globalStyles.tertiaryBtn}
+                />
+                <Button
+                  className={globalStyles.primaryBtn}
+                  content={t('common.buttons.preview')}
                   onClick={onTogglePreview}
                 />
               </div>
-            </>
-          )}
-          {!displayPreview && (
-            <>
-              <Divider hidden section />
-              <Divider hidden section />
-              <NewQuestionForm
-                onSubmit={handleCreateQuestion}
-                isCreatingQuestion={isCreatingQuestion}
-              />
-              <Divider hidden section />
-            </>
-          )}
-        </div>
-      </SectionContainer>
+            )}
+            {displayPreview && (
+              <>
+                <QuestionPreview formValues={getValues()} />
+                <div className={globalStyles.centered}>
+                  <Button
+                    className={globalStyles.tertiaryBtn}
+                    content={t('common.buttons.back')}
+                    onClick={onTogglePreview}
+                  />
+                </div>
+              </>
+            )}
+            {!displayPreview && (
+              <>
+                <Divider hidden section />
+                <Divider hidden section />
+                <NewQuestionForm
+                  onSubmit={handleCreateQuestion}
+                  isCreatingQuestion={isCreatingQuestion}
+                />
+                <Divider hidden section />
+              </>
+            )}
+          </div>
+        </SectionContainer>
+      </div>
       {showQuestionModal && (
         <QuestionModal questionId={questionData?.question._id.toString()} />
       )}

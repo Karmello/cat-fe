@@ -38,7 +38,7 @@ const Footer = () => {
               className={styles.header}
             />
             <p className={styles.content}>{t('rootPage.footer.section1.content')}</p>
-            <Divider hidden />
+            <Divider hidden section />
             <Button
               content={t('common.buttons.more')}
               className={globalStyles.primaryBtn}
@@ -59,7 +59,7 @@ const Footer = () => {
               className={styles.header}
             />
             <p className={styles.content}>{t('rootPage.footer.section3.content')}</p>
-            <Divider hidden />
+            <Divider hidden section />
             <a href={'mailto:' + APP_EMAIL} className={styles.link}>
               <Button className={globalStyles.primaryBtn}>{APP_EMAIL}</Button>
             </a>
@@ -78,7 +78,7 @@ const Footer = () => {
               className={styles.header}
             />
             <p className={styles.content}>{t('rootPage.footer.section2.content')}</p>
-            <Divider hidden />
+            <Divider hidden section />
             <Image
               width="225px"
               height="58px"

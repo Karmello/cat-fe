@@ -1,7 +1,6 @@
 import { ReactNode, useState } from 'react'
 
 import {
-  Segment,
   Divider,
   Header,
   Icon,
@@ -57,11 +56,10 @@ const SectionContainer = ({
       className={styles.container}
       style={{ minHeight: minHeight || 'initial !important' }}
     >
-      <Segment
+      <div
         className={
           !expandable || isExpanded ? styles.headerSectionExpanded : styles.headerSection
         }
-        attached="top"
       >
         <div className={styles.headerSectionContent}>
           <span>
@@ -90,7 +88,7 @@ const SectionContainer = ({
             )}
           </span>
         </div>
-      </Segment>
+      </div>
       <div
         data-testid="section-container-content"
         style={
@@ -99,11 +97,11 @@ const SectionContainer = ({
             : { visibility: 'visible', height: 'initial' }
         }
       >
-        <Segment className={styles.contentSection} attached="bottom" padded>
+        <div className={styles.contentSection}>
           {!noTopSpacing && <Divider hidden />}
           {children}
           {!noBottomSpacing && <Divider hidden />}
-        </Segment>
+        </div>
       </div>
     </div>
   )

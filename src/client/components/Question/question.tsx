@@ -7,7 +7,7 @@ import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
 import { QuestionSubmitFormValues } from 'client/utils'
-import { Segment, Divider } from 'client/semantic-imports'
+import { Divider } from 'client/semantic-imports'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
 import { useGetQuestion, useCreateAnswer, useUpdateAnswer } from 'client/api'
@@ -194,7 +194,7 @@ const Question = ({ questionId, questionsData }: Props) => {
           <Divider hidden />
           <TitleBox question={question} questionsData={questionsData} />
           {question && (
-            <Segment basic>
+            <>
               <Divider hidden />
               {displayVotingDetails ? (
                 <VotingDetails question={question} />
@@ -211,7 +211,7 @@ const Question = ({ questionId, questionsData }: Props) => {
                   setIsSubmitting={setIsSubmitting}
                 />
               )}
-            </Segment>
+            </>
           )}
         </div>
         {question && (

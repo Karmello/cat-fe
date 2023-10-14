@@ -1,12 +1,7 @@
-.segment {
-  background-color: var(--container) !important;
-  border: none !important;
-  max-width: var(--page-container-max-width) !important;
-  margin: 0 auto !important;
-}
-
 .container {
   position: relative;
+  max-width: var(--page-container-max-width) !important;
+  margin: 0 auto !important;
 }
 
 .nothingToDisplay {

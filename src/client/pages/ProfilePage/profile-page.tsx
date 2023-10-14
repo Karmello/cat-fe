@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Segment, Divider } from 'client/semantic-imports'
+import { Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
@@ -70,40 +70,31 @@ const ProfilePage = () => {
   })
 
   return (
-    <>
-      <SectionContainer
-        iconName="user"
-        title={t('profilePage.header')}
-        minHeight="auto"
-        contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
-      >
-        <Segment basic className={styles.container}>
-          {!isError && (
-            <div className={styles.grid}>
-              <div className={styles.avatarContainer}>
-                <UserAvatar
-                  userId={profilePageData?.data?.user._id.toString()}
-                  size="XL"
-                />
-              </div>
-              <div className={styles.badgeContainer}>
-                <Badge
-                  data={profilePageData?.data}
-                  isLoading={isFetching || (!isSuccess && !isError)}
-                />
-                <Divider section />
-                <Stats data={profilePageData?.data} />
-              </div>
+    <SectionContainer
+      iconName="user"
+      title={t('profilePage.header')}
+      minHeight="auto"
+      contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
+    >
+      <div className={styles.container}>
+        {!isError && (
+          <div className={styles.grid}>
+            <div className={styles.avatarContainer}>
+              <UserAvatar userId={profilePageData?.data?.user._id.toString()} size="XL" />
             </div>
-          )}
-          {isSuccess && (
-            <Segment basic>
-              <ActivityList />
-            </Segment>
-          )}
-        </Segment>
-      </SectionContainer>
-    </>
+            <div className={styles.badgeContainer}>
+              <Badge
+                data={profilePageData?.data}
+                isLoading={isFetching || (!isSuccess && !isError)}
+              />
+              <Divider section />
+              <Stats data={profilePageData?.data} />
+            </div>
+          </div>
+        )}
+        {isSuccess && <ActivityList />}
+      </div>
+    </SectionContainer>
   )
 }
 
