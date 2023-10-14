@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'atw-shared/utils'
-import { Segment, Divider } from 'client/semantic-imports'
+import { Divider } from 'client/semantic-imports'
 import { QuestionsList } from 'client/components'
 import { displaySnackBar, getAssetUrl } from 'client/services'
 import { useGetStats, useGetTopQuestions } from 'client/api'
@@ -42,36 +42,28 @@ const HomePage = () => {
   return useMemo(() => {
     return (
       <div className={styles.homePage}>
-        <Segment basic>
-          <Divider />
-          <div className={styles.flex}>
-            <div className={styles.imageContainer}>
-              <img
-                src={getAssetUrl('logo.png')}
-                alt="logo"
-                width="173px"
-                height="187px"
-              />
-            </div>
-            <div className={styles.statsContainer}>
-              <Stats stats={stats.data} />
-            </div>
+        <div className={styles.flex}>
+          <div className={styles.imageContainer}>
+            <img src={getAssetUrl('logo.png')} alt="logo" width="173px" height="187px" />
           </div>
-          <Divider />
-          <Divider hidden />
-          <Steps />
-          <Divider hidden section />
-          <Divider hidden section />
-          <UsersList />
-          <QuestionsList
-            questionsData={topQuestions.data}
-            title={t('homePage.topQuestions.header')}
-            isLoading={topQuestions.isLoading}
-            isFetching={topQuestions.isFetching}
-            pageSize={READ_TOP_QUESTIONS_MAX}
-          />
-          <Divider hidden section />
-        </Segment>
+          <div className={styles.statsContainer}>
+            <Stats stats={stats.data} />
+          </div>
+        </div>
+        <Divider />
+        <Divider hidden />
+        <Steps />
+        <Divider hidden section />
+        <Divider hidden section />
+        <UsersList />
+        <QuestionsList
+          questionsData={topQuestions.data}
+          title={t('homePage.topQuestions.header')}
+          isLoading={topQuestions.isLoading}
+          isFetching={topQuestions.isFetching}
+          pageSize={READ_TOP_QUESTIONS_MAX}
+        />
+        <Divider hidden section />
       </div>
     )
   }, [stats.data, topQuestions.data, topQuestions.isLoading, topQuestions.isFetching, t])

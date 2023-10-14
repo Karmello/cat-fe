@@ -33,6 +33,7 @@ import {
 
 import TopBar from './TopBar/top-bar'
 import Footer from './Footer/footer'
+import AuthInfo from './AuthInfo/auth-info'
 import AccountActivationMsg from './AccountActivationMsg/account-activation-msg'
 import PageContainer from './PageContainer/page-container'
 
@@ -164,6 +165,7 @@ const RootPage = () => {
         <NoAccessModal />
         <DeleteAccountModal />
         <TopBar />
+        <AuthInfo />
         <PageContainer>
           <AccountActivationMsg />
           <Routes>

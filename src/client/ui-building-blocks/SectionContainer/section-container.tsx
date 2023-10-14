@@ -52,9 +52,8 @@ const SectionContainer = ({
   }
 
   return (
-    <Segment
+    <div
       data-testid="section-container"
-      raised
       className={styles.container}
       style={{ minHeight: minHeight || 'initial !important' }}
     >
@@ -106,7 +105,7 @@ const SectionContainer = ({
           {!noBottomSpacing && <Divider hidden />}
         </Segment>
       </div>
-    </Segment>
+    </div>
   )
 }
 

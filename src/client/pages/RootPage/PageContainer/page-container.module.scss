@@ -5,6 +5,7 @@
   min-height: calc(100vh - 56px - 35px);
   display: table;
   width: 100%;
+  max-width: var(--page-container-max-width);
 }
 
 .verticallyCentered {
