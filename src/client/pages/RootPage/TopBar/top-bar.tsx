@@ -88,15 +88,15 @@ const TopBar = () => {
             <Dropdown.Menu className={styles.dropdownMenu}>
               <Dropdown.Item
                 className={styles.dropdownItem}
-                onClick={getOnClickHandler('/browse')}
-              >
-                <span>{t('rootPage.topBar.browse.items.all')}</span>
-              </Dropdown.Item>
-              <Dropdown.Item
-                className={styles.dropdownItem}
                 onClick={getOnClickHandler('/random')}
               >
                 <span>{t('rootPage.topBar.browse.items.random')}</span>
+              </Dropdown.Item>
+              <Dropdown.Item
+                className={styles.dropdownItem}
+                onClick={getOnClickHandler('/browse')}
+              >
+                <span>{t('rootPage.topBar.browse.items.all')}</span>
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>

@@ -97,6 +97,7 @@ const SectionContainer = ({
             : { visibility: 'visible', height: 'initial' }
         }
       >
+        <Divider hidden />
         <div className={styles.contentSection}>
           {!noTopSpacing && <Divider hidden />}
           {children}

@@ -44,18 +44,20 @@ const HomePage = () => {
       <div className={styles.homePage}>
         <div className={styles.flex}>
           <div className={styles.imageContainer}>
-            <img src={getAssetUrl('logo.png')} alt="logo" width="173px" height="187px" />
+            <img src={getAssetUrl('logo.png')} alt="logo" width="231px" height="250px" />
           </div>
           <div className={styles.statsContainer}>
             <Stats stats={stats.data} />
           </div>
         </div>
-        <Divider />
-        <Divider hidden />
+        <Divider hidden section />
+        <Divider hidden section />
         <Steps />
         <Divider hidden section />
         <Divider hidden section />
         <UsersList />
+        <Divider hidden section />
+        <Divider hidden section />
         <QuestionsList
           questionsData={topQuestions.data}
           title={t('homePage.topQuestions.header')}
