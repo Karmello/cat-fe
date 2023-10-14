@@ -47,7 +47,7 @@ const List = ({
       <Divider hidden />
       {title ? (
         <>
-          <Header as="h4" className={globalStyles.text}>
+          <Header as="h4" className={globalStyles.text} dividing>
             <span
               data-testid="title"
               className={styles.listHeader}
@@ -56,7 +56,7 @@ const List = ({
               {title}
             </span>
           </Header>
-          <Divider />
+          <Divider hidden />
         </>
       ) : null}
       {activePage !== undefined && onPageChange ? (
