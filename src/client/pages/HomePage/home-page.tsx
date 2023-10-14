@@ -60,8 +60,8 @@ const HomePage = () => {
           <Divider />
           <Divider hidden />
           <Steps />
-          <Divider hidden />
-          <Divider hidden />
+          <Divider hidden section />
+          <Divider hidden section />
           <UsersList />
           <QuestionsList
             questionsData={topQuestions.data}
