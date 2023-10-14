@@ -1,34 +1,13 @@
 .container {
-  padding: 0 !important;
   min-width: 250px !important;
 }
 
-.horizontalStats {
-  display: none;
-}
-
-.horizontalStats > * > * {
-  margin: 0 !important;
-  padding-top: 9px !important;
-  padding-bottom: 9px !important;
-}
-
-.verticalStats > * {
+.container > * {
   justify-content: center;
 }
 
-.verticalStats > * > * {
+.container > * > * {
   padding: 15px;
-}
-
-@media only screen and (max-width: 600px) {
-  .horizontalStats {
-    display: block;
-    padding: 7px 0;
-  }
-  .verticalStats {
-    display: none;
-  }
 }
 
 .label {

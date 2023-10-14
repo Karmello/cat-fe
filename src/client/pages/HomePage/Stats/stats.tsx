@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Statistic, Segment, Header } from 'client/semantic-imports'
+import { Statistic, Header } from 'client/semantic-imports'
 
 import { formatNumber } from 'client/helpers'
 
@@ -28,50 +28,41 @@ const Stats = ({ stats }: Props) => {
     const questionsCount = formatNumber(stats.count.questions)
     const answersCount = formatNumber(stats.count.answers)
 
-    const StatisticGroup = ({ horizontal = false }: { horizontal?: boolean }) => (
-      <Statistic.Group size="small" widths="3" horizontal={horizontal}>
-        <Statistic>
-          <Statistic.Value>
-            <div className={styles.value}>{usersCount}</div>
-          </Statistic.Value>
-          <Statistic.Label>
-            <Header as="h4" className={styles.label}>
-              {usersLabel}
-            </Header>
-          </Statistic.Label>
-        </Statistic>
-        <Statistic>
-          <Statistic.Value>
-            <div className={styles.value}>{questionsCount}</div>
-          </Statistic.Value>
-          <Statistic.Label>
-            <Header as="h4" className={styles.label}>
-              {questionsLabel}
-            </Header>
-          </Statistic.Label>
-        </Statistic>
-        <Statistic>
-          <Statistic.Value>
-            <div className={styles.value}>{answersCount}</div>
-          </Statistic.Value>
-          <Statistic.Label>
-            <Header as="h4" className={styles.label}>
-              {answersLabel}
-            </Header>
-          </Statistic.Label>
-        </Statistic>
-      </Statistic.Group>
-    )
-
     return (
-      <Segment basic className={styles.container} data-testid="home-stats">
-        <div className={styles.horizontalStats}>
-          <StatisticGroup horizontal />
-        </div>
-        <div className={styles.verticalStats}>
-          <StatisticGroup />
-        </div>
-      </Segment>
+      <div data-testid="home-stats" className={styles.container}>
+        <Statistic.Group size="small" widths="3">
+          <Statistic>
+            <Statistic.Value>
+              <div className={styles.value}>{usersCount}</div>
+            </Statistic.Value>
+            <Statistic.Label>
+              <Header as="h4" className={styles.label}>
+                {usersLabel}
+              </Header>
+            </Statistic.Label>
+          </Statistic>
+          <Statistic>
+            <Statistic.Value>
+              <div className={styles.value}>{questionsCount}</div>
+            </Statistic.Value>
+            <Statistic.Label>
+              <Header as="h4" className={styles.label}>
+                {questionsLabel}
+              </Header>
+            </Statistic.Label>
+          </Statistic>
+          <Statistic>
+            <Statistic.Value>
+              <div className={styles.value}>{answersCount}</div>
+            </Statistic.Value>
+            <Statistic.Label>
+              <Header as="h4" className={styles.label}>
+                {answersLabel}
+              </Header>
+            </Statistic.Label>
+          </Statistic>
+        </Statistic.Group>
+      </div>
     )
   }, [stats, t])
 }
