@@ -1,5 +1,6 @@
 .container {
   padding: 0 !important;
+  min-width: 250px !important;
 }
 
 .horizontalStats {
@@ -12,8 +13,12 @@
   padding-bottom: 9px !important;
 }
 
-.verticalStats {
-  padding: 20px;
+.verticalStats > * {
+  justify-content: center;
+}
+
+.verticalStats > * > * {
+  padding: 15px;
 }
 
 @media only screen and (max-width: 600px) {

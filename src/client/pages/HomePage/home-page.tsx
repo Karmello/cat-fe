@@ -5,7 +5,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'atw-shared/utils'
 import { Segment, Divider } from 'client/semantic-imports'
 import { QuestionsList } from 'client/components'
-import { displaySnackBar } from 'client/services'
+import { displaySnackBar, getAssetUrl } from 'client/services'
 import { useGetStats, useGetTopQuestions } from 'client/api'
 import { useModalDialogContext } from 'client/hooks'
 
@@ -44,7 +44,19 @@ const HomePage = () => {
       <div className={styles.homePage}>
         <Segment basic>
           <Divider />
-          <Stats stats={stats.data} />
+          <div className={styles.flex}>
+            <div className={styles.imageContainer}>
+              <img
+                src={getAssetUrl('logo.png')}
+                alt="logo"
+                width="173px"
+                height="187px"
+              />
+            </div>
+            <div className={styles.statsContainer}>
+              <Stats stats={stats.data} />
+            </div>
+          </div>
           <Divider />
           <Divider hidden />
           <Steps />
