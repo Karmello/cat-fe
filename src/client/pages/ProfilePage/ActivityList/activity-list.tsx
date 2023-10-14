@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { Icon } from 'client/semantic-imports'
 
 import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'atw-shared/utils'
-import { useGetUserActivity } from 'client/api'
+import { Icon } from 'client/semantic-imports'
 import { List } from 'client/ui-building-blocks'
+import { useGetUserActivity } from 'client/api'
 import { humanizeFromToNow, getQuestionUrl } from 'client/services'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -20,7 +20,7 @@ const ActivityList = () => {
     }
 
     return (
-      <div key={i} className={styles.activityItem}>
+      <div key={i} className={styles.activityItem} onClick={onQuestionLinkClick}>
         <div>
           {item.createdAt && <Icon name="write" className={globalStyles.icon} />}
           {item.answeredAt && <Icon name="check" className={globalStyles.icon} />}
@@ -31,7 +31,7 @@ const ActivityList = () => {
         </div>
         <div className={styles.textContent}>
           <div className={styles.linkColumn}>
-            <p onClick={onQuestionLinkClick}>{item.text}</p>
+            <p>{item.text}</p>
           </div>
           <div className={styles.actionColumn}>
             <p>
