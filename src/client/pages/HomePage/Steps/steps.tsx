@@ -30,7 +30,7 @@ const Steps = () => {
   return (
     <div className={styles.container} data-testid="home-steps">
       <div className={styles.cellContent}>
-        <AppHeader text={t('homePage.steps.browse.title')} iconName="search" />
+        <AppHeader text={t('homePage.steps.browse.title')} iconName="search" underlined />
         <AppParagraph text={t('homePage.steps.browse.description')} />
         <AppButton
           variant="primary"
@@ -41,11 +41,15 @@ const Steps = () => {
         />
       </div>
       <div className={styles.cellContent}>
-        <AppHeader text={t('homePage.steps.answer.title')} iconName="checked" />
+        <AppHeader
+          text={t('homePage.steps.answer.title')}
+          iconName="checked"
+          underlined
+        />
         <AppParagraph text={t('homePage.steps.answer.description')} />
       </div>
       <div className={styles.cellContent}>
-        <AppHeader text={t('homePage.steps.create.title')} iconName="write" />
+        <AppHeader text={t('homePage.steps.create.title')} iconName="write" underlined />
         <AppParagraph text={t('homePage.steps.create.description')} />
         <AppButton
           variant="primary"
@@ -56,7 +60,7 @@ const Steps = () => {
         />
       </div>
       <div className={styles.cellContent}>
-        <AppHeader text={t('homePage.steps.share.title')} iconName="share" />
+        <AppHeader text={t('homePage.steps.share.title')} iconName="share" underlined />
         <AppParagraph text={t('homePage.steps.share.description')} />
       </div>
     </div>

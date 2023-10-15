@@ -1,11 +1,11 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Segment, Grid, Header, Divider, Image } from 'client/semantic-imports'
+import { Segment, Grid, Divider, Image } from 'client/semantic-imports'
 import { APP_EMAIL } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePage, useEnvContext } from 'client/hooks'
-import { AppButton, AppParagraph } from 'client/ui-building-blocks'
+import { AppButton, AppParagraph, AppHeader } from 'client/ui-building-blocks'
 
 import styles from './footer.module.scss'
 
@@ -31,11 +31,11 @@ const Footer = () => {
           className={styles.sectionContainerOuter}
         >
           <div className={styles.sectionContainer}>
-            <Header
-              as="h4"
+            <AppHeader
+              text={t('rootPage.footer.section1.header')}
+              centered
+              underlined
               inverted
-              content={t('rootPage.footer.section1.header')}
-              className={styles.header}
             />
             <AppParagraph text={t('rootPage.footer.section1.content')} inverted />
             <Divider hidden section />
@@ -52,11 +52,11 @@ const Footer = () => {
           className={styles.sectionContainerOuter}
         >
           <div className={styles.sectionContainer}>
-            <Header
-              as="h4"
+            <AppHeader
+              text={t('rootPage.footer.section2.header')}
+              centered
+              underlined
               inverted
-              content={t('rootPage.footer.section2.header')}
-              className={styles.header}
             />
             <AppParagraph text={t('rootPage.footer.section2.content')} inverted />
             <Divider hidden section />
@@ -71,11 +71,11 @@ const Footer = () => {
           className={styles.sectionContainerOuter}
         >
           <div className={styles.sectionContainer}>
-            <Header
-              as="h4"
+            <AppHeader
+              text={t('rootPage.footer.section3.header')}
+              centered
+              underlined
               inverted
-              content={t('rootPage.footer.section3.header')}
-              className={styles.header}
             />
             <AppParagraph text={t('rootPage.footer.section3.content')} inverted />
             <Divider hidden section />

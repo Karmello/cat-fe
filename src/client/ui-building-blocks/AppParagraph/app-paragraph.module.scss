@@ -2,6 +2,17 @@
   color: var(--text);
 }
 
+.centered {
+  position: relative !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  text-align: center !important;
+}
+
+.underlined {
+  text-decoration: underline;
+}
+
 .inverted {
   color: var(--light-text);
 }
