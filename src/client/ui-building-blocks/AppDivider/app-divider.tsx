@@ -1,6 +1,8 @@
 import { Divider } from 'client/semantic-imports'
 import { Size } from 'client/utils'
 
+import styles from './app-divider.module.scss'
+
 type AppDividerProps = {
   size?: keyof typeof Size
   border?: boolean
@@ -13,16 +15,22 @@ const AppDivider = (props: AppDividerProps) => {
 
   switch (size) {
     case Size.S:
-      return <Divider hidden={hidden} style={{ margin: '5px 0' }} />
+      return (
+        <Divider
+          className={styles.appDivider}
+          hidden={hidden}
+          style={{ margin: '5px 0' }}
+        />
+      )
 
     case Size.M:
-      return <Divider hidden={hidden} />
+      return <Divider className={styles.appDivider} hidden={hidden} />
 
     case Size.L:
       return (
         <>
           <Divider hidden />
-          <Divider hidden={hidden} />
+          <Divider className={styles.appDivider} hidden={hidden} />
           <Divider hidden />
         </>
       )
@@ -32,7 +40,7 @@ const AppDivider = (props: AppDividerProps) => {
         <>
           <Divider hidden />
           <Divider hidden />
-          <Divider hidden={hidden} />
+          <Divider className={styles.appDivider} hidden={hidden} />
           <Divider hidden />
           <Divider hidden />
         </>
@@ -44,7 +52,7 @@ const AppDivider = (props: AppDividerProps) => {
           <Divider section hidden />
           <Divider section hidden />
           <Divider section hidden />
-          <Divider section hidden={hidden} />
+          <Divider className={styles.appDivider} section hidden={hidden} />
           <Divider section hidden />
           <Divider section hidden />
           <Divider section hidden />
@@ -58,7 +66,7 @@ const AppDivider = (props: AppDividerProps) => {
           <Divider section hidden />
           <Divider section hidden />
           <Divider section hidden />
-          <Divider section hidden={hidden} />
+          <Divider className={styles.appDivider} section hidden={hidden} />
           <Divider section hidden />
           <Divider section hidden />
           <Divider section hidden />

@@ -1,6 +1,5 @@
 import { useLayoutEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import classNames from 'classnames'
 
 import { Filter, IQuestion } from 'atw-shared/utils'
 import { Size } from 'client/utils'
@@ -10,6 +9,7 @@ import { useAppContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './question-list-item.module.scss'
+import { AppHeader } from 'client/ui-building-blocks'
 
 type Props = {
   activePage: number
@@ -29,7 +29,7 @@ const QuestionListItem = (props: Props) => {
   const { tabKey } = browseQuestionsPageState
 
   const { item, onItemClick } = props
-  const isTerminated = authUser && item.terminatedAt
+  const isTerminated = Boolean(authUser && item.terminatedAt)
 
   useLayoutEffect(() => {
     if (!props.isFetching) {
@@ -46,15 +46,7 @@ const QuestionListItem = (props: Props) => {
       <div>
         <div>
           <div>
-            <p
-              className={classNames(globalStyles.text, styles.text)}
-              style={{
-                textDecoration: isTerminated ? 'line-through' : 'initial',
-                margin: 0,
-              }}
-            >
-              {item.text}
-            </p>
+            <AppHeader data-testid="title" text={item.text} lineThrough={isTerminated} />
           </div>
           <div>
             <UserAvatar userId={item.creatorId.toString()} size={Size.S} />

@@ -2,8 +2,8 @@ import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Image } from 'client/semantic-imports'
-import { APP_EMAIL } from 'client/utils'
-import { getAssetUrl } from 'client/services'
+import { APP_EMAIL, DEFAULT_THEME, Theme } from 'client/utils'
+import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
 import { usePage, useEnvContext } from 'client/hooks'
 
 import {
@@ -29,9 +29,11 @@ const Footer = () => {
     window.open(donationPaymentLink, '_blank')
   }
 
+  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
+
   return (
     <div data-testid="footer" className={styles.footer}>
-      <AppLayout border inverted>
+      <AppLayout border inverted={currentTheme === Theme.light}>
         <div>
           <AppHeader
             text={t('rootPage.footer.section1.header')}

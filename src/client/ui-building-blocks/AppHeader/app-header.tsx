@@ -11,6 +11,9 @@ type AppHeaderProps = {
   centered?: boolean
   underlined?: boolean
   inverted?: boolean
+  lineThrough?: boolean
+  dataTestId?: string
+  onClick?: (e) => void
 }
 
 const AppHeader = (props: AppHeaderProps) => {
@@ -21,6 +24,9 @@ const AppHeader = (props: AppHeaderProps) => {
     centered = false,
     underlined = false,
     inverted = false,
+    lineThrough = false,
+    dataTestId,
+    onClick,
   } = props
 
   return (
@@ -34,6 +40,9 @@ const AppHeader = (props: AppHeaderProps) => {
             centered={centered}
             underlined={underlined}
             inverted={inverted}
+            lineThrough={lineThrough}
+            dataTestId={dataTestId}
+            onClick={onClick}
           />
           {iconName && <AppIcon name={APP_ICONS[iconName]} size={size} />}
         </div>

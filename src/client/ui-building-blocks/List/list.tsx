@@ -3,7 +3,7 @@ import { Header, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
-import { AppButton, Loader } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppHeader, Loader } from 'client/ui-building-blocks'
 import ListNav from './ListNav/list-nav'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -26,7 +26,9 @@ const scrollToTop = () => {
 }
 
 const onListHeaderClick = (e: MouseEvent<HTMLSpanElement>) => {
-  e.currentTarget.parentNode.parentNode.children[0].scrollIntoView({ behavior: 'smooth' })
+  e.currentTarget.parentNode.parentNode.parentNode.children[0].scrollIntoView({
+    behavior: 'smooth',
+  })
 }
 
 const List = ({
@@ -44,18 +46,11 @@ const List = ({
 
   return (
     <div data-testid="list" className={styles.list}>
-      <Divider hidden />
+      <AppDivider />
       {title ? (
         <>
-          <Header as="h4" className={globalStyles.text} dividing>
-            <span
-              data-testid="title"
-              className={styles.listHeader}
-              onClick={onListHeaderClick}
-            >
-              {title}
-            </span>
-          </Header>
+          <AppHeader dataTestId="title" text={title} onClick={onListHeaderClick} />
+          <AppDivider border />
           <Divider hidden />
         </>
       ) : null}

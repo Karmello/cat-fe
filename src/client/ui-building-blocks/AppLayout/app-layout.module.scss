@@ -1,7 +1,6 @@
 @import 'src/client/styles/variables.scss';
 
 $gapSize: 25px;
-$border: 3px solid var(--border);
 
 .appLayout {
   display: flex;
@@ -21,11 +20,11 @@ $border: 3px solid var(--border);
 }
 
 .border {
-  border-bottom: $border;
+  border-bottom: 1px solid var(--border);
 }
 
-.inverted {
-  border-color: var(--border-inverted) !important;
+.border.inverted {
+  border-bottom: 1px solid var(--border-inverted) !important;
 }
 
 @media only screen and (min-width: $desktop-breakpoint) {
@@ -42,6 +41,10 @@ $border: 3px solid var(--border);
   }
 
   .border:not(:last-child) {
-    border-right: $border;
+    border-right: 1px solid var(--border);
+  }
+
+  .border:not(:last-child).inverted {
+    border-right: 1px solid var(--border-inverted);
   }
 }

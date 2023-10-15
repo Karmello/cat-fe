@@ -5,14 +5,13 @@ import { Form, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { Lang } from 'atw-shared/utils'
-import { DEFAULT_LANG, DEFAULT_THEME } from 'client/utils'
+import { DEFAULT_LANG, DEFAULT_THEME, Theme } from 'client/utils'
 import { setLocalUserConfig, getLocalUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'
 import { AppButton } from 'client/ui-building-blocks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
-type Theme = 'light' | 'dark'
 type FormValues = { theme: Theme; lang: Lang }
 
 const AppSettingsForm = () => {
