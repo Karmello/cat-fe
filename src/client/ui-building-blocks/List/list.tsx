@@ -51,7 +51,7 @@ const List = ({
         <>
           <AppHeader dataTestId="title" text={title} onClick={onListHeaderClick} />
           <AppDivider border />
-          <Divider hidden />
+          <AppDivider size="L" />
         </>
       ) : null}
       {activePage !== undefined && onPageChange ? (

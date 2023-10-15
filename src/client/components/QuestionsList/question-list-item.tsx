@@ -7,9 +7,8 @@ import { UserAvatar } from 'client/components'
 import { humanizeFromToNow } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './question-list-item.module.scss'
-import { AppHeader } from 'client/ui-building-blocks'
+import { AppHeader, AppParagraph } from 'client/ui-building-blocks'
 
 type Props = {
   activePage: number
@@ -54,32 +53,36 @@ const QuestionListItem = (props: Props) => {
         </div>
         <div>
           {item.submittedTimes ? (
-            <p className={globalStyles.grayText}>
-              {t('question.info.submittedTimes', {
+            <AppParagraph
+              text={t('question.info.submittedTimes', {
                 count: item.submittedTimes,
               })}
-            </p>
+              secondary
+            />
           ) : null}
           {displayCreatedAtInfo && (
-            <p className={globalStyles.grayText}>
-              {t('question.info.creationTimePassed', {
+            <AppParagraph
+              text={t('question.info.creationTimePassed', {
                 timePassed: humanizeFromToNow(item.createdAt, i18n.language),
               })}
-            </p>
+              secondary
+            />
           )}
           {item.requestorAnsweredAt ? (
-            <p className={globalStyles.grayText}>
-              {t('question.info.submissionTimePassed', {
+            <AppParagraph
+              text={t('question.info.submissionTimePassed', {
                 timePassed: humanizeFromToNow(item.requestorAnsweredAt, i18n.language),
               })}
-            </p>
+              secondary
+            />
           ) : null}
           {displayTerminatedAtInfo ? (
-            <p className={globalStyles.grayText}>
-              {t('question.info.terminationTimePassed', {
+            <AppParagraph
+              text={t('question.info.terminationTimePassed', {
                 timePassed: humanizeFromToNow(item.terminatedAt, i18n.language),
               })}
-            </p>
+              secondary
+            />
           ) : null}
         </div>
       </div>

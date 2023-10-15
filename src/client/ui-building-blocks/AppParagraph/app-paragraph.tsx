@@ -11,6 +11,7 @@ type AppParagraphProps = {
   underlined?: boolean
   inverted?: boolean
   lineThrough?: boolean
+  secondary?: boolean
   dataTestId?: string
   onClick?: (e) => void
 }
@@ -23,6 +24,7 @@ const AppParagraph = (props: AppParagraphProps) => {
     underlined = false,
     inverted = false,
     lineThrough = false,
+    secondary = false,
     dataTestId,
     onClick,
   } = props
@@ -35,6 +37,7 @@ const AppParagraph = (props: AppParagraphProps) => {
         underlined && styles.underlined,
         inverted && styles.inverted,
         lineThrough && styles.lineThrough,
+        secondary && styles.secondary,
         onClick && styles.pointer
       )}
       style={{ fontSize: FONT_SIZE[size] }}
