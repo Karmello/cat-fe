@@ -1,5 +1,4 @@
-import { Button } from 'semantic-ui-react'
-
+import { Button } from 'client/semantic-imports'
 import { AppIcon, APP_ICONS } from 'client/utils'
 
 import styles from './app-button.module.scss'
@@ -18,15 +17,9 @@ type AppButtonProps = {
   ariaLabel?: string
 }
 
-const AppButton = ({
-  variant,
-  text,
-  iconName,
-  fullWidth,
-  dataTestId,
-  ariaLabel,
-  ...rest
-}: AppButtonProps) => {
+const AppButton = (props: AppButtonProps) => {
+  const { variant, text, iconName, fullWidth, dataTestId, ariaLabel, ...rest } = props
+
   return (
     <Button
       className={styles[variant]}

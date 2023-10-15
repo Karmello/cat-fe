@@ -1,3 +1,4 @@
+export { default as Button } from 'semantic-ui-react/dist/commonjs/elements/Button/Button'
 export { default as Checkbox } from 'semantic-ui-react/dist/commonjs/collections/Form/FormCheckbox'
 export { default as Container } from 'semantic-ui-react/dist/commonjs/elements/Container/Container'
 export { default as Divider } from 'semantic-ui-react/dist/commonjs/elements/Divider/Divider'

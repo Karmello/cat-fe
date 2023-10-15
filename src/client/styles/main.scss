@@ -3,6 +3,10 @@ body {
   overflow-y: scroll;
 }
 
+button {
+  cursor: pointer !important;
+}
+
 label {
   color: var(--text) !important;
   font-weight: normal !important;

@@ -1,6 +1,5 @@
 import { toast } from 'react-toastify'
 
-import { AppButton } from 'client/ui-building-blocks'
 import { AppMsg } from 'atw-shared/utils'
 import i18n from 'client/dictionary/i18n'
 
@@ -12,12 +11,13 @@ type LinkProps = {
 
 export const Link = ({ text, linkText, href }: LinkProps) => (
   <>
-    <span>{text}</span>
-    <AppButton
-      variant="light"
-      text={linkText}
+    <div>{text}</div>
+    <button
+      style={{ backgroundColor: 'transparent', textTransform: 'uppercase' }}
       onClick={() => window.open(href, '_blank')}
-    />
+    >
+      {linkText}
+    </button>
   </>
 )
 

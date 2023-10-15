@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
-import { Grid } from 'client/semantic-imports'
 
 import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { Direction } from 'client/utils'
@@ -93,7 +92,7 @@ const Navigation = ({
   }
 
   return (
-    <Grid.Column verticalAlign="middle">
+    <>
       <AppButton
         variant="secondary"
         iconName="prev"
@@ -117,7 +116,7 @@ const Navigation = ({
         onClick={onNavNextClick}
         id="question-nav-next"
       />
-    </Grid.Column>
+    </>
   )
 }
 

@@ -53,14 +53,3 @@ export const APP_ICONS = {
   waiting: 'hourglass two',
   terminated: 'stop circle outline',
 }
-
-// export const APP_ICONS = {
-//   all: { name: 'database', color: undefined },
-//   delete: { name: 'remove', color: undefined },
-//   reanswer: { name: 'edit outline', color: undefined },
-//   ban: { name: 'bug', color: undefined },
-//   refresh: { name: 'refresh', color: undefined },
-//   close: { name: 'window close', color: undefined },
-// } as {
-//   [key: string]: { name: SemanticICONS; color: SemanticCOLORS }
-// }
