@@ -1,11 +1,18 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Segment, Grid, Divider, Image } from 'client/semantic-imports'
+import { Image } from 'client/semantic-imports'
 import { APP_EMAIL } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePage, useEnvContext } from 'client/hooks'
-import { AppButton, AppParagraph, AppHeader } from 'client/ui-building-blocks'
+
+import {
+  AppButton,
+  AppParagraph,
+  AppHeader,
+  AppLayout,
+  AppDivider,
+} from 'client/ui-building-blocks'
 
 import styles from './footer.module.scss'
 
@@ -23,74 +30,57 @@ const Footer = () => {
   }
 
   return (
-    <Segment inverted vertical className={styles.footer} data-testid="footer">
-      <Grid stackable inverted divided="vertically" columns={3} textAlign="center">
-        <Grid.Column
-          width={5}
-          textAlign="center"
-          className={styles.sectionContainerOuter}
-        >
-          <div className={styles.sectionContainer}>
-            <AppHeader
-              text={t('rootPage.footer.section1.header')}
-              centered
-              underlined
-              inverted
-            />
-            <AppParagraph text={t('rootPage.footer.section1.content')} inverted />
-            <Divider hidden section />
-            <AppButton
-              variant="primary"
-              text={t('common.buttons.more')}
-              onClick={onAboutMoreClick}
-            />
-          </div>
-        </Grid.Column>
-        <Grid.Column
-          width={5}
-          textAlign="center"
-          className={styles.sectionContainerOuter}
-        >
-          <div className={styles.sectionContainer}>
-            <AppHeader
-              text={t('rootPage.footer.section2.header')}
-              centered
-              underlined
-              inverted
-            />
-            <AppParagraph text={t('rootPage.footer.section2.content')} inverted />
-            <Divider hidden section />
-            <a href={'mailto:' + APP_EMAIL} className={styles.link}>
-              <AppButton variant="primary" text={APP_EMAIL} />
-            </a>
-          </div>
-        </Grid.Column>
-        <Grid.Column
-          width={5}
-          textAlign="center"
-          className={styles.sectionContainerOuter}
-        >
-          <div className={styles.sectionContainer}>
-            <AppHeader
-              text={t('rootPage.footer.section3.header')}
-              centered
-              underlined
-              inverted
-            />
-            <AppParagraph text={t('rootPage.footer.section3.content')} inverted />
-            <Divider hidden section />
-            <Image
-              width="225px"
-              height="58px"
-              alt="stripe-logo"
-              src={getAssetUrl('stripe-logo.png')}
-              onClick={onDonationMoreClick}
-              style={{ cursor: 'pointer' }}
-            />
-          </div>
-        </Grid.Column>
-      </Grid>
-    </Segment>
+    <div data-testid="footer" className={styles.footer}>
+      <AppLayout border inverted>
+        <div>
+          <AppHeader
+            text={t('rootPage.footer.section1.header')}
+            centered
+            underlined
+            inverted
+          />
+          <AppParagraph text={t('rootPage.footer.section1.content')} inverted />
+          <AppDivider size="L" />
+          <AppButton
+            variant="primary"
+            text={t('common.buttons.more')}
+            centered
+            onClick={onAboutMoreClick}
+          />
+        </div>
+        <div>
+          <AppHeader
+            text={t('rootPage.footer.section2.header')}
+            centered
+            underlined
+            inverted
+          />
+          <AppParagraph text={t('rootPage.footer.section2.content')} inverted />
+          <AppDivider size="L" />
+          <a href={'mailto:' + APP_EMAIL} className={styles.link}>
+            <AppButton variant="primary" text={APP_EMAIL} centered />
+          </a>
+        </div>
+        <div>
+          <AppHeader
+            text={t('rootPage.footer.section3.header')}
+            centered
+            underlined
+            inverted
+          />
+          <AppParagraph text={t('rootPage.footer.section3.content')} inverted />
+          <AppDivider size="L" />
+          <Image
+            width="225px"
+            height="58px"
+            alt="stripe-logo"
+            src={getAssetUrl('stripe-logo.png')}
+            onClick={onDonationMoreClick}
+            style={{ cursor: 'pointer' }}
+          />
+        </div>
+      </AppLayout>
+    </div>
   )
 }
 

@@ -1,13 +1,39 @@
-@import 'src/client/styles/variables.scss';
+$gapSize: 25px;
+$border: 3px solid var(--border);
 
 .appLayout {
   display: flex;
   flex-direction: column;
-  gap: 35px;
+  column-gap: $gapSize;
 }
 
-@media only screen and (min-width: $page-container-max-width) {
+.childContainer {
+  position: relative;
+  flex: 1;
+}
+
+.border {
+  border-bottom: $border;
+}
+
+.inverted {
+  border-color: var(--border-inverted) !important;
+}
+
+@media only screen and (min-width: 1000px) {
   .appLayout {
     flex-direction: row;
+  }
+
+  .childContainer {
+    padding-right: $gapSize;
+  }
+
+  .border {
+    border-bottom: none;
+  }
+
+  .border:not(:last-child) {
+    border-right: $border;
   }
 }

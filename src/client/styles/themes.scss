@@ -56,6 +56,7 @@ html[data-theme='light'] {
   --container-hover: #{$light-container-hover};
   --container-element: #{$snow-white};
   --border: #{$light-border};
+  --border-inverted: #{$dark-border};
   --header-footer-bg: #{$charleston-green};
   --highlighted-text-bg: rgba(190, 219, 237, 0.3);
 }
@@ -69,6 +70,7 @@ html[data-theme='dark'] {
   --container-hover: #{$dark-container-hover};
   --container-element: #{$eerie-black};
   --border: #{$dark-border};
+  --border-inverted: #{$light-border};
   --header-footer-bg: #{$raisin-black};
   --highlighted-text-bg: rgba(190, 219, 237, 0.1);
 }

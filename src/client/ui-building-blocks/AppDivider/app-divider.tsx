@@ -2,7 +2,7 @@ import { Divider } from 'client/semantic-imports'
 import { Size } from 'client/utils'
 
 type AppDividerProps = {
-  size?: Size
+  size?: keyof typeof Size
   border?: boolean
 }
 

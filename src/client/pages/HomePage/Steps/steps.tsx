@@ -34,7 +34,7 @@ const Steps = () => {
 
   return (
     <div data-testid="home-steps">
-      <AppLayout>
+      <AppLayout border>
         <div>
           <AppHeader
             text={t('homePage.steps.browse.title')}
