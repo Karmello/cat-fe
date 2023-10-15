@@ -41,14 +41,14 @@ const QuestionListItem = (props: Props) => {
   }, [props.isFetching])
 
   return (
-    <div className={styles.container} onClick={onItemClick}>
+    <div className={styles.item} onClick={onItemClick}>
       <div>
         <div>
           <div>
             <AppHeader data-testid="title" text={item.text} lineThrough={isTerminated} />
           </div>
           <div>
-            <UserAvatar userId={item.creatorId.toString()} size={Size.S} />
+            <UserAvatar userId={item.creatorId.toString()} size={Size.M} />
           </div>
         </div>
         <div>

@@ -63,12 +63,12 @@ const TopBar = () => {
 
   return (
     <div className={styles.topBarContainer}>
-      <Menu inverted fluid className={styles.topBar}>
+      <Menu inverted fluid className={styles.topBar} size="huge">
         <Menu.Item
           className={styles.menuItem}
           link
           header
-          as="h6"
+          as="h4"
           onClick={getOnClickHandler('/home')}
         >
           <span className={styles.appName}>{t('rootPage.topBar.appName')}</span>

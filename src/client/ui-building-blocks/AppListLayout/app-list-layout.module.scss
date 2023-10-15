@@ -1,0 +1,24 @@
+@import 'src/client/styles/variables.scss';
+
+.appListLayout {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.appListLayout.grid > * {
+  flex-basis: 100%;
+}
+
+@media only screen and (min-width: $page-container-width-mobile) {
+  .appListLayout.grid > * {
+    flex-basis: 518px;
+  }
+}
+
+@media only screen and (min-width: $desktop-breakpoint) {
+  .appListLayout.grid > * {
+    flex-basis: 482px;
+  }
+}

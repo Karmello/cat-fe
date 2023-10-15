@@ -32,7 +32,7 @@ export const NO = 'no'
 
 export const AVATAR_DISPLAY_SIZE = {
   [Size.S]: { width: '47px', height: '47px' },
-  [Size.M]: { width: '75px', height: '75px' },
+  [Size.M]: { width: '70px', height: '70px' },
   [Size.L]: { width: '100px', height: '100px' },
   [Size.XL]: { width: '140px', height: '140px' },
   [Size.XXL]: { width: '240px', height: '240px' },

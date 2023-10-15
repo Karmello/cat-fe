@@ -2,7 +2,13 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { formatNumber } from 'client/helpers'
-import { AppDivider, AppHeader, AppLayout, AppParagraph } from 'client/ui-building-blocks'
+
+import {
+  AppDivider,
+  AppHeader,
+  AppDividedLayout,
+  AppParagraph,
+} from 'client/ui-building-blocks'
 
 type Props = {
   stats: {
@@ -28,7 +34,7 @@ const Stats = ({ stats }: Props) => {
 
     return (
       <div data-testid="home-stats">
-        <AppLayout autoWrap>
+        <AppDividedLayout autoWrap>
           <div>
             <AppHeader text={usersCount} size="XXXL" centered />
             <AppDivider />
@@ -44,7 +50,7 @@ const Stats = ({ stats }: Props) => {
             <AppDivider />
             <AppParagraph text={answersLabel} size="L" centered />
           </div>
-        </AppLayout>
+        </AppDividedLayout>
       </div>
     )
   }, [stats, t])

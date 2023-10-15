@@ -8,7 +8,7 @@ import {
   AppButton,
   AppParagraph,
   AppHeader,
-  AppLayout,
+  AppDividedLayout,
   AppDivider,
 } from 'client/ui-building-blocks'
 
@@ -34,7 +34,7 @@ const Steps = () => {
 
   return (
     <div data-testid="home-steps">
-      <AppLayout border>
+      <AppDividedLayout border>
         <div>
           <AppHeader
             text={t('homePage.steps.browse.title')}
@@ -81,7 +81,7 @@ const Steps = () => {
           <AppDivider size="S" />
           <AppParagraph text={t('homePage.steps.share.description')} />
         </div>
-      </AppLayout>
+      </AppDividedLayout>
     </div>
   )
 }

@@ -1,45 +1,29 @@
-.container {
+.item {
   cursor: pointer;
-  border-radius: 15px;
   background-color: var(--container);
+  border-radius: 15px;
   box-shadow: black 2px 2px 8px -8px;
-  flex-grow: 1;
-  flex-basis: 30%;
-  min-width: 300px;
-  height: 100%;
 }
 
-@media only screen and (min-width: 1280px) {
-  .container {
-    // max-width: 400px;
-  }
-}
-
-.container:hover {
+.item:hover {
   background-color: var(--container-hover);
 }
 
-.container > div {
+.item > div {
   display: flex;
   row-gap: 10px;
   flex-flow: row wrap;
   align-items: flex-start;
-  height: 100%;
-  padding: 13px 20px 13px 20px;
+  padding: 20px 30px;
 }
 
-.container > div > div:first-child {
+.item > div > div:first-child {
   display: flex;
   width: 100%;
 }
 
-.container > div > div:first-child > div:first-child {
+.item > div > div:first-child > div:first-child {
   flex: 1;
   padding-right: 27px;
   padding-bottom: 7px;
-}
-
-.container p {
-  line-height: 19.5px;
-  margin: 0;
 }

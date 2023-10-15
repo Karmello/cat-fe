@@ -3,20 +3,20 @@ import classNames from 'classnames'
 
 import { AppDivider } from 'client/ui-building-blocks'
 
-import styles from './app-layout.module.scss'
+import styles from './app-divided-layout.module.scss'
 
-type AppLayoutProps = {
+type AppDividedLayoutProps = {
   children: ReactNode[]
   border?: boolean
   inverted?: boolean
   autoWrap?: boolean
 }
 
-const AppLayout = (props: AppLayoutProps) => {
+const AppDividedLayout = (props: AppDividedLayoutProps) => {
   const { children, border = false, inverted = false, autoWrap = false } = props
 
   return (
-    <div className={classNames(styles.appLayout, autoWrap && styles.autoWrap)}>
+    <div className={classNames(styles.appDividedLayout, autoWrap && styles.autoWrap)}>
       {children.map((child: ReactNode, i: number) => (
         <div
           key={i}
@@ -35,4 +35,4 @@ const AppLayout = (props: AppLayoutProps) => {
   )
 }
 
-export default AppLayout
+export default AppDividedLayout

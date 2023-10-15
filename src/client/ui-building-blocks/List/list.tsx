@@ -3,7 +3,14 @@ import { Header, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
-import { AppButton, AppDivider, AppHeader, Loader } from 'client/ui-building-blocks'
+import {
+  AppButton,
+  AppDivider,
+  AppHeader,
+  Loader,
+  AppListLayout,
+} from 'client/ui-building-blocks'
+
 import ListNav from './ListNav/list-nav'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -18,6 +25,7 @@ type Props = {
   noItemsMsg?: string
   pageSize?: number
   activePage?: number
+  isGrid?: boolean
   onPageChange?: (pageNo: number) => void
 }
 
@@ -40,6 +48,7 @@ const List = ({
   noItemsMsg,
   pageSize,
   activePage,
+  isGrid,
   onPageChange,
 }: Props) => {
   const { t } = useTranslation()
@@ -69,7 +78,7 @@ const List = ({
         <Divider hidden />
       )}
       <div className={styles.results}>
-        <div className={styles.items}>{data.data?.map(renderItem)}</div>
+        <AppListLayout grid={isGrid}>{data.data?.map(renderItem)}</AppListLayout>
         {!isLoading && !isFetching && !data.data.length && (
           <div className={classNames(globalStyles.centered, styles.noItemsInfo)}>
             <Header

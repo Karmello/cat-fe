@@ -86,6 +86,7 @@ const QuestionsList = ({
         noItemsMsg={t('common.info.nothingToDisplay')}
         pageSize={pageSize}
         activePage={activePage}
+        isGrid
         onPageChange={onPageChange}
       />
       {showQuestionModal && (
