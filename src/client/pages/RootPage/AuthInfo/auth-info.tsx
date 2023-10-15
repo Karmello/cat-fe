@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { AppParagraph } from 'client/ui-building-blocks'
+import { AppDivider, AppParagraph } from 'client/ui-building-blocks'
 import { useAppContext } from 'client/hooks'
 import { formatUsername } from 'client/helpers'
 
@@ -13,7 +13,13 @@ const AuthInfo = () => {
     ? t('rootPage.topBar.loggedInAs') + ' ' + formatUsername(authUser.username)
     : t('rootPage.topBar.loggedOut')
 
-  return <AppParagraph text={text} centered />
+  return (
+    <>
+      <AppDivider size="S" />
+      <AppParagraph text={text} centered />
+      <AppDivider size="S" />
+    </>
+  )
 }
 
 export default AuthInfo

@@ -7,7 +7,7 @@ import { getBlob, setBlob, imgResToBlobUrl } from 'client/services'
 
 type Props = {
   src: string
-  size?: Size
+  size?: keyof typeof Size
   defaultImg?: string
   onClick?: () => void
 }

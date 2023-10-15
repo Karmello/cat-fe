@@ -1,6 +1,8 @@
 import { ReactNode } from 'react'
 import { useLocation } from 'react-router'
+
 import { Container } from 'client/semantic-imports'
+import { AppDivider } from 'client/ui-building-blocks'
 
 import styles from './page-container.module.scss'
 
@@ -17,6 +19,7 @@ const PageContainer = ({ children }: Props) => {
     <Container fluid data-testid="page-container">
       <div className={styles.pageContainer}>
         <div className={!noVerticalCentering ? styles.verticallyCentered : undefined}>
+          <AppDivider size="L" />
           {children}
         </div>
       </div>

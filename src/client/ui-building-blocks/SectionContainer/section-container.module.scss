@@ -6,9 +6,9 @@
   min-height: 750px;
 }
 
-@media only screen and (min-width: $page-container-max-width) {
+@media only screen and (min-width: $page-container-width-desktop) {
   .container {
-    max-width: var(--page-container-max-width);
+    max-width: var(--page-container-width-desktop);
   }
 }
 

@@ -9,13 +9,14 @@ type AppLayoutProps = {
   children: ReactNode[]
   border?: boolean
   inverted?: boolean
+  autoWrap?: boolean
 }
 
 const AppLayout = (props: AppLayoutProps) => {
-  const { children, border = false, inverted = false } = props
+  const { children, border = false, inverted = false, autoWrap = false } = props
 
   return (
-    <div className={styles.appLayout}>
+    <div className={classNames(styles.appLayout, autoWrap && styles.autoWrap)}>
       {children.map((child: ReactNode, i: number) => (
         <div
           key={i}

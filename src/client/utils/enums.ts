@@ -9,6 +9,7 @@ export enum Size {
   L = 'L',
   XL = 'XL',
   XXL = 'XXL',
+  XXXL = 'XXXL',
 }
 
 export enum FormName {

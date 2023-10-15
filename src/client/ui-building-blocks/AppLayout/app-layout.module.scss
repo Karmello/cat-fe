@@ -1,3 +1,5 @@
+@import 'src/client/styles/variables.scss';
+
 $gapSize: 25px;
 $border: 3px solid var(--border);
 
@@ -5,6 +7,12 @@ $border: 3px solid var(--border);
   display: flex;
   flex-direction: column;
   column-gap: $gapSize;
+  margin: 0 auto;
+}
+
+.autoWrap {
+  flex-direction: row;
+  flex-wrap: wrap;
 }
 
 .childContainer {
@@ -20,7 +28,7 @@ $border: 3px solid var(--border);
   border-color: var(--border-inverted) !important;
 }
 
-@media only screen and (min-width: 1000px) {
+@media only screen and (min-width: $desktop-breakpoint) {
   .appLayout {
     flex-direction: row;
   }

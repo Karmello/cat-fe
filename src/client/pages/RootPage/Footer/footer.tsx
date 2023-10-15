@@ -39,6 +39,7 @@ const Footer = () => {
             underlined
             inverted
           />
+          <AppDivider size="S" />
           <AppParagraph text={t('rootPage.footer.section1.content')} inverted />
           <AppDivider size="L" />
           <AppButton
@@ -47,6 +48,7 @@ const Footer = () => {
             centered
             onClick={onAboutMoreClick}
           />
+          <AppDivider />
         </div>
         <div>
           <AppHeader
@@ -55,11 +57,13 @@ const Footer = () => {
             underlined
             inverted
           />
+          <AppDivider size="S" />
           <AppParagraph text={t('rootPage.footer.section2.content')} inverted />
           <AppDivider size="L" />
           <a href={'mailto:' + APP_EMAIL} className={styles.link}>
             <AppButton variant="primary" text={APP_EMAIL} centered />
           </a>
+          <AppDivider />
         </div>
         <div>
           <AppHeader
@@ -68,6 +72,7 @@ const Footer = () => {
             underlined
             inverted
           />
+          <AppDivider size="S" />
           <AppParagraph text={t('rootPage.footer.section3.content')} inverted />
           <AppDivider size="L" />
           <Image
@@ -78,6 +83,7 @@ const Footer = () => {
             onClick={onDonationMoreClick}
             style={{ cursor: 'pointer' }}
           />
+          <AppDivider />
         </div>
       </AppLayout>
     </div>

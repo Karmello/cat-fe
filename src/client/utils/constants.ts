@@ -33,8 +33,10 @@ export const NO = 'no'
 export const AVATAR_DISPLAY_SIZE = {
   [Size.S]: { width: '47px', height: '47px' },
   [Size.M]: { width: '75px', height: '75px' },
-  [Size.L]: { width: '140px', height: '140px' },
-  [Size.XL]: { width: '240px', height: '240px' },
+  [Size.L]: { width: '100px', height: '100px' },
+  [Size.XL]: { width: '140px', height: '140px' },
+  [Size.XXL]: { width: '240px', height: '240px' },
+  [Size.XXXL]: { width: '300px', height: '300px' },
 }
 
 export const FONT_SIZE = {
@@ -42,7 +44,8 @@ export const FONT_SIZE = {
   [Size.M]: '16px',
   [Size.L]: '20px',
   [Size.XL]: '24px',
-  [Size.XXL]: '28px',
+  [Size.XXL]: '40px',
+  [Size.XXXL]: '55px',
 }
 
 export const APP_ICONS = {

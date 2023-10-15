@@ -6,7 +6,7 @@ import styles from './app-paragraph.module.scss'
 
 type AppParagraphProps = {
   text: string
-  size?: Size
+  size?: keyof typeof Size
   centered?: boolean
   underlined?: boolean
   inverted?: boolean

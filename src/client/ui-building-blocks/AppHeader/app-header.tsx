@@ -6,6 +6,7 @@ import styles from './app-header.module.scss'
 
 type AppHeaderProps = {
   text: string
+  size?: keyof typeof Size
   iconName?: AppIconName
   centered?: boolean
   underlined?: boolean
@@ -13,22 +14,28 @@ type AppHeaderProps = {
 }
 
 const AppHeader = (props: AppHeaderProps) => {
-  const { text, iconName, centered = false, underlined = false, inverted = false } = props
-
-  const SIZE = Size.L
+  const {
+    text,
+    size = Size.L,
+    iconName,
+    centered = false,
+    underlined = false,
+    inverted = false,
+  } = props
 
   return (
     <Header
+      style={{ margin: 0 }}
       content={
         <div className={styles.container}>
           <AppParagraph
             text={text}
-            size={SIZE}
+            size={size}
             centered={centered}
             underlined={underlined}
             inverted={inverted}
           />
-          {iconName && <AppIcon name={APP_ICONS[iconName]} size={SIZE} />}
+          {iconName && <AppIcon name={APP_ICONS[iconName]} size={size} />}
         </div>
       }
     />

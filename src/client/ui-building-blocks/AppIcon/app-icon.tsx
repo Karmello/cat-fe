@@ -5,7 +5,7 @@ import styles from './app-icon.module.scss'
 
 type AppIconProps = {
   name: AppIconName
-  size?: Size
+  size?: keyof typeof Size
 }
 
 const AppIcon = (props: AppIconProps) => {
