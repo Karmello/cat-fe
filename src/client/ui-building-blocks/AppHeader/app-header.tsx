@@ -1,6 +1,8 @@
 import { Header } from 'client/semantic-imports'
-import { APP_ICONS, AppIconName } from 'client/utils'
+import { APP_ICONS, AppIconName, Size } from 'client/utils'
 import { AppParagraph, AppIcon } from 'client/ui-building-blocks'
+
+import styles from './app-header.module.scss'
 
 type AppHeaderProps = {
   text: string
@@ -13,16 +15,21 @@ type AppHeaderProps = {
 const AppHeader = (props: AppHeaderProps) => {
   const { text, iconName, centered = false, underlined = false, inverted = false } = props
 
+  const SIZE = Size.L
+
   return (
     <Header
-      icon={iconName && <AppIcon name={APP_ICONS[iconName]} />}
       content={
-        <AppParagraph
-          text={text}
-          centered={centered}
-          underlined={underlined}
-          inverted={inverted}
-        />
+        <div className={styles.container}>
+          <AppParagraph
+            text={text}
+            size={SIZE}
+            centered={centered}
+            underlined={underlined}
+            inverted={inverted}
+          />
+          {iconName && <AppIcon name={APP_ICONS[iconName]} size={SIZE} />}
+        </div>
       }
     />
   )

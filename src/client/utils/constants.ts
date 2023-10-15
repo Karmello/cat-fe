@@ -1,5 +1,7 @@
 import { Lang } from 'atw-shared/utils'
 
+import { Size } from './enums'
+
 export const APP_NAME = "Nums Don't Lie"
 export const APP_NAME_SHORT = 'NDL'
 export const APP_EMAIL = 'numsdontlie@gmail.com'
@@ -29,10 +31,18 @@ export const YES = 'yes'
 export const NO = 'no'
 
 export const AVATAR_DISPLAY_SIZE = {
-  S: { width: '47px', height: '47px' },
-  M: { width: '75px', height: '75px' },
-  L: { width: '140px', height: '140px' },
-  XL: { width: '240px', height: '240px' },
+  [Size.S]: { width: '47px', height: '47px' },
+  [Size.M]: { width: '75px', height: '75px' },
+  [Size.L]: { width: '140px', height: '140px' },
+  [Size.XL]: { width: '240px', height: '240px' },
+}
+
+export const FONT_SIZE = {
+  [Size.S]: '12px',
+  [Size.M]: '16px',
+  [Size.L]: '20px',
+  [Size.XL]: '24px',
+  [Size.XXL]: '28px',
 }
 
 export const APP_ICONS = {

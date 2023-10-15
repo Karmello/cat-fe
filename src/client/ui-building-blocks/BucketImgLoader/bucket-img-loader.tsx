@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Image as SemanticImage } from 'client/semantic-imports'
 
-import { AVATAR_DISPLAY_SIZE } from 'client/utils'
+import { AVATAR_DISPLAY_SIZE, Size } from 'client/utils'
 import { readFromBucket } from 'client/aws'
 import { getBlob, setBlob, imgResToBlobUrl } from 'client/services'
 
 type Props = {
   src: string
-  size?: 'S' | 'M' | 'L' | 'XL'
+  size?: Size
   defaultImg?: string
   onClick?: () => void
 }

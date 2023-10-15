@@ -1,0 +1,13 @@
+@import 'src/client/styles/variables.scss';
+
+.appLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+@media only screen and (min-width: $page-container-max-width) {
+  .appLayout {
+    flex-direction: row;
+  }
+}

@@ -3,6 +3,14 @@ export enum Direction {
   Next = 'NEXT',
 }
 
+export enum Size {
+  S = 'S',
+  M = 'M',
+  L = 'L',
+  XL = 'XL',
+  XXL = 'XXL',
+}
+
 export enum FormName {
   AuthenticationForm = 'AUTHENTICATION_FORM',
   CreateQuestionForm = 'CREATE_QUESTION_FORM',

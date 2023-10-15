@@ -1,6 +1,8 @@
 export { default as AppButton } from './AppButton/app-button'
+export { default as AppDivider } from './AppDivider/app-divider'
 export { default as AppHeader } from './AppHeader/app-header'
 export { default as AppIcon } from './AppIcon/app-icon'
+export { default as AppLayout } from './AppLayout/app-layout'
 export { default as AppParagraph } from './AppParagraph/app-paragraph'
 
 export { default as BucketImgLoader } from './BucketImgLoader/bucket-img-loader'

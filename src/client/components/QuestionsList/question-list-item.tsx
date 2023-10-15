@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
 import { Filter, IQuestion } from 'atw-shared/utils'
+import { Size } from 'client/utils'
 import { UserAvatar } from 'client/components'
 import { humanizeFromToNow } from 'client/services'
 import { useAppContext } from 'client/hooks'
@@ -56,7 +57,7 @@ const QuestionListItem = (props: Props) => {
             </p>
           </div>
           <div>
-            <UserAvatar userId={item.creatorId.toString()} size="S" />
+            <UserAvatar userId={item.creatorId.toString()} size={Size.S} />
           </div>
         </div>
         <div>

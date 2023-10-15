@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Divider } from 'client/semantic-imports'
 
 import { AppMsgType } from 'atw-shared/utils'
+import { Size } from 'client/utils'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { UserAvatar } from 'client/components'
 import { useUpdateUserAvatar } from 'client/api'
@@ -139,7 +140,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
         <div>
           <ToolsSection cropper={cropper} setCropper={setCropper} disabled={disabled} />
           <div className={styles.avatar}>
-            {!isLoading && <UserAvatar userId={userId} size="L" />}
+            {!isLoading && <UserAvatar userId={userId} size={Size.L} />}
           </div>
         </div>
       </div>

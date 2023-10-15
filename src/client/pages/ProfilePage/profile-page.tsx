@@ -4,6 +4,7 @@ import { Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
+import { Size } from 'client/utils'
 import { UserAvatar } from 'client/components'
 import { SectionContainer } from 'client/ui-building-blocks'
 import { useGetUser } from 'client/api'
@@ -80,7 +81,10 @@ const ProfilePage = () => {
         {!isError && (
           <div className={styles.grid}>
             <div className={styles.avatarContainer}>
-              <UserAvatar userId={profilePageData?.data?.user._id.toString()} size="XL" />
+              <UserAvatar
+                userId={profilePageData?.data?.user._id.toString()}
+                size={Size.XL}
+              />
             </div>
             <div className={styles.badgeContainer}>
               <Badge

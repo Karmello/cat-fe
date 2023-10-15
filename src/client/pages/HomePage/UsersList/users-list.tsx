@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import { IUser } from 'atw-shared/utils'
+import { Size } from 'client/utils'
 import { useGetTopUsers } from 'client/api'
 import { UserAvatar } from 'client/components'
 import { List } from 'client/ui-building-blocks'
@@ -30,7 +31,7 @@ const UsersList = () => {
       <div key={_id} className={styles.item}>
         <UserAvatar
           userId={_id}
-          size="M"
+          size={Size.M}
           popupContent={formatUsername(user.username)}
           onClick={authUser ? onAvatarClick : undefined}
         />

@@ -2,10 +2,15 @@ import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Filter } from 'atw-shared/utils'
-import { AppButton, AppParagraph, AppHeader } from 'client/ui-building-blocks'
 import { useAppContext, usePage } from 'client/hooks'
 
-import styles from './steps.module.scss'
+import {
+  AppButton,
+  AppParagraph,
+  AppHeader,
+  AppLayout,
+  AppDivider,
+} from 'client/ui-building-blocks'
 
 const Steps = () => {
   const { t } = useTranslation()
@@ -28,41 +33,51 @@ const Steps = () => {
   }
 
   return (
-    <div className={styles.container} data-testid="home-steps">
-      <div className={styles.cellContent}>
-        <AppHeader text={t('homePage.steps.browse.title')} iconName="search" underlined />
-        <AppParagraph text={t('homePage.steps.browse.description')} />
-        <AppButton
-          variant="primary"
-          text={t('homePage.latestSurveys.button')}
-          onClick={onLatestSurveysClick}
-          centered
-          fullWidth
-        />
-      </div>
-      <div className={styles.cellContent}>
-        <AppHeader
-          text={t('homePage.steps.answer.title')}
-          iconName="checked"
-          underlined
-        />
-        <AppParagraph text={t('homePage.steps.answer.description')} />
-      </div>
-      <div className={styles.cellContent}>
-        <AppHeader text={t('homePage.steps.create.title')} iconName="write" underlined />
-        <AppParagraph text={t('homePage.steps.create.description')} />
-        <AppButton
-          variant="primary"
-          text={t('homePage.createNewQuestion.button')}
-          onClick={onCreateNewQuestionClick}
-          centered
-          fullWidth
-        />
-      </div>
-      <div className={styles.cellContent}>
-        <AppHeader text={t('homePage.steps.share.title')} iconName="share" underlined />
-        <AppParagraph text={t('homePage.steps.share.description')} />
-      </div>
+    <div data-testid="home-steps">
+      <AppLayout>
+        <div>
+          <AppHeader
+            text={t('homePage.steps.browse.title')}
+            iconName="search"
+            underlined
+          />
+          <AppParagraph text={t('homePage.steps.browse.description')} />
+          <AppDivider />
+          <AppButton
+            variant="primary"
+            text={t('homePage.latestSurveys.button')}
+            onClick={onLatestSurveysClick}
+            fullWidth
+          />
+        </div>
+        <div>
+          <AppHeader
+            text={t('homePage.steps.answer.title')}
+            iconName="checked"
+            underlined
+          />
+          <AppParagraph text={t('homePage.steps.answer.description')} />
+        </div>
+        <div>
+          <AppHeader
+            text={t('homePage.steps.create.title')}
+            iconName="write"
+            underlined
+          />
+          <AppParagraph text={t('homePage.steps.create.description')} />
+          <AppDivider />
+          <AppButton
+            variant="primary"
+            text={t('homePage.createNewQuestion.button')}
+            onClick={onCreateNewQuestionClick}
+            fullWidth
+          />
+        </div>
+        <div>
+          <AppHeader text={t('homePage.steps.share.title')} iconName="share" underlined />
+          <AppParagraph text={t('homePage.steps.share.description')} />
+        </div>
+      </AppLayout>
     </div>
   )
 }
