@@ -1,4 +1,3 @@
-import { SemanticICONS, SemanticCOLORS } from 'client/semantic-imports'
 import { Lang } from 'atw-shared/utils'
 
 export const APP_NAME = "Nums Don't Lie"
@@ -37,25 +36,31 @@ export const AVATAR_DISPLAY_SIZE = {
 }
 
 export const APP_ICONS = {
-  all: { name: 'database', color: undefined },
-  created: { name: 'user', color: undefined },
-  answered: { name: 'check', color: undefined },
-  notAnswered: { name: 'hourglass two', color: undefined },
-  followed: { name: 'eye', color: undefined },
-  unfollow: { name: 'eye slash', color: undefined },
-  delete: { name: 'remove', color: undefined },
-  reanswer: { name: 'edit outline', color: undefined },
-  ban: { name: 'bug', color: undefined },
-  share: { name: 'share square', color: undefined },
-  personalDetails: { name: 'user', color: undefined },
-  profilePicture: { name: 'picture', color: undefined },
-  password: { name: 'lock', color: undefined },
-  payment: { name: 'payment', color: undefined },
-  deactivation: { name: 'user delete', color: undefined },
-  refresh: { name: 'refresh', color: undefined },
-  close: { name: 'window close', color: undefined },
-  terminate: { name: 'stop circle outline', color: undefined },
-  settings: { name: 'setting', color: undefined },
-} as {
-  [key: string]: { name: SemanticICONS; color: SemanticCOLORS }
+  follow: 'eye',
+  unfollow: 'eye slash',
+  share: 'share square',
+  scrollTop: 'angle double up',
+  settings: 'setting',
+  user: 'user',
+  password: 'lock',
+  avatar: 'picture',
+  payment: 'payment',
+  deactivation: 'user delete',
+  forward: 'arrow right',
+  checked: 'check',
+  prev: 'left chevron',
+  next: 'right chevron',
+  waiting: 'hourglass two',
+  terminated: 'stop circle outline',
 }
+
+// export const APP_ICONS = {
+//   all: { name: 'database', color: undefined },
+//   delete: { name: 'remove', color: undefined },
+//   reanswer: { name: 'edit outline', color: undefined },
+//   ban: { name: 'bug', color: undefined },
+//   refresh: { name: 'refresh', color: undefined },
+//   close: { name: 'window close', color: undefined },
+// } as {
+//   [key: string]: { name: SemanticICONS; color: SemanticCOLORS }
+// }

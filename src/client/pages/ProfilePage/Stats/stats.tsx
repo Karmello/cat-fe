@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next'
 
 import { Filter, IUser } from 'atw-shared/utils'
-import { Statistic, Divider, Button } from 'client/semantic-imports'
+import { Statistic, Divider } from 'client/semantic-imports'
 import { formatNumber } from 'client/helpers'
 import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, usePage } from 'client/hooks'
+import { AppButton } from 'client/ui-building-blocks'
 
 import globalStyles from 'client/styles/globals.module.scss'
 import styles from './stats.module.scss'
@@ -62,11 +63,11 @@ const Stats = ({ data }: Props) => {
       </Statistic.Group>
       <Divider section />
       <div className={globalStyles.centered}>
-        <Button
-          content={t('profilePage.buttons.goToQuestions')}
+        <AppButton
+          variant="tertiary"
+          text={t('profilePage.buttons.goToQuestions')}
           disabled={!enableGoToQuestionsButton}
           onClick={onUserQuestionsClick}
-          className={globalStyles.tertiaryBtn}
         />
       </div>
     </>

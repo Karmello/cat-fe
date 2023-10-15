@@ -11,12 +11,12 @@ describe('UI building blocks / FluidMenu', () => {
         menuItems={[
           {
             label: 'Menu item 1',
-            icon: { name: 'bug', color: 'red' },
+            icon: 'bug',
             onClick: () => null,
           },
           {
             label: 'Menu item 2',
-            icon: { name: 'bug', color: 'red' },
+            icon: 'bug',
             onClick: () => null,
           },
         ]}
@@ -36,12 +36,12 @@ describe('UI building blocks / FluidMenu', () => {
         menuItems={[
           {
             label: 'Menu item 1',
-            icon: { name: 'bug', color: 'red' },
+            icon: 'bug',
             onClick: () => null,
           },
           {
             label: 'Menu item 2',
-            icon: { name: 'bug', color: 'red' },
+            icon: 'bug',
             onClick: () => null,
             disabled: true,
           },
@@ -62,12 +62,12 @@ describe('UI building blocks / FluidMenu', () => {
         menuItems={[
           {
             label: 'Menu item 1',
-            icon: { name: 'bug', color: 'red' },
+            icon: 'bug',
             onClick: () => null,
           },
           {
             label: 'Menu item 2',
-            icon: { name: 'bug', color: 'red' },
+            icon: 'bug',
             onClick: () => null,
             hide: true,
           },
@@ -88,12 +88,12 @@ describe('UI building blocks / FluidMenu', () => {
         menuItems={[
           {
             label: 'Menu item 1',
-            icon: { name: 'bug', color: 'red' },
+            icon: 'bug',
             onClick: () => mockOnMenuItemClick(),
           },
           {
             label: 'Menu item 2',
-            icon: { name: 'bug', color: 'red' },
+            icon: 'bug',
             onClick: () => mockOnMenuItemClick(),
           },
         ]}
@@ -115,12 +115,12 @@ describe('UI building blocks / FluidMenu', () => {
         menuItems={[
           {
             label: 'Menu item 1',
-            icon: { name: 'bug', color: 'red' },
+            icon: 'bug',
             onClick: () => null,
           },
           {
             label: 'Menu item 2',
-            icon: { name: 'bug', color: 'red' },
+            icon: 'bug',
             onClick: () => null,
           },
         ]}

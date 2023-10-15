@@ -1,7 +1,7 @@
 import { Error } from 'mongoose'
 
 import { QuestionType } from 'atw-shared/utils'
-import { YES, NO } from 'client/utils'
+import { YES, NO, APP_ICONS } from 'client/utils'
 
 export type AuthType = 'TOKEN' | 'CREDENTIALS'
 
@@ -88,3 +88,5 @@ export type UpdateUserDetailsFormValues = {
 export type ApiErrors = {
   [field: string]: Error.ValidatorError
 }
+
+export type AppIcon = keyof typeof APP_ICONS

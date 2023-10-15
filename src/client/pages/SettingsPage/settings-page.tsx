@@ -52,7 +52,7 @@ const SettingsPage = () => {
       },
       {
         label: t('settingsPage.tabs.personalDetails'),
-        icon: APP_ICONS.personalDetails,
+        icon: APP_ICONS.user,
         onClick: onTabSwitch(2),
       },
       {
@@ -62,7 +62,7 @@ const SettingsPage = () => {
       },
       {
         label: t('settingsPage.tabs.profilePicture'),
-        icon: APP_ICONS.profilePicture,
+        icon: APP_ICONS.avatar,
         onClick: onTabSwitch(4),
         disabled: !accountConfirmed,
       },

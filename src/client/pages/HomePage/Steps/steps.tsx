@@ -2,7 +2,8 @@ import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Filter } from 'atw-shared/utils'
-import { Header, Icon, Button } from 'client/semantic-imports'
+import { Header, Icon } from 'client/semantic-imports'
+import { AppButton } from 'client/ui-building-blocks'
 import { useAppContext, usePage } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -38,9 +39,9 @@ const Steps = () => {
         />
         <p>{t('homePage.steps.browse.description')}</p>
         <div className={globalStyles.centered}>
-          <Button
-            className={globalStyles.primaryBtn}
-            content={t('homePage.latestSurveys.button')}
+          <AppButton
+            variant="primary"
+            text={t('homePage.latestSurveys.button')}
             onClick={onLatestSurveysClick}
           />
         </div>
@@ -61,9 +62,9 @@ const Steps = () => {
         />
         <p>{t('homePage.steps.create.description')}</p>
         <div className={globalStyles.centered}>
-          <Button
-            className={globalStyles.primaryBtn}
-            content={t('homePage.createNewQuestion.button')}
+          <AppButton
+            variant="primary"
+            text={t('homePage.createNewQuestion.button')}
             onClick={onCreateNewQuestionClick}
           />
         </div>

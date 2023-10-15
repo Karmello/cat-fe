@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
 import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Form, Button, Divider } from 'client/semantic-imports'
+import { Form, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { AppMsgCode } from 'atw-shared/utils'
@@ -11,6 +11,7 @@ import { useUpdateUser } from 'client/api'
 import { useAppContext } from 'client/hooks'
 
 import {
+  AppButton,
   NewEmailInput,
   NewUsernameInput,
   DateOfBirthPicker,
@@ -91,19 +92,18 @@ const UpdateUserDetailsForm = () => {
         <SexCheckbox isLoading={isUpdatingUser} />
         <Divider section />
         <div className={globalStyles.centered}>
-          <Button
-            className={globalStyles.primaryBtn}
-            type="submit"
+          <AppButton
+            variant="primary"
+            text={t('common.buttons.save')}
             loading={isUpdatingUser}
             disabled={!isDirty}
-          >
-            {t('common.buttons.save')}
-          </Button>
-          <Button
-            className={globalStyles.secondaryBtn}
-            content={t('common.buttons.reset')}
-            onClick={onResetClick}
+            type="submit"
+          />
+          <AppButton
+            variant="secondary"
+            text={t('common.buttons.reset')}
             disabled={isUpdatingUser || !isDirty}
+            onClick={onResetClick}
           />
         </div>
       </Form>

@@ -1,10 +1,9 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { Button } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'
 import { useTerminateQuestion } from 'client/api'
-import { ModalDialog } from 'client/ui-building-blocks'
+import { AppButton, ModalDialog } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -65,17 +64,17 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
       )}
       Actions={() => (
         <>
-          <Button
+          <AppButton
+            variant="warning"
             loading={isTerminating}
-            content={t('common.buttons.terminate')}
+            text={t('common.buttons.terminate')}
             onClick={onTerminate}
-            className={globalStyles.warningBtn}
           />
-          <Button
+          <AppButton
+            variant="secondary"
             disabled={isTerminating}
-            content={t('common.buttons.cancel')}
+            text={t('common.buttons.cancel')}
             onClick={onCloseClick}
-            className={globalStyles.secondaryBtn}
           />
         </>
       )}

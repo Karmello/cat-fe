@@ -1,15 +1,15 @@
 import Cropper from 'react-easy-crop'
 import { Area } from 'react-easy-crop/types'
-import { Button, Segment } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
+import { Segment } from 'client/semantic-imports'
+import { AppButton } from 'client/ui-building-blocks'
 import { AVATAR_SIZE } from 'client/utils'
+
 import { TCropper } from './../types'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './cropper-section.module.scss'
-
 import { IMAGE_INPUT_ID } from '../upload-avatar-form'
+
+import styles from './cropper-section.module.scss'
 
 type Props = {
   cropper: TCropper
@@ -54,13 +54,12 @@ const CropperSection = ({
           />
         ) : (
           <div style={{ visibility: isLoading ? 'hidden' : 'visible' }}>
-            <Button
-              onClick={onOpenClick}
+            <AppButton
+              variant="secondary"
+              text={t('settingsPage.buttons.open')}
               disabled={isLoading}
-              className={globalStyles.secondaryBtn}
-            >
-              {t('settingsPage.buttons.open')}
-            </Button>
+              onClick={onOpenClick}
+            />
           </div>
         )}
       </div>

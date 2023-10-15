@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 
 import { IQuestion, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
-import { SectionContainer } from 'client/ui-building-blocks'
-import { Button, Divider } from 'client/semantic-imports'
+import { AppButton, SectionContainer } from 'client/ui-building-blocks'
+import { Divider } from 'client/semantic-imports'
 import { QuestionModal } from 'client/components'
 import { useCreateQuestion } from 'client/api'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
@@ -128,19 +128,19 @@ const CreateQuestionPage = () => {
             )}
             {!displayPreview && (
               <div className={globalStyles.centered}>
-                <Button
-                  content={t('common.buttons.example')}
+                <AppButton
+                  variant="tertiary"
+                  text={t('common.buttons.example')}
                   onClick={onExampleClick}
-                  className={globalStyles.tertiaryBtn}
                 />
-                <Button
-                  content={t('common.buttons.reset')}
+                <AppButton
+                  variant="tertiary"
+                  text={t('common.buttons.reset')}
                   onClick={onResetBtnClick}
-                  className={globalStyles.tertiaryBtn}
                 />
-                <Button
-                  className={globalStyles.primaryBtn}
-                  content={t('common.buttons.preview')}
+                <AppButton
+                  variant="primary"
+                  text={t('common.buttons.preview')}
                   onClick={onTogglePreview}
                 />
               </div>
@@ -149,9 +149,9 @@ const CreateQuestionPage = () => {
               <>
                 <QuestionPreview formValues={getValues()} />
                 <div className={globalStyles.centered}>
-                  <Button
-                    className={globalStyles.tertiaryBtn}
-                    content={t('common.buttons.back')}
+                  <AppButton
+                    variant="tertiary"
+                    text={t('common.buttons.back')}
                     onClick={onTogglePreview}
                   />
                 </div>

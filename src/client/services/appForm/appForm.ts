@@ -91,35 +91,35 @@ export const getBrowseQuestionsFormConfig = (t: TFunction) => [
     label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
       Filter.NotAnswered
     ],
-    icon: APP_ICONS.notAnswered,
+    icon: APP_ICONS.waiting,
   },
   {
     filter: Filter.Answered,
     label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
       Filter.Answered
     ],
-    icon: APP_ICONS.answered,
+    icon: APP_ICONS.checked,
   },
   {
     filter: Filter.Created,
     label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
       Filter.Created
     ],
-    icon: APP_ICONS.created,
+    icon: APP_ICONS.user,
   },
   {
     filter: Filter.Followed,
     label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
       Filter.Followed
     ],
-    icon: APP_ICONS.followed,
+    icon: APP_ICONS.follow,
   },
   {
     filter: Filter.Terminated,
     label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
       Filter.Terminated
     ],
-    icon: APP_ICONS.terminate,
+    icon: APP_ICONS.terminated,
   },
   {
     filter: Filter.All,

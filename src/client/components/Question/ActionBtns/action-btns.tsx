@@ -3,15 +3,13 @@ import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsgType, IQuestion } from 'atw-shared/utils'
-import { APP_ICONS } from 'client/utils'
+import { AppButton } from 'client/ui-building-blocks'
 import { useAppContext, usePage } from 'client/hooks'
 import { displaySnackBar, displaySnackBarWithLink } from 'client/services'
 import { copyToClipboard } from 'client/helpers'
 import { useFollowQuestion, useUnfollowQuestion } from 'client/api'
-import { Button } from 'client/semantic-imports'
 import { TData as TGetQuestionData } from 'client/api/useGetQuestion/useGetQuestion'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './action-btns.module.scss'
 
 type Props = {
@@ -101,32 +99,32 @@ const ActionBtns = ({ question }: Props) => {
   return (
     <div className={styles.actionBtns}>
       {isFollowable && (
-        <Button
-          className={globalStyles.tertiaryBtn}
-          icon={question?.isRequestorFollowing ? APP_ICONS.unfollow : APP_ICONS.followed}
-          content={
+        <AppButton
+          variant="tertiary"
+          text={
             question?.isRequestorFollowing
               ? t('question.buttons.unfollow')
               : t('question.buttons.follow')
           }
-          onClick={onFollowBtnClick}
+          iconName={question?.isRequestorFollowing ? 'unfollow' : 'follow'}
           loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
           disabled={!question}
+          onClick={onFollowBtnClick}
         />
       )}
-      <Button
-        className={globalStyles.tertiaryBtn}
-        icon={APP_ICONS.share}
-        content={t('common.buttons.share')}
-        onClick={onShareBtnClick}
+      <AppButton
+        variant="tertiary"
+        text={t('common.buttons.share')}
         disabled={!question}
+        iconName="share"
+        onClick={onShareBtnClick}
       />
       {displayCloseBtn && (
-        <Button
-          className={globalStyles.tertiaryBtn}
-          content={t('common.buttons.close')}
-          onClick={handleClose}
+        <AppButton
+          variant="tertiary"
+          text={t('common.buttons.close')}
           disabled={!question}
+          onClick={handleClose}
         />
       )}
     </div>

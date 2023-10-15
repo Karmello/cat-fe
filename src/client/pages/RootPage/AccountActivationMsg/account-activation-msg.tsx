@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next'
-import { Message, Button, Divider } from 'client/semantic-imports'
+import { Message, Divider } from 'client/semantic-imports'
 import classNames from 'classnames'
 
 import { useGetActivationLink } from 'client/api'
 import { displaySnackBar, getAccountStatus } from 'client/services'
 import { isAccountConfirmed } from 'client/services'
 import { useAppContext } from 'client/hooks'
+import { AppButton } from 'client/ui-building-blocks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './account-activation-msg.module.scss'
@@ -48,10 +49,10 @@ const AccountActivationMsg = () => {
               </p>
             </div>
             <div>
-              <Button
-                className={globalStyles.primaryBtn}
+              <AppButton
+                variant="primary"
+                text={t('rootPage.activationBox.buttons.send')}
                 loading={isFetching}
-                content={t('rootPage.activationBox.buttons.send')}
                 onClick={onClick}
               />
             </div>

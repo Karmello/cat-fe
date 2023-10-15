@@ -1,16 +1,14 @@
 import { ReactNode, useState } from 'react'
-import { Button, Icon, SemanticCOLORS, SemanticICONS } from 'client/semantic-imports'
 import isArray from 'lodash/isArray'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
+import { AppIcon } from 'client/utils'
+import { AppButton } from 'client/ui-building-blocks'
+
 import styles from './fluid-menu.module.scss'
 
 type MenuItem = {
   label: string
-  icon: {
-    name: SemanticICONS
-    color: SemanticCOLORS
-  } | null
+  icon: string
   disabled?: boolean
   hide?: boolean
   onClick: (itemIndex: number) => boolean
@@ -60,14 +58,14 @@ const FluidMenu = ({
 
               return (
                 <div data-testid="menu-item" key={i} className={styles.menuItem}>
-                  <Button
+                  <AppButton
+                    variant={isActive ? 'primary' : 'secondary'}
                     data-testid="fluid-menu-btn"
-                    fluid
+                    fullWidth
                     disabled={disabled}
-                    content={label}
-                    icon={<Icon {...icon} className={globalStyles.icon} />}
+                    text={label}
+                    iconName={icon as AppIcon}
                     onClick={onItemClick}
-                    className={isActive ? styles.activeMenuItemBtn : styles.menuItemBtn}
                   />
                 </div>
               )

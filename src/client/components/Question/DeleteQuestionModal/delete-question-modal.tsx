@@ -1,11 +1,10 @@
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
-import { Button } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'
 import { useDeleteQuestion } from 'client/api'
-import { ModalDialog } from 'client/ui-building-blocks'
+import { AppButton, ModalDialog } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -74,17 +73,17 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
       )}
       Actions={() => (
         <>
-          <Button
+          <AppButton
+            variant="warning"
+            text={t('common.buttons.delete')}
             loading={isDeleting}
-            content={t('common.buttons.delete')}
             onClick={onDelete}
-            className={globalStyles.warningBtn}
           />
-          <Button
+          <AppButton
+            variant="secondary"
+            text={t('common.buttons.cancel')}
             disabled={isDeleting}
-            content={t('common.buttons.cancel')}
             onClick={onCloseClick}
-            className={globalStyles.secondaryBtn}
           />
         </>
       )}

@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { Button, Image, Divider } from 'client/semantic-imports'
+import { Image, Divider } from 'client/semantic-imports'
 
 import { STRIPE_HOME_PAGE } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { useAppContext, useEnvContext } from 'client/hooks'
+import { AppButton } from 'client/ui-building-blocks'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './payment.module.scss'
 
 const Payment = () => {
@@ -36,14 +36,14 @@ const Payment = () => {
       <Divider hidden />
       <Divider section />
       <div style={{ textAlign: 'center' }}>
-        <Button
-          className={globalStyles.secondaryBtn}
-          icon={authUser.config.payment ? 'check' : undefined}
-          content={
+        <AppButton
+          variant="secondary"
+          text={
             authUser.config.payment
               ? t('settingsPage.payment.buttons.seeTransactionDetails')
               : t('settingsPage.payment.buttons.makePayment')
           }
+          iconName={authUser.config.payment ? 'checked' : undefined}
           onClick={
             authUser.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
           }

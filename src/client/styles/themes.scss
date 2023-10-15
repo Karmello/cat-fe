@@ -40,8 +40,6 @@ $dark-border: rgba(255, 255, 255, 0.1);
   --primary-btn-text: #{$cool-black};
   --warning-btn: #{$rose-red};
   --warning-btn-text: #{$snow-white};
-  --fluid-menu-active-btn: #{$twinbed-blue};
-  --fluid-menu-active-btn-text: #{$cool-black};
   --dark-border: #{$dark-border};
   --success: #{$pigment-green};
   --info: #{$twinbed-blue};
@@ -57,8 +55,6 @@ html[data-theme='light'] {
   --container: #{$light-container};
   --container-hover: #{$light-container-hover};
   --container-element: #{$snow-white};
-  --fluid-menu-btn: #{$snow-white};
-  --fluid-menu-btn-text: #{$cool-black};
   --border: #{$light-border};
   --header-footer-bg: #{$charleston-green};
   --highlighted-text-bg: rgba(190, 219, 237, 0.3);
@@ -72,8 +68,6 @@ html[data-theme='dark'] {
   --container: #{$dark-container};
   --container-hover: #{$dark-container-hover};
   --container-element: #{$eerie-black};
-  --fluid-menu-btn: #{$eerie-black};
-  --fluid-menu-btn-text: #{$light-text};
   --border: #{$dark-border};
   --header-footer-bg: #{$raisin-black};
   --highlighted-text-bg: rgba(190, 219, 237, 0.1);

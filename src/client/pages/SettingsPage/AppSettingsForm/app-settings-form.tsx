@@ -1,15 +1,16 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
 import { useMemo } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import { Form, Button, Divider } from 'client/semantic-imports'
+import { Form, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
+import { Lang } from 'atw-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME } from 'client/utils'
 import { setLocalUserConfig, getLocalUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'
+import { AppButton } from 'client/ui-building-blocks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
-import { Lang } from 'atw-shared/utils'
 
 type Theme = 'light' | 'dark'
 type FormValues = { theme: Theme; lang: Lang }
@@ -120,14 +121,17 @@ const AppSettingsForm = () => {
       />
       <Divider section hidden />
       <div className={globalStyles.centered}>
-        <Button className={globalStyles.primaryBtn} type="submit" disabled={!isDirty}>
-          {t('common.buttons.save')}
-        </Button>
-        <Button
-          className={globalStyles.secondaryBtn}
-          content={t('common.buttons.reset')}
-          onClick={onResetClick}
+        <AppButton
+          variant="primary"
+          text={t('common.buttons.save')}
+          type="submit"
           disabled={!isDirty}
+        />
+        <AppButton
+          variant="secondary"
+          text={t('common.buttons.reset')}
+          disabled={!isDirty}
+          onClick={onResetClick}
         />
       </div>
     </Form>

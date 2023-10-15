@@ -1,12 +1,13 @@
 import { useEffect, useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button, Divider } from 'client/semantic-imports'
+import { Divider } from 'client/semantic-imports'
 
 import { AppMsgType } from 'atw-shared/utils'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { UserAvatar } from 'client/components'
 import { useUpdateUserAvatar } from 'client/api'
 import { useEnvContext } from 'client/hooks'
+import { AppButton } from 'client/ui-building-blocks'
 
 import CropperSection from './CropperSection/cropper-section'
 import ToolsSection from './ToolsSection/tools-section'
@@ -144,27 +145,24 @@ const UploadAvatarForm = ({ userId }: Props) => {
       </div>
       <Divider section />
       <div className={globalStyles.centered}>
-        <Button
-          className={globalStyles.primaryBtn}
+        <AppButton
+          variant="primary"
+          text={t('settingsPage.buttons.upload')}
           onClick={onUploadClick}
           disabled={disabled}
-        >
-          {t('settingsPage.buttons.upload')}
-        </Button>
-        <Button
-          className={globalStyles.secondaryBtn}
+        />
+        <AppButton
+          variant="secondary"
+          text={t('settingsPage.buttons.reset')}
           disabled={disabled}
           onClick={onResetClick}
-        >
-          {t('settingsPage.buttons.reset')}
-        </Button>
-        <Button
-          className={globalStyles.secondaryBtn}
-          onClick={onClearClick}
+        />
+        <AppButton
+          variant="secondary"
+          text={t('settingsPage.buttons.clear')}
           disabled={disabled}
-        >
-          {t('settingsPage.buttons.clear')}
-        </Button>
+          onClick={onClearClick}
+        />
       </div>
     </>
   )

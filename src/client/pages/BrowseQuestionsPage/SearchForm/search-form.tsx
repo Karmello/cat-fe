@@ -3,7 +3,6 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import {
-  Button,
   Divider,
   Label,
   Icon,
@@ -18,6 +17,7 @@ import { BrowseQuestionsFormValues } from 'client/utils'
 import { useGetQuestionCategories } from 'client/api'
 import { formatUsername } from 'client/helpers'
 import { useAppContext } from 'client/hooks'
+import { AppButton } from 'client/ui-building-blocks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
@@ -170,20 +170,19 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
         />
         <Divider hidden />
         <div className={globalStyles.centered}>
-          <Button
+          <AppButton
+            variant="primary"
             id="search-form-submit-btn"
-            className={globalStyles.primaryBtn}
-            content={t('common.buttons.search')}
+            text={t('common.buttons.search')}
             loading={isSubmitting}
           />
-          <Button
-            className={globalStyles.secondaryBtn}
+          <AppButton
+            variant="secondary"
+            text={t('common.buttons.clear')}
             type="reset"
             onClick={onClearClick}
             disabled={!isDirty || isLoading}
-          >
-            {t('common.buttons.clear')}
-          </Button>
+          />
         </div>
       </Form>
     </>

@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Form, Button, Divider } from 'client/semantic-imports'
+import { Form, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { FormName, RecoverPasswordFormValues } from 'client/utils'
 import { useAppContext } from 'client/hooks'
+import { AppButton } from 'client/ui-building-blocks'
+import { useGetRecoveryLink, useRecoverPassword } from 'client/api'
 
 import {
   parseApiErrors,
@@ -17,7 +19,6 @@ import EmailInput from './fields/email-input'
 import NewPasswordInput from './fields/new-password-input'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
-import { useGetRecoveryLink, useRecoverPassword } from 'client/api'
 
 type Props = {
   setActiveForm: (name: FormName) => void
@@ -113,34 +114,34 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
         />
         <Divider hidden />
         <div className={globalStyles.centered}>
-          <Button
-            type="submit"
+          <AppButton
+            variant="primary"
+            text={
+              recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')
+            }
             loading={isLoading}
             disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
-            className={globalStyles.primaryBtn}
-          >
-            {recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')}
-          </Button>
-          <Button
-            type="reset"
-            content={t('common.buttons.clear')}
+            type="submit"
+          />
+          <AppButton
+            variant="secondary"
+            text={t('common.buttons.clear')}
             onClick={onClearClick}
-            className={globalStyles.secondaryBtn}
             disabled={
               isLoading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
             }
+            type="reset"
           />
         </div>
         <Divider section />
         <Divider hidden />
         <div className={globalStyles.centered}>
-          <Button
+          <AppButton
+            variant="secondary"
+            text={t('common.buttons.back')}
             disabled={isLoading}
-            className={globalStyles.secondaryBtn}
             onClick={onCloseClick}
-          >
-            {t('common.buttons.back')}
-          </Button>
+          />
         </div>
       </Form>
     </FormProvider>

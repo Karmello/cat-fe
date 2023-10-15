@@ -3,7 +3,8 @@ import { useFormContext } from 'react-hook-form'
 
 import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
-import { Form, Button, Divider } from 'client/semantic-imports'
+import { Form, Divider } from 'client/semantic-imports'
+import { AppButton } from 'client/ui-building-blocks'
 
 import TypeSelect from './fields/type-select'
 import TextInput from './fields/text-input'
@@ -87,11 +88,11 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
         )}
         <Divider hidden section />
         <div className={globalStyles.centered}>
-          <Button
+          <AppButton
+            variant="primary"
             type="submit"
             loading={isCreatingQuestion}
-            content={t('common.buttons.create')}
-            className={globalStyles.primaryBtn}
+            text={t('common.buttons.create')}
           />
         </div>
       </div>

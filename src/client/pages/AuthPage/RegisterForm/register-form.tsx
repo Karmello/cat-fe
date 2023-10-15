@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Form, Button, Divider } from 'client/semantic-imports'
+import { Form, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import ReCAPTCHA from 'react-google-recaptcha'
 import classNames from 'classnames'
@@ -12,6 +12,7 @@ import { useEnvContext, useAppContext, usePage } from 'client/hooks'
 import { useRegisterUser } from 'client/api'
 
 import {
+  AppButton,
   NewEmailInput,
   NewUsernameInput,
   DateOfBirthPicker,
@@ -133,19 +134,18 @@ const RegisterForm = ({ setActiveForm }: Props) => {
         </div>
         <Divider section hidden />
         <div className={globalStyles.centered}>
-          <Button
+          <AppButton
+            variant="primary"
+            text={t('common.buttons.submit')}
             type="submit"
             loading={isRegistering}
             disabled={!recaptchaSelected || !isDirty}
-            className={globalStyles.primaryBtn}
-          >
-            {t('common.buttons.submit')}
-          </Button>
-          <Button
+          />
+          <AppButton
+            variant="secondary"
             type="reset"
-            content={t('common.buttons.clear')}
+            text={t('common.buttons.clear')}
             onClick={onClearClick}
-            className={globalStyles.secondaryBtn}
             disabled={isRegistering || !isDirty}
           />
         </div>
@@ -156,9 +156,11 @@ const RegisterForm = ({ setActiveForm }: Props) => {
         {t('authPage.register.alreadyHaveAnAccount')}
       </p>
       <div className={classNames(globalStyles.centered, globalStyles.marginTop)}>
-        <Button className={globalStyles.tertiaryBtn} onClick={onLoginClick}>
-          {t('authPage.register.login')}
-        </Button>
+        <AppButton
+          variant="tertiary"
+          text={t('authPage.register.login')}
+          onClick={onLoginClick}
+        />
       </div>
     </FormProvider>
   )

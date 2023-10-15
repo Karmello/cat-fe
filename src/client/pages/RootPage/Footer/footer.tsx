@@ -1,12 +1,12 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Segment, Grid, Header, Divider, Button, Image } from 'client/semantic-imports'
 
+import { Segment, Grid, Header, Divider, Image } from 'client/semantic-imports'
 import { APP_EMAIL } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePage, useEnvContext } from 'client/hooks'
+import { AppButton } from 'client/ui-building-blocks'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './footer.module.scss'
 
 const Footer = () => {
@@ -39,9 +39,9 @@ const Footer = () => {
             />
             <p className={styles.content}>{t('rootPage.footer.section1.content')}</p>
             <Divider hidden section />
-            <Button
-              content={t('common.buttons.more')}
-              className={globalStyles.primaryBtn}
+            <AppButton
+              variant="primary"
+              text={t('common.buttons.more')}
               onClick={onAboutMoreClick}
             />
           </div>
@@ -61,7 +61,7 @@ const Footer = () => {
             <p className={styles.content}>{t('rootPage.footer.section3.content')}</p>
             <Divider hidden section />
             <a href={'mailto:' + APP_EMAIL} className={styles.link}>
-              <Button className={globalStyles.primaryBtn}>{APP_EMAIL}</Button>
+              <AppButton variant="primary" text={APP_EMAIL} />
             </a>
           </div>
         </Grid.Column>

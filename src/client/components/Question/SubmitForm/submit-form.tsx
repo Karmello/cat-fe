@@ -2,7 +2,7 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller, UseFormReset } from 'react-hook-form'
-import { Divider, Form, Button } from 'client/semantic-imports'
+import { Divider, Form } from 'client/semantic-imports'
 import values from 'lodash/values'
 
 import { IQuestion, QuestionType } from 'atw-shared/utils'
@@ -10,6 +10,7 @@ import { QuestionSubmitFormValues } from 'client/utils'
 import { getSubmitQuestionInitialValues } from 'client/services'
 import { useModalDialogContext } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
+import { AppButton } from 'client/ui-building-blocks'
 
 import NumOfAnswersInfo from '../NumOfAnswersInfo/num-of-answers-info'
 import AnswersListItem from '../AnswersListItem/answers-list-item'
@@ -165,25 +166,25 @@ const SubmitForm = ({
         <Divider hidden section />
         {!previewMode && (
           <div className={globalStyles.centered}>
-            <Button
-              type="submit"
-              content={t('common.buttons.vote')}
+            <AppButton
+              variant="primary"
+              text={t('common.buttons.vote')}
               disabled={isSubmitBtnDisabled}
               loading={isSubmitting}
-              className={globalStyles.primaryBtn}
+              type="submit"
             />
-            <Button
-              id="submit-form-reset-btn"
-              type="reset"
-              content={t('common.buttons.reset')}
+            <AppButton
+              variant="secondary"
+              text={t('common.buttons.reset')}
               disabled={isResetBtnDisabled}
               onClick={onResetClick}
-              className={globalStyles.secondaryBtn}
+              type="reset"
+              id="submit-form-reset-btn"
             />
             {isInReanswerMode && (
-              <Button
-                className={globalStyles.secondaryBtn}
-                content={t('common.buttons.cancel')}
+              <AppButton
+                variant="secondary"
+                text={t('common.buttons.cancel')}
                 disabled={isAnswerListItemDisabled}
                 onClick={onCancelClick}
               />

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Form, Button, Divider } from 'client/semantic-imports'
+import { Form, Divider } from 'client/semantic-imports'
 
+import { AppButton } from 'client/ui-building-blocks'
 import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useUpdatePassword } from 'client/api'
 import { UpdatePasswordFormValues } from 'client/utils'
@@ -77,17 +78,16 @@ const UpdatePasswordForm = () => {
         <NewPasswordInput isLoading={isUpdatingPassword} />
         <Divider section hidden />
         <div className={globalStyles.centered}>
-          <Button
-            className={globalStyles.primaryBtn}
+          <AppButton
+            variant="primary"
+            text={t('common.buttons.save')}
             type="submit"
             disabled={!isDirty}
             loading={isUpdatingPassword}
-          >
-            {t('common.buttons.save')}
-          </Button>
-          <Button
-            className={globalStyles.secondaryBtn}
-            content={t('common.buttons.clear')}
+          />
+          <AppButton
+            variant="secondary"
+            text={t('common.buttons.clear')}
             disabled={!isDirty || isUpdatingPassword}
             onClick={e => {
               e.preventDefault()

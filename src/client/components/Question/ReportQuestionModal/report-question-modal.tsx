@@ -1,14 +1,14 @@
 import { useEffect } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { useQueryClient } from '@tanstack/react-query'
-import { Form, Button, Divider } from 'client/semantic-imports'
+import { Form, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import values from 'lodash/values'
 
 import { ReportReason } from 'atw-shared/utils'
 import { displaySnackBar } from 'client/services'
 import { useCreateReport } from 'client/api'
-import { ModalDialog } from 'client/ui-building-blocks'
+import { AppButton, ModalDialog } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -131,19 +131,19 @@ const ReportQuestionModal = ({ questionId }: Props) => {
       )}
       Actions={() => (
         <>
-          <Button
-            type="submit"
+          <AppButton
+            variant="warning"
+            text={t('common.buttons.report')}
             loading={isCreatingReport}
             disabled={Boolean(errors.reasons) || !isDirty}
-            content={t('common.buttons.report')}
             onClick={onReportClick}
-            className={globalStyles.warningBtn}
+            type="submit"
           />
-          <Button
+          <AppButton
+            variant="secondary"
+            text={t('common.buttons.cancel')}
             disabled={isCreatingReport}
-            content={t('common.buttons.cancel')}
             onClick={onClose}
-            className={globalStyles.secondaryBtn}
           />
         </>
       )}

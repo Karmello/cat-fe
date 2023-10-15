@@ -2,10 +2,9 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { ModalDialog } from 'client/ui-building-blocks'
+import { AppButton, ModalDialog } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { getAccountStatus } from 'client/services'
-import { Button } from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 
@@ -50,9 +49,9 @@ const NoAccessModal = () => {
         </p>
       )}
       Actions={() => (
-        <Button
-          className={globalStyles.secondaryBtn}
-          content={t('common.buttons.close')}
+        <AppButton
+          variant="secondary"
+          text={t('common.buttons.close')}
           onClick={onClose}
         />
       )}

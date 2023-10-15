@@ -1,10 +1,8 @@
 import { toast } from 'react-toastify'
-import { Button } from 'client/semantic-imports'
 
+import { AppButton } from 'client/ui-building-blocks'
 import { AppMsg } from 'atw-shared/utils'
 import i18n from 'client/dictionary/i18n'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
 
 type LinkProps = {
   text: string
@@ -15,10 +13,10 @@ type LinkProps = {
 export const Link = ({ text, linkText, href }: LinkProps) => (
   <>
     <span>{text}</span>
-    <Button
-      content={linkText}
+    <AppButton
+      variant="light"
+      text={linkText}
       onClick={() => window.open(href, '_blank')}
-      className={globalStyles.lightBtn}
     />
   </>
 )

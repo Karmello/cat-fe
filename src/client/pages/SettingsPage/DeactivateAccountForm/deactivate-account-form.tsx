@@ -1,15 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller } from 'react-hook-form'
 
-import {
-  Button,
-  Divider,
-  Form,
-  Checkbox,
-  Message,
-  Segment,
-} from 'client/semantic-imports'
-
+import { Divider, Form, Checkbox, Message, Segment } from 'client/semantic-imports'
+import { AppButton } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -67,10 +60,10 @@ const DeactivateAccounForm = () => {
           />
           <Divider section />
           <div className={globalStyles.centered}>
-            <Button
-              className={globalStyles.warningBtn}
+            <AppButton
+              variant="warning"
               type="submit"
-              content={t('common.buttons.deactivate')}
+              text={t('common.buttons.deactivate')}
               disabled={!isDirty || Boolean(errors?.confirmed)}
             />
           </div>

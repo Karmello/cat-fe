@@ -1,0 +1,44 @@
+button {
+  cursor: pointer !important;
+}
+
+.primary,
+.secondary,
+.tertiary,
+.warning,
+.light {
+  margin: 5px !important;
+  min-width: 110px !important;
+  border: none !important;
+  padding: 12px 22px !important;
+}
+
+.primary {
+  background-color: var(--primary-btn) !important;
+  color: var(--primary-btn-text) !important;
+}
+
+.secondary {
+  background-color: transparent !important;
+  color: var(--text) !important;
+}
+
+.tertiary {
+  background-color: transparent !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.tertiary:hover {
+  background-color: var(--bg) !important;
+}
+
+.warning {
+  background-color: var(--warning-btn) !important;
+  color: var(--warning-btn-text) !important;
+}
+
+.light {
+  background-color: var(--light-bg) !important;
+  color: var(--dark-text) !important;
+}
