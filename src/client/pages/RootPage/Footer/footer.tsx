@@ -5,7 +5,7 @@ import { Segment, Grid, Header, Divider, Image } from 'client/semantic-imports'
 import { APP_EMAIL } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePage, useEnvContext } from 'client/hooks'
-import { AppButton } from 'client/ui-building-blocks'
+import { AppButton, AppParagraph } from 'client/ui-building-blocks'
 
 import styles from './footer.module.scss'
 
@@ -37,7 +37,7 @@ const Footer = () => {
               content={t('rootPage.footer.section1.header')}
               className={styles.header}
             />
-            <p className={styles.content}>{t('rootPage.footer.section1.content')}</p>
+            <AppParagraph text={t('rootPage.footer.section1.content')} inverted />
             <Divider hidden section />
             <AppButton
               variant="primary"
@@ -55,10 +55,10 @@ const Footer = () => {
             <Header
               as="h4"
               inverted
-              content={t('rootPage.footer.section3.header')}
+              content={t('rootPage.footer.section2.header')}
               className={styles.header}
             />
-            <p className={styles.content}>{t('rootPage.footer.section3.content')}</p>
+            <AppParagraph text={t('rootPage.footer.section2.content')} inverted />
             <Divider hidden section />
             <a href={'mailto:' + APP_EMAIL} className={styles.link}>
               <AppButton variant="primary" text={APP_EMAIL} />
@@ -74,10 +74,10 @@ const Footer = () => {
             <Header
               as="h4"
               inverted
-              content={t('rootPage.footer.section2.header')}
+              content={t('rootPage.footer.section3.header')}
               className={styles.header}
             />
-            <p className={styles.content}>{t('rootPage.footer.section2.content')}</p>
+            <AppParagraph text={t('rootPage.footer.section3.content')} inverted />
             <Divider hidden section />
             <Image
               width="225px"

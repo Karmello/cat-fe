@@ -1,12 +1,15 @@
+import classNames from 'classnames'
+
 import { Button } from 'client/semantic-imports'
-import { AppIcon, APP_ICONS } from 'client/utils'
+import { AppIconName, APP_ICONS } from 'client/utils'
 
 import styles from './app-button.module.scss'
 
 type AppButtonProps = {
   variant: 'primary' | 'secondary' | 'tertiary' | 'warning' | 'light'
   text?: string
-  iconName?: AppIcon
+  iconName?: AppIconName
+  centered?: boolean
   disabled?: boolean
   loading?: boolean
   fullWidth?: boolean
@@ -18,11 +21,16 @@ type AppButtonProps = {
 }
 
 const AppButton = (props: AppButtonProps) => {
-  const { variant, text, iconName, fullWidth, dataTestId, ariaLabel, ...rest } = props
+  const { variant, text, iconName, centered, fullWidth, dataTestId, ariaLabel, ...rest } =
+    props
 
   return (
     <Button
-      className={styles[variant]}
+      className={classNames(
+        styles[variant],
+        styles.appButton,
+        centered && styles.centered
+      )}
       content={text}
       icon={iconName && { name: APP_ICONS[iconName] }}
       fluid={fullWidth}

@@ -89,4 +89,4 @@ export type ApiErrors = {
   [field: string]: Error.ValidatorError
 }
 
-export type AppIcon = keyof typeof APP_ICONS
+export type AppIconName = keyof typeof APP_ICONS

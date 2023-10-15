@@ -33,13 +33,13 @@ export default {
           'This app was created to collect opinions and show reliable statistics without manipulating them. It can be considered a tool for building an authentic source of truth for all of us.',
       },
       section2: {
-        header: 'Donation',
-        content: 'If you wish, you can donate some money to us using STRIPE PAYMENTS.',
-      },
-      section3: {
         header: 'Contact',
         content:
           'Do not hesitate to get in touch in case you have some questions, comments or suggestions.',
+      },
+      section3: {
+        header: 'Donation',
+        content: 'If you wish, you can donate some money to us using STRIPE PAYMENTS.',
       },
     },
     activationBox: {
@@ -81,13 +81,13 @@ export default {
           "Numbers Don't Lie ma ułatwiać pozyskiwanie opinii, gromadzić i udostępniać wiarygodne i niezmanipulowane statystyki. Będąc stałym użytkownikiem możesz przyczynić się do zbudowania autentycznego źródła informacji.",
       },
       section2: {
+        header: 'Kontakt',
+        content: 'Napisz do nas, jeśli masz jakieś pytania, uwagi lub sugestie.',
+      },
+      section3: {
         header: 'Darowizna',
         content:
           'Jeśli masz ochotę, możesz nas wspomóc przesyłając darowiznę przy użyciu serwisu STRIPE PAYMENTS.',
-      },
-      section3: {
-        header: 'Kontakt',
-        content: 'Napisz do nas, jeśli masz jakieś pytania, uwagi lub sugestie.',
       },
     },
     activationBox: {

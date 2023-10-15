@@ -24,23 +24,3 @@
     border-bottom: 1px solid var(--border);
   }
 }
-
-.cellContent h4,
-.cellContent p {
-  color: var(--text) !important;
-}
-
-.cellContent h4 div {
-  text-decoration: underline !important;
-}
-
-.cellContent p {
-  margin-bottom: 40px;
-  padding-right: 15px;
-}
-
-.cellContent i {
-  position: relative;
-  left: 1px;
-  top: -1px;
-}

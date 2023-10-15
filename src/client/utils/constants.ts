@@ -52,4 +52,6 @@ export const APP_ICONS = {
   next: 'right chevron',
   waiting: 'hourglass two',
   terminated: 'stop circle outline',
-}
+  search: 'search',
+  write: 'write',
+} as Record<string, string>

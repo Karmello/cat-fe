@@ -1,12 +1,14 @@
-.primary,
-.secondary,
-.tertiary,
-.warning,
-.light {
+.appButton {
   margin: 5px !important;
   min-width: 110px !important;
   border: none !important;
   padding: 12px 22px !important;
+}
+
+.centered {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .primary {
