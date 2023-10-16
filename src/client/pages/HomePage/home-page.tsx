@@ -43,7 +43,7 @@ const HomePage = () => {
     return (
       <>
         <Stats stats={stats.data} />
-        <AppDivider size="L" />
+        <AppDivider />
         <div className={styles.logoContainer}>
           <img src={getAssetUrl('logo.png')} alt="logo" width="231px" height="250px" />
         </div>

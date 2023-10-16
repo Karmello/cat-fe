@@ -19,7 +19,7 @@ const PageContainer = ({ children }: Props) => {
     <Container fluid data-testid="page-container">
       <div className={styles.pageContainer}>
         <div className={!noVerticalCentering ? styles.verticallyCentered : undefined}>
-          <AppDivider size="L" />
+          <AppDivider />
           {children}
         </div>
       </div>

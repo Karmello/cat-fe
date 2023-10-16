@@ -67,7 +67,7 @@ const TopBar = () => {
       <Menu inverted fluid className={styles.topBar}>
         <Menu.Item link as="h4" onClick={getOnClickHandler('/home')}>
           <div className={styles.appName}>
-            <AppHeader text={t('rootPage.topBar.appName')} color="highlighted" size="L" />
+            <AppHeader text={t('rootPage.topBar.appName')} color="highlighted" />
           </div>
           <div className={styles.appNameShort}>
             <AppHeader text={t('rootPage.topBar.appNameShort')} color="highlighted" />
