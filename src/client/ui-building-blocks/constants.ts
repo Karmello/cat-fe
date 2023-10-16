@@ -34,10 +34,10 @@ export const FONT_SIZE = {
   [Size.XS]: '12px',
   [Size.S]: '15px',
   [Size.M]: '18px',
-  [Size.L]: '20px',
+  [Size.L]: '23px',
   [Size.XL]: '30px',
   [Size.XXL]: '40px',
-  [Size.XXXL]: '70px',
+  [Size.XXXL]: '65px',
 }
 
 export const DARK_COLOR = '#002e63'

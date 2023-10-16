@@ -40,7 +40,7 @@ const Steps = () => {
             text={t('homePage.steps.browse.title')}
             iconName="search"
             decoration="underlined"
-            size="XL"
+            size="L"
           />
           <AppDivider size="S" />
           <AppParagraph text={t('homePage.steps.browse.description')} />
@@ -57,7 +57,7 @@ const Steps = () => {
             text={t('homePage.steps.answer.title')}
             iconName="checked"
             decoration="underlined"
-            size="XL"
+            size="L"
           />
           <AppDivider size="S" />
           <AppParagraph text={t('homePage.steps.answer.description')} />
@@ -67,7 +67,7 @@ const Steps = () => {
             text={t('homePage.steps.create.title')}
             iconName="write"
             decoration="underlined"
-            size="XL"
+            size="L"
           />
           <AppDivider size="S" />
           <AppParagraph text={t('homePage.steps.create.description')} />
@@ -84,7 +84,7 @@ const Steps = () => {
             text={t('homePage.steps.share.title')}
             iconName="share"
             decoration="underlined"
-            size="XL"
+            size="L"
           />
           <AppDivider size="S" />
           <AppParagraph text={t('homePage.steps.share.description')} />

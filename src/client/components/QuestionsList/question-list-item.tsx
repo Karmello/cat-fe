@@ -49,6 +49,7 @@ const QuestionListItem = (props: Props) => {
               data-testid="title"
               text={item.text}
               decoration={isTerminated ? 'lineThrough' : 'none'}
+              size="L"
             />
           </div>
           <div>

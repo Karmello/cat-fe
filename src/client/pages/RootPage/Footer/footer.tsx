@@ -40,6 +40,7 @@ const Footer = () => {
             centered
             color="light"
             decoration="underlined"
+            size="L"
           />
           <AppDivider size="S" />
           <AppParagraph text={t('rootPage.footer.section1.content')} color="light" />
@@ -58,6 +59,7 @@ const Footer = () => {
             centered
             decoration="underlined"
             color="light"
+            size="L"
           />
           <AppDivider size="S" />
           <AppParagraph text={t('rootPage.footer.section2.content')} color="light" />
@@ -73,6 +75,7 @@ const Footer = () => {
             centered
             decoration="underlined"
             color="light"
+            size="L"
           />
           <AppDivider size="S" />
           <AppParagraph text={t('rootPage.footer.section3.content')} color="light" />

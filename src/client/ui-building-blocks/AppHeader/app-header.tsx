@@ -27,7 +27,7 @@ type AppHeaderProps = {
 const AppHeader = (props: AppHeaderProps) => {
   const {
     text,
-    size = Size.L,
+    size = Size.M,
     color,
     decoration,
     iconName,
