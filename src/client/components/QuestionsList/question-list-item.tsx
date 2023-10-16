@@ -2,7 +2,6 @@ import { useLayoutEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Filter, IQuestion } from 'atw-shared/utils'
-import { Size } from 'client/ui-building-blocks'
 import { UserAvatar } from 'client/components'
 import { humanizeFromToNow } from 'client/services'
 import { useAppContext } from 'client/hooks'
@@ -52,7 +51,7 @@ const QuestionListItem = (props: Props) => {
             />
           </div>
           <div>
-            <UserAvatar userId={item.creatorId.toString()} size={Size.M} />
+            <UserAvatar userId={item.creatorId.toString()} />
           </div>
         </div>
         <div>

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
 import { UserAvatar } from 'client/components'
-import { SectionContainer, Size } from 'client/ui-building-blocks'
+import { SectionContainer } from 'client/ui-building-blocks'
 import { useGetUser } from 'client/api'
 import { usePage, useAppContext, useEnvContext } from 'client/hooks'
 import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
@@ -82,7 +82,7 @@ const ProfilePage = () => {
             <div className={styles.avatarContainer}>
               <UserAvatar
                 userId={profilePageData?.data?.user._id.toString()}
-                size={Size.XXL}
+                size="XXL"
               />
             </div>
             <div className={styles.badgeContainer}>

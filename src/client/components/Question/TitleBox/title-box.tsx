@@ -2,7 +2,6 @@ import classNames from 'classnames'
 
 import { Divider } from 'client/semantic-imports'
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
-import { Size } from 'client/ui-building-blocks'
 import { getAccountStatus } from 'client/services'
 import { useAppContext } from 'client/hooks'
 import { UserAvatar } from 'client/components'
@@ -51,7 +50,6 @@ const TitleBox = ({ question, questionsData }: Props) => {
         <div>
           <UserAvatar
             userId={question?.creatorId?.toString()}
-            size={Size.M}
             onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
           />
         </div>

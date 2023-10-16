@@ -7,7 +7,7 @@ import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { UserAvatar } from 'client/components'
 import { useUpdateUserAvatar } from 'client/api'
 import { useEnvContext } from 'client/hooks'
-import { AppButton, Size } from 'client/ui-building-blocks'
+import { AppButton } from 'client/ui-building-blocks'
 
 import CropperSection from './CropperSection/cropper-section'
 import ToolsSection from './ToolsSection/tools-section'
@@ -139,7 +139,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
         <div>
           <ToolsSection cropper={cropper} setCropper={setCropper} disabled={disabled} />
           <div className={styles.avatar}>
-            {!isLoading && <UserAvatar userId={userId} size={Size.XL} />}
+            {!isLoading && <UserAvatar userId={userId} size="XL" />}
           </div>
         </div>
       </div>
