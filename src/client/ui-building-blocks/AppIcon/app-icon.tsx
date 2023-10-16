@@ -1,5 +1,6 @@
 import { Icon, SemanticICONS } from 'client/semantic-imports'
-import { AppIconName, FONT_SIZE, Size } from 'client/utils'
+
+import { AppIconName, FONT_SIZE, Size } from '..'
 
 import styles from './app-icon.module.scss'
 

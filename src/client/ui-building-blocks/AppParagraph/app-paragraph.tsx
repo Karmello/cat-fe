@@ -1,17 +1,15 @@
 import classNames from 'classnames'
 
-import { FONT_SIZE, Size } from 'client/utils'
+import { TextColor, TextDecoration, FONT_SIZE, Size } from '..'
 
 import styles from './app-paragraph.module.scss'
 
 type AppParagraphProps = {
   text: string
   size?: keyof typeof Size
+  color?: keyof typeof TextColor
+  decoration?: keyof typeof TextDecoration
   centered?: boolean
-  underlined?: boolean
-  inverted?: boolean
-  lineThrough?: boolean
-  secondary?: boolean
   dataTestId?: string
   onClick?: (e) => void
 }
@@ -20,11 +18,9 @@ const AppParagraph = (props: AppParagraphProps) => {
   const {
     text,
     size = Size.M,
+    color = TextColor.primary,
+    decoration,
     centered = false,
-    underlined = false,
-    inverted = false,
-    lineThrough = false,
-    secondary = false,
     dataTestId,
     onClick,
   } = props
@@ -34,10 +30,8 @@ const AppParagraph = (props: AppParagraphProps) => {
       className={classNames(
         styles.appParagraph,
         centered && styles.centered,
-        underlined && styles.underlined,
-        inverted && styles.inverted,
-        lineThrough && styles.lineThrough,
-        secondary && styles.secondary,
+        styles[color],
+        decoration && styles[decoration],
         onClick && styles.pointer
       )}
       style={{ fontSize: FONT_SIZE[size] }}

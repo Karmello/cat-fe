@@ -1,7 +1,22 @@
 .appParagraph {
-  color: var(--text);
   line-height: 24px !important;
   margin: 0;
+}
+
+.primary {
+  color: var(--text);
+}
+
+.secondary {
+  color: var(--gray-text);
+}
+
+.highlighted {
+  color: var(--highlighted-text);
+}
+
+.inverted {
+  color: var(--text-inverted);
 }
 
 .centered {
@@ -15,16 +30,8 @@
   text-decoration: underline;
 }
 
-.inverted {
-  color: var(--light-text);
-}
-
 .lineThrough {
   text-decoration: line-through;
-}
-
-.secondary {
-  color: var(--gray-text);
 }
 
 .pointer {

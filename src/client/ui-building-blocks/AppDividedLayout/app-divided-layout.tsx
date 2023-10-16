@@ -1,7 +1,7 @@
 import { ReactNode } from 'react'
 import classNames from 'classnames'
 
-import { AppDivider } from 'client/ui-building-blocks'
+import { AppDivider } from '..'
 
 import styles from './app-divided-layout.module.scss'
 

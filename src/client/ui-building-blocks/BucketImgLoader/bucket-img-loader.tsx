@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Image as SemanticImage } from 'client/semantic-imports'
 
-import { AVATAR_DISPLAY_SIZE, Size } from 'client/utils'
 import { readFromBucket } from 'client/aws'
 import { getBlob, setBlob, imgResToBlobUrl } from 'client/services'
+
+import { AVATAR_DISPLAY_SIZE, Size } from '..'
 
 type Props = {
   src: string

@@ -1,0 +1,21 @@
+export enum TextColor {
+  primary = 'primary',
+  secondary = 'secondary',
+  highlighted = 'highlighted',
+  inverted = 'inverted',
+}
+
+export enum TextDecoration {
+  none = 'none',
+  underlined = 'underlined',
+  lineThrough = 'lineThrough',
+}
+
+export enum Size {
+  S = 'S',
+  M = 'M',
+  L = 'L',
+  XL = 'XL',
+  XXL = 'XXL',
+  XXXL = 'XXXL',
+}

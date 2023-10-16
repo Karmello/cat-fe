@@ -2,7 +2,7 @@ import { useLayoutEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Filter, IQuestion } from 'atw-shared/utils'
-import { Size } from 'client/utils'
+import { Size } from 'client/ui-building-blocks'
 import { UserAvatar } from 'client/components'
 import { humanizeFromToNow } from 'client/services'
 import { useAppContext } from 'client/hooks'
@@ -45,7 +45,11 @@ const QuestionListItem = (props: Props) => {
       <div>
         <div>
           <div>
-            <AppHeader data-testid="title" text={item.text} lineThrough={isTerminated} />
+            <AppHeader
+              data-testid="title"
+              text={item.text}
+              decoration={isTerminated ? 'lineThrough' : 'none'}
+            />
           </div>
           <div>
             <UserAvatar userId={item.creatorId.toString()} size={Size.M} />
@@ -57,7 +61,7 @@ const QuestionListItem = (props: Props) => {
               text={t('question.info.submittedTimes', {
                 count: item.submittedTimes,
               })}
-              secondary
+              color="secondary"
             />
           ) : null}
           {displayCreatedAtInfo && (
@@ -65,7 +69,7 @@ const QuestionListItem = (props: Props) => {
               text={t('question.info.creationTimePassed', {
                 timePassed: humanizeFromToNow(item.createdAt, i18n.language),
               })}
-              secondary
+              color="secondary"
             />
           )}
           {item.requestorAnsweredAt ? (
@@ -73,7 +77,7 @@ const QuestionListItem = (props: Props) => {
               text={t('question.info.submissionTimePassed', {
                 timePassed: humanizeFromToNow(item.requestorAnsweredAt, i18n.language),
               })}
-              secondary
+              color="secondary"
             />
           ) : null}
           {displayTerminatedAtInfo ? (
@@ -81,7 +85,7 @@ const QuestionListItem = (props: Props) => {
               text={t('question.info.terminationTimePassed', {
                 timePassed: humanizeFromToNow(item.terminatedAt, i18n.language),
               })}
-              secondary
+              color="secondary"
             />
           ) : null}
         </div>

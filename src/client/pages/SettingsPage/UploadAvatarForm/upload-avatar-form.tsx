@@ -3,12 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { Divider } from 'client/semantic-imports'
 
 import { AppMsgType } from 'atw-shared/utils'
-import { Size } from 'client/utils'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { UserAvatar } from 'client/components'
 import { useUpdateUserAvatar } from 'client/api'
 import { useEnvContext } from 'client/hooks'
-import { AppButton } from 'client/ui-building-blocks'
+import { AppButton, Size } from 'client/ui-building-blocks'
 
 import CropperSection from './CropperSection/cropper-section'
 import ToolsSection from './ToolsSection/tools-section'

@@ -1,7 +1,8 @@
 import classNames from 'classnames'
 
 import { Button } from 'client/semantic-imports'
-import { AppIconName, APP_ICONS } from 'client/utils'
+
+import { AppIconName, APP_ICONS } from '..'
 
 import styles from './app-button.module.scss'
 

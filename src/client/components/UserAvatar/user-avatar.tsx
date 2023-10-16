@@ -1,9 +1,8 @@
 import { Popup } from 'client/semantic-imports'
 
-import { Size } from 'client/utils'
 import { getUserAvatarUrl, getAssetUrl } from 'client/services'
 import { useEnvContext } from 'client/hooks'
-import { BucketImgLoader } from 'client/ui-building-blocks'
+import { BucketImgLoader, Size } from 'client/ui-building-blocks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 

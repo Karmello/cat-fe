@@ -13,6 +13,7 @@ import {
 } from 'client/services'
 
 import styles from './top-bar.module.scss'
+import { AppHeader } from 'client/ui-building-blocks'
 
 const TopBar = () => {
   const { pathname, search } = useLocation()
@@ -63,16 +64,19 @@ const TopBar = () => {
 
   return (
     <div className={styles.topBarContainer}>
-      <Menu inverted fluid className={styles.topBar} size="huge">
+      <Menu inverted fluid className={styles.topBar} size="large">
         <Menu.Item
           className={styles.menuItem}
           link
-          header
           as="h4"
           onClick={getOnClickHandler('/home')}
         >
-          <span className={styles.appName}>{t('rootPage.topBar.appName')}</span>
-          <span className={styles.appNameShort}>{t('rootPage.topBar.appNameShort')}</span>
+          <div className={styles.appName}>
+            <AppHeader text={t('rootPage.topBar.appName')} color="highlighted" />
+          </div>
+          <div className={styles.appNameShort}>
+            <AppHeader text={t('rootPage.topBar.appNameShort')} color="highlighted" />
+          </div>
         </Menu.Item>
         <Menu.Item onClick={getOnClickHandler('/create')} className={styles.menuItem}>
           {t('rootPage.topBar.create')}

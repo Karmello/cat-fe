@@ -38,11 +38,11 @@ const Footer = () => {
           <AppHeader
             text={t('rootPage.footer.section1.header')}
             centered
-            underlined
-            inverted
+            color="inverted"
+            decoration="underlined"
           />
           <AppDivider size="S" />
-          <AppParagraph text={t('rootPage.footer.section1.content')} inverted />
+          <AppParagraph text={t('rootPage.footer.section1.content')} color="inverted" />
           <AppDivider size="L" />
           <AppButton
             variant="primary"
@@ -56,11 +56,11 @@ const Footer = () => {
           <AppHeader
             text={t('rootPage.footer.section2.header')}
             centered
-            underlined
-            inverted
+            decoration="underlined"
+            color="inverted"
           />
           <AppDivider size="S" />
-          <AppParagraph text={t('rootPage.footer.section2.content')} inverted />
+          <AppParagraph text={t('rootPage.footer.section2.content')} color="inverted" />
           <AppDivider size="L" />
           <a href={'mailto:' + APP_EMAIL} className={styles.link}>
             <AppButton variant="primary" text={APP_EMAIL} centered />
@@ -71,11 +71,11 @@ const Footer = () => {
           <AppHeader
             text={t('rootPage.footer.section3.header')}
             centered
-            underlined
-            inverted
+            decoration="underlined"
+            color="inverted"
           />
           <AppDivider size="S" />
-          <AppParagraph text={t('rootPage.footer.section3.content')} inverted />
+          <AppParagraph text={t('rootPage.footer.section3.content')} color="inverted" />
           <AppDivider size="L" />
           <Image
             width="225px"

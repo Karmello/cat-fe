@@ -2,10 +2,11 @@ import { useEffect, useMemo } from 'react'
 import { Divider, Segment } from 'client/semantic-imports'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { TFunction } from 'i18next'
 
 import { Filter, READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { QuestionsList } from 'client/components'
-import { SectionContainer, FluidMenu } from 'client/ui-building-blocks'
+import { SectionContainer, FluidMenu, APP_ICONS } from 'client/ui-building-blocks'
 import { useGetQuestions } from 'client/api'
 import { DEFAULT_THEME } from 'client/utils'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
@@ -16,10 +17,52 @@ import {
   isAccountFull,
   getAccountStatus,
   getAssetUrl,
-  getBrowseQuestionsFormConfig,
 } from 'client/services'
 
 import SearchForm from './SearchForm/search-form'
+
+export const getBrowseQuestionsFormConfig = (t: TFunction) => [
+  {
+    filter: Filter.NotAnswered,
+    label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+      Filter.NotAnswered
+    ],
+    icon: APP_ICONS.waiting,
+  },
+  {
+    filter: Filter.Answered,
+    label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+      Filter.Answered
+    ],
+    icon: APP_ICONS.checked,
+  },
+  {
+    filter: Filter.Created,
+    label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+      Filter.Created
+    ],
+    icon: APP_ICONS.user,
+  },
+  {
+    filter: Filter.Followed,
+    label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+      Filter.Followed
+    ],
+    icon: APP_ICONS.follow,
+  },
+  {
+    filter: Filter.Terminated,
+    label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
+      Filter.Terminated
+    ],
+    // icon: APP_ICONS.terminated,
+  },
+  {
+    filter: Filter.All,
+    label: '',
+    icon: null,
+  },
+]
 
 const BrowseQuestionsPage = () => {
   const { t } = useTranslation()

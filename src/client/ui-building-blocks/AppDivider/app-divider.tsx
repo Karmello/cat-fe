@@ -1,5 +1,6 @@
 import { Divider } from 'client/semantic-imports'
-import { Size } from 'client/utils'
+
+import { Size } from '..'
 
 import styles from './app-divider.module.scss'
 

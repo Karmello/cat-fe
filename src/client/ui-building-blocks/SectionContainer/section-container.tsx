@@ -8,7 +8,7 @@ import {
   SemanticCOLORS,
 } from 'client/semantic-imports'
 
-import { ContextMenu } from 'client/ui-building-blocks'
+import { ContextMenu } from '..'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './section-container.module.scss'

@@ -3,13 +3,7 @@ import { Header, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
-import {
-  AppButton,
-  AppDivider,
-  AppHeader,
-  Loader,
-  AppListLayout,
-} from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppHeader, Loader, AppListLayout } from '..'
 
 import ListNav from './ListNav/list-nav'
 

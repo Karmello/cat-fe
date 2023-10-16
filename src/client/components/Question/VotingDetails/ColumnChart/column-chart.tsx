@@ -9,7 +9,9 @@ import {
 } from 'victory'
 
 import { getLocalLastUserConfig } from 'client/services'
-import { DARK_COLOR, LIGHT_COLOR, QuestionStatsData } from 'client/utils'
+import { QuestionStatsData } from 'client/utils'
+import { DARK_COLOR, LIGHT_COLOR } from 'client/ui-building-blocks'
+
 import { getColumnsLabels } from '../helpers'
 import { SIZE_CONFIG } from '../constants'
 

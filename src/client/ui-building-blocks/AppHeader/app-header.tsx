@@ -1,17 +1,24 @@
 import { Header } from 'client/semantic-imports'
-import { APP_ICONS, AppIconName, Size } from 'client/utils'
-import { AppParagraph, AppIcon } from 'client/ui-building-blocks'
+
+import {
+  AppIconName,
+  AppParagraph,
+  AppIcon,
+  APP_ICONS,
+  TextColor,
+  TextDecoration,
+  Size,
+} from '..'
 
 import styles from './app-header.module.scss'
 
 type AppHeaderProps = {
   text: string
   size?: keyof typeof Size
+  color?: keyof typeof TextColor
+  decoration?: keyof typeof TextDecoration
   iconName?: AppIconName
   centered?: boolean
-  underlined?: boolean
-  inverted?: boolean
-  lineThrough?: boolean
   dataTestId?: string
   onClick?: (e) => void
 }
@@ -20,11 +27,10 @@ const AppHeader = (props: AppHeaderProps) => {
   const {
     text,
     size = Size.L,
+    color,
+    decoration,
     iconName,
     centered = false,
-    underlined = false,
-    inverted = false,
-    lineThrough = false,
     dataTestId,
     onClick,
   } = props
@@ -37,14 +43,13 @@ const AppHeader = (props: AppHeaderProps) => {
           <AppParagraph
             text={text}
             size={size}
+            color={color}
+            decoration={decoration}
             centered={centered}
-            underlined={underlined}
-            inverted={inverted}
-            lineThrough={lineThrough}
             dataTestId={dataTestId}
             onClick={onClick}
           />
-          {iconName && <AppIcon name={APP_ICONS[iconName]} size={size} />}
+          {iconName && <AppIcon name={APP_ICONS[iconName as string]} size={size} />}
         </div>
       }
     />

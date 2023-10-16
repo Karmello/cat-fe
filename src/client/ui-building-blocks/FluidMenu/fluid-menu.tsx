@@ -1,8 +1,7 @@
 import { ReactNode, useState } from 'react'
 import isArray from 'lodash/isArray'
 
-import { AppIconName } from 'client/utils'
-import { AppButton } from 'client/ui-building-blocks'
+import { AppButton, AppIconName } from '..'
 
 import styles from './fluid-menu.module.scss'
 
