@@ -37,7 +37,7 @@ export const FONT_SIZE = {
   large: '23px',
   extra_large: '30px',
   double_extra_large: '40px',
-  triple_extra_large: '65px',
+  triple_extra_large: '60px',
 } as Record<Size, string>
 
 export const DARK_COLOR = '#002e63'
