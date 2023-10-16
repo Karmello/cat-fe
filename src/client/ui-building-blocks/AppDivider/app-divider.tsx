@@ -5,17 +5,17 @@ import { Size } from '..'
 import styles from './app-divider.module.scss'
 
 type AppDividerProps = {
-  size?: keyof typeof Size
+  size?: Size
   border?: boolean
 }
 
 const AppDivider = (props: AppDividerProps) => {
-  const { size = Size.M, border = false } = props
+  const { size = 'medium', border = false } = props
 
   const hidden = !border
 
   switch (size) {
-    case Size.S:
+    case 'small':
       return (
         <Divider
           className={styles.appDivider}
@@ -24,10 +24,10 @@ const AppDivider = (props: AppDividerProps) => {
         />
       )
 
-    case Size.M:
+    case 'medium':
       return <Divider className={styles.appDivider} hidden={hidden} />
 
-    case Size.L:
+    case 'large':
       return (
         <>
           <Divider hidden />
@@ -36,7 +36,7 @@ const AppDivider = (props: AppDividerProps) => {
         </>
       )
 
-    case Size.XL:
+    case 'extra_large':
       return (
         <>
           <Divider hidden />
@@ -47,7 +47,7 @@ const AppDivider = (props: AppDividerProps) => {
         </>
       )
 
-    case Size.XXL:
+    case 'double_extra_large':
       return (
         <>
           <Divider section hidden />
@@ -60,7 +60,7 @@ const AppDivider = (props: AppDividerProps) => {
         </>
       )
 
-    case Size.XXXL:
+    case 'triple_extra_large':
       return (
         <>
           <Divider section hidden />

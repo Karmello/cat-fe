@@ -17,5 +17,4 @@ export { default as SectionContainer } from './SectionContainer/section-containe
 export * from './Form'
 
 export * from './constants'
-export * from './enums'
 export * from './types'

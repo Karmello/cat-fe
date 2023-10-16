@@ -8,12 +8,12 @@ import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   userId: string
-  size?: keyof typeof Size
+  size?: Size
   popupContent?: string
   onClick?: () => void
 }
 
-const UserAvatar = ({ userId, size = Size.M, popupContent, onClick }: Props) => {
+const UserAvatar = ({ userId, size = 'medium', popupContent, onClick }: Props) => {
   const { awsBucketUrl } = useEnvContext()
 
   const Base = (

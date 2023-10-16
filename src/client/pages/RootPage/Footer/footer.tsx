@@ -41,17 +41,18 @@ const Footer = () => {
             color="light"
             decoration="underlined"
           />
-          <AppDivider size="S" />
+          <AppDivider size="small" />
           <AppParagraph
             text={t('rootPage.footer.section1.content')}
             color="light"
-            size="S"
+            size="small"
           />
-          <AppDivider size="L" />
+          <AppDivider />
           <AppButton
             variant="primary"
             text={t('common.buttons.more')}
             centered
+            size="small"
             onClick={onAboutMoreClick}
           />
           <AppDivider />
@@ -63,16 +64,20 @@ const Footer = () => {
             decoration="underlined"
             color="light"
           />
-          <AppDivider size="S" />
+          <AppDivider size="small" />
           <AppParagraph
             text={t('rootPage.footer.section2.content')}
             color="light"
-            size="S"
+            size="small"
           />
-          <AppDivider size="L" />
-          <a href={'mailto:' + APP_EMAIL} className={styles.link}>
-            <AppButton variant="primary" text={APP_EMAIL} centered />
-          </a>
+          <AppDivider />
+          <AppButton
+            variant="primary"
+            text={APP_EMAIL}
+            centered
+            size="small"
+            href={'mailto:' + APP_EMAIL}
+          />
           <AppDivider />
         </div>
         <div>
@@ -82,13 +87,13 @@ const Footer = () => {
             decoration="underlined"
             color="light"
           />
-          <AppDivider size="S" />
+          <AppDivider size="small" />
           <AppParagraph
             text={t('rootPage.footer.section3.content')}
             color="light"
-            size="S"
+            size="small"
           />
-          <AppDivider size="L" />
+          <AppDivider />
           <Image
             width="225px"
             height="58px"

@@ -8,7 +8,7 @@ import { AVATAR_DISPLAY_SIZE, Size } from '..'
 
 type Props = {
   src: string
-  size?: keyof typeof Size
+  size?: Size
   defaultImg?: string
   onClick?: () => void
 }

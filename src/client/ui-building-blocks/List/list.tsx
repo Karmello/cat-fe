@@ -53,7 +53,7 @@ const List = ({
       {title ? (
         <>
           <AppHeader dataTestId="title" text={title} onClick={onListHeaderClick} />
-          <AppDivider border size="S" />
+          <AppDivider border size="small" />
           <AppDivider />
         </>
       ) : null}

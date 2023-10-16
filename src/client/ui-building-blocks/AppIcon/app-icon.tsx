@@ -1,21 +1,21 @@
 import { Icon, SemanticICONS } from 'client/semantic-imports'
 
-import { AppIconName, FONT_SIZE, Size } from '..'
+import { IconName, FONT_SIZE, APP_ICONS, Size } from '..'
 
 import styles from './app-icon.module.scss'
 
 type AppIconProps = {
-  name: AppIconName
-  size?: keyof typeof Size
+  name: IconName
+  size?: Size
 }
 
 const AppIcon = (props: AppIconProps) => {
-  const { name, size = Size.M } = props
+  const { name, size = 'medium' } = props
 
   return (
     <Icon
       className={styles.appIcon}
-      name={name as SemanticICONS}
+      name={APP_ICONS[name] as SemanticICONS}
       style={{ fontSize: FONT_SIZE[size] }}
     />
   )

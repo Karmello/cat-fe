@@ -42,16 +42,16 @@ const HomePage = () => {
   return useMemo(() => {
     return (
       <>
-        <Stats stats={stats.data} />
-        <AppDivider />
         <div className={styles.logoContainer}>
           <img src={getAssetUrl('logo.png')} alt="logo" width="231px" height="250px" />
         </div>
-        <AppDivider size="XL" />
+        <AppDivider size="extra_large" />
+        <Stats stats={stats.data} />
+        <AppDivider size="large" />
         <Steps />
-        <AppDivider size="XL" />
+        <AppDivider size="extra_large" />
         <UsersList />
-        <AppDivider size="L" />
+        <AppDivider />
         <QuestionsList
           questionsData={topQuestions.data}
           title={t('homePage.topQuestions.header')}
@@ -59,7 +59,7 @@ const HomePage = () => {
           isFetching={topQuestions.isFetching}
           pageSize={READ_TOP_QUESTIONS_MAX}
         />
-        <AppDivider size="XXL" />
+        <AppDivider size="double_extra_large" />
       </>
     )
   }, [stats.data, topQuestions.data, topQuestions.isLoading, topQuestions.isFetching, t])

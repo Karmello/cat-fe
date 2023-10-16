@@ -1,3 +1,38 @@
-import { APP_ICONS } from './constants'
+export type IconName =
+  | 'follow'
+  | 'unfollow'
+  | 'share'
+  | 'scrollTop'
+  | 'settings'
+  | 'user'
+  | 'password'
+  | 'avatar'
+  | 'payment'
+  | 'deactivation'
+  | 'forward'
+  | 'checked'
+  | 'prev'
+  | 'next'
+  | 'waiting'
+  | 'terminated'
+  | 'search'
+  | 'write'
 
-export type AppIconName = keyof typeof APP_ICONS
+export type Size =
+  | 'extra_small'
+  | 'small'
+  | 'medium'
+  | 'large'
+  | 'extra_large'
+  | 'double_extra_large'
+  | 'triple_extra_large'
+
+export type TextColor =
+  | 'primary'
+  | 'secondary'
+  | 'light'
+  | 'dark'
+  | 'highlighted'
+  | 'inverted'
+
+export type TextDecoration = 'none' | 'underlined' | 'lineThrough'

@@ -82,7 +82,7 @@ const ProfilePage = () => {
             <div className={styles.avatarContainer}>
               <UserAvatar
                 userId={profilePageData?.data?.user._id.toString()}
-                size="XXL"
+                size="double_extra_large"
               />
             </div>
             <div className={styles.badgeContainer}>

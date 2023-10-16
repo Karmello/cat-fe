@@ -2,14 +2,16 @@ import classNames from 'classnames'
 
 import { Button } from 'client/semantic-imports'
 
-import { AppIconName, APP_ICONS } from '..'
+import { IconName, APP_ICONS, Size, FONT_SIZE } from '..'
 
 import styles from './app-button.module.scss'
 
 type AppButtonProps = {
   variant: 'primary' | 'secondary' | 'tertiary' | 'warning' | 'light'
   text?: string
-  iconName?: AppIconName
+  size?: Size
+  iconName?: IconName
+  href?: string
   centered?: boolean
   disabled?: boolean
   loading?: boolean
@@ -22,13 +24,24 @@ type AppButtonProps = {
 }
 
 const AppButton = (props: AppButtonProps) => {
-  const { variant, text, iconName, centered, fullWidth, dataTestId, ariaLabel, ...rest } =
-    props
+  const {
+    variant,
+    text,
+    size = 'medium',
+    iconName,
+    href,
+    centered,
+    fullWidth,
+    dataTestId,
+    ariaLabel,
+    ...rest
+  } = props
 
-  return (
+  const Btn = () => (
     <Button
       className={classNames(
         styles[variant],
+        styles[size],
         styles.appButton,
         centered && styles.centered
       )}
@@ -38,8 +51,19 @@ const AppButton = (props: AppButtonProps) => {
       data-testid={dataTestId}
       aria-label={ariaLabel}
       {...rest}
+      style={{ fontSize: FONT_SIZE[size] }}
     />
   )
+
+  if (href) {
+    return (
+      <a href={href}>
+        <Btn />
+      </a>
+    )
+  } else {
+    return <Btn />
+  }
 }
 
 export default AppButton

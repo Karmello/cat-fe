@@ -61,7 +61,7 @@ const QuestionListItem = (props: Props) => {
                 count: item.submittedTimes,
               })}
               color="secondary"
-              size="S"
+              size="small"
             />
           ) : null}
           {displayCreatedAtInfo && (
@@ -70,7 +70,7 @@ const QuestionListItem = (props: Props) => {
                 timePassed: humanizeFromToNow(item.createdAt, i18n.language),
               })}
               color="secondary"
-              size="S"
+              size="small"
             />
           )}
           {item.requestorAnsweredAt ? (
@@ -79,7 +79,7 @@ const QuestionListItem = (props: Props) => {
                 timePassed: humanizeFromToNow(item.requestorAnsweredAt, i18n.language),
               })}
               color="secondary"
-              size="S"
+              size="small"
             />
           ) : null}
           {displayTerminatedAtInfo ? (
@@ -88,7 +88,7 @@ const QuestionListItem = (props: Props) => {
                 timePassed: humanizeFromToNow(item.terminatedAt, i18n.language),
               })}
               color="secondary"
-              size="S"
+              size="small"
             />
           ) : null}
         </div>

@@ -1,23 +1,15 @@
 import { Header } from 'client/semantic-imports'
 
-import {
-  AppIconName,
-  AppParagraph,
-  AppIcon,
-  APP_ICONS,
-  TextColor,
-  TextDecoration,
-  Size,
-} from '..'
+import { IconName, AppParagraph, AppIcon, TextColor, TextDecoration, Size } from '..'
 
 import styles from './app-header.module.scss'
 
 type AppHeaderProps = {
   text: string
-  size?: keyof typeof Size
-  color?: keyof typeof TextColor
-  decoration?: keyof typeof TextDecoration
-  iconName?: AppIconName
+  size?: Size
+  color?: TextColor
+  decoration?: TextDecoration
+  iconName?: IconName
   centered?: boolean
   highlightOnHover?: boolean
   dataTestId?: string
@@ -27,7 +19,7 @@ type AppHeaderProps = {
 const AppHeader = (props: AppHeaderProps) => {
   const {
     text,
-    size = Size.M,
+    size = 'medium',
     color,
     decoration,
     iconName,
@@ -54,7 +46,7 @@ const AppHeader = (props: AppHeaderProps) => {
           />
           {iconName && (
             <div style={{ marginLeft: '15px' }}>
-              <AppIcon name={APP_ICONS[iconName as string]} size={size} />
+              <AppIcon name={iconName} size={size} />
             </div>
           )}
         </div>

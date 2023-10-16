@@ -6,9 +6,9 @@ import styles from './app-paragraph.module.scss'
 
 type AppParagraphProps = {
   text: string
-  size?: keyof typeof Size
-  color?: keyof typeof TextColor
-  decoration?: keyof typeof TextDecoration
+  size?: Size
+  color?: TextColor
+  decoration?: TextDecoration
   centered?: boolean
   highlightOnHover?: boolean
   dataTestId?: string
@@ -18,8 +18,8 @@ type AppParagraphProps = {
 const AppParagraph = (props: AppParagraphProps) => {
   const {
     text,
-    size = Size.M,
-    color = TextColor.primary,
+    size = 'medium',
+    color = 'primary',
     decoration,
     centered = false,
     highlightOnHover = false,

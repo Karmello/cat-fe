@@ -1,7 +1,7 @@
 import { ReactNode, useState } from 'react'
 import isArray from 'lodash/isArray'
 
-import { AppButton, AppIconName } from '..'
+import { AppButton, IconName } from '..'
 
 import styles from './fluid-menu.module.scss'
 
@@ -63,7 +63,7 @@ const FluidMenu = ({
                     fullWidth
                     disabled={disabled}
                     text={label}
-                    iconName={icon as AppIconName}
+                    iconName={icon as IconName}
                     onClick={onItemClick}
                   />
                 </div>

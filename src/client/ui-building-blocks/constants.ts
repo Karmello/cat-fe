@@ -1,4 +1,4 @@
-import { Size } from './enums'
+import { IconName, Size } from './types'
 
 export const APP_ICONS = {
   follow: 'eye',
@@ -19,26 +19,26 @@ export const APP_ICONS = {
   terminated: 'stop circle outline',
   search: 'search',
   write: 'write',
-} as Record<string, string>
+} as Record<IconName, string>
 
 export const AVATAR_DISPLAY_SIZE = {
-  [Size.S]: { width: '47px', height: '47px' },
-  [Size.M]: { width: '65px', height: '65px' },
-  [Size.L]: { width: '100px', height: '100px' },
-  [Size.XL]: { width: '140px', height: '140px' },
-  [Size.XXL]: { width: '240px', height: '240px' },
-  [Size.XXXL]: { width: '300px', height: '300px' },
-}
+  small: { width: '47px', height: '47px' },
+  medium: { width: '65px', height: '65px' },
+  large: { width: '100px', height: '100px' },
+  extra_large: { width: '140px', height: '140px' },
+  double_extra_large: { width: '240px', height: '240px' },
+  triple_extra_large: { width: '300px', height: '300px' },
+} as Record<Size, { width: string; height: string }>
 
 export const FONT_SIZE = {
-  [Size.XS]: '12px',
-  [Size.S]: '16px',
-  [Size.M]: '19px',
-  [Size.L]: '23px',
-  [Size.XL]: '30px',
-  [Size.XXL]: '40px',
-  [Size.XXXL]: '65px',
-}
+  extra_small: '12px',
+  small: '16px',
+  medium: '19px',
+  large: '23px',
+  extra_large: '30px',
+  double_extra_large: '40px',
+  triple_extra_large: '65px',
+} as Record<Size, string>
 
 export const DARK_COLOR = '#002e63'
 export const LIGHT_COLOR = '#fffff0'
