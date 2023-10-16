@@ -49,7 +49,6 @@ const QuestionListItem = (props: Props) => {
               data-testid="title"
               text={item.text}
               decoration={isTerminated ? 'lineThrough' : 'none'}
-              size="L"
             />
           </div>
           <div>
@@ -63,6 +62,7 @@ const QuestionListItem = (props: Props) => {
                 count: item.submittedTimes,
               })}
               color="secondary"
+              size="S"
             />
           ) : null}
           {displayCreatedAtInfo && (
@@ -71,6 +71,7 @@ const QuestionListItem = (props: Props) => {
                 timePassed: humanizeFromToNow(item.createdAt, i18n.language),
               })}
               color="secondary"
+              size="S"
             />
           )}
           {item.requestorAnsweredAt ? (
@@ -79,6 +80,7 @@ const QuestionListItem = (props: Props) => {
                 timePassed: humanizeFromToNow(item.requestorAnsweredAt, i18n.language),
               })}
               color="secondary"
+              size="S"
             />
           ) : null}
           {displayTerminatedAtInfo ? (
@@ -87,6 +89,7 @@ const QuestionListItem = (props: Props) => {
                 timePassed: humanizeFromToNow(item.terminatedAt, i18n.language),
               })}
               color="secondary"
+              size="S"
             />
           ) : null}
         </div>

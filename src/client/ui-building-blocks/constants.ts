@@ -32,8 +32,8 @@ export const AVATAR_DISPLAY_SIZE = {
 
 export const FONT_SIZE = {
   [Size.XS]: '12px',
-  [Size.S]: '15px',
-  [Size.M]: '18px',
+  [Size.S]: '16px',
+  [Size.M]: '19px',
   [Size.L]: '23px',
   [Size.XL]: '30px',
   [Size.XXL]: '40px',
