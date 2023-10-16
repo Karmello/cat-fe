@@ -89,7 +89,6 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
         <Divider hidden section />
         <div className={globalStyles.centered}>
           <AppButton
-            variant="primary"
             type="submit"
             loading={isCreatingQuestion}
             text={t('common.buttons.create')}

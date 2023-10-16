@@ -46,7 +46,6 @@ const Steps = () => {
           <AppParagraph text={t('homePage.steps.browse.description')} />
           <AppDivider />
           <AppButton
-            variant="primary"
             text={t('homePage.latestSurveys.button')}
             onClick={onLatestSurveysClick}
             fullWidth
@@ -73,7 +72,6 @@ const Steps = () => {
           <AppParagraph text={t('homePage.steps.create.description')} />
           <AppDivider />
           <AppButton
-            variant="primary"
             text={t('homePage.createNewQuestion.button')}
             onClick={onCreateNewQuestionClick}
             fullWidth

@@ -50,7 +50,6 @@ const AccountActivationMsg = () => {
             </div>
             <div>
               <AppButton
-                variant="primary"
                 text={t('rootPage.activationBox.buttons.send')}
                 loading={isFetching}
                 onClick={onClick}

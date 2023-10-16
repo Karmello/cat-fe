@@ -135,7 +135,6 @@ const RegisterForm = ({ setActiveForm }: Props) => {
         <Divider section hidden />
         <div className={globalStyles.centered}>
           <AppButton
-            variant="primary"
             text={t('common.buttons.submit')}
             type="submit"
             loading={isRegistering}

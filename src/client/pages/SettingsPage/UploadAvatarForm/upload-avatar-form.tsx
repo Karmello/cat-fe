@@ -146,7 +146,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
       <Divider section />
       <div className={globalStyles.centered}>
         <AppButton
-          variant="primary"
           text={t('settingsPage.buttons.upload')}
           onClick={onUploadClick}
           disabled={disabled}

@@ -138,11 +138,7 @@ const CreateQuestionPage = () => {
                   text={t('common.buttons.reset')}
                   onClick={onResetBtnClick}
                 />
-                <AppButton
-                  variant="primary"
-                  text={t('common.buttons.preview')}
-                  onClick={onTogglePreview}
-                />
+                <AppButton text={t('common.buttons.preview')} onClick={onTogglePreview} />
               </div>
             )}
             {displayPreview && (

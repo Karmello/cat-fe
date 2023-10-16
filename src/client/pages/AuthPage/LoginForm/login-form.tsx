@@ -111,7 +111,6 @@ const LoginForm = ({ setActiveForm }: Props) => {
         <Divider hidden />
         <div className={globalStyles.centered}>
           <AppButton
-            variant="primary"
             text={t('common.buttons.submit')}
             type="submit"
             loading={isAuthenticating}

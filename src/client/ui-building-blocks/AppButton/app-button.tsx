@@ -7,7 +7,7 @@ import { IconName, APP_ICONS, Size, FONT_SIZE } from '..'
 import styles from './app-button.module.scss'
 
 type AppButtonProps = {
-  variant: 'primary' | 'secondary' | 'tertiary' | 'warning' | 'light'
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'warning' | 'light'
   text?: string
   size?: Size
   iconName?: IconName
@@ -25,7 +25,7 @@ type AppButtonProps = {
 
 const AppButton = (props: AppButtonProps) => {
   const {
-    variant,
+    variant = 'primary',
     text,
     size = 'medium',
     iconName,

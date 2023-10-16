@@ -93,7 +93,6 @@ const UpdateUserDetailsForm = () => {
         <Divider section />
         <div className={globalStyles.centered}>
           <AppButton
-            variant="primary"
             text={t('common.buttons.save')}
             loading={isUpdatingUser}
             disabled={!isDirty}

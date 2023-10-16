@@ -171,7 +171,6 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
         <Divider hidden />
         <div className={globalStyles.centered}>
           <AppButton
-            variant="primary"
             id="search-form-submit-btn"
             text={t('common.buttons.search')}
             loading={isSubmitting}

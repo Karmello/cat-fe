@@ -115,7 +115,6 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
         <Divider hidden />
         <div className={globalStyles.centered}>
           <AppButton
-            variant="primary"
             text={
               recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')
             }

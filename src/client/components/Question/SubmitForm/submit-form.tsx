@@ -167,7 +167,6 @@ const SubmitForm = ({
         {!previewMode && (
           <div className={globalStyles.centered}>
             <AppButton
-              variant="primary"
               text={t('common.buttons.vote')}
               disabled={isSubmitBtnDisabled}
               loading={isSubmitting}

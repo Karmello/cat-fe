@@ -49,7 +49,6 @@ const Footer = () => {
           />
           <AppDivider />
           <AppButton
-            variant="primary"
             text={t('common.buttons.more')}
             centered
             size="small"
@@ -72,7 +71,6 @@ const Footer = () => {
           />
           <AppDivider />
           <AppButton
-            variant="primary"
             text={APP_EMAIL}
             centered
             size="small"
