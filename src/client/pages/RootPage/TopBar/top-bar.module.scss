@@ -7,28 +7,8 @@
   border-bottom: 1px solid var(--border);
 }
 
-.topBar {
-  height: 60px !important;
-}
-
-.menuItem:first-child {
-  color: var(--highlighted-text) !important;
-  text-shadow: var(--highlighted-text) 0 0 2px;
-}
-
-.dropdown,
-.menuItem,
-.dropdownItem span {
-  font-weight: bold !important;
-  color: var(--light-text) !important;
-}
-
 .dropdownMenu {
   background-color: var(--dark-bg) !important;
-}
-
-.dropdownItem:hover > span {
-  color: var(--highlighted-text) !important;
 }
 
 .appName {

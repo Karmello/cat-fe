@@ -130,3 +130,8 @@ i.clear.dropdown.icon::before {
 .error .divider.default.text {
   opacity: 0.25;
 }
+
+.ui.dropdown > .dropdown.icon:before {
+  position: relative;
+  top: -2px;
+}

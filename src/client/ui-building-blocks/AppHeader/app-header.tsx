@@ -19,6 +19,7 @@ type AppHeaderProps = {
   decoration?: keyof typeof TextDecoration
   iconName?: AppIconName
   centered?: boolean
+  highlightOnHover?: boolean
   dataTestId?: string
   onClick?: (e) => void
 }
@@ -31,6 +32,7 @@ const AppHeader = (props: AppHeaderProps) => {
     decoration,
     iconName,
     centered = false,
+    highlightOnHover = false,
     dataTestId,
     onClick,
   } = props
@@ -46,10 +48,15 @@ const AppHeader = (props: AppHeaderProps) => {
             color={color}
             decoration={decoration}
             centered={centered}
+            highlightOnHover={highlightOnHover}
             dataTestId={dataTestId}
             onClick={onClick}
           />
-          {iconName && <AppIcon name={APP_ICONS[iconName as string]} size={size} />}
+          {iconName && (
+            <div style={{ marginLeft: '15px' }}>
+              <AppIcon name={APP_ICONS[iconName as string]} size={size} />
+            </div>
+          )}
         </div>
       }
     />

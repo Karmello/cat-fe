@@ -13,10 +13,19 @@
 
 .highlighted {
   color: var(--highlighted-text);
+  text-shadow: var(--highlighted-text) 0 0 2px;
 }
 
 .inverted {
   color: var(--text-inverted);
+}
+
+.light {
+  color: var(--light-text);
+}
+
+.dark {
+  color: var(--dark-text);
 }
 
 .centered {
@@ -32,6 +41,11 @@
 
 .lineThrough {
   text-decoration: line-through;
+}
+
+.highlightOnHover:hover {
+  color: var(--highlighted-text);
+  text-shadow: var(--highlighted-text) 0 0 2px;
 }
 
 .pointer {

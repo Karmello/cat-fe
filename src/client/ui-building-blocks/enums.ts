@@ -1,6 +1,8 @@
 export enum TextColor {
   primary = 'primary',
   secondary = 'secondary',
+  light = 'light',
+  dark = 'dark',
   highlighted = 'highlighted',
   inverted = 'inverted',
 }

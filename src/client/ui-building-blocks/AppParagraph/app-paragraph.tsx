@@ -10,6 +10,7 @@ type AppParagraphProps = {
   color?: keyof typeof TextColor
   decoration?: keyof typeof TextDecoration
   centered?: boolean
+  highlightOnHover?: boolean
   dataTestId?: string
   onClick?: (e) => void
 }
@@ -21,6 +22,7 @@ const AppParagraph = (props: AppParagraphProps) => {
     color = TextColor.primary,
     decoration,
     centered = false,
+    highlightOnHover = false,
     dataTestId,
     onClick,
   } = props
@@ -31,6 +33,7 @@ const AppParagraph = (props: AppParagraphProps) => {
         styles.appParagraph,
         centered && styles.centered,
         styles[color],
+        highlightOnHover && styles.highlightOnHover,
         decoration && styles[decoration],
         onClick && styles.pointer
       )}
