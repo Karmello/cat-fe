@@ -10,13 +10,26 @@ type AppDividedLayoutProps = {
   border?: boolean
   inverted?: boolean
   autoWrap?: boolean
+  padded?: boolean
 }
 
 const AppDividedLayout = (props: AppDividedLayoutProps) => {
-  const { children, border = false, inverted = false, autoWrap = false } = props
+  const {
+    children,
+    border = false,
+    inverted = false,
+    autoWrap = false,
+    padded = false,
+  } = props
 
   return (
-    <div className={classNames(styles.appDividedLayout, autoWrap && styles.autoWrap)}>
+    <div
+      className={classNames(
+        styles.appDividedLayout,
+        autoWrap && styles.autoWrap,
+        padded && styles.padded
+      )}
+    >
       {children.map((child: ReactNode, i: number) => (
         <div
           key={i}

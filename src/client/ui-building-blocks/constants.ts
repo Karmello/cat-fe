@@ -31,12 +31,13 @@ export const AVATAR_DISPLAY_SIZE = {
 }
 
 export const FONT_SIZE = {
-  [Size.S]: '12px',
-  [Size.M]: '16px',
+  [Size.XS]: '12px',
+  [Size.S]: '15px',
+  [Size.M]: '18px',
   [Size.L]: '20px',
-  [Size.XL]: '24px',
+  [Size.XL]: '30px',
   [Size.XXL]: '40px',
-  [Size.XXXL]: '55px',
+  [Size.XXXL]: '70px',
 }
 
 export const DARK_COLOR = '#002e63'

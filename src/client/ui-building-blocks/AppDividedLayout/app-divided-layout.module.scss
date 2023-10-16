@@ -1,6 +1,7 @@
 @import 'src/client/styles/variables.scss';
 
 $gapSize: 25px;
+$paddedGapSize: 75px;
 
 .appDividedLayout {
   display: flex;
@@ -12,6 +13,10 @@ $gapSize: 25px;
 .autoWrap {
   flex-direction: row;
   flex-wrap: wrap;
+}
+
+.padded {
+  column-gap: $paddedGapSize;
 }
 
 .childContainer {
