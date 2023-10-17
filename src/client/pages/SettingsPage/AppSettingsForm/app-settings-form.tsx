@@ -1,16 +1,14 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
 import { useMemo } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import { Form, Divider } from 'client/semantic-imports'
+import { Form } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { Lang } from 'atw-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME, Theme } from 'client/utils'
 import { setLocalUserConfig, getLocalUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'
-import { AppButton } from 'client/ui-building-blocks'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
+import { AppButton, AppDivider, AppFormSelect } from 'client/ui-building-blocks'
 
 type FormValues = { theme: Theme; lang: Lang }
 
@@ -82,52 +80,45 @@ const AppSettingsForm = () => {
         name="lang"
         render={({ field: { value, onChange } }) => {
           return (
-            <Form.Dropdown
+            <AppFormSelect
               label={t('settingsPage.appSettings.fields.lang.label')}
               value={value}
               options={langOptions}
-              onChange={(e, data) => {
-                if (e) {
-                  ;(e.target as HTMLInputElement).value = String(data.value)
-                  onChange(e)
-                }
-              }}
-              selection
+              onChange={onChange}
             />
           )
         }}
       />
-      <Divider hidden />
+      <AppDivider size="small" />
       <Controller
         control={control}
         name="theme"
         render={({ field: { value, onChange } }) => {
           return (
-            <Form.Dropdown
+            <AppFormSelect
               label={t('settingsPage.appSettings.fields.theme.label')}
               value={value}
               options={themeOptions}
-              onChange={(e, data) => {
-                if (e) {
-                  ;(e.target as HTMLInputElement).value = String(data.value)
-                  onChange(e)
-                }
-              }}
-              selection
+              onChange={onChange}
             />
           )
         }}
       />
-      <Divider section hidden />
-      <div className={globalStyles.centered}>
-        <AppButton text={t('common.buttons.save')} type="submit" disabled={!isDirty} />
-        <AppButton
-          variant="secondary"
-          text={t('common.buttons.reset')}
-          disabled={!isDirty}
-          onClick={onResetClick}
-        />
-      </div>
+      <AppDivider size="large" />
+      <AppButton
+        text={t('common.buttons.save')}
+        type="submit"
+        disabled={!isDirty}
+        fullWidth
+      />
+      <AppDivider size="small" />
+      <AppButton
+        variant="tertiary"
+        text={t('common.buttons.reset')}
+        disabled={!isDirty}
+        onClick={onResetClick}
+        fullWidth
+      />
     </Form>
   )
 }

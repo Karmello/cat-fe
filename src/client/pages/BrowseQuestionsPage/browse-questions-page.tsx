@@ -16,7 +16,6 @@ import {
   getLocalLastUserConfig,
   isAccountFull,
   getAccountStatus,
-  getAssetUrl,
 } from 'client/services'
 
 import SearchForm from './SearchForm/search-form'
@@ -144,8 +143,7 @@ const BrowseQuestionsPage = () => {
         minHeight="auto"
       >
         <FluidMenu
-          imageSrc={getAssetUrl(`survey-browse-${currentTheme}.png`)}
-          imageHeight="90px"
+          // imageSrc={getAssetUrl(`survey-browse-${currentTheme}.png`)}
           menuItems={visibleMenuItems.map(({ label, icon }) => ({
             label,
             icon,

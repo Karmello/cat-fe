@@ -48,7 +48,6 @@ const Steps = () => {
           <AppButton
             text={t('homePage.latestSurveys.button')}
             onClick={onLatestSurveysClick}
-            fullWidth
             centered
           />
         </div>
@@ -75,7 +74,6 @@ const Steps = () => {
           <AppButton
             text={t('homePage.createNewQuestion.button')}
             onClick={onCreateNewQuestionClick}
-            fullWidth
             centered
           />
         </div>

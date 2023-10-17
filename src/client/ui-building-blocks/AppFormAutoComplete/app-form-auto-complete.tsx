@@ -1,0 +1,59 @@
+import { ChangeEvent } from 'react'
+import { DropdownProps } from 'semantic-ui-react'
+
+import { Form } from 'client/semantic-imports'
+import { AppParagraph, AppDivider } from 'client/ui-building-blocks'
+
+import styles from './app-form-auto-complete.module.scss'
+
+type AppFormAutoCompleteProps = {
+  label: string
+  placeholder: string
+  value: string
+  options: { value: string; text: string }[]
+  isLoading?: boolean
+  disabled?: boolean
+  error?: string
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void
+}
+
+const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
+  const {
+    label,
+    placeholder,
+    value,
+    options = [],
+    isLoading = false,
+    disabled = false,
+    error = '',
+    onChange,
+  } = props
+
+  return (
+    <Form.Dropdown
+      className={styles.appFormAutoComplete}
+      label={
+        <>
+          <AppParagraph text={label} size="small" />
+          <AppDivider size="extra_small" />
+        </>
+      }
+      placeholder={placeholder}
+      value={value}
+      options={options}
+      onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
+        if (e) {
+          e.target.value = String(data.value)
+          onChange(e)
+        }
+      }}
+      search
+      selection
+      loading={isLoading}
+      disabled={disabled}
+      error={error ? { content: error, pointing: 'below' } : null}
+    />
+  )
+}
+
+export default AppFormAutoComplete

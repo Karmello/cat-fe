@@ -125,7 +125,6 @@ describe('UI building blocks / FluidMenu', () => {
           },
         ]}
         defaultItemIndex={0}
-        imageSrc="src"
       >
         <div>content 1</div>
         <div>content 2</div>
@@ -134,20 +133,5 @@ describe('UI building blocks / FluidMenu', () => {
     expect(screen.queryByTestId('fluid-menu')).toBeDefined()
     expect(screen.queryAllByTestId('menu-item')).toHaveLength(2)
     expect(screen.queryByTestId('image-container')).toBeDefined()
-  })
-
-  it('should render custom menu with a single child', () => {
-    render(
-      <FluidMenu
-        customMenuItems={[
-          { node: <div>Menu item 1</div> },
-          { node: <div>Menu item 2</div>, hide: true },
-        ]}
-      >
-        content
-      </FluidMenu>
-    )
-    expect(screen.queryByTestId('fluid-menu')).toBeDefined()
-    expect(screen.queryAllByTestId('custom-menu-item')).toHaveLength(1)
   })
 })

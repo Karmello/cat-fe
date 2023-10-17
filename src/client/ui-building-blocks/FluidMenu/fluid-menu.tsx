@@ -13,81 +13,47 @@ type MenuItem = {
   onClick: (itemIndex: number) => boolean
 }
 
-type CustomMenuItem = {
-  node: ReactNode
-  hide?: boolean
-}
-
 type Props = {
   children: ReactNode[] | ReactNode
   menuItems?: MenuItem[]
-  customMenuItems?: CustomMenuItem[]
   defaultItemIndex?: number
-  hideMenu?: boolean
-  imageSrc?: string
-  imageHeight?: string
 }
 
-const FluidMenu = ({
-  children,
-  menuItems = [],
-  customMenuItems = [],
-  defaultItemIndex = -1,
-  hideMenu = false,
-  imageSrc,
-  imageHeight,
-}: Props) => {
+const FluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props) => {
   const [activeItemIndex, setActiveItemIndex] = useState<number>(defaultItemIndex)
 
   return (
     <div data-testid="fluid-menu" className={styles.fluidMenu}>
-      {!hideMenu && (
-        <div className={styles.menu}>
-          <div className={styles.menuItems}>
-            {menuItems.map(({ label, icon, disabled, hide, onClick }, i) => {
-              if (hide) return null
+      <div className={styles.menu}>
+        <div className={styles.menuItems}>
+          {menuItems.map(({ label, icon, disabled, hide, onClick }, i) => {
+            if (hide) return null
 
-              const onItemClick = () => {
-                if (onClick(i)) {
-                  setActiveItemIndex(i)
-                }
+            const onItemClick = () => {
+              if (onClick(i)) {
+                setActiveItemIndex(i)
               }
+            }
 
-              const isActive = activeItemIndex !== -1 && i === activeItemIndex
+            const isActive = activeItemIndex !== -1 && i === activeItemIndex
 
-              return (
-                <div data-testid="menu-item" key={i} className={styles.menuItem}>
-                  <AppButton
-                    variant={isActive ? 'primary' : 'secondary'}
-                    data-testid="fluid-menu-btn"
-                    fullWidth
-                    disabled={disabled}
-                    text={label}
-                    iconName={icon as IconName}
-                    onClick={onItemClick}
-                  />
-                </div>
-              )
-            })}
-            {customMenuItems.map(({ node, hide }, i) => {
-              if (hide) return null
-              return (
-                <div data-testid="custom-menu-item" className={styles.menuItem} key={i}>
-                  {node}
-                </div>
-              )
-            })}
-          </div>
-          {imageSrc && (
-            <div data-testid="image-container" className={styles.imageContainer}>
-              <img
-                src={imageSrc}
-                style={{ height: imageHeight, minHeight: imageHeight }}
-              />
-            </div>
-          )}
+            return (
+              <div data-testid="menu-item" key={i} className={styles.menuItem}>
+                <AppButton
+                  variant={isActive ? 'primary' : 'tertiary'}
+                  data-testid="fluid-menu-btn"
+                  fullWidth
+                  aligned
+                  disabled={disabled}
+                  text={label}
+                  iconName={icon as IconName}
+                  onClick={onItemClick}
+                />
+              </div>
+            )
+          })}
         </div>
-      )}
+      </div>
       <div className={styles.content}>
         {isArray(children) ? (
           children.map(

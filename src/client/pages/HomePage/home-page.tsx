@@ -42,13 +42,14 @@ const HomePage = () => {
   return useMemo(() => {
     return (
       <>
+        <AppDivider />
         <div className={styles.logoStatsContainer}>
           <img src={getAssetUrl('logo.png')} alt="logo" width="231px" height="250px" />
           <div className={styles.statsContainer}>
             <Stats stats={stats.data} />
           </div>
         </div>
-        <AppDivider size="large" />
+        <AppDivider border size="large" />
         <Steps />
         <AppDivider size="extra_large" />
         <UsersList />

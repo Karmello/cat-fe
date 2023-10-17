@@ -37,11 +37,6 @@ const AppHeader = (props: AppHeaderProps) => {
       style={{ margin: 0 }}
       content={
         <div className={styles.container}>
-          {iconName && (
-            <div className={styles.iconContainer}>
-              <AppIcon name={iconName} size={size} />
-            </div>
-          )}
           <AppParagraph
             text={text}
             size={size}
@@ -52,6 +47,11 @@ const AppHeader = (props: AppHeaderProps) => {
             dataTestId={dataTestId}
             onClick={onClick}
           />
+          {iconName && (
+            <div className={styles.iconContainer}>
+              <AppIcon name={iconName} size={size} />
+            </div>
+          )}
           {rightSlot && <div className={styles.rightSlot}>{rightSlot}</div>}
         </div>
       }

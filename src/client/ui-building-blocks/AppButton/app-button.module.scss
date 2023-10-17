@@ -1,6 +1,9 @@
 .appButton {
-  border: none !important;
   border-radius: 6px !important;
+}
+
+.appButton > i {
+  margin: 0 15px !important;
 }
 
 // variant
@@ -8,6 +11,7 @@
 .primary {
   background-color: var(--btn) !important;
   color: var(--btn-text) !important;
+  border: 2px solid var(--btn) !important;
 }
 
 .secondary {
@@ -19,11 +23,13 @@
 .tertiary {
   background-color: var(--bg) !important;
   color: var(--btn-text) !important;
+  border: 2px solid var(--bg) !important;
 }
 
 .warning {
   background-color: var(--warning-btn) !important;
   color: var(--warning-btn-text) !important;
+  border: 2px solid var(--warning-btn) !important;
 }
 
 .transparent {
@@ -48,4 +54,8 @@
   position: relative;
   left: 50%;
   transform: translateX(-50%);
+}
+
+.aligned {
+  text-align: left !important;
 }

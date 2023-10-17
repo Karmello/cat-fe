@@ -1,64 +1,35 @@
+@import 'src/client/styles/variables.scss';
+
 .fluidMenu {
   display: flex;
-  flex-flow: row wrap;
+  flex-flow: column nowrap;
   justify-content: center;
+  gap: 50px;
 }
 
-.menu,
-.content {
-  flex: 1;
+@media only screen and (min-width: $desktop-breakpoint) {
+  .fluidMenu {
+    flex-flow: row wrap;
+  }
 }
 
 .menu {
-  flex-basis: 28%;
+  flex: 1;
 }
 
 .content {
-  flex-basis: 72%;
+  flex: 3;
 }
 
-.menuItems,
 .childrenContainer {
+  max-width: 600px;
   margin: 0 auto;
-}
-
-.menuItems {
-  max-width: 600px;
-}
-
-.childrenContainer {
-  max-width: 600px;
-}
-
-.menuItems {
-  padding-bottom: 50px;
 }
 
 .menuItem {
-  min-width: 300px;
+  flex: 1;
 }
 
 .menuItem:not(:last-child) {
-  padding-bottom: 7px;
-}
-
-.menuItem button {
-  text-align: left !important;
-  white-space: nowrap !important;
-}
-
-.menuItem i {
-  margin-right: 10px !important;
-  position: relative;
-  top: 1px;
-}
-
-.imageContainer {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-.imageContainer img {
-  margin: 0 auto;
-  display: block;
+  margin-bottom: 10px;
 }

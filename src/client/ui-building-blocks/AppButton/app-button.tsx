@@ -13,6 +13,7 @@ type AppButtonProps = {
   iconName?: IconName
   href?: string
   centered?: boolean
+  aligned?: boolean
   disabled?: boolean
   loading?: boolean
   fullWidth?: boolean
@@ -30,8 +31,9 @@ const AppButton = (props: AppButtonProps) => {
     size = 'medium',
     iconName,
     href,
-    centered,
-    fullWidth,
+    centered = false,
+    aligned = false,
+    fullWidth = false,
     dataTestId,
     ariaLabel,
     ...rest
@@ -43,7 +45,8 @@ const AppButton = (props: AppButtonProps) => {
         styles[variant],
         styles[size],
         styles.appButton,
-        centered && styles.centered
+        centered && styles.centered,
+        aligned && styles.aligned
       )}
       content={text}
       icon={iconName && { name: APP_ICONS[iconName] }}

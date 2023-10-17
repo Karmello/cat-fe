@@ -1,7 +1,5 @@
-/* eslint-disable @typescript-eslint/no-extra-semi */
 import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Form, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { AppMsgCode } from 'atw-shared/utils'
@@ -9,6 +7,7 @@ import { UpdateUserDetailsFormValues } from 'client/utils'
 import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useUpdateUser } from 'client/api'
 import { useAppContext } from 'client/hooks'
+import { Form } from 'client/semantic-imports'
 
 import {
   AppButton,
@@ -17,9 +16,8 @@ import {
   DateOfBirthPicker,
   CountryAutocomplete,
   SexCheckbox,
+  AppDivider,
 } from 'client/ui-building-blocks'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
 
 const UpdateUserDetailsForm = () => {
   const { t } = useTranslation()
@@ -82,29 +80,30 @@ const UpdateUserDetailsForm = () => {
     <FormProvider {...form}>
       <Form onSubmit={onSubmit}>
         <NewEmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
-        <Divider hidden />
+        <AppDivider size="small" />
         <NewUsernameInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
-        <Divider hidden />
+        <AppDivider size="small" />
         <DateOfBirthPicker isLoading={isUpdatingUser} />
-        <Divider hidden />
+        <AppDivider size="small" />
         <CountryAutocomplete isLoading={isUpdatingUser} />
-        <Divider hidden />
+        <AppDivider size="small" />
         <SexCheckbox isLoading={isUpdatingUser} />
-        <Divider section />
-        <div className={globalStyles.centered}>
-          <AppButton
-            text={t('common.buttons.save')}
-            loading={isUpdatingUser}
-            disabled={!isDirty}
-            type="submit"
-          />
-          <AppButton
-            variant="secondary"
-            text={t('common.buttons.reset')}
-            disabled={isUpdatingUser || !isDirty}
-            onClick={onResetClick}
-          />
-        </div>
+        <AppDivider size="large" />
+        <AppButton
+          text={t('common.buttons.save')}
+          loading={isUpdatingUser}
+          disabled={!isDirty}
+          type="submit"
+          fullWidth
+        />
+        <AppDivider size="small" />
+        <AppButton
+          variant="tertiary"
+          text={t('common.buttons.reset')}
+          disabled={isUpdatingUser || !isDirty}
+          onClick={onResetClick}
+          fullWidth
+        />
       </Form>
     </FormProvider>
   )

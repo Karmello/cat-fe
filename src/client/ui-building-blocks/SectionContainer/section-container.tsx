@@ -18,7 +18,7 @@ const SectionContainer = ({ text, iconName, minHeight, children }: Props) => {
       className={styles.container}
       style={{ minHeight: minHeight || 'initial !important' }}
     >
-      <AppHeader text={text} iconName={iconName} />
+      <AppHeader text={text} iconName={iconName} size="large" />
       <AppDivider border size="small" />
       <AppDivider size="large" />
       {children}

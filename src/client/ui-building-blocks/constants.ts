@@ -47,5 +47,11 @@ export const FONT_SIZE = {
   triple_extra_large: '60px',
 } as Record<Size, string>
 
+export const ICON_SIZE = {
+  small: '12px',
+  medium: '15px',
+  large: '18px',
+} as Record<Size, string>
+
 export const DARK_COLOR = '#002e63'
 export const LIGHT_COLOR = '#fffff0'

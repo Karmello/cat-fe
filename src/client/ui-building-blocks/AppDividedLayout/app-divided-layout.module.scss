@@ -23,11 +23,11 @@ $gapSize: 25px;
   flex: 1;
 }
 
-.border {
+.border:not(:last-child) {
   border-bottom: 1px solid var(--border);
 }
 
-.border.inverted {
+.border:not(:last-child).inverted {
   border-bottom: 1px solid var(--border-inverted) !important;
 }
 
@@ -40,8 +40,9 @@ $gapSize: 25px;
     padding-right: $gapSize;
   }
 
-  .border {
-    border-bottom: none;
+  .border:not(:last-child),
+  .border:not(:last-child).inverted {
+    border-bottom: none !important;
   }
 
   .border:not(:last-child) {
