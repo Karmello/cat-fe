@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Form, Divider } from 'client/semantic-imports'
+import { Form } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { FormName, RecoverPasswordFormValues } from 'client/utils'
 import { useAppContext } from 'client/hooks'
-import { AppButton } from 'client/ui-building-blocks'
+import { AppButton, AppDivider } from 'client/ui-building-blocks'
 import { useGetRecoveryLink, useRecoverPassword } from 'client/api'
 
 import {
@@ -17,8 +17,6 @@ import {
 
 import EmailInput from './fields/email-input'
 import NewPasswordInput from './fields/new-password-input'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   setActiveForm: (name: FormName) => void
@@ -107,41 +105,37 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
           apiErrors={apiErrors}
           isLoading={isLoading}
         />
-        <Divider hidden />
+        <AppDivider />
         <NewPasswordInput
           isLoading={isLoading}
           getRecoveryLinkSuccess={getRecoveryLinkSuccess}
         />
-        <Divider hidden />
-        <div className={globalStyles.centered}>
-          <AppButton
-            text={
-              recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')
-            }
-            loading={isLoading}
-            disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
-            type="submit"
-          />
-          <AppButton
-            variant="secondary"
-            text={t('common.buttons.clear')}
-            onClick={onClearClick}
-            disabled={
-              isLoading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
-            }
-            type="reset"
-          />
-        </div>
-        <Divider section />
-        <Divider hidden />
-        <div className={globalStyles.centered}>
-          <AppButton
-            variant="secondary"
-            text={t('common.buttons.back')}
-            disabled={isLoading}
-            onClick={onCloseClick}
-          />
-        </div>
+        <AppDivider size="large" />
+        <AppButton
+          text={recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')}
+          loading={isLoading}
+          disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
+          type="submit"
+          fullWidth
+        />
+        <AppDivider size="small" />
+        <AppButton
+          variant="tertiary"
+          text={t('common.buttons.clear')}
+          onClick={onClearClick}
+          disabled={
+            isLoading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
+          }
+          type="reset"
+          fullWidth
+        />
+        <AppDivider size="large" />
+        <AppButton
+          variant="secondary"
+          text={t('common.buttons.back')}
+          disabled={isLoading}
+          onClick={onCloseClick}
+        />
       </Form>
     </FormProvider>
   )

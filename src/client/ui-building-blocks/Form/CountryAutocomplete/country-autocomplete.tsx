@@ -1,10 +1,12 @@
-/* eslint-disable @typescript-eslint/no-extra-semi */
-import { Controller, useFormContext } from 'react-hook-form'
+import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Controller, useFormContext } from 'react-hook-form'
+import { DropdownProps } from 'semantic-ui-react'
 
 import { Form } from 'client/semantic-imports'
 import { useGetCountries } from 'client/api'
 import { displaySnackBar } from 'client/services'
+import { AppParagraph, AppDivider } from 'client/ui-building-blocks'
 
 type Props = {
   isLoading: boolean
@@ -40,13 +42,18 @@ const CountryAutocomplete = ({ isLoading }: Props) => {
       render={({ field: { value, onChange } }) => {
         return (
           <Form.Dropdown
-            label={t('common.country.label')}
+            label={
+              <>
+                <AppParagraph text={t('common.country.label')} size="small" />
+                <AppDivider size="extra_small" />
+              </>
+            }
             placeholder={t('common.country.placeholder')}
             value={value}
             options={countries ? countries[i18n.language.toLowerCase()] : []}
-            onChange={(e, data) => {
+            onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
               if (e) {
-                ;(e.target as HTMLInputElement).value = String(data.value)
+                e.target.value = String(data.value)
                 onChange(e)
               }
             }}

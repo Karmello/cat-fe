@@ -1,5 +1,6 @@
 export { default as AppButton } from './AppButton/app-button'
 export { default as AppButtonGroup } from './AppButtonGroup/app-button-group'
+export { default as AppDatePicker } from './AppDatePicker/app-date-picker'
 export { default as AppDividedLayout } from './AppDividedLayout/app-divided-layout'
 export { default as AppDivider } from './AppDivider/app-divider'
 export { default as AppFormInput } from './AppFormInput/app-form-input'

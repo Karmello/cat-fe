@@ -6,6 +6,7 @@ import { Form } from 'client/semantic-imports'
 import { USERNAME_MAX_LENGTH, USERNAME_MIN_LENGTH } from 'atw-shared/utils'
 import { hasCredentialAllCharsValid } from 'atw-shared/validation'
 import { ApiErrors } from 'client/utils'
+import { AppDivider, AppFormInput, AppParagraph } from 'client/ui-building-blocks'
 
 type Props = {
   isLoading: boolean
@@ -22,8 +23,8 @@ const NewUsernameInput = ({ isLoading, apiErrors }: Props) => {
 
   const usernameInput = useCallback(() => {
     return (
-      <input
-        {...register('username', {
+      <AppFormInput
+        register={register('username', {
           required: t('common.validation.required'),
           minLength: {
             value: USERNAME_MIN_LENGTH,
@@ -51,7 +52,12 @@ const NewUsernameInput = ({ isLoading, apiErrors }: Props) => {
   return (
     <Form.Input
       control={usernameInput}
-      label={t('common.username.label')}
+      label={
+        <>
+          <AppParagraph text={t('common.username.label')} size="small" />
+          <AppDivider size="extra_small" />
+        </>
+      }
       disabled={isLoading}
       error={error ? { content: error, pointing: 'below' } : null}
     />

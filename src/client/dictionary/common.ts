@@ -40,10 +40,12 @@ export default {
       currentPassword: 'Current password',
       newPassword: 'New password',
     },
-    dateOfBirth: {
-      label: 'Date of birth',
+    date: {
       placeholder: 'DD-MM-YYYY',
       format: 'DD-MM-YYYY',
+    },
+    dateOfBirth: {
+      label: 'Date of birth',
     },
     country: {
       label: 'Country of residence',
@@ -117,10 +119,12 @@ export default {
       currentPassword: 'Aktualne hasło',
       newPassword: 'Nowe hasło',
     },
-    dateOfBirth: {
-      label: 'Data urodzenia',
+    date: {
       placeholder: 'DD-MM-RRRR',
       format: 'DD-MM-YYYY',
+    },
+    dateOfBirth: {
+      label: 'Data urodzenia',
     },
     country: {
       label: 'Miejsce zamieszkania',

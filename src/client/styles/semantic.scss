@@ -21,10 +21,6 @@
   font-weight: normal !important;
 }
 
-.checkbox label {
-  margin: 0 !important;
-}
-
 .hidden {
   display: block !important;
 }
@@ -39,6 +35,11 @@
 
 .ui.checkbox {
   min-height: 13px !important;
+}
+
+.checkbox label {
+  margin: 0 !important;
+  padding-left: 25px !important;
 }
 
 .ui.dimmer {
@@ -74,6 +75,11 @@ i.bordered.icon {
     width: 100% !important;
     height: 100% !important;
   }
+}
+
+.ui.selection.dropdown,
+.ui.selection.dropdown .menu > .item {
+  font-size: 19px !important;
 }
 
 .ui.selection.dropdown .menu {

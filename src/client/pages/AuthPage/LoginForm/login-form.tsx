@@ -131,7 +131,6 @@ const LoginForm = ({ setActiveForm }: Props) => {
         disabled={isAuthenticating}
         onClick={onForgotPasswordClick}
         centered
-        fullWidth
       />
       <AppDivider size="large" />
       <AppParagraph text={t('authPage.login.dontHaveAnAccount')} centered size="small" />
@@ -142,7 +141,6 @@ const LoginForm = ({ setActiveForm }: Props) => {
         disabled={isAuthenticating}
         onClick={onRegisterClick}
         centered
-        fullWidth
       />
     </FormProvider>
   )

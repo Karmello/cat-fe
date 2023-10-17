@@ -6,6 +6,7 @@ import { Form } from 'client/semantic-imports'
 import { ApiErrors } from 'client/utils'
 import { EMAIL_MAX_LENGTH } from 'atw-shared/utils'
 import { isEmailValid } from 'atw-shared/validation'
+import { AppDivider, AppFormInput, AppParagraph } from 'client/ui-building-blocks'
 
 type Props = {
   isLoading: boolean
@@ -22,8 +23,8 @@ const NewEmailInput = ({ isLoading, apiErrors }: Props) => {
 
   const emailInput = useCallback(() => {
     return (
-      <input
-        {...register('email', {
+      <AppFormInput
+        register={register('email', {
           required: t('common.validation.required'),
           validate: value => isEmailValid(value) || t('common.validation.invalid'),
         })}
@@ -42,7 +43,12 @@ const NewEmailInput = ({ isLoading, apiErrors }: Props) => {
   return (
     <Form.Input
       control={emailInput}
-      label={t('common.email.label')}
+      label={
+        <>
+          <AppParagraph text={t('common.email.label')} size="small" />
+          <AppDivider size="extra_small" />
+        </>
+      }
       disabled={isLoading}
       error={error ? { content: error, pointing: 'below' } : null}
     />

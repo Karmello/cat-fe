@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Form, Divider } from 'client/semantic-imports'
+import { Form } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import ReCAPTCHA from 'react-google-recaptcha'
-import classNames from 'classnames'
 
 import { Filter } from 'atw-shared/utils'
 import { DEFAULT_THEME, FormName, RegisterFormValues } from 'client/utils'
@@ -18,11 +17,12 @@ import {
   DateOfBirthPicker,
   CountryAutocomplete,
   SexCheckbox,
+  AppDivider,
+  AppParagraph,
 } from 'client/ui-building-blocks'
 
 import PasswordInput from './fields/password-input'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './register-form.module.scss'
 
 type Props = {
@@ -113,54 +113,60 @@ const RegisterForm = ({ setActiveForm }: Props) => {
     <FormProvider {...form}>
       <Form onSubmit={onSubmit}>
         <NewEmailInput isLoading={isRegistering} apiErrors={apiErrors} />
-        <Divider hidden />
+        <AppDivider />
         <NewUsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
-        <Divider hidden />
+        <AppDivider />
         <PasswordInput isLoading={isRegistering} />
-        <Divider hidden />
+        <AppDivider />
         <DateOfBirthPicker isLoading={isRegistering} />
-        <Divider hidden />
+        <AppDivider />
         <CountryAutocomplete isLoading={isRegistering} />
-        <Divider hidden />
+        <AppDivider />
         <SexCheckbox isLoading={isRegistering} />
-        <Divider section hidden />
-        <div className={classNames(globalStyles.centered, styles.recaptchaContainer)}>
+        <AppDivider size="large" />
+        <div className={styles.recaptchaContainer}>
           <ReCAPTCHA
             sitekey={recaptchaSiteKey}
             theme={currentTheme}
             hl={i18n.language}
             onChange={onRecaptchaChange}
+            style={{
+              transform: 'scale(1.5) !important',
+              transformOrigin: '0 0 !important',
+            }}
           />
         </div>
-        <Divider section hidden />
-        <div className={globalStyles.centered}>
-          <AppButton
-            text={t('common.buttons.submit')}
-            type="submit"
-            loading={isRegistering}
-            disabled={!recaptchaSelected || !isDirty}
-          />
-          <AppButton
-            variant="secondary"
-            type="reset"
-            text={t('common.buttons.clear')}
-            onClick={onClearClick}
-            disabled={isRegistering || !isDirty}
-          />
-        </div>
-      </Form>
-      <Divider section />
-      <Divider hidden />
-      <p className={classNames(globalStyles.centered, globalStyles.text)}>
-        {t('authPage.register.alreadyHaveAnAccount')}
-      </p>
-      <div className={classNames(globalStyles.centered, globalStyles.marginTop)}>
+        <AppDivider size="large" />
+        <AppButton
+          text={t('common.buttons.submit')}
+          type="submit"
+          loading={isRegistering}
+          disabled={!recaptchaSelected || !isDirty}
+          fullWidth
+        />
+        <AppDivider size="small" />
         <AppButton
           variant="tertiary"
-          text={t('authPage.register.login')}
-          onClick={onLoginClick}
+          type="reset"
+          text={t('common.buttons.clear')}
+          onClick={onClearClick}
+          disabled={isRegistering || !isDirty}
+          fullWidth
         />
-      </div>
+      </Form>
+      <AppDivider size="extra_large" border />
+      <AppParagraph
+        text={t('authPage.register.alreadyHaveAnAccount')}
+        centered
+        size="small"
+      />
+      <AppDivider size="small" />
+      <AppButton
+        variant="secondary"
+        text={t('authPage.register.login')}
+        onClick={onLoginClick}
+        centered
+      />
     </FormProvider>
   )
 }
