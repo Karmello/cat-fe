@@ -1,17 +1,15 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Form, Divider } from 'client/semantic-imports'
+import { Form } from 'client/semantic-imports'
 
-import { AppButton } from 'client/ui-building-blocks'
+import { AppButton, AppDivider } from 'client/ui-building-blocks'
 import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useUpdatePassword } from 'client/api'
 import { UpdatePasswordFormValues } from 'client/utils'
 
 import CurrentPasswordInput from './fields/current-password-input'
 import NewPasswordInput from './fields/new-password-input'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
 
 const UpdatePasswordForm = () => {
   const { t } = useTranslation()
@@ -74,26 +72,27 @@ const UpdatePasswordForm = () => {
     <FormProvider {...form}>
       <Form onSubmit={onSubmit}>
         <CurrentPasswordInput isLoading={isUpdatingPassword} />
-        <Divider hidden />
+        <AppDivider size="small" />
         <NewPasswordInput isLoading={isUpdatingPassword} />
-        <Divider section hidden />
-        <div className={globalStyles.centered}>
-          <AppButton
-            text={t('common.buttons.save')}
-            type="submit"
-            disabled={!isDirty}
-            loading={isUpdatingPassword}
-          />
-          <AppButton
-            variant="secondary"
-            text={t('common.buttons.clear')}
-            disabled={!isDirty || isUpdatingPassword}
-            onClick={e => {
-              e.preventDefault()
-              onClearBtnClick()
-            }}
-          />
-        </div>
+        <AppDivider size="large" />
+        <AppButton
+          text={t('common.buttons.save')}
+          type="submit"
+          disabled={!isDirty}
+          loading={isUpdatingPassword}
+          fullWidth
+        />
+        <AppDivider size="small" />
+        <AppButton
+          variant="tertiary"
+          text={t('common.buttons.clear')}
+          disabled={!isDirty || isUpdatingPassword}
+          onClick={e => {
+            e.preventDefault()
+            onClearBtnClick()
+          }}
+          fullWidth
+        />
       </Form>
     </FormProvider>
   )
