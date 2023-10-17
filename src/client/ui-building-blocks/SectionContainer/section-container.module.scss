@@ -1,8 +1,6 @@
 @import 'src/client/styles/variables.scss';
 
 .container {
-  padding: 0 !important;
-  margin: 0 auto !important;
   min-height: 750px;
 }
 
@@ -10,9 +8,4 @@
   .container {
     max-width: var(--page-container-width-desktop);
   }
-}
-
-.container {
-  background-color: var(--bg) !important;
-  border: none !important;
 }

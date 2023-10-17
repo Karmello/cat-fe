@@ -32,78 +32,81 @@ const Footer = () => {
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
-    <div data-testid="footer" className={styles.footer}>
-      <AppDividedLayout border inverted={currentTheme === Theme.light}>
-        <div>
-          <AppHeader
-            text={t('rootPage.footer.section1.header')}
-            centered
-            color="light"
-            decoration="underlined"
-          />
-          <AppDivider size="small" />
-          <AppParagraph
-            text={t('rootPage.footer.section1.content')}
-            color="light"
-            size="small"
-          />
-          <AppDivider />
-          <AppButton
-            text={t('common.buttons.more')}
-            centered
-            size="small"
-            onClick={onAboutMoreClick}
-          />
-          <AppDivider />
-        </div>
-        <div>
-          <AppHeader
-            text={t('rootPage.footer.section2.header')}
-            centered
-            decoration="underlined"
-            color="light"
-          />
-          <AppDivider size="small" />
-          <AppParagraph
-            text={t('rootPage.footer.section2.content')}
-            color="light"
-            size="small"
-          />
-          <AppDivider />
-          <AppButton
-            text={APP_EMAIL}
-            centered
-            size="small"
-            href={'mailto:' + APP_EMAIL}
-          />
-          <AppDivider />
-        </div>
-        <div>
-          <AppHeader
-            text={t('rootPage.footer.section3.header')}
-            centered
-            decoration="underlined"
-            color="light"
-          />
-          <AppDivider size="small" />
-          <AppParagraph
-            text={t('rootPage.footer.section3.content')}
-            color="light"
-            size="small"
-          />
-          <AppDivider />
-          <Image
-            width="225px"
-            height="58px"
-            alt="stripe-logo"
-            src={getAssetUrl('stripe-logo.png')}
-            onClick={onDonationMoreClick}
-            style={{ cursor: 'pointer' }}
-          />
-          <AppDivider />
-        </div>
-      </AppDividedLayout>
-    </div>
+    <>
+      <div data-testid="footer" className={styles.footer}>
+        <AppDividedLayout border inverted={currentTheme === Theme.light}>
+          <div>
+            <AppHeader
+              text={t('rootPage.footer.section1.header')}
+              centered
+              color="light"
+              decoration="underlined"
+            />
+            <AppDivider size="small" />
+            <AppParagraph
+              text={t('rootPage.footer.section1.content')}
+              color="light"
+              size="small"
+            />
+            <AppDivider />
+            <AppButton
+              variant="tertiary"
+              text={t('common.buttons.more')}
+              centered
+              size="small"
+              onClick={onAboutMoreClick}
+            />
+            <AppDivider />
+          </div>
+          <div>
+            <AppHeader
+              text={t('rootPage.footer.section2.header')}
+              centered
+              decoration="underlined"
+              color="light"
+            />
+            <AppDivider size="small" />
+            <AppParagraph
+              text={t('rootPage.footer.section2.content')}
+              color="light"
+              size="small"
+            />
+            <AppDivider />
+            <AppButton
+              text={APP_EMAIL}
+              centered
+              size="small"
+              href={'mailto:' + APP_EMAIL}
+            />
+            <AppDivider />
+          </div>
+          <div>
+            <AppHeader
+              text={t('rootPage.footer.section3.header')}
+              centered
+              decoration="underlined"
+              color="light"
+            />
+            <AppDivider size="small" />
+            <AppParagraph
+              text={t('rootPage.footer.section3.content')}
+              color="light"
+              size="small"
+            />
+            <AppDivider />
+            <Image
+              width="225px"
+              height="58px"
+              alt="stripe-logo"
+              src={getAssetUrl('stripe-logo.png')}
+              onClick={onDonationMoreClick}
+              style={{ cursor: 'pointer' }}
+            />
+            <AppDivider />
+          </div>
+        </AppDividedLayout>
+      </div>
+    </>
   )
 }
 

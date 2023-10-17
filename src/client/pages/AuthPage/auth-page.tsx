@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { FormName } from 'client/utils'
 import { getAssetUrl } from 'client/services'
-import { AppHeader, AppDivider, SectionContainer } from 'client/ui-building-blocks'
+import { SectionContainer, IconName } from 'client/ui-building-blocks'
 
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
@@ -30,7 +30,7 @@ const AuthPage = () => {
         text: t('authPage.recover.header'),
         iconName: 'recover',
       },
-    }
+    } as Record<FormName, { text: string; iconName: IconName }>
   }, [t])
 
   return (

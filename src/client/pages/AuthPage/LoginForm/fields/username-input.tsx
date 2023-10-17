@@ -4,6 +4,7 @@ import { useFormContext } from 'react-hook-form'
 
 import { Form } from 'client/semantic-imports'
 import { USERNAME_MAX_LENGTH } from 'atw-shared/utils'
+import { AppParagraph, AppFormInput } from 'client/ui-building-blocks'
 
 type Props = {
   isLoading: boolean
@@ -19,14 +20,14 @@ const UsernameInput = ({ isLoading }: Props) => {
 
   const usernameInput = useCallback(() => {
     return (
-      <input
+      <AppFormInput
         {...register('username', {
           required: t('common.validation.required'),
         })}
         placeholder={errors.username?.message as string}
         maxLength={USERNAME_MAX_LENGTH}
         autoComplete="off"
-        spellCheck="false"
+        spellCheck={false}
       />
     )
   }, [register, t, errors])
@@ -34,7 +35,7 @@ const UsernameInput = ({ isLoading }: Props) => {
   return (
     <Form.Input
       control={usernameInput}
-      label={t('common.username.label')}
+      label={<AppParagraph text={t('common.username.label')} size="small" />}
       disabled={isLoading}
       error={Boolean(errors.username?.message)}
     />

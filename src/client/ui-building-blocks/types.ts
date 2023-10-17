@@ -32,6 +32,10 @@ export type Size =
   | 'double_extra_large'
   | 'triple_extra_large'
 
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning'
+
+export type ButtonType = 'button' | 'submit' | 'reset'
+
 export type TextColor =
   | 'primary'
   | 'secondary'

@@ -2,12 +2,12 @@ import classNames from 'classnames'
 
 import { Button } from 'client/semantic-imports'
 
-import { IconName, APP_ICONS, Size, FONT_SIZE } from '..'
+import { IconName, APP_ICONS, Size, FONT_SIZE, ButtonVariant, ButtonType } from '..'
 
 import styles from './app-button.module.scss'
 
 type AppButtonProps = {
-  variant?: 'primary' | 'secondary' | 'tertiary' | 'warning' | 'light'
+  variant?: ButtonVariant
   text?: string
   size?: Size
   iconName?: IconName
@@ -17,7 +17,7 @@ type AppButtonProps = {
   loading?: boolean
   fullWidth?: boolean
   onClick?: (e?) => void
-  type?: 'button' | 'submit' | 'reset'
+  type?: ButtonType
   id?: string
   dataTestId?: string
   ariaLabel?: string
