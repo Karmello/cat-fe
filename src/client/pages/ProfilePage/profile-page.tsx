@@ -70,12 +70,7 @@ const ProfilePage = () => {
   })
 
   return (
-    <SectionContainer
-      iconName="user"
-      title={t('profilePage.header')}
-      minHeight="auto"
-      contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
-    >
+    <SectionContainer iconName="user" text={t('profilePage.header')} minHeight="auto">
       <div className={styles.container}>
         {!isError && (
           <div className={styles.grid}>

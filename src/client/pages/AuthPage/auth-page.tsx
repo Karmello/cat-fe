@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { FormName } from 'client/utils'
 import { getAssetUrl } from 'client/services'
-import { SectionContainer } from 'client/ui-building-blocks'
+import { AppHeader, AppDivider, SectionContainer } from 'client/ui-building-blocks'
 
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
@@ -16,26 +16,26 @@ const AuthPage = () => {
 
   const [activeForm, setActiveForm] = useState<FormName>(FormName.AuthenticationForm)
 
-  const sectionContainerConfig = useMemo(() => {
+  const HEADER_CONFIG = useMemo(() => {
     return {
       [FormName.AuthenticationForm]: {
-        iconName: 'user circle',
-        title: t('authPage.login.header'),
+        text: t('authPage.login.header'),
+        iconName: 'login',
       },
       [FormName.RegistrationForm]: {
-        iconName: 'user plus',
-        title: t('authPage.register.header'),
+        text: t('authPage.register.header'),
+        iconName: 'register',
       },
       [FormName.RecoverPasswordForm]: {
-        iconName: 'unlock',
-        title: t('authPage.recover.header'),
+        text: t('authPage.recover.header'),
+        iconName: 'recover',
       },
     }
   }, [t])
 
   return (
     <div className={styles.container}>
-      <SectionContainer {...sectionContainerConfig[activeForm]}>
+      <SectionContainer {...HEADER_CONFIG[activeForm]}>
         {activeForm !== FormName.RegistrationForm && (
           <div className={styles.imageContainer}>
             <img src={getAssetUrl('logo.png')} alt="logo" width="231px" height="250px" />

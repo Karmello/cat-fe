@@ -1,3 +1,4 @@
+import { ReactNode } from 'react'
 import { Header } from 'client/semantic-imports'
 
 import { IconName, AppParagraph, AppIcon, TextColor, TextDecoration, Size } from '..'
@@ -12,6 +13,7 @@ type AppHeaderProps = {
   iconName?: IconName
   centered?: boolean
   highlightOnHover?: boolean
+  rightSlot?: ReactNode
   dataTestId?: string
   onClick?: (e) => void
 }
@@ -25,6 +27,7 @@ const AppHeader = (props: AppHeaderProps) => {
     iconName,
     centered = false,
     highlightOnHover = false,
+    rightSlot = null,
     dataTestId,
     onClick,
   } = props
@@ -34,6 +37,11 @@ const AppHeader = (props: AppHeaderProps) => {
       style={{ margin: 0 }}
       content={
         <div className={styles.container}>
+          {iconName && (
+            <div className={styles.iconContainer}>
+              <AppIcon name={iconName} size={size} />
+            </div>
+          )}
           <AppParagraph
             text={text}
             size={size}
@@ -44,11 +52,7 @@ const AppHeader = (props: AppHeaderProps) => {
             dataTestId={dataTestId}
             onClick={onClick}
           />
-          {iconName && (
-            <div style={{ marginLeft: '15px' }}>
-              <AppIcon name={iconName} size={size} />
-            </div>
-          )}
+          {rightSlot && <div className={styles.rightSlot}>{rightSlot}</div>}
         </div>
       }
     />

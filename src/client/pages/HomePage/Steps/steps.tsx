@@ -49,6 +49,7 @@ const Steps = () => {
             text={t('homePage.latestSurveys.button')}
             onClick={onLatestSurveysClick}
             fullWidth
+            centered
           />
         </div>
         <div>
@@ -75,6 +76,7 @@ const Steps = () => {
             text={t('homePage.createNewQuestion.button')}
             onClick={onCreateNewQuestionClick}
             fullWidth
+            centered
           />
         </div>
         <div>

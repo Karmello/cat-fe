@@ -45,7 +45,7 @@ const HomePage = () => {
         <div className={styles.logoContainer}>
           <img src={getAssetUrl('logo.png')} alt="logo" width="231px" height="250px" />
         </div>
-        <AppDivider size="extra_large" />
+        <AppDivider size="large" />
         <Stats stats={stats.data} />
         <AppDivider size="large" />
         <Steps />

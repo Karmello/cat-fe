@@ -116,7 +116,7 @@ const CreateQuestionPage = () => {
       <div className={styles.containerInner}>
         <SectionContainer
           iconName="write"
-          title={t('createQuestionPage.header')}
+          text={t('createQuestionPage.header')}
           minHeight="100vh"
         >
           <div>

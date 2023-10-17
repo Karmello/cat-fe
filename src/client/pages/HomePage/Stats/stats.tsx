@@ -38,17 +38,17 @@ const Stats = ({ stats }: Props) => {
           <div>
             <AppHeader text={usersCount} size="triple_extra_large" centered />
             <AppDivider />
-            <AppParagraph text={usersLabel} size="large" centered />
+            <AppParagraph text={usersLabel} centered />
           </div>
           <div>
             <AppHeader text={questionsCount} size="triple_extra_large" centered />
             <AppDivider />
-            <AppParagraph text={questionsLabel} size="large" centered />
+            <AppParagraph text={questionsLabel} centered />
           </div>
           <div>
             <AppHeader text={answersCount} size="triple_extra_large" centered />
             <AppDivider />
-            <AppParagraph text={answersLabel} size="large" centered />
+            <AppParagraph text={answersLabel} centered />
           </div>
         </AppDividedLayout>
       </div>

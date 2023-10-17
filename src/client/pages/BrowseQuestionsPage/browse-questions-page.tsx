@@ -140,10 +140,8 @@ const BrowseQuestionsPage = () => {
     <FormProvider {...form}>
       <SectionContainer
         iconName="search"
-        title={t('browseQuestionsPage.header')}
-        defaultExpanded
+        text={t('browseQuestionsPage.header')}
         minHeight="auto"
-        noBottomSpacing
       >
         <FluidMenu
           imageSrc={getAssetUrl(`survey-browse-${currentTheme}.png`)}
