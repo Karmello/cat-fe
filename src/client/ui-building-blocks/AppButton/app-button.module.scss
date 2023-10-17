@@ -1,7 +1,6 @@
 .appButton {
   border: none !important;
   border-radius: 6px !important;
-  max-width: 350px;
 }
 
 // variant
@@ -25,6 +24,12 @@
 .warning {
   background-color: var(--warning-btn) !important;
   color: var(--warning-btn-text) !important;
+}
+
+.transparent {
+  background-color: transparent !important;
+  color: var(--light-text) !important;
+  border: 2px solid var(--border-inverted) !important;
 }
 
 // size

@@ -108,39 +108,46 @@ const LoginForm = ({ setActiveForm }: Props) => {
     <FormProvider {...form}>
       <Form onSubmit={onSubmit}>
         <UsernameInput isLoading={isAuthenticating} />
+        <AppDivider />
         <PasswordInput isLoading={isAuthenticating} />
-        <AppButtonGroup centered>
-          <AppButton
-            text={t('common.buttons.submit')}
-            type="submit"
-            loading={isAuthenticating}
-            disabled={!isDirty || !isEmpty(errors)}
-          />
-          <AppButton
-            variant="secondary"
-            text={t('common.buttons.clear')}
-            disabled={isAuthenticating || !isDirty}
-            onClick={onClearClick}
-          />
-        </AppButtonGroup>
+        <AppDivider size="large" />
+        <AppButton
+          text={t('common.buttons.submit')}
+          type="submit"
+          loading={isAuthenticating}
+          disabled={!isDirty || !isEmpty(errors)}
+          fullWidth
+          centered
+        />
+        <AppDivider size="small" />
+        <AppButton
+          variant="tertiary"
+          text={t('common.buttons.clear')}
+          disabled={isAuthenticating || !isDirty}
+          fullWidth
+          centered
+          onClick={onClearClick}
+        />
       </Form>
-      <AppDivider size="large" />
+      <AppDivider size="extra_large" border />
       <AppButton
-        variant="tertiary"
+        variant="secondary"
         text={t('authPage.login.forgotPassword')}
         disabled={isAuthenticating}
         onClick={onForgotPasswordClick}
         centered
+        fullWidth
       />
-      <AppDivider />
+      <AppDivider size="large" />
       <AppParagraph text={t('authPage.login.dontHaveAnAccount')} centered size="small" />
       <AppDivider size="small" />
       <AppButton
-        variant="tertiary"
+        variant="secondary"
         text={t('authPage.login.register')}
         disabled={isAuthenticating}
         onClick={onRegisterClick}
         centered
+        fullWidth
       />
     </FormProvider>
   )

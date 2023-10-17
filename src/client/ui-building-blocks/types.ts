@@ -22,6 +22,8 @@ export type IconName =
   | 'terminated'
   | 'search'
   | 'write'
+  | 'hidePassword'
+  | 'displayPassword'
 
 export type Size =
   | 'extra_small'
@@ -32,7 +34,12 @@ export type Size =
   | 'double_extra_large'
   | 'triple_extra_large'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning'
+export type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'tertiary'
+  | 'warning'
+  | 'transparent'
 
 export type ButtonType = 'button' | 'submit' | 'reset'
 

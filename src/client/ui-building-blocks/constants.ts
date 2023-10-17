@@ -24,6 +24,8 @@ export const APP_ICONS = {
   terminated: 'stop circle outline',
   search: 'search',
   write: 'write',
+  hidePassword: 'eye slash icon',
+  displayPassword: 'eye icon',
 } as Record<IconName, string>
 
 export const AVATAR_DISPLAY_SIZE = {

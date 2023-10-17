@@ -15,6 +15,15 @@ const AppDivider = (props: AppDividerProps) => {
   const hidden = !border
 
   switch (size) {
+    case 'extra_small':
+      return (
+        <Divider
+          className={styles.appDivider}
+          hidden={hidden}
+          style={{ margin: '2px 0' }}
+        />
+      )
+
     case 'small':
       return (
         <Divider

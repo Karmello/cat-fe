@@ -50,7 +50,7 @@ const Footer = () => {
             />
             <AppDivider />
             <AppButton
-              variant="tertiary"
+              variant="transparent"
               text={t('common.buttons.more')}
               centered
               size="small"

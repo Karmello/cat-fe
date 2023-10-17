@@ -1,7 +1,8 @@
-import { useCallback, useState } from 'react'
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useFormContext } from 'react-hook-form'
 
+import { AppDivider, AppFormInput, AppParagraph } from 'client/ui-building-blocks'
 import { Form } from 'client/semantic-imports'
 import { PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
 
@@ -14,43 +15,38 @@ type Props = {
 const PasswordInput = ({ isLoading }: Props) => {
   const { t } = useTranslation()
 
-  const [showPassword, setShowPassword] = useState<boolean>(false)
-
   const {
     register,
     formState: { errors },
   } = useFormContext()
 
-  const onShowPasswordIconClick = useCallback(() => {
-    setShowPassword(!showPassword)
-  }, [showPassword])
-
   const passwordInput = useCallback(() => {
     return (
       <div className={globalStyles.passwordInput}>
-        <input
+        <AppFormInput
           id="login-form-username-input"
-          {...register('password', {
+          register={register('password', {
             required: t('common.validation.required'),
           })}
-          type={showPassword ? 'text' : 'password'}
+          type="password"
           placeholder={errors.password?.message as string}
           maxLength={PASSWORD_MAX_LENGTH}
           autoComplete="current-password"
-          spellCheck="false"
-        />
-        <i
-          className={showPassword ? 'eye slash icon' : 'eye icon'}
-          onClick={onShowPasswordIconClick}
+          spellCheck={false}
         />
       </div>
     )
-  }, [register, t, showPassword, onShowPasswordIconClick, errors])
+  }, [register, t, errors])
 
   return (
     <Form.Input
       control={passwordInput}
-      label={t('common.password.password')}
+      label={
+        <>
+          <AppParagraph text={t('common.password.password')} size="small" />
+          <AppDivider size="extra_small" />
+        </>
+      }
       disabled={isLoading}
       error={Boolean(errors.password?.message)}
     />

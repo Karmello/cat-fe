@@ -1,3 +1,13 @@
-.input {
-  border: 1px solid;
+.appFormInput {
+  position: relative;
+}
+
+.appFormInput input {
+  font-size: 19px !important;
+}
+
+.appFormInput i {
+  position: absolute !important;
+  top: 11px !important;
+  right: 11px !important;
 }
