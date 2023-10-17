@@ -89,6 +89,7 @@ const List = ({
           <AppButton
             variant="secondary"
             iconName="scrollTop"
+            size="small"
             onClick={scrollToTop}
             data-testid="scroll-top-btn"
             aria-label="Scroll top button"

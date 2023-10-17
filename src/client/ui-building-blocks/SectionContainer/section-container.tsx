@@ -20,8 +20,9 @@ const SectionContainer = ({ text, iconName, minHeight, children }: Props) => {
     >
       <AppHeader text={text} iconName={iconName} />
       <AppDivider border size="small" />
-      <AppDivider />
+      <AppDivider size="large" />
       {children}
+      <AppDivider size="large" />
     </div>
   )
 }

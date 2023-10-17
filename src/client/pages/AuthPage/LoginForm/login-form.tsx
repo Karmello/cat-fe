@@ -7,12 +7,7 @@ import { Filter } from 'atw-shared/utils'
 import { useAuthenticateUser } from 'client/api'
 import { getLocalLastUserConfig, startUserSocket, displaySnackBar } from 'client/services'
 import { useAppContext, usePage } from 'client/hooks'
-import {
-  AppButton,
-  AppButtonGroup,
-  AppDivider,
-  AppParagraph,
-} from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppParagraph } from 'client/ui-building-blocks'
 
 import {
   DEFAULT_LANG,
