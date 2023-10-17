@@ -1,7 +1,15 @@
+@import 'src/client/styles/variables.scss';
+
 .logoStatsContainer {
   display: flex;
   align-items: center;
   justify-content: space-evenly;
   flex-flow: row wrap;
   gap: 35px;
+}
+
+@media only screen and (min-width: $desktop-breakpoint) {
+  .statsContainer {
+    flex: 1;
+  }
 }
