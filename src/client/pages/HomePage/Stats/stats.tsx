@@ -34,7 +34,7 @@ const Stats = ({ stats }: Props) => {
 
     return (
       <div data-testid="home-stats">
-        <AppDividedLayout autoWrap padded>
+        <AppDividedLayout padded>
           <div>
             <AppHeader text={usersCount} size="triple_extra_large" centered />
             <AppDivider />

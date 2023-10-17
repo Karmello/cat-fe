@@ -135,6 +135,8 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
           text={t('common.buttons.back')}
           disabled={isLoading}
           onClick={onCloseClick}
+          centered
+          size="small"
         />
       </Form>
     </FormProvider>

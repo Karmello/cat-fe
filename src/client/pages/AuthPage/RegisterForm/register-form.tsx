@@ -166,6 +166,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
         text={t('authPage.register.login')}
         onClick={onLoginClick}
         centered
+        size="small"
       />
     </FormProvider>
   )
