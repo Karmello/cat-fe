@@ -129,7 +129,7 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
           type="reset"
           fullWidth
         />
-        <AppDivider size="large" />
+        <AppDivider size="extra_large" border />
         <AppButton
           variant="secondary"
           text={t('common.buttons.back')}
