@@ -3,7 +3,11 @@ $page-container-width-desktop: 1600px;
 
 $desktop-breakpoint: 1600px;
 
+$avatar-size: 400px;
+
 :root {
+  // general
+  --avatar-size: #{$avatar-size};
   // mobile
   --page-container-width-mobile: #{$page-container-width-mobile};
   --page-container-padding-mobile: 0 25px;

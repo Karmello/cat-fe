@@ -1,13 +1,12 @@
 import { useEffect, useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Divider } from 'client/semantic-imports'
 
 import { AppMsgType } from 'atw-shared/utils'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { UserAvatar } from 'client/components'
 import { useUpdateUserAvatar } from 'client/api'
 import { useEnvContext } from 'client/hooks'
-import { AppButton } from 'client/ui-building-blocks'
+import { AppButton, AppButtonGroup, AppDivider } from 'client/ui-building-blocks'
 
 import CropperSection from './CropperSection/cropper-section'
 import ToolsSection from './ToolsSection/tools-section'
@@ -15,7 +14,6 @@ import cropperDefaults from './defaults'
 import getCroppedImg from './helpers/getCroppedImg'
 import base64ToFile from './helpers/base64ToFile'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './upload-avatar-form.module.scss'
 
 export const IMAGE_INPUT_ID = 'upload-avatar-img-input'
@@ -119,7 +117,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const disabled = !cropper.image || isLoading
 
   return (
-    <>
+    <div className={styles.uploadAvatarForm}>
       <input
         id={IMAGE_INPUT_ID}
         type="file"
@@ -139,12 +137,12 @@ const UploadAvatarForm = ({ userId }: Props) => {
         <div>
           <ToolsSection cropper={cropper} setCropper={setCropper} disabled={disabled} />
           <div className={styles.avatar}>
-            {!isLoading && <UserAvatar userId={userId} size="extra_large" />}
+            {!isLoading && <UserAvatar userId={userId} size="large" />}
           </div>
         </div>
       </div>
-      <Divider section />
-      <div className={globalStyles.centered}>
+      <AppDivider size="extra_large" />
+      <AppButtonGroup centered>
         <AppButton
           text={t('settingsPage.buttons.upload')}
           onClick={onUploadClick}
@@ -162,8 +160,8 @@ const UploadAvatarForm = ({ userId }: Props) => {
           disabled={disabled}
           onClick={onClearClick}
         />
-      </div>
-    </>
+      </AppButtonGroup>
+    </div>
   )
 }
 

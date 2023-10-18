@@ -51,7 +51,7 @@ const QuestionListItem = (props: Props) => {
             />
           </div>
           <div>
-            <UserAvatar userId={item.creatorId.toString()} />
+            <UserAvatar userId={item.creatorId.toString()} size="small" />
           </div>
         </div>
         <div>

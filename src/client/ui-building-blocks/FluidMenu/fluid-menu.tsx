@@ -1,7 +1,7 @@
 import { ReactNode, useState } from 'react'
 import isArray from 'lodash/isArray'
 
-import { AppButton, IconName } from '..'
+import { AppButton, AppDivider, IconName } from '..'
 
 import styles from './fluid-menu.module.scss'
 
@@ -55,6 +55,7 @@ const FluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props) =
         </div>
       </div>
       <div className={styles.content}>
+        <AppDivider size="large" />
         {isArray(children) ? (
           children.map(
             (child, i) =>

@@ -28,7 +28,6 @@ const UsersList = () => {
       <div key={_id}>
         <UserAvatar
           userId={_id}
-          size="large"
           popupContent={formatUsername(user.username)}
           onClick={authUser ? onAvatarClick : undefined}
         />

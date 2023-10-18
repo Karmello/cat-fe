@@ -13,6 +13,7 @@ export { default as AppIcon } from './AppIcon/app-icon'
 export { default as AppListLayout } from './AppListLayout/app-list-layout'
 export { default as AppMessageBox } from './AppMessageBox/app-message-box'
 export { default as AppParagraph } from './AppParagraph/app-paragraph'
+export { default as AppSegment } from './AppSegment/app-segment'
 
 export { default as BucketImgLoader } from './BucketImgLoader/bucket-img-loader'
 export { default as ContextMenu } from './ContextMenu/context-menu'

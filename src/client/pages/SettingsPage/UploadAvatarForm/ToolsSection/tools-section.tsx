@@ -1,12 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { Header, Segment } from 'client/semantic-imports'
 import Slider from 'rsuite/cjs/Slider/Slider'
 
 import cropperDefaults from '../defaults'
 import { TCropper } from '../types'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './tools-section.module.scss'
+import { AppDivider, AppHeader } from 'client/ui-building-blocks'
 
 type Props = {
   cropper: TCropper
@@ -24,45 +23,36 @@ const ToolsSection = ({ cropper, setCropper, disabled }: Props) => {
 
   return (
     <div className={styles.grid}>
-      <div>
-        <Segment className={styles.zoom}>
-          <Header
-            as="h5"
-            content={t('settingsPage.avatar.sliders.zoom')}
-            className={globalStyles.text}
+      <div className={styles.zoom}>
+        <AppHeader text={t('settingsPage.avatar.sliders.zoom')} size="small" />
+        <AppDivider size="small" />
+        <div className={styles.slider}>
+          <Slider
+            value={cropper.zoom}
+            min={minZoom}
+            max={maxZoom}
+            step={0.001}
+            tooltip={false}
+            readOnly={disabled}
+            onChange={onZoomChange}
           />
-          <div className={styles.slider}>
-            <Slider
-              value={cropper.zoom}
-              min={minZoom}
-              max={maxZoom}
-              step={0.001}
-              tooltip={false}
-              readOnly={disabled}
-              onChange={onZoomChange}
-            />
-          </div>
-        </Segment>
+        </div>
       </div>
-      <div>
-        <Segment className={styles.rotation}>
-          <Header
-            as="h5"
-            content={t('settingsPage.avatar.sliders.rotation')}
-            className={globalStyles.text}
+      <AppDivider />
+      <div className={styles.rotation}>
+        <AppHeader text={t('settingsPage.avatar.sliders.rotation')} size="small" />
+        <AppDivider size="small" />
+        <div className={styles.slider}>
+          <Slider
+            value={cropper.rotation}
+            min={0}
+            max={360}
+            step={0.001}
+            tooltip={false}
+            readOnly={disabled}
+            onChange={onRotationChange}
           />
-          <div className={styles.slider}>
-            <Slider
-              value={cropper.rotation}
-              min={0}
-              max={360}
-              step={0.001}
-              tooltip={false}
-              readOnly={disabled}
-              onChange={onRotationChange}
-            />
-          </div>
-        </Segment>
+        </div>
       </div>
     </div>
   )

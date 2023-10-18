@@ -1,3 +1,9 @@
+.uploadAvatarForm {
+  // max-width: 1000px;
+  margin: 0 auto;
+  // border: 1px solid;
+}
+
 .grid {
   display: flex;
   flex-flow: row wrap;
@@ -7,7 +13,7 @@
 }
 
 .grid > div:first-child {
-  flex: 1;
+  flex: 3;
 }
 
 .grid > div:last-child {
@@ -17,7 +23,7 @@
 .avatar {
   display: flex;
   justify-content: center;
-  margin: 50px auto;
-  width: 140px;
-  height: 140px;
+  margin: 75px auto;
+  width: 150px;
+  height: 150px;
 }

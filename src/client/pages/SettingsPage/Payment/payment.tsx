@@ -6,8 +6,6 @@ import { getAssetUrl } from 'client/services'
 import { useAppContext, useEnvContext } from 'client/hooks'
 import { AppButton, AppDivider } from 'client/ui-building-blocks'
 
-import styles from './payment.module.scss'
-
 const Payment = () => {
   const { t } = useTranslation()
   const { fullAccountPaymentLink } = useEnvContext()
@@ -24,12 +22,7 @@ const Payment = () => {
   return (
     <div style={{ margin: '0 auto', width: '350px' }}>
       <a rel="noreferrer" href={STRIPE_HOME_PAGE} target="_blank">
-        <Image
-          src={getAssetUrl('stripe-logo.png')}
-          width="350px"
-          height="85px"
-          className={styles.img}
-        />
+        <Image src={getAssetUrl('stripe-logo.png')} width="350px" height="85px" />
       </a>
       <AppDivider size="large" />
       <AppButton

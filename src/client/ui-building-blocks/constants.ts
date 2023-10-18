@@ -29,12 +29,12 @@ export const APP_ICONS = {
 } as Record<IconName, string>
 
 export const AVATAR_DISPLAY_SIZE = {
-  small: { width: '47px', height: '47px' },
-  medium: { width: '65px', height: '65px' },
-  large: { width: '100px', height: '100px' },
-  extra_large: { width: '140px', height: '140px' },
-  double_extra_large: { width: '240px', height: '240px' },
-  triple_extra_large: { width: '300px', height: '300px' },
+  small: { width: '65px', height: '65px' },
+  medium: { width: '100px', height: '100px' },
+  large: { width: '150px', height: '150px' },
+  extra_large: { width: '200px', height: '200px' },
+  double_extra_large: { width: '300px', height: '300px' },
+  triple_extra_large: { width: '400px', height: '400px' },
 } as Record<Size, { width: string; height: string }>
 
 export const FONT_SIZE = {
@@ -52,6 +52,12 @@ export const ICON_SIZE = {
   medium: '15px',
   large: '18px',
 } as Record<Size, string>
+
+export const SEGMENT_SIZE = {
+  small: '500px',
+  medium: '700px',
+  largr: '1100px',
+}
 
 export const DARK_COLOR = '#002e63'
 export const LIGHT_COLOR = '#fffff0'

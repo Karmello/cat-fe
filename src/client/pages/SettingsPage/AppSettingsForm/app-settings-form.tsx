@@ -8,7 +8,12 @@ import { Lang } from 'atw-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME, Theme } from 'client/utils'
 import { setLocalUserConfig, getLocalUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'
-import { AppButton, AppDivider, AppFormSelect } from 'client/ui-building-blocks'
+import {
+  AppButton,
+  AppDivider,
+  AppFormSelect,
+  AppSegment,
+} from 'client/ui-building-blocks'
 
 type FormValues = { theme: Theme; lang: Lang }
 
@@ -62,64 +67,66 @@ const AppSettingsForm = () => {
   }, [t])
 
   return (
-    <Form
-      onSubmit={handleSubmit(({ theme, lang }: FormValues) => {
-        reset({
-          theme,
-          lang,
-        })
-        setLocalUserConfig(authUser._id.toString(), lang)
-        i18n.changeLanguage(lang)
-        setLocalUserConfig(authUser._id.toString(), undefined, theme)
-        const html = document.querySelector('html')
-        html.dataset.theme = theme
-      })}
-    >
-      <Controller
-        control={control}
-        name="lang"
-        render={({ field: { value, onChange } }) => {
-          return (
-            <AppFormSelect
-              label={t('settingsPage.appSettings.fields.lang.label')}
-              value={value}
-              options={langOptions}
-              onChange={onChange}
-            />
-          )
-        }}
-      />
-      <AppDivider />
-      <Controller
-        control={control}
-        name="theme"
-        render={({ field: { value, onChange } }) => {
-          return (
-            <AppFormSelect
-              label={t('settingsPage.appSettings.fields.theme.label')}
-              value={value}
-              options={themeOptions}
-              onChange={onChange}
-            />
-          )
-        }}
-      />
-      <AppDivider size="large" />
-      <AppButton
-        text={t('common.buttons.save')}
-        type="submit"
-        disabled={!isDirty}
-        fullWidth
-      />
-      <AppDivider size="small" />
-      <AppButton
-        variant="tertiary"
-        text={t('common.buttons.reset')}
-        disabled={!isDirty}
-        onClick={onResetClick}
-        fullWidth
-      />
-    </Form>
+    <AppSegment size="small" centered>
+      <Form
+        onSubmit={handleSubmit(({ theme, lang }: FormValues) => {
+          reset({
+            theme,
+            lang,
+          })
+          setLocalUserConfig(authUser._id.toString(), lang)
+          i18n.changeLanguage(lang)
+          setLocalUserConfig(authUser._id.toString(), undefined, theme)
+          const html = document.querySelector('html')
+          html.dataset.theme = theme
+        })}
+      >
+        <Controller
+          control={control}
+          name="lang"
+          render={({ field: { value, onChange } }) => {
+            return (
+              <AppFormSelect
+                label={t('settingsPage.appSettings.fields.lang.label')}
+                value={value}
+                options={langOptions}
+                onChange={onChange}
+              />
+            )
+          }}
+        />
+        <AppDivider />
+        <Controller
+          control={control}
+          name="theme"
+          render={({ field: { value, onChange } }) => {
+            return (
+              <AppFormSelect
+                label={t('settingsPage.appSettings.fields.theme.label')}
+                value={value}
+                options={themeOptions}
+                onChange={onChange}
+              />
+            )
+          }}
+        />
+        <AppDivider size="large" />
+        <AppButton
+          text={t('common.buttons.save')}
+          type="submit"
+          disabled={!isDirty}
+          fullWidth
+        />
+        <AppDivider size="small" />
+        <AppButton
+          variant="tertiary"
+          text={t('common.buttons.reset')}
+          disabled={!isDirty}
+          onClick={onResetClick}
+          fullWidth
+        />
+      </Form>
+    </AppSegment>
   )
 }
 

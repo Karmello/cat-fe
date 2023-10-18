@@ -17,6 +17,7 @@ import {
   CountryAutocomplete,
   SexCheckbox,
   AppDivider,
+  AppSegment,
 } from 'client/ui-building-blocks'
 
 const UpdateUserDetailsForm = () => {
@@ -78,33 +79,35 @@ const UpdateUserDetailsForm = () => {
 
   return (
     <FormProvider {...form}>
-      <Form onSubmit={onSubmit}>
-        <NewEmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
-        <AppDivider />
-        <NewUsernameInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
-        <AppDivider />
-        <DateOfBirthPicker isLoading={isUpdatingUser} />
-        <AppDivider />
-        <CountryAutocomplete isLoading={isUpdatingUser} />
-        <AppDivider />
-        <SexCheckbox isLoading={isUpdatingUser} />
-        <AppDivider size="large" />
-        <AppButton
-          text={t('common.buttons.save')}
-          loading={isUpdatingUser}
-          disabled={!isDirty}
-          type="submit"
-          fullWidth
-        />
-        <AppDivider size="small" />
-        <AppButton
-          variant="tertiary"
-          text={t('common.buttons.reset')}
-          disabled={isUpdatingUser || !isDirty}
-          onClick={onResetClick}
-          fullWidth
-        />
-      </Form>
+      <AppSegment centered>
+        <Form onSubmit={onSubmit}>
+          <NewEmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
+          <AppDivider />
+          <NewUsernameInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
+          <AppDivider />
+          <DateOfBirthPicker isLoading={isUpdatingUser} />
+          <AppDivider />
+          <CountryAutocomplete isLoading={isUpdatingUser} />
+          <AppDivider />
+          <SexCheckbox isLoading={isUpdatingUser} />
+          <AppDivider size="large" />
+          <AppButton
+            text={t('common.buttons.save')}
+            loading={isUpdatingUser}
+            disabled={!isDirty}
+            type="submit"
+            fullWidth
+          />
+          <AppDivider size="small" />
+          <AppButton
+            variant="tertiary"
+            text={t('common.buttons.reset')}
+            disabled={isUpdatingUser || !isDirty}
+            onClick={onResetClick}
+            fullWidth
+          />
+        </Form>
+      </AppSegment>
     </FormProvider>
   )
 }

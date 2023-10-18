@@ -83,7 +83,7 @@ export default {
       answer: 'zagłosowan(ia)',
     },
     latestSurveys: {
-      button: 'Nowe sondy',
+      button: 'Najnowsze sondy',
     },
     createNewQuestion: {
       button: 'Utwórz sondę',

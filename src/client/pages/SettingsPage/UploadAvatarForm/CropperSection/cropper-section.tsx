@@ -59,6 +59,7 @@ const CropperSection = ({
               text={t('settingsPage.buttons.open')}
               disabled={isLoading}
               onClick={onOpenClick}
+              size="small"
             />
           </div>
         )}
