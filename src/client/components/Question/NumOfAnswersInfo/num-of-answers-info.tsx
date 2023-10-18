@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import { Icon } from 'client/semantic-imports'
+import { AppImage } from 'client/ui-building-blocks'
 import { IQuestion } from 'atw-shared/utils'
 import { DEFAULT_THEME } from 'client/utils'
 import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
@@ -41,7 +42,7 @@ const NumOfAnswersInfo = ({ question, missingAnswersNo }: Props) => {
   return (
     <div className={styles.numOfAnswersInfoSection}>
       <div>
-        <img src={getAssetUrl(`survey-submit-${currentTheme}.png`)} />
+        <AppImage src={getAssetUrl(`survey-submit-${currentTheme}.png`)} />
       </div>
       <div>
         <p className={globalStyles.text}>{content}</p>

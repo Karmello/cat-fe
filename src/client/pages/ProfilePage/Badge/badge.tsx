@@ -7,7 +7,7 @@ import { COUNTRY_FLAG_SIZE } from 'client/utils'
 import { useGetCountries } from 'client/api'
 import { formatUsername } from 'client/helpers'
 import { useAppContext } from 'client/hooks'
-import { Loader } from 'client/ui-building-blocks'
+import { AppImage, Loader } from 'client/ui-building-blocks'
 
 import {
   humanizeFromToNow,
@@ -62,7 +62,11 @@ const Badge = ({ data, isLoading }: Props) => {
           inverted
           content={countryLabel}
           trigger={
-            <img src={src} width={COUNTRY_FLAG_SIZE} height={COUNTRY_FLAG_SIZE / 1.2} />
+            <AppImage
+              src={src}
+              width={COUNTRY_FLAG_SIZE + 'px'}
+              height={COUNTRY_FLAG_SIZE / 1.2 + 'px'}
+            />
           }
           className={globalStyles.popup}
         />

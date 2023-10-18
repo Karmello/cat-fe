@@ -1,7 +1,6 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Image } from 'client/semantic-imports'
 import { APP_EMAIL, DEFAULT_THEME, Theme } from 'client/utils'
 import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
 import { usePage, useEnvContext } from 'client/hooks'
@@ -12,6 +11,7 @@ import {
   AppHeader,
   AppDividedLayout,
   AppDivider,
+  AppImage,
 } from 'client/ui-building-blocks'
 
 import styles from './footer.module.scss'
@@ -94,13 +94,14 @@ const Footer = () => {
               size="small"
             />
             <AppDivider />
-            <Image
+            <AppImage
+              src={getAssetUrl('stripe-logo.png')}
               width="225px"
               height="58px"
               alt="stripe-logo"
-              src={getAssetUrl('stripe-logo.png')}
               onClick={onDonationMoreClick}
-              style={{ cursor: 'pointer' }}
+              centered
+              pointer
             />
             <AppDivider />
           </div>

@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 
 import { FormName } from 'client/utils'
 import { getAssetUrl } from 'client/services'
-import { SectionContainer, IconName } from 'client/ui-building-blocks'
+import { SectionContainer, IconName, AppDivider } from 'client/ui-building-blocks'
+import { AppImage } from 'client/ui-building-blocks'
 
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
@@ -37,10 +38,15 @@ const AuthPage = () => {
     <div className={styles.container}>
       <SectionContainer {...HEADER_CONFIG[activeForm]}>
         {activeForm !== FormName.RegistrationForm && (
-          <div className={styles.imageContainer}>
-            <img src={getAssetUrl('logo.png')} alt="logo" width="231px" height="250px" />
-          </div>
+          <AppImage
+            src={getAssetUrl('logo.png')}
+            width="231px"
+            height="250px"
+            alt="logo"
+            centered
+          />
         )}
+        <AppDivider size="large" />
         <div className={styles.formContainer}>
           {activeForm == FormName.AuthenticationForm && (
             <LoginForm setActiveForm={setActiveForm} />

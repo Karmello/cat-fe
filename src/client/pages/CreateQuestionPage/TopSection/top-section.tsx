@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import { Message } from 'client/semantic-imports'
+import { AppImage } from 'client/ui-building-blocks'
 import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
 import { DEFAULT_THEME } from 'client/utils'
 
@@ -15,11 +16,11 @@ const TopSection = () => {
   return (
     <div className={styles.topSection}>
       <div>
-        <img
+        <AppImage
           src={getAssetUrl(`survey-create-${currentTheme}.png`)}
-          alt="Create new query"
           width="87px"
           height="95px"
+          alt="Create new query"
         />
       </div>
       <div>

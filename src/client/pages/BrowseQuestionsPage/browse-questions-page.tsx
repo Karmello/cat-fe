@@ -16,6 +16,7 @@ import {
   AppMessageBox,
   AppDivider,
   AppSegment,
+  AppImage,
 } from 'client/ui-building-blocks'
 
 import {
@@ -172,7 +173,8 @@ const BrowseQuestionsPage = () => {
           defaultItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}
         >
           <AppSegment centered>
-            <img src={getAssetUrl(`survey-browse-${currentTheme}.png`)} />
+            <AppImage src={getAssetUrl(`survey-browse-${currentTheme}.png`)} centered />
+            <AppDivider size="large" />
             <AppMessageBox text={t('browseQuestionsPage.message')} />
             <AppDivider size="large" />
             <SearchForm isLoading={isFetching} onSubmitClick={onSubmitClick} />

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'atw-shared/utils'
-import { AppDivider } from 'client/ui-building-blocks'
+import { AppDivider, AppImage } from 'client/ui-building-blocks'
 import { QuestionsList } from 'client/components'
 import { displaySnackBar, getAssetUrl } from 'client/services'
 import { useGetStats, useGetTopQuestions } from 'client/api'
@@ -44,7 +44,12 @@ const HomePage = () => {
       <>
         <AppDivider />
         <div className={styles.logoStatsContainer}>
-          <img src={getAssetUrl('logo.png')} alt="logo" width="231px" height="250px" />
+          <AppImage
+            src={getAssetUrl('logo.png')}
+            width="231px"
+            height="250px"
+            alt="logo"
+          />
           <div className={styles.statsContainer}>
             <Stats stats={stats.data} />
           </div>

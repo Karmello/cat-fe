@@ -1,10 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { Image } from 'client/semantic-imports'
 
 import { STRIPE_HOME_PAGE } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { useAppContext, useEnvContext } from 'client/hooks'
-import { AppButton, AppDivider } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppImage, AppSegment } from 'client/ui-building-blocks'
 
 const Payment = () => {
   const { t } = useTranslation()
@@ -20,9 +19,14 @@ const Payment = () => {
   }
 
   return (
-    <div style={{ margin: '0 auto', width: '350px' }}>
+    <AppSegment centered>
       <a rel="noreferrer" href={STRIPE_HOME_PAGE} target="_blank">
-        <Image src={getAssetUrl('stripe-logo.png')} width="350px" height="85px" />
+        <AppImage
+          src={getAssetUrl('stripe-logo.png')}
+          width="350px"
+          height="85px"
+          centered
+        />
       </a>
       <AppDivider size="large" />
       <AppButton
@@ -38,7 +42,7 @@ const Payment = () => {
         }
         centered
       />
-    </div>
+    </AppSegment>
   )
 }
 
