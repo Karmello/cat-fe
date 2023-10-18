@@ -1,4 +1,4 @@
-import { useFormContext } from 'react-hook-form'
+import { useFormContext, Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { USERNAME_MAX_LENGTH, USERNAME_MIN_LENGTH } from 'atw-shared/utils'
@@ -15,7 +15,7 @@ const NewUsernameInput = ({ isLoading, apiErrors }: Props) => {
   const { t } = useTranslation()
 
   const {
-    register,
+    control,
     formState: { errors },
   } = useFormContext()
 
@@ -24,8 +24,10 @@ const NewUsernameInput = ({ isLoading, apiErrors }: Props) => {
     (apiErrors?.username ? t(`apiValidationErrors.${apiErrors.username}`) : '')
 
   return (
-    <AppFormInput
-      register={register('username', {
+    <Controller
+      control={control}
+      name="username"
+      rules={{
         required: t('common.validation.required'),
         minLength: {
           value: USERNAME_MIN_LENGTH,
@@ -37,15 +39,21 @@ const NewUsernameInput = ({ isLoading, apiErrors }: Props) => {
         },
         validate: value =>
           hasCredentialAllCharsValid(value) || t('common.validation.invalidChars'),
-      })}
-      label={t('common.username.label')}
-      placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
-      maxLength={USERNAME_MAX_LENGTH}
-      autoComplete="off"
-      spellCheck={false}
-      disabled={isLoading}
-      error={String(error || '')}
-      errorTooltip
+      }}
+      render={({ field: { value, onChange } }) => {
+        return (
+          <AppFormInput
+            value={value}
+            onChange={onChange}
+            label={t('common.username.label')}
+            placeholder={`${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`}
+            maxLength={USERNAME_MAX_LENGTH}
+            disabled={isLoading}
+            error={String(error || '')}
+            errorTooltip
+          />
+        )
+      }}
     />
   )
 }

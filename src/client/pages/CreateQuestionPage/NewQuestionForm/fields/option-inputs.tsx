@@ -33,9 +33,7 @@ const OptionInputs = ({ isLoading }: Props) => {
               required: validate ? t('common.validation.required') : false,
             })}
             maxLength={ANSWER_INPUT_MAX_LENGTH}
-            autoComplete="off"
             placeholder={errors.options?.[i + 1]?.message}
-            spellCheck={false}
           />
         )
       })

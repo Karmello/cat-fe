@@ -1,5 +1,4 @@
-import { useCallback, useState } from 'react'
-import { UseFormRegisterReturn } from 'react-hook-form'
+import { ChangeEvent, useState } from 'react'
 
 import { Form } from 'client/semantic-imports'
 
@@ -7,75 +6,86 @@ import AppIcon from '../AppIcon/app-icon'
 import styles from './app-form-input.module.scss'
 import AppParagraph from '../AppParagraph/app-paragraph'
 import AppDivider from '../AppDivider/app-divider'
+import { InputOnChangeData } from 'semantic-ui-react'
 
 type AppFormInputProps = {
-  register: UseFormRegisterReturn
-  label: string
-  disabled?: boolean
-  error?: string
-  errorTooltip?: boolean
-  // input native props
   id?: string
   type?: 'text' | 'password'
   placeholder?: string
   maxLength?: number
   autoComplete?: string
   spellCheck?: boolean
+  label: string
+  disabled?: boolean
+  error?: string
+  errorTooltip?: boolean
+  value: string
+  onChange: (e: ChangeEvent<HTMLInputElement>, data: InputOnChangeData) => void
+  onClearText?: () => void
 }
 
 const AppFormInput = (props: AppFormInputProps) => {
   const [displayPassword, toggleDisplayPassword] = useState<boolean>(false)
 
   const {
-    register,
-    label,
+    id = '',
+    type = 'text',
+    placeholder = '',
+    maxLength,
+    autoComplete = 'off',
+    spellCheck = false,
+    label = '',
     disabled = false,
     error = '',
     errorTooltip = false,
-    ...config
+    value,
+    onChange,
+    onClearText,
   } = props
-  const isPassword = props.type === 'password'
 
-  const onToggleIcon = useCallback(() => {
+  const isPassword = type === 'password'
+  const isClearable = Boolean(onClearText)
+
+  const handlePasswordVisibilityToggle = () => {
     toggleDisplayPassword(!displayPassword)
-  }, [displayPassword])
-
-  const control = useCallback(() => {
-    return (
-      <div className={styles.appFormInput}>
-        <input
-          {...register}
-          {...config}
-          type={isPassword && displayPassword ? 'text' : props.type}
-        />
-        {isPassword && (
-          <AppIcon
-            name={displayPassword ? 'displayPassword' : 'hidePassword'}
-            onClick={onToggleIcon}
-          />
-        )}
-      </div>
-    )
-  }, [register, displayPassword, isPassword, config, props.type, onToggleIcon])
+  }
 
   return (
-    <Form.Input
-      control={control}
-      label={
-        <>
-          <AppParagraph text={label} size="small" />
-          <AppDivider size="extra_small" />
-        </>
-      }
-      disabled={disabled}
-      error={
-        errorTooltip
-          ? error
-            ? { content: error, pointing: 'below' }
-            : null
-          : Boolean(error)
-      }
-    />
+    <div className={styles.appFormInput}>
+      <Form.Input
+        id={id}
+        type={type === 'password' && displayPassword ? 'text' : type}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        autoComplete={autoComplete}
+        spellCheck={spellCheck}
+        disabled={disabled}
+        label={
+          <>
+            <AppParagraph text={label} size="small" />
+            <AppDivider size="extra_small" />
+          </>
+        }
+        error={
+          errorTooltip
+            ? error
+              ? { content: error, pointing: 'below' }
+              : null
+            : Boolean(error)
+        }
+        value={value}
+        onChange={onChange}
+      />
+      {isPassword && !isClearable && (
+        <AppIcon
+          name={displayPassword ? 'displayPassword' : 'hidePassword'}
+          onClick={handlePasswordVisibilityToggle}
+        />
+      )}
+      {!isPassword && isClearable && value && (
+        <AppIcon name="close" onClick={onClearText} />
+      )}
+    </div>
   )
 }
 

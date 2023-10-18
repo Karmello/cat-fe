@@ -1,4 +1,4 @@
-import { useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { ApiErrors } from 'client/utils'
@@ -15,7 +15,7 @@ const NewEmailInput = ({ isLoading, apiErrors }: Props) => {
   const { t } = useTranslation()
 
   const {
-    register,
+    control,
     formState: { errors },
   } = useFormContext()
 
@@ -24,19 +24,29 @@ const NewEmailInput = ({ isLoading, apiErrors }: Props) => {
     (apiErrors?.email ? t(`apiValidationErrors.${apiErrors.email}`) : '')
 
   return (
-    <AppFormInput
-      register={register('email', {
+    <Controller
+      control={control}
+      name="email"
+      rules={{
         required: t('common.validation.required'),
         validate: value => isEmailValid(value) || t('common.validation.invalid'),
-      })}
-      label={t('common.email.label')}
-      placeholder={t('common.email.placeholder')}
-      maxLength={EMAIL_MAX_LENGTH}
-      autoComplete="off"
-      spellCheck={false}
-      disabled={isLoading}
-      error={String(error || '')}
-      errorTooltip
+      }}
+      render={({ field: { value, onChange } }) => {
+        return (
+          <AppFormInput
+            value={value}
+            onChange={onChange}
+            label={t('common.email.label')}
+            placeholder={t('common.email.placeholder')}
+            maxLength={EMAIL_MAX_LENGTH}
+            autoComplete="off"
+            spellCheck={false}
+            disabled={isLoading}
+            error={String(error || '')}
+            errorTooltip
+          />
+        )
+      }}
     />
   )
 }

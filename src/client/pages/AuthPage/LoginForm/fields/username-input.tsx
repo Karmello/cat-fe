@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
 import { USERNAME_MAX_LENGTH } from 'atw-shared/utils'
 import { AppFormInput } from 'client/ui-building-blocks'
@@ -12,22 +12,30 @@ const UsernameInput = ({ isLoading }: Props) => {
   const { t } = useTranslation()
 
   const {
-    register,
+    control,
     formState: { errors },
   } = useFormContext()
 
   return (
-    <AppFormInput
-      register={register('username', {
+    <Controller
+      control={control}
+      name="username"
+      rules={{
         required: t('common.validation.required'),
-      })}
-      label={t('common.username.label')}
-      placeholder={errors.username?.message as string}
-      maxLength={USERNAME_MAX_LENGTH}
-      autoComplete="off"
-      spellCheck={false}
-      disabled={isLoading}
-      error={String(errors?.username?.message || '')}
+      }}
+      render={({ field: { value, onChange } }) => {
+        return (
+          <AppFormInput
+            value={value}
+            onChange={onChange}
+            label={t('common.username.label')}
+            placeholder={errors.username?.message as string}
+            maxLength={USERNAME_MAX_LENGTH}
+            disabled={isLoading}
+            error={String(errors?.username?.message || '')}
+          />
+        )
+      }}
     />
   )
 }

@@ -123,27 +123,31 @@ const LoginForm = ({ setActiveForm }: Props) => {
           centered
           onClick={onClearClick}
         />
+        <AppDivider size="extra_large" border />
+        <AppButton
+          variant="secondary"
+          text={t('authPage.login.forgotPassword')}
+          disabled={isAuthenticating}
+          onClick={onForgotPasswordClick}
+          centered
+          size="small"
+        />
+        <AppDivider size="large" />
+        <AppParagraph
+          text={t('authPage.login.dontHaveAnAccount')}
+          centered
+          size="small"
+        />
+        <AppDivider size="small" />
+        <AppButton
+          variant="secondary"
+          text={t('authPage.login.register')}
+          disabled={isAuthenticating}
+          onClick={onRegisterClick}
+          centered
+          size="small"
+        />
       </Form>
-      <AppDivider size="extra_large" border />
-      <AppButton
-        variant="secondary"
-        text={t('authPage.login.forgotPassword')}
-        disabled={isAuthenticating}
-        onClick={onForgotPasswordClick}
-        centered
-        size="small"
-      />
-      <AppDivider size="large" />
-      <AppParagraph text={t('authPage.login.dontHaveAnAccount')} centered size="small" />
-      <AppDivider size="small" />
-      <AppButton
-        variant="secondary"
-        text={t('authPage.login.register')}
-        disabled={isAuthenticating}
-        onClick={onRegisterClick}
-        centered
-        size="small"
-      />
     </FormProvider>
   )
 }

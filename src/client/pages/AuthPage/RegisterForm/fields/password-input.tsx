@@ -1,4 +1,4 @@
-import { useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { AppFormInput } from 'client/ui-building-blocks'
@@ -13,13 +13,15 @@ const PasswordInput = ({ isLoading }: Props) => {
   const { t } = useTranslation()
 
   const {
-    register,
+    control,
     formState: { errors },
   } = useFormContext()
 
   return (
-    <AppFormInput
-      register={register('password', {
+    <Controller
+      control={control}
+      name="password"
+      rules={{
         required: t('common.validation.required'),
         minLength: {
           value: PASSWORD_MIN_LENGTH,
@@ -31,16 +33,24 @@ const PasswordInput = ({ isLoading }: Props) => {
         },
         validate: value =>
           hasCredentialAllCharsValid(value, true) || t('common.validation.invalidChars'),
-      })}
-      label={t('common.password.password')}
-      type="password"
-      placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
-      maxLength={PASSWORD_MAX_LENGTH}
-      autoComplete="new-password"
-      spellCheck={false}
-      disabled={isLoading}
-      error={String(errors?.password?.message || '')}
-      errorTooltip
+      }}
+      render={({ field: { value, onChange } }) => {
+        return (
+          <AppFormInput
+            value={value}
+            onChange={onChange}
+            label={t('common.password.password')}
+            type="password"
+            placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
+            maxLength={PASSWORD_MAX_LENGTH}
+            autoComplete="new-password"
+            spellCheck={false}
+            disabled={isLoading}
+            error={String(errors?.password?.message || '')}
+            errorTooltip
+          />
+        )
+      }}
     />
   )
 }

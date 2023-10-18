@@ -24,6 +24,7 @@ export type IconName =
   | 'write'
   | 'hidePassword'
   | 'displayPassword'
+  | 'close'
 
 export type Size =
   | 'extra_small'

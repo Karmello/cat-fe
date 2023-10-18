@@ -1,4 +1,4 @@
-import { useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
@@ -12,23 +12,33 @@ const CurrentPasswordInput = ({ isLoading }: Props) => {
   const { t } = useTranslation()
 
   const {
-    register,
+    control,
     formState: { errors },
   } = useFormContext()
 
   return (
-    <AppFormInput
-      register={register('currentPassword', {
+    <Controller
+      control={control}
+      name="newPassword"
+      rules={{
         required: t('common.validation.required'),
-      })}
-      label={t('common.password.currentPassword')}
-      type="password"
-      maxLength={PASSWORD_MAX_LENGTH}
-      autoComplete="current-password"
-      spellCheck={false}
-      disabled={isLoading}
-      error={String(errors?.currentPassword?.message || '')}
-      errorTooltip
+      }}
+      render={({ field: { value, onChange } }) => {
+        return (
+          <AppFormInput
+            value={value}
+            onChange={onChange}
+            label={t('common.password.currentPassword')}
+            type="password"
+            maxLength={PASSWORD_MAX_LENGTH}
+            autoComplete="current-password"
+            spellCheck={false}
+            disabled={isLoading}
+            error={String(errors?.currentPassword?.message || '')}
+            errorTooltip
+          />
+        )
+      }}
     />
   )
 }

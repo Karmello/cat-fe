@@ -13,8 +13,9 @@ type AppFormAutoCompleteProps = {
   options: { value: string; text: string }[]
   isLoading?: boolean
   disabled?: boolean
+  multiple?: boolean
   error?: string
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void
+  onChange: (e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => void
 }
 
 const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
@@ -25,6 +26,7 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
     options = [],
     isLoading = false,
     disabled = false,
+    multiple = false,
     error = '',
     onChange,
   } = props
@@ -44,11 +46,12 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
       onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
         if (e) {
           e.target.value = String(data.value)
-          onChange(e)
+          onChange(e, data)
         }
       }}
       search
       selection
+      multiple={multiple}
       loading={isLoading}
       disabled={disabled}
       error={error ? { content: error, pointing: 'below' } : null}
