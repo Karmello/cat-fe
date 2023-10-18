@@ -1,11 +1,15 @@
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller } from 'react-hook-form'
 
-import { Divider, Form, Checkbox, Message, Segment } from 'client/semantic-imports'
-import { AppButton } from 'client/ui-building-blocks'
-import { useModalDialogContext } from 'client/hooks'
+import { Divider, Form, Segment } from 'client/semantic-imports'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
+import {
+  AppButton,
+  AppDivider,
+  AppFormCheckBox,
+  AppMessageBox,
+} from 'client/ui-building-blocks'
+import { useModalDialogContext } from 'client/hooks'
 
 const DeactivateAccounForm = () => {
   const { t } = useTranslation()
@@ -20,53 +24,45 @@ const DeactivateAccounForm = () => {
   } = useForm({
     mode: 'onChange',
     defaultValues: {
-      confirmed: false,
+      deactivate: [],
     },
+  })
+
+  const onSubmit = handleSubmit(() => {
+    reset()
+    toggleDeleteAccountModal(true)
   })
 
   return (
     <>
-      <Message
-        content={t('settingsPage.deactivation.info')}
-        className={globalStyles.message}
-      />
+      <AppMessageBox text={t('settingsPage.deactivation.info')} />
       <Divider section hidden />
       <Segment basic>
-        <Form
-          onSubmit={handleSubmit(() => {
-            reset()
-            toggleDeleteAccountModal(true)
-          })}
-        >
+        <Form onSubmit={onSubmit}>
           <Controller
             control={control}
-            name="confirmed"
+            name="deactivate"
             rules={{
               required: true,
             }}
-            render={({ field: { value, onChange } }) => {
+            render={({ field: { value: deactivate, onChange } }) => {
               return (
-                <Form.Field>
-                  <Checkbox
-                    label={t('settingsPage.deactivation.label')}
-                    checked={value}
-                    onChange={(e, data) => {
-                      onChange({ target: { value: data.checked } })
-                    }}
-                  />
-                </Form.Field>
+                <AppFormCheckBox
+                  currentValues={deactivate}
+                  options={[{ value: 0, label: t('settingsPage.deactivation.label') }]}
+                  onChange={onChange}
+                />
               )
             }}
           />
-          <Divider section />
-          <div className={globalStyles.centered}>
-            <AppButton
-              variant="warning"
-              type="submit"
-              text={t('common.buttons.deactivate')}
-              disabled={!isDirty || Boolean(errors?.confirmed)}
-            />
-          </div>
+          <AppDivider size="large" />
+          <AppButton
+            variant="warning"
+            type="submit"
+            text={t('common.buttons.deactivate')}
+            disabled={!isDirty || Boolean(errors?.deactivate)}
+            centered
+          />
         </Form>
       </Segment>
     </>

@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { Image, Divider } from 'client/semantic-imports'
+import { Image } from 'client/semantic-imports'
 
 import { STRIPE_HOME_PAGE } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { useAppContext, useEnvContext } from 'client/hooks'
-import { AppButton } from 'client/ui-building-blocks'
+import { AppButton, AppDivider } from 'client/ui-building-blocks'
 
 import styles from './payment.module.scss'
 
@@ -31,24 +31,20 @@ const Payment = () => {
           className={styles.img}
         />
       </a>
-      <Divider hidden />
-      <Divider hidden />
-      <Divider hidden />
-      <Divider section />
-      <div style={{ textAlign: 'center' }}>
-        <AppButton
-          variant="secondary"
-          text={
-            authUser.config.payment
-              ? t('settingsPage.payment.buttons.seeTransactionDetails')
-              : t('settingsPage.payment.buttons.makePayment')
-          }
-          iconName={authUser.config.payment ? 'checked' : undefined}
-          onClick={
-            authUser.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
-          }
-        />
-      </div>
+      <AppDivider size="large" />
+      <AppButton
+        variant="secondary"
+        text={
+          authUser.config.payment
+            ? t('settingsPage.payment.buttons.seeTransactionDetails')
+            : t('settingsPage.payment.buttons.makePayment')
+        }
+        iconName={authUser.config.payment ? 'checked' : undefined}
+        onClick={
+          authUser.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
+        }
+        centered
+      />
     </div>
   )
 }
