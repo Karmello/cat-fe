@@ -80,13 +80,13 @@ const UpdateUserDetailsForm = () => {
     <FormProvider {...form}>
       <Form onSubmit={onSubmit}>
         <NewEmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
-        <AppDivider size="small" />
+        <AppDivider />
         <NewUsernameInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
-        <AppDivider size="small" />
+        <AppDivider />
         <DateOfBirthPicker isLoading={isUpdatingUser} />
-        <AppDivider size="small" />
+        <AppDivider />
         <CountryAutocomplete isLoading={isUpdatingUser} />
-        <AppDivider size="small" />
+        <AppDivider />
         <SexCheckbox isLoading={isUpdatingUser} />
         <AppDivider size="large" />
         <AppButton

@@ -22,8 +22,8 @@ $light-container: $ghost-white;
 $light-container-hover: $ivory-white;
 $dark-container: $raisin-black;
 $dark-container-hover: $eerie-black;
-$light-border: rgba(0, 0, 0, 0.1);
-$dark-border: rgba(255, 255, 255, 0.1);
+$light-border: rgba(255, 255, 255, 0.1);
+$dark-border: rgba(0, 0, 0, 0.1);
 
 :root {
   --avatar-size: 300px;
@@ -40,6 +40,7 @@ $dark-border: rgba(255, 255, 255, 0.1);
   --btn-text: #{$cool-black};
   --warning-btn: #{$rose-red};
   --warning-btn-text: #{$snow-white};
+  --light-border: #{$light-border};
   --dark-border: #{$dark-border};
   --success: #{$pigment-green};
   --info: #{$twinbed-blue};
@@ -55,8 +56,8 @@ html[data-theme='light'] {
   --container: #{$light-container};
   --container-hover: #{$light-container-hover};
   --container-element: #{$snow-white};
-  --border: #{$light-border};
-  --border-inverted: #{$dark-border};
+  --border: #{$dark-border};
+  --border-inverted: #{$light-border};
   --header-footer-bg: #{$charleston-green};
   --highlighted-text-bg: rgba(190, 219, 237, 0.3);
 }
@@ -69,8 +70,8 @@ html[data-theme='dark'] {
   --container: #{$dark-container};
   --container-hover: #{$dark-container-hover};
   --container-element: #{$eerie-black};
-  --border: #{$dark-border};
-  --border-inverted: #{$light-border};
+  --border: #{$light-border};
+  --border-inverted: #{$dark-border};
   --header-footer-bg: #{$raisin-black};
   --highlighted-text-bg: rgba(190, 219, 237, 0.1);
 }

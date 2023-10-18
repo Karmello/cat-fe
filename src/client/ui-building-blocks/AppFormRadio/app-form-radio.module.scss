@@ -1,0 +1,9 @@
+.optionContainer {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 10px 20px;
+  background-color: white;
+}

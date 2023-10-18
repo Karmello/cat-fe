@@ -92,7 +92,7 @@ const SettingsPage = () => {
     <SectionContainer
       iconName="settings"
       text={t('settingsPage.header')}
-      minHeight="775px"
+      minHeight="850px"
     >
       <FluidMenu menuItems={menuItems} defaultItemIndex={tabNo - 1}>
         <AppSettingsForm />

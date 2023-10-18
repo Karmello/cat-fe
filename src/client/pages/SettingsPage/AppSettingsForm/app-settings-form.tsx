@@ -89,7 +89,7 @@ const AppSettingsForm = () => {
           )
         }}
       />
-      <AppDivider size="small" />
+      <AppDivider />
       <Controller
         control={control}
         name="theme"

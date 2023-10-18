@@ -16,13 +16,13 @@
 
 .secondary {
   background-color: var(--bg) !important;
-  color: var(--btn-text) !important;
+  color: var(--text) !important;
   border: 2px solid var(--border) !important;
 }
 
 .tertiary {
   background-color: var(--bg) !important;
-  color: var(--btn-text) !important;
+  color: var(--text) !important;
   border: 2px solid var(--bg) !important;
 }
 
@@ -32,10 +32,10 @@
   border: 2px solid var(--warning-btn) !important;
 }
 
-.transparent {
-  background-color: transparent !important;
+.dark {
+  background-color: var(--dark-bg) !important;
   color: var(--light-text) !important;
-  border: 2px solid var(--border-inverted) !important;
+  border: 2px solid var(--light-border) !important;
 }
 
 // size

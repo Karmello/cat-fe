@@ -5,6 +5,7 @@ export { default as AppDividedLayout } from './AppDividedLayout/app-divided-layo
 export { default as AppDivider } from './AppDivider/app-divider'
 export { default as AppFormAutoComplete } from './AppFormAutoComplete/app-form-auto-complete'
 export { default as AppFormInput } from './AppFormInput/app-form-input'
+export { default as AppFormRadio } from './AppFormRadio/app-form-radio'
 export { default as AppFormSelect } from './AppFormSelect/app-form-select'
 export { default as AppHeader } from './AppHeader/app-header'
 export { default as AppIcon } from './AppIcon/app-icon'
