@@ -154,27 +154,31 @@ const UploadAvatarForm = ({ userId }: Props) => {
           <AppDivider size="large" />
           <AppHeader text={t('settingsPage.avatar.sliders.zoom')} size="small" />
           <AppDivider size="small" />
-          <Slider
-            value={cropper.zoom}
-            min={minZoom}
-            max={maxZoom}
-            step={0.001}
-            tooltip={false}
-            readOnly={disabled}
-            onChange={onZoomChange}
-          />
+          <div className={styles.slider}>
+            <Slider
+              value={cropper.zoom}
+              min={minZoom}
+              max={maxZoom}
+              step={0.001}
+              tooltip={false}
+              readOnly={disabled}
+              onChange={onZoomChange}
+            />
+          </div>
           <AppDivider />
           <AppHeader text={t('settingsPage.avatar.sliders.rotation')} size="small" />
           <AppDivider size="small" />
-          <Slider
-            value={cropper.rotation}
-            min={0}
-            max={360}
-            step={0.001}
-            tooltip={false}
-            readOnly={disabled}
-            onChange={onRotationChange}
-          />
+          <div className={styles.slider}>
+            <Slider
+              value={cropper.rotation}
+              min={0}
+              max={360}
+              step={0.001}
+              tooltip={false}
+              readOnly={disabled}
+              onChange={onRotationChange}
+            />
+          </div>
           <AppDivider size="large" />
           <AppButton
             variant="secondary"

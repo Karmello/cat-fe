@@ -7,10 +7,6 @@
   border-bottom: 1px solid var(--border);
 }
 
-.dropdownMenu {
-  background-color: var(--dark-bg) !important;
-}
-
 .appName {
   display: none;
 }
@@ -22,4 +18,12 @@
   .appNameShort {
     display: none;
   }
+}
+
+.menu {
+  background-color: var(--dark-bg) !important;
+}
+
+.item:hover {
+  background-color: red !important;
 }

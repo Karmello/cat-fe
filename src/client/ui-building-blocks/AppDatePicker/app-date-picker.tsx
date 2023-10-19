@@ -19,22 +19,27 @@ const AppDatePicker = (props: AppDatePickerProps) => {
 
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement>,
+    data: SemanticDatepickerProps
+  ) => {
+    if (e) {
+      const date = data.value as Date
+      if (date) {
+        date.setHours(-new Date(date).getTimezoneOffset() / 60)
+        e.target.value = date.toString()
+      } else {
+        e.target.value = null
+      }
+      onChange(e)
+    }
+  }
+
   return (
     <SemanticDatepicker
-      size="big"
-      onChange={(e: ChangeEvent<HTMLInputElement>, data: SemanticDatepickerProps) => {
-        if (e) {
-          const date = data.value as Date
-          if (date) {
-            date.setHours(-new Date(date).getTimezoneOffset() / 60)
-            e.target.value = date.toString()
-          } else {
-            e.target.value = null
-          }
-          onChange(e)
-        }
-      }}
       value={value ? new Date(value) : null}
+      onChange={handleChange}
+      size="big"
       format={t('common.date.format')}
       placeholder={t('common.date.placeholder')}
       minDate={minDate}
@@ -44,6 +49,7 @@ const AppDatePicker = (props: AppDatePickerProps) => {
       showToday={false}
       inverted={currentTheme === 'dark'}
       clearIcon={null}
+      inline
     />
   )
 }

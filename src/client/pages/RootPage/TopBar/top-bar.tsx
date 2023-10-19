@@ -89,8 +89,11 @@ const TopBar = () => {
               />
             }
           >
-            <Dropdown.Menu className={styles.dropdownMenu}>
-              <Dropdown.Item onClick={getOnClickHandler('/random')}>
+            <Dropdown.Menu className={styles.menu}>
+              <Dropdown.Item
+                className={styles.item}
+                onClick={getOnClickHandler('/random')}
+              >
                 <AppHeader
                   text={t('rootPage.topBar.browse.items.random')}
                   color="light"
@@ -120,7 +123,7 @@ const TopBar = () => {
               />
             }
           >
-            <Dropdown.Menu className={styles.dropdownMenu}>
+            <Dropdown.Menu className={styles.menu}>
               {accountStatus !== AccountStatus.UNKNOWN && (
                 <>
                   <Dropdown.Item onClick={getOnClickHandler('/profile')}>
