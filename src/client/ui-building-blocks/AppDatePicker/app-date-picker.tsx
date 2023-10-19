@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next'
 import { DATE_PICKER_LOCALES, DEFAULT_THEME } from 'client/utils'
 import { getLocalLastUserConfig } from 'client/services'
 
+import './app-date-picker.scss'
+
 type AppDatePickerProps = {
   value: string
   minDate: Date
@@ -36,21 +38,22 @@ const AppDatePicker = (props: AppDatePickerProps) => {
   }
 
   return (
-    <SemanticDatepicker
-      value={value ? new Date(value) : null}
-      onChange={handleChange}
-      size="big"
-      format={t('common.date.format')}
-      placeholder={t('common.date.placeholder')}
-      minDate={minDate}
-      maxDate={new Date()}
-      autoComplete="off"
-      locale={DATE_PICKER_LOCALES[i18n.language]}
-      showToday={false}
-      inverted={currentTheme === 'dark'}
-      clearIcon={null}
-      inline
-    />
+    <div className="appDatePicker">
+      <SemanticDatepicker
+        value={value ? new Date(value) : null}
+        onChange={handleChange}
+        size="big"
+        format={t('common.date.format')}
+        placeholder={t('common.date.placeholder')}
+        minDate={minDate}
+        maxDate={new Date()}
+        autoComplete="off"
+        locale={DATE_PICKER_LOCALES[i18n.language]}
+        showToday={false}
+        inverted={currentTheme === 'dark'}
+        clearIcon={null}
+      />
+    </div>
   )
 }
 

@@ -1,5 +1,6 @@
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import classNames from 'classnames'
 
 import { Menu, Dropdown } from 'client/semantic-imports'
 import { AccountStatus, Filter } from 'atw-shared/utils'
@@ -14,6 +15,7 @@ import {
 } from 'client/services'
 
 import styles from './top-bar.module.scss'
+import './top-bar.scss'
 
 const TopBar = () => {
   const { pathname, search } = useLocation()
@@ -63,7 +65,7 @@ const TopBar = () => {
   }
 
   return (
-    <div className={styles.topBarContainer}>
+    <div className={classNames('appTopBar', styles.topBarContainer)}>
       <Menu inverted fluid className={styles.topBar}>
         <Menu.Item link as="h4" onClick={getOnClickHandler('/home')}>
           <div className={styles.appName}>
@@ -90,19 +92,19 @@ const TopBar = () => {
             }
           >
             <Dropdown.Menu className={styles.menu}>
+              <Dropdown.Item onClick={getOnClickHandler('/browse')}>
+                <AppHeader
+                  text={t('rootPage.topBar.browse.items.all')}
+                  color="light"
+                  size="small"
+                />
+              </Dropdown.Item>
               <Dropdown.Item
                 className={styles.item}
                 onClick={getOnClickHandler('/random')}
               >
                 <AppHeader
                   text={t('rootPage.topBar.browse.items.random')}
-                  color="light"
-                  size="small"
-                />
-              </Dropdown.Item>
-              <Dropdown.Item onClick={getOnClickHandler('/browse')}>
-                <AppHeader
-                  text={t('rootPage.topBar.browse.items.all')}
                   color="light"
                   size="small"
                 />

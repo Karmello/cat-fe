@@ -57,7 +57,7 @@ export default {
       browse: {
         label: 'Przeglądaj',
         items: {
-          all: 'Wszystkie sondy',
+          all: 'Baza sond',
           random: 'Losowo',
         },
       },

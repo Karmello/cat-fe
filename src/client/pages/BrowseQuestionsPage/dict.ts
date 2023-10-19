@@ -2,7 +2,7 @@ import { Lang, Filter } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'Browse queries',
+    header: 'All queries',
     fields: {
       filter: {
         [Filter.All]: 'All queries',
@@ -32,7 +32,7 @@ export default {
       'When filtering by categories, a query will need to be of at least one of selected categories to show up in the list. When searching by text, content of both - query description as well as its options - will be checked.',
   },
   [Lang.PL]: {
-    header: 'Przeglądaj sondy',
+    header: 'Baza sond',
     fields: {
       filter: {
         [Filter.All]: 'Wszystkie',

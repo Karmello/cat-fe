@@ -1,11 +1,12 @@
+import { ChangeEvent } from 'react'
+import { CheckboxProps } from 'semantic-ui-react'
+
 import { Form } from 'client/semantic-imports'
 
 import AppParagraph from '../AppParagraph/app-paragraph'
 import AppDivider from '../AppDivider/app-divider'
 
 import styles from './app-form-radio.module.scss'
-import { ChangeEvent } from 'react'
-import { CheckboxProps } from 'semantic-ui-react'
 
 type AppFormRadioProps = {
   label: string
@@ -34,7 +35,7 @@ const AppFormRadio = (props: AppFormRadioProps) => {
   }
 
   return (
-    <>
+    <div className="appFormRadio">
       <Form.Field
         label={
           <>
@@ -52,7 +53,11 @@ const AppFormRadio = (props: AppFormRadioProps) => {
             key={value}
             label={
               <div className={styles.optionContainer}>
-                <Form.Radio value={value} checked={value === currentValue} />
+                <Form.Radio
+                  className={styles.radio}
+                  value={value}
+                  checked={value === currentValue}
+                />
                 <AppParagraph text={label} />
               </div>
             }
@@ -63,7 +68,7 @@ const AppFormRadio = (props: AppFormRadioProps) => {
           />
         ))}
       </Form.Group>
-    </>
+    </div>
   )
 }
 
