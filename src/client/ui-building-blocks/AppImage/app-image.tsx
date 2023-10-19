@@ -27,19 +27,21 @@ const AppImage = (props: AppImageProps) => {
   } = props
 
   return (
-    <img
-      className={classNames(
-        centered && styles.centered,
-        onClick && styles.pointer,
-        shadow && styles.shadow,
-        rounded && styles.rounded
-      )}
-      src={src}
-      width={width}
-      height={height}
-      alt={alt}
-      onClick={onClick}
-    />
+    <div className={styles.appImage}>
+      <img
+        className={classNames(
+          centered && styles.centered,
+          onClick && styles.pointer,
+          shadow && styles.shadow,
+          rounded && styles.rounded
+        )}
+        src={src}
+        width={width}
+        height={height}
+        alt={alt}
+        onClick={onClick}
+      />
+    </div>
   )
 }
 

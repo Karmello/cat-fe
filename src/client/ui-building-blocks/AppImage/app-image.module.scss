@@ -1,17 +1,17 @@
-.centered {
+.appImage img.centered {
   position: relative !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
 }
 
-.pointer {
+.appImage img.pointer {
   cursor: pointer;
 }
 
-.shadow {
+.appImage img.shadow {
   box-shadow: black 0 0 8px 0;
 }
 
-.rounded {
+.appImage img.rounded {
   border-radius: 50%;
 }

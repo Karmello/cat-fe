@@ -61,16 +61,16 @@ const AppBlobImage = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src, defaultImg])
 
+  const handleOnClick = e => {
+    e.stopPropagation()
+    onClick()
+  }
+
   return src && blobUrl ? (
     <div data-testid="loaded-image">
       <AppImage
         src={blobUrl}
-        onClick={e => {
-          if (onClick) {
-            e.stopPropagation()
-            onClick()
-          }
-        }}
+        onClick={onClick ? handleOnClick : null}
         {...AVATAR_DISPLAY_SIZE[size]}
         rounded={rounded}
         shadow
@@ -82,12 +82,7 @@ const AppBlobImage = ({
     <div data-testid="default-image">
       <AppImage
         src={defaultImg}
-        onClick={e => {
-          if (onClick) {
-            e.stopPropagation()
-            onClick()
-          }
-        }}
+        onClick={onClick ? handleOnClick : null}
         {...AVATAR_DISPLAY_SIZE[size]}
         rounded={rounded}
         centered
