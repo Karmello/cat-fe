@@ -1,11 +1,11 @@
-.loader {
+.appLoader {
   color: var(--text) !important;
 }
 
-.loader::before {
+.appLoader::before {
   border: 0.2em solid var(--border) !important;
 }
 
-.loader::after {
+.appLoader::after {
   border-color: var(--bg-inverted) transparent transparent !important;
 }

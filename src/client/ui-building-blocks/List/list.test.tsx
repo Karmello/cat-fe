@@ -60,13 +60,13 @@ describe('UI building blocks / List', () => {
     expect(mockScrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth' })
   })
 
-  it('should display loader', () => {
+  it('should display appLoader', () => {
     render(<List isLoading renderItem={() => <div data-testid="item">item</div>} />)
-    expect(screen.getByTestId('loader')).toBeDefined()
+    expect(screen.getByTestId('app-loader')).toBeDefined()
     expect(screen.queryAllByTestId('item')).toHaveLength(0)
   })
 
-  it('should display loader', () => {
+  it('should display appLoader', () => {
     render(
       <List
         isFetching
@@ -74,7 +74,7 @@ describe('UI building blocks / List', () => {
         renderItem={() => <div data-testid="item">item</div>}
       />
     )
-    expect(screen.getByTestId('loader')).toBeDefined()
+    expect(screen.getByTestId('app-loader')).toBeDefined()
     expect(screen.queryAllByTestId('item')).toHaveLength(0)
   })
 

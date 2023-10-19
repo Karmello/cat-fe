@@ -4,7 +4,7 @@ import { Header } from 'client/semantic-imports'
 
 import { Question } from 'client/components'
 import { displaySnackBar } from 'client/services'
-import { Loader } from 'client/ui-building-blocks'
+import { AppLoader } from 'client/ui-building-blocks'
 import { useGetRandomQuestionsIds } from 'client/api'
 import { useAppContext } from 'client/hooks'
 
@@ -72,7 +72,7 @@ const RandomQuestionPage = () => {
           />
         )}
       </div>
-      <Loader active={isLoadingRandomIds || isFetchingRandomIds} />
+      <AppLoader active={isLoadingRandomIds || isFetchingRandomIds} />
     </div>
   )
 }

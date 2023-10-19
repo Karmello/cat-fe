@@ -11,16 +11,9 @@ type Props = {
   setCropper: (options: TCropper) => void
   setCroppedAreaPixels: (area: Area) => void
   userId: string
-  isLoading: boolean
 }
 
-const CropperSection = ({
-  cropper,
-  setCropper,
-  setCroppedAreaPixels,
-  userId,
-  isLoading,
-}: Props) => {
+const CropperSection = ({ cropper, setCropper, setCroppedAreaPixels, userId }: Props) => {
   const onCropChange = ({ x, y }) => setCropper({ ...cropper, crop: { x, y } })
 
   const onCropComplete = (croppedArea: Area, croppedAreaPixels: Area) => {
@@ -37,6 +30,7 @@ const CropperSection = ({
               margin: '0 auto',
               width: `${AVATAR_SIZE}px`,
               height: `${AVATAR_SIZE}px`,
+              borderRadius: '50%',
             },
           }}
           onCropChange={onCropChange}
@@ -44,9 +38,7 @@ const CropperSection = ({
           {...cropper}
         />
       ) : (
-        <div style={{ visibility: isLoading ? 'hidden' : 'visible' }}>
-          <UserAvatar userId={userId} size="triple_extra_large" />
-        </div>
+        <UserAvatar userId={userId} size="triple_extra_large" rounded />
       )}
     </>
   )

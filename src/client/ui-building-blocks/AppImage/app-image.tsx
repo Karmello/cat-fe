@@ -40,6 +40,10 @@ const AppImage = (props: AppImageProps) => {
         height={height}
         alt={alt}
         onClick={onClick}
+        style={{
+          minWidth: width,
+          minHeight: height,
+        }}
       />
     </div>
   )

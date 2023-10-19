@@ -7,7 +7,7 @@ import { COUNTRY_FLAG_SIZE } from 'client/utils'
 import { useGetCountries } from 'client/api'
 import { formatUsername } from 'client/helpers'
 import { useAppContext } from 'client/hooks'
-import { AppImage, Loader } from 'client/ui-building-blocks'
+import { AppImage, AppLoader } from 'client/ui-building-blocks'
 
 import {
   humanizeFromToNow,
@@ -56,7 +56,7 @@ const Badge = ({ data, isLoading }: Props) => {
 
   return (
     <div className={styles.infoRows}>
-      <Loader active={isLoading} size="tiny" />
+      <AppLoader active={isLoading} size="tiny" />
       <div style={{ visibility: !isLoading ? 'visible' : 'hidden' }}>
         <Popup
           inverted

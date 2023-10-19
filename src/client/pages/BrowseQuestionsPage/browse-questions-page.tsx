@@ -158,6 +158,7 @@ const BrowseQuestionsPage = () => {
             <AppImage
               src={getAssetUrl(`survey-browse-${currentTheme}.png`)}
               width="125px"
+              height="127px"
             />
           }
         />

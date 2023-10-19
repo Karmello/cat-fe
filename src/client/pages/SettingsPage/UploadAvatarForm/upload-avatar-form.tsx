@@ -140,7 +140,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
             setCropper={setCropper}
             setCroppedAreaPixels={setCroppedAreaPixels}
             userId={userId}
-            isLoading={isLoading}
           />
         </div>
         <div>
@@ -201,6 +200,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             disabled={disabled}
             size="small"
             fullWidth
+            loading={isLoading}
           />
         </div>
       </div>

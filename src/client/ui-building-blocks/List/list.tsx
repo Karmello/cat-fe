@@ -3,7 +3,7 @@ import { Header, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
-import { AppButton, AppDivider, AppHeader, Loader, AppListLayout } from '..'
+import { AppButton, AppDivider, AppHeader, AppLoader, AppListLayout } from '..'
 
 import ListNav from './ListNav/list-nav'
 
@@ -82,7 +82,7 @@ const List = ({
             />
           </div>
         )}
-        <Loader active={isLoading || (isFetching && !data?.data.length)} size="tiny" />
+        <AppLoader active={isLoading || (isFetching && !data?.data.length)} size="tiny" />
       </div>
       {pageSize !== undefined && data?.data?.length >= pageSize / 2 && (
         <div className={globalStyles.centered}>
