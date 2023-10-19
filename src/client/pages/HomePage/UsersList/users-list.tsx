@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { IUser } from 'atw-shared/utils'
 import { useGetTopUsers } from 'client/api'
 import { UserAvatar } from 'client/components'
-import { List } from 'client/ui-building-blocks'
+import { AppList } from 'client/ui-building-blocks'
 import { formatUsername } from 'client/helpers'
 import { useAppContext, usePage } from 'client/hooks'
 
@@ -37,7 +37,7 @@ const UsersList = () => {
   }
 
   return (
-    <List
+    <AppList
       data={data}
       renderItem={renderItem}
       title={t('homePage.topUsers.header')}

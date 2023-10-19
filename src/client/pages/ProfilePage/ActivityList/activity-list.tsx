@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 
 import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'atw-shared/utils'
 import { Icon } from 'client/semantic-imports'
-import { List } from 'client/ui-building-blocks'
+import { AppList } from 'client/ui-building-blocks'
 import { useGetUserActivity } from 'client/api'
 import { humanizeFromToNow, getQuestionUrl } from 'client/services'
 
@@ -58,7 +58,7 @@ const ActivityList = () => {
 
   return (
     <div className={styles.activityList}>
-      <List
+      <AppList
         data={{ count: activityData?.data.length, data: activityData?.data }}
         renderItem={renderActivityItem}
         title={t('profilePage.activity.title')}

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Icon, Pagination, Dropdown } from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './list-nav.module.scss'
+import styles from './navigation.module.scss'
 
 type Props = {
   data?: {
@@ -16,7 +16,7 @@ type Props = {
   onPageChange: (pageNo: number) => void
 }
 
-const ListNav = ({
+const Navigation = ({
   data = { count: 0, data: [] },
   isDisabled,
   pageSize,
@@ -30,7 +30,7 @@ const ListNav = ({
   const NavDropdown = useMemo(() => {
     return (
       <Dropdown
-        data-testid="list-nav-dropdown"
+        data-testid="list-navigation-dropdown"
         className={styles.navDropdown}
         text={t('common.list.pagination.pageNo', { pageNo: activePage })}
         value={activePage}
@@ -53,7 +53,7 @@ const ListNav = ({
   }
 
   return (
-    <div data-testid="list-nav" className={globalStyles.centered}>
+    <div data-testid="list-navigation" className={globalStyles.centered}>
       <Pagination
         className={styles.navPagination}
         disabled={isDisabled}
@@ -98,4 +98,4 @@ const ListNav = ({
   )
 }
 
-export default ListNav
+export default Navigation
