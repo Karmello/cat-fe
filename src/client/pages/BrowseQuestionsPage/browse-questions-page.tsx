@@ -11,7 +11,7 @@ import { useAppContext, useModalDialogContext } from 'client/hooks'
 
 import {
   SectionContainer,
-  FluidMenu,
+  AppFluidMenu,
   IconName,
   AppMessageBox,
   AppDivider,
@@ -163,7 +163,7 @@ const BrowseQuestionsPage = () => {
           }
         />
         <AppDivider size="large" />
-        <FluidMenu
+        <AppFluidMenu
           menuItems={visibleMenuItems.map(({ label, icon }) => ({
             label,
             icon,
@@ -186,7 +186,7 @@ const BrowseQuestionsPage = () => {
           <AppSegment centered>
             <SearchForm isLoading={isFetching} onSubmitClick={onSubmitClick} />
           </AppSegment>
-        </FluidMenu>
+        </AppFluidMenu>
       </SectionContainer>
       <QuestionsList
         questionsData={data}

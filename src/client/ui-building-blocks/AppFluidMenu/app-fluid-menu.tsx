@@ -3,7 +3,7 @@ import isArray from 'lodash/isArray'
 
 import { AppButton, AppDivider, IconName } from '..'
 
-import styles from './fluid-menu.module.scss'
+import styles from './app-fluid-menu.module.scss'
 
 type MenuItem = {
   label: string
@@ -19,11 +19,11 @@ type Props = {
   defaultItemIndex?: number
 }
 
-const FluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props) => {
+const AppFluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props) => {
   const [activeItemIndex, setActiveItemIndex] = useState<number>(defaultItemIndex)
 
   return (
-    <div data-testid="fluid-menu" className={styles.fluidMenu}>
+    <div data-testid="app-fluid-menu" className={styles.appFluidMenu}>
       <div className={styles.menu}>
         <div className={styles.menuItems}>
           {menuItems.map(({ label, icon, disabled, hide, onClick }, i) => {
@@ -73,4 +73,4 @@ const FluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props) =
   )
 }
 
-export default FluidMenu
+export default AppFluidMenu
