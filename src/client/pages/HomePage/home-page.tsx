@@ -58,7 +58,7 @@ const HomePage = () => {
         <Steps />
         <AppDivider size="extra_large" />
         <UsersList />
-        <AppDivider />
+        <AppDivider size="extra_large" />
         <QuestionsList
           questionsData={topQuestions.data}
           title={t('homePage.topQuestions.header')}

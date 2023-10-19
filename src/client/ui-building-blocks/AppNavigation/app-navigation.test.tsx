@@ -1,29 +1,29 @@
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 
-import Navigation from './navigation'
+import AppNavigation from './app-navigation'
 
 const mockOnPageChange = jest.fn()
 
-describe('UI building blocks / Navigation', () => {
+describe('UI building blocks / AppNavigation', () => {
   beforeEach(() => {
     mockOnPageChange.mockClear()
   })
 
   it('should render with no data prop', () => {
     render(
-      <Navigation
+      <AppNavigation
         isDisabled={false}
         pageSize={10}
         activePage={1}
         onPageChange={() => null}
       />
     )
-    expect(screen.queryByTestId('list-navigation')).toBeDefined()
+    expect(screen.queryByTestId('app-navigation')).toBeDefined()
   })
 
   it('should render with some data', () => {
     render(
-      <Navigation
+      <AppNavigation
         data={{ count: 2, data: [{ id: 1 }, { id: 2 }] }}
         isDisabled={false}
         pageSize={10}
@@ -31,12 +31,12 @@ describe('UI building blocks / Navigation', () => {
         onPageChange={() => null}
       />
     )
-    expect(screen.queryByTestId('list-navigation')).toBeDefined()
+    expect(screen.queryByTestId('app-navigation')).toBeDefined()
   })
 
   it('should call "onPageChange" when dropdown item changes', async () => {
     render(
-      <Navigation
+      <AppNavigation
         data={{ count: 5, data: [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }] }}
         isDisabled={false}
         pageSize={2}
@@ -44,9 +44,9 @@ describe('UI building blocks / Navigation', () => {
         onPageChange={mockOnPageChange}
       />
     )
-    expect(screen.queryByTestId('list-navigation')).toBeDefined()
+    expect(screen.queryByTestId('app-navigation')).toBeDefined()
     fireEvent.click(
-      within(screen.getByTestId('list-navigation-dropdown')).getAllByRole('option')[1]
+      within(screen.getByTestId('app-navigation-page-select')).getAllByRole('option')[1]
     )
     await waitFor(() => {
       expect(mockOnPageChange).toHaveBeenCalledTimes(1)
@@ -55,7 +55,7 @@ describe('UI building blocks / Navigation', () => {
 
   it('should call "onPageChange" when navigating', async () => {
     render(
-      <Navigation
+      <AppNavigation
         data={{ count: 5, data: [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }] }}
         isDisabled={false}
         pageSize={2}
@@ -63,7 +63,7 @@ describe('UI building blocks / Navigation', () => {
         onPageChange={mockOnPageChange}
       />
     )
-    expect(screen.queryByTestId('list-navigation')).toBeDefined()
+    expect(screen.queryByTestId('app-navigation')).toBeDefined()
     fireEvent.click(screen.getByTestId('next-item-icon'))
     await waitFor(() => {
       expect(mockOnPageChange).toHaveBeenCalledTimes(1)

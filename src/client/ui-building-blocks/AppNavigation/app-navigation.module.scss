@@ -1,0 +1,33 @@
+.appNavigation {
+  font-size: 19px !important;
+}
+
+.appNavigation > * {
+  padding: 0 !important;
+}
+
+.appNavigation i {
+  color: var(--text) !important;
+}
+
+.appNavigation,
+.pageSelect {
+  background-color: var(--container-element) !important;
+}
+
+.pageSelect {
+  border: none !important;
+  border-radius: 0 !important;
+  white-space: nowrap !important;
+  display: flex !important;
+  align-items: center !important;
+  min-width: 125px !important;
+}
+
+.pageSelect div {
+  color: var(--text) !important;
+}
+
+.centered {
+  text-align: center;
+}

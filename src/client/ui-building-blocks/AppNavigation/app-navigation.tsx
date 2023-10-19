@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { Icon, Pagination, Dropdown } from 'client/semantic-imports'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './navigation.module.scss'
+import styles from './app-navigation.module.scss'
 
 type Props = {
   data?: {
@@ -11,14 +11,16 @@ type Props = {
     data: unknown[]
   }
   isDisabled: boolean
+  centered?: boolean
   pageSize: number
   activePage: number
   onPageChange: (pageNo: number) => void
 }
 
-const Navigation = ({
+const AppNavigation = ({
   data = { count: 0, data: [] },
   isDisabled,
+  centered = false,
   pageSize,
   activePage,
   onPageChange,
@@ -27,11 +29,11 @@ const Navigation = ({
 
   const totalPages = Math.ceil(data.count / pageSize) || 1
 
-  const NavDropdown = useMemo(() => {
+  const PageSelect = useMemo(() => {
     return (
       <Dropdown
-        data-testid="list-navigation-dropdown"
-        className={styles.navDropdown}
+        data-testid="app-navigation-page-select"
+        className={styles.pageSelect}
         text={t('common.list.pagination.pageNo', { pageNo: activePage })}
         value={activePage}
         icon={null}
@@ -53,9 +55,9 @@ const Navigation = ({
   }
 
   return (
-    <div data-testid="list-navigation" className={globalStyles.centered}>
+    <div data-testid="app-navigation" className={centered && styles.centered}>
       <Pagination
-        className={styles.navPagination}
+        className={styles.appNavigation}
         disabled={isDisabled}
         siblingRange={0}
         boundaryRange={0}
@@ -92,10 +94,10 @@ const Navigation = ({
           ),
           icon: true,
         }}
-        pageItem={{ content: NavDropdown }}
+        pageItem={{ content: PageSelect }}
       />
     </div>
   )
 }
 
-export default Navigation
+export default AppNavigation

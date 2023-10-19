@@ -1,9 +1,16 @@
 import { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { AppButton, AppDivider, AppLoader, AppListLayout, AppParagraph } from '..'
+import {
+  AppButton,
+  AppDivider,
+  AppLoader,
+  AppListLayout,
+  AppParagraph,
+  AppNavigation,
+} from '..'
+
 import Header from './Header/header'
-import Navigation from './Navigation/navigation'
 
 import styles from './app-list.module.scss'
 
@@ -47,30 +54,42 @@ const AppList = ({
   return (
     <div data-testid="app-list" className={styles.appList}>
       <AppDivider />
-      {displayHeader && <Header title={title} />}
+      {displayHeader && (
+        <>
+          <Header title={title} />
+          <AppDivider />
+        </>
+      )}
       {displayNavigation && (
-        <Navigation
-          data={data}
-          isDisabled={isLoading || isFetching}
-          pageSize={pageSize}
-          activePage={activePage}
-          onPageChange={onPageChange}
-        />
+        <>
+          <AppNavigation
+            data={data}
+            isDisabled={isLoading || isFetching}
+            pageSize={pageSize}
+            activePage={activePage}
+            onPageChange={onPageChange}
+            centered
+          />
+          <AppDivider size="large" />
+        </>
       )}
       <AppListLayout grid={isGrid}>{data.data?.map(renderItem)}</AppListLayout>
       {displayNoItemsInfo && (
         <AppParagraph text={noItemsMsg || t('common.info.nothingToDisplay')} centered />
       )}
       {displayScrollTopBtn && (
-        <AppButton
-          variant="secondary"
-          iconName="scrollTop"
-          size="small"
-          centered
-          onClick={scrollToTop}
-          data-testid="scroll-top-btn"
-          aria-label="Scroll top button"
-        />
+        <>
+          <AppDivider size="extra_large" />
+          <AppButton
+            variant="secondary"
+            iconName="scrollTop"
+            size="small"
+            centered
+            onClick={scrollToTop}
+            data-testid="scroll-top-btn"
+            aria-label="Scroll top button"
+          />
+        </>
       )}
       <AppLoader active={displayLoader} size="tiny" />
     </div>
