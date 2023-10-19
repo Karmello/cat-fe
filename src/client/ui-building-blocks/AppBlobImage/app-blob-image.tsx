@@ -1,28 +1,25 @@
 import { useEffect, useState } from 'react'
-import { Image as SemanticImage } from 'client/semantic-imports'
 
 import { readFromBucket } from 'client/aws'
 import { getBlob, setBlob, imgResToBlobUrl } from 'client/services'
 
-import { AVATAR_DISPLAY_SIZE, Size } from '..'
+import { AVATAR_DISPLAY_SIZE, AppImage, Size } from '..'
 
 type Props = {
   src: string
   size?: Size
+  rounded?: boolean
   defaultImg?: string
   onClick?: () => void
 }
 
-type Style = {
-  margin: string
-  borderRadius: string
-  boxShadow: string
-  width: string
-  height: string
-  cursor: string
-}
-
-const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
+const AppBlobImage = ({
+  src,
+  size = 'medium',
+  rounded = false,
+  defaultImg,
+  onClick,
+}: Props) => {
   const [blobUrl, setBlobUrl] = useState(null)
   const [isMounted, setIsMounted] = useState<boolean>(true)
 
@@ -64,21 +61,9 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src, defaultImg])
 
-  const style = {
-    borderRadius: '50%',
-    ...AVATAR_DISPLAY_SIZE[size],
-  } as Style
-
-  if (onClick) style.cursor = 'pointer'
-
-  if (src && blobUrl) {
-    style.boxShadow = 'black 0 0 8px 0'
-  }
-
   return src && blobUrl ? (
-    <div data-testid="loaded-image" style={style}>
-      <SemanticImage
-        circular
+    <div data-testid="loaded-image">
+      <AppImage
         src={blobUrl}
         onClick={e => {
           if (onClick) {
@@ -87,13 +72,15 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
           }
         }}
         {...AVATAR_DISPLAY_SIZE[size]}
+        rounded={rounded}
+        shadow
+        centered
         alt="user-avatar"
       />
     </div>
   ) : (
-    <div data-testid="default-image" style={style}>
-      <SemanticImage
-        circular
+    <div data-testid="default-image">
+      <AppImage
         src={defaultImg}
         onClick={e => {
           if (onClick) {
@@ -102,10 +89,12 @@ const BucketImgLoader = ({ src, size, defaultImg, onClick }: Props) => {
           }
         }}
         {...AVATAR_DISPLAY_SIZE[size]}
+        rounded={rounded}
+        centered
         alt="avatar-default"
       />
     </div>
   )
 }
 
-export default BucketImgLoader
+export default AppBlobImage

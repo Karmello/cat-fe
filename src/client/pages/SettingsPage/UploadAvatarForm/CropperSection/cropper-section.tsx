@@ -1,20 +1,16 @@
 import Cropper from 'react-easy-crop'
 import { Area } from 'react-easy-crop/types'
-import { useTranslation } from 'react-i18next'
 
-import { Segment } from 'client/semantic-imports'
-import { AppButton } from 'client/ui-building-blocks'
+import { UserAvatar } from 'client/components'
 import { AVATAR_SIZE } from 'client/utils'
 
 import { TCropper } from './../types'
-import { IMAGE_INPUT_ID } from '../upload-avatar-form'
-
-import styles from './cropper-section.module.scss'
 
 type Props = {
   cropper: TCropper
   setCropper: (options: TCropper) => void
   setCroppedAreaPixels: (area: Area) => void
+  userId: string
   isLoading: boolean
 }
 
@@ -22,49 +18,37 @@ const CropperSection = ({
   cropper,
   setCropper,
   setCroppedAreaPixels,
+  userId,
   isLoading,
 }: Props) => {
-  const { t } = useTranslation()
-
   const onCropChange = ({ x, y }) => setCropper({ ...cropper, crop: { x, y } })
 
-  const onCropComplete = (croppedArea: Area, croppedAreaPixels: Area) =>
+  const onCropComplete = (croppedArea: Area, croppedAreaPixels: Area) => {
     setCroppedAreaPixels(croppedAreaPixels)
-
-  const onOpenClick = () => {
-    document.getElementById(IMAGE_INPUT_ID)?.click()
   }
 
   return (
-    <Segment basic loading={isLoading} className={styles.containerOuter}>
-      <div className={styles.containerInner}>
-        {cropper.image ? (
-          <Cropper
-            style={{
-              containerStyle: {
-                position: 'relative',
-                margin: '0 auto',
-                width: `${AVATAR_SIZE}px`,
-                height: `${AVATAR_SIZE}px`,
-              },
-            }}
-            onCropChange={onCropChange}
-            onCropComplete={onCropComplete}
-            {...cropper}
-          />
-        ) : (
-          <div style={{ visibility: isLoading ? 'hidden' : 'visible' }}>
-            <AppButton
-              variant="secondary"
-              text={t('settingsPage.buttons.open')}
-              disabled={isLoading}
-              onClick={onOpenClick}
-              size="small"
-            />
-          </div>
-        )}
-      </div>
-    </Segment>
+    <>
+      {cropper.image ? (
+        <Cropper
+          style={{
+            containerStyle: {
+              position: 'relative',
+              margin: '0 auto',
+              width: `${AVATAR_SIZE}px`,
+              height: `${AVATAR_SIZE}px`,
+            },
+          }}
+          onCropChange={onCropChange}
+          onCropComplete={onCropComplete}
+          {...cropper}
+        />
+      ) : (
+        <div style={{ visibility: isLoading ? 'hidden' : 'visible' }}>
+          <UserAvatar userId={userId} size="triple_extra_large" />
+        </div>
+      )}
+    </>
   )
 }
 

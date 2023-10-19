@@ -30,6 +30,7 @@ const UsersList = () => {
           userId={_id}
           popupContent={formatUsername(user.username)}
           onClick={authUser ? onAvatarClick : undefined}
+          rounded
         />
       </div>
     )

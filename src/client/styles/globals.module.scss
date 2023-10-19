@@ -18,15 +18,6 @@
   box-shadow: none !important;
 }
 
-.popup {
-  background-color: var(--bg-inverted) !important;
-  color: var(--text-inverted) !important;
-}
-
-.popup::before {
-  background-color: var(--bg-inverted) !important;
-}
-
 .chip {
   padding: 10px 15px 11px 15px !important;
   background-color: var(--category-chip-bg) !important;

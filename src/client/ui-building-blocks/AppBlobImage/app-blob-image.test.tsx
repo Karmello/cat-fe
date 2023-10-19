@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 
 import { getBlob, setBlob } from 'client/services'
 
-import BucketImgLoader from './bucket-img-loader'
+import AppBlobImage from './app-blob-image'
 
 const mockReadFromBucket = jest.fn(src => {
   return Promise.resolve({ data: 'image', src })
@@ -15,14 +15,14 @@ jest.mock('client/aws', () => ({
 
 URL.createObjectURL = mockCreateObjectURL
 
-describe('UI building blocks / BucketImgLoader', () => {
+describe('UI building blocks / AppBlobImage', () => {
   beforeEach(() => {
     mockReadFromBucket.mockClear()
     mockCreateObjectURL.mockClear()
   })
 
   it('should load an image', async () => {
-    render(<BucketImgLoader src="src" />)
+    render(<AppBlobImage src="src" />)
     expect(screen.getByTestId('default-image')).toBeDefined()
     await waitFor(() => {
       expect(mockReadFromBucket).toHaveBeenCalledTimes(1)
@@ -40,7 +40,7 @@ describe('UI building blocks / BucketImgLoader', () => {
 
   it('should use an existing blob url', async () => {
     setBlob('src', 'url')
-    render(<BucketImgLoader src="src" />)
+    render(<AppBlobImage src="src" />)
     expect(screen.queryByTestId('loaded-image')).toBeDefined()
   })
 })

@@ -1,0 +1,8 @@
+.appPopup {
+  background-color: var(--bg-inverted) !important;
+  color: var(--text-inverted) !important;
+}
+
+.appPopup::before {
+  background-color: var(--bg-inverted) !important;
+}

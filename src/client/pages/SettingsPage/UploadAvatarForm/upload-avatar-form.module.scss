@@ -1,29 +1,20 @@
 .uploadAvatarForm {
-  // max-width: 1000px;
-  margin: 0 auto;
-  // border: 1px solid;
-}
-
-.grid {
   display: flex;
-  flex-flow: row wrap;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 50px;
+  flex-flow: column nowrap;
+  justify-content: space-evenly;
+  row-gap: 50px;
 }
 
-.grid > div:first-child {
-  flex: 3;
-}
-
-.grid > div:last-child {
+.uploadAvatarForm > div:last-child {
   flex: 1;
 }
 
-.avatar {
-  display: flex;
-  justify-content: center;
-  margin: 75px auto;
-  width: 150px;
-  height: 150px;
+@media only screen and (min-width: 900px) {
+  .uploadAvatarForm {
+    flex-flow: row wrap;
+  }
+
+  .uploadAvatarForm > div:last-child {
+    max-width: 300px;
+  }
 }

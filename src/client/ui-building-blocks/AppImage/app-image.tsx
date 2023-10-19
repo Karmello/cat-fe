@@ -1,3 +1,4 @@
+import { MouseEvent } from 'react'
 import classNames from 'classnames'
 
 import styles from './app-image.module.scss'
@@ -8,8 +9,9 @@ type AppImageProps = {
   width?: string
   height?: string
   alt?: string
-  pointer?: boolean
-  onClick?: () => void
+  shadow?: boolean
+  rounded?: boolean
+  onClick?: (e: MouseEvent<HTMLImageElement>) => void
 }
 
 const AppImage = (props: AppImageProps) => {
@@ -19,13 +21,19 @@ const AppImage = (props: AppImageProps) => {
     width,
     height,
     alt = '',
-    pointer = false,
+    shadow = false,
+    rounded = false,
     onClick = null,
   } = props
 
   return (
     <img
-      className={classNames(centered && styles.centered, pointer && styles.pointer)}
+      className={classNames(
+        centered && styles.centered,
+        onClick && styles.pointer,
+        shadow && styles.shadow,
+        rounded && styles.rounded
+      )}
       src={src}
       width={width}
       height={height}

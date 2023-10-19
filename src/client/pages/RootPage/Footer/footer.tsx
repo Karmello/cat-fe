@@ -101,7 +101,6 @@ const Footer = () => {
               alt="stripe-logo"
               onClick={onDonationMoreClick}
               centered
-              pointer
             />
             <AppDivider />
           </div>

@@ -1,15 +1,14 @@
 import { useEffect, useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import Slider from 'rsuite/cjs/Slider/Slider'
 
 import { AppMsgType } from 'atw-shared/utils'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
-import { UserAvatar } from 'client/components'
 import { useUpdateUserAvatar } from 'client/api'
 import { useEnvContext } from 'client/hooks'
-import { AppButton, AppButtonGroup, AppDivider } from 'client/ui-building-blocks'
+import { AppHeader, AppButton, AppDivider } from 'client/ui-building-blocks'
 
 import CropperSection from './CropperSection/cropper-section'
-import ToolsSection from './ToolsSection/tools-section'
 import cropperDefaults from './defaults'
 import getCroppedImg from './helpers/getCroppedImg'
 import base64ToFile from './helpers/base64ToFile'
@@ -37,6 +36,10 @@ const UploadAvatarForm = ({ userId }: Props) => {
   useEffect(() => {
     imageInputElem = document.getElementById(IMAGE_INPUT_ID) as HTMLInputElement
   }, [])
+
+  const onOpenClick = () => {
+    document.getElementById(IMAGE_INPUT_ID)?.click()
+  }
 
   const onClearClick = () => {
     setCropper(cropperDefaults)
@@ -116,8 +119,13 @@ const UploadAvatarForm = ({ userId }: Props) => {
 
   const disabled = !cropper.image || isLoading
 
+  const onZoomChange = value => setCropper({ ...cropper, zoom: Number(value) })
+  const onRotationChange = value => setCropper({ ...cropper, rotation: Number(value) })
+
+  const { minZoom, maxZoom } = cropperDefaults
+
   return (
-    <div className={styles.uploadAvatarForm}>
+    <>
       <input
         id={IMAGE_INPUT_ID}
         type="file"
@@ -125,43 +133,78 @@ const UploadAvatarForm = ({ userId }: Props) => {
         style={{ display: 'none' }}
         onChange={onChoose}
       />
-      <div className={styles.grid}>
+      <div className={styles.uploadAvatarForm}>
         <div>
           <CropperSection
             cropper={cropper}
             setCropper={setCropper}
             setCroppedAreaPixels={setCroppedAreaPixels}
+            userId={userId}
             isLoading={isLoading}
           />
         </div>
         <div>
-          <ToolsSection cropper={cropper} setCropper={setCropper} disabled={disabled} />
-          <div className={styles.avatar}>
-            {!isLoading && <UserAvatar userId={userId} size="large" />}
-          </div>
+          <AppButton
+            variant="secondary"
+            text={t('settingsPage.buttons.open')}
+            disabled={isLoading}
+            onClick={onOpenClick}
+            size="small"
+            fullWidth
+          />
+          <AppDivider size="large" />
+          <AppHeader text={t('settingsPage.avatar.sliders.zoom')} size="small" />
+          <AppDivider size="small" />
+          <Slider
+            value={cropper.zoom}
+            min={minZoom}
+            max={maxZoom}
+            step={0.001}
+            tooltip={false}
+            readOnly={disabled}
+            onChange={onZoomChange}
+          />
+          <AppDivider />
+          <AppHeader text={t('settingsPage.avatar.sliders.rotation')} size="small" />
+          <AppDivider size="small" />
+          <Slider
+            value={cropper.rotation}
+            min={0}
+            max={360}
+            step={0.001}
+            tooltip={false}
+            readOnly={disabled}
+            onChange={onRotationChange}
+          />
+          <AppDivider size="large" />
+          <AppButton
+            variant="secondary"
+            text={t('settingsPage.buttons.reset')}
+            disabled={disabled}
+            onClick={onResetClick}
+            size="small"
+            fullWidth
+          />
+          <AppDivider size="small" />
+          <AppButton
+            variant="secondary"
+            text={t('settingsPage.buttons.clear')}
+            disabled={disabled}
+            onClick={onClearClick}
+            size="small"
+            fullWidth
+          />
+          <AppDivider size="small" />
+          <AppButton
+            text={t('settingsPage.buttons.upload')}
+            onClick={onUploadClick}
+            disabled={disabled}
+            size="small"
+            fullWidth
+          />
         </div>
       </div>
-      <AppDivider size="extra_large" />
-      <AppButtonGroup centered>
-        <AppButton
-          text={t('settingsPage.buttons.upload')}
-          onClick={onUploadClick}
-          disabled={disabled}
-        />
-        <AppButton
-          variant="secondary"
-          text={t('settingsPage.buttons.reset')}
-          disabled={disabled}
-          onClick={onResetClick}
-        />
-        <AppButton
-          variant="secondary"
-          text={t('settingsPage.buttons.clear')}
-          disabled={disabled}
-          onClick={onClearClick}
-        />
-      </AppButtonGroup>
-    </div>
+    </>
   )
 }
 
