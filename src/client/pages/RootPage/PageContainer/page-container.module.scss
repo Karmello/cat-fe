@@ -3,7 +3,7 @@
 .pageContainer {
   margin: 0 auto;
   position: relative;
-  min-height: calc(100vh - 56px - 35px);
+  min-height: 100vh;
   display: table;
   width: 100%;
   max-width: var(--page-container-width-mobile);
@@ -14,13 +14,5 @@
   .pageContainer {
     max-width: var(--page-container-width-desktop);
     padding: var(--page-container-padding-desktop);
-  }
-}
-
-.verticallyCentered {
-  @media only screen and (min-width: $desktop-breakpoint) {
-    width: 100%;
-    display: table-cell;
-    vertical-align: middle;
   }
 }

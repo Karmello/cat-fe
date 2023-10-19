@@ -35,6 +35,7 @@ const UserAvatar = ({ userId, size = 'medium', popupContent, onClick }: Props) =
         mouseLeaveDelay={0}
         trigger={<div>{Base}</div>}
         inverted
+        size="large"
         className={globalStyles.popup}
       />
     )

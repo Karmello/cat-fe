@@ -1,5 +1,4 @@
 import { ReactNode } from 'react'
-import { useLocation } from 'react-router'
 
 import { Container } from 'client/semantic-imports'
 import { AppDivider } from 'client/ui-building-blocks'
@@ -11,17 +10,12 @@ type Props = {
 }
 
 const PageContainer = ({ children }: Props) => {
-  const { pathname } = useLocation()
-
-  const noVerticalCentering = ['/home', '/auth', '/browse', '/profile'].includes(pathname)
-
   return (
     <Container fluid data-testid="page-container">
       <div className={styles.pageContainer}>
-        <div className={!noVerticalCentering ? styles.verticallyCentered : undefined}>
-          <AppDivider />
-          {children}
-        </div>
+        <AppDivider />
+        {children}
+        <AppDivider size="double_extra_large" />
       </div>
     </Container>
   )

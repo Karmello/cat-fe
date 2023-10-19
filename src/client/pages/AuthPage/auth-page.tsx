@@ -38,15 +38,17 @@ const AuthPage = () => {
     <div className={styles.container}>
       <SectionContainer {...HEADER_CONFIG[activeForm]}>
         {activeForm !== FormName.RegistrationForm && (
-          <AppImage
-            src={getAssetUrl('logo.png')}
-            width="231px"
-            height="250px"
-            alt="logo"
-            centered
-          />
+          <>
+            <AppImage
+              src={getAssetUrl('logo.png')}
+              width="231px"
+              height="250px"
+              alt="logo"
+              centered
+            />
+            <AppDivider size="large" />
+          </>
         )}
-        <AppDivider size="large" />
         <div className={styles.formContainer}>
           {activeForm == FormName.AuthenticationForm && (
             <LoginForm setActiveForm={setActiveForm} />

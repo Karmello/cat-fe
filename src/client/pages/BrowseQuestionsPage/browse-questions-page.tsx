@@ -152,6 +152,16 @@ const BrowseQuestionsPage = () => {
         text={t('browseQuestionsPage.header')}
         minHeight="auto"
       >
+        <AppMessageBox
+          text={t('browseQuestionsPage.message')}
+          imgNode={
+            <AppImage
+              src={getAssetUrl(`survey-browse-${currentTheme}.png`)}
+              width="125px"
+            />
+          }
+        />
+        <AppDivider size="large" />
         <FluidMenu
           menuItems={visibleMenuItems.map(({ label, icon }) => ({
             label,
@@ -173,10 +183,6 @@ const BrowseQuestionsPage = () => {
           defaultItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}
         >
           <AppSegment centered>
-            <AppImage src={getAssetUrl(`survey-browse-${currentTheme}.png`)} centered />
-            <AppDivider size="large" />
-            <AppMessageBox text={t('browseQuestionsPage.message')} />
-            <AppDivider size="large" />
             <SearchForm isLoading={isFetching} onSubmitClick={onSubmitClick} />
           </AppSegment>
         </FluidMenu>

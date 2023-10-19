@@ -66,7 +66,6 @@ const HomePage = () => {
           isFetching={topQuestions.isFetching}
           pageSize={READ_TOP_QUESTIONS_MAX}
         />
-        <AppDivider size="double_extra_large" />
       </>
     )
   }, [stats.data, topQuestions.data, topQuestions.isLoading, topQuestions.isFetching, t])
