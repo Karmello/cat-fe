@@ -8,7 +8,7 @@ import values from 'lodash/values'
 import { ReportReason } from 'atw-shared/utils'
 import { displaySnackBar } from 'client/services'
 import { useCreateReport } from 'client/api'
-import { AppButton, ModalDialog } from 'client/ui-building-blocks'
+import { AppButton, AppModalDialog } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -77,7 +77,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
   if (!showReportQuestionModal) return null
 
   return (
-    <ModalDialog
+    <AppModalDialog
       open={showReportQuestionModal}
       iconName="bug"
       title={t('app.modals.reportQuestion.header')}

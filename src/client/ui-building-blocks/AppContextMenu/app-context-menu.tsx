@@ -9,7 +9,7 @@ import {
 } from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './context-menu.module.scss'
+import styles from './app-context-menu.module.scss'
 
 type Props = {
   label?: string
@@ -37,7 +37,7 @@ type Props = {
     | 'bottom right'
 }
 
-const ContextMenu = ({
+const AppContextMenu = ({
   label,
   items,
   isLoading = false,
@@ -51,7 +51,7 @@ const ContextMenu = ({
 
     return (
       <Dropdown
-        data-testid="context-menu"
+        data-testid="app-context-menu"
         compact
         button
         icon={label ? 'dropdown' : 'ellipsis horizontal'}
@@ -70,7 +70,7 @@ const ContextMenu = ({
             .filter(item => !item.hide)
             .map((item, i) => (
               <Dropdown.Item
-                data-testid="context-menu-item"
+                data-testid="app-context-menu-item"
                 key={i}
                 disabled={item.disabled}
                 onClick={item.onClick}
@@ -80,7 +80,7 @@ const ContextMenu = ({
                   icon={
                     item.icon ? (
                       <Icon
-                        data-testid="context-menu-item-icon"
+                        data-testid="app-context-menu-item-icon"
                         {...item.icon}
                         className={globalStyles.icon}
                       />
@@ -97,4 +97,4 @@ const ContextMenu = ({
   }, [items, isLoading, isDisabled, label, pointing, style])
 }
 
-export default ContextMenu
+export default AppContextMenu

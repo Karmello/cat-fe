@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { displaySnackBar } from 'client/services'
 import { useGetDeactivationLink } from 'client/api'
-import { AppButton, ModalDialog } from 'client/ui-building-blocks'
+import { AppButton, AppModalDialog } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -39,7 +39,7 @@ const DeleteAccountModal = () => {
   }
 
   return (
-    <ModalDialog
+    <AppModalDialog
       open={showDeleteAccountModal}
       iconName="warning sign"
       title={t('app.modals.deleteAccount.header')}

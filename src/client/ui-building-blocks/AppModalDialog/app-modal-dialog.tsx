@@ -2,7 +2,7 @@ import { FunctionComponent } from 'react'
 import { Icon, Modal, Header, Segment, SemanticICONS } from 'client/semantic-imports'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './modal-dialog.module.scss'
+import styles from './app-modal-dialog.module.scss'
 
 type Props = {
   open: boolean
@@ -13,15 +13,15 @@ type Props = {
   Actions: FunctionComponent
 }
 
-const ModalDialog = ({ open, iconName, title, onClose, Content, Actions }: Props) => {
+const AppModalDialog = ({ open, iconName, title, onClose, Content, Actions }: Props) => {
   return (
     <Modal
-      data-testid="modal-dialog"
+      data-testid="app-modal-dialog"
       size="tiny"
       centered
       open={open}
       onClose={onClose}
-      className={styles.container}
+      className={styles.appModalDialog}
     >
       <Modal.Header
         content={
@@ -48,4 +48,4 @@ const ModalDialog = ({ open, iconName, title, onClose, Content, Actions }: Props
   )
 }
 
-export default ModalDialog
+export default AppModalDialog

@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { AppButton, ModalDialog } from 'client/ui-building-blocks'
+import { AppButton, AppModalDialog } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { getAccountStatus } from 'client/services'
 
@@ -35,7 +35,7 @@ const NoAccessModal = () => {
   }
 
   return (
-    <ModalDialog
+    <AppModalDialog
       open={showNoAccessModal}
       iconName="lock"
       title={t('app.modals.noAccess.header')}

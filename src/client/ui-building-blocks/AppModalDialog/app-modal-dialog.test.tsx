@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 
-import ModalDialog from './modal-dialog'
+import AppModalDialog from './app-modal-dialog'
 
 const mockCloseAllModals = jest.fn()
 
@@ -10,10 +10,10 @@ jest.mock('client/hooks', () => ({
   }),
 }))
 
-describe('UI building blocks / ModalDialog', () => {
+describe('UI building blocks / AppModalDialog', () => {
   it('should not display when "open" prop set to false', () => {
     render(
-      <ModalDialog
+      <AppModalDialog
         open={false}
         iconName="bug"
         title="Modal dialog title"
@@ -22,12 +22,12 @@ describe('UI building blocks / ModalDialog', () => {
         Actions={() => null}
       />
     )
-    expect(screen.queryByTestId('modal-dialog')).toBeNull()
+    expect(screen.queryByTestId('app-modal-dialog')).toBeNull()
   })
 
   it('should display when "open" prop set to true', () => {
     render(
-      <ModalDialog
+      <AppModalDialog
         open
         iconName="bug"
         title="Modal dialog title"
@@ -36,6 +36,6 @@ describe('UI building blocks / ModalDialog', () => {
         Actions={() => null}
       />
     )
-    expect(screen.queryByTestId('modal-dialog')).toBeDefined()
+    expect(screen.queryByTestId('app-modal-dialog')).toBeDefined()
   })
 })

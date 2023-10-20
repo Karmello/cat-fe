@@ -1,24 +1,24 @@
 import { render, screen } from '@testing-library/react'
 
-import ContextMenu from './context-menu'
+import AppContextMenu from './app-context-menu'
 
-describe('UI building blocks / ContextMenu', () => {
+describe('UI building blocks / AppContextMenu', () => {
   it('should render menu with two items', () => {
     render(
-      <ContextMenu
+      <AppContextMenu
         items={[
           { label: 'Menu item 1', onClick: () => null },
           { label: 'Menu item 2', onClick: () => null },
         ]}
       />
     )
-    expect(screen.queryByTestId('context-menu')).toBeDefined()
-    expect(screen.queryAllByTestId('context-menu-item')).toHaveLength(2)
+    expect(screen.queryByTestId('app-context-menu')).toBeDefined()
+    expect(screen.queryAllByTestId('app-context-menu-item')).toHaveLength(2)
   })
 
   it('should render menu with two items with icons', () => {
     render(
-      <ContextMenu
+      <AppContextMenu
         items={[
           {
             label: 'Menu item 1',
@@ -33,14 +33,14 @@ describe('UI building blocks / ContextMenu', () => {
         ]}
       />
     )
-    expect(screen.queryByTestId('context-menu')).toBeDefined()
-    expect(screen.queryAllByTestId('context-menu-item')).toHaveLength(2)
-    expect(screen.queryAllByTestId('context-menu-item-icon')).toHaveLength(2)
+    expect(screen.queryByTestId('app-context-menu')).toBeDefined()
+    expect(screen.queryAllByTestId('app-context-menu-item')).toHaveLength(2)
+    expect(screen.queryAllByTestId('app-context-menu-item-icon')).toHaveLength(2)
   })
 
   it('should render menu with label and two items', () => {
     render(
-      <ContextMenu
+      <AppContextMenu
         label="Label"
         items={[
           { label: 'Menu item 1', onClick: () => null },
@@ -48,8 +48,8 @@ describe('UI building blocks / ContextMenu', () => {
         ]}
       />
     )
-    expect(screen.queryByTestId('context-menu')).toBeDefined()
+    expect(screen.queryByTestId('app-context-menu')).toBeDefined()
     expect(screen.queryByText('Label')).toBeDefined()
-    expect(screen.queryAllByTestId('context-menu-item')).toHaveLength(2)
+    expect(screen.queryAllByTestId('app-context-menu-item')).toHaveLength(2)
   })
 })

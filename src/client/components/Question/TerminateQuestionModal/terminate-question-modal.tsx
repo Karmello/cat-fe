@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'
 import { useTerminateQuestion } from 'client/api'
-import { AppButton, ModalDialog } from 'client/ui-building-blocks'
+import { AppButton, AppModalDialog } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -52,7 +52,7 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
   }
 
   return (
-    <ModalDialog
+    <AppModalDialog
       open={showTerminateQuestionModal}
       iconName="stop circle outline"
       title={t('app.modals.terminateQuestion.header')}

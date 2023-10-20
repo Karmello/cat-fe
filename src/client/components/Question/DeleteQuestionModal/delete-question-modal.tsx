@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'
 import { useDeleteQuestion } from 'client/api'
-import { AppButton, ModalDialog } from 'client/ui-building-blocks'
+import { AppButton, AppModalDialog } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
 import globalStyles from 'src/client/styles/globals.module.scss'
@@ -61,7 +61,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
   }
 
   return (
-    <ModalDialog
+    <AppModalDialog
       open={showDeleteQuestionModal}
       iconName="remove"
       title={t('app.modals.deleteQuestion.header')}
