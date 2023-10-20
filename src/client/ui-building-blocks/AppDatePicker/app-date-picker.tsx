@@ -52,6 +52,8 @@ const AppDatePicker = (props: AppDatePickerProps) => {
         showToday={false}
         inverted={currentTheme === 'dark'}
         clearIcon={null}
+        keepOpenOnClear
+        keepOpenOnSelect
       />
     </div>
   )

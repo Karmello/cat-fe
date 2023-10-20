@@ -1,13 +1,15 @@
 .appFormInput {
   position: relative;
-}
 
-.appFormInput input {
-  font-size: 19px !important;
-}
+  input {
+    color: var(--dark-text) !important;
+    font-size: 19px !important;
+    height: 50px;
+  }
 
-.appFormInput i {
-  position: absolute !important;
-  bottom: 11px !important;
-  right: 11px !important;
+  i {
+    position: absolute !important;
+    bottom: 11px !important;
+    right: 11px !important;
+  }
 }

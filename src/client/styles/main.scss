@@ -2,11 +2,3 @@ body {
   background-color: var(--bg);
   overflow-y: scroll;
 }
-
-button {
-  cursor: pointer !important;
-}
-
-div[role='option'] {
-  color: var(--dark-text) !important;
-}

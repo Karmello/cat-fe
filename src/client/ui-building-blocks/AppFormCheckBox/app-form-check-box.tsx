@@ -2,6 +2,7 @@ import { Form } from 'client/semantic-imports'
 import { AppParagraph } from 'client/ui-building-blocks'
 
 import styles from './app-form-check-box.module.scss'
+import './app-form-check-box.scss'
 
 type AppFormCheckBoxProps = {
   currentValues: number[]
@@ -13,7 +14,7 @@ const AppFormCheckBox = (props: AppFormCheckBoxProps) => {
   const { currentValues = [], options = [], onChange } = props
 
   return (
-    <>
+    <div className="appFormCheckBox">
       {options.map(({ value, label }) => {
         const handleChange = (e, data) => {
           const newValues = []
@@ -41,7 +42,7 @@ const AppFormCheckBox = (props: AppFormCheckBoxProps) => {
           />
         )
       })}
-    </>
+    </div>
   )
 }
 

@@ -4,19 +4,6 @@
   font-weight: normal !important;
 }
 
-.hidden {
-  display: block !important;
-}
-
-.ui.checkbox {
-  min-height: 13px !important;
-}
-
-.checkbox label {
-  margin: 0 !important;
-  padding-left: 25px !important;
-}
-
 .ui.dimmer {
   padding: 0 !important;
   background-color: rgba(0, 0, 0, 0.75) !important;
@@ -25,15 +12,6 @@
 
 .modals.dimmer .ui.scrolling.modal {
   margin: 0 !important;
-}
-
-.ui.pagination.menu .item {
-  padding-left: 0;
-  padding-right: 0;
-}
-
-i.bordered.icon {
-  padding: 0.52em 0 !important;
 }
 
 @media only screen and (max-width: 768px) {
@@ -46,34 +24,10 @@ i.bordered.icon {
   }
 }
 
-i.clear.dropdown.icon {
-  height: 37px !important;
-  right: 10px !important;
-}
-
-i.clear.dropdown.icon::before {
-  font-size: 14px;
-  color: var(--icon) !important;
-}
-
 .ui.modal > .actions {
   text-align: left;
 }
 
 .ui.modal .actions > .button {
   margin-left: 0;
-}
-
-.field div[role='combobox'] a {
-  background-color: var(--btn) !important;
-  color: var(--btn-text) !important;
-  cursor: default !important;
-  text-decoration: none !important;
-  font-weight: normal !important;
-  padding: 6px 12px 6px 12px !important;
-  box-shadow: none !important;
-}
-
-.field div[role='combobox'] i {
-  color: var(--icon) !important;
 }

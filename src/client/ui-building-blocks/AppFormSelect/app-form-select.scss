@@ -9,4 +9,9 @@
   .ui.selection.dropdown .menu > .item span {
     background-color: transparent !important;
   }
+
+  div[role='listbox'],
+  div[role='option'] {
+    color: var(--dark-text) !important;
+  }
 }

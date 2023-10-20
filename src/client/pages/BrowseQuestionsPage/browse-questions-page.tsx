@@ -180,6 +180,7 @@ const BrowseQuestionsPage = () => {
         >
           <AppSegment centered size="medium">
             <SearchForm isLoading={isFetching} onSubmitClick={onSubmitClick} />
+            <AppDivider size="large" />
           </AppSegment>
         </AppFluidMenu>
       </AppSegment>

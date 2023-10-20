@@ -1,4 +1,8 @@
-.appFormAutoComplete,
-.appFormAutoComplete div[role='option'] {
-  font-size: 19px !important;
+.appFormAutoComplete {
+  div[role='combobox'],
+  div[role='option'] {
+    font-size: 19px !important;
+    color: var(--dark-text) !important;
+    height: 50px !important;
+  }
 }

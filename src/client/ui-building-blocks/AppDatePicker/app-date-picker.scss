@@ -1,9 +1,18 @@
 .appDatePicker {
+  input {
+    color: var(--dark-text) !important;
+  }
+
   .field {
     display: block !important;
   }
 
   .clndr-calendars-segment {
     width: 100%;
+  }
+
+  i[data-testid='datepicker-icon'] {
+    opacity: 1 !important;
+    color: var(--icon) !important;
   }
 }
