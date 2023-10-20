@@ -1,0 +1,12 @@
+.appFormAutoComplete {
+  .ui.selection.dropdown .menu > .item {
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    overflow: hidden !important;
+    font-weight: normal !important;
+  }
+
+  .ui.selection.dropdown .menu > .item span {
+    background-color: transparent !important;
+  }
+}
