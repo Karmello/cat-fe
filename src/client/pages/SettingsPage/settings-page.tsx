@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { SectionContainer, AppFluidMenu, IconName } from 'client/ui-building-blocks'
+import { AppSegment, AppFluidMenu, IconName } from 'client/ui-building-blocks'
 import { getAccountStatus, isAccountConfirmed } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
@@ -89,11 +89,7 @@ const SettingsPage = () => {
   if (!authUser) return null
 
   return (
-    <SectionContainer
-      iconName="settings"
-      text={t('settingsPage.header')}
-      minHeight="900px"
-    >
+    <AppSegment headerText={t('settingsPage.header')} headerIconName="settings">
       <AppFluidMenu menuItems={menuItems} defaultItemIndex={tabNo - 1}>
         <AppSettingsForm />
         <UpdateUserDetailsForm />
@@ -102,7 +98,7 @@ const SettingsPage = () => {
         <Payment />
         <DeactivateAccounForm />
       </AppFluidMenu>
-    </SectionContainer>
+    </AppSegment>
   )
 }
 

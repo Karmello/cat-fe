@@ -9,17 +9,15 @@ import { DEFAULT_THEME, FormName, RegisterFormValues } from 'client/utils'
 import { getLocalLastUserConfig, parseApiErrors, startUserSocket } from 'client/services'
 import { useEnvContext, useAppContext, usePage } from 'client/hooks'
 import { useRegisterUser } from 'client/api'
+import { AppButton, AppDivider, AppParagraph } from 'client/ui-building-blocks'
 
 import {
-  AppButton,
   NewEmailInput,
   NewUsernameInput,
   DateOfBirthPicker,
   CountryAutocomplete,
   SexCheckbox,
-  AppDivider,
-  AppParagraph,
-} from 'client/ui-building-blocks'
+} from 'client/components'
 
 import PasswordInput from './fields/password-input'
 

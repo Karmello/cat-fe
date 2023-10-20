@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
 import { UserAvatar } from 'client/components'
-import { SectionContainer } from 'client/ui-building-blocks'
+import { AppSegment } from 'client/ui-building-blocks'
 import { useGetUser } from 'client/api'
 import { usePage, useAppContext, useEnvContext } from 'client/hooks'
 import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
@@ -25,9 +25,6 @@ const ProfilePage = () => {
   const { setSettingsPageState, authUser } = useAppContext()
 
   const { data: profilePageData, refetch, isFetching, isSuccess, isError } = useGetUser()
-
-  const isProfileUserAuthUser =
-    authUser._id.toString() === profilePageData?.data.user._id.toString()
 
   useEffect(() => {
     if (pathname === '/profile') {
@@ -70,7 +67,7 @@ const ProfilePage = () => {
   })
 
   return (
-    <SectionContainer iconName="user" text={t('profilePage.header')} minHeight="auto">
+    <AppSegment headerText={t('profilePage.header')} headerIconName="user">
       <div className={styles.container}>
         {!isError && (
           <div className={styles.grid}>
@@ -92,7 +89,7 @@ const ProfilePage = () => {
         )}
         {isSuccess && <ActivityList />}
       </div>
-    </SectionContainer>
+    </AppSegment>
   )
 }
 

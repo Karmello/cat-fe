@@ -70,7 +70,7 @@ const UpdatePasswordForm = () => {
 
   return (
     <FormProvider {...form}>
-      <AppSegment centered>
+      <AppSegment centered size="medium">
         <Form onSubmit={onSubmit}>
           <CurrentPasswordInput isLoading={isUpdatingPassword} />
           <AppDivider />

@@ -57,8 +57,8 @@ export const ICON_SIZE = {
 export const SEGMENT_SIZE = {
   small: '500px',
   medium: '700px',
-  largr: '1100px',
-}
+  large: '1100px',
+} as Record<Size, string>
 
 export const DARK_COLOR = '#002e63'
 export const LIGHT_COLOR = '#fffff0'

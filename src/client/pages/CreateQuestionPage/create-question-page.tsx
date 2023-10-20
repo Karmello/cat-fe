@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 import { IQuestion, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
-import { AppButton, SectionContainer } from 'client/ui-building-blocks'
+import { AppButton, AppSegment } from 'client/ui-building-blocks'
 import { Divider } from 'client/semantic-imports'
 import { QuestionModal } from 'client/components'
 import { useCreateQuestion } from 'client/api'
@@ -114,11 +114,7 @@ const CreateQuestionPage = () => {
   return (
     <FormProvider {...form}>
       <div className={styles.containerInner}>
-        <SectionContainer
-          iconName="write"
-          text={t('createQuestionPage.header')}
-          minHeight="100vh"
-        >
+        <AppSegment headerText={t('createQuestionPage.header')} headerIconName="write">
           <div>
             {!displayPreview && (
               <>
@@ -165,7 +161,7 @@ const CreateQuestionPage = () => {
               </>
             )}
           </div>
-        </SectionContainer>
+        </AppSegment>
       </div>
       {showQuestionModal && (
         <QuestionModal questionId={questionData?.question._id.toString()} />

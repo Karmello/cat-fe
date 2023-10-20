@@ -25,9 +25,5 @@ export { default as AppParagraph } from './AppParagraph/app-paragraph'
 export { default as AppPopup } from './AppPopup/app-popup'
 export { default as AppSegment } from './AppSegment/app-segment'
 
-export { default as SectionContainer } from './SectionContainer/section-container'
-
-export * from './Form'
-
 export * from './constants'
 export * from './types'

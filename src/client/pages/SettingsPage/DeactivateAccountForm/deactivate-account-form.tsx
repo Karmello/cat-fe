@@ -35,35 +35,37 @@ const DeactivateAccounForm = () => {
   })
 
   return (
-    <AppSegment centered>
+    <AppSegment centered size="medium">
       <AppMessageBox text={t('settingsPage.deactivation.info')} />
       <AppDivider size="large" />
-      <Form onSubmit={onSubmit}>
-        <Controller
-          control={control}
-          name="deactivate"
-          rules={{
-            required: true,
-          }}
-          render={({ field: { value: deactivate, onChange } }) => {
-            return (
-              <AppFormCheckBox
-                currentValues={deactivate}
-                options={[{ value: 0, label: t('settingsPage.deactivation.label') }]}
-                onChange={onChange}
-              />
-            )
-          }}
-        />
-        <AppDivider size="large" />
-        <AppButton
-          variant="warning"
-          type="submit"
-          text={t('common.buttons.deactivate')}
-          disabled={!isDirty || Boolean(errors?.deactivate)}
-          centered
-        />
-      </Form>
+      <AppSegment size="small" centered>
+        <Form onSubmit={onSubmit}>
+          <Controller
+            control={control}
+            name="deactivate"
+            rules={{
+              required: true,
+            }}
+            render={({ field: { value: deactivate, onChange } }) => {
+              return (
+                <AppFormCheckBox
+                  currentValues={deactivate}
+                  options={[{ value: 0, label: t('settingsPage.deactivation.label') }]}
+                  onChange={onChange}
+                />
+              )
+            }}
+          />
+          <AppDivider size="large" />
+          <AppButton
+            variant="warning"
+            type="submit"
+            text={t('common.buttons.deactivate')}
+            disabled={!isDirty || Boolean(errors?.deactivate)}
+            centered
+          />
+        </Form>
+      </AppSegment>
     </AppSegment>
   )
 }

@@ -10,7 +10,6 @@ import { BrowseQuestionsFormValues, DEFAULT_THEME } from 'client/utils'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 
 import {
-  SectionContainer,
   AppFluidMenu,
   IconName,
   AppMessageBox,
@@ -147,11 +146,7 @@ const BrowseQuestionsPage = () => {
 
   return (
     <FormProvider {...form}>
-      <SectionContainer
-        iconName="search"
-        text={t('browseQuestionsPage.header')}
-        minHeight="auto"
-      >
+      <AppSegment headerText={t('browseQuestionsPage.header')} headerIconName="search">
         <AppMessageBox
           text={t('browseQuestionsPage.message')}
           imgNode={
@@ -183,11 +178,11 @@ const BrowseQuestionsPage = () => {
           }))}
           defaultItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}
         >
-          <AppSegment centered>
+          <AppSegment centered size="medium">
             <SearchForm isLoading={isFetching} onSubmitClick={onSubmitClick} />
           </AppSegment>
         </AppFluidMenu>
-      </SectionContainer>
+      </AppSegment>
       <QuestionsList
         questionsData={data}
         title={t('browseQuestionsPage.list.total', { count: data?.count })}

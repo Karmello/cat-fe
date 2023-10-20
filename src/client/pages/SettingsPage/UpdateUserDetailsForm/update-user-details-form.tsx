@@ -8,17 +8,15 @@ import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useUpdateUser } from 'client/api'
 import { useAppContext } from 'client/hooks'
 import { Form } from 'client/semantic-imports'
+import { AppButton, AppDivider, AppSegment } from 'client/ui-building-blocks'
 
 import {
-  AppButton,
   NewEmailInput,
   NewUsernameInput,
   DateOfBirthPicker,
   CountryAutocomplete,
   SexCheckbox,
-  AppDivider,
-  AppSegment,
-} from 'client/ui-building-blocks'
+} from 'client/components'
 
 const UpdateUserDetailsForm = () => {
   const { t } = useTranslation()
@@ -79,7 +77,7 @@ const UpdateUserDetailsForm = () => {
 
   return (
     <FormProvider {...form}>
-      <AppSegment centered>
+      <AppSegment centered size="medium">
         <Form onSubmit={onSubmit}>
           <NewEmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
           <AppDivider />
