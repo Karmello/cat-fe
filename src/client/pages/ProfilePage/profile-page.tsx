@@ -1,11 +1,10 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
 import { UserAvatar } from 'client/components'
-import { AppSegment } from 'client/ui-building-blocks'
+import { AppContextMenu, AppDivider, AppSegment } from 'client/ui-building-blocks'
 import { useGetUser } from 'client/api'
 import { usePage, useAppContext, useEnvContext } from 'client/hooks'
 import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
@@ -66,8 +65,19 @@ const ProfilePage = () => {
     },
   })
 
+  const isProfileUserAuthUser =
+    authUser._id.toString() === profilePageData?.data.user._id.toString()
+
   return (
-    <AppSegment headerText={t('profilePage.header')} headerIconName="user">
+    <AppSegment
+      headerText={t('profilePage.header')}
+      headerIconName="user"
+      headerRightSlot={
+        isProfileUserAuthUser ? (
+          <AppContextMenu items={contextMenuItems} pointing="top right" />
+        ) : null
+      }
+    >
       <div className={styles.container}>
         {!isError && (
           <div className={styles.grid}>
@@ -82,7 +92,7 @@ const ProfilePage = () => {
                 data={profilePageData?.data}
                 isLoading={isFetching || (!isSuccess && !isError)}
               />
-              <Divider section />
+              <AppDivider border size="large" />
               <Stats data={profilePageData?.data} />
             </div>
           </div>

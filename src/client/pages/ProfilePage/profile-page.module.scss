@@ -1,12 +1,11 @@
 .container {
   min-height: 388px;
-  padding: 0 !important;
 }
 
 .grid {
   display: flex;
   flex-flow: row-reverse wrap;
-  gap: 50px;
+  gap: 75px;
   justify-content: space-around;
 }
 

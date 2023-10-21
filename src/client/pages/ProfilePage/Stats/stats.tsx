@@ -1,14 +1,16 @@
 import { useTranslation } from 'react-i18next'
 
 import { Filter, IUser } from 'atw-shared/utils'
-import { Statistic, Divider } from 'client/semantic-imports'
 import { formatNumber } from 'client/helpers'
 import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, usePage } from 'client/hooks'
-import { AppButton } from 'client/ui-building-blocks'
-
-import globalStyles from 'client/styles/globals.module.scss'
-import styles from './stats.module.scss'
+import {
+  AppButton,
+  AppDivider,
+  AppHeader,
+  AppParagraph,
+  AppSectionLayout,
+} from 'client/ui-building-blocks'
 
 type Props = {
   data: {
@@ -43,33 +45,42 @@ const Stats = ({ data }: Props) => {
 
   return (
     <>
-      <Statistic.Group size="tiny" widths="2" color="yellow">
-        <Statistic className={styles.statistic}>
-          <Statistic.Value className={styles.statsValue}>
-            {formatNumber(data?.count?.questions)}
-          </Statistic.Value>
-          <Statistic.Label className={styles.statsLabel}>
-            {t('profilePage.stats.question', { count: data?.count.questions })}
-          </Statistic.Label>
-        </Statistic>
-        <Statistic className={styles.statistic}>
-          <Statistic.Value className={styles.statsValue}>
-            {formatNumber(data?.count?.answers)}
-          </Statistic.Value>
-          <Statistic.Label className={styles.statsLabel}>
-            {t('profilePage.stats.answer', { count: data?.count.answers })}
-          </Statistic.Label>
-        </Statistic>
-      </Statistic.Group>
-      <Divider section />
-      <div className={globalStyles.centered}>
-        <AppButton
-          variant="tertiary"
-          text={t('profilePage.buttons.goToQuestions')}
-          disabled={!enableGoToQuestionsButton}
-          onClick={onUserQuestionsClick}
-        />
-      </div>
+      <AppSectionLayout padded>
+        <div>
+          <AppHeader
+            text={formatNumber(data?.count?.questions)}
+            size="double_extra_large"
+            centered
+          />
+          <AppDivider size="small" />
+          <AppParagraph
+            text={t('profilePage.stats.question', { count: data?.count.questions })}
+            centered
+          />
+        </div>
+        <div>
+          <AppHeader
+            text={formatNumber(data?.count?.answers)}
+            size="double_extra_large"
+            centered
+          />
+          <AppDivider size="small" />
+          <AppParagraph
+            text={t('profilePage.stats.answer', { count: data?.count.answers })}
+            centered
+          />
+        </div>
+      </AppSectionLayout>
+      <AppDivider />
+      <AppButton
+        variant="secondary"
+        text={t('profilePage.buttons.goToQuestions')}
+        disabled={!enableGoToQuestionsButton}
+        onClick={onUserQuestionsClick}
+        centered
+        size="small"
+      />
+      <AppDivider size="large" />
     </>
   )
 }

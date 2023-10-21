@@ -1,11 +1,19 @@
 import { useTranslation } from 'react-i18next'
+import keys from 'lodash/keys'
 
 import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'atw-shared/utils'
-import { AppIcon, AppList, AppParagraph } from 'client/ui-building-blocks'
+import { AppHeader, AppList, AppParagraph, IconName } from 'client/ui-building-blocks'
 import { useGetUserActivity } from 'client/api'
 import { humanizeFromToNow, getQuestionUrl } from 'client/services'
 
 import styles from './activity-list.module.scss'
+
+const CONFIG = {
+  createdAt: 'write',
+  answeredAt: 'checked',
+  terminatedAt: 'terminated',
+  reportedAt: 'bug',
+} as Record<string, IconName>
 
 const ActivityList = () => {
   const { t, i18n } = useTranslation()
@@ -17,12 +25,10 @@ const ActivityList = () => {
       window.open(getQuestionUrl(item._id.toString()), '_blank')
     }
 
-    let fieldName
+    const fieldNames = keys(CONFIG)
+    const fieldName = keys(item).find(k => fieldNames.includes(k) && item[k])
 
-    if (item.createdAt) fieldName = 'createdAt'
-    else if (item.answeredAt) fieldName = 'answeredAt'
-    else if (item.terminatedAt) fieldName = 'terminatedAt'
-    else if (item.reportedAt) fieldName = 'reportedAt'
+    console.log(fieldName)
 
     const actionText =
       t('profilePage.activity', { returnObjects: true })[fieldName] +
@@ -34,15 +40,9 @@ const ActivityList = () => {
 
     return (
       <div key={i} className={styles.activityItem} onClick={onQuestionLinkClick}>
-        <div>
-          {item.createdAt && <AppIcon name="write" />}
-          {item.answeredAt && <AppIcon name="checked" />}
-          {item.terminatedAt && <AppIcon name="terminated" />}
-          {item.reportedAt && <AppIcon name="bug" />}
-        </div>
         <div className={styles.textContent}>
           <div className={styles.linkColumn}>
-            <AppParagraph text={item.text} />
+            <AppHeader text={item.text} iconName={CONFIG[fieldName]} />
           </div>
           <div className={styles.actionColumn}>
             <AppParagraph text={actionText} color="secondary" size="small" />

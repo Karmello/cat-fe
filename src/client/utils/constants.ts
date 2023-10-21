@@ -17,7 +17,7 @@ export const MIN_REQ_TIME_MS = 200
 export const QUESTION_MODAL_ENTER_MS = 150
 
 export const AVATAR_SIZE = 400
-export const COUNTRY_FLAG_SIZE = 48
+export const COUNTRY_FLAG_SIZE = 64
 
 export const DEFAULT_THEME = 'light'
 export const DEFAULT_LANG = Lang.EN

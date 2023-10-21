@@ -1,7 +1,15 @@
 import { ReactNode } from 'react'
 import { Header } from 'client/semantic-imports'
 
-import { IconName, AppParagraph, AppIcon, TextColor, TextDecoration, Size } from '..'
+import {
+  IconName,
+  AppParagraph,
+  AppIcon,
+  TextColor,
+  TextDecoration,
+  Size,
+  IconColor,
+} from '..'
 
 import styles from './app-header.module.scss'
 
@@ -11,6 +19,8 @@ type AppHeaderProps = {
   color?: TextColor
   decoration?: TextDecoration
   iconName?: IconName
+  iconColor?: IconColor
+  iconPopupText?: string
   centered?: boolean
   highlightOnHover?: boolean
   rightSlot?: ReactNode
@@ -25,6 +35,8 @@ const AppHeader = (props: AppHeaderProps) => {
     color,
     decoration,
     iconName,
+    iconColor,
+    iconPopupText,
     centered = false,
     highlightOnHover = false,
     rightSlot = null,
@@ -49,7 +61,12 @@ const AppHeader = (props: AppHeaderProps) => {
           />
           {iconName && (
             <div className={styles.iconContainer}>
-              <AppIcon name={iconName} size={size} />
+              <AppIcon
+                name={iconName}
+                color={iconColor}
+                size={size}
+                popupText={iconPopupText}
+              />
             </div>
           )}
           {rightSlot && <div className={styles.rightSlot}>{rightSlot}</div>}

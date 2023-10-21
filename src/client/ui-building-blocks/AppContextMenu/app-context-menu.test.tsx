@@ -16,28 +16,6 @@ describe('UI building blocks / AppContextMenu', () => {
     expect(screen.queryAllByTestId('app-context-menu-item')).toHaveLength(2)
   })
 
-  it('should render menu with two items with icons', () => {
-    render(
-      <AppContextMenu
-        items={[
-          {
-            label: 'Menu item 1',
-            icon: { name: 'bug', color: 'red' },
-            onClick: () => null,
-          },
-          {
-            label: 'Menu item 2',
-            icon: { name: 'close', color: 'blue' },
-            onClick: () => null,
-          },
-        ]}
-      />
-    )
-    expect(screen.queryByTestId('app-context-menu')).toBeDefined()
-    expect(screen.queryAllByTestId('app-context-menu-item')).toHaveLength(2)
-    expect(screen.queryAllByTestId('app-context-menu-item-icon')).toHaveLength(2)
-  })
-
   it('should render menu with label and two items', () => {
     render(
       <AppContextMenu

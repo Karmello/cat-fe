@@ -26,22 +26,12 @@
   color: var(--gray-text);
 }
 
-.activityItem i {
-  margin-right: 15px !important;
-  position: relative;
-  top: 2px;
-}
-
 .linkColumn {
   flex: 4;
   padding-right: 50px;
 }
 
-.linkColumn > p {
-  color: var(--text) !important;
-  line-height: 19px !important;
-}
-
-.textContent > div {
-  margin: 2px 0;
+.iconContainer {
+  padding-right: 15px;
+  border: 1px solid;
 }

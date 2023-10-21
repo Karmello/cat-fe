@@ -26,6 +26,9 @@ export type IconName =
   | 'displayPassword'
   | 'close'
   | 'bug'
+  | 'fullAccount'
+
+export type IconColor = 'green' | 'yellow'
 
 export type Size =
   | 'extra_small'

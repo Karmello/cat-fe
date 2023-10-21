@@ -28,6 +28,7 @@ export const APP_ICONS = {
   displayPassword: 'eye icon',
   close: 'close',
   bug: 'bug',
+  fullAccount: 'star',
 } as Record<IconName, string>
 
 export const AVATAR_DISPLAY_SIZE = {
@@ -53,6 +54,8 @@ export const ICON_SIZE = {
   small: '12px',
   medium: '15px',
   large: '18px',
+  extra_large: '24px',
+  double_extra_large: '28px',
 } as Record<Size, string>
 
 export const SEGMENT_SIZE = {

@@ -22,7 +22,7 @@ const AppPopup = (props: AppPopupProps) => {
       position="top center"
       mouseEnterDelay={0}
       mouseLeaveDelay={0}
-      trigger={<div>{children}</div>}
+      trigger={<div style={{ display: 'inline-block' }}>{children}</div>}
       inverted
       size="large"
     />

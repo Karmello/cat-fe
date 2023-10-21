@@ -1,24 +1,14 @@
 import { useMemo, CSSProperties } from 'react'
 
-import {
-  Dropdown,
-  Icon,
-  Header,
-  SemanticICONS,
-  SemanticCOLORS,
-} from 'client/semantic-imports'
+import { Dropdown } from 'client/semantic-imports'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './app-context-menu.module.scss'
+import AppHeader from '../AppHeader/app-header'
 
 type Props = {
   label?: string
   items: {
     label: string
-    icon?: {
-      name: SemanticICONS
-      color: SemanticCOLORS
-    }
     onClick: () => void
     hide?: boolean
     disabled?: boolean
@@ -75,20 +65,7 @@ const AppContextMenu = ({
                 disabled={item.disabled}
                 onClick={item.onClick}
               >
-                <Header
-                  as="h5"
-                  icon={
-                    item.icon ? (
-                      <Icon
-                        data-testid="app-context-menu-item-icon"
-                        {...item.icon}
-                        className={globalStyles.icon}
-                      />
-                    ) : undefined
-                  }
-                  content={item.label}
-                  className={styles.menuItemText}
-                />
+                <AppHeader text={item.label} size="small" />
               </Dropdown.Item>
             ))}
         </Dropdown.Menu>

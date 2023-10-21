@@ -92,7 +92,7 @@ const AppList = ({
           />
         </>
       )}
-      <AppLoader active={displayLoader} size="tiny" />
+      {/* <AppLoader active={displayLoader} size="tiny" /> */}
     </div>
   )
 }

@@ -1,12 +1,12 @@
 .appIcon {
-  color: var(--icon) !important;
-  width: 25px !important;
-  height: 25px !important;
-}
+  &.defaultColor {
+    color: var(--icon) !important;
+  }
 
-.centered {
-  position: relative !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  text-align: center !important;
+  &.centered {
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    text-align: center !important;
+  }
 }
