@@ -32,6 +32,7 @@ export const APP_ICONS = {
 } as Record<IconName, string>
 
 export const AVATAR_DISPLAY_SIZE = {
+  extra_small: { width: '40px', height: '40px' },
   small: { width: '65px', height: '65px' },
   medium: { width: '100px', height: '100px' },
   large: { width: '150px', height: '150px' },
@@ -50,19 +51,40 @@ export const FONT_SIZE = {
   triple_extra_large: '60px',
 } as Record<Size, string>
 
+export const LINE_HEIGHT = {
+  extra_small: '14px',
+  small: '21px',
+  medium: '24px',
+  large: '31px',
+  extra_large: '37px',
+  double_extra_large: '50px',
+  triple_extra_large: '60px',
+} as Record<Size, string>
+
 export const ICON_SIZE = {
+  extra_small: '8px',
   small: '12px',
   medium: '15px',
   large: '18px',
   extra_large: '24px',
   double_extra_large: '28px',
+  triple_extra_large: '35px',
 } as Record<Size, string>
 
 export const SEGMENT_SIZE = {
+  extra_large: '350px',
   small: '500px',
   medium: '700px',
   large: '1100px',
+  extra_small: '1350px',
+  double_extra_large: '1600px',
+  triple_extra_large: '2000px',
 } as Record<Size, string>
+
+export const BTN_FONT_SIZE = {
+  small: '16px',
+  medium: '18px',
+}
 
 export const DARK_COLOR = '#002e63'
 export const LIGHT_COLOR = '#fffff0'

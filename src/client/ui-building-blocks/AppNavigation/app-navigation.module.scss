@@ -17,14 +17,17 @@
 
 .pageSelect {
   border: none !important;
+  box-sizing: content-box !important;
+  border-right: 1px solid var(--border) !important;
   border-radius: 0 !important;
   white-space: nowrap !important;
   display: flex !important;
   align-items: center !important;
-  min-width: 185px !important;
+  padding: 1px 40px 1px 20px !important;
 }
 
-.pageSelect div {
+.pageSelect div,
+.pageSelect > div > div[role='option'] span {
   color: var(--text) !important;
 }
 

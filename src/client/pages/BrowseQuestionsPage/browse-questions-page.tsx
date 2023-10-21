@@ -149,6 +149,7 @@ const BrowseQuestionsPage = () => {
       <AppSegment headerText={t('browseQuestionsPage.header')} headerIconName="search">
         <AppMessageBox
           text={t('browseQuestionsPage.message')}
+          size="small"
           imgNode={
             <AppImage
               src={getAssetUrl(`survey-browse-${currentTheme}.png`)}
@@ -186,7 +187,7 @@ const BrowseQuestionsPage = () => {
       </AppSegment>
       <QuestionsList
         questionsData={data}
-        title={t('browseQuestionsPage.list.total', { count: data?.count })}
+        title={t('browseQuestionsPage.list.total', { count: data?.count || 0 })}
         isLoading={isLoading}
         isFetching={isFetching}
         pageSize={READ_QUESTIONS_MAX}

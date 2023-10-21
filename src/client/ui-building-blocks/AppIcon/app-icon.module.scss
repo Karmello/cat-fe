@@ -9,4 +9,8 @@
     transform: translateX(-50%) !important;
     text-align: center !important;
   }
+
+  &.pointer {
+    cursor: pointer !important;
+  }
 }

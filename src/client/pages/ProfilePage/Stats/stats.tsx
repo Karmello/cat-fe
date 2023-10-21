@@ -52,7 +52,7 @@ const Stats = ({ data }: Props) => {
             size="double_extra_large"
             centered
           />
-          <AppDivider size="small" />
+          <AppDivider size="extra_small" />
           <AppParagraph
             text={t('profilePage.stats.question', { count: data?.count.questions })}
             centered
@@ -64,7 +64,7 @@ const Stats = ({ data }: Props) => {
             size="double_extra_large"
             centered
           />
-          <AppDivider size="small" />
+          <AppDivider size="extra_small" />
           <AppParagraph
             text={t('profilePage.stats.answer', { count: data?.count.answers })}
             centered

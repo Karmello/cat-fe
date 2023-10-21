@@ -2,7 +2,7 @@ import classNames from 'classnames'
 
 import { AppPlaceHolder } from 'client/ui-building-blocks'
 
-import { TextColor, TextDecoration, FONT_SIZE, Size } from '..'
+import { TextColor, TextDecoration, FONT_SIZE, LINE_HEIGHT, Size } from '..'
 
 import styles from './app-paragraph.module.scss'
 
@@ -43,7 +43,7 @@ const AppParagraph = (props: AppParagraphProps) => {
           onClick && styles.pointer,
           loading && styles.loading
         )}
-        style={{ fontSize: FONT_SIZE[size] }}
+        style={{ fontSize: FONT_SIZE[size], lineHeight: LINE_HEIGHT[size] }}
         onClick={onClick}
         data-testid={dataTestId}
       >

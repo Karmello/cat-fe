@@ -55,7 +55,7 @@ const AppList = ({
       <AppDivider />
       {displayHeader && (
         <>
-          <Header title={title} />
+          <Header text={title} />
           <AppDivider />
         </>
       )}

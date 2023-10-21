@@ -12,6 +12,7 @@ type AppIconProps = {
   size?: Size
   color?: IconColor
   centered?: boolean
+  pointer?: boolean
   popupText?: string
   onClick?: () => void
 }
@@ -22,6 +23,7 @@ const AppIcon = (props: AppIconProps) => {
     size = 'medium',
     color,
     centered = false,
+    pointer = false,
     popupText = '',
     onClick = null,
   } = props
@@ -32,6 +34,7 @@ const AppIcon = (props: AppIconProps) => {
         className={classNames(
           styles.appIcon,
           centered && styles.centered,
+          pointer && styles.pointer,
           !color && styles.defaultColor
         )}
         name={APP_ICONS[name] as SemanticICONS}
