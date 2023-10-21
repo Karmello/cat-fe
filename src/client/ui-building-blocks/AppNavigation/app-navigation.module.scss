@@ -1,5 +1,6 @@
 .appNavigation {
-  font-size: 17px !important;
+  font-size: 19px !important;
+  border: 1px solid var(--border) !important;
 }
 
 .appNavigation > * {
@@ -18,21 +19,27 @@
 .pageSelect {
   border: none !important;
   box-sizing: content-box !important;
-  border-right: 1px solid var(--border) !important;
   border-radius: 0 !important;
   white-space: nowrap !important;
   display: flex !important;
   align-items: center !important;
   padding: 1px 40px 1px 20px !important;
+  margin-right: 1px !important;
+}
+
+.pageSelect div {
+  font-weight: bold !important;
+  background-color: var(--container-element) !important;
 }
 
 .pageSelect div,
 .pageSelect > div > div[role='option'] span {
   color: var(--text) !important;
+  border: none !important;
 }
 
 .pageSelect div:last-child {
-  max-height: 224px !important;
+  max-height: 244px !important;
 }
 
 .centered {

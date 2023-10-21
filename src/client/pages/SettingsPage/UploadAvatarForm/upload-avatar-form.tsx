@@ -148,7 +148,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             text={t('settingsPage.buttons.open')}
             disabled={isLoading}
             onClick={onOpenClick}
-            size="small"
+            // size="small"
             fullWidth
           />
           <AppDivider size="large" />
@@ -185,7 +185,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             text={t('settingsPage.buttons.reset')}
             disabled={disabled}
             onClick={onResetClick}
-            size="small"
+            // size="small"
             fullWidth
           />
           <AppDivider size="small" />
@@ -194,7 +194,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             text={t('settingsPage.buttons.clear')}
             disabled={disabled}
             onClick={onClearClick}
-            size="small"
+            // size="small"
             fullWidth
           />
           <AppDivider size="small" />
@@ -202,7 +202,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             text={t('settingsPage.buttons.upload')}
             onClick={onUploadClick}
             disabled={disabled}
-            size="small"
+            // size="small"
             fullWidth
             loading={isLoading}
           />

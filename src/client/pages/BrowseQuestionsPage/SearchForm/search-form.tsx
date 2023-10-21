@@ -138,7 +138,6 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
             id="search-form-submit-btn"
             text={t('common.buttons.search')}
             loading={isSubmitting}
-            size="small"
           />
           <AppButton
             variant="tertiary"
@@ -146,7 +145,6 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
             type="reset"
             onClick={onClearClick}
             disabled={!isDirty || isLoading}
-            size="small"
           />
         </AppButtonGroup>
       </Form>

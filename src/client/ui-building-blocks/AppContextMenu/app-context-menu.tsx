@@ -62,7 +62,7 @@ const AppContextMenu = ({
                 disabled={item.disabled}
                 onClick={item.onClick}
               >
-                <AppHeader text={item.label} size="small" />
+                <AppHeader text={item.label} size="small" color="light" />
               </Dropdown.Item>
             ))}
         </Dropdown.Menu>

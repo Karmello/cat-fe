@@ -55,6 +55,7 @@ const ActivityList = () => {
           </div>
           <div className={styles.actionColumn}>
             <AppParagraph text={actionText} color="secondary" size="small" />
+            <AppDivider size="extra_small" />
           </div>
         </div>
       </div>

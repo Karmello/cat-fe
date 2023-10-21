@@ -54,7 +54,7 @@ const HomePage = () => {
             <Stats stats={stats.data} />
           </div>
         </div>
-        <AppDivider border size="large" />
+        <AppDivider size="large" />
         <Steps />
         <AppDivider size="extra_large" />
         <UsersList />
