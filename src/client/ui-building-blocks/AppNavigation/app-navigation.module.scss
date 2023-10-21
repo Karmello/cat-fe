@@ -31,6 +31,10 @@
   color: var(--text) !important;
 }
 
+.pageSelect div:last-child {
+  max-height: 448px !important;
+}
+
 .centered {
   text-align: center;
 }
