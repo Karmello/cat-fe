@@ -33,6 +33,5 @@ $defaultGap: 20px;
 
   &.list > *:not(:last-child) {
     border-bottom: 1px solid var(--border);
-    // border-top: 5px solid transparent;
   }
 }

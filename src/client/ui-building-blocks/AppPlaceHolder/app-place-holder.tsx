@@ -1,6 +1,8 @@
 import { ReactNode } from 'react'
 
 import { Placeholder } from 'client/semantic-imports'
+import { getLocalLastUserConfig } from 'client/services'
+import { DEFAULT_THEME } from 'client/utils'
 
 import styles from './app-place-holder.module.scss'
 
@@ -17,8 +19,15 @@ const AppPlaceHolder = (props: AppPlaceHolderProps) => {
     return children
   }
 
+  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
+
   return (
-    <Placeholder className={styles.appPlaceHolder} style={{ width }} fluid>
+    <Placeholder
+      className={styles.appPlaceHolder}
+      style={{ width }}
+      fluid
+      inverted={currentTheme === 'dark'}
+    >
       {children}
     </Placeholder>
   )

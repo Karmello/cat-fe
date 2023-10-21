@@ -2,16 +2,16 @@ import { useTranslation } from 'react-i18next'
 import keys from 'lodash/keys'
 
 import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'atw-shared/utils'
+import { useGetUserActivity } from 'client/api'
+import { humanizeFromToNow, getQuestionUrl } from 'client/services'
+
 import {
-  AppDivider,
   AppHeader,
   AppIcon,
   AppList,
   AppParagraph,
   IconName,
 } from 'client/ui-building-blocks'
-import { useGetUserActivity } from 'client/api'
-import { humanizeFromToNow, getQuestionUrl } from 'client/services'
 
 import styles from './activity-list.module.scss'
 
@@ -51,11 +51,9 @@ const ActivityList = () => {
         <div className={styles.textContent}>
           <div className={styles.linkColumn}>
             <AppHeader text={item.text} />
-            <AppDivider size="extra_small" />
           </div>
           <div className={styles.actionColumn}>
             <AppParagraph text={actionText} color="secondary" size="small" />
-            <AppDivider size="extra_small" />
           </div>
         </div>
       </div>

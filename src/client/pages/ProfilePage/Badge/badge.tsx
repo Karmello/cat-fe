@@ -92,7 +92,6 @@ const Badge = ({ data, isLoading }: Props) => {
           src={src}
           width={COUNTRY_FLAG_SIZE + 'px'}
           height={COUNTRY_FLAG_SIZE + 'px'}
-          loading={isLoading}
         />
       </AppPopup>
     </>
