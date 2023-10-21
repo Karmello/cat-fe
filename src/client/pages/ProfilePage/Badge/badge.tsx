@@ -82,6 +82,7 @@ const Badge = ({ data, isLoading }: Props) => {
       <AppDivider size="extra_small" />
       <AppParagraph
         text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}
+        size="small"
         color="secondary"
         loading={isLoading}
       />
