@@ -49,10 +49,7 @@ const AppContextMenu = ({
         pointing={pointing}
         loading={isLoading}
         disabled={disabled}
-        style={{
-          ...style,
-          width: style.width || '42px',
-        }}
+        style={style}
         className={styles.dropdown}
       >
         <Dropdown.Menu className={styles.menu}>

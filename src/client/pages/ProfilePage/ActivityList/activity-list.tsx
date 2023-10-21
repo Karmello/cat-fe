@@ -28,8 +28,6 @@ const ActivityList = () => {
     const fieldNames = keys(CONFIG)
     const fieldName = keys(item).find(k => fieldNames.includes(k) && item[k])
 
-    console.log(fieldName)
-
     const actionText =
       t('profilePage.activity', { returnObjects: true })[fieldName] +
       ' ' +

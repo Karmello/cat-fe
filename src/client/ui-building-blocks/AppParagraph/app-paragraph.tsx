@@ -1,5 +1,7 @@
 import classNames from 'classnames'
 
+import { AppPlaceHolder } from 'client/ui-building-blocks'
+
 import { TextColor, TextDecoration, FONT_SIZE, Size } from '..'
 
 import styles from './app-paragraph.module.scss'
@@ -10,6 +12,7 @@ type AppParagraphProps = {
   color?: TextColor
   decoration?: TextDecoration
   centered?: boolean
+  loading?: boolean
   highlightOnHover?: boolean
   dataTestId?: string
   onClick?: (e) => void
@@ -22,27 +25,31 @@ const AppParagraph = (props: AppParagraphProps) => {
     color = 'primary',
     decoration,
     centered = false,
+    loading = false,
     highlightOnHover = false,
     dataTestId,
     onClick,
   } = props
 
   return (
-    <p
-      className={classNames(
-        styles.appParagraph,
-        centered && styles.centered,
-        styles[color],
-        highlightOnHover && styles.highlightOnHover,
-        decoration && styles[decoration],
-        onClick && styles.pointer
-      )}
-      style={{ fontSize: FONT_SIZE[size] }}
-      onClick={onClick}
-      data-testid={dataTestId}
-    >
-      {text}
-    </p>
+    <AppPlaceHolder loading={loading}>
+      <p
+        className={classNames(
+          styles.appParagraph,
+          centered && styles.centered,
+          styles[color],
+          highlightOnHover && styles.highlightOnHover,
+          decoration && styles[decoration],
+          onClick && styles.pointer,
+          loading && styles.loading
+        )}
+        style={{ fontSize: FONT_SIZE[size] }}
+        onClick={onClick}
+        data-testid={dataTestId}
+      >
+        {!loading ? text : '...'}
+      </p>
+    </AppPlaceHolder>
   )
 }
 

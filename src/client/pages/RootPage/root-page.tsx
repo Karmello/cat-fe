@@ -147,7 +147,7 @@ const RootPage = () => {
 
   return useMemo(() => {
     if (isAppLoading) {
-      return <AppLoader active />
+      return <AppLoader centered />
     }
 
     if (['/', '/auth'].includes(pathname) && authUser) {

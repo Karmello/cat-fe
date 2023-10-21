@@ -34,6 +34,8 @@ describe('UI building blocks / AppList', () => {
             item
           </div>
         )}
+        isLoading={false}
+        isFetching={false}
       />
     )
     expect(screen.queryByTestId('app-list')).toBeDefined()
@@ -50,6 +52,8 @@ describe('UI building blocks / AppList', () => {
             item
           </div>
         )}
+        isLoading={false}
+        isFetching={false}
       />
     )
     expect(screen.queryByTestId('list')).toBeDefined()
@@ -88,6 +92,8 @@ describe('UI building blocks / AppList', () => {
             item
           </div>
         )}
+        isLoading={false}
+        isFetching={false}
       />
     )
     const scrollTopBtn = screen.getByTestId('scroll-top-btn')

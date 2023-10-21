@@ -60,39 +60,37 @@ const AppList = ({
         </>
       )}
       {displayNavigation && (
-        <>
-          <AppNavigation
-            data={data}
-            isDisabled={isLoading || isFetching}
-            pageSize={pageSize}
-            activePage={activePage}
-            onPageChange={onPageChange}
-            centered
-          />
-          <AppDivider size="large" />
-        </>
+        <AppNavigation
+          data={data}
+          isDisabled={isLoading || isFetching}
+          pageSize={pageSize}
+          activePage={activePage}
+          onPageChange={onPageChange}
+          centered
+        />
       )}
-      <AppGridLayout variant={gridLayoutVariant}>
-        {data.data?.map(renderItem)}
-      </AppGridLayout>
-      {displayNoItemsInfo && (
-        <AppParagraph text={noItemsMsg || t('common.info.nothingToDisplay')} centered />
-      )}
-      {displayScrollTopBtn && (
-        <>
-          <AppDivider size="extra_large" />
-          <AppButton
-            variant="secondary"
-            iconName="scrollTop"
-            size="small"
-            centered
-            onClick={scrollToTop}
-            data-testid="scroll-top-btn"
-            aria-label="Scroll top button"
-          />
-        </>
-      )}
-      {/* <AppLoader active={displayLoader} size="tiny" /> */}
+      <AppLoader active={displayLoader}>
+        <AppGridLayout variant={gridLayoutVariant}>
+          {data.data?.map(renderItem)}
+        </AppGridLayout>
+        {displayNoItemsInfo && (
+          <AppParagraph text={noItemsMsg || t('common.info.nothingToDisplay')} centered />
+        )}
+        {displayScrollTopBtn && (
+          <>
+            <AppDivider size="extra_large" />
+            <AppButton
+              variant="secondary"
+              iconName="scrollTop"
+              size="small"
+              centered
+              onClick={scrollToTop}
+              dataTestId="scroll-top-btn"
+              aria-label="Scroll top button"
+            />
+          </>
+        )}
+      </AppLoader>
     </div>
   )
 }

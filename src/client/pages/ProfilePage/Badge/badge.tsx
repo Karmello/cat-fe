@@ -10,7 +10,6 @@ import {
   AppDivider,
   AppHeader,
   AppImage,
-  AppLoader,
   AppParagraph,
   AppPopup,
 } from 'client/ui-building-blocks'
@@ -57,15 +56,17 @@ const Badge = ({ data, isLoading }: Props) => {
   const displayEmailConfirmedIcon =
     isProfileUserAuthUser && isAccountConfirmed(accountStatus)
 
+  const timePassed = humanizeFromToNow(data?.user.config.registeredAt, i18n.language)
+
   return (
     <>
-      {/* <AppLoader active={isLoading} size="tiny" /> */}
       <AppHeader
         text={formatUsername(data?.user.username)}
         size="double_extra_large"
         iconName={displayFullAccountIcon ? 'fullAccount' : null}
         iconColor="yellow"
         iconPopupText={t('profilePage.badge.fullAccount')}
+        loading={isLoading}
       />
       <AppDivider />
       <AppHeader
@@ -76,13 +77,13 @@ const Badge = ({ data, isLoading }: Props) => {
         onClick={() => {
           window.location.href = 'mailto:' + data?.user.email
         }}
+        loading={isLoading}
       />
       <AppDivider size="extra_small" />
       <AppParagraph
-        text={t('profilePage.badge.userSinceInfo', {
-          timePassed: humanizeFromToNow(data?.user.config.registeredAt, i18n.language),
-        })}
+        text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}
         color="secondary"
+        loading={isLoading}
       />
       <AppDivider size="small" />
       <AppPopup text={countryLabel}>
@@ -90,6 +91,7 @@ const Badge = ({ data, isLoading }: Props) => {
           src={src}
           width={COUNTRY_FLAG_SIZE + 'px'}
           height={COUNTRY_FLAG_SIZE + 'px'}
+          loading={isLoading}
         />
       </AppPopup>
     </>

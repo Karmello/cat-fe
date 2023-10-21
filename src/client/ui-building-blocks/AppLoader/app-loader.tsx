@@ -1,21 +1,36 @@
-import { useMemo } from 'react'
-import { Loader as SemanticLoader, LoaderProps } from 'client/semantic-imports'
+import { ReactNode } from 'react'
+import classNames from 'classnames'
+
+import { Loader } from 'client/semantic-imports'
+
+import AppDivider from '../AppDivider/app-divider'
 
 import styles from './app-loader.module.scss'
 
-const AppLoader = (props: LoaderProps) => {
-  return useMemo(() => {
-    if (!props.active) return null
+type AppLoaderProps = {
+  children?: ReactNode
+  active?: boolean
+  centered?: boolean
+}
 
-    return (
-      <SemanticLoader
+const AppLoader = (props: AppLoaderProps) => {
+  const { children = null, active = true, centered = false } = props
+
+  if (!active) {
+    return children
+  }
+
+  return (
+    <>
+      <AppDivider size="large" />
+      <Loader
         data-testid="app-loader"
-        className={styles.appLoader}
+        className={classNames(styles.appLoader, centered && styles.centered)}
         size="small"
-        {...props}
+        active
       />
-    )
-  }, [props])
+    </>
+  )
 }
 
 export default AppLoader

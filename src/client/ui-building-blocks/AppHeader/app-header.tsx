@@ -22,6 +22,7 @@ type AppHeaderProps = {
   iconColor?: IconColor
   iconPopupText?: string
   centered?: boolean
+  loading?: boolean
   highlightOnHover?: boolean
   rightSlot?: ReactNode
   dataTestId?: string
@@ -38,6 +39,7 @@ const AppHeader = (props: AppHeaderProps) => {
     iconColor,
     iconPopupText,
     centered = false,
+    loading = false,
     highlightOnHover = false,
     rightSlot = null,
     dataTestId,
@@ -55,6 +57,7 @@ const AppHeader = (props: AppHeaderProps) => {
             color={color}
             decoration={decoration}
             centered={centered}
+            loading={loading}
             highlightOnHover={highlightOnHover}
             dataTestId={dataTestId}
             onClick={onClick}

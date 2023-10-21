@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 
 import { Icon, Pagination, Dropdown } from 'client/semantic-imports'
 
+import AppDivider from '../AppDivider/app-divider'
+
 import styles from './app-navigation.module.scss'
 
 type Props = {
@@ -50,12 +52,12 @@ const AppNavigation = ({
     )
   }, [activePage, totalPages, onPageChange, t])
 
-  if (activePage === undefined || !onPageChange) {
+  if (activePage === undefined || !onPageChange || totalPages <= 1) {
     return null
   }
 
   return (
-    <div data-testid="app-navigation" className={centered && styles.centered}>
+    <div data-testid="app-navigation" className={centered ? styles.centered : undefined}>
       <Pagination
         className={styles.appNavigation}
         disabled={isDisabled}
@@ -96,6 +98,7 @@ const AppNavigation = ({
         }}
         pageItem={{ content: PageSelect }}
       />
+      <AppDivider size="large" />
     </div>
   )
 }
