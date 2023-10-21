@@ -3,6 +3,7 @@ import keys from 'lodash/keys'
 
 import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'atw-shared/utils'
 import {
+  AppDivider,
   AppHeader,
   AppIcon,
   AppList,
@@ -50,6 +51,7 @@ const ActivityList = () => {
         <div className={styles.textContent}>
           <div className={styles.linkColumn}>
             <AppHeader text={item.text} />
+            <AppDivider size="extra_small" />
           </div>
           <div className={styles.actionColumn}>
             <AppParagraph text={actionText} color="secondary" size="small" />
