@@ -5,7 +5,6 @@ import { Form } from 'client/semantic-imports'
 import { AppParagraph, AppDivider } from 'client/ui-building-blocks'
 
 import styles from './app-form-auto-complete.module.scss'
-import './app-form-auto-complete.scss'
 
 type AppFormAutoCompleteProps = {
   label: string
@@ -33,32 +32,30 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
   } = props
 
   return (
-    <div className="appFormAutoComplete">
-      <Form.Dropdown
-        className={styles.appFormAutoComplete}
-        label={
-          <>
-            <AppParagraph text={label} size="small" />
-            <AppDivider size="extra_small" />
-          </>
+    <Form.Dropdown
+      className={styles.appFormAutoComplete}
+      label={
+        <>
+          <AppParagraph text={label} size="small" />
+          <AppDivider size="extra_small" />
+        </>
+      }
+      placeholder={placeholder}
+      value={value}
+      options={options}
+      onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
+        if (e) {
+          e.target.value = String(data.value)
+          onChange(e, data)
         }
-        placeholder={placeholder}
-        value={value}
-        options={options}
-        onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
-          if (e) {
-            e.target.value = String(data.value)
-            onChange(e, data)
-          }
-        }}
-        search
-        selection
-        multiple={multiple}
-        loading={isLoading}
-        disabled={disabled}
-        error={error ? { content: error, pointing: 'below' } : null}
-      />
-    </div>
+      }}
+      search
+      selection
+      multiple={multiple}
+      loading={isLoading}
+      disabled={disabled}
+      error={error ? { content: error, pointing: 'below' } : null}
+    />
   )
 }
 
