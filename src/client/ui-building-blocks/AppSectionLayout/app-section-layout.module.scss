@@ -2,7 +2,7 @@
 
 $gapSize: 25px;
 
-.appDividedLayout {
+.appSectionLayout {
   display: flex;
   flex-direction: column;
   column-gap: $gapSize;
@@ -14,7 +14,7 @@ $gapSize: 25px;
   flex-wrap: wrap;
 }
 
-.appDividedLayout.padded .childContainer {
+.appSectionLayout.padded .childContainer {
   padding: 5px $gapSize;
 }
 
@@ -32,7 +32,7 @@ $gapSize: 25px;
 }
 
 @media only screen and (min-width: $desktop-breakpoint) {
-  .appDividedLayout {
+  .appSectionLayout {
     flex-direction: row;
   }
 

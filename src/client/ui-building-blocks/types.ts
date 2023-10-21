@@ -25,6 +25,7 @@ export type IconName =
   | 'hidePassword'
   | 'displayPassword'
   | 'close'
+  | 'bug'
 
 export type Size =
   | 'extra_small'
@@ -48,3 +49,5 @@ export type TextColor =
   | 'inverted'
 
 export type TextDecoration = 'none' | 'underlined' | 'lineThrough'
+
+export type GridLayoutVariant = 'relaxed' | 'grid' | 'list'

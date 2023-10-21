@@ -6,7 +6,7 @@ import { formatNumber } from 'client/helpers'
 import {
   AppDivider,
   AppHeader,
-  AppDividedLayout,
+  AppSectionLayout,
   AppParagraph,
 } from 'client/ui-building-blocks'
 
@@ -34,7 +34,7 @@ const Stats = ({ stats }: Props) => {
 
     return (
       <div data-testid="home-stats">
-        <AppDividedLayout padded>
+        <AppSectionLayout padded>
           <div>
             <AppHeader text={usersCount} size="triple_extra_large" centered />
             <AppDivider />
@@ -50,7 +50,7 @@ const Stats = ({ stats }: Props) => {
             <AppDivider />
             <AppParagraph text={answersLabel} centered />
           </div>
-        </AppDividedLayout>
+        </AppSectionLayout>
       </div>
     )
   }, [stats, t])

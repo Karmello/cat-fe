@@ -5,14 +5,13 @@ import {
   AppButton,
   AppDivider,
   AppLoader,
-  AppListLayout,
+  AppGridLayout,
   AppParagraph,
   AppNavigation,
+  GridLayoutVariant,
 } from '..'
 
 import Header from './Header/header'
-
-import styles from './app-list.module.scss'
 
 type Props = {
   data?: { count: number; data: unknown[] }
@@ -23,7 +22,7 @@ type Props = {
   noItemsMsg?: string
   pageSize?: number
   activePage?: number
-  isGrid?: boolean
+  gridLayoutVariant?: GridLayoutVariant
   onPageChange?: (pageNo: number) => void
 }
 
@@ -40,7 +39,7 @@ const AppList = ({
   noItemsMsg,
   pageSize,
   activePage,
-  isGrid,
+  gridLayoutVariant = 'relaxed',
   onPageChange,
 }: Props) => {
   const { t } = useTranslation()
@@ -52,7 +51,7 @@ const AppList = ({
   const displayLoader = isLoading || (isFetching && !data?.data.length)
 
   return (
-    <div data-testid="app-list" className={styles.appList}>
+    <div data-testid="app-list">
       <AppDivider />
       {displayHeader && (
         <>
@@ -73,7 +72,9 @@ const AppList = ({
           <AppDivider size="large" />
         </>
       )}
-      <AppListLayout grid={isGrid}>{data.data?.map(renderItem)}</AppListLayout>
+      <AppGridLayout variant={gridLayoutVariant}>
+        {data.data?.map(renderItem)}
+      </AppGridLayout>
       {displayNoItemsInfo && (
         <AppParagraph text={noItemsMsg || t('common.info.nothingToDisplay')} centered />
       )}

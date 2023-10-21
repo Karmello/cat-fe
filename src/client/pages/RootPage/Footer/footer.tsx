@@ -9,7 +9,7 @@ import {
   AppButton,
   AppParagraph,
   AppHeader,
-  AppDividedLayout,
+  AppSectionLayout,
   AppDivider,
   AppImage,
 } from 'client/ui-building-blocks'
@@ -34,7 +34,7 @@ const Footer = () => {
   return (
     <>
       <div data-testid="footer" className={styles.footer}>
-        <AppDividedLayout border inverted={currentTheme === Theme.light}>
+        <AppSectionLayout border inverted={currentTheme === Theme.light}>
           <div>
             <AppHeader
               text={t('rootPage.footer.section1.header')}
@@ -104,7 +104,7 @@ const Footer = () => {
             />
             <AppDivider />
           </div>
-        </AppDividedLayout>
+        </AppSectionLayout>
       </div>
     </>
   )

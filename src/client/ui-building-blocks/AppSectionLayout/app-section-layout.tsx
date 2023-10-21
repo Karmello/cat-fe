@@ -3,9 +3,9 @@ import classNames from 'classnames'
 
 import { AppDivider } from '..'
 
-import styles from './app-divided-layout.module.scss'
+import styles from './app-section-layout.module.scss'
 
-type AppDividedLayoutProps = {
+type AppSectionLayoutProps = {
   children: ReactNode[]
   border?: boolean
   inverted?: boolean
@@ -13,7 +13,7 @@ type AppDividedLayoutProps = {
   padded?: boolean
 }
 
-const AppDividedLayout = (props: AppDividedLayoutProps) => {
+const AppSectionLayout = (props: AppSectionLayoutProps) => {
   const {
     children,
     border = false,
@@ -25,7 +25,7 @@ const AppDividedLayout = (props: AppDividedLayoutProps) => {
   return (
     <div
       className={classNames(
-        styles.appDividedLayout,
+        styles.appSectionLayout,
         autoWrap && styles.autoWrap,
         padded && styles.padded
       )}
@@ -48,4 +48,4 @@ const AppDividedLayout = (props: AppDividedLayoutProps) => {
   )
 }
 
-export default AppDividedLayout
+export default AppSectionLayout

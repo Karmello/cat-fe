@@ -1,12 +1,10 @@
 import { useTranslation } from 'react-i18next'
 
 import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'atw-shared/utils'
-import { Icon } from 'client/semantic-imports'
-import { AppList } from 'client/ui-building-blocks'
+import { AppIcon, AppList, AppParagraph } from 'client/ui-building-blocks'
 import { useGetUserActivity } from 'client/api'
 import { humanizeFromToNow, getQuestionUrl } from 'client/services'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './activity-list.module.scss'
 
 const ActivityList = () => {
@@ -19,37 +17,35 @@ const ActivityList = () => {
       window.open(getQuestionUrl(item._id.toString()), '_blank')
     }
 
+    let fieldName
+
+    if (item.createdAt) fieldName = 'createdAt'
+    else if (item.answeredAt) fieldName = 'answeredAt'
+    else if (item.terminatedAt) fieldName = 'terminatedAt'
+    else if (item.reportedAt) fieldName = 'reportedAt'
+
+    const actionText =
+      t('profilePage.activity', { returnObjects: true })[fieldName] +
+      ' ' +
+      humanizeFromToNow(
+        item.createdAt || item.answeredAt || item.terminatedAt || item.reportedAt,
+        i18n.language
+      )
+
     return (
       <div key={i} className={styles.activityItem} onClick={onQuestionLinkClick}>
         <div>
-          {item.createdAt && <Icon name="write" className={globalStyles.icon} />}
-          {item.answeredAt && <Icon name="check" className={globalStyles.icon} />}
-          {item.terminatedAt && (
-            <Icon name="stop circle outline" className={globalStyles.icon} />
-          )}
-          {item.reportedAt && <Icon name="bug" className={globalStyles.icon} />}
+          {item.createdAt && <AppIcon name="write" />}
+          {item.answeredAt && <AppIcon name="checked" />}
+          {item.terminatedAt && <AppIcon name="terminated" />}
+          {item.reportedAt && <AppIcon name="bug" />}
         </div>
         <div className={styles.textContent}>
           <div className={styles.linkColumn}>
-            <p>{item.text}</p>
+            <AppParagraph text={item.text} />
           </div>
           <div className={styles.actionColumn}>
-            <p>
-              {item.createdAt && <span>{t('profilePage.activity.created')}</span>}
-              {item.answeredAt && <span>{t('profilePage.activity.answered')}</span>}
-              {item.terminatedAt && <span>{t('profilePage.activity.terminated')}</span>}
-              {item.reportedAt && <span>{t('profilePage.activity.reported')}</span>}
-              &nbsp;
-              <span>
-                {humanizeFromToNow(
-                  item.createdAt ||
-                    item.answeredAt ||
-                    item.terminatedAt ||
-                    item.reportedAt,
-                  i18n.language
-                )}
-              </span>
-            </p>
+            <AppParagraph text={actionText} color="secondary" size="small" />
           </div>
         </div>
       </div>
@@ -57,16 +53,15 @@ const ActivityList = () => {
   }
 
   return (
-    <div className={styles.activityList}>
-      <AppList
-        data={{ count: activityData?.data.length, data: activityData?.data }}
-        renderItem={renderActivityItem}
-        title={t('profilePage.activity.title')}
-        isLoading={isLoading}
-        isFetching={isFetching}
-        pageSize={ACTIVITY_LIST_MAX_ITEMS}
-      />
-    </div>
+    <AppList
+      data={{ count: activityData?.data.length, data: activityData?.data }}
+      renderItem={renderActivityItem}
+      title={t('profilePage.activity.title')}
+      isLoading={isLoading}
+      isFetching={isFetching}
+      pageSize={ACTIVITY_LIST_MAX_ITEMS}
+      gridLayoutVariant="list"
+    />
   )
 }
 

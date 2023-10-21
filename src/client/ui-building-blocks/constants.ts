@@ -27,6 +27,7 @@ export const APP_ICONS = {
   hidePassword: 'eye slash',
   displayPassword: 'eye icon',
   close: 'close',
+  bug: 'bug',
 } as Record<IconName, string>
 
 export const AVATAR_DISPLAY_SIZE = {
