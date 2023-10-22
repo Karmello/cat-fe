@@ -23,6 +23,7 @@ type AppHeaderProps = {
   iconPopupText?: string
   centered?: boolean
   loading?: boolean
+  disabled?: boolean
   highlightOnHover?: boolean
   rightSlot?: ReactNode
   dataTestId?: string
@@ -40,6 +41,7 @@ const AppHeader = (props: AppHeaderProps) => {
     iconPopupText,
     centered = false,
     loading = false,
+    disabled = false,
     highlightOnHover = false,
     rightSlot = null,
     dataTestId,
@@ -58,6 +60,7 @@ const AppHeader = (props: AppHeaderProps) => {
             decoration={decoration}
             centered={centered}
             loading={loading}
+            disabled={disabled}
             highlightOnHover={highlightOnHover}
             dataTestId={dataTestId}
             onClick={onClick}

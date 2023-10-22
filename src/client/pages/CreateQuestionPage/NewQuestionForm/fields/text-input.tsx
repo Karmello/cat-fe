@@ -1,9 +1,8 @@
-import { useCallback } from 'react'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext, Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { QUESTION_INPUT_MAX_LENGTH } from 'atw-shared/utils'
-import { Form } from 'client/semantic-imports'
+import { AppFormInput } from 'client/ui-building-blocks'
 
 type Props = {
   isLoading: boolean
@@ -13,30 +12,30 @@ const TextInput = ({ isLoading }: Props) => {
   const { t } = useTranslation()
 
   const {
-    register,
+    control,
     formState: { errors },
   } = useFormContext()
 
-  const textInput = useCallback(() => {
-    return (
-      <input
-        {...register('text', {
-          required: t('common.validation.required'),
-        })}
-        maxLength={QUESTION_INPUT_MAX_LENGTH}
-        autoComplete="off"
-        placeholder={errors.text?.message as string}
-        spellCheck={false}
-      />
-    )
-  }, [t, register, errors.text])
-
   return (
-    <Form.Input
-      control={textInput}
-      label={t('createQuestionPage.fields.yourQuestion')}
-      disabled={isLoading}
-      error={Boolean(errors.text)}
+    <Controller
+      control={control}
+      name="text"
+      rules={{
+        required: t('common.validation.required'),
+      }}
+      render={({ field: { value, onChange } }) => {
+        return (
+          <AppFormInput
+            value={value}
+            onChange={onChange}
+            label={t('createQuestionPage.fields.yourQuestion')}
+            placeholder={errors.text?.message as string}
+            disabled={isLoading}
+            maxLength={QUESTION_INPUT_MAX_LENGTH}
+            error={String(errors.text?.message || '')}
+          />
+        )
+      }}
     />
   )
 }

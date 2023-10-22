@@ -15,7 +15,6 @@ export default {
       categories: {
         label: 'Categories',
         placeholder: 'select ...',
-        noResultsMessage: 'Nothing to display',
       },
       search: {
         label: 'Text',
@@ -45,7 +44,6 @@ export default {
       categories: {
         label: 'Kategorie',
         placeholder: 'wybierz ...',
-        noResultsMessage: 'Pusto',
       },
       search: {
         label: 'Tekst',

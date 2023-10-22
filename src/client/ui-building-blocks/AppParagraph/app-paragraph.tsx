@@ -13,6 +13,7 @@ type AppParagraphProps = {
   decoration?: TextDecoration
   centered?: boolean
   loading?: boolean
+  disabled?: boolean
   highlightOnHover?: boolean
   dataTestId?: string
   onClick?: (e) => void
@@ -26,6 +27,7 @@ const AppParagraph = (props: AppParagraphProps) => {
     decoration,
     centered = false,
     loading = false,
+    disabled = false,
     highlightOnHover = false,
     dataTestId,
     onClick,
@@ -38,10 +40,11 @@ const AppParagraph = (props: AppParagraphProps) => {
           styles.appParagraph,
           centered && styles.centered,
           styles[color],
-          highlightOnHover && styles.highlightOnHover,
+          !disabled && highlightOnHover && styles.highlightOnHover,
           decoration && styles[decoration],
-          onClick && styles.pointer,
-          loading && styles.loading
+          !disabled && onClick && styles.pointer,
+          loading && styles.loading,
+          disabled && styles.disabled
         )}
         style={{ fontSize: FONT_SIZE[size], lineHeight: LINE_HEIGHT[size] }}
         onClick={onClick}

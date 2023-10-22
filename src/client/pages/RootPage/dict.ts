@@ -63,7 +63,7 @@ export default {
       },
       create: 'Dodaj',
       menu: {
-        label: 'Użytkownik',
+        label: 'Konto',
         items: {
           profile: 'Profil',
           settings: 'Ustawienia',

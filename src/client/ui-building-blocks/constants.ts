@@ -72,11 +72,11 @@ export const ICON_SIZE = {
 } as Record<Size, string>
 
 export const SEGMENT_SIZE = {
-  extra_large: '350px',
+  extra_small: '350px',
   small: '500px',
   medium: '700px',
   large: '1100px',
-  extra_small: '1350px',
+  extra_large: '1350px',
   double_extra_large: '1600px',
   triple_extra_large: '2000px',
 } as Record<Size, string>

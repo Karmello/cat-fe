@@ -2,7 +2,7 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { QUESTION_MAX_NUM_OF_CATEGORIES } from 'atw-shared/utils'
-import { Form, Dropdown } from 'client/semantic-imports'
+import { AppFormAutoComplete } from 'client/ui-building-blocks'
 import { useGetQuestionCategories } from 'client/api'
 
 type Props = {
@@ -39,31 +39,21 @@ const CategoriesAutocomplete = ({ isLoading }: Props) => {
       }}
       render={({ field: { value, onChange } }) => {
         return (
-          <Form.Dropdown
+          <AppFormAutoComplete
+            value={value}
+            options={categories ? categories[i18n.language.toLowerCase()] : []}
             label={t('createQuestionPage.fields.categories.label')}
-            disabled={isFetchingCategories}
-            control={() => (
-              <Dropdown
-                options={categories ? categories[i18n.language.toLowerCase()] : []}
-                value={value}
-                onChange={(e, data) => {
-                  if ((data.value as string[]).length > QUESTION_MAX_NUM_OF_CATEGORIES)
-                    return
-                  onChange({ target: { value: data.value } })
-                }}
-                loading={isFetchingCategories}
-                placeholder={t('createQuestionPage.fields.categories.placeholder')}
-                noResultsMessage={t(
-                  'createQuestionPage.fields.categories.noResultsMessage'
-                )}
-                search
-                selection
-                fluid
-                multiple
-                disabled={isLoading}
-              />
-            )}
-            error={Boolean(errors.categories)}
+            placeholder={t('createQuestionPage.fields.categories.placeholder')}
+            isLoading={isFetchingCategories}
+            disabled={isLoading || isFetchingCategories}
+            onChange={(e, data) => {
+              if ((data.value as string[]).length > QUESTION_MAX_NUM_OF_CATEGORIES) {
+                return
+              }
+              onChange({ target: { value: data.value } })
+            }}
+            multiple
+            error={String(errors.categories?.message || '')}
           />
         )
       }}

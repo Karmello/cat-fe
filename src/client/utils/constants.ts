@@ -16,7 +16,7 @@ export const TEN_MINUTES_IN_MS = 1000 * 60 * 10
 export const MIN_REQ_TIME_MS = 200
 export const QUESTION_MODAL_ENTER_MS = 150
 
-export const AVATAR_SIZE = 400
+export const AVATAR_SIZE = 300
 export const COUNTRY_FLAG_SIZE = 64
 
 export const DEFAULT_THEME = 'light'

@@ -1,4 +1,5 @@
 import { ChangeEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { DropdownProps } from 'semantic-ui-react'
 
 import { Form } from 'client/semantic-imports'
@@ -19,6 +20,8 @@ type AppFormAutoCompleteProps = {
 }
 
 const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
+  const { t } = useTranslation()
+
   const {
     label,
     placeholder,
@@ -55,6 +58,7 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
       loading={isLoading}
       disabled={disabled}
       error={error ? { content: error, pointing: 'below' } : null}
+      noResultsMessage={t('common.info.nothingToDisplay')}
     />
   )
 }

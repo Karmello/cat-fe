@@ -3,9 +3,7 @@ import { useForm, FormProvider } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion, QuestionType } from 'atw-shared/utils'
-import { CreateQuestionFormValues } from 'client/utils'
-import { AppButton, AppSegment } from 'client/ui-building-blocks'
-import { Divider } from 'client/semantic-imports'
+import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
 import { QuestionModal } from 'client/components'
 import { useCreateQuestion } from 'client/api'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
@@ -17,15 +15,22 @@ import {
   isAccountFull,
   getAccountStatus,
   createQuestionFormValuesToBody,
+  getAssetUrl,
+  getLocalLastUserConfig,
 } from 'client/services'
 
-import TopSection from './TopSection/top-section'
+import {
+  AppButton,
+  AppSegment,
+  AppButtonGroup,
+  AppMessageBox,
+  AppImage,
+  AppDivider,
+} from 'client/ui-building-blocks'
+
 import NewQuestionForm from './NewQuestionForm/new-question-form'
 import QuestionPreview from './QuestionPreview/question-preview'
 import NEW_QUESTION_EXAMPLES from './new-question-examples'
-
-import globalStyles from 'client/styles/globals.module.scss'
-import styles from './create-question-page.module.scss'
 
 const CreateQuestionPage = () => {
   const { t } = useTranslation()
@@ -111,58 +116,64 @@ const CreateQuestionPage = () => {
     })
   }
 
+  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
+
   return (
     <FormProvider {...form}>
-      <div className={styles.containerInner}>
-        <AppSegment headerText={t('createQuestionPage.header')} headerIconName="write">
-          <div>
-            {!displayPreview && (
-              <>
-                <TopSection />
-                <Divider section hidden />
-              </>
-            )}
-            {!displayPreview && (
-              <div className={globalStyles.centered}>
-                <AppButton
-                  variant="tertiary"
-                  text={t('common.buttons.example')}
-                  onClick={onExampleClick}
+      <AppSegment
+        headerText={t('createQuestionPage.header')}
+        headerIconName="write"
+        size="large"
+        centered
+      >
+        {!displayPreview && (
+          <>
+            <AppMessageBox
+              text={t('createQuestionPage.message')}
+              size="small"
+              imgNode={
+                <AppImage
+                  src={getAssetUrl(`survey-create-${currentTheme}.png`)}
+                  width="90px"
+                  height="100px"
+                  alt="Create new query"
                 />
-                <AppButton
-                  variant="tertiary"
-                  text={t('common.buttons.reset')}
-                  onClick={onResetBtnClick}
-                />
-                <AppButton text={t('common.buttons.preview')} onClick={onTogglePreview} />
-              </div>
-            )}
-            {displayPreview && (
-              <>
-                <QuestionPreview formValues={getValues()} />
-                <div className={globalStyles.centered}>
-                  <AppButton
-                    variant="tertiary"
-                    text={t('common.buttons.back')}
-                    onClick={onTogglePreview}
-                  />
-                </div>
-              </>
-            )}
-            {!displayPreview && (
-              <>
-                <Divider hidden section />
-                <Divider hidden section />
-                <NewQuestionForm
-                  onSubmit={handleCreateQuestion}
-                  isCreatingQuestion={isCreatingQuestion}
-                />
-                <Divider hidden section />
-              </>
-            )}
-          </div>
-        </AppSegment>
-      </div>
+              }
+            />
+            <AppDivider size="large" />
+            <AppButtonGroup centered>
+              <AppButton text={t('common.buttons.preview')} onClick={onTogglePreview} />
+              <AppButton
+                variant="tertiary"
+                text={t('common.buttons.example')}
+                onClick={onExampleClick}
+              />
+              <AppButton
+                variant="tertiary"
+                text={t('common.buttons.reset')}
+                onClick={onResetBtnClick}
+              />
+            </AppButtonGroup>
+            <AppDivider size="large" />
+          </>
+        )}
+        {displayPreview && (
+          <>
+            <QuestionPreview formValues={getValues()} />
+            <AppButton
+              variant="tertiary"
+              text={t('common.buttons.back')}
+              onClick={onTogglePreview}
+            />
+          </>
+        )}
+        {!displayPreview && (
+          <NewQuestionForm
+            onSubmit={handleCreateQuestion}
+            isCreatingQuestion={isCreatingQuestion}
+          />
+        )}
+      </AppSegment>
       {showQuestionModal && (
         <QuestionModal questionId={questionData?.question._id.toString()} />
       )}

@@ -41,11 +41,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
     document.getElementById(IMAGE_INPUT_ID)?.click()
   }
 
-  const onClearClick = () => {
-    setCropper(cropperDefaults)
-    imageInputElem.value = ''
-  }
-
   const onResetClick = () =>
     setCropper({
       ...cropper,
@@ -53,6 +48,11 @@ const UploadAvatarForm = ({ userId }: Props) => {
       rotation: cropperDefaults.rotation,
       image: cropper.image,
     })
+
+  const onCancelClick = () => {
+    setCropper(cropperDefaults)
+    imageInputElem.value = ''
+  }
 
   const onChoose = (e: ChangeEvent<HTMLInputElement>) => {
     if (!/(\.jpg|\.jpeg|\.png)$/i.exec(imageInputElem.value)) {
@@ -148,11 +148,14 @@ const UploadAvatarForm = ({ userId }: Props) => {
             text={t('settingsPage.buttons.open')}
             disabled={isLoading}
             onClick={onOpenClick}
-            // size="small"
             fullWidth
           />
           <AppDivider size="large" />
-          <AppHeader text={t('settingsPage.avatar.sliders.zoom')} size="small" />
+          <AppHeader
+            text={t('settingsPage.avatar.sliders.zoom')}
+            size="small"
+            disabled={disabled}
+          />
           <AppDivider size="small" />
           <div className={styles.slider}>
             <Slider
@@ -161,12 +164,16 @@ const UploadAvatarForm = ({ userId }: Props) => {
               max={maxZoom}
               step={0.001}
               tooltip={false}
-              readOnly={disabled}
+              disabled={disabled}
               onChange={onZoomChange}
             />
           </div>
           <AppDivider />
-          <AppHeader text={t('settingsPage.avatar.sliders.rotation')} size="small" />
+          <AppHeader
+            text={t('settingsPage.avatar.sliders.rotation')}
+            size="small"
+            disabled={disabled}
+          />
           <AppDivider size="small" />
           <div className={styles.slider}>
             <Slider
@@ -175,36 +182,33 @@ const UploadAvatarForm = ({ userId }: Props) => {
               max={360}
               step={0.001}
               tooltip={false}
-              readOnly={disabled}
+              disabled={disabled}
               onChange={onRotationChange}
             />
           </div>
           <AppDivider size="large" />
           <AppButton
-            variant="secondary"
-            text={t('settingsPage.buttons.reset')}
-            disabled={disabled}
-            onClick={onResetClick}
-            // size="small"
-            fullWidth
-          />
-          <AppDivider size="small" />
-          <AppButton
-            variant="secondary"
-            text={t('settingsPage.buttons.clear')}
-            disabled={disabled}
-            onClick={onClearClick}
-            // size="small"
-            fullWidth
-          />
-          <AppDivider size="small" />
-          <AppButton
             text={t('settingsPage.buttons.upload')}
             onClick={onUploadClick}
             disabled={disabled}
-            // size="small"
             fullWidth
             loading={isLoading}
+          />
+          <AppDivider size="small" />
+          <AppButton
+            variant="secondary"
+            text={t('common.buttons.reset')}
+            disabled={disabled}
+            onClick={onResetClick}
+            fullWidth
+          />
+          <AppDivider size="small" />
+          <AppButton
+            variant="secondary"
+            text={t('common.buttons.cancel')}
+            disabled={disabled}
+            onClick={onCancelClick}
+            fullWidth
           />
         </div>
       </div>
