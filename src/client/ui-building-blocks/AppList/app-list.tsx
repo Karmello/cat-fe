@@ -74,7 +74,11 @@ const AppList = ({
           {data.data?.map(renderItem)}
         </AppGridLayout>
         {displayNoItemsInfo && (
-          <AppParagraph text={noItemsMsg || t('common.info.nothingToDisplay')} centered />
+          <AppParagraph
+            text={noItemsMsg || t('common.info.nothingToDisplay')}
+            centered
+            size="small"
+          />
         )}
         {displayScrollTopBtn && (
           <>

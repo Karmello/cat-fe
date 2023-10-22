@@ -10,6 +10,10 @@
     text-align: center !important;
   }
 
+  &.disabled {
+    opacity: 0.5;
+  }
+
   &.pointer {
     cursor: pointer !important;
   }

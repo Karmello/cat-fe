@@ -30,8 +30,4 @@ $defaultGap: 20px;
     flex-flow: column nowrap;
     gap: 0;
   }
-
-  &.list > *:not(:last-child) {
-    border-bottom: 1px solid var(--border);
-  }
 }
