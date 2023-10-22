@@ -138,7 +138,7 @@ const CreateQuestionPage = () => {
         {!displayPreview && (
           <>
             <AppMessageBox
-              text={t('createQuestionPage.message')}
+              paragraphs={[t('createQuestionPage.message')]}
               size="small"
               imgNode={
                 <AppImage

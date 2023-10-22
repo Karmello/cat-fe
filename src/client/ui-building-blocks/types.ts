@@ -27,6 +27,9 @@ export type IconName =
   | 'close'
   | 'bug'
   | 'fullAccount'
+  | 'idea'
+  | 'cube'
+  | 'security'
 
 export type IconColor = 'green' | 'yellow'
 

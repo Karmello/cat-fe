@@ -29,6 +29,9 @@ export const APP_ICONS = {
   close: 'close',
   bug: 'bug',
   fullAccount: 'star',
+  idea: 'idea',
+  cube: 'cube',
+  security: 'protect',
 } as Record<IconName, string>
 
 export const AVATAR_DISPLAY_SIZE = {
