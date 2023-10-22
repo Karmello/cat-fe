@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
@@ -57,7 +58,15 @@ const CreateQuestionPage = () => {
     defaultValues,
   })
 
-  const { handleSubmit, reset, getValues, watch } = form
+  const {
+    handleSubmit,
+    reset,
+    getValues,
+    watch,
+    formState: { isDirty, isValid, errors },
+  } = form
+
+  console.log({ isDirty, isValid, errors })
 
   useEffect(() => {
     const subscription = watch(({ type }, { name }) => {
@@ -142,16 +151,22 @@ const CreateQuestionPage = () => {
             />
             <AppDivider size="large" />
             <AppButtonGroup centered>
-              <AppButton text={t('common.buttons.preview')} onClick={onTogglePreview} />
               <AppButton
-                variant="tertiary"
+                text={t('common.buttons.preview')}
+                onClick={onTogglePreview}
+                disabled={isCreatingQuestion}
+              />
+              <AppButton
+                variant="secondary"
                 text={t('common.buttons.example')}
                 onClick={onExampleClick}
+                disabled={isCreatingQuestion}
               />
               <AppButton
                 variant="tertiary"
                 text={t('common.buttons.reset')}
                 onClick={onResetBtnClick}
+                disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
               />
             </AppButtonGroup>
             <AppDivider size="large" />

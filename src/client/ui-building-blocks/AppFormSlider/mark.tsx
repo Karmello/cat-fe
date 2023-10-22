@@ -1,3 +1,5 @@
+import AppParagraph from '../AppParagraph/app-paragraph'
+
 type Props = {
   n: number
   value?: number
@@ -12,12 +14,13 @@ const Mark = ({ n, value, values }: Props) => {
   return (
     <div
       style={{
-        fontWeight: isSelected ? 'bold' : 'normal',
         position: 'relative',
-        left: singleDigit ? '-1.5px' : '-5.5px',
+        left: singleDigit ? '-2.5px' : '-7.5px',
+        fontSize: '19px',
+        fontWeight: isSelected ? 'bold' : 'normal',
       }}
     >
-      {singleDigit ? ' ' + n : n}
+      <AppParagraph text={singleDigit ? ' ' + n : n.toString()} size="small" />
     </div>
   )
 }

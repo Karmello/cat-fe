@@ -24,6 +24,7 @@ const OptionInputs = ({ isLoading }: Props) => {
   return times(numOfOptions, (i: number) => {
     return (
       <Controller
+        key={i}
         control={control}
         name={`options.${i + 1}`}
         rules={{
@@ -33,7 +34,6 @@ const OptionInputs = ({ isLoading }: Props) => {
           return (
             <>
               <AppFormInput
-                key={i}
                 value={value}
                 onChange={onChange}
                 label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}

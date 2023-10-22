@@ -38,9 +38,9 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
       <TextInput isLoading={isCreatingQuestion} />
       <AppDivider />
       <CategoriesAutocomplete isLoading={isCreatingQuestion} />
-      <AppDivider />
+      <AppDivider size="large" />
       <CanBeReansweredCheckbox />
-      <AppDivider />
+      <AppDivider size="large" />
       {type === QuestionType.SingleChoice && (
         <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
       )}
@@ -50,10 +50,15 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
       {type === QuestionType.MultiChoiceRange && (
         <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
       )}
-      {type === QuestionType.Rating && <NumOfOptionsSlider step={5} min={5} max={10} />}
+      {type === QuestionType.Rating && (
+        <>
+          <NumOfOptionsSlider step={5} min={5} max={10} />
+          <AppDivider size="large" />
+        </>
+      )}
       {type === QuestionType.MultiChoiceExact && (
         <>
-          <AppDivider />
+          <AppDivider size="extra_large" />
           <NumOfSelectableOptionsSlider
             min={2}
             max={numOfOptions - 1}
@@ -63,7 +68,7 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
       )}
       {type === QuestionType.MultiChoiceRange && (
         <>
-          <AppDivider />
+          <AppDivider size="extra_large" />
           <RangeOfSelectableOptionsSlider
             min={1}
             max={numOfOptions}
@@ -73,11 +78,11 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
       )}
       {type !== QuestionType.Rating && (
         <>
-          <AppDivider size="large" />
+          <AppDivider size="extra_large" />
           <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
         </>
       )}
-      <AppDivider />
+      <AppDivider size="large" />
       <AppButton
         type="submit"
         loading={isCreatingQuestion}
