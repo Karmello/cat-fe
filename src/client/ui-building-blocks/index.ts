@@ -11,6 +11,7 @@ export { default as AppFormCheckBox } from './AppFormCheckBox/app-form-check-box
 export { default as AppFormInput } from './AppFormInput/app-form-input'
 export { default as AppFormRadio } from './AppFormRadio/app-form-radio'
 export { default as AppFormSelect } from './AppFormSelect/app-form-select'
+export { default as AppFormSlider } from './AppFormSlider/app-form-slider'
 export { default as AppGridLayout } from './AppGridLayout/app-grid-layout'
 export { default as AppHeader } from './AppHeader/app-header'
 export { default as AppIcon } from './AppIcon/app-icon'

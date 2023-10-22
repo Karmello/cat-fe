@@ -1,13 +1,9 @@
 import { useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import Slider from 'rsuite/cjs/Slider/Slider'
 
 import { CreateQuestionFormValues } from 'client/utils'
-import { Segment } from 'client/semantic-imports'
-
-import RenderMark from '../render-mark'
-import globalStyles from 'client/styles/globals.module.scss'
+import { AppFormSlider } from 'client/ui-building-blocks'
 
 type Props = {
   min: number
@@ -37,27 +33,18 @@ const NumOfSelectableOptionsSlider = ({ min, max, disabled }: Props) => {
       control={control}
       name="numOfSelectableOptions"
       render={({ field: { value, onChange } }) => {
+        if (disabled) {
+          return null
+        }
         return (
-          <>
-            <div className={globalStyles.text}>
-              {`${t('createQuestionPage.fields.numOfSelectableOptions')} (${value})`}
-            </div>
-            {!disabled && (
-              <Segment basic>
-                <Slider
-                  graduated
-                  tooltip={false}
-                  renderMark={n => <RenderMark n={n} value={value} />}
-                  step={1}
-                  min={min}
-                  max={max}
-                  value={value}
-                  onChange={onChange}
-                  disabled={disabled}
-                />
-              </Segment>
-            )}
-          </>
+          <AppFormSlider
+            value={value}
+            onChange={onChange}
+            label={`${t('createQuestionPage.fields.numOfSelectableOptions')} (${value})`}
+            min={min}
+            max={max}
+            step={1}
+          />
         )
       }}
     />

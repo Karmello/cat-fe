@@ -73,7 +73,7 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
       )}
       {type !== QuestionType.Rating && (
         <>
-          <AppDivider />
+          <AppDivider size="large" />
           <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
         </>
       )}
