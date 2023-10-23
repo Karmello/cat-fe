@@ -49,7 +49,7 @@ const Stats = ({ data }: Props) => {
         <div>
           <AppHeader
             text={formatNumber(data?.count?.questions)}
-            size="double_extra_large"
+            size="extra_large"
             centered
           />
           <AppDivider size="extra_small" />
@@ -61,7 +61,7 @@ const Stats = ({ data }: Props) => {
         <div>
           <AppHeader
             text={formatNumber(data?.count?.answers)}
-            size="double_extra_large"
+            size="extra_large"
             centered
           />
           <AppDivider size="extra_small" />

@@ -16,7 +16,6 @@ export type IconName =
   | 'checked'
   | 'prev'
   | 'next'
-  | 'expand'
   | 'collapse'
   | 'waiting'
   | 'terminated'
@@ -34,7 +33,6 @@ export type IconName =
 export type IconColor = 'green' | 'yellow'
 
 export type Size =
-  | 'double_extra_small'
   | 'extra_small'
   | 'small'
   | 'medium'

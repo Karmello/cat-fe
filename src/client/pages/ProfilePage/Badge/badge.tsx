@@ -62,7 +62,7 @@ const Badge = ({ data, isLoading }: Props) => {
     <>
       <AppHeader
         text={formatUsername(data?.user.username)}
-        size="double_extra_large"
+        size="extra_large"
         iconName={displayFullAccountIcon ? 'fullAccount' : null}
         iconColor="yellow"
         iconPopupText={t('profilePage.badge.fullAccount')}

@@ -155,18 +155,21 @@ const CreateQuestionPage = () => {
                 text={t('common.buttons.preview')}
                 onClick={onTogglePreview}
                 disabled={isCreatingQuestion}
+                size="small"
               />
               <AppButton
                 variant="secondary"
                 text={t('common.buttons.example')}
                 onClick={onExampleClick}
                 disabled={isCreatingQuestion}
+                size="small"
               />
               <AppButton
                 variant="tertiary"
                 text={t('common.buttons.reset')}
                 onClick={onResetBtnClick}
                 disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
+                size="small"
               />
             </AppButtonGroup>
             <AppDivider size="large" />

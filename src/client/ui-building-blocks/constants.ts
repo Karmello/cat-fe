@@ -1,7 +1,6 @@
 import { IconName, Size } from './types'
 
 export const FONT_SIZE = {
-  double_extra_small: '10px',
   extra_small: '13px',
   small: '16px',
   medium: '19px',
@@ -12,23 +11,33 @@ export const FONT_SIZE = {
 } as Record<Size, string>
 
 export const LINE_HEIGHT = {
-  double_extra_small: '10px',
-  extra_small: '13px',
+  extra_small: '15px',
   small: '21px',
   medium: '23px',
-  large: '25px',
-  extra_large: '35px',
-  double_extra_large: '50px',
-  triple_extra_large: '65px',
+  large: '32px',
+  extra_large: '42px',
+  double_extra_large: '55px',
+  triple_extra_large: '75px',
 } as Record<Size, string>
 
 export const ICON_SIZE = {
-  extra_small: '8px',
-  small: '12px',
-  medium: '15px',
-  large: '18px',
-  extra_large: '24px',
-  double_extra_large: '28px',
+  extra_small: '9px',
+  small: '11px',
+  medium: '16px',
+  large: '19px',
+  extra_large: '30px',
+  double_extra_large: '40px',
+  triple_extra_large: '50px',
+} as Record<Size, string>
+
+export const ICON_MARGIN_LEFT = {
+  extra_small: '5px',
+  small: '6px',
+  medium: '8px',
+  large: '10px',
+  extra_large: '12px',
+  double_extra_large: '16px',
+  triple_extra_large: '20px',
 } as Record<Size, string>
 
 export const SEGMENT_SIZE = {
@@ -72,7 +81,6 @@ export const APP_ICONS = {
   checked: 'check',
   prev: 'left chevron',
   next: 'right chevron',
-  expand: 'angle down',
   collapse: 'angle up',
   waiting: 'hourglass two',
   terminated: 'stop circle outline',

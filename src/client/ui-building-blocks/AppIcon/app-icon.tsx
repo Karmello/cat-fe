@@ -43,6 +43,7 @@ const AppIcon = (props: AppIconProps) => {
         name={APP_ICONS[name] as SemanticICONS}
         onClick={!disabled ? onClick : null}
         color={color}
+        size="large"
         style={{ fontSize: ICON_SIZE[size] }}
       />
     </div>
