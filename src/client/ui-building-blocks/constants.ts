@@ -15,7 +15,7 @@ export const LINE_HEIGHT = {
   double_extra_small: '10px',
   extra_small: '13px',
   small: '21px',
-  medium: '22px',
+  medium: '23px',
   large: '25px',
   extra_large: '35px',
   double_extra_large: '50px',
