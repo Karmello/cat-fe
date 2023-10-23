@@ -1,20 +1,22 @@
 import { IconName, Size } from './types'
 
 export const FONT_SIZE = {
-  extra_small: '14px',
-  small: '18px',
-  medium: '21px',
-  large: '25px',
+  double_extra_small: '10px',
+  extra_small: '12px',
+  small: '16px',
+  medium: '20px',
+  large: '26px',
   extra_large: '35px',
   double_extra_large: '50px',
-  triple_extra_large: '70px',
+  triple_extra_large: '65px',
 } as Record<Size, string>
 
 export const LINE_HEIGHT = {
-  extra_small: '14px',
-  small: '23px',
-  medium: '25px',
-  large: '28px',
+  double_extra_small: '10px',
+  extra_small: '12px',
+  small: '20px',
+  medium: '24px',
+  large: '25px',
   extra_large: '35px',
   double_extra_large: '50px',
   triple_extra_large: '70px',

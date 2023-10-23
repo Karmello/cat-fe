@@ -23,6 +23,8 @@ const AppUiPreview = () => {
         <AppHeader text="Small header" size="small" />
         <AppDivider size="extra_small" />
         <AppHeader text="Extra small header" size="extra_small" />
+        <AppDivider size="extra_small" />
+        <AppHeader text="Double extra small header" size="double_extra_small" />
         <AppDivider size="large" />
         <AppParagraph text="Triple extra large paragraph" size="triple_extra_large" />
         <AppDivider size="extra_small" />
@@ -37,6 +39,8 @@ const AppUiPreview = () => {
         <AppParagraph text="Small paragraph" size="small" />
         <AppDivider size="extra_small" />
         <AppParagraph text="Extra small paragraph" size="extra_small" />
+        <AppDivider size="extra_small" />
+        <AppParagraph text="Double extra small paragraph" size="double_extra_small" />
       </AppSegment>
     </>
   )
