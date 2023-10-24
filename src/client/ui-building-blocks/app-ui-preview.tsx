@@ -14,6 +14,7 @@ import {
   Size,
   AppButton,
   AppButtonGroup,
+  BTN_FONT_SIZE,
 } from 'client/ui-building-blocks'
 
 const AppUiPreview = () => {
@@ -44,6 +45,16 @@ const AppUiPreview = () => {
       </AppButtonGroup>
       <AppDivider size="large" />
 
+      <AppHeader text="Button size" size="large" dividing marginBottom />
+      <AppButtonGroup centered>
+        {keys(BTN_FONT_SIZE)
+          .reverse()
+          .map((size: Size) => (
+            <AppButton key={size} text={size} size={size} />
+          ))}
+      </AppButtonGroup>
+      <AppDivider size="large" />
+
       <AppHeader text="Icons" size="large" dividing marginBottom />
 
       <AppGridLayout>
@@ -53,7 +64,6 @@ const AppUiPreview = () => {
           </AppPopup>
         ))}
       </AppGridLayout>
-
       <AppDivider size="large" />
       <AppHeader text="Icon size" size="large" dividing marginBottom />
 
