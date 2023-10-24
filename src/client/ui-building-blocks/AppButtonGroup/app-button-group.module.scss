@@ -1,9 +1,25 @@
+@import 'src/client/styles/variables.scss';
+
 .appButtonGroup {
   display: flex;
   align-items: flex-end;
-  gap: 15px;
+  gap: 7px;
 
   &.centered {
     justify-content: center;
+  }
+
+  &.verticalOnMobile {
+    flex-flow: column wrap;
+    justify-content: center;
+
+    @media only screen and (min-width: $desktop-breakpoint) {
+      flex-flow: row wrap;
+    }
+
+    > div {
+      flex: 1;
+      width: 100%;
+    }
   }
 }

@@ -70,17 +70,19 @@ const AppFormInput = (props: AppFormInputProps) => {
         value={value}
         onChange={onChange}
       />
-      {isPassword && !isClearable && (
-        <AppIcon
-          name={displayPassword ? 'displayPassword' : 'hidePassword'}
-          onClick={handlePasswordVisibilityToggle}
-          disabled={disabled}
-          pointer
-        />
-      )}
-      {!isPassword && isClearable && value && (
-        <AppIcon name="close" onClick={onClearText} disabled={disabled} pointer />
-      )}
+      <div className={styles.iconContainer}>
+        {isPassword && !isClearable && (
+          <AppIcon
+            name={displayPassword ? 'displayPassword' : 'hidePassword'}
+            onClick={handlePasswordVisibilityToggle}
+            disabled={disabled}
+            pointer
+          />
+        )}
+        {!isPassword && isClearable && value && (
+          <AppIcon name="close" onClick={onClearText} disabled={disabled} pointer />
+        )}
+      </div>
     </div>
   )
 }

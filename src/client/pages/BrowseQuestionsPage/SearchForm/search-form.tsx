@@ -16,6 +16,7 @@ import {
   AppFormAutoComplete,
   AppFormInput,
   AppChip,
+  AppSegment,
 } from 'client/ui-building-blocks'
 
 type Props = {
@@ -129,20 +130,24 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
           }}
         />
         <AppDivider size="large" />
-        <AppButtonGroup centered>
-          <AppButton
-            id="search-form-submit-btn"
-            text={t('common.buttons.search')}
-            loading={isSubmitting}
-          />
-          <AppButton
-            variant="tertiary"
-            text={t('common.buttons.clear')}
-            type="reset"
-            onClick={onClearClick}
-            disabled={!isDirty || isLoading}
-          />
-        </AppButtonGroup>
+        <AppSegment size="extra_small" centered>
+          <AppButtonGroup verticalOnMobile>
+            <AppButton
+              id="search-form-submit-btn"
+              text={t('common.buttons.search')}
+              loading={isSubmitting}
+              fullWidth
+            />
+            <AppButton
+              variant="tertiary"
+              text={t('common.buttons.clear')}
+              type="reset"
+              onClick={onClearClick}
+              disabled={!isDirty || isLoading}
+              fullWidth
+            />
+          </AppButtonGroup>
+        </AppSegment>
       </Form>
     </>
   )

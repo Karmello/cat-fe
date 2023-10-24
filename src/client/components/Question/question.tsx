@@ -214,14 +214,7 @@ const Question = ({ questionId, questionsData }: Props) => {
             </>
           )}
         </div>
-        {question && (
-          <>
-            <Divider section hidden />
-            <Divider section />
-            <ActionBtns question={question} />
-            <Divider hidden />
-          </>
-        )}
+        {question && <ActionBtns question={question} />}
       </div>
     </>
   )

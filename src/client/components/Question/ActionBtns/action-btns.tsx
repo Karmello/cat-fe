@@ -95,7 +95,7 @@ const ActionBtns = ({ question }: Props) => {
   const isFollowable = authUser && authUser._id !== question?.creatorId
 
   return (
-    <AppButtonGroup centered>
+    <AppButtonGroup verticalOnMobile>
       {isFollowable && (
         <AppButton
           variant="secondary"
@@ -108,6 +108,8 @@ const ActionBtns = ({ question }: Props) => {
           loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
           disabled={!question}
           onClick={onFollowBtnClick}
+          fullWidth
+          size="small"
         />
       )}
       <AppButton
@@ -116,6 +118,8 @@ const ActionBtns = ({ question }: Props) => {
         disabled={!question}
         iconName="share"
         onClick={onShareBtnClick}
+        fullWidth
+        size="small"
       />
       {displayCloseBtn && (
         <AppButton
@@ -123,6 +127,8 @@ const ActionBtns = ({ question }: Props) => {
           text={t('common.buttons.close')}
           disabled={!question}
           onClick={handleClose}
+          fullWidth
+          size="small"
         />
       )}
     </AppButtonGroup>
