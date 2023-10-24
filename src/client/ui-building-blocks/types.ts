@@ -16,7 +16,6 @@ export type IconName =
   | 'checked'
   | 'prev'
   | 'next'
-  | 'collapse'
   | 'waiting'
   | 'terminated'
   | 'search'

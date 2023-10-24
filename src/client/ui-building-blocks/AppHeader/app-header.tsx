@@ -1,5 +1,6 @@
 import { ReactNode } from 'react'
 import { Header } from 'client/semantic-imports'
+import classNames from 'classnames'
 
 import {
   IconName,
@@ -57,15 +58,14 @@ const AppHeader = (props: AppHeaderProps) => {
   return (
     <>
       <Header
-        style={{ margin: 0 }}
+        className={classNames(styles.appHeader, centered && styles.centered)}
         content={
-          <div className={styles.container}>
+          <div className={styles.headerContent}>
             <AppParagraph
               text={text}
               size={size}
               color={color}
               decoration={decoration}
-              centered={centered}
               loading={loading}
               disabled={disabled}
               highlightOnHover={highlightOnHover}
@@ -73,10 +73,7 @@ const AppHeader = (props: AppHeaderProps) => {
               onClick={onClick}
             />
             {iconName && (
-              <div
-                className={styles.iconContainer}
-                style={{ marginLeft: ICON_MARGIN_LEFT[size] }}
-              >
+              <div style={{ marginLeft: ICON_MARGIN_LEFT[size] }}>
                 <AppIcon
                   name={iconName}
                   color={iconColor}

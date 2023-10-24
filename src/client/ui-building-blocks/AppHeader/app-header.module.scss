@@ -1,9 +1,21 @@
-.container {
-  display: flex;
-  align-items: center;
-}
+.appHeader {
+  margin: 0 !important;
+  display: inline-block !important;
 
-.rightSlot {
-  flex: 1;
-  text-align: right;
+  .headerContent {
+    display: flex;
+    align-items: center;
+  }
+
+  .rightSlot {
+    flex: 1;
+    text-align: right;
+  }
+
+  &.centered {
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    text-align: center !important;
+  }
 }
