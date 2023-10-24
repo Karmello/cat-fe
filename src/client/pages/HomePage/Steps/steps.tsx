@@ -9,7 +9,6 @@ import {
   AppParagraph,
   AppHeader,
   AppSectionLayout,
-  AppDivider,
 } from 'client/ui-building-blocks'
 
 const Steps = () => {
@@ -40,11 +39,10 @@ const Steps = () => {
             text={t('homePage.steps.browse.title')}
             iconName="search"
             size="large"
+            dividing
+            marginBottom="small"
           />
-          <AppDivider size="small" border />
-          <AppDivider size="small" />
-          <AppParagraph text={t('homePage.steps.browse.description')} />
-          <AppDivider />
+          <AppParagraph text={t('homePage.steps.browse.description')} marginBottom />
           <AppButton
             text={t('homePage.latestSurveys.button')}
             onClick={onLatestSurveysClick}
@@ -56,9 +54,9 @@ const Steps = () => {
             text={t('homePage.steps.answer.title')}
             iconName="checked"
             size="large"
+            dividing
+            marginBottom="small"
           />
-          <AppDivider size="small" border />
-          <AppDivider size="small" />
           <AppParagraph text={t('homePage.steps.answer.description')} />
         </div>
         <div>
@@ -66,11 +64,10 @@ const Steps = () => {
             text={t('homePage.steps.create.title')}
             iconName="write"
             size="large"
+            dividing
+            marginBottom="small"
           />
-          <AppDivider size="small" border />
-          <AppDivider size="small" />
-          <AppParagraph text={t('homePage.steps.create.description')} />
-          <AppDivider />
+          <AppParagraph text={t('homePage.steps.create.description')} marginBottom />
           <AppButton
             text={t('homePage.createNewQuestion.button')}
             onClick={onCreateNewQuestionClick}
@@ -82,9 +79,9 @@ const Steps = () => {
             text={t('homePage.steps.share.title')}
             iconName="share"
             size="large"
+            dividing
+            marginBottom="small"
           />
-          <AppDivider size="small" border />
-          <AppDivider size="small" />
           <AppParagraph text={t('homePage.steps.share.description')} />
         </div>
       </AppSectionLayout>

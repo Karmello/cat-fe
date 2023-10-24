@@ -10,7 +10,6 @@ import {
   AppParagraph,
   AppHeader,
   AppSectionLayout,
-  AppDivider,
   AppImage,
 } from 'client/ui-building-blocks'
 
@@ -41,14 +40,14 @@ const Footer = () => {
               centered
               color="light"
               decoration="underlined"
+              marginBottom="small"
             />
-            <AppDivider size="small" />
             <AppParagraph
               text={t('rootPage.footer.section1.content')}
               color="light"
               size="small"
+              marginBottom
             />
-            <AppDivider />
             <AppButton
               variant="dark"
               text={t('common.buttons.more')}
@@ -56,7 +55,6 @@ const Footer = () => {
               size="small"
               onClick={onAboutMoreClick}
             />
-            <AppDivider />
           </div>
           <div>
             <AppHeader
@@ -64,21 +62,20 @@ const Footer = () => {
               centered
               decoration="underlined"
               color="light"
+              marginBottom="small"
             />
-            <AppDivider size="small" />
             <AppParagraph
               text={t('rootPage.footer.section2.content')}
               color="light"
               size="small"
+              marginBottom
             />
-            <AppDivider />
             <AppButton
               text={APP_EMAIL}
               centered
               size="small"
               href={'mailto:' + APP_EMAIL}
             />
-            <AppDivider />
           </div>
           <div>
             <AppHeader
@@ -86,14 +83,14 @@ const Footer = () => {
               centered
               decoration="underlined"
               color="light"
+              marginBottom="small"
             />
-            <AppDivider size="small" />
             <AppParagraph
               text={t('rootPage.footer.section3.content')}
               color="light"
               size="small"
+              marginBottom
             />
-            <AppDivider />
             <AppImage
               src={getAssetUrl('stripe-logo.png')}
               width="225px"
@@ -102,7 +99,6 @@ const Footer = () => {
               onClick={onDonationMoreClick}
               centered
             />
-            <AppDivider />
           </div>
         </AppSectionLayout>
       </div>

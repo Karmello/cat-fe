@@ -1,4 +1,8 @@
 .appFormSelect {
+  .ui.selection.dropdown .menu {
+    max-height: 210px !important;
+  }
+
   .ui.selection.dropdown .menu > .item {
     white-space: nowrap !important;
     text-overflow: ellipsis !important;

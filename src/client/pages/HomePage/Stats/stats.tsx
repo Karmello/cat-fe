@@ -1,14 +1,8 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { AppHeader, AppSectionLayout, AppParagraph } from 'client/ui-building-blocks'
 import { formatNumber } from 'client/helpers'
-
-import {
-  AppDivider,
-  AppHeader,
-  AppSectionLayout,
-  AppParagraph,
-} from 'client/ui-building-blocks'
 
 type Props = {
   stats: {
@@ -36,18 +30,30 @@ const Stats = ({ stats }: Props) => {
       <div data-testid="home-stats">
         <AppSectionLayout padded>
           <div>
-            <AppHeader text={usersCount} size="triple_extra_large" centered />
-            <AppDivider size="extra_small" />
+            <AppHeader
+              text={usersCount}
+              size="triple_extra_large"
+              marginBottom="extra_small"
+              centered
+            />
             <AppParagraph text={usersLabel} centered />
           </div>
           <div>
-            <AppHeader text={questionsCount} size="triple_extra_large" centered />
-            <AppDivider size="extra_small" />
+            <AppHeader
+              text={questionsCount}
+              size="triple_extra_large"
+              marginBottom="extra_small"
+              centered
+            />
             <AppParagraph text={questionsLabel} centered />
           </div>
           <div>
-            <AppHeader text={answersCount} size="triple_extra_large" centered />
-            <AppDivider size="extra_small" />
+            <AppHeader
+              text={answersCount}
+              size="triple_extra_large"
+              marginBottom="extra_small"
+              centered
+            />
             <AppParagraph text={answersLabel} centered />
           </div>
         </AppSectionLayout>

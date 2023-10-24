@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { ReactNode, MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -9,9 +9,8 @@ import {
   AppParagraph,
   AppNavigation,
   GridLayoutVariant,
+  AppHeader,
 } from '..'
-
-import Header from './Header/header'
 
 type Props = {
   data?: { count: number; data: unknown[] }
@@ -44,6 +43,12 @@ const AppList = ({
 }: Props) => {
   const { t } = useTranslation()
 
+  const onClick = (e: MouseEvent<HTMLSpanElement>) => {
+    e.currentTarget.parentNode.parentNode.parentNode.children[0].scrollIntoView({
+      behavior: 'smooth',
+    })
+  }
+
   const displayHeader = Boolean(title)
   const displayNavigation = onPageChange && activePage !== undefined
   const displayNoItemsInfo = !isLoading && !isFetching && !data.data.length
@@ -54,10 +59,13 @@ const AppList = ({
     <div data-testid="app-list">
       <AppDivider />
       {displayHeader && (
-        <>
-          <Header text={title} />
-          <AppDivider />
-        </>
+        <AppHeader
+          dataTestId="app-list-header"
+          text={title}
+          onClick={onClick}
+          dividing
+          marginBottom="large"
+        />
       )}
       {displayNavigation && (
         <AppNavigation
