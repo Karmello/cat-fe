@@ -4,7 +4,6 @@ import { CheckboxProps } from 'semantic-ui-react'
 import { Form } from 'client/semantic-imports'
 
 import AppParagraph from '../AppParagraph/app-paragraph'
-import AppDivider from '../AppDivider/app-divider'
 
 import styles from './app-form-radio.module.scss'
 
@@ -37,12 +36,7 @@ const AppFormRadio = (props: AppFormRadioProps) => {
   return (
     <div className="appFormRadio">
       <Form.Field
-        label={
-          <>
-            <AppParagraph text={label} size="small" />
-            <AppDivider size="extra_small" />
-          </>
-        }
+        label={<AppParagraph text={label} size="small" marginBottom="small" />}
         style={{ margin: 0 }}
         disabled={disabled}
         error={error ? { content: error, pointing: 'below' } : null}

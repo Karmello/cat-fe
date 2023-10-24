@@ -5,19 +5,24 @@ import { useTranslation } from 'react-i18next'
 
 import { DATE_PICKER_LOCALES, DEFAULT_THEME } from 'client/utils'
 import { getLocalLastUserConfig } from 'client/services'
+import { Form } from 'client/semantic-imports'
 
 import './app-date-picker.scss'
+import AppParagraph from '../AppParagraph/app-paragraph'
 
 type AppDatePickerProps = {
-  value: string
+  label: string
   minDate: Date
+  value: string
   onChange: (e: ChangeEvent<HTMLInputElement>) => void
+  disabled?: boolean
+  error?: string
 }
 
 const AppDatePicker = (props: AppDatePickerProps) => {
   const { t, i18n } = useTranslation()
 
-  const { value, minDate, onChange } = props
+  const { label, minDate, value, onChange, disabled, error } = props
 
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
@@ -39,22 +44,29 @@ const AppDatePicker = (props: AppDatePickerProps) => {
 
   return (
     <div className="appDatePicker">
-      <SemanticDatepicker
-        value={value ? new Date(value) : null}
-        onChange={handleChange}
-        size="big"
-        format={t('common.date.format')}
-        placeholder={t('common.date.placeholder')}
-        minDate={minDate}
-        maxDate={new Date()}
-        autoComplete="off"
-        locale={DATE_PICKER_LOCALES[i18n.language]}
-        showToday={false}
-        inverted={currentTheme === 'dark'}
-        clearIcon={null}
-        icon={null}
-        keepOpenOnClear
-        keepOpenOnSelect
+      <Form.Field
+        control={() => (
+          <SemanticDatepicker
+            value={value ? new Date(value) : null}
+            onChange={handleChange}
+            size="big"
+            format={t('common.date.format')}
+            placeholder={t('common.date.placeholder')}
+            minDate={minDate}
+            maxDate={new Date()}
+            autoComplete="off"
+            locale={DATE_PICKER_LOCALES[i18n.language]}
+            showToday={false}
+            inverted={currentTheme === 'dark'}
+            clearIcon={null}
+            icon={null}
+            keepOpenOnClear
+            keepOpenOnSelect
+          />
+        )}
+        label={<AppParagraph text={label} size="small" marginBottom="small" />}
+        disabled={disabled}
+        error={error ? { content: error, pointing: 'below' } : null}
       />
     </div>
   )

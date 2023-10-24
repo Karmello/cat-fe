@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { DropdownProps } from 'semantic-ui-react'
 
 import { Form } from 'client/semantic-imports'
-import { AppParagraph, AppDivider } from 'client/ui-building-blocks'
+import { AppParagraph } from 'client/ui-building-blocks'
 
 import styles from './app-form-auto-complete.module.scss'
 
@@ -37,12 +37,7 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
   return (
     <Form.Dropdown
       className={styles.appFormAutoComplete}
-      label={
-        <>
-          <AppParagraph text={label} size="small" />
-          <AppDivider size="extra_small" />
-        </>
-      }
+      label={<AppParagraph text={label} size="small" marginBottom="small" />}
       placeholder={placeholder}
       value={value}
       options={options}

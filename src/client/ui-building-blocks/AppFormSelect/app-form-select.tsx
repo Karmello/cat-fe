@@ -4,7 +4,6 @@ import { DropdownProps } from 'semantic-ui-react'
 import { Form } from 'client/semantic-imports'
 
 import AppParagraph from '../AppParagraph/app-paragraph'
-import AppDivider from '../AppDivider/app-divider'
 
 import styles from './app-form-select.module.scss'
 import './app-form-select.scss'
@@ -23,12 +22,7 @@ const AppFormSelect = (props: AppFormSelectProps) => {
     <div className="appFormSelect">
       <Form.Dropdown
         className={styles.appFormSelect}
-        label={
-          <>
-            <AppParagraph text={label} size="small" />
-            <AppDivider size="extra_small" />
-          </>
-        }
+        label={<AppParagraph text={label} size="small" marginBottom="small" />}
         value={value}
         options={options}
         onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {

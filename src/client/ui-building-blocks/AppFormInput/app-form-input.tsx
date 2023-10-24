@@ -5,7 +5,6 @@ import { Form } from 'client/semantic-imports'
 import AppIcon from '../AppIcon/app-icon'
 import styles from './app-form-input.module.scss'
 import AppParagraph from '../AppParagraph/app-paragraph'
-import AppDivider from '../AppDivider/app-divider'
 import { InputOnChangeData } from 'semantic-ui-react'
 
 type AppFormInputProps = {
@@ -60,12 +59,7 @@ const AppFormInput = (props: AppFormInputProps) => {
         autoComplete={autoComplete}
         spellCheck={spellCheck}
         disabled={disabled}
-        label={
-          <>
-            <AppParagraph text={label} size="small" />
-            <AppDivider size="extra_small" />
-          </>
-        }
+        label={<AppParagraph text={label} size="small" marginBottom="small" />}
         error={
           errorTooltip
             ? error
