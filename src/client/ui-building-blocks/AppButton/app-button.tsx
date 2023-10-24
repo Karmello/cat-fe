@@ -2,7 +2,7 @@ import classNames from 'classnames'
 
 import { Button } from 'client/semantic-imports'
 
-import { IconName, APP_ICONS, Size, BTN_FONT_SIZE, ButtonVariant, ButtonType } from '..'
+import { IconName, APP_ICONS, Size, FONT_SIZE, ButtonVariant, ButtonType } from '..'
 
 import styles from './app-button.module.scss'
 
@@ -54,7 +54,7 @@ const AppButton = (props: AppButtonProps) => {
       data-testid={dataTestId}
       aria-label={ariaLabel}
       {...rest}
-      style={{ fontSize: BTN_FONT_SIZE[size] }}
+      style={{ fontSize: FONT_SIZE[size] }}
     />
   )
 

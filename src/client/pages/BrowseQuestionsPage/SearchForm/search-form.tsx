@@ -1,7 +1,7 @@
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { Divider, Label, Icon, Form } from 'client/semantic-imports'
+import { Form } from 'client/semantic-imports'
 
 import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
 import { BrowseQuestionsFormValues } from 'client/utils'
@@ -15,9 +15,8 @@ import {
   AppDivider,
   AppFormAutoComplete,
   AppFormInput,
+  AppChip,
 } from 'client/ui-building-blocks'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   isLoading: boolean
@@ -70,19 +69,16 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
     <>
       {user && user._id.toString() !== authUser._id.toString() && (
         <>
-          <div className={globalStyles.centered}>
-            <Label size="large" className={globalStyles.chip}>
-              {t('browseQuestionsPage.buttons.createdBy', {
-                username: formatUsername(user.username),
-              })}
-              <Icon
-                name="delete"
-                onClick={onUserFilterClear}
-                className={globalStyles.icon}
-              />
-            </Label>
-          </div>
-          <Divider hidden section />
+          <AppChip
+            text={t('browseQuestionsPage.buttons.createdBy', {
+              username: formatUsername(user.username),
+            })}
+            iconName="close"
+            onIconClick={onUserFilterClear}
+            centered
+            size="small"
+          />
+          <AppDivider />
         </>
       )}
       <Form

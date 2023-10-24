@@ -13,7 +13,9 @@ const AppButtonGroup = (props: AppButtonGroupProps) => {
 
   return (
     <div className={classNames(styles.appButtonGroup, centered && styles.centered)}>
-      {children}
+      {children.map((child, i) => (
+        <div key={i}>{child}</div>
+      ))}
     </div>
   )
 }

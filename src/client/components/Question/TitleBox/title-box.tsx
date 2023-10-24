@@ -1,16 +1,13 @@
-import classNames from 'classnames'
-
-import { Divider } from 'client/semantic-imports'
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { getAccountStatus } from 'client/services'
 import { useAppContext } from 'client/hooks'
 import { UserAvatar } from 'client/components'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
+import { AppDivider, AppHeader } from 'client/ui-building-blocks'
 
 import Categories from '../Categories/categories'
 import Details from '../Details/details'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './title-box.module.scss'
 
 type Props = {
@@ -35,30 +32,24 @@ const TitleBox = ({ question, questionsData }: Props) => {
       <div className={styles.flex}>
         <div>
           {question && (
-            <>
-              <div
-                className={classNames(globalStyles.text, styles.text)}
-                style={{
-                  textDecoration: displayAsTerminated ? 'line-through' : 'initial',
-                }}
-              >
-                {question?.text}
-              </div>
-            </>
+            <AppHeader
+              text={question?.text}
+              size="large"
+              decoration={displayAsTerminated ? 'lineThrough' : 'none'}
+            />
           )}
         </div>
         <div>
           <UserAvatar
             userId={question?.creatorId?.toString()}
             onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
-            size="small"
           />
         </div>
       </div>
       {question && question._id ? (
         <>
-          <Divider hidden />
-          <Divider />
+          <AppDivider />
+          <AppDivider border />
           <Details question={question} questionsData={questionsData} />
         </>
       ) : null}

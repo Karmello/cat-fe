@@ -7,43 +7,9 @@
   font-weight: normal !important;
 }
 
-.grayText {
-  color: var(--gray-text) !important;
-}
-
 .message {
   background-color: var(--container) !important;
   color: var(--text) !important;
   border: 1px solid var(--border) !important;
   box-shadow: none !important;
-}
-
-.chip {
-  padding: 10px 15px 11px 15px !important;
-  background-color: var(--category-chip-bg) !important;
-  color: var(--category-chip) !important;
-  font-weight: normal !important;
-}
-
-.chip i {
-  position: relative;
-  top: 1px;
-  padding-left: 3px;
-}
-
-.categoryChip {
-  margin: 0 7px 7px 0 !important;
-  background-color: var(--category-chip-bg) !important;
-  color: var(--category-chip) !important;
-  font-weight: normal !important;
-  font-size: 13.5px !important;
-  padding: 9px 15px !important;
-}
-
-.centered {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  text-align: center;
-  margin: 0 auto;
 }

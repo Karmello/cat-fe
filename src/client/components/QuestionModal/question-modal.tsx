@@ -1,10 +1,8 @@
-import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Modal, TransitionablePortal } from 'client/semantic-imports'
+import { Modal } from 'client/semantic-imports'
 
 import { Question } from 'client/components'
 import { useModalDialogContext, usePage } from 'client/hooks'
-import { QUESTION_MODAL_ENTER_MS } from 'client/utils'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import styles from './question-modal.module.scss'
@@ -15,8 +13,6 @@ type Props = {
 }
 
 const QuestionModal = ({ questionsData, questionId }: Props) => {
-  const [duration, setDuration] = useState<number>(QUESTION_MODAL_ENTER_MS)
-
   const { pathname } = useLocation()
   const { navigateTo } = usePage()
   const { showQuestionModal } = useModalDialogContext()
@@ -25,35 +21,23 @@ const QuestionModal = ({ questionsData, questionId }: Props) => {
     navigateTo({ path: pathname, preventScroll: true })
   }
 
-  const onAnimationStart = () => {
-    setTimeout(() => {
-      setDuration(0)
-    }, QUESTION_MODAL_ENTER_MS)
-  }
-
   if (!questionId) {
     return null
   }
 
   return (
-    <TransitionablePortal
-      open
-      transition={{ animation: 'scale', duration }}
-      onStart={onAnimationStart}
+    <Modal
+      id="question-modal"
+      className={styles.container}
+      open={showQuestionModal}
+      centered
+      size="large"
+      onClose={handleClose}
     >
-      <Modal
-        id="question-modal"
-        className={styles.container}
-        open={showQuestionModal}
-        centered
-        size="large"
-        onClose={handleClose}
-      >
-        <Modal.Content className={styles.content}>
-          <Question questionId={questionId} questionsData={questionsData} />
-        </Modal.Content>
-      </Modal>
-    </TransitionablePortal>
+      <Modal.Content className={styles.content}>
+        <Question questionId={questionId} questionsData={questionsData} />
+      </Modal.Content>
+    </Modal>
   )
 }
 

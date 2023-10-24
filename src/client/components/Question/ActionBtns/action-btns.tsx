@@ -3,14 +3,12 @@ import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsgType, IQuestion } from 'atw-shared/utils'
-import { AppButton } from 'client/ui-building-blocks'
+import { AppButton, AppButtonGroup } from 'client/ui-building-blocks'
 import { useAppContext, usePage } from 'client/hooks'
 import { displaySnackBar, displaySnackBarWithLink } from 'client/services'
 import { copyToClipboard } from 'client/helpers'
 import { useFollowQuestion, useUnfollowQuestion } from 'client/api'
 import { TData as TGetQuestionData } from 'client/api/useGetQuestion/useGetQuestion'
-
-import styles from './action-btns.module.scss'
 
 type Props = {
   question: IQuestion
@@ -97,10 +95,10 @@ const ActionBtns = ({ question }: Props) => {
   const isFollowable = authUser && authUser._id !== question?.creatorId
 
   return (
-    <div className={styles.actionBtns}>
+    <AppButtonGroup centered>
       {isFollowable && (
         <AppButton
-          variant="tertiary"
+          variant="secondary"
           text={
             question?.isRequestorFollowing
               ? t('question.buttons.unfollow')
@@ -113,7 +111,7 @@ const ActionBtns = ({ question }: Props) => {
         />
       )}
       <AppButton
-        variant="tertiary"
+        variant="secondary"
         text={t('common.buttons.share')}
         disabled={!question}
         iconName="share"
@@ -121,13 +119,13 @@ const ActionBtns = ({ question }: Props) => {
       />
       {displayCloseBtn && (
         <AppButton
-          variant="tertiary"
+          variant="secondary"
           text={t('common.buttons.close')}
           disabled={!question}
           onClick={handleClose}
         />
       )}
-    </div>
+    </AppButtonGroup>
   )
 }
 

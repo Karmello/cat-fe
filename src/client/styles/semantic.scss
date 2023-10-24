@@ -14,6 +14,11 @@
   margin: 0 !important;
 }
 
+.ui.large.modal {
+  width: 1600px !important;
+  max-width: 100% !important;
+}
+
 @media only screen and (max-width: 768px) {
   .ui.modal {
     width: 100% !important;

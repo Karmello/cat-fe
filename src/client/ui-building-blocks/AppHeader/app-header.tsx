@@ -33,6 +33,7 @@ type AppHeaderProps = {
   rightSlot?: ReactNode
   dataTestId?: string
   onClick?: (e) => void
+  onIconClick?: () => void
 }
 
 const AppHeader = (props: AppHeaderProps) => {
@@ -53,6 +54,7 @@ const AppHeader = (props: AppHeaderProps) => {
     rightSlot = null,
     dataTestId,
     onClick,
+    onIconClick,
   } = props
 
   return (
@@ -79,6 +81,8 @@ const AppHeader = (props: AppHeaderProps) => {
                   color={iconColor}
                   size={size}
                   popupText={iconPopupText}
+                  onClick={onIconClick}
+                  pointer={Boolean(onIconClick)}
                 />
               </div>
             )}

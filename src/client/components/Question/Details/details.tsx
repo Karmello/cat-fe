@@ -1,10 +1,9 @@
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'atw-shared/utils'
+import { AppParagraph } from 'client/ui-building-blocks'
 import { humanizeFromToNow, humanizeDuration, formatTimestamp } from 'client/services'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
-
-import styles from './details.module.scss'
 
 type Props = {
   question: IQuestion
@@ -20,57 +19,59 @@ const Details = ({ question, questionsData }: Props) => {
       ?.submittedTimes
 
   return (
-    <div className={styles.container}>
-      <p className={styles.paragraph}>
-        <span>
-          {t('question.info.creationTimePassed', {
+    <>
+      <AppParagraph
+        text={
+          t('question.info.creationTimePassed', {
             timePassed: humanizeFromToNow(question?.createdAt, i18n.language),
-          })}
-        </span>
-        <span>
-          {t('question.info.creationDateTime', {
+          }) +
+          ' ' +
+          t('question.info.creationDateTime', {
             dateTime: formatTimestamp(question?.createdAt, i18n.language),
-          })}
-        </span>
-      </p>
+          })
+        }
+        size="small"
+        color="secondary"
+      />
       {question?.terminatedAt ? (
         <>
-          <p className={styles.paragraph}>
-            <span>
-              {t('question.info.terminationTimePassed', {
+          <AppParagraph
+            text={
+              t('question.info.terminationTimePassed', {
                 timePassed: humanizeFromToNow(question?.terminatedAt, i18n.language),
-              })}
-            </span>
-            <span>
-              {question?.terminatedAt &&
-                t('question.info.terminationDateTime', {
-                  dateTime: formatTimestamp(question?.terminatedAt, i18n.language),
-                })}
-            </span>
-          </p>
-          <p className={styles.paragraph}>
-            <span>
-              {t('question.info.liveFor', {
-                time: humanizeDuration(
-                  question?.terminatedAt,
-                  question?.createdAt,
-                  i18n.language
-                ),
-              })}
-            </span>
-          </p>
+              }) +
+                ' ' +
+                question?.terminatedAt &&
+              t('question.info.terminationDateTime', {
+                dateTime: formatTimestamp(question?.terminatedAt, i18n.language),
+              })
+            }
+            size="small"
+            color="secondary"
+          />
+          <AppParagraph
+            text={t('question.info.liveFor', {
+              time: humanizeDuration(
+                question?.terminatedAt,
+                question?.createdAt,
+                i18n.language
+              ),
+            })}
+            size="small"
+            color="secondary"
+          />
         </>
       ) : null}
       {submittedTimes !== undefined ? (
-        <p className={styles.paragraph}>
-          <span>
-            {t('question.info.submittedTimes', {
-              count: submittedTimes,
-            })}
-          </span>
-        </p>
+        <AppParagraph
+          text={t('question.info.submittedTimes', {
+            count: submittedTimes,
+          })}
+          size="small"
+          color="secondary"
+        />
       ) : null}
-    </div>
+    </>
   )
 }
 

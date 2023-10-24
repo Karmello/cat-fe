@@ -49,11 +49,6 @@ export const SEGMENT_SIZE = {
   double_extra_large: '1600px',
 } as Record<Size, string>
 
-export const BTN_FONT_SIZE = {
-  small: '16px',
-  medium: '18px',
-}
-
 export const AVATAR_DISPLAY_SIZE = {
   extra_small: { width: '40px', height: '40px' },
   small: { width: '65px', height: '65px' },

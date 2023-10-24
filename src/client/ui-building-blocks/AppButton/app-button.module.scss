@@ -1,4 +1,5 @@
 .appButton {
+  margin: 0 !important;
   border-radius: 6px !important;
 }
 
@@ -41,11 +42,18 @@
 // size
 
 .small {
-  padding: 11px 21px 10px 21px !important;
+  padding: 11px 25px 10px 25px !important;
+  line-height: 18px !important;
 }
 
 .medium {
-  padding: 14px 25px 12px 25px !important;
+  padding: 15px 30px 14px 30px !important;
+  line-height: 21px !important;
+}
+
+.large {
+  padding: 19px 37px 18px 37px !important;
+  line-height: 23px !important;
 }
 
 // properties

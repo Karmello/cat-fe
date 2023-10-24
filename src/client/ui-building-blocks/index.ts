@@ -1,6 +1,7 @@
 export { default as AppBlobImage } from './AppBlobImage/app-blob-image'
 export { default as AppButton } from './AppButton/app-button'
 export { default as AppButtonGroup } from './AppButtonGroup/app-button-group'
+export { default as AppChip } from './AppChip/app-chip'
 export { default as AppContextMenu } from './AppContextMenu/app-context-menu'
 export { default as AppDatePicker } from './AppDatePicker/app-date-picker'
 export { default as AppDivider } from './AppDivider/app-divider'

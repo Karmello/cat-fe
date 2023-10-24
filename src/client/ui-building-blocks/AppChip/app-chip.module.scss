@@ -1,0 +1,35 @@
+.appChip {
+  background-color: var(--category-chip-bg) !important;
+  color: var(--category-chip) !important;
+  font-weight: normal !important;
+  margin-right: 6px !important;
+  border-radius: 6px !important;
+
+  .content {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  &.centered {
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    text-align: center !important;
+  }
+
+  &.small {
+    padding: 11px 25px 10px 25px !important;
+    line-height: 18px !important;
+  }
+
+  &.medium {
+    padding: 15px 30px 14px 30px !important;
+    line-height: 21px !important;
+  }
+
+  &.large {
+    padding: 19px 37px 18px 37px !important;
+    line-height: 23px !important;
+  }
+}
