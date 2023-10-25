@@ -1,15 +1,16 @@
 .appModalDialog {
   display: flex;
-  flex-flow: column nowrap;
+  align-content: center;
+  align-items: center;
+  flex-flow: column wrap;
   background-color: var(--bg);
-  padding: 0 !important;
-  margin: 0 !important;
 
   &.large {
     height: 100vh !important;
   }
 
   > div {
+    width: 100%;
     padding: 15px 25px;
   }
 
