@@ -2,10 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { displaySnackBar } from 'client/services'
 import { useGetDeactivationLink } from 'client/api'
-import { AppButton, AppModalDialog } from 'client/ui-building-blocks'
+import { AppButton, AppModalDialog, AppParagraph } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
 
 const DeleteAccountModal = () => {
   const queryClient = useQueryClient()
@@ -46,29 +44,23 @@ const DeleteAccountModal = () => {
         title: t('app.modals.deleteAccount.header'),
       }}
       onClose={onCancelClick}
-      Content={() => (
-        <p className={globalStyles.normalWeightText}>
-          {t('app.modals.deleteAccount.content')}
-        </p>
-      )}
-      Actions={() => {
-        return (
-          <>
-            <AppButton
-              variant="warning"
-              text={t('common.buttons.proceed')}
-              loading={isFetching}
-              onClick={onProceedClick}
-            />
-            <AppButton
-              variant="secondary"
-              text={t('common.buttons.cancel')}
-              disabled={isFetching}
-              onClick={onCancelClick}
-            />
-          </>
-        )
-      }}
+      Content={<AppParagraph text={t('app.modals.deleteAccount.content')} />}
+      Actions={
+        <>
+          <AppButton
+            variant="warning"
+            text={t('common.buttons.proceed')}
+            loading={isFetching}
+            onClick={onProceedClick}
+          />
+          <AppButton
+            variant="secondary"
+            text={t('common.buttons.cancel')}
+            disabled={isFetching}
+            onClick={onCancelClick}
+          />
+        </>
+      }
     />
   )
 }

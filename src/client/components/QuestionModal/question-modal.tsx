@@ -31,8 +31,8 @@ const QuestionModal = ({ questionsData, questionId }: Props) => {
       open={showQuestionModal}
       size="large"
       onClose={handleClose}
-      Content={() => <Question questionId={questionId} questionsData={questionsData} />}
-      Actions={() => (
+      Content={<Question questionId={questionId} questionsData={questionsData} />}
+      Actions={
         <AppButton
           variant="tertiary"
           size="small"
@@ -40,7 +40,7 @@ const QuestionModal = ({ questionsData, questionId }: Props) => {
           onClick={handleClose}
           fullWidth
         />
-      )}
+      }
     />
   )
 }

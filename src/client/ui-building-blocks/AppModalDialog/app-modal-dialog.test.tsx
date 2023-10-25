@@ -20,8 +20,7 @@ describe('UI building blocks / AppModalDialog', () => {
           title: 'Modal dialog title',
         }}
         onClose={() => null}
-        Content={() => null}
-        Actions={() => null}
+        Content={null}
       />
     )
     expect(screen.queryByTestId('app-modal-dialog')).toBeNull()
@@ -36,8 +35,7 @@ describe('UI building blocks / AppModalDialog', () => {
           title: 'Modal dialog title',
         }}
         onClose={() => null}
-        Content={() => null}
-        Actions={() => null}
+        Content={null}
       />
     )
     expect(screen.queryByTestId('app-modal-dialog')).toBeDefined()

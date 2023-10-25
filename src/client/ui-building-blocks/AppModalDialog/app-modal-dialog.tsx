@@ -1,4 +1,4 @@
-import { FunctionComponent } from 'react'
+import { ReactNode } from 'react'
 import classNames from 'classnames'
 
 import { Modal } from 'client/semantic-imports'
@@ -15,8 +15,8 @@ type Props = {
     title: string
     iconName: IconName
   }
-  Content: FunctionComponent
-  Actions?: FunctionComponent
+  Content: ReactNode
+  Actions?: ReactNode
 }
 
 const AppModalDialog = ({
@@ -43,14 +43,8 @@ const AppModalDialog = ({
             <AppHeader text={header.title} iconName={header.iconName} />
           </div>
         )}
-        <div className={styles.content}>
-          <Content />
-        </div>
-        {Actions && (
-          <div className={styles.actions}>
-            <Actions />
-          </div>
-        )}
+        <div className={styles.content}>{Content}</div>
+        {Actions && <div className={styles.actions}>{Actions}</div>}
       </div>
     </Modal>
   )

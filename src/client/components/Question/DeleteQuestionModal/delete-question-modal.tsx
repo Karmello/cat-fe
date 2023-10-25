@@ -68,12 +68,12 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
         title: t('app.modals.deleteQuestion.header'),
       }}
       onClose={onCloseClick}
-      Content={() => (
+      Content={
         <p className={globalStyles.normalWeightText}>
           {t('app.modals.deleteQuestion.description')}
         </p>
-      )}
-      Actions={() => (
+      }
+      Actions={
         <>
           <AppButton
             variant="warning"
@@ -88,7 +88,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
             onClick={onCloseClick}
           />
         </>
-      )}
+      }
     />
   )
 }

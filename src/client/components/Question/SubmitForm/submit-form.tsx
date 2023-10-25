@@ -164,14 +164,14 @@ const SubmitForm = ({
         {!previewMode && (
           <>
             <AppDivider size="large" />
-            <AppButton
-              text={t('common.buttons.vote')}
-              disabled={isSubmitBtnDisabled}
-              loading={isSubmitting}
-              type="submit"
-              fullWidth
-            />
             <AppButtonGroup centered verticalOnMobile>
+              <AppButton
+                text={t('common.buttons.vote')}
+                disabled={isSubmitBtnDisabled}
+                loading={isSubmitting}
+                type="submit"
+                fullWidth
+              />
               <AppButton
                 variant="tertiary"
                 text={t('common.buttons.reset')}

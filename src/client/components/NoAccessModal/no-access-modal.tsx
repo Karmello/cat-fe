@@ -42,21 +42,21 @@ const NoAccessModal = () => {
         title: t('app.modals.noAccess.header'),
       }}
       onClose={onClose}
-      Content={() => (
+      Content={
         <p
           data-testid="no-access-modal-content"
           className={globalStyles.normalWeightText}
         >
           {MSG_TEXT[accountStatus]}
         </p>
-      )}
-      Actions={() => (
+      }
+      Actions={
         <AppButton
           variant="secondary"
           text={t('common.buttons.close')}
           onClick={onClose}
         />
-      )}
+      }
     />
   )
 }

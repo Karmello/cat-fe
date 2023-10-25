@@ -59,12 +59,12 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
         title: t('app.modals.terminateQuestion.header'),
       }}
       onClose={onCloseClick}
-      Content={() => (
+      Content={
         <p className={globalStyles.normalWeightText}>
           {t('app.modals.terminateQuestion.description')}
         </p>
-      )}
-      Actions={() => (
+      }
+      Actions={
         <>
           <AppButton
             variant="warning"
@@ -79,7 +79,7 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
             onClick={onCloseClick}
           />
         </>
-      )}
+      }
     />
   )
 }

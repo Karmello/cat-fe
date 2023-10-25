@@ -83,7 +83,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
         iconName: 'bug',
         title: t('app.modals.reportQuestion.header'),
       }}
-      Content={() => (
+      Content={
         <>
           <p className={globalStyles.normalWeightText}>
             {t('app.modals.reportQuestion.description')}
@@ -130,8 +130,8 @@ const ReportQuestionModal = ({ questionId }: Props) => {
             />
           </Form>
         </>
-      )}
-      Actions={() => (
+      }
+      Actions={
         <>
           <AppButton
             variant="warning"
@@ -148,7 +148,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
             onClick={onClose}
           />
         </>
-      )}
+      }
       onClose={onClose}
     />
   )
