@@ -102,13 +102,7 @@ const ContextMenu = ({
     },
   ]
 
-  return (
-    <AppContextMenu
-      isDisabled={isDisabled || isInReanswerMode}
-      items={menuItems}
-      pointing="top right"
-    />
-  )
+  return <AppContextMenu isDisabled={isDisabled || isInReanswerMode} items={menuItems} />
 }
 
 export default ContextMenu

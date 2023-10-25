@@ -45,7 +45,6 @@ const NumOfAnswersInfo = ({ question, missingAnswersNo }: Props) => {
       <div>
         <AppHeader
           text={content}
-          size="small"
           decoration="underlined"
           iconName={missingAnswersNo <= 0 ? 'checked' : undefined}
           iconColor="green"

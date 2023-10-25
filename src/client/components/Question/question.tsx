@@ -164,36 +164,49 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
     navigateTo({ path: pathname, preventScroll: true })
   }
 
-  const Content = (
-    <div {...(useSwipeHandlers ? swipeHandlers : {})}>
-      <div className={styles.topBar}>
-        <div>
-          {pathname === '/random' ? (
-            <RandomNavigation
-              isSubmitting={isSubmitting}
-              isFetchingQuestion={isFetchingQuestion}
-              isLoadingQuestion={isLoadingQuestion}
-            />
-          ) : (
-            <Navigation
-              questionId={question?._id.toString()}
-              questionsData={questionsData}
-              isInReanswerMode={isInReanswerMode}
-              isDisabled={isDisabled}
-            />
-          )}
-        </div>
-        <div>
-          <ContextMenu
-            question={question}
+  const Header = (
+    <div className={styles.topBar}>
+      <div>
+        <ContextMenu
+          question={question}
+          isInReanswerMode={isInReanswerMode}
+          setIsInReanswerMode={setIsInReanswerMode}
+          isDisabled={isDisabled}
+        />
+      </div>
+      <div>
+        {pathname === '/random' ? (
+          <RandomNavigation
+            isSubmitting={isSubmitting}
+            isFetchingQuestion={isFetchingQuestion}
+            isLoadingQuestion={isLoadingQuestion}
+          />
+        ) : (
+          <Navigation
+            questionId={question?._id.toString()}
+            questionsData={questionsData}
             isInReanswerMode={isInReanswerMode}
-            setIsInReanswerMode={setIsInReanswerMode}
             isDisabled={isDisabled}
           />
-        </div>
+        )}
       </div>
-      <AppDivider size="small" />
-      <TitleBox question={question} questionsData={questionsData} />
+    </div>
+  )
+
+  const Content = (
+    <div {...(useSwipeHandlers ? swipeHandlers : {})}>
+      <TitleBox
+        question={question}
+        questionsData={questionsData}
+        topSection={
+          !isInModal ? (
+            <>
+              {Header}
+              <AppDivider size="small" />
+            </>
+          ) : null
+        }
+      />
       <AppDivider size="large" />
       {question && (
         <>
@@ -228,7 +241,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
           open={showQuestionModal}
           size="large"
           onClose={handleClose}
-          Header={<>header</>}
+          Header={Header}
           Content={Content}
           Actions={
             <AppButton

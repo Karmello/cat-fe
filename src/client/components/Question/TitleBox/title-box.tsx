@@ -1,3 +1,5 @@
+import { ReactNode } from 'react'
+
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { getAccountStatus } from 'client/services'
 import { useAppContext } from 'client/hooks'
@@ -14,9 +16,10 @@ import styles from './title-box.module.scss'
 type Props = {
   question: IQuestion
   questionsData?: TQuestionsData
+  topSection?: ReactNode
 }
 
-const TitleBox = ({ question, questionsData }: Props) => {
+const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
   const { authUser } = useAppContext()
 
   const accountStatus = getAccountStatus(authUser)
@@ -29,6 +32,7 @@ const TitleBox = ({ question, questionsData }: Props) => {
 
   return (
     <div className={styles.titleBox}>
+      {topSection}
       <Categories question={question} />
       <AppDivider size="small" />
       <div className={styles.flex}>
