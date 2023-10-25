@@ -33,8 +33,6 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
   return (
     <div className={styles.titleBox}>
       {topSection}
-      <Categories question={question} />
-      <AppDivider size="small" />
       <div className={styles.flex}>
         <div className={styles.avatarContainer}>
           <UserAvatar
@@ -52,6 +50,8 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
           )}
         </div>
       </div>
+      <AppDivider />
+      <Categories question={question} />
       {question && question._id ? (
         <>
           <AppDivider />

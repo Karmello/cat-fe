@@ -4,7 +4,7 @@ import { useFormContext } from 'react-hook-form'
 import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
 import { Form } from 'client/semantic-imports'
-import { AppButton, AppDivider } from 'client/ui-building-blocks'
+import { AppButton, AppButtonGroup, AppDivider } from 'client/ui-building-blocks'
 
 import TypeSelect from './fields/type-select'
 import TextInput from './fields/text-input'
@@ -17,10 +17,11 @@ import OptionInputs from './fields/option-inputs'
 
 type Props = {
   onSubmit: () => void
+  onTogglePreview: () => void
   isCreatingQuestion: boolean
 }
 
-const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
+const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Props) => {
   const { t } = useTranslation()
 
   const { handleSubmit, getValues } = useFormContext<CreateQuestionFormValues>()
@@ -83,12 +84,20 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
         </>
       )}
       <AppDivider size="large" />
-      <AppButton
-        type="submit"
-        loading={isCreatingQuestion}
-        text={t('common.buttons.create')}
-        centered
-      />
+      <AppButtonGroup centered>
+        <AppButton
+          type="submit"
+          loading={isCreatingQuestion}
+          text={t('common.buttons.create')}
+          centered
+        />
+        <AppButton
+          variant="tertiary"
+          text={t('common.buttons.preview')}
+          onClick={onTogglePreview}
+          disabled={isCreatingQuestion}
+        />
+      </AppButtonGroup>
     </Form>
   )
 }

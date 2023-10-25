@@ -9,7 +9,6 @@ $defaultGap: 20px;
   gap: $defaultGap;
 
   &.grid {
-    justify-content: space-between;
     gap: $defaultGap;
   }
 

@@ -9,7 +9,7 @@ import { QuestionSubmitFormValues } from 'client/utils'
 import { getSubmitQuestionInitialValues } from 'client/services'
 import { useModalDialogContext } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
-import { AppButton, AppButtonGroup, AppDivider } from 'client/ui-building-blocks'
+import { AppButton, AppDivider } from 'client/ui-building-blocks'
 import { Form } from 'client/semantic-imports'
 
 import NumOfAnswersInfo from '../NumOfAnswersInfo/num-of-answers-info'
@@ -164,24 +164,26 @@ const SubmitForm = ({
         {!previewMode && (
           <>
             <AppDivider size="large" />
-            <AppButtonGroup centered verticalOnMobile>
-              <AppButton
-                text={t('common.buttons.vote')}
-                disabled={isSubmitBtnDisabled}
-                loading={isSubmitting}
-                type="submit"
-                fullWidth
-              />
-              <AppButton
-                variant="tertiary"
-                text={t('common.buttons.reset')}
-                disabled={isResetBtnDisabled}
-                onClick={onResetClick}
-                type="reset"
-                fullWidth
-                id="submit-form-reset-btn"
-              />
-              {isInReanswerMode && (
+            <AppButton
+              text={t('common.buttons.vote')}
+              disabled={isSubmitBtnDisabled}
+              loading={isSubmitting}
+              type="submit"
+              fullWidth
+            />
+            <AppDivider size="small" />
+            <AppButton
+              variant="tertiary"
+              text={t('common.buttons.reset')}
+              disabled={isResetBtnDisabled}
+              onClick={onResetClick}
+              type="reset"
+              fullWidth
+              id="submit-form-reset-btn"
+            />
+            {isInReanswerMode && (
+              <>
+                <AppDivider size="small" />
                 <AppButton
                   variant="tertiary"
                   text={t('common.buttons.cancel')}
@@ -189,8 +191,8 @@ const SubmitForm = ({
                   onClick={onCancelClick}
                   fullWidth
                 />
-              )}
-            </AppButtonGroup>
+              </>
+            )}
             <AppDivider size="large" />
           </>
         )}

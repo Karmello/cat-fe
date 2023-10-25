@@ -24,7 +24,6 @@ const AboutPage = () => {
                 <AppMessageBox
                   headerNode={<AppHeader iconName={section.icon} text={section.header} />}
                   paragraphs={section.content}
-                  size="small"
                 />
                 <AppDivider />
               </div>

@@ -1,7 +1,7 @@
 .table {
   display: flex;
   align-items: center;
-  padding: 17px 12px;
+  padding: 14px 14px 12px 14px;
   border-radius: 5px;
   font-size: 15px;
 }
@@ -34,11 +34,6 @@
 .contentCell {
   flex: 15;
   padding-left: 11px;
-}
-
-.contentCell p {
-  line-height: 19.5px;
-  word-break: break-all;
 }
 
 .rightCell {

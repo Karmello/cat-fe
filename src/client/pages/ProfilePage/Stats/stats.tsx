@@ -77,7 +77,6 @@ const Stats = ({ data }: Props) => {
         disabled={!enableGoToQuestionsButton}
         onClick={onUserQuestionsClick}
         centered
-        size="small"
       />
       <AppDivider size="large" />
     </>

@@ -1,6 +1,6 @@
 .appFormAutoComplete {
   div[role='combobox'] {
-    min-height: 50px !important;
+    padding: 12px 17px 11px 17px !important;
   }
 
   div[role='combobox'] input {
@@ -18,7 +18,7 @@
     cursor: default !important;
     text-decoration: none !important;
     font-weight: normal !important;
-    padding: 7px 12px !important;
+    padding: 8px 12px !important;
     box-shadow: none !important;
     margin: 3px !important;
   }

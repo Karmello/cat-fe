@@ -149,7 +149,6 @@ const BrowseQuestionsPage = () => {
       <AppSegment headerText={t('browseQuestionsPage.header')} headerIconName="search">
         <AppMessageBox
           paragraphs={[t('browseQuestionsPage.message')]}
-          size="small"
           imgNode={
             <AppImage
               src={getAssetUrl(`survey-browse-${currentTheme}.png`)}

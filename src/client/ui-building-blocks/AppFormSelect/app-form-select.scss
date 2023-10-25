@@ -18,4 +18,8 @@
   div[role='option'] {
     color: var(--dark-text) !important;
   }
+
+  div[role='listbox'] {
+    line-height: 20px !important;
+  }
 }
