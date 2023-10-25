@@ -191,6 +191,7 @@ const SubmitForm = ({
                 />
               )}
             </AppButtonGroup>
+            <AppDivider size="large" />
           </>
         )}
       </Form>
