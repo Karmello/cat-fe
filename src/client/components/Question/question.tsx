@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { UseFormReset } from 'react-hook-form'
 import { useSwipeable } from 'react-swipeable'
@@ -6,7 +7,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
-import { AppDivider } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppModalDialog } from 'client/ui-building-blocks'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
@@ -37,9 +38,11 @@ import styles from './question.module.scss'
 type Props = {
   questionId: string
   questionsData?: TQuestionsData
+  isInModal?: boolean
 }
 
-const Question = ({ questionId, questionsData }: Props) => {
+const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
+  const { t } = useTranslation()
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
@@ -157,61 +160,89 @@ const Question = ({ questionId, questionsData }: Props) => {
   const isDisabled =
     isLoadingQuestion || isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer
 
+  const handleClose = () => {
+    navigateTo({ path: pathname, preventScroll: true })
+  }
+
+  const Content = (
+    <div {...(useSwipeHandlers ? swipeHandlers : {})}>
+      <div className={styles.topBar}>
+        <div>
+          {pathname === '/random' ? (
+            <RandomNavigation
+              isSubmitting={isSubmitting}
+              isFetchingQuestion={isFetchingQuestion}
+              isLoadingQuestion={isLoadingQuestion}
+            />
+          ) : (
+            <Navigation
+              questionId={question?._id.toString()}
+              questionsData={questionsData}
+              isInReanswerMode={isInReanswerMode}
+              isDisabled={isDisabled}
+            />
+          )}
+        </div>
+        <div>
+          <ContextMenu
+            question={question}
+            isInReanswerMode={isInReanswerMode}
+            setIsInReanswerMode={setIsInReanswerMode}
+            isDisabled={isDisabled}
+          />
+        </div>
+      </div>
+      <AppDivider size="small" />
+      <TitleBox question={question} questionsData={questionsData} />
+      <AppDivider size="large" />
+      {question && (
+        <>
+          {displayVotingDetails ? (
+            <VotingDetails question={question} />
+          ) : (
+            <SubmitForm
+              question={question}
+              isFetchingQuestion={isFetchingQuestion}
+              isCreatingAnswer={isCreatingAnswer}
+              isUpdatingAnswer={isUpdatingAnswer}
+              isInReanswerMode={isInReanswerMode}
+              setIsInReanswerMode={setIsInReanswerMode}
+              onSubmit={onSubmit}
+              isSubmitting={isSubmitting}
+              setIsSubmitting={setIsSubmitting}
+            />
+          )}
+        </>
+      )}
+    </div>
+  )
+
   return (
     <>
       <ReportQuestionModal questionId={questionId} />
       <DeleteQuestionModal questionId={questionId} />
       <TerminateQuestionModal questionId={questionId} refetchQuestion={refetchQuestion} />
-      <div {...(useSwipeHandlers ? swipeHandlers : {})}>
-        <div className={styles.topBar}>
-          <div>
-            {pathname === '/random' ? (
-              <RandomNavigation
-                isSubmitting={isSubmitting}
-                isFetchingQuestion={isFetchingQuestion}
-                isLoadingQuestion={isLoadingQuestion}
-              />
-            ) : (
-              <Navigation
-                questionId={question?._id.toString()}
-                questionsData={questionsData}
-                isInReanswerMode={isInReanswerMode}
-                isDisabled={isDisabled}
-              />
-            )}
-          </div>
-          <div>
-            <ContextMenu
-              question={question}
-              isInReanswerMode={isInReanswerMode}
-              setIsInReanswerMode={setIsInReanswerMode}
-              isDisabled={isDisabled}
+      {isInModal ? (
+        <AppModalDialog
+          id="question-modal"
+          open={showQuestionModal}
+          size="large"
+          onClose={handleClose}
+          Header={<>header</>}
+          Content={Content}
+          Actions={
+            <AppButton
+              variant="tertiary"
+              size="small"
+              text={t('common.buttons.close')}
+              onClick={handleClose}
+              fullWidth
             />
-          </div>
-        </div>
-        <AppDivider size="small" />
-        <TitleBox question={question} questionsData={questionsData} />
-        <AppDivider size="large" />
-        {question && (
-          <>
-            {displayVotingDetails ? (
-              <VotingDetails question={question} />
-            ) : (
-              <SubmitForm
-                question={question}
-                isFetchingQuestion={isFetchingQuestion}
-                isCreatingAnswer={isCreatingAnswer}
-                isUpdatingAnswer={isUpdatingAnswer}
-                isInReanswerMode={isInReanswerMode}
-                setIsInReanswerMode={setIsInReanswerMode}
-                onSubmit={onSubmit}
-                isSubmitting={isSubmitting}
-                setIsSubmitting={setIsSubmitting}
-              />
-            )}
-          </>
-        )}
-      </div>
+          }
+        />
+      ) : (
+        Content
+      )}
     </>
   )
 }

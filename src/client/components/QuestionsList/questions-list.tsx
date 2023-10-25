@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
 import { IQuestion } from 'atw-shared/utils'
-import { QuestionModal } from 'client/components'
+import { Question } from 'client/components'
 import { AppList } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
@@ -90,12 +90,11 @@ const QuestionsList = ({
         onPageChange={onPageChange}
       />
       {showQuestionModal && (
-        <>
-          <QuestionModal
-            questionId={listActiveQuestionId}
-            questionsData={questionsData}
-          />
-        </>
+        <Question
+          questionId={listActiveQuestionId}
+          questionsData={questionsData}
+          isInModal
+        />
       )}
     </div>
   )

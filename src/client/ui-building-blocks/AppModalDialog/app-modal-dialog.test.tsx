@@ -12,32 +12,12 @@ jest.mock('client/hooks', () => ({
 
 describe('UI building blocks / AppModalDialog', () => {
   it('should not display when "open" prop set to false', () => {
-    render(
-      <AppModalDialog
-        open={false}
-        header={{
-          iconName: 'bug',
-          title: 'Modal dialog title',
-        }}
-        onClose={() => null}
-        Content={null}
-      />
-    )
+    render(<AppModalDialog open={false} onClose={() => null} Content={null} />)
     expect(screen.queryByTestId('app-modal-dialog')).toBeNull()
   })
 
   it('should display when "open" prop set to true', () => {
-    render(
-      <AppModalDialog
-        open
-        header={{
-          iconName: 'bug',
-          title: 'Modal dialog title',
-        }}
-        onClose={() => null}
-        Content={null}
-      />
-    )
+    render(<AppModalDialog open onClose={() => null} Content={null} />)
     expect(screen.queryByTestId('app-modal-dialog')).toBeDefined()
   })
 })

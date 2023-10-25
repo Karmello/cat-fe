@@ -1,3 +1,8 @@
+.checkbox label::after {
+  position: relative !important;
+  top: 1px !important;
+}
+
 .ui.dimmer {
   padding: 0 !important;
   background-color: rgba(0, 0, 0, 0.75) !important;

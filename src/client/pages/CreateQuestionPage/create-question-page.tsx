@@ -5,7 +5,7 @@ import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
-import { QuestionModal } from 'client/components'
+import { Question } from 'client/components'
 import { useCreateQuestion } from 'client/api'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
@@ -193,7 +193,7 @@ const CreateQuestionPage = () => {
         )}
       </AppSegment>
       {showQuestionModal && (
-        <QuestionModal questionId={questionData?.question._id.toString()} />
+        <Question questionId={questionData?.question._id.toString()} isInModal />
       )}
     </FormProvider>
   )

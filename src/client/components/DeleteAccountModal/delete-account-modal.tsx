@@ -2,8 +2,14 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { displaySnackBar } from 'client/services'
 import { useGetDeactivationLink } from 'client/api'
-import { AppButton, AppModalDialog, AppParagraph } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
+
+import {
+  AppButton,
+  AppHeader,
+  AppModalDialog,
+  AppParagraph,
+} from 'client/ui-building-blocks'
 
 const DeleteAccountModal = () => {
   const queryClient = useQueryClient()
@@ -39,11 +45,10 @@ const DeleteAccountModal = () => {
   return (
     <AppModalDialog
       open={showDeleteAccountModal}
-      header={{
-        iconName: 'warning',
-        title: t('app.modals.deleteAccount.header'),
-      }}
       onClose={onCancelClick}
+      Header={
+        <AppHeader text={t('app.modals.deleteAccount.header')} iconName="warning" />
+      }
       Content={<AppParagraph text={t('app.modals.deleteAccount.content')} />}
       Actions={
         <>

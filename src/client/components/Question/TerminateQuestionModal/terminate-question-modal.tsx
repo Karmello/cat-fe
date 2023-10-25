@@ -3,8 +3,14 @@ import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'
 import { useTerminateQuestion } from 'client/api'
-import { AppButton, AppModalDialog, AppParagraph } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
+
+import {
+  AppButton,
+  AppHeader,
+  AppModalDialog,
+  AppParagraph,
+} from 'client/ui-building-blocks'
 
 type Props = {
   questionId: string
@@ -52,11 +58,13 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
   return (
     <AppModalDialog
       open={showTerminateQuestionModal}
-      header={{
-        iconName: 'terminated',
-        title: t('app.modals.terminateQuestion.header'),
-      }}
       onClose={onCloseClick}
+      Header={
+        <AppHeader
+          text={t('app.modals.terminateQuestion.header')}
+          iconName="terminated"
+        />
+      }
       Content={<AppParagraph text={t('app.modals.terminateQuestion.description')} />}
       Actions={
         <>

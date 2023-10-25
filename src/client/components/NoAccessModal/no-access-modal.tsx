@@ -2,9 +2,15 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { AppButton, AppModalDialog, AppParagraph } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { getAccountStatus } from 'client/services'
+
+import {
+  AppButton,
+  AppHeader,
+  AppModalDialog,
+  AppParagraph,
+} from 'client/ui-building-blocks'
 
 const NoAccessModal = () => {
   const { t } = useTranslation()
@@ -35,11 +41,8 @@ const NoAccessModal = () => {
   return (
     <AppModalDialog
       open={showNoAccessModal}
-      header={{
-        iconName: 'password',
-        title: t('app.modals.noAccess.header'),
-      }}
       onClose={onClose}
+      Header={<AppHeader text={t('app.modals.noAccess.header')} iconName="password" />}
       Content={<AppParagraph text={MSG_TEXT[accountStatus]} />}
       Actions={
         <AppButton

@@ -2,7 +2,6 @@ import { ReactNode } from 'react'
 import classNames from 'classnames'
 
 import { Modal } from 'client/semantic-imports'
-import { AppHeader, IconName } from 'client/ui-building-blocks'
 
 import styles from './app-modal-dialog.module.scss'
 
@@ -11,10 +10,7 @@ type Props = {
   open: boolean
   size?: 'tiny' | 'large'
   onClose: () => void
-  header?: {
-    title: string
-    iconName: IconName
-  }
+  Header?: ReactNode
   Content: ReactNode
   Actions?: ReactNode
 }
@@ -24,7 +20,7 @@ const AppModalDialog = ({
   open,
   size = 'tiny',
   onClose,
-  header,
+  Header,
   Content,
   Actions,
 }: Props) => {
@@ -40,11 +36,7 @@ const AppModalDialog = ({
         centered
       >
         <div className={styles.container}>
-          {header && (
-            <div className={styles.header}>
-              <AppHeader text={header.title} iconName={header.iconName} />
-            </div>
-          )}
+          {Header && <div className={styles.header}>{Header}</div>}
           <div className={styles.content}>{Content}</div>
           {Actions && <div className={styles.actions}>{Actions}</div>}
         </div>

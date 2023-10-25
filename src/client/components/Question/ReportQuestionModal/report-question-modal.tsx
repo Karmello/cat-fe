@@ -8,7 +8,12 @@ import values from 'lodash/values'
 import { ReportReason } from 'atw-shared/utils'
 import { displaySnackBar } from 'client/services'
 import { useCreateReport } from 'client/api'
-import { AppButton, AppModalDialog, AppParagraph } from 'client/ui-building-blocks'
+import {
+  AppButton,
+  AppHeader,
+  AppModalDialog,
+  AppParagraph,
+} from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
 import styles from './report-question-modal.module.scss'
@@ -78,10 +83,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
   return (
     <AppModalDialog
       open={showReportQuestionModal}
-      header={{
-        iconName: 'bug',
-        title: t('app.modals.reportQuestion.header'),
-      }}
+      Header={<AppHeader text={t('app.modals.reportQuestion.header')} iconName="bug" />}
       Content={
         <>
           <AppParagraph text={t('app.modals.reportQuestion.description')} />
