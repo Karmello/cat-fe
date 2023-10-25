@@ -1,22 +1,27 @@
 .appModalDialog {
-  display: flex !important;
-  align-items: center !important;
-  flex-flow: column wrap !important;
-  background-color: var(--bg) !important;
+  margin: 0 !important;
+  padding: 0 !important;
   overflow: hidden !important;
 
-  &.large {
+  &.large,
+  &.large .container {
     height: 100vh !important;
-    max-height: 100vh !important;
   }
 
-  > div {
-    width: 100%;
-    padding: 15px 25px;
-  }
+  .container {
+    display: flex;
+    align-items: center;
+    flex-flow: column wrap;
+    background-color: var(--bg);
 
-  .content {
-    flex: 1;
-    overflow-y: auto;
+    > div {
+      width: 100%;
+      padding: 15px 25px;
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+    }
   }
 }

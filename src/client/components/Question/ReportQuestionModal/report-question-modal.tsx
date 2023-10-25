@@ -8,10 +8,9 @@ import values from 'lodash/values'
 import { ReportReason } from 'atw-shared/utils'
 import { displaySnackBar } from 'client/services'
 import { useCreateReport } from 'client/api'
-import { AppButton, AppModalDialog } from 'client/ui-building-blocks'
+import { AppButton, AppModalDialog, AppParagraph } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './report-question-modal.module.scss'
 
 type Props = {
@@ -85,9 +84,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
       }}
       Content={
         <>
-          <p className={globalStyles.normalWeightText}>
-            {t('app.modals.reportQuestion.description')}
-          </p>
+          <AppParagraph text={t('app.modals.reportQuestion.description')} />
           <Divider hidden />
           <Form>
             <Controller

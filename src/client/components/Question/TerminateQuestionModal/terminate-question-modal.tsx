@@ -3,10 +3,8 @@ import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'
 import { useTerminateQuestion } from 'client/api'
-import { AppButton, AppModalDialog } from 'client/ui-building-blocks'
+import { AppButton, AppModalDialog, AppParagraph } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   questionId: string
@@ -59,11 +57,7 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
         title: t('app.modals.terminateQuestion.header'),
       }}
       onClose={onCloseClick}
-      Content={
-        <p className={globalStyles.normalWeightText}>
-          {t('app.modals.terminateQuestion.description')}
-        </p>
-      }
+      Content={<AppParagraph text={t('app.modals.terminateQuestion.description')} />}
       Actions={
         <>
           <AppButton

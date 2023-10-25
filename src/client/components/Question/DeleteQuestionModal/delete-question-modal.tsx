@@ -4,10 +4,8 @@ import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'
 import { useDeleteQuestion } from 'client/api'
-import { AppButton, AppModalDialog } from 'client/ui-building-blocks'
+import { AppButton, AppModalDialog, AppParagraph } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   questionId: string
@@ -68,11 +66,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
         title: t('app.modals.deleteQuestion.header'),
       }}
       onClose={onCloseClick}
-      Content={
-        <p className={globalStyles.normalWeightText}>
-          {t('app.modals.deleteQuestion.description')}
-        </p>
-      }
+      Content={<AppParagraph text={t('app.modals.deleteQuestion.description')} />}
       Actions={
         <>
           <AppButton
