@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
-import { Form, Divider } from 'client/semantic-imports'
+import { AppDivider, AppParagraph } from 'client/ui-building-blocks'
+import { Form } from 'client/semantic-imports'
 
 import styles from './answers-list-item.module.scss'
-import { AppParagraph } from 'client/ui-building-blocks'
 
 type Props = {
   index: number
@@ -79,7 +79,7 @@ const AnswersListItem = ({
       </div>
       {count && last ? (
         <>
-          <Divider hidden />
+          <AppDivider />
           <div className={classNames(styles.table, styles.summary)}>
             <div className={styles.rowNoCell} />
             <div className={styles.contentCell}>

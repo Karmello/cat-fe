@@ -25,23 +25,21 @@ const AppModalDialog = ({
   Actions,
 }: Props) => {
   return (
-    <div className="appModalDialog">
-      <Modal
-        className={classNames(styles.appModalDialog, styles[size])}
-        data-testid="app-modal-dialog"
-        id={id}
-        open={open}
-        size={size}
-        onClose={onClose}
-        centered
-      >
-        <div className={styles.container}>
-          {Header && <div className={styles.header}>{Header}</div>}
-          <div className={styles.content}>{Content}</div>
-          {Actions && <div className={styles.actions}>{Actions}</div>}
-        </div>
-      </Modal>
-    </div>
+    <Modal
+      className={classNames(styles.appModalDialog, styles[size])}
+      data-testid="app-modal-dialog"
+      id={id}
+      open={open}
+      size={size}
+      onClose={onClose}
+      centered
+    >
+      <div className={styles.container}>
+        {Header && <div className={styles.header}>{Header}</div>}
+        <div className={styles.content}>{Content}</div>
+        {Actions && <div className={styles.actions}>{Actions}</div>}
+      </div>
+    </Modal>
   )
 }
 

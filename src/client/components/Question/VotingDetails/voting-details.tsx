@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import { Divider } from 'client/semantic-imports'
 
 import { IQuestion, QuestionType } from 'atw-shared/utils'
+import { AppDivider } from 'client/ui-building-blocks'
 
 import { getStatsData, getVotesData, NoSwipeable } from './helpers'
 import { SIZE_CONFIG } from './constants'
@@ -70,7 +70,7 @@ const VotingDetails = ({ question }: Props) => {
           })}
         </div>
       </div>
-      <Divider hidden />
+      <AppDivider />
       {columnChartData.length > 0 && (
         <div id="columnChartContainer" className={styles.columnChartContainer}>
           <div

@@ -1,20 +1,26 @@
 import { ReactNode } from 'react'
 
+import { AppDivider, AppParagraph } from 'client/ui-building-blocks'
 import { Size } from '../types'
-import AppParagraph from '../AppParagraph/app-paragraph'
 
 import styles from './app-message-box.module.scss'
-import AppDivider from '../AppDivider/app-divider'
 
 type AppMessageBoxProps = {
-  headerNode?: ReactNode
   paragraphs: string[]
   size?: Size
   imgNode?: ReactNode
+  headerNode?: ReactNode
+  buttonNode?: ReactNode
 }
 
 const AppMessageBox = (props: AppMessageBoxProps) => {
-  const { headerNode = null, paragraphs, size = 'medium', imgNode = null } = props
+  const {
+    paragraphs,
+    size = 'medium',
+    imgNode = null,
+    headerNode = null,
+    buttonNode = null,
+  } = props
 
   return (
     <div className={styles.appMessageBox}>
@@ -29,9 +35,15 @@ const AppMessageBox = (props: AppMessageBoxProps) => {
         {paragraphs.map((p, i) => (
           <>
             <AppParagraph key={i} text={p} size={size} />
-            <AppDivider size="extra_small" />
+            {i < paragraphs.length - 1 && <AppDivider size="extra_small" />}
           </>
         ))}
+        {buttonNode && (
+          <>
+            <AppDivider />
+            {buttonNode}
+          </>
+        )}
       </div>
     </div>
   )

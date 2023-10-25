@@ -34,7 +34,9 @@ const AppFormCheckBox = (props: AppFormCheckBoxProps) => {
                 <div>
                   <Form.Checkbox value={value} checked={currentValues.includes(value)} />
                 </div>
-                <AppParagraph text={label} />
+                <div>
+                  <AppParagraph text={label} />
+                </div>
               </div>
             }
             checked={currentValues.includes(value)}

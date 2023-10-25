@@ -2,7 +2,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller, UseFormReset } from 'react-hook-form'
-import { Divider, Form } from 'client/semantic-imports'
 import values from 'lodash/values'
 
 import { IQuestion, QuestionType } from 'atw-shared/utils'
@@ -11,6 +10,7 @@ import { getSubmitQuestionInitialValues } from 'client/services'
 import { useModalDialogContext } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
 import { AppButton, AppButtonGroup, AppDivider } from 'client/ui-building-blocks'
+import { Form } from 'client/semantic-imports'
 
 import NumOfAnswersInfo from '../NumOfAnswersInfo/num-of-answers-info'
 import AnswersListItem from '../AnswersListItem/answers-list-item'
@@ -98,7 +98,7 @@ const SubmitForm = ({
   return (
     <>
       <NumOfAnswersInfo question={question} missingAnswersNo={missingAnswersNo} />
-      <Divider hidden />
+      <AppDivider />
       <Form
         onSubmit={handleSubmit(data => {
           setIsSubmitting(true)

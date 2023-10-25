@@ -2,12 +2,12 @@ import values from 'lodash/values'
 
 import { IQuestion, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
-import { Divider, Segment } from 'client/semantic-imports'
 
 import TitleBox from 'client/components/Question/TitleBox/title-box'
 import SubmitForm from 'client/components/Question/SubmitForm/submit-form'
 
 import styles from './question-preview.module.scss'
+import { AppDivider } from 'client/ui-building-blocks'
 
 type Props = {
   formValues: CreateQuestionFormValues
@@ -42,21 +42,19 @@ const QuestionPreview = ({ formValues }: Props) => {
   return (
     <div className={styles.container}>
       <TitleBox question={question} questionsData={{ count: 1, data: [question] }} />
-      <Divider hidden section />
-      <Segment basic>
-        <SubmitForm
-          question={question}
-          isFetchingQuestion={false}
-          isCreatingAnswer={false}
-          isUpdatingAnswer={false}
-          isInReanswerMode={false}
-          setIsInReanswerMode={null}
-          onSubmit={null}
-          isSubmitting={false}
-          setIsSubmitting={null}
-          previewMode
-        />
-      </Segment>
+      <AppDivider size="large" />
+      <SubmitForm
+        question={question}
+        isFetchingQuestion={false}
+        isCreatingAnswer={false}
+        isUpdatingAnswer={false}
+        isInReanswerMode={false}
+        setIsInReanswerMode={null}
+        onSubmit={null}
+        isSubmitting={false}
+        setIsSubmitting={null}
+        previewMode
+      />
     </div>
   )
 }

@@ -1,20 +1,22 @@
 import { useEffect } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { useQueryClient } from '@tanstack/react-query'
-import { Form, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import values from 'lodash/values'
 
 import { ReportReason } from 'atw-shared/utils'
 import { displaySnackBar } from 'client/services'
 import { useCreateReport } from 'client/api'
+import { useModalDialogContext } from 'client/hooks'
+import { Form } from 'client/semantic-imports'
+
 import {
   AppButton,
+  AppDivider,
   AppHeader,
   AppModalDialog,
   AppParagraph,
 } from 'client/ui-building-blocks'
-import { useModalDialogContext } from 'client/hooks'
 
 import styles from './report-question-modal.module.scss'
 
@@ -87,7 +89,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
       Content={
         <>
           <AppParagraph text={t('app.modals.reportQuestion.description')} />
-          <Divider hidden />
+          <AppDivider />
           <Form>
             <Controller
               control={control}

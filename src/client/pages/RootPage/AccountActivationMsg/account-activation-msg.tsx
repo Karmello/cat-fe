@@ -1,13 +1,16 @@
 import { useTranslation } from 'react-i18next'
-import { Message, Divider } from 'client/semantic-imports'
 
 import { useGetActivationLink } from 'client/api'
 import { displaySnackBar, getAccountStatus } from 'client/services'
 import { isAccountConfirmed } from 'client/services'
 import { useAppContext } from 'client/hooks'
-import { AppButton, AppParagraph } from 'client/ui-building-blocks'
 
-import styles from './account-activation-msg.module.scss'
+import {
+  AppMessageBox,
+  AppDivider,
+  AppButton,
+  AppSegment,
+} from 'client/ui-building-blocks'
 
 const AccountActivationMsg = () => {
   const { t } = useTranslation()
@@ -35,27 +38,20 @@ const AccountActivationMsg = () => {
   if (!authUser || isAccountConfirmed(accountStatus)) return null
 
   return (
-    <div className={styles.container}>
-      <Message
-        className={styles.message}
-        compact
-        content={
-          <div className={styles.messageContent}>
-            <div>
-              <AppParagraph text={t('rootPage.activationBox.description')} />
-            </div>
-            <div>
-              <AppButton
-                text={t('rootPage.activationBox.buttons.send')}
-                loading={isFetching}
-                onClick={onClick}
-              />
-            </div>
-          </div>
+    <AppSegment size="small" centered>
+      <AppMessageBox
+        paragraphs={[t('rootPage.activationBox.description')]}
+        buttonNode={
+          <AppButton
+            text={t('rootPage.activationBox.buttons.send')}
+            loading={isFetching}
+            onClick={onClick}
+            centered
+          />
         }
       />
-      <Divider section hidden />
-    </div>
+      <AppDivider size="large" />
+    </AppSegment>
   )
 }
 
