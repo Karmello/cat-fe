@@ -95,9 +95,16 @@ const ActionBtns = ({ question }: Props) => {
 
   return (
     <AppButtonGroup>
+      <AppButton
+        text={t('common.buttons.share')}
+        disabled={!question}
+        iconName="share"
+        onClick={onShareBtnClick}
+        size="small"
+        variant="secondary"
+      />
       {isFollowable && (
         <AppButton
-          // variant="tertiary"
           text={
             question?.isRequestorFollowing
               ? t('question.buttons.unfollow')
@@ -108,16 +115,9 @@ const ActionBtns = ({ question }: Props) => {
           disabled={!question}
           onClick={onFollowBtnClick}
           size="small"
+          variant="secondary"
         />
       )}
-      <AppButton
-        // variant="tertiary"
-        text={t('common.buttons.share')}
-        disabled={!question}
-        iconName="share"
-        onClick={onShareBtnClick}
-        size="small"
-      />
     </AppButtonGroup>
   )
 }

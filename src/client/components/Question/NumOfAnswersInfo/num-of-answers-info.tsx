@@ -1,13 +1,11 @@
 import { useTranslation } from 'react-i18next'
 
-import { Icon } from 'client/semantic-imports'
-import { AppHeader, AppImage, AppParagraph } from 'client/ui-building-blocks'
+import { AppHeader, AppImage } from 'client/ui-building-blocks'
 import { IQuestion } from 'atw-shared/utils'
 import { DEFAULT_THEME } from 'client/utils'
 import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './num-of-answers-info.module.scss'
 
 type Props = {

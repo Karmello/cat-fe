@@ -34,7 +34,7 @@ const QuestionModal = ({ questionsData, questionId }: Props) => {
       Content={() => <Question questionId={questionId} questionsData={questionsData} />}
       Actions={() => (
         <AppButton
-          // variant="secondary"
+          variant="tertiary"
           size="small"
           text={t('common.buttons.close')}
           onClick={handleClose}

@@ -30,21 +30,22 @@ const TitleBox = ({ question, questionsData }: Props) => {
   return (
     <div className={styles.titleBox}>
       <Categories question={question} />
+      <AppDivider size="small" />
       <div className={styles.flex}>
-        <div>
+        <div className={styles.avatarContainer}>
+          <UserAvatar
+            userId={question?.creatorId?.toString()}
+            onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
+            size="small"
+          />
+        </div>
+        <div className={styles.textContainer}>
           {question && (
             <AppHeader
               text={question?.text}
               decoration={displayAsTerminated ? 'lineThrough' : 'none'}
             />
           )}
-        </div>
-        <div>
-          <UserAvatar
-            userId={question?.creatorId?.toString()}
-            onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
-            size="small"
-          />
         </div>
       </div>
       {question && question._id ? (
