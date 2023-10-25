@@ -16,7 +16,6 @@ import {
   AppFormAutoComplete,
   AppFormInput,
   AppChip,
-  AppSegment,
 } from 'client/ui-building-blocks'
 
 type Props = {
