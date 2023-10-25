@@ -15,8 +15,10 @@ describe('UI building blocks / AppModalDialog', () => {
     render(
       <AppModalDialog
         open={false}
-        iconName="bug"
-        title="Modal dialog title"
+        header={{
+          iconName: 'bug',
+          title: 'Modal dialog title',
+        }}
         onClose={() => null}
         Content={() => null}
         Actions={() => null}
@@ -29,8 +31,10 @@ describe('UI building blocks / AppModalDialog', () => {
     render(
       <AppModalDialog
         open
-        iconName="bug"
-        title="Modal dialog title"
+        header={{
+          iconName: 'bug',
+          title: 'Modal dialog title',
+        }}
         onClose={() => null}
         Content={() => null}
         Actions={() => null}

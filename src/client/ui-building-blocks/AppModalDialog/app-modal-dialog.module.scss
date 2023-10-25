@@ -1,34 +1,18 @@
 .appModalDialog {
   display: flex;
-  align-items: center;
-  justify-content: center;
-}
+  flex-flow: column nowrap;
+  background-color: var(--bg);
 
-.appModalDialog,
-.header,
-.content,
-.actions {
-  background-color: var(--container) !important;
-}
+  &.large {
+    height: 100vh;
+  }
 
-.content p {
-  font-size: 14.75px;
-}
+  > div {
+    padding: 15px;
+  }
 
-.header {
-  display: flex !important;
-  align-items: center !important;
-  height: 45px !important;
-  margin-top: 8px !important;
-  border-bottom: 1px solid var(--border) !important;
-}
-
-.header i {
-  position: relative;
-  top: -0.75px;
-}
-
-.actions {
-  border-top: 1px solid var(--border) !important;
-  min-height: 70px !important;
+  .content {
+    flex: 1;
+    overflow-y: scroll;
+  }
 }

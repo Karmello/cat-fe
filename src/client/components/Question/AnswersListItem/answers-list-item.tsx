@@ -3,8 +3,8 @@ import classNames from 'classnames'
 
 import { Form, Divider } from 'client/semantic-imports'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './answers-list-item.module.scss'
+import { AppParagraph } from 'client/ui-building-blocks'
 
 type Props = {
   index: number
@@ -58,13 +58,13 @@ const AnswersListItem = ({
         onClick={onItemClick}
       >
         <div className={styles.rowNoCell}>
-          {!ranking && <p className={globalStyles.text}>{index + 1 + '.'}</p>}
+          {!ranking && <AppParagraph text={index + 1 + '.'} />}
         </div>
         <div className={styles.contentCell}>
-          <p className={globalStyles.text}>{content}</p>
+          <AppParagraph text={content} />
         </div>
         <div className={styles.rightCell}>
-          {count && <p className={globalStyles.text}>{count.item}</p>}
+          {count && <AppParagraph text={count.item} />}
           {checkBox && (
             <Form.Checkbox
               disabled={disabled}
@@ -83,20 +83,20 @@ const AnswersListItem = ({
           <div className={classNames(styles.table, styles.summary)}>
             <div className={styles.rowNoCell} />
             <div className={styles.contentCell}>
-              <p className={globalStyles.text}>{t('question.content.total')}</p>
+              <AppParagraph text={t('question.content.total')} />
             </div>
             <div className={styles.rightCell}>
-              <p className={globalStyles.text}>{count.total}</p>
+              <AppParagraph text={count.total} />
             </div>
           </div>
           {ranking && (
             <div className={classNames(styles.table, styles.summary)}>
               <div className={styles.rowNoCell} />
               <div className={styles.contentCell}>
-                <p className={globalStyles.text}>{t('question.content.average')}</p>
+                <AppParagraph text={t('question.content.average')} />
               </div>
               <div className={styles.rightCell}>
-                <p className={globalStyles.text}>{count.average}</p>
+                <AppParagraph text={count.average} />
               </div>
             </div>
           )}

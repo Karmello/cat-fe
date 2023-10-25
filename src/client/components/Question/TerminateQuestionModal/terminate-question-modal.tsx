@@ -54,8 +54,10 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
   return (
     <AppModalDialog
       open={showTerminateQuestionModal}
-      iconName="stop circle outline"
-      title={t('app.modals.terminateQuestion.header')}
+      header={{
+        iconName: 'terminated',
+        title: t('app.modals.terminateQuestion.header'),
+      }}
       onClose={onCloseClick}
       Content={() => (
         <p className={globalStyles.normalWeightText}>

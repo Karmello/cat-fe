@@ -20,9 +20,7 @@ const AppButtonGroup = (props: AppButtonGroupProps) => {
         verticalOnMobile && styles.verticalOnMobile
       )}
     >
-      {children.map((child, i) => (
-        <div key={i}>{child}</div>
-      ))}
+      {children.map((child, i) => (child ? <div key={i}>{child}</div> : null))}
     </div>
   )
 }

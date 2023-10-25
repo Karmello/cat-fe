@@ -63,8 +63,10 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
   return (
     <AppModalDialog
       open={showDeleteQuestionModal}
-      iconName="remove"
-      title={t('app.modals.deleteQuestion.header')}
+      header={{
+        iconName: 'remove',
+        title: t('app.modals.deleteQuestion.header'),
+      }}
       onClose={onCloseClick}
       Content={() => (
         <p className={globalStyles.normalWeightText}>

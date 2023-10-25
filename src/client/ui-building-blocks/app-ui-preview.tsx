@@ -14,6 +14,7 @@ import {
   Size,
   AppButton,
   AppButtonGroup,
+  AppChip,
 } from 'client/ui-building-blocks'
 
 const AppUiPreview = () => {
@@ -48,6 +49,14 @@ const AppUiPreview = () => {
           <AppButton text="Small" size="small" />
           <AppButton text="Medium" size="medium" />
           <AppButton text="Large" size="large" />
+        </AppButtonGroup>
+        <AppDivider size="large" />
+
+        <AppHeader text="Chip sizes" size="large" dividing marginBottom />
+        <AppButtonGroup centered>
+          <AppChip size="small" text="Small" />
+          <AppChip size="medium" text="Medium" />
+          <AppChip size="large" text="Large" />
         </AppButtonGroup>
         <AppDivider size="large" />
 

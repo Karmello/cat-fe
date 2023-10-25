@@ -96,7 +96,7 @@ const Navigation = ({
       <AppButton
         variant="tertiary"
         iconName="prev"
-        size="small"
+        size="extra_small"
         disabled={isInReanswerMode}
         onClick={onNavPrevClick}
         id="question-nav-prev"
@@ -114,7 +114,7 @@ const Navigation = ({
       <AppButton
         variant="tertiary"
         iconName="next"
-        size="small"
+        size="extra_small"
         disabled={isInReanswerMode}
         onClick={onNavNextClick}
         id="question-nav-next"

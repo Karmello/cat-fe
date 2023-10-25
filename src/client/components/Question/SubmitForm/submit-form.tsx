@@ -10,12 +10,10 @@ import { QuestionSubmitFormValues } from 'client/utils'
 import { getSubmitQuestionInitialValues } from 'client/services'
 import { useModalDialogContext } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
-import { AppButton } from 'client/ui-building-blocks'
+import { AppButton, AppButtonGroup, AppDivider } from 'client/ui-building-blocks'
 
 import NumOfAnswersInfo from '../NumOfAnswersInfo/num-of-answers-info'
 import AnswersListItem from '../AnswersListItem/answers-list-item'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   question: IQuestion
@@ -163,32 +161,37 @@ const SubmitForm = ({
             )
           }}
         />
-        <Divider hidden section />
         {!previewMode && (
-          <div className={globalStyles.centered}>
-            <AppButton
-              text={t('common.buttons.vote')}
-              disabled={isSubmitBtnDisabled}
-              loading={isSubmitting}
-              type="submit"
-            />
-            <AppButton
-              variant="secondary"
-              text={t('common.buttons.reset')}
-              disabled={isResetBtnDisabled}
-              onClick={onResetClick}
-              type="reset"
-              id="submit-form-reset-btn"
-            />
-            {isInReanswerMode && (
+          <>
+            <AppDivider size="large" />
+            <AppButtonGroup centered verticalOnMobile>
               <AppButton
-                variant="secondary"
-                text={t('common.buttons.cancel')}
-                disabled={isAnswerListItemDisabled}
-                onClick={onCancelClick}
+                text={t('common.buttons.vote')}
+                disabled={isSubmitBtnDisabled}
+                loading={isSubmitting}
+                type="submit"
+                fullWidth
               />
-            )}
-          </div>
+              <AppButton
+                variant="tertiary"
+                text={t('common.buttons.reset')}
+                disabled={isResetBtnDisabled}
+                onClick={onResetClick}
+                type="reset"
+                fullWidth
+                id="submit-form-reset-btn"
+              />
+              {isInReanswerMode && (
+                <AppButton
+                  variant="tertiary"
+                  text={t('common.buttons.cancel')}
+                  disabled={isAnswerListItemDisabled}
+                  onClick={onCancelClick}
+                  fullWidth
+                />
+              )}
+            </AppButtonGroup>
+          </>
         )}
       </Form>
     </>

@@ -78,6 +78,7 @@ export const APP_ICONS = {
   prev: 'left chevron',
   recover: 'unlock',
   register: 'user plus',
+  remove: 'remove',
   scrollTop: 'angle double up',
   search: 'search',
   security: 'protect',
@@ -87,6 +88,7 @@ export const APP_ICONS = {
   unfollow: 'eye slash',
   user: 'user',
   waiting: 'hourglass two',
+  warning: 'warning sign',
   write: 'write',
 } as Record<IconName, string>
 

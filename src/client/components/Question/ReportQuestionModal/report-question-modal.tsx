@@ -79,8 +79,10 @@ const ReportQuestionModal = ({ questionId }: Props) => {
   return (
     <AppModalDialog
       open={showReportQuestionModal}
-      iconName="bug"
-      title={t('app.modals.reportQuestion.header')}
+      header={{
+        iconName: 'bug',
+        title: t('app.modals.reportQuestion.header'),
+      }}
       Content={() => (
         <>
           <p className={globalStyles.normalWeightText}>

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import { Icon } from 'client/semantic-imports'
-import { AppImage } from 'client/ui-building-blocks'
+import { AppHeader, AppImage, AppParagraph } from 'client/ui-building-blocks'
 import { IQuestion } from 'atw-shared/utils'
 import { DEFAULT_THEME } from 'client/utils'
 import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
@@ -45,13 +45,14 @@ const NumOfAnswersInfo = ({ question, missingAnswersNo }: Props) => {
         <AppImage src={getAssetUrl(`survey-submit-${currentTheme}.png`)} />
       </div>
       <div>
-        <p className={globalStyles.text}>{content}</p>
+        <AppHeader
+          text={content}
+          size="small"
+          decoration="underlined"
+          iconName={missingAnswersNo <= 0 ? 'checked' : undefined}
+          iconColor="green"
+        />
       </div>
-      {missingAnswersNo <= 0 && (
-        <div>
-          {<Icon name="check" color="green" className={styles.numOfAnswersIcon} />}
-        </div>
-      )}
     </div>
   )
 }

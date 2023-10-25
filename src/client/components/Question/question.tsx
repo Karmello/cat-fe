@@ -6,8 +6,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
+import { AppDivider } from 'client/ui-building-blocks'
 import { QuestionSubmitFormValues } from 'client/utils'
-import { Divider } from 'client/semantic-imports'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
 import { useGetQuestion, useCreateAnswer, useUpdateAnswer } from 'client/api'
@@ -31,7 +31,6 @@ import RandomNavigation from './RandomNavigation/random-navigation'
 import TitleBox from './TitleBox/title-box'
 import SubmitForm from './SubmitForm/submit-form'
 import VotingDetails from './VotingDetails/voting-details'
-import ActionBtns from './ActionBtns/action-btns'
 
 import styles from './question.module.scss'
 
@@ -164,57 +163,54 @@ const Question = ({ questionId, questionsData }: Props) => {
       <DeleteQuestionModal questionId={questionId} />
       <TerminateQuestionModal questionId={questionId} refetchQuestion={refetchQuestion} />
       <div {...(useSwipeHandlers ? swipeHandlers : {})}>
-        <div className={styles.verticalStretch}>
-          <div className={styles.topBar}>
-            <div>
-              <ContextMenu
-                question={question}
+        <div className={styles.topBar}>
+          <div>
+            {pathname === '/random' ? (
+              <RandomNavigation
+                isSubmitting={isSubmitting}
+                isFetchingQuestion={isFetchingQuestion}
+                isLoadingQuestion={isLoadingQuestion}
+              />
+            ) : (
+              <Navigation
+                questionId={question?._id.toString()}
+                questionsData={questionsData}
                 isInReanswerMode={isInReanswerMode}
-                setIsInReanswerMode={setIsInReanswerMode}
                 isDisabled={isDisabled}
               />
-            </div>
-            <div>
-              {pathname === '/random' ? (
-                <RandomNavigation
-                  isSubmitting={isSubmitting}
-                  isFetchingQuestion={isFetchingQuestion}
-                  isLoadingQuestion={isLoadingQuestion}
-                />
-              ) : (
-                <Navigation
-                  questionId={question?._id.toString()}
-                  questionsData={questionsData}
-                  isInReanswerMode={isInReanswerMode}
-                  isDisabled={isDisabled}
-                />
-              )}
-            </div>
+            )}
           </div>
-          <Divider hidden />
-          <TitleBox question={question} questionsData={questionsData} />
-          {question && (
-            <>
-              <Divider hidden />
-              {displayVotingDetails ? (
-                <VotingDetails question={question} />
-              ) : (
-                <SubmitForm
-                  question={question}
-                  isFetchingQuestion={isFetchingQuestion}
-                  isCreatingAnswer={isCreatingAnswer}
-                  isUpdatingAnswer={isUpdatingAnswer}
-                  isInReanswerMode={isInReanswerMode}
-                  setIsInReanswerMode={setIsInReanswerMode}
-                  onSubmit={onSubmit}
-                  isSubmitting={isSubmitting}
-                  setIsSubmitting={setIsSubmitting}
-                />
-              )}
-            </>
-          )}
+          <div>
+            <ContextMenu
+              question={question}
+              isInReanswerMode={isInReanswerMode}
+              setIsInReanswerMode={setIsInReanswerMode}
+              isDisabled={isDisabled}
+            />
+          </div>
         </div>
-        {question && <ActionBtns question={question} />}
+        <AppDivider size="small" />
+        <TitleBox question={question} questionsData={questionsData} />
+        <AppDivider size="large" />
+        {question && (
+          <>
+            {displayVotingDetails ? (
+              <VotingDetails question={question} />
+            ) : (
+              <SubmitForm
+                question={question}
+                isFetchingQuestion={isFetchingQuestion}
+                isCreatingAnswer={isCreatingAnswer}
+                isUpdatingAnswer={isUpdatingAnswer}
+                isInReanswerMode={isInReanswerMode}
+                setIsInReanswerMode={setIsInReanswerMode}
+                onSubmit={onSubmit}
+                isSubmitting={isSubmitting}
+                setIsSubmitting={setIsSubmitting}
+              />
+            )}
+          </>
+        )}
       </div>
     </>
   )

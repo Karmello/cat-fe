@@ -37,8 +37,10 @@ const NoAccessModal = () => {
   return (
     <AppModalDialog
       open={showNoAccessModal}
-      iconName="lock"
-      title={t('app.modals.noAccess.header')}
+      header={{
+        iconName: 'password',
+        title: t('app.modals.noAccess.header'),
+      }}
       onClose={onClose}
       Content={() => (
         <p

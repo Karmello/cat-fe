@@ -7,6 +7,7 @@ import { AppDivider, AppHeader } from 'client/ui-building-blocks'
 
 import Categories from '../Categories/categories'
 import Details from '../Details/details'
+import ActionBtns from '../ActionBtns/action-btns'
 
 import styles from './title-box.module.scss'
 
@@ -34,7 +35,6 @@ const TitleBox = ({ question, questionsData }: Props) => {
           {question && (
             <AppHeader
               text={question?.text}
-              size="large"
               decoration={displayAsTerminated ? 'lineThrough' : 'none'}
             />
           )}
@@ -43,6 +43,7 @@ const TitleBox = ({ question, questionsData }: Props) => {
           <UserAvatar
             userId={question?.creatorId?.toString()}
             onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
+            size="small"
           />
         </div>
       </div>
@@ -51,6 +52,8 @@ const TitleBox = ({ question, questionsData }: Props) => {
           <AppDivider />
           <AppDivider border />
           <Details question={question} questionsData={questionsData} />
+          <AppDivider />
+          <ActionBtns question={question} />
         </>
       ) : null}
     </div>

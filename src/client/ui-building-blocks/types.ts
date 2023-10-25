@@ -28,6 +28,8 @@ export type IconName =
   | 'idea'
   | 'cube'
   | 'security'
+  | 'warning'
+  | 'remove'
 
 export type IconColor = 'green' | 'yellow'
 

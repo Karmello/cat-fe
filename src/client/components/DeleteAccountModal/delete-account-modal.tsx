@@ -41,8 +41,10 @@ const DeleteAccountModal = () => {
   return (
     <AppModalDialog
       open={showDeleteAccountModal}
-      iconName="warning sign"
-      title={t('app.modals.deleteAccount.header')}
+      header={{
+        iconName: 'warning',
+        title: t('app.modals.deleteAccount.header'),
+      }}
       onClose={onCancelClick}
       Content={() => (
         <p className={globalStyles.normalWeightText}>
