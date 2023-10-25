@@ -5,7 +5,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { ApiUrlPath, AppMsgType, IQuestion } from 'atw-shared/utils'
 import { AppButton, AppButtonGroup } from 'client/ui-building-blocks'
 import { useAppContext, usePage } from 'client/hooks'
-import { displaySnackBar, displaySnackBarWithLink } from 'client/services'
+import { displaySnackBar } from 'client/services'
 import { copyToClipboard } from 'client/helpers'
 import { useFollowQuestion, useUnfollowQuestion } from 'client/api'
 import { TData as TGetQuestionData } from 'client/api/useGetQuestion/useGetQuestion'
@@ -79,16 +79,10 @@ const ActionBtns = ({ question }: Props) => {
   const onShareBtnClick = () => {
     const href = window.location.origin + '/question?_id=' + question._id
     copyToClipboard(href)
-    displaySnackBarWithLink(
-      {
-        type: AppMsgType.Info,
-        text: t('question.contextMenu.msgs.linkCopied'),
-      },
-      {
-        linkText: t('question.contextMenu.msgs.open'),
-        href,
-      }
-    )
+    displaySnackBar({
+      type: AppMsgType.Info,
+      text: t('question.contextMenu.msgs.linkCopied'),
+    })
   }
 
   const isFollowable = authUser && authUser._id !== question?.creatorId

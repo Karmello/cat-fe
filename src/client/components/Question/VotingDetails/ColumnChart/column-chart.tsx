@@ -31,7 +31,7 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
   const style = {
     fontFamily: "Lato,'Helvetica Neue',Arial,Helvetica,sans-serif",
     fontWeight: 'bold',
-    fontSize: '15px',
+    fontSize: '18px',
     fontDisplay: 'swap',
   }
 
