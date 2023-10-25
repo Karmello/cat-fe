@@ -1,12 +1,13 @@
 .appModalDialog {
-  display: flex;
-  align-content: center;
-  align-items: center;
-  flex-flow: column wrap;
-  background-color: var(--bg);
+  display: flex !important;
+  align-items: center !important;
+  flex-flow: column wrap !important;
+  background-color: var(--bg) !important;
+  overflow: hidden !important;
 
   &.large {
     height: 100vh !important;
+    max-height: 100vh !important;
   }
 
   > div {
@@ -16,6 +17,6 @@
 
   .content {
     flex: 1;
-    overflow-y: scroll;
+    overflow-y: auto;
   }
 }

@@ -2,9 +2,9 @@ import { IconName, Size } from './types'
 
 export const FONT_SIZE = {
   extra_small: '13px',
-  small: '16px',
-  medium: '19px',
-  large: '25px',
+  small: '15px',
+  medium: '18px',
+  large: '24px',
   extra_large: '35px',
   double_extra_large: '50px',
   triple_extra_large: '65px',
