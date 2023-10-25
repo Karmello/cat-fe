@@ -1,6 +1,6 @@
 .appModalDialog {
   margin: 0 !important;
-  padding: 10px 0 0 0 !important;
+  padding: 10px 0 10px 0 !important;
   overflow: hidden !important;
   background-color: var(--bg) !important;
 
@@ -17,11 +17,6 @@
 
     > div {
       width: 100%;
-      padding: 0 25px;
-    }
-
-    .header,
-    .actions {
       padding: 10px 25px;
     }
 

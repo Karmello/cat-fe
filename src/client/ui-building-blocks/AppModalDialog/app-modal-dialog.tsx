@@ -1,9 +1,10 @@
-import { ReactNode } from 'react'
+import { ReactNode, useState } from 'react'
 import classNames from 'classnames'
 
-import { Modal } from 'client/semantic-imports'
+import { Modal, TransitionablePortal } from 'client/semantic-imports'
 
 import styles from './app-modal-dialog.module.scss'
+import { MODAL_DIALOG_ENTER_MS } from 'client/utils'
 
 type Props = {
   id?: string
@@ -24,22 +25,36 @@ const AppModalDialog = ({
   Content,
   Actions,
 }: Props) => {
+  const [duration, setDuration] = useState<number>(MODAL_DIALOG_ENTER_MS)
+
+  const onAnimationStart = () => {
+    setTimeout(() => {
+      setDuration(0)
+    }, MODAL_DIALOG_ENTER_MS)
+  }
+
   return (
-    <Modal
-      className={classNames(styles.appModalDialog, styles[size])}
-      data-testid="app-modal-dialog"
-      id={id}
-      open={open}
-      size={size}
-      onClose={onClose}
-      centered
+    <TransitionablePortal
+      open
+      transition={{ animation: 'scale', duration }}
+      onStart={onAnimationStart}
     >
-      <div className={styles.container}>
-        {Header && <div className={styles.header}>{Header}</div>}
-        <div className={styles.content}>{Content}</div>
-        {Actions && <div className={styles.actions}>{Actions}</div>}
-      </div>
-    </Modal>
+      <Modal
+        className={classNames(styles.appModalDialog, styles[size])}
+        data-testid="app-modal-dialog"
+        id={id}
+        open={open}
+        size={size}
+        onClose={onClose}
+        centered
+      >
+        <div className={styles.container}>
+          {Header && <div className={styles.header}>{Header}</div>}
+          <div className={styles.content}>{Content}</div>
+          {Actions && <div className={styles.actions}>{Actions}</div>}
+        </div>
+      </Modal>
+    </TransitionablePortal>
   )
 }
 

@@ -8,6 +8,7 @@ import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
 import {
   AppButton,
+  AppButtonGroup,
   AppHeader,
   AppModalDialog,
   AppParagraph,
@@ -69,11 +70,15 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
       open={showDeleteQuestionModal}
       onClose={onCloseClick}
       Header={
-        <AppHeader text={t('app.modals.deleteQuestion.header')} iconName="remove" />
+        <AppHeader
+          text={t('app.modals.deleteQuestion.header')}
+          iconName="remove"
+          dividing
+        />
       }
       Content={<AppParagraph text={t('app.modals.deleteQuestion.description')} />}
       Actions={
-        <>
+        <AppButtonGroup>
           <AppButton
             variant="warning"
             text={t('common.buttons.delete')}
@@ -86,7 +91,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
             disabled={isDeleting}
             onClick={onCloseClick}
           />
-        </>
+        </AppButtonGroup>
       }
     />
   )

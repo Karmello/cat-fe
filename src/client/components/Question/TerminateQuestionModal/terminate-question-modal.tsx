@@ -7,6 +7,7 @@ import { useModalDialogContext } from 'client/hooks'
 
 import {
   AppButton,
+  AppButtonGroup,
   AppHeader,
   AppModalDialog,
   AppParagraph,
@@ -63,11 +64,12 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
         <AppHeader
           text={t('app.modals.terminateQuestion.header')}
           iconName="terminated"
+          dividing
         />
       }
       Content={<AppParagraph text={t('app.modals.terminateQuestion.description')} />}
       Actions={
-        <>
+        <AppButtonGroup>
           <AppButton
             variant="warning"
             loading={isTerminating}
@@ -80,7 +82,7 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
             text={t('common.buttons.cancel')}
             onClick={onCloseClick}
           />
-        </>
+        </AppButtonGroup>
       }
     />
   )

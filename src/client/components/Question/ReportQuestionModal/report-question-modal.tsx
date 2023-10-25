@@ -12,6 +12,7 @@ import { Form } from 'client/semantic-imports'
 
 import {
   AppButton,
+  AppButtonGroup,
   AppDivider,
   AppHeader,
   AppModalDialog,
@@ -85,7 +86,9 @@ const ReportQuestionModal = ({ questionId }: Props) => {
   return (
     <AppModalDialog
       open={showReportQuestionModal}
-      Header={<AppHeader text={t('app.modals.reportQuestion.header')} iconName="bug" />}
+      Header={
+        <AppHeader text={t('app.modals.reportQuestion.header')} iconName="bug" dividing />
+      }
       Content={
         <>
           <AppParagraph text={t('app.modals.reportQuestion.description')} />
@@ -133,7 +136,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
         </>
       }
       Actions={
-        <>
+        <AppButtonGroup>
           <AppButton
             variant="warning"
             text={t('common.buttons.report')}
@@ -143,12 +146,12 @@ const ReportQuestionModal = ({ questionId }: Props) => {
             type="submit"
           />
           <AppButton
-            variant="secondary"
+            variant="tertiary"
             text={t('common.buttons.cancel')}
             disabled={isCreatingReport}
             onClick={onClose}
           />
-        </>
+        </AppButtonGroup>
       }
       onClose={onClose}
     />

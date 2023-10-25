@@ -245,8 +245,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
           Content={Content}
           Actions={
             <AppButton
-              variant="tertiary"
-              size="small"
+              variant="secondary"
               text={t('common.buttons.close')}
               onClick={handleClose}
               fullWidth

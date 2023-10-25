@@ -23,8 +23,8 @@ const RandomNavigation = ({
 
   return (
     <AppButton
-      variant="tertiary"
       id="question-nav-next"
+      variant="secondary"
       iconName="forward"
       disabled={isLoadingQuestion || isSubmitting || isInReanswerMode}
       onClick={onNextClick}

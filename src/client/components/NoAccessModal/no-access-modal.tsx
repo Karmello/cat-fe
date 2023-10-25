@@ -42,7 +42,9 @@ const NoAccessModal = () => {
     <AppModalDialog
       open={showNoAccessModal}
       onClose={onClose}
-      Header={<AppHeader text={t('app.modals.noAccess.header')} iconName="password" />}
+      Header={
+        <AppHeader text={t('app.modals.noAccess.header')} iconName="password" dividing />
+      }
       Content={<AppParagraph text={MSG_TEXT[accountStatus]} />}
       Actions={
         <AppButton
