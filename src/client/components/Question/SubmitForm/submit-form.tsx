@@ -97,7 +97,7 @@ const SubmitForm = ({
 
   return (
     <>
-      <NumOfAnswersInfo question={question} missingAnswersNo={missingAnswersNo} />
+      <NumOfAnswersInfo question={question} />
       <AppDivider />
       <Form
         onSubmit={handleSubmit(data => {

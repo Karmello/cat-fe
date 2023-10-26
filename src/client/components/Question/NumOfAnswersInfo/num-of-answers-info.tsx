@@ -8,10 +8,9 @@ import { useAppContext } from 'client/hooks'
 
 type Props = {
   question: IQuestion
-  missingAnswersNo: number
 }
 
-const NumOfAnswersInfo = ({ question, missingAnswersNo }: Props) => {
+const NumOfAnswersInfo = ({ question }: Props) => {
   const { t } = useTranslation()
 
   const { isInReanswerMode } = useAppContext()
@@ -37,17 +36,9 @@ const NumOfAnswersInfo = ({ question, missingAnswersNo }: Props) => {
 
   return (
     <AppMessageBox
-      size="S2"
-      headerNode={
-        <AppHeader
-          text={content}
-          decoration="underlined"
-          iconName={missingAnswersNo <= 0 ? 'checked' : undefined}
-          iconColor="green"
-        />
-      }
+      headerNode={<AppHeader text={content} decoration="underlined" size="S2" />}
       imgNode={
-        <AppImage src={getAssetUrl(`survey-submit-${currentTheme}.png`)} height="50px" />
+        <AppImage src={getAssetUrl(`survey-submit-${currentTheme}.png`)} height="45px" />
       }
     />
   )
