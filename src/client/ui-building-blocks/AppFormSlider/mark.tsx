@@ -20,7 +20,7 @@ const Mark = ({ n, value, values }: Props) => {
         fontWeight: isSelected ? 'bold' : 'normal',
       }}
     >
-      <AppParagraph text={singleDigit ? ' ' + n : n.toString()} size="small" />
+      <AppParagraph text={singleDigit ? ' ' + n : n.toString()} size="S2" />
     </div>
   )
 }

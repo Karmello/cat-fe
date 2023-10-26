@@ -121,7 +121,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
         <CountryAutocomplete isLoading={isRegistering} />
         <AppDivider />
         <SexCheckbox isLoading={isRegistering} />
-        <AppDivider size="large" />
+        <AppDivider size="S4" />
         <div className={styles.recaptchaContainer}>
           <ReCAPTCHA
             sitekey={recaptchaSiteKey}
@@ -134,7 +134,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
             }}
           />
         </div>
-        <AppDivider size="large" />
+        <AppDivider size="S4" />
         <AppButton
           text={t('common.buttons.submit')}
           type="submit"
@@ -142,7 +142,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
           disabled={!recaptchaSelected || !isDirty}
           fullWidth
         />
-        <AppDivider size="small" />
+        <AppDivider size="S2" />
         <AppButton
           variant="tertiary"
           type="reset"
@@ -152,19 +152,19 @@ const RegisterForm = ({ setActiveForm }: Props) => {
           fullWidth
         />
       </Form>
-      <AppDivider size="extra_large" border />
+      <AppDivider size="S5" border />
       <AppParagraph
         text={t('authPage.register.alreadyHaveAnAccount')}
         centered
-        size="small"
+        size="S2"
       />
-      <AppDivider size="small" />
+      <AppDivider size="S2" />
       <AppButton
         variant="secondary"
         text={t('authPage.register.login')}
         onClick={onLoginClick}
         centered
-        size="small"
+        size="S2"
       />
     </FormProvider>
   )

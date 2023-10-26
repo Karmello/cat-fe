@@ -96,14 +96,14 @@ const Navigation = ({
       <AppButton
         variant="tertiary"
         iconName="prev"
-        size="extra_small"
+        size="S1"
         disabled={isInReanswerMode}
         onClick={onNavPrevClick}
         id="question-nav-prev"
       />
       <AppButton
         variant="tertiary"
-        size="small"
+        size="S2"
         text={
           totalPages > 1
             ? t('question.nav.info_page', { pageNo, current, total })
@@ -114,7 +114,7 @@ const Navigation = ({
       <AppButton
         variant="tertiary"
         iconName="next"
-        size="extra_small"
+        size="S1"
         disabled={isInReanswerMode}
         onClick={onNavNextClick}
         id="question-nav-next"

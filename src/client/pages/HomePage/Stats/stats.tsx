@@ -30,30 +30,15 @@ const Stats = ({ stats }: Props) => {
       <div data-testid="home-stats">
         <AppSectionLayout padded>
           <div>
-            <AppHeader
-              text={usersCount}
-              size="triple_extra_large"
-              marginBottom="extra_small"
-              centered
-            />
+            <AppHeader text={usersCount} size="S7" marginBottom="S1" centered />
             <AppParagraph text={usersLabel} centered />
           </div>
           <div>
-            <AppHeader
-              text={questionsCount}
-              size="triple_extra_large"
-              marginBottom="extra_small"
-              centered
-            />
+            <AppHeader text={questionsCount} size="S7" marginBottom="S1" centered />
             <AppParagraph text={questionsLabel} centered />
           </div>
           <div>
-            <AppHeader
-              text={answersCount}
-              size="triple_extra_large"
-              marginBottom="extra_small"
-              centered
-            />
+            <AppHeader text={answersCount} size="S7" marginBottom="S1" centered />
             <AppParagraph text={answersLabel} centered />
           </div>
         </AppSectionLayout>

@@ -150,13 +150,13 @@ const UploadAvatarForm = ({ userId }: Props) => {
             onClick={onOpenClick}
             fullWidth
           />
-          <AppDivider size="large" />
+          <AppDivider size="S4" />
           <AppHeader
             text={t('settingsPage.avatar.sliders.zoom')}
-            size="small"
+            size="S2"
             disabled={disabled}
           />
-          <AppDivider size="small" />
+          <AppDivider size="S2" />
           <div className={styles.slider}>
             <Slider
               value={cropper.zoom}
@@ -171,10 +171,10 @@ const UploadAvatarForm = ({ userId }: Props) => {
           <AppDivider />
           <AppHeader
             text={t('settingsPage.avatar.sliders.rotation')}
-            size="small"
+            size="S2"
             disabled={disabled}
           />
-          <AppDivider size="small" />
+          <AppDivider size="S2" />
           <div className={styles.slider}>
             <Slider
               value={cropper.rotation}
@@ -186,7 +186,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
               onChange={onRotationChange}
             />
           </div>
-          <AppDivider size="large" />
+          <AppDivider size="S4" />
           <AppButton
             text={t('settingsPage.buttons.upload')}
             onClick={onUploadClick}
@@ -194,7 +194,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             fullWidth
             loading={isLoading}
           />
-          <AppDivider size="small" />
+          <AppDivider size="S2" />
           <AppButton
             variant="secondary"
             text={t('common.buttons.reset')}
@@ -202,7 +202,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             onClick={onResetClick}
             fullWidth
           />
-          <AppDivider size="small" />
+          <AppDivider size="S2" />
           <AppButton
             variant="secondary"
             text={t('common.buttons.cancel')}

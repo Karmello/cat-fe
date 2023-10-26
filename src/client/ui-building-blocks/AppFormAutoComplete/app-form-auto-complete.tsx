@@ -35,7 +35,7 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
   return (
     <div className="appFormAutoComplete">
       <Form.Dropdown
-        label={<AppParagraph text={label} size="small" marginBottom="small" />}
+        label={<AppParagraph text={label} size="S2" marginBottom="S2" />}
         placeholder={placeholder}
         value={value}
         options={options}

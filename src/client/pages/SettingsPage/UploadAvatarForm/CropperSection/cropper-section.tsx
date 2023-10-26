@@ -38,7 +38,7 @@ const CropperSection = ({ cropper, setCropper, setCroppedAreaPixels, userId }: P
           {...cropper}
         />
       ) : (
-        <UserAvatar userId={userId} size="double_extra_large" rounded />
+        <UserAvatar userId={userId} size="S6" rounded />
       )}
     </>
   )

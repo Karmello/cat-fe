@@ -10,12 +10,12 @@ type AppDividerProps = {
 }
 
 const AppDivider = (props: AppDividerProps) => {
-  const { size = 'medium', border = false } = props
+  const { size = 'S3', border = false } = props
 
   const hidden = !border
 
   switch (size) {
-    case 'extra_small':
+    case 'S1':
       return (
         <Divider
           className={styles.appDivider}
@@ -24,7 +24,7 @@ const AppDivider = (props: AppDividerProps) => {
         />
       )
 
-    case 'small':
+    case 'S2':
       return (
         <Divider
           className={styles.appDivider}
@@ -33,10 +33,10 @@ const AppDivider = (props: AppDividerProps) => {
         />
       )
 
-    case 'medium':
+    case 'S3':
       return <Divider className={styles.appDivider} hidden={hidden} />
 
-    case 'large':
+    case 'S4':
       return (
         <>
           <Divider hidden />
@@ -45,7 +45,7 @@ const AppDivider = (props: AppDividerProps) => {
         </>
       )
 
-    case 'extra_large':
+    case 'S5':
       return (
         <>
           <Divider hidden />
@@ -56,7 +56,7 @@ const AppDivider = (props: AppDividerProps) => {
         </>
       )
 
-    case 'double_extra_large':
+    case 'S6':
       return (
         <>
           <Divider section hidden />
@@ -69,7 +69,7 @@ const AppDivider = (props: AppDividerProps) => {
         </>
       )
 
-    case 'triple_extra_large':
+    case 'S7':
       return (
         <>
           <Divider section hidden />

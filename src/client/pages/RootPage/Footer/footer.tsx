@@ -39,21 +39,21 @@ const Footer = () => {
               text={t('rootPage.footer.section1.header')}
               centered
               color="light"
-              size="small"
+              size="S2"
               decoration="underlined"
-              marginBottom="small"
+              marginBottom="S2"
             />
             <AppParagraph
               text={t('rootPage.footer.section1.content')}
               color="light"
-              size="small"
+              size="S2"
               marginBottom
             />
             <AppButton
               variant="dark"
               text={t('common.buttons.more')}
               centered
-              size="small"
+              size="S2"
               onClick={onAboutMoreClick}
             />
           </div>
@@ -63,21 +63,16 @@ const Footer = () => {
               centered
               decoration="underlined"
               color="light"
-              size="small"
-              marginBottom="small"
+              size="S2"
+              marginBottom="S2"
             />
             <AppParagraph
               text={t('rootPage.footer.section2.content')}
               color="light"
-              size="small"
+              size="S2"
               marginBottom
             />
-            <AppButton
-              text={APP_EMAIL}
-              centered
-              size="small"
-              href={'mailto:' + APP_EMAIL}
-            />
+            <AppButton text={APP_EMAIL} centered size="S2" href={'mailto:' + APP_EMAIL} />
           </div>
           <div>
             <AppHeader
@@ -85,13 +80,13 @@ const Footer = () => {
               centered
               decoration="underlined"
               color="light"
-              size="small"
-              marginBottom="small"
+              size="S2"
+              marginBottom="S2"
             />
             <AppParagraph
               text={t('rootPage.footer.section3.content')}
               color="light"
-              size="small"
+              size="S2"
               marginBottom
             />
             <AppImage

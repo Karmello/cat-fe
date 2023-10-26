@@ -67,7 +67,7 @@ const AppSettingsForm = () => {
   }, [t])
 
   return (
-    <AppSegment size="small" centered>
+    <AppSegment size="S2" centered>
       <Form
         onSubmit={handleSubmit(({ theme, lang }: FormValues) => {
           reset({
@@ -110,14 +110,14 @@ const AppSettingsForm = () => {
             )
           }}
         />
-        <AppDivider size="large" />
+        <AppDivider size="S4" />
         <AppButton
           text={t('common.buttons.save')}
           type="submit"
           disabled={!isDirty}
           fullWidth
         />
-        <AppDivider size="small" />
+        <AppDivider size="S2" />
         <AppButton
           variant="tertiary"
           text={t('common.buttons.reset')}

@@ -26,7 +26,7 @@ const Categories = ({ question }: Props) => {
                 c => c.key === categoryId
               ).text
             }
-            size="small"
+            size="S2"
           />
         ))}
     </div>

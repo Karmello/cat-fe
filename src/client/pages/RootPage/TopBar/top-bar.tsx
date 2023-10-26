@@ -76,7 +76,7 @@ const TopBar = () => {
           </div>
         </Menu.Item>
         <Menu.Item onClick={getOnClickHandler('/create')}>
-          <AppHeader text={t('rootPage.topBar.create')} color="light" size="small" />
+          <AppHeader text={t('rootPage.topBar.create')} color="light" size="S2" />
         </Menu.Item>
         <Menu.Menu>
           <Dropdown
@@ -87,7 +87,7 @@ const TopBar = () => {
               <AppHeader
                 text={t('rootPage.topBar.browse.label')}
                 color="light"
-                size="small"
+                size="S2"
               />
             }
           >
@@ -96,7 +96,7 @@ const TopBar = () => {
                 <AppHeader
                   text={t('rootPage.topBar.browse.items.all')}
                   color="light"
-                  size="small"
+                  size="S2"
                 />
               </Dropdown.Item>
               <Dropdown.Item
@@ -106,7 +106,7 @@ const TopBar = () => {
                 <AppHeader
                   text={t('rootPage.topBar.browse.items.random')}
                   color="light"
-                  size="small"
+                  size="S2"
                 />
               </Dropdown.Item>
             </Dropdown.Menu>
@@ -118,11 +118,7 @@ const TopBar = () => {
             item
             aria-label="account"
             trigger={
-              <AppHeader
-                text={t('rootPage.topBar.menu.label')}
-                color="light"
-                size="small"
-              />
+              <AppHeader text={t('rootPage.topBar.menu.label')} color="light" size="S2" />
             }
           >
             <Dropdown.Menu className={styles.menu}>
@@ -132,14 +128,14 @@ const TopBar = () => {
                     <AppHeader
                       text={t('rootPage.topBar.menu.items.profile')}
                       color="light"
-                      size="small"
+                      size="S2"
                     />
                   </Dropdown.Item>
                   <Dropdown.Item onClick={getOnClickHandler('/settings')}>
                     <AppHeader
                       text={t('rootPage.topBar.menu.items.settings')}
                       color="light"
-                      size="small"
+                      size="S2"
                     />
                   </Dropdown.Item>
                 </>
@@ -149,7 +145,7 @@ const TopBar = () => {
                   <AppHeader
                     text={t('rootPage.topBar.menu.items.logout')}
                     color="light"
-                    size="small"
+                    size="S2"
                   />
                 </Dropdown.Item>
               ) : (
@@ -157,7 +153,7 @@ const TopBar = () => {
                   <AppHeader
                     text={t('rootPage.topBar.menu.items.login')}
                     color="light"
-                    size="small"
+                    size="S2"
                   />
                 </Dropdown.Item>
               )}

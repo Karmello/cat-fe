@@ -39,9 +39,9 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
       <TextInput isLoading={isCreatingQuestion} />
       <AppDivider />
       <CategoriesAutocomplete isLoading={isCreatingQuestion} />
-      <AppDivider size="large" />
+      <AppDivider size="S4" />
       <CanBeReansweredCheckbox />
-      <AppDivider size="large" />
+      <AppDivider size="S4" />
       {type === QuestionType.SingleChoice && (
         <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
       )}
@@ -54,12 +54,12 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
       {type === QuestionType.Rating && (
         <>
           <NumOfOptionsSlider step={5} min={5} max={10} />
-          <AppDivider size="large" />
+          <AppDivider size="S4" />
         </>
       )}
       {type === QuestionType.MultiChoiceExact && (
         <>
-          <AppDivider size="extra_large" />
+          <AppDivider size="S5" />
           <NumOfSelectableOptionsSlider
             min={2}
             max={numOfOptions - 1}
@@ -69,7 +69,7 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
       )}
       {type === QuestionType.MultiChoiceRange && (
         <>
-          <AppDivider size="extra_large" />
+          <AppDivider size="S5" />
           <RangeOfSelectableOptionsSlider
             min={1}
             max={numOfOptions}
@@ -79,11 +79,11 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
       )}
       {type !== QuestionType.Rating && (
         <>
-          <AppDivider size="extra_large" />
+          <AppDivider size="S5" />
           <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
         </>
       )}
-      <AppDivider size="large" />
+      <AppDivider size="S4" />
       <AppButtonGroup centered>
         <AppButton
           type="submit"

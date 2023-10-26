@@ -95,7 +95,7 @@ const ActionBtns = ({ question }: Props) => {
         disabled={!question}
         iconName="share"
         onClick={onShareBtnClick}
-        size="small"
+        size="S2"
         variant="secondary"
       />
       {isFollowable && (
@@ -109,7 +109,7 @@ const ActionBtns = ({ question }: Props) => {
           loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
           disabled={!question}
           onClick={onFollowBtnClick}
-          size="small"
+          size="S2"
           variant="secondary"
         />
       )}

@@ -163,7 +163,7 @@ const SubmitForm = ({
         />
         {!previewMode && (
           <>
-            <AppDivider size="large" />
+            <AppDivider size="S4" />
             <AppButton
               text={t('common.buttons.vote')}
               disabled={isSubmitBtnDisabled}
@@ -171,7 +171,7 @@ const SubmitForm = ({
               type="submit"
               fullWidth
             />
-            <AppDivider size="small" />
+            <AppDivider size="S2" />
             <AppButton
               variant="tertiary"
               text={t('common.buttons.reset')}
@@ -183,7 +183,7 @@ const SubmitForm = ({
             />
             {isInReanswerMode && (
               <>
-                <AppDivider size="small" />
+                <AppDivider size="S2" />
                 <AppButton
                   variant="tertiary"
                   text={t('common.buttons.cancel')}
@@ -193,7 +193,7 @@ const SubmitForm = ({
                 />
               </>
             )}
-            <AppDivider size="large" />
+            <AppDivider size="S4" />
           </>
         )}
       </Form>

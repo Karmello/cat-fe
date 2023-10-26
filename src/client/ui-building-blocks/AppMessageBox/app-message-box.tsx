@@ -16,7 +16,7 @@ type AppMessageBoxProps = {
 const AppMessageBox = (props: AppMessageBoxProps) => {
   const {
     paragraphs,
-    size = 'medium',
+    size = 'S3',
     imgNode = null,
     headerNode = null,
     buttonNode = null,
@@ -29,13 +29,13 @@ const AppMessageBox = (props: AppMessageBoxProps) => {
         {headerNode && (
           <>
             {headerNode}
-            <AppDivider size="small" />
+            <AppDivider size="S2" />
           </>
         )}
         {paragraphs.map((p, i) => (
           <div key={i}>
             <AppParagraph text={p} size={size} />
-            {i < paragraphs.length - 1 && <AppDivider size="extra_small" />}
+            {i < paragraphs.length - 1 && <AppDivider size="S1" />}
           </div>
         ))}
         {buttonNode && (

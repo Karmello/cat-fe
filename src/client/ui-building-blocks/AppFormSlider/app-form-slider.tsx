@@ -33,8 +33,8 @@ const AppFormSlider = (props: AppFormSliderProps) => {
 
   return (
     <>
-      <AppParagraph text={label} size="small" />
-      <AppDivider size="extra_small" />
+      <AppParagraph text={label} size="S2" />
+      <AppDivider size="S1" />
       <div className={styles.sliderContainer}>
         {rangeMode ? (
           <RangeSlider

@@ -46,7 +46,7 @@ const AuthPage = () => {
               alt="logo"
               centered
             />
-            <AppDivider size="large" />
+            <AppDivider size="S4" />
           </>
         )}
         <div className={styles.formContainer}>

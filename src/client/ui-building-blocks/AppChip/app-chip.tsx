@@ -14,7 +14,7 @@ type AppChipProps = {
 }
 
 const AppChip = (props: AppChipProps) => {
-  const { text, size = 'medium', iconName, centered = false, onIconClick = null } = props
+  const { text, size = 'S3', iconName, centered = false, onIconClick = null } = props
 
   return (
     <Label

@@ -202,12 +202,12 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
           !isInModal ? (
             <>
               {Header}
-              <AppDivider size="small" />
+              <AppDivider size="S2" />
             </>
           ) : null
         }
       />
-      <AppDivider size="large" />
+      <AppDivider size="S4" />
       {question && (
         <>
           {displayVotingDetails ? (

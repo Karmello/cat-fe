@@ -127,7 +127,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
             )
           }}
         />
-        <AppDivider size="large" />
+        <AppDivider size="S4" />
         <AppButtonGroup centered>
           <AppButton
             id="search-form-submit-btn"

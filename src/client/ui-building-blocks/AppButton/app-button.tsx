@@ -28,7 +28,7 @@ const AppButton = (props: AppButtonProps) => {
   const {
     variant = 'primary',
     text,
-    size = 'medium',
+    size = 'S3',
     iconName,
     href,
     centered = false,

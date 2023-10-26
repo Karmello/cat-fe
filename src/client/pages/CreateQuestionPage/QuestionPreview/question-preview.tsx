@@ -42,7 +42,7 @@ const QuestionPreview = ({ formValues }: Props) => {
   return (
     <div className={styles.container}>
       <TitleBox question={question} questionsData={{ count: 1, data: [question] }} />
-      <AppDivider size="large" />
+      <AppDivider size="S4" />
       <SubmitForm
         question={question}
         isFetchingQuestion={false}

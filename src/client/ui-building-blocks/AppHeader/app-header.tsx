@@ -39,7 +39,7 @@ type AppHeaderProps = {
 const AppHeader = (props: AppHeaderProps) => {
   const {
     text,
-    size = 'medium',
+    size = 'S3',
     marginBottom = false,
     color,
     decoration,
@@ -91,10 +91,8 @@ const AppHeader = (props: AppHeaderProps) => {
           </div>
         }
       />
-      {dividing && <AppDivider border size="small" />}
-      {marginBottom && (
-        <AppDivider size={marginBottom === true ? 'medium' : marginBottom} />
-      )}
+      {dividing && <AppDivider border size="S2" />}
+      {marginBottom && <AppDivider size={marginBottom === true ? 'S3' : marginBottom} />}
     </>
   )
 }

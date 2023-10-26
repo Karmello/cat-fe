@@ -40,8 +40,8 @@ const AppSegment = (props: AppSegmentProps) => {
             iconName={headerIconName}
             rightSlot={headerRightSlot}
           />
-          <AppDivider border size="small" />
-          <AppDivider size="large" />
+          <AppDivider border size="S2" />
+          <AppDivider size="S4" />
         </>
       )}
       {children}

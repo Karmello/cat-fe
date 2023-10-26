@@ -62,7 +62,7 @@ const Badge = ({ data, isLoading }: Props) => {
     <>
       <AppHeader
         text={formatUsername(data?.user.username)}
-        size="extra_large"
+        size="S5"
         iconName={displayFullAccountIcon ? 'fullAccount' : null}
         iconColor="yellow"
         iconPopupText={t('profilePage.badge.fullAccount')}
@@ -79,14 +79,14 @@ const Badge = ({ data, isLoading }: Props) => {
         }}
         loading={isLoading}
       />
-      <AppDivider size="extra_small" />
+      <AppDivider size="S1" />
       <AppParagraph
         text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}
-        size="small"
+        size="S2"
         color="secondary"
         loading={isLoading}
       />
-      <AppDivider size="small" />
+      <AppDivider size="S2" />
       <AppPopup text={countryLabel}>
         <AppImage src={src} height={COUNTRY_FLAG_SIZE + 'px'} />
       </AppPopup>

@@ -21,7 +21,7 @@ type AppIconProps = {
 const AppIcon = (props: AppIconProps) => {
   const {
     name,
-    size = 'medium',
+    size = 'S3',
     color,
     centered = false,
     disabled = false,

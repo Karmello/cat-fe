@@ -12,7 +12,7 @@ type Props = {
 
 const UserAvatar = ({
   userId,
-  size = 'medium',
+  size = 'S3',
   rounded = true,
   popupContent,
   onClick,

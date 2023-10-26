@@ -24,7 +24,7 @@ type AppParagraphProps = {
 const AppParagraph = (props: AppParagraphProps) => {
   const {
     text,
-    size = 'medium',
+    size = 'S3',
     marginBottom = false,
     color = 'primary',
     decoration,
@@ -63,9 +63,7 @@ const AppParagraph = (props: AppParagraphProps) => {
           {!loading ? text : '...'}
         </p>
       </AppPlaceHolder>
-      {marginBottom && (
-        <AppDivider size={marginBottom === true ? 'medium' : marginBottom} />
-      )}
+      {marginBottom && <AppDivider size={marginBottom === true ? 'S3' : marginBottom} />}
     </>
   )
 }

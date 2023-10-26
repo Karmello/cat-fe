@@ -33,14 +33,7 @@ export type IconName =
 
 export type IconColor = 'green' | 'yellow'
 
-export type Size =
-  | 'extra_small'
-  | 'small'
-  | 'medium'
-  | 'large'
-  | 'extra_large'
-  | 'double_extra_large'
-  | 'triple_extra_large'
+export type Size = 'S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S6' | 'S7'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning' | 'dark'
 

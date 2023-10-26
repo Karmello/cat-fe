@@ -157,7 +157,7 @@ const BrowseQuestionsPage = () => {
             />
           }
         />
-        <AppDivider size="large" />
+        <AppDivider size="S4" />
         <AppFluidMenu
           menuItems={visibleMenuItems.map(({ label, icon }) => ({
             label,
@@ -178,9 +178,9 @@ const BrowseQuestionsPage = () => {
           }))}
           defaultItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}
         >
-          <AppSegment centered size="medium">
+          <AppSegment centered size="S3">
             <SearchForm isLoading={isFetching} onSubmitClick={onSubmitClick} />
-            <AppDivider size="large" />
+            <AppDivider size="S4" />
           </AppSegment>
         </AppFluidMenu>
       </AppSegment>

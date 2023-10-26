@@ -54,11 +54,11 @@ const HomePage = () => {
             <Stats stats={stats.data} />
           </div>
         </div>
-        <AppDivider size="large" />
+        <AppDivider size="S4" />
         <Steps />
-        <AppDivider size="extra_large" />
+        <AppDivider size="S5" />
         <UsersList />
-        <AppDivider size="extra_large" />
+        <AppDivider size="S5" />
         <QuestionsList
           questionsData={topQuestions.data}
           title={t('homePage.topQuestions.header')}

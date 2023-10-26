@@ -35,10 +35,10 @@ const DeactivateAccounForm = () => {
   })
 
   return (
-    <AppSegment centered size="medium">
+    <AppSegment centered size="S3">
       <AppMessageBox paragraphs={[t('settingsPage.deactivation.info')]} />
-      <AppDivider size="large" />
-      <AppSegment size="small" centered>
+      <AppDivider size="S4" />
+      <AppSegment size="S2" centered>
         <Form onSubmit={onSubmit}>
           <Controller
             control={control}
@@ -56,7 +56,7 @@ const DeactivateAccounForm = () => {
               )
             }}
           />
-          <AppDivider size="large" />
+          <AppDivider size="S4" />
           <AppButton
             variant="warning"
             type="submit"

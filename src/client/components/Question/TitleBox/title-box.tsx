@@ -38,7 +38,7 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
           <UserAvatar
             userId={question?.creatorId?.toString()}
             onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
-            size="small"
+            size="S2"
           />
         </div>
         <div className={styles.textContainer}>
@@ -46,7 +46,7 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
             <AppHeader
               text={question?.text}
               decoration={displayAsTerminated ? 'lineThrough' : 'none'}
-              size="large"
+              size="S4"
             />
           )}
         </div>

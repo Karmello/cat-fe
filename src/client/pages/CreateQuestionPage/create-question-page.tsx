@@ -130,7 +130,7 @@ const CreateQuestionPage = () => {
       <AppSegment
         headerText={t('createQuestionPage.header')}
         headerIconName="write"
-        size="large"
+        size="S4"
         centered
       >
         {!displayPreview && (
@@ -146,7 +146,7 @@ const CreateQuestionPage = () => {
                 />
               }
             />
-            <AppDivider size="large" />
+            <AppDivider size="S4" />
             <AppButtonGroup centered>
               <AppButton
                 variant="secondary"
@@ -161,13 +161,13 @@ const CreateQuestionPage = () => {
                 disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
               />
             </AppButtonGroup>
-            <AppDivider size="large" />
+            <AppDivider size="S4" />
           </>
         )}
         {displayPreview && (
           <>
             <QuestionPreview formValues={getValues()} />
-            <AppDivider size="large" />
+            <AppDivider size="S4" />
             <AppButton
               variant="secondary"
               text={t('common.buttons.back')}

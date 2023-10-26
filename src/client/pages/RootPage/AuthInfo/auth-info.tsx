@@ -15,8 +15,8 @@ const AuthInfo = () => {
 
   return (
     <>
-      <AppDivider size="small" />
-      <AppParagraph text={text} centered size="small" marginBottom />
+      <AppDivider size="S2" />
+      <AppParagraph text={text} centered size="S2" marginBottom />
     </>
   )
 }

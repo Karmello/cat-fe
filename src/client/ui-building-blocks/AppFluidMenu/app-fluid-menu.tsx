@@ -55,7 +55,7 @@ const AppFluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props
         </div>
       </div>
       <div className={styles.content}>
-        <AppDivider size="large" />
+        <AppDivider size="S4" />
         {isArray(children) ? (
           children.map(
             (child, i) =>

@@ -64,7 +64,7 @@ const AppList = ({
           text={title}
           onClick={onClick}
           dividing
-          marginBottom="large"
+          marginBottom="S4"
         />
       )}
       {displayNavigation && (
@@ -85,16 +85,16 @@ const AppList = ({
           <AppParagraph
             text={noItemsMsg || t('common.info.nothingToDisplay')}
             centered
-            size="small"
+            size="S2"
           />
         )}
         {displayScrollTopBtn && (
           <>
-            <AppDivider size="extra_large" />
+            <AppDivider size="S5" />
             <AppButton
               variant="secondary"
               iconName="scrollTop"
-              size="small"
+              size="S2"
               centered
               onClick={scrollToTop}
               dataTestId="scroll-top-btn"
