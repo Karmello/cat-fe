@@ -4,20 +4,22 @@ button {
 }
 
 // controls
-input,
-div[role='combobox'],
+.appFormInput input,
 .appFormSelect div[role='listbox'],
-.appFormSelect div[role='alert'] {
+.appFormSelect div[role='alert'],
+.appFormAutoComplete div[role='combobox'],
+.appDatePicker input {
   border-radius: 5px !important;
 }
 
 // text
-input,
-div[role='combobox'],
+.appFormInput input,
 .appFormSelect div[role='listbox'],
 .appFormSelect div[role='alert'],
 .appFormSelect div[role='option'],
-.appFormAutoComplete div[role='option'] {
+.appFormAutoComplete div[role='combobox'],
+.appFormAutoComplete div[role='option'],
+.appDatePicker input {
   font-size: 18px !important;
   font-weight: normal !important;
   line-height: 23px !important;
@@ -26,14 +28,14 @@ div[role='combobox'],
 
 // size
 .appFormInput input,
-.appDatePicker input,
-div[role='combobox'],
-.appFormSelect div[role='listbox'] {
+.appFormSelect div[role='listbox'],
+.appFormAutoComplete div[role='combobox'],
+.appDatePicker input {
   min-height: 55px !important;
 }
 
-div[role='listbox'],
-div[role='listbox'] .menu {
+.appFormAutoComplete div[role='listbox'],
+.appFormSelect [role='listbox'] .menu {
   max-height: 300px !important;
 }
 
@@ -44,18 +46,18 @@ div[role='listbox'] .menu {
   padding-right: 45px !important;
 }
 
-.appDatePicker input,
-div[role='combobox'] {
+.appFormAutoComplete div[role='combobox'],
+.appDatePicker input {
   padding-top: 15px !important;
 }
 
-div[role='combobox'].multiple {
+.appFormAutoComplete div[role='combobox'].multiple {
   padding-top: 7px !important;
 }
 
 // icons
 .appFormSelect div[role='listbox'],
-div[role='combobox'] {
+.appFormAutoComplete div[role='combobox'] {
   i.dropdown {
     position: absolute !important;
     top: 11px !important;
@@ -66,7 +68,7 @@ div[role='combobox'] {
 }
 
 // chips
-div[role='combobox'] a {
+.appFormAutoComplete div[role='combobox'] a {
   background-color: var(--btn) !important;
   color: var(--btn-text) !important;
   cursor: default !important;
