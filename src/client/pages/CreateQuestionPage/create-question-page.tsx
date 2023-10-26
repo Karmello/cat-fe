@@ -141,7 +141,7 @@ const CreateQuestionPage = () => {
                 <AppImage
                   src={getAssetUrl(`survey-create-${currentTheme}.png`)}
                   width="90px"
-                  height="100px"
+                  height="90px"
                   alt="Create new query"
                 />
               }
