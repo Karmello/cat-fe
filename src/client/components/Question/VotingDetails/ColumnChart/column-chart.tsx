@@ -10,7 +10,7 @@ import {
 
 import { getLocalLastUserConfig } from 'client/services'
 import { QuestionStatsData } from 'client/utils'
-import { DARK_COLOR, LIGHT_COLOR } from 'client/ui-building-blocks'
+import { DARK_COLOR, LIGHT_COLOR, PARAGRAPH } from 'client/ui-building-blocks'
 
 import { getColumnsLabels } from '../helpers'
 import { SIZE_CONFIG } from '../constants'
@@ -31,7 +31,7 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
   const style = {
     fontFamily: "Lato,'Helvetica Neue',Arial,Helvetica,sans-serif",
     fontWeight: 'bold',
-    fontSize: '18px',
+    fontSize: PARAGRAPH.FONT_SIZE.S3,
     fontDisplay: 'swap',
   }
 

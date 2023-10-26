@@ -3,7 +3,7 @@ import { IconName, Size } from './types'
 export const HEADER = {
   FONT_SIZE: {
     S1: '14px',
-    S2: '16px',
+    S2: '17px',
     S3: '19px',
     S4: '23px',
     S5: '36px',
@@ -16,15 +16,15 @@ export const HEADER = {
     S3: '23px',
     S4: '26px',
     S5: 'auto',
-    S6: 'auto',
-    S7: 'auto',
+    S6: '50px',
+    S7: '70px',
   },
 } as Record<string, Record<Size, string>>
 
 export const PARAGRAPH = {
   FONT_SIZE: {
     S1: '13px',
-    S2: '15px',
+    S2: '16px',
     S3: '18px',
     S4: '22px',
     S5: '35px',

@@ -248,6 +248,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
               variant="secondary"
               text={t('common.buttons.close')}
               onClick={handleClose}
+              size="S2"
               fullWidth
             />
           }
