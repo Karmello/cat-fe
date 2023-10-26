@@ -1,4 +1,5 @@
 import { ChangeEvent, useState } from 'react'
+import classNames from 'classnames'
 
 import { Form } from 'client/semantic-imports'
 
@@ -50,7 +51,7 @@ const AppFormInput = (props: AppFormInputProps) => {
   }
 
   return (
-    <div className={styles.appFormInput}>
+    <div className={classNames(styles.appFormInput, 'appFormInput')}>
       <Form.Input
         id={id}
         type={type === 'password' && displayPassword ? 'text' : type}

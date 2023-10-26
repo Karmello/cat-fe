@@ -15,6 +15,10 @@ import {
   AppButton,
   AppButtonGroup,
   AppChip,
+  AppFormInput,
+  AppFormSelect,
+  AppDatePicker,
+  AppFormAutoComplete,
 } from 'client/ui-building-blocks'
 
 const AppUiPreview = () => {
@@ -184,7 +188,46 @@ const AppUiPreview = () => {
           marginBottom="extra_small"
           centered
         />
-        <AppParagraph text="Triple extra large" size="triple_extra_large" centered />
+        <AppParagraph
+          text="Triple extra large"
+          size="triple_extra_large"
+          centered
+          marginBottom="large"
+        />
+
+        <AppHeader text="Form" size="large" dividing marginBottom />
+        <AppFormInput label="Input" value="value" onChange={() => null} />
+        <AppDivider />
+        <AppFormSelect
+          label="Select"
+          value="value"
+          options={[
+            { value: 'value1', text: 'Option1' },
+            { value: 'value2', text: 'Option2' },
+            { value: 'value3', text: 'Option3' },
+          ]}
+          onChange={() => null}
+        />
+        <AppDivider />
+        <AppDatePicker
+          label="Date picker"
+          value={new Date().toString()}
+          minDate={new Date()}
+          onChange={() => null}
+        />
+        <AppDivider />
+        <AppFormAutoComplete
+          label="Autocomplete"
+          placeholder="Choose ..."
+          value="value1"
+          options={[
+            { value: 'value1', text: 'Option1' },
+            { value: 'value2', text: 'Option2' },
+            { value: 'value3', text: 'Option3' },
+          ]}
+          onChange={() => null}
+          multiple
+        />
       </AppSegment>
       <AppDivider size="double_extra_large" />
     </>

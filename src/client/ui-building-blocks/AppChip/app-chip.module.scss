@@ -2,8 +2,8 @@
   background-color: var(--category-chip-bg) !important;
   color: var(--category-chip) !important;
   font-weight: normal !important;
-  margin-right: 3px !important;
-  border-radius: 6px !important;
+  margin-right: 4px !important;
+  border-radius: 4px !important;
 
   .content {
     display: flex;
@@ -23,7 +23,7 @@
   }
 
   &.medium {
-    padding: 10px 15px !important;
+    padding: 10px 15px 10px 15px !important;
   }
 
   &.large {

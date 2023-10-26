@@ -19,7 +19,7 @@ const CurrentPasswordInput = ({ isLoading }: Props) => {
   return (
     <Controller
       control={control}
-      name="newPassword"
+      name="currentPassword"
       rules={{
         required: t('common.validation.required'),
       }}
@@ -31,7 +31,7 @@ const CurrentPasswordInput = ({ isLoading }: Props) => {
             label={t('common.password.currentPassword')}
             type="password"
             maxLength={PASSWORD_MAX_LENGTH}
-            autoComplete="current-password"
+            autoComplete="new-password"
             spellCheck={false}
             disabled={isLoading}
             error={String(errors?.currentPassword?.message || '')}

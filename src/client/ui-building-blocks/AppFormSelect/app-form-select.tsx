@@ -5,9 +5,6 @@ import { Form } from 'client/semantic-imports'
 
 import AppParagraph from '../AppParagraph/app-paragraph'
 
-import styles from './app-form-select.module.scss'
-import './app-form-select.scss'
-
 type AppFormSelectProps = {
   label: string
   value: string
@@ -21,7 +18,6 @@ const AppFormSelect = (props: AppFormSelectProps) => {
   return (
     <div className="appFormSelect">
       <Form.Dropdown
-        className={styles.appFormSelect}
         label={<AppParagraph text={label} size="small" marginBottom="small" />}
         value={value}
         options={options}

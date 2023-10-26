@@ -63,10 +63,8 @@ const CreateQuestionPage = () => {
     reset,
     getValues,
     watch,
-    formState: { isDirty, isValid, errors },
+    formState: { isDirty, errors },
   } = form
-
-  console.log({ isDirty, isValid, errors })
 
   useEffect(() => {
     const subscription = watch(({ type }, { name }) => {

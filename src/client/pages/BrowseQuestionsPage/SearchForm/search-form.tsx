@@ -76,7 +76,6 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
             iconName="close"
             onIconClick={onUserFilterClear}
             centered
-            size="small"
           />
           <AppDivider />
         </>

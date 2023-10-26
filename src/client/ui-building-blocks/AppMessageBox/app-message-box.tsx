@@ -33,10 +33,10 @@ const AppMessageBox = (props: AppMessageBoxProps) => {
           </>
         )}
         {paragraphs.map((p, i) => (
-          <>
-            <AppParagraph key={i} text={p} size={size} />
+          <div key={i}>
+            <AppParagraph text={p} size={size} />
             {i < paragraphs.length - 1 && <AppDivider size="extra_small" />}
-          </>
+          </div>
         ))}
         {buttonNode && (
           <>

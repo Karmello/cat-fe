@@ -1,15 +1,9 @@
 .appFormInput {
   position: relative;
 
-  input {
-    color: var(--dark-text) !important;
-    font-size: 18px !important;
-    line-height: 24px !important;
-  }
-
   .iconContainer {
     position: absolute !important;
-    bottom: 16px !important;
-    right: 15px !important;
+    bottom: 19px !important;
+    right: 17px !important;
   }
 }
