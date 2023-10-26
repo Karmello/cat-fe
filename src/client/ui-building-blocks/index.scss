@@ -3,12 +3,21 @@ button {
   letter-spacing: 0.4px;
 }
 
+// controls
+input,
+div[role='combobox'],
+.appFormSelect div[role='listbox'],
+.appFormSelect div[role='alert'] {
+  border-radius: 5px !important;
+}
+
 // text
 input,
 div[role='combobox'],
 .appFormSelect div[role='listbox'],
 .appFormSelect div[role='alert'],
-div[role='option'] {
+.appFormSelect div[role='option'],
+.appFormAutoComplete div[role='option'] {
   font-size: 18px !important;
   font-weight: normal !important;
   line-height: 23px !important;
@@ -68,11 +77,4 @@ div[role='combobox'] a {
   margin-left: 3px !important;
   margin-bottom: 3px !important;
   border-radius: 5px !important;
-}
-
-// ellipsis
-div[role='option'] {
-  white-space: nowrap !important;
-  text-overflow: ellipsis !important;
-  overflow: hidden !important;
 }

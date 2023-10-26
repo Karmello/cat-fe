@@ -33,25 +33,27 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
   } = props
 
   return (
-    <Form.Dropdown
-      label={<AppParagraph text={label} size="small" marginBottom="small" />}
-      placeholder={placeholder}
-      value={value}
-      options={options}
-      onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
-        if (e) {
-          e.target.value = String(data.value)
-          onChange(e, data)
-        }
-      }}
-      search
-      selection
-      multiple={multiple}
-      loading={isLoading}
-      disabled={disabled}
-      error={error ? { content: error, pointing: 'below' } : null}
-      noResultsMessage={t('common.info.nothingToDisplay')}
-    />
+    <div className="appFormAutoComplete">
+      <Form.Dropdown
+        label={<AppParagraph text={label} size="small" marginBottom="small" />}
+        placeholder={placeholder}
+        value={value}
+        options={options}
+        onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
+          if (e) {
+            e.target.value = String(data.value)
+            onChange(e, data)
+          }
+        }}
+        search
+        selection
+        multiple={multiple}
+        loading={isLoading}
+        disabled={disabled}
+        error={error ? { content: error, pointing: 'below' } : null}
+        noResultsMessage={t('common.info.nothingToDisplay')}
+      />
+    </div>
   )
 }
 
