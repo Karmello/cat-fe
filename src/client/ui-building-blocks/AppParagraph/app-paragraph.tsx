@@ -2,7 +2,7 @@ import classNames from 'classnames'
 
 import { AppDivider, AppPlaceHolder } from 'client/ui-building-blocks'
 
-import { TextColor, TextDecoration, FONT_SIZE, LINE_HEIGHT, Size } from '..'
+import { TextColor, TextDecoration, HEADER, PARAGRAPH, Size } from '..'
 
 import styles from './app-paragraph.module.scss'
 
@@ -15,6 +15,7 @@ type AppParagraphProps = {
   centered?: boolean
   loading?: boolean
   disabled?: boolean
+  isHeader?: boolean
   highlightOnHover?: boolean
   dataTestId?: string
   onClick?: (e) => void
@@ -30,6 +31,7 @@ const AppParagraph = (props: AppParagraphProps) => {
     centered = false,
     loading = false,
     disabled = false,
+    isHeader = false,
     highlightOnHover = false,
     dataTestId,
     onClick,
@@ -49,7 +51,12 @@ const AppParagraph = (props: AppParagraphProps) => {
             loading && styles.loading,
             disabled && styles.disabled
           )}
-          style={{ fontSize: FONT_SIZE[size], lineHeight: LINE_HEIGHT[size] }}
+          style={{
+            fontSize: !isHeader ? PARAGRAPH.FONT_SIZE[size] : HEADER.FONT_SIZE[size],
+            lineHeight: !isHeader
+              ? PARAGRAPH.LINE_HEIGHT[size]
+              : HEADER.LINE_HEIGHT[size],
+          }}
           onClick={onClick}
           data-testid={dataTestId}
         >

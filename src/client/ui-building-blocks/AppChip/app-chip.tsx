@@ -1,7 +1,7 @@
 import classNames from 'classnames'
 
 import { Label } from 'client/semantic-imports'
-import { AppIcon, FONT_SIZE, IconName, Size } from 'client/ui-building-blocks'
+import { AppIcon, PARAGRAPH, IconName, Size } from 'client/ui-building-blocks'
 
 import styles from './app-chip.module.scss'
 
@@ -34,7 +34,7 @@ const AppChip = (props: AppChipProps) => {
           )}
         </div>
       }
-      style={{ fontSize: FONT_SIZE[size] }}
+      style={{ fontSize: PARAGRAPH.FONT_SIZE[size] }}
     />
   )
 }

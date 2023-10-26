@@ -5,6 +5,12 @@
     display: flex;
     align-items: center;
 
+    i {
+      // border: 1px solid;
+      position: relative;
+      top: -1px;
+    }
+
     .rightSlot {
       flex: 1;
       text-align: right;

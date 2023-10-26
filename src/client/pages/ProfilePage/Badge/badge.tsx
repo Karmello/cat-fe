@@ -87,9 +87,7 @@ const Badge = ({ data, isLoading }: Props) => {
         loading={isLoading}
       />
       <AppDivider size="small" />
-      <AppPopup text={countryLabel}>
-        <AppImage src={src} height={COUNTRY_FLAG_SIZE + 'px'} />
-      </AppPopup>
+      <AppImage src={src} height={COUNTRY_FLAG_SIZE + 'px'} />
     </>
   )
 }

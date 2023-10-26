@@ -39,6 +39,7 @@ const Footer = () => {
               text={t('rootPage.footer.section1.header')}
               centered
               color="light"
+              size="small"
               decoration="underlined"
               marginBottom="small"
             />
@@ -62,6 +63,7 @@ const Footer = () => {
               centered
               decoration="underlined"
               color="light"
+              size="small"
               marginBottom="small"
             />
             <AppParagraph
@@ -83,6 +85,7 @@ const Footer = () => {
               centered
               decoration="underlined"
               color="light"
+              size="small"
               marginBottom="small"
             />
             <AppParagraph

@@ -64,6 +64,7 @@ const AppHeader = (props: AppHeaderProps) => {
         content={
           <div className={styles.headerContent}>
             <AppParagraph
+              isHeader
               text={text}
               size={size}
               color={color}

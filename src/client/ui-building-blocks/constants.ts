@@ -1,24 +1,46 @@
 import { IconName, Size } from './types'
 
-export const FONT_SIZE = {
-  extra_small: '13px',
-  small: '15px',
-  medium: '18px',
-  large: '24px',
-  extra_large: '35px',
-  double_extra_large: '50px',
-  triple_extra_large: '65px',
-} as Record<Size, string>
+export const HEADER = {
+  FONT_SIZE: {
+    extra_small: '14px',
+    small: '16px',
+    medium: '19px',
+    large: '25px',
+    extra_large: '36px',
+    double_extra_large: '51px',
+    triple_extra_large: '66px',
+  },
+  LINE_HEIGHT: {
+    extra_small: 'auto',
+    small: 'auto',
+    medium: '23px',
+    large: 'auto',
+    extra_large: 'auto',
+    double_extra_large: 'auto',
+    triple_extra_large: 'auto',
+  },
+} as Record<string, Record<Size, string>>
 
-export const LINE_HEIGHT = {
-  extra_small: '15px',
-  small: '21px',
-  medium: '23px',
-  large: '32px',
-  extra_large: '42px',
-  double_extra_large: '55px',
-  triple_extra_large: '75px',
-} as Record<Size, string>
+export const PARAGRAPH = {
+  FONT_SIZE: {
+    extra_small: '13px',
+    small: '15px',
+    medium: '18px',
+    large: '24px',
+    extra_large: '35px',
+    double_extra_large: '50px',
+    triple_extra_large: '65px',
+  },
+  LINE_HEIGHT: {
+    extra_small: 'auto',
+    small: 'auto',
+    medium: 'auto',
+    large: 'auto',
+    extra_large: 'auto',
+    double_extra_large: 'auto',
+    triple_extra_large: 'auto',
+  },
+} as Record<string, Record<Size, string>>
 
 export const ICON_SIZE = {
   extra_small: '9px',
