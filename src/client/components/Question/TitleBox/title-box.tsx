@@ -34,13 +34,6 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
     <div className={styles.titleBox}>
       {topSection}
       <div className={styles.flex}>
-        <div className={styles.avatarContainer}>
-          <UserAvatar
-            userId={question?.creatorId?.toString()}
-            onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
-            size="S2"
-          />
-        </div>
         <div className={styles.textContainer}>
           {question && (
             <AppHeader
@@ -49,6 +42,13 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
               size="S4"
             />
           )}
+        </div>
+        <div className={styles.avatarContainer}>
+          <UserAvatar
+            userId={question?.creatorId?.toString()}
+            onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
+            size="S2"
+          />
         </div>
       </div>
       <AppDivider />

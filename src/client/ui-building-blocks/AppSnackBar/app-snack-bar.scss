@@ -1,7 +1,6 @@
 .appSnackBar {
   .Toastify__toast {
     cursor: default !important;
-    font-size: 15px !important;
   }
 
   .Toastify__toast--info,
@@ -35,24 +34,7 @@
     line-height: 18px !important;
   }
 
-  .Toastify__toast-body > * {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important ;
-  }
-
   .Toastify__toast-body > *:first-child {
-    border: 1px solid !important;
     display: none !important;
-  }
-
-  .Toastify__toast-body > * > * {
-    position: relative;
-    left: -4px;
-  }
-
-  .Toastify button {
-    pointer-events: initial !important;
-    white-space: nowrap !important;
   }
 }

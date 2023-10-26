@@ -6,6 +6,7 @@ import { Icon, Pagination, Dropdown } from 'client/semantic-imports'
 import AppDivider from '../AppDivider/app-divider'
 
 import styles from './app-navigation.module.scss'
+import classNames from 'classnames'
 
 type Props = {
   data?: {
@@ -57,7 +58,10 @@ const AppNavigation = ({
   }
 
   return (
-    <div data-testid="app-navigation" className={centered ? styles.centered : undefined}>
+    <div
+      data-testid="app-navigation"
+      className={classNames('appNavigation', centered ? styles.centered : undefined)}
+    >
       <Pagination
         className={styles.appNavigation}
         disabled={isDisabled}

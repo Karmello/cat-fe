@@ -26,6 +26,14 @@ button {
   color: var(--dark-text) !important;
 }
 
+.appNavigation div[role='navigation'] {
+  font-size: 18px !important;
+}
+
+.appSnackBar.Toastify__toast {
+  font-size: 15px !important;
+}
+
 // size
 .appFormInput input,
 .appFormSelect div[role='listbox'],
