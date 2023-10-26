@@ -1,12 +1,10 @@
 import { useTranslation } from 'react-i18next'
 
-import { AppHeader, AppImage } from 'client/ui-building-blocks'
+import { AppHeader, AppImage, AppMessageBox } from 'client/ui-building-blocks'
 import { IQuestion } from 'atw-shared/utils'
 import { DEFAULT_THEME } from 'client/utils'
 import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'
-
-import styles from './num-of-answers-info.module.scss'
 
 type Props = {
   question: IQuestion
@@ -38,19 +36,20 @@ const NumOfAnswersInfo = ({ question, missingAnswersNo }: Props) => {
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
-    <div className={styles.numOfAnswersInfoSection}>
-      <div>
-        <AppImage src={getAssetUrl(`survey-submit-${currentTheme}.png`)} />
-      </div>
-      <div>
+    <AppMessageBox
+      size="S2"
+      headerNode={
         <AppHeader
           text={content}
           decoration="underlined"
           iconName={missingAnswersNo <= 0 ? 'checked' : undefined}
           iconColor="green"
         />
-      </div>
-    </div>
+      }
+      imgNode={
+        <AppImage src={getAssetUrl(`survey-submit-${currentTheme}.png`)} height="50px" />
+      }
+    />
   )
 }
 

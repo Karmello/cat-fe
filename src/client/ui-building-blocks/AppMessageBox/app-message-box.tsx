@@ -6,16 +6,16 @@ import { Size } from '../types'
 import styles from './app-message-box.module.scss'
 
 type AppMessageBoxProps = {
-  paragraphs: string[]
   size?: Size
   imgNode?: ReactNode
   headerNode?: ReactNode
+  paragraphs?: string[]
   buttonNode?: ReactNode
 }
 
 const AppMessageBox = (props: AppMessageBoxProps) => {
   const {
-    paragraphs,
+    paragraphs = [],
     size = 'S3',
     imgNode = null,
     headerNode = null,
@@ -25,7 +25,7 @@ const AppMessageBox = (props: AppMessageBoxProps) => {
   return (
     <div className={styles.appMessageBox}>
       {imgNode && <div className={styles.imgNode}>{imgNode}</div>}
-      <div>
+      <div className={styles.contentContainer}>
         {headerNode && (
           <>
             {headerNode}
