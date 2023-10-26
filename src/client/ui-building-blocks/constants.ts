@@ -14,7 +14,7 @@ export const HEADER = {
     extra_small: 'auto',
     small: 'auto',
     medium: '23px',
-    large: 'auto',
+    large: '27px',
     extra_large: 'auto',
     double_extra_large: 'auto',
     triple_extra_large: 'auto',

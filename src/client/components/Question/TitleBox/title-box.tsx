@@ -46,6 +46,7 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
             <AppHeader
               text={question?.text}
               decoration={displayAsTerminated ? 'lineThrough' : 'none'}
+              size="large"
             />
           )}
         </div>
