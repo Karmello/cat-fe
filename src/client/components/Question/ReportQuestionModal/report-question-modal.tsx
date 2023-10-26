@@ -87,7 +87,12 @@ const ReportQuestionModal = ({ questionId }: Props) => {
     <AppModalDialog
       open={showReportQuestionModal}
       Header={
-        <AppHeader text={t('app.modals.reportQuestion.header')} iconName="bug" dividing />
+        <AppHeader
+          text={t('app.modals.reportQuestion.header')}
+          iconName="bug"
+          size="S4"
+          dividing
+        />
       }
       Content={
         <>

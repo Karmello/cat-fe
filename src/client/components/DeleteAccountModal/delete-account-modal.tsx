@@ -51,6 +51,7 @@ const DeleteAccountModal = () => {
         <AppHeader
           text={t('app.modals.deleteAccount.header')}
           iconName="warning"
+          size="S4"
           dividing
         />
       }

@@ -73,6 +73,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
         <AppHeader
           text={t('app.modals.deleteQuestion.header')}
           iconName="remove"
+          size="S4"
           dividing
         />
       }
