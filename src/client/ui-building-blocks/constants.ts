@@ -33,8 +33,8 @@ export const PARAGRAPH = {
   },
   LINE_HEIGHT: {
     S1: 'auto',
-    S2: 'auto',
-    S3: 'auto',
+    S2: '21px',
+    S3: '24px',
     S4: 'auto',
     S5: 'auto',
     S6: 'auto',
