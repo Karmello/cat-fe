@@ -1,0 +1,17 @@
+.appIcon {
+  display: flex;
+  align-items: center;
+
+  i.icon {
+    margin: 0 !important;
+    opacity: 0.85;
+  }
+
+  i.icon.star {
+    top: -3px;
+  }
+
+  i.icon.check {
+    top: -1px;
+  }
+}

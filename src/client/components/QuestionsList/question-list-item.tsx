@@ -1,14 +1,13 @@
 import { useLayoutEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import classNames from 'classnames'
 
 import { Filter, IQuestion } from 'atw-shared/utils'
 import { UserAvatar } from 'client/components'
 import { humanizeFromToNow } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './question-list-item.module.scss'
+import { AppHeader, AppParagraph } from 'client/ui-building-blocks'
 
 type Props = {
   activePage: number
@@ -28,7 +27,7 @@ const QuestionListItem = (props: Props) => {
   const { tabKey } = browseQuestionsPageState
 
   const { item, onItemClick } = props
-  const isTerminated = authUser && item.terminatedAt
+  const isTerminated = Boolean(authUser && item.terminatedAt)
 
   useLayoutEffect(() => {
     if (!props.isFetching) {
@@ -41,52 +40,56 @@ const QuestionListItem = (props: Props) => {
   }, [props.isFetching])
 
   return (
-    <div className={styles.container} onClick={onItemClick}>
+    <div className={styles.item} onClick={onItemClick}>
       <div>
         <div>
           <div>
-            <p
-              className={classNames(globalStyles.text, styles.text)}
-              style={{
-                textDecoration: isTerminated ? 'line-through' : 'initial',
-                margin: 0,
-              }}
-            >
-              {item.text}
-            </p>
+            <AppHeader
+              data-testid="title"
+              text={item.text}
+              decoration={isTerminated ? 'lineThrough' : 'none'}
+            />
           </div>
           <div>
-            <UserAvatar userId={item.creatorId.toString()} size="S" />
+            <UserAvatar userId={item.creatorId.toString()} size="S2" rounded />
           </div>
         </div>
         <div>
           {item.submittedTimes ? (
-            <p className={globalStyles.grayText}>
-              {t('question.info.submittedTimes', {
+            <AppParagraph
+              text={t('question.info.submittedTimes', {
                 count: item.submittedTimes,
               })}
-            </p>
+              color="secondary"
+              size="S2"
+            />
           ) : null}
           {displayCreatedAtInfo && (
-            <p className={globalStyles.grayText}>
-              {t('question.info.creationTimePassed', {
+            <AppParagraph
+              text={t('question.info.creationTimePassed', {
                 timePassed: humanizeFromToNow(item.createdAt, i18n.language),
               })}
-            </p>
+              color="secondary"
+              size="S2"
+            />
           )}
           {item.requestorAnsweredAt ? (
-            <p className={globalStyles.grayText}>
-              {t('question.info.submissionTimePassed', {
+            <AppParagraph
+              text={t('question.info.submissionTimePassed', {
                 timePassed: humanizeFromToNow(item.requestorAnsweredAt, i18n.language),
               })}
-            </p>
+              color="secondary"
+              size="S2"
+            />
           ) : null}
           {displayTerminatedAtInfo ? (
-            <p className={globalStyles.grayText}>
-              {t('question.info.terminationTimePassed', {
+            <AppParagraph
+              text={t('question.info.terminationTimePassed', {
                 timePassed: humanizeFromToNow(item.terminatedAt, i18n.language),
               })}
-            </p>
+              color="secondary"
+              size="S2"
+            />
           ) : null}
         </div>
       </div>

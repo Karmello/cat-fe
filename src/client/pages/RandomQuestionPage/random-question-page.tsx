@@ -1,15 +1,11 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Header } from 'client/semantic-imports'
 
 import { Question } from 'client/components'
 import { displaySnackBar } from 'client/services'
-import { Loader } from 'client/ui-building-blocks'
+import { AppLoader, AppParagraph, AppSegment } from 'client/ui-building-blocks'
 import { useGetRandomQuestionsIds } from 'client/api'
 import { useAppContext } from 'client/hooks'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './random-question-page.module.scss'
 
 const RandomQuestionPage = () => {
   const { t } = useTranslation()
@@ -59,21 +55,11 @@ const RandomQuestionPage = () => {
     !isLoadingRandomIds && !isFetchingRandomIds && randomIdsData?.data?.length === 0
 
   return (
-    <div className={styles.container}>
-      <div style={{ visibility: displayQuestion ? 'visible' : 'hidden' }}>
-        <Question questionId={questionId} />
-      </div>
-      <div className={styles.nothingToDisplay}>
-        {nothingToDisplay && (
-          <Header
-            as="h4"
-            content={t('common.info.nothingToDisplay')}
-            className={globalStyles.text}
-          />
-        )}
-      </div>
-      <Loader active={isLoadingRandomIds || isFetchingRandomIds} />
-    </div>
+    <AppSegment size="S4" centered>
+      {displayQuestion && <Question questionId={questionId} />}
+      {nothingToDisplay && <AppParagraph text={t('common.info.nothingToDisplay')} />}
+      <AppLoader active={isLoadingRandomIds || isFetchingRandomIds} />
+    </AppSegment>
   )
 }
 

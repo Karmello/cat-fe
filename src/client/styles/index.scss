@@ -1,10 +1,9 @@
 @use 'src/client/styles/themes.scss';
 @use 'src/client/styles/variables.scss';
 
-@import './date-picker.scss';
 @import './easy-crop.scss';
-@import './toastify.scss';
 @import './victory.scss';
 @import './semantic.scss';
 @import './rsuite.scss';
 @import './main.scss';
+@import '../ui-building-blocks/index.scss';

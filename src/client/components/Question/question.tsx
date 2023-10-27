@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { UseFormReset } from 'react-hook-form'
 import { useSwipeable } from 'react-swipeable'
@@ -7,7 +8,6 @@ import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
 import { QuestionSubmitFormValues } from 'client/utils'
-import { Divider } from 'client/semantic-imports'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
 import { useGetQuestion, useCreateAnswer, useUpdateAnswer } from 'client/api'
@@ -21,6 +21,13 @@ import {
   displaySnackBar,
 } from 'client/services'
 
+import {
+  AppButton,
+  AppDivider,
+  AppLoader,
+  AppModalDialog,
+} from 'client/ui-building-blocks'
+
 import ReportQuestionModal from './ReportQuestionModal/report-question-modal'
 import DeleteQuestionModal from './DeleteQuestionModal/delete-question-modal'
 import TerminateQuestionModal from './TerminateQuestionModal/terminate-question-modal'
@@ -31,16 +38,17 @@ import RandomNavigation from './RandomNavigation/random-navigation'
 import TitleBox from './TitleBox/title-box'
 import SubmitForm from './SubmitForm/submit-form'
 import VotingDetails from './VotingDetails/voting-details'
-import ActionBtns from './ActionBtns/action-btns'
 
 import styles from './question.module.scss'
 
 type Props = {
   questionId: string
   questionsData?: TQuestionsData
+  isInModal?: boolean
 }
 
-const Question = ({ questionId, questionsData }: Props) => {
+const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
+  const { t } = useTranslation()
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
@@ -61,7 +69,7 @@ const Question = ({ questionId, questionsData }: Props) => {
   } = useGetQuestion({ questionId })
 
   const refetchQuestion = () => {
-    fetchQuestion().then(res => {
+    return fetchQuestion().then(res => {
       setIsInReanswerMode(false)
       setIsSubmitting(false)
       if (res.isError && res.error?.msg) {
@@ -108,8 +116,9 @@ const Question = ({ questionId, questionsData }: Props) => {
       if (!values(formValues.votes).some(selected => selected)) return
 
       const onSuccess = () => {
-        reset()
-        refetchQuestion()
+        refetchQuestion().then(() => {
+          reset()
+        })
       }
 
       const onError = err => {
@@ -158,71 +167,105 @@ const Question = ({ questionId, questionsData }: Props) => {
   const isDisabled =
     isLoadingQuestion || isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer
 
+  const handleClose = () => {
+    navigateTo({ path: pathname, preventScroll: true })
+  }
+
+  const Header = (
+    <div className={styles.topBar}>
+      <div>
+        <ContextMenu
+          question={question}
+          isInReanswerMode={isInReanswerMode}
+          setIsInReanswerMode={setIsInReanswerMode}
+          isDisabled={isDisabled}
+        />
+      </div>
+      <div>
+        {pathname === '/random' ? (
+          <>
+            <RandomNavigation
+              isSubmitting={isSubmitting}
+              isFetchingQuestion={isFetchingQuestion}
+              isLoadingQuestion={isLoadingQuestion}
+            />
+            <AppDivider />
+          </>
+        ) : (
+          <Navigation
+            questionId={question?._id.toString()}
+            questionsData={questionsData}
+            isInReanswerMode={isInReanswerMode}
+            isDisabled={isDisabled}
+          />
+        )}
+      </div>
+    </div>
+  )
+
+  const Content = (
+    <div {...(useSwipeHandlers ? swipeHandlers : {})}>
+      <TitleBox
+        question={question}
+        questionsData={questionsData}
+        topSection={
+          !isInModal ? (
+            <>
+              {Header}
+              <AppDivider size="S2" />
+            </>
+          ) : null
+        }
+      />
+      <AppDivider size="S4" />
+      {question && (
+        <>
+          {displayVotingDetails ? (
+            <VotingDetails question={question} />
+          ) : (
+            <SubmitForm
+              question={question}
+              isFetchingQuestion={isFetchingQuestion}
+              isCreatingAnswer={isCreatingAnswer}
+              isUpdatingAnswer={isUpdatingAnswer}
+              isInReanswerMode={isInReanswerMode}
+              setIsInReanswerMode={setIsInReanswerMode}
+              onSubmit={onSubmit}
+              isSubmitting={isSubmitting}
+              setIsSubmitting={setIsSubmitting}
+            />
+          )}
+        </>
+      )}
+    </div>
+  )
+
   return (
     <>
       <ReportQuestionModal questionId={questionId} />
       <DeleteQuestionModal questionId={questionId} />
       <TerminateQuestionModal questionId={questionId} refetchQuestion={refetchQuestion} />
-      <div {...(useSwipeHandlers ? swipeHandlers : {})}>
-        <div className={styles.verticalStretch}>
-          <div className={styles.topBar}>
-            <div>
-              <ContextMenu
-                question={question}
-                isInReanswerMode={isInReanswerMode}
-                setIsInReanswerMode={setIsInReanswerMode}
-                isDisabled={isDisabled}
-              />
-            </div>
-            <div>
-              {pathname === '/random' ? (
-                <RandomNavigation
-                  isSubmitting={isSubmitting}
-                  isFetchingQuestion={isFetchingQuestion}
-                  isLoadingQuestion={isLoadingQuestion}
-                />
-              ) : (
-                <Navigation
-                  questionId={question?._id.toString()}
-                  questionsData={questionsData}
-                  isInReanswerMode={isInReanswerMode}
-                  isDisabled={isDisabled}
-                />
-              )}
-            </div>
-          </div>
-          <Divider hidden />
-          <TitleBox question={question} questionsData={questionsData} />
-          {question && (
-            <>
-              <Divider hidden />
-              {displayVotingDetails ? (
-                <VotingDetails question={question} />
-              ) : (
-                <SubmitForm
-                  question={question}
-                  isFetchingQuestion={isFetchingQuestion}
-                  isCreatingAnswer={isCreatingAnswer}
-                  isUpdatingAnswer={isUpdatingAnswer}
-                  isInReanswerMode={isInReanswerMode}
-                  setIsInReanswerMode={setIsInReanswerMode}
-                  onSubmit={onSubmit}
-                  isSubmitting={isSubmitting}
-                  setIsSubmitting={setIsSubmitting}
-                />
-              )}
-            </>
-          )}
-        </div>
-        {question && (
-          <>
-            <Divider section hidden />
-            <Divider section />
-            <ActionBtns question={question} />
-            <Divider hidden />
-          </>
-        )}
-      </div>
+      {isInModal ? (
+        <AppModalDialog
+          open={showQuestionModal}
+          loading={isLoadingQuestion}
+          size="large"
+          onClose={handleClose}
+          Header={Header}
+          Content={Content}
+          Actions={
+            <AppButton
+              variant="secondary"
+              text={t('common.buttons.close')}
+              onClick={handleClose}
+              size="S2"
+              fullWidth
+            />
+          }
+        />
+      ) : (
+        <AppLoader active={isLoadingQuestion}>{Content}</AppLoader>
+      )}
     </>
   )
 }

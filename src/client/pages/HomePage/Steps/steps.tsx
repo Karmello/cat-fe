@@ -2,11 +2,14 @@ import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Filter } from 'atw-shared/utils'
-import { Header, Icon, Button } from 'client/semantic-imports'
 import { useAppContext, usePage } from 'client/hooks'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './steps.module.scss'
+import {
+  AppButton,
+  AppParagraph,
+  AppHeader,
+  AppSectionLayout,
+} from 'client/ui-building-blocks'
 
 const Steps = () => {
   const { t } = useTranslation()
@@ -29,53 +32,59 @@ const Steps = () => {
   }
 
   return (
-    <div className={styles.container} data-testid="home-steps">
-      <div className={styles.cellContent}>
-        <Header
-          as="h4"
-          content={t('homePage.steps.browse.title')}
-          icon={<Icon name="search" className={globalStyles.icon} />}
-        />
-        <p>{t('homePage.steps.browse.description')}</p>
-        <div className={globalStyles.centered}>
-          <Button
-            className={globalStyles.primaryBtn}
-            content={t('homePage.latestSurveys.button')}
+    <div data-testid="home-steps">
+      <AppSectionLayout>
+        <div>
+          <AppHeader
+            text={t('homePage.steps.browse.title')}
+            iconName="search"
+            size="S4"
+            dividing
+            marginBottom="S2"
+          />
+          <AppParagraph text={t('homePage.steps.browse.description')} marginBottom />
+          <AppButton
+            text={t('homePage.latestSurveys.button')}
             onClick={onLatestSurveysClick}
+            centered
           />
         </div>
-      </div>
-      <div className={styles.cellContent}>
-        <Header
-          as="h4"
-          content={t('homePage.steps.answer.title')}
-          icon={<Icon name="checkmark" className={globalStyles.icon} />}
-        />
-        <p>{t('homePage.steps.answer.description')}</p>
-      </div>
-      <div className={styles.cellContent}>
-        <Header
-          as="h4"
-          content={t('homePage.steps.create.title')}
-          icon={<Icon name="write" className={globalStyles.icon} />}
-        />
-        <p>{t('homePage.steps.create.description')}</p>
-        <div className={globalStyles.centered}>
-          <Button
-            className={globalStyles.primaryBtn}
-            content={t('homePage.createNewQuestion.button')}
+        <div>
+          <AppHeader
+            text={t('homePage.steps.answer.title')}
+            iconName="checked"
+            size="S4"
+            dividing
+            marginBottom="S2"
+          />
+          <AppParagraph text={t('homePage.steps.answer.description')} />
+        </div>
+        <div>
+          <AppHeader
+            text={t('homePage.steps.create.title')}
+            iconName="write"
+            size="S4"
+            dividing
+            marginBottom="S2"
+          />
+          <AppParagraph text={t('homePage.steps.create.description')} marginBottom />
+          <AppButton
+            text={t('homePage.createNewQuestion.button')}
             onClick={onCreateNewQuestionClick}
+            centered
           />
         </div>
-      </div>
-      <div className={styles.cellContent}>
-        <Header
-          as="h4"
-          content={t('homePage.steps.share.title')}
-          icon={<Icon name="share square" className={globalStyles.icon} />}
-        />
-        <p>{t('homePage.steps.share.description')}</p>
-      </div>
+        <div>
+          <AppHeader
+            text={t('homePage.steps.share.title')}
+            iconName="share"
+            size="S4"
+            dividing
+            marginBottom="S2"
+          />
+          <AppParagraph text={t('homePage.steps.share.description')} />
+        </div>
+      </AppSectionLayout>
     </div>
   )
 }

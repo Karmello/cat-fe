@@ -1,13 +1,13 @@
 import { FormProvider, useForm } from 'react-hook-form'
-import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
-import classNames from 'classnames'
 import { isEmpty } from 'lodash'
 
+import { Form } from 'client/semantic-imports'
 import { Filter } from 'atw-shared/utils'
 import { useAuthenticateUser } from 'client/api'
 import { getLocalLastUserConfig, startUserSocket, displaySnackBar } from 'client/services'
 import { useAppContext, usePage } from 'client/hooks'
+import { AppButton, AppDivider, AppParagraph } from 'client/ui-building-blocks'
 
 import {
   DEFAULT_LANG,
@@ -18,8 +18,6 @@ import {
 
 import UsernameInput from './fields/username-input'
 import PasswordInput from './fields/password-input'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   setActiveForm: (name: FormName) => void
@@ -105,49 +103,47 @@ const LoginForm = ({ setActiveForm }: Props) => {
     <FormProvider {...form}>
       <Form onSubmit={onSubmit}>
         <UsernameInput isLoading={isAuthenticating} />
-        <Divider hidden />
+        <AppDivider />
         <PasswordInput isLoading={isAuthenticating} />
-        <Divider hidden />
-        <div className={globalStyles.centered}>
-          <Button
-            className={globalStyles.primaryBtn}
-            type="submit"
-            loading={isAuthenticating}
-            disabled={!isDirty || !isEmpty(errors)}
-            content={t('common.buttons.submit')}
-          />
-          <Button
-            className={globalStyles.secondaryBtn}
-            content={t('common.buttons.clear')}
-            disabled={isAuthenticating || !isDirty}
-            onClick={onClearClick}
-          />
-        </div>
-      </Form>
-      <Divider section />
-      <Divider hidden />
-      <div className={classNames(globalStyles.centered, globalStyles.marginTop)}>
-        <Button
-          className={globalStyles.tertiaryBtn}
+        <AppDivider size="S4" />
+        <AppButton
+          text={t('common.buttons.submit')}
+          type="submit"
+          loading={isAuthenticating}
+          disabled={!isDirty || !isEmpty(errors)}
+          fullWidth
+          centered
+        />
+        <AppDivider size="S2" />
+        <AppButton
+          variant="tertiary"
+          text={t('common.buttons.clear')}
+          disabled={isAuthenticating || !isDirty}
+          fullWidth
+          centered
+          onClick={onClearClick}
+        />
+        <AppDivider size="S5" border />
+        <AppButton
+          variant="secondary"
+          text={t('authPage.login.forgotPassword')}
+          disabled={isAuthenticating}
           onClick={onForgotPasswordClick}
+          centered
+          size="S2"
+        />
+        <AppDivider size="S4" />
+        <AppParagraph text={t('authPage.login.dontHaveAnAccount')} centered size="S2" />
+        <AppDivider size="S2" />
+        <AppButton
+          variant="secondary"
+          text={t('authPage.login.register')}
           disabled={isAuthenticating}
-        >
-          {t('authPage.login.forgotPassword')}
-        </Button>
-      </div>
-      <Divider hidden />
-      <p className={classNames(globalStyles.centered, globalStyles.text)}>
-        {t('authPage.login.dontHaveAnAccount')}
-      </p>
-      <div className={classNames(globalStyles.centered, globalStyles.marginTop)}>
-        <Button
-          className={globalStyles.tertiaryBtn}
           onClick={onRegisterClick}
-          disabled={isAuthenticating}
-        >
-          {t('authPage.login.register')}
-        </Button>
-      </div>
+          centered
+          size="S2"
+        />
+      </Form>
     </FormProvider>
   )
 }

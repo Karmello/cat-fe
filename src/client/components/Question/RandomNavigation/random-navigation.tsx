@@ -1,8 +1,5 @@
-import { Button } from 'client/semantic-imports'
-
 import { useAppContext } from 'client/hooks'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
+import { AppButton } from 'client/ui-building-blocks'
 
 type Props = {
   isSubmitting: boolean
@@ -25,12 +22,13 @@ const RandomNavigation = ({
   }
 
   return (
-    <Button
+    <AppButton
       id="question-nav-next"
-      icon="arrow right"
-      onClick={onNextClick}
-      className={globalStyles.tertiaryBtn}
+      variant="secondary"
+      size="S2"
+      iconName="forward"
       disabled={isLoadingQuestion || isSubmitting || isInReanswerMode}
+      onClick={onNextClick}
     />
   )
 }

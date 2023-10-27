@@ -1,0 +1,55 @@
+@import 'src/client/styles/variables.scss';
+
+$gapSize: 25px;
+
+.appSectionLayout {
+  display: flex;
+  flex-direction: column;
+  column-gap: $gapSize;
+  margin: 0 auto;
+}
+
+.autoWrap {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.appSectionLayout.padded .childContainer {
+  padding: 5px $gapSize;
+}
+
+.childContainer {
+  position: relative;
+  flex: 1;
+}
+
+.border:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+
+.border:not(:last-child).inverted {
+  border-bottom: 1px solid var(--border-inverted) !important;
+}
+
+@media only screen and (min-width: $desktop-breakpoint) {
+  .appSectionLayout {
+    flex-direction: row;
+  }
+
+  .childContainer {
+    padding-right: $gapSize;
+  }
+
+  .border:not(:last-child),
+  .border:not(:last-child).inverted {
+    border-bottom: none !important;
+  }
+
+  .border:not(:last-child) {
+    border-right: 1px solid var(--border);
+  }
+
+  .border:not(:last-child).inverted {
+    border-right: 1px solid var(--border-inverted);
+  }
+}

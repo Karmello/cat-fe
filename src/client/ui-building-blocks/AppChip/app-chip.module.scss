@@ -1,0 +1,32 @@
+.appChip {
+  background-color: var(--category-chip-bg) !important;
+  color: var(--category-chip) !important;
+  font-weight: normal !important;
+  margin: 0 6px 6px 0 !important;
+  border-radius: 4px !important;
+
+  .content {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  &.centered {
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    text-align: center !important;
+  }
+
+  &.S2 {
+    padding: 8px 12px !important;
+  }
+
+  &.S3 {
+    padding: 11px 15px 10px 15px !important;
+  }
+
+  &.S4 {
+    padding: 10px 20px 11px 20px !important;
+  }
+}

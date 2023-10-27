@@ -2,7 +2,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller, UseFormReset } from 'react-hook-form'
-import { Divider, Form, Button } from 'client/semantic-imports'
 import values from 'lodash/values'
 
 import { IQuestion, QuestionType } from 'atw-shared/utils'
@@ -10,11 +9,11 @@ import { QuestionSubmitFormValues } from 'client/utils'
 import { getSubmitQuestionInitialValues } from 'client/services'
 import { useModalDialogContext } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
+import { AppButton, AppDivider } from 'client/ui-building-blocks'
+import { Form } from 'client/semantic-imports'
 
 import NumOfAnswersInfo from '../NumOfAnswersInfo/num-of-answers-info'
 import AnswersListItem from '../AnswersListItem/answers-list-item'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   question: IQuestion
@@ -98,8 +97,8 @@ const SubmitForm = ({
 
   return (
     <>
-      <NumOfAnswersInfo question={question} missingAnswersNo={missingAnswersNo} />
-      <Divider hidden />
+      <NumOfAnswersInfo question={question} />
+      <AppDivider />
       <Form
         onSubmit={handleSubmit(data => {
           setIsSubmitting(true)
@@ -162,33 +161,40 @@ const SubmitForm = ({
             )
           }}
         />
-        <Divider hidden section />
         {!previewMode && (
-          <div className={globalStyles.centered}>
-            <Button
-              type="submit"
-              content={t('common.buttons.vote')}
+          <>
+            <AppDivider size="S4" />
+            <AppButton
+              text={t('common.buttons.vote')}
               disabled={isSubmitBtnDisabled}
               loading={isSubmitting}
-              className={globalStyles.primaryBtn}
+              type="submit"
+              fullWidth
             />
-            <Button
-              id="submit-form-reset-btn"
-              type="reset"
-              content={t('common.buttons.reset')}
+            <AppDivider size="S2" />
+            <AppButton
+              variant="tertiary"
+              text={t('common.buttons.reset')}
               disabled={isResetBtnDisabled}
               onClick={onResetClick}
-              className={globalStyles.secondaryBtn}
+              type="reset"
+              fullWidth
+              id="submit-form-reset-btn"
             />
             {isInReanswerMode && (
-              <Button
-                className={globalStyles.secondaryBtn}
-                content={t('common.buttons.cancel')}
-                disabled={isAnswerListItemDisabled}
-                onClick={onCancelClick}
-              />
+              <>
+                <AppDivider size="S2" />
+                <AppButton
+                  variant="tertiary"
+                  text={t('common.buttons.cancel')}
+                  disabled={isAnswerListItemDisabled}
+                  onClick={onCancelClick}
+                  fullWidth
+                />
+              </>
             )}
-          </div>
+            <AppDivider size="S4" />
+          </>
         )}
       </Form>
     </>

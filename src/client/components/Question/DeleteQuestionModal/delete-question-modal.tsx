@@ -1,14 +1,18 @@
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
-import { Button } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'
 import { useDeleteQuestion } from 'client/api'
-import { ModalDialog } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
+import {
+  AppButton,
+  AppButtonGroup,
+  AppHeader,
+  AppModalDialog,
+  AppParagraph,
+} from 'client/ui-building-blocks'
 
 type Props = {
   questionId: string
@@ -62,32 +66,34 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
   }
 
   return (
-    <ModalDialog
+    <AppModalDialog
       open={showDeleteQuestionModal}
-      iconName="remove"
-      title={t('app.modals.deleteQuestion.header')}
       onClose={onCloseClick}
-      Content={() => (
-        <p className={globalStyles.normalWeightText}>
-          {t('app.modals.deleteQuestion.description')}
-        </p>
-      )}
-      Actions={() => (
-        <>
-          <Button
+      Header={
+        <AppHeader
+          text={t('app.modals.deleteQuestion.header')}
+          iconName="remove"
+          size="S4"
+          dividing
+        />
+      }
+      Content={<AppParagraph text={t('app.modals.deleteQuestion.description')} />}
+      Actions={
+        <AppButtonGroup>
+          <AppButton
+            variant="warning"
+            text={t('common.buttons.delete')}
             loading={isDeleting}
-            content={t('common.buttons.delete')}
             onClick={onDelete}
-            className={globalStyles.warningBtn}
           />
-          <Button
+          <AppButton
+            variant="secondary"
+            text={t('common.buttons.cancel')}
             disabled={isDeleting}
-            content={t('common.buttons.cancel')}
             onClick={onCloseClick}
-            className={globalStyles.secondaryBtn}
           />
-        </>
-      )}
+        </AppButtonGroup>
+      }
     />
   )
 }

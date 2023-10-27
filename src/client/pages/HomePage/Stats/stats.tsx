@@ -1,10 +1,8 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Statistic, Header } from 'client/semantic-imports'
 
+import { AppHeader, AppSectionLayout, AppParagraph } from 'client/ui-building-blocks'
 import { formatNumber } from 'client/helpers'
-
-import styles from './stats.module.scss'
 
 type Props = {
   stats: {
@@ -20,48 +18,30 @@ const Stats = ({ stats }: Props) => {
   const { t } = useTranslation()
 
   return useMemo(() => {
-    const usersLabel = t('homePage.stats.user', { count: stats.count.users })
-    const questionsLabel = t('homePage.stats.question', { count: stats.count.questions })
-    const answersLabel = t('homePage.stats.answer', { count: stats.count.answers })
-
     const usersCount = formatNumber(stats.count.users)
     const questionsCount = formatNumber(stats.count.questions)
     const answersCount = formatNumber(stats.count.answers)
 
+    const usersLabel = t('homePage.stats.user', { count: stats.count.users })
+    const questionsLabel = t('homePage.stats.question', { count: stats.count.questions })
+    const answersLabel = t('homePage.stats.answer', { count: stats.count.answers })
+
     return (
-      <div data-testid="home-stats" className={styles.container}>
-        <Statistic.Group size="small" widths="3">
-          <Statistic>
-            <Statistic.Value>
-              <div className={styles.value}>{usersCount}</div>
-            </Statistic.Value>
-            <Statistic.Label>
-              <Header as="h4" className={styles.label}>
-                {usersLabel}
-              </Header>
-            </Statistic.Label>
-          </Statistic>
-          <Statistic>
-            <Statistic.Value>
-              <div className={styles.value}>{questionsCount}</div>
-            </Statistic.Value>
-            <Statistic.Label>
-              <Header as="h4" className={styles.label}>
-                {questionsLabel}
-              </Header>
-            </Statistic.Label>
-          </Statistic>
-          <Statistic>
-            <Statistic.Value>
-              <div className={styles.value}>{answersCount}</div>
-            </Statistic.Value>
-            <Statistic.Label>
-              <Header as="h4" className={styles.label}>
-                {answersLabel}
-              </Header>
-            </Statistic.Label>
-          </Statistic>
-        </Statistic.Group>
+      <div data-testid="home-stats">
+        <AppSectionLayout padded>
+          <div>
+            <AppHeader text={usersCount} size="S7" marginBottom="S1" centered />
+            <AppParagraph text={usersLabel} centered />
+          </div>
+          <div>
+            <AppHeader text={questionsCount} size="S7" marginBottom="S1" centered />
+            <AppParagraph text={questionsLabel} centered />
+          </div>
+          <div>
+            <AppHeader text={answersCount} size="S7" marginBottom="S1" centered />
+            <AppParagraph text={answersLabel} centered />
+          </div>
+        </AppSectionLayout>
       </div>
     )
   }, [stats, t])

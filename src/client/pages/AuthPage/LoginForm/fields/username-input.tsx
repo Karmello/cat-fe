@@ -1,9 +1,8 @@
-import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
-import { Form } from 'client/semantic-imports'
 import { USERNAME_MAX_LENGTH } from 'atw-shared/utils'
+import { AppFormInput } from 'client/ui-building-blocks'
 
 type Props = {
   isLoading: boolean
@@ -13,30 +12,30 @@ const UsernameInput = ({ isLoading }: Props) => {
   const { t } = useTranslation()
 
   const {
-    register,
+    control,
     formState: { errors },
   } = useFormContext()
 
-  const usernameInput = useCallback(() => {
-    return (
-      <input
-        {...register('username', {
-          required: t('common.validation.required'),
-        })}
-        placeholder={errors.username?.message as string}
-        maxLength={USERNAME_MAX_LENGTH}
-        autoComplete="off"
-        spellCheck="false"
-      />
-    )
-  }, [register, t, errors])
-
   return (
-    <Form.Input
-      control={usernameInput}
-      label={t('common.username.label')}
-      disabled={isLoading}
-      error={Boolean(errors.username?.message)}
+    <Controller
+      control={control}
+      name="username"
+      rules={{
+        required: t('common.validation.required'),
+      }}
+      render={({ field: { value, onChange } }) => {
+        return (
+          <AppFormInput
+            value={value}
+            onChange={onChange}
+            label={t('common.username.label')}
+            placeholder={errors.username?.message as string}
+            maxLength={USERNAME_MAX_LENGTH}
+            disabled={isLoading}
+            error={String(errors?.username?.message || '')}
+          />
+        )
+      }}
     />
   )
 }

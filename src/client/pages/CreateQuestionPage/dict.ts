@@ -21,7 +21,6 @@ export default {
       categories: {
         label: 'Categories',
         placeholder: 'choose (max 3) ...',
-        noResultsMessage: 'Nothing to display',
       },
       canBeReanswered: 'Allow to resubmit',
     },
@@ -47,7 +46,6 @@ export default {
       categories: {
         label: 'Kategorie',
         placeholder: 'wybierz (max 3) ...',
-        noResultsMessage: 'Pusto',
       },
       canBeReanswered: 'Możliwa zmiana odpowiedzi',
     },

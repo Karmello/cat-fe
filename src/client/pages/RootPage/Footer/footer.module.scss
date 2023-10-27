@@ -1,46 +1,24 @@
+@import 'src/client/styles/variables.scss';
+
 .footer {
   background-color: var(--header-footer-bg) !important;
   border-top: 1px solid var(--border) !important;
-  padding: 0 !important;
 }
 
 .footer > * {
-  margin: 0 auto !important;
   min-height: 300px;
-}
-
-.sectionContainerOuter {
-  margin: 0 !important;
-}
-
-@media only screen and (min-width: 768px) {
-  .sectionContainerOuter:not(:last-child) {
-    border-right: 1px solid var(--dark-border) !important;
-  }
-}
-
-.sectionContainer {
-  max-width: 550px;
-  margin: 0 auto;
-  padding: 25px 25px 50px 25px;
-}
-
-.header {
-  color: var(--light-text) !important;
-  text-decoration: underline !important;
-}
-
-.content {
-  color: var(--light-text) !important;
-  font-weight: normal !important;
-  text-align: left !important;
-}
-
-.link {
-  word-break: break-all;
+  max-width: var(--page-container-width-mobile);
+  padding: var(--page-container-padding-mobile);
 }
 
 .footer img {
   margin: 0 auto;
   border-radius: 7px;
+}
+
+@media only screen and (min-width: $desktop-breakpoint) {
+  .footer > * {
+    max-width: 100%;
+    padding: var(--page-container-padding-desktop);
+  }
 }

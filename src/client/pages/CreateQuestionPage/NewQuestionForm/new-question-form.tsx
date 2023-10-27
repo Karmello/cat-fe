@@ -3,7 +3,8 @@ import { useFormContext } from 'react-hook-form'
 
 import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
-import { Form, Button, Divider } from 'client/semantic-imports'
+import { Form } from 'client/semantic-imports'
+import { AppButton, AppButtonGroup, AppDivider } from 'client/ui-building-blocks'
 
 import TypeSelect from './fields/type-select'
 import TextInput from './fields/text-input'
@@ -14,15 +15,13 @@ import NumOfSelectableOptionsSlider from './fields/num-of-selectable-options-sli
 import RangeOfSelectableOptionsSlider from './fields/range-of-selectable-options-slider'
 import OptionInputs from './fields/option-inputs'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './new-question-form.module.scss'
-
 type Props = {
   onSubmit: () => void
+  onTogglePreview: () => void
   isCreatingQuestion: boolean
 }
 
-const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
+const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Props) => {
   const { t } = useTranslation()
 
   const { handleSubmit, getValues } = useFormContext<CreateQuestionFormValues>()
@@ -35,66 +34,70 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion }: Props) => {
         return onSubmit()
       })}
     >
-      <div className={styles.container}>
-        <TypeSelect />
-        <Divider hidden />
-        <Divider hidden />
-        <TextInput isLoading={isCreatingQuestion} />
-        <Divider hidden />
-        <Divider hidden />
-        <CategoriesAutocomplete isLoading={isCreatingQuestion} />
-        <Divider hidden />
-        <Divider hidden />
-        <CanBeReansweredCheckbox />
-        <Divider section />
-        <Divider hidden />
-        {type === QuestionType.SingleChoice && (
-          <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
-        )}
-        {type === QuestionType.MultiChoiceExact && (
-          <NumOfOptionsSlider step={1} min={3} max={MAX_NUM_OF_QUESTION_OPTIONS} />
-        )}
-        {type === QuestionType.MultiChoiceRange && (
-          <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
-        )}
-        {type === QuestionType.Rating && <NumOfOptionsSlider step={5} min={5} max={10} />}
-        {type === QuestionType.MultiChoiceExact && (
-          <>
-            <Divider hidden section />
-            <NumOfSelectableOptionsSlider
-              min={2}
-              max={numOfOptions - 1}
-              disabled={numOfOptions === 3}
-            />
-          </>
-        )}
-        {type === QuestionType.MultiChoiceRange && (
-          <>
-            <Divider hidden section />
-            <RangeOfSelectableOptionsSlider
-              min={1}
-              max={numOfOptions}
-              disabled={numOfOptions === 2}
-            />
-          </>
-        )}
-        {type !== QuestionType.Rating && (
-          <>
-            <Divider section />
-            <Divider section hidden />
-            <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
-          </>
-        )}
-        <Divider hidden section />
-        <div className={globalStyles.centered}>
-          <Button
-            type="submit"
-            loading={isCreatingQuestion}
-            content={t('common.buttons.create')}
-            className={globalStyles.primaryBtn}
+      <TypeSelect />
+      <AppDivider />
+      <TextInput isLoading={isCreatingQuestion} />
+      <AppDivider />
+      <CategoriesAutocomplete isLoading={isCreatingQuestion} />
+      <AppDivider size="S4" />
+      <CanBeReansweredCheckbox />
+      <AppDivider size="S4" />
+      {type === QuestionType.SingleChoice && (
+        <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
+      )}
+      {type === QuestionType.MultiChoiceExact && (
+        <NumOfOptionsSlider step={1} min={3} max={MAX_NUM_OF_QUESTION_OPTIONS} />
+      )}
+      {type === QuestionType.MultiChoiceRange && (
+        <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
+      )}
+      {type === QuestionType.Rating && (
+        <>
+          <NumOfOptionsSlider step={5} min={5} max={10} />
+          <AppDivider size="S4" />
+        </>
+      )}
+      {type === QuestionType.MultiChoiceExact && (
+        <>
+          <AppDivider size="S5" />
+          <NumOfSelectableOptionsSlider
+            min={2}
+            max={numOfOptions - 1}
+            disabled={numOfOptions === 3}
           />
-        </div>
-      </div>
+        </>
+      )}
+      {type === QuestionType.MultiChoiceRange && (
+        <>
+          <AppDivider size="S5" />
+          <RangeOfSelectableOptionsSlider
+            min={1}
+            max={numOfOptions}
+            disabled={numOfOptions === 2}
+          />
+        </>
+      )}
+      {type !== QuestionType.Rating && (
+        <>
+          <AppDivider size="S5" />
+          <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
+        </>
+      )}
+      <AppDivider size="S4" />
+      <AppButtonGroup centered>
+        <AppButton
+          type="submit"
+          loading={isCreatingQuestion}
+          text={t('common.buttons.create')}
+          centered
+        />
+        <AppButton
+          variant="tertiary"
+          text={t('common.buttons.preview')}
+          onClick={onTogglePreview}
+          disabled={isCreatingQuestion}
+        />
+      </AppButtonGroup>
     </Form>
   )
 }

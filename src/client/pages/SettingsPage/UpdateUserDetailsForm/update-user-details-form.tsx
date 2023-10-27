@@ -1,7 +1,5 @@
-/* eslint-disable @typescript-eslint/no-extra-semi */
 import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { AppMsgCode } from 'atw-shared/utils'
@@ -9,6 +7,8 @@ import { UpdateUserDetailsFormValues } from 'client/utils'
 import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useUpdateUser } from 'client/api'
 import { useAppContext } from 'client/hooks'
+import { Form } from 'client/semantic-imports'
+import { AppButton, AppDivider, AppSegment } from 'client/ui-building-blocks'
 
 import {
   NewEmailInput,
@@ -16,9 +16,7 @@ import {
   DateOfBirthPicker,
   CountryAutocomplete,
   SexCheckbox,
-} from 'client/ui-building-blocks'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
+} from 'client/components'
 
 const UpdateUserDetailsForm = () => {
   const { t } = useTranslation()
@@ -79,34 +77,35 @@ const UpdateUserDetailsForm = () => {
 
   return (
     <FormProvider {...form}>
-      <Form onSubmit={onSubmit}>
-        <NewEmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
-        <Divider hidden />
-        <NewUsernameInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
-        <Divider hidden />
-        <DateOfBirthPicker isLoading={isUpdatingUser} />
-        <Divider hidden />
-        <CountryAutocomplete isLoading={isUpdatingUser} />
-        <Divider hidden />
-        <SexCheckbox isLoading={isUpdatingUser} />
-        <Divider section />
-        <div className={globalStyles.centered}>
-          <Button
-            className={globalStyles.primaryBtn}
-            type="submit"
+      <AppSegment centered size="S3">
+        <Form onSubmit={onSubmit}>
+          <NewEmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
+          <AppDivider />
+          <NewUsernameInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
+          <AppDivider />
+          <DateOfBirthPicker isLoading={isUpdatingUser} />
+          <AppDivider />
+          <CountryAutocomplete isLoading={isUpdatingUser} />
+          <AppDivider />
+          <SexCheckbox isLoading={isUpdatingUser} />
+          <AppDivider size="S4" />
+          <AppButton
+            text={t('common.buttons.save')}
             loading={isUpdatingUser}
             disabled={!isDirty}
-          >
-            {t('common.buttons.save')}
-          </Button>
-          <Button
-            className={globalStyles.secondaryBtn}
-            content={t('common.buttons.reset')}
-            onClick={onResetClick}
-            disabled={isUpdatingUser || !isDirty}
+            type="submit"
+            fullWidth
           />
-        </div>
-      </Form>
+          <AppDivider size="S2" />
+          <AppButton
+            variant="tertiary"
+            text={t('common.buttons.reset')}
+            disabled={isUpdatingUser || !isDirty}
+            onClick={onResetClick}
+            fullWidth
+          />
+        </Form>
+      </AppSegment>
     </FormProvider>
   )
 }

@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
 import { Filter, IQuestion } from 'atw-shared/utils'
-import { ContextMenu as ReusableContextMenu } from 'client/ui-building-blocks'
+import { AppContextMenu } from 'client/ui-building-blocks'
 import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 
@@ -102,9 +102,7 @@ const ContextMenu = ({
     },
   ]
 
-  return (
-    <ReusableContextMenu isDisabled={isDisabled || isInReanswerMode} items={menuItems} />
-  )
+  return <AppContextMenu isDisabled={isDisabled || isInReanswerMode} items={menuItems} />
 }
 
 export default ContextMenu

@@ -1,19 +1,15 @@
-.homePage {
-  margin: 0 auto;
-  padding-top: 17px;
-}
+@import 'src/client/styles/variables.scss';
 
-.flex {
+.logoStatsContainer {
   display: flex;
-  flex-flow: row wrap;
   align-items: center;
+  justify-content: space-evenly;
+  flex-flow: row wrap;
+  gap: 50px;
 }
 
-.imageContainer {
-  margin: 0 auto;
-  padding: 25px;
-}
-
-.statsContainer {
-  flex: 1;
+@media only screen and (min-width: $desktop-breakpoint) {
+  .statsContainer {
+    flex: 1;
+  }
 }

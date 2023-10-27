@@ -1,3 +1,5 @@
+export type ObjectFit = 'contain' | 'cover' | 'horizontal-cover' | 'vertical-cover'
+
 export type TCropper = {
   image: string
   crop: { x: number; y: number }
@@ -9,4 +11,5 @@ export type TCropper = {
   zoomWithScroll: boolean
   aspect: number
   showGrid: boolean
+  objectFit: ObjectFit
 }

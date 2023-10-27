@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'atw-shared/utils'
-import { Divider } from 'client/semantic-imports'
+import { AppDivider, AppImage } from 'client/ui-building-blocks'
 import { QuestionsList } from 'client/components'
 import { displaySnackBar, getAssetUrl } from 'client/services'
 import { useGetStats, useGetTopQuestions } from 'client/api'
@@ -41,23 +41,24 @@ const HomePage = () => {
 
   return useMemo(() => {
     return (
-      <div className={styles.homePage}>
-        <div className={styles.flex}>
-          <div className={styles.imageContainer}>
-            <img src={getAssetUrl('logo.png')} alt="logo" width="231px" height="250px" />
-          </div>
+      <>
+        <AppDivider />
+        <div className={styles.logoStatsContainer}>
+          <AppImage
+            src={getAssetUrl('logo.png')}
+            width="231px"
+            height="250px"
+            alt="logo"
+          />
           <div className={styles.statsContainer}>
             <Stats stats={stats.data} />
           </div>
         </div>
-        <Divider hidden section />
-        <Divider hidden section />
+        <AppDivider size="S4" />
         <Steps />
-        <Divider hidden section />
-        <Divider hidden section />
+        <AppDivider size="S5" />
         <UsersList />
-        <Divider hidden section />
-        <Divider hidden section />
+        <AppDivider size="S5" />
         <QuestionsList
           questionsData={topQuestions.data}
           title={t('homePage.topQuestions.header')}
@@ -65,8 +66,7 @@ const HomePage = () => {
           isFetching={topQuestions.isFetching}
           pageSize={READ_TOP_QUESTIONS_MAX}
         />
-        <Divider hidden section />
-      </div>
+      </>
     )
   }, [stats.data, topQuestions.data, topQuestions.isLoading, topQuestions.isFetching, t])
 }

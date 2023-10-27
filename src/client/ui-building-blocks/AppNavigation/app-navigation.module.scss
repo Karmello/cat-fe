@@ -1,0 +1,42 @@
+.appNavigation > * {
+  padding: 0 !important;
+}
+
+.appNavigation i {
+  color: var(--text) !important;
+}
+
+.appNavigation,
+.pageSelect {
+  background-color: var(--container-element) !important;
+}
+
+.pageSelect {
+  border: none !important;
+  box-sizing: content-box !important;
+  border-radius: 0 !important;
+  white-space: nowrap !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 1px 40px 1px 20px !important;
+  margin-right: 1px !important;
+}
+
+.pageSelect div {
+  font-weight: bold !important;
+  background-color: var(--container-element) !important;
+}
+
+.pageSelect div,
+.pageSelect > div > div[role='option'] span {
+  color: var(--text) !important;
+  border: none !important;
+}
+
+.pageSelect div:last-child {
+  max-height: 244px !important;
+}
+
+.centered {
+  text-align: center;
+}

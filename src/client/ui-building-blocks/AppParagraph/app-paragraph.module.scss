@@ -1,0 +1,60 @@
+.appParagraph {
+  margin: 0;
+
+  &.primary {
+    color: var(--text);
+  }
+
+  &.secondary {
+    color: var(--gray-text);
+  }
+
+  &.highlighted {
+    color: var(--highlighted-text);
+    text-shadow: var(--highlighted-text) 0 0 2px;
+  }
+
+  &.inverted {
+    color: var(--text-inverted);
+  }
+
+  &.light {
+    color: var(--light-text);
+  }
+
+  &.dark {
+    color: var(--dark-text);
+  }
+
+  &.centered {
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    text-align: center !important;
+  }
+
+  &.underlined {
+    text-decoration: underline;
+  }
+
+  &.lineThrough {
+    text-decoration: line-through;
+  }
+
+  &.highlightOnHover:hover {
+    color: var(--highlighted-text);
+    text-shadow: var(--highlighted-text) 0 0 2px;
+  }
+
+  &.pointer {
+    cursor: pointer;
+  }
+
+  &.loading {
+    color: transparent;
+  }
+
+  &.disabled {
+    opacity: 0.5;
+  }
+}

@@ -30,7 +30,7 @@ export default {
         ],
       },
       {
-        icon: 'protect',
+        icon: 'security',
         header: 'Security',
         content: ['Authorization token expires after 4 weeks.'],
       },

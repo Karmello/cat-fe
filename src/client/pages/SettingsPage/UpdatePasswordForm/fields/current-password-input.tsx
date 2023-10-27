@@ -1,11 +1,8 @@
-import { useCallback, useState } from 'react'
-import { useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { Form } from 'client/semantic-imports'
 import { PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
-
-import globalStyles from 'client/styles/globals.module.scss'
+import { AppFormInput } from 'client/ui-building-blocks'
 
 type Props = {
   isLoading: boolean
@@ -14,47 +11,34 @@ type Props = {
 const CurrentPasswordInput = ({ isLoading }: Props) => {
   const { t } = useTranslation()
 
-  const [showPassword, setShowPassword] = useState<boolean>(false)
-
   const {
-    register,
+    control,
     formState: { errors },
   } = useFormContext()
 
-  const onShowPasswordIconClick = useCallback(() => {
-    setShowPassword(!showPassword)
-  }, [showPassword])
-
-  const currentPasswordInput = useCallback(() => {
-    return (
-      <div className={globalStyles.passwordInput}>
-        <input
-          {...register('currentPassword', {
-            required: t('common.validation.required'),
-          })}
-          type={!showPassword && 'password'}
-          maxLength={PASSWORD_MAX_LENGTH}
-          autoComplete="current-password"
-          spellCheck={false}
-        />
-        <i
-          className={showPassword ? 'eye slash icon' : 'eye icon'}
-          onClick={onShowPasswordIconClick}
-        />
-      </div>
-    )
-  }, [register, t, showPassword, onShowPasswordIconClick])
-
   return (
-    <Form.Input
-      control={currentPasswordInput}
-      label={t('common.password.currentPassword')}
-      disabled={isLoading}
-      error={
-        errors.currentPassword
-          ? { content: errors.currentPassword.message, pointing: 'below' }
-          : null
-      }
+    <Controller
+      control={control}
+      name="currentPassword"
+      rules={{
+        required: t('common.validation.required'),
+      }}
+      render={({ field: { value, onChange } }) => {
+        return (
+          <AppFormInput
+            value={value}
+            onChange={onChange}
+            label={t('common.password.currentPassword')}
+            type="password"
+            maxLength={PASSWORD_MAX_LENGTH}
+            autoComplete="new-password"
+            spellCheck={false}
+            disabled={isLoading}
+            error={String(errors?.currentPassword?.message || '')}
+            errorTooltip
+          />
+        )
+      }}
     />
   )
 }

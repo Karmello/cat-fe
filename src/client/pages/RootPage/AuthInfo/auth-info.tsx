@@ -1,25 +1,23 @@
 import { useTranslation } from 'react-i18next'
-import classNames from 'classnames'
 
+import { AppDivider, AppParagraph } from 'client/ui-building-blocks'
 import { useAppContext } from 'client/hooks'
 import { formatUsername } from 'client/helpers'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './auth-info.module.scss'
 
 const AuthInfo = () => {
   const { t } = useTranslation()
 
   const { authUser } = useAppContext()
 
+  const text = authUser
+    ? t('rootPage.topBar.loggedInAs') + ' ' + formatUsername(authUser.username)
+    : t('rootPage.topBar.loggedOut')
+
   return (
-    <div className={classNames(globalStyles.centered, styles.authUserInfo)}>
-      <p>
-        {authUser
-          ? t('rootPage.topBar.loggedInAs') + ' ' + formatUsername(authUser.username)
-          : t('rootPage.topBar.loggedOut')}
-      </p>
-    </div>
+    <>
+      <AppDivider size="S2" />
+      <AppParagraph text={text} centered size="S2" marginBottom />
+    </>
   )
 }
 

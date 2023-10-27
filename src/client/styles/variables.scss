@@ -1,5 +1,17 @@
-$page-container-max-width: 1250px;
+$page-container-width-mobile: 1100px;
+$page-container-width-desktop: 1600px;
+
+$desktop-breakpoint: 1600px;
+
+$avatar-size: 300px;
 
 :root {
-  --page-container-max-width: #{$page-container-max-width};
+  // general
+  --avatar-size: #{$avatar-size};
+  // mobile
+  --page-container-width-mobile: #{$page-container-width-mobile};
+  --page-container-padding-mobile: 0 23px;
+  // desktop
+  --page-container-width-desktop: #{$page-container-width-desktop};
+  --page-container-padding-desktop: 0 50px;
 }

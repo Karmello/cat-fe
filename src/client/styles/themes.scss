@@ -22,11 +22,10 @@ $light-container: $ghost-white;
 $light-container-hover: $ivory-white;
 $dark-container: $raisin-black;
 $dark-container-hover: $eerie-black;
-$light-border: rgba(0, 0, 0, 0.1);
-$dark-border: rgba(255, 255, 255, 0.1);
+$light-border: rgba(255, 255, 255, 0.1);
+$dark-border: rgba(0, 0, 0, 0.1);
 
 :root {
-  --avatar-size: 300px;
   --light-bg: #{$light-bg};
   --dark-bg: #{$dark-bg};
   --light-text: #{$light-text};
@@ -36,12 +35,11 @@ $dark-border: rgba(255, 255, 255, 0.1);
   --icon: #{$rose-red};
   --category-chip: #{$dark-text};
   --category-chip-bg: #{$twinbed-blue};
-  --primary-btn: #{$twinbed-blue};
-  --primary-btn-text: #{$cool-black};
+  --btn: #{$twinbed-blue};
+  --btn-text: #{$cool-black};
   --warning-btn: #{$rose-red};
   --warning-btn-text: #{$snow-white};
-  --fluid-menu-active-btn: #{$twinbed-blue};
-  --fluid-menu-active-btn-text: #{$cool-black};
+  --light-border: #{$light-border};
   --dark-border: #{$dark-border};
   --success: #{$pigment-green};
   --info: #{$twinbed-blue};
@@ -57,9 +55,8 @@ html[data-theme='light'] {
   --container: #{$light-container};
   --container-hover: #{$light-container-hover};
   --container-element: #{$snow-white};
-  --fluid-menu-btn: #{$snow-white};
-  --fluid-menu-btn-text: #{$cool-black};
-  --border: #{$light-border};
+  --border: #{$dark-border};
+  --border-inverted: #{$light-border};
   --header-footer-bg: #{$charleston-green};
   --highlighted-text-bg: rgba(190, 219, 237, 0.3);
 }
@@ -72,9 +69,8 @@ html[data-theme='dark'] {
   --container: #{$dark-container};
   --container-hover: #{$dark-container-hover};
   --container-element: #{$eerie-black};
-  --fluid-menu-btn: #{$eerie-black};
-  --fluid-menu-btn-text: #{$light-text};
-  --border: #{$dark-border};
+  --border: #{$light-border};
+  --border-inverted: #{$dark-border};
   --header-footer-bg: #{$raisin-black};
   --highlighted-text-bg: rgba(190, 219, 237, 0.1);
 }

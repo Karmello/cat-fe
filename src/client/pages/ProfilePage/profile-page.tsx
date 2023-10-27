@@ -1,11 +1,10 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
 import { UserAvatar } from 'client/components'
-import { SectionContainer } from 'client/ui-building-blocks'
+import { AppContextMenu, AppDivider, AppSegment } from 'client/ui-building-blocks'
 import { useGetUser } from 'client/api'
 import { usePage, useAppContext, useEnvContext } from 'client/hooks'
 import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
@@ -25,9 +24,6 @@ const ProfilePage = () => {
   const { setSettingsPageState, authUser } = useAppContext()
 
   const { data: profilePageData, refetch, isFetching, isSuccess, isError } = useGetUser()
-
-  const isProfileUserAuthUser =
-    authUser._id.toString() === profilePageData?.data.user._id.toString()
 
   useEffect(() => {
     if (pathname === '/profile') {
@@ -69,32 +65,38 @@ const ProfilePage = () => {
     },
   })
 
+  const isProfileUserAuthUser =
+    authUser._id.toString() === profilePageData?.data.user._id.toString()
+
   return (
-    <SectionContainer
-      iconName="user"
-      title={t('profilePage.header')}
-      minHeight="auto"
-      contextMenuItems={isProfileUserAuthUser ? contextMenuItems : undefined}
+    <AppSegment
+      headerText={t('profilePage.header')}
+      headerIconName="user"
+      headerRightSlot={
+        isProfileUserAuthUser ? (
+          <AppContextMenu items={contextMenuItems} pointing="top right" />
+        ) : null
+      }
     >
       <div className={styles.container}>
         {!isError && (
           <div className={styles.grid}>
             <div className={styles.avatarContainer}>
-              <UserAvatar userId={profilePageData?.data?.user._id.toString()} size="XL" />
+              <UserAvatar userId={profilePageData?.data?.user._id.toString()} size="S6" />
             </div>
             <div className={styles.badgeContainer}>
               <Badge
                 data={profilePageData?.data}
                 isLoading={isFetching || (!isSuccess && !isError)}
               />
-              <Divider section />
+              <AppDivider border size="S4" />
               <Stats data={profilePageData?.data} />
             </div>
           </div>
         )}
         {isSuccess && <ActivityList />}
       </div>
-    </SectionContainer>
+    </AppSegment>
   )
 }
 

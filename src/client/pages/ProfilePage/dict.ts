@@ -26,10 +26,10 @@ export default {
     },
     activity: {
       title: 'Latest activity',
-      created: 'Created',
-      answered: 'Answered',
-      terminated: 'Terminated',
-      reported: 'Reported',
+      createdAt: 'Created',
+      answeredAt: 'Answered',
+      terminatedAt: 'Terminated',
+      reportedAt: 'Reported',
     },
   },
   [Lang.PL]: {
@@ -59,10 +59,10 @@ export default {
     },
     activity: {
       title: 'Ostatnia aktywność',
-      created: 'Dodano',
-      answered: 'Odpowiedziano',
-      terminated: 'Zakończono',
-      reported: 'Zgłoszono',
+      createdAt: 'Dodano',
+      answeredAt: 'Odpowiedziano',
+      terminatedAt: 'Zakończono',
+      reportedAt: 'Zgłoszono',
     },
   },
 }

@@ -1,13 +1,18 @@
-import { Header, Icon, Divider, Popup } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
-import classNames from 'classnames'
 
 import { IUser } from 'atw-shared/utils'
 import { COUNTRY_FLAG_SIZE } from 'client/utils'
 import { useGetCountries } from 'client/api'
 import { formatUsername } from 'client/helpers'
 import { useAppContext } from 'client/hooks'
-import { Loader } from 'client/ui-building-blocks'
+
+import {
+  AppDivider,
+  AppHeader,
+  AppImage,
+  AppParagraph,
+  AppPopup,
+} from 'client/ui-building-blocks'
 
 import {
   humanizeFromToNow,
@@ -16,9 +21,6 @@ import {
   getCountryFlagUrl,
   getAccountStatus,
 } from 'client/services'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './badge.module.scss'
 
 type Props = {
   data: {
@@ -54,72 +56,41 @@ const Badge = ({ data, isLoading }: Props) => {
   const displayEmailConfirmedIcon =
     isProfileUserAuthUser && isAccountConfirmed(accountStatus)
 
+  const timePassed = humanizeFromToNow(data?.user.config.registeredAt, i18n.language)
+
   return (
-    <div className={styles.infoRows}>
-      <Loader active={isLoading} size="tiny" />
-      <div style={{ visibility: !isLoading ? 'visible' : 'hidden' }}>
-        <Popup
-          inverted
-          content={countryLabel}
-          trigger={
-            <img src={src} width={COUNTRY_FLAG_SIZE} height={COUNTRY_FLAG_SIZE / 1.2} />
-          }
-          className={globalStyles.popup}
-        />
-      </div>
-      <Divider hidden />
-      <div className={styles.flex}>
-        <div>
-          <Header
-            className={classNames(globalStyles.text, styles.username)}
-            as="h3"
-            content={formatUsername(data?.user.username)}
-          />
-        </div>
-        <div style={{ visibility: displayFullAccountIcon ? 'visible' : 'hidden' }}>
-          <Popup
-            inverted
-            content={t('profilePage.badge.fullAccount')}
-            trigger={
-              <Icon
-                name="star"
-                color="yellow"
-                size="large"
-                className={styles.fullAccountIcon}
-              />
-            }
-            className={globalStyles.popup}
-          />
-        </div>
-      </div>
-      <div className={styles.flex}>
-        <div>
-          <a
-            className={globalStyles.normalWeightText}
-            href={'mailto:' + data?.user.email}
-          >
-            {data?.user.email}
-          </a>
-        </div>
-        <div style={{ visibility: displayEmailConfirmedIcon ? 'visible' : 'hidden' }}>
-          <Popup
-            inverted
-            content={t('profilePage.badge.emailStatus.confirmed')}
-            trigger={
-              <Icon name="check" color="green" className={styles.emailConfirmedIcon} />
-            }
-            className={globalStyles.popup}
-          />
-        </div>
-      </div>
-      <div style={{ visibility: !isLoading ? 'visible' : 'hidden' }}>
-        <p className={globalStyles.grayText}>
-          {t('profilePage.badge.userSinceInfo', {
-            timePassed: humanizeFromToNow(data?.user.config.registeredAt, i18n.language),
-          })}
-        </p>
-      </div>
-    </div>
+    <>
+      <AppHeader
+        text={formatUsername(data?.user.username)}
+        size="S5"
+        iconName={displayFullAccountIcon ? 'fullAccount' : null}
+        iconColor="yellow"
+        iconPopupText={t('profilePage.badge.fullAccount')}
+        loading={isLoading}
+      />
+      <AppDivider />
+      <AppHeader
+        text={data?.user.email}
+        iconName={displayEmailConfirmedIcon ? 'checked' : null}
+        iconColor="green"
+        iconPopupText={t('profilePage.badge.emailStatus.confirmed')}
+        onClick={() => {
+          window.location.href = 'mailto:' + data?.user.email
+        }}
+        loading={isLoading}
+      />
+      <AppDivider size="S1" />
+      <AppParagraph
+        text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}
+        size="S2"
+        color="secondary"
+        loading={isLoading}
+      />
+      <AppDivider size="S2" />
+      <AppPopup text={countryLabel} position="top left">
+        <AppImage src={src} height={COUNTRY_FLAG_SIZE + 'px'} />
+      </AppPopup>
+    </>
   )
 }
 

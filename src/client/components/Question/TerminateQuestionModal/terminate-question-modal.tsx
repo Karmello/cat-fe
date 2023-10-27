@@ -1,13 +1,17 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { Button } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'
 import { useTerminateQuestion } from 'client/api'
-import { ModalDialog } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
+import {
+  AppButton,
+  AppButtonGroup,
+  AppHeader,
+  AppModalDialog,
+  AppParagraph,
+} from 'client/ui-building-blocks'
 
 type Props = {
   questionId: string
@@ -53,32 +57,34 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
   }
 
   return (
-    <ModalDialog
+    <AppModalDialog
       open={showTerminateQuestionModal}
-      iconName="stop circle outline"
-      title={t('app.modals.terminateQuestion.header')}
       onClose={onCloseClick}
-      Content={() => (
-        <p className={globalStyles.normalWeightText}>
-          {t('app.modals.terminateQuestion.description')}
-        </p>
-      )}
-      Actions={() => (
-        <>
-          <Button
+      Header={
+        <AppHeader
+          text={t('app.modals.terminateQuestion.header')}
+          iconName="terminated"
+          size="S4"
+          dividing
+        />
+      }
+      Content={<AppParagraph text={t('app.modals.terminateQuestion.description')} />}
+      Actions={
+        <AppButtonGroup>
+          <AppButton
+            variant="warning"
             loading={isTerminating}
-            content={t('common.buttons.terminate')}
+            text={t('common.buttons.terminate')}
             onClick={onTerminate}
-            className={globalStyles.warningBtn}
           />
-          <Button
+          <AppButton
+            variant="secondary"
             disabled={isTerminating}
-            content={t('common.buttons.cancel')}
+            text={t('common.buttons.cancel')}
             onClick={onCloseClick}
-            className={globalStyles.secondaryBtn}
           />
-        </>
-      )}
+        </AppButtonGroup>
+      }
     />
   )
 }

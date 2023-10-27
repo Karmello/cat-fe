@@ -1,0 +1,12 @@
+.appFormCheckBox {
+  .optionContainer {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 5px 0;
+  }
+
+  .optionContainer > div:last-child {
+    margin-left: 15px;
+  }
+}

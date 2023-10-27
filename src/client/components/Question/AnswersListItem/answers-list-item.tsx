@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
-import { Form, Divider } from 'client/semantic-imports'
+import { AppDivider, AppParagraph } from 'client/ui-building-blocks'
+import { Form } from 'client/semantic-imports'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './answers-list-item.module.scss'
 
 type Props = {
@@ -57,16 +57,10 @@ const AnswersListItem = ({
         )}
         onClick={onItemClick}
       >
-        <div className={styles.rowNoCell}>
-          {!ranking && <p className={globalStyles.text}>{index + 1 + '.'}</p>}
-        </div>
-        <div className={styles.contentCell}>
-          <p className={globalStyles.text}>{content}</p>
-        </div>
-        <div className={styles.rightCell}>
-          {count && <p className={globalStyles.text}>{count.item}</p>}
+        <div className={styles.leftCell}>
           {checkBox && (
             <Form.Checkbox
+              className={styles.checkBox}
               disabled={disabled}
               {...checkBox}
               onClick={e => {
@@ -75,28 +69,35 @@ const AnswersListItem = ({
               }}
             />
           )}
+          {!ranking && !checkBox && <AppParagraph text={index + 1 + '.'} />}
+        </div>
+        <div className={styles.contentCell}>
+          <AppParagraph text={content} />
+        </div>
+        <div className={styles.rightCell}>
+          {count && <AppParagraph text={count.item} />}
         </div>
       </div>
       {count && last ? (
         <>
-          <Divider hidden />
+          <AppDivider />
           <div className={classNames(styles.table, styles.summary)}>
-            <div className={styles.rowNoCell} />
+            <div className={styles.leftCell} />
             <div className={styles.contentCell}>
-              <p className={globalStyles.text}>{t('question.content.total')}</p>
+              <AppParagraph text={t('question.content.total')} />
             </div>
             <div className={styles.rightCell}>
-              <p className={globalStyles.text}>{count.total}</p>
+              <AppParagraph text={count.total} />
             </div>
           </div>
           {ranking && (
             <div className={classNames(styles.table, styles.summary)}>
-              <div className={styles.rowNoCell} />
+              <div className={styles.leftCell} />
               <div className={styles.contentCell}>
-                <p className={globalStyles.text}>{t('question.content.average')}</p>
+                <AppParagraph text={t('question.content.average')} />
               </div>
               <div className={styles.rightCell}>
-                <p className={globalStyles.text}>{count.average}</p>
+                <AppParagraph text={count.average} />
               </div>
             </div>
           )}

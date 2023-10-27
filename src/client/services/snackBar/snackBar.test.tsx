@@ -1,13 +1,9 @@
-import { render, screen, fireEvent } from '@testing-library/react'
-
 import { AppMsgCode, AppMsgType } from 'atw-shared/utils'
 
 import {
   displaySnackBar,
-  displaySnackBarWithLink,
   displayRequestTimeoutError,
   displaySomethingWentWrongError,
-  Link,
 } from './snackBar'
 
 jest.mock('client/dictionary/i18n', () => ({
@@ -59,16 +55,6 @@ describe('services / snackBar', () => {
     })
   })
 
-  describe('displaySnackBarWithLink', () => {
-    it('should display success toast', () => {
-      displaySnackBarWithLink(
-        { type: AppMsgType.Success, text: 'success message' },
-        { linkText: 'link text', href: 'href' }
-      )
-      expect(mockSuccessToast).toHaveBeenCalledTimes(1)
-    })
-  })
-
   describe('displayRequestTimeoutError', () => {
     it('should display error toast with a proper message', () => {
       displayRequestTimeoutError()
@@ -82,21 +68,6 @@ describe('services / snackBar', () => {
       displaySomethingWentWrongError()
       expect(mockErrorToast).toHaveBeenCalledTimes(1)
       expect(mockErrorToast).toHaveBeenCalledWith('something went wrong')
-    })
-  })
-
-  describe('Link component', () => {
-    it('should render', () => {
-      render(<Link text="text" linkText="link text" href="href" />)
-      screen.getByText('text')
-      screen.getByText('link text')
-    })
-
-    it('should click on link button', () => {
-      render(<Link text="text" linkText="link text" href="href" />)
-      fireEvent.click(screen.getByText('link text'))
-      expect(windowOpenSpy).toHaveBeenCalledTimes(1)
-      expect(windowOpenSpy).toHaveBeenCalledWith('href', '_blank')
     })
   })
 })

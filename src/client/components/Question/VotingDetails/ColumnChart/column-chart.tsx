@@ -9,7 +9,9 @@ import {
 } from 'victory'
 
 import { getLocalLastUserConfig } from 'client/services'
-import { DARK_COLOR, LIGHT_COLOR, QuestionStatsData } from 'client/utils'
+import { QuestionStatsData } from 'client/utils'
+import { DARK_COLOR, LIGHT_COLOR, PARAGRAPH } from 'client/ui-building-blocks'
+
 import { getColumnsLabels } from '../helpers'
 import { SIZE_CONFIG } from '../constants'
 
@@ -29,7 +31,7 @@ const ColumnChart = ({ data = [], totalVotes = 0 }: Props) => {
   const style = {
     fontFamily: "Lato,'Helvetica Neue',Arial,Helvetica,sans-serif",
     fontWeight: 'bold',
-    fontSize: '15px',
+    fontSize: PARAGRAPH.FONT_SIZE.S3,
     fontDisplay: 'swap',
   }
 

@@ -1,17 +1,20 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
 import { useMemo } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import { Form, Button, Divider } from 'client/semantic-imports'
+import { Form } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
-import { DEFAULT_LANG, DEFAULT_THEME } from 'client/utils'
+import { Lang } from 'atw-shared/utils'
+import { DEFAULT_LANG, DEFAULT_THEME, Theme } from 'client/utils'
 import { setLocalUserConfig, getLocalUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'
+import {
+  AppButton,
+  AppDivider,
+  AppFormSelect,
+  AppSegment,
+} from 'client/ui-building-blocks'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
-import { Lang } from 'atw-shared/utils'
-
-type Theme = 'light' | 'dark'
 type FormValues = { theme: Theme; lang: Lang }
 
 const AppSettingsForm = () => {
@@ -64,73 +67,66 @@ const AppSettingsForm = () => {
   }, [t])
 
   return (
-    <Form
-      onSubmit={handleSubmit(({ theme, lang }: FormValues) => {
-        reset({
-          theme,
-          lang,
-        })
-        setLocalUserConfig(authUser._id.toString(), lang)
-        i18n.changeLanguage(lang)
-        setLocalUserConfig(authUser._id.toString(), undefined, theme)
-        const html = document.querySelector('html')
-        html.dataset.theme = theme
-      })}
-    >
-      <Controller
-        control={control}
-        name="lang"
-        render={({ field: { value, onChange } }) => {
-          return (
-            <Form.Dropdown
-              label={t('settingsPage.appSettings.fields.lang.label')}
-              value={value}
-              options={langOptions}
-              onChange={(e, data) => {
-                if (e) {
-                  ;(e.target as HTMLInputElement).value = String(data.value)
-                  onChange(e)
-                }
-              }}
-              selection
-            />
-          )
-        }}
-      />
-      <Divider hidden />
-      <Controller
-        control={control}
-        name="theme"
-        render={({ field: { value, onChange } }) => {
-          return (
-            <Form.Dropdown
-              label={t('settingsPage.appSettings.fields.theme.label')}
-              value={value}
-              options={themeOptions}
-              onChange={(e, data) => {
-                if (e) {
-                  ;(e.target as HTMLInputElement).value = String(data.value)
-                  onChange(e)
-                }
-              }}
-              selection
-            />
-          )
-        }}
-      />
-      <Divider section hidden />
-      <div className={globalStyles.centered}>
-        <Button className={globalStyles.primaryBtn} type="submit" disabled={!isDirty}>
-          {t('common.buttons.save')}
-        </Button>
-        <Button
-          className={globalStyles.secondaryBtn}
-          content={t('common.buttons.reset')}
-          onClick={onResetClick}
-          disabled={!isDirty}
+    <AppSegment size="S2" centered>
+      <Form
+        onSubmit={handleSubmit(({ theme, lang }: FormValues) => {
+          reset({
+            theme,
+            lang,
+          })
+          setLocalUserConfig(authUser._id.toString(), lang)
+          i18n.changeLanguage(lang)
+          setLocalUserConfig(authUser._id.toString(), undefined, theme)
+          const html = document.querySelector('html')
+          html.dataset.theme = theme
+        })}
+      >
+        <Controller
+          control={control}
+          name="lang"
+          render={({ field: { value, onChange } }) => {
+            return (
+              <AppFormSelect
+                label={t('settingsPage.appSettings.fields.lang.label')}
+                value={value}
+                options={langOptions}
+                onChange={onChange}
+              />
+            )
+          }}
         />
-      </div>
-    </Form>
+        <AppDivider />
+        <Controller
+          control={control}
+          name="theme"
+          render={({ field: { value, onChange } }) => {
+            return (
+              <AppFormSelect
+                label={t('settingsPage.appSettings.fields.theme.label')}
+                value={value}
+                options={themeOptions}
+                onChange={onChange}
+              />
+            )
+          }}
+        />
+        <AppDivider size="S4" />
+        <AppButton
+          text={t('common.buttons.save')}
+          type="submit"
+          disabled={!isDirty}
+          fullWidth
+        />
+        <AppDivider size="S2" />
+        <AppButton
+          variant="tertiary"
+          text={t('common.buttons.reset')}
+          disabled={!isDirty}
+          onClick={onResetClick}
+          fullWidth
+        />
+      </Form>
+    </AppSegment>
   )
 }
 

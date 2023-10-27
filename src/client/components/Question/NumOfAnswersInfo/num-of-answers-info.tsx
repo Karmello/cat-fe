@@ -1,20 +1,16 @@
 import { useTranslation } from 'react-i18next'
 
-import { Icon } from 'client/semantic-imports'
+import { AppHeader, AppImage, AppMessageBox } from 'client/ui-building-blocks'
 import { IQuestion } from 'atw-shared/utils'
 import { DEFAULT_THEME } from 'client/utils'
 import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './num-of-answers-info.module.scss'
-
 type Props = {
   question: IQuestion
-  missingAnswersNo: number
 }
 
-const NumOfAnswersInfo = ({ question, missingAnswersNo }: Props) => {
+const NumOfAnswersInfo = ({ question }: Props) => {
   const { t } = useTranslation()
 
   const { isInReanswerMode } = useAppContext()
@@ -39,19 +35,12 @@ const NumOfAnswersInfo = ({ question, missingAnswersNo }: Props) => {
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
-    <div className={styles.numOfAnswersInfoSection}>
-      <div>
-        <img src={getAssetUrl(`survey-submit-${currentTheme}.png`)} />
-      </div>
-      <div>
-        <p className={globalStyles.text}>{content}</p>
-      </div>
-      {missingAnswersNo <= 0 && (
-        <div>
-          {<Icon name="check" color="green" className={styles.numOfAnswersIcon} />}
-        </div>
-      )}
-    </div>
+    <AppMessageBox
+      headerNode={<AppHeader text={content} decoration="underlined" size="S2" />}
+      imgNode={
+        <AppImage src={getAssetUrl(`survey-submit-${currentTheme}.png`)} height="45px" />
+      }
+    />
   )
 }
 

@@ -2,7 +2,7 @@ import { Lang, Filter } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'Browse queries',
+    header: 'Queries',
     fields: {
       filter: {
         [Filter.All]: 'All queries',
@@ -15,7 +15,6 @@ export default {
       categories: {
         label: 'Categories',
         placeholder: 'select ...',
-        noResultsMessage: 'Nothing to display',
       },
       search: {
         label: 'Text',
@@ -32,7 +31,7 @@ export default {
       'When filtering by categories, a query will need to be of at least one of selected categories to show up in the list. When searching by text, content of both - query description as well as its options - will be checked.',
   },
   [Lang.PL]: {
-    header: 'Przeglądaj sondy',
+    header: 'Sondy',
     fields: {
       filter: {
         [Filter.All]: 'Wszystkie',
@@ -45,7 +44,6 @@ export default {
       categories: {
         label: 'Kategorie',
         placeholder: 'wybierz ...',
-        noResultsMessage: 'Pusto',
       },
       search: {
         label: 'Tekst',

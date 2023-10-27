@@ -4,7 +4,7 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { QuestionType } from 'atw-shared/utils'
-import { Form } from 'client/semantic-imports'
+import { AppFormSelect } from 'client/ui-building-blocks'
 
 const TypeSelect = () => {
   const { t } = useTranslation()
@@ -38,17 +38,11 @@ const TypeSelect = () => {
       name="type"
       render={({ field: { value, onChange } }) => {
         return (
-          <Form.Dropdown
+          <AppFormSelect
             label={t('createQuestionPage.fields.type.label')}
             value={value}
             options={options}
-            onChange={(e, data) => {
-              if (e) {
-                ;(e.target as HTMLInputElement).value = String(data.value)
-                onChange(e)
-              }
-            }}
-            selection
+            onChange={onChange}
           />
         )
       }}

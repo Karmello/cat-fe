@@ -1,46 +1,35 @@
-import { Popup } from 'client/semantic-imports'
-
+import { AppBlobImage, AppPopup, Size } from 'client/ui-building-blocks'
 import { getUserAvatarUrl, getAssetUrl } from 'client/services'
 import { useEnvContext } from 'client/hooks'
-import { BucketImgLoader } from 'client/ui-building-blocks'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
 
 type Props = {
   userId: string
-  size: 'S' | 'M' | 'L' | 'XL'
+  size?: Size
+  rounded?: boolean
   popupContent?: string
   onClick?: () => void
 }
 
-const UserAvatar = ({ userId, size, popupContent, onClick }: Props) => {
+const UserAvatar = ({
+  userId,
+  size = 'S3',
+  rounded = true,
+  popupContent,
+  onClick,
+}: Props) => {
   const { awsBucketUrl } = useEnvContext()
 
-  const Base = (
-    <BucketImgLoader
-      size={size}
-      src={getUserAvatarUrl(awsBucketUrl, userId)}
-      defaultImg={getAssetUrl('avatar-default.png')}
-      onClick={onClick}
-    />
-  )
-
-  if (popupContent) {
-    return (
-      <Popup
-        key={userId}
-        content={popupContent}
-        position="top center"
-        mouseEnterDelay={0}
-        mouseLeaveDelay={0}
-        trigger={<div>{Base}</div>}
-        inverted
-        className={globalStyles.popup}
+  return (
+    <AppPopup text={popupContent}>
+      <AppBlobImage
+        size={size}
+        rounded={rounded}
+        src={getUserAvatarUrl(awsBucketUrl, userId)}
+        defaultImg={getAssetUrl('avatar-default.png')}
+        onClick={onClick}
       />
-    )
-  }
-
-  return Base
+    </AppPopup>
+  )
 }
 
 export default UserAvatar

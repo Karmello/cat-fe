@@ -1,0 +1,24 @@
+.appHeader {
+  margin: 0 !important;
+
+  .headerContent {
+    display: flex;
+    align-items: center;
+
+    i {
+      position: relative;
+      top: -2px;
+    }
+
+    .rightSlot {
+      flex: 1;
+      text-align: right;
+    }
+  }
+
+  &.centered {
+    .headerContent {
+      justify-content: center;
+    }
+  }
+}

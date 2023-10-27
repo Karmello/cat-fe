@@ -1,18 +1,14 @@
-.activityList {
-  margin: 0 auto;
-  padding: 0;
-  max-width: var(--page-container-max-width);
-}
-
 .activityItem {
   display: flex;
   flex-flow: row nowrap;
   align-items: center;
-  width: 100%;
-  margin: -5px !important;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--border);
-  cursor: pointer !important;
+  padding: 14px 20px 13px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.activityItem:hover {
+  background-color: var(--container);
 }
 
 .textContent {
@@ -20,6 +16,10 @@
   display: flex;
   align-items: center;
   color: var(--text);
+}
+
+.textContent > div {
+  padding: 2px 0;
 }
 
 @media only screen and (max-width: 1000px) {
@@ -35,22 +35,11 @@
   color: var(--gray-text);
 }
 
-.activityItem i {
-  margin-right: 15px !important;
-  position: relative;
-  top: 0.5px;
-}
-
 .linkColumn {
   flex: 4;
   padding-right: 50px;
 }
 
-.linkColumn > p {
-  color: var(--text) !important;
-  line-height: 19px !important;
-}
-
-.textContent > div {
-  margin: 2px 0;
+.iconContainer {
+  padding-right: 20px;
 }

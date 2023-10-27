@@ -2,11 +2,15 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { displaySnackBar } from 'client/services'
 import { useGetDeactivationLink } from 'client/api'
-import { ModalDialog } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
-import { Button } from 'client/semantic-imports'
-import globalStyles from 'src/client/styles/globals.module.scss'
+import {
+  AppButton,
+  AppButtonGroup,
+  AppHeader,
+  AppModalDialog,
+  AppParagraph,
+} from 'client/ui-building-blocks'
 
 const DeleteAccountModal = () => {
   const queryClient = useQueryClient()
@@ -40,34 +44,34 @@ const DeleteAccountModal = () => {
   }
 
   return (
-    <ModalDialog
+    <AppModalDialog
       open={showDeleteAccountModal}
-      iconName="warning sign"
-      title={t('app.modals.deleteAccount.header')}
       onClose={onCancelClick}
-      Content={() => (
-        <p className={globalStyles.normalWeightText}>
-          {t('app.modals.deleteAccount.content')}
-        </p>
-      )}
-      Actions={() => {
-        return (
-          <>
-            <Button
-              content={t('common.buttons.proceed')}
-              onClick={onProceedClick}
-              loading={isFetching}
-              className={globalStyles.warningBtn}
-            />
-            <Button
-              content={t('common.buttons.cancel')}
-              onClick={onCancelClick}
-              disabled={isFetching}
-              className={globalStyles.secondaryBtn}
-            />
-          </>
-        )
-      }}
+      Header={
+        <AppHeader
+          text={t('app.modals.deleteAccount.header')}
+          iconName="warning"
+          size="S4"
+          dividing
+        />
+      }
+      Content={<AppParagraph text={t('app.modals.deleteAccount.content')} />}
+      Actions={
+        <AppButtonGroup>
+          <AppButton
+            variant="warning"
+            text={t('common.buttons.proceed')}
+            loading={isFetching}
+            onClick={onProceedClick}
+          />
+          <AppButton
+            variant="tertiary"
+            text={t('common.buttons.cancel')}
+            disabled={isFetching}
+            onClick={onCancelClick}
+          />
+        </AppButtonGroup>
+      }
     />
   )
 }

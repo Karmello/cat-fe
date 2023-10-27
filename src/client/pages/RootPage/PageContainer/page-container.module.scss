@@ -1,17 +1,18 @@
+@import 'src/client/styles/variables.scss';
+
 .pageContainer {
   margin: 0 auto;
-  padding: 25px 15px;
   position: relative;
-  min-height: calc(100vh - 56px - 35px);
+  min-height: 100vh;
   display: table;
   width: 100%;
-  max-width: var(--page-container-max-width);
+  max-width: var(--page-container-width-mobile);
+  padding: var(--page-container-padding-mobile);
 }
 
-.verticallyCentered {
-  @media only screen and (min-width: 1280px) {
-    width: 100%;
-    display: table-cell;
-    vertical-align: middle;
+@media only screen and (min-width: $desktop-breakpoint) {
+  .pageContainer {
+    max-width: var(--page-container-width-desktop);
+    padding: var(--page-container-padding-desktop);
   }
 }

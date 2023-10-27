@@ -1,9 +1,11 @@
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Menu, Dropdown } from 'client/semantic-imports'
+import classNames from 'classnames'
 
+import { Menu, Dropdown } from 'client/semantic-imports'
 import { AccountStatus, Filter } from 'atw-shared/utils'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
+import { AppHeader } from 'client/ui-building-blocks'
 
 import {
   removeLocalAuthUser,
@@ -13,6 +15,7 @@ import {
 } from 'client/services'
 
 import styles from './top-bar.module.scss'
+import './top-bar.scss'
 
 const TopBar = () => {
   const { pathname, search } = useLocation()
@@ -62,41 +65,49 @@ const TopBar = () => {
   }
 
   return (
-    <div className={styles.topBarContainer}>
+    <div className={classNames('appTopBar', styles.topBarContainer)}>
       <Menu inverted fluid className={styles.topBar}>
-        <Menu.Item
-          className={styles.menuItem}
-          link
-          header
-          as="h6"
-          onClick={getOnClickHandler('/home')}
-        >
-          <span className={styles.appName}>{t('rootPage.topBar.appName')}</span>
-          <span className={styles.appNameShort}>{t('rootPage.topBar.appNameShort')}</span>
+        <Menu.Item link as="h4" onClick={getOnClickHandler('/home')}>
+          <div className={styles.appName}>
+            <AppHeader text={t('rootPage.topBar.appName')} color="highlighted" />
+          </div>
+          <div className={styles.appNameShort}>
+            <AppHeader text={t('rootPage.topBar.appNameShort')} color="highlighted" />
+          </div>
         </Menu.Item>
-        <Menu.Item onClick={getOnClickHandler('/create')} className={styles.menuItem}>
-          {t('rootPage.topBar.create')}
+        <Menu.Item onClick={getOnClickHandler('/create')}>
+          <AppHeader text={t('rootPage.topBar.create')} color="light" size="S2" />
         </Menu.Item>
         <Menu.Menu>
           <Dropdown
             simple
             item
-            text={t('rootPage.topBar.browse.label')}
-            className={styles.dropdown}
             aria-label="browse"
+            trigger={
+              <AppHeader
+                text={t('rootPage.topBar.browse.label')}
+                color="light"
+                size="S2"
+              />
+            }
           >
-            <Dropdown.Menu className={styles.dropdownMenu}>
-              <Dropdown.Item
-                className={styles.dropdownItem}
-                onClick={getOnClickHandler('/random')}
-              >
-                <span>{t('rootPage.topBar.browse.items.random')}</span>
+            <Dropdown.Menu className={styles.menu}>
+              <Dropdown.Item onClick={getOnClickHandler('/browse')}>
+                <AppHeader
+                  text={t('rootPage.topBar.browse.items.all')}
+                  color="light"
+                  size="S2"
+                />
               </Dropdown.Item>
               <Dropdown.Item
-                className={styles.dropdownItem}
-                onClick={getOnClickHandler('/browse')}
+                className={styles.item}
+                onClick={getOnClickHandler('/random')}
               >
-                <span>{t('rootPage.topBar.browse.items.all')}</span>
+                <AppHeader
+                  text={t('rootPage.topBar.browse.items.random')}
+                  color="light"
+                  size="S2"
+                />
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>
@@ -105,37 +116,45 @@ const TopBar = () => {
           <Dropdown
             simple
             item
-            text={t('rootPage.topBar.menu.label')}
-            className={styles.dropdown}
             aria-label="account"
+            trigger={
+              <AppHeader text={t('rootPage.topBar.menu.label')} color="light" size="S2" />
+            }
           >
-            <Dropdown.Menu className={styles.dropdownMenu}>
+            <Dropdown.Menu className={styles.menu}>
               {accountStatus !== AccountStatus.UNKNOWN && (
                 <>
-                  <Dropdown.Item
-                    className={styles.dropdownItem}
-                    onClick={getOnClickHandler('/profile')}
-                  >
-                    <span>{t('rootPage.topBar.menu.items.profile')}</span>
+                  <Dropdown.Item onClick={getOnClickHandler('/profile')}>
+                    <AppHeader
+                      text={t('rootPage.topBar.menu.items.profile')}
+                      color="light"
+                      size="S2"
+                    />
                   </Dropdown.Item>
-                  <Dropdown.Item
-                    className={styles.dropdownItem}
-                    onClick={getOnClickHandler('/settings')}
-                  >
-                    <span>{t('rootPage.topBar.menu.items.settings')}</span>
+                  <Dropdown.Item onClick={getOnClickHandler('/settings')}>
+                    <AppHeader
+                      text={t('rootPage.topBar.menu.items.settings')}
+                      color="light"
+                      size="S2"
+                    />
                   </Dropdown.Item>
                 </>
               )}
               {accountStatus !== AccountStatus.UNKNOWN ? (
-                <Dropdown.Item className={styles.dropdownItem} onClick={onLogoutClick}>
-                  <span>{t('rootPage.topBar.menu.items.logout')}</span>
+                <Dropdown.Item onClick={onLogoutClick}>
+                  <AppHeader
+                    text={t('rootPage.topBar.menu.items.logout')}
+                    color="light"
+                    size="S2"
+                  />
                 </Dropdown.Item>
               ) : (
-                <Dropdown.Item
-                  className={styles.dropdownItem}
-                  onClick={getOnClickHandler('/auth')}
-                >
-                  <span>{t('rootPage.topBar.menu.items.login')}</span>
+                <Dropdown.Item onClick={getOnClickHandler('/auth')}>
+                  <AppHeader
+                    text={t('rootPage.topBar.menu.items.login')}
+                    color="light"
+                    size="S2"
+                  />
                 </Dropdown.Item>
               )}
             </Dropdown.Menu>

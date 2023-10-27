@@ -1,17 +1,24 @@
 import { useEffect } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { useQueryClient } from '@tanstack/react-query'
-import { Form, Button, Divider } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import values from 'lodash/values'
 
 import { ReportReason } from 'atw-shared/utils'
 import { displaySnackBar } from 'client/services'
 import { useCreateReport } from 'client/api'
-import { ModalDialog } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
+import { Form } from 'client/semantic-imports'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
+import {
+  AppButton,
+  AppButtonGroup,
+  AppDivider,
+  AppHeader,
+  AppModalDialog,
+  AppParagraph,
+} from 'client/ui-building-blocks'
+
 import styles from './report-question-modal.module.scss'
 
 type Props = {
@@ -77,16 +84,20 @@ const ReportQuestionModal = ({ questionId }: Props) => {
   if (!showReportQuestionModal) return null
 
   return (
-    <ModalDialog
+    <AppModalDialog
       open={showReportQuestionModal}
-      iconName="bug"
-      title={t('app.modals.reportQuestion.header')}
-      Content={() => (
+      Header={
+        <AppHeader
+          text={t('app.modals.reportQuestion.header')}
+          iconName="bug"
+          size="S4"
+          dividing
+        />
+      }
+      Content={
         <>
-          <p className={globalStyles.normalWeightText}>
-            {t('app.modals.reportQuestion.description')}
-          </p>
-          <Divider hidden />
+          <AppParagraph text={t('app.modals.reportQuestion.description')} />
+          <AppDivider />
           <Form>
             <Controller
               control={control}
@@ -128,25 +139,25 @@ const ReportQuestionModal = ({ questionId }: Props) => {
             />
           </Form>
         </>
-      )}
-      Actions={() => (
-        <>
-          <Button
-            type="submit"
+      }
+      Actions={
+        <AppButtonGroup>
+          <AppButton
+            variant="warning"
+            text={t('common.buttons.report')}
             loading={isCreatingReport}
             disabled={Boolean(errors.reasons) || !isDirty}
-            content={t('common.buttons.report')}
             onClick={onReportClick}
-            className={globalStyles.warningBtn}
+            type="submit"
           />
-          <Button
+          <AppButton
+            variant="tertiary"
+            text={t('common.buttons.cancel')}
             disabled={isCreatingReport}
-            content={t('common.buttons.cancel')}
             onClick={onClose}
-            className={globalStyles.secondaryBtn}
           />
-        </>
-      )}
+        </AppButtonGroup>
+      }
       onClose={onClose}
     />
   )

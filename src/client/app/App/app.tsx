@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { ToastContainer } from 'react-toastify'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
@@ -8,14 +7,16 @@ import { AppMsgCode, Filter } from 'atw-shared/utils'
 import { RootPage } from 'client/pages'
 import { displaySnackBar, getLocalAuthUser, removeLocalAuthUser } from 'client/services'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
+import { AppUiPreview, AppSnackBar } from 'client/ui-building-blocks'
 
 const App = () => {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
 
   const { setAuthUser, setSettingsPageState, setBrowseQuestionsPageState } =
     useAppContext()
 
-  const { closeAllModals, toggleQuestionModal } = useModalDialogContext()
+  const { closeAllModals } = useModalDialogContext()
 
   const onSettled = (data, err) => {
     const token = getLocalAuthUser?.().token
@@ -58,23 +59,14 @@ const App = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  if (process.env.NODE_ENV === 'development' && pathname === '/ui') {
+    return <AppUiPreview />
+  }
+
   return (
     <QueryClientProvider client={queryClient}>
       <div id="App">
-        <div
-          onClick={() => {
-            toggleQuestionModal(false)
-          }}
-        >
-          <ToastContainer
-            theme="colored"
-            position="bottom-right"
-            autoClose={3000}
-            hideProgressBar
-            closeButton={false}
-            closeOnClick
-          />
-        </div>
+        <AppSnackBar />
         <RootPage />
       </div>
       <ReactQueryDevtools />

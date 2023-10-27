@@ -3,8 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { APP_ICONS } from 'client/utils'
-import { SectionContainer, FluidMenu } from 'client/ui-building-blocks'
+import { AppSegment, AppFluidMenu, IconName } from 'client/ui-building-blocks'
 import { getAccountStatus, isAccountConfirmed } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
@@ -47,53 +46,59 @@ const SettingsPage = () => {
     return [
       {
         label: t('settingsPage.tabs.appSettings'),
-        icon: APP_ICONS.settings,
+        icon: 'settings',
         onClick: onTabSwitch(1),
       },
       {
         label: t('settingsPage.tabs.personalDetails'),
-        icon: APP_ICONS.personalDetails,
+        icon: 'user',
         onClick: onTabSwitch(2),
       },
       {
         label: t('settingsPage.tabs.password'),
-        icon: APP_ICONS.password,
+        icon: 'password',
         onClick: onTabSwitch(3),
       },
       {
         label: t('settingsPage.tabs.profilePicture'),
-        icon: APP_ICONS.profilePicture,
+        icon: 'avatar',
         onClick: onTabSwitch(4),
         disabled: !accountConfirmed,
       },
       {
         label: t('settingsPage.tabs.payment'),
-        icon: APP_ICONS.payment,
+        icon: 'payment',
         onClick: onTabSwitch(5),
         disabled: !accountConfirmed,
         hide: authUser.config.payment?.type === AccountStatus.FREE,
       },
       {
         label: t('settingsPage.tabs.deactivation'),
-        icon: APP_ICONS.deactivation,
+        icon: 'deactivation',
         onClick: onTabSwitch(6),
       },
-    ]
+    ] as {
+      label: string
+      icon: IconName
+      onClick: () => boolean
+      disabled?: boolean
+      hide?: boolean
+    }[]
   }, [accountConfirmed, authUser, onTabSwitch, t])
 
   if (!authUser) return null
 
   return (
-    <SectionContainer iconName="settings" title={t('settingsPage.header')}>
-      <FluidMenu menuItems={menuItems} defaultItemIndex={tabNo - 1}>
+    <AppSegment headerText={t('settingsPage.header')} headerIconName="settings">
+      <AppFluidMenu menuItems={menuItems} defaultItemIndex={tabNo - 1}>
         <AppSettingsForm />
         <UpdateUserDetailsForm />
         <UpdatePasswordForm />
         <UploadAvatarForm userId={authUser._id.toString()} />
         <Payment />
         <DeactivateAccounForm />
-      </FluidMenu>
-    </SectionContainer>
+      </AppFluidMenu>
+    </AppSegment>
   )
 }
 

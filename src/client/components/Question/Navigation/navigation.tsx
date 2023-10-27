@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
-import { Button, Grid } from 'client/semantic-imports'
 
 import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { Direction } from 'client/utils'
 import { useAppContext, usePage } from 'client/hooks'
+import { AppButton } from 'client/ui-building-blocks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
-
-import styles from './navigation.module.scss'
 
 type Props = {
   questionId: string
@@ -94,29 +92,34 @@ const Navigation = ({
   }
 
   return (
-    <Grid.Column verticalAlign="middle">
-      <Button.Group size="small">
-        <Button
-          id="question-nav-prev"
-          className={styles.navBtn}
-          icon="left chevron"
-          disabled={isInReanswerMode}
-          onClick={onNavPrevClick}
-        />
-        <Button className={styles.navBtn} disabled={isInReanswerMode}>
-          {totalPages > 1
+    <>
+      <AppButton
+        variant="tertiary"
+        iconName="prev"
+        size="S1"
+        disabled={isInReanswerMode}
+        onClick={onNavPrevClick}
+        id="question-nav-prev"
+      />
+      <AppButton
+        variant="tertiary"
+        size="S2"
+        text={
+          totalPages > 1
             ? t('question.nav.info_page', { pageNo, current, total })
-            : t('question.nav.info', { current, total })}
-        </Button>
-        <Button
-          id="question-nav-next"
-          className={styles.navBtn}
-          icon="right chevron"
-          disabled={isInReanswerMode}
-          onClick={onNavNextClick}
-        />
-      </Button.Group>
-    </Grid.Column>
+            : t('question.nav.info', { current, total })
+        }
+        disabled={isInReanswerMode}
+      />
+      <AppButton
+        variant="tertiary"
+        iconName="next"
+        size="S1"
+        disabled={isInReanswerMode}
+        onClick={onNavNextClick}
+        id="question-nav-next"
+      />
+    </>
   )
 }
 

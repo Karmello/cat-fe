@@ -1,0 +1,28 @@
+.appModalDialog {
+  margin: 0 !important;
+  padding: 10px 0 10px 0 !important;
+  overflow: hidden !important;
+  background-color: var(--bg) !important;
+
+  &.large,
+  &.large .container {
+    height: 100% !important;
+  }
+
+  .container {
+    display: flex;
+    flex-flow: column wrap;
+    align-items: center;
+    background-color: var(--bg);
+
+    > div {
+      width: 100%;
+      padding: 10px 23px;
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+    }
+  }
+}

@@ -1,0 +1,11 @@
+.dropdown {
+  margin: 0 !important;
+  background-color: transparent !important;
+  color: var(--text) !important;
+  padding: 3px 3px 2px 12px !important;
+}
+
+.menu,
+.menu::after {
+  background-color: var(--bg-inverted) !important;
+}

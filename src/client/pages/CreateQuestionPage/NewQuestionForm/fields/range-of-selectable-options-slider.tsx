@@ -1,12 +1,8 @@
+import { useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import RangeSlider from 'rsuite/cjs/RangeSlider/RangeSlider'
 
-import { Segment } from 'client/semantic-imports'
-
-import RenderMark from '../render-mark'
-import globalStyles from 'client/styles/globals.module.scss'
-import { useEffect } from 'react'
+import { AppFormSlider } from 'client/ui-building-blocks'
 
 type Props = {
   min: number
@@ -41,31 +37,21 @@ const RangeOfSelectableOptionsSlider = ({ min, max, disabled }: Props) => {
       control={control}
       name="rangeOfSelectableOptions"
       render={({ field: { value, onChange } }) => {
+        if (disabled) {
+          return null
+        }
         return (
-          <>
-            <div className={globalStyles.text}>
-              {`${t('createQuestionPage.fields.numOfSelectableOptions')} (${value[0]} - ${
-                value[1]
-              })`}
-            </div>
-            {!disabled && (
-              <Segment basic>
-                <RangeSlider
-                  graduated
-                  tooltip={false}
-                  renderMark={n => <RenderMark n={n} values={value} />}
-                  progress
-                  step={1}
-                  constraint={([start, end]) => start < end && end > start}
-                  min={min}
-                  max={max}
-                  value={[value[0], value[1]]}
-                  onChange={onChange}
-                  disabled={disabled}
-                />
-              </Segment>
-            )}
-          </>
+          <AppFormSlider
+            rangeMode
+            value={value}
+            onChange={onChange}
+            label={`${t('createQuestionPage.fields.numOfSelectableOptions')} (${
+              value[0]
+            } - ${value[1]})`}
+            min={min}
+            max={max}
+            step={1}
+          />
         )
       }}
     />

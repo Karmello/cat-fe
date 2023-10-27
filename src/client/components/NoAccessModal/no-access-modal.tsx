@@ -2,12 +2,15 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'atw-shared/utils'
-import { ModalDialog } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { getAccountStatus } from 'client/services'
-import { Button } from 'client/semantic-imports'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
+import {
+  AppButton,
+  AppHeader,
+  AppModalDialog,
+  AppParagraph,
+} from 'client/ui-building-blocks'
 
 const NoAccessModal = () => {
   const { t } = useTranslation()
@@ -36,26 +39,25 @@ const NoAccessModal = () => {
   }
 
   return (
-    <ModalDialog
+    <AppModalDialog
       open={showNoAccessModal}
-      iconName="lock"
-      title={t('app.modals.noAccess.header')}
       onClose={onClose}
-      Content={() => (
-        <p
-          data-testid="no-access-modal-content"
-          className={globalStyles.normalWeightText}
-        >
-          {MSG_TEXT[accountStatus]}
-        </p>
-      )}
-      Actions={() => (
-        <Button
-          className={globalStyles.secondaryBtn}
-          content={t('common.buttons.close')}
+      Header={
+        <AppHeader
+          text={t('app.modals.noAccess.header')}
+          iconName="password"
+          size="S4"
+          dividing
+        />
+      }
+      Content={<AppParagraph text={MSG_TEXT[accountStatus]} />}
+      Actions={
+        <AppButton
+          variant="secondary"
+          text={t('common.buttons.close')}
           onClick={onClose}
         />
-      )}
+      }
     />
   )
 }

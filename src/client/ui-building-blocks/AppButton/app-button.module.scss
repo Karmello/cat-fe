@@ -1,0 +1,67 @@
+.appButton {
+  margin: 0 !important;
+  border-radius: 6px !important;
+}
+
+.appButton > i {
+  margin-right: 12px !important;
+}
+
+// variant
+
+.primary {
+  background-color: var(--btn) !important;
+  color: var(--btn-text) !important;
+  border: 2px solid var(--btn) !important;
+}
+
+.secondary {
+  background-color: transparent !important;
+  color: var(--text) !important;
+  border: 2px solid var(--border) !important;
+}
+
+.tertiary {
+  background-color: transparent !important;
+  color: var(--text) !important;
+  border: 2px solid transparent !important;
+}
+
+.warning {
+  background-color: var(--warning-btn) !important;
+  color: var(--warning-btn-text) !important;
+  border: 2px solid var(--warning-btn) !important;
+}
+
+.dark {
+  background-color: var(--dark-bg) !important;
+  color: var(--light-text) !important;
+  border: 2px solid var(--light-border) !important;
+}
+
+// size
+
+.S2 {
+  padding: 10px 19px 9px 19px !important;
+}
+
+.S3 {
+  padding: 13px 25px 11px 25px !important;
+}
+
+.S4 {
+  padding: 15px 30px 14px 30px !important;
+  line-height: 23px !important;
+}
+
+// properties
+
+.centered {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.aligned {
+  text-align: left !important;
+}

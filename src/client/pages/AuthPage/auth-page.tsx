@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 
 import { FormName } from 'client/utils'
 import { getAssetUrl } from 'client/services'
-import { SectionContainer } from 'client/ui-building-blocks'
+import { IconName, AppDivider, AppSegment } from 'client/ui-building-blocks'
+import { AppImage } from 'client/ui-building-blocks'
 
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
@@ -16,30 +17,37 @@ const AuthPage = () => {
 
   const [activeForm, setActiveForm] = useState<FormName>(FormName.AuthenticationForm)
 
-  const sectionContainerConfig = useMemo(() => {
+  const APP_SEGMENT_CONFIG = useMemo(() => {
     return {
       [FormName.AuthenticationForm]: {
-        iconName: 'user circle',
-        title: t('authPage.login.header'),
+        headerText: t('authPage.login.header'),
+        headerIconName: 'login',
       },
       [FormName.RegistrationForm]: {
-        iconName: 'user plus',
-        title: t('authPage.register.header'),
+        headerText: t('authPage.register.header'),
+        headerIconName: 'register',
       },
       [FormName.RecoverPasswordForm]: {
-        iconName: 'unlock',
-        title: t('authPage.recover.header'),
+        headerText: t('authPage.recover.header'),
+        headerIconName: 'recover',
       },
-    }
+    } as Record<FormName, { headerText: string; headerIconName: IconName }>
   }, [t])
 
   return (
     <div className={styles.container}>
-      <SectionContainer {...sectionContainerConfig[activeForm]}>
+      <AppSegment {...APP_SEGMENT_CONFIG[activeForm]}>
         {activeForm !== FormName.RegistrationForm && (
-          <div className={styles.imageContainer}>
-            <img src={getAssetUrl('logo.png')} alt="logo" width="231px" height="250px" />
-          </div>
+          <>
+            <AppImage
+              src={getAssetUrl('logo.png')}
+              width="231px"
+              height="250px"
+              alt="logo"
+              centered
+            />
+            <AppDivider size="S4" />
+          </>
         )}
         <div className={styles.formContainer}>
           {activeForm == FormName.AuthenticationForm && (
@@ -52,7 +60,7 @@ const AuthPage = () => {
             <RecoverPasswordForm setActiveForm={setActiveForm} />
           )}
         </div>
-      </SectionContainer>
+      </AppSegment>
     </div>
   )
 }

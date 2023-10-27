@@ -1,15 +1,10 @@
+import { useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import Slider from 'rsuite/cjs/Slider/Slider'
 import times from 'lodash/times'
 
 import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
-import { Segment } from 'client/semantic-imports'
-
-import RenderMark from '../render-mark'
-
-import globalStyles from 'client/styles/globals.module.scss'
-import { useEffect } from 'react'
+import { AppFormSlider } from 'client/ui-building-blocks'
 
 type Props = {
   step: number
@@ -51,23 +46,14 @@ const NumOfOptionsSlider = ({ step, min, max }: Props) => {
       name="numOfOptions"
       render={({ field: { value, onChange } }) => {
         return (
-          <>
-            <div className={globalStyles.text}>
-              {`${t('createQuestionPage.fields.numOfOptions')} (${value})`}
-            </div>
-            <Segment basic>
-              <Slider
-                graduated
-                tooltip={false}
-                renderMark={n => <RenderMark n={n} value={value} />}
-                step={step}
-                min={min}
-                max={max}
-                value={value}
-                onChange={onChange}
-              />
-            </Segment>
-          </>
+          <AppFormSlider
+            value={value}
+            onChange={onChange}
+            label={`${t('createQuestionPage.fields.numOfOptions')} (${value})`}
+            min={min}
+            max={max}
+            step={step}
+          />
         )
       }}
     />

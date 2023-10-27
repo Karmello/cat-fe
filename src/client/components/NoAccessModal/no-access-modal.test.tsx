@@ -12,7 +12,7 @@ describe('NoAccessModal', () => {
       </ModalDialogContextProvider>
     )
     await waitFor(() => {
-      screen.getAllByTestId('no-access-modal-content')
+      screen.getAllByTestId('app-modal-dialog')
     })
   })
 })

@@ -1,23 +1,24 @@
-.grid {
+.uploadAvatarForm {
   display: flex;
-  flex-flow: row wrap;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 50px;
+  flex-flow: column nowrap;
+  justify-content: space-evenly;
+  row-gap: 75px;
 }
 
-.grid > div:first-child {
+.uploadAvatarForm > div:last-child {
   flex: 1;
 }
 
-.grid > div:last-child {
-  flex: 1;
+@media only screen and (min-width: 900px) {
+  .uploadAvatarForm {
+    flex-flow: row wrap;
+  }
+
+  .uploadAvatarForm > div:last-child {
+    max-width: 300px;
+  }
 }
 
-.avatar {
-  display: flex;
-  justify-content: center;
-  margin: 50px auto;
-  width: 140px;
-  height: 140px;
+.slider {
+  margin-left: 7px;
 }

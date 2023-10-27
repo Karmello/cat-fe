@@ -2,9 +2,8 @@ import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'atw-shared/utils'
 import { useGetQuestionCategories } from 'client/api'
-import { Label } from 'client/semantic-imports'
+import { AppChip } from 'client/ui-building-blocks'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './categories.module.scss'
 
 type Props = {
@@ -20,15 +19,14 @@ const Categories = ({ question }: Props) => {
     <div className={styles.categoriesContainer}>
       {questionCategories &&
         question?.categories?.map(categoryId => (
-          <Label
+          <AppChip
             key={categoryId}
-            content={
+            text={
               questionCategories[i18n.language.toLowerCase()].find(
                 c => c.key === categoryId
               ).text
             }
-            size="large"
-            className={globalStyles.categoryChip}
+            size="S2"
           />
         ))}
     </div>

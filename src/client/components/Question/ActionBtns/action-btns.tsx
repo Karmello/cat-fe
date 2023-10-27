@@ -3,16 +3,12 @@ import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsgType, IQuestion } from 'atw-shared/utils'
-import { APP_ICONS } from 'client/utils'
+import { AppButton, AppButtonGroup } from 'client/ui-building-blocks'
 import { useAppContext, usePage } from 'client/hooks'
-import { displaySnackBar, displaySnackBarWithLink } from 'client/services'
+import { displaySnackBar } from 'client/services'
 import { copyToClipboard } from 'client/helpers'
 import { useFollowQuestion, useUnfollowQuestion } from 'client/api'
-import { Button } from 'client/semantic-imports'
 import { TData as TGetQuestionData } from 'client/api/useGetQuestion/useGetQuestion'
-
-import globalStyles from 'src/client/styles/globals.module.scss'
-import styles from './action-btns.module.scss'
 
 type Props = {
   question: IQuestion
@@ -83,53 +79,41 @@ const ActionBtns = ({ question }: Props) => {
   const onShareBtnClick = () => {
     const href = window.location.origin + '/question?_id=' + question._id
     copyToClipboard(href)
-    displaySnackBarWithLink(
-      {
-        type: AppMsgType.Info,
-        text: t('question.contextMenu.msgs.linkCopied'),
-      },
-      {
-        linkText: t('question.contextMenu.msgs.open'),
-        href,
-      }
-    )
+    displaySnackBar({
+      type: AppMsgType.Info,
+      text: t('question.contextMenu.msgs.linkCopied'),
+    })
   }
 
-  const displayCloseBtn = ['/home', '/browse', '/create'].includes(pathname)
-  const isFollowable = authUser && authUser._id !== question?.creatorId
+  const isFollowable =
+    authUser && authUser.config?.confirmed && authUser._id !== question?.creatorId
 
   return (
-    <div className={styles.actionBtns}>
+    <AppButtonGroup>
       {isFollowable && (
-        <Button
-          className={globalStyles.tertiaryBtn}
-          icon={question?.isRequestorFollowing ? APP_ICONS.unfollow : APP_ICONS.followed}
-          content={
+        <AppButton
+          text={
             question?.isRequestorFollowing
               ? t('question.buttons.unfollow')
               : t('question.buttons.follow')
           }
-          onClick={onFollowBtnClick}
+          iconName={question?.isRequestorFollowing ? 'checked' : 'follow'}
           loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
           disabled={!question}
+          onClick={onFollowBtnClick}
+          size="S2"
+          variant={question?.isRequestorFollowing ? 'primary' : 'secondary'}
         />
       )}
-      <Button
-        className={globalStyles.tertiaryBtn}
-        icon={APP_ICONS.share}
-        content={t('common.buttons.share')}
-        onClick={onShareBtnClick}
+      <AppButton
+        text={t('common.buttons.share')}
         disabled={!question}
+        iconName="share"
+        onClick={onShareBtnClick}
+        size="S2"
+        variant="secondary"
       />
-      {displayCloseBtn && (
-        <Button
-          className={globalStyles.tertiaryBtn}
-          content={t('common.buttons.close')}
-          onClick={handleClose}
-          disabled={!question}
-        />
-      )}
-    </div>
+    </AppButtonGroup>
   )
 }
 

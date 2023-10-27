@@ -1,24 +1,25 @@
-import classNames from 'classnames'
+import { ReactNode } from 'react'
 
-import { Divider } from 'client/semantic-imports'
 import { AccountStatus, IQuestion } from 'atw-shared/utils'
 import { getAccountStatus } from 'client/services'
 import { useAppContext } from 'client/hooks'
 import { UserAvatar } from 'client/components'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
+import { AppDivider, AppHeader } from 'client/ui-building-blocks'
 
 import Categories from '../Categories/categories'
 import Details from '../Details/details'
+import ActionBtns from '../ActionBtns/action-btns'
 
-import globalStyles from 'src/client/styles/globals.module.scss'
 import styles from './title-box.module.scss'
 
 type Props = {
   question: IQuestion
   questionsData?: TQuestionsData
+  topSection?: ReactNode
 }
 
-const TitleBox = ({ question, questionsData }: Props) => {
+const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
   const { authUser } = useAppContext()
 
   const accountStatus = getAccountStatus(authUser)
@@ -31,35 +32,34 @@ const TitleBox = ({ question, questionsData }: Props) => {
 
   return (
     <div className={styles.titleBox}>
-      <Categories question={question} />
+      {topSection}
       <div className={styles.flex}>
-        <div>
+        <div className={styles.textContainer}>
           {question && (
-            <>
-              <div
-                className={classNames(globalStyles.text, styles.text)}
-                style={{
-                  textDecoration: displayAsTerminated ? 'line-through' : 'initial',
-                }}
-              >
-                {question?.text}
-              </div>
-            </>
+            <AppHeader
+              text={question?.text}
+              decoration={displayAsTerminated ? 'lineThrough' : 'none'}
+              size="S4"
+            />
           )}
         </div>
-        <div>
+        <div className={styles.avatarContainer}>
           <UserAvatar
             userId={question?.creatorId?.toString()}
-            size="M"
             onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
+            // size="S2"
           />
         </div>
       </div>
+      <AppDivider />
+      <Categories question={question} />
       {question && question._id ? (
         <>
-          <Divider hidden />
-          <Divider />
+          <AppDivider />
+          <AppDivider border />
           <Details question={question} questionsData={questionsData} />
+          <AppDivider />
+          <ActionBtns question={question} />
         </>
       ) : null}
     </div>
