@@ -57,8 +57,11 @@ const RandomQuestionPage = () => {
   return (
     <AppSegment size="S4" centered>
       {displayQuestion && <Question questionId={questionId} />}
-      {nothingToDisplay && <AppParagraph text={t('common.info.nothingToDisplay')} />}
-      <AppLoader active={isLoadingRandomIds || isFetchingRandomIds} />
+      <AppLoader active={isLoadingRandomIds || isFetchingRandomIds}>
+        {nothingToDisplay && (
+          <AppParagraph text={t('common.info.nothingToDisplay')} centered />
+        )}
+      </AppLoader>
     </AppSegment>
   )
 }

@@ -22,7 +22,7 @@ const AppLoader = (props: AppLoaderProps) => {
 
   return (
     <>
-      <AppDivider size="S4" />
+      <AppDivider size="S3" />
       <Loader
         data-testid="app-loader"
         className={classNames(styles.appLoader, centered && styles.centered)}
