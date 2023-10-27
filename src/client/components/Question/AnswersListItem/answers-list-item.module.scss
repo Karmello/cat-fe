@@ -22,7 +22,7 @@
 @media (hover: hover) {
   .tableHovered:hover {
     background-color: var(--highlighted-text-bg) !important;
-    border: 1px solid var(--highlighted-text-bg) !important;
+    border: 2px solid var(--highlighted-text-bg) !important;
   }
 }
 
@@ -44,4 +44,15 @@
 
 .pointer {
   cursor: pointer !important;
+}
+
+.checkBox label::before {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+.checkBox label::after {
+  font-size: 19px !important;
+  top: 2px !important;
+  left: 1px !important;
 }

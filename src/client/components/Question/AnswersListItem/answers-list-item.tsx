@@ -67,6 +67,7 @@ const AnswersListItem = ({
           {count && <AppParagraph text={count.item} />}
           {checkBox && (
             <Form.Checkbox
+              className={styles.checkBox}
               disabled={disabled}
               {...checkBox}
               onClick={e => {

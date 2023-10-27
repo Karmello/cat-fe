@@ -69,7 +69,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
   } = useGetQuestion({ questionId })
 
   const refetchQuestion = () => {
-    fetchQuestion().then(res => {
+    return fetchQuestion().then(res => {
       setIsInReanswerMode(false)
       setIsSubmitting(false)
       if (res.isError && res.error?.msg) {
@@ -116,8 +116,9 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
       if (!values(formValues.votes).some(selected => selected)) return
 
       const onSuccess = () => {
-        reset()
-        refetchQuestion()
+        refetchQuestion().then(() => {
+          reset()
+        })
       }
 
       const onError = err => {
@@ -246,7 +247,6 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
       <TerminateQuestionModal questionId={questionId} refetchQuestion={refetchQuestion} />
       {isInModal ? (
         <AppModalDialog
-          id="question-modal"
           open={showQuestionModal}
           loading={isLoadingQuestion}
           size="large"

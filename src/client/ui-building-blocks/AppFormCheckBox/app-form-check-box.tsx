@@ -28,6 +28,7 @@ const AppFormCheckBox = (props: AppFormCheckBoxProps) => {
 
         return (
           <Form.Checkbox
+            className={styles.appFormCheckBox}
             key={value}
             label={
               <div className={styles.optionContainer}>

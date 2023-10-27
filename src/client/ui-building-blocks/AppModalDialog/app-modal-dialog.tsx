@@ -54,7 +54,7 @@ const AppModalDialog = ({
         <AppLoader active={loading}>
           <div className={styles.container}>
             {Header && <div className={styles.header}>{Header}</div>}
-            <div className={styles.content}>
+            <div id="app-modal-content" className={styles.content}>
               {Content}
               <AppDivider />
             </div>
