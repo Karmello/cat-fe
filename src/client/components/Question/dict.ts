@@ -20,7 +20,7 @@ export default {
     },
     buttons: {
       follow: 'Follow',
-      unfollow: 'Unfollow',
+      unfollow: 'Followed',
     },
     info: {
       creationTimePassed: 'Created {{ timePassed }}',
@@ -56,7 +56,7 @@ export default {
     },
     buttons: {
       follow: 'Obserwuj',
-      unfollow: 'Nie obserwuj',
+      unfollow: 'Obserwujesz',
     },
     info: {
       creationTimePassed: 'Utworzono {{ timePassed }}',
