@@ -57,14 +57,7 @@ const AnswersListItem = ({
         )}
         onClick={onItemClick}
       >
-        <div className={styles.rowNoCell}>
-          {!ranking && <AppParagraph text={index + 1 + '.'} />}
-        </div>
-        <div className={styles.contentCell}>
-          <AppParagraph text={content} />
-        </div>
-        <div className={styles.rightCell}>
-          {count && <AppParagraph text={count.item} />}
+        <div className={styles.leftCell}>
           {checkBox && (
             <Form.Checkbox
               className={styles.checkBox}
@@ -76,13 +69,20 @@ const AnswersListItem = ({
               }}
             />
           )}
+          {!ranking && !checkBox && <AppParagraph text={index + 1 + '.'} />}
+        </div>
+        <div className={styles.contentCell}>
+          <AppParagraph text={content} />
+        </div>
+        <div className={styles.rightCell}>
+          {count && <AppParagraph text={count.item} />}
         </div>
       </div>
       {count && last ? (
         <>
           <AppDivider />
           <div className={classNames(styles.table, styles.summary)}>
-            <div className={styles.rowNoCell} />
+            <div className={styles.leftCell} />
             <div className={styles.contentCell}>
               <AppParagraph text={t('question.content.total')} />
             </div>
@@ -92,7 +92,7 @@ const AnswersListItem = ({
           </div>
           {ranking && (
             <div className={classNames(styles.table, styles.summary)}>
-              <div className={styles.rowNoCell} />
+              <div className={styles.leftCell} />
               <div className={styles.contentCell}>
                 <AppParagraph text={t('question.content.average')} />
               </div>
