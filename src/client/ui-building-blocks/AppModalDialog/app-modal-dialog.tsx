@@ -1,15 +1,16 @@
 import { ReactNode, useState } from 'react'
 import classNames from 'classnames'
 
+import { MODAL_DIALOG_ENTER_MS } from 'client/utils'
 import { Modal, TransitionablePortal } from 'client/semantic-imports'
-import { AppDivider } from 'client/ui-building-blocks'
+import { AppDivider, AppLoader } from 'client/ui-building-blocks'
 
 import styles from './app-modal-dialog.module.scss'
-import { MODAL_DIALOG_ENTER_MS } from 'client/utils'
 
 type Props = {
   id?: string
   open: boolean
+  loading?: boolean
   size?: 'tiny' | 'large'
   onClose: () => void
   Header?: ReactNode
@@ -20,6 +21,7 @@ type Props = {
 const AppModalDialog = ({
   id,
   open,
+  loading = false,
   size = 'tiny',
   onClose,
   Header,
@@ -49,14 +51,16 @@ const AppModalDialog = ({
         onClose={onClose}
         centered
       >
-        <div className={styles.container}>
-          {Header && <div className={styles.header}>{Header}</div>}
-          <div className={styles.content}>
-            {Content}
-            <AppDivider />
+        <AppLoader active={loading}>
+          <div className={styles.container}>
+            {Header && <div className={styles.header}>{Header}</div>}
+            <div className={styles.content}>
+              {Content}
+              <AppDivider />
+            </div>
+            {Actions && <div className={styles.actions}>{Actions}</div>}
           </div>
-          {Actions && <div className={styles.actions}>{Actions}</div>}
-        </div>
+        </AppLoader>
       </Modal>
     </TransitionablePortal>
   )

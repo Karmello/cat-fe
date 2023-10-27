@@ -7,7 +7,6 @@ import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
-import { AppButton, AppDivider, AppModalDialog } from 'client/ui-building-blocks'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
@@ -21,6 +20,13 @@ import {
   stopQuestionSocket,
   displaySnackBar,
 } from 'client/services'
+
+import {
+  AppButton,
+  AppDivider,
+  AppLoader,
+  AppModalDialog,
+} from 'client/ui-building-blocks'
 
 import ReportQuestionModal from './ReportQuestionModal/report-question-modal'
 import DeleteQuestionModal from './DeleteQuestionModal/delete-question-modal'
@@ -176,11 +182,14 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
       </div>
       <div>
         {pathname === '/random' ? (
-          <RandomNavigation
-            isSubmitting={isSubmitting}
-            isFetchingQuestion={isFetchingQuestion}
-            isLoadingQuestion={isLoadingQuestion}
-          />
+          <>
+            <RandomNavigation
+              isSubmitting={isSubmitting}
+              isFetchingQuestion={isFetchingQuestion}
+              isLoadingQuestion={isLoadingQuestion}
+            />
+            <AppDivider />
+          </>
         ) : (
           <Navigation
             questionId={question?._id.toString()}
@@ -239,6 +248,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
         <AppModalDialog
           id="question-modal"
           open={showQuestionModal}
+          loading={isLoadingQuestion}
           size="large"
           onClose={handleClose}
           Header={Header}
@@ -254,7 +264,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
           }
         />
       ) : (
-        Content
+        <AppLoader active={isLoadingQuestion}>{Content}</AppLoader>
       )}
     </>
   )
