@@ -7,12 +7,12 @@
 }
 
 .table:not(.summary) {
-  border: 1px solid var(--highlighted-text-bg);
+  border: 2px solid transparent;
   margin-bottom: 12px;
 }
 
 .table:not(.marked):not(.summary) {
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
 }
 
 .marked {
