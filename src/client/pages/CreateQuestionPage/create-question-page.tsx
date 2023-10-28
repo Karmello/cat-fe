@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
@@ -23,7 +22,6 @@ import {
 import {
   AppButton,
   AppSegment,
-  AppButtonGroup,
   AppMessageBox,
   AppImage,
   AppDivider,
@@ -58,13 +56,7 @@ const CreateQuestionPage = () => {
     defaultValues,
   })
 
-  const {
-    handleSubmit,
-    reset,
-    getValues,
-    watch,
-    formState: { isDirty, errors },
-  } = form
+  const { handleSubmit, reset, getValues, watch } = form
 
   useEffect(() => {
     const subscription = watch(({ type }, { name }) => {
@@ -112,11 +104,6 @@ const CreateQuestionPage = () => {
     }
   }
 
-  const onResetBtnClick = e => {
-    e.preventDefault()
-    reset()
-  }
-
   const onExampleClick = () => {
     form.reset(NEW_QUESTION_EXAMPLES[form.getValues().type], {
       keepDefaultValues: true,
@@ -147,20 +134,13 @@ const CreateQuestionPage = () => {
               }
             />
             <AppDivider size="S4" />
-            <AppButtonGroup centered>
-              <AppButton
-                variant="secondary"
-                text={t('common.buttons.example')}
-                onClick={onExampleClick}
-                disabled={isCreatingQuestion}
-              />
-              <AppButton
-                variant="tertiary"
-                text={t('common.buttons.reset')}
-                onClick={onResetBtnClick}
-                disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
-              />
-            </AppButtonGroup>
+            <AppButton
+              variant="secondary"
+              text={t('common.buttons.example')}
+              size="S2"
+              onClick={onExampleClick}
+              disabled={isCreatingQuestion}
+            />
             <AppDivider size="S4" />
           </>
         )}

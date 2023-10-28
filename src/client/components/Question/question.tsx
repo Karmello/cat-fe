@@ -7,7 +7,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
-import { QuestionSubmitFormValues } from 'client/utils'
+import { MODAL_DIALOG_ENTER_MS, QuestionSubmitFormValues } from 'client/utils'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
 import { useGetQuestion, useCreateAnswer, useUpdateAnswer } from 'client/api'
@@ -86,8 +86,15 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
 
   // main question fetch
   useEffect(() => {
-    if (questionId) {
+    const run = async () => {
+      if (isInModal && isLoadingQuestion) {
+        await new Promise(resolve => setTimeout(resolve, MODAL_DIALOG_ENTER_MS))
+      }
       refetchQuestion()
+    }
+
+    if (questionId) {
+      run()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionId])

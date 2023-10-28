@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { useFormContext } from 'react-hook-form'
+import isEmpty from 'lodash/isEmpty'
 
 import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
 import { Form } from 'client/semantic-imports'
-import { AppButton, AppButtonGroup, AppDivider } from 'client/ui-building-blocks'
+import { AppButton, AppDivider } from 'client/ui-building-blocks'
 
 import TypeSelect from './fields/type-select'
 import TextInput from './fields/text-input'
@@ -24,9 +25,19 @@ type Props = {
 const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Props) => {
   const { t } = useTranslation()
 
-  const { handleSubmit, getValues } = useFormContext<CreateQuestionFormValues>()
+  const {
+    handleSubmit,
+    getValues,
+    reset,
+    formState: { isDirty, errors },
+  } = useFormContext<CreateQuestionFormValues>()
 
   const { type, numOfOptions } = getValues()
+
+  const onResetBtnClick = e => {
+    e.preventDefault()
+    reset()
+  }
 
   return (
     <Form
@@ -84,20 +95,29 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
         </>
       )}
       <AppDivider size="S4" />
-      <AppButtonGroup centered>
-        <AppButton
-          type="submit"
-          loading={isCreatingQuestion}
-          text={t('common.buttons.create')}
-          centered
-        />
-        <AppButton
-          variant="tertiary"
-          text={t('common.buttons.preview')}
-          onClick={onTogglePreview}
-          disabled={isCreatingQuestion}
-        />
-      </AppButtonGroup>
+      <AppButton
+        type="submit"
+        loading={isCreatingQuestion}
+        text={t('common.buttons.create')}
+        centered
+        fullWidth
+      />
+      <AppDivider size="S2" />
+      <AppButton
+        variant="secondary"
+        text={t('common.buttons.preview')}
+        onClick={onTogglePreview}
+        disabled={isCreatingQuestion}
+        fullWidth
+      />
+      <AppDivider size="S2" />
+      <AppButton
+        variant="tertiary"
+        text={t('common.buttons.reset')}
+        onClick={onResetBtnClick}
+        disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
+        fullWidth
+      />
     </Form>
   )
 }

@@ -2,18 +2,21 @@ import values from 'lodash/values'
 
 import { IQuestion, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
+import { AppDivider } from 'client/ui-building-blocks'
+import { useAppContext } from 'client/hooks'
 
 import TitleBox from 'client/components/Question/TitleBox/title-box'
 import SubmitForm from 'client/components/Question/SubmitForm/submit-form'
 
 import styles from './question-preview.module.scss'
-import { AppDivider } from 'client/ui-building-blocks'
 
 type Props = {
   formValues: CreateQuestionFormValues
 }
 
 const QuestionPreview = ({ formValues }: Props) => {
+  const { authUser } = useAppContext()
+
   const {
     type,
     categories,
@@ -28,6 +31,7 @@ const QuestionPreview = ({ formValues }: Props) => {
 
   const question = {
     type,
+    creatorId: authUser?._id,
     createdAt: Date.now(),
     categories,
     text,

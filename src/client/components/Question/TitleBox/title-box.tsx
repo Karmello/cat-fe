@@ -47,7 +47,6 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
           <UserAvatar
             userId={question?.creatorId?.toString()}
             onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
-            // size="S2"
           />
         </div>
       </div>
