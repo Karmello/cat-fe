@@ -50,13 +50,16 @@ button {
 // padding
 .appFormInput input,
 .appFormSelect div[role='listbox'] {
-  padding-top: 15.5px !important;
+  padding-top: 15px !important;
   padding-right: 45px !important;
 }
 
-.appFormAutoComplete div[role='combobox'],
-.appDatePicker input {
+.appFormAutoComplete div[role='combobox'] {
   padding-top: 15px !important;
+}
+
+.appDatePicker input {
+  padding-top: 16px !important;
 }
 
 .appFormAutoComplete div[role='combobox'].multiple {
