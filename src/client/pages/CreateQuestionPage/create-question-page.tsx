@@ -132,6 +132,7 @@ const CreateQuestionPage = () => {
                   alt="Create new query"
                 />
               }
+              size="S2"
             />
             <AppDivider size="S4" />
             <AppButton

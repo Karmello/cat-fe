@@ -156,6 +156,7 @@ const BrowseQuestionsPage = () => {
               height="90px"
             />
           }
+          size="S2"
         />
         <AppDivider size="S4" />
         <AppFluidMenu

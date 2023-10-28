@@ -74,9 +74,11 @@ const AnswersListItem = ({
         <div className={styles.contentCell}>
           <AppParagraph text={content} />
         </div>
-        <div className={styles.rightCell}>
-          {count && <AppParagraph text={count.item} />}
-        </div>
+        {count && (
+          <div className={styles.rightCell}>
+            <AppParagraph text={count.item} />
+          </div>
+        )}
       </div>
       {count && last ? (
         <>
