@@ -40,8 +40,7 @@ const Details = ({ question, questionsData }: Props) => {
               t('question.info.terminationTimePassed', {
                 timePassed: humanizeFromToNow(question?.terminatedAt, i18n.language),
               }) +
-                ' ' +
-                question?.terminatedAt &&
+              ' ' +
               t('question.info.terminationDateTime', {
                 dateTime: formatTimestamp(question?.terminatedAt, i18n.language),
               })

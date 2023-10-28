@@ -4,9 +4,6 @@
   overflow: hidden !important;
   background-color: var(--bg) !important;
 
-  animation-name: app-modal-dialog-enter !important;
-  animation-duration: 200ms !important;
-
   &.large,
   &.large .container {
     height: 100% !important;
@@ -28,13 +25,27 @@
       overflow-y: auto;
     }
   }
-}
 
-@keyframes app-modal-dialog-enter {
-  from {
-    transform: scaleX(0);
+  &.enterAnimation {
+    animation-name: app-modal-dialog-enter !important;
+    animation-duration: 200ms !important;
   }
-  to {
-    transform: scaleX(1);
+
+  @keyframes app-modal-dialog-enter {
+    0% {
+      transform: scaleX(0);
+    }
+    15% {
+      transform: scaleX(0.25);
+    }
+    50% {
+      transform: scaleX(0);
+    }
+    75% {
+      transform: scaleX(0.5);
+    }
+    100% {
+      transform: scaleX(1);
+    }
   }
 }

@@ -17,16 +17,15 @@ import {
   AppHeader,
   AppModalDialog,
   AppParagraph,
+  AppFormCheckBox,
 } from 'client/ui-building-blocks'
-
-import styles from './report-question-modal.module.scss'
 
 type Props = {
   questionId: string
 }
 
 type FormValues = {
-  reasons: ReportReason[]
+  reasons: number[]
 }
 
 const ReportQuestionModal = ({ questionId }: Props) => {
@@ -64,7 +63,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
   const onReportClick = handleSubmit(async ({ reasons }) => {
     return createReport({
       questionId,
-      reasons,
+      reasons: reasons.map(i => reportReasonKeys[i]),
     })
       .then(data => {
         toggleReportQuestionModal(false)
@@ -82,6 +81,15 @@ const ReportQuestionModal = ({ questionId }: Props) => {
   })
 
   if (!showReportQuestionModal) return null
+
+  const reportReasonKeys = values(ReportReason)
+
+  const options = reportReasonKeys.map((k, i) => ({
+    value: i,
+    label: t('app.modals.reportQuestion.reasons', {
+      returnObjects: true,
+    })[k],
+  }))
 
   return (
     <AppModalDialog
@@ -107,33 +115,14 @@ const ReportQuestionModal = ({ questionId }: Props) => {
               }}
               render={({ field: { value: reasons, onChange } }) => {
                 return (
-                  <>
-                    {values(ReportReason).map(key => (
-                      <Form.Checkbox
-                        className={styles.reasonParagraph}
-                        key={key}
-                        label={
-                          t('app.modals.reportQuestion.reasons', {
-                            returnObjects: true,
-                          })[key]
-                        }
-                        value={key}
-                        checked={reasons.includes(key)}
-                        disabled={isCreatingReport}
-                        onChange={(e, data) => {
-                          if (e) {
-                            const index = reasons.indexOf(data.value as ReportReason)
-                            if (index > -1) {
-                              reasons.splice(index, 1)
-                            } else {
-                              reasons.push(data.value as ReportReason)
-                            }
-                            onChange({ target: { value: reasons } })
-                          }
-                        }}
-                      />
-                    ))}
-                  </>
+                  <AppFormCheckBox
+                    currentValues={reasons}
+                    options={options}
+                    onChange={newCurrentValues => {
+                      onChange({ target: { value: newCurrentValues } })
+                    }}
+                    disabled={isCreatingReport}
+                  />
                 )
               }}
             />

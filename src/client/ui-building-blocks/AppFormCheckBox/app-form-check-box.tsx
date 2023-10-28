@@ -8,10 +8,11 @@ type AppFormCheckBoxProps = {
   currentValues: number[]
   options: { value: number; label: string }[]
   onChange: (newCurrentValues: number[]) => void
+  disabled?: boolean
 }
 
 const AppFormCheckBox = (props: AppFormCheckBoxProps) => {
-  const { currentValues = [], options = [], onChange } = props
+  const { currentValues = [], options = [], onChange, disabled = false } = props
 
   return (
     <div className="appFormCheckBox">
@@ -41,6 +42,7 @@ const AppFormCheckBox = (props: AppFormCheckBoxProps) => {
               </div>
             }
             checked={currentValues.includes(value)}
+            disabled={disabled}
             onChange={handleChange}
           />
         )

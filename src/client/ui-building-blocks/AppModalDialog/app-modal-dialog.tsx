@@ -29,7 +29,11 @@ const AppModalDialog = ({
 }: Props) => {
   return (
     <Modal
-      className={classNames(styles.appModalDialog, styles[size])}
+      className={classNames(
+        styles.appModalDialog,
+        styles[size],
+        size === 'large' && styles.enterAnimation
+      )}
       data-testid="app-modal-dialog"
       id={id}
       open={open}
