@@ -12,7 +12,7 @@ export const HEADER = {
   },
   LINE_HEIGHT: {
     S1: 'auto',
-    S2: 'auto',
+    S2: '21px',
     S3: '23px',
     S4: '26px',
     S5: 'auto',

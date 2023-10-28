@@ -1,7 +1,7 @@
-$page-container-width-mobile: 1100px;
-$page-container-width-desktop: 1600px;
+$page-container-width-mobile: 650px;
+$page-container-width-desktop: 1500px;
 
-$desktop-breakpoint: 1600px;
+$desktop-breakpoint: 800px;
 
 $avatar-size: 300px;
 
@@ -10,8 +10,8 @@ $avatar-size: 300px;
   --avatar-size: #{$avatar-size};
   // mobile
   --page-container-width-mobile: #{$page-container-width-mobile};
-  --page-container-padding-mobile: 0 23px;
+  --page-container-padding-mobile: 0 25px;
   // desktop
   --page-container-width-desktop: #{$page-container-width-desktop};
-  --page-container-padding-desktop: 0 50px;
+  --page-container-padding-desktop: 0 100px;
 }

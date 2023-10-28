@@ -51,16 +51,6 @@ const Steps = () => {
         </div>
         <div>
           <AppHeader
-            text={t('homePage.steps.answer.title')}
-            iconName="checked"
-            size="S4"
-            dividing
-            marginBottom="S2"
-          />
-          <AppParagraph text={t('homePage.steps.answer.description')} />
-        </div>
-        <div>
-          <AppHeader
             text={t('homePage.steps.create.title')}
             iconName="write"
             size="S4"
@@ -73,6 +63,18 @@ const Steps = () => {
             onClick={onCreateNewQuestionClick}
             centered
           />
+        </div>
+      </AppSectionLayout>
+      <AppSectionLayout>
+        <div>
+          <AppHeader
+            text={t('homePage.steps.answer.title')}
+            iconName="checked"
+            size="S4"
+            dividing
+            marginBottom="S2"
+          />
+          <AppParagraph text={t('homePage.steps.answer.description')} />
         </div>
         <div>
           <AppHeader

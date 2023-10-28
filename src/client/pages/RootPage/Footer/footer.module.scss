@@ -7,7 +7,6 @@
 
 .footer > * {
   min-height: 300px;
-  max-width: var(--page-container-width-mobile);
   padding: var(--page-container-padding-mobile);
 }
 
@@ -19,6 +18,5 @@
 @media only screen and (min-width: $desktop-breakpoint) {
   .footer > * {
     max-width: 100%;
-    padding: var(--page-container-padding-desktop);
   }
 }

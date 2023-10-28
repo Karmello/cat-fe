@@ -3,13 +3,7 @@
 .logoStatsContainer {
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
-  flex-flow: row wrap;
+  justify-content: center;
+  flex-flow: row-reverse wrap;
   gap: 50px;
-}
-
-@media only screen and (min-width: $desktop-breakpoint) {
-  .statsContainer {
-    flex: 1;
-  }
 }

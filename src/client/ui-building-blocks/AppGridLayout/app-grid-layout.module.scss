@@ -16,11 +16,11 @@ $defaultGap: 20px;
     flex: 1;
     flex-basis: 100%;
 
-    @media only screen and (min-width: $page-container-width-mobile) {
+    @media only screen and (min-width: 1000px) {
       flex-basis: calc(50% - $defaultGap);
     }
 
-    @media only screen and (min-width: $desktop-breakpoint) {
+    @media only screen and (min-width: $page-container-width-desktop) {
       flex-basis: calc(33.3% - $defaultGap);
     }
   }
