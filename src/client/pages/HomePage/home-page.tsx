@@ -44,15 +44,15 @@ const HomePage = () => {
       <>
         <AppDivider />
         <div className={styles.logoStatsContainer}>
-          <div className={styles.statsContainer}>
-            <Stats stats={stats.data} />
-          </div>
           <AppImage
             src={getAssetUrl('logo.png')}
             width="231px"
             height="250px"
             alt="logo"
           />
+          <div className={styles.statsContainer}>
+            <Stats stats={stats.data} />
+          </div>
         </div>
         <AppDivider size="S4" />
         <Steps />

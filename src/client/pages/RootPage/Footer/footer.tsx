@@ -11,6 +11,7 @@ import {
   AppHeader,
   AppSectionLayout,
   AppImage,
+  AppDivider,
 } from 'client/ui-building-blocks'
 
 import styles from './footer.module.scss'
@@ -56,6 +57,7 @@ const Footer = () => {
               size="S2"
               onClick={onAboutMoreClick}
             />
+            <AppDivider />
           </div>
           <div>
             <AppHeader
@@ -73,6 +75,7 @@ const Footer = () => {
               marginBottom
             />
             <AppButton text={APP_EMAIL} centered size="S2" href={'mailto:' + APP_EMAIL} />
+            <AppDivider />
           </div>
           <div>
             <AppHeader
@@ -97,6 +100,7 @@ const Footer = () => {
               onClick={onDonationMoreClick}
               centered
             />
+            <AppDivider />
           </div>
         </AppSectionLayout>
       </div>
