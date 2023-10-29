@@ -23,6 +23,7 @@ export default {
       preview: 'Preview',
       edit: 'Edit',
       example: 'Example',
+      refresh: 'Refresh',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',
@@ -102,6 +103,7 @@ export default {
       preview: 'Podgląd',
       edit: 'Edytuj',
       example: 'Przykład',
+      refresh: 'Odśwież',
     },
     errors: {
       somethingWentWrong: 'Coś poszło nie tak !',

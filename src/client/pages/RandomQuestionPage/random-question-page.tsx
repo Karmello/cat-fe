@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { Question } from 'client/components'
 import { displaySnackBar } from 'client/services'
-import { AppLoader, AppParagraph, AppSegment } from 'client/ui-building-blocks'
+import { AppLoader, AppParagraph, AppSegment, AppButton } from 'client/ui-building-blocks'
 import { useGetRandomQuestionsIds } from 'client/api'
 import { useAppContext } from 'client/hooks'
 
@@ -59,7 +59,19 @@ const RandomQuestionPage = () => {
       {displayQuestion && <Question questionId={questionId} />}
       <AppLoader active={isLoadingRandomIds || isFetchingRandomIds}>
         {nothingToDisplay && (
-          <AppParagraph text={t('common.info.nothingToDisplay')} centered />
+          <>
+            <AppParagraph
+              text={t('common.info.nothingToDisplay')}
+              centered
+              marginBottom
+            />
+            <AppButton
+              text={t('common.buttons.refresh')}
+              onClick={fetchRandomIds}
+              centered
+              size="S2"
+            />
+          </>
         )}
       </AppLoader>
     </AppSegment>
