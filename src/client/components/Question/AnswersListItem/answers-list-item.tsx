@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
-import { AppDivider, AppParagraph } from 'client/ui-building-blocks'
+import { AppDivider, AppHeader, AppParagraph } from 'client/ui-building-blocks'
 import { Form } from 'client/semantic-imports'
 
 import styles from './answers-list-item.module.scss'
@@ -72,7 +72,7 @@ const AnswersListItem = ({
           {!ranking && !checkBox && <AppParagraph text={index + 1 + '.'} />}
         </div>
         <div className={styles.contentCell}>
-          <AppParagraph text={content} />
+          <AppHeader text={content} />
         </div>
         {count && (
           <div className={styles.rightCell}>
