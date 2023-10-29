@@ -78,13 +78,13 @@ const ProfilePage = () => {
         ) : null
       }
     >
-      <div className={styles.container}>
+      <>
         {!isError && (
           <div className={styles.grid}>
             <div className={styles.avatarContainer}>
               <UserAvatar userId={profilePageData?.data?.user._id.toString()} size="S6" />
             </div>
-            <div className={styles.badgeContainer}>
+            <div>
               <Badge
                 data={profilePageData?.data}
                 isLoading={isFetching || (!isSuccess && !isError)}
@@ -95,7 +95,7 @@ const ProfilePage = () => {
           </div>
         )}
         {isSuccess && <ActivityList />}
-      </div>
+      </>
     </AppSegment>
   )
 }

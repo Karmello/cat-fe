@@ -158,8 +158,6 @@ const RootPage = () => {
       return null
     }
 
-    const displayFooter = ['/home', '/auth', '/about'].includes(pathname)
-
     return (
       <>
         <NoAccessModal />
@@ -181,7 +179,7 @@ const RootPage = () => {
             <Route path="/" element={null} />
           </Routes>
         </PageContainer>
-        {displayFooter && <Footer />}
+        <Footer />
       </>
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps

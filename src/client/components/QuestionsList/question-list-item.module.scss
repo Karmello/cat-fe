@@ -7,7 +7,7 @@
   box-shadow: black 2px 2px 8px -8px;
 }
 
-@media only screen and (min-width: $page-container-width-desktop) {
+@media only screen and (min-width: $breakpoint-2) {
   .item {
     max-width: 500px;
   }

@@ -1,3 +1,5 @@
+@import 'src/client/styles/variables.scss';
+
 .appMessageBox {
   display: flex;
   align-items: center;
@@ -17,7 +19,7 @@
   }
 }
 
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: $breakpoint-1) {
   .appMessageBox {
     flex-flow: row wrap;
 

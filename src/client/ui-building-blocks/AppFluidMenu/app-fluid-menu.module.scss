@@ -5,30 +5,30 @@
   flex-flow: column nowrap;
   justify-content: center;
   gap: 50px;
-}
 
-@media only screen and (min-width: $desktop-breakpoint) {
-  .appFluidMenu {
-    flex-flow: row wrap;
+  .menu {
+    flex: 1;
+
+    .menuItem {
+      flex: 1;
+    }
+
+    .menuItem:not(:last-child) {
+      margin-bottom: 7px;
+    }
+  }
+
+  .content {
+    flex: 3;
+
+    .childrenContainer {
+      margin: 0 auto;
+    }
   }
 }
 
-.menu {
-  flex: 1;
-}
-
-.content {
-  flex: 3;
-}
-
-.childrenContainer {
-  margin: 0 auto;
-}
-
-.menuItem {
-  flex: 1;
-}
-
-.menuItem:not(:last-child) {
-  margin-bottom: 7px;
+@media only screen and (min-width: $breakpoint-2) {
+  .appFluidMenu {
+    flex-flow: row wrap;
+  }
 }

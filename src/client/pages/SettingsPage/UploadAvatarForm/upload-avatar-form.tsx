@@ -6,7 +6,7 @@ import { AppMsgType } from 'atw-shared/utils'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { useUpdateUserAvatar } from 'client/api'
 import { useEnvContext } from 'client/hooks'
-import { AppHeader, AppButton, AppDivider } from 'client/ui-building-blocks'
+import { AppHeader, AppButton, AppDivider, AppSegment } from 'client/ui-building-blocks'
 
 import CropperSection from './CropperSection/cropper-section'
 import cropperDefaults from './defaults'
@@ -125,7 +125,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const { minZoom, maxZoom } = cropperDefaults
 
   return (
-    <>
+    <AppSegment size="S4" centered>
       <input
         id={IMAGE_INPUT_ID}
         type="file"
@@ -212,7 +212,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
           />
         </div>
       </div>
-    </>
+    </AppSegment>
   )
 }
 

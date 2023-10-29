@@ -1,7 +1,8 @@
 .grid {
   display: flex;
   flex-flow: row-reverse wrap;
-  gap: 75px;
+  column-gap: 125px;
+  row-gap: 75px;
   justify-content: space-around;
 }
 

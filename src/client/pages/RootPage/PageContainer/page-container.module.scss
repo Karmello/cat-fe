@@ -6,13 +6,13 @@
   min-height: 100vh;
   display: table;
   width: 100%;
-  max-width: var(--page-container-width-mobile);
+  max-width: var(--page-max-width-mobile);
   padding: var(--page-container-padding-mobile);
 }
 
-@media only screen and (min-width: $desktop-breakpoint) {
+@media only screen and (min-width: $breakpoint-1) {
   .pageContainer {
-    max-width: var(--page-container-width-desktop);
+    max-width: var(--page-max-width-desktop);
     padding: var(--page-container-padding-desktop);
   }
 }

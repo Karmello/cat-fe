@@ -1,3 +1,5 @@
+@import 'src/client/styles/variables.scss';
+
 .activityItem {
   display: flex;
   flex-flow: row nowrap;
@@ -22,7 +24,7 @@
   padding: 2px 0;
 }
 
-@media only screen and (max-width: 1000px) {
+@media only screen and (max-width: $breakpoint-2) {
   .textContent {
     flex-direction: column;
     align-items: flex-start;

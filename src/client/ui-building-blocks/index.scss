@@ -4,6 +4,10 @@ input {
   letter-spacing: 0.25px;
 }
 
+button {
+  white-space: nowrap;
+}
+
 // controls
 .appFormInput input,
 .appFormSelect div[role='listbox'],

@@ -31,7 +31,7 @@ $gapSize: 25px;
   border-bottom: 1px solid var(--border-inverted) !important;
 }
 
-@media only screen and (min-width: 1100px) {
+@media only screen and (min-width: $breakpoint-2) {
   .appSectionLayout {
     flex-direction: row;
   }

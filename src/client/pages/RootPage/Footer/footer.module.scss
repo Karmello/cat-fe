@@ -15,7 +15,7 @@
   border-radius: 7px;
 }
 
-@media only screen and (min-width: $desktop-breakpoint) {
+@media only screen and (min-width: $breakpoint-1) {
   .footer > * {
     max-width: 100%;
   }
