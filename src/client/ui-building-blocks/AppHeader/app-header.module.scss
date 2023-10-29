@@ -3,12 +3,7 @@
 
   .headerContent {
     display: flex;
-    align-items: center;
-
-    i {
-      position: relative;
-      top: -1px;
-    }
+    align-items: center !important;
 
     .rightSlot {
       flex: 1;

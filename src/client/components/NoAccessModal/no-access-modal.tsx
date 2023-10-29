@@ -56,6 +56,7 @@ const NoAccessModal = () => {
           variant="secondary"
           text={t('common.buttons.close')}
           onClick={onClose}
+          centered
         />
       }
     />

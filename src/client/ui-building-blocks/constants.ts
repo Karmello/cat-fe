@@ -15,7 +15,7 @@ export const HEADER = {
     S2: '21px',
     S3: '23px',
     S4: '26px',
-    S5: 'auto',
+    S5: '30px',
     S6: '50px',
     S7: '70px',
   },

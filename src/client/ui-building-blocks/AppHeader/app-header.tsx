@@ -63,20 +63,26 @@ const AppHeader = (props: AppHeaderProps) => {
         className={classNames(styles.appHeader, centered && styles.centered)}
         content={
           <div className={styles.headerContent}>
-            <AppParagraph
-              isHeader
-              text={text}
-              size={size}
-              color={color}
-              decoration={decoration}
-              loading={loading}
-              disabled={disabled}
-              highlightOnHover={highlightOnHover}
-              dataTestId={dataTestId}
-              onClick={onClick}
-            />
+            <div>
+              <AppParagraph
+                isHeader
+                text={text}
+                size={size}
+                color={color}
+                decoration={decoration}
+                loading={loading}
+                disabled={disabled}
+                highlightOnHover={highlightOnHover}
+                dataTestId={dataTestId}
+                onClick={onClick}
+              />
+            </div>
             {iconName && (
-              <div style={{ marginLeft: ICON_MARGIN_LEFT[size] }}>
+              <div
+                style={{
+                  marginLeft: ICON_MARGIN_LEFT[size],
+                }}
+              >
                 <AppIcon
                   name={iconName}
                   color={iconColor}

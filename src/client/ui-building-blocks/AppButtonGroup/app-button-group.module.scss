@@ -9,6 +9,10 @@
     justify-content: center;
   }
 
+  &.rightAligned {
+    justify-content: flex-end;
+  }
+
   &.verticalOnMobile {
     flex-flow: column wrap;
     justify-content: center;

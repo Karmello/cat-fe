@@ -57,7 +57,7 @@ const DeleteAccountModal = () => {
       }
       Content={<AppParagraph text={t('app.modals.deleteAccount.content')} />}
       Actions={
-        <AppButtonGroup>
+        <AppButtonGroup centered>
           <AppButton
             variant="warning"
             text={t('common.buttons.proceed')}

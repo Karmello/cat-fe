@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { IUser } from 'atw-shared/utils'
 import { COUNTRY_FLAG_SIZE } from 'client/utils'
 import { useGetCountries } from 'client/api'
-import { formatUsername } from 'client/helpers'
 import { useAppContext } from 'client/hooks'
 
 import {
@@ -61,7 +60,7 @@ const Badge = ({ data, isLoading }: Props) => {
   return (
     <>
       <AppHeader
-        text={formatUsername(data?.user.username)}
+        text={data?.user.username}
         size="S5"
         iconName={displayFullAccountIcon ? 'fullAccount' : null}
         iconColor="yellow"

@@ -79,7 +79,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
       }
       Content={<AppParagraph text={t('app.modals.deleteQuestion.description')} />}
       Actions={
-        <AppButtonGroup>
+        <AppButtonGroup centered>
           <AppButton
             variant="warning"
             text={t('common.buttons.delete')}
@@ -87,7 +87,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
             onClick={onDelete}
           />
           <AppButton
-            variant="secondary"
+            variant="tertiary"
             text={t('common.buttons.cancel')}
             disabled={isDeleting}
             onClick={onCloseClick}

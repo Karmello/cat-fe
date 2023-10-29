@@ -130,7 +130,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
         </>
       }
       Actions={
-        <AppButtonGroup>
+        <AppButtonGroup centered>
           <AppButton
             variant="warning"
             text={t('common.buttons.report')}

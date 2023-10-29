@@ -6,7 +6,6 @@ import { Form } from 'client/semantic-imports'
 import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
 import { BrowseQuestionsFormValues } from 'client/utils'
 import { useGetQuestionCategories } from 'client/api'
-import { formatUsername } from 'client/helpers'
 import { useAppContext } from 'client/hooks'
 
 import {
@@ -71,7 +70,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
         <>
           <AppChip
             text={t('browseQuestionsPage.buttons.createdBy', {
-              username: formatUsername(user.username),
+              username: user.username,
             })}
             iconName="close"
             onIconClick={onUserFilterClear}

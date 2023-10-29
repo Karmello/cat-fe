@@ -1,53 +1,6 @@
 .appIcon {
-  display: flex;
-  align-items: center;
-
   i.icon {
-    position: relative !important;
     margin: 0 !important;
-  }
-
-  i.icon.cube {
-    top: -1px;
-  }
-
-  i.icon.picture {
-    top: 1.5px;
-  }
-
-  i.icon.user.delete {
-    top: -1.5px;
-  }
-
-  i.icon.star {
-    top: -3px;
-  }
-
-  i.icon.idea {
-    top: -1px;
-  }
-
-  i.icon.stop.circle.outline {
-    top: 1px;
-  }
-
-  i.icon.setting {
-    top: -0.5px;
-  }
-
-  i.icon.protect {
-    top: -1.5px;
-  }
-
-  i.icon.remove {
-    top: 1px;
-  }
-
-  i.icon.eye {
-    top: -0.5px;
-  }
-
-  i.icon.arrow.right {
-    top: -0.7px;
+    margin-bottom: 4px !important;
   }
 }
