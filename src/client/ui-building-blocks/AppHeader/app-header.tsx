@@ -63,7 +63,7 @@ const AppHeader = (props: AppHeaderProps) => {
         className={classNames(styles.appHeader, centered && styles.centered)}
         content={
           <div className={styles.headerContent}>
-            <div>
+            <div className={styles.paragraphContainer}>
               <AppParagraph
                 isHeader
                 text={text}
