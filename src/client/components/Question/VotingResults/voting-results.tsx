@@ -7,21 +7,20 @@ type Props = {
 }
 
 const VotingResults = ({ question }: Props) => {
-  const votesData = question.options.map((value: string, index: number) => {
-    return {
-      numOfVotes: question.answeredStats?.all[index],
-      didAuthUserVote: question.answeredStats?.byRequestor.includes(index),
-    }
-  })
+  const totalVotesNum = question.options.reduce(
+    (acc, current, i) => (acc += question.answeredStats?.all[i]),
+    0
+  )
 
-  const totalVotesNum = votesData.reduce((acc, current) => (acc += current.numOfVotes), 0)
+  const statsData = question.options.map((option, i) => {
+    const numOfVotes = question.answeredStats?.all[i]
+    const percentage = Number(((numOfVotes / totalVotesNum) * 100).toFixed(1))
 
-  const statsData = votesData.map((item, i) => {
-    const percentage = Number(((item.numOfVotes / totalVotesNum) * 100).toFixed(1))
     return {
       no: Number(i + 1),
-      votes: item.numOfVotes,
+      votes: numOfVotes,
       percentage,
+      didAuthUserVote: question.answeredStats?.byRequestor.includes(i),
     }
   })
 
@@ -49,12 +48,8 @@ const VotingResults = ({ question }: Props) => {
               key={i}
               index={i}
               rating={question.type === QuestionType.Rating}
-              last={i === question.options.length - 1}
-              marked={
-                i < question.options.length &&
-                votesData[i] &&
-                votesData[i].didAuthUserVote
-              }
+              last={i === statsData.length - 1}
+              marked={i < statsData.length && item.didAuthUserVote}
               content={question.options[item.no - 1]}
               count={{
                 item: votesCount,
