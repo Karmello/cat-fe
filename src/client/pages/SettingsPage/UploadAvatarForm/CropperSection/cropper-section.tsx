@@ -31,6 +31,7 @@ const CropperSection = ({ cropper, setCropper, setCroppedAreaPixels, userId }: P
               width: `${AVATAR_SIZE}px`,
               height: `${AVATAR_SIZE}px`,
               borderRadius: '50%',
+              boxShadow: 'black 0 0 8px 0',
             },
           }}
           onCropChange={onCropChange}
