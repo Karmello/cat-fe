@@ -9,6 +9,18 @@ input {
 
 button {
   white-space: nowrap;
+
+  i {
+    position: relative;
+
+    &.icon {
+      top: 1px;
+
+      &.check {
+        top: 2px;
+      }
+    }
+  }
 }
 
 // controls

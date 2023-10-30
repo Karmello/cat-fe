@@ -6,7 +6,7 @@
 }
 
 .table > div {
-  padding: 10px;
+  padding: 11px 10px 9px 10px;
 }
 
 .table:not(.summary) {
@@ -14,7 +14,7 @@
   margin-bottom: 12px;
 }
 
-.table:not(.marked):not(.summary) {
+.table.editMode:not(.marked):not(.summary) {
   border: 2px solid var(--border);
 }
 

@@ -13,6 +13,7 @@ type Props = {
   disabled?: boolean
   marked?: boolean
   highlightOnHover?: boolean
+  editMode?: boolean
   content: string
   checkBox?: {
     value: number
@@ -33,6 +34,7 @@ const AnswersListItem = ({
   disabled,
   marked,
   highlightOnHover,
+  editMode,
   content,
   checkBox,
   count,
@@ -53,6 +55,7 @@ const AnswersListItem = ({
           styles.table,
           highlightOnHover && !disabled && styles.tableHovered,
           marked && styles.marked,
+          editMode && styles.editMode,
           !disabled && onClick ? styles.pointer : undefined
         )}
         onClick={onItemClick}
