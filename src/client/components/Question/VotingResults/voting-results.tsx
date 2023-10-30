@@ -46,7 +46,6 @@ const VotingResults = ({ question }: Props) => {
           return (
             <AnswersListItem
               key={i}
-              index={i}
               rating={question.type === QuestionType.Rating}
               last={i === statsData.length - 1}
               marked={i < statsData.length && item.didAuthUserVote}

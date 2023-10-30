@@ -14,7 +14,6 @@ import {
 import styles from './answers-list-item.module.scss'
 
 type Props = {
-  index: number
   rating?: boolean
   last?: boolean
   disabled?: boolean
@@ -36,7 +35,6 @@ type Props = {
 }
 
 const AnswersListItem = ({
-  index,
   rating,
   last,
   disabled,
@@ -73,8 +71,8 @@ const AnswersListItem = ({
           style={{ width: (count?.percentage || 0) + '%' }}
         />
         <div className={styles.cellsContainer}>
-          <div className={styles.leftCell}>
-            {checkBox && (
+          {checkBox && (
+            <div className={styles.leftCell}>
               <Form.Checkbox
                 className={styles.checkBox}
                 disabled={disabled}
@@ -84,9 +82,8 @@ const AnswersListItem = ({
                   onItemClick?.()
                 }}
               />
-            )}
-            {!rating && !checkBox && <AppParagraph text={index + 1 + '.'} />}
-          </div>
+            </div>
+          )}
           <div className={styles.contentCell}>
             <AppHeader text={content} />
           </div>
