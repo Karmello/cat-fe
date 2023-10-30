@@ -23,7 +23,7 @@ export const HEADER = {
 
 export const PARAGRAPH = {
   FONT_SIZE: {
-    S1: '13px',
+    S1: '14px',
     S2: '16px',
     S3: '18px',
     S4: '22px',

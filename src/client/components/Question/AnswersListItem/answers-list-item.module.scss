@@ -1,23 +1,22 @@
 .table {
   position: relative;
-  padding: 0 10px;
+  padding: 5px 10px;
   border-radius: 5px;
 
   &.editMode {
     align-items: center;
 
-    &:not(.marked):not(.summary) {
-      border: 2px solid var(--border);
+    .cellsContainer {
+      align-items: center;
     }
-
-    // &.marked {
-    //   background-color: var(--highlighted-text-bg) !important;
-    // }
   }
 
   &:not(.summary) {
     border: 2px solid var(--highlighted-text-bg);
-    margin-bottom: 12px;
+  }
+
+  &.marked {
+    border: 2px solid var(--text);
   }
 
   &.pointer {
@@ -26,8 +25,7 @@
 
   &.tableHovered:hover {
     @media (hover: hover) {
-      background-color: var(--highlighted-text-bg) !important;
-      border: 2px solid var(--highlighted-text-bg) !important;
+      border: 2px solid var(--text) !important;
     }
   }
 
@@ -42,6 +40,7 @@
   .cellsContainer {
     position: relative;
     display: flex;
+
     > div {
       padding: 13px 10px 11px 10px;
     }

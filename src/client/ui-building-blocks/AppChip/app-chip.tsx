@@ -12,7 +12,7 @@ import {
 import styles from './app-chip.module.scss'
 
 type AppChipProps = {
-  text: string
+  text?: string
   variant?: ButtonVariant
   size?: Size
   iconName?: IconName
@@ -22,7 +22,7 @@ type AppChipProps = {
 
 const AppChip = (props: AppChipProps) => {
   const {
-    text,
+    text = '',
     variant = 'primary',
     size = 'S3',
     iconName,
@@ -40,7 +40,7 @@ const AppChip = (props: AppChipProps) => {
       )}
       content={
         <div className={styles.content}>
-          <div>{text}</div>
+          {text ? <div>{text}</div> : null}
           {iconName && (
             <div>
               <AppIcon
