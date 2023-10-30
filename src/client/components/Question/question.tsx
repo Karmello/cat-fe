@@ -37,7 +37,7 @@ import Navigation from './Navigation/navigation'
 import RandomNavigation from './RandomNavigation/random-navigation'
 import TitleBox from './TitleBox/title-box'
 import SubmitForm from './SubmitForm/submit-form'
-import VotingDetails from './VotingDetails/voting-details'
+import VotingResults from './VotingResults/voting-results'
 
 import styles from './question.module.scss'
 
@@ -165,7 +165,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
 
   const useSwipeHandlers = ['/home', '/browse', '/random'].includes(pathname)
 
-  const displayVotingDetails =
+  const displayVotingResults =
     authUser &&
     question &&
     (question.terminatedAt ||
@@ -227,8 +227,8 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
       <AppDivider size="S4" />
       {question && (
         <>
-          {displayVotingDetails ? (
-            <VotingDetails question={question} />
+          {displayVotingResults ? (
+            <VotingResults question={question} />
           ) : (
             <SubmitForm
               question={question}

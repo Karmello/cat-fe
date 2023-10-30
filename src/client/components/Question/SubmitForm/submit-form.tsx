@@ -142,7 +142,7 @@ const SubmitForm = ({
                   return (
                     <AnswersListItem
                       key={question._id?.toString() + '_' + i}
-                      ranking={question.type === QuestionType.Rating}
+                      rating={question.type === QuestionType.Rating}
                       index={i}
                       last={i === options.length - 1}
                       disabled={isAnswerListItemDisabled}

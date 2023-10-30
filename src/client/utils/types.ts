@@ -5,16 +5,6 @@ import { YES, NO } from 'client/utils'
 
 export type AuthType = 'TOKEN' | 'CREDENTIALS'
 
-export type QuestionStatsData = {
-  no: number
-  votes: number
-  percentage: number
-  chart: {
-    x: string
-    y: string
-  }
-}[]
-
 export type YesOrNo = typeof YES | typeof NO
 
 export type AuthenticationFormValues = {

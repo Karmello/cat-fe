@@ -15,7 +15,7 @@ import styles from './answers-list-item.module.scss'
 
 type Props = {
   index: number
-  ranking?: boolean
+  rating?: boolean
   last?: boolean
   disabled?: boolean
   marked?: boolean
@@ -37,7 +37,7 @@ type Props = {
 
 const AnswersListItem = ({
   index,
-  ranking,
+  rating,
   last,
   disabled,
   marked,
@@ -85,7 +85,7 @@ const AnswersListItem = ({
                 }}
               />
             )}
-            {!ranking && !checkBox && <AppParagraph text={index + 1 + '.'} />}
+            {!rating && !checkBox && <AppParagraph text={index + 1 + '.'} />}
           </div>
           <div className={styles.contentCell}>
             <AppHeader text={content} />
@@ -116,7 +116,7 @@ const AnswersListItem = ({
               </div>
             </div>
           </div>
-          {ranking && (
+          {rating && (
             <div className={classNames(styles.table, styles.summary)}>
               <div className={styles.cellsContainer}>
                 <div className={styles.leftCell} />
