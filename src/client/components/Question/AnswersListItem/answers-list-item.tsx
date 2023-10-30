@@ -104,7 +104,6 @@ const AnswersListItem = ({
           <AppDivider />
           <div className={classNames(styles.table, styles.summary)}>
             <div className={styles.cellsContainer}>
-              <div className={styles.leftCell} />
               <div className={styles.contentCell}>
                 <AppParagraph text={t('question.content.total')} />
               </div>
@@ -116,7 +115,6 @@ const AnswersListItem = ({
           {rating && (
             <div className={classNames(styles.table, styles.summary)}>
               <div className={styles.cellsContainer}>
-                <div className={styles.leftCell} />
                 <div className={styles.contentCell}>
                   <AppParagraph text={t('question.content.average')} />
                 </div>
