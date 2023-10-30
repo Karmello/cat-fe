@@ -6,7 +6,7 @@
 }
 
 .table > div {
-  padding: 11px 10px 9px 10px;
+  padding: 13px 10px 11px 10px;
 }
 
 .table:not(.summary) {
@@ -47,13 +47,9 @@
   cursor: pointer !important;
 }
 
-.checkBox label::before {
-  width: 21px !important;
-  height: 21px !important;
-}
-
-.checkBox label::after {
-  font-size: 16px !important;
-  top: 2px !important;
-  left: 2px !important;
+.checkBox {
+  position: relative;
+  top: -1px;
+  display: flex;
+  justify-content: center;
 }
