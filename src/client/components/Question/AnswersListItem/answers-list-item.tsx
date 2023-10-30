@@ -1,7 +1,15 @@
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
-import { AppDivider, AppHeader, AppParagraph } from 'client/ui-building-blocks'
+import {
+  AppButtonGroup,
+  AppChip,
+  AppDivider,
+  AppGridLayout,
+  AppHeader,
+  AppIcon,
+  AppParagraph,
+} from 'client/ui-building-blocks'
 import { Form } from 'client/semantic-imports'
 
 import styles from './answers-list-item.module.scss'
@@ -21,6 +29,7 @@ type Props = {
   }
   count?: {
     item: string
+    percentage: number
     total: string
     average?: string
   }
@@ -60,28 +69,41 @@ const AnswersListItem = ({
         )}
         onClick={onItemClick}
       >
-        <div className={styles.leftCell}>
-          {checkBox && (
-            <Form.Checkbox
-              className={styles.checkBox}
-              disabled={disabled}
-              {...checkBox}
-              onClick={e => {
-                e.stopPropagation()
-                onItemClick?.()
-              }}
-            />
-          )}
-          {!ranking && !checkBox && <AppParagraph text={index + 1 + '.'} />}
-        </div>
-        <div className={styles.contentCell}>
-          <AppHeader text={content} />
-        </div>
-        {count && (
+        <div
+          className={styles.background}
+          style={{ width: (count?.percentage || 0) + '%' }}
+        />
+        <div className={styles.cellsContainer}>
+          <div className={styles.leftCell}>
+            {checkBox && (
+              <Form.Checkbox
+                className={styles.checkBox}
+                disabled={disabled}
+                {...checkBox}
+                onClick={e => {
+                  e.stopPropagation()
+                  onItemClick?.()
+                }}
+              />
+            )}
+            {!ranking && !checkBox && <AppParagraph text={index + 1 + '.'} />}
+          </div>
+          <div className={styles.contentCell}>
+            <AppHeader text={content} />
+          </div>
+          {/* {count && (
           <div className={styles.rightCell}>
             <AppParagraph text={count.item} />
           </div>
-        )}
+        )} */}
+        </div>
+        <AppDivider size="S2" />
+        <div>
+          <AppButtonGroup rightAligned>
+            <AppChip text={count.percentage + '%'} variant="secondary" size="S1" />
+            <AppChip text={count.item} variant="secondary" size="S1" />
+          </AppButtonGroup>
+        </div>
       </div>
       {count && last ? (
         <>

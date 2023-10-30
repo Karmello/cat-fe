@@ -4,14 +4,6 @@
   .headerContent {
     display: flex;
     align-items: center !important;
-
-    > div:last-child {
-      flex: 1;
-    }
-
-    .rightSlot {
-      text-align: right;
-    }
   }
 
   &.centered {
@@ -20,6 +12,18 @@
 
       .paragraphContainer {
         text-align: center;
+      }
+    }
+  }
+
+  &:not(.centered) {
+    .headerContent {
+      > div:last-child {
+        flex: 1;
+      }
+
+      .rightSlot {
+        text-align: right;
       }
     }
   }

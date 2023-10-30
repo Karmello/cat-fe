@@ -113,6 +113,3 @@ export const APP_ICONS = {
   warning: 'warning sign',
   write: 'write',
 } as Record<IconName, string>
-
-export const DARK_COLOR = '#002e63'
-export const LIGHT_COLOR = '#fffff0'
