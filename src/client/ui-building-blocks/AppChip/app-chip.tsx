@@ -10,6 +10,7 @@ import {
 } from 'client/ui-building-blocks'
 
 import styles from './app-chip.module.scss'
+import classes from '../classes.module.scss'
 
 type AppChipProps = {
   text?: string
@@ -34,7 +35,7 @@ const AppChip = (props: AppChipProps) => {
     <Label
       className={classNames(
         styles.appChip,
-        centered && styles.centered,
+        centered && classes.centeredItem,
         styles[variant],
         styles[size]
       )}

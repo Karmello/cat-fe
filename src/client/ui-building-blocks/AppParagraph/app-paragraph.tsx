@@ -5,6 +5,7 @@ import { AppDivider, AppPlaceHolder } from 'client/ui-building-blocks'
 import { TextColor, TextDecoration, HEADER, PARAGRAPH, Size } from '..'
 
 import styles from './app-paragraph.module.scss'
+import classes from '../classes.module.scss'
 
 type AppParagraphProps = {
   text: string
@@ -43,7 +44,7 @@ const AppParagraph = (props: AppParagraphProps) => {
         <p
           className={classNames(
             styles.appParagraph,
-            centered && styles.centered,
+            centered && classes.centeredText,
             styles[color],
             !disabled && highlightOnHover && styles.highlightOnHover,
             decoration && styles[decoration],

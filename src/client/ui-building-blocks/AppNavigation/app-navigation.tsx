@@ -1,12 +1,13 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import classNames from 'classnames'
 
 import { Icon, Pagination, Dropdown } from 'client/semantic-imports'
 
 import AppDivider from '../AppDivider/app-divider'
 
 import styles from './app-navigation.module.scss'
-import classNames from 'classnames'
+import classes from '../classes.module.scss'
 
 type Props = {
   data?: {
@@ -58,12 +59,9 @@ const AppNavigation = ({
   }
 
   return (
-    <div
-      data-testid="app-navigation"
-      className={classNames('appNavigation', centered ? styles.centered : undefined)}
-    >
+    <div data-testid="app-navigation" className="appNavigation">
       <Pagination
-        className={styles.appNavigation}
+        className={classNames(styles.appNavigation, centered && classes.centeredItem)}
         disabled={isDisabled}
         siblingRange={0}
         boundaryRange={0}

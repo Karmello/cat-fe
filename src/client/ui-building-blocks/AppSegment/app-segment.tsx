@@ -8,6 +8,7 @@ import AppHeader from '../AppHeader/app-header'
 import AppDivider from '../AppDivider/app-divider'
 
 import styles from './app-segment.module.scss'
+import classes from '../classes.module.scss'
 
 type AppSegmentProps = {
   children: ReactNode
@@ -32,7 +33,7 @@ const AppSegment = (props: AppSegmentProps) => {
 
   return (
     <div
-      className={classNames(styles.appSegment, centered && styles.centered)}
+      className={classNames(styles.appSegment, centered && classes.centeredItem)}
       style={{ maxWidth: size ? SEGMENT_SIZE[size] : '100%' }}
     >
       {headerText && (

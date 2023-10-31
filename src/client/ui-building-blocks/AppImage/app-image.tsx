@@ -2,6 +2,7 @@ import { MouseEvent } from 'react'
 import classNames from 'classnames'
 
 import styles from './app-image.module.scss'
+import classes from '../classes.module.scss'
 
 type AppImageProps = {
   src: string
@@ -31,7 +32,7 @@ const AppImage = (props: AppImageProps) => {
     <img
       className={classNames(
         styles.appImage,
-        centered && styles.centered,
+        centered && classes.centeredItem,
         onClick && styles.pointer,
         shadow && styles.shadow,
         rounded && styles.rounded

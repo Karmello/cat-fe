@@ -10,11 +10,11 @@ import styles from './app-loader.module.scss'
 type AppLoaderProps = {
   children?: ReactNode
   active?: boolean
-  centered?: boolean
+  absolute?: boolean
 }
 
 const AppLoader = (props: AppLoaderProps) => {
-  const { children = null, active = true, centered = false } = props
+  const { children = null, active = true, absolute = false } = props
 
   if (!active) {
     return children
@@ -25,7 +25,7 @@ const AppLoader = (props: AppLoaderProps) => {
       <AppDivider size="S3" />
       <Loader
         data-testid="app-loader"
-        className={classNames(styles.appLoader, centered && styles.centered)}
+        className={classNames(styles.appLoader, absolute && styles.absolute)}
         size="small"
         active
       />

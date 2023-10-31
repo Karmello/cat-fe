@@ -11,7 +11,6 @@ type AppIconProps = {
   name: IconName
   size?: Size
   color?: IconColor
-  centered?: boolean
   disabled?: boolean
   pointer?: boolean
   popupText?: string
@@ -23,7 +22,6 @@ const AppIcon = (props: AppIconProps) => {
     name,
     size = 'S3',
     color,
-    centered = false,
     disabled = false,
     pointer = false,
     popupText = '',
@@ -35,7 +33,6 @@ const AppIcon = (props: AppIconProps) => {
       <Icon
         className={classNames(
           styles.appIcon,
-          centered && styles.centered,
           disabled && styles.disabled,
           pointer && !disabled && styles.pointer,
           !color && styles.defaultColor

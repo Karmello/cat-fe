@@ -5,6 +5,7 @@ import { Button } from 'client/semantic-imports'
 import { IconName, APP_ICONS, Size, PARAGRAPH, ButtonVariant, ButtonType } from '..'
 
 import styles from './app-button.module.scss'
+import classes from '../classes.module.scss'
 
 type AppButtonProps = {
   variant?: ButtonVariant
@@ -46,7 +47,7 @@ const AppButton = (props: AppButtonProps) => {
         styles.appButton,
         styles[variant],
         styles[size],
-        centered && styles.centered,
+        centered && classes.centeredItem,
         textLeftAligned && styles.textLeftAligned
       )}
       content={text}
