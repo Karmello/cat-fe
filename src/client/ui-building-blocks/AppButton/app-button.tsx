@@ -13,15 +13,16 @@ type AppButtonProps = {
   iconName?: IconName
   href?: string
   centered?: boolean
-  aligned?: boolean
-  disabled?: boolean
-  loading?: boolean
+  textLeftAligned?: boolean
   fullWidth?: boolean
-  onClick?: (e?) => void
-  type?: ButtonType
-  id?: string
   dataTestId?: string
   ariaLabel?: string
+  // native
+  id?: string
+  type?: ButtonType
+  disabled?: boolean
+  loading?: boolean
+  onClick?: (e?) => void
 }
 
 const AppButton = (props: AppButtonProps) => {
@@ -32,7 +33,7 @@ const AppButton = (props: AppButtonProps) => {
     iconName,
     href,
     centered = false,
-    aligned = false,
+    textLeftAligned = false,
     fullWidth = false,
     dataTestId,
     ariaLabel,
@@ -42,11 +43,11 @@ const AppButton = (props: AppButtonProps) => {
   const Btn = () => (
     <Button
       className={classNames(
+        styles.appButton,
         styles[variant],
         styles[size],
-        styles.appButton,
         centered && styles.centered,
-        aligned && styles.aligned
+        textLeftAligned && styles.textLeftAligned
       )}
       content={text}
       icon={iconName && { name: APP_ICONS[iconName] }}
@@ -60,7 +61,7 @@ const AppButton = (props: AppButtonProps) => {
 
   if (href) {
     return (
-      <a href={href}>
+      <a href={href} target="_blank" rel="noreferrer">
         <Btn />
       </a>
     )

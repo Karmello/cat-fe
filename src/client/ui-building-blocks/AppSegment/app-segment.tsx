@@ -14,6 +14,7 @@ type AppSegmentProps = {
   size?: Size
   centered?: boolean
   headerText?: string
+  headerSize?: Size
   headerIconName?: IconName
   headerRightSlot?: ReactNode
 }
@@ -24,6 +25,7 @@ const AppSegment = (props: AppSegmentProps) => {
     size,
     centered = false,
     headerText,
+    headerSize = 'S3',
     headerIconName,
     headerRightSlot,
   } = props
@@ -37,14 +39,16 @@ const AppSegment = (props: AppSegmentProps) => {
         <>
           <AppHeader
             text={headerText}
+            size={headerSize}
             iconName={headerIconName}
             rightSlot={headerRightSlot}
           />
           <AppDivider border size="S2" />
-          <AppDivider size="S4" />
+          <AppDivider />
         </>
       )}
       {children}
+      <AppDivider size="S4" />
     </div>
   )
 }
