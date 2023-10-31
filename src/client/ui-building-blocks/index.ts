@@ -32,4 +32,4 @@ export { default as AppSnackBar } from './AppSnackBar/app-snack-bar'
 export * from './constants'
 export * from './types'
 
-export { default as AppUiPreview } from './app-ui-preview'
+export { default as AppUiPreview } from './AppUiPreview/app-ui-preview'

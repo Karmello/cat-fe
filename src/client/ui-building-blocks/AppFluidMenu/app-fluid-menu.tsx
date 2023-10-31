@@ -7,7 +7,7 @@ import styles from './app-fluid-menu.module.scss'
 
 type MenuItem = {
   label: string
-  icon: string
+  icon?: string
   disabled?: boolean
   hide?: boolean
   onClick: (itemIndex: number) => boolean

@@ -43,8 +43,8 @@ export const PARAGRAPH = {
 } as Record<string, Record<Size, string>>
 
 export const ICON_SIZE = {
-  S1: '11px',
-  S2: '13px',
+  S1: '9px',
+  S2: '11px',
   S3: '16px',
   S4: '19px',
   S5: '30px',
