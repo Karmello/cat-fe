@@ -104,7 +104,7 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
       />
       <AppDivider size="S2" />
       <AppButton
-        variant="secondary"
+        variant="outlined"
         text={t('common.buttons.preview')}
         onClick={onTogglePreview}
         disabled={isCreatingQuestion}
@@ -112,7 +112,7 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
       />
       <AppDivider size="S2" />
       <AppButton
-        variant="tertiary"
+        variant="blank"
         text={t('common.buttons.reset')}
         onClick={onResetBtnClick}
         disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}

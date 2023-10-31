@@ -26,7 +26,7 @@ type AppButtonProps = {
 
 const AppButton = (props: AppButtonProps) => {
   const {
-    variant = 'primary',
+    variant = 'filled',
     text,
     size = 'S3',
     iconName,

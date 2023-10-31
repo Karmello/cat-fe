@@ -10,9 +10,9 @@ const ButtonPreview = () => {
     <>
       <AppHeader text="Variants" size="S4" dividing marginBottom />
       <AppButtonGroup>
-        <AppButton text="Primary" variant="primary" />
-        <AppButton text="Secondary" variant="secondary" />
-        <AppButton text="Tertiary" variant="tertiary" />
+        <AppButton text="Filled" variant="filled" />
+        <AppButton text="Outlined" variant="outlined" />
+        <AppButton text="Blank" variant="blank" />
         <AppButton text="Warning" variant="warning" />
         <AppButton text="Dark" variant="dark" />
       </AppButtonGroup>
@@ -34,8 +34,8 @@ const ButtonPreview = () => {
       <AppHeader text="Icon" size="S4" dividing marginBottom />
       <AppButtonGroup>
         <AppButton text="Approved" iconName="checked" />
-        <AppButton text="Share" iconName="share" variant="secondary" />
-        <AppButton iconName="forward" variant="tertiary" />
+        <AppButton text="Share" iconName="share" variant="outlined" />
+        <AppButton iconName="forward" variant="blank" />
       </AppButtonGroup>
     </>
   )

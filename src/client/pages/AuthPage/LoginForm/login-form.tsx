@@ -116,7 +116,7 @@ const LoginForm = ({ setActiveForm }: Props) => {
         />
         <AppDivider size="S2" />
         <AppButton
-          variant="tertiary"
+          variant="blank"
           text={t('common.buttons.clear')}
           disabled={isAuthenticating || !isDirty}
           fullWidth
@@ -125,7 +125,7 @@ const LoginForm = ({ setActiveForm }: Props) => {
         />
         <AppDivider size="S5" border />
         <AppButton
-          variant="secondary"
+          variant="outlined"
           text={t('authPage.login.forgotPassword')}
           disabled={isAuthenticating}
           onClick={onForgotPasswordClick}
@@ -136,7 +136,7 @@ const LoginForm = ({ setActiveForm }: Props) => {
         <AppParagraph text={t('authPage.login.dontHaveAnAccount')} centered size="S2" />
         <AppDivider size="S2" />
         <AppButton
-          variant="secondary"
+          variant="outlined"
           text={t('authPage.login.register')}
           disabled={isAuthenticating}
           onClick={onRegisterClick}

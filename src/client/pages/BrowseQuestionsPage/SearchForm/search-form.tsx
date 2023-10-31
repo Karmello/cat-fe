@@ -134,7 +134,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
             loading={isSubmitting}
           />
           <AppButton
-            variant="tertiary"
+            variant="blank"
             text={t('common.buttons.clear')}
             type="reset"
             onClick={onClearClick}

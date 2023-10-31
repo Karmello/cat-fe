@@ -30,7 +30,7 @@ const Payment = () => {
       </a>
       <AppDivider size="S4" />
       <AppButton
-        variant="secondary"
+        variant="outlined"
         text={
           authUser.config.payment
             ? t('settingsPage.payment.buttons.seeTransactionDetails')

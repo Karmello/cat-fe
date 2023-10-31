@@ -120,7 +120,7 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
         />
         <AppDivider size="S2" />
         <AppButton
-          variant="tertiary"
+          variant="blank"
           text={t('common.buttons.clear')}
           onClick={onClearClick}
           disabled={
@@ -131,7 +131,7 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
         />
         <AppDivider size="S5" border />
         <AppButton
-          variant="secondary"
+          variant="outlined"
           text={t('common.buttons.back')}
           disabled={isLoading}
           onClick={onCloseClick}

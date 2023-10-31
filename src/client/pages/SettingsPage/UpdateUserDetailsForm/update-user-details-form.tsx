@@ -98,7 +98,7 @@ const UpdateUserDetailsForm = () => {
           />
           <AppDivider size="S2" />
           <AppButton
-            variant="tertiary"
+            variant="blank"
             text={t('common.buttons.reset')}
             disabled={isUpdatingUser || !isDirty}
             onClick={onResetClick}

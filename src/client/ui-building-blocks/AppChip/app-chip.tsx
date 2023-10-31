@@ -23,7 +23,7 @@ type AppChipProps = {
 const AppChip = (props: AppChipProps) => {
   const {
     text = '',
-    variant = 'primary',
+    variant = 'filled',
     size = 'S3',
     iconName,
     centered = false,

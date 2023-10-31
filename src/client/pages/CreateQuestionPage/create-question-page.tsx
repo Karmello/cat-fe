@@ -136,7 +136,7 @@ const CreateQuestionPage = () => {
             />
             <AppDivider size="S4" />
             <AppButton
-              variant="secondary"
+              variant="outlined"
               text={t('common.buttons.example')}
               size="S2"
               onClick={onExampleClick}
@@ -150,7 +150,7 @@ const CreateQuestionPage = () => {
             <QuestionPreview formValues={getValues()} />
             <AppDivider size="S4" />
             <AppButton
-              variant="secondary"
+              variant="outlined"
               text={t('common.buttons.back')}
               onClick={onTogglePreview}
               centered

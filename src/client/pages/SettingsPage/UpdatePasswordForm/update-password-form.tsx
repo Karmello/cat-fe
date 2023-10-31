@@ -85,7 +85,7 @@ const UpdatePasswordForm = () => {
           />
           <AppDivider size="S2" />
           <AppButton
-            variant="tertiary"
+            variant="blank"
             text={t('common.buttons.clear')}
             disabled={!isDirty || isUpdatingPassword}
             onClick={e => {

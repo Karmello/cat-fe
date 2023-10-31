@@ -102,7 +102,7 @@ const ActionBtns = ({ question }: Props) => {
           disabled={!question}
           onClick={onFollowBtnClick}
           size="S2"
-          variant={question?.isRequestorFollowing ? 'primary' : 'secondary'}
+          variant={question?.isRequestorFollowing ? 'filled' : 'outlined'}
         />
       )}
       <AppButton
@@ -111,7 +111,7 @@ const ActionBtns = ({ question }: Props) => {
         iconName="share"
         onClick={onShareBtnClick}
         size="S2"
-        variant="secondary"
+        variant="outlined"
       />
     </AppButtonGroup>
   )

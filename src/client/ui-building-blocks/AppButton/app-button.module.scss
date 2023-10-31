@@ -9,19 +9,19 @@
 
 // variant
 
-.primary {
+.filled {
   background-color: var(--btn) !important;
   color: var(--btn-text) !important;
   border: 2px solid var(--btn) !important;
 }
 
-.secondary {
+.outlined {
   background-color: transparent !important;
   color: var(--text) !important;
   border: 2px solid var(--border) !important;
 }
 
-.tertiary {
+.blank {
   background-color: transparent !important;
   color: var(--text) !important;
   border: 2px solid transparent !important;

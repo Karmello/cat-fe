@@ -144,7 +144,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
         />
         <AppDivider size="S2" />
         <AppButton
-          variant="tertiary"
+          variant="blank"
           type="reset"
           text={t('common.buttons.clear')}
           onClick={onClearClick}
@@ -160,7 +160,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
       />
       <AppDivider size="S2" />
       <AppButton
-        variant="secondary"
+        variant="outlined"
         text={t('authPage.register.login')}
         onClick={onLoginClick}
         centered

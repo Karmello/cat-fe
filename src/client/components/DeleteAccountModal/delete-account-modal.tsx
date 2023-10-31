@@ -65,7 +65,7 @@ const DeleteAccountModal = () => {
             onClick={onProceedClick}
           />
           <AppButton
-            variant="tertiary"
+            variant="blank"
             text={t('common.buttons.cancel')}
             disabled={isFetching}
             onClick={onCancelClick}

@@ -92,7 +92,7 @@ const AppList = ({
           <>
             <AppDivider size="S5" />
             <AppButton
-              variant="secondary"
+              variant="outlined"
               iconName="scrollTop"
               size="S2"
               centered

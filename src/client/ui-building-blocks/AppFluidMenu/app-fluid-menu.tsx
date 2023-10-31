@@ -40,7 +40,7 @@ const AppFluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props
             return (
               <div data-testid="menu-item" key={i} className={styles.menuItem}>
                 <AppButton
-                  variant={isActive ? 'primary' : 'tertiary'}
+                  variant={isActive ? 'filled' : 'blank'}
                   data-testid="fluid-menu-btn"
                   fullWidth
                   aligned

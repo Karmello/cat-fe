@@ -37,7 +37,7 @@ export type Size = 'S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S6' | 'S7'
 
 export type Alignment = 'left' | 'right' | 'center'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning' | 'dark'
+export type ButtonVariant = 'filled' | 'outlined' | 'blank' | 'warning' | 'dark'
 
 export type ButtonType = 'button' | 'submit' | 'reset'
 

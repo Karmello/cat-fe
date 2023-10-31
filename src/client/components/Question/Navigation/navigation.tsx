@@ -94,7 +94,7 @@ const Navigation = ({
   return (
     <AppButtonGroup>
       <AppButton
-        variant="tertiary"
+        variant="blank"
         iconName="prev"
         size="S1"
         disabled={isInReanswerMode}
@@ -102,7 +102,7 @@ const Navigation = ({
         id="question-nav-prev"
       />
       <AppButton
-        variant="tertiary"
+        variant="blank"
         size="S2"
         text={
           totalPages > 1
@@ -112,7 +112,7 @@ const Navigation = ({
         disabled={isInReanswerMode}
       />
       <AppButton
-        variant="tertiary"
+        variant="blank"
         iconName="next"
         size="S1"
         disabled={isInReanswerMode}

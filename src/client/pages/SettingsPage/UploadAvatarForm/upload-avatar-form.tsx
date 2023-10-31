@@ -144,7 +144,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
         </div>
         <div>
           <AppButton
-            variant="secondary"
+            variant="outlined"
             text={t('settingsPage.buttons.open')}
             disabled={isLoading}
             onClick={onOpenClick}
@@ -196,7 +196,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
           />
           <AppDivider size="S2" />
           <AppButton
-            variant="secondary"
+            variant="outlined"
             text={t('common.buttons.reset')}
             disabled={disabled}
             onClick={onResetClick}
@@ -204,7 +204,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
           />
           <AppDivider size="S2" />
           <AppButton
-            variant="secondary"
+            variant="outlined"
             text={t('common.buttons.cancel')}
             disabled={disabled}
             onClick={onCancelClick}
