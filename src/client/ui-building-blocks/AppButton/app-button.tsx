@@ -48,7 +48,7 @@ const AppButton = (props: AppButtonProps) => {
         styles[variant],
         styles[size],
         centered && classes.centeredItem,
-        textLeftAligned && styles.textLeftAligned
+        textLeftAligned && classes.textLeftAligned
       )}
       content={text}
       icon={iconName && { name: APP_ICONS[iconName] }}

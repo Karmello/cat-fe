@@ -9,23 +9,6 @@ input {
 
 button {
   white-space: nowrap;
-
-  i {
-    position: relative;
-
-    &.icon {
-      top: 1px;
-
-      &.check {
-        top: 2px;
-      }
-
-      &.left.chevron,
-      &.right.chevron {
-        top: 0px;
-      }
-    }
-  }
 }
 
 // controls
