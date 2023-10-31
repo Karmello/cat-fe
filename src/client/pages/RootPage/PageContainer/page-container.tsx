@@ -13,7 +13,7 @@ const PageContainer = ({ children }: Props) => {
     <div data-testid="page-container" className={styles.pageContainer}>
       <AppDivider />
       {children}
-      <AppDivider size="S6" />
+      <AppDivider size="large" />
     </div>
   )
 }

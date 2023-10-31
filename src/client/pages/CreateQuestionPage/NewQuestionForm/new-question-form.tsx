@@ -50,9 +50,9 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
       <TextInput isLoading={isCreatingQuestion} />
       <AppDivider />
       <CategoriesAutocomplete isLoading={isCreatingQuestion} />
-      <AppDivider size="S4" />
+      <AppDivider size="large" />
       <CanBeReansweredCheckbox />
-      <AppDivider size="S4" />
+      <AppDivider size="large" />
       {type === QuestionType.SingleChoice && (
         <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
       )}
@@ -65,12 +65,12 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
       {type === QuestionType.Rating && (
         <>
           <NumOfOptionsSlider step={5} min={5} max={10} />
-          <AppDivider size="S4" />
+          <AppDivider size="large" />
         </>
       )}
       {type === QuestionType.MultiChoiceExact && (
         <>
-          <AppDivider size="S5" />
+          <AppDivider size="large" />
           <NumOfSelectableOptionsSlider
             min={2}
             max={numOfOptions - 1}
@@ -80,7 +80,7 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
       )}
       {type === QuestionType.MultiChoiceRange && (
         <>
-          <AppDivider size="S5" />
+          <AppDivider size="large" />
           <RangeOfSelectableOptionsSlider
             min={1}
             max={numOfOptions}
@@ -90,11 +90,11 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
       )}
       {type !== QuestionType.Rating && (
         <>
-          <AppDivider size="S5" />
+          <AppDivider size="large" />
           <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
         </>
       )}
-      <AppDivider size="S4" />
+      <AppDivider size="large" />
       <AppButton
         type="submit"
         loading={isCreatingQuestion}
@@ -102,7 +102,7 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
         centered
         fullWidth
       />
-      <AppDivider size="S2" />
+      <AppDivider size="small" />
       <AppButton
         variant="outlined"
         text={t('common.buttons.preview')}
@@ -110,7 +110,7 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
         disabled={isCreatingQuestion}
         fullWidth
       />
-      <AppDivider size="S2" />
+      <AppDivider size="small" />
       <AppButton
         variant="blank"
         text={t('common.buttons.reset')}

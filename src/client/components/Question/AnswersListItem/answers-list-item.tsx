@@ -83,14 +83,13 @@ const AnswersListItem = ({
         </div>
         {count?.percentage ? (
           <div>
-            <AppDivider size="S2" />
-            <AppChip text={count.percentage + '%'} size="S1" />
-            <AppChip text={count.item} size="S1" />
-            {/* {marked ? <AppChip iconName="checked" size="S1" /> : null} */}
+            <AppDivider size="small" />
+            <AppChip text={count.percentage + '%'} size="small" />
+            <AppChip text={count.item} size="small" />
           </div>
         ) : null}
       </div>
-      <AppDivider size="S2" />
+      <AppDivider size="small" />
       {count && last ? (
         <>
           <AppDivider />

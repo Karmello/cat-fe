@@ -1,59 +1,49 @@
-import { AppHeader } from 'client/ui-building-blocks'
+import { AppHeader, AppSegment } from 'client/ui-building-blocks'
 
 const HeaderPreview = () => {
   return (
     <>
-      <AppHeader text="Default" size="S4" dividing marginBottom />
-      <AppHeader text="This is size 1 header" size="S1" marginBottom="S1" centered />
-      <AppHeader text="This is size 2 header" size="S2" marginBottom="S1" centered />
-      <AppHeader text="This is size 3 header" size="S3" marginBottom="S1" centered />
-      <AppHeader text="This is size 4 header" size="S4" marginBottom="S1" centered />
-      <AppHeader text="This is size 5 header" size="S5" marginBottom="S1" centered />
-      <AppHeader text="This is size 6 header" size="S6" marginBottom="S1" centered />
-
-      <AppHeader text="With icon" size="S4" dividing marginBottom />
-      <AppHeader
-        text="This is size 1 header with icon"
-        size="S1"
-        iconName="checked"
-        marginBottom="S1"
-        centered
-      />
-      <AppHeader
-        text="This is size 2 header with icon"
-        size="S2"
-        iconName="checked"
-        marginBottom="S1"
-        centered
-      />
-      <AppHeader
-        text="This is size 3 header with icon"
-        size="S3"
-        iconName="checked"
-        marginBottom="S1"
-        centered
-      />
-      <AppHeader
-        text="This is size 4 header with icon"
-        size="S4"
-        iconName="checked"
-        marginBottom="S1"
-        centered
-      />
-      <AppHeader
-        text="This is size 5 header with icon"
-        size="S5"
-        iconName="checked"
-        marginBottom="S1"
-        centered
-      />
-      <AppHeader
-        text="This is size 6 header with icon"
-        size="S6"
-        iconName="checked"
-        marginBottom="S1"
-        centered
-      />
+      <AppSegment headerText="Default">
+        <AppHeader text="Small header" size="small" marginBottom="small" centered />
+        <AppHeader text="Medium header" size="medium" marginBottom="small" centered />
+        <AppHeader text="Large header" size="large" marginBottom="small" centered />
+        <AppHeader
+          text="Extra large header"
+          size="xlarge"
+          marginBottom="small"
+          centered
+        />
+      </AppSegment>
+      <AppSegment headerText="With icon">
+        <AppHeader
+          text="Small header with icon"
+          size="small"
+          iconName="checked"
+          marginBottom="small"
+          centered
+        />
+        <AppHeader
+          text="Medium header with icon"
+          size="medium"
+          iconName="checked"
+          marginBottom="small"
+          centered
+        />
+        <AppHeader
+          text="Large header with icon"
+          size="large"
+          iconName="checked"
+          marginBottom="small"
+          centered
+        />
+        <AppHeader
+          text="Extra large header with icon"
+          size="xlarge"
+          iconName="checked"
+          marginBottom="small"
+          centered
+        />
+      </AppSegment>
     </>
   )
 }

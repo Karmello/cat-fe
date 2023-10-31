@@ -55,7 +55,7 @@ const RandomQuestionPage = () => {
     !isLoadingRandomIds && !isFetchingRandomIds && randomIdsData?.data?.length === 0
 
   return (
-    <AppSegment size="S4" centered>
+    <AppSegment size="large" centered>
       {displayQuestion && <Question questionId={questionId} />}
       <AppLoader active={isLoadingRandomIds || isFetchingRandomIds}>
         {nothingToDisplay && (
@@ -69,7 +69,7 @@ const RandomQuestionPage = () => {
               text={t('common.buttons.refresh')}
               onClick={fetchRandomIds}
               centered
-              size="S2"
+              size="small"
             />
           </>
         )}

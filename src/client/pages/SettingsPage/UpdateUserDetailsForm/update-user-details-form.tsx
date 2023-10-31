@@ -77,7 +77,7 @@ const UpdateUserDetailsForm = () => {
 
   return (
     <FormProvider {...form}>
-      <AppSegment centered size="S3">
+      <AppSegment centered size="medium">
         <Form onSubmit={onSubmit}>
           <NewEmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
           <AppDivider />
@@ -88,7 +88,7 @@ const UpdateUserDetailsForm = () => {
           <CountryAutocomplete isLoading={isUpdatingUser} />
           <AppDivider />
           <SexCheckbox isLoading={isUpdatingUser} />
-          <AppDivider size="S4" />
+          <AppDivider size="large" />
           <AppButton
             text={t('common.buttons.save')}
             loading={isUpdatingUser}
@@ -96,7 +96,7 @@ const UpdateUserDetailsForm = () => {
             type="submit"
             fullWidth
           />
-          <AppDivider size="S2" />
+          <AppDivider size="small" />
           <AppButton
             variant="blank"
             text={t('common.buttons.reset')}

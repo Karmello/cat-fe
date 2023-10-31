@@ -51,7 +51,7 @@ const QuestionListItem = (props: Props) => {
             />
           </div>
           <div>
-            <UserAvatar userId={item.creatorId.toString()} size="S2" rounded />
+            <UserAvatar userId={item.creatorId.toString()} size="small" rounded />
           </div>
         </div>
         <div>
@@ -61,7 +61,7 @@ const QuestionListItem = (props: Props) => {
                 count: item.submittedTimes,
               })}
               color="secondary"
-              size="S2"
+              size="small"
             />
           ) : null}
           {displayCreatedAtInfo && (
@@ -70,7 +70,7 @@ const QuestionListItem = (props: Props) => {
                 timePassed: humanizeFromToNow(item.createdAt, i18n.language),
               })}
               color="secondary"
-              size="S2"
+              size="small"
             />
           )}
           {item.requestorAnsweredAt ? (
@@ -79,7 +79,7 @@ const QuestionListItem = (props: Props) => {
                 timePassed: humanizeFromToNow(item.requestorAnsweredAt, i18n.language),
               })}
               color="secondary"
-              size="S2"
+              size="small"
             />
           ) : null}
           {displayTerminatedAtInfo ? (
@@ -88,7 +88,7 @@ const QuestionListItem = (props: Props) => {
                 timePassed: humanizeFromToNow(item.terminatedAt, i18n.language),
               })}
               color="secondary"
-              size="S2"
+              size="small"
             />
           ) : null}
         </div>

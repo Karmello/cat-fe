@@ -25,19 +25,19 @@ const AppUiPreview = () => {
 
   return (
     <>
-      <AppDivider size="S4" />
-      <AppSegment size="S5" centered>
+      <AppDivider size="large" />
+      <AppSegment size="large" centered>
         <>
           <AppHeader
             text="UI Building Blocks"
-            size="S5"
+            size="large"
             dividing
             marginBottom
             iconName="settings"
           />
           <AppParagraph
             text="UI wrapper components around Semantic UI React to create a bridge between application components and external UI framework and thus keep all UI logic in a separated place."
-            marginBottom="S4"
+            marginBottom="large"
           />
           <AppFluidMenu
             menuItems={[

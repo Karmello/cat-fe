@@ -1,77 +1,9 @@
 import { IconName, Size } from './types'
 
-export const HEADER = {
-  FONT_SIZE: {
-    S1: '14px',
-    S2: '17px',
-    S3: '19px',
-    S4: '23px',
-    S5: '36px',
-    S6: '51px',
-  },
-  LINE_HEIGHT: {
-    S1: 'auto',
-    S2: '21px',
-    S3: '23px',
-    S4: '26px',
-    S5: '30px',
-    S6: '50px',
-  },
-} as Record<string, Record<Size, string>>
-
-export const PARAGRAPH = {
-  FONT_SIZE: {
-    S1: '12px',
-    S2: '15px',
-    S3: '18px',
-    S4: '21px',
-    S5: '35px',
-    S6: '50px',
-  },
-  LINE_HEIGHT: {
-    S1: 'auto',
-    S2: '21px',
-    S3: '24px',
-    S4: 'auto',
-    S5: 'auto',
-    S6: 'auto',
-  },
-} as Record<string, Record<Size, string>>
-
-export const ICON_SIZE = {
-  S1: '9px',
-  S2: '11px',
-  S3: '16px',
-  S4: '19px',
-  S5: '30px',
-  S6: '40px',
-} as Record<Size, string>
-
-export const ICON_MARGIN_LEFT = {
-  S1: '5px',
-  S2: '6px',
-  S3: '8px',
-  S4: '10px',
-  S5: '12px',
-  S6: '16px',
-} as Record<Size, string>
-
-export const SEGMENT_SIZE = {
-  S1: '350px',
-  S2: '500px',
-  S3: '700px',
-  S4: '1100px',
-  S5: '1350px',
-  S6: '1600px',
-} as Record<Size, string>
-
 export const AVATAR_DISPLAY_SIZE = {
-  S1: { width: '40px', height: '40px' },
-  S2: { width: '65px', height: '65px' },
-  S3: { width: '100px', height: '100px' },
-  S4: { width: '150px', height: '150px' },
-  S5: { width: '200px', height: '200px' },
-  S6: { width: '300px', height: '300px' },
+  small: { width: '65px', height: '65px' },
+  medium: { width: '100px', height: '100px' },
+  large: { width: '300px', height: '300px' },
 } as Record<Size, { width: string; height: string }>
 
 export const APP_ICONS = {

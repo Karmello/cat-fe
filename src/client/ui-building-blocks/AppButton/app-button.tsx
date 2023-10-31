@@ -2,7 +2,7 @@ import classNames from 'classnames'
 
 import { Button } from 'client/semantic-imports'
 
-import { IconName, APP_ICONS, Size, PARAGRAPH, ButtonVariant, ButtonType } from '..'
+import { IconName, APP_ICONS, Size, ButtonVariant, ButtonType } from '..'
 
 import styles from './app-button.module.scss'
 import classes from '../classes.module.scss'
@@ -30,7 +30,7 @@ const AppButton = (props: AppButtonProps) => {
   const {
     variant = 'filled',
     text,
-    size = 'S3',
+    size = 'medium',
     iconName,
     href,
     centered = false,
@@ -56,7 +56,6 @@ const AppButton = (props: AppButtonProps) => {
       data-testid={dataTestId}
       aria-label={ariaLabel}
       {...rest}
-      style={{ fontSize: PARAGRAPH.FONT_SIZE[size] }}
     />
   )
 

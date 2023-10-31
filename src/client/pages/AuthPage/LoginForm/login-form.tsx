@@ -105,7 +105,7 @@ const LoginForm = ({ setActiveForm }: Props) => {
         <UsernameInput isLoading={isAuthenticating} />
         <AppDivider />
         <PasswordInput isLoading={isAuthenticating} />
-        <AppDivider size="S4" />
+        <AppDivider size="large" />
         <AppButton
           text={t('common.buttons.submit')}
           type="submit"
@@ -114,7 +114,7 @@ const LoginForm = ({ setActiveForm }: Props) => {
           fullWidth
           centered
         />
-        <AppDivider size="S2" />
+        <AppDivider size="small" />
         <AppButton
           variant="blank"
           text={t('common.buttons.clear')}
@@ -123,25 +123,29 @@ const LoginForm = ({ setActiveForm }: Props) => {
           centered
           onClick={onClearClick}
         />
-        <AppDivider size="S5" border />
+        <AppDivider size="large" border />
         <AppButton
           variant="outlined"
           text={t('authPage.login.forgotPassword')}
           disabled={isAuthenticating}
           onClick={onForgotPasswordClick}
           centered
-          size="S2"
+          size="small"
         />
-        <AppDivider size="S4" />
-        <AppParagraph text={t('authPage.login.dontHaveAnAccount')} centered size="S2" />
-        <AppDivider size="S2" />
+        <AppDivider size="large" />
+        <AppParagraph
+          text={t('authPage.login.dontHaveAnAccount')}
+          centered
+          size="small"
+        />
+        <AppDivider size="small" />
         <AppButton
           variant="outlined"
           text={t('authPage.login.register')}
           disabled={isAuthenticating}
           onClick={onRegisterClick}
           centered
-          size="S2"
+          size="small"
         />
       </Form>
     </FormProvider>

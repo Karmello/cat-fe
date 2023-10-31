@@ -117,7 +117,7 @@ const CreateQuestionPage = () => {
       <AppSegment
         headerText={t('createQuestionPage.header')}
         headerIconName="write"
-        size="S4"
+        size="large"
         centered
       >
         {!displayPreview && (
@@ -132,23 +132,23 @@ const CreateQuestionPage = () => {
                   alt="Create new query"
                 />
               }
-              size="S2"
+              size="small"
             />
-            <AppDivider size="S4" />
+            <AppDivider size="large" />
             <AppButton
               variant="outlined"
               text={t('common.buttons.example')}
-              size="S2"
+              size="small"
               onClick={onExampleClick}
               disabled={isCreatingQuestion}
             />
-            <AppDivider size="S4" />
+            <AppDivider size="large" />
           </>
         )}
         {displayPreview && (
           <>
             <QuestionPreview formValues={getValues()} />
-            <AppDivider size="S4" />
+            <AppDivider size="large" />
             <AppButton
               variant="outlined"
               text={t('common.buttons.back')}

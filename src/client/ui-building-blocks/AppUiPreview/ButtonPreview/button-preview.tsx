@@ -8,7 +8,7 @@ import {
 const ButtonPreview = () => {
   return (
     <>
-      <AppSegment headerText="Variants" headerSize="S4">
+      <AppSegment headerText="Variants">
         <AppButtonGroup>
           <AppButton text="Filled" variant="filled" />
           <AppButton text="Outlined" variant="outlined" />
@@ -17,7 +17,7 @@ const ButtonPreview = () => {
           <AppButton text="Dark" variant="dark" />
         </AppButtonGroup>
       </AppSegment>
-      <AppSegment headerText="Disabled" headerSize="S4">
+      <AppSegment headerText="Disabled">
         <AppButtonGroup>
           <AppButton text="Filled" variant="filled" disabled />
           <AppButton text="Outlined" variant="outlined" disabled />
@@ -26,33 +26,33 @@ const ButtonPreview = () => {
           <AppButton text="Dark" variant="dark" disabled />
         </AppButtonGroup>
       </AppSegment>
-      <AppSegment headerText="Loading" headerSize="S4">
+      <AppSegment headerText="Loading">
         <AppButton text="Fetch" loading />
       </AppSegment>
-      <AppSegment headerText="Sizes" headerSize="S4">
+      <AppSegment headerText="Sizes">
         <AppButtonGroup>
-          <AppButton text="Size 2" size="S2" />
-          <AppButton text="Size 3" size="S3" />
-          <AppButton text="Size 4" size="S4" />
+          <AppButton text="Small" size="small" />
+          <AppButton text="Medium" size="medium" />
+          <AppButton text="Large" size="large" />
         </AppButtonGroup>
         <AppDivider />
         <AppButton text="Full width" fullWidth />
       </AppSegment>
-      <AppSegment headerText="Alignment" headerSize="S4">
+      <AppSegment headerText="Alignment">
         <AppButton text="Left aligned" />
         <AppDivider />
         <AppButton text="Centered" centered />
         <AppDivider />
         <AppButton text="Text left aligned" fullWidth textLeftAligned />
       </AppSegment>
-      <AppSegment headerText="Icon" headerSize="S4">
+      <AppSegment headerText="Icon">
         <AppButtonGroup>
           <AppButton text="Approved" iconName="checked" />
           <AppButton text="Share" iconName="share" variant="outlined" />
           <AppButton iconName="forward" variant="blank" />
         </AppButtonGroup>
       </AppSegment>
-      <AppSegment headerText="Link" headerSize="S4">
+      <AppSegment headerText="Link">
         <AppButton
           text="Google"
           variant="outlined"

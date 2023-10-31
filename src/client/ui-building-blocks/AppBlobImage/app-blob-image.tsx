@@ -15,7 +15,7 @@ type Props = {
 
 const AppBlobImage = ({
   src,
-  size = 'S3',
+  size = 'medium',
   rounded = true,
   defaultImg,
   onClick,

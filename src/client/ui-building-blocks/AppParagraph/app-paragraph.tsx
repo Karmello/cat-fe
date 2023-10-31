@@ -2,7 +2,7 @@ import classNames from 'classnames'
 
 import { AppDivider, AppPlaceHolder } from 'client/ui-building-blocks'
 
-import { TextColor, TextDecoration, HEADER, PARAGRAPH, Size } from '..'
+import { TextColor, TextDecoration, Size } from '..'
 
 import styles from './app-paragraph.module.scss'
 import classes from '../classes.module.scss'
@@ -16,7 +16,6 @@ type AppParagraphProps = {
   centered?: boolean
   loading?: boolean
   disabled?: boolean
-  isHeader?: boolean
   highlightOnHover?: boolean
   dataTestId?: string
   onClick?: (e) => void
@@ -25,14 +24,13 @@ type AppParagraphProps = {
 const AppParagraph = (props: AppParagraphProps) => {
   const {
     text,
-    size = 'S3',
+    size = 'medium',
     marginBottom = false,
     color = 'primary',
     decoration,
     centered = false,
     loading = false,
     disabled = false,
-    isHeader = false,
     highlightOnHover = false,
     dataTestId,
     onClick,
@@ -44,27 +42,24 @@ const AppParagraph = (props: AppParagraphProps) => {
         <p
           className={classNames(
             styles.appParagraph,
-            centered && classes.centeredText,
+            styles[size],
             styles[color],
+            centered && classes.centeredText,
             !disabled && highlightOnHover && styles.highlightOnHover,
             decoration && styles[decoration],
             !disabled && onClick && styles.pointer,
             loading && styles.loading,
             disabled && styles.disabled
           )}
-          style={{
-            fontSize: !isHeader ? PARAGRAPH.FONT_SIZE[size] : HEADER.FONT_SIZE[size],
-            lineHeight: !isHeader
-              ? PARAGRAPH.LINE_HEIGHT[size]
-              : HEADER.LINE_HEIGHT[size],
-          }}
           onClick={onClick}
           data-testid={dataTestId}
         >
           {!loading ? text : '...'}
         </p>
       </AppPlaceHolder>
-      {marginBottom && <AppDivider size={marginBottom === true ? 'S3' : marginBottom} />}
+      {marginBottom && (
+        <AppDivider size={marginBottom === true ? 'medium' : marginBottom} />
+      )}
     </>
   )
 }

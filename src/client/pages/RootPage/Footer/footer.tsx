@@ -40,21 +40,21 @@ const Footer = () => {
               text={t('rootPage.footer.section1.header')}
               centered
               color="light"
-              size="S2"
+              size="small"
               decoration="underlined"
-              marginBottom="S2"
+              marginBottom="small"
             />
             <AppParagraph
               text={t('rootPage.footer.section1.content')}
               color="light"
-              size="S2"
+              size="small"
               marginBottom
             />
             <AppButton
               variant="dark"
               text={t('common.buttons.more')}
               centered
-              size="S2"
+              size="small"
               onClick={onAboutMoreClick}
             />
             <AppDivider />
@@ -65,16 +65,21 @@ const Footer = () => {
               centered
               decoration="underlined"
               color="light"
-              size="S2"
-              marginBottom="S2"
+              size="small"
+              marginBottom="small"
             />
             <AppParagraph
               text={t('rootPage.footer.section2.content')}
               color="light"
-              size="S2"
+              size="small"
               marginBottom
             />
-            <AppButton text={APP_EMAIL} centered size="S2" href={'mailto:' + APP_EMAIL} />
+            <AppButton
+              text={APP_EMAIL}
+              centered
+              size="small"
+              href={'mailto:' + APP_EMAIL}
+            />
             <AppDivider />
           </div>
           <div>
@@ -83,13 +88,13 @@ const Footer = () => {
               centered
               decoration="underlined"
               color="light"
-              size="S2"
-              marginBottom="S2"
+              size="small"
+              marginBottom="small"
             />
             <AppParagraph
               text={t('rootPage.footer.section3.content')}
               color="light"
-              size="S2"
+              size="small"
               marginBottom
             />
             <AppImage

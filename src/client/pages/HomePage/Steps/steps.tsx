@@ -38,9 +38,9 @@ const Steps = () => {
           <AppHeader
             text={t('homePage.steps.browse.title')}
             iconName="search"
-            size="S4"
+            size="large"
             dividing
-            marginBottom="S2"
+            marginBottom="small"
           />
           <AppParagraph text={t('homePage.steps.browse.description')} marginBottom />
           <AppButton
@@ -53,9 +53,9 @@ const Steps = () => {
           <AppHeader
             text={t('homePage.steps.create.title')}
             iconName="write"
-            size="S4"
+            size="large"
             dividing
-            marginBottom="S2"
+            marginBottom="small"
           />
           <AppParagraph text={t('homePage.steps.create.description')} marginBottom />
           <AppButton
@@ -70,9 +70,9 @@ const Steps = () => {
           <AppHeader
             text={t('homePage.steps.answer.title')}
             iconName="checked"
-            size="S4"
+            size="large"
             dividing
-            marginBottom="S2"
+            marginBottom="small"
           />
           <AppParagraph text={t('homePage.steps.answer.description')} />
         </div>
@@ -80,9 +80,9 @@ const Steps = () => {
           <AppHeader
             text={t('homePage.steps.share.title')}
             iconName="share"
-            size="S4"
+            size="large"
             dividing
-            marginBottom="S2"
+            marginBottom="small"
           />
           <AppParagraph text={t('homePage.steps.share.description')} />
         </div>

@@ -28,7 +28,7 @@ const Payment = () => {
           centered
         />
       </a>
-      <AppDivider size="S4" />
+      <AppDivider size="large" />
       <AppButton
         variant="outlined"
         text={

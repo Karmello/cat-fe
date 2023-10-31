@@ -38,7 +38,7 @@ const AccountActivationMsg = () => {
   if (!authUser || isAccountConfirmed(accountStatus)) return null
 
   return (
-    <AppSegment size="S2" centered>
+    <AppSegment size="small" centered>
       <AppMessageBox
         paragraphs={[t('rootPage.activationBox.description')]}
         buttonNode={
@@ -50,7 +50,7 @@ const AccountActivationMsg = () => {
           />
         }
       />
-      <AppDivider size="S4" />
+      <AppDivider size="large" />
     </AppSegment>
   )
 }

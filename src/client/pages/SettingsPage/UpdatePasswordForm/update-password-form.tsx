@@ -70,12 +70,12 @@ const UpdatePasswordForm = () => {
 
   return (
     <FormProvider {...form}>
-      <AppSegment centered size="S3">
+      <AppSegment centered size="medium">
         <Form onSubmit={onSubmit}>
           <CurrentPasswordInput isLoading={isUpdatingPassword} />
           <AppDivider />
           <NewPasswordInput isLoading={isUpdatingPassword} />
-          <AppDivider size="S4" />
+          <AppDivider size="large" />
           <AppButton
             text={t('common.buttons.save')}
             type="submit"
@@ -83,7 +83,7 @@ const UpdatePasswordForm = () => {
             loading={isUpdatingPassword}
             fullWidth
           />
-          <AppDivider size="S2" />
+          <AppDivider size="small" />
           <AppButton
             variant="blank"
             text={t('common.buttons.clear')}

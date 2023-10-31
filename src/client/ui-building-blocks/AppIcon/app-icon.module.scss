@@ -10,4 +10,25 @@
   &.pointer {
     cursor: pointer !important;
   }
+
+  // size
+  &.small {
+    font-size: 14px !important;
+    margin: 0 0 3px 6px !important;
+  }
+
+  &.medium {
+    font-size: 17px !important;
+    margin: 0 0 4px 7px !important;
+  }
+
+  &.large {
+    font-size: 21px !important;
+    margin: 0 0 3px 8px !important;
+  }
+
+  &.xlarge {
+    font-size: 38px !important;
+    margin: 0 0 4px 10px !important;
+  }
 }

@@ -100,7 +100,7 @@ const AppNavigation = ({
         }}
         pageItem={{ content: PageSelect }}
       />
-      <AppDivider size="S4" />
+      <AppDivider size="large" />
     </div>
   )
 }

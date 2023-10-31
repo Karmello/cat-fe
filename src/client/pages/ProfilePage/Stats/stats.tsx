@@ -47,16 +47,16 @@ const Stats = ({ data }: Props) => {
     <>
       <AppSectionLayout padded>
         <div>
-          <AppHeader text={formatNumber(data?.count?.questions)} size="S6" centered />
-          <AppDivider size="S1" />
+          <AppHeader text={formatNumber(data?.count?.questions)} size="large" centered />
+          <AppDivider size="small" />
           <AppParagraph
             text={t('profilePage.stats.question', { count: data?.count.questions })}
             centered
           />
         </div>
         <div>
-          <AppHeader text={formatNumber(data?.count?.answers)} size="S6" centered />
-          <AppDivider size="S1" />
+          <AppHeader text={formatNumber(data?.count?.answers)} size="large" centered />
+          <AppDivider size="small" />
           <AppParagraph
             text={t('profilePage.stats.answer', { count: data?.count.answers })}
             centered
@@ -70,7 +70,7 @@ const Stats = ({ data }: Props) => {
         onClick={onUserQuestionsClick}
         centered
       />
-      <AppDivider size="S4" />
+      <AppDivider size="large" />
     </>
   )
 }

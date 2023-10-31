@@ -60,7 +60,7 @@ const AppFormInput = (props: AppFormInputProps) => {
         autoComplete={autoComplete}
         spellCheck={spellCheck}
         disabled={disabled}
-        label={<AppParagraph text={label} size="S2" marginBottom="S2" />}
+        label={<AppParagraph text={label} size="small" marginBottom="small" />}
         error={
           errorTooltip
             ? error
@@ -78,10 +78,17 @@ const AppFormInput = (props: AppFormInputProps) => {
             onClick={handlePasswordVisibilityToggle}
             disabled={disabled}
             pointer
+            size="small"
           />
         )}
         {!isPassword && isClearable && value && (
-          <AppIcon name="close" onClick={onClearText} disabled={disabled} pointer />
+          <AppIcon
+            name="close"
+            onClick={onClearText}
+            disabled={disabled}
+            pointer
+            size="small"
+          />
         )}
       </div>
     </div>

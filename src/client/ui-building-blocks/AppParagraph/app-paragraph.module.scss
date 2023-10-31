@@ -50,4 +50,27 @@
   &.disabled {
     opacity: 0.5;
   }
+
+  // size
+
+  &.small {
+    font-size: 15px;
+    letter-spacing: 0.25px;
+  }
+
+  &.medium {
+    font-size: 19px;
+    line-height: 25px;
+    letter-spacing: 0.5px;
+  }
+
+  &.large {
+    font-size: 24px;
+    letter-spacing: 0.75px;
+  }
+
+  &.xlarge {
+    font-size: 50px;
+    letter-spacing: 1px;
+  }
 }

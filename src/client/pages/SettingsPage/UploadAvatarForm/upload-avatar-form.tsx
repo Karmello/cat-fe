@@ -125,7 +125,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const { minZoom, maxZoom } = cropperDefaults
 
   return (
-    <AppSegment size="S4" centered>
+    <AppSegment size="large" centered>
       <input
         id={IMAGE_INPUT_ID}
         type="file"
@@ -150,13 +150,13 @@ const UploadAvatarForm = ({ userId }: Props) => {
             onClick={onOpenClick}
             fullWidth
           />
-          <AppDivider size="S4" />
+          <AppDivider size="large" />
           <AppHeader
             text={t('settingsPage.avatar.sliders.zoom')}
-            size="S2"
+            size="small"
             disabled={disabled}
           />
-          <AppDivider size="S2" />
+          <AppDivider size="small" />
           <div className={styles.slider}>
             <Slider
               value={cropper.zoom}
@@ -171,10 +171,10 @@ const UploadAvatarForm = ({ userId }: Props) => {
           <AppDivider />
           <AppHeader
             text={t('settingsPage.avatar.sliders.rotation')}
-            size="S2"
+            size="small"
             disabled={disabled}
           />
-          <AppDivider size="S2" />
+          <AppDivider size="small" />
           <div className={styles.slider}>
             <Slider
               value={cropper.rotation}
@@ -186,7 +186,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
               onChange={onRotationChange}
             />
           </div>
-          <AppDivider size="S4" />
+          <AppDivider size="large" />
           <AppButton
             text={t('settingsPage.buttons.upload')}
             onClick={onUploadClick}
@@ -194,7 +194,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             fullWidth
             loading={isLoading}
           />
-          <AppDivider size="S2" />
+          <AppDivider size="small" />
           <AppButton
             variant="outlined"
             text={t('common.buttons.reset')}
@@ -202,7 +202,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             onClick={onResetClick}
             fullWidth
           />
-          <AppDivider size="S2" />
+          <AppDivider size="small" />
           <AppButton
             variant="outlined"
             text={t('common.buttons.cancel')}

@@ -1,58 +1,65 @@
 .appButton {
   margin: 0 !important;
-  border-radius: 6px !important;
+
+  > i {
+    margin-right: 12px !important;
+  }
+
+  // variant
+
+  &.filled {
+    background-color: var(--btn) !important;
+    color: var(--btn-text) !important;
+    border: 2px solid var(--btn) !important;
+  }
+
+  &.outlined {
+    background-color: transparent !important;
+    color: var(--text) !important;
+    border: 2px solid var(--border) !important;
+  }
+
+  &.blank {
+    background-color: transparent !important;
+    color: var(--text) !important;
+    border: 2px solid transparent !important;
+  }
+
+  &.warning {
+    background-color: var(--warning-btn) !important;
+    color: var(--warning-btn-text) !important;
+    border: 2px solid var(--warning-btn) !important;
+  }
+
+  &.dark {
+    background-color: var(--dark-bg) !important;
+    color: var(--light-text) !important;
+    border: 2px solid var(--light-border) !important;
+  }
+
+  // size
+
+  &.small {
+    font-size: 15px !important;
+    letter-spacing: 0.25px !important;
+    padding-top: 12px !important;
+    padding-bottom: 11px !important;
+    border-radius: 6px !important;
+  }
+
+  &.medium {
+    font-size: 19px !important;
+    letter-spacing: 0.5px !important;
+    padding-top: 16px !important;
+    padding-bottom: 14px !important;
+    border-radius: 7px !important;
+  }
+
+  &.large {
+    font-size: 24px !important;
+    letter-spacing: 0.75px !important;
+    padding-top: 21px !important;
+    padding-bottom: 19px !important;
+    border-radius: 8px !important;
+  }
 }
-
-.appButton > i {
-  margin-right: 12px !important;
-}
-
-// variant
-
-.filled {
-  background-color: var(--btn) !important;
-  color: var(--btn-text) !important;
-  border: 2px solid var(--btn) !important;
-}
-
-.outlined {
-  background-color: transparent !important;
-  color: var(--text) !important;
-  border: 2px solid var(--border) !important;
-}
-
-.blank {
-  background-color: transparent !important;
-  color: var(--text) !important;
-  border: 2px solid transparent !important;
-}
-
-.warning {
-  background-color: var(--warning-btn) !important;
-  color: var(--warning-btn-text) !important;
-  border: 2px solid var(--warning-btn) !important;
-}
-
-.dark {
-  background-color: var(--dark-bg) !important;
-  color: var(--light-text) !important;
-  border: 2px solid var(--light-border) !important;
-}
-
-// size
-
-// .S1 {
-//   padding: 9px 15px 8px 15px !important;
-// }
-
-// .S2 {
-//   padding: 11px 19px 10px 19px !important;
-// }
-
-// .S3 {
-//   padding: 16px 25px 13px 25px !important;
-// }
-
-// .S4 {
-//   padding: 17px 30px 15px 30px !important;
-// }

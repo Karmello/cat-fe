@@ -1,7 +1,6 @@
 import { ReactNode } from 'react'
 import classNames from 'classnames'
 
-import { SEGMENT_SIZE } from '../constants'
 import { IconName, Size } from '../types'
 
 import AppHeader from '../AppHeader/app-header'
@@ -26,15 +25,18 @@ const AppSegment = (props: AppSegmentProps) => {
     size,
     centered = false,
     headerText,
-    headerSize = 'S3',
+    headerSize = 'medium',
     headerIconName,
     headerRightSlot,
   } = props
 
   return (
     <div
-      className={classNames(styles.appSegment, centered && classes.centeredItem)}
-      style={{ maxWidth: size ? SEGMENT_SIZE[size] : '100%' }}
+      className={classNames(
+        styles.appSegment,
+        styles[size],
+        centered && classes.centeredItem
+      )}
     >
       {headerText && (
         <>
@@ -44,12 +46,12 @@ const AppSegment = (props: AppSegmentProps) => {
             iconName={headerIconName}
             rightSlot={headerRightSlot}
           />
-          <AppDivider border size="S2" />
+          <AppDivider border size="small" />
           <AppDivider />
         </>
       )}
       {children}
-      <AppDivider size="S4" />
+      <AppDivider size="large" />
     </div>
   )
 }

@@ -1,13 +1,7 @@
 import classNames from 'classnames'
 
 import { Label } from 'client/semantic-imports'
-import {
-  AppIcon,
-  PARAGRAPH,
-  IconName,
-  Size,
-  ButtonVariant,
-} from 'client/ui-building-blocks'
+import { AppIcon, IconName, Size, ButtonVariant } from 'client/ui-building-blocks'
 
 import styles from './app-chip.module.scss'
 import classes from '../classes.module.scss'
@@ -25,7 +19,7 @@ const AppChip = (props: AppChipProps) => {
   const {
     text = '',
     variant = 'filled',
-    size = 'S3',
+    size = 'medium',
     iconName,
     centered = false,
     onIconClick = null,
@@ -54,7 +48,6 @@ const AppChip = (props: AppChipProps) => {
           )}
         </div>
       }
-      style={{ fontSize: PARAGRAPH.FONT_SIZE[size] }}
     />
   )
 }

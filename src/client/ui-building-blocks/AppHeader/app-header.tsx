@@ -10,7 +10,6 @@ import {
   TextDecoration,
   Size,
   IconColor,
-  ICON_MARGIN_LEFT,
   AppDivider,
 } from '..'
 
@@ -39,7 +38,7 @@ type AppHeaderProps = {
 const AppHeader = (props: AppHeaderProps) => {
   const {
     text,
-    size = 'S3',
+    size = 'medium',
     marginBottom = false,
     color,
     decoration,
@@ -65,7 +64,6 @@ const AppHeader = (props: AppHeaderProps) => {
           <div className={styles.headerContent}>
             <div className={styles.paragraphContainer}>
               <AppParagraph
-                isHeader
                 text={text}
                 size={size}
                 color={color}
@@ -78,11 +76,7 @@ const AppHeader = (props: AppHeaderProps) => {
               />
             </div>
             {iconName && (
-              <div
-                style={{
-                  marginLeft: ICON_MARGIN_LEFT[size],
-                }}
-              >
+              <div>
                 <AppIcon
                   name={iconName}
                   color={iconColor}
@@ -97,8 +91,10 @@ const AppHeader = (props: AppHeaderProps) => {
           </div>
         }
       />
-      {dividing && <AppDivider border size="S2" />}
-      {marginBottom && <AppDivider size={marginBottom === true ? 'S3' : marginBottom} />}
+      {dividing && <AppDivider border size="small" />}
+      {marginBottom && (
+        <AppDivider size={marginBottom === true ? 'medium' : marginBottom} />
+      )}
     </>
   )
 }

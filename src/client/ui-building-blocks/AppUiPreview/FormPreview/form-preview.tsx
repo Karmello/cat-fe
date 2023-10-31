@@ -1,16 +1,15 @@
 import {
   AppDivider,
-  AppHeader,
   AppFormInput,
   AppFormSelect,
   AppDatePicker,
   AppFormAutoComplete,
+  AppSegment,
 } from 'client/ui-building-blocks'
 
 const FormPreview = () => {
   return (
-    <>
-      <AppHeader text="Example" size="S4" dividing marginBottom />
+    <AppSegment headerText="Example">
       <AppFormInput label="Input" value="value" onChange={() => null} />
       <AppDivider />
       <AppFormSelect
@@ -43,7 +42,7 @@ const FormPreview = () => {
         onChange={() => null}
         multiple
       />
-    </>
+    </AppSegment>
   )
 }
 

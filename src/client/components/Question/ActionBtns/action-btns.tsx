@@ -101,7 +101,7 @@ const ActionBtns = ({ question }: Props) => {
           loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
           disabled={!question}
           onClick={onFollowBtnClick}
-          size="S2"
+          size="small"
           variant={question?.isRequestorFollowing ? 'filled' : 'outlined'}
         />
       )}
@@ -110,7 +110,7 @@ const ActionBtns = ({ question }: Props) => {
         disabled={!question}
         iconName="share"
         onClick={onShareBtnClick}
-        size="S2"
+        size="small"
         variant="outlined"
       />
     </AppButtonGroup>

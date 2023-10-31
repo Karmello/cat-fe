@@ -2,10 +2,9 @@ import classNames from 'classnames'
 
 import { Icon, SemanticICONS } from 'client/semantic-imports'
 
-import { IconName, ICON_SIZE, APP_ICONS, Size, AppPopup, IconColor } from '..'
+import { IconName, APP_ICONS, Size, AppPopup, IconColor } from '..'
 
 import styles from './app-icon.module.scss'
-import './app-icon.scss'
 
 type AppIconProps = {
   name: IconName
@@ -20,7 +19,7 @@ type AppIconProps = {
 const AppIcon = (props: AppIconProps) => {
   const {
     name,
-    size = 'S3',
+    size = 'medium',
     color,
     disabled = false,
     pointer = false,
@@ -29,21 +28,19 @@ const AppIcon = (props: AppIconProps) => {
   } = props
 
   const IconComponent = () => (
-    <div className="appIcon">
-      <Icon
-        className={classNames(
-          styles.appIcon,
-          disabled && styles.disabled,
-          pointer && !disabled && styles.pointer,
-          !color && styles.defaultColor
-        )}
-        name={APP_ICONS[name] as SemanticICONS}
-        onClick={!disabled ? onClick : null}
-        color={color}
-        size="large"
-        style={{ fontSize: ICON_SIZE[size] }}
-      />
-    </div>
+    <Icon
+      className={classNames(
+        styles.appIcon,
+        styles[size],
+        disabled && styles.disabled,
+        pointer && !disabled && styles.pointer,
+        !color && styles.defaultColor
+      )}
+      name={APP_ICONS[name] as SemanticICONS}
+      onClick={!disabled ? onClick : null}
+      color={color}
+      size="large"
+    />
   )
 
   if (!popupText) {

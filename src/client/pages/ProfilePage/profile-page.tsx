@@ -82,14 +82,17 @@ const ProfilePage = () => {
         {!isError && (
           <div className={styles.grid}>
             <div className={styles.avatarContainer}>
-              <UserAvatar userId={profilePageData?.data?.user._id.toString()} size="S6" />
+              <UserAvatar
+                userId={profilePageData?.data?.user._id.toString()}
+                size="large"
+              />
             </div>
             <div>
               <Badge
                 data={profilePageData?.data}
                 isLoading={isFetching || (!isSuccess && !isError)}
               />
-              <AppDivider border size="S4" />
+              <AppDivider border size="large" />
               <Stats data={profilePageData?.data} />
             </div>
           </div>

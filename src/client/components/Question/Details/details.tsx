@@ -30,7 +30,7 @@ const Details = ({ question, questionsData }: Props) => {
             dateTime: formatTimestamp(question?.createdAt, i18n.language),
           })
         }
-        size="S2"
+        size="small"
         color="secondary"
       />
       {question?.terminatedAt ? (
@@ -45,7 +45,7 @@ const Details = ({ question, questionsData }: Props) => {
                 dateTime: formatTimestamp(question?.terminatedAt, i18n.language),
               })
             }
-            size="S2"
+            size="small"
             color="secondary"
           />
           <AppParagraph
@@ -56,7 +56,7 @@ const Details = ({ question, questionsData }: Props) => {
                 i18n.language
               ),
             })}
-            size="S2"
+            size="small"
             color="secondary"
           />
         </>
@@ -66,7 +66,7 @@ const Details = ({ question, questionsData }: Props) => {
           text={t('question.info.submittedTimes', {
             count: submittedTimes,
           })}
-          size="S2"
+          size="small"
           color="secondary"
         />
       ) : null}

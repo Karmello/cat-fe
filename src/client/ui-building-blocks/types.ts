@@ -33,7 +33,7 @@ export type IconName =
 
 export type IconColor = 'green' | 'yellow'
 
-export type Size = 'S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S6'
+export type Size = 'small' | 'medium' | 'large' | 'xlarge'
 
 export type Alignment = 'left' | 'right' | 'center'
 

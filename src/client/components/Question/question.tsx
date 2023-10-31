@@ -219,12 +219,12 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
           !isInModal ? (
             <>
               {Header}
-              <AppDivider size="S2" />
+              <AppDivider size="small" />
             </>
           ) : null
         }
       />
-      <AppDivider size="S4" />
+      <AppDivider size="large" />
       {question && (
         <>
           {displayVotingResults ? (
@@ -265,7 +265,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
               variant="outlined"
               text={t('common.buttons.close')}
               onClick={handleClose}
-              size="S2"
+              size="small"
               fullWidth
             />
           }
