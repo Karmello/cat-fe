@@ -148,7 +148,7 @@ const BrowseQuestionsPage = () => {
     <FormProvider {...form}>
       <AppSegment headerText={t('browseQuestionsPage.header')} headerIconName="search">
         <AppMessageBox
-          paragraphs={[t('browseQuestionsPage.message')]}
+          paragraphs={t('browseQuestionsPage.messages', { returnObjects: true })}
           imgNode={
             <AppImage
               src={getAssetUrl(`survey-browse-${currentTheme}.png`)}

@@ -27,8 +27,10 @@ export default {
     buttons: {
       createdBy: 'Created by {{ username }}',
     },
-    message:
-      'When filtering by categories, a query will need to be of at least one of selected categories to show up in the list. When searching by text, content of both - query description as well as its options - will be checked.',
+    messages: [
+      '- when filtering by categories, a query will need to be of at least one of selected categories to show up in the list',
+      '- when searching by text, content of both - query description as well as its options - will be checked',
+    ],
   },
   [Lang.PL]: {
     header: 'Sondy',
@@ -56,7 +58,9 @@ export default {
     buttons: {
       createdBy: 'Utworzone przez {{ username }}',
     },
-    message:
-      'Filtrując przez kategorie, wyświetlone zostaną sondy, które należą do przynajmniej jednej z wybranych przez ciebie kategorii. Tekst wyszukiwany jest w opisie sondy i w jej opcjach.',
+    messages: [
+      '- filtrując przez kategorie, wyświetlone zostaną sondy, które należą do przynajmniej jednej z wybranych przez ciebie kategorii',
+      '- tekst wyszukiwany jest w opisie sondy i w jej opcjach',
+    ],
   },
 }

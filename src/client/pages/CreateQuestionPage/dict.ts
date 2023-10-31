@@ -24,8 +24,11 @@ export default {
       },
       canBeReanswered: 'Allow to resubmit',
     },
-    message:
-      'Please use English language and be careful when filling in this form, as you will not be able to edit this data later. You can preview your new query before clicking create.',
+    messages: [
+      '- please use English language',
+      '- be careful when filling in this form, as you will not be able to edit this data later',
+      '- you can preview your new query before clicking create',
+    ],
   },
   [Lang.PL]: {
     header: 'Nowa sonda',
@@ -49,7 +52,10 @@ export default {
       },
       canBeReanswered: 'Możliwa zmiana odpowiedzi',
     },
-    message:
-      'Używaj wyłącznie języka angielskiego. Upewnij się, że formularz jest wypełniony poprawnie, ponieważ tych danych nie będziesz już mógł później edytować. Możesz wyświetlić podgląd swojej sondy zanim ją dodasz.',
+    messages: [
+      '- używaj wyłącznie języka angielskiego',
+      '- upewnij się, że formularz jest wypełniony poprawnie, ponieważ tych danych nie będziesz już mógł później edytować',
+      '- możesz wyświetlić podgląd swojej sondy zanim ją dodasz',
+    ],
   },
 }

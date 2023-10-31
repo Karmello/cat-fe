@@ -123,7 +123,7 @@ const CreateQuestionPage = () => {
         {!displayPreview && (
           <>
             <AppMessageBox
-              paragraphs={[t('createQuestionPage.message')]}
+              paragraphs={t('createQuestionPage.messages', { returnObjects: true })}
               imgNode={
                 <AppImage
                   src={getAssetUrl(`survey-create-${currentTheme}.png`)}
