@@ -8,7 +8,6 @@ export const HEADER = {
     S4: '23px',
     S5: '36px',
     S6: '51px',
-    S7: '66px',
   },
   LINE_HEIGHT: {
     S1: 'auto',
@@ -17,19 +16,17 @@ export const HEADER = {
     S4: '26px',
     S5: '30px',
     S6: '50px',
-    S7: '70px',
   },
 } as Record<string, Record<Size, string>>
 
 export const PARAGRAPH = {
   FONT_SIZE: {
-    S1: '14px',
-    S2: '16px',
+    S1: '12px',
+    S2: '15px',
     S3: '18px',
-    S4: '22px',
+    S4: '21px',
     S5: '35px',
     S6: '50px',
-    S7: '65px',
   },
   LINE_HEIGHT: {
     S1: 'auto',
@@ -38,7 +35,6 @@ export const PARAGRAPH = {
     S4: 'auto',
     S5: 'auto',
     S6: 'auto',
-    S7: 'auto',
   },
 } as Record<string, Record<Size, string>>
 
@@ -49,7 +45,6 @@ export const ICON_SIZE = {
   S4: '19px',
   S5: '30px',
   S6: '40px',
-  S7: '50px',
 } as Record<Size, string>
 
 export const ICON_MARGIN_LEFT = {
@@ -59,7 +54,6 @@ export const ICON_MARGIN_LEFT = {
   S4: '10px',
   S5: '12px',
   S6: '16px',
-  S7: '20px',
 } as Record<Size, string>
 
 export const SEGMENT_SIZE = {

@@ -40,12 +40,6 @@ const ParagraphPreview = () => {
         marginBottom="S1"
         centered
       />
-      <AppParagraph
-        text="This is size 7 paragraph"
-        size="S7"
-        centered
-        marginBottom="S4"
-      />
     </>
   )
 }

@@ -31,7 +31,6 @@ const ButtonPreview = () => {
       </AppSegment>
       <AppSegment headerText="Sizes" headerSize="S4">
         <AppButtonGroup>
-          <AppButton text="Size 1" size="S1" />
           <AppButton text="Size 2" size="S2" />
           <AppButton text="Size 3" size="S3" />
           <AppButton text="Size 4" size="S4" />

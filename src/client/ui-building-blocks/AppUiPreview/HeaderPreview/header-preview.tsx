@@ -10,7 +10,6 @@ const HeaderPreview = () => {
       <AppHeader text="This is size 4 header" size="S4" marginBottom="S1" centered />
       <AppHeader text="This is size 5 header" size="S5" marginBottom="S1" centered />
       <AppHeader text="This is size 6 header" size="S6" marginBottom="S1" centered />
-      <AppHeader text="This is size 7 header" size="S7" marginBottom="S4" centered />
 
       <AppHeader text="With icon" size="S4" dividing marginBottom />
       <AppHeader
@@ -53,13 +52,6 @@ const HeaderPreview = () => {
         size="S6"
         iconName="checked"
         marginBottom="S1"
-        centered
-      />
-      <AppHeader
-        text="This is size 7 header with icon"
-        size="S7"
-        iconName="checked"
-        marginBottom="S4"
         centered
       />
     </>

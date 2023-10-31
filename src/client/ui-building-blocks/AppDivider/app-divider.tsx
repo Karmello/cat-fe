@@ -68,21 +68,6 @@ const AppDivider = (props: AppDividerProps) => {
           <Divider section hidden />
         </>
       )
-
-    case 'S7':
-      return (
-        <>
-          <Divider section hidden />
-          <Divider section hidden />
-          <Divider section hidden />
-          <Divider section hidden />
-          <Divider className={styles.appDivider} section hidden={hidden} />
-          <Divider section hidden />
-          <Divider section hidden />
-          <Divider section hidden />
-          <Divider section hidden />
-        </>
-      )
   }
 }
 
