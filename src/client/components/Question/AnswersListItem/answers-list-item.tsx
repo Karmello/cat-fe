@@ -2,14 +2,7 @@ import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
 import { Form } from 'client/semantic-imports'
-
-import {
-  AppButtonGroup,
-  AppChip,
-  AppDivider,
-  AppHeader,
-  AppParagraph,
-} from 'client/ui-building-blocks'
+import { AppChip, AppDivider, AppHeader, AppParagraph } from 'client/ui-building-blocks'
 
 import styles from './answers-list-item.module.scss'
 
@@ -91,10 +84,9 @@ const AnswersListItem = ({
         {count?.percentage ? (
           <div>
             <AppDivider size="S2" />
-            <AppButtonGroup rightAligned>
-              <AppChip text={count.item} variant="secondary" size="S1" />
-              <AppChip text={count.percentage + '%'} variant="secondary" size="S1" />
-            </AppButtonGroup>
+            <AppChip text={count.percentage + '%'} size="S1" />
+            <AppChip text={count.item} size="S1" />
+            {/* {marked ? <AppChip iconName="checked" size="S1" /> : null} */}
           </div>
         ) : null}
       </div>
