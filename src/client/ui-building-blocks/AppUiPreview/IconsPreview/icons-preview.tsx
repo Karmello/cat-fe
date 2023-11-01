@@ -2,27 +2,27 @@ import keys from 'lodash/keys'
 
 import {
   AppIcon,
-  AppGridLayout,
   APP_ICONS,
   IconName,
   AppPopup,
   AppSegment,
+  AppGroup,
 } from 'client/ui-building-blocks'
 
 const IconsPreview = () => {
   return (
     <>
       <AppSegment headerText="All">
-        <AppGridLayout>
+        <AppGroup gapSize="medium">
           {keys(APP_ICONS).map((iconName: IconName) => (
             <AppPopup key={iconName} text={iconName}>
               <AppIcon name={iconName} size="xlarge" />
             </AppPopup>
           ))}
-        </AppGridLayout>
+        </AppGroup>
       </AppSegment>
       <AppSegment headerText="Sizes">
-        <AppGridLayout>
+        <AppGroup gapSize="medium">
           <AppPopup text="small">
             <AppIcon name="cube" size="small" />
           </AppPopup>
@@ -35,7 +35,7 @@ const IconsPreview = () => {
           <AppPopup text="xlarge">
             <AppIcon name="cube" size="xlarge" />
           </AppPopup>
-        </AppGridLayout>
+        </AppGroup>
       </AppSegment>
     </>
   )

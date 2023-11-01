@@ -13,8 +13,8 @@ import ChipPreview from './ChipPreview/chip-preview'
 import IconsPreview from './IconsPreview/icons-preview'
 import HeaderPreview from './HeaderPreview/header-preview'
 import ParagraphPreview from './ParagraphPreview/paragraph-preview'
-import FormPreview from './FormPreview/form-preview'
 import GroupPreview from './GroupPreview/group-preview'
+import FormPreview from './FormPreview/form-preview'
 
 import styles from './app-ui-preview.module.scss'
 
@@ -49,8 +49,8 @@ const AppUiPreview = () => {
               { label: 'Icons', onClick: onFluidMenuTabClick },
               { label: 'Header', onClick: onFluidMenuTabClick },
               { label: 'Paragraph', onClick: onFluidMenuTabClick },
-              { label: 'Form', onClick: onFluidMenuTabClick },
               { label: 'Group', onClick: onFluidMenuTabClick },
+              { label: 'Form', onClick: onFluidMenuTabClick },
             ]}
             defaultItemIndex={fluidMenuTabIndex}
           >
@@ -70,10 +70,10 @@ const AppUiPreview = () => {
               <ParagraphPreview />
             </div>
             <div>
-              <FormPreview />
+              <GroupPreview />
             </div>
             <div>
-              <GroupPreview />
+              <FormPreview />
             </div>
           </AppFluidMenu>
         </>

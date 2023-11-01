@@ -1,38 +1,40 @@
-import { ReactNode } from 'react'
+import { ReactElement, cloneElement } from 'react'
 import classNames from 'classnames'
 
-import { Size } from '../types'
+import { Alignment, Size } from '../types'
 
 import styles from './app-group.module.scss'
 
 type AppGroupProps = {
-  children: ReactNode[]
+  children: ReactElement[]
+  alignment?: Alignment
+  fullWidth?: boolean
   gapSize?: Size
   centered?: boolean
-  rightAligned?: boolean
-  verticalOnMobile?: boolean
 }
 
 const AppGroup = (props: AppGroupProps) => {
   const {
     children,
+    alignment = 'horizontal',
+    fullWidth = false,
     gapSize = 'small',
     centered = false,
-    rightAligned = false,
-    verticalOnMobile = false,
   } = props
 
   return (
     <div
       className={classNames(
         styles.appGroup,
+        styles[alignment],
         styles[gapSize],
-        centered && styles.centered,
-        rightAligned && styles.rightAligned,
-        verticalOnMobile && styles.verticalOnMobile
+        fullWidth && styles.fullWidth,
+        centered && styles.centered
       )}
     >
-      {children.map((child, i) => (child ? <div key={i}>{child}</div> : null))}
+      {children.map((child, i) =>
+        child ? <div key={i}>{cloneElement(child, { fullWidth })}</div> : null
+      )}
     </div>
   )
 }

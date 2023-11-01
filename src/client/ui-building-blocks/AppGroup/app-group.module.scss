@@ -2,27 +2,24 @@
 
 .appGroup {
   display: flex;
-  align-items: center;
+
+  &.horizontal {
+    flex-flow: row wrap;
+    align-items: center;
+  }
+
+  &.vertical {
+    flex-flow: column nowrap;
+  }
 
   &.centered {
     justify-content: center;
+    align-items: center;
   }
 
-  &.rightAligned {
-    justify-content: flex-end;
-  }
-
-  &.verticalOnMobile {
-    flex-flow: column wrap;
-    justify-content: center;
-
-    @media only screen and (min-width: $breakpoint-1) {
-      flex-flow: row wrap;
-    }
-
-    > div {
+  &.fullWidth {
+    > * {
       flex: 1;
-      width: 100%;
     }
   }
 

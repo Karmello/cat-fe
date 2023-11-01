@@ -35,7 +35,7 @@ export type IconColor = 'green' | 'yellow'
 
 export type Size = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge'
 
-export type Alignment = 'left' | 'right' | 'center'
+export type Alignment = 'horizontal' | 'vertical'
 
 export type ButtonVariant = 'filled' | 'outlined' | 'blank' | 'warning' | 'dark'
 
