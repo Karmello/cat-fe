@@ -4,45 +4,45 @@ const HeaderPreview = () => {
   return (
     <>
       <AppSegment headerText="Size" headerMarginBottom="small">
-        <AppHeader text="Small header" size="small" marginBottom="small" centered />
-        <AppHeader text="Medium header" size="medium" marginBottom="small" centered />
-        <AppHeader text="Large header" size="large" marginBottom="small" centered />
-        <AppHeader
-          text="Extra large header"
-          size="xlarge"
-          marginBottom="small"
-          centered
-        />
+        <AppHeader text="Small header" size="small" marginBottom="xsmall" centered />
+        <AppHeader text="Medium header" size="medium" marginBottom="xsmall" centered />
+        <AppHeader text="Large header" size="large" marginBottom="xsmall" centered />
+        <AppHeader text="Extra large header" size="xlarge" centered />
       </AppSegment>
       <AppSegment headerText="With icon" headerMarginBottom="small">
         <AppHeader
           text="Small header with icon"
           size="small"
           iconName="checked"
-          marginBottom="small"
+          marginBottom="xsmall"
           centered
         />
         <AppHeader
           text="Medium header with icon"
           size="medium"
           iconName="checked"
-          marginBottom="small"
+          marginBottom="xsmall"
           centered
         />
         <AppHeader
           text="Large header with icon"
           size="large"
           iconName="checked"
-          marginBottom="small"
+          marginBottom="xsmall"
           centered
         />
         <AppHeader
           text="Extra large header with icon"
           size="xlarge"
           iconName="checked"
-          marginBottom="small"
           centered
         />
+      </AppSegment>
+      <AppSegment headerText="Loading" headerMarginBottom="small">
+        <AppHeader text="Header text" loading size="small" marginBottom="xsmall" />
+        <AppHeader text="Header text" loading size="medium" marginBottom="xsmall" />
+        <AppHeader text="Header text" loading size="large" marginBottom="xsmall" />
+        <AppHeader text="Header text" loading size="xlarge" />
       </AppSegment>
     </>
   )

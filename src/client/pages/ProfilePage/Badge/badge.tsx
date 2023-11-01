@@ -54,12 +54,18 @@ const Badge = ({ data, isLoading }: Props) => {
     <>
       <AppHeader
         text={data?.user.username}
-        size="large"
+        size="xlarge"
         iconName={displayFullAccountIcon ? 'fullAccount' : null}
         iconColor="yellow"
         iconPopupText={t('profilePage.badge.fullAccount')}
         loading={isLoading}
+        dividing
         marginBottom="small"
+        rightSlot={
+          <AppPopup text={countryLabel} position="top right">
+            <AppImage src={src} height={COUNTRY_FLAG_SIZE + 'px'} />
+          </AppPopup>
+        }
       />
       <AppHeader
         text={data?.user.email}
@@ -70,6 +76,7 @@ const Badge = ({ data, isLoading }: Props) => {
           window.location.href = 'mailto:' + data?.user.email
         }}
         loading={isLoading}
+        marginBottom="xsmall"
       />
       <AppParagraph
         text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}
@@ -78,9 +85,6 @@ const Badge = ({ data, isLoading }: Props) => {
         loading={isLoading}
         marginBottom="xsmall"
       />
-      <AppPopup text={countryLabel} position="top left">
-        <AppImage src={src} height={COUNTRY_FLAG_SIZE + 'px'} />
-      </AppPopup>
     </>
   )
 }

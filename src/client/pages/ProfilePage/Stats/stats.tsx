@@ -45,7 +45,7 @@ const Stats = ({ data }: Props) => {
 
   return (
     <>
-      <AppSectionLayout padded>
+      <AppSectionLayout>
         <div>
           <AppHeader text={formatNumber(data?.count?.questions)} size="xlarge" centered />
           <AppParagraph
@@ -61,14 +61,14 @@ const Stats = ({ data }: Props) => {
           />
         </div>
       </AppSectionLayout>
-      <AppDivider />
+      <AppDivider size="small" />
       <AppButton
         text={t('profilePage.buttons.goToQuestions')}
         disabled={!enableGoToQuestionsButton}
         onClick={onUserQuestionsClick}
         centered
       />
-      <AppDivider size="large" />
+      <AppDivider size="xlarge" />
     </>
   )
 }

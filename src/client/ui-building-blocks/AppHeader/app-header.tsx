@@ -87,7 +87,7 @@ const AppHeader = (props: AppHeaderProps) => {
                 />
               </div>
             )}
-            {rightSlot && <div className={styles.rightSlot}>{rightSlot}</div>}
+            {!loading && rightSlot && <div className={styles.rightSlot}>{rightSlot}</div>}
           </div>
         }
       />

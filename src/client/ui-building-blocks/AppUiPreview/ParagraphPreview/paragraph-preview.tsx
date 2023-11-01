@@ -4,20 +4,31 @@ const ParagraphPreview = () => {
   return (
     <>
       <AppSegment headerText="Size" headerMarginBottom="small">
-        <AppParagraph text="Small paragraph" size="small" marginBottom="small" centered />
+        <AppParagraph
+          text="Small paragraph"
+          size="small"
+          marginBottom="xsmall"
+          centered
+        />
         <AppParagraph
           text="Medium paragraph"
           size="medium"
-          marginBottom="small"
+          marginBottom="xsmall"
           centered
         />
-        <AppParagraph text="Large paragraph" size="large" marginBottom="small" centered />
         <AppParagraph
-          text="Extra large paragraph"
-          size="xlarge"
-          marginBottom="small"
+          text="Large paragraph"
+          size="large"
+          marginBottom="xsmall"
           centered
         />
+        <AppParagraph text="Extra large paragraph" size="xlarge" centered />
+      </AppSegment>
+      <AppSegment headerText="Loading" headerMarginBottom="small">
+        <AppParagraph text="Paragraph text" size="small" loading marginBottom="xsmall" />
+        <AppParagraph text="Paragraph text" size="medium" loading marginBottom="xsmall" />
+        <AppParagraph text="Paragraph text" size="large" loading marginBottom="xsmall" />
+        <AppParagraph text="Paragraph text" size="xlarge" loading marginBottom="xsmall" />
       </AppSegment>
     </>
   )
