@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Form } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 import ReCAPTCHA from 'react-google-recaptcha'
 
@@ -9,7 +8,14 @@ import { DEFAULT_THEME, FormName, RegisterFormValues } from 'client/utils'
 import { getLocalLastUserConfig, parseApiErrors, startUserSocket } from 'client/services'
 import { useEnvContext, useAppContext, usePage } from 'client/hooks'
 import { useRegisterUser } from 'client/api'
-import { AppButton, AppDivider, AppGroup, AppParagraph } from 'client/ui-building-blocks'
+
+import {
+  AppButton,
+  AppDivider,
+  AppForm,
+  AppGroup,
+  AppParagraph,
+} from 'client/ui-building-blocks'
 
 import {
   NewEmailInput,
@@ -108,56 +114,51 @@ const RegisterForm = ({ setActiveForm }: Props) => {
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
-    <FormProvider {...form}>
-      <Form onSubmit={onSubmit}>
-        <NewEmailInput isLoading={isRegistering} apiErrors={apiErrors} />
-        <AppDivider />
-        <NewUsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
-        <AppDivider />
-        <PasswordInput isLoading={isRegistering} />
-        <AppDivider />
-        <DateOfBirthPicker isLoading={isRegistering} />
-        <AppDivider />
-        <CountryAutocomplete isLoading={isRegistering} />
-        <AppDivider />
-        <SexCheckbox isLoading={isRegistering} />
-        <AppDivider size="large" />
-        <div className={styles.recaptchaContainer}>
-          <ReCAPTCHA
-            sitekey={recaptchaSiteKey}
-            theme={currentTheme}
-            hl={i18n.language}
-            onChange={onRecaptchaChange}
-            style={{
-              transform: 'scale(1.5) !important',
-              transformOrigin: '0 0 !important',
-            }}
-          />
-        </div>
-        <AppDivider size="large" />
-        <AppGroup fullWidth alignment="vertical">
-          <AppButton
-            text={t('common.buttons.submit')}
-            type="submit"
-            loading={isRegistering}
-            disabled={!recaptchaSelected || !isDirty}
-          />
-          <AppButton
-            variant="blank"
-            type="reset"
-            text={t('common.buttons.clear')}
-            onClick={onClearClick}
-            disabled={isRegistering || !isDirty}
-          />
-        </AppGroup>
-      </Form>
-      <AppDivider size="large" border />
+    <>
+      <FormProvider {...form}>
+        <AppForm onSubmit={onSubmit}>
+          <div className={styles.recaptchaContainer}>
+            <ReCAPTCHA
+              sitekey={recaptchaSiteKey}
+              theme={currentTheme}
+              hl={i18n.language}
+              onChange={onRecaptchaChange}
+              style={{
+                transform: 'scale(1.5) !important',
+                transformOrigin: '0 0 !important',
+              }}
+            />
+          </div>
+          <NewEmailInput isLoading={isRegistering} apiErrors={apiErrors} />
+          <NewUsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
+          <PasswordInput isLoading={isRegistering} />
+          <DateOfBirthPicker isLoading={isRegistering} />
+          <CountryAutocomplete isLoading={isRegistering} />
+          <SexCheckbox isLoading={isRegistering} />
+          <AppGroup fullWidth alignment="vertical">
+            <AppButton
+              text={t('common.buttons.submit')}
+              type="submit"
+              loading={isRegistering}
+              disabled={!recaptchaSelected || !isDirty}
+            />
+            <AppButton
+              variant="blank"
+              type="reset"
+              text={t('common.buttons.clear')}
+              onClick={onClearClick}
+              disabled={isRegistering || !isDirty}
+            />
+          </AppGroup>
+        </AppForm>
+      </FormProvider>
+      <AppDivider border />
       <AppParagraph
         text={t('authPage.register.alreadyHaveAnAccount')}
         centered
         size="small"
+        marginBottom="xsmall"
       />
-      <AppDivider size="small" />
       <AppButton
         variant="outlined"
         text={t('authPage.register.login')}
@@ -165,7 +166,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
         centered
         size="small"
       />
-    </FormProvider>
+    </>
   )
 }
 

@@ -4,8 +4,7 @@ import isEmpty from 'lodash/isEmpty'
 
 import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
-import { Form } from 'client/semantic-imports'
-import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppForm, AppGroup } from 'client/ui-building-blocks'
 
 import TypeSelect from './fields/type-select'
 import TextInput from './fields/text-input'
@@ -40,19 +39,19 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
   }
 
   return (
-    <Form
+    <AppForm
       onSubmit={handleSubmit(() => {
         return onSubmit()
       })}
     >
       <TypeSelect />
-      <AppDivider />
       <TextInput isLoading={isCreatingQuestion} />
-      <AppDivider />
       <CategoriesAutocomplete isLoading={isCreatingQuestion} />
-      <AppDivider size="large" />
-      <CanBeReansweredCheckbox />
-      <AppDivider size="large" />
+      <div>
+        <AppDivider size="small" />
+        <CanBeReansweredCheckbox />
+        <AppDivider size="small" />
+      </div>
       {type === QuestionType.SingleChoice && (
         <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
       )}
@@ -62,39 +61,27 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
       {type === QuestionType.MultiChoiceRange && (
         <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
       )}
-      {type === QuestionType.Rating && (
-        <>
-          <NumOfOptionsSlider step={5} min={5} max={10} />
-          <AppDivider size="large" />
-        </>
-      )}
+      {type === QuestionType.Rating && <NumOfOptionsSlider step={5} min={5} max={10} />}
       {type === QuestionType.MultiChoiceExact && (
-        <>
-          <AppDivider size="large" />
-          <NumOfSelectableOptionsSlider
-            min={2}
-            max={numOfOptions - 1}
-            disabled={numOfOptions === 3}
-          />
-        </>
+        <NumOfSelectableOptionsSlider
+          min={2}
+          max={numOfOptions - 1}
+          disabled={numOfOptions === 3}
+        />
       )}
       {type === QuestionType.MultiChoiceRange && (
-        <>
-          <AppDivider size="large" />
-          <RangeOfSelectableOptionsSlider
-            min={1}
-            max={numOfOptions}
-            disabled={numOfOptions === 2}
-          />
-        </>
+        <RangeOfSelectableOptionsSlider
+          min={1}
+          max={numOfOptions}
+          disabled={numOfOptions === 2}
+        />
       )}
       {type !== QuestionType.Rating && (
         <>
-          <AppDivider size="large" />
+          <AppDivider size="medium" />
           <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
         </>
       )}
-      <AppDivider size="large" />
       <AppGroup fullWidth alignment="vertical">
         <AppButton
           type="submit"
@@ -114,7 +101,7 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
           disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
         />
       </AppGroup>
-    </Form>
+    </AppForm>
   )
 }
 

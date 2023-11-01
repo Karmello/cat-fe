@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Form } from 'client/semantic-imports'
 
-import { AppButton, AppDivider, AppGroup, AppSegment } from 'client/ui-building-blocks'
+import { AppButton, AppForm, AppGroup, AppSegment } from 'client/ui-building-blocks'
 import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useUpdatePassword } from 'client/api'
 import { UpdatePasswordFormValues } from 'client/utils'
@@ -71,11 +70,9 @@ const UpdatePasswordForm = () => {
   return (
     <FormProvider {...form}>
       <AppSegment centered width="medium">
-        <Form onSubmit={onSubmit}>
+        <AppForm onSubmit={onSubmit}>
           <CurrentPasswordInput isLoading={isUpdatingPassword} />
-          <AppDivider />
           <NewPasswordInput isLoading={isUpdatingPassword} />
-          <AppDivider size="large" />
           <AppGroup fullWidth alignment="vertical">
             <AppButton
               text={t('common.buttons.save')}
@@ -93,7 +90,7 @@ const UpdatePasswordForm = () => {
               }}
             />
           </AppGroup>
-        </Form>
+        </AppForm>
       </AppSegment>
     </FormProvider>
   )

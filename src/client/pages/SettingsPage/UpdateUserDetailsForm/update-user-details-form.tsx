@@ -7,8 +7,7 @@ import { UpdateUserDetailsFormValues } from 'client/utils'
 import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useUpdateUser } from 'client/api'
 import { useAppContext } from 'client/hooks'
-import { Form } from 'client/semantic-imports'
-import { AppButton, AppDivider, AppGroup, AppSegment } from 'client/ui-building-blocks'
+import { AppButton, AppForm, AppGroup, AppSegment } from 'client/ui-building-blocks'
 
 import {
   NewEmailInput,
@@ -78,17 +77,12 @@ const UpdateUserDetailsForm = () => {
   return (
     <FormProvider {...form}>
       <AppSegment centered width="medium">
-        <Form onSubmit={onSubmit}>
+        <AppForm onSubmit={onSubmit}>
           <NewEmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
-          <AppDivider />
           <NewUsernameInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
-          <AppDivider />
           <DateOfBirthPicker isLoading={isUpdatingUser} />
-          <AppDivider />
           <CountryAutocomplete isLoading={isUpdatingUser} />
-          <AppDivider />
           <SexCheckbox isLoading={isUpdatingUser} />
-          <AppDivider size="large" />
           <AppGroup fullWidth alignment="vertical">
             <AppButton
               text={t('common.buttons.save')}
@@ -103,7 +97,7 @@ const UpdateUserDetailsForm = () => {
               onClick={onResetClick}
             />
           </AppGroup>
-        </Form>
+        </AppForm>
       </AppSegment>
     </FormProvider>
   )

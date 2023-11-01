@@ -2,7 +2,6 @@ import { SyntheticEvent } from 'react'
 import Slider from 'rsuite/cjs/Slider/Slider'
 import RangeSlider, { Range } from 'rsuite/cjs/RangeSlider/RangeSlider'
 
-import AppDivider from '../AppDivider/app-divider'
 import AppParagraph from '../AppParagraph/app-paragraph'
 import Mark from './mark'
 
@@ -33,8 +32,7 @@ const AppFormSlider = (props: AppFormSliderProps) => {
 
   return (
     <>
-      <AppParagraph text={label} size="small" />
-      <AppDivider size="small" />
+      <AppParagraph text={label} size="small" marginBottom="small" />
       <div className={styles.sliderContainer}>
         {rangeMode ? (
           <RangeSlider

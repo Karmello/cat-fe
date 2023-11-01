@@ -42,7 +42,7 @@ const OptionInputs = ({ isLoading }: Props) => {
                 disabled={isLoading}
                 error={String(errors?.options?.[i + 1]?.message || '')}
               />
-              <AppDivider />
+              <AppDivider size="small" />
             </>
           )
         }}

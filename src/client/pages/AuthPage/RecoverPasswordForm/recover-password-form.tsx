@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Form } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { FormName, RecoverPasswordFormValues } from 'client/utils'
 import { useAppContext } from 'client/hooks'
-import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppForm, AppGroup } from 'client/ui-building-blocks'
 import { useGetRecoveryLink, useRecoverPassword } from 'client/api'
 
 import {
@@ -92,55 +91,55 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
   const isLoading = isGettingRecoveryLink || isRecoveringPassword
 
   return (
-    <FormProvider {...form}>
-      <Form
-        onSubmit={handleSubmit(data => {
-          return !recoverPassToken
-            ? handleGetRecoveryLink(data).catch(handleApiError)
-            : handleRecoverPassword(data).catch(handleApiError)
-        })}
-      >
-        <EmailInput
-          getRecoveryLinkSuccess={getRecoveryLinkSuccess}
-          apiErrors={apiErrors}
-          isLoading={isLoading}
-        />
-        <AppDivider />
-        <NewPasswordInput
-          isLoading={isLoading}
-          getRecoveryLinkSuccess={getRecoveryLinkSuccess}
-        />
-        <AppDivider size="large" />
-        <AppGroup fullWidth alignment="vertical">
-          <AppButton
-            text={
-              recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')
-            }
-            loading={isLoading}
-            disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
-            type="submit"
+    <>
+      <FormProvider {...form}>
+        <AppForm
+          onSubmit={handleSubmit(data => {
+            return !recoverPassToken
+              ? handleGetRecoveryLink(data).catch(handleApiError)
+              : handleRecoverPassword(data).catch(handleApiError)
+          })}
+        >
+          <EmailInput
+            getRecoveryLinkSuccess={getRecoveryLinkSuccess}
+            apiErrors={apiErrors}
+            isLoading={isLoading}
           />
-          <AppButton
-            variant="blank"
-            text={t('common.buttons.clear')}
-            onClick={onClearClick}
-            disabled={
-              isLoading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
-            }
-            type="reset"
+          <NewPasswordInput
+            isLoading={isLoading}
+            getRecoveryLinkSuccess={getRecoveryLinkSuccess}
           />
-        </AppGroup>
-        <AppDivider size="large" border />
-        <AppButton
-          variant="outlined"
-          text={t('common.buttons.back')}
-          disabled={isLoading}
-          onClick={onCloseClick}
-          centered
-          size="small"
-        />
-      </Form>
-    </FormProvider>
+          <AppGroup fullWidth alignment="vertical">
+            <AppButton
+              text={
+                recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')
+              }
+              loading={isLoading}
+              disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
+              type="submit"
+            />
+            <AppButton
+              variant="blank"
+              text={t('common.buttons.clear')}
+              onClick={onClearClick}
+              disabled={
+                isLoading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
+              }
+              type="reset"
+            />
+          </AppGroup>
+        </AppForm>
+      </FormProvider>
+      <AppDivider border />
+      <AppButton
+        variant="outlined"
+        text={t('common.buttons.back')}
+        disabled={isLoading}
+        onClick={onCloseClick}
+        centered
+        size="small"
+      />
+    </>
   )
 }
 

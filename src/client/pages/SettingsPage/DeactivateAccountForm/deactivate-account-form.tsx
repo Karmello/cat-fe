@@ -56,7 +56,7 @@ const DeactivateAccounForm = () => {
               )
             }}
           />
-          <AppDivider size="large" />
+          <AppDivider size="medium" />
           <AppButton
             variant="warning"
             type="submit"

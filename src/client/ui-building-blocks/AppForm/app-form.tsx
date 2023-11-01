@@ -11,10 +11,12 @@ type AppFormProps = {
 const AppForm = (props: AppFormProps) => {
   const { children, onSubmit } = props
 
+  const filteredChildren = children.filter(child => child)
+
   return (
     <Form onSubmit={onSubmit}>
-      {children.map((child, i) => {
-        const isLast = i === children.length - 1
+      {filteredChildren.map((child, i) => {
+        const isLast = i === filteredChildren.length - 1
 
         return (
           <div key={i}>

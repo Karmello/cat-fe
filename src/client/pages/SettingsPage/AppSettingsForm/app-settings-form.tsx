@@ -1,16 +1,16 @@
 /* eslint-disable @typescript-eslint/no-extra-semi */
 import { useMemo } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import { Form } from 'client/semantic-imports'
 import { useTranslation } from 'react-i18next'
 
 import { Lang } from 'atw-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME, Theme } from 'client/utils'
 import { setLocalUserConfig, getLocalUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'
+
 import {
   AppButton,
-  AppDivider,
+  AppForm,
   AppFormSelect,
   AppGroup,
   AppSegment,
@@ -69,7 +69,7 @@ const AppSettingsForm = () => {
 
   return (
     <AppSegment width="small" centered>
-      <Form
+      <AppForm
         onSubmit={handleSubmit(({ theme, lang }: FormValues) => {
           reset({
             theme,
@@ -96,7 +96,6 @@ const AppSettingsForm = () => {
             )
           }}
         />
-        <AppDivider />
         <Controller
           control={control}
           name="theme"
@@ -111,7 +110,6 @@ const AppSettingsForm = () => {
             )
           }}
         />
-        <AppDivider size="large" />
         <AppGroup fullWidth alignment="vertical">
           <AppButton text={t('common.buttons.save')} type="submit" disabled={!isDirty} />
           <AppButton
@@ -121,7 +119,7 @@ const AppSettingsForm = () => {
             onClick={onResetClick}
           />
         </AppGroup>
-      </Form>
+      </AppForm>
     </AppSegment>
   )
 }

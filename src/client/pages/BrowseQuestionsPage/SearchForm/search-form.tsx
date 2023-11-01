@@ -1,8 +1,6 @@
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { Form } from 'client/semantic-imports'
-
 import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
 import { BrowseQuestionsFormValues } from 'client/utils'
 import { useGetQuestionCategories } from 'client/api'
@@ -15,6 +13,7 @@ import {
   AppFormAutoComplete,
   AppFormInput,
   AppChip,
+  AppForm,
 } from 'client/ui-building-blocks'
 
 type Props = {
@@ -79,7 +78,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
           <AppDivider />
         </>
       )}
-      <Form
+      <AppForm
         onSubmit={handleSubmit(data => {
           return new Promise(resolve => {
             if (!isLoading) {
@@ -109,7 +108,6 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
             )
           }}
         />
-        <AppDivider />
         <Controller
           control={control}
           name="search"
@@ -126,7 +124,6 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
             )
           }}
         />
-        <AppDivider size="large" />
         <AppGroup centered>
           <AppButton
             id="search-form-submit-btn"
@@ -141,7 +138,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
             disabled={!isDirty || isLoading}
           />
         </AppGroup>
-      </Form>
+      </AppForm>
     </>
   )
 }
