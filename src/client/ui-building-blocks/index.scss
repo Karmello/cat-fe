@@ -1,6 +1,11 @@
 @use './themes.scss';
 @use './variables.scss';
 
+body {
+  background-color: var(--bg);
+  overflow-y: scroll;
+}
+
 button,
 p,
 input {
