@@ -59,6 +59,7 @@ export default {
     },
     info: {
       nothingToDisplay: 'Empty',
+      loading: 'Loading ...',
     },
     validation: {
       required: 'is required',
@@ -139,6 +140,7 @@ export default {
     },
     info: {
       nothingToDisplay: 'Pusto',
+      loading: 'Ładowanie ...',
     },
     validation: {
       required: 'jest polem wymaganym',

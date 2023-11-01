@@ -2,16 +2,12 @@
   position: relative !important;
   color: var(--text) !important;
   margin-top: 38px !important;
-}
 
-.appLoader::before {
-  border: 0.2em solid var(--border) !important;
-}
+  &::before {
+    border: 0.2em solid var(--border) !important;
+  }
 
-.appLoader::after {
-  border-color: var(--bg-inverted) transparent transparent !important;
-}
-
-.appLoader.absolute {
-  position: absolute !important;
+  &::after {
+    border-color: var(--bg-inverted) transparent transparent !important;
+  }
 }

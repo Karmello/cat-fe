@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { Question } from 'client/components'
 import { displaySnackBar } from 'client/services'
-import { AppLoader, AppParagraph, AppSegment, AppButton } from 'client/ui-building-blocks'
+import { AppParagraph, AppSegment, AppButton, AppLoader } from 'client/ui-building-blocks'
 import { useGetRandomQuestionsIds } from 'client/api'
 import { useAppContext } from 'client/hooks'
 
@@ -48,33 +48,31 @@ const RandomQuestionPage = () => {
   const questionId =
     randomQuestionIndex !== null ? randomIdsData?.data[randomQuestionIndex] : null
 
-  const displayQuestion =
-    !isLoadingRandomIds && !isFetchingRandomIds && randomIdsData?.data?.length > 0
+  const loading = isLoadingRandomIds || isFetchingRandomIds
 
-  const nothingToDisplay =
-    !isLoadingRandomIds && !isFetchingRandomIds && randomIdsData?.data?.length === 0
+  const noIds = randomIdsData?.data.length === 0
 
   return (
-    <AppSegment width="large" centered>
-      {displayQuestion && <Question questionId={questionId} />}
-      <AppLoader active={isLoadingRandomIds || isFetchingRandomIds}>
-        {nothingToDisplay && (
-          <>
-            <AppParagraph
-              text={t('common.info.nothingToDisplay')}
-              centered
-              marginBottom
-            />
-            <AppButton
-              text={t('common.buttons.refresh')}
-              onClick={fetchRandomIds}
-              centered
-              size="small"
-            />
-          </>
-        )}
-      </AppLoader>
-    </AppSegment>
+    <AppLoader active={loading} fixed={loading || noIds}>
+      {noIds ? (
+        <>
+          <AppParagraph
+            text={t('common.info.nothingToDisplay')}
+            centered
+            marginBottom="xsmall"
+          />
+          <AppButton
+            text={t('common.buttons.refresh')}
+            onClick={fetchRandomIds}
+            centered
+          />
+        </>
+      ) : (
+        <AppSegment width="large" centered>
+          <Question questionId={questionId} />
+        </AppSegment>
+      )}
+    </AppLoader>
   )
 }
 
